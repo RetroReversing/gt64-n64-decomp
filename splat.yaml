@@ -1,0 +1,6978 @@
+name: Gt64 (North America)
+sha1: b941246af78748f4e081f496dac0a9e2056d3d8d
+options:
+  disassemble_all: true
+  auto_decompile_empty_functions: false
+  basename: gt64
+  target_path: baserom.z64
+  elf_path: build/gt64.elf
+  base_path: .
+  platform: n64
+  compiler: IDO
+  ld_script_path: gt64.ld
+  ld_dependencies: true
+  find_file_boundaries: true
+  header_encoding: ASCII
+  o_as_suffix: true
+  use_legacy_include_asm: false
+  mips_abi_float_regs: o32
+  symbol_addrs_path:
+  - symbol_addrs.txt
+  reloc_addrs_path:
+  - reloc_addrs.txt
+  extensions_path: tools/splat_ext
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  create_bss_pads: false
+segments:
+- name: header
+  type: header
+  start: 0
+- name: ipl3
+  type: bin
+  start: 64
+- name: entry
+  type: code
+  start: 4096
+  vram: 2147484672
+  subsegments:
+  - - 4096
+    - hasm
+- name: main
+  type: code
+  start: 4176
+  vram: 2147484752
+  follows_vram: entry
+  bss_size: 899072
+  subsegments:
+  - - 4176
+    - c
+    - main
+  - - 382624
+    - rodata
+    - main_data_5D6A0
+  - - 382976
+    - data
+  - type: bss
+    vram: 2148298016
+- name: code_801A2520
+  type: code
+  start: 817440
+  vram: 2149197088
+  subsegments:
+  - - 817440
+    - c
+    - code_801A2520
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2520
+  symbol_name_format_no_rom: $VRAM_code_801A2520
+- name: code_801A2610
+  type: code
+  start: 817680
+  vram: 2149197328
+  subsegments:
+  - - 817680
+    - c
+    - code_801A2610
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2610
+  symbol_name_format_no_rom: $VRAM_code_801A2610
+- name: code_801A263C
+  type: code
+  start: 817724
+  vram: 2149197372
+  subsegments:
+  - - 817724
+    - c
+    - code_801A263C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A263C
+  symbol_name_format_no_rom: $VRAM_code_801A263C
+- name: code_801A2668
+  type: code
+  start: 817768
+  vram: 2149197416
+  subsegments:
+  - - 817768
+    - c
+    - code_801A2668
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2668
+  symbol_name_format_no_rom: $VRAM_code_801A2668
+- name: code_801A2760
+  type: code
+  start: 818016
+  vram: 2149197664
+  subsegments:
+  - - 818016
+    - c
+    - code_801A2760
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2760
+  symbol_name_format_no_rom: $VRAM_code_801A2760
+- name: code_801A278C
+  type: code
+  start: 818060
+  vram: 2149197708
+  subsegments:
+  - - 818060
+    - c
+    - code_801A278C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A278C
+  symbol_name_format_no_rom: $VRAM_code_801A278C
+- name: code_801A27B8
+  type: code
+  start: 818104
+  vram: 2149197752
+  subsegments:
+  - - 818104
+    - c
+    - code_801A27B8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A27B8
+  symbol_name_format_no_rom: $VRAM_code_801A27B8
+- name: code_801A2824
+  type: code
+  start: 818212
+  vram: 2149197860
+  subsegments:
+  - - 818212
+    - c
+    - code_801A2824
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2824
+  symbol_name_format_no_rom: $VRAM_code_801A2824
+- name: code_801A284C
+  type: code
+  start: 818252
+  vram: 2149197900
+  subsegments:
+  - - 818252
+    - c
+    - code_801A284C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A284C
+  symbol_name_format_no_rom: $VRAM_code_801A284C
+- name: code_801A28E0
+  type: code
+  start: 818400
+  vram: 2149198048
+  subsegments:
+  - - 818400
+    - c
+    - code_801A28E0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A28E0
+  symbol_name_format_no_rom: $VRAM_code_801A28E0
+- name: code_801A2B50
+  type: code
+  start: 819024
+  vram: 2149198672
+  subsegments:
+  - - 819024
+    - c
+    - code_801A2B50
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2B50
+  symbol_name_format_no_rom: $VRAM_code_801A2B50
+- name: code_801A2B88
+  type: code
+  start: 819080
+  vram: 2149198728
+  subsegments:
+  - - 819080
+    - c
+    - code_801A2B88
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2B88
+  symbol_name_format_no_rom: $VRAM_code_801A2B88
+- name: code_801A2D50
+  type: code
+  start: 819536
+  vram: 2149199184
+  subsegments:
+  - - 819536
+    - c
+    - code_801A2D50
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2D50
+  symbol_name_format_no_rom: $VRAM_code_801A2D50
+- name: code_801A2E20
+  type: code
+  start: 819744
+  vram: 2149199392
+  subsegments:
+  - - 819744
+    - c
+    - code_801A2E20
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2E20
+  symbol_name_format_no_rom: $VRAM_code_801A2E20
+- name: code_801A2EFC
+  type: code
+  start: 819964
+  vram: 2149199612
+  subsegments:
+  - - 819964
+    - c
+    - code_801A2EFC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2EFC
+  symbol_name_format_no_rom: $VRAM_code_801A2EFC
+- name: code_801A2F2C
+  type: code
+  start: 820012
+  vram: 2149199660
+  subsegments:
+  - - 820012
+    - c
+    - code_801A2F2C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2F2C
+  symbol_name_format_no_rom: $VRAM_code_801A2F2C
+- name: code_801A2FE4
+  type: code
+  start: 820196
+  vram: 2149199844
+  subsegments:
+  - - 820196
+    - c
+    - code_801A2FE4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A2FE4
+  symbol_name_format_no_rom: $VRAM_code_801A2FE4
+- type: bin
+  start: 820344
+- name: code_801A31B4
+  type: code
+  start: 820660
+  vram: 2149200308
+  subsegments:
+  - - 820660
+    - c
+    - code_801A31B4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A31B4
+  symbol_name_format_no_rom: $VRAM_code_801A31B4
+- name: code_801A31FC
+  type: code
+  start: 820732
+  vram: 2149200380
+  subsegments:
+  - - 820732
+    - c
+    - code_801A31FC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A31FC
+  symbol_name_format_no_rom: $VRAM_code_801A31FC
+- name: code_801A32A4
+  type: code
+  start: 820900
+  vram: 2149200548
+  subsegments:
+  - - 820900
+    - c
+    - code_801A32A4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A32A4
+  symbol_name_format_no_rom: $VRAM_code_801A32A4
+- name: code_801A3354
+  type: code
+  start: 821076
+  vram: 2149200724
+  subsegments:
+  - - 821076
+    - c
+    - code_801A3354
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A3354
+  symbol_name_format_no_rom: $VRAM_code_801A3354
+- name: code_801A33E8
+  type: code
+  start: 821224
+  vram: 2149200872
+  subsegments:
+  - - 821224
+    - c
+    - code_801A33E8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A33E8
+  symbol_name_format_no_rom: $VRAM_code_801A33E8
+- name: code_801A34E8
+  type: code
+  start: 821480
+  vram: 2149201128
+  subsegments:
+  - - 821480
+    - c
+    - code_801A34E8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A34E8
+  symbol_name_format_no_rom: $VRAM_code_801A34E8
+- name: code_801A359C
+  type: code
+  start: 821660
+  vram: 2149201308
+  subsegments:
+  - - 821660
+    - c
+    - code_801A359C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A359C
+  symbol_name_format_no_rom: $VRAM_code_801A359C
+- name: code_801A364C
+  type: code
+  start: 821836
+  vram: 2149201484
+  subsegments:
+  - - 821836
+    - c
+    - code_801A364C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A364C
+  symbol_name_format_no_rom: $VRAM_code_801A364C
+- name: code_801A36E0
+  type: code
+  start: 821984
+  vram: 2149201632
+  subsegments:
+  - - 821984
+    - c
+    - code_801A36E0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A36E0
+  symbol_name_format_no_rom: $VRAM_code_801A36E0
+- name: code_801A37C0
+  type: code
+  start: 822208
+  vram: 2149201856
+  subsegments:
+  - - 822208
+    - c
+    - code_801A37C0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A37C0
+  symbol_name_format_no_rom: $VRAM_code_801A37C0
+- name: code_801A3874
+  type: code
+  start: 822388
+  vram: 2149202036
+  subsegments:
+  - - 822388
+    - c
+    - code_801A3874
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A3874
+  symbol_name_format_no_rom: $VRAM_code_801A3874
+- name: code_801A3924
+  type: code
+  start: 822564
+  vram: 2149202212
+  subsegments:
+  - - 822564
+    - c
+    - code_801A3924
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A3924
+  symbol_name_format_no_rom: $VRAM_code_801A3924
+- name: code_801A39B8
+  type: code
+  start: 822712
+  vram: 2149202360
+  subsegments:
+  - - 822712
+    - c
+    - code_801A39B8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A39B8
+  symbol_name_format_no_rom: $VRAM_code_801A39B8
+- name: code_801A3AEC
+  type: code
+  start: 823020
+  vram: 2149202668
+  subsegments:
+  - - 823020
+    - c
+    - code_801A3AEC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A3AEC
+  symbol_name_format_no_rom: $VRAM_code_801A3AEC
+- name: code_801A3BA0
+  type: code
+  start: 823200
+  vram: 2149202848
+  subsegments:
+  - - 823200
+    - c
+    - code_801A3BA0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A3BA0
+  symbol_name_format_no_rom: $VRAM_code_801A3BA0
+- name: code_801A3CA8
+  type: code
+  start: 823464
+  vram: 2149203112
+  subsegments:
+  - - 823464
+    - c
+    - code_801A3CA8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A3CA8
+  symbol_name_format_no_rom: $VRAM_code_801A3CA8
+- type: bin
+  start: 823684
+- name: code_801A3D90
+  type: code
+  start: 823696
+  vram: 2149203344
+  subsegments:
+  - - 823696
+    - c
+    - code_801A3D90
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A3D90
+  symbol_name_format_no_rom: $VRAM_code_801A3D90
+- type: bin
+  start: 823844
+- name: code_801A3E74
+  type: code
+  start: 823924
+  vram: 2149203572
+  subsegments:
+  - - 823924
+    - c
+    - code_801A3E74
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A3E74
+  symbol_name_format_no_rom: $VRAM_code_801A3E74
+- name: code_801A3EC0
+  type: code
+  start: 824000
+  vram: 2149203648
+  subsegments:
+  - - 824000
+    - c
+    - code_801A3EC0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A3EC0
+  symbol_name_format_no_rom: $VRAM_code_801A3EC0
+- name: code_801A3F28
+  type: code
+  start: 824104
+  vram: 2149203752
+  subsegments:
+  - - 824104
+    - c
+    - code_801A3F28
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A3F28
+  symbol_name_format_no_rom: $VRAM_code_801A3F28
+- name: code_801A3FFC
+  type: code
+  start: 824316
+  vram: 2149203964
+  subsegments:
+  - - 824316
+    - c
+    - code_801A3FFC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A3FFC
+  symbol_name_format_no_rom: $VRAM_code_801A3FFC
+- name: code_801A4070
+  type: code
+  start: 824432
+  vram: 2149204080
+  subsegments:
+  - - 824432
+    - c
+    - code_801A4070
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4070
+  symbol_name_format_no_rom: $VRAM_code_801A4070
+- name: code_801A4134
+  type: code
+  start: 824628
+  vram: 2149204276
+  subsegments:
+  - - 824628
+    - c
+    - code_801A4134
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4134
+  symbol_name_format_no_rom: $VRAM_code_801A4134
+- name: code_801A4218
+  type: code
+  start: 824856
+  vram: 2149204504
+  subsegments:
+  - - 824856
+    - c
+    - code_801A4218
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4218
+  symbol_name_format_no_rom: $VRAM_code_801A4218
+- name: code_801A4360
+  type: code
+  start: 825184
+  vram: 2149204832
+  subsegments:
+  - - 825184
+    - c
+    - code_801A4360
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4360
+  symbol_name_format_no_rom: $VRAM_code_801A4360
+- name: code_801A43AC
+  type: code
+  start: 825260
+  vram: 2149204908
+  subsegments:
+  - - 825260
+    - c
+    - code_801A43AC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A43AC
+  symbol_name_format_no_rom: $VRAM_code_801A43AC
+- name: code_801A4434
+  type: code
+  start: 825396
+  vram: 2149205044
+  subsegments:
+  - - 825396
+    - c
+    - code_801A4434
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4434
+  symbol_name_format_no_rom: $VRAM_code_801A4434
+- name: code_801A445C
+  type: code
+  start: 825436
+  vram: 2149205084
+  subsegments:
+  - - 825436
+    - c
+    - code_801A445C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A445C
+  symbol_name_format_no_rom: $VRAM_code_801A445C
+- name: code_801A4520
+  type: code
+  start: 825632
+  vram: 2149205280
+  subsegments:
+  - - 825632
+    - c
+    - code_801A4520
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4520
+  symbol_name_format_no_rom: $VRAM_code_801A4520
+- name: code_801A45C8
+  type: code
+  start: 825800
+  vram: 2149205448
+  subsegments:
+  - - 825800
+    - c
+    - code_801A45C8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A45C8
+  symbol_name_format_no_rom: $VRAM_code_801A45C8
+- name: code_801A4680
+  type: code
+  start: 825984
+  vram: 2149205632
+  subsegments:
+  - - 825984
+    - c
+    - code_801A4680
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4680
+  symbol_name_format_no_rom: $VRAM_code_801A4680
+- name: code_801A47BC
+  type: code
+  start: 826300
+  vram: 2149205948
+  subsegments:
+  - - 826300
+    - c
+    - code_801A47BC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A47BC
+  symbol_name_format_no_rom: $VRAM_code_801A47BC
+- name: code_801A4864
+  type: code
+  start: 826468
+  vram: 2149206116
+  subsegments:
+  - - 826468
+    - c
+    - code_801A4864
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4864
+  symbol_name_format_no_rom: $VRAM_code_801A4864
+- name: code_801A48E8
+  type: code
+  start: 826600
+  vram: 2149206248
+  subsegments:
+  - - 826600
+    - c
+    - code_801A48E8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A48E8
+  symbol_name_format_no_rom: $VRAM_code_801A48E8
+- name: code_801A4A54
+  type: code
+  start: 826964
+  vram: 2149206612
+  subsegments:
+  - - 826964
+    - c
+    - code_801A4A54
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4A54
+  symbol_name_format_no_rom: $VRAM_code_801A4A54
+- name: code_801A4A98
+  type: code
+  start: 827032
+  vram: 2149206680
+  subsegments:
+  - - 827032
+    - c
+    - code_801A4A98
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4A98
+  symbol_name_format_no_rom: $VRAM_code_801A4A98
+- type: bin
+  start: 827508
+- name: code_801A4C80
+  type: code
+  start: 827520
+  vram: 2149207168
+  subsegments:
+  - - 827520
+    - c
+    - code_801A4C80
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4C80
+  symbol_name_format_no_rom: $VRAM_code_801A4C80
+- type: bin
+  start: 827876
+- name: code_801A4ED0
+  type: code
+  start: 828112
+  vram: 2149207760
+  subsegments:
+  - - 828112
+    - c
+    - code_801A4ED0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4ED0
+  symbol_name_format_no_rom: $VRAM_code_801A4ED0
+- name: code_801A4FB0
+  type: code
+  start: 828336
+  vram: 2149207984
+  subsegments:
+  - - 828336
+    - c
+    - code_801A4FB0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A4FB0
+  symbol_name_format_no_rom: $VRAM_code_801A4FB0
+- name: code_801A5064
+  type: code
+  start: 828516
+  vram: 2149208164
+  subsegments:
+  - - 828516
+    - c
+    - code_801A5064
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A5064
+  symbol_name_format_no_rom: $VRAM_code_801A5064
+- name: code_801A5174
+  type: code
+  start: 828788
+  vram: 2149208436
+  subsegments:
+  - - 828788
+    - c
+    - code_801A5174
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A5174
+  symbol_name_format_no_rom: $VRAM_code_801A5174
+- name: code_801A522C
+  type: code
+  start: 828972
+  vram: 2149208620
+  subsegments:
+  - - 828972
+    - c
+    - code_801A522C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A522C
+  symbol_name_format_no_rom: $VRAM_code_801A522C
+- name: code_801A52E8
+  type: code
+  start: 829160
+  vram: 2149208808
+  subsegments:
+  - - 829160
+    - c
+    - code_801A52E8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A52E8
+  symbol_name_format_no_rom: $VRAM_code_801A52E8
+- name: code_801A5354
+  type: code
+  start: 829268
+  vram: 2149208916
+  subsegments:
+  - - 829268
+    - c
+    - code_801A5354
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A5354
+  symbol_name_format_no_rom: $VRAM_code_801A5354
+- name: code_801A540C
+  type: code
+  start: 829452
+  vram: 2149209100
+  subsegments:
+  - - 829452
+    - c
+    - code_801A540C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A540C
+  symbol_name_format_no_rom: $VRAM_code_801A540C
+- name: code_801A544C
+  type: code
+  start: 829516
+  vram: 2149209164
+  subsegments:
+  - - 829516
+    - c
+    - code_801A544C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A544C
+  symbol_name_format_no_rom: $VRAM_code_801A544C
+- name: code_801A54D8
+  type: code
+  start: 829656
+  vram: 2149209304
+  subsegments:
+  - - 829656
+    - c
+    - code_801A54D8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A54D8
+  symbol_name_format_no_rom: $VRAM_code_801A54D8
+- name: code_801A557C
+  type: code
+  start: 829820
+  vram: 2149209468
+  subsegments:
+  - - 829820
+    - c
+    - code_801A557C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A557C
+  symbol_name_format_no_rom: $VRAM_code_801A557C
+- name: code_801A55AC
+  type: code
+  start: 829868
+  vram: 2149209516
+  subsegments:
+  - - 829868
+    - c
+    - code_801A55AC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A55AC
+  symbol_name_format_no_rom: $VRAM_code_801A55AC
+- name: code_801A5654
+  type: code
+  start: 830036
+  vram: 2149209684
+  subsegments:
+  - - 830036
+    - c
+    - code_801A5654
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A5654
+  symbol_name_format_no_rom: $VRAM_code_801A5654
+- name: code_801A567C
+  type: code
+  start: 830076
+  vram: 2149209724
+  subsegments:
+  - - 830076
+    - c
+    - code_801A567C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A567C
+  symbol_name_format_no_rom: $VRAM_code_801A567C
+- name: code_801A577C
+  type: code
+  start: 830332
+  vram: 2149209980
+  subsegments:
+  - - 830332
+    - c
+    - code_801A577C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A577C
+  symbol_name_format_no_rom: $VRAM_code_801A577C
+- name: code_801A57B4
+  type: code
+  start: 830388
+  vram: 2149210036
+  subsegments:
+  - - 830388
+    - c
+    - code_801A57B4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A57B4
+  symbol_name_format_no_rom: $VRAM_code_801A57B4
+- name: code_801A5884
+  type: code
+  start: 830596
+  vram: 2149210244
+  subsegments:
+  - - 830596
+    - c
+    - code_801A5884
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A5884
+  symbol_name_format_no_rom: $VRAM_code_801A5884
+- name: code_801A5938
+  type: code
+  start: 830776
+  vram: 2149210424
+  subsegments:
+  - - 830776
+    - c
+    - code_801A5938
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A5938
+  symbol_name_format_no_rom: $VRAM_code_801A5938
+- name: code_801A5A00
+  type: code
+  start: 830976
+  vram: 2149210624
+  subsegments:
+  - - 830976
+    - c
+    - code_801A5A00
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A5A00
+  symbol_name_format_no_rom: $VRAM_code_801A5A00
+- name: code_801A5B10
+  type: code
+  start: 831248
+  vram: 2149210896
+  subsegments:
+  - - 831248
+    - c
+    - code_801A5B10
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A5B10
+  symbol_name_format_no_rom: $VRAM_code_801A5B10
+- name: code_801A5BC4
+  type: code
+  start: 831428
+  vram: 2149211076
+  subsegments:
+  - - 831428
+    - c
+    - code_801A5BC4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A5BC4
+  symbol_name_format_no_rom: $VRAM_code_801A5BC4
+- name: code_801A5C94
+  type: code
+  start: 831636
+  vram: 2149211284
+  subsegments:
+  - - 831636
+    - c
+    - code_801A5C94
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A5C94
+  symbol_name_format_no_rom: $VRAM_code_801A5C94
+- type: bin
+  start: 831900
+- name: code_801A6118
+  type: code
+  start: 832792
+  vram: 2149212440
+  subsegments:
+  - - 832792
+    - c
+    - code_801A6118
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6118
+  symbol_name_format_no_rom: $VRAM_code_801A6118
+- name: code_801A6160
+  type: code
+  start: 832864
+  vram: 2149212512
+  subsegments:
+  - - 832864
+    - c
+    - code_801A6160
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6160
+  symbol_name_format_no_rom: $VRAM_code_801A6160
+- name: code_801A61B8
+  type: code
+  start: 832952
+  vram: 2149212600
+  subsegments:
+  - - 832952
+    - c
+    - code_801A61B8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A61B8
+  symbol_name_format_no_rom: $VRAM_code_801A61B8
+- name: code_801A6254
+  type: code
+  start: 833108
+  vram: 2149212756
+  subsegments:
+  - - 833108
+    - c
+    - code_801A6254
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6254
+  symbol_name_format_no_rom: $VRAM_code_801A6254
+- name: code_801A6294
+  type: code
+  start: 833172
+  vram: 2149212820
+  subsegments:
+  - - 833172
+    - c
+    - code_801A6294
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6294
+  symbol_name_format_no_rom: $VRAM_code_801A6294
+- name: code_801A62EC
+  type: code
+  start: 833260
+  vram: 2149212908
+  subsegments:
+  - - 833260
+    - c
+    - code_801A62EC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A62EC
+  symbol_name_format_no_rom: $VRAM_code_801A62EC
+- name: code_801A6354
+  type: code
+  start: 833364
+  vram: 2149213012
+  subsegments:
+  - - 833364
+    - c
+    - code_801A6354
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6354
+  symbol_name_format_no_rom: $VRAM_code_801A6354
+- name: code_801A63EC
+  type: code
+  start: 833516
+  vram: 2149213164
+  subsegments:
+  - - 833516
+    - c
+    - code_801A63EC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A63EC
+  symbol_name_format_no_rom: $VRAM_code_801A63EC
+- name: code_801A6454
+  type: code
+  start: 833620
+  vram: 2149213268
+  subsegments:
+  - - 833620
+    - c
+    - code_801A6454
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6454
+  symbol_name_format_no_rom: $VRAM_code_801A6454
+- name: code_801A64EC
+  type: code
+  start: 833772
+  vram: 2149213420
+  subsegments:
+  - - 833772
+    - c
+    - code_801A64EC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A64EC
+  symbol_name_format_no_rom: $VRAM_code_801A64EC
+- name: code_801A65C0
+  type: code
+  start: 833984
+  vram: 2149213632
+  subsegments:
+  - - 833984
+    - c
+    - code_801A65C0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A65C0
+  symbol_name_format_no_rom: $VRAM_code_801A65C0
+- name: code_801A6654
+  type: code
+  start: 834132
+  vram: 2149213780
+  subsegments:
+  - - 834132
+    - c
+    - code_801A6654
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6654
+  symbol_name_format_no_rom: $VRAM_code_801A6654
+- name: code_801A66B0
+  type: code
+  start: 834224
+  vram: 2149213872
+  subsegments:
+  - - 834224
+    - c
+    - code_801A66B0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A66B0
+  symbol_name_format_no_rom: $VRAM_code_801A66B0
+- name: code_801A6790
+  type: code
+  start: 834448
+  vram: 2149214096
+  subsegments:
+  - - 834448
+    - c
+    - code_801A6790
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6790
+  symbol_name_format_no_rom: $VRAM_code_801A6790
+- name: code_801A6834
+  type: code
+  start: 834612
+  vram: 2149214260
+  subsegments:
+  - - 834612
+    - c
+    - code_801A6834
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6834
+  symbol_name_format_no_rom: $VRAM_code_801A6834
+- name: code_801A68A8
+  type: code
+  start: 834728
+  vram: 2149214376
+  subsegments:
+  - - 834728
+    - c
+    - code_801A68A8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A68A8
+  symbol_name_format_no_rom: $VRAM_code_801A68A8
+- name: code_801A6920
+  type: code
+  start: 834848
+  vram: 2149214496
+  subsegments:
+  - - 834848
+    - c
+    - code_801A6920
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6920
+  symbol_name_format_no_rom: $VRAM_code_801A6920
+- name: code_801A6998
+  type: code
+  start: 834968
+  vram: 2149214616
+  subsegments:
+  - - 834968
+    - c
+    - code_801A6998
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6998
+  symbol_name_format_no_rom: $VRAM_code_801A6998
+- name: code_801A6A10
+  type: code
+  start: 835088
+  vram: 2149214736
+  subsegments:
+  - - 835088
+    - c
+    - code_801A6A10
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6A10
+  symbol_name_format_no_rom: $VRAM_code_801A6A10
+- name: code_801A6A88
+  type: code
+  start: 835208
+  vram: 2149214856
+  subsegments:
+  - - 835208
+    - c
+    - code_801A6A88
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6A88
+  symbol_name_format_no_rom: $VRAM_code_801A6A88
+- name: code_801A6AFC
+  type: code
+  start: 835324
+  vram: 2149214972
+  subsegments:
+  - - 835324
+    - c
+    - code_801A6AFC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6AFC
+  symbol_name_format_no_rom: $VRAM_code_801A6AFC
+- name: code_801A6B80
+  type: code
+  start: 835456
+  vram: 2149215104
+  subsegments:
+  - - 835456
+    - c
+    - code_801A6B80
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6B80
+  symbol_name_format_no_rom: $VRAM_code_801A6B80
+- name: code_801A6C04
+  type: code
+  start: 835588
+  vram: 2149215236
+  subsegments:
+  - - 835588
+    - c
+    - code_801A6C04
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6C04
+  symbol_name_format_no_rom: $VRAM_code_801A6C04
+- name: code_801A6C88
+  type: code
+  start: 835720
+  vram: 2149215368
+  subsegments:
+  - - 835720
+    - c
+    - code_801A6C88
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6C88
+  symbol_name_format_no_rom: $VRAM_code_801A6C88
+- name: code_801A6D0C
+  type: code
+  start: 835852
+  vram: 2149215500
+  subsegments:
+  - - 835852
+    - c
+    - code_801A6D0C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6D0C
+  symbol_name_format_no_rom: $VRAM_code_801A6D0C
+- name: code_801A6D88
+  type: code
+  start: 835976
+  vram: 2149215624
+  subsegments:
+  - - 835976
+    - c
+    - code_801A6D88
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6D88
+  symbol_name_format_no_rom: $VRAM_code_801A6D88
+- name: code_801A6E0C
+  type: code
+  start: 836108
+  vram: 2149215756
+  subsegments:
+  - - 836108
+    - c
+    - code_801A6E0C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6E0C
+  symbol_name_format_no_rom: $VRAM_code_801A6E0C
+- name: code_801A6EA4
+  type: code
+  start: 836260
+  vram: 2149215908
+  subsegments:
+  - - 836260
+    - c
+    - code_801A6EA4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6EA4
+  symbol_name_format_no_rom: $VRAM_code_801A6EA4
+- name: code_801A6F38
+  type: code
+  start: 836408
+  vram: 2149216056
+  subsegments:
+  - - 836408
+    - c
+    - code_801A6F38
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6F38
+  symbol_name_format_no_rom: $VRAM_code_801A6F38
+- name: code_801A6FCC
+  type: code
+  start: 836556
+  vram: 2149216204
+  subsegments:
+  - - 836556
+    - c
+    - code_801A6FCC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A6FCC
+  symbol_name_format_no_rom: $VRAM_code_801A6FCC
+- name: code_801A7060
+  type: code
+  start: 836704
+  vram: 2149216352
+  subsegments:
+  - - 836704
+    - c
+    - code_801A7060
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7060
+  symbol_name_format_no_rom: $VRAM_code_801A7060
+- name: code_801A70F4
+  type: code
+  start: 836852
+  vram: 2149216500
+  subsegments:
+  - - 836852
+    - c
+    - code_801A70F4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A70F4
+  symbol_name_format_no_rom: $VRAM_code_801A70F4
+- name: code_801A7170
+  type: code
+  start: 836976
+  vram: 2149216624
+  subsegments:
+  - - 836976
+    - c
+    - code_801A7170
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7170
+  symbol_name_format_no_rom: $VRAM_code_801A7170
+- type: bin
+  start: 837108
+- name: code_801A7200
+  type: code
+  start: 837120
+  vram: 2149216768
+  subsegments:
+  - - 837120
+    - c
+    - code_801A7200
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7200
+  symbol_name_format_no_rom: $VRAM_code_801A7200
+- type: bin
+  start: 837260
+- name: code_801A7298
+  type: code
+  start: 837272
+  vram: 2149216920
+  subsegments:
+  - - 837272
+    - c
+    - code_801A7298
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7298
+  symbol_name_format_no_rom: $VRAM_code_801A7298
+- type: bin
+  start: 837408
+- name: code_801A732C
+  type: code
+  start: 837420
+  vram: 2149217068
+  subsegments:
+  - - 837420
+    - c
+    - code_801A732C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A732C
+  symbol_name_format_no_rom: $VRAM_code_801A732C
+- type: bin
+  start: 837560
+- name: code_801A73C4
+  type: code
+  start: 837572
+  vram: 2149217220
+  subsegments:
+  - - 837572
+    - c
+    - code_801A73C4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A73C4
+  symbol_name_format_no_rom: $VRAM_code_801A73C4
+- type: bin
+  start: 837708
+- name: code_801A7458
+  type: code
+  start: 837720
+  vram: 2149217368
+  subsegments:
+  - - 837720
+    - c
+    - code_801A7458
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7458
+  symbol_name_format_no_rom: $VRAM_code_801A7458
+- name: code_801A74E4
+  type: code
+  start: 837860
+  vram: 2149217508
+  subsegments:
+  - - 837860
+    - c
+    - code_801A74E4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A74E4
+  symbol_name_format_no_rom: $VRAM_code_801A74E4
+- name: code_801A7560
+  type: code
+  start: 837984
+  vram: 2149217632
+  subsegments:
+  - - 837984
+    - c
+    - code_801A7560
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7560
+  symbol_name_format_no_rom: $VRAM_code_801A7560
+- type: bin
+  start: 838116
+- name: code_801A75F0
+  type: code
+  start: 838128
+  vram: 2149217776
+  subsegments:
+  - - 838128
+    - c
+    - code_801A75F0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A75F0
+  symbol_name_format_no_rom: $VRAM_code_801A75F0
+- type: bin
+  start: 838268
+- name: code_801A7688
+  type: code
+  start: 838280
+  vram: 2149217928
+  subsegments:
+  - - 838280
+    - c
+    - code_801A7688
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7688
+  symbol_name_format_no_rom: $VRAM_code_801A7688
+- type: bin
+  start: 838416
+- name: code_801A771C
+  type: code
+  start: 838428
+  vram: 2149218076
+  subsegments:
+  - - 838428
+    - c
+    - code_801A771C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A771C
+  symbol_name_format_no_rom: $VRAM_code_801A771C
+- type: bin
+  start: 838568
+- name: code_801A77B4
+  type: code
+  start: 838580
+  vram: 2149218228
+  subsegments:
+  - - 838580
+    - c
+    - code_801A77B4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A77B4
+  symbol_name_format_no_rom: $VRAM_code_801A77B4
+- type: bin
+  start: 838716
+- name: code_801A7848
+  type: code
+  start: 838728
+  vram: 2149218376
+  subsegments:
+  - - 838728
+    - c
+    - code_801A7848
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7848
+  symbol_name_format_no_rom: $VRAM_code_801A7848
+- name: code_801A78D4
+  type: code
+  start: 838868
+  vram: 2149218516
+  subsegments:
+  - - 838868
+    - c
+    - code_801A78D4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A78D4
+  symbol_name_format_no_rom: $VRAM_code_801A78D4
+- name: code_801A79F4
+  type: code
+  start: 839156
+  vram: 2149218804
+  subsegments:
+  - - 839156
+    - c
+    - code_801A79F4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A79F4
+  symbol_name_format_no_rom: $VRAM_code_801A79F4
+- name: code_801A7A5C
+  type: code
+  start: 839260
+  vram: 2149218908
+  subsegments:
+  - - 839260
+    - c
+    - code_801A7A5C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7A5C
+  symbol_name_format_no_rom: $VRAM_code_801A7A5C
+- name: code_801A7AE8
+  type: code
+  start: 839400
+  vram: 2149219048
+  subsegments:
+  - - 839400
+    - c
+    - code_801A7AE8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7AE8
+  symbol_name_format_no_rom: $VRAM_code_801A7AE8
+- name: code_801A7B80
+  type: code
+  start: 839552
+  vram: 2149219200
+  subsegments:
+  - - 839552
+    - c
+    - code_801A7B80
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7B80
+  symbol_name_format_no_rom: $VRAM_code_801A7B80
+- name: code_801A7BDC
+  type: code
+  start: 839644
+  vram: 2149219292
+  subsegments:
+  - - 839644
+    - c
+    - code_801A7BDC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7BDC
+  symbol_name_format_no_rom: $VRAM_code_801A7BDC
+- name: code_801A7C98
+  type: code
+  start: 839832
+  vram: 2149219480
+  subsegments:
+  - - 839832
+    - c
+    - code_801A7C98
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7C98
+  symbol_name_format_no_rom: $VRAM_code_801A7C98
+- name: code_801A7CF8
+  type: code
+  start: 839928
+  vram: 2149219576
+  subsegments:
+  - - 839928
+    - c
+    - code_801A7CF8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7CF8
+  symbol_name_format_no_rom: $VRAM_code_801A7CF8
+- name: code_801A7D44
+  type: code
+  start: 840004
+  vram: 2149219652
+  subsegments:
+  - - 840004
+    - c
+    - code_801A7D44
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7D44
+  symbol_name_format_no_rom: $VRAM_code_801A7D44
+- name: code_801A7D90
+  type: code
+  start: 840080
+  vram: 2149219728
+  subsegments:
+  - - 840080
+    - c
+    - code_801A7D90
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7D90
+  symbol_name_format_no_rom: $VRAM_code_801A7D90
+- name: code_801A7DF0
+  type: code
+  start: 840176
+  vram: 2149219824
+  subsegments:
+  - - 840176
+    - c
+    - code_801A7DF0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7DF0
+  symbol_name_format_no_rom: $VRAM_code_801A7DF0
+- name: code_801A7E50
+  type: code
+  start: 840272
+  vram: 2149219920
+  subsegments:
+  - - 840272
+    - c
+    - code_801A7E50
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7E50
+  symbol_name_format_no_rom: $VRAM_code_801A7E50
+- name: code_801A7E9C
+  type: code
+  start: 840348
+  vram: 2149219996
+  subsegments:
+  - - 840348
+    - c
+    - code_801A7E9C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7E9C
+  symbol_name_format_no_rom: $VRAM_code_801A7E9C
+- name: code_801A7EE8
+  type: code
+  start: 840424
+  vram: 2149220072
+  subsegments:
+  - - 840424
+    - c
+    - code_801A7EE8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7EE8
+  symbol_name_format_no_rom: $VRAM_code_801A7EE8
+- name: code_801A7F34
+  type: code
+  start: 840500
+  vram: 2149220148
+  subsegments:
+  - - 840500
+    - c
+    - code_801A7F34
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7F34
+  symbol_name_format_no_rom: $VRAM_code_801A7F34
+- name: code_801A7F80
+  type: code
+  start: 840576
+  vram: 2149220224
+  subsegments:
+  - - 840576
+    - c
+    - code_801A7F80
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7F80
+  symbol_name_format_no_rom: $VRAM_code_801A7F80
+- name: code_801A7FCC
+  type: code
+  start: 840652
+  vram: 2149220300
+  subsegments:
+  - - 840652
+    - c
+    - code_801A7FCC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A7FCC
+  symbol_name_format_no_rom: $VRAM_code_801A7FCC
+- name: code_801A803C
+  type: code
+  start: 840764
+  vram: 2149220412
+  subsegments:
+  - - 840764
+    - c
+    - code_801A803C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A803C
+  symbol_name_format_no_rom: $VRAM_code_801A803C
+- name: code_801A8090
+  type: code
+  start: 840848
+  vram: 2149220496
+  subsegments:
+  - - 840848
+    - c
+    - code_801A8090
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8090
+  symbol_name_format_no_rom: $VRAM_code_801A8090
+- name: code_801A80E4
+  type: code
+  start: 840932
+  vram: 2149220580
+  subsegments:
+  - - 840932
+    - c
+    - code_801A80E4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A80E4
+  symbol_name_format_no_rom: $VRAM_code_801A80E4
+- name: code_801A81A0
+  type: code
+  start: 841120
+  vram: 2149220768
+  subsegments:
+  - - 841120
+    - c
+    - code_801A81A0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A81A0
+  symbol_name_format_no_rom: $VRAM_code_801A81A0
+- name: code_801A8268
+  type: code
+  start: 841320
+  vram: 2149220968
+  subsegments:
+  - - 841320
+    - c
+    - code_801A8268
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8268
+  symbol_name_format_no_rom: $VRAM_code_801A8268
+- name: code_801A8304
+  type: code
+  start: 841476
+  vram: 2149221124
+  subsegments:
+  - - 841476
+    - c
+    - code_801A8304
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8304
+  symbol_name_format_no_rom: $VRAM_code_801A8304
+- name: code_801A83A8
+  type: code
+  start: 841640
+  vram: 2149221288
+  subsegments:
+  - - 841640
+    - c
+    - code_801A83A8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A83A8
+  symbol_name_format_no_rom: $VRAM_code_801A83A8
+- name: code_801A844C
+  type: code
+  start: 841804
+  vram: 2149221452
+  subsegments:
+  - - 841804
+    - c
+    - code_801A844C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A844C
+  symbol_name_format_no_rom: $VRAM_code_801A844C
+- name: code_801A8500
+  type: code
+  start: 841984
+  vram: 2149221632
+  subsegments:
+  - - 841984
+    - c
+    - code_801A8500
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8500
+  symbol_name_format_no_rom: $VRAM_code_801A8500
+- name: code_801A8584
+  type: code
+  start: 842116
+  vram: 2149221764
+  subsegments:
+  - - 842116
+    - c
+    - code_801A8584
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8584
+  symbol_name_format_no_rom: $VRAM_code_801A8584
+- name: code_801A85E0
+  type: code
+  start: 842208
+  vram: 2149221856
+  subsegments:
+  - - 842208
+    - c
+    - code_801A85E0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A85E0
+  symbol_name_format_no_rom: $VRAM_code_801A85E0
+- name: code_801A869C
+  type: code
+  start: 842396
+  vram: 2149222044
+  subsegments:
+  - - 842396
+    - c
+    - code_801A869C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A869C
+  symbol_name_format_no_rom: $VRAM_code_801A869C
+- name: code_801A86D8
+  type: code
+  start: 842456
+  vram: 2149222104
+  subsegments:
+  - - 842456
+    - c
+    - code_801A86D8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A86D8
+  symbol_name_format_no_rom: $VRAM_code_801A86D8
+- name: code_801A8714
+  type: code
+  start: 842516
+  vram: 2149222164
+  subsegments:
+  - - 842516
+    - c
+    - code_801A8714
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8714
+  symbol_name_format_no_rom: $VRAM_code_801A8714
+- name: code_801A8780
+  type: code
+  start: 842624
+  vram: 2149222272
+  subsegments:
+  - - 842624
+    - c
+    - code_801A8780
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8780
+  symbol_name_format_no_rom: $VRAM_code_801A8780
+- name: code_801A87D4
+  type: code
+  start: 842708
+  vram: 2149222356
+  subsegments:
+  - - 842708
+    - c
+    - code_801A87D4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A87D4
+  symbol_name_format_no_rom: $VRAM_code_801A87D4
+- name: code_801A8828
+  type: code
+  start: 842792
+  vram: 2149222440
+  subsegments:
+  - - 842792
+    - c
+    - code_801A8828
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8828
+  symbol_name_format_no_rom: $VRAM_code_801A8828
+- name: code_801A8958
+  type: code
+  start: 843096
+  vram: 2149222744
+  subsegments:
+  - - 843096
+    - c
+    - code_801A8958
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8958
+  symbol_name_format_no_rom: $VRAM_code_801A8958
+- name: code_801A89B4
+  type: code
+  start: 843188
+  vram: 2149222836
+  subsegments:
+  - - 843188
+    - c
+    - code_801A89B4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A89B4
+  symbol_name_format_no_rom: $VRAM_code_801A89B4
+- name: code_801A8A3C
+  type: code
+  start: 843324
+  vram: 2149222972
+  subsegments:
+  - - 843324
+    - c
+    - code_801A8A3C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8A3C
+  symbol_name_format_no_rom: $VRAM_code_801A8A3C
+- name: code_801A8ABC
+  type: code
+  start: 843452
+  vram: 2149223100
+  subsegments:
+  - - 843452
+    - c
+    - code_801A8ABC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8ABC
+  symbol_name_format_no_rom: $VRAM_code_801A8ABC
+- name: code_801A8B3C
+  type: code
+  start: 843580
+  vram: 2149223228
+  subsegments:
+  - - 843580
+    - c
+    - code_801A8B3C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8B3C
+  symbol_name_format_no_rom: $VRAM_code_801A8B3C
+- name: code_801A8BBC
+  type: code
+  start: 843708
+  vram: 2149223356
+  subsegments:
+  - - 843708
+    - c
+    - code_801A8BBC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8BBC
+  symbol_name_format_no_rom: $VRAM_code_801A8BBC
+- name: code_801A8C30
+  type: code
+  start: 843824
+  vram: 2149223472
+  subsegments:
+  - - 843824
+    - c
+    - code_801A8C30
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8C30
+  symbol_name_format_no_rom: $VRAM_code_801A8C30
+- name: code_801A8CA4
+  type: code
+  start: 843940
+  vram: 2149223588
+  subsegments:
+  - - 843940
+    - c
+    - code_801A8CA4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8CA4
+  symbol_name_format_no_rom: $VRAM_code_801A8CA4
+- name: code_801A8D00
+  type: code
+  start: 844032
+  vram: 2149223680
+  subsegments:
+  - - 844032
+    - c
+    - code_801A8D00
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8D00
+  symbol_name_format_no_rom: $VRAM_code_801A8D00
+- type: bin
+  start: 844244
+- name: code_801A8DE4
+  type: code
+  start: 844260
+  vram: 2149223908
+  subsegments:
+  - - 844260
+    - c
+    - code_801A8DE4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8DE4
+  symbol_name_format_no_rom: $VRAM_code_801A8DE4
+- name: code_801A8E30
+  type: code
+  start: 844336
+  vram: 2149223984
+  subsegments:
+  - - 844336
+    - c
+    - code_801A8E30
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8E30
+  symbol_name_format_no_rom: $VRAM_code_801A8E30
+- name: code_801A8E7C
+  type: code
+  start: 844412
+  vram: 2149224060
+  subsegments:
+  - - 844412
+    - c
+    - code_801A8E7C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8E7C
+  symbol_name_format_no_rom: $VRAM_code_801A8E7C
+- name: code_801A8EF4
+  type: code
+  start: 844532
+  vram: 2149224180
+  subsegments:
+  - - 844532
+    - c
+    - code_801A8EF4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8EF4
+  symbol_name_format_no_rom: $VRAM_code_801A8EF4
+- name: code_801A8F48
+  type: code
+  start: 844616
+  vram: 2149224264
+  subsegments:
+  - - 844616
+    - c
+    - code_801A8F48
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8F48
+  symbol_name_format_no_rom: $VRAM_code_801A8F48
+- name: code_801A8F9C
+  type: code
+  start: 844700
+  vram: 2149224348
+  subsegments:
+  - - 844700
+    - c
+    - code_801A8F9C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8F9C
+  symbol_name_format_no_rom: $VRAM_code_801A8F9C
+- name: code_801A8FE8
+  type: code
+  start: 844776
+  vram: 2149224424
+  subsegments:
+  - - 844776
+    - c
+    - code_801A8FE8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A8FE8
+  symbol_name_format_no_rom: $VRAM_code_801A8FE8
+- name: code_801A9104
+  type: code
+  start: 845060
+  vram: 2149224708
+  subsegments:
+  - - 845060
+    - c
+    - code_801A9104
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9104
+  symbol_name_format_no_rom: $VRAM_code_801A9104
+- name: code_801A9154
+  type: code
+  start: 845140
+  vram: 2149224788
+  subsegments:
+  - - 845140
+    - c
+    - code_801A9154
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9154
+  symbol_name_format_no_rom: $VRAM_code_801A9154
+- name: code_801A91A8
+  type: code
+  start: 845224
+  vram: 2149224872
+  subsegments:
+  - - 845224
+    - c
+    - code_801A91A8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A91A8
+  symbol_name_format_no_rom: $VRAM_code_801A91A8
+- name: code_801A91FC
+  type: code
+  start: 845308
+  vram: 2149224956
+  subsegments:
+  - - 845308
+    - c
+    - code_801A91FC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A91FC
+  symbol_name_format_no_rom: $VRAM_code_801A91FC
+- name: code_801A9250
+  type: code
+  start: 845392
+  vram: 2149225040
+  subsegments:
+  - - 845392
+    - c
+    - code_801A9250
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9250
+  symbol_name_format_no_rom: $VRAM_code_801A9250
+- name: code_801A92A4
+  type: code
+  start: 845476
+  vram: 2149225124
+  subsegments:
+  - - 845476
+    - c
+    - code_801A92A4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A92A4
+  symbol_name_format_no_rom: $VRAM_code_801A92A4
+- name: code_801A92F8
+  type: code
+  start: 845560
+  vram: 2149225208
+  subsegments:
+  - - 845560
+    - c
+    - code_801A92F8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A92F8
+  symbol_name_format_no_rom: $VRAM_code_801A92F8
+- name: code_801A934C
+  type: code
+  start: 845644
+  vram: 2149225292
+  subsegments:
+  - - 845644
+    - c
+    - code_801A934C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A934C
+  symbol_name_format_no_rom: $VRAM_code_801A934C
+- name: code_801A93A0
+  type: code
+  start: 845728
+  vram: 2149225376
+  subsegments:
+  - - 845728
+    - c
+    - code_801A93A0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A93A0
+  symbol_name_format_no_rom: $VRAM_code_801A93A0
+- name: code_801A945C
+  type: code
+  start: 845916
+  vram: 2149225564
+  subsegments:
+  - - 845916
+    - c
+    - code_801A945C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A945C
+  symbol_name_format_no_rom: $VRAM_code_801A945C
+- name: code_801A94E4
+  type: code
+  start: 846052
+  vram: 2149225700
+  subsegments:
+  - - 846052
+    - c
+    - code_801A94E4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A94E4
+  symbol_name_format_no_rom: $VRAM_code_801A94E4
+- name: code_801A9570
+  type: code
+  start: 846192
+  vram: 2149225840
+  subsegments:
+  - - 846192
+    - c
+    - code_801A9570
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9570
+  symbol_name_format_no_rom: $VRAM_code_801A9570
+- name: code_801A959C
+  type: code
+  start: 846236
+  vram: 2149225884
+  subsegments:
+  - - 846236
+    - c
+    - code_801A959C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A959C
+  symbol_name_format_no_rom: $VRAM_code_801A959C
+- name: code_801A9A2C
+  type: code
+  start: 847404
+  vram: 2149227052
+  subsegments:
+  - - 847404
+    - c
+    - code_801A9A2C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9A2C
+  symbol_name_format_no_rom: $VRAM_code_801A9A2C
+- name: code_801A9A84
+  type: code
+  start: 847492
+  vram: 2149227140
+  subsegments:
+  - - 847492
+    - c
+    - code_801A9A84
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9A84
+  symbol_name_format_no_rom: $VRAM_code_801A9A84
+- name: code_801A9B2C
+  type: code
+  start: 847660
+  vram: 2149227308
+  subsegments:
+  - - 847660
+    - c
+    - code_801A9B2C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9B2C
+  symbol_name_format_no_rom: $VRAM_code_801A9B2C
+- name: code_801A9BF0
+  type: code
+  start: 847856
+  vram: 2149227504
+  subsegments:
+  - - 847856
+    - c
+    - code_801A9BF0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9BF0
+  symbol_name_format_no_rom: $VRAM_code_801A9BF0
+- name: code_801A9CC0
+  type: code
+  start: 848064
+  vram: 2149227712
+  subsegments:
+  - - 848064
+    - c
+    - code_801A9CC0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9CC0
+  symbol_name_format_no_rom: $VRAM_code_801A9CC0
+- name: code_801A9DB8
+  type: code
+  start: 848312
+  vram: 2149227960
+  subsegments:
+  - - 848312
+    - c
+    - code_801A9DB8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9DB8
+  symbol_name_format_no_rom: $VRAM_code_801A9DB8
+- name: code_801A9E78
+  type: code
+  start: 848504
+  vram: 2149228152
+  subsegments:
+  - - 848504
+    - c
+    - code_801A9E78
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9E78
+  symbol_name_format_no_rom: $VRAM_code_801A9E78
+- name: code_801A9EF0
+  type: code
+  start: 848624
+  vram: 2149228272
+  subsegments:
+  - - 848624
+    - c
+    - code_801A9EF0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9EF0
+  symbol_name_format_no_rom: $VRAM_code_801A9EF0
+- name: code_801A9FA4
+  type: code
+  start: 848804
+  vram: 2149228452
+  subsegments:
+  - - 848804
+    - c
+    - code_801A9FA4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801A9FA4
+  symbol_name_format_no_rom: $VRAM_code_801A9FA4
+- name: code_801AA064
+  type: code
+  start: 848996
+  vram: 2149228644
+  subsegments:
+  - - 848996
+    - c
+    - code_801AA064
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA064
+  symbol_name_format_no_rom: $VRAM_code_801AA064
+- name: code_801AA134
+  type: code
+  start: 849204
+  vram: 2149228852
+  subsegments:
+  - - 849204
+    - c
+    - code_801AA134
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA134
+  symbol_name_format_no_rom: $VRAM_code_801AA134
+- name: code_801AA22C
+  type: code
+  start: 849452
+  vram: 2149229100
+  subsegments:
+  - - 849452
+    - c
+    - code_801AA22C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA22C
+  symbol_name_format_no_rom: $VRAM_code_801AA22C
+- name: code_801AA2EC
+  type: code
+  start: 849644
+  vram: 2149229292
+  subsegments:
+  - - 849644
+    - c
+    - code_801AA2EC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA2EC
+  symbol_name_format_no_rom: $VRAM_code_801AA2EC
+- name: code_801AA364
+  type: code
+  start: 849764
+  vram: 2149229412
+  subsegments:
+  - - 849764
+    - c
+    - code_801AA364
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA364
+  symbol_name_format_no_rom: $VRAM_code_801AA364
+- name: code_801AA3D8
+  type: code
+  start: 849880
+  vram: 2149229528
+  subsegments:
+  - - 849880
+    - c
+    - code_801AA3D8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA3D8
+  symbol_name_format_no_rom: $VRAM_code_801AA3D8
+- name: code_801AA478
+  type: code
+  start: 850040
+  vram: 2149229688
+  subsegments:
+  - - 850040
+    - c
+    - code_801AA478
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA478
+  symbol_name_format_no_rom: $VRAM_code_801AA478
+- name: code_801AA55C
+  type: code
+  start: 850268
+  vram: 2149229916
+  subsegments:
+  - - 850268
+    - c
+    - code_801AA55C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA55C
+  symbol_name_format_no_rom: $VRAM_code_801AA55C
+- name: code_801AA628
+  type: code
+  start: 850472
+  vram: 2149230120
+  subsegments:
+  - - 850472
+    - c
+    - code_801AA628
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA628
+  symbol_name_format_no_rom: $VRAM_code_801AA628
+- name: code_801AA70C
+  type: code
+  start: 850700
+  vram: 2149230348
+  subsegments:
+  - - 850700
+    - c
+    - code_801AA70C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA70C
+  symbol_name_format_no_rom: $VRAM_code_801AA70C
+- name: code_801AA76C
+  type: code
+  start: 850796
+  vram: 2149230444
+  subsegments:
+  - - 850796
+    - c
+    - code_801AA76C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA76C
+  symbol_name_format_no_rom: $VRAM_code_801AA76C
+- name: code_801AA7BC
+  type: code
+  start: 850876
+  vram: 2149230524
+  subsegments:
+  - - 850876
+    - c
+    - code_801AA7BC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA7BC
+  symbol_name_format_no_rom: $VRAM_code_801AA7BC
+- name: code_801AA7F8
+  type: code
+  start: 850936
+  vram: 2149230584
+  subsegments:
+  - - 850936
+    - c
+    - code_801AA7F8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA7F8
+  symbol_name_format_no_rom: $VRAM_code_801AA7F8
+- name: code_801AA834
+  type: code
+  start: 850996
+  vram: 2149230644
+  subsegments:
+  - - 850996
+    - c
+    - code_801AA834
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA834
+  symbol_name_format_no_rom: $VRAM_code_801AA834
+- name: code_801AA8A4
+  type: code
+  start: 851108
+  vram: 2149230756
+  subsegments:
+  - - 851108
+    - c
+    - code_801AA8A4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA8A4
+  symbol_name_format_no_rom: $VRAM_code_801AA8A4
+- type: bin
+  start: 851220
+- name: code_801AA924
+  type: code
+  start: 851236
+  vram: 2149230884
+  subsegments:
+  - - 851236
+    - c
+    - code_801AA924
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AA924
+  symbol_name_format_no_rom: $VRAM_code_801AA924
+- name: code_801AAA74
+  type: code
+  start: 851572
+  vram: 2149231220
+  subsegments:
+  - - 851572
+    - c
+    - code_801AAA74
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AAA74
+  symbol_name_format_no_rom: $VRAM_code_801AAA74
+- name: code_801AABC4
+  type: code
+  start: 851908
+  vram: 2149231556
+  subsegments:
+  - - 851908
+    - c
+    - code_801AABC4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AABC4
+  symbol_name_format_no_rom: $VRAM_code_801AABC4
+- name: code_801AAC94
+  type: code
+  start: 852116
+  vram: 2149231764
+  subsegments:
+  - - 852116
+    - c
+    - code_801AAC94
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AAC94
+  symbol_name_format_no_rom: $VRAM_code_801AAC94
+- name: code_801AACC0
+  type: code
+  start: 852160
+  vram: 2149231808
+  subsegments:
+  - - 852160
+    - c
+    - code_801AACC0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AACC0
+  symbol_name_format_no_rom: $VRAM_code_801AACC0
+- name: code_801AB378
+  type: code
+  start: 853880
+  vram: 2149233528
+  subsegments:
+  - - 853880
+    - c
+    - code_801AB378
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AB378
+  symbol_name_format_no_rom: $VRAM_code_801AB378
+- name: code_801AB3A4
+  type: code
+  start: 853924
+  vram: 2149233572
+  subsegments:
+  - - 853924
+    - c
+    - code_801AB3A4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AB3A4
+  symbol_name_format_no_rom: $VRAM_code_801AB3A4
+- name: code_801AB720
+  type: code
+  start: 854816
+  vram: 2149234464
+  subsegments:
+  - - 854816
+    - c
+    - code_801AB720
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AB720
+  symbol_name_format_no_rom: $VRAM_code_801AB720
+- name: code_801AB8AC
+  type: code
+  start: 855212
+  vram: 2149234860
+  subsegments:
+  - - 855212
+    - c
+    - code_801AB8AC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AB8AC
+  symbol_name_format_no_rom: $VRAM_code_801AB8AC
+- name: code_801AB900
+  type: code
+  start: 855296
+  vram: 2149234944
+  subsegments:
+  - - 855296
+    - c
+    - code_801AB900
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AB900
+  symbol_name_format_no_rom: $VRAM_code_801AB900
+- name: code_801ABA58
+  type: code
+  start: 855640
+  vram: 2149235288
+  subsegments:
+  - - 855640
+    - c
+    - code_801ABA58
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ABA58
+  symbol_name_format_no_rom: $VRAM_code_801ABA58
+- name: code_801ABA98
+  type: code
+  start: 855704
+  vram: 2149235352
+  subsegments:
+  - - 855704
+    - c
+    - code_801ABA98
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ABA98
+  symbol_name_format_no_rom: $VRAM_code_801ABA98
+- name: code_801ABC6C
+  type: code
+  start: 856172
+  vram: 2149235820
+  subsegments:
+  - - 856172
+    - c
+    - code_801ABC6C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ABC6C
+  symbol_name_format_no_rom: $VRAM_code_801ABC6C
+- name: code_801ABD68
+  type: code
+  start: 856424
+  vram: 2149236072
+  subsegments:
+  - - 856424
+    - c
+    - code_801ABD68
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ABD68
+  symbol_name_format_no_rom: $VRAM_code_801ABD68
+- name: code_801ABD9C
+  type: code
+  start: 856476
+  vram: 2149236124
+  subsegments:
+  - - 856476
+    - c
+    - code_801ABD9C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ABD9C
+  symbol_name_format_no_rom: $VRAM_code_801ABD9C
+- name: code_801ABDF0
+  type: code
+  start: 856560
+  vram: 2149236208
+  subsegments:
+  - - 856560
+    - c
+    - code_801ABDF0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ABDF0
+  symbol_name_format_no_rom: $VRAM_code_801ABDF0
+- name: code_801AC3B0
+  type: code
+  start: 858032
+  vram: 2149237680
+  subsegments:
+  - - 858032
+    - c
+    - code_801AC3B0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AC3B0
+  symbol_name_format_no_rom: $VRAM_code_801AC3B0
+- name: code_801AC6CC
+  type: code
+  start: 858828
+  vram: 2149238476
+  subsegments:
+  - - 858828
+    - c
+    - code_801AC6CC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AC6CC
+  symbol_name_format_no_rom: $VRAM_code_801AC6CC
+- name: code_801AC764
+  type: code
+  start: 858980
+  vram: 2149238628
+  subsegments:
+  - - 858980
+    - c
+    - code_801AC764
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AC764
+  symbol_name_format_no_rom: $VRAM_code_801AC764
+- type: bin
+  start: 859088
+- name: code_801AC7D8
+  type: code
+  start: 859096
+  vram: 2149238744
+  subsegments:
+  - - 859096
+    - c
+    - code_801AC7D8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AC7D8
+  symbol_name_format_no_rom: $VRAM_code_801AC7D8
+- name: code_801AC90C
+  type: code
+  start: 859404
+  vram: 2149239052
+  subsegments:
+  - - 859404
+    - c
+    - code_801AC90C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AC90C
+  symbol_name_format_no_rom: $VRAM_code_801AC90C
+- name: code_801ACA3C
+  type: code
+  start: 859708
+  vram: 2149239356
+  subsegments:
+  - - 859708
+    - c
+    - code_801ACA3C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ACA3C
+  symbol_name_format_no_rom: $VRAM_code_801ACA3C
+- name: code_801ACB0C
+  type: code
+  start: 859916
+  vram: 2149239564
+  subsegments:
+  - - 859916
+    - c
+    - code_801ACB0C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ACB0C
+  symbol_name_format_no_rom: $VRAM_code_801ACB0C
+- name: code_801ACBC0
+  type: code
+  start: 860096
+  vram: 2149239744
+  subsegments:
+  - - 860096
+    - c
+    - code_801ACBC0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ACBC0
+  symbol_name_format_no_rom: $VRAM_code_801ACBC0
+- name: code_801ACC70
+  type: code
+  start: 860272
+  vram: 2149239920
+  subsegments:
+  - - 860272
+    - c
+    - code_801ACC70
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ACC70
+  symbol_name_format_no_rom: $VRAM_code_801ACC70
+- name: code_801ACDA0
+  type: code
+  start: 860576
+  vram: 2149240224
+  subsegments:
+  - - 860576
+    - c
+    - code_801ACDA0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ACDA0
+  symbol_name_format_no_rom: $VRAM_code_801ACDA0
+- name: code_801ACE70
+  type: code
+  start: 860784
+  vram: 2149240432
+  subsegments:
+  - - 860784
+    - c
+    - code_801ACE70
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ACE70
+  symbol_name_format_no_rom: $VRAM_code_801ACE70
+- name: code_801ACF1C
+  type: code
+  start: 860956
+  vram: 2149240604
+  subsegments:
+  - - 860956
+    - c
+    - code_801ACF1C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ACF1C
+  symbol_name_format_no_rom: $VRAM_code_801ACF1C
+- name: code_801ACFCC
+  type: code
+  start: 861132
+  vram: 2149240780
+  subsegments:
+  - - 861132
+    - c
+    - code_801ACFCC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ACFCC
+  symbol_name_format_no_rom: $VRAM_code_801ACFCC
+- name: code_801AD018
+  type: code
+  start: 861208
+  vram: 2149240856
+  subsegments:
+  - - 861208
+    - c
+    - code_801AD018
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD018
+  symbol_name_format_no_rom: $VRAM_code_801AD018
+- type: bin
+  start: 861300
+- name: code_801AD07C
+  type: code
+  start: 861308
+  vram: 2149240956
+  subsegments:
+  - - 861308
+    - c
+    - code_801AD07C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD07C
+  symbol_name_format_no_rom: $VRAM_code_801AD07C
+- name: code_801AD0D8
+  type: code
+  start: 861400
+  vram: 2149241048
+  subsegments:
+  - - 861400
+    - c
+    - code_801AD0D8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD0D8
+  symbol_name_format_no_rom: $VRAM_code_801AD0D8
+- name: code_801AD114
+  type: code
+  start: 861460
+  vram: 2149241108
+  subsegments:
+  - - 861460
+    - c
+    - code_801AD114
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD114
+  symbol_name_format_no_rom: $VRAM_code_801AD114
+- name: code_801AD164
+  type: code
+  start: 861540
+  vram: 2149241188
+  subsegments:
+  - - 861540
+    - c
+    - code_801AD164
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD164
+  symbol_name_format_no_rom: $VRAM_code_801AD164
+- name: code_801AD1C0
+  type: code
+  start: 861632
+  vram: 2149241280
+  subsegments:
+  - - 861632
+    - c
+    - code_801AD1C0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD1C0
+  symbol_name_format_no_rom: $VRAM_code_801AD1C0
+- name: code_801AD378
+  type: code
+  start: 862072
+  vram: 2149241720
+  subsegments:
+  - - 862072
+    - c
+    - code_801AD378
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD378
+  symbol_name_format_no_rom: $VRAM_code_801AD378
+- name: code_801AD44C
+  type: code
+  start: 862284
+  vram: 2149241932
+  subsegments:
+  - - 862284
+    - c
+    - code_801AD44C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD44C
+  symbol_name_format_no_rom: $VRAM_code_801AD44C
+- name: code_801AD550
+  type: code
+  start: 862544
+  vram: 2149242192
+  subsegments:
+  - - 862544
+    - c
+    - code_801AD550
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD550
+  symbol_name_format_no_rom: $VRAM_code_801AD550
+- name: code_801AD628
+  type: code
+  start: 862760
+  vram: 2149242408
+  subsegments:
+  - - 862760
+    - c
+    - code_801AD628
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD628
+  symbol_name_format_no_rom: $VRAM_code_801AD628
+- name: code_801AD6F4
+  type: code
+  start: 862964
+  vram: 2149242612
+  subsegments:
+  - - 862964
+    - c
+    - code_801AD6F4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD6F4
+  symbol_name_format_no_rom: $VRAM_code_801AD6F4
+- name: code_801AD7C0
+  type: code
+  start: 863168
+  vram: 2149242816
+  subsegments:
+  - - 863168
+    - c
+    - code_801AD7C0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD7C0
+  symbol_name_format_no_rom: $VRAM_code_801AD7C0
+- name: code_801AD898
+  type: code
+  start: 863384
+  vram: 2149243032
+  subsegments:
+  - - 863384
+    - c
+    - code_801AD898
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD898
+  symbol_name_format_no_rom: $VRAM_code_801AD898
+- name: code_801AD964
+  type: code
+  start: 863588
+  vram: 2149243236
+  subsegments:
+  - - 863588
+    - c
+    - code_801AD964
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AD964
+  symbol_name_format_no_rom: $VRAM_code_801AD964
+- name: code_801ADA30
+  type: code
+  start: 863792
+  vram: 2149243440
+  subsegments:
+  - - 863792
+    - c
+    - code_801ADA30
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADA30
+  symbol_name_format_no_rom: $VRAM_code_801ADA30
+- name: code_801ADB0C
+  type: code
+  start: 864012
+  vram: 2149243660
+  subsegments:
+  - - 864012
+    - c
+    - code_801ADB0C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADB0C
+  symbol_name_format_no_rom: $VRAM_code_801ADB0C
+- name: code_801ADBD0
+  type: code
+  start: 864208
+  vram: 2149243856
+  subsegments:
+  - - 864208
+    - c
+    - code_801ADBD0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADBD0
+  symbol_name_format_no_rom: $VRAM_code_801ADBD0
+- name: code_801ADBF8
+  type: code
+  start: 864248
+  vram: 2149243896
+  subsegments:
+  - - 864248
+    - c
+    - code_801ADBF8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADBF8
+  symbol_name_format_no_rom: $VRAM_code_801ADBF8
+- name: code_801ADC18
+  type: code
+  start: 864280
+  vram: 2149243928
+  subsegments:
+  - - 864280
+    - c
+    - code_801ADC18
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADC18
+  symbol_name_format_no_rom: $VRAM_code_801ADC18
+- name: code_801ADC74
+  type: code
+  start: 864372
+  vram: 2149244020
+  subsegments:
+  - - 864372
+    - c
+    - code_801ADC74
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADC74
+  symbol_name_format_no_rom: $VRAM_code_801ADC74
+- name: code_801ADCD8
+  type: code
+  start: 864472
+  vram: 2149244120
+  subsegments:
+  - - 864472
+    - c
+    - code_801ADCD8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADCD8
+  symbol_name_format_no_rom: $VRAM_code_801ADCD8
+- name: code_801ADDD0
+  type: code
+  start: 864720
+  vram: 2149244368
+  subsegments:
+  - - 864720
+    - c
+    - code_801ADDD0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADDD0
+  symbol_name_format_no_rom: $VRAM_code_801ADDD0
+- name: code_801ADDE8
+  type: code
+  start: 864744
+  vram: 2149244392
+  subsegments:
+  - - 864744
+    - c
+    - code_801ADDE8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADDE8
+  symbol_name_format_no_rom: $VRAM_code_801ADDE8
+- name: code_801ADE00
+  type: code
+  start: 864768
+  vram: 2149244416
+  subsegments:
+  - - 864768
+    - c
+    - code_801ADE00
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADE00
+  symbol_name_format_no_rom: $VRAM_code_801ADE00
+- name: code_801ADF0C
+  type: code
+  start: 865036
+  vram: 2149244684
+  subsegments:
+  - - 865036
+    - c
+    - code_801ADF0C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADF0C
+  symbol_name_format_no_rom: $VRAM_code_801ADF0C
+- name: code_801ADF68
+  type: code
+  start: 865128
+  vram: 2149244776
+  subsegments:
+  - - 865128
+    - c
+    - code_801ADF68
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801ADF68
+  symbol_name_format_no_rom: $VRAM_code_801ADF68
+- name: code_801AE014
+  type: code
+  start: 865300
+  vram: 2149244948
+  subsegments:
+  - - 865300
+    - c
+    - code_801AE014
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AE014
+  symbol_name_format_no_rom: $VRAM_code_801AE014
+- name: code_801AE0F0
+  type: code
+  start: 865520
+  vram: 2149245168
+  subsegments:
+  - - 865520
+    - c
+    - code_801AE0F0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AE0F0
+  symbol_name_format_no_rom: $VRAM_code_801AE0F0
+- name: code_801AE16C
+  type: code
+  start: 865644
+  vram: 2149245292
+  subsegments:
+  - - 865644
+    - c
+    - code_801AE16C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AE16C
+  symbol_name_format_no_rom: $VRAM_code_801AE16C
+- type: bin
+  start: 865824
+- name: code_801AE3A8
+  type: code
+  start: 866216
+  vram: 2149245864
+  subsegments:
+  - - 866216
+    - c
+    - code_801AE3A8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AE3A8
+  symbol_name_format_no_rom: $VRAM_code_801AE3A8
+- type: bin
+  start: 866272
+- name: code_801AE498
+  type: code
+  start: 866456
+  vram: 2149246104
+  subsegments:
+  - - 866456
+    - c
+    - code_801AE498
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AE498
+  symbol_name_format_no_rom: $VRAM_code_801AE498
+- name: code_801AE4DC
+  type: code
+  start: 866524
+  vram: 2149246172
+  subsegments:
+  - - 866524
+    - c
+    - code_801AE4DC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AE4DC
+  symbol_name_format_no_rom: $VRAM_code_801AE4DC
+- name: code_801AE520
+  type: code
+  start: 866592
+  vram: 2149246240
+  subsegments:
+  - - 866592
+    - c
+    - code_801AE520
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AE520
+  symbol_name_format_no_rom: $VRAM_code_801AE520
+- name: code_801AE568
+  type: code
+  start: 866664
+  vram: 2149246312
+  subsegments:
+  - - 866664
+    - c
+    - code_801AE568
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AE568
+  symbol_name_format_no_rom: $VRAM_code_801AE568
+- name: code_801AE654
+  type: code
+  start: 866900
+  vram: 2149246548
+  subsegments:
+  - - 866900
+    - c
+    - code_801AE654
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AE654
+  symbol_name_format_no_rom: $VRAM_code_801AE654
+- name: code_801AE69C
+  type: code
+  start: 866972
+  vram: 2149246620
+  subsegments:
+  - - 866972
+    - c
+    - code_801AE69C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AE69C
+  symbol_name_format_no_rom: $VRAM_code_801AE69C
+- name: code_801AE920
+  type: code
+  start: 867616
+  vram: 2149247264
+  subsegments:
+  - - 867616
+    - c
+    - code_801AE920
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AE920
+  symbol_name_format_no_rom: $VRAM_code_801AE920
+- type: bin
+  start: 867868
+- name: code_801AEB0C
+  type: code
+  start: 868108
+  vram: 2149247756
+  subsegments:
+  - - 868108
+    - c
+    - code_801AEB0C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AEB0C
+  symbol_name_format_no_rom: $VRAM_code_801AEB0C
+- name: code_801AEC00
+  type: code
+  start: 868352
+  vram: 2149248000
+  subsegments:
+  - - 868352
+    - c
+    - code_801AEC00
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AEC00
+  symbol_name_format_no_rom: $VRAM_code_801AEC00
+- name: code_801AECC8
+  type: code
+  start: 868552
+  vram: 2149248200
+  subsegments:
+  - - 868552
+    - c
+    - code_801AECC8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AECC8
+  symbol_name_format_no_rom: $VRAM_code_801AECC8
+- type: bin
+  start: 868804
+- name: code_801AEEB4
+  type: code
+  start: 869044
+  vram: 2149248692
+  subsegments:
+  - - 869044
+    - c
+    - code_801AEEB4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AEEB4
+  symbol_name_format_no_rom: $VRAM_code_801AEEB4
+- name: code_801AEFA8
+  type: code
+  start: 869288
+  vram: 2149248936
+  subsegments:
+  - - 869288
+    - c
+    - code_801AEFA8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AEFA8
+  symbol_name_format_no_rom: $VRAM_code_801AEFA8
+- name: code_801AF070
+  type: code
+  start: 869488
+  vram: 2149249136
+  subsegments:
+  - - 869488
+    - c
+    - code_801AF070
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF070
+  symbol_name_format_no_rom: $VRAM_code_801AF070
+- name: code_801AF0B0
+  type: code
+  start: 869552
+  vram: 2149249200
+  subsegments:
+  - - 869552
+    - c
+    - code_801AF0B0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF0B0
+  symbol_name_format_no_rom: $VRAM_code_801AF0B0
+- name: code_801AF104
+  type: code
+  start: 869636
+  vram: 2149249284
+  subsegments:
+  - - 869636
+    - c
+    - code_801AF104
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF104
+  symbol_name_format_no_rom: $VRAM_code_801AF104
+- name: code_801AF138
+  type: code
+  start: 869688
+  vram: 2149249336
+  subsegments:
+  - - 869688
+    - c
+    - code_801AF138
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF138
+  symbol_name_format_no_rom: $VRAM_code_801AF138
+- name: code_801AF1A4
+  type: code
+  start: 869796
+  vram: 2149249444
+  subsegments:
+  - - 869796
+    - c
+    - code_801AF1A4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF1A4
+  symbol_name_format_no_rom: $VRAM_code_801AF1A4
+- name: code_801AF3B0
+  type: code
+  start: 870320
+  vram: 2149249968
+  subsegments:
+  - - 870320
+    - c
+    - code_801AF3B0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF3B0
+  symbol_name_format_no_rom: $VRAM_code_801AF3B0
+- name: code_801AF3F4
+  type: code
+  start: 870388
+  vram: 2149250036
+  subsegments:
+  - - 870388
+    - c
+    - code_801AF3F4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF3F4
+  symbol_name_format_no_rom: $VRAM_code_801AF3F4
+- name: code_801AF438
+  type: code
+  start: 870456
+  vram: 2149250104
+  subsegments:
+  - - 870456
+    - c
+    - code_801AF438
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF438
+  symbol_name_format_no_rom: $VRAM_code_801AF438
+- name: code_801AF57C
+  type: code
+  start: 870780
+  vram: 2149250428
+  subsegments:
+  - - 870780
+    - c
+    - code_801AF57C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF57C
+  symbol_name_format_no_rom: $VRAM_code_801AF57C
+- name: code_801AF5BC
+  type: code
+  start: 870844
+  vram: 2149250492
+  subsegments:
+  - - 870844
+    - c
+    - code_801AF5BC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF5BC
+  symbol_name_format_no_rom: $VRAM_code_801AF5BC
+- type: bin
+  start: 871044
+- name: code_801AF768
+  type: code
+  start: 871272
+  vram: 2149250920
+  subsegments:
+  - - 871272
+    - c
+    - code_801AF768
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF768
+  symbol_name_format_no_rom: $VRAM_code_801AF768
+- name: code_801AF7A0
+  type: code
+  start: 871328
+  vram: 2149250976
+  subsegments:
+  - - 871328
+    - c
+    - code_801AF7A0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF7A0
+  symbol_name_format_no_rom: $VRAM_code_801AF7A0
+- name: code_801AF7F4
+  type: code
+  start: 871412
+  vram: 2149251060
+  subsegments:
+  - - 871412
+    - c
+    - code_801AF7F4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF7F4
+  symbol_name_format_no_rom: $VRAM_code_801AF7F4
+- name: code_801AF828
+  type: code
+  start: 871464
+  vram: 2149251112
+  subsegments:
+  - - 871464
+    - c
+    - code_801AF828
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF828
+  symbol_name_format_no_rom: $VRAM_code_801AF828
+- name: code_801AF96C
+  type: code
+  start: 871788
+  vram: 2149251436
+  subsegments:
+  - - 871788
+    - c
+    - code_801AF96C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF96C
+  symbol_name_format_no_rom: $VRAM_code_801AF96C
+- name: code_801AF9AC
+  type: code
+  start: 871852
+  vram: 2149251500
+  subsegments:
+  - - 871852
+    - c
+    - code_801AF9AC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AF9AC
+  symbol_name_format_no_rom: $VRAM_code_801AF9AC
+- type: bin
+  start: 872052
+- name: code_801AFB58
+  type: code
+  start: 872280
+  vram: 2149251928
+  subsegments:
+  - - 872280
+    - c
+    - code_801AFB58
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AFB58
+  symbol_name_format_no_rom: $VRAM_code_801AFB58
+- name: code_801AFB90
+  type: code
+  start: 872336
+  vram: 2149251984
+  subsegments:
+  - - 872336
+    - c
+    - code_801AFB90
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AFB90
+  symbol_name_format_no_rom: $VRAM_code_801AFB90
+- name: code_801AFBE4
+  type: code
+  start: 872420
+  vram: 2149252068
+  subsegments:
+  - - 872420
+    - c
+    - code_801AFBE4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AFBE4
+  symbol_name_format_no_rom: $VRAM_code_801AFBE4
+- name: code_801AFC18
+  type: code
+  start: 872472
+  vram: 2149252120
+  subsegments:
+  - - 872472
+    - c
+    - code_801AFC18
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AFC18
+  symbol_name_format_no_rom: $VRAM_code_801AFC18
+- name: code_801AFD58
+  type: code
+  start: 872792
+  vram: 2149252440
+  subsegments:
+  - - 872792
+    - c
+    - code_801AFD58
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AFD58
+  symbol_name_format_no_rom: $VRAM_code_801AFD58
+- name: code_801AFD98
+  type: code
+  start: 872856
+  vram: 2149252504
+  subsegments:
+  - - 872856
+    - c
+    - code_801AFD98
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AFD98
+  symbol_name_format_no_rom: $VRAM_code_801AFD98
+- type: bin
+  start: 873056
+- name: code_801AFF44
+  type: code
+  start: 873284
+  vram: 2149252932
+  subsegments:
+  - - 873284
+    - c
+    - code_801AFF44
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AFF44
+  symbol_name_format_no_rom: $VRAM_code_801AFF44
+- name: code_801AFF7C
+  type: code
+  start: 873340
+  vram: 2149252988
+  subsegments:
+  - - 873340
+    - c
+    - code_801AFF7C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AFF7C
+  symbol_name_format_no_rom: $VRAM_code_801AFF7C
+- name: code_801AFFD0
+  type: code
+  start: 873424
+  vram: 2149253072
+  subsegments:
+  - - 873424
+    - c
+    - code_801AFFD0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801AFFD0
+  symbol_name_format_no_rom: $VRAM_code_801AFFD0
+- name: code_801B0004
+  type: code
+  start: 873476
+  vram: 2149253124
+  subsegments:
+  - - 873476
+    - c
+    - code_801B0004
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0004
+  symbol_name_format_no_rom: $VRAM_code_801B0004
+- name: code_801B0158
+  type: code
+  start: 873816
+  vram: 2149253464
+  subsegments:
+  - - 873816
+    - c
+    - code_801B0158
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0158
+  symbol_name_format_no_rom: $VRAM_code_801B0158
+- name: code_801B0198
+  type: code
+  start: 873880
+  vram: 2149253528
+  subsegments:
+  - - 873880
+    - c
+    - code_801B0198
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0198
+  symbol_name_format_no_rom: $VRAM_code_801B0198
+- type: bin
+  start: 874080
+- name: code_801B0344
+  type: code
+  start: 874308
+  vram: 2149253956
+  subsegments:
+  - - 874308
+    - c
+    - code_801B0344
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0344
+  symbol_name_format_no_rom: $VRAM_code_801B0344
+- name: code_801B037C
+  type: code
+  start: 874364
+  vram: 2149254012
+  subsegments:
+  - - 874364
+    - c
+    - code_801B037C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B037C
+  symbol_name_format_no_rom: $VRAM_code_801B037C
+- name: code_801B03D0
+  type: code
+  start: 874448
+  vram: 2149254096
+  subsegments:
+  - - 874448
+    - c
+    - code_801B03D0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B03D0
+  symbol_name_format_no_rom: $VRAM_code_801B03D0
+- name: code_801B0404
+  type: code
+  start: 874500
+  vram: 2149254148
+  subsegments:
+  - - 874500
+    - c
+    - code_801B0404
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0404
+  symbol_name_format_no_rom: $VRAM_code_801B0404
+- name: code_801B04A4
+  type: code
+  start: 874660
+  vram: 2149254308
+  subsegments:
+  - - 874660
+    - c
+    - code_801B04A4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B04A4
+  symbol_name_format_no_rom: $VRAM_code_801B04A4
+- name: code_801B04D8
+  type: code
+  start: 874712
+  vram: 2149254360
+  subsegments:
+  - - 874712
+    - c
+    - code_801B04D8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B04D8
+  symbol_name_format_no_rom: $VRAM_code_801B04D8
+- name: code_801B05CC
+  type: code
+  start: 874956
+  vram: 2149254604
+  subsegments:
+  - - 874956
+    - c
+    - code_801B05CC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B05CC
+  symbol_name_format_no_rom: $VRAM_code_801B05CC
+- name: code_801B0640
+  type: code
+  start: 875072
+  vram: 2149254720
+  subsegments:
+  - - 875072
+    - c
+    - code_801B0640
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0640
+  symbol_name_format_no_rom: $VRAM_code_801B0640
+- name: code_801B06A4
+  type: code
+  start: 875172
+  vram: 2149254820
+  subsegments:
+  - - 875172
+    - c
+    - code_801B06A4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B06A4
+  symbol_name_format_no_rom: $VRAM_code_801B06A4
+- name: code_801B0830
+  type: code
+  start: 875568
+  vram: 2149255216
+  subsegments:
+  - - 875568
+    - c
+    - code_801B0830
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0830
+  symbol_name_format_no_rom: $VRAM_code_801B0830
+- name: code_801B0888
+  type: code
+  start: 875656
+  vram: 2149255304
+  subsegments:
+  - - 875656
+    - c
+    - code_801B0888
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0888
+  symbol_name_format_no_rom: $VRAM_code_801B0888
+- name: code_801B0920
+  type: code
+  start: 875808
+  vram: 2149255456
+  subsegments:
+  - - 875808
+    - c
+    - code_801B0920
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0920
+  symbol_name_format_no_rom: $VRAM_code_801B0920
+- name: code_801B0958
+  type: code
+  start: 875864
+  vram: 2149255512
+  subsegments:
+  - - 875864
+    - c
+    - code_801B0958
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0958
+  symbol_name_format_no_rom: $VRAM_code_801B0958
+- name: code_801B09C8
+  type: code
+  start: 875976
+  vram: 2149255624
+  subsegments:
+  - - 875976
+    - c
+    - code_801B09C8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B09C8
+  symbol_name_format_no_rom: $VRAM_code_801B09C8
+- type: bin
+  start: 876028
+- name: code_801B0A9C
+  type: code
+  start: 876188
+  vram: 2149255836
+  subsegments:
+  - - 876188
+    - c
+    - code_801B0A9C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0A9C
+  symbol_name_format_no_rom: $VRAM_code_801B0A9C
+- name: code_801B0B44
+  type: code
+  start: 876356
+  vram: 2149256004
+  subsegments:
+  - - 876356
+    - c
+    - code_801B0B44
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0B44
+  symbol_name_format_no_rom: $VRAM_code_801B0B44
+- type: bin
+  start: 876564
+- name: code_801B0C20
+  type: code
+  start: 876576
+  vram: 2149256224
+  subsegments:
+  - - 876576
+    - c
+    - code_801B0C20
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0C20
+  symbol_name_format_no_rom: $VRAM_code_801B0C20
+- name: code_801B0C48
+  type: code
+  start: 876616
+  vram: 2149256264
+  subsegments:
+  - - 876616
+    - c
+    - code_801B0C48
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0C48
+  symbol_name_format_no_rom: $VRAM_code_801B0C48
+- name: code_801B0CA4
+  type: code
+  start: 876708
+  vram: 2149256356
+  subsegments:
+  - - 876708
+    - c
+    - code_801B0CA4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0CA4
+  symbol_name_format_no_rom: $VRAM_code_801B0CA4
+- name: code_801B0DB0
+  type: code
+  start: 876976
+  vram: 2149256624
+  subsegments:
+  - - 876976
+    - c
+    - code_801B0DB0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0DB0
+  symbol_name_format_no_rom: $VRAM_code_801B0DB0
+- name: code_801B0E70
+  type: code
+  start: 877168
+  vram: 2149256816
+  subsegments:
+  - - 877168
+    - c
+    - code_801B0E70
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0E70
+  symbol_name_format_no_rom: $VRAM_code_801B0E70
+- name: code_801B0EA4
+  type: code
+  start: 877220
+  vram: 2149256868
+  subsegments:
+  - - 877220
+    - c
+    - code_801B0EA4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0EA4
+  symbol_name_format_no_rom: $VRAM_code_801B0EA4
+- name: code_801B0EFC
+  type: code
+  start: 877308
+  vram: 2149256956
+  subsegments:
+  - - 877308
+    - c
+    - code_801B0EFC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0EFC
+  symbol_name_format_no_rom: $VRAM_code_801B0EFC
+- type: bin
+  start: 877400
+- name: code_801B0F70
+  type: code
+  start: 877424
+  vram: 2149257072
+  subsegments:
+  - - 877424
+    - c
+    - code_801B0F70
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B0F70
+  symbol_name_format_no_rom: $VRAM_code_801B0F70
+- name: code_801B1010
+  type: code
+  start: 877584
+  vram: 2149257232
+  subsegments:
+  - - 877584
+    - c
+    - code_801B1010
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B1010
+  symbol_name_format_no_rom: $VRAM_code_801B1010
+- name: code_801B1044
+  type: code
+  start: 877636
+  vram: 2149257284
+  subsegments:
+  - - 877636
+    - c
+    - code_801B1044
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B1044
+  symbol_name_format_no_rom: $VRAM_code_801B1044
+- name: code_801B109C
+  type: code
+  start: 877724
+  vram: 2149257372
+  subsegments:
+  - - 877724
+    - c
+    - code_801B109C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B109C
+  symbol_name_format_no_rom: $VRAM_code_801B109C
+- type: bin
+  start: 877816
+- name: code_801B1110
+  type: code
+  start: 877840
+  vram: 2149257488
+  subsegments:
+  - - 877840
+    - c
+    - code_801B1110
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B1110
+  symbol_name_format_no_rom: $VRAM_code_801B1110
+- name: code_801B1478
+  type: code
+  start: 878712
+  vram: 2149258360
+  subsegments:
+  - - 878712
+    - c
+    - code_801B1478
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B1478
+  symbol_name_format_no_rom: $VRAM_code_801B1478
+- name: code_801B1658
+  type: code
+  start: 879192
+  vram: 2149258840
+  subsegments:
+  - - 879192
+    - c
+    - code_801B1658
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B1658
+  symbol_name_format_no_rom: $VRAM_code_801B1658
+- name: code_801B1708
+  type: code
+  start: 879368
+  vram: 2149259016
+  subsegments:
+  - - 879368
+    - c
+    - code_801B1708
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B1708
+  symbol_name_format_no_rom: $VRAM_code_801B1708
+- type: bin
+  start: 879680
+- name: code_801B1850
+  type: code
+  start: 879696
+  vram: 2149259344
+  subsegments:
+  - - 879696
+    - c
+    - code_801B1850
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B1850
+  symbol_name_format_no_rom: $VRAM_code_801B1850
+- name: code_801B18F4
+  type: code
+  start: 879860
+  vram: 2149259508
+  subsegments:
+  - - 879860
+    - c
+    - code_801B18F4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B18F4
+  symbol_name_format_no_rom: $VRAM_code_801B18F4
+- name: code_801B19DC
+  type: code
+  start: 880092
+  vram: 2149259740
+  subsegments:
+  - - 880092
+    - c
+    - code_801B19DC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B19DC
+  symbol_name_format_no_rom: $VRAM_code_801B19DC
+- name: code_801B1AB0
+  type: code
+  start: 880304
+  vram: 2149259952
+  subsegments:
+  - - 880304
+    - c
+    - code_801B1AB0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B1AB0
+  symbol_name_format_no_rom: $VRAM_code_801B1AB0
+- name: code_801B1E08
+  type: code
+  start: 881160
+  vram: 2149260808
+  subsegments:
+  - - 881160
+    - c
+    - code_801B1E08
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B1E08
+  symbol_name_format_no_rom: $VRAM_code_801B1E08
+- name: code_801B20FC
+  type: code
+  start: 881916
+  vram: 2149261564
+  subsegments:
+  - - 881916
+    - c
+    - code_801B20FC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B20FC
+  symbol_name_format_no_rom: $VRAM_code_801B20FC
+- name: code_801B2470
+  type: code
+  start: 882800
+  vram: 2149262448
+  subsegments:
+  - - 882800
+    - c
+    - code_801B2470
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2470
+  symbol_name_format_no_rom: $VRAM_code_801B2470
+- name: code_801B2594
+  type: code
+  start: 883092
+  vram: 2149262740
+  subsegments:
+  - - 883092
+    - c
+    - code_801B2594
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2594
+  symbol_name_format_no_rom: $VRAM_code_801B2594
+- name: code_801B2608
+  type: code
+  start: 883208
+  vram: 2149262856
+  subsegments:
+  - - 883208
+    - c
+    - code_801B2608
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2608
+  symbol_name_format_no_rom: $VRAM_code_801B2608
+- name: code_801B2638
+  type: code
+  start: 883256
+  vram: 2149262904
+  subsegments:
+  - - 883256
+    - c
+    - code_801B2638
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2638
+  symbol_name_format_no_rom: $VRAM_code_801B2638
+- name: code_801B2680
+  type: code
+  start: 883328
+  vram: 2149262976
+  subsegments:
+  - - 883328
+    - c
+    - code_801B2680
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2680
+  symbol_name_format_no_rom: $VRAM_code_801B2680
+- name: code_801B2780
+  type: code
+  start: 883584
+  vram: 2149263232
+  subsegments:
+  - - 883584
+    - c
+    - code_801B2780
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2780
+  symbol_name_format_no_rom: $VRAM_code_801B2780
+- name: code_801B27E8
+  type: code
+  start: 883688
+  vram: 2149263336
+  subsegments:
+  - - 883688
+    - c
+    - code_801B27E8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B27E8
+  symbol_name_format_no_rom: $VRAM_code_801B27E8
+- name: code_801B2810
+  type: code
+  start: 883728
+  vram: 2149263376
+  subsegments:
+  - - 883728
+    - c
+    - code_801B2810
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2810
+  symbol_name_format_no_rom: $VRAM_code_801B2810
+- name: code_801B2858
+  type: code
+  start: 883800
+  vram: 2149263448
+  subsegments:
+  - - 883800
+    - c
+    - code_801B2858
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2858
+  symbol_name_format_no_rom: $VRAM_code_801B2858
+- name: code_801B28E4
+  type: code
+  start: 883940
+  vram: 2149263588
+  subsegments:
+  - - 883940
+    - c
+    - code_801B28E4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B28E4
+  symbol_name_format_no_rom: $VRAM_code_801B28E4
+- name: code_801B2974
+  type: code
+  start: 884084
+  vram: 2149263732
+  subsegments:
+  - - 884084
+    - c
+    - code_801B2974
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2974
+  symbol_name_format_no_rom: $VRAM_code_801B2974
+- type: bin
+  start: 884172
+- name: code_801B29D0
+  type: code
+  start: 884176
+  vram: 2149263824
+  subsegments:
+  - - 884176
+    - c
+    - code_801B29D0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B29D0
+  symbol_name_format_no_rom: $VRAM_code_801B29D0
+- name: code_801B29F8
+  type: code
+  start: 884216
+  vram: 2149263864
+  subsegments:
+  - - 884216
+    - c
+    - code_801B29F8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B29F8
+  symbol_name_format_no_rom: $VRAM_code_801B29F8
+- name: code_801B2A54
+  type: code
+  start: 884308
+  vram: 2149263956
+  subsegments:
+  - - 884308
+    - c
+    - code_801B2A54
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2A54
+  symbol_name_format_no_rom: $VRAM_code_801B2A54
+- name: code_801B2B30
+  type: code
+  start: 884528
+  vram: 2149264176
+  subsegments:
+  - - 884528
+    - c
+    - code_801B2B30
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2B30
+  symbol_name_format_no_rom: $VRAM_code_801B2B30
+- name: code_801B2C8C
+  type: code
+  start: 884876
+  vram: 2149264524
+  subsegments:
+  - - 884876
+    - c
+    - code_801B2C8C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2C8C
+  symbol_name_format_no_rom: $VRAM_code_801B2C8C
+- type: bin
+  start: 885096
+- name: code_801B2DF0
+  type: code
+  start: 885232
+  vram: 2149264880
+  subsegments:
+  - - 885232
+    - c
+    - code_801B2DF0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2DF0
+  symbol_name_format_no_rom: $VRAM_code_801B2DF0
+- type: bin
+  start: 885288
+- name: code_801B2F94
+  type: code
+  start: 885652
+  vram: 2149265300
+  subsegments:
+  - - 885652
+    - c
+    - code_801B2F94
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2F94
+  symbol_name_format_no_rom: $VRAM_code_801B2F94
+- name: code_801B2FEC
+  type: code
+  start: 885740
+  vram: 2149265388
+  subsegments:
+  - - 885740
+    - c
+    - code_801B2FEC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B2FEC
+  symbol_name_format_no_rom: $VRAM_code_801B2FEC
+- name: code_801B3014
+  type: code
+  start: 885780
+  vram: 2149265428
+  subsegments:
+  - - 885780
+    - c
+    - code_801B3014
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3014
+  symbol_name_format_no_rom: $VRAM_code_801B3014
+- name: code_801B309C
+  type: code
+  start: 885916
+  vram: 2149265564
+  subsegments:
+  - - 885916
+    - c
+    - code_801B309C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B309C
+  symbol_name_format_no_rom: $VRAM_code_801B309C
+- name: code_801B30DC
+  type: code
+  start: 885980
+  vram: 2149265628
+  subsegments:
+  - - 885980
+    - c
+    - code_801B30DC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B30DC
+  symbol_name_format_no_rom: $VRAM_code_801B30DC
+- name: code_801B3138
+  type: code
+  start: 886072
+  vram: 2149265720
+  subsegments:
+  - - 886072
+    - c
+    - code_801B3138
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3138
+  symbol_name_format_no_rom: $VRAM_code_801B3138
+- type: bin
+  start: 886284
+- name: code_801B3224
+  type: code
+  start: 886308
+  vram: 2149265956
+  subsegments:
+  - - 886308
+    - c
+    - code_801B3224
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3224
+  symbol_name_format_no_rom: $VRAM_code_801B3224
+- type: bin
+  start: 886404
+- name: code_801B3290
+  type: code
+  start: 886416
+  vram: 2149266064
+  subsegments:
+  - - 886416
+    - c
+    - code_801B3290
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3290
+  symbol_name_format_no_rom: $VRAM_code_801B3290
+- name: code_801B33C4
+  type: code
+  start: 886724
+  vram: 2149266372
+  subsegments:
+  - - 886724
+    - c
+    - code_801B33C4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B33C4
+  symbol_name_format_no_rom: $VRAM_code_801B33C4
+- name: code_801B3424
+  type: code
+  start: 886820
+  vram: 2149266468
+  subsegments:
+  - - 886820
+    - c
+    - code_801B3424
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3424
+  symbol_name_format_no_rom: $VRAM_code_801B3424
+- name: code_801B34B8
+  type: code
+  start: 886968
+  vram: 2149266616
+  subsegments:
+  - - 886968
+    - c
+    - code_801B34B8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B34B8
+  symbol_name_format_no_rom: $VRAM_code_801B34B8
+- name: code_801B3588
+  type: code
+  start: 887176
+  vram: 2149266824
+  subsegments:
+  - - 887176
+    - c
+    - code_801B3588
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3588
+  symbol_name_format_no_rom: $VRAM_code_801B3588
+- name: code_801B35FC
+  type: code
+  start: 887292
+  vram: 2149266940
+  subsegments:
+  - - 887292
+    - c
+    - code_801B35FC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B35FC
+  symbol_name_format_no_rom: $VRAM_code_801B35FC
+- name: code_801B3718
+  type: code
+  start: 887576
+  vram: 2149267224
+  subsegments:
+  - - 887576
+    - c
+    - code_801B3718
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3718
+  symbol_name_format_no_rom: $VRAM_code_801B3718
+- type: bin
+  start: 887616
+- name: code_801B3990
+  type: code
+  start: 888208
+  vram: 2149267856
+  subsegments:
+  - - 888208
+    - c
+    - code_801B3990
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3990
+  symbol_name_format_no_rom: $VRAM_code_801B3990
+- name: code_801B3A2C
+  type: code
+  start: 888364
+  vram: 2149268012
+  subsegments:
+  - - 888364
+    - c
+    - code_801B3A2C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3A2C
+  symbol_name_format_no_rom: $VRAM_code_801B3A2C
+- name: code_801B3BAC
+  type: code
+  start: 888748
+  vram: 2149268396
+  subsegments:
+  - - 888748
+    - c
+    - code_801B3BAC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3BAC
+  symbol_name_format_no_rom: $VRAM_code_801B3BAC
+- name: code_801B3BFC
+  type: code
+  start: 888828
+  vram: 2149268476
+  subsegments:
+  - - 888828
+    - c
+    - code_801B3BFC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3BFC
+  symbol_name_format_no_rom: $VRAM_code_801B3BFC
+- name: code_801B3C64
+  type: code
+  start: 888932
+  vram: 2149268580
+  subsegments:
+  - - 888932
+    - c
+    - code_801B3C64
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3C64
+  symbol_name_format_no_rom: $VRAM_code_801B3C64
+- name: code_801B3CB4
+  type: code
+  start: 889012
+  vram: 2149268660
+  subsegments:
+  - - 889012
+    - c
+    - code_801B3CB4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3CB4
+  symbol_name_format_no_rom: $VRAM_code_801B3CB4
+- name: code_801B3D38
+  type: code
+  start: 889144
+  vram: 2149268792
+  subsegments:
+  - - 889144
+    - c
+    - code_801B3D38
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3D38
+  symbol_name_format_no_rom: $VRAM_code_801B3D38
+- name: code_801B3D84
+  type: code
+  start: 889220
+  vram: 2149268868
+  subsegments:
+  - - 889220
+    - c
+    - code_801B3D84
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3D84
+  symbol_name_format_no_rom: $VRAM_code_801B3D84
+- name: code_801B3E34
+  type: code
+  start: 889396
+  vram: 2149269044
+  subsegments:
+  - - 889396
+    - c
+    - code_801B3E34
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3E34
+  symbol_name_format_no_rom: $VRAM_code_801B3E34
+- name: code_801B3E74
+  type: code
+  start: 889460
+  vram: 2149269108
+  subsegments:
+  - - 889460
+    - c
+    - code_801B3E74
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3E74
+  symbol_name_format_no_rom: $VRAM_code_801B3E74
+- type: bin
+  start: 889552
+- name: code_801B3EF4
+  type: code
+  start: 889588
+  vram: 2149269236
+  subsegments:
+  - - 889588
+    - c
+    - code_801B3EF4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3EF4
+  symbol_name_format_no_rom: $VRAM_code_801B3EF4
+- type: bin
+  start: 889684
+- name: code_801B3F60
+  type: code
+  start: 889696
+  vram: 2149269344
+  subsegments:
+  - - 889696
+    - c
+    - code_801B3F60
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B3F60
+  symbol_name_format_no_rom: $VRAM_code_801B3F60
+- name: code_801B4064
+  type: code
+  start: 889956
+  vram: 2149269604
+  subsegments:
+  - - 889956
+    - c
+    - code_801B4064
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4064
+  symbol_name_format_no_rom: $VRAM_code_801B4064
+- name: code_801B40C4
+  type: code
+  start: 890052
+  vram: 2149269700
+  subsegments:
+  - - 890052
+    - c
+    - code_801B40C4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B40C4
+  symbol_name_format_no_rom: $VRAM_code_801B40C4
+- name: code_801B4164
+  type: code
+  start: 890212
+  vram: 2149269860
+  subsegments:
+  - - 890212
+    - c
+    - code_801B4164
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4164
+  symbol_name_format_no_rom: $VRAM_code_801B4164
+- name: code_801B4234
+  type: code
+  start: 890420
+  vram: 2149270068
+  subsegments:
+  - - 890420
+    - c
+    - code_801B4234
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4234
+  symbol_name_format_no_rom: $VRAM_code_801B4234
+- name: code_801B4354
+  type: code
+  start: 890708
+  vram: 2149270356
+  subsegments:
+  - - 890708
+    - c
+    - code_801B4354
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4354
+  symbol_name_format_no_rom: $VRAM_code_801B4354
+- type: bin
+  start: 890748
+- name: code_801B46E0
+  type: code
+  start: 891616
+  vram: 2149271264
+  subsegments:
+  - - 891616
+    - c
+    - code_801B46E0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B46E0
+  symbol_name_format_no_rom: $VRAM_code_801B46E0
+- name: code_801B4720
+  type: code
+  start: 891680
+  vram: 2149271328
+  subsegments:
+  - - 891680
+    - c
+    - code_801B4720
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4720
+  symbol_name_format_no_rom: $VRAM_code_801B4720
+- name: code_801B4778
+  type: code
+  start: 891768
+  vram: 2149271416
+  subsegments:
+  - - 891768
+    - c
+    - code_801B4778
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4778
+  symbol_name_format_no_rom: $VRAM_code_801B4778
+- name: code_801B47B8
+  type: code
+  start: 891832
+  vram: 2149271480
+  subsegments:
+  - - 891832
+    - c
+    - code_801B47B8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B47B8
+  symbol_name_format_no_rom: $VRAM_code_801B47B8
+- name: code_801B4814
+  type: code
+  start: 891924
+  vram: 2149271572
+  subsegments:
+  - - 891924
+    - c
+    - code_801B4814
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4814
+  symbol_name_format_no_rom: $VRAM_code_801B4814
+- type: bin
+  start: 892068
+- name: code_801B48D8
+  type: code
+  start: 892120
+  vram: 2149271768
+  subsegments:
+  - - 892120
+    - c
+    - code_801B48D8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B48D8
+  symbol_name_format_no_rom: $VRAM_code_801B48D8
+- name: code_801B4928
+  type: code
+  start: 892200
+  vram: 2149271848
+  subsegments:
+  - - 892200
+    - c
+    - code_801B4928
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4928
+  symbol_name_format_no_rom: $VRAM_code_801B4928
+- name: code_801B4A70
+  type: code
+  start: 892528
+  vram: 2149272176
+  subsegments:
+  - - 892528
+    - c
+    - code_801B4A70
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4A70
+  symbol_name_format_no_rom: $VRAM_code_801B4A70
+- name: code_801B4ACC
+  type: code
+  start: 892620
+  vram: 2149272268
+  subsegments:
+  - - 892620
+    - c
+    - code_801B4ACC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4ACC
+  symbol_name_format_no_rom: $VRAM_code_801B4ACC
+- name: code_801B4B90
+  type: code
+  start: 892816
+  vram: 2149272464
+  subsegments:
+  - - 892816
+    - c
+    - code_801B4B90
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4B90
+  symbol_name_format_no_rom: $VRAM_code_801B4B90
+- name: code_801B4C70
+  type: code
+  start: 893040
+  vram: 2149272688
+  subsegments:
+  - - 893040
+    - c
+    - code_801B4C70
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4C70
+  symbol_name_format_no_rom: $VRAM_code_801B4C70
+- name: code_801B4CE4
+  type: code
+  start: 893156
+  vram: 2149272804
+  subsegments:
+  - - 893156
+    - c
+    - code_801B4CE4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4CE4
+  symbol_name_format_no_rom: $VRAM_code_801B4CE4
+- name: code_801B4E20
+  type: code
+  start: 893472
+  vram: 2149273120
+  subsegments:
+  - - 893472
+    - c
+    - code_801B4E20
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B4E20
+  symbol_name_format_no_rom: $VRAM_code_801B4E20
+- type: bin
+  start: 893512
+- name: code_801B506C
+  type: code
+  start: 894060
+  vram: 2149273708
+  subsegments:
+  - - 894060
+    - c
+    - code_801B506C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B506C
+  symbol_name_format_no_rom: $VRAM_code_801B506C
+- name: code_801B50AC
+  type: code
+  start: 894124
+  vram: 2149273772
+  subsegments:
+  - - 894124
+    - c
+    - code_801B50AC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B50AC
+  symbol_name_format_no_rom: $VRAM_code_801B50AC
+- type: bin
+  start: 894196
+- name: code_801B518C
+  type: code
+  start: 894348
+  vram: 2149273996
+  subsegments:
+  - - 894348
+    - c
+    - code_801B518C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B518C
+  symbol_name_format_no_rom: $VRAM_code_801B518C
+- name: code_801B52F0
+  type: code
+  start: 894704
+  vram: 2149274352
+  subsegments:
+  - - 894704
+    - c
+    - code_801B52F0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B52F0
+  symbol_name_format_no_rom: $VRAM_code_801B52F0
+- name: code_801B5340
+  type: code
+  start: 894784
+  vram: 2149274432
+  subsegments:
+  - - 894784
+    - c
+    - code_801B5340
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5340
+  symbol_name_format_no_rom: $VRAM_code_801B5340
+- name: code_801B53A0
+  type: code
+  start: 894880
+  vram: 2149274528
+  subsegments:
+  - - 894880
+    - c
+    - code_801B53A0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B53A0
+  symbol_name_format_no_rom: $VRAM_code_801B53A0
+- name: code_801B53F0
+  type: code
+  start: 894960
+  vram: 2149274608
+  subsegments:
+  - - 894960
+    - c
+    - code_801B53F0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B53F0
+  symbol_name_format_no_rom: $VRAM_code_801B53F0
+- name: code_801B546C
+  type: code
+  start: 895084
+  vram: 2149274732
+  subsegments:
+  - - 895084
+    - c
+    - code_801B546C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B546C
+  symbol_name_format_no_rom: $VRAM_code_801B546C
+- name: code_801B54B4
+  type: code
+  start: 895156
+  vram: 2149274804
+  subsegments:
+  - - 895156
+    - c
+    - code_801B54B4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B54B4
+  symbol_name_format_no_rom: $VRAM_code_801B54B4
+- name: code_801B5500
+  type: code
+  start: 895232
+  vram: 2149274880
+  subsegments:
+  - - 895232
+    - c
+    - code_801B5500
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5500
+  symbol_name_format_no_rom: $VRAM_code_801B5500
+- type: bin
+  start: 895408
+- name: code_801B5748
+  type: code
+  start: 895816
+  vram: 2149275464
+  subsegments:
+  - - 895816
+    - c
+    - code_801B5748
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5748
+  symbol_name_format_no_rom: $VRAM_code_801B5748
+- name: code_801B5788
+  type: code
+  start: 895880
+  vram: 2149275528
+  subsegments:
+  - - 895880
+    - c
+    - code_801B5788
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5788
+  symbol_name_format_no_rom: $VRAM_code_801B5788
+- type: bin
+  start: 895972
+- name: code_801B57EC
+  type: code
+  start: 895980
+  vram: 2149275628
+  subsegments:
+  - - 895980
+    - c
+    - code_801B57EC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B57EC
+  symbol_name_format_no_rom: $VRAM_code_801B57EC
+- type: bin
+  start: 896324
+- name: code_801B594C
+  type: code
+  start: 896332
+  vram: 2149275980
+  subsegments:
+  - - 896332
+    - c
+    - code_801B594C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B594C
+  symbol_name_format_no_rom: $VRAM_code_801B594C
+- type: bin
+  start: 896412
+- name: code_801B5A6C
+  type: code
+  start: 896620
+  vram: 2149276268
+  subsegments:
+  - - 896620
+    - c
+    - code_801B5A6C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5A6C
+  symbol_name_format_no_rom: $VRAM_code_801B5A6C
+- name: code_801B5B40
+  type: code
+  start: 896832
+  vram: 2149276480
+  subsegments:
+  - - 896832
+    - c
+    - code_801B5B40
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5B40
+  symbol_name_format_no_rom: $VRAM_code_801B5B40
+- name: code_801B5BA0
+  type: code
+  start: 896928
+  vram: 2149276576
+  subsegments:
+  - - 896928
+    - c
+    - code_801B5BA0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5BA0
+  symbol_name_format_no_rom: $VRAM_code_801B5BA0
+- name: code_801B5C74
+  type: code
+  start: 897140
+  vram: 2149276788
+  subsegments:
+  - - 897140
+    - c
+    - code_801B5C74
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5C74
+  symbol_name_format_no_rom: $VRAM_code_801B5C74
+- name: code_801B5CD4
+  type: code
+  start: 897236
+  vram: 2149276884
+  subsegments:
+  - - 897236
+    - c
+    - code_801B5CD4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5CD4
+  symbol_name_format_no_rom: $VRAM_code_801B5CD4
+- name: code_801B5DB0
+  type: code
+  start: 897456
+  vram: 2149277104
+  subsegments:
+  - - 897456
+    - c
+    - code_801B5DB0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5DB0
+  symbol_name_format_no_rom: $VRAM_code_801B5DB0
+- name: code_801B5E10
+  type: code
+  start: 897552
+  vram: 2149277200
+  subsegments:
+  - - 897552
+    - c
+    - code_801B5E10
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5E10
+  symbol_name_format_no_rom: $VRAM_code_801B5E10
+- type: bin
+  start: 897864
+- name: code_801B5F94
+  type: code
+  start: 897940
+  vram: 2149277588
+  subsegments:
+  - - 897940
+    - c
+    - code_801B5F94
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B5F94
+  symbol_name_format_no_rom: $VRAM_code_801B5F94
+- name: code_801B60EC
+  type: code
+  start: 898284
+  vram: 2149277932
+  subsegments:
+  - - 898284
+    - c
+    - code_801B60EC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B60EC
+  symbol_name_format_no_rom: $VRAM_code_801B60EC
+- name: code_801B6124
+  type: code
+  start: 898340
+  vram: 2149277988
+  subsegments:
+  - - 898340
+    - c
+    - code_801B6124
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B6124
+  symbol_name_format_no_rom: $VRAM_code_801B6124
+- name: code_801B625C
+  type: code
+  start: 898652
+  vram: 2149278300
+  subsegments:
+  - - 898652
+    - c
+    - code_801B625C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B625C
+  symbol_name_format_no_rom: $VRAM_code_801B625C
+- type: bin
+  start: 898964
+- name: code_801B63A0
+  type: code
+  start: 898976
+  vram: 2149278624
+  subsegments:
+  - - 898976
+    - c
+    - code_801B63A0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B63A0
+  symbol_name_format_no_rom: $VRAM_code_801B63A0
+- name: code_801B6494
+  type: code
+  start: 899220
+  vram: 2149278868
+  subsegments:
+  - - 899220
+    - c
+    - code_801B6494
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B6494
+  symbol_name_format_no_rom: $VRAM_code_801B6494
+- name: code_801B64BC
+  type: code
+  start: 899260
+  vram: 2149278908
+  subsegments:
+  - - 899260
+    - c
+    - code_801B64BC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B64BC
+  symbol_name_format_no_rom: $VRAM_code_801B64BC
+- name: code_801B64E8
+  type: code
+  start: 899304
+  vram: 2149278952
+  subsegments:
+  - - 899304
+    - c
+    - code_801B64E8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B64E8
+  symbol_name_format_no_rom: $VRAM_code_801B64E8
+- name: code_801B6514
+  type: code
+  start: 899348
+  vram: 2149278996
+  subsegments:
+  - - 899348
+    - c
+    - code_801B6514
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B6514
+  symbol_name_format_no_rom: $VRAM_code_801B6514
+- name: code_801B6540
+  type: code
+  start: 899392
+  vram: 2149279040
+  subsegments:
+  - - 899392
+    - c
+    - code_801B6540
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B6540
+  symbol_name_format_no_rom: $VRAM_code_801B6540
+- name: code_801B6924
+  type: code
+  start: 900388
+  vram: 2149280036
+  subsegments:
+  - - 900388
+    - c
+    - code_801B6924
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B6924
+  symbol_name_format_no_rom: $VRAM_code_801B6924
+- name: code_801B69F4
+  type: code
+  start: 900596
+  vram: 2149280244
+  subsegments:
+  - - 900596
+    - c
+    - code_801B69F4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B69F4
+  symbol_name_format_no_rom: $VRAM_code_801B69F4
+- name: code_801B6A1C
+  type: code
+  start: 900636
+  vram: 2149280284
+  subsegments:
+  - - 900636
+    - c
+    - code_801B6A1C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B6A1C
+  symbol_name_format_no_rom: $VRAM_code_801B6A1C
+- name: code_801B6A48
+  type: code
+  start: 900680
+  vram: 2149280328
+  subsegments:
+  - - 900680
+    - c
+    - code_801B6A48
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B6A48
+  symbol_name_format_no_rom: $VRAM_code_801B6A48
+- name: code_801B6A74
+  type: code
+  start: 900724
+  vram: 2149280372
+  subsegments:
+  - - 900724
+    - c
+    - code_801B6A74
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B6A74
+  symbol_name_format_no_rom: $VRAM_code_801B6A74
+- name: code_801B6AA0
+  type: code
+  start: 900768
+  vram: 2149280416
+  subsegments:
+  - - 900768
+    - c
+    - code_801B6AA0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B6AA0
+  symbol_name_format_no_rom: $VRAM_code_801B6AA0
+- name: code_801B6CFC
+  type: code
+  start: 901372
+  vram: 2149281020
+  subsegments:
+  - - 901372
+    - c
+    - code_801B6CFC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B6CFC
+  symbol_name_format_no_rom: $VRAM_code_801B6CFC
+- type: bin
+  start: 901868
+- name: code_801B7044
+  type: code
+  start: 902212
+  vram: 2149281860
+  subsegments:
+  - - 902212
+    - c
+    - code_801B7044
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B7044
+  symbol_name_format_no_rom: $VRAM_code_801B7044
+- type: bin
+  start: 902308
+- name: code_801B70F0
+  type: code
+  start: 902384
+  vram: 2149282032
+  subsegments:
+  - - 902384
+    - c
+    - code_801B70F0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B70F0
+  symbol_name_format_no_rom: $VRAM_code_801B70F0
+- type: bin
+  start: 902428
+- name: code_801B7120
+  type: code
+  start: 902432
+  vram: 2149282080
+  subsegments:
+  - - 902432
+    - c
+    - code_801B7120
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B7120
+  symbol_name_format_no_rom: $VRAM_code_801B7120
+- type: bin
+  start: 902472
+- name: code_801B7244
+  type: code
+  start: 902724
+  vram: 2149282372
+  subsegments:
+  - - 902724
+    - c
+    - code_801B7244
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B7244
+  symbol_name_format_no_rom: $VRAM_code_801B7244
+- name: code_801B7288
+  type: code
+  start: 902792
+  vram: 2149282440
+  subsegments:
+  - - 902792
+    - c
+    - code_801B7288
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B7288
+  symbol_name_format_no_rom: $VRAM_code_801B7288
+- name: code_801B7758
+  type: code
+  start: 904024
+  vram: 2149283672
+  subsegments:
+  - - 904024
+    - c
+    - code_801B7758
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B7758
+  symbol_name_format_no_rom: $VRAM_code_801B7758
+- name: code_801B7830
+  type: code
+  start: 904240
+  vram: 2149283888
+  subsegments:
+  - - 904240
+    - c
+    - code_801B7830
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B7830
+  symbol_name_format_no_rom: $VRAM_code_801B7830
+- name: code_801B7918
+  type: code
+  start: 904472
+  vram: 2149284120
+  subsegments:
+  - - 904472
+    - c
+    - code_801B7918
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B7918
+  symbol_name_format_no_rom: $VRAM_code_801B7918
+- name: code_801B7A00
+  type: code
+  start: 904704
+  vram: 2149284352
+  subsegments:
+  - - 904704
+    - c
+    - code_801B7A00
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B7A00
+  symbol_name_format_no_rom: $VRAM_code_801B7A00
+- name: code_801B7A88
+  type: code
+  start: 904840
+  vram: 2149284488
+  subsegments:
+  - - 904840
+    - c
+    - code_801B7A88
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B7A88
+  symbol_name_format_no_rom: $VRAM_code_801B7A88
+- name: code_801B7DE4
+  type: code
+  start: 905700
+  vram: 2149285348
+  subsegments:
+  - - 905700
+    - c
+    - code_801B7DE4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B7DE4
+  symbol_name_format_no_rom: $VRAM_code_801B7DE4
+- name: code_801B7E74
+  type: code
+  start: 905844
+  vram: 2149285492
+  subsegments:
+  - - 905844
+    - c
+    - code_801B7E74
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B7E74
+  symbol_name_format_no_rom: $VRAM_code_801B7E74
+- name: code_801B8330
+  type: code
+  start: 907056
+  vram: 2149286704
+  subsegments:
+  - - 907056
+    - c
+    - code_801B8330
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B8330
+  symbol_name_format_no_rom: $VRAM_code_801B8330
+- name: code_801B8448
+  type: code
+  start: 907336
+  vram: 2149286984
+  subsegments:
+  - - 907336
+    - c
+    - code_801B8448
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B8448
+  symbol_name_format_no_rom: $VRAM_code_801B8448
+- name: code_801B8560
+  type: code
+  start: 907616
+  vram: 2149287264
+  subsegments:
+  - - 907616
+    - c
+    - code_801B8560
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B8560
+  symbol_name_format_no_rom: $VRAM_code_801B8560
+- name: code_801B8678
+  type: code
+  start: 907896
+  vram: 2149287544
+  subsegments:
+  - - 907896
+    - c
+    - code_801B8678
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B8678
+  symbol_name_format_no_rom: $VRAM_code_801B8678
+- name: code_801B87E4
+  type: code
+  start: 908260
+  vram: 2149287908
+  subsegments:
+  - - 908260
+    - c
+    - code_801B87E4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B87E4
+  symbol_name_format_no_rom: $VRAM_code_801B87E4
+- name: code_801B8A08
+  type: code
+  start: 908808
+  vram: 2149288456
+  subsegments:
+  - - 908808
+    - c
+    - code_801B8A08
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B8A08
+  symbol_name_format_no_rom: $VRAM_code_801B8A08
+- name: code_801B8C88
+  type: code
+  start: 909448
+  vram: 2149289096
+  subsegments:
+  - - 909448
+    - c
+    - code_801B8C88
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B8C88
+  symbol_name_format_no_rom: $VRAM_code_801B8C88
+- name: code_801B8E18
+  type: code
+  start: 909848
+  vram: 2149289496
+  subsegments:
+  - - 909848
+    - c
+    - code_801B8E18
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B8E18
+  symbol_name_format_no_rom: $VRAM_code_801B8E18
+- name: code_801B8E40
+  type: code
+  start: 909888
+  vram: 2149289536
+  subsegments:
+  - - 909888
+    - c
+    - code_801B8E40
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B8E40
+  symbol_name_format_no_rom: $VRAM_code_801B8E40
+- name: code_801B8EB4
+  type: code
+  start: 910004
+  vram: 2149289652
+  subsegments:
+  - - 910004
+    - c
+    - code_801B8EB4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B8EB4
+  symbol_name_format_no_rom: $VRAM_code_801B8EB4
+- name: code_801B8F10
+  type: code
+  start: 910096
+  vram: 2149289744
+  subsegments:
+  - - 910096
+    - c
+    - code_801B8F10
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B8F10
+  symbol_name_format_no_rom: $VRAM_code_801B8F10
+- name: code_801B8F74
+  type: code
+  start: 910196
+  vram: 2149289844
+  subsegments:
+  - - 910196
+    - c
+    - code_801B8F74
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B8F74
+  symbol_name_format_no_rom: $VRAM_code_801B8F74
+- name: code_801B957C
+  type: code
+  start: 911740
+  vram: 2149291388
+  subsegments:
+  - - 911740
+    - c
+    - code_801B957C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B957C
+  symbol_name_format_no_rom: $VRAM_code_801B957C
+- name: code_801B9904
+  type: code
+  start: 912644
+  vram: 2149292292
+  subsegments:
+  - - 912644
+    - c
+    - code_801B9904
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9904
+  symbol_name_format_no_rom: $VRAM_code_801B9904
+- name: code_801B9BBC
+  type: code
+  start: 913340
+  vram: 2149292988
+  subsegments:
+  - - 913340
+    - c
+    - code_801B9BBC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9BBC
+  symbol_name_format_no_rom: $VRAM_code_801B9BBC
+- name: code_801B9C4C
+  type: code
+  start: 913484
+  vram: 2149293132
+  subsegments:
+  - - 913484
+    - c
+    - code_801B9C4C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9C4C
+  symbol_name_format_no_rom: $VRAM_code_801B9C4C
+- name: code_801B9C74
+  type: code
+  start: 913524
+  vram: 2149293172
+  subsegments:
+  - - 913524
+    - c
+    - code_801B9C74
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9C74
+  symbol_name_format_no_rom: $VRAM_code_801B9C74
+- name: code_801B9CD4
+  type: code
+  start: 913620
+  vram: 2149293268
+  subsegments:
+  - - 913620
+    - c
+    - code_801B9CD4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9CD4
+  symbol_name_format_no_rom: $VRAM_code_801B9CD4
+- name: code_801B9D1C
+  type: code
+  start: 913692
+  vram: 2149293340
+  subsegments:
+  - - 913692
+    - c
+    - code_801B9D1C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9D1C
+  symbol_name_format_no_rom: $VRAM_code_801B9D1C
+- name: code_801B9E10
+  type: code
+  start: 913936
+  vram: 2149293584
+  subsegments:
+  - - 913936
+    - c
+    - code_801B9E10
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9E10
+  symbol_name_format_no_rom: $VRAM_code_801B9E10
+- name: code_801B9E38
+  type: code
+  start: 913976
+  vram: 2149293624
+  subsegments:
+  - - 913976
+    - c
+    - code_801B9E38
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9E38
+  symbol_name_format_no_rom: $VRAM_code_801B9E38
+- name: code_801B9E98
+  type: code
+  start: 914072
+  vram: 2149293720
+  subsegments:
+  - - 914072
+    - c
+    - code_801B9E98
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9E98
+  symbol_name_format_no_rom: $VRAM_code_801B9E98
+- name: code_801B9EE0
+  type: code
+  start: 914144
+  vram: 2149293792
+  subsegments:
+  - - 914144
+    - c
+    - code_801B9EE0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9EE0
+  symbol_name_format_no_rom: $VRAM_code_801B9EE0
+- name: code_801B9F34
+  type: code
+  start: 914228
+  vram: 2149293876
+  subsegments:
+  - - 914228
+    - c
+    - code_801B9F34
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9F34
+  symbol_name_format_no_rom: $VRAM_code_801B9F34
+- name: code_801B9F5C
+  type: code
+  start: 914268
+  vram: 2149293916
+  subsegments:
+  - - 914268
+    - c
+    - code_801B9F5C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9F5C
+  symbol_name_format_no_rom: $VRAM_code_801B9F5C
+- name: code_801B9FD0
+  type: code
+  start: 914384
+  vram: 2149294032
+  subsegments:
+  - - 914384
+    - c
+    - code_801B9FD0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801B9FD0
+  symbol_name_format_no_rom: $VRAM_code_801B9FD0
+- name: code_801BA018
+  type: code
+  start: 914456
+  vram: 2149294104
+  subsegments:
+  - - 914456
+    - c
+    - code_801BA018
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BA018
+  symbol_name_format_no_rom: $VRAM_code_801BA018
+- name: code_801BA060
+  type: code
+  start: 914528
+  vram: 2149294176
+  subsegments:
+  - - 914528
+    - c
+    - code_801BA060
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BA060
+  symbol_name_format_no_rom: $VRAM_code_801BA060
+- name: code_801BA0AC
+  type: code
+  start: 914604
+  vram: 2149294252
+  subsegments:
+  - - 914604
+    - c
+    - code_801BA0AC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BA0AC
+  symbol_name_format_no_rom: $VRAM_code_801BA0AC
+- name: code_801BA9FC
+  type: code
+  start: 916988
+  vram: 2149296636
+  subsegments:
+  - - 916988
+    - c
+    - code_801BA9FC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BA9FC
+  symbol_name_format_no_rom: $VRAM_code_801BA9FC
+- name: code_801BAB8C
+  type: code
+  start: 917388
+  vram: 2149297036
+  subsegments:
+  - - 917388
+    - c
+    - code_801BAB8C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BAB8C
+  symbol_name_format_no_rom: $VRAM_code_801BAB8C
+- name: code_801BABD4
+  type: code
+  start: 917460
+  vram: 2149297108
+  subsegments:
+  - - 917460
+    - c
+    - code_801BABD4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BABD4
+  symbol_name_format_no_rom: $VRAM_code_801BABD4
+- name: code_801BAC08
+  type: code
+  start: 917512
+  vram: 2149297160
+  subsegments:
+  - - 917512
+    - c
+    - code_801BAC08
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BAC08
+  symbol_name_format_no_rom: $VRAM_code_801BAC08
+- name: code_801BAC3C
+  type: code
+  start: 917564
+  vram: 2149297212
+  subsegments:
+  - - 917564
+    - c
+    - code_801BAC3C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BAC3C
+  symbol_name_format_no_rom: $VRAM_code_801BAC3C
+- name: code_801BAC70
+  type: code
+  start: 917616
+  vram: 2149297264
+  subsegments:
+  - - 917616
+    - c
+    - code_801BAC70
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BAC70
+  symbol_name_format_no_rom: $VRAM_code_801BAC70
+- name: code_801BACA4
+  type: code
+  start: 917668
+  vram: 2149297316
+  subsegments:
+  - - 917668
+    - c
+    - code_801BACA4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BACA4
+  symbol_name_format_no_rom: $VRAM_code_801BACA4
+- name: code_801BACD8
+  type: code
+  start: 917720
+  vram: 2149297368
+  subsegments:
+  - - 917720
+    - c
+    - code_801BACD8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BACD8
+  symbol_name_format_no_rom: $VRAM_code_801BACD8
+- name: code_801BAD0C
+  type: code
+  start: 917772
+  vram: 2149297420
+  subsegments:
+  - - 917772
+    - c
+    - code_801BAD0C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BAD0C
+  symbol_name_format_no_rom: $VRAM_code_801BAD0C
+- name: code_801BAD40
+  type: code
+  start: 917824
+  vram: 2149297472
+  subsegments:
+  - - 917824
+    - c
+    - code_801BAD40
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BAD40
+  symbol_name_format_no_rom: $VRAM_code_801BAD40
+- name: code_801BADE8
+  type: code
+  start: 917992
+  vram: 2149297640
+  subsegments:
+  - - 917992
+    - c
+    - code_801BADE8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BADE8
+  symbol_name_format_no_rom: $VRAM_code_801BADE8
+- name: code_801BAE10
+  type: code
+  start: 918032
+  vram: 2149297680
+  subsegments:
+  - - 918032
+    - c
+    - code_801BAE10
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BAE10
+  symbol_name_format_no_rom: $VRAM_code_801BAE10
+- name: code_801BAF04
+  type: code
+  start: 918276
+  vram: 2149297924
+  subsegments:
+  - - 918276
+    - c
+    - code_801BAF04
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BAF04
+  symbol_name_format_no_rom: $VRAM_code_801BAF04
+- name: code_801BAFB0
+  type: code
+  start: 918448
+  vram: 2149298096
+  subsegments:
+  - - 918448
+    - c
+    - code_801BAFB0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BAFB0
+  symbol_name_format_no_rom: $VRAM_code_801BAFB0
+- name: code_801BB070
+  type: code
+  start: 918640
+  vram: 2149298288
+  subsegments:
+  - - 918640
+    - c
+    - code_801BB070
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BB070
+  symbol_name_format_no_rom: $VRAM_code_801BB070
+- name: code_801BB130
+  type: code
+  start: 918832
+  vram: 2149298480
+  subsegments:
+  - - 918832
+    - c
+    - code_801BB130
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BB130
+  symbol_name_format_no_rom: $VRAM_code_801BB130
+- name: code_801BB314
+  type: code
+  start: 919316
+  vram: 2149298964
+  subsegments:
+  - - 919316
+    - c
+    - code_801BB314
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BB314
+  symbol_name_format_no_rom: $VRAM_code_801BB314
+- type: bin
+  start: 920464
+- name: code_801BB9C0
+  type: code
+  start: 921024
+  vram: 2149300672
+  subsegments:
+  - - 921024
+    - c
+    - code_801BB9C0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BB9C0
+  symbol_name_format_no_rom: $VRAM_code_801BB9C0
+- name: code_801BBB84
+  type: code
+  start: 921476
+  vram: 2149301124
+  subsegments:
+  - - 921476
+    - c
+    - code_801BBB84
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BBB84
+  symbol_name_format_no_rom: $VRAM_code_801BBB84
+- type: bin
+  start: 921548
+- name: code_801BBC5C
+  type: code
+  start: 921692
+  vram: 2149301340
+  subsegments:
+  - - 921692
+    - c
+    - code_801BBC5C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BBC5C
+  symbol_name_format_no_rom: $VRAM_code_801BBC5C
+- name: code_801BBCD8
+  type: code
+  start: 921816
+  vram: 2149301464
+  subsegments:
+  - - 921816
+    - c
+    - code_801BBCD8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BBCD8
+  symbol_name_format_no_rom: $VRAM_code_801BBCD8
+- name: code_801BBE60
+  type: code
+  start: 922208
+  vram: 2149301856
+  subsegments:
+  - - 922208
+    - c
+    - code_801BBE60
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BBE60
+  symbol_name_format_no_rom: $VRAM_code_801BBE60
+- name: code_801BBEC4
+  type: code
+  start: 922308
+  vram: 2149301956
+  subsegments:
+  - - 922308
+    - c
+    - code_801BBEC4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BBEC4
+  symbol_name_format_no_rom: $VRAM_code_801BBEC4
+- name: code_801BBF34
+  type: code
+  start: 922420
+  vram: 2149302068
+  subsegments:
+  - - 922420
+    - c
+    - code_801BBF34
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BBF34
+  symbol_name_format_no_rom: $VRAM_code_801BBF34
+- name: code_801BBFB8
+  type: code
+  start: 922552
+  vram: 2149302200
+  subsegments:
+  - - 922552
+    - c
+    - code_801BBFB8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BBFB8
+  symbol_name_format_no_rom: $VRAM_code_801BBFB8
+- name: code_801BC010
+  type: code
+  start: 922640
+  vram: 2149302288
+  subsegments:
+  - - 922640
+    - c
+    - code_801BC010
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BC010
+  symbol_name_format_no_rom: $VRAM_code_801BC010
+- name: code_801BC084
+  type: code
+  start: 922756
+  vram: 2149302404
+  subsegments:
+  - - 922756
+    - c
+    - code_801BC084
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BC084
+  symbol_name_format_no_rom: $VRAM_code_801BC084
+- name: code_801BC15C
+  type: code
+  start: 922972
+  vram: 2149302620
+  subsegments:
+  - - 922972
+    - c
+    - code_801BC15C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BC15C
+  symbol_name_format_no_rom: $VRAM_code_801BC15C
+- name: code_801BC184
+  type: code
+  start: 923012
+  vram: 2149302660
+  subsegments:
+  - - 923012
+    - c
+    - code_801BC184
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BC184
+  symbol_name_format_no_rom: $VRAM_code_801BC184
+- name: code_801BC25C
+  type: code
+  start: 923228
+  vram: 2149302876
+  subsegments:
+  - - 923228
+    - c
+    - code_801BC25C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BC25C
+  symbol_name_format_no_rom: $VRAM_code_801BC25C
+- type: bin
+  start: 923416
+- name: code_801BC4E4
+  type: code
+  start: 923876
+  vram: 2149303524
+  subsegments:
+  - - 923876
+    - c
+    - code_801BC4E4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BC4E4
+  symbol_name_format_no_rom: $VRAM_code_801BC4E4
+- type: bin
+  start: 923944
+- name: code_801BC64C
+  type: code
+  start: 924236
+  vram: 2149303884
+  subsegments:
+  - - 924236
+    - c
+    - code_801BC64C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BC64C
+  symbol_name_format_no_rom: $VRAM_code_801BC64C
+- type: bin
+  start: 924304
+- name: code_801BC728
+  type: code
+  start: 924456
+  vram: 2149304104
+  subsegments:
+  - - 924456
+    - c
+    - code_801BC728
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BC728
+  symbol_name_format_no_rom: $VRAM_code_801BC728
+- name: code_801BC7D0
+  type: code
+  start: 924624
+  vram: 2149304272
+  subsegments:
+  - - 924624
+    - c
+    - code_801BC7D0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BC7D0
+  symbol_name_format_no_rom: $VRAM_code_801BC7D0
+- name: code_801BC878
+  type: code
+  start: 924792
+  vram: 2149304440
+  subsegments:
+  - - 924792
+    - c
+    - code_801BC878
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BC878
+  symbol_name_format_no_rom: $VRAM_code_801BC878
+- name: code_801BC998
+  type: code
+  start: 925080
+  vram: 2149304728
+  subsegments:
+  - - 925080
+    - c
+    - code_801BC998
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BC998
+  symbol_name_format_no_rom: $VRAM_code_801BC998
+- name: code_801BCA0C
+  type: code
+  start: 925196
+  vram: 2149304844
+  subsegments:
+  - - 925196
+    - c
+    - code_801BCA0C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BCA0C
+  symbol_name_format_no_rom: $VRAM_code_801BCA0C
+- type: bin
+  start: 925356
+- name: code_801BCB3C
+  type: code
+  start: 925500
+  vram: 2149305148
+  subsegments:
+  - - 925500
+    - c
+    - code_801BCB3C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BCB3C
+  symbol_name_format_no_rom: $VRAM_code_801BCB3C
+- type: bin
+  start: 925588
+- name: code_801BCBDC
+  type: code
+  start: 925660
+  vram: 2149305308
+  subsegments:
+  - - 925660
+    - c
+    - code_801BCBDC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BCBDC
+  symbol_name_format_no_rom: $VRAM_code_801BCBDC
+- name: code_801BCC38
+  type: code
+  start: 925752
+  vram: 2149305400
+  subsegments:
+  - - 925752
+    - c
+    - code_801BCC38
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BCC38
+  symbol_name_format_no_rom: $VRAM_code_801BCC38
+- type: bin
+  start: 925792
+- name: code_801BCDF0
+  type: code
+  start: 926192
+  vram: 2149305840
+  subsegments:
+  - - 926192
+    - c
+    - code_801BCDF0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BCDF0
+  symbol_name_format_no_rom: $VRAM_code_801BCDF0
+- name: code_801BCFC0
+  type: code
+  start: 926656
+  vram: 2149306304
+  subsegments:
+  - - 926656
+    - c
+    - code_801BCFC0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BCFC0
+  symbol_name_format_no_rom: $VRAM_code_801BCFC0
+- type: bin
+  start: 926908
+- name: code_801BD20C
+  type: code
+  start: 927244
+  vram: 2149306892
+  subsegments:
+  - - 927244
+    - c
+    - code_801BD20C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD20C
+  symbol_name_format_no_rom: $VRAM_code_801BD20C
+- name: code_801BD234
+  type: code
+  start: 927284
+  vram: 2149306932
+  subsegments:
+  - - 927284
+    - c
+    - code_801BD234
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD234
+  symbol_name_format_no_rom: $VRAM_code_801BD234
+- name: code_801BD290
+  type: code
+  start: 927376
+  vram: 2149307024
+  subsegments:
+  - - 927376
+    - c
+    - code_801BD290
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD290
+  symbol_name_format_no_rom: $VRAM_code_801BD290
+- name: code_801BD2EC
+  type: code
+  start: 927468
+  vram: 2149307116
+  subsegments:
+  - - 927468
+    - c
+    - code_801BD2EC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD2EC
+  symbol_name_format_no_rom: $VRAM_code_801BD2EC
+- name: code_801BD348
+  type: code
+  start: 927560
+  vram: 2149307208
+  subsegments:
+  - - 927560
+    - c
+    - code_801BD348
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD348
+  symbol_name_format_no_rom: $VRAM_code_801BD348
+- name: code_801BD3A4
+  type: code
+  start: 927652
+  vram: 2149307300
+  subsegments:
+  - - 927652
+    - c
+    - code_801BD3A4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD3A4
+  symbol_name_format_no_rom: $VRAM_code_801BD3A4
+- name: code_801BD400
+  type: code
+  start: 927744
+  vram: 2149307392
+  subsegments:
+  - - 927744
+    - c
+    - code_801BD400
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD400
+  symbol_name_format_no_rom: $VRAM_code_801BD400
+- name: code_801BD45C
+  type: code
+  start: 927836
+  vram: 2149307484
+  subsegments:
+  - - 927836
+    - c
+    - code_801BD45C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD45C
+  symbol_name_format_no_rom: $VRAM_code_801BD45C
+- name: code_801BD464
+  type: code
+  start: 927844
+  vram: 2149307492
+  subsegments:
+  - - 927844
+    - c
+    - code_801BD464
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD464
+  symbol_name_format_no_rom: $VRAM_code_801BD464
+- name: code_801BD520
+  type: code
+  start: 928032
+  vram: 2149307680
+  subsegments:
+  - - 928032
+    - c
+    - code_801BD520
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD520
+  symbol_name_format_no_rom: $VRAM_code_801BD520
+- name: code_801BD548
+  type: code
+  start: 928072
+  vram: 2149307720
+  subsegments:
+  - - 928072
+    - c
+    - code_801BD548
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD548
+  symbol_name_format_no_rom: $VRAM_code_801BD548
+- name: code_801BD5F4
+  type: code
+  start: 928244
+  vram: 2149307892
+  subsegments:
+  - - 928244
+    - c
+    - code_801BD5F4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD5F4
+  symbol_name_format_no_rom: $VRAM_code_801BD5F4
+- name: code_801BD61C
+  type: code
+  start: 928284
+  vram: 2149307932
+  subsegments:
+  - - 928284
+    - c
+    - code_801BD61C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD61C
+  symbol_name_format_no_rom: $VRAM_code_801BD61C
+- name: code_801BD678
+  type: code
+  start: 928376
+  vram: 2149308024
+  subsegments:
+  - - 928376
+    - c
+    - code_801BD678
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD678
+  symbol_name_format_no_rom: $VRAM_code_801BD678
+- name: code_801BD6A0
+  type: code
+  start: 928416
+  vram: 2149308064
+  subsegments:
+  - - 928416
+    - c
+    - code_801BD6A0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD6A0
+  symbol_name_format_no_rom: $VRAM_code_801BD6A0
+- name: code_801BD6F0
+  type: code
+  start: 928496
+  vram: 2149308144
+  subsegments:
+  - - 928496
+    - c
+    - code_801BD6F0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD6F0
+  symbol_name_format_no_rom: $VRAM_code_801BD6F0
+- name: code_801BD73C
+  type: code
+  start: 928572
+  vram: 2149308220
+  subsegments:
+  - - 928572
+    - c
+    - code_801BD73C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD73C
+  symbol_name_format_no_rom: $VRAM_code_801BD73C
+- name: code_801BD808
+  type: code
+  start: 928776
+  vram: 2149308424
+  subsegments:
+  - - 928776
+    - c
+    - code_801BD808
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD808
+  symbol_name_format_no_rom: $VRAM_code_801BD808
+- name: code_801BD85C
+  type: code
+  start: 928860
+  vram: 2149308508
+  subsegments:
+  - - 928860
+    - c
+    - code_801BD85C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD85C
+  symbol_name_format_no_rom: $VRAM_code_801BD85C
+- name: code_801BD884
+  type: code
+  start: 928900
+  vram: 2149308548
+  subsegments:
+  - - 928900
+    - c
+    - code_801BD884
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD884
+  symbol_name_format_no_rom: $VRAM_code_801BD884
+- name: code_801BD8BC
+  type: code
+  start: 928956
+  vram: 2149308604
+  subsegments:
+  - - 928956
+    - c
+    - code_801BD8BC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD8BC
+  symbol_name_format_no_rom: $VRAM_code_801BD8BC
+- name: code_801BD8FC
+  type: code
+  start: 929020
+  vram: 2149308668
+  subsegments:
+  - - 929020
+    - c
+    - code_801BD8FC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD8FC
+  symbol_name_format_no_rom: $VRAM_code_801BD8FC
+- name: code_801BD950
+  type: code
+  start: 929104
+  vram: 2149308752
+  subsegments:
+  - - 929104
+    - c
+    - code_801BD950
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD950
+  symbol_name_format_no_rom: $VRAM_code_801BD950
+- name: code_801BD9E8
+  type: code
+  start: 929256
+  vram: 2149308904
+  subsegments:
+  - - 929256
+    - c
+    - code_801BD9E8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BD9E8
+  symbol_name_format_no_rom: $VRAM_code_801BD9E8
+- name: code_801BDB48
+  type: code
+  start: 929608
+  vram: 2149309256
+  subsegments:
+  - - 929608
+    - c
+    - code_801BDB48
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BDB48
+  symbol_name_format_no_rom: $VRAM_code_801BDB48
+- name: code_801BDB7C
+  type: code
+  start: 929660
+  vram: 2149309308
+  subsegments:
+  - - 929660
+    - c
+    - code_801BDB7C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BDB7C
+  symbol_name_format_no_rom: $VRAM_code_801BDB7C
+- name: code_801BDBB0
+  type: code
+  start: 929712
+  vram: 2149309360
+  subsegments:
+  - - 929712
+    - c
+    - code_801BDBB0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BDBB0
+  symbol_name_format_no_rom: $VRAM_code_801BDBB0
+- name: code_801BDBE4
+  type: code
+  start: 929764
+  vram: 2149309412
+  subsegments:
+  - - 929764
+    - c
+    - code_801BDBE4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BDBE4
+  symbol_name_format_no_rom: $VRAM_code_801BDBE4
+- name: code_801BDCC8
+  type: code
+  start: 929992
+  vram: 2149309640
+  subsegments:
+  - - 929992
+    - c
+    - code_801BDCC8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BDCC8
+  symbol_name_format_no_rom: $VRAM_code_801BDCC8
+- name: code_801BDE2C
+  type: code
+  start: 930348
+  vram: 2149309996
+  subsegments:
+  - - 930348
+    - c
+    - code_801BDE2C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BDE2C
+  symbol_name_format_no_rom: $VRAM_code_801BDE2C
+- name: code_801BDE60
+  type: code
+  start: 930400
+  vram: 2149310048
+  subsegments:
+  - - 930400
+    - c
+    - code_801BDE60
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BDE60
+  symbol_name_format_no_rom: $VRAM_code_801BDE60
+- name: code_801BDE94
+  type: code
+  start: 930452
+  vram: 2149310100
+  subsegments:
+  - - 930452
+    - c
+    - code_801BDE94
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BDE94
+  symbol_name_format_no_rom: $VRAM_code_801BDE94
+- name: code_801BDEC8
+  type: code
+  start: 930504
+  vram: 2149310152
+  subsegments:
+  - - 930504
+    - c
+    - code_801BDEC8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BDEC8
+  symbol_name_format_no_rom: $VRAM_code_801BDEC8
+- name: code_801BDFAC
+  type: code
+  start: 930732
+  vram: 2149310380
+  subsegments:
+  - - 930732
+    - c
+    - code_801BDFAC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BDFAC
+  symbol_name_format_no_rom: $VRAM_code_801BDFAC
+- name: code_801BE050
+  type: code
+  start: 930896
+  vram: 2149310544
+  subsegments:
+  - - 930896
+    - c
+    - code_801BE050
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BE050
+  symbol_name_format_no_rom: $VRAM_code_801BE050
+- name: code_801BE2FC
+  type: code
+  start: 931580
+  vram: 2149311228
+  subsegments:
+  - - 931580
+    - c
+    - code_801BE2FC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BE2FC
+  symbol_name_format_no_rom: $VRAM_code_801BE2FC
+- name: code_801BE358
+  type: code
+  start: 931672
+  vram: 2149311320
+  subsegments:
+  - - 931672
+    - c
+    - code_801BE358
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BE358
+  symbol_name_format_no_rom: $VRAM_code_801BE358
+- name: code_801BE3B4
+  type: code
+  start: 931764
+  vram: 2149311412
+  subsegments:
+  - - 931764
+    - c
+    - code_801BE3B4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BE3B4
+  symbol_name_format_no_rom: $VRAM_code_801BE3B4
+- name: code_801BE428
+  type: code
+  start: 931880
+  vram: 2149311528
+  subsegments:
+  - - 931880
+    - c
+    - code_801BE428
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BE428
+  symbol_name_format_no_rom: $VRAM_code_801BE428
+- name: code_801BE484
+  type: code
+  start: 931972
+  vram: 2149311620
+  subsegments:
+  - - 931972
+    - c
+    - code_801BE484
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BE484
+  symbol_name_format_no_rom: $VRAM_code_801BE484
+- name: code_801BE6FC
+  type: code
+  start: 932604
+  vram: 2149312252
+  subsegments:
+  - - 932604
+    - c
+    - code_801BE6FC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BE6FC
+  symbol_name_format_no_rom: $VRAM_code_801BE6FC
+- name: code_801BE744
+  type: code
+  start: 932676
+  vram: 2149312324
+  subsegments:
+  - - 932676
+    - c
+    - code_801BE744
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BE744
+  symbol_name_format_no_rom: $VRAM_code_801BE744
+- name: code_801BE950
+  type: code
+  start: 933200
+  vram: 2149312848
+  subsegments:
+  - - 933200
+    - c
+    - code_801BE950
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BE950
+  symbol_name_format_no_rom: $VRAM_code_801BE950
+- name: code_801BE9D8
+  type: code
+  start: 933336
+  vram: 2149312984
+  subsegments:
+  - - 933336
+    - c
+    - code_801BE9D8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BE9D8
+  symbol_name_format_no_rom: $VRAM_code_801BE9D8
+- name: code_801BEA28
+  type: code
+  start: 933416
+  vram: 2149313064
+  subsegments:
+  - - 933416
+    - c
+    - code_801BEA28
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BEA28
+  symbol_name_format_no_rom: $VRAM_code_801BEA28
+- name: code_801BEA30
+  type: code
+  start: 933424
+  vram: 2149313072
+  subsegments:
+  - - 933424
+    - c
+    - code_801BEA30
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BEA30
+  symbol_name_format_no_rom: $VRAM_code_801BEA30
+- name: code_801BEA8C
+  type: code
+  start: 933516
+  vram: 2149313164
+  subsegments:
+  - - 933516
+    - c
+    - code_801BEA8C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BEA8C
+  symbol_name_format_no_rom: $VRAM_code_801BEA8C
+- name: code_801BEC00
+  type: code
+  start: 933888
+  vram: 2149313536
+  subsegments:
+  - - 933888
+    - c
+    - code_801BEC00
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BEC00
+  symbol_name_format_no_rom: $VRAM_code_801BEC00
+- name: code_801BEC18
+  type: code
+  start: 933912
+  vram: 2149313560
+  subsegments:
+  - - 933912
+    - c
+    - code_801BEC18
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BEC18
+  symbol_name_format_no_rom: $VRAM_code_801BEC18
+- name: code_801BEC30
+  type: code
+  start: 933936
+  vram: 2149313584
+  subsegments:
+  - - 933936
+    - c
+    - code_801BEC30
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BEC30
+  symbol_name_format_no_rom: $VRAM_code_801BEC30
+- type: bin
+  start: 934380
+- name: code_801BEE90
+  type: code
+  start: 934544
+  vram: 2149314192
+  subsegments:
+  - - 934544
+    - c
+    - code_801BEE90
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BEE90
+  symbol_name_format_no_rom: $VRAM_code_801BEE90
+- name: code_801BEEF4
+  type: code
+  start: 934644
+  vram: 2149314292
+  subsegments:
+  - - 934644
+    - c
+    - code_801BEEF4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BEEF4
+  symbol_name_format_no_rom: $VRAM_code_801BEEF4
+- name: code_801BEF3C
+  type: code
+  start: 934716
+  vram: 2149314364
+  subsegments:
+  - - 934716
+    - c
+    - code_801BEF3C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BEF3C
+  symbol_name_format_no_rom: $VRAM_code_801BEF3C
+- type: bin
+  start: 934828
+- name: code_801BF020
+  type: code
+  start: 934944
+  vram: 2149314592
+  subsegments:
+  - - 934944
+    - c
+    - code_801BF020
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF020
+  symbol_name_format_no_rom: $VRAM_code_801BF020
+- type: bin
+  start: 935032
+- name: code_801BF124
+  type: code
+  start: 935204
+  vram: 2149314852
+  subsegments:
+  - - 935204
+    - c
+    - code_801BF124
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF124
+  symbol_name_format_no_rom: $VRAM_code_801BF124
+- name: code_801BF180
+  type: code
+  start: 935296
+  vram: 2149314944
+  subsegments:
+  - - 935296
+    - c
+    - code_801BF180
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF180
+  symbol_name_format_no_rom: $VRAM_code_801BF180
+- name: code_801BF214
+  type: code
+  start: 935444
+  vram: 2149315092
+  subsegments:
+  - - 935444
+    - c
+    - code_801BF214
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF214
+  symbol_name_format_no_rom: $VRAM_code_801BF214
+- name: code_801BF21C
+  type: code
+  start: 935452
+  vram: 2149315100
+  subsegments:
+  - - 935452
+    - c
+    - code_801BF21C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF21C
+  symbol_name_format_no_rom: $VRAM_code_801BF21C
+- name: code_801BF288
+  type: code
+  start: 935560
+  vram: 2149315208
+  subsegments:
+  - - 935560
+    - c
+    - code_801BF288
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF288
+  symbol_name_format_no_rom: $VRAM_code_801BF288
+- name: code_801BF33C
+  type: code
+  start: 935740
+  vram: 2149315388
+  subsegments:
+  - - 935740
+    - c
+    - code_801BF33C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF33C
+  symbol_name_format_no_rom: $VRAM_code_801BF33C
+- name: code_801BF3EC
+  type: code
+  start: 935916
+  vram: 2149315564
+  subsegments:
+  - - 935916
+    - c
+    - code_801BF3EC
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF3EC
+  symbol_name_format_no_rom: $VRAM_code_801BF3EC
+- name: code_801BF4A8
+  type: code
+  start: 936104
+  vram: 2149315752
+  subsegments:
+  - - 936104
+    - c
+    - code_801BF4A8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF4A8
+  symbol_name_format_no_rom: $VRAM_code_801BF4A8
+- name: code_801BF59C
+  type: code
+  start: 936348
+  vram: 2149315996
+  subsegments:
+  - - 936348
+    - c
+    - code_801BF59C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF59C
+  symbol_name_format_no_rom: $VRAM_code_801BF59C
+- name: code_801BF638
+  type: code
+  start: 936504
+  vram: 2149316152
+  subsegments:
+  - - 936504
+    - c
+    - code_801BF638
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF638
+  symbol_name_format_no_rom: $VRAM_code_801BF638
+- type: bin
+  start: 936680
+- name: code_801BF6F8
+  type: code
+  start: 936696
+  vram: 2149316344
+  subsegments:
+  - - 936696
+    - c
+    - code_801BF6F8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF6F8
+  symbol_name_format_no_rom: $VRAM_code_801BF6F8
+- name: code_801BF788
+  type: code
+  start: 936840
+  vram: 2149316488
+  subsegments:
+  - - 936840
+    - c
+    - code_801BF788
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF788
+  symbol_name_format_no_rom: $VRAM_code_801BF788
+- name: code_801BF888
+  type: code
+  start: 937096
+  vram: 2149316744
+  subsegments:
+  - - 937096
+    - c
+    - code_801BF888
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF888
+  symbol_name_format_no_rom: $VRAM_code_801BF888
+- name: code_801BF900
+  type: code
+  start: 937216
+  vram: 2149316864
+  subsegments:
+  - - 937216
+    - c
+    - code_801BF900
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF900
+  symbol_name_format_no_rom: $VRAM_code_801BF900
+- name: code_801BF958
+  type: code
+  start: 937304
+  vram: 2149316952
+  subsegments:
+  - - 937304
+    - c
+    - code_801BF958
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF958
+  symbol_name_format_no_rom: $VRAM_code_801BF958
+- name: code_801BF9B4
+  type: code
+  start: 937396
+  vram: 2149317044
+  subsegments:
+  - - 937396
+    - c
+    - code_801BF9B4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BF9B4
+  symbol_name_format_no_rom: $VRAM_code_801BF9B4
+- name: code_801BFA10
+  type: code
+  start: 937488
+  vram: 2149317136
+  subsegments:
+  - - 937488
+    - c
+    - code_801BFA10
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BFA10
+  symbol_name_format_no_rom: $VRAM_code_801BFA10
+- name: code_801BFA6C
+  type: code
+  start: 937580
+  vram: 2149317228
+  subsegments:
+  - - 937580
+    - c
+    - code_801BFA6C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BFA6C
+  symbol_name_format_no_rom: $VRAM_code_801BFA6C
+- name: code_801BFAC8
+  type: code
+  start: 937672
+  vram: 2149317320
+  subsegments:
+  - - 937672
+    - c
+    - code_801BFAC8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BFAC8
+  symbol_name_format_no_rom: $VRAM_code_801BFAC8
+- name: code_801BFB2C
+  type: code
+  start: 937772
+  vram: 2149317420
+  subsegments:
+  - - 937772
+    - c
+    - code_801BFB2C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BFB2C
+  symbol_name_format_no_rom: $VRAM_code_801BFB2C
+- name: code_801BFB90
+  type: code
+  start: 937872
+  vram: 2149317520
+  subsegments:
+  - - 937872
+    - c
+    - code_801BFB90
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BFB90
+  symbol_name_format_no_rom: $VRAM_code_801BFB90
+- name: code_801BFBB8
+  type: code
+  start: 937912
+  vram: 2149317560
+  subsegments:
+  - - 937912
+    - c
+    - code_801BFBB8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BFBB8
+  symbol_name_format_no_rom: $VRAM_code_801BFBB8
+- name: code_801BFC3C
+  type: code
+  start: 938044
+  vram: 2149317692
+  subsegments:
+  - - 938044
+    - c
+    - code_801BFC3C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BFC3C
+  symbol_name_format_no_rom: $VRAM_code_801BFC3C
+- name: code_801BFCE0
+  type: code
+  start: 938208
+  vram: 2149317856
+  subsegments:
+  - - 938208
+    - c
+    - code_801BFCE0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BFCE0
+  symbol_name_format_no_rom: $VRAM_code_801BFCE0
+- type: bin
+  start: 938396
+- name: code_801BFDF8
+  type: code
+  start: 938488
+  vram: 2149318136
+  subsegments:
+  - - 938488
+    - c
+    - code_801BFDF8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BFDF8
+  symbol_name_format_no_rom: $VRAM_code_801BFDF8
+- type: bin
+  start: 938576
+- name: code_801BFEE4
+  type: code
+  start: 938724
+  vram: 2149318372
+  subsegments:
+  - - 938724
+    - c
+    - code_801BFEE4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BFEE4
+  symbol_name_format_no_rom: $VRAM_code_801BFEE4
+- name: code_801BFFD8
+  type: code
+  start: 938968
+  vram: 2149318616
+  subsegments:
+  - - 938968
+    - c
+    - code_801BFFD8
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801BFFD8
+  symbol_name_format_no_rom: $VRAM_code_801BFFD8
+- name: code_801C0034
+  type: code
+  start: 939060
+  vram: 2149318708
+  subsegments:
+  - - 939060
+    - c
+    - code_801C0034
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801C0034
+  symbol_name_format_no_rom: $VRAM_code_801C0034
+- name: code_801C0090
+  type: code
+  start: 939152
+  vram: 2149318800
+  subsegments:
+  - - 939152
+    - c
+    - code_801C0090
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801C0090
+  symbol_name_format_no_rom: $VRAM_code_801C0090
+- name: code_801C0138
+  type: code
+  start: 939320
+  vram: 2149318968
+  subsegments:
+  - - 939320
+    - c
+    - code_801C0138
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801C0138
+  symbol_name_format_no_rom: $VRAM_code_801C0138
+- name: code_801C0198
+  type: code
+  start: 939416
+  vram: 2149319064
+  subsegments:
+  - - 939416
+    - c
+    - code_801C0198
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801C0198
+  symbol_name_format_no_rom: $VRAM_code_801C0198
+- name: code_801C01F4
+  type: code
+  start: 939508
+  vram: 2149319156
+  subsegments:
+  - - 939508
+    - c
+    - code_801C01F4
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801C01F4
+  symbol_name_format_no_rom: $VRAM_code_801C01F4
+- name: code_801C0254
+  type: code
+  start: 939604
+  vram: 2149319252
+  subsegments:
+  - - 939604
+    - c
+    - code_801C0254
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801C0254
+  symbol_name_format_no_rom: $VRAM_code_801C0254
+- name: code_801C02B0
+  type: code
+  start: 939696
+  vram: 2149319344
+  subsegments:
+  - - 939696
+    - c
+    - code_801C02B0
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801C02B0
+  symbol_name_format_no_rom: $VRAM_code_801C02B0
+- type: bin
+  start: 939796
+- name: code_801C031C
+  type: code
+  start: 939804
+  vram: 2149319452
+  subsegments:
+  - - 939804
+    - c
+    - code_801C031C
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801C031C
+  symbol_name_format_no_rom: $VRAM_code_801C031C
+- name: code_801C0378
+  type: code
+  start: 939896
+  vram: 2149319544
+  subsegments:
+  - - 939896
+    - c
+    - code_801C0378
+  exclusive_ram_id: runtime_overlap_000C7350
+  symbol_name_format: $VRAM_code_801C0378
+  symbol_name_format_no_rom: $VRAM_code_801C0378
+- type: bin
+  start: 939936
+- - 12582912

@@ -1,0 +1,68 @@
+/* its saved C fitted to the target by autopilot */
+typedef struct { u8 v[4]; } A801C0C54;
+typedef struct { u8 v[3]; } B801C0C58;
+typedef struct { s32 v[4]; } D801C0C60;
+typedef struct { s32 str; s16 w; s16 pad; } E80093850;
+typedef struct { u8 pad0[0x164]; s32 unk164; } S800DB5D4;
+typedef struct { u8 pad0[0xC]; S800DB5D4 *unkC; } S800DB5D0;
+extern A801C0C54 D_801C0C54;
+extern B801C0C58 D_801C0C58;
+extern B801C0C58 D_801C0C5C;
+extern D801C0C60 D_801C0C60;
+extern S800DB5D0 *D_800DB5D0;
+extern S800DB5D4 *D_800DB5D4;
+extern E80093850 D_80093850[][3];
+extern u16 D_80093790;
+extern s16 D_80162CBE;
+extern u16 D_8015FD90;
+extern u16 D_8015FD92;
+extern u16 D_8015FD94;
+extern char D_801C9C70[];
+void func_8000D018(s32, s32, s32, s32, s16, u16);
+void func_8000CE80(s32, s32, s32, s32, s16, u16);
+
+void func_801AB3A4(void) {
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 color;
+    s32 k;
+    A801C0C54 a = D_801C0C54;
+    B801C0C58 b = D_801C0C58;
+    B801C0C58 c = D_801C0C5C;
+    D801C0C60 d = D_801C0C60;
+
+    D_800DB5D4 = D_800DB5D0->unkC;
+    x = D_800DB5D4->unk164;
+    y = 0x48;
+    for (i = 0; i < 4; i++) {
+        color = i == D_80162CBE ? 0xFF : 0x60;
+        func_8000D018(D_80093850[a.v[i]][D_80093790].str, x + 0x20, y, 4, 9, color);
+        if (i < 3) {
+            func_8000D018((s32) D_801C9C70, x + 0x78, y, 4, 9, color);
+        }
+        y += 0x20;
+    }
+    color = D_80162CBE == 0 ? 0xFF : 0x80;
+    for (i = 0, k = 0x90; i < 3; i++, k += 0x30) {
+        if (i == D_8015FD90) {
+            func_8000CE80(D_80093850[b.v[i]][D_80093790].str, D_80093850[b.v[i]][D_80093790].w + x + k - 8, 0x48, 3, 5, color);
+        }
+ else {
+            func_8000CE80(D_80093850[b.v[i]][D_80093790].str, D_80093850[b.v[i]][D_80093790].w + x + k - 8, 0x4E, 0, 0, color);
+        }
+    }
+    y = 0x68;
+    color = D_80162CBE == 1 ? 0xFF : 0x80;
+    for (i = 0; i <= 4; i++) {
+        if (i == D_8015FD92) {
+            func_8000CE80(d.v[i], x + 0x80 + i * 0x20, y, 3, 5, color);
+        }
+ else {
+            func_8000CE80(d.v[i], x + 0x80 + i * 0x20, y + 6, 0, 0, color);
+        }
+    }
+    y += 0x20;
+    color = D_80162CBE == 2 ? 0xFF : 0x80;
+    func_8000D018(D_80093850[c.v[D_8015FD94]][D_80093790].str, x + 0x88, y, 3, 5, color);
+}

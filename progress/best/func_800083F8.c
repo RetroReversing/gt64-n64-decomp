@@ -1,0 +1,36 @@
+void func_80043B90(void);
+void func_80043BD0(void);
+s32 osContStartReadData(void *);
+void osCreateMesgQueue(void *, s32, s32);
+s16 func_80005B80(s16 *);
+s32 func_80007944(void *, void *, s32);
+s32 osContGetReadData(void *);
+s32 osRecvMesg(void *, s16 **, s32);
+extern u8 D_800F1330[];
+extern u8 D_800F1368[];
+extern u8 D_800F13A0[];
+
+void func_800083F8(void) {
+    u8 sp70[0x18];
+    u8 sp50[0x20];
+    u8 sp38[0x18];
+    s16 *sp34;
+
+    osCreateMesgQueue(sp70, (s32) sp50, 8);
+    func_80007944(sp38, sp70, 0);
+    while (1) {
+        sp34 = NULL;
+        func_80043B90();
+        osContStartReadData(D_800F1368);
+        osRecvMesg(D_800F1368, NULL, 1);
+        osContGetReadData(D_800F13A0);
+        func_80043BD0();
+        if (osRecvMesg(D_800F1330, &sp34, 0) == -1) {
+            continue;
+        }
+        *sp34 = func_80005B80(sp34);
+        if (*sp34 != 0) {
+            *sp34 = -*sp34;
+        }
+    }
+}

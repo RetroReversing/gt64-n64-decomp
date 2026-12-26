@@ -1,0 +1,59 @@
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+extern void *D_800DB5D0;
+extern void *D_800DB5D4;
+extern u16 D_800E886E;
+extern s32 D_80160918;
+extern char D_80160920[];
+
+s32 func_80014444(void) {
+    s16 temp_v1;
+    s32 temp_a1;
+    s32 var_a0;
+    s32 var_t0;
+    s32 var_t6;
+    u16 temp_a3;
+    u8 *temp_v1_2;
+
+    temp_v1 = M2C_FIELD(D_800DB5D0, s16 *, 0x154);
+    var_a0 = 0;
+    if (temp_v1 >= 0) {
+        temp_a1 = M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1;
+        var_t6 = temp_a1 * 2;
+loop_2:
+        temp_v1_2 = D_80160920 + var_t6 + var_a0;
+        if ((temp_v1 & 0xFF) != *temp_v1_2) {
+            temp_a3 = *(u16 *)(D_80160918 + (var_a0 * 2));
+            var_t0 = temp_a3 + 1;
+            if (D_800E886E != 0x1234) {
+                var_t0 = temp_a3 - 1;
+            }
+            if ((var_t0 == M2C_FIELD(D_800DB5D0, s16 *, 0x158)) && (temp_a3 == M2C_FIELD(D_800DB5D4, u16 *, 0x16A))) {
+                *temp_v1_2 = (u8) temp_v1;
+                return var_a0;
+            }
+            goto block_8;
+        }
+block_8:
+        var_a0 += 1;
+        var_t6 = temp_a1 * 2;
+        if (var_a0 == 2) {
+            goto block_9;
+        }
+        goto loop_2;
+    }
+block_9:
+    return -1;
+}

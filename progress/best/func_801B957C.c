@@ -1,0 +1,72 @@
+/* its saved C fitted to the target by autopilot */
+extern s32 D_8015FC4C[];
+extern u16 D_800E885A[];
+extern f32 D_800919D4[];
+extern f32 D_80091A48[];
+extern s16 D_8015FC3A;
+extern u32 D_801C175C[];
+extern u16 D_800E8868;
+extern s16 D_8015FC34;
+extern s16 D_8015FC38;
+extern s32 D_800E8830;
+extern u8 D_8015FD68[];
+extern u16 D_8015FD64;
+extern u32 D_8015FD24;
+extern s16 D_8015FD20;
+extern s16 D_8015FD1E;
+extern f64 D_801CB098;
+u32 guRandom(void);
+
+void func_801B957C(void) {
+    s32 i;
+    s32 j;
+    f32 rate;
+    f32 r;
+    u32 base;
+    f64 dbase;
+    s32 t;
+    u32 v;
+    u16 car;
+    f64 k = D_801CB098;
+
+    for (i = 0; i < 7; i++) {
+        car = D_800E885A[i];
+        rate = D_800919D4[car];
+        rate *= D_80091A48[D_8015FC3A];
+        base = D_801C175C[D_800E8868];
+        j = D_8015FC4C[i] & 0xFF000000;
+        if (j != 0) {
+            j = D_8015FC34 - (j >> 24);
+        }
+        D_8015FC4C[i] &= 0xFFFFFF;
+        if (j < D_8015FC38) {
+        dbase = (f32) base;
+        do {
+            t = guRandom() + D_800E8830;
+            if (!(t & 4)) {
+                r = rate + (f32) (t & 3) / 100.0;
+            } else {
+                r = rate - (f32) (t & 3) / 100.0;
+            }
+            if (D_8015FC38 == 0x18) {
+                if (D_8015FD68[j >> 3] == 7) {
+                    r *= k;
+                }
+            } else if (D_8015FD64 == 7) {
+                r *= k;
+            }
+            v = (u32) (dbase * (2.0 - r)) + t % 1000;
+            if (j == 0) {
+                v += 3000;
+            }
+            D_8015FC4C[i] += v;
+            if (v < D_8015FD24) {
+                D_8015FD24 = v;
+                D_8015FD20 = car;
+                D_8015FD1E = j;
+            }
+            j++;
+        } while (j < D_8015FC38);
+        }
+    }
+}

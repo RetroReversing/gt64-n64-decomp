@@ -1,0 +1,11 @@
+#include "common_local_source_395136992879.h"
+
+extern s16 D_80162D7C;
+extern u8 D_800DB5D0[];
+void func_801B0004(void);
+void func_801B03D0(void) {
+    if (D_80162D7C == -1) {
+        D_80162D7C = 0;
+        *(*(void (***)(void))D_800DB5D0) = (void (*)(void))func_801B0004;
+    }
+}

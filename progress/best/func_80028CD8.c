@@ -1,0 +1,51 @@
+/* its saved C fitted to the target by autopilot */
+s32 func_80026DEC(void *, s32, void *, void *);
+s32 func_80028EDC(void *);
+extern u16 D_8008EC0E[];
+extern u8 D_800919C0[];
+extern u8 D_80091A10[];
+extern u8 D_80091A60[];
+extern f64 D_800AB178;
+extern f64 D_800AB180;
+extern f64 D_800AB188;
+extern void *D_800DB5D0;
+extern u16 D_8015FD64;
+extern void *D_80162754;
+extern u8 D_80162758[];
+
+void func_80028CD8(void) {
+    u8 *rec;
+    s32 temp_v1;
+    f32 temp_f0;
+
+    rec = D_80162758 + (*(u16 *)((u8 *)D_800DB5D0 + 0x22) * 0xA8 - 0xA8);
+    *(s32 *)((u8 *)D_800DB5D0 + 0x170) &= ~3;
+    *(s32 *)(rec + 0x10) = *(s32 *)D_80162754;
+
+    *(s16 *)(rec + 0xC) = 0;
+*(u16 *)(rec + 0xE) = *(u16 *)((u8 *)D_80162754 + 0x14);
+    *(s16 *)(rec + 0xA) = (s16) (*(u16 *)((u8 *)D_80162754 + 0x14) - 1);
+    *(s8 *)(rec + 1) = 0;
+    *(s32 *)(rec + 0x18) = 0;
+    *(f32 *)(rec + 0x54) = 0.0f;
+    *(f32 *)(rec + 0x70) = 0.0f;
+    temp_v1 = D_8008EC0E[*(s16 *)((u8 *)D_800DB5D0 + 0x74)] * 4;
+    *(f32 *)(rec + 0x58) = *(f32 *)(D_800919C0 + temp_v1);
+    *(f32 *)(rec + 0x48) = 1.0f;
+    *(f32 *)(rec + 0x4C) = 1.0f;
+    *(f32 *)(rec + 0x7C) = 0.0f;
+    *(f32 *)(rec + 0x60) = *(f32 *)(D_80091A10 + temp_v1);
+    temp_f0 = *(f32 *)(D_80091A60 + (D_8015FD64 * 4));
+    *(f32 *)(rec + 0x5C) = *(f32 *)(rec + 0x60) * temp_f0;
+    *(f32 *)(rec + 0x50) = 1.0f * temp_f0;
+    *(f32 *)(rec + 0x64) = (f32) (D_800AB178 / (f64) (f32) ((f64) *(f32 *)(rec + 0x58) - 200.0));
+
+    *(f32 *)(rec + 0x54) = (f32) (((f64) *(f32 *)((u8 *)D_800DB5D0 + 0x15C) * D_800AB180) * D_800AB188);
+    func_80026DEC(rec, 0, &D_80162754, &D_800DB5D0);
+    if (*(u8 *)(rec + 2) == 0) {
+        *(f32 *)((u8 *)D_800DB5D0 + 0x64) = *(f32 *)(rec + 0x1C);
+    }
+    *(u8 *)((u8 *)D_800DB5D0 + 0x119) |= 0x80;
+    func_80028EDC(rec);
+    *(void **)D_800DB5D0 = (void *) func_80028EDC;
+}

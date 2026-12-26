@@ -1,0 +1,57 @@
+/* its saved C fitted to the target by autopilot */
+typedef struct Ent {
+    u16 idx;
+    u16 flag;
+    void *ptr;
+    s32 val;
+    s16 dir;
+} Ent;
+
+extern u8 *D_800DB5D0;
+extern u8 D_8015FD68[];
+extern char D_8008EE00[];
+extern char D_8008EE08[];
+extern char D_8008EE10[];
+extern char D_8008EE18[];
+extern void func_80011ECC(void);
+extern void func_800120A4(void);
+
+void func_80011D94(void) {
+    Ent *e = (Ent *)(D_800DB5D0 + 0x120);
+    u16 n;
+    u8 *p;
+    u8 t;
+
+    n = e->idx;
+    e->flag = 0xFFFF;
+    e->idx = n + 1;
+    p = D_8015FD68 + n;
+    *(void (**)(void))D_800DB5D0 = func_800120A4;
+    t = p[0];
+    if (t != 0) {
+        if (p[1] == 4) {
+            e->ptr = D_8008EE00;
+            *(void (**)(void))D_800DB5D0 = func_80011ECC;
+        }
+    }
+ else if (t == 4) {
+        if (p[1] == 0) {
+            e->ptr = D_8008EE08;
+            *(void (**)(void))D_800DB5D0 = func_80011ECC;
+        }
+        if (p[1] == 7) {
+            e->val = 0x186A0;
+            e->dir = 1;
+            e->ptr = D_8008EE10;
+            *(void (**)(void))D_800DB5D0 = func_80011ECC;
+        }
+    }
+ else if (t == 7) {
+        if (p[1] == 4) {
+            e->val = 0x186A0;
+            e->dir = -1;
+            e->ptr = D_8008EE18;
+            *(void (**)(void))D_800DB5D0 = func_80011ECC;
+        }
+    }
+}

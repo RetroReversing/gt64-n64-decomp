@@ -1,0 +1,94 @@
+/* its saved C fitted to the target by autopilot */
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 func_80005CEC(s32, M2C_UNK, s16 *);             /* extern */
+M2C_UNK func_80043B90();                         /* extern */
+M2C_UNK func_80043BD0();                            /* extern */
+s32 osEepromProbe(M2C_UNK *);                       /* extern */
+s32 osEepromLongRead(M2C_UNK *, M2C_UNK, u8 *, M2C_UNK); /* extern */
+extern u8 D_800668C0;
+extern u8 D_800668DC;
+extern s16 D_800E8870;
+extern u8 D_800EADE8;
+extern u8 D_800EADF0;
+extern s16 D_800EADFA;
+extern M2C_UNK D_800F1368;
+
+s32 func_80005DF0(void) {
+    int pad[4];
+    s32 sp2C;
+    s32 sp1C;
+    s32 var_a0;
+    s32 var_a0_2;
+    s32 var_v0;
+    u8 *var_v0_2;
+    u8 *var_v0_3;
+    u8 *var_v1;
+    u8 *var_v1_2;
+    u8 temp_t0;
+    u8 temp_t7;
+
+    func_80043B90();
+    sp2C = osEepromProbe(&D_800F1368);
+    func_80043BD0();
+    if (sp2C != 2) {
+        return 1;
+    }
+    func_80043B90(sp2C);
+    sp1C = osEepromLongRead(&D_800F1368, 0xF0, &D_800EADE8, 0x10);
+    func_80043BD0();
+    if (sp1C == 8) {
+        return 1;
+    }
+    var_v1 = &D_800668DC;
+    var_v0_2 = &D_800EADF0;
+    var_a0 = 0;
+loop_5:
+    temp_t7 = *var_v1;
+    var_v1 += 1;
+    if (temp_t7 == *var_v0_2) {
+        var_a0 += 1;
+        var_v0_2 += 1;
+        if (var_a0 < 8) {
+            goto loop_5;
+        }
+    }
+    var_a0_2 = 0;
+    if ((var_a0 < 8) != 0) {
+        D_800E8870 = 0;
+    }
+ else {
+        D_800E8870 = 0x1234;
+    }
+    D_800EADFA = 0;
+    var_v1_2 = &D_800668C0;
+    var_v0_3 = &D_800EADE8;
+loop_11:
+    temp_t0 = *var_v1_2;
+    var_v1_2 += 1;
+    if (temp_t0 == *var_v0_3) {
+        var_a0_2 += 1;
+        var_v0_3 += 1;
+        if (var_a0_2 != 8) {
+            goto loop_11;
+        }
+    }
+    var_v0 = 0;
+    if (var_a0_2 != 8) {
+        D_800EADFA = var_a0_2 + 1;
+
+    }
+    return var_v0;
+}

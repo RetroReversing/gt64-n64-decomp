@@ -1,0 +1,16 @@
+#include "common.h"
+
+extern void *D_800DB5D0;
+extern u8 D_800F1330[];
+
+void func_801B4928(void);
+void osSendMesg(void *mq, void *msg, s32 flag);
+
+void func_801B48D8(void) {
+    void *temp_a1;
+
+    temp_a1 = (s8 *)D_800DB5D0 + 0x120;
+    *(s16 *)temp_a1 = 0xD;
+    osSendMesg(D_800F1330, temp_a1, 1);
+    *(void **)D_800DB5D0 = func_801B4928;
+}

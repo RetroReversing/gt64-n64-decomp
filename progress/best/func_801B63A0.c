@@ -1,0 +1,37 @@
+/* its saved C fitted to the target by autopilot */
+extern s32 *D_800DB5D0;
+extern u8 D_801CB120[];
+extern char D_801C1518[];
+extern void func_8000E04C(void *);
+
+extern char func_801B6540[];
+void func_801B63A0(u8 *arg0, s32 **arg1) {
+    u8 *v0;
+    u8 *v1;
+    u8 *sp1C;
+    u16 t9;
+    s32 **a1;
+
+    v0 = D_801CB120 + *(u16 *)(arg0 + 0x22) * 0x78;
+    v1 = arg0 + 0x120;
+    t9 = *(u16 *)v0;
+    *(u16 *)v1 = t9;
+    *(u16 *)(v1 + 2) = *(u16 *)(v0 + 2);
+    *(u16 *)(v1 + 4) = *(u16 *)(v0 + 4);
+    *(u16 *)(v1 + 6) = *(u16 *)(v0 + 6);
+    *(u8 *)(v1 + 0xA) = *(u8 *)(v0 + 0xA);
+    *(u8 *)(v1 + 0xB) = *(u8 *)(v0 + 0xB);
+    *(u8 *)(v1 + 0xC) = *(u8 *)(v0 + 0xD);
+    *(u8 **)(v1 + 0x10) = v0 + 0x10;
+
+    a1 = arg1;
+    if (t9 != 0xFFFF) {
+        sp1C = v1;
+        func_8000E04C(D_801C1518);
+        v1 = sp1C;
+        a1 = (s32 **)D_800DB5D0;
+        *(u16 *)((u8 *)*D_800DB5D0 + 0x76) = *(u16 *)(0x801C07EA + *(u16 *)v1 * 2);
+        *((u8 *)*D_800DB5D0 + 0x118) |= 0x80;
+    }
+    **a1 = &func_801B6540;
+}
