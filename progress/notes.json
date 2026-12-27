@@ -2606,15 +2606,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:773cfc43ba85a12e46702b49ec60bf19ac6629e5f4392200407a7b3f2d6987bc"
  },
  {
-  "function": "func_800298B8",
-  "text": "Profile probe: this saved C scores 480 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949979.40399,
-  "score_before": 1725,
-  "score_after": 480,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
- },
- {
   "function": "func_80037368",
   "text": "Profile probe: this saved C scores 1874 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2773 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7109,15 +7100,6 @@
   "score_before": 315,
   "score_after": 270,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:687955f52612645232614dbdcf07fda0c2f1e1ab16f6e5204163ac015ced0a62"
- },
- {
-  "function": "func_800298B8",
-  "text": "Releasing: the claim compile uses ido-7.1 -mips2, which scores 2150 for every source tried. The -mips1 profile is what fits: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul gives 185 (93.8%) for the if/else source (the claim's current revision, with the same body). Remaining diff under that profile: target hoists sub.s before bc1f and joins via mov.s f0,f2, and loads 0.0f into $f0 directly. Tried under -mips1 and worse: early-return form (400), ret=0 then conditional (880), ret=arg8-dist then if(dist>=arg8) ret=0 (585), reversed compare (185, no change), temp diff variable (185, no change). Next step: confirm the compiler profile for this function (search_flags or compiler_experiments on -mips1), then try source forms that hoist the subtraction.\nido-5.3 -O2 -mips1 try_compiler with if/else source and variants\n185 (93.8%) best; claim compile under ido-7.1 stays 2150",
-  "by": "claude-haiku-179",
-  "created_at": 1798044658.56933,
-  "score_before": 1725,
-  "score_after": 1725,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
  },
  {
   "function": "func_80037368",
@@ -14890,15 +14872,6 @@
   "score_before": 9245,
   "score_after": 3705,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
- },
- {
-  "function": "func_800298B8",
-  "text": "Profile probe: the attempt kept under another profile scores 185 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127398.807091,
-  "score_before": 1725,
-  "score_after": 185,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
  },
  {
   "function": "func_80037368",
@@ -28418,5 +28391,41 @@
   "score_before": 1990,
   "score_after": 360,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa8e2f09669236023812c8fe146ba84dbf789521c4a109859f6a2bf8afae5ae4"
+ },
+ {
+  "function": "func_800298B8",
+  "text": "Profile probe: this saved C scores 480 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949979.40399,
+  "score_before": 1725,
+  "score_after": 480,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
+ },
+ {
+  "function": "func_800298B8",
+  "text": "Releasing: the claim compile uses ido-7.1 -mips2, which scores 2150 for every source tried. The -mips1 profile is what fits: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul gives 185 (93.8%) for the if/else source (the claim's current revision, with the same body). Remaining diff under that profile: target hoists sub.s before bc1f and joins via mov.s f0,f2, and loads 0.0f into $f0 directly. Tried under -mips1 and worse: early-return form (400), ret=0 then conditional (880), ret=arg8-dist then if(dist>=arg8) ret=0 (585), reversed compare (185, no change), temp diff variable (185, no change). Next step: confirm the compiler profile for this function (search_flags or compiler_experiments on -mips1), then try source forms that hoist the subtraction.\nido-5.3 -O2 -mips1 try_compiler with if/else source and variants\n185 (93.8%) best; claim compile under ido-7.1 stays 2150",
+  "by": "claude-haiku-179",
+  "created_at": 1798044658.56933,
+  "score_before": 1725,
+  "score_after": 1725,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
+ },
+ {
+  "function": "func_800298B8",
+  "text": "Profile probe: the attempt kept under another profile scores 185 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127398.807091,
+  "score_before": 1725,
+  "score_after": 185,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
+ },
+ {
+  "function": "func_800298B8",
+  "text": "Saved faithful 480 -> 185 under the current IDO 5.3 -O2 -mips1 profile. prove_chain scored 135 children with no improvement; setup warned some Rust-only families missing. Ternary return scored 185 unchanged. Remaining: target hoists sub.s before branch, zeroes f0 in false arm, stack adjust in jr slot; candidate subtracts inside arm, zeroes f2 and moves to f0 in jr slot.",
+  "by": "manual-8bd39b7bdbe1457e",
+  "created_at": 1798325444.423162,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
  }
 ]
