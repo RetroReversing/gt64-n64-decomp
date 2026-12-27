@@ -1364,15 +1364,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:15b440ef0ae2af6619710274f2459d33eb4da72e161d50fcdbd2fa02a53e1382"
  },
  {
-  "function": "func_8002FF38",
-  "text": "Profile probe: this saved C scores 520 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739874.0146701,
-  "score_before": 640,
-  "score_after": 520,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cae542115d32a9bc135efafcda52fd0c88e322d9ca748057a2407fc09ce73b02"
- },
- {
   "function": "func_80016504",
   "text": "Profile probe: this saved C scores 160 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -2190,15 +2181,6 @@
   "score_before": 3612,
   "score_after": 0,
   "handoff_inputs": "085a400f7f5dab002eb4d7edb5ea763058025d54342ea32b91fcc7cf373f85b7:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d75631f4a881c8e9d69b561bfe23341407ec481495aa9f92e574674d282bdd71"
- },
- {
-  "function": "func_8002FF38",
-  "text": "Profile probe: this saved C scores 225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949943.2983701,
-  "score_before": 640,
-  "score_after": 225,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cae542115d32a9bc135efafcda52fd0c88e322d9ca748057a2407fc09ce73b02"
  },
  {
   "function": "func_8002DAB0",
@@ -7523,15 +7505,6 @@
   "score_before": 970,
   "score_after": 970,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6990f614f29a73f8949e431d933fe19e7dc58098edc70915a0de4dbb87c70e9c"
- },
- {
-  "function": "func_8002FF38",
-  "text": "Best 515 (60%): `f64 var_f2; var_f2 = 0.0; if (arg1 != 0.0) { var_f2 = arg0 / arg1; } return var_f2;`. Target: c.eq.d f14,f0 with bc1f to the div (zero path is fall-through), zero path is `jr ra; mov.d f2,f0` (return in f0), div path writes f2 then `jr ra; mov.d f0,f2`. Ours gets bc1t instead of bc1f and no jr/mov in the zero path. Tried: `if (arg1==0){var=0}else{var=div}` (765, bc1fl), early `return 0.0` with var_f2 init (640, bc1fl). Next step (untested): write the zero path as a statement that produces the mov.d f2,f0 in the delay slot, e.g. `var_f2 = 0.0; if (arg1 == 0.0) return var_f2 ...` with the division as a separate final return, or try compiler_experiments on the 515 source.\nzero-branch shapes and var_f2 init\n515 best; others 640, 765",
-  "by": "claude-haiku-179",
-  "created_at": 1798037592.074302,
-  "score_before": 640,
-  "score_after": 515,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cae542115d32a9bc135efafcda52fd0c88e322d9ca748057a2407fc09ce73b02"
  },
  {
   "function": "func_80009000",
@@ -16141,15 +16114,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0f23bd91ca737b9877b27c58e50b7ea555898f88f2ae18e975ead390bc606c3"
  },
  {
-  "function": "func_8002FF38",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127366.935004,
-  "score_before": 515,
-  "score_after": 225,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cae542115d32a9bc135efafcda52fd0c88e322d9ca748057a2407fc09ce73b02"
- },
- {
   "function": "func_800230AC",
   "text": "Profile probe: this saved C scores 45 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -21713,15 +21677,6 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "dc8027e52c0fc75794fcd9faf31a9ad0e4f3e92b8776391f5084736f1e538594:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:92d8e54b6d2e311abde07fbeba21b4cfd1be59a849d03565692e7c68200ae50e"
- },
- {
-  "function": "func_8002FF38",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 225 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288307.419053,
-  "score_before": 515,
-  "score_after": 225,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cae542115d32a9bc135efafcda52fd0c88e322d9ca748057a2407fc09ce73b02"
  },
  {
   "function": "func_80044910",
@@ -28355,5 +28310,50 @@
   "score_before": 265,
   "score_after": 50,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b972a9e027d6b6510329b538e27c3554f579d9df0b5b12b8b02029d08e0c2ba5"
+ },
+ {
+  "function": "func_8002FF38",
+  "text": "Profile probe: this saved C scores 520 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739874.0146701,
+  "score_before": 640,
+  "score_after": 520,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cae542115d32a9bc135efafcda52fd0c88e322d9ca748057a2407fc09ce73b02"
+ },
+ {
+  "function": "func_8002FF38",
+  "text": "Profile probe: this saved C scores 225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949943.2983701,
+  "score_before": 640,
+  "score_after": 225,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cae542115d32a9bc135efafcda52fd0c88e322d9ca748057a2407fc09ce73b02"
+ },
+ {
+  "function": "func_8002FF38",
+  "text": "Best 515 (60%): `f64 var_f2; var_f2 = 0.0; if (arg1 != 0.0) { var_f2 = arg0 / arg1; } return var_f2;`. Target: c.eq.d f14,f0 with bc1f to the div (zero path is fall-through), zero path is `jr ra; mov.d f2,f0` (return in f0), div path writes f2 then `jr ra; mov.d f0,f2`. Ours gets bc1t instead of bc1f and no jr/mov in the zero path. Tried: `if (arg1==0){var=0}else{var=div}` (765, bc1fl), early `return 0.0` with var_f2 init (640, bc1fl). Next step (untested): write the zero path as a statement that produces the mov.d f2,f0 in the delay slot, e.g. `var_f2 = 0.0; if (arg1 == 0.0) return var_f2 ...` with the division as a separate final return, or try compiler_experiments on the 515 source.\nzero-branch shapes and var_f2 init\n515 best; others 640, 765",
+  "by": "claude-haiku-179",
+  "created_at": 1798037592.074302,
+  "score_before": 640,
+  "score_after": 515,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cae542115d32a9bc135efafcda52fd0c88e322d9ca748057a2407fc09ce73b02"
+ },
+ {
+  "function": "func_8002FF38",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127366.935004,
+  "score_before": 515,
+  "score_after": 225,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cae542115d32a9bc135efafcda52fd0c88e322d9ca748057a2407fc09ce73b02"
+ },
+ {
+  "function": "func_8002FF38",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 225 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288307.419053,
+  "score_before": 515,
+  "score_after": 225,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cae542115d32a9bc135efafcda52fd0c88e322d9ca748057a2407fc09ce73b02"
  }
 ]
