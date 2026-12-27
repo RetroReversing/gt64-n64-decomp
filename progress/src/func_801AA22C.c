@@ -33,9 +33,7 @@ void func_801AA22C(void) {
 D_8015FDAE = *(short *) ((char *) &D_80162CE6 + 0x0);
         M2C_FIELD(D_800DB5D0, s16 *, 0x160) = 0x2;
         M2C_FIELD(D_800DB5D0, s32 *, 0) = func_801AA2EC;
-        return;
-    }
-    if (temp_v0 < 0) {
+    } else if (temp_v0 < 0) {
 
 
 *(int *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x108) = &D_801C0520;

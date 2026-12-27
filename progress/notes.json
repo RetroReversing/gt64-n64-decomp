@@ -15935,15 +15935,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:089c45a869878ff191a54ef36c78037d7db7c541d1158f6f525c2dce5af892a0"
  },
  {
-  "function": "func_801AA22C",
-  "text": "Best 3100 (saved): plain C with extern u8 *D_800DB5D0, extern u8 D_80162CA0[], extern s16 D_80162CE6, D_8015FDAE, u8 D_801C0520[], and func_801AA2EC/func_801AA134 declared as void functions. Branch: func_801A263C(0x80162CE6,1); v=func_801A27B8(1); v>0: *(s16*)(D_80162CA0+0x18) |= 2; D_8015FDAE = D_80162CE6; *(s16*)(D_800DB5D0+0x160)=2; *(u32*)D_800DB5D0 = addr; v<0: *(u32*)(D_800DB5D0+0x108)=0x801C0520; func_800017B4(0x4B90,0x4B9F); *(u32*)D_800DB5D0 = addr2; then func_801A9EF0(). Observed: the literal 0x80162CE6 compiles to ori (target uses addiu, so pass &D_80162CE6 as a symbol: gave 3200, worse); the literal branch addresses compile to lui 0x801A + ori (target lui 0x801B + addiu -0x5D14, so symbol references are needed for those). Remaining diff: ordering of the lui for the pointer stores and register choice. Next step: untested, check whether the -mips1 profile (compiler_experiments ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, as used for func_801A85E0 neighbours) closes the ordering diff before further source edits.",
-  "by": "claude-haiku-178",
-  "created_at": 1798096791.280383,
-  "score_before": 3100,
-  "score_after": 3100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:24e9331da6a2e846ff286b53ee7c3af76dbada24bfa02c06182408817874615b"
- },
- {
   "function": "func_801BFCE0",
   "text": "Best candidate scores 1510 (saved_best, revision 8fbf8dcd6212801b6b92). Not matched. Raw constant addresses (0x800DB5D0, 0x800E8835, 0x800F1410) match the target; function-symbol pointers match the lui/addiu pattern. Tried: ido-5.3 -mips1 profile (1705, worse); swapping sb/pointer store order in both arms (2345, worse); local repairs on 1510 (families narrow_widening, store_run_move, branch_polarity, signedness, address_temporary, assignment_at_use): none better. Remaining diff is scheduling: target loads *0x800DB5D0 + lui/lw before the prologue (addiu sp/sw ra), and hoists the 0x11 arg into the beqz delay slot. Next step: try a variant where the first call's argument is computed into a local before the if, or try compiler_experiments on -O2 scheduling options.\n(The best attempt is now C that does what the game does, score 1510: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-179",
@@ -17342,15 +17333,6 @@
   "score_before": 2765,
   "score_after": 2370,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f5034ab94938763d01ced7e01791b1bf57cdf956651ce905155c06b1fe07348d"
- },
- {
-  "function": "func_801AA22C",
-  "text": "Profile probe: this saved C scores 2225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2580 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127430.1572611,
-  "score_before": 2580,
-  "score_after": 2225,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:24e9331da6a2e846ff286b53ee7c3af76dbada24bfa02c06182408817874615b"
  },
  {
   "function": "func_80008128",
@@ -25255,15 +25237,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b85121a0f9059b619d472b4e07e9b04c216968587b2f7821ee6cee601331fe20"
  },
  {
-  "function": "func_801AA22C",
-  "text": "Profile probe: this saved C scores 10 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304609.130338,
-  "score_before": 380,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:24e9331da6a2e846ff286b53ee7c3af76dbada24bfa02c06182408817874615b"
- },
- {
   "function": "func_801AA55C",
   "text": "Profile probe: the attempt kept under another profile scores 660 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28330,5 +28303,32 @@
   "score_before": 590,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:859ac0ab0ba9ad28db8488382d13f25b16bad10b32e1f36a62a5f64c2f6b3cb7"
+ },
+ {
+  "function": "func_801AA22C",
+  "text": "Best 3100 (saved): plain C with extern u8 *D_800DB5D0, extern u8 D_80162CA0[], extern s16 D_80162CE6, D_8015FDAE, u8 D_801C0520[], and func_801AA2EC/func_801AA134 declared as void functions. Branch: func_801A263C(0x80162CE6,1); v=func_801A27B8(1); v>0: *(s16*)(D_80162CA0+0x18) |= 2; D_8015FDAE = D_80162CE6; *(s16*)(D_800DB5D0+0x160)=2; *(u32*)D_800DB5D0 = addr; v<0: *(u32*)(D_800DB5D0+0x108)=0x801C0520; func_800017B4(0x4B90,0x4B9F); *(u32*)D_800DB5D0 = addr2; then func_801A9EF0(). Observed: the literal 0x80162CE6 compiles to ori (target uses addiu, so pass &D_80162CE6 as a symbol: gave 3200, worse); the literal branch addresses compile to lui 0x801A + ori (target lui 0x801B + addiu -0x5D14, so symbol references are needed for those). Remaining diff: ordering of the lui for the pointer stores and register choice. Next step: untested, check whether the -mips1 profile (compiler_experiments ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, as used for func_801A85E0 neighbours) closes the ordering diff before further source edits.",
+  "by": "claude-haiku-178",
+  "created_at": 1798096791.280383,
+  "score_before": 3100,
+  "score_after": 3100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:24e9331da6a2e846ff286b53ee7c3af76dbada24bfa02c06182408817874615b"
+ },
+ {
+  "function": "func_801AA22C",
+  "text": "Profile probe: this saved C scores 2225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2580 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127430.1572611,
+  "score_before": 2580,
+  "score_after": 2225,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:24e9331da6a2e846ff286b53ee7c3af76dbada24bfa02c06182408817874615b"
+ },
+ {
+  "function": "func_801AA22C",
+  "text": "Profile probe: this saved C scores 10 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304609.130338,
+  "score_before": 380,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:24e9331da6a2e846ff286b53ee7c3af76dbada24bfa02c06182408817874615b"
  }
 ]
