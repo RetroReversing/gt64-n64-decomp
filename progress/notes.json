@@ -7239,15 +7239,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
  },
  {
-  "function": "func_80044D8C",
-  "text": "Straight-line function, no branches. Best score 365 (86%): the first draft with the same stores as the target, but it returns arg1 instead of arg1+1. Correct return is arg1+1 (target ends with `or $v0,$a1,$zero` after the increment), so that fix still needs trying. Remaining diff is only register allocation and order. Tried: named locals for the base pointers (370), u16* pointer for the halfword stores (365, no change), and returning a separate temp_a1 (395). Reassigning arg1 and returning it (415) was worse. Target order: lbu idx; lbu *arg1; addiu a1,a1,1; addu v0=a0+idx (0x10D base); sll idx*4; addu a2=a0+idx*4 (0x74/0x88/0x9C base); stores; sll idx*2; addu a2=a0+idx*2 for 0xCE/0xD8.\nfirst-draft source with same stores; return arg1 (wrong)\nscore 365, one extra addu and register differences only",
-  "by": "claude-haiku-178",
-  "created_at": 1798033385.764512,
-  "score_before": 395,
-  "score_after": 365,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:34cc7eaf8bff1ed6c9137d90c16d42acd6de2a0697b5d589446b3c4163caf6d8"
- },
- {
   "function": "func_80042B34",
   "text": "Loop over D_80199FF0 (entries of 4 bytes) comparing arg0 (s16) against ((temp_a1<<0x15)>>0x16), requiring the 0x40 field non-zero; returns 0/2/1. Original draft scores 700 under mips2. Under -mips1 (try_compiler, ido-7.1) the same source scores 210 (93%): instruction set matches better, but register allocation still differs and the target spills arg0 at entry (sw $a0,0($sp)), which the draft does not reproduce. Tried: moving the increment before the &0xFFFF (1625, worse). Next step: try reproducing the entry spill of the s16 arg (e.g. a volatile or address-taken local) under -mips1.\nmips1 profile, draft source (score 210 via try_compiler)\nregister/order diffs remain; arg0 entry spill not reproduced",
   "by": "claude-haiku-178",
@@ -28734,15 +28725,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c80d13362819ed68f901d45703020ef7537fe4a13f57c7e4b67d6a78117aaba8"
  },
  {
-  "function": "func_80044D8C",
-  "text": "Profile probe: this saved C scores 365 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328752.8440251,
-  "score_before": 860,
-  "score_after": 365,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:34cc7eaf8bff1ed6c9137d90c16d42acd6de2a0697b5d589446b3c4163caf6d8"
- },
- {
   "function": "func_80031260",
   "text": "Profile probe: this saved C scores 325 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31266,5 +31248,23 @@
   "score_before": 8847,
   "score_after": 7457,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fb06dc89df74e432ca872e2cad6709b92935484ef8b711077e4e294176a84f8f"
+ },
+ {
+  "function": "func_80044D8C",
+  "text": "Straight-line function, no branches. Best score 365 (86%): the first draft with the same stores as the target, but it returns arg1 instead of arg1+1. Correct return is arg1+1 (target ends with `or $v0,$a1,$zero` after the increment), so that fix still needs trying. Remaining diff is only register allocation and order. Tried: named locals for the base pointers (370), u16* pointer for the halfword stores (365, no change), and returning a separate temp_a1 (395). Reassigning arg1 and returning it (415) was worse. Target order: lbu idx; lbu *arg1; addiu a1,a1,1; addu v0=a0+idx (0x10D base); sll idx*4; addu a2=a0+idx*4 (0x74/0x88/0x9C base); stores; sll idx*2; addu a2=a0+idx*2 for 0xCE/0xD8.\nfirst-draft source with same stores; return arg1 (wrong)\nscore 365, one extra addu and register differences only",
+  "by": "claude-haiku-178",
+  "created_at": 1798033385.764512,
+  "score_before": 395,
+  "score_after": 365,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:34cc7eaf8bff1ed6c9137d90c16d42acd6de2a0697b5d589446b3c4163caf6d8"
+ },
+ {
+  "function": "func_80044D8C",
+  "text": "Profile probe: this saved C scores 365 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328752.8440251,
+  "score_before": 860,
+  "score_after": 365,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:34cc7eaf8bff1ed6c9137d90c16d42acd6de2a0697b5d589446b3c4163caf6d8"
  }
 ]
