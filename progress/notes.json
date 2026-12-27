@@ -15497,15 +15497,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:59e638a2dcd3d2adcb7e3811db6985493f7a0c8fa5a2d991b11b96eaa14050d7"
  },
  {
-  "function": "func_801A3FFC",
-  "text": "Best 1790 (revision 059a75ef15e053a1fe11). Using extern u8 *D_800DB5D0 fixed the global addressing (the literal 0x800DB5D0 gave the wrong lui/addiu form). Remaining diff is control flow: the target hoists the 0x4500 and 0x45FF constants above the branch on p->0x162 (addiu t1,zero,0x4500 before beqz; lhu of 0x801CB102 uses lui 0x801D + lhu -0x4EFE, not 0x801C). Tried: local s16 constants a/b (no change), extern global (1790). Next step: test the inner if as a separate guard (u16 read from 0x801CB102 via 0x801D0000-0x4EFE), or try_compiler with ido-5.3 per the compiler map.\nextern u8 *D_800DB5D0 with the outer if on p->0x162\nscore 2050 -> 1790; constants still emitted inside the branch",
-  "by": "claude-haiku-178",
-  "created_at": 1798093487.5195992,
-  "score_before": 2050,
-  "score_after": 1790,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:336644b1257fceb2ec969d42883385be71bb3c398beee1c073c26361c0688612"
- },
- {
   "function": "func_801A8C30",
   "text": "Best 1085 (62.5%) at revision dc8dee835c22ac895b4b: plain f32 copies at obj+0x40/0x44 from t6, and u8 copies at 0x82/0x85, using extern u8 *D_800DB5D0 / D_800DB5D4 and func_8000DEA8(s32, void *). Tried: extern struct {u8 *a; u8 *b;} (1650, offsets wrong, worse, revision 5b33e2b5dc999f4443d2). Remaining mismatch: the target keeps one lui 0x800e base in a1 for D_800DB5D0 (reused for the later reloads) and computes 0x800DB5D4 separately in v1; the candidate recomputes %hi(D_800DB5D0) for each use. Next step: find a C form that makes the compiler CSE the D_800DB5D0 address (e.g. read the pointer once and reuse a single base), then reorder registers.",
   "by": "claude-haiku-179",
@@ -16621,14 +16612,6 @@
   "score_before": 595,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ebb05af4ddaab4d0af993b1d65f5bc15b0b9522ee00f24f1e3cf984443d2e1d2"
- },
- {
-  "function": "func_801A3FFC",
-  "text": "Profile probe: this saved C scores 1225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127395.765043,
-  "score_before": 1790,
-  "score_after": 1225
  },
  {
   "function": "func_8003E390",
@@ -24743,15 +24726,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:08f0a94c3ef8adc50d03898d2e6b08a2ebc7f8e9b3277169dbc8a19cb943dffb"
  },
  {
-  "function": "func_801A3FFC",
-  "text": "Profile probe: this saved C scores 460 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304484.6272619,
-  "score_before": 815,
-  "score_after": 460,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:336644b1257fceb2ec969d42883385be71bb3c398beee1c073c26361c0688612"
- },
- {
   "function": "func_80043044",
   "text": "Profile probe: this saved C scores 3 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 986 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29892,14 +29866,6 @@
   "score_after": 805
  },
  {
-  "function": "func_801A3FFC",
-  "text": "Target has two stores in mode==13 arm: sh 6 to 0x80162CE8 and sh 6 to D_80162CA8. Saved score-315 C omits first and writes 0x2CE8 as value to second. Reported wrong_store on revision 9119e077a515e29ef7cc. Correcting to symbolic D_80162CE8=6; D_80162CA8=6 scores 525 under IDO 5.3 -O2 -mips1 (target materializes first address in a0 and compiler folds it), so not submitted. Initial all-family pass scored 99 children without improvement on invalid saved source. No source/profile change.",
-  "by": "manual-83c0de92c5d345da",
-  "created_at": 1798330626.694225,
-  "score_before": 315,
-  "score_after": 315
- },
- {
   "function": "func_800083F8",
   "text": "Saved 210\u2192200 via temporary_hoist_block, but saved candidate is not faithful: target branches to negu/sh to write -*sp34 when nonzero. Restoring *sp34 = -temp scores 600 solely due six extra NOPs before unreachable epilogue; no submit because score worsened. Preserve missing side effect over superficial score.",
   "by": "manual-1763c8a62cd648ec",
@@ -30533,15 +30499,6 @@
   "score_before": 885,
   "score_after": 415,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b30f9f92ba3975c9fde999509d8b02fb7ebfce1eb7d6f96350fc47bae996d88"
- },
- {
-  "function": "func_801A3FFC",
-  "text": "Verified active IDO 5.3 MIPS I score 315 to 110, attempt 395136999562. Mode is unsigned halfword 0x801CB102. For mode 13 target stores 6 to 0x80162CE8, 6 to 0x80162CA8, then 0x1234 to 0x80162D78. The previous source omitted the first store and wrote the low address bits 0x2CE8 to the second destination. A typed owner with real void callback preserves the remaining stores. The corrected chain leaves one redundant lh of 0(a0) after the first sh, with t8 vs t9 on the immediate producer and first store. Separate literal stores and local s16/u16/s32 value sharing, including comma and local-assignment forms, collapse the first address and score 515 or worse. Exact-symbol s16 cast on the chain also gives 110. Volatile first lvalue 280. IDO 7.1 on current flags gives 110 for the symbolic chain and 525 for the separate pair. Existing bounded repair chain found no improvement. A fresh approach needs to preserve the first materialized address while sharing the constant value, and preserve the observable store order.",
-  "by": "manual-4931b49d30a34776",
-  "created_at": 1798337569.441896,
-  "score_before": 315,
-  "score_after": 110,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:336644b1257fceb2ec969d42883385be71bb3c398beee1c073c26361c0688612"
  },
  {
   "function": "func_801B8A08",
@@ -34657,5 +34614,48 @@
   "created_at": 1798356661.780398,
   "score_before": 50,
   "score_after": 50
+ },
+ {
+  "function": "func_801A3FFC",
+  "text": "Best 1790 (revision 059a75ef15e053a1fe11). Using extern u8 *D_800DB5D0 fixed the global addressing (the literal 0x800DB5D0 gave the wrong lui/addiu form). Remaining diff is control flow: the target hoists the 0x4500 and 0x45FF constants above the branch on p->0x162 (addiu t1,zero,0x4500 before beqz; lhu of 0x801CB102 uses lui 0x801D + lhu -0x4EFE, not 0x801C). Tried: local s16 constants a/b (no change), extern global (1790). Next step: test the inner if as a separate guard (u16 read from 0x801CB102 via 0x801D0000-0x4EFE), or try_compiler with ido-5.3 per the compiler map.\nextern u8 *D_800DB5D0 with the outer if on p->0x162\nscore 2050 -> 1790; constants still emitted inside the branch",
+  "by": "claude-haiku-178",
+  "created_at": 1798093487.5195992,
+  "score_before": 2050,
+  "score_after": 1790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:336644b1257fceb2ec969d42883385be71bb3c398beee1c073c26361c0688612"
+ },
+ {
+  "function": "func_801A3FFC",
+  "text": "Profile probe: this saved C scores 1225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127395.765043,
+  "score_before": 1790,
+  "score_after": 1225
+ },
+ {
+  "function": "func_801A3FFC",
+  "text": "Profile probe: this saved C scores 460 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304484.6272619,
+  "score_before": 815,
+  "score_after": 460,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:336644b1257fceb2ec969d42883385be71bb3c398beee1c073c26361c0688612"
+ },
+ {
+  "function": "func_801A3FFC",
+  "text": "Target has two stores in mode==13 arm: sh 6 to 0x80162CE8 and sh 6 to D_80162CA8. Saved score-315 C omits first and writes 0x2CE8 as value to second. Reported wrong_store on revision 9119e077a515e29ef7cc. Correcting to symbolic D_80162CE8=6; D_80162CA8=6 scores 525 under IDO 5.3 -O2 -mips1 (target materializes first address in a0 and compiler folds it), so not submitted. Initial all-family pass scored 99 children without improvement on invalid saved source. No source/profile change.",
+  "by": "manual-83c0de92c5d345da",
+  "created_at": 1798330626.694225,
+  "score_before": 315,
+  "score_after": 315
+ },
+ {
+  "function": "func_801A3FFC",
+  "text": "Verified active IDO 5.3 MIPS I score 315 to 110, attempt 395136999562. Mode is unsigned halfword 0x801CB102. For mode 13 target stores 6 to 0x80162CE8, 6 to 0x80162CA8, then 0x1234 to 0x80162D78. The previous source omitted the first store and wrote the low address bits 0x2CE8 to the second destination. A typed owner with real void callback preserves the remaining stores. The corrected chain leaves one redundant lh of 0(a0) after the first sh, with t8 vs t9 on the immediate producer and first store. Separate literal stores and local s16/u16/s32 value sharing, including comma and local-assignment forms, collapse the first address and score 515 or worse. Exact-symbol s16 cast on the chain also gives 110. Volatile first lvalue 280. IDO 7.1 on current flags gives 110 for the symbolic chain and 525 for the separate pair. Existing bounded repair chain found no improvement. A fresh approach needs to preserve the first materialized address while sharing the constant value, and preserve the observable store order.",
+  "by": "manual-4931b49d30a34776",
+  "created_at": 1798337569.441896,
+  "score_before": 315,
+  "score_after": 110,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:336644b1257fceb2ec969d42883385be71bb3c398beee1c073c26361c0688612"
  }
 ]

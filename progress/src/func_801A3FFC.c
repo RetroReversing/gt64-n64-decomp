@@ -13,10 +13,10 @@ typedef struct {
     s16 active;
 } OverlayState;
 extern OverlayState *D_800DB5D0;
-extern short D_80162CA8;
+extern s16 D_80162CA8;
 extern u16 D_801CB102;
-extern short D_80162CE8;
-extern short D_80162D78;
+extern u16 D_80162CE8;
+extern u16 D_80162D78;
 void func_801A3FFC(void) {
     OverlayState *p;
 
