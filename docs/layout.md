@@ -31,7 +31,7 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801A31FC` | `0x000C85FC` | `0x801A31FC` | 168 bytes | `runtime_overlap_000C7350` | 1: [func\_801A31FC](../src/code_801A31FC/func_801A31FC.c "[[func_801A31FC]]") | 1 |
 | `code_801A32A4` | `0x000C86A4` | `0x801A32A4` | 176 bytes | `runtime_overlap_000C7350` | 1: [func\_801A32A4](../src/code_801A32A4/func_801A32A4.c "[[func_801A32A4]]") | 1 |
 | `code_801A3354` | `0x000C8754` | `0x801A3354` | 148 bytes | `runtime_overlap_000C7350` | 1: [func\_801A3354](../src/code_801A3354/func_801A3354.c "[[func_801A3354]]") | 1 |
-| `code_801A33E8` | `0x000C87E8` | `0x801A33E8` | 256 bytes | `runtime_overlap_000C7350` | 1: `func_801A33E8` | 0 |
+| `code_801A33E8` | `0x000C87E8` | `0x801A33E8` | 256 bytes | `runtime_overlap_000C7350` | 1: [func\_801A33E8](../progress/src/func_801A33E8.c "[[func_801A33E8]]") | 0 |
 | `code_801A34E8` | `0x000C88E8` | `0x801A34E8` | 180 bytes | `runtime_overlap_000C7350` | 1: [func\_801A34E8](../src/code_801A34E8/func_801A34E8.c "[[func_801A34E8]]") | 1 |
 | `code_801A359C` | `0x000C899C` | `0x801A359C` | 176 bytes | `runtime_overlap_000C7350` | 1: [func\_801A359C](../src/code_801A359C/func_801A359C.c "[[func_801A359C]]") | 1 |
 | `code_801A364C` | `0x000C8A4C` | `0x801A364C` | 148 bytes | `runtime_overlap_000C7350` | 1: [func\_801A364C](../src/code_801A364C/func_801A364C.c "[[func_801A364C]]") | 1 |

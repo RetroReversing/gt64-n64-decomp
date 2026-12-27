@@ -80,7 +80,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_800474F0_arg1` | 7 | 36 bytes | 0 | 3: `func_800474F0`, `alSynNew`, `alFxNew` |
 | `S_D_8019E960_4` | 5 | 20 bytes | 0 | 3: `func_800474F0`, `func_80047D20`, [func\_80047EFC](../src/main/func_80047EFC.c "[[func_80047EFC]]") |
 | `S_alSaveNew_arg0` | 5 | 28 bytes | 0 | 3: `alAudioFrame`, [alSaveNew](../src/main/alSaveNew.c "[[alSaveNew]]"), `alSaveParam` |
-| `S_D_8015FD68` | 4 | 4 bytes | 0 | 3: `func_80003DC8`, `func_800119B4`, `func_80011D94` |
+| `S_D_8015FD68` | 4 | 4 bytes | 0 | 3: `func_80003DC8`, [func\_800119B4](../progress/src/func_800119B4.c "[[func_800119B4]]"), `func_80011D94` |
 | `S_D_80162670` | 4 | 4 bytes | 0 | 3: `func_80025D00`, `func_80029A4C`, `func_8002A158` |
 | `S_D_8019C670` | 4 | 20 bytes | 0 | 3: `func_800451AC`, [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]"), `alAudioFrame` |
 | `S___osPfsPifRam` | 3 | 42 bytes | 0 | 3: [\_\_osPackRamReadData](../src/main/__osPackRamReadData.c "[[__osPackRamReadData]]"), [\_\_osPackRamWriteData](../src/main/__osPackRamWriteData.c "[[__osPackRamWriteData]]"), [\_\_osPfsRequestData](../src/main/__osPfsRequestData.c "[[__osPfsRequestData]]") |
@@ -258,7 +258,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80160858` | 3 | 16 bytes | 0 | 1: `func_800157A8` |
 | `S_D_80091BB0` | 3 | 12 bytes | 0 | 1: `func_800294C0` |
 | `S_D_80091BF8` | 3 | 12 bytes | 0 | 1: `func_80029F8C` |
-| `S_func_8002DFA8_arg0` | 3 | 968 bytes | 0 | 1: `func_8002DFA8` |
+| `S_func_8002DFA8_arg0` | 3 | 968 bytes | 0 | 1: [func\_8002DFA8](../progress/src/func_8002DFA8.c "[[func_8002DFA8]]") |
 | `S_D_80092D84` | 3 | 12 bytes | 0 | 1: `func_800358D0` |
 | `S_D_80092D00` | 3 | 12 bytes | 0 | 1: `func_800358D0` |
 | `S_D_80092D3C` | 3 | 12 bytes | 0 | 1: `func_800358D0` |
