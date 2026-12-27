@@ -11552,15 +11552,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3d5c0e2527fe4b30839bb8bc1125ab6bd38952061b1af35daef2338e5e2f5f08"
  },
  {
-  "function": "func_80001F44",
-  "text": "Best 3211 under the claim profile (ido-7.1 -mips2), revision ed3a47a6ca06fcd2b242. Probe (try_compiler, not recorded): ido-7.1 -O2 -mips1 gives 3051 (80.8%) on the same source, so the profile is not decisive here. Main structural gap: the target keeps the switch's running value in $s0 (saved with sw $s0 at 0x18($sp), frame 0x20, ra at 0x1c) and copies arg0 with move $s0,$a0 at the top and before each call; ours keeps it in $v1 with frame 0x18 and no s0 save, so the saved-register pattern is wrong. The jtbl_800AA3D8 data also differs (case label addresses), which follows from matching the case block order. Next step: make var_s0 live across the calls (e.g. a second variable that carries the result, or move the `var_s0 = arg0` after the if on D_800E886E), then check that the jump table entries line up with the case blocks.",
-  "by": "claude-haiku-179",
-  "created_at": 1798054740.5298402,
-  "score_before": 3211,
-  "score_after": 3211,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1526b449bf231c902dd763721b3147247d3b0d3e0eed6e1b14b5de2e1e51875c"
- },
- {
   "function": "func_80032C04",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Target is MIPS I. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 1545 (90.2%), against 3790 for the saved C. It is plain C: a do-while over `void **var_s2 = (void **)&D_801608E0` with `var_s2 += 1` (4 bytes, not += 4) and `while ((s32)var_s2 != (s32)&D_80160900)`; saves D_800DB5D0 and restores it at the end. The constants are locals (one=1.0f, fifty=50.0f, deg=180.0f, k=5.5, pi=D_800AB740), which keeps them in callee-saved registers as the target does. Corrections from the assembly: pi is the double at D_800AB740 (D_800AB744 is wrong); 0x3C0 and 0x3B8 are doubles (not f32 at 0x3C4); func_80034A10 gets (s0, (f32)dbl[0x3B8], (f32)(dbl[0x3C0] + (f64)(func_8004FD40((f32)((f64)((f32)func_8002FBE0(dbl[0x3C0], dbl[0x3B8]) / 180.0f) * pi)) * 50.0f * 1.0f)), -1). Remaining mismatch is register allocation: the target has 5.5 in $f20:$f21 and pi in $f22:$f23, ours is reversed (swapping the assignment order did not change it), plus the 0x60 frame's spill order. Next step: try declaring pi before k, or a `f64 k` local defined inside the if-block, then check the target's float constant registers.",
   "by": "claude-haiku-178",
@@ -29837,15 +29828,6 @@
   "score_after": 2
  },
  {
-  "function": "func_80001F44",
-  "text": "Saved 2057\u2192415\u2192120 via existing param_copy_local_elim and goto_shared_tail; duplicated target case10 tail preserves 12 then 24 stores. Remaining case-local register rows and jump-table target addresses; 400 continuation children did not improve with 1932 unjudged at cap.",
-  "by": "manual-d101867dc8b042c1",
-  "created_at": 1798331719.161635,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1526b449bf231c902dd763721b3147247d3b0d3e0eed6e1b14b5de2e1e51875c"
- },
- {
   "function": "func_801B70F0",
   "text": "Saved score-485 C is semantically wrong: target reads 11 bytes from incoming a0 and stores them as halfwords at 0x801CB430; saved C takes no argument and zero-fills unrelated 0x80387D7C. Candidate issue reported on revision 7f7ed86858e2f6add0f3. Faithful `s16 *dst=D_801CB430,*end=dst+11; do {*dst++=*src++;} while(dst<end);` scores 425 under IDO 5.3 -O2 -mips1. Byte-pointer form dst+=2/end=dst+22 also scores 425: compiler folds end to separate symbol, whereas target derives end from base register. Proof only reached 380 by inserting unused f32 parameter; diagnostic scaffolding not submitted. No source/profile change.",
   "by": "manual-9a369441fddd4af3",
@@ -35286,5 +35268,23 @@
   "created_at": 1798332852.516796,
   "score_before": 535,
   "score_after": 535
+ },
+ {
+  "function": "func_80001F44",
+  "text": "Best 3211 under the claim profile (ido-7.1 -mips2), revision ed3a47a6ca06fcd2b242. Probe (try_compiler, not recorded): ido-7.1 -O2 -mips1 gives 3051 (80.8%) on the same source, so the profile is not decisive here. Main structural gap: the target keeps the switch's running value in $s0 (saved with sw $s0 at 0x18($sp), frame 0x20, ra at 0x1c) and copies arg0 with move $s0,$a0 at the top and before each call; ours keeps it in $v1 with frame 0x18 and no s0 save, so the saved-register pattern is wrong. The jtbl_800AA3D8 data also differs (case label addresses), which follows from matching the case block order. Next step: make var_s0 live across the calls (e.g. a second variable that carries the result, or move the `var_s0 = arg0` after the if on D_800E886E), then check that the jump table entries line up with the case blocks.",
+  "by": "claude-haiku-179",
+  "created_at": 1798054740.5298402,
+  "score_before": 3211,
+  "score_after": 3211,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1526b449bf231c902dd763721b3147247d3b0d3e0eed6e1b14b5de2e1e51875c"
+ },
+ {
+  "function": "func_80001F44",
+  "text": "Saved 2057\u2192415\u2192120 via existing param_copy_local_elim and goto_shared_tail; duplicated target case10 tail preserves 12 then 24 stores. Remaining case-local register rows and jump-table target addresses; 400 continuation children did not improve with 1932 unjudged at cap.",
+  "by": "manual-d101867dc8b042c1",
+  "created_at": 1798331719.161635,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1526b449bf231c902dd763721b3147247d3b0d3e0eed6e1b14b5de2e1e51875c"
  }
 ]

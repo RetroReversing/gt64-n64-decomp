@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80001C10(s32, M2C_UNK);                    /* extern */
+s32 func_80001C10(s32, s32);
 extern s32 D_800E8840;
 extern s16 D_800E884C;
-extern M2C_UNK D_800E8850;
-extern M2C_UNK D_800E8858;
+extern u16 D_800E8850;
+extern u16 D_800E8858;
 extern u16 D_800E886E;
 extern s16 D_80162668;
 extern s16 D_8016266A;
@@ -51,12 +51,12 @@ s32 func_80001F44(s32 arg0) {
     case 2:
     case 3:
         D_800E8840 = 1;
-        M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
+        D_800E8858 = (u16) D_800E8850;
         arg0 = func_80001C10(arg0, 1);
         break;
     case 8:
         D_800E8840 = 1;
-        M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
+        D_800E8858 = (u16) D_800E8850;
         temp_v0 = func_80001C10(arg0, 1);
         var_v1 = 0x18;
         D_80162668 = 0x18;
@@ -65,8 +65,8 @@ s32 func_80001F44(s32 arg0) {
         break;
     case 4:
         D_800E8840 = 2;
-        M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
-        M2C_FIELD(&D_800E8858, u16 *, 2) = (u16) M2C_FIELD(&D_800E8850, u16 *, 2);
+        D_800E8858 = (u16) D_800E8850;
+        *(u16 *)((u32)&D_800E8858 + 2) = (u16) *(u16 *)((u32)&D_800E8850 + 2);
         temp_v0_2 = func_80001C10(arg0, 2);
         D_80162668 = 8;
         arg0 = temp_v0_2;
@@ -74,14 +74,14 @@ s32 func_80001F44(s32 arg0) {
         break;
     case 5:
         D_800E8840 = 1;
-        M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
-        M2C_FIELD(&D_800E8858, u16 *, 2) = (u16) M2C_FIELD(&D_800E8850, u16 *, 2);
+        D_800E8858 = (u16) D_800E8850;
+        *(u16 *)((u32)&D_800E8858 + 2) = (u16) *(u16 *)((u32)&D_800E8850 + 2);
         arg0 = func_80001C10(arg0, 2);
         break;
     case 9:
         D_800E8840 = 2;
-        M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
-        M2C_FIELD(&D_800E8858, u16 *, 2) = (u16) M2C_FIELD(&D_800E8850, u16 *, 2);
+        D_800E8858 = (u16) D_800E8850;
+        *(u16 *)((u32)&D_800E8858 + 2) = (u16) *(u16 *)((u32)&D_800E8850 + 2);
         temp_v0_3 = func_80001C10(arg0, 2);
         var_v1 = 0xC;
         D_80162668 = 0xC;
@@ -90,14 +90,13 @@ s32 func_80001F44(s32 arg0) {
           break;
     case 10:
         D_800E8840 = 2;
-        M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
-        M2C_FIELD(&D_800E8858, u16 *, 2) = (u16) M2C_FIELD(&D_800E8850, u16 *, 2);
+        D_800E8858 = (u16) D_800E8850;
+        *(u16 *)((u32)&D_800E8858 + 2) = (u16) *(u16 *)((u32)&D_800E8850 + 2);
         temp_v0_4 = func_80001C10(arg0, 2);
         var_v1 = 0xC;
-        D_80162668 = 0xC;
+        D_80162668 = var_v1;
         arg0 = temp_v0_4;
-D_8016266A = 12;
-        D_8016266A = 24;
+        D_8016266A = var_v1;
         break;
     }
     return arg0;
