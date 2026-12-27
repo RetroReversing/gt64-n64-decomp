@@ -122083,6 +122083,92 @@
    "vram": 2147618036,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_80041B7C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "185711aa025aa878dfaeed29c61053b1acc371d69eeaafe46d5812cad8df9ec2",
+   "recorded_at": 1798338874.855785,
+   "attempt_id": 395136999598,
+   "source_sha256": "cbd6caf87faddb5c1a83eeb48725c221e6d31115a38aa301b03cc40fd1928191",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "13359cd5061ece4a8300876d36e2da3ff87c3146925fddbc224b00ab383ca164",
+   "relocations_sha256": "3fd03a7bf9e7b56f0911a8a2b31d547ef9c61fec74e8dc9a8075aabfc88fb514",
+   "vram": 2147752828,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -123463,7 +123549,8 @@
   "ffe5e765f234ff5e4339a897c56a246b82c9c8d25b4d7a0703b39830cc67a88d": "typedef void (*Callback)(void);\n\ntypedef struct {\n    u8 data[0x20];\n} OverlayEntry;\n\ntypedef struct {\n    u16 state;\n    u16 ready;\n    u16 amount;\n    u16 counter;\n    OverlayEntry *table;\n    OverlayEntry *selected;\n} OverlaySelection;\n\ntypedef struct {\n    Callback callback;\n    u8 pad04[0x11C];\n    OverlaySelection selection;\n} OverlayState;\n\nextern OverlayState *D_800DB5D0;\nvoid func_801BF288(void);\nvoid func_801BF020(void);\nvoid *func_800015C0(Callback, u32, s32);\n\nvoid func_801BEF3C(void) {\n    OverlaySelection *selection = &D_800DB5D0->selection;\n    s32 index = (selection->state = 0);\n\n    selection->ready = 0;\n    selection->amount = 0;\n    selection->counter = 0;\n    selection->selected = &selection->table[(u16)index];\n    func_800015C0(func_801BF288, 0x4100, 1);\n    D_800DB5D0->callback = func_801BF020;\n}\n",
   "0e64de7c0da16ae735b421324a06b80e39cb19ce7dd482c8e9f6a3420f8fedee": "typedef void (*Callback)(void);\n\ntypedef struct {\n    u8 data[0x20];\n} OverlayEntry;\n\ntypedef struct {\n    u16 state;\n    u16 ready;\n    u16 amount;\n    u16 counter;\n    OverlayEntry *table;\n    OverlayEntry *selected;\n} OverlaySelection;\n\ntypedef struct OverlayState {\n    Callback callback;\n    u8 pad04[8];\n    struct OverlayState *child;\n    u8 pad10[0xC];\n    OverlayEntry *table;\n    u8 pad20[0x100];\n    OverlaySelection selection;\n} OverlayState;\n\nextern OverlayState *D_800DB5D0;\nextern OverlayState *D_800DB5D4;\nextern s16 D_8015FC0C;\nvoid func_801BEA28(void);\n\nvoid func_801BE9D8(void) {\n    OverlaySelection *selection;\n\n    if (D_8015FC0C == -4) {\n        selection = &D_800DB5D0->selection;\n        D_800DB5D4 = D_800DB5D0->child;\n        D_800DB5D4->table = selection->table;\n        D_800DB5D0->callback = func_801BEA28;\n    }\n}\n",
   "5fb1aa51db018327b4b6c339d2778a10f9f1af1132b5020d7d69695c18727ee3": "typedef struct IndexSource {\n    u8 pad0[0x10];\n    u16 index;\n} IndexSource;\n\ntypedef struct MotionState {\n    IndexSource *source;\n    u8 pad4[0x10C];\n    f64 input;\n    u8 pad118[0x40];\n    f64 value;\n    u8 pad160[0x18];\n    s16 mode;\n    u8 pad17A[6];\n    f64 scale;\n} MotionState;\n\nf64 func_8003741C(f64, s32, s32);\n\nvoid func_80034048(MotionState *state) {\n    s16 mode = state->mode;\n    f32 narrowed = (f32)state->input;\n    f64 value;\n    f64 magnitude;\n\n    if (mode >= 3) {\n        func_8003741C((f64)narrowed, mode - 1, state->source->index);\n        state->mode--;\n        state->scale *= 0.5;\n    } else if (mode == 2) {\n        state->mode = 1;\n    } else if (mode == 1) {\n        value = state->value;\n        if (value < 0.0) {\n            magnitude = -value;\n        } else {\n            magnitude = value;\n        }\n        if (magnitude <= 1.0) {\n            state->mode = 0;\n        }\n    }\n}\n",
-  "8fd3f3b63762a08c90833d437cb7423e389ea07aa47ac281cffa3c42948bf0a6": "/* its saved C fitted to the target by autopilot */\n/* its saved C fitted to the target by autopilot */\nextern void *D_800DB5D0;\nextern void *D_800DB5D4;\nvoid func_8000DEA8(u8);\nvoid func_8000BFFC(void);\n\nvoid func_80020CF4(void) {\n    void *b;\n\n    D_800DB5D4 = *(void **)((u8 *)*(void **)((u8 *)D_800DB5D0 + 0xC) + 0xC);\n\n*(int *) ((char *) &D_800DB5D4 + 0x0) = *(void **)((u8 *)D_800DB5D4 + 0xC);\n    *(u16 *)((u8 *)D_800DB5D0 + 0x120) = (u16)(u32)*(f32 *)((u8 *)*(int *) ((char *) &D_800DB5D4 + 0x0) + 0x15C);\n    *(u16 *)((u8 *)D_800DB5D0 + 0x122) = *(u16 *)((u8 *)D_800DB5D0 + 0x120) / 100;\n    *(u16 *)((u8 *)D_800DB5D0 + 0x120) = *(u16 *)((u8 *)D_800DB5D0 + 0x120) - *(u16 *)((u8 *)D_800DB5D0 + 0x122) * 100;\n    *(u16 *)((u8 *)D_800DB5D0 + 0x124) = *(u16 *)((u8 *)D_800DB5D0 + 0x120) / 10;\n    *(u16 *)((u8 *)D_800DB5D0 + 0x120) = *(u16 *)((u8 *)D_800DB5D0 + 0x120) - *(u16 *)((u8 *)D_800DB5D0 + 0x124) * 10;\n    *(u16 *)((u8 *)D_800DB5D0 + 0x126) = *(u16 *)((u8 *)D_800DB5D0 + 0x120);\n    func_8000DEA8(1);\n    func_8000BFFC();\n}\n"
+  "8fd3f3b63762a08c90833d437cb7423e389ea07aa47ac281cffa3c42948bf0a6": "/* its saved C fitted to the target by autopilot */\n/* its saved C fitted to the target by autopilot */\nextern void *D_800DB5D0;\nextern void *D_800DB5D4;\nvoid func_8000DEA8(u8);\nvoid func_8000BFFC(void);\n\nvoid func_80020CF4(void) {\n    void *b;\n\n    D_800DB5D4 = *(void **)((u8 *)*(void **)((u8 *)D_800DB5D0 + 0xC) + 0xC);\n\n*(int *) ((char *) &D_800DB5D4 + 0x0) = *(void **)((u8 *)D_800DB5D4 + 0xC);\n    *(u16 *)((u8 *)D_800DB5D0 + 0x120) = (u16)(u32)*(f32 *)((u8 *)*(int *) ((char *) &D_800DB5D4 + 0x0) + 0x15C);\n    *(u16 *)((u8 *)D_800DB5D0 + 0x122) = *(u16 *)((u8 *)D_800DB5D0 + 0x120) / 100;\n    *(u16 *)((u8 *)D_800DB5D0 + 0x120) = *(u16 *)((u8 *)D_800DB5D0 + 0x120) - *(u16 *)((u8 *)D_800DB5D0 + 0x122) * 100;\n    *(u16 *)((u8 *)D_800DB5D0 + 0x124) = *(u16 *)((u8 *)D_800DB5D0 + 0x120) / 10;\n    *(u16 *)((u8 *)D_800DB5D0 + 0x120) = *(u16 *)((u8 *)D_800DB5D0 + 0x120) - *(u16 *)((u8 *)D_800DB5D0 + 0x124) * 10;\n    *(u16 *)((u8 *)D_800DB5D0 + 0x126) = *(u16 *)((u8 *)D_800DB5D0 + 0x120);\n    func_8000DEA8(1);\n    func_8000BFFC();\n}\n",
+  "cbd6caf87faddb5c1a83eeb48725c221e6d31115a38aa301b03cc40fd1928191": "#define FLD(type, base, off) (*(type *)((u8 *)(base) + (off)))\ntypedef struct { s32 words[0x10]; } Block64;\nextern u8 *D_800DB5D0;\nextern u8 *D_800DB5D4;\nvoid func_80041B7C(void *arg0, s16 arg1, f64 arg2, f64 arg4, f64 arg6, Block64 *arg8) {\n    FLD(f64, arg0, 8) = arg2;\n    FLD(f64, arg0, 0x10) = arg4;\n    FLD(f64, arg0, 0x18) = arg6;\n    FLD(u16, D_800DB5D0, 0x22) = FLD(u16, D_800DB5D4, 0x22);\n    FLD(f32, D_800DB5D0, 0x58) = 1.0f;\n    FLD(s16, D_800DB5D0, 0x74) = 15;\n    FLD(s32, D_800DB5D0, 0x1C) = 0;\n    *(Block64 *)(D_800DB5D0 + 0x88) = *arg8;\n    FLD(s32, D_800DB5D0, 0x108) = 0;\n    FLD(s8, D_800DB5D0, 0x80) = 0x30;\n    FLD(s16, D_800DB5D0, 0x76) = arg1;\n    FLD(u8, D_800DB5D0, 0x118) |= 0x80;\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
