@@ -126573,6 +126573,92 @@
    "vram": 2149238476,
    "unit": "code_801AC6CC",
    "mode": "rom"
+  },
+  "func_80041ACC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "185711aa025aa878dfaeed29c61053b1acc371d69eeaafe46d5812cad8df9ec2",
+   "recorded_at": 1798347616.339838,
+   "attempt_id": 395136999808,
+   "source_sha256": "25d329372d6fc76739d57aab951845edfb4eb985dcfdf034088c72c3a856bb0e",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "a6fd233a2fc601690e8427751494befe3a3b0373171ac78f298a5468de5993ba",
+   "relocations_sha256": "bd149cee3e53fafafabaa164824ab3b27ee4df7ed8a363d03faa7b52101cdf96",
+   "vram": 2147752652,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -128005,7 +128091,8 @@
   "4a8ba3d2c9c145a17eed8594e13e817237f2ba42c860c311ed39027856ef64da": "void func_8000DEA8(s32);\nvoid func_8000BFFC(void);\n\nvoid func_801C0378(void) {\n    func_8000DEA8(1);\n    func_8000BFFC();\n}",
   "c907f6e404b480fa573c1ad8296f7b0da5f91d529015371574ceebbd1ab1f630": "typedef struct { void (*unk0)(void); u8 pad4[0x18]; s32 unk1C; u16 unk20; } S;\nextern S *D_800DB5D0;\nvoid D_8000172C(void);\nvoid func_8000DEA8(s32);\nvoid func_8000BFFC(void);\n\nvoid func_801ACBC0(void) {\n    D_800DB5D0->unk1C -= 16.0;\n    if (D_800DB5D0->unk1C <= 0) {\n        D_800DB5D0->unk0 = D_8000172C;\n        D_800DB5D0->unk20 |= 1;\n    } else {\n        func_8000DEA8(1);\n        func_8000BFFC();\n    }\n}\n",
   "9945ad17fb95d940bd7470c0fe18e810e3dc1c11ecddc882ca8a36eace3f6e8a": "typedef struct { void (*unk0)(void); u8 pad4[0x18]; s32 unk1C; u16 unk20; } S;\nextern S *D_800DB5D0;\nvoid D_8000172C(void);\nvoid func_8000DEA8(s32);\nvoid func_8000BFFC(void);\n\nvoid func_801ACF1C(void) {\n    D_800DB5D0->unk1C -= 16.0;\n    if (D_800DB5D0->unk1C <= 0) {\n        D_800DB5D0->unk0 = D_8000172C;\n        D_800DB5D0->unk20 |= 1;\n    } else {\n        func_8000DEA8(1);\n        func_8000BFFC();\n    }\n}\n",
-  "de5d6624f7962302289472ed1410f474936cd2d780d89829c87189663f2aff81": "typedef struct {\n    void (*update)(void);\n    u8 pad04[0x11C];\n    s16 selection;\n} MenuOwner;\ntypedef struct {\n    s32 image;\n    s16 x;\n    s16 y;\n} MenuDraw;\nextern MenuOwner *D_800DB5D0;\nextern u16 D_800E8870;\nextern u16 D_80162D78;\nextern u16 D_80162CE8;\nextern s16 D_80162CA8;\nextern u16 D_80093790;\nextern void func_801ABDF0(void);\nextern void func_8000CF80(s32, s32, s32, u16, s16);\nextern MenuDraw D_80093850[];\n\nvoid func_801AC6CC(void) {\n    MenuOwner *owner = D_800DB5D0;\n    MenuDraw *entry;\n\n    if (owner->selection == 0) {\n        D_800E8870 = 0;\n        if (D_80162D78 != 0x1234) {\n            D_80162CA8 = D_80162CE8 = 3;\n        }\n        owner->update = func_801ABDF0;\n    }\n    entry = &D_80093850[D_80093790];\n    func_8000CF80(entry[525].image, entry[525].x, entry[525].y, 6, 9);\n}\n"
+  "de5d6624f7962302289472ed1410f474936cd2d780d89829c87189663f2aff81": "typedef struct {\n    void (*update)(void);\n    u8 pad04[0x11C];\n    s16 selection;\n} MenuOwner;\ntypedef struct {\n    s32 image;\n    s16 x;\n    s16 y;\n} MenuDraw;\nextern MenuOwner *D_800DB5D0;\nextern u16 D_800E8870;\nextern u16 D_80162D78;\nextern u16 D_80162CE8;\nextern s16 D_80162CA8;\nextern u16 D_80093790;\nextern void func_801ABDF0(void);\nextern void func_8000CF80(s32, s32, s32, u16, s16);\nextern MenuDraw D_80093850[];\n\nvoid func_801AC6CC(void) {\n    MenuOwner *owner = D_800DB5D0;\n    MenuDraw *entry;\n\n    if (owner->selection == 0) {\n        D_800E8870 = 0;\n        if (D_80162D78 != 0x1234) {\n            D_80162CA8 = D_80162CE8 = 3;\n        }\n        owner->update = func_801ABDF0;\n    }\n    entry = &D_80093850[D_80093790];\n    func_8000CF80(entry[525].image, entry[525].x, entry[525].y, 6, 9);\n}\n",
+  "25d329372d6fc76739d57aab951845edfb4eb985dcfdf034088c72c3a856bb0e": "typedef union Transform64 {\n    s32 words[16];\n    s64 align;\n} Transform64;\n\ntypedef struct SceneState {\n    u8 pad00[0x40];\n    f64 x;\n    f64 y;\n    f64 z;\n    u8 pad58[0x30];\n    Transform64 transform;\n} SceneState;\n\nvoid guMtxXFML(Transform64 *, f32, f32, f32, f32 *, f32 *, f32 *);\n\nvoid func_80041ACC(SceneState *dest, SceneState *src, f32 x, f32 y, f32 z) {\n    f32 offsetX;\n    f32 offsetY;\n    f32 offsetZ;\n\n    guMtxXFML(&src->transform, x, y, z, &offsetX, &offsetY, &offsetZ);\n    dest->x = src->x + (f64)offsetX;\n    dest->y = src->y + (f64)offsetY;\n    dest->z = src->z + (f64)offsetZ;\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"

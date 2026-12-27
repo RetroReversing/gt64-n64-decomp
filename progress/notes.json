@@ -3578,15 +3578,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b18f4a45798f5b35c782c6a68d4d4d8be66837f3f3f6070b3127118070412c2"
  },
  {
-  "function": "func_80041ACC",
-  "text": "Profile probe: this saved C scores 2453 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 4881 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950008.414098,
-  "score_before": 4881,
-  "score_after": 2453,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
- },
- {
   "function": "func_8002335C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1145 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7399,15 +7390,6 @@
   "score_before": 1750,
   "score_after": 1495,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c066667ae8d5d0a8a6ad87f66a344edd1834255d46a844d795c8a58b2677aece"
- },
- {
-  "function": "func_80041ACC",
-  "text": "Calls guMtxXFML(arg1+0x88, x, y, z, &sp34, &sp30, &sp2C) then adds the three results to arg1's f64 fields at 0x40/0x48/0x50 into arg0's. Best 2975 (32%): f32 params arg2/arg3 and s32 arg4 (z), with the output pointers as f32 locals. Target ABI: arg2/arg3 arrive in $a2/$a3 and go through $f12/$f14 (mtc1 at entry); the call passes them as int bits in $a1/$a2 (mfc1), z is loaded from 0x48(sp) into $a3 with no conversion. Tried s32 params (3520), a union for the bit copy (3705, the extra locals grow the frame to 0x40). Remaining: the target reads the f64 fields as lwc1 pairs with add.d and stores them as swc1 pairs, which we do not reproduce (ldc1/sdc1 in ours). Next step: find a prototype for guMtxXFML that makes the float arguments go through int registers without a conversion, and read the 0x40..0x57 fields as word pairs.\nf32 params with guMtxXFML prototype (f32 x, f32 y, s32 z)\n2975, the best so far",
-  "by": "claude-haiku-178",
-  "created_at": 1798034479.754827,
-  "score_before": 4881,
-  "score_after": 2975,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
  },
  {
   "function": "func_80042780",
@@ -17187,15 +17169,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66bbf3bcbaee5d7fac4848f86dacd6ba5fa627cc9bf84f9fd5e43008ccd8603b"
  },
  {
-  "function": "func_80041ACC",
-  "text": "Profile probe: this saved C scores 640 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127422.659589,
-  "score_before": 2975,
-  "score_after": 640,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
- },
- {
   "function": "func_801BF33C",
   "text": "Profile probe: this saved C scores 1295 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22377,15 +22350,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66bbf3bcbaee5d7fac4848f86dacd6ba5fa627cc9bf84f9fd5e43008ccd8603b"
  },
  {
-  "function": "func_80041ACC",
-  "text": "Profile probe: the attempt kept under another profile scores 625 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 2975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288383.3284218,
-  "score_before": 2975,
-  "score_after": 625,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
- },
- {
   "function": "func_80042780",
   "text": "Profile probe: this saved C scores 95 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 1460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25047,15 +25011,6 @@
   "score_before": 900,
   "score_after": 140,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76ebc270ff22b0ead25fb099af5787120feab3f81171625eead05e3880eb82bd"
- },
- {
-  "function": "func_80041ACC",
-  "text": "Profile probe: the attempt kept under another profile scores 625 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 2470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304564.229145,
-  "score_before": 2470,
-  "score_after": 625,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
  },
  {
   "function": "func_800301D0",
@@ -28942,15 +28897,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63b41886d96f0b1128a985212567b6127acf369b5d21fed768913f95c3b9a838"
  },
  {
-  "function": "func_80041ACC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1508 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1988 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328771.7918952,
-  "score_before": 1988,
-  "score_after": 1508,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
- },
- {
   "function": "func_800380A0",
   "text": "Profile probe: this saved C scores 815 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 1110 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31060,14 +31006,6 @@
   "score_after": 430
  },
  {
-  "function": "func_80041ACC",
-  "text": "Target uses a0 destination pointer, a1 source pointer, a2/a3 raw float inputs, and stack third float, passed to guMtxXFML; draft takes last input as s32 and M2C_BITWISE numerically converts it, so wrong_value reported. Changing it to f32 and passing directly scores 2673 under IDO 5.3 -O2 -mips1 vs invalid saved 1988. Proof child 1889 inserts an unused f32 before source pointer, shifting target a1 to a2 and breaking ABI; rejected. Target then adds three transformed f32 results to source f64 coordinates at +0x40/+0x48/+0x50. No profile change or save.",
-  "by": "manual-bb5054f98d22454f",
-  "created_at": 1798341797.324871,
-  "score_before": 1988,
-  "score_after": 1988
- },
- {
   "function": "func_80007E60",
   "text": "Target waits while frame equals either matched VI framebuffer getter; each iteration rechecks getter, registers a stack Node with queue, receives message, removes Node, increments shared D_80066914, then rechecks both getters. Saved draft allocates only one s32 for Node even though matched 80007944 writes two pointers, s32 and s16; also declares framebuffer getters as taking/returning integers. Issue reported. ABI-correct Node and pointer-getter reconstruction scores 2019 vs saved 1529 under IDO 5.3 -O2 -mips1. Proof 581 improperly introduces function-local static D_80066914 shadowing the shared global and cannot be submitted. Preserve shared global, node size, call order and message side effects. No profile change.",
   "by": "manual-529972986c924e23",
@@ -31775,5 +31713,67 @@
   "score_before": 1110,
   "score_after": 515,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ccbeca64ee9dde307232ccd78369a4188fd848e82668c1f136eb7bed9306fa90"
+ },
+ {
+  "function": "func_80041ACC",
+  "text": "Profile probe: this saved C scores 2453 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 4881 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950008.414098,
+  "score_before": 4881,
+  "score_after": 2453,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
+ },
+ {
+  "function": "func_80041ACC",
+  "text": "Calls guMtxXFML(arg1+0x88, x, y, z, &sp34, &sp30, &sp2C) then adds the three results to arg1's f64 fields at 0x40/0x48/0x50 into arg0's. Best 2975 (32%): f32 params arg2/arg3 and s32 arg4 (z), with the output pointers as f32 locals. Target ABI: arg2/arg3 arrive in $a2/$a3 and go through $f12/$f14 (mtc1 at entry); the call passes them as int bits in $a1/$a2 (mfc1), z is loaded from 0x48(sp) into $a3 with no conversion. Tried s32 params (3520), a union for the bit copy (3705, the extra locals grow the frame to 0x40). Remaining: the target reads the f64 fields as lwc1 pairs with add.d and stores them as swc1 pairs, which we do not reproduce (ldc1/sdc1 in ours). Next step: find a prototype for guMtxXFML that makes the float arguments go through int registers without a conversion, and read the 0x40..0x57 fields as word pairs.\nf32 params with guMtxXFML prototype (f32 x, f32 y, s32 z)\n2975, the best so far",
+  "by": "claude-haiku-178",
+  "created_at": 1798034479.754827,
+  "score_before": 4881,
+  "score_after": 2975,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
+ },
+ {
+  "function": "func_80041ACC",
+  "text": "Profile probe: this saved C scores 640 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127422.659589,
+  "score_before": 2975,
+  "score_after": 640,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
+ },
+ {
+  "function": "func_80041ACC",
+  "text": "Profile probe: the attempt kept under another profile scores 625 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 2975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288383.3284218,
+  "score_before": 2975,
+  "score_after": 625,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
+ },
+ {
+  "function": "func_80041ACC",
+  "text": "Profile probe: the attempt kept under another profile scores 625 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 2470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304564.229145,
+  "score_before": 2470,
+  "score_after": 625,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
+ },
+ {
+  "function": "func_80041ACC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1508 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1988 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328771.7918952,
+  "score_before": 1988,
+  "score_after": 1508,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
+ },
+ {
+  "function": "func_80041ACC",
+  "text": "Target uses a0 destination pointer, a1 source pointer, a2/a3 raw float inputs, and stack third float, passed to guMtxXFML; draft takes last input as s32 and M2C_BITWISE numerically converts it, so wrong_value reported. Changing it to f32 and passing directly scores 2673 under IDO 5.3 -O2 -mips1 vs invalid saved 1988. Proof child 1889 inserts an unused f32 before source pointer, shifting target a1 to a2 and breaking ABI; rejected. Target then adds three transformed f32 results to source f64 coordinates at +0x40/+0x48/+0x50. No profile change or save.",
+  "by": "manual-bb5054f98d22454f",
+  "created_at": 1798341797.324871,
+  "score_before": 1988,
+  "score_after": 1988
  }
 ]
