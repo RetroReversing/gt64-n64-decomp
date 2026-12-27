@@ -7445,15 +7445,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0d50c37d6fbc4b4d92d27e0794c3580c39efb1d7ed7697970ba80ed95b5a7da"
  },
  {
-  "function": "func_80046D28",
-  "text": "Best 155 (96.8%). Only register allocation differs: target puts the else-branch constant 1 in $a2 and the pointer temp in $v1; ours uses $a3 and $v0. Tried with no change: named u16 one = 1 local, declaration reorder. try_local_repairs: u16 cnt gives 175, s32 cnt gives 155 (best). Next step: try_local_repairs on the 155 revision with families masked_local_narrow/mask_local_retype and a separate b3 declared after cnt, or write the second byte read into a fresh u8 local so the pointer lifetime changes.",
-  "by": "claude-haiku-178",
-  "created_at": 1798035631.944273,
-  "score_before": 855,
-  "score_after": 155,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:396232887844dfd22b51e04cfb2947b1fa1c0a2b7d7fe7cf24fe2e807c8aa1c2"
- },
- {
   "function": "func_80043114",
   "text": "Under ido-5.3 -O2 -mips1 (try_compiler, not recorded) the current C scores 190 (96.6%); under the project ido-7.1 -mips2 it scores 1245 (saved). The mips1 branch layout (plain beqz/b with delay-slot addiu) matches the target, so -mips1 looks like the right profile for this function. Remaining mismatch under mips1: target keeps const 1 in $s0 for both D_8019A088/D_8019A08A stores and flag (=1 / =0) in $s1; the sltu $v0,$zero,$s1 + beqz $v0 test on flag is missing (ours does beqz $s0 directly); 'u32 flag' and 'if (flag > 0)' gave the same 190. Tried: s32 flag (385), flag set to 0 then 1 (545), u32 flag (190). Next step: find a source form that materialises (flag != 0) as sltu (e.g. a boolean expression stored in a temp), or check whether the loop's (u32)entry[0x60]>>31 and the i*0x1C index change the register pick.",
   "by": "claude-haiku-179",
@@ -28969,15 +28960,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0d50c37d6fbc4b4d92d27e0794c3580c39efb1d7ed7697970ba80ed95b5a7da"
  },
  {
-  "function": "func_80046D28",
-  "text": "Profile probe: this saved C scores 155 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 1415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328792.230761,
-  "score_before": 1415,
-  "score_after": 155,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:396232887844dfd22b51e04cfb2947b1fa1c0a2b7d7fe7cf24fe2e807c8aa1c2"
- },
- {
   "function": "func_801B3138",
   "text": "Profile probe: this saved C scores 830 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31775,5 +31757,23 @@
   "created_at": 1798341797.324871,
   "score_before": 1988,
   "score_after": 1988
+ },
+ {
+  "function": "func_80046D28",
+  "text": "Best 155 (96.8%). Only register allocation differs: target puts the else-branch constant 1 in $a2 and the pointer temp in $v1; ours uses $a3 and $v0. Tried with no change: named u16 one = 1 local, declaration reorder. try_local_repairs: u16 cnt gives 175, s32 cnt gives 155 (best). Next step: try_local_repairs on the 155 revision with families masked_local_narrow/mask_local_retype and a separate b3 declared after cnt, or write the second byte read into a fresh u8 local so the pointer lifetime changes.",
+  "by": "claude-haiku-178",
+  "created_at": 1798035631.944273,
+  "score_before": 855,
+  "score_after": 155,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:396232887844dfd22b51e04cfb2947b1fa1c0a2b7d7fe7cf24fe2e807c8aa1c2"
+ },
+ {
+  "function": "func_80046D28",
+  "text": "Profile probe: this saved C scores 155 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 1415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328792.230761,
+  "score_before": 1415,
+  "score_after": 155,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:396232887844dfd22b51e04cfb2947b1fa1c0a2b7d7fe7cf24fe2e807c8aa1c2"
  }
 ]
