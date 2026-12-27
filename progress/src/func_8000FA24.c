@@ -31,8 +31,13 @@ extern M2C_UNK D_8015FD58;
 extern s16 D_8015FD60;
 extern s16 D_8015FD62;
 extern s16 D_8015FD64;
-extern M2C_UNK D_801608E0;
-extern M2C_UNK D_80160900;
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+} D_801608E0_rec;
+extern D_801608E0_rec D_801608E0[2];
 extern M2C_UNK func_8000FBC0;
 extern M2C_UNK func_8001F4FC;
 extern M2C_UNK func_8002D110;
@@ -40,21 +45,17 @@ extern M2C_UNK func_8002D2FC;
 extern M2C_UNK func_80032C04;
 
 void func_8000FA24(void) {
-    M2C_UNK *var_v0;
-
+    s32 i;
     D_8015FC38 = -1;
     D_8015FC3A = 1;
     M2C_FIELD(&D_800F1450, s16 *, 0) = 0;
     M2C_FIELD(&D_800F1450, s16 *, 2) = 0;
-    var_v0 = &D_801608E0;
-    __repair_rows: {
-        var_v0 += 0x10;
-        M2C_FIELD(var_v0, s32 *, -0xC) = 0;
-        M2C_FIELD(var_v0, s32 *, -8) = 0;
-        M2C_FIELD(var_v0, s32 *, -4) = 0;
-        M2C_FIELD(var_v0, s32 *, -0x10) = 0;
+    for (i = 0; i < 2; i++) {
+        D_801608E0[i].unk4 = 0;
+        D_801608E0[i].unk8 = 0;
+        D_801608E0[i].unkC = 0;
+        D_801608E0[i].unk0 = 0;
     }
-if (var_v0 != &D_80160900) goto __repair_rows;
     func_80025EA8(D_800E8868 - 1);
     D_8015FD60 = 0;
     D_8015FD62 = 0;
