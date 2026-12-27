@@ -7425,15 +7425,6 @@
   "score_after": 2043
  },
  {
-  "function": "func_800450B8",
-  "text": "func_800450B8 best 1059 (ido). Target keeps arg1+1 in $s2 across the jal and returns it; candidate spills it to 0x30($sp). Local repairs (6 families) and the variants above did not change the spill. Untested: return pointer recomputed from arg1 after the call.\n(The best attempt is now C that does what the game does, score 1059: the lower-scoring C before it doesn't.)\nEarly-return form took 1709 -> 1059. Also tried: swapping s2/val declaration order, swapping init order, s2 += 1, (void *) cast on return, val taken from arg1[1], renaming val to cnt, for-loop variants. All equal or worse; 1059 remains best.\nStill 1059. Target saves ra/s2/s1/s0 at 0x34..0x28 and keeps s2 in $s2 across the call; the candidate spills s2 to 0x30($sp) and saves only ra/s1/s0.",
-  "by": "claude-haiku-178",
-  "created_at": 1798036070.919759,
-  "score_before": 1709,
-  "score_after": 1059,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5e97bbc9d81fdd764411c69d9a9f2ab93fe7a2ab234d47cd882ebb6835023500"
- },
- {
   "function": "func_800456B0",
   "text": "Best saved: 5 (99.9%). Only difference left is the frame size: ours addiu $sp,-0x48 with the arg spill at 0x48(sp) and sp30 at 0x34; target -0x38, spill at 0x38, sp30 at 0x30. Key form: mips2 (the target uses beql/bnel), so compile_and_diff is the right path. Variants tried: var_v0 + return via it (417), temp_v0 removed (7 and 422 with the other shapes), sp30 as s32 (422). try_local_repairs(stack_padding, spill_normalization) found no untried repairs. Next step: find what adds 16 bytes to the frame (maybe a different outgoing-argument count, or sp30 declared after var_v1); untested.",
   "by": "claude-haiku-179",
@@ -28843,15 +28834,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:237703b102234f24f5a41b979aa8139d049a84a9b4f46e1765f16cf8c572607b"
  },
  {
-  "function": "func_800450B8",
-  "text": "Profile probe: this saved C scores 1058 under ido-5.3 -g3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 1284 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328811.545716,
-  "score_before": 1284,
-  "score_after": 1058,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5e97bbc9d81fdd764411c69d9a9f2ab93fe7a2ab234d47cd882ebb6835023500"
- },
- {
   "function": "func_801BDEC8",
   "text": "Profile probe: the attempt kept under another profile scores 27 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (49 functions of this project were built with it), the saved C scores 1301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31775,5 +31757,23 @@
   "created_at": 1798341212.515809,
   "score_before": 1520,
   "score_after": 1520
+ },
+ {
+  "function": "func_800450B8",
+  "text": "func_800450B8 best 1059 (ido). Target keeps arg1+1 in $s2 across the jal and returns it; candidate spills it to 0x30($sp). Local repairs (6 families) and the variants above did not change the spill. Untested: return pointer recomputed from arg1 after the call.\n(The best attempt is now C that does what the game does, score 1059: the lower-scoring C before it doesn't.)\nEarly-return form took 1709 -> 1059. Also tried: swapping s2/val declaration order, swapping init order, s2 += 1, (void *) cast on return, val taken from arg1[1], renaming val to cnt, for-loop variants. All equal or worse; 1059 remains best.\nStill 1059. Target saves ra/s2/s1/s0 at 0x34..0x28 and keeps s2 in $s2 across the call; the candidate spills s2 to 0x30($sp) and saves only ra/s1/s0.",
+  "by": "claude-haiku-178",
+  "created_at": 1798036070.919759,
+  "score_before": 1709,
+  "score_after": 1059,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5e97bbc9d81fdd764411c69d9a9f2ab93fe7a2ab234d47cd882ebb6835023500"
+ },
+ {
+  "function": "func_800450B8",
+  "text": "Profile probe: this saved C scores 1058 under ido-5.3 -g3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 1284 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328811.545716,
+  "score_before": 1284,
+  "score_after": 1058,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5e97bbc9d81fdd764411c69d9a9f2ab93fe7a2ab234d47cd882ebb6835023500"
  }
 ]

@@ -127187,6 +127187,92 @@
    "vram": 2147536260,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_800450B8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "185711aa025aa878dfaeed29c61053b1acc371d69eeaafe46d5812cad8df9ec2",
+   "recorded_at": 1798349322.9177752,
+   "attempt_id": 395136999846,
+   "source_sha256": "4b31596a96bef49ca8c540596008e7476a6d37dce75eca265f8a4f6baa6a8e76",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 539,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_395136992253",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "49f788018bcbcb1a08125d54971eb9e7e0f85a14beaa048afed260bd66b326a8",
+   "relocations_sha256": "c46a555f8bc1fedbf59af1c78bf59508ffad3dc20415aadbf5247564948796a6",
+   "vram": 2147766456,
+   "unit": "local_source_395136992253",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -128626,7 +128712,8 @@
   "3de014aa8552b85b24023096763e34780faa3c279c8b58c4e269ff5542157c7f": "typedef struct {\n    u32 limit;\n    u32 position;\n    u8 pad08[0x58];\n    u8 *cursor;\n    u8 pad64[0x64];\n    u16 count;\n    u8 padCA[0x25];\n    u8 value;\n} CursorState;\n\nvoid func_80046C60(CursorState *state) {\n    u8 byte;\n    u16 high;\n\n    if (state->position < state->limit) {\n        do {\n            state->position += 0x100;\n            state->count--;\n            if (!state->count) {\n                byte = *state->cursor++;\n                if (byte >= 0x80) {\n                    state->value = byte & 0x7F;\n                    byte = *state->cursor++;\n                    if (byte >= 0x80) {\n                        high = (byte & 0x7F) << 8;\n                        state->count = high;\n                        state->count += *state->cursor++ + 2;\n                    } else {\n                        state->count = byte + 2;\n                    }\n                } else {\n                    state->value = byte;\n                    state->count = 1;\n                }\n            }\n        } while (state->position < state->limit);\n    }\n}\n",
   "392032494328d521d0c2be0d6092f5d5b8494b52e3c73aa0b601b32d27bed32f": "typedef struct SceneState {\n    u8 pad00[0x39C];\n    f32 lateral;\n    f32 longitudinal;\n} SceneState;\n\nvoid func_8002FAB4(f64 *, f64 *, f64, f64);\n\nvoid func_8003AA6C(SceneState *state, f32 magnitude, f32 angle) {\n    f64 lateralDelta;\n    f64 longitudinalDelta;\n\n    func_8002FAB4(&lateralDelta, &longitudinalDelta, (f64)magnitude, (f64)angle);\n\n    if (state->lateral >= 0.0f) {\n        if (lateralDelta < 0.0) {\n            state->lateral = (f32)((f64)state->lateral + lateralDelta);\n        } else if ((f64)state->lateral < lateralDelta) {\n            state->lateral = (f32)lateralDelta;\n        }\n    } else if (lateralDelta >= 0.0) {\n        state->lateral = (f32)((f64)state->lateral + lateralDelta);\n    } else if (lateralDelta < (f64)state->lateral) {\n        state->lateral = (f32)lateralDelta;\n    }\n\n    if (state->longitudinal >= 0.0f) {\n        if (longitudinalDelta < 0.0) {\n            state->longitudinal = (f32)((f64)state->longitudinal + longitudinalDelta);\n        } else if ((f64)state->longitudinal < longitudinalDelta) {\n            state->longitudinal = (f32)longitudinalDelta;\n        }\n    } else if (longitudinalDelta >= 0.0) {\n        state->longitudinal = (f32)((f64)state->longitudinal + longitudinalDelta);\n    } else if (longitudinalDelta < (f64)state->longitudinal) {\n        state->longitudinal = (f32)longitudinalDelta;\n    }\n}\n",
   "894cfb66c9ef7d08bf559d6fd9a2ff4c243476a62d66b0b923d84ed6a2945e54": "typedef struct {\n    char *text;\n    s32 x;\n    s32 y;\n    u16 layer;\n    s16 color;\n    u16 alpha;\n} TextEntry;\n\nextern u8 D_8011A594;\nextern u16 D_8013F624[];\nextern char *D_8015F228;\nint sprintf(char *, const char *, ...);\nunsigned int strlen(const char *);\nextern TextEntry D_8013F628[][256];\n\nvoid func_8000CE80(const char *text, s32 x, s32 y, u16 layer, s16 color, u16 alpha) {\n    TextEntry *entry = &D_8013F628[D_8011A594][D_8013F624[D_8011A594]];\n\n    entry->text = D_8015F228;\n    entry->x = x;\n    entry->y = y;\n    entry->layer = layer;\n    entry->color = color;\n    entry->alpha = alpha;\n    sprintf(D_8015F228, \"%s\", text);\n    D_8015F228 += strlen(text) + 1;\n    D_8013F624[D_8011A594] += 1;\n}\n",
-  "639a988eb340ca3cec24e068169de060d36434019263cdc3ac38ebf353316b59": "typedef struct {\n    char *text;\n    s32 x;\n    s32 y;\n    u16 layer;\n    s16 color;\n    u16 alpha;\n} TextEntry;\n\nextern u8 D_8011A594;\nextern u16 D_8013F624[];\nextern char *D_8015F228;\nint sprintf(char *, const char *, ...);\nunsigned int strlen(const char *);\nextern TextEntry D_8013F628[][256];\n\nvoid func_8000CD84(const char *text, s32 x, s32 y, u16 layer, s16 color) {\n    TextEntry *entry = &D_8013F628[D_8011A594][D_8013F624[D_8011A594]];\n\n    entry->text = D_8015F228;\n    entry->x = x;\n    entry->y = y;\n    entry->layer = layer;\n    entry->color = color;\n    entry->alpha = 0xFF;\n    sprintf(D_8015F228, \"%s\", text);\n    D_8015F228 += strlen(text) + 1;\n    D_8013F624[D_8011A594] += 1;\n}\n"
+  "639a988eb340ca3cec24e068169de060d36434019263cdc3ac38ebf353316b59": "typedef struct {\n    char *text;\n    s32 x;\n    s32 y;\n    u16 layer;\n    s16 color;\n    u16 alpha;\n} TextEntry;\n\nextern u8 D_8011A594;\nextern u16 D_8013F624[];\nextern char *D_8015F228;\nint sprintf(char *, const char *, ...);\nunsigned int strlen(const char *);\nextern TextEntry D_8013F628[][256];\n\nvoid func_8000CD84(const char *text, s32 x, s32 y, u16 layer, s16 color) {\n    TextEntry *entry = &D_8013F628[D_8011A594][D_8013F624[D_8011A594]];\n\n    entry->text = D_8015F228;\n    entry->x = x;\n    entry->y = y;\n    entry->layer = layer;\n    entry->color = color;\n    entry->alpha = 0xFF;\n    sprintf(D_8015F228, \"%s\", text);\n    D_8015F228 += strlen(text) + 1;\n    D_8013F624[D_8011A594] += 1;\n}\n",
+  "4b31596a96bef49ca8c540596008e7476a6d37dce75eca265f8a4f6baa6a8e76": "typedef struct {\n    u8 pad00[0x14];\n    s32 handle;\n    u8 pad18[8];\n    u32 depth;\n    u8 pad24[0xCB];\n    u8 selectorA;\n    u8 padF0[2];\n    u8 selectorB;\n    u8 padF3[0x2D];\n} State;\n\ns32 func_800457A8(s32, s32, s32, s32, s32, f32, u8);\nextern s32 D_8019C698;\nextern State *D_8019E9AC;\n\nu8 *func_800450B8(State *state, u8 *cursor) {\n    s32 value = *cursor++;\n    s32 result;\n    s32 i;\n    State *entry;\n\n    if (value >= 0x80) {\n        value = *cursor++ + ((value & 0x7F) << 8);\n    }\n    result = func_800457A8(value, state->selectorA, state->selectorB, 0,\n                         state->depth++, 0.0f, 0);\n    state->depth--;\n    if (result == 0) {\n        return cursor;\n    }\n    entry = D_8019E9AC;\n    i = 0;\n    if (D_8019C698 > 0) {\n        do {\n            i++;\n            if (result == entry->handle) {\n                entry->handle = state->handle;\n            }\n            entry++;\n        } while (i < D_8019C698);\n    }\n    return cursor;\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
