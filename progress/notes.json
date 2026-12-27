@@ -4388,15 +4388,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c11443b6113ea64367040b5f0545eb61af36013581ed105ab9c34053f4a8ed60"
  },
  {
-  "function": "func_80018D38",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1315 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950076.8560388,
-  "score_before": 2060,
-  "score_after": 1315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca2715d910408dafdbcb1f835ef3181dabaab44cb355121c4922a06da2dc9c8a"
- },
- {
   "function": "osMotorStop",
   "text": "Profile probe: this saved C scores 891 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm (it is library code, and libultra's IDO builds used their own flags), 3666 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8960,15 +8951,6 @@
   "score_before": 3971,
   "score_after": 3971,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec6174c63c53626b2850fec409d6584d41ff6403fd655f921f8fb9366faa0e0c"
- },
- {
-  "function": "func_80018D38",
-  "text": "Best under the project profile (ido-7.1 -mips2): 1606 (81.7%). Changing the (s16) temporary from a separate s16 local to s32 (1995 -> 1606) is what helped. Using one s32 sp18 for both calls gives the same 1606. Structure in the asm: func_80018BB0() gates the first branch; D_800DB5D4->0x14 = &func_80028CD8; D_800DB5D4->0x20 |= 0x8000; D_800DB5D0->0 = &func_80018E98. Else if D_8015FD18 < 0: func_800015C0(&func_8001626C, 0xFFF0, 1), then D_800DB5D0->0 = (u8*)&func_80018FA8 + 0x6C. Else if func_8001653C(&func_8001626C): value (s16)(D_800DB5D0->0x22 - 1) passed to func_800434D8 twice and then func_80044734(1, value). Remaining diff: the target puts the lui for &func_80018E98 before the bgez and the addiu after a later load; the target also has a load-delay nop before bgez D_8015FD18 (0x94 vs ours 0x90). Next step: try rearranging the else-if tests (for example test D_8015FD18 with an explicit s16 comparison) or the placement of the func_80018E98 store, under the same profile.\ns16 temp for the 0x22 value, changed to s32 (1995 -> 1606); single s32 sp18 variant gave the same score\n1606 (81.7%); remaining: lui/addiu order for func_80018E98, a load-delay nop before the D_8015FD18 bgez",
-  "by": "claude-haiku-178",
-  "created_at": 1798051660.8972878,
-  "score_before": 2060,
-  "score_after": 1606,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca2715d910408dafdbcb1f835ef3181dabaab44cb355121c4922a06da2dc9c8a"
  },
  {
   "function": "func_800282A8",
@@ -16143,15 +16125,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c11443b6113ea64367040b5f0545eb61af36013581ed105ab9c34053f4a8ed60"
  },
  {
-  "function": "func_80018D38",
-  "text": "Profile probe: this saved C scores 636 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1606 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127488.059176,
-  "score_before": 1606,
-  "score_after": 636,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca2715d910408dafdbcb1f835ef3181dabaab44cb355121c4922a06da2dc9c8a"
- },
- {
   "function": "func_800282A8",
   "text": "Profile probe: this saved C scores 2000 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20116,15 +20089,6 @@
   "score_before": 2810,
   "score_after": 2070,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c3891ac5410ee498290cff8bf71300e20dc63d9d6e248620e9b911c55a53c0d0"
- },
- {
-  "function": "func_80018D38",
-  "text": "Profile probe: this saved C scores 636 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1606 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288481.295886,
-  "score_before": 1606,
-  "score_after": 636,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca2715d910408dafdbcb1f835ef3181dabaab44cb355121c4922a06da2dc9c8a"
  },
  {
   "function": "func_801B518C",
@@ -28486,5 +28450,41 @@
   "created_at": 1798333315.199589,
   "score_before": 1368,
   "score_after": 0
+ },
+ {
+  "function": "func_80018D38",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1315 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950076.8560388,
+  "score_before": 2060,
+  "score_after": 1315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca2715d910408dafdbcb1f835ef3181dabaab44cb355121c4922a06da2dc9c8a"
+ },
+ {
+  "function": "func_80018D38",
+  "text": "Best under the project profile (ido-7.1 -mips2): 1606 (81.7%). Changing the (s16) temporary from a separate s16 local to s32 (1995 -> 1606) is what helped. Using one s32 sp18 for both calls gives the same 1606. Structure in the asm: func_80018BB0() gates the first branch; D_800DB5D4->0x14 = &func_80028CD8; D_800DB5D4->0x20 |= 0x8000; D_800DB5D0->0 = &func_80018E98. Else if D_8015FD18 < 0: func_800015C0(&func_8001626C, 0xFFF0, 1), then D_800DB5D0->0 = (u8*)&func_80018FA8 + 0x6C. Else if func_8001653C(&func_8001626C): value (s16)(D_800DB5D0->0x22 - 1) passed to func_800434D8 twice and then func_80044734(1, value). Remaining diff: the target puts the lui for &func_80018E98 before the bgez and the addiu after a later load; the target also has a load-delay nop before bgez D_8015FD18 (0x94 vs ours 0x90). Next step: try rearranging the else-if tests (for example test D_8015FD18 with an explicit s16 comparison) or the placement of the func_80018E98 store, under the same profile.\ns16 temp for the 0x22 value, changed to s32 (1995 -> 1606); single s32 sp18 variant gave the same score\n1606 (81.7%); remaining: lui/addiu order for func_80018E98, a load-delay nop before the D_8015FD18 bgez",
+  "by": "claude-haiku-178",
+  "created_at": 1798051660.8972878,
+  "score_before": 2060,
+  "score_after": 1606,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca2715d910408dafdbcb1f835ef3181dabaab44cb355121c4922a06da2dc9c8a"
+ },
+ {
+  "function": "func_80018D38",
+  "text": "Profile probe: this saved C scores 636 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1606 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127488.059176,
+  "score_before": 1606,
+  "score_after": 636,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca2715d910408dafdbcb1f835ef3181dabaab44cb355121c4922a06da2dc9c8a"
+ },
+ {
+  "function": "func_80018D38",
+  "text": "Profile probe: this saved C scores 636 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1606 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288481.295886,
+  "score_before": 1606,
+  "score_after": 636,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca2715d910408dafdbcb1f835ef3181dabaab44cb355121c4922a06da2dc9c8a"
  }
 ]
