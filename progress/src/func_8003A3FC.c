@@ -30,12 +30,15 @@ f64 func_8002FBE0(f64, f64);
 void func_8003AA6C(MotionActor *, f32, f32);
 
 void func_8003A3FC(MotionActor *actor) {
-    f64 speed = actor->velocity;
-    f64 magnitude = speed < 0.0 ? -speed : speed;
-    MotionReference *reference = actor->reference;
+    f64 magnitude;
     f64 angle;
     f32 response;
+    f64 speed;
+    MotionReference *reference;
     f32 adjustment;
+    speed = actor->velocity;
+    magnitude = speed < 0.0 ? -speed : speed;
+    reference = actor->reference;
 
     if (reference->angle >= 0.0f) {
         actor->rotationX = 0.0f;

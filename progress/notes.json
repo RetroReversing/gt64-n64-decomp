@@ -5639,15 +5639,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa8e2f09669236023812c8fe146ba84dbf789521c4a109859f6a2bf8afae5ae4"
  },
  {
-  "function": "func_8003A3FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2266 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 5870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950106.840749,
-  "score_before": 5870,
-  "score_after": 2266,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c70903dd6ecc36e36b2ca9cef13cbc763d8d68fced50cb445350b03831e16bd"
- },
- {
   "function": "func_80007F60",
   "text": "Profile probe: this saved C scores 7593 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 8993 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10914,14 +10905,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:399259a4230f0d19282e268114d13cb35cbb6c00997d4191c929cbb305da2c7e"
  },
  {
-  "function": "func_8003A3FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured: ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 gives 833 (92.6%). The C: func_8002FB58 and func_8002FBE0 are f64 functions; func_8003AA6C(void *, f32, f32) receives (f32)clamped var_fv1 and (f32)temp_fa1 in $a1/$a2 (o32 puts float args in position 2 and 3 in integer regs, so the (void *, f32, f32) prototype is right). Both clamps are present: if (var<20.0) var=20.0; if (var>20.0) var=20.0 (the target compares against the 20.0 pair built in $f12/$f13). The second constant block is a double at 0x800ABB18 (the lwc1 pair uses %lo(D_800ABB1C)/%lo(D_800ABB18)); the first constant pair uses %lo(D_800ABB14)/%lo(D_800ABB10) with lui %hi(D_800ABB14). Remaining: (1) lui %hi symbol naming (target's first lui names D_800ABB14, mine names D_800ABB10; same value, different text), (2) target frame 0x28 vs mine 0x30 (fewer live doubles across calls), (3) the 10.0f clamp constant loads via lui 0x4120 in the target. Next step: reduce live f64 temporaries so the frame drops to 0x28, and test the 10.0f clamp as a float literal kept in the compare (not a separate temp) under ido-7.1 -O3 -mips1.",
-  "by": "claude-haiku-178",
-  "created_at": 1798053272.456445,
-  "score_before": 5870,
-  "score_after": 5870
- },
- {
   "function": "func_8002D4D0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, score 1210 (89.4%). The C uses an F(p,type,off) accessor, sprintf(char*, const char*, ...) with the 'END DEMO CAR' string as D_800AAE90, and D_800AB318 as the f64 divisor. Remaining: (1) operands only: target's lui for the 0xAB318 double names D_800AB31C (the second word, since big-endian even reg loads +4 first), and the 200.0 divisor is a literal lui 0x4069 with mtc1 into $f11; (2) statement order is scheduled by ido identically whether the 0x6C/0x70 stores are before or after the divide (tried, same 1210). Next step: express the divisor as a double literal (e.g. D_800AB318 / (F(...,f32,0x58) - 200.0) is already this) and try expressing the double constant as f32 pair with (D_800AB31C) word access, or test 'D_800AB318' declared as f64 at 0x800AB31C under ido-5.3 -mips1.",
   "by": "claude-haiku-178",
@@ -13114,15 +13097,6 @@
   "created_at": 1798058125.763856,
   "score_before": 2408,
   "score_after": 2408
- },
- {
-  "function": "func_8003A3FC",
-  "text": "Not a match. Best under the function's own profile is now 5564 (dropping the extra f32 temp, revision 1acb93933455abfba990); under ido-7.1 -O3 -mips1 the handoff C is 833 (not saved here). The own-profile result is still far off: the target uses lwc1 pairs for the f64 constants and a 0x28 frame, ours uses ldc1/sdc1 with a 0x30 frame. The -O3 profile is the one to pursue: under it, the first diff is the 0x28 frame, and the constant symbols D_800ABB14/D_800ABB1C vs D_800ABB10/D_800ABB18 need checking (renaming scored 843, worse). Not a match.",
-  "by": "claude-haiku-179",
-  "created_at": 1798058126.096802,
-  "score_before": 5870,
-  "score_after": 5564,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c70903dd6ecc36e36b2ca9cef13cbc763d8d68fced50cb445350b03831e16bd"
  },
  {
   "function": "func_80040DBC",
@@ -19121,15 +19095,6 @@
   "score_before": 2330,
   "score_after": 340,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa8e2f09669236023812c8fe146ba84dbf789521c4a109859f6a2bf8afae5ae4"
- },
- {
-  "function": "func_8003A3FC",
-  "text": "Profile probe: this saved C scores 798 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5564 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127520.931245,
-  "score_before": 5564,
-  "score_after": 798,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c70903dd6ecc36e36b2ca9cef13cbc763d8d68fced50cb445350b03831e16bd"
  },
  {
   "function": "func_80031EC4",
@@ -26615,15 +26580,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c6b8554e4e0bdea7d50453b7d0a4051aeec7efedb1aa160115fed9866e077bda"
  },
  {
-  "function": "func_8003A3FC",
-  "text": "Profile probe: the attempt kept under another profile scores 833 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 5099 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304948.431396,
-  "score_before": 5099,
-  "score_after": 833,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c70903dd6ecc36e36b2ca9cef13cbc763d8d68fced50cb445350b03831e16bd"
- },
- {
   "function": "func_800189C4",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1144 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), the saved C scores 3451 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31171,15 +31127,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3b82fef85db53838d8caeeef76de4cda8ed36f418eb236d3fafe4d7d25dcc371"
  },
  {
-  "function": "func_8003A3FC",
-  "text": "Saved 1513\u2192308 under existing IDO 5.3 -O2 -mips1, attempt 395136999731. Restored target upper magnitude clamp to 20.0 and positive +10.0f adjustment alongside the existing low and negative assignments. Precise double\u2192float\u2192double math-call boundary and signed ordered comparisons preserved. Fully typed clamps score 833; spelling only the f32 magnitude limit comparison with integer 10 retains usual f32 conversion but restores separate +10.0f assignment materialization, reaching 308. Single adjustment local with integer threshold 538, distinct zero or magnitude if/else worsened, chained else-if clamp 1283. All 113 instructions present. Eight stack rows from 0x38 vs target 0x28, magnitude homes +0x28/0x2C vs +0x20/0x24, and proportional incoming a0 home. Two printed HI-label differences use adjacent offsets separated by four bytes and the same upper address; investigate actual linked bytes before touching source labels. Untested local scope controls reusing magnitude or angle for initial speed may help stack without changing compares. No profile change.",
-  "by": "manual-2e1803566f8a4a1a",
-  "created_at": 1798343676.261168,
-  "score_before": 1513,
-  "score_after": 308,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c70903dd6ecc36e36b2ca9cef13cbc763d8d68fced50cb445350b03831e16bd"
- },
- {
   "function": "func_80013404",
   "text": "Saved 2855\u21922545 correcting post-loop check to latest D_8015FC34 value (target rereads after sprintf), then existing mined_31efa6a92a19 widened s16-sourced temporaries to int without changed values. Remaining frame 0x40 vs 0x38, loop carriers and register allocation. Original text symbols/prototype inherited.",
   "by": "manual-e6f18ca829804af5",
@@ -32553,5 +32500,66 @@
   "created_at": 1798349451.269048,
   "score_before": 2275,
   "score_after": 2275
+ },
+ {
+  "function": "func_8003A3FC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2266 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 5870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950106.840749,
+  "score_before": 5870,
+  "score_after": 2266,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c70903dd6ecc36e36b2ca9cef13cbc763d8d68fced50cb445350b03831e16bd"
+ },
+ {
+  "function": "func_8003A3FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured: ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 gives 833 (92.6%). The C: func_8002FB58 and func_8002FBE0 are f64 functions; func_8003AA6C(void *, f32, f32) receives (f32)clamped var_fv1 and (f32)temp_fa1 in $a1/$a2 (o32 puts float args in position 2 and 3 in integer regs, so the (void *, f32, f32) prototype is right). Both clamps are present: if (var<20.0) var=20.0; if (var>20.0) var=20.0 (the target compares against the 20.0 pair built in $f12/$f13). The second constant block is a double at 0x800ABB18 (the lwc1 pair uses %lo(D_800ABB1C)/%lo(D_800ABB18)); the first constant pair uses %lo(D_800ABB14)/%lo(D_800ABB10) with lui %hi(D_800ABB14). Remaining: (1) lui %hi symbol naming (target's first lui names D_800ABB14, mine names D_800ABB10; same value, different text), (2) target frame 0x28 vs mine 0x30 (fewer live doubles across calls), (3) the 10.0f clamp constant loads via lui 0x4120 in the target. Next step: reduce live f64 temporaries so the frame drops to 0x28, and test the 10.0f clamp as a float literal kept in the compare (not a separate temp) under ido-7.1 -O3 -mips1.",
+  "by": "claude-haiku-178",
+  "created_at": 1798053272.456445,
+  "score_before": 5870,
+  "score_after": 5870
+ },
+ {
+  "function": "func_8003A3FC",
+  "text": "Not a match. Best under the function's own profile is now 5564 (dropping the extra f32 temp, revision 1acb93933455abfba990); under ido-7.1 -O3 -mips1 the handoff C is 833 (not saved here). The own-profile result is still far off: the target uses lwc1 pairs for the f64 constants and a 0x28 frame, ours uses ldc1/sdc1 with a 0x30 frame. The -O3 profile is the one to pursue: under it, the first diff is the 0x28 frame, and the constant symbols D_800ABB14/D_800ABB1C vs D_800ABB10/D_800ABB18 need checking (renaming scored 843, worse). Not a match.",
+  "by": "claude-haiku-179",
+  "created_at": 1798058126.096802,
+  "score_before": 5870,
+  "score_after": 5564,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c70903dd6ecc36e36b2ca9cef13cbc763d8d68fced50cb445350b03831e16bd"
+ },
+ {
+  "function": "func_8003A3FC",
+  "text": "Profile probe: this saved C scores 798 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5564 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127520.931245,
+  "score_before": 5564,
+  "score_after": 798,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c70903dd6ecc36e36b2ca9cef13cbc763d8d68fced50cb445350b03831e16bd"
+ },
+ {
+  "function": "func_8003A3FC",
+  "text": "Profile probe: the attempt kept under another profile scores 833 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 5099 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304948.431396,
+  "score_before": 5099,
+  "score_after": 833,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c70903dd6ecc36e36b2ca9cef13cbc763d8d68fced50cb445350b03831e16bd"
+ },
+ {
+  "function": "func_8003A3FC",
+  "text": "Saved 1513\u2192308 under existing IDO 5.3 -O2 -mips1, attempt 395136999731. Restored target upper magnitude clamp to 20.0 and positive +10.0f adjustment alongside the existing low and negative assignments. Precise double\u2192float\u2192double math-call boundary and signed ordered comparisons preserved. Fully typed clamps score 833; spelling only the f32 magnitude limit comparison with integer 10 retains usual f32 conversion but restores separate +10.0f assignment materialization, reaching 308. Single adjustment local with integer threshold 538, distinct zero or magnitude if/else worsened, chained else-if clamp 1283. All 113 instructions present. Eight stack rows from 0x38 vs target 0x28, magnitude homes +0x28/0x2C vs +0x20/0x24, and proportional incoming a0 home. Two printed HI-label differences use adjacent offsets separated by four bytes and the same upper address; investigate actual linked bytes before touching source labels. Untested local scope controls reusing magnitude or angle for initial speed may help stack without changing compares. No profile change.",
+  "by": "manual-2e1803566f8a4a1a",
+  "created_at": 1798343676.261168,
+  "score_before": 1513,
+  "score_after": 308,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c70903dd6ecc36e36b2ca9cef13cbc763d8d68fced50cb445350b03831e16bd"
+ },
+ {
+  "function": "func_8003A3FC",
+  "text": "Diagnostic 308\u21920 under IDO 5.3 -O2 -mips1 via existing ido_spill_home_order, changing declaration placement only. Not submitted: inherited f64\u2192f32 angle conversion and 8002FB58 f64\u2192s32 conversion lack proven finite/range domain for reference->angle; preserve existing comparison and conversion timing. Source /tmp/gt64-8003A3FC-diagnostic.c.",
+  "by": "manual-671eb38bc2dd444a",
+  "created_at": 1798353532.804767,
+  "score_before": 308,
+  "score_after": 308
  }
 ]
