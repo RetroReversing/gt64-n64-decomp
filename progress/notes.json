@@ -8258,15 +8258,6 @@
   "score_after": 620
  },
  {
-  "function": "func_800355E4",
-  "text": "Not matched; best 2045 (saved, u32 idx computed before the arg0 != NULL branch). Tried: u16 idx (2340), (idx-1)&0xFFFF (2340), arg1 as void* (2045, same output), all local repair families (no change). Target has andi $t7,$v0,0xffff then beqz $a0 with delay-slot move $v0,$t7; candidate lacks the andi and spills $a1 to 4($sp), which target does not. Float arg regalloc is swapped (f12/f13).\nu32 idx from u16 field minus 1, computed before the null branch; u16 idx; masked (idx-1)&0xFFFF; arg1 as void*; try_local_repairs families\nbest stays 2045; andi not reproduced; sw $a1 spill persists",
-  "by": "claude-haiku-179",
-  "created_at": 1798046071.101244,
-  "score_before": 2865,
-  "score_after": 2045,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63b41886d96f0b1128a985212567b6127acf369b5d21fed768913f95c3b9a838"
- },
- {
   "function": "func_8000F2D8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under the project profile. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, the best is score 35 (99.1%). Source: `s16 var_t6, var_v0; u16 temp_a0; var_v0 = (s16)(s32)*(f64*)(D+0x40); if (var_v0<0) do var_v0 += **(u16**)(D+0x88) while (var_v0<0); temp_a0 = **(u16**)(D+0x88); var_t6 = var_v0<<5; if (var_v0 >= (s32)temp_a0) { do var_v0 -= temp_a0 while (...); var_t6 = var_v0<<5; } *(s16*)(D+0xA8) = var_t6;`. The only remaining diff is regalloc: target uses $a0 for the temp and $t6 for var_t6, we use $a1 and $t5. Tried: swapping declaration order, s32 var_t6, caching the 0x88 pointer (much worse, 675), and s16 temp (a0 matches but lh instead of lhu, score 215).\ndeclaration order permutations; s32 var_t6; cached pointer; s16 temp\nbest still 35; a0/t6 allocation not reproduced",
   "by": "claude-haiku-179",
@@ -28080,15 +28071,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c066667ae8d5d0a8a6ad87f66a344edd1834255d46a844d795c8a58b2677aece"
  },
  {
-  "function": "func_800355E4",
-  "text": "Profile probe: this saved C scores 1222 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 1517 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328770.205638,
-  "score_before": 1517,
-  "score_after": 1222,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63b41886d96f0b1128a985212567b6127acf369b5d21fed768913f95c3b9a838"
- },
- {
   "function": "func_80041ACC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1508 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), the saved C scores 1988 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30354,5 +30336,23 @@
   "score_before": 2862,
   "score_after": 3016,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7a5a7c95d520e5df9d4ede56f79165ad8f656779e2ef297aa48c6cb65e3b3e1c"
+ },
+ {
+  "function": "func_800355E4",
+  "text": "Not matched; best 2045 (saved, u32 idx computed before the arg0 != NULL branch). Tried: u16 idx (2340), (idx-1)&0xFFFF (2340), arg1 as void* (2045, same output), all local repair families (no change). Target has andi $t7,$v0,0xffff then beqz $a0 with delay-slot move $v0,$t7; candidate lacks the andi and spills $a1 to 4($sp), which target does not. Float arg regalloc is swapped (f12/f13).\nu32 idx from u16 field minus 1, computed before the null branch; u16 idx; masked (idx-1)&0xFFFF; arg1 as void*; try_local_repairs families\nbest stays 2045; andi not reproduced; sw $a1 spill persists",
+  "by": "claude-haiku-179",
+  "created_at": 1798046071.101244,
+  "score_before": 2865,
+  "score_after": 2045,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63b41886d96f0b1128a985212567b6127acf369b5d21fed768913f95c3b9a838"
+ },
+ {
+  "function": "func_800355E4",
+  "text": "Profile probe: this saved C scores 1222 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 1517 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328770.205638,
+  "score_before": 1517,
+  "score_after": 1222,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63b41886d96f0b1128a985212567b6127acf369b5d21fed768913f95c3b9a838"
  }
 ]
