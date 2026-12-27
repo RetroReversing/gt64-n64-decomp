@@ -5486,15 +5486,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3ade808be398df9e965ac9ab6f7c21810bba49dba9b97e9120b43184e6f8c27b"
  },
  {
-  "function": "func_8003179C",
-  "text": "Profile probe: this saved C scores 7457 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 8847 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950098.2631638,
-  "score_before": 8847,
-  "score_after": 7457,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fb06dc89df74e432ca872e2cad6709b92935484ef8b711077e4e294176a84f8f"
- },
- {
   "function": "func_8000C8F0",
   "text": "Profile probe: this saved C scores 5455 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 13940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10779,15 +10770,6 @@
   "score_before": 5104,
   "score_after": 5104,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:475bd26b835d8a9ca10392889a63ab7a2ba87768093db92261f662cfbee34242"
- },
- {
-  "function": "func_8003179C",
-  "text": "Best saved 8847 (machine draft). Arithmetic verified against the target: out[k] = m[12+k]*v[3] + ((v[0]*m[k] + v[1]*m[4+k]) + v[2]*m[8+k]) with v = arg1 and m = arg2 as f64 at 8-byte strides; the result is a 32-byte temp copied as 8 words to arg0. The draft's sum order matches. Blocker: the target loads every double as two lwc1 words (high at +0, low at +4), while a plain f64 deref emits ldc1, so the clean version scored 11633. Next step (untested): find a typing that makes ido emit lwc1 pairs (e.g. read through a float pair or a u32 pair union) before tuning order.\nclean f64 array version\n11633 (ldc1 instead of lwc1 pairs); saved best 8847 remains",
-  "by": "claude-haiku-178",
-  "created_at": 1798052834.116822,
-  "score_before": 8847,
-  "score_after": 8847,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fb06dc89df74e432ca872e2cad6709b92935484ef8b711077e4e294176a84f8f"
  },
  {
   "function": "func_80027534",
@@ -18994,15 +18976,6 @@
   "score_before": 4895,
   "score_after": 3985,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c6b8554e4e0bdea7d50453b7d0a4051aeec7efedb1aa160115fed9866e077bda"
- },
- {
-  "function": "func_8003179C",
-  "text": "Profile probe: this saved C scores 7457 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 8847 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127515.127311,
-  "score_before": 8847,
-  "score_after": 7457,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fb06dc89df74e432ca872e2cad6709b92935484ef8b711077e4e294176a84f8f"
  },
  {
   "function": "func_8000C8F0",
@@ -31266,5 +31239,32 @@
   "score_before": 2265,
   "score_after": 1730,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e36956f06bcc606cfbd0c6b64ef19807a8dff722cf232cc8bbd59e50110cbb8a"
+ },
+ {
+  "function": "func_8003179C",
+  "text": "Profile probe: this saved C scores 7457 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 8847 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950098.2631638,
+  "score_before": 8847,
+  "score_after": 7457,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fb06dc89df74e432ca872e2cad6709b92935484ef8b711077e4e294176a84f8f"
+ },
+ {
+  "function": "func_8003179C",
+  "text": "Best saved 8847 (machine draft). Arithmetic verified against the target: out[k] = m[12+k]*v[3] + ((v[0]*m[k] + v[1]*m[4+k]) + v[2]*m[8+k]) with v = arg1 and m = arg2 as f64 at 8-byte strides; the result is a 32-byte temp copied as 8 words to arg0. The draft's sum order matches. Blocker: the target loads every double as two lwc1 words (high at +0, low at +4), while a plain f64 deref emits ldc1, so the clean version scored 11633. Next step (untested): find a typing that makes ido emit lwc1 pairs (e.g. read through a float pair or a u32 pair union) before tuning order.\nclean f64 array version\n11633 (ldc1 instead of lwc1 pairs); saved best 8847 remains",
+  "by": "claude-haiku-178",
+  "created_at": 1798052834.116822,
+  "score_before": 8847,
+  "score_after": 8847,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fb06dc89df74e432ca872e2cad6709b92935484ef8b711077e4e294176a84f8f"
+ },
+ {
+  "function": "func_8003179C",
+  "text": "Profile probe: this saved C scores 7457 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 8847 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127515.127311,
+  "score_before": 8847,
+  "score_after": 7457,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fb06dc89df74e432ca872e2cad6709b92935484ef8b711077e4e294176a84f8f"
  }
 ]
