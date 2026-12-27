@@ -40,8 +40,9 @@ void func_8002FC80(MotionState *state) {
         } else if (state->value < 0.0) {
             state->value = 0.0;
         }
+        scale = state->initialOffset;
         state->nextValue = state->value;
-        state->offset = state->initialOffset;
+        state->offset = scale;
     } else {
         state->offset = state->initialOffset;
         state->value = state->initialValue;

@@ -14,7 +14,6 @@ void func_8003AA6C(void *, f32, f32);
 
 void func_8003B360(void *arg0, void *arg1, f32 arg2) {
     f32 sp44;
-    f32 sp2C;
     f32 temp_fs0;
     f32 temp_ft2;
     f32 var_fa1;
@@ -22,6 +21,7 @@ void func_8003B360(void *arg0, void *arg1, f32 arg2) {
     f32 ab;
     f64 sp20;
     f64 c;
+    f32 sp2C;
 
     temp_fs0 = (f32) FLD(arg0, f64, 0x1E8);
     temp_ft2 = (f32) FLD(arg1, f64, 0x1E8);

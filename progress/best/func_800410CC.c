@@ -17,8 +17,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80041ACC(f32, f32, M2C_UNK **, void *, f32, f32, f32); /* extern */
-M2C_UNK func_80041B7C(f32, f32, M2C_UNK **, M2C_UNK, M2C_UNK, f64, f64, f64, void *); /* extern */
+typedef union Transform64 { s32 words[16]; s64 align; } Transform64;
+typedef struct SceneState { u8 pad00[0x40]; f64 x, y, z; u8 pad58[0x30]; Transform64 transform; } SceneState;
+typedef struct { s32 words[0x10]; } Block64;
+void func_80041ACC(SceneState *, SceneState *, f32, f32, f32);
+void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
 extern s8 D_80092DF0[];
 extern f64 D_800AD4E0;
 extern M2C_UNK **D_800DB5D0;
@@ -60,7 +63,8 @@ loop_1:
         M2C_FIELD(temp_t0, u8 *, 0x65) = (u8) (M2C_FIELD(temp_t0, u8 *, 0x65) | temp_v0);
     }
  else {
-        var_a0 = (var_v1 + 4) & 0xFFFF;
+        var_a0 = (var_v1 + 1) & 0xFFFF;
+        var_v1 = var_a0;
 
         if (var_a0 < 4) {
             goto loop_1;
@@ -70,27 +74,27 @@ loop_1:
         M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8000172C;
         return;
     }
-    temp_s0 = D_800DB5D0 + 0x120;
+    temp_s0 = (M2C_UNK **)((u8 *)D_800DB5D0 + 0x120);
     M2C_FIELD(temp_s0, s16 *, 0x48) = var_a0;
-    sp58 = *(s32 *)(M2C_FIELD(temp_t0, s32 *, 0x48) + var_v1);
+    sp58 = *(u8 *)(M2C_FIELD(temp_t0, u8 **, 0x48) + var_v1);
     temp_v0_2 = (var_a0 >> 1) * 0xC;
-    var_fa1 = *(D_80092DF0 + ((sp58 & 0xF) * 0x18) + temp_v0_2);
-    if ((s32) sp58 & 0x40000000) {
+    var_fa1 = *(f32 *)(D_80092DF0 + ((sp58 & 0xF) * 0x18) + temp_v0_2);
+    if (sp58 & 0x40) {
         var_fa1 = 0.0f - var_fa1;
     }
     var_fa0 = (f32) ((f64) M2C_FIELD((D_80092DF0 + ((sp58 & 0xF) * 0x18) + temp_v0_2), f32 *, 4) - 16.0);
-    if ((s32) sp58 & 0x20000000) {
+    if (sp58 & 0x20) {
         var_fa0 = 0.0f - var_fa0;
     }
     var_fv1 = M2C_FIELD((D_80092DF0 + ((sp58 & 0xF) * 0x18) + temp_v0_2), f32 *, 8);
-    if ((s32) sp58 & 0x10000000) {
+    if (sp58 & 0x10) {
         var_fv1 = 0.0f - var_fv1;
     }
     if (var_a0 >= 2) {
         var_fv0 = D_800AD4E0;
     }
  else {
-        var_fv0 = 0.0;
+        var_fv0 = 20.0;
     }
     temp_t5 = M2C_FIELD(M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC), M2C_UNK **, 0xC);
     temp_fv1 = (f32) ((f64) var_fv1 - var_fv0);
@@ -102,7 +106,7 @@ loop_1:
     sp60 = var_fa0;
     sp5C = temp_fv1;
     sp54 = temp_t0;
-    func_80041ACC(var_fa0, var_fa1, D_800DB5D0, D_800DB5D4, var_fa1, var_fa0, temp_fv1);
-    func_80041B7C(var_fa0, var_fa1, temp_s0, 7, 0.0, (f64) var_fa1, (f64) var_fa0, (f64) temp_fv1, temp_t0);
+    func_80041ACC((SceneState *)D_800DB5D0, (SceneState *)D_800DB5D4, var_fa1, var_fa0, temp_fv1);
+    func_80041B7C(temp_s0, 7, (f64) var_fa1, (f64) var_fa0, (f64) temp_fv1, (Block64 *)temp_t0);
     M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_80041360;
 }

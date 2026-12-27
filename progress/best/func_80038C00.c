@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 
 extern s32 **D_800DB5D0;
 f64 func_8002FBE0(f64 arg0, f64 arg1);
-M2C_UNK func_8002FAB4(f64 *, f64 *, M2C_UNK, f64, f32, f32); /* extern */
-M2C_UNK func_8003EE1C(void *);                      /* extern */
+void func_8002FAB4(f64 *, f64 *, f64, f64); /* extern */
+void func_8003EE1C(void *);                      /* extern */
 extern f64 D_800ABA00;
 extern void *D_801652E0;
 extern void *D_801652E4;
@@ -32,12 +32,12 @@ extern f64 D_80165388;
 extern void *D_80165390;
 
 void func_80038C00(f64 arg0, f64 arg1) {
+    f64 temp_fs1;
+    f64 var_fs0;
     f64 sp90;
     f64 sp88;
     f64 sp80;
     f64 sp78;
-    f64 temp_fs1;
-    f64 var_fs0;
     s16 var_s1;
     s16 var_s4;
 
@@ -48,7 +48,7 @@ loop_1:
     var_fs0 += arg1;
     var_s1 = 0;
     M2C_FIELD(D_801652E4, f64 *, 0x60) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x60) * temp_fs1);
-    func_8002FAB4(&sp90, &sp80, 0.0, D_80165380 + var_fs0, 0.0, M2C_BITWISE(f32, arg0));
+    func_8002FAB4(&sp90, &sp80, D_80165380 + var_fs0, arg0);
     M2C_FIELD(M2C_FIELD(&D_801652E8, M2C_UNK **, 0xC), f64 *, 0x40) = (f64) (M2C_FIELD(&D_801652F8, f64 *, 0x18) - (M2C_FIELD(D_800DB5D0, f64 *, 0x40) - (M2C_FIELD(D_801652E4, f64 *, 0x78) + sp90)));
     M2C_FIELD(M2C_FIELD(&D_801652E8, M2C_UNK **, 0xC), f64 *, 0x48) = (f64) (M2C_FIELD(&D_80165348, f64 *, 0x18) - (M2C_FIELD(D_800DB5D0, f64 *, 0x50) - (M2C_FIELD(D_801652E4, f64 *, 0x88) + sp80)));
     func_8003EE1C((s8 *)M2C_FIELD(&D_801652E8, M2C_UNK **, 0xC) + 0x68);
@@ -62,10 +62,10 @@ loop_1:
     if (M2C_FIELD(M2C_FIELD(&D_801652E8, M2C_UNK **, 8), f32 *, 0x24) < 0.0f) {
         var_s1 |= 2;
     }
-    if ((var_s1 != 3) && (var_s4 >= 5)) {
+    if ((var_s1 != 3) && (var_s4 < 5)) {
         goto loop_1;
     }
-    func_8002FAB4(&sp88, &sp78, 0.0, D_80165388 + var_fs0, 0.0, M2C_BITWISE(f32, arg0));
+    func_8002FAB4(&sp88, &sp78, D_80165388 + var_fs0, arg0);
     M2C_FIELD(D_801652E0, f64 *, 0x78) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x78) + sp88);
     M2C_FIELD(D_801652E0, f64 *, 0x88) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x88) + sp78);
     M2C_FIELD(D_801652E4, f64 *, 0x78) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x78) + sp90);

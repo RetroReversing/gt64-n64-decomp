@@ -1,69 +1,46 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct TrackPoint {
+    f32 x;
+    f32 z;
+} TrackPoint;
 
-extern s32 D_80162754;
-f32 func_8000C25C(f64, f64);                        /* extern */
-extern f32 D_8016226C;
+typedef struct TrackHeadingSource {
+    u8 pad00[8];
+    const TrackPoint *points;
+    u8 pad0C[0xA];
+    u16 count;
+} TrackHeadingSource;
+
+extern TrackHeadingSource *D_80162754;
+extern f32 D_8016226C[255];
+
+f32 func_8000C25C(f64, f64);
 
 void func_800253B4(void) {
-    f64 sp58;
-    f64 sp50;
-    f64 sp48;
-    f32 sp44;
-    f32 sp40;
-    f32 *var_s2;
-    f32 temp_ft0;
-    f32 temp_ft2;
-    f32 temp_ft5;
-    f64 temp_fs0;
-    f64 temp_fs1;
-    f64 var_fv0;
-    f64 var_fv1;
-    s32 temp_s3;
-    s32 var_s1;
-    u8 *var_s0;
+    const TrackPoint *point = D_80162754->points;
+    s32 edge_count = D_80162754->count - 1;
+    f32 *angle = D_8016226C;
+    f32 scale = 2.0f;
+    f64 first_x = (f64)(point->x * scale);
+    f64 first_z = (f64)(point->z * scale);
+    f64 dx;
+    f64 dz;
+    s32 i;
 
-    var_s0 = M2C_FIELD(D_80162754, M2C_UNK **, 8);
-    temp_s3 = M2C_FIELD(D_80162754, u16 *, 0x16) - 1;
-
-    var_fv0 = (f64) (M2C_FIELD(var_s0, f32 *, 0) * 2.0f);
-    sp48 = var_fv0;
-    var_s1 = 0;
-    var_fv1 = (f64) (M2C_FIELD(var_s0, f32 *, 4) * 2.0f);
-    sp44 = M2C_BITWISE(f32, var_fv1);
-    sp40 = 0.0;
-    if (temp_s3 > 0) {
+    if (edge_count > 0) {
+        i = 0;
         do {
-            temp_ft0 = M2C_FIELD(var_s0, f32 *, 4);
-            temp_ft5 = M2C_FIELD(var_s0, f32 *, 0) * 2.0f;
-            temp_ft2 = M2C_FIELD(var_s0, f32 *, 8);
-            var_s0 += 8;
-            temp_fs0 = (f64) (temp_ft2 * 2.0f) - (f64) temp_ft5;
-            temp_fs1 = (f64) (M2C_FIELD(var_s0, f32 *, 4) * 2.0f) - (f64) (temp_ft0 * 2.0f);
-            var_s1 += 1;
-            *var_s2 = func_8000C25C(temp_fs0, temp_fs1);
-            var_s2 += 1;
-        } while (var_s1 != temp_s3);
-        sp50 = temp_fs1;
-        sp58 = temp_fs0;
+            f32 edge_scale = scale;
+            dx = (f64)(point->x * edge_scale);
+            dz = (f64)(point->z * edge_scale);
+            point++;
+            dx = (f64)(point->x * edge_scale) - dx;
+            dz = (f64)(point->z * edge_scale) - dz;
+            *angle++ = func_8000C25C(dx, dz);
+            i++;
+        } while (i != edge_count);
 
-        var_fv0 = (f64) (M2C_FIELD(var_s0, f32 *, 0) * 2.0f);
+        dx = (f64)(point->x * scale) - dx;
+        dz = (f64)(point->z * scale) - dz;
+        *angle = func_8000C25C(first_x - dx, first_z - dz);
     }
-    *var_s2 = func_8000C25C(sp48 - (var_fv0 - sp58), M2C_BITWISE(f64, sp40) - (var_fv1 - sp50));
 }

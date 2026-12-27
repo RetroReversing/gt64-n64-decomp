@@ -1,40 +1,47 @@
-/* its saved C fitted to the target by autopilot */
-extern s32 func_80045A1C();
-extern char D_80199FF0[];
+typedef union {
+    u32 word;
+    u8 byte[4];
+} HandleFlags;
 
-s16 func_800434D8(s32 arg0) {
-    s16 shift = arg0;
-    s32 var_s3;
-    s32 temp_a0;
-    s32 temp_t2;
-    s32 var_s1;
-    u8 temp_t1;
-    u8 temp_t9;
-    void *temp_s0;
-    void *temp_v1;
+typedef struct Ctl Ctl;
+extern Ctl D_80199FF0;
+s32 func_80045A1C(s32, s32);
 
-    var_s3 = 0;
-    var_s1 = 0;
+s16 func_800434D8(s16 shift) {
+    u16 count = 0;
+    u16 index = 0;
+    u32 words;
+    u32 status;
+    HandleFlags *flags;
+    s32 *handle_slot;
+    s32 handle;
+    u8 old_value;
+    u8 new_value;
+    u32 bit;
+    u16 shift_count = (u16)shift & 31;
+
     do {
-        temp_v1 = D_80199FF0 + (var_s1 * 2);
-        temp_s0 = D_80199FF0 + (var_s1 * 4);
-        if (*(s16 *)((s8 *)temp_v1 + 0x30) == 0xFF) {
-            temp_t1 = *(u8 *)((s8 *)temp_s0 + 0x10);
-
-            temp_t9 = (temp_t1 & ~(1 << shift) & 0x7F) | (temp_t1 & 0xFF80);
-            *(u8 *)((s8 *)temp_s0 + 0x10) = temp_t9;
-            if (!(temp_t9 & 0x7F)) {
-                *(s32 *)((s8 *)temp_s0 + 0x10) = 0;
-                *(s16 *)((s8 *)temp_v1 + 0x30) = 0;
-                temp_a0 = *(s32 *)((s8 *)temp_s0 + 0x40);
-                if (temp_a0 != 0) {
-                    func_80045A1C(temp_a0, 0);
-                    *(s32 *)((s8 *)temp_s0 + 0x40) = 0;
+        status = (u32)&D_80199FF0 + index * 2U;
+        words = (u32)&D_80199FF0 + index * 4U;
+        if (*(s16 *)(status + 0x30) == 0xFF) {
+            flags = (HandleFlags *)(words + 0x10);
+            old_value = flags->byte[0];
+            bit = 1U << shift_count;
+            count++;
+            new_value = (old_value & ~bit & 0x7F) | (old_value & 0xFF80);
+            flags->byte[0] = new_value;
+            if ((new_value & 0x7F) == 0) {
+                flags->word = 0;
+                *(s16 *)(status + 0x30) = 0;
+                handle_slot = (s32 *)(words + 0x40);
+                handle = *handle_slot;
+                if (handle != 0) {
+                    func_80045A1C(handle, 0);
+                    *handle_slot = 0;
                 }
             }
         }
-        temp_t2 = (var_s1 + 1) & 0xFFFF;
-        var_s1 = temp_t2;
-    } while (temp_t2 < 8);
-    return (s16)var_s3;
+        index++;
+    } while (index < 8);
+    return (s16)count;
 }

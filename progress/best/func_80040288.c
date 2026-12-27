@@ -57,10 +57,10 @@ void guMtxCatL(Transform64 *, Transform64 *, Transform64 *);
 void func_8004040C(void);
 
 void func_80040288(void) {
-    VectorSelector selector;
     f32 x;
     f32 y;
     f32 z;
+    VectorSelector selector;
     Transform64 y_matrix;
     Transform64 x_matrix;
     Transform64 combined;

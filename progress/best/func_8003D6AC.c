@@ -1,83 +1,123 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f64 values[21]; } SceneRecord;
+typedef struct { f64 x, y, z; } Position;
 
-void func_8003D600(void *);              /* extern */
+typedef struct {
+    u8 pad0[0x8];
+    SceneRecord first;
+    SceneRecord second;
+    f64 field158;
+    f64 field160;
+    u8 pad168[0x8];
+    f64 field170;
+    s16 field178;
+    s16 field17A;
+    u8 pad17C[0x4];
+    f64 field180;
+    f64 field188;
+    f64 field190;
+    f64 field198;
+    f64 field1A0;
+    u8 pad1A8[0x4];
+    f32 field1AC;
+    f64 field1B0;
+    f64 field1B8;
+    f64 field1C0;
+    f64 field1C8;
+    f64 field1D0;
+    f64 field1D8;
+    f64 field1E0;
+    f64 field1E8;
+    f64 field1F0;
+    f64 field1F8;
+    s16 field200;
+    s16 field202;
+    s16 field204;
+    s16 field206;
+    f32 field208;
+    u8 pad20C[0x4];
+    s16 field210;
+    s16 field212;
+    u8 pad214[0xAC];
+    f64 field2C0;
+    union { f64 value; struct { f32 high, low; } half; } field2C8;
+    u8 pad2D0[0x8];
+    Position positions[8];
+    u8 pad398[0x4];
+    f32 field39C;
+    f32 field3A0;
+    f32 field3A4;
+    f32 field3A8;
+    u8 pad3AC[0x8];
+    s16 field3B4;
+    u8 pad3B6[0x2];
+    f64 field3B8;
+    u8 pad3C0[0x14];
+    f32 field3D4;
+    s32 counters[4];
+    s32 field3E8;
+} SceneGroup;
 
-void func_8003D6AC(u8 *arg0) {
-    s16 var_v0;
-    s16 var_v0_2;
-    s32 temp_lo;
-    s32 temp_t9;
-    void *temp_v1;
+void func_8003D600(void *);
 
-    func_8003D600(arg0 + 8);
-    func_8003D600(arg0 + 0xB0);
-    M2C_FIELD(arg0, s16 *, 0x178) = 1;
-    M2C_FIELD(arg0, s16 *, 0x17A) = 1;
-    var_v0 = 0;
-    M2C_FIELD(arg0, s16 *, 0x200) = 0;
-    M2C_FIELD(arg0, s16 *, 0x202) = 0;
-    M2C_FIELD(arg0, s16 *, 0x204) = 0;
-    M2C_FIELD(arg0, s16 *, 0x206) = 0;
-    M2C_FIELD(arg0, s16 *, 0x210) = 0;
-    M2C_FIELD(arg0, s16 *, 0x212) = 0;
-    M2C_FIELD(arg0, s16 *, 0x3B4) = 0;
-    M2C_FIELD(arg0, f64 *, 0x3B8) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x158) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x160) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x170) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x180) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x188) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x190) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x198) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x1A0) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x1B0) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x1B8) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x1C0) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x1C8) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x1D0) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x1D8) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x1E0) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x1E8) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x1F0) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x1F8) = 0.0;
-    M2C_FIELD(arg0, f64 *, 0x2C0) = 0.0;
-    M2C_FIELD(arg0, f32 *, 0x3D4) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x1AC) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x208) = 0.0f;
-    M2C_FIELD(arg0, f64 *, 0x2C8) = 0.0;
+void func_8003D6AC(SceneGroup *group) {
+    s16 index;
+    Position *point;
+    s32 offset;
+
+    func_8003D600(&group->first);
+    func_8003D600(&group->second);
+    group->field178 = 1;
+    group->field17A = 1;
+    group->field200 = 0;
+    group->field202 = 0;
+    group->field204 = 0;
+    group->field206 = 0;
+    group->field210 = 0;
+    group->field212 = 0;
+    group->field3B4 = 0;
+    group->field3B8 = 0.0;
+    group->field158 = 0.0;
+    group->field160 = 0.0;
+    group->field170 = 0.0;
+    group->field180 = 0.0;
+    group->field188 = 0.0;
+    group->field190 = 0.0;
+    group->field198 = 0.0;
+    group->field1A0 = 0.0;
+    group->field1B0 = 0.0;
+    group->field1B8 = 0.0;
+    group->field1C0 = 0.0;
+    group->field1C8 = 0.0;
+    group->field1D0 = 0.0;
+    group->field1D8 = 0.0;
+    group->field1E0 = 0.0;
+    group->field1E8 = 0.0;
+    group->field1F0 = 0.0;
+    group->field1F8 = 0.0;
+    group->field2C0 = 0.0;
+    group->field3D4 = 0.0f;
+    group->field1AC = 0.0f;
+    group->field208 = 0.0f;
+    group->field2C8.half.high = 0.0f;
+    group->field2C8.half.low = 0.0f;
+    index = 0;
     do {
-        temp_lo = var_v0 * 0x18;
-        var_v0 += 1;
-        temp_v1 = arg0 + temp_lo;
-        M2C_FIELD(temp_v1, f64 *, 0x2D8) = 0.0;
-        M2C_FIELD(temp_v1, f64 *, 0x2E0) = 0.0;
-        M2C_FIELD(temp_v1, f64 *, 0x2E8) = 0.0;
-    } while (var_v0 < 8);
-    M2C_FIELD(arg0, f32 *, 0x39C) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x3A0) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x3A4) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x3A8) = 0.0f;
-    var_v0_2 = 0;
+        offset = index * sizeof(*point);
+        index++;
+        point = (Position *)((u8 *)&group->positions + offset);
+        point->x = 0.0;
+        point->y = 0.0;
+        point->z = 0.0;
+    } while (index < 8);
+    group->field39C = 0.0f;
+    group->field3A0 = 0.0f;
+    group->field3A4 = 0.0f;
+    group->field3A8 = 0.0f;
+    index = 0;
     do {
-        temp_t9 = var_v0_2 * 4;
-        var_v0_2 += 1;
-        M2C_FIELD((arg0 + temp_t9), s32 *, 0x3D8) = 0;
-    } while (var_v0_2 < 4);
-    M2C_FIELD(arg0, s32 *, 0x3E8) = 0;
+        offset = index * sizeof(s32);
+        index++;
+        *(s32 *)((u8 *)&group->counters + offset) = 0;
+    } while (index < 4);
+    group->field3E8 = 0;
 }

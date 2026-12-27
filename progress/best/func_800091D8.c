@@ -39,9 +39,10 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #endif
 extern Gfx *D_8010FFC8;
 extern u8 D_8011A596;
-extern M2C_UNK D_803B5000;
+extern char D_803B5000[];
 
 void func_800091D8(void) {
+    u32 lit_FF10013F;
     s32 *sp18;
     s32 *temp_v1;
     s32 *temp_v1_10;
@@ -69,7 +70,8 @@ void func_800091D8(void) {
     M2C_FIELD(temp_v1_3, M2C_UNK **, 4) = &D_38F800;
     temp_v1_4 = D_8010FFC8;
     D_8010FFC8 = (s8 *) temp_v1_4 + 8;
-    M2C_FIELD(temp_v1_4, s32 *, 0) = 0xFF10013F;
+    lit_FF10013F = 0xFF10013F;
+    M2C_FIELD(temp_v1_4, s32 *, 0) = lit_FF10013F;
     M2C_FIELD(temp_v1_4, M2C_UNK **, 4) = &D_38F800;
     temp_v1_5 = D_8010FFC8;
     D_8010FFC8 = (s8 *) temp_v1_5 + 8;
@@ -85,9 +87,9 @@ void func_800091D8(void) {
     M2C_FIELD(temp_v1_7, s32 *, 4) = 0;
     temp_v1_8 = D_8010FFC8;
     D_8010FFC8 = (s8 *) temp_v1_8 + 8;
-    M2C_FIELD(temp_v1_8, s32 *, 0) = 0xFF10013F;
+    M2C_FIELD(temp_v1_8, s32 *, 0) = lit_FF10013F;
     sp18 = temp_v1_8;
-    M2C_FIELD(sp18, u32 *, 4) = osVirtualToPhysical((D_8011A596 * 0x25800) + &D_803B5000);
+    M2C_FIELD(sp18, u32 *, 4) = osVirtualToPhysical((void *)((u32)D_803B5000 + (u32)D_8011A596 * 0x25800U));
     gDPSetFillColor(D_8010FFC8++, 0x10001);
     gDPFillRectangle(D_8010FFC8++, 0, 0, 0x13f, 0xef);
     gDPPipeSync(D_8010FFC8++);

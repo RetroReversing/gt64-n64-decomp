@@ -37,6 +37,7 @@ void func_80001280(void) {
 
     D_800DB5D0 = &D_800DB5D8;
     D_800E87F8 = NULL;
+    node = D_800DB5D0;
 
     if (node != END) {
         do {
@@ -84,7 +85,7 @@ void func_80001280(void) {
             do {
                 for (i = 0; i < (s32) D_800E87E4; i++) {
                     key = node->key;
-                    if (key >= D_800E87E8[i] && D_800E87F0[i] >= key) {
+                    if (key >= (*(u16 *)((i << 1) + (u8 *)D_800E87E8)) && D_800E87F0[i] >= key) {
                         func_8000172C();
                         node = D_800DB5D0;
                         break;

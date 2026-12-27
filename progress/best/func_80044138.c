@@ -34,7 +34,7 @@ void func_80044138(void) {
 
     temp_t6 = (*(M2C_UNK **)((s8 *)D_800DB5D0 + 0xC));
     D_800DB5D4 = temp_t6;
-    temp_v1 = (*(u16 *)((s8 *)temp_t6 + 0x22));
+    temp_v1 = (*(u16 *)((s8 *)D_800DB5D4 + 0x22));
     if (((s32) temp_v1 >= 5) || (D_800E884C == 8) || (D_800E884C == 9) || (D_800E884C == 0xA)) {
         (*(M2C_UNK **)((s8 *)D_800DB5D0 + 0)) = &func_8000172C;
         return;

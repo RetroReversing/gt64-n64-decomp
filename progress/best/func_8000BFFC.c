@@ -1,59 +1,76 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u32 words[6];
+} DrawWords;
+
+typedef struct {
+    u8 pad00[0x80];
+    u16 sort_key;
+    u8 flags;
+    u8 pad83[0xD];
+    DrawWords first;
+    DrawWords second;
+} DrawOwner;
+
+typedef struct DrawEntry {
+    struct DrawEntry *next;
+    DrawOwner *owner;
+    u16 sort_key;
+    u8 pad0A[6];
+    DrawWords first;
+    DrawWords second;
+} DrawEntry;
+
+typedef struct {
+    u8 pad00[0x70];
+    DrawEntry *head;
+    u16 count;
+    u8 pad76[2];
+} DrawFrame;
 
 extern u8 D_800F5DD8[];
+extern DrawEntry D_8012AF50[];
+extern DrawOwner *D_800DB5D0;
 extern u8 D_8011A594;
-extern u8 D_8012AF50[];
-extern void *D_800DB5D0;
-typedef struct { s32 word[6]; } SixWords;
 
 void func_8000BFFC(void) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *var_a3;
-    M2C_UNK *var_t0;
-    u16 temp_a1;
-    void *temp_a0;
-    u8 *temp_a0_2;
+    u32 frame;
+    u16 count;
+    u16 key;
+    DrawFrame *bucket;
+    DrawOwner *owner;
+    DrawEntry *entry;
+    DrawEntry *current;
+    DrawEntry **link;
 
-    temp_a0 = D_800F5DD8 + (D_8011A594 * 0x78);
-    temp_a1 = M2C_FIELD((D_800F5DD8 + (D_8011A594 * 0x78)), u16 *, 0x74);
-    temp_v0 = (D_8011A594 << 0xC) + (temp_a1 << 6) + D_8012AF50;
-    M2C_FIELD(temp_a0, u16 *, 0x74) = (u16) (temp_a1 + 1);
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = (void *) D_800DB5D0;
-    M2C_FIELD(temp_v0, u16 *, 8) = (u16) M2C_FIELD(D_800DB5D0, u16 *, 0x80);
-    *(SixWords *)((u8 *)temp_v0 + 0x10) = *(SixWords *)((u8 *)D_800DB5D0 + 0x90);
-    *(SixWords *)((u8 *)temp_v0 + 0x28) = *(SixWords *)((u8 *)D_800DB5D0 + 0xA8);
-    M2C_FIELD(D_800DB5D0, u8 *, 0x82) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x82) & 0xFFFD);
-    temp_a0_2 = D_800F5DD8 + (D_8011A594 * 0x78);
-    var_t0 = M2C_FIELD(temp_a0_2, void ***, 0x70);
-    var_a3 = temp_a0_2 + 0x70;
-    if (var_t0 != NULL) {
-loop_2:
-        if ((s32) M2C_FIELD(temp_v0, u16 *, 8) >= (s32) M2C_FIELD(var_t0, u16 *, 8)) {
-            var_a3 = var_t0;
-            var_t0 = M2C_FIELD(var_t0, M2C_UNK **, 0);
-            if (var_t0 != NULL) {
-                goto loop_2;
+    frame = D_8011A594;
+    bucket = (DrawFrame *)((u32)D_800F5DD8 + frame * sizeof(DrawFrame));
+    count = bucket->count;
+    entry = (DrawEntry *)((u32)D_8012AF50 + ((frame << 12) + ((u32)count << 6)));
+    owner = D_800DB5D0;
+    bucket->count = (u16)(count + 1);
+    entry->owner = owner;
+    owner = D_800DB5D0;
+    entry->sort_key = owner->sort_key;
+    owner = D_800DB5D0;
+    entry->first = owner->first;
+    owner = D_800DB5D0;
+    entry->second = owner->second;
+    owner = D_800DB5D0;
+    owner->flags &= 0xFFFD;
+
+    bucket = (DrawFrame *)((u32)D_800F5DD8 + D_8011A594 * sizeof(DrawFrame));
+    current = bucket->head;
+    link = &bucket->head;
+    if (current != 0) {
+        key = entry->sort_key;
+        do {
+            if (key < current->sort_key) {
+                break;
             }
-        }
+            link = &current->next;
+            current = current->next;
+        } while (current != 0);
     }
-    *var_a3 = temp_v0;
-    M2C_FIELD(temp_v0, M2C_UNK **, 0) = var_t0;
-
+    *link = entry;
+    entry->next = current;
 }

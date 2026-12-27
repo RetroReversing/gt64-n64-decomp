@@ -22,7 +22,7 @@ s16 func_800206B0(void *); /* matched callee */
 f32 func_8004FD40(f32); /* matched callee */
 f32 func_8004FF00(f32); /* matched callee */
 void *func_8000B8F0(void *);                        /* extern */
-M2C_UNK func_8000CD84(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+void func_8000CD84(const char *, s32, s32, u16, s16); /* extern */
 M2C_UNK func_80025B38(s32, s16);                    /* extern */
 extern f64 D_800AAC18;
 extern f64 D_800AAC20;
@@ -55,8 +55,7 @@ typedef struct {
 } Rec_func_80015DB8_temp_t7;
 typedef struct {
     char pad0[0x8];
-    f32 m8;
-    f32 mC;
+    f64 m8;
     f64 m10;
     f64 m18;
     f64 m20;
@@ -67,11 +66,9 @@ typedef struct {
 } Rec_func_80015DB8_temp_s0;
 typedef struct {
     char pad0[0x40];
-    f32 m40;
-    f32 m44;
+    f64 m40;
     f64 m48;
-    f32 m50;
-    f32 m54;
+    f64 m50;
     char pad58[0xB0];
     void *m108;
     char pad10C[0x5E];
@@ -86,12 +83,15 @@ void func_80015DB8(void) {
     s32 sp34;
     f32 sp30;
     f32 temp_fa0;
+    f32 wave;
     f32 var_fa0;
     f64 temp_fv0;
     s32 temp_v0;
     void *temp_s0;
     void *temp_t7;
     void *temp_t7_2;
+    void *point;
+    void *lookup;
 
     func_8000CD84("FINISH!!", 0x60, 0x94, 6, 3);
     temp_t7 = (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->mC);
@@ -105,9 +105,11 @@ void func_80015DB8(void) {
         }
         temp_fa0 = (f32) ((f64) (var_fa0 / 180.0f) * D_800AAC20);
         sp30 = temp_fa0;
-        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->mC) = M2C_BITWISE(f32, (M2C_BITWISE(f64, (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m44)) - (f64) ((f32) (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16C) * func_8004FD40(temp_fa0))));
+        wave = func_8004FD40(temp_fa0);
+        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m8) = (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m40) - (f64)((f32)(((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16C) * wave);
 
-        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m18) = (f64) (M2C_BITWISE(f64, (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m54)) - (f64) ((f32) (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16C) * func_8004FF00(temp_fa0)));
+        wave = func_8004FF00(temp_fa0);
+        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m18) = (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m50) - (f64)((f32)(((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16C) * wave);
         (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m10) = (f64) (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m168);
         (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m28) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m48);
         (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m20) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m40);
@@ -122,9 +124,11 @@ void func_80015DB8(void) {
     sp34 = temp_v0;
     func_80025B38(temp_v0, (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m15C));
     (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m15C) = (s16) sp34;
-    (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m64) = (f32) ((f64) M2C_FIELD(func_8000B8F0(temp_s0), f32 *, 0xF0) + D_800AAC28);
-    (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m108) = func_80015504();
-    (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m1C) = (s32) ((((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m1C) - 0x14D);
+    point = func_8000B8F0(temp_s0);
+    (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m64) = (f32) ((f64) M2C_FIELD(point, f32 *, 0xF0) + D_800AAC28);
+    lookup = func_80015504();
+    (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m108) = lookup;
+    (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m1C) = (s32) ((u32)(((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m1C) - 0x14DU);
     if ((((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m1C) < 0) {
         temp_t7_2 = M2C_FIELD((((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->mC), M2C_UNK **, 0xC);
         D_800DB5D4 = temp_t7_2;

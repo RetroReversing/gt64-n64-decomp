@@ -24,7 +24,7 @@ void func_80029930(void *arg0, void *arg1, f32 arg2) {
     f64 temp_fv1_2;
 
     temp_fa0 = (f32) ((f64) (func_8000C25C(M2C_FIELD(arg0, f64 *, 0x40) - M2C_FIELD(arg1, f64 *, 0x40), M2C_FIELD(arg0, f64 *, 0x50) - M2C_FIELD(arg1, f64 *, 0x50)) / 180.0f) * 3.141592653589793);
-    arg2 /= 2.0f;
+    arg2 = arg2 / 2;
     temp_fv1 = (f64) (func_8004FD40(temp_fa0) * arg2);
     M2C_FIELD(arg0, f64 *, 0x40) = (f64) (M2C_FIELD(arg0, f64 *, 0x40) + temp_fv1);
     M2C_FIELD(arg1, f64 *, 0x40) = (f64) (M2C_FIELD(arg1, f64 *, 0x40) - temp_fv1);

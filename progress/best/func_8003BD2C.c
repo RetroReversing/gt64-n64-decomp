@@ -38,9 +38,8 @@ void func_8004CAE4(Mtx *, f32, f32, f32, f32);
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 
 void func_8003BD2C(RenderObject3BD2C *object, u8 mode) {
-    s32 meshIndex;
-
-    meshIndex = object->meshIndex;
+    RenderObject3BD2C *entry = object;
+    s32 meshIndex = entry->meshIndex;
     if (mode == 1) {
         f32 x, y, z;
         Mtx matrix;
@@ -49,15 +48,13 @@ void func_8003BD2C(RenderObject3BD2C *object, u8 mode) {
         s32 offset;
 
         func_8004CAE4(&matrix, D_800DB5D0->yaw, 0.0f, 1.0f, 0.0f);
-        src = D_80093380[meshIndex].vertices;
-        dst = object->vertices;
-        for (offset = 0; offset != sizeof(ModelQuad3BD2C); offset += sizeof(ModelVertex3BD2C)) {
+        for (offset = 0, src = D_80093380[meshIndex].vertices, dst = entry->vertices;
+             offset != sizeof(ModelQuad3BD2C);
+             offset += sizeof(ModelVertex3BD2C), src++, dst++) {
             guMtxXFML(&matrix, src->x, src->y, src->z, &x, &y, &z);
             dst->x = D_800DB5D0->x + (f64)x;
             dst->y = D_800DB5D0->y + (f64)y;
             dst->z = D_800DB5D0->z + (f64)z;
-            src++;
-            dst++;
         }
         D_800DB5D0->visible = 1;
     } else {

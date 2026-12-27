@@ -5,9 +5,9 @@
 typedef s32 M2C_UNK;
 #endif
 
-M2C_UNK func_800259FC(u16, u16, s32);
-M2C_UNK func_80025AC8(u16);
-extern u16 D_80161F68[];
+void func_800259FC(s32);
+void func_80025AC8(s32);
+extern u16 D_80161F68[384];
 extern u16 D_80162668;
 extern u16 D_8016266A;
 
@@ -79,7 +79,7 @@ sp44[*var_s1] = 0;
                 temp_a1 = *var_s2;
                 var_s2 += 1;
                 if (sp44[temp_a1] == 1) {
-                    func_800259FC(temp_a1, temp_a1, var_a2);
+                    func_800259FC(temp_a1);
                     var_a2 = D_80162668 + D_8016266A + 1;
                 }
                 var_s0 += 1;

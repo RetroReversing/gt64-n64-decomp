@@ -1,107 +1,97 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#endif
+typedef struct {
+    u8 byte0, byte1, byte2, zero;
+    u32 word;
+} SaveRow;
 
-void func_8000640C(u8 *arg0, u8 *arg1) {
-    s32 var_v1;
-    u8 *var_v0;
-    u32 temp_t6;
-    u32 temp_t7;
-    u32 temp_a3;
-    u32 temp_a3_2;
-    u32 temp_a3_3;
-    u32 temp_a3_4;
-    u32 temp_a3_5;
-    u32 temp_t0;
-    u32 temp_t0_2;
-    u32 temp_t0_3;
-    u8 temp_t6_2;
-    u8 *temp_a2;
-    u8 *temp_t1;
-    u8 *temp_v0;
-    u8 *var_t1;
+typedef struct {
+    SaveRow first[6];
+    SaveRow second[6];
+    u32 wide[10];
+    u16 narrow[2];
+    u32 trailing;
+} SaveRecord;
 
-    var_v0 = arg1;
-    var_v1 = 0;
+typedef union {
+    u32 word[30];
+    u8 byte[0x78];
+} PackedRecord;
+
+void func_8000640C(const PackedRecord *packed, SaveRecord *output) {
+    const u32 *words = packed->word;
+    SaveRow *row;
+    SaveRow *second;
+    const u8 *bytes;
+    s32 i;
+    u32 a, b;
+    u32 mask24 = 0xFFFFFF;
+    u32 upper_byte = 0xFF0000;
+    u32 upper_two = 0xFFFF00;
+    u8 byte2;
+
+    i = 0;
+    row = output->first;
     do {
-        temp_t6 = M2C_FIELD(arg0, u32 *, 0);
-        var_v1 += 1;
-        var_v0 += 8;
-        arg0 += 4;
-        M2C_FIELD(var_v0, s32 *, -4) = temp_t6;
-    } while (var_v1 < 6);
-    temp_a2 = arg1 + 0x30;
-    var_v0 = temp_a2;
-    var_v1 = 0;
+        a = *words;
+        i++;
+        row++;
+        words++;
+        row[-1].word = a;
+    } while (i < 6);
+    second = output->second;
+    row = second;
+    i = 0;
     do {
-        temp_t7 = M2C_FIELD(arg0, u32 *, 0);
-        var_v1 += 1;
-        var_v0 += 8;
-        arg0 += 4;
-        M2C_FIELD(var_v0, s32 *, -4) = temp_t7;
-    } while (var_v1 < 6);
-    temp_a3 = M2C_FIELD(arg0, u32 *, 0);
-    M2C_FIELD(arg1, s32 *, 0x60) = (s32) ((temp_a3 >> 8) & 0xFFFFFF);
-    temp_t0 = M2C_FIELD(arg0, u32 *, 4);
-    M2C_FIELD(arg1, s32 *, 0x64) = (s32) (((temp_a3 << 0x10) & 0xFF0000) | ((temp_t0 >> 0x10) & 0xFFFF));
-    temp_a3_2 = M2C_FIELD(arg0, u32 *, 8);
-    M2C_FIELD(arg1, s32 *, 0x68) = (s32) (((temp_t0 << 8) & 0xFFFF00) | ((temp_a3_2 >> 0x18) & 0xFF));
-    M2C_FIELD(arg1, s32 *, 0x6C) = (s32) (temp_a3_2 & 0xFFFFFF);
-    temp_a3_3 = M2C_FIELD(arg0, u32 *, 0xC);
-    var_t1 = arg0 + 0x20;
-    M2C_FIELD(arg1, s32 *, 0x70) = (s32) ((temp_a3_3 >> 8) & 0xFFFFFF);
-    temp_t0_2 = M2C_FIELD(arg0, u32 *, 0x10);
-    M2C_FIELD(arg1, s32 *, 0x74) = (s32) (((temp_a3_3 << 0x10) & 0xFF0000) | ((temp_t0_2 >> 0x10) & 0xFFFF));
-    temp_a3_4 = M2C_FIELD(arg0, u32 *, 0x14);
-    M2C_FIELD(arg1, s32 *, 0x78) = (s32) (((temp_t0_2 << 8) & 0xFFFF00) | ((temp_a3_4 >> 0x18) & 0xFF));
-    M2C_FIELD(arg1, s32 *, 0x7C) = (s32) (temp_a3_4 & 0xFFFFFF);
-    temp_a3_5 = M2C_FIELD(arg0, u32 *, 0x18);
-    var_v0 = arg1;
-    M2C_FIELD(arg1, s32 *, 0x80) = (s32) ((temp_a3_5 >> 8) & 0xFFFFFF);
-    temp_t0_3 = M2C_FIELD(arg0, u32 *, 0x1C);
-    M2C_FIELD(arg1, s32 *, 0x84) = (s32) (((temp_a3_5 << 0x10) & 0xFF0000) & ((temp_t0_3 >> 0x10) & 0xFFFF));
-    M2C_FIELD(arg1, s16 *, 0x88) = (s16) ((temp_t0_3 >> 8) & 0xFF);
-    M2C_FIELD(arg1, s16 *, 0x8A) = (s16) (temp_t0_3 & 0xFF);
-    var_v1 = 0;
+        a = *words;
+        i++;
+        row++;
+        words++;
+        row[-1].word = a;
+    } while (i < 6);
+
+    a = words[0];
+    output->wide[0] = (a >> 8) & mask24;
+    b = words[1];
+    output->wide[1] = ((a << 16) & upper_byte) | ((b >> 16) & 0xFFFF);
+    a = words[2];
+    output->wide[2] = ((b << 8) & upper_two) | ((a >> 24) & 0xFF);
+    output->wide[3] = a & mask24;
+    a = words[3];
+    bytes = &packed->byte[0x50];
+    output->wide[4] = (a >> 8) & mask24;
+    b = words[4];
+    output->wide[5] = ((a << 16) & upper_byte) | ((b >> 16) & 0xFFFF);
+    a = words[5];
+    output->wide[6] = ((b << 8) & upper_two) | ((a >> 24) & 0xFF);
+    output->wide[7] = a & mask24;
+    a = words[6];
+    row = output->first;
+    output->wide[8] = (a >> 8) & mask24;
+    b = words[7];
+    output->wide[9] = ((a << 16) & upper_byte) | ((b >> 16) & 0xFFFF);
+    output->narrow[0] = (b >> 8) & 0xFF;
+    output->narrow[1] = b & 0xFF;
+
+    i = 0;
     do {
-
-
-        M2C_FIELD(var_v0, u8 *, 1) = M2C_FIELD(var_t1, u8 *, 1);
-        temp_t6_2 = M2C_FIELD(var_t1, u8 *, 2);
-        var_t1 += 3;
-        M2C_FIELD(var_v0, s8 *, 3) = 0;
-        var_v0 += 8;
-        M2C_FIELD(var_v0, u8 *, -6) = temp_t6_2;
-    } while (var_v1 < 6);
-    temp_v0 = temp_a2 + 0x12;
-    M2C_FIELD(temp_a2, u8 *, 0) = M2C_FIELD(var_t1, u8 *, 0);
-    temp_t1 = var_t1 + 0x3;
-    M2C_FIELD(temp_a2, u8 *, 2) = M2C_FIELD(var_t1, u8 *, 4294967280);
-    M2C_FIELD(temp_a2, s8 *, 3) = 0;
-    M2C_FIELD(temp_a2, u8 *, 8) = M2C_FIELD(temp_t1, u8 *, -0x10);
-    M2C_FIELD(temp_a2, u8 *, 9) = M2C_FIELD(temp_t1, u8 *, -0xF);
-    M2C_FIELD(temp_a2, u8 *, 10) = M2C_FIELD(temp_t1, u8 *, -0xE);
-    M2C_FIELD(temp_a2, s8 *, 0xB) = 0;
-    M2C_FIELD(temp_a2, u8 *, 0x10) = M2C_FIELD(temp_t1, u8 *, -0xD);
-    M2C_FIELD(temp_a2, u8 *, 0x11) = M2C_FIELD(temp_t1, u8 *, -0xC);
-    M2C_FIELD(temp_a2, u8 *, 0x12) = M2C_FIELD(temp_t1, u8 *, -0xB);
-    M2C_FIELD(temp_a2, s8 *, 0x13) = 0;
-    M2C_FIELD(temp_a2, u8 *, 0x18) = M2C_FIELD(temp_t1, u8 *, -0xA);
-    M2C_FIELD(temp_a2, u8 *, 0x19) = M2C_FIELD(temp_t1, u8 *, -9);
-    M2C_FIELD(temp_a2, u8 *, 0x1A) = M2C_FIELD(temp_t1, u8 *, -8);
-    M2C_FIELD(temp_a2, s8 *, 0x1B) = 0;
-    M2C_FIELD(temp_a2, u8 *, 0x20) = M2C_FIELD(temp_t1, u8 *, -7);
-    M2C_FIELD(temp_a2, u8 *, 0x21) = M2C_FIELD(temp_t1, u8 *, -5);
-    M2C_FIELD(temp_a2, u8 *, 0x22) = M2C_FIELD(temp_t1, u8 *, -4);
-    M2C_FIELD(temp_a2, s8 *, 0x23) = 0;
-    M2C_FIELD(temp_a2, u8 *, 0x0) = M2C_FIELD(temp_t1, u8 *, -3);
-    M2C_FIELD(temp_a2, u8 *, 0x1) = M2C_FIELD(temp_t1, u8 *, -3);
-    M2C_FIELD(temp_v0, u8 *, 2) = M2C_FIELD(temp_t1, u8 *, -2);
-    M2C_FIELD(temp_v0, s8 *, 3) = 0;
-
-    M2C_FIELD(arg1, s32 *, 0x8C) = M2C_FIELD(temp_t1, s32 *, 0);
+        row->byte0 = bytes[0];
+        i++;
+        row->byte1 = bytes[1];
+        byte2 = bytes[2];
+        bytes += 3;
+        row->zero = 0;
+        row++;
+        row[-1].byte2 = byte2;
+    } while (i < 6);
+    i = 0;
+    do {
+        second->byte0 = bytes[0];
+        i++;
+        second->byte1 = bytes[1];
+        byte2 = bytes[2];
+        bytes += 3;
+        second->zero = 0;
+        second++;
+        second[-1].byte2 = byte2;
+    } while (i < 6);
+    output->trailing = *(const u32 *)bytes;
 }

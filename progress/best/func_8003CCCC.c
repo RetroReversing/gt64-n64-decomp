@@ -24,8 +24,8 @@ extern SceneState *D_800DB5D0;
 f32 func_8003C048(s32, f32);
 
 void func_8003CCCC(SceneGroup *group, u16 enabled) {
-    CategoryCounts counts = D_8009360C;
     s32 i = 0;
+    CategoryCounts counts = D_8009360C;
     u16 highest;
     Entry *entry;
 
