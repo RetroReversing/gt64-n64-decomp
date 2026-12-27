@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,8 +18,8 @@ extern u16 D_80093790;
 extern char D_80093850[];
 extern u16 D_800DB24A;
 extern void *D_800DB5D0;
-extern void *D_800DB5D4;
 extern s16 D_8015FC30;
+extern void *D_800DB5D4;
 extern s32 func_8000172C;
 
 void func_80023C48(void) {
@@ -27,9 +28,8 @@ void func_80023C48(void) {
 
     M2C_FIELD(D_800DB5D0, s32 *, 0x1C) -= D_800DB24A;
     if (M2C_FIELD(D_800DB5D0, s32 *, 0x1C) <= 0) {
-        temp_t0 = M2C_FIELD(D_800DB5D0, void **, 0xC);
-        D_800DB5D4 = temp_t0;
-        D_8015FC30 |= M2C_FIELD(temp_t0, u16 *, 0x22);
+        D_800DB5D4 = M2C_FIELD(D_800DB5D0, void **, 0xC);
+        D_8015FC30 |= M2C_FIELD(D_800DB5D4, u16 *, 0x22);
         M2C_FIELD(D_800DB5D0, s32 **, 0) = &func_8000172C;
     }
     temp_v0 = (D_80093790 * 8) + D_80093850;
