@@ -11,7 +11,6 @@ extern void func_80002E74(void);
 extern void func_80002EE8(void);
 
 void func_80002A48(void) {
-    s32 temp_v1;
 
     if (D_800E8888 == 0) {
         if (D_800E8880 != 2) {
@@ -24,12 +23,12 @@ void func_80002A48(void) {
     if (D_800E8888 < 0) {
         D_800E8834 = 9;
         D_800E8835 = 0;
-        temp_v1 = -D_800E8888;
-        if (temp_v1 == 1 || temp_v1 == 0xB) {
+        switch (-D_800E8888) {
+        case 1:
+        case 0xB:
             *(void (***)(void))D_800DB5D0 = func_80002B5C;
             return;
-        }
-        if (temp_v1 == 0xA) {
+        case 0xA:
             *(void (***)(void))D_800DB5D0 = func_80002C30;
             return;
         }
@@ -38,6 +37,6 @@ void func_80002A48(void) {
             *(void (***)(void))D_800DB5D0 = func_800029F8;
             return;
         }
-
+        *(void (***)(void))D_800DB5D0 = func_80002B5C;
     }
 }

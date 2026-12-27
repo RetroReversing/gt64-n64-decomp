@@ -113631,6 +113631,92 @@
    "vram": 2147681612,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_80002A48": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "185711aa025aa878dfaeed29c61053b1acc371d69eeaafe46d5812cad8df9ec2",
+   "recorded_at": 1798328924.775698,
+   "attempt_id": 395136999160,
+   "source_sha256": "820905162b3f2ad9db91d5c7beea529a2649396950b5b3d2e20b8a4dc2f2e7e9",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "ad32832dc327889f84b3d935b5b5323faafe63228e8ba152f6b3c687fc2c8c27",
+   "relocations_sha256": "2aae3772c89e7047a139c02dde66fa60330d9807b808d4de54183a03b3245d99",
+   "vram": 2147494472,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -114913,7 +114999,8 @@
   "aca24953b8fe6ac322a585850b29cd8fa302958b5f24e0e993484b2a39827e27": "/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ntypedef struct {\n    u8 pad[0x16A];\n    u16 mode;\n} Inner;\ntypedef struct {\n    /* 0x000 */ u8 pad0[0xC];\n    /* 0x00C */ Inner *inner;\n    /* 0x010 */ u8 pad1[0x12];\n    /* 0x022 */ u16 index;\n    /* 0x024 */ u8 pad2[0x12C];\n    /* 0x150 */ s16 channel;\n    /* 0x152 */ s16 unk152;                         /* inferred */\n} State;                                            /* size = 0x154 */\nextern u8 D_8008E7D0[];\nextern State *D_800DB5D0;\nextern Inner *D_800DB5D4;\nextern u16 D_800E886E;\n\n\nM2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */\nM2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */\nextern M2C_UNK D_8015FDF8;\nextern M2C_UNK D_80160450;\nextern M2C_UNK func_80013DC4;\nextern M2C_UNK func_800206EC;\nextern M2C_UNK func_80023CF4;\nextern M2C_UNK func_800247FC;\n\nvoid func_800135AC(void) {\n    sprintf(&D_800DB5D0->pad2[2], \"VIEW CONTROL\");\n    D_800DB5D4 = D_800DB5D0->inner;\n    func_800015C0(&func_800206EC, 0x1410, 1);\n    func_800015C0(&func_80023CF4, 0x1420, 1);\n    func_800015C0(&func_800247FC, 0x1810, 1);\n    D_800DB5D0->index = 1;\n    M2C_FIELD(D_800DB5D0, f32 *, 0x64) = 0.0f;\n    M2C_FIELD(D_800DB5D0, u8 **, 0x120) = D_8008E7D0;\n    M2C_FIELD(D_800DB5D0, f32 *, 0x128) = 0.0f;\n    M2C_FIELD(D_800DB5D0, f32 *, 0x12C) = 0.0f;\n    M2C_FIELD(D_800DB5D0, f32 *, 0x124) = 1.0f;\n    M2C_FIELD(D_800DB5D0, s16 *, 0x80) = 0;\n    if (D_800E886E != 0x1234) {\n        M2C_FIELD(D_8008E7D0, s16 *, 0x58) = 0xB;\n        M2C_FIELD(D_8008E7D0, s16 *, 0x5A) = 7;\n        M2C_FIELD(D_8008E7D0, s16 *, 0x5C) = 1;\n    } else {\n        M2C_FIELD(D_8008E7D0, s16 *, 0x58) = 7;\n        M2C_FIELD(D_8008E7D0, s16 *, 0x5A) = 0xB;\n        M2C_FIELD(D_8008E7D0, s16 *, 0x5C) = 1;\n    }\n    M2C_FIELD(D_800DB5D0, u16 *, 0x158) = (u16) D_800DB5D4->mode;\n    D_800DB5D0->channel = -1;\n    D_800DB5D0->unk152 = D_800DB5D0->channel + 1;\n    M2C_FIELD(D_800DB5D0, s16 *, 0x154) = -1;\n    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x148) = &D_8015FDF8;\n    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x14C) = &D_80160450;\n    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_80013DC4;\n}\n",
   "df275604a6aa418bf9d007dbc4d0bd3a0973849c26356cc4b620c9db33ac5295": "void *func_80044CB0(void *arg0, u8 *arg1) {\n    s32 v;\n\n    v = *arg1;\n    arg1 = arg1 + 1;\n    if (v & 0x80) {\n        v |= ~0xFF;\n    }\n    *(f32 *)((u8 *)arg0 + 0x2C) = (f32)((f64)(f32)v / 100.0);\n    return arg1;\n}",
   "db3b8806b0b75cf3e0bac83c28771d39b9e59d9bbbf4fd077ea9c314bd42ae5a": "typedef struct {\n    u8 pad[0xC2];\n    u16 value;\n    s16 cleared;\n} Slot;\n\nu8 *func_80044B54(Slot *slot, u8 *cur) {\n    s16 hi = *cur++;\n    hi <<= 8;\n    hi |= *cur++;\n    slot->value = hi;\n    slot->cleared = 0;\n    return cur;\n}\n",
-  "cf6f4ccd9d9caf4b347863319904a2d2e1f64b86cd3f0fafa5d28019d99316ef": "f64 func_80031ACC(f64);\nextern f64 D_800AB5E0;\n\nf64 func_8003054C(s32 arg0, void *arg1, f64 arg2) {\n    f64 temp_fv1;\n    f64 temp_fv0;\n    f64 temp_fa0;\n\n    temp_fv1 = *(f64 *)((s8 *)arg1 + 0x20);\n    temp_fv0 = func_80031ACC((temp_fv1 * temp_fv1) - (arg2 * arg2));\n    *(f64 *)((s8 *)arg1 + 0x28) = temp_fv0;\n    temp_fa0 = temp_fv1 * D_800AB5E0;\n    if (temp_fv0 <= temp_fa0) {\n        *(f64 *)((s8 *)arg1 + 0x28) = temp_fa0;\n    }\n    return 0.0;\n}\n"
+  "cf6f4ccd9d9caf4b347863319904a2d2e1f64b86cd3f0fafa5d28019d99316ef": "f64 func_80031ACC(f64);\nextern f64 D_800AB5E0;\n\nf64 func_8003054C(s32 arg0, void *arg1, f64 arg2) {\n    f64 temp_fv1;\n    f64 temp_fv0;\n    f64 temp_fa0;\n\n    temp_fv1 = *(f64 *)((s8 *)arg1 + 0x20);\n    temp_fv0 = func_80031ACC((temp_fv1 * temp_fv1) - (arg2 * arg2));\n    *(f64 *)((s8 *)arg1 + 0x28) = temp_fv0;\n    temp_fa0 = temp_fv1 * D_800AB5E0;\n    if (temp_fv0 <= temp_fa0) {\n        *(f64 *)((s8 *)arg1 + 0x28) = temp_fa0;\n    }\n    return 0.0;\n}\n",
+  "820905162b3f2ad9db91d5c7beea529a2649396950b5b3d2e20b8a4dc2f2e7e9": "/* its saved C fitted to the target by autopilot */\nextern void *D_800DB5D0;\nextern s8 D_800E8834;\nextern s8 D_800E8835;\nextern u16 D_800E8880;\nextern s16 D_800E8888;\nextern void func_800029F8(void);\nextern void func_80002B5C(void);\nextern void func_80002C30(void);\nextern void func_80002E74(void);\nextern void func_80002EE8(void);\n\nvoid func_80002A48(void) {\n\n    if (D_800E8888 == 0) {\n        if (D_800E8880 != 2) {\n            *(void (***)(void))D_800DB5D0 = func_80002EE8;\n            return;\n        }\n        *(void (***)(void))D_800DB5D0 = func_80002E74;\n        return;\n    }\n    if (D_800E8888 < 0) {\n        D_800E8834 = 9;\n        D_800E8835 = 0;\n        switch (-D_800E8888) {\n        case 1:\n        case 0xB:\n            *(void (***)(void))D_800DB5D0 = func_80002B5C;\n            return;\n        case 0xA:\n            *(void (***)(void))D_800DB5D0 = func_80002C30;\n            return;\n        }\n        *(s32 *)((s8 *)D_800DB5D0 + 0x1C) = *(s32 *)((s8 *)D_800DB5D0 + 0x1C) + 1;\n        if (*(s32 *)((s8 *)D_800DB5D0 + 0x1C) < 3) {\n            *(void (***)(void))D_800DB5D0 = func_800029F8;\n            return;\n        }\n        *(void (***)(void))D_800DB5D0 = func_80002B5C;\n    }\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
