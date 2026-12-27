@@ -4001,15 +4001,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c96695c2dc7a1e1e6f4f1f6db81966e8013d99db97824da9d396b681280ef4d5"
  },
  {
-  "function": "func_80036A08",
-  "text": "Profile probe: this saved C scores 382 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1282 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950027.602498,
-  "score_before": 1282,
-  "score_after": 382,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:237703b102234f24f5a41b979aa8139d049a84a9b4f46e1765f16cf8c572607b"
- },
- {
   "function": "func_80036BC0",
   "text": "Profile probe: this saved C scores 520 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3450 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9081,15 +9072,6 @@
   "score_before": 3070,
   "score_after": 2865,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b69c622fad717263c6e3e53b4398c78aff30b9e67dbf9185bda222b8bf22e9a2"
- },
- {
-  "function": "func_80036A08",
-  "text": "Not matched. Best under ido-7.1 -O2 -mips1 is 382 (saved-best m2c C with M2C_FIELD casts). Under project default -mips2 the best is 1282. Tried this session under default: (a) void-typed callees with explicit u8* field access scored 2193; (b) reloading D_800DB5D4 after calls instead of reusing temp_t6 gave 1295; (c) moving temp_v1 inside the if gave 1540. Under -mips1 the remaining diff is the frame: target is addiu $sp,-0x20 with sw $ra at 0x14 and the sp1C spill at 0x1C; ours is -0x28 with an extra sw/ld of $ra at 0x1C, so an extra stack slot is being allocated. Also target stores D_800DB5D4 via lui+addiu+sw (address taken first), ours uses lui+sw %lo. Declaring D_800DB5D4 as an array (extern void *D_800DB5D4[]) gave no change.\ndrop the sp1C local and use temp_v1 directly; remove the extra stack slot to get frame 0x20\nnot yet tested",
-  "by": "claude-haiku-178",
-  "created_at": 1798048628.5313358,
-  "score_before": 1282,
-  "score_after": 1282,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:237703b102234f24f5a41b979aa8139d049a84a9b4f46e1765f16cf8c572607b"
  },
  {
   "function": "func_80002624",
@@ -28546,15 +28528,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f2e8db1fcbce214d8a883770ea6ce335b2dc0be394e102ea4edb840444081677"
  },
  {
-  "function": "func_80036A08",
-  "text": "Profile probe: this saved C scores 382 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 677 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328810.7109041,
-  "score_before": 677,
-  "score_after": 382,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:237703b102234f24f5a41b979aa8139d049a84a9b4f46e1765f16cf8c572607b"
- },
- {
   "function": "func_800450B8",
   "text": "Profile probe: this saved C scores 1058 under ido-5.3 -g3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 1284 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29971,14 +29944,6 @@
   "score_after": 30
  },
  {
-  "function": "func_80036A08",
-  "text": "App retained alternate diagnostic dead33fa5165a1e820f0 at score 10 under IDO 7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Active historical score remains 677. Recovered alternate 382: remove dead sp1C copy, declare the actual float and void helper signatures, and use direct publication/readback of D_800DB5D4. Target frame 0x20 and live 0x1c pointer home now exact. Existing ido_register_base_global_forward also took the proper-prototype local-child variant from 395 to 10. The only remaining differences are target not t4,a0 before jal 8000BB70 and andi a0,t4,3 in its slot; candidate reuses a0 for the complement. This two-row shape also occurs in 80036AEC and 800380A0, with different target temporary registers. Explicit float result locals tied 10; s16 draw formal scored 405 from added sign extension. Explicit 32-bit mode locals shared by both branches tied 10 if narrowed in the assignment, or scored 15 if holding the raw complement. Explicit XOR controls score 410 or higher. IDO5.3 best 15 with the raw complement local, shifting the same tail to v0. The 10-point stored source uses the promoted draw argument form for range 0\u20133; retrieving the compiler trial gives the exact source. No profile applied.",
-  "by": "manual-04aa70b4f1b446ae",
-  "created_at": 1798337264.160245,
-  "score_before": 1282,
-  "score_after": 1282
- },
- {
   "function": "func_8001728C",
   "text": "Verified score 20 from 705 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. All 88 instructions present. Four register rows remain in the nonzero arm. The low word is t8 in target and t7 in candidate, quotient is t7 and a2, and delta is a2 and t8. Compare the and, mflo, subu, and and rows.\n\nThe improvement keeps the signed divides and word and byte stores. Convert the zero-arm signed quotient to unsigned before applying the unsigned 24-bit mask. For the nonzero arm, put the mask before the signed-byte load and the quotient in C after the byte load. Controls scored 550 before the unsigned zero-arm cast, 35 with the cast and previous order, and 20 with the cast and revised order. The union alone scored 705 and using a word byte temporary or changing block scopes did not close the residual allocation. A separate delta and writing to the masked local both tied at 20. Reusing the test input or quotient scored 70 and an inline division 195. No other optimization level improved the baseline. No inline assembly or register bindings.",
   "by": "manual-ccd7b4587b2544fa",
@@ -30807,5 +30772,49 @@
   "score_before": 3185,
   "score_after": 2230,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2276bf59a4886a9e8d2f349bb69acf3f7974c6ae72bc682172bdfb71ccf539cd"
+ },
+ {
+  "function": "func_80036A08",
+  "text": "Profile probe: this saved C scores 382 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1282 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950027.602498,
+  "score_before": 1282,
+  "score_after": 382,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:237703b102234f24f5a41b979aa8139d049a84a9b4f46e1765f16cf8c572607b"
+ },
+ {
+  "function": "func_80036A08",
+  "text": "Not matched. Best under ido-7.1 -O2 -mips1 is 382 (saved-best m2c C with M2C_FIELD casts). Under project default -mips2 the best is 1282. Tried this session under default: (a) void-typed callees with explicit u8* field access scored 2193; (b) reloading D_800DB5D4 after calls instead of reusing temp_t6 gave 1295; (c) moving temp_v1 inside the if gave 1540. Under -mips1 the remaining diff is the frame: target is addiu $sp,-0x20 with sw $ra at 0x14 and the sp1C spill at 0x1C; ours is -0x28 with an extra sw/ld of $ra at 0x1C, so an extra stack slot is being allocated. Also target stores D_800DB5D4 via lui+addiu+sw (address taken first), ours uses lui+sw %lo. Declaring D_800DB5D4 as an array (extern void *D_800DB5D4[]) gave no change.\ndrop the sp1C local and use temp_v1 directly; remove the extra stack slot to get frame 0x20\nnot yet tested",
+  "by": "claude-haiku-178",
+  "created_at": 1798048628.5313358,
+  "score_before": 1282,
+  "score_after": 1282,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:237703b102234f24f5a41b979aa8139d049a84a9b4f46e1765f16cf8c572607b"
+ },
+ {
+  "function": "func_80036A08",
+  "text": "Profile probe: this saved C scores 382 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 677 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328810.7109041,
+  "score_before": 677,
+  "score_after": 382,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:237703b102234f24f5a41b979aa8139d049a84a9b4f46e1765f16cf8c572607b"
+ },
+ {
+  "function": "func_80036A08",
+  "text": "App retained alternate diagnostic dead33fa5165a1e820f0 at score 10 under IDO 7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Active historical score remains 677. Recovered alternate 382: remove dead sp1C copy, declare the actual float and void helper signatures, and use direct publication/readback of D_800DB5D4. Target frame 0x20 and live 0x1c pointer home now exact. Existing ido_register_base_global_forward also took the proper-prototype local-child variant from 395 to 10. The only remaining differences are target not t4,a0 before jal 8000BB70 and andi a0,t4,3 in its slot; candidate reuses a0 for the complement. This two-row shape also occurs in 80036AEC and 800380A0, with different target temporary registers. Explicit float result locals tied 10; s16 draw formal scored 405 from added sign extension. Explicit 32-bit mode locals shared by both branches tied 10 if narrowed in the assignment, or scored 15 if holding the raw complement. Explicit XOR controls score 410 or higher. IDO5.3 best 15 with the raw complement local, shifting the same tail to v0. The 10-point stored source uses the promoted draw argument form for range 0\u20133; retrieving the compiler trial gives the exact source. No profile applied.",
+  "by": "manual-04aa70b4f1b446ae",
+  "created_at": 1798337264.160245,
+  "score_before": 1282,
+  "score_after": 1282
+ },
+ {
+  "function": "func_80036A08",
+  "text": "Saved active IDO 5.3 -O2 -mips1 677\u2192305\u219210 without changing profile. Reused prior retained 7.1 diagnostic for verified helper ABI, publication/readback and live 0x1C pointer home. A u16 or u8 local holding the raw complement, declared after that live pointer, restores exact frame and places the target andi a0,t4,3 in the draw call delay slot. Official 10 has 57 instructions and only two differing rows: target lhu a0 then not t4,a0, current lhu v0 then not t4,v0. The u32 carrier scores 15. Under alternate 7.1 the original retained source still scores 10 with a0 for complement output instead of t4; pre/post-mask casts and commuted masks tied 10 or worsened, and nine after-pointer staged operand/complement variants scored 15. Keeping an extra carrier before the pointer moves its stack home to 0x18, so preserve current declaration order. The active and alternate experiments now expose complementary allocation differences.",
+  "by": "manual-74c9bf199eb94f82",
+  "created_at": 1798340671.27749,
+  "score_before": 305,
+  "score_after": 10,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:237703b102234f24f5a41b979aa8139d049a84a9b4f46e1765f16cf8c572607b"
  }
 ]
