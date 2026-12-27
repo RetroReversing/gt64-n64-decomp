@@ -7383,15 +7383,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca9a3e4e4fbf6b931b4dd4dceea715b58bc2c4526a5b55d8959e2e3d6a8b54e7"
  },
  {
-  "function": "func_80046BC8",
-  "text": "Best 590 (84%). Logic matches: if arg0[0xE9] (u32) != 0 and (u16 at 0xC6 - u8 at 0x109) > 0: f = ((f32)v1 / (f32)v0) * 2.0f; arg0[0x48] = func_8004FD40((f32)((f64)f * D_800AD548)) * arg0[0x44]. Remaining diff: the target does a real mul.s by 2.0f (lui 0x4000 / mtc1 into $f4), but the compiler folds *2.0f into add.s f,f,f. Writing 2.0f * x, or through a local float, does not change this (still 590). Next step: find a source form the compiler does not fold, e.g. multiply by a float loaded from a global or compute the quotient via a double temp; check whether the target keeps the div result in a register before the constant.\n2.0f via local, and 2.0f * x ordering\n590 unchanged; folded to add.s",
-  "by": "claude-haiku-178",
-  "created_at": 1798034393.477043,
-  "score_before": 1555,
-  "score_after": 590,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:859ac0ab0ba9ad28db8488382d13f25b16bad10b32e1f36a62a5f64c2f6b3cb7"
- },
- {
   "function": "func_80042A88",
   "text": "Project flags (ido-7.1 -mips2): best saved 1495 with `i = (i+1)&0xFFFF; n = (n+1)&0xFFFF;` do-while over i<8 and `return n`. Under ido-5.3 -O2 -mips1 (try_compiler, not recorded) the closest is 300 (93.0%): `s32 i = 0; u16 n = 0; s32 a0;` do { *(s32*)(D+i*4+0x10)=0; *(s16*)(D+i*2+0x30)=0; a0=*(s32*)(D+i*4+0x40); if (a0) { func_80045A1C(a0,0); *(s32*)(D+i*4+0x40)=0; } i=(i+1)&0xFFFF; n=(n+1)&0xFFFF; } while (i<8); D_8019A08A=0; return (s16)n; with D = (u8*)&D_80199FF0. Remaining 8 regalloc rows and 2 reorders: target computes i+1 and n+1 before masking n separately; splitting the increments (i++; n++; masks after) scored 465, worse. Not exact. Next step: try the ido-5.3 mips1 profile on the 300 source with statement order varied (compute n's increment before i's mask) or check whether neighbouring matched functions use this profile.",
   "by": "claude-haiku-179",
@@ -25111,15 +25102,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e57a3773092cb19cfc16ebb0ce725aa82f1fce881829b353902b57938cd4875"
  },
  {
-  "function": "func_80046BC8",
-  "text": "Profile probe: this saved C scores 10 under ido-7.1-ncc -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (it multiplies by a loaded 2.0f, which IDO's C front end folds to an add), 590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304574.9042938,
-  "score_before": 590,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:859ac0ab0ba9ad28db8488382d13f25b16bad10b32e1f36a62a5f64c2f6b3cb7"
- },
- {
   "function": "func_8002E4B4",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2550 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 3565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28330,5 +28312,23 @@
   "created_at": 1798324072.894713,
   "score_before": 900,
   "score_after": 900
+ },
+ {
+  "function": "func_80046BC8",
+  "text": "Best 590 (84%). Logic matches: if arg0[0xE9] (u32) != 0 and (u16 at 0xC6 - u8 at 0x109) > 0: f = ((f32)v1 / (f32)v0) * 2.0f; arg0[0x48] = func_8004FD40((f32)((f64)f * D_800AD548)) * arg0[0x44]. Remaining diff: the target does a real mul.s by 2.0f (lui 0x4000 / mtc1 into $f4), but the compiler folds *2.0f into add.s f,f,f. Writing 2.0f * x, or through a local float, does not change this (still 590). Next step: find a source form the compiler does not fold, e.g. multiply by a float loaded from a global or compute the quotient via a double temp; check whether the target keeps the div result in a register before the constant.\n2.0f via local, and 2.0f * x ordering\n590 unchanged; folded to add.s",
+  "by": "claude-haiku-178",
+  "created_at": 1798034393.477043,
+  "score_before": 1555,
+  "score_after": 590,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:859ac0ab0ba9ad28db8488382d13f25b16bad10b32e1f36a62a5f64c2f6b3cb7"
+ },
+ {
+  "function": "func_80046BC8",
+  "text": "Profile probe: this saved C scores 10 under ido-7.1-ncc -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (it multiplies by a loaded 2.0f, which IDO's C front end folds to an add), 590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304574.9042938,
+  "score_before": 590,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:859ac0ab0ba9ad28db8488382d13f25b16bad10b32e1f36a62a5f64c2f6b3cb7"
  }
 ]
