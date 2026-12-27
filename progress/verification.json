@@ -130449,6 +130449,92 @@
    "vram": 2147594384,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_801BF4A8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "185711aa025aa878dfaeed29c61053b1acc371d69eeaafe46d5812cad8df9ec2",
+   "recorded_at": 1798390851.4079192,
+   "attempt_id": 395137000066,
+   "source_sha256": "2b2f617505ba0622fc1454f81069238813659c8fd29c816ad0a523b3e02279e3",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "8a494b40bde83d5fc1fe45dfc3f56dcca66905db2a1f01fb110fd60485a0ae94",
+   "relocations_sha256": "79492a55725070b5c0c5c0bc9bd881c1abef8ff65d349f8625d567e5e8730181",
+   "vram": 2149315752,
+   "unit": "code_801BF4A8",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -131926,7 +132012,8 @@
   "9945ad17fb95d940bd7470c0fe18e810e3dc1c11ecddc882ca8a36eace3f6e8a": "typedef struct { void (*unk0)(void); u8 pad4[0x18]; s32 unk1C; u16 unk20; } S;\nextern S *D_800DB5D0;\nvoid D_8000172C(void);\nvoid func_8000DEA8(s32);\nvoid func_8000BFFC(void);\n\nvoid func_801ACF1C(void) {\n    D_800DB5D0->unk1C -= 16.0;\n    if (D_800DB5D0->unk1C <= 0) {\n        D_800DB5D0->unk0 = D_8000172C;\n        D_800DB5D0->unk20 |= 1;\n    } else {\n        func_8000DEA8(1);\n        func_8000BFFC();\n    }\n}\n",
   "0976b72f37109f290dcad758ef931a641a08016560f5ae4dc22d5f43d861e8cd": "/* its saved C fitted to the target by autopilot */\n#define FLD(p, t, o) (*(t *)((u8 *)(p) + (o)))\n\ntypedef struct {\n    f32 x;\n    f32 y;\n    f32 z;\n} Vec3;\n\nextern Vec3 D_80092D00[];\nextern Vec3 D_80092D3C[];\nextern Vec3 D_80092D84[];\ntypedef struct {\n    u8 pad0[0x170];\n    s32 unk170;\n} Rec_D_800DB5D0;\ntypedef struct {\n    u8 pad0[0x218];\n    u8 unk218[140];\n    f32 unk2A4;\n    u8 pad2A8[0x10];\n    s16 unk2B8;\n    s16 unk2BA;\n    s32 unk2BC;\n    u8 pad2C0[0x10];\n    s32 unk2D0;\n} Rec_arg0;\nextern Rec_D_800DB5D0 *D_800DB5D0;\ns32 guRandom(void);\nvoid func_800355E4(void *p, f64 a, f64 b, f64 c);\n\nvoid func_800358D0(void *group, u8 arg1) {\n    Rec_arg0 *arg0 = group;\n    s32 v;\n    s32 cnt;\n    s32 t1;\n    s32 r;\n    s32 var_t8;\n    s32 v_w2;\n\n    t1 = arg0->unk2D0;\n    D_800DB5D0->unk170 &= ~0x40;\n    v = D_800DB5D0->unk170;\n    if ((v & 0x1000) && !(v & 0x8000)) {\n        func_800355E4((u8 *) &arg0->unk218, D_80092D84[arg1].x, D_80092D84[arg1].y, D_80092D84[arg1].z);\n        arg0->unk2B8 = 0;\n        return;\n    }\n    if (v & 0x2000) {\n        if (!(v & 0x8000)) {\n            cnt = arg0->unk2BA;\n            arg0->unk2BA = cnt - 1;\n            if (cnt <= 0) {\n                arg0->unk2BC = 0;\n                if (guRandom() % 100 >= 0x32) {\n                    arg0->unk2BC |= 0x10;\n                }\n                if (guRandom() % 100 >= 0x32) {\n                    arg0->unk2BC |= 0x20;\n                }\n                r = (guRandom() % 8) & 0xFF;\n                func_800355E4((u8 *) &arg0->unk218, D_80092D84[r].x, D_80092D84[r].y, D_80092D84[r].z);\n                arg0->unk2BA = (s16) (guRandom() % 30 * 4 + 0x3C);\n            }\n            v_w2 = arg0->unk2BC;\n            if (v_w2 & 0x10) {\n                if (v_w2 & 0x20) {\n                    arg0->unk2A4 += 1.0f;\n                } else {\n                    arg0->unk2A4 -= 1.0f;\n                }\n                arg0->unk2B8 = 2;\n            } else {\n                arg0->unk2B8 = 0;\n            }\n            return;\n        }\n    }\n    var_t8 = v & 0x4000;\n    if (var_t8 != 0 && !(v & 0x8000)) {\n        func_800355E4((u8 *) &arg0->unk218, D_80092D00[0].x, D_80092D00[0].y, D_80092D00[0].z);\n        D_800DB5D0->unk170 |= 0x40;\n        arg0->unk2B8 = 3;\n        return;\n    }\n    D_800DB5D0->unk170 = v & 0xFFFF7FFF;\n    switch (arg1) {\n    case 0:\n        func_800355E4((u8 *) &arg0->unk218, D_80092D00[arg1].x, D_80092D00[arg1].y, D_80092D00[arg1].z);\n        D_800DB5D0->unk170 |= 0x40;\n        arg0->unk2B8 = 1;\n        return;\n    case 1:\n        func_800355E4((u8 *) &arg0->unk218, D_80092D3C[t1].x, D_80092D3C[t1].y, D_80092D3C[t1].z);\n        arg0->unk2B8 = 4;\n        return;\n    case 2:\n    case 3:\n    case 4:\n    case 5:\n        func_800355E4((u8 *) &arg0->unk218, D_80092D00[arg1].x, D_80092D00[arg1].y, D_80092D00[arg1].z);\n        arg0->unk2B8 = 0;\n        return;\n    default:\n        return;\n    }\n}\n",
   "58f3eb3debb0278f719e2152c497b1e2c19f70e3648baa6ef29b188acc8cc378": "typedef void (*Callback)(void);\n\ntypedef struct DemoRoot {\n    Callback update;\n    u8 pad4[0xC];\n    u32 tag;\n    u8 pad14[0xE];\n    u16 number;\n    u8 pad24[2];\n    char label[0x4E];\n    u16 configuration;\n    u8 pad76[0xA];\n    u8 flags;\n    u8 pad81[0x87];\n    s32 reset;\n} DemoRoot;\n\ntypedef struct DemoCar {\n    u8 flags;\n    u8 pad1[0xB];\n    s16 phase;\n    u8 padE[0xA];\n    s32 enabled;\n    u8 pad1C[0x2C];\n    f32 q48;\n    f32 q4C;\n    f32 q50;\n    f32 q54;\n    f32 q58;\n    f32 q5C;\n    f32 q60;\n    f32 q64;\n    u8 pad68[4];\n    f32 q6C;\n    f32 q70;\n} DemoCar;\n\nvoid *func_800015C0(Callback, u32, s32);     /* extern */\nvoid func_8002C7B4(s32);                     /* extern */\nvoid func_8003E1D4(void);                         /* extern */\ns32 sprintf(char *, const char *, ...);                 /* extern */\nextern const char D_800AAE90[];\nextern f32 D_800AB314;\nextern DemoRoot *D_800DB5D0;\nextern u16 D_800E8850[2];\nextern DemoRoot *D_801608E0;\nextern DemoCar D_80162758;\nvoid func_8001FAD4(void);\nvoid func_8002C964(void);\nvoid func_8002D698(void);\nvoid func_800367A8(void);\nvoid func_80036840(void);\nvoid func_800368D8(void);\nvoid func_80036970(void);\nvoid func_80037680(void);\nvoid func_80037F1C(void);\n\nvoid func_8002D4D0(void) {\n    u32 temp_s0;\n    f32 start;\n\n    sprintf(D_800DB5D0->label, D_800AAE90);\n    D_800DB5D0->number = 1;\n    D_801608E0 = D_800DB5D0;\n    D_800DB5D0->configuration = D_800E8850[0];\n    func_8002C7B4(0);\n    start = 0.4f;\n    D_800DB5D0->reset = 0;\n    D_800DB5D0->flags = 0;\n    D_80162758.flags = 0;\n    D_80162758.phase = 0;\n    D_80162758.q48 = 1.0f;\n    D_80162758.q4C = 1.0f;\n    D_80162758.q50 = 1.0f;\n    D_80162758.q54 = 0.0f;\n    D_80162758.q58 = (f32) D_800AB314;\n\n    D_80162758.q60 = start;\n    D_80162758.q5C = start;\n\n    D_80162758.enabled = 0;\n    D_80162758.q64 = (f32) (90.0 / ((f64) D_80162758.q58 - 200.0));\n    D_80162758.q6C = 1.0f;\n    D_80162758.q70 = 0.0f;\n\n    func_8003E1D4();\n    temp_s0 = ((D_800DB5D0->tag * 0x10) & 0xFFFU) + 0x1000;\n    func_800015C0(func_8002C964, temp_s0 + 1, 1);\n    func_800015C0(func_800367A8, temp_s0 + 2, 1);\n    func_800015C0(func_80036840, temp_s0 + 3, 1);\n    func_800015C0(func_80036970, temp_s0 + 4, 1);\n    func_800015C0(func_800368D8, temp_s0 + 5, 1);\n    func_800015C0(func_80037F1C, temp_s0 + 6, 1);\n    func_800015C0(func_80037680, temp_s0 + 7, 1);\n    func_800015C0(func_8001FAD4, 0x1801, 1);\n    D_800DB5D0->update = func_8002D698;\n}\n",
-  "c471a928d7e6b79e48aadcef628e40cb157d00c8d64113ccbbf4ac5cdeb988f6": "/* its saved C fitted to the target by autopilot */\n/* its saved C fitted to the target by autopilot */\nextern char D_800AA990[], D_800AA994[], D_800AA998[], D_800AA9BC[], D_800AA9C4[];\nextern char D_800AA9AC[], D_800AA9B4[], D_800AA99C[], D_800AA9A4[];\nvoid func_8000CD84(const char *, s32, s32, u16, s16);\nvoid func_8000CF80(s32, s32, s32, u16, s16);\nvoid func_80014660(s16);\ns32 func_80015548(void);\nvoid func_80015728(void);\nvoid func_800157A8(s32, s32);\nvoid func_80021A58(s32, s32);\ns32 sprintf(char *, const char *, ...);\nextern u16 D_80093790;\nextern void *D_800DB5D0;\nextern void *D_800DB5D4;\nextern s16 D_8015FC30;\nextern s16 D_8015FC34;\nextern s16 D_8016090E;\n\ns32 func_8001B090(void) {\n    s32 sp54;\n    s32 var_v0;\n\n    sp54 = 0;\n    func_80015548();\n    *(u16 *)((u8 *)D_800DB5D0 + 0x15A) = *(u16 *)((u8 *)D_800DB5D4 + 0x16A);\n    func_80015728();\n    if (*(s16 *)((u8 *)D_800DB5D0 + 0x150) < D_8015FC34) {\n        struct {\n            char time[16];\n            char label[8];\n        } buffers;\n\n        func_800157A8(*(u16 *)((u8 *)D_800DB5D0 + 0x22) - 1, *(u16 *)((u8 *)D_800DB5D4 + 0x16A));\n        if (*(s16 *)((u8 *)D_800DB5D0 + 0x162) == 1) {\n            D_8016090E = *(s16 *)((u8 *)D_800DB5D0 + 0x150);\n        }\n        sprintf(buffers.label, D_800AA990, *(s16 *)((u8 *)D_800DB5D0 + 0x162));\n        if (*(s16 *)((u8 *)D_800DB5D0 + 0x162) == 1) {\n            var_v0 = 8;\n        }\n else {\n            var_v0 = 9;\n        }\n        func_8000CD84(buffers.label, 0xF8, 0x20, 3, var_v0);\n        func_8000CF80((s32)D_800AA994, 0x100, 0x20, 3, 9);\n        func_8000CF80((s32)D_800AA998, 0xF2, 0x18, 0, 0);\n        var_v0 = *(s16 *)((u8 *)D_800DB5D0 + 0x150);\n        if (var_v0 < 0) {\n            var_v0 = 0;\n        }\n        func_80014660(-1);\n        switch (D_80093790) {\n        case 0:\n            sprintf(buffers.label, D_800AA99C, var_v0 + 1);\n            func_8000CD84(buffers.label, 0x18, 0x18, 0, 3);\n            sprintf(buffers.label, D_800AA9A4, D_8015FC34);\n            func_8000CD84(buffers.label, 0x40, 0x18, 0, 6);\n            break;\n        case 1:\n            sprintf(buffers.label, D_800AA9AC, var_v0 + 1);\n            func_8000CD84(buffers.label, 0x18, 0x18, 0, 3);\n            sprintf(buffers.label, D_800AA9B4, D_8015FC34);\n            func_8000CD84(buffers.label, 0x46, 0x18, 0, 6);\n            break;\n        case 2:\n            sprintf(buffers.label, D_800AA9BC, var_v0 + 1);\n            func_8000CD84(buffers.label, 0x18, 0x18, 0, 3);\n            sprintf(buffers.label, D_800AA9C4, D_8015FC34);\n            func_8000CD84(buffers.label, 0x4C, 0x18, 0, 6);\n            break;\n        }\n        func_80021A58(*(s32 *)((u8 *)D_800DB5D0 + 0x130) / 10, (s32)buffers.time);\n        func_8000CD84(buffers.time, 0x18, 0x20, 7, 3);\n    }\n else {\n        void *temp_v1;\n\n        temp_v1 = *(void **)((u8 *)D_800DB5D4 + 0xC);\n        *(u8 *)((u8 *)temp_v1 + 0x121) |= *(u16 *)((u8 *)D_800DB5D0 + 0x22);\n        D_8015FC30 &= ~*(u16 *)((u8 *)D_800DB5D0 + 0x22);\n        sp54 = 1;\n    }\n    return sp54;\n}\n"
+  "c471a928d7e6b79e48aadcef628e40cb157d00c8d64113ccbbf4ac5cdeb988f6": "/* its saved C fitted to the target by autopilot */\n/* its saved C fitted to the target by autopilot */\nextern char D_800AA990[], D_800AA994[], D_800AA998[], D_800AA9BC[], D_800AA9C4[];\nextern char D_800AA9AC[], D_800AA9B4[], D_800AA99C[], D_800AA9A4[];\nvoid func_8000CD84(const char *, s32, s32, u16, s16);\nvoid func_8000CF80(s32, s32, s32, u16, s16);\nvoid func_80014660(s16);\ns32 func_80015548(void);\nvoid func_80015728(void);\nvoid func_800157A8(s32, s32);\nvoid func_80021A58(s32, s32);\ns32 sprintf(char *, const char *, ...);\nextern u16 D_80093790;\nextern void *D_800DB5D0;\nextern void *D_800DB5D4;\nextern s16 D_8015FC30;\nextern s16 D_8015FC34;\nextern s16 D_8016090E;\n\ns32 func_8001B090(void) {\n    s32 sp54;\n    s32 var_v0;\n\n    sp54 = 0;\n    func_80015548();\n    *(u16 *)((u8 *)D_800DB5D0 + 0x15A) = *(u16 *)((u8 *)D_800DB5D4 + 0x16A);\n    func_80015728();\n    if (*(s16 *)((u8 *)D_800DB5D0 + 0x150) < D_8015FC34) {\n        struct {\n            char time[16];\n            char label[8];\n        } buffers;\n\n        func_800157A8(*(u16 *)((u8 *)D_800DB5D0 + 0x22) - 1, *(u16 *)((u8 *)D_800DB5D4 + 0x16A));\n        if (*(s16 *)((u8 *)D_800DB5D0 + 0x162) == 1) {\n            D_8016090E = *(s16 *)((u8 *)D_800DB5D0 + 0x150);\n        }\n        sprintf(buffers.label, D_800AA990, *(s16 *)((u8 *)D_800DB5D0 + 0x162));\n        if (*(s16 *)((u8 *)D_800DB5D0 + 0x162) == 1) {\n            var_v0 = 8;\n        }\n else {\n            var_v0 = 9;\n        }\n        func_8000CD84(buffers.label, 0xF8, 0x20, 3, var_v0);\n        func_8000CF80((s32)D_800AA994, 0x100, 0x20, 3, 9);\n        func_8000CF80((s32)D_800AA998, 0xF2, 0x18, 0, 0);\n        var_v0 = *(s16 *)((u8 *)D_800DB5D0 + 0x150);\n        if (var_v0 < 0) {\n            var_v0 = 0;\n        }\n        func_80014660(-1);\n        switch (D_80093790) {\n        case 0:\n            sprintf(buffers.label, D_800AA99C, var_v0 + 1);\n            func_8000CD84(buffers.label, 0x18, 0x18, 0, 3);\n            sprintf(buffers.label, D_800AA9A4, D_8015FC34);\n            func_8000CD84(buffers.label, 0x40, 0x18, 0, 6);\n            break;\n        case 1:\n            sprintf(buffers.label, D_800AA9AC, var_v0 + 1);\n            func_8000CD84(buffers.label, 0x18, 0x18, 0, 3);\n            sprintf(buffers.label, D_800AA9B4, D_8015FC34);\n            func_8000CD84(buffers.label, 0x46, 0x18, 0, 6);\n            break;\n        case 2:\n            sprintf(buffers.label, D_800AA9BC, var_v0 + 1);\n            func_8000CD84(buffers.label, 0x18, 0x18, 0, 3);\n            sprintf(buffers.label, D_800AA9C4, D_8015FC34);\n            func_8000CD84(buffers.label, 0x4C, 0x18, 0, 6);\n            break;\n        }\n        func_80021A58(*(s32 *)((u8 *)D_800DB5D0 + 0x130) / 10, (s32)buffers.time);\n        func_8000CD84(buffers.time, 0x18, 0x20, 7, 3);\n    }\n else {\n        void *temp_v1;\n\n        temp_v1 = *(void **)((u8 *)D_800DB5D4 + 0xC);\n        *(u8 *)((u8 *)temp_v1 + 0x121) |= *(u16 *)((u8 *)D_800DB5D0 + 0x22);\n        D_8015FC30 &= ~*(u16 *)((u8 *)D_800DB5D0 + 0x22);\n        sp54 = 1;\n    }\n    return sp54;\n}\n",
+  "2b2f617505ba0622fc1454f81069238813659c8fd29c816ad0a523b3e02279e3": "typedef struct {\n    s16 x;\n    s16 y;\n    s16 z;\n    u16 w;\n    u8 text[3][0x18];\n} E;\n\ntypedef struct Meta {\n    u16 flags;\n    u8 pad02[2];\n    E *data;\n} Meta;\n\ntypedef struct Details {\n    u16 kind;\n    u8 pad02[2];\n    u16 value;\n    u16 limit;\n    u8 pad08[4];\n    Meta *meta;\n} Details;\n\ntypedef struct Child {\n    u8 pad00[0x120];\n    Details details;\n} Child;\n\ntypedef struct State {\n    void (*next)(void);\n    u8 pad04[8];\n    Child *child;\n    u8 pad10[0xC];\n    s32 timer;\n    u8 pad20[0x65];\n    u8 step;\n} State;\n\nextern State *D_800DB5D0;\nextern Child *D_800DB5D4;\nvoid func_801BF638(u16, E *);\nvoid func_8000DEA8(u8);\nvoid func_8000BFFC(void);\nvoid func_801BF59C(void);\nvoid func_8000172C(void);\n\nvoid func_801BF4A8(void) {\n    Details *details;\n    s32 value;\n    D_800DB5D4 = D_800DB5D0->child;\n    details = &D_800DB5D4->details;\n    if (details->kind == 6) value = details->limit;\n    else value = D_800DB5D0->step - 5;\n    if (value <= 0) {\n        D_800DB5D0->timer = 0x2ee0;\n        value = 0;\n        if (details->kind == 6) D_800DB5D0->next = func_8000172C;\n        else D_800DB5D0->next = func_801BF59C;\n    }\n    D_800DB5D0->step = value;\n    if (details->meta->flags & 2) details->value = value;\n    value = details->value;\n    func_801BF638((u16)value, details->meta->data);\n    func_8000DEA8(1);\n    func_8000BFFC();\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"

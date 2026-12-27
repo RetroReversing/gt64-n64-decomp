@@ -59,7 +59,8 @@ void func_801BF4A8(void) {
     }
     D_800DB5D0->step = value;
     if (details->meta->flags & 2) details->value = value;
-    func_801BF638(details->value, details->meta->data);
+    value = details->value;
+    func_801BF638((u16)value, details->meta->data);
     func_8000DEA8(1);
     func_8000BFFC();
 }

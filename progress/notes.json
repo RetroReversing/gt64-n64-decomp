@@ -16132,15 +16132,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e45e53278eb6ef9ce4a896bd470250a973c120e59db7fb77411dbf0f633aafc9"
  },
  {
-  "function": "func_801BF4A8",
-  "text": "Best saved 5400 (rev 23b9bbca598a8e98cf4b; not a match, 58 vs 61 insns). Confirmed: the target's global is a named symbol (lui 0x800e / addiu -0x4a30 = 0x800DB5D0, store at 0x800DB5D4 via lui 0x800e / addiu -0x4a2c), so use extern D_800DB5D0 / D_800DB5D4 rather than literal addresses (literal gives lui 0x800d/ori and scores 6540). Tried and not better: extern + temp_a2 offset-0 loads (5400 best); reversing the ==6 branch (5980, 5595); int/s16 type swaps (5790, 5400); pointer p=&D_800DB5D0 (6115); moving the D_800DB5D4 store before the a2 computation (5400, same diff); u8* typed temporaries with explicit byte offsets (5400, no change). Remaining diff is structural: the target reads D_800DB5D0 straight into $v1 and keeps it live, and loads the 0x120-offset fields through a2; ours copies through $a1 into $v1 and recomputes a2 = v1+0x120 late, so the register and order rows follow.\nextern globals; offset-0 loads through temp_a2; store-order swap; u8* temporaries\nstuck at 5400 (58 vs 61 insns); the register copy through $a1 persists",
-  "by": "claude-haiku-178",
-  "created_at": 1798098497.461835,
-  "score_before": 6540,
-  "score_after": 5400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a565274e333e0fa04475b3a6f95b8480b84c45f01630c7a596f795c201ea8680"
- },
- {
   "function": "func_801AA134",
   "text": "Best candidate revision edff37d7c401a5aa24af, score 2175 (raw-constant form, ido-7.1 flags). Tried: (1) raw constants for all addresses: 3045; (2) extern symbols for D_80162CE2/D_80162CA0/D_800DB5D0 and func targets: 4750-5160 (worse, relocation rendering shifts rows); (3) raw constants with flags pointer at 0x80162CA0: 2175 (best). ido-5.3 -O2 -mips1 with same source: 1975, not a match. try_local_repairs target_constant: no applicable untried repairs. Remaining diff is systemic: target uses addiu for address constants (0x80162CE2, 0x80162CA0, 0x801AA924 as lui 0x801B + addiu -0x56DC), while raw C constants emit ori/lui 0x801A. Also register allocation differs for the three D_800DB5D0 loads. Next step: find a C form that makes IDO emit addiu for address constants (e.g. symbol-based externs with the same final addresses, or a typed struct base), and check the lui 0x801B vs 0x801A split for 0x801AA924 (it equals 0x801B0000-0x56DC, so it is a symbol at 0x801AA924 with %hi rounding).",
   "by": "claude-haiku-178",
@@ -17749,14 +17740,6 @@
   "score_before": 4800,
   "score_after": 811,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:050975c9a6a9d12261f4a7a516138c9c58112357f8080292d9915728482db364"
- },
- {
-  "function": "func_801BF4A8",
-  "text": "Profile probe: this saved C scores 2880 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127452.1302881,
-  "score_before": 5400,
-  "score_after": 2880
  },
  {
   "function": "func_800422F8",
@@ -25454,15 +25437,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0ea0cc772ca2ff2bf449ba29d7ba5d2f793035c848df42f072c93889883dc6b"
  },
  {
-  "function": "func_801BF4A8",
-  "text": "Profile probe: this saved C scores 2320 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2875 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304657.6093912,
-  "score_before": 2875,
-  "score_after": 2320,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a565274e333e0fa04475b3a6f95b8480b84c45f01630c7a596f795c201ea8680"
- },
- {
   "function": "func_80041B7C",
   "text": "Profile probe: the attempt kept under another profile scores 1190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 2400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30795,15 +30769,6 @@
   "score_after": 620
  },
  {
-  "function": "func_801BF4A8",
-  "text": "Saved 2140\u2192155 using target-derived kind/limit fields in matched sibling 801BF33C record types. Restored signed step-5, unconditional func_801BF638 call and correct metadata; original u16 temporary prevented negative values. Remaining 31 register-only differences, source preserves conditional metadata reread and calls.",
-  "by": "manual-25cd3137e6e1430c",
-  "created_at": 1798340289.910497,
-  "score_before": 2140,
-  "score_after": 155,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a565274e333e0fa04475b3a6f95b8480b84c45f01630c7a596f795c201ea8680"
- },
- {
   "function": "func_801BD9E8",
   "text": "Saved verified active IDO 5.3 O2 MIPS I 2047 to 435, attempt 395136999629. Inherited source used an uninitialized menu base, artificial stack array, omitted f32-table-to-f64 store and only copied part of a double. Target snapshots two distinct 12-byte tables, obtains metadata from exactly two +0xC reference loads and +0x120, preserves menu display base, stores scale +0x58 and converted distance +0x48, copies display angle as an f64 and calls 801BD950 with packed word and destination buffer. Target passes the table entry address as sprintf's third argument, reloads the global table after the formatter, and loads the metadata halfword. Faithful typed baseline 2165. Existing global_pointer_site_local 841 and ido_spill_home_order 535 restore the correct frame, save register and value locations. Explicit &0xFF on shifted group gives 435, equivalent u8 cast also 435. 88 instructions present. Residual 47 register-only rows and one owner load scheduled ahead of the scale constant rather than after it. Reordering or registering display base ties 535, using direct-global display 545, replacing owner alias 851 and explicit byte offset 859. Staged masked-value local 774. A fresh allocation lead could distinguish the three real state reload lifetimes that IDO currently reuses in v0. All verified pointer dereferences and data writes should stay intact.",
   "by": "manual-5049ea18da184645",
@@ -33091,14 +33056,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:978b8a163dcc33f42b3f2d58d9d113c77ad5ac166f8f3285f90e3647c7100deb"
  },
  {
-  "function": "func_801BF4A8",
-  "text": "Deriving details via D_800DB5D0->child immediately after publishing D_800DB5D4, with no intervening call/write, scored 660 under IDO 5.3 O2 mips1 versus saved 155. No save.",
-  "by": "manual-15efe07736ac44ef",
-  "created_at": 1798354962.189867,
-  "score_before": 155,
-  "score_after": 155
- },
- {
   "function": "func_801A2B88",
   "text": "Canonical 765\u2192305, attempt 395136999934, unchanged IDO 5.3 -O2 -mips1. The object pool begins at eight-byte-aligned D_800DB5D8 with 0x1A0 stride, registered by 80001118 and drawn by 800015C0, which schedules this callback. Matched 801A2D50 clears owner +0x40 as f64 and 801A28E0 uses it in double arithmetic. Typed callbacks and halfword banks preserve initialization writes. f64-only and complete typed source both score 305. Early mode read 345, separate constant-one scopes 305, and explicit mode-slot pointer 2790. The only missing instruction is the second addiu materializing 1 before the second bank group, plus 41 register rows. No profile change.",
   "by": "manual-eb17cc550b5d4508",
@@ -34993,14 +34950,6 @@
   "score_after": 5214
  },
  {
-  "function": "func_801BF4A8",
-  "text": "IDO 5.3 -O2 -mips1: stage a u16 post-clamp value for the step and conditional details stores. The clamped range is 0..65535 and all metadata reads and calls remain ordered. Diagnostic scores 450 versus canonical 155 due extra narrowing and register allocation; no save or profile change.",
-  "by": "manual-a6b282e588164f6d",
-  "created_at": 1798375450.744841,
-  "score_before": 155,
-  "score_after": 155
- },
- {
   "function": "func_800472B4",
   "text": "Follow-up producer proof and two diagnostic trials. 80000540 startup calls sole 80041D70 initializer, which passes fixed count 17 to sole 800451AC writer of D_8019C698. Other 16 linked users only load that independent BSS word. Initial heap size 0x29EB4; first two rounded requests 0x1E0 and 0x1320 fit with no intervening allocation, so D_8019E9AC is a 17\u00d70x120 allocated bank. Sole 800454E4 caller passes nonnegative in-range key ordinal and already reads that same key. For native behavior capture count/base once, correct fourth scan backedge, and capture first row's +0xBE once before third scan (which keeps same row and checks owner on tested iterations). That audited candidate scores 4035 on active IDO 5.3 -O2 -mips1, 325 with only -mips2 substituted. Native branch-likely instructions corroborate MIPS II; diagnostic remains nonexact at +1 instruction and 45 register rows. Previous active 3935 trial did not explicitly cache third-scan status. Canonical 3965 and profile unchanged with fourth-loop issue already recorded.",
   "by": "manual-21305394e44c4795",
@@ -36081,22 +36030,6 @@
   "created_at": 1798380426.729765,
   "score_before": 8038,
   "score_after": 8038
- },
- {
-  "function": "func_801BF4A8",
-  "text": "R153 active IDO 5.3 O2 MIPS I baseline 155 reproduced. Explicit pre-store metadata pointer snapshot scores 180, initial owner captured through countdown and independently reloaded after callback store scores 545, combined 570. Baseline already emits the target alias-sensitive sequence: initial metadata read, conditional independent reread before halfword write, then data load using that pointer. Snapshot source instead folds the conditional reread and leaves 16 register rows plus that missing load. Sole mapped publisher 801BF3EC uses the same child+0x120 record and renderer; payload contents opaque. No save/profile change.",
-  "by": "manual-ddbe45ffce844d13",
-  "created_at": 1798380456.223969,
-  "score_before": 155,
-  "score_after": 155
- },
- {
-  "function": "func_801BF4A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-ddbe45ffce844d13",
-  "created_at": 1798380456.333949,
-  "score_before": 155,
-  "score_after": 155
  },
  {
   "function": "func_80022808",
@@ -38174,5 +38107,80 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f14f852d04f2cffd31b99566c49e3c72c134f8dcfaff2811e72b1f282c97aff7"
+ },
+ {
+  "function": "func_801BF4A8",
+  "text": "Best saved 5400 (rev 23b9bbca598a8e98cf4b; not a match, 58 vs 61 insns). Confirmed: the target's global is a named symbol (lui 0x800e / addiu -0x4a30 = 0x800DB5D0, store at 0x800DB5D4 via lui 0x800e / addiu -0x4a2c), so use extern D_800DB5D0 / D_800DB5D4 rather than literal addresses (literal gives lui 0x800d/ori and scores 6540). Tried and not better: extern + temp_a2 offset-0 loads (5400 best); reversing the ==6 branch (5980, 5595); int/s16 type swaps (5790, 5400); pointer p=&D_800DB5D0 (6115); moving the D_800DB5D4 store before the a2 computation (5400, same diff); u8* typed temporaries with explicit byte offsets (5400, no change). Remaining diff is structural: the target reads D_800DB5D0 straight into $v1 and keeps it live, and loads the 0x120-offset fields through a2; ours copies through $a1 into $v1 and recomputes a2 = v1+0x120 late, so the register and order rows follow.\nextern globals; offset-0 loads through temp_a2; store-order swap; u8* temporaries\nstuck at 5400 (58 vs 61 insns); the register copy through $a1 persists",
+  "by": "claude-haiku-178",
+  "created_at": 1798098497.461835,
+  "score_before": 6540,
+  "score_after": 5400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a565274e333e0fa04475b3a6f95b8480b84c45f01630c7a596f795c201ea8680"
+ },
+ {
+  "function": "func_801BF4A8",
+  "text": "Profile probe: this saved C scores 2880 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5400 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127452.1302881,
+  "score_before": 5400,
+  "score_after": 2880
+ },
+ {
+  "function": "func_801BF4A8",
+  "text": "Profile probe: this saved C scores 2320 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2875 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304657.6093912,
+  "score_before": 2875,
+  "score_after": 2320,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a565274e333e0fa04475b3a6f95b8480b84c45f01630c7a596f795c201ea8680"
+ },
+ {
+  "function": "func_801BF4A8",
+  "text": "Saved 2140\u2192155 using target-derived kind/limit fields in matched sibling 801BF33C record types. Restored signed step-5, unconditional func_801BF638 call and correct metadata; original u16 temporary prevented negative values. Remaining 31 register-only differences, source preserves conditional metadata reread and calls.",
+  "by": "manual-25cd3137e6e1430c",
+  "created_at": 1798340289.910497,
+  "score_before": 2140,
+  "score_after": 155,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a565274e333e0fa04475b3a6f95b8480b84c45f01630c7a596f795c201ea8680"
+ },
+ {
+  "function": "func_801BF4A8",
+  "text": "Deriving details via D_800DB5D0->child immediately after publishing D_800DB5D4, with no intervening call/write, scored 660 under IDO 5.3 O2 mips1 versus saved 155. No save.",
+  "by": "manual-15efe07736ac44ef",
+  "created_at": 1798354962.189867,
+  "score_before": 155,
+  "score_after": 155
+ },
+ {
+  "function": "func_801BF4A8",
+  "text": "IDO 5.3 -O2 -mips1: stage a u16 post-clamp value for the step and conditional details stores. The clamped range is 0..65535 and all metadata reads and calls remain ordered. Diagnostic scores 450 versus canonical 155 due extra narrowing and register allocation; no save or profile change.",
+  "by": "manual-a6b282e588164f6d",
+  "created_at": 1798375450.744841,
+  "score_before": 155,
+  "score_after": 155
+ },
+ {
+  "function": "func_801BF4A8",
+  "text": "R153 active IDO 5.3 O2 MIPS I baseline 155 reproduced. Explicit pre-store metadata pointer snapshot scores 180, initial owner captured through countdown and independently reloaded after callback store scores 545, combined 570. Baseline already emits the target alias-sensitive sequence: initial metadata read, conditional independent reread before halfword write, then data load using that pointer. Snapshot source instead folds the conditional reread and leaves 16 register rows plus that missing load. Sole mapped publisher 801BF3EC uses the same child+0x120 record and renderer; payload contents opaque. No save/profile change.",
+  "by": "manual-ddbe45ffce844d13",
+  "created_at": 1798380456.223969,
+  "score_before": 155,
+  "score_after": 155
+ },
+ {
+  "function": "func_801BF4A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-ddbe45ffce844d13",
+  "created_at": 1798380456.333949,
+  "score_before": 155,
+  "score_after": 155
+ },
+ {
+  "function": "func_801BF4A8",
+  "text": "R373 active IDO5.3 -O2 -mips1 baseline 155; replacing signed clamp test value<=0 with value<1 ties 155 and same 31 register rows. Value is s32 from u16 or u8-minus-five; stores/callback order unchanged. No save/profile change.",
+  "by": "manual-1e1ffb18e6294458",
+  "created_at": 1798389930.511753,
+  "score_before": 155,
+  "score_after": 155
  }
 ]
