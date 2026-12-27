@@ -1,5 +1,4 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -29,13 +28,12 @@ extern M2C_UNK func_80024F38;
 
 void func_80024BD4(void) {
     u16 sp36;
-    s32 sp2C;
 
     sp36 = D_80093790 * 0xA00;
     sprintf(D_800DB5D0 + 0x26, "That's");
     switch (D_80093790) {                           /* switch 1; irregular */
     case 0:                                         /* switch 1 */
-        func_8000CF80(D_800DB5D0 + 0x120, 0x76, 0x50, 80, 7);
+        func_8000CF80(D_800DB5D0 + 0x120, 0x76, 0x50, 9, 7);
         func_8000CF80(D_800DB5D0 + 0x122, 0x94, 0x68, 9, 7);
         func_8000CF80(D_800DB5D0 + 0x124, 0x8E, 0x80, 9, 7);
         break;
@@ -78,15 +76,12 @@ void func_80024BD4(void) {
     } else {
         switch (D_80093790) {                       /* switch 4; irregular */
         case 0:                                     /* switch 4 */
-            sp2C = (s32) sp36;
-            func_8000CF80(D_800DB5D0 + 0x126, 0x76, 0x76, 152, 7);
+            func_8000CF80(D_800DB5D0 + 0x126, 0x76, 0x98, 9, 7);
             break;
         case 1:                                     /* switch 4 */
-            sp2C = (s32) sp36;
             func_8000CF80(D_800DB5D0 + 0x126, 0x58, 0x98, 9, 7);
             break;
         case 2:                                     /* switch 4 */
-            sp2C = (s32) sp36;
             func_8000CF80(D_800DB5D0 + 0x126, 0x6D, 0x98, 9, 7);
             break;
         }
