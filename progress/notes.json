@@ -1454,15 +1454,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
  },
  {
-  "function": "func_8004464C",
-  "text": "Profile probe: this saved C scores 170 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739889.914761,
-  "score_before": 860,
-  "score_after": 170,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
- },
- {
   "function": "func_80005708",
   "text": "Profile probe: this saved C scores 230 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7255,15 +7246,6 @@
   "score_before": 1180,
   "score_after": 585,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:86ddc2e2974e7fb6c5dfaabd467c2d672157fd7b08f48daec4d379645e22376f"
- },
- {
-  "function": "func_8004464C",
-  "text": "Best 65 (97.3%), register-only. Source: `void osSendMesg(void*, void*, s32); extern char D_800E88B0[], D_800F1330[], D_8019A250[]; void func_8004464C(s16 arg0) { s16 *temp_a1; s16 t = arg0; temp_a1 = (s16*)(D_8019A250 + ((t*8 + t)*4)); temp_a1[1] = t; *(void**)((char*)temp_a1+0x20) = D_800E88B0; temp_a1[0] = 0xD; osSendMesg(D_800F1330, temp_a1, 1); }`.\nTarget keeps the sign-extended value in t6 (sra t6,a3,16 with a3 = arg0<<16 scratch); ours puts it in a3 and shifts the register chain by one. Tried: shifted s32 temp (170), try_local_repairs variants (u16 pointer 70 with a warning; others 170-420). None beats 65.\nNext step: test a temp for the 0x0D constant declared before the address term, or accept 65 as the closest.",
-  "by": "claude-haiku-178",
-  "created_at": 1798033033.128713,
-  "score_before": 860,
-  "score_after": 65,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
  },
  {
   "function": "func_80046858",
@@ -16623,15 +16605,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5afbd02df09a6e712e9714ef7eeda07a585667f25373986402bbc137b70586a6"
  },
  {
-  "function": "func_8004464C",
-  "text": "Profile probe: this saved C scores 50 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 65 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127395.064385,
-  "score_before": 65,
-  "score_after": 50,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
- },
- {
   "function": "func_80036FF8",
   "text": "Profile probe: this saved C scores 226 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 1986 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22134,15 +22107,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b82e182974d7c206d9cca71e26e2a7d80b562e5f68479d3d33b72cd7dd0c91cb"
  },
  {
-  "function": "func_8004464C",
-  "text": "Profile probe: this saved C scores 50 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 65 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288343.354895,
-  "score_before": 65,
-  "score_after": 50,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
- },
- {
   "function": "func_80043044",
   "text": "Profile probe: this saved C scores 3 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 986 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24786,15 +24750,6 @@
   "score_before": 815,
   "score_after": 460,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:336644b1257fceb2ec969d42883385be71bb3c398beee1c073c26361c0688612"
- },
- {
-  "function": "func_8004464C",
-  "text": "Profile probe: this saved C scores 50 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 65 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304484.705912,
-  "score_before": 65,
-  "score_after": 50,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
  },
  {
   "function": "func_80043044",
@@ -28159,14 +28114,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8004464C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best remains 65: only register allocation differs. 174 all-family children no better; fp-flip did not compile. Changing s16 argument to s32 and explicitly casting to s16 scored 770, losing the argument home store; retain original signature.",
-  "by": "manual-a994b03ae10f4846",
-  "created_at": 1798321184.59488,
-  "score_before": 65,
-  "score_after": 65
- },
- {
   "function": "func_80008FBC",
   "text": "prove_chain ido_same_line_block_collapse improved 80 to 65 and saved. Thirteen register-only differences: target pointer v1 and -1 constant v0; candidate has them reversed. An explicit local m=-1 initialized before pointer and used for stores scored 65 unchanged.",
   "by": "manual-88b6a546589046fb",
@@ -28723,15 +28670,6 @@
   "score_before": 795,
   "score_after": 585,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:86ddc2e2974e7fb6c5dfaabd467c2d672157fd7b08f48daec4d379645e22376f"
- },
- {
-  "function": "func_8004464C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 300 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1570 under its own settings (the saved C: 50); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328729.372289,
-  "score_before": 50,
-  "score_after": 300,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
  },
  {
   "function": "func_80018FA8",
@@ -33756,14 +33694,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee566cc02eb7014f3e421b1aeabe56ed0afc61f0393503534a0e4c99c0634c60"
  },
  {
-  "function": "func_8004464C",
-  "text": "Named s16 command = 0xD before the address calculation and used it in the existing command store; IDO 5.3 O2 mips1 ties saved 50, ten register rows. No save. osSendMesg is the established three-argument SDK API despite a3 target-argument heuristic.",
-  "by": "manual-48a7561ac2f041e2",
-  "created_at": 1798356661.780398,
-  "score_before": 50,
-  "score_after": 50
- },
- {
   "function": "func_80029C84",
   "text": "Ordinary motion record update. Matched callers 8002A26C/8002AA00 establish 0xA8 entry layout and one-based owner selector use. Native helpers 80026DEC is void with record and s32 index, 800276E4 consumes one record pointer and returns signed result. Preserved unsigned low-five shift and native-width address projections. The typed common mask under active IDO 5.3 -O2 -mips1 scores 957, branch-local 1152, independent u8 mask 1157, nested nonzero 1262, minimal ABI and mask edit 1112. Prior raw masked 634 remains the best documented diagnostic. The native 32-byte flag table and config pointer are corroborated by 80025D00, but all consumed value domains are unproven. Historical 414 reproduces at O3 and rechecks 709 at O2. No source or profile change.",
   "by": "manual-2049519aea874400",
@@ -34657,5 +34587,75 @@
   "created_at": 1798371903.231632,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "func_8004464C",
+  "text": "Profile probe: this saved C scores 170 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739889.914761,
+  "score_before": 860,
+  "score_after": 170,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
+ },
+ {
+  "function": "func_8004464C",
+  "text": "Best 65 (97.3%), register-only. Source: `void osSendMesg(void*, void*, s32); extern char D_800E88B0[], D_800F1330[], D_8019A250[]; void func_8004464C(s16 arg0) { s16 *temp_a1; s16 t = arg0; temp_a1 = (s16*)(D_8019A250 + ((t*8 + t)*4)); temp_a1[1] = t; *(void**)((char*)temp_a1+0x20) = D_800E88B0; temp_a1[0] = 0xD; osSendMesg(D_800F1330, temp_a1, 1); }`.\nTarget keeps the sign-extended value in t6 (sra t6,a3,16 with a3 = arg0<<16 scratch); ours puts it in a3 and shifts the register chain by one. Tried: shifted s32 temp (170), try_local_repairs variants (u16 pointer 70 with a warning; others 170-420). None beats 65.\nNext step: test a temp for the 0x0D constant declared before the address term, or accept 65 as the closest.",
+  "by": "claude-haiku-178",
+  "created_at": 1798033033.128713,
+  "score_before": 860,
+  "score_after": 65,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
+ },
+ {
+  "function": "func_8004464C",
+  "text": "Profile probe: this saved C scores 50 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 65 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127395.064385,
+  "score_before": 65,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
+ },
+ {
+  "function": "func_8004464C",
+  "text": "Profile probe: this saved C scores 50 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 65 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288343.354895,
+  "score_before": 65,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
+ },
+ {
+  "function": "func_8004464C",
+  "text": "Profile probe: this saved C scores 50 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 65 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304484.705912,
+  "score_before": 65,
+  "score_after": 50,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
+ },
+ {
+  "function": "func_8004464C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best remains 65: only register allocation differs. 174 all-family children no better; fp-flip did not compile. Changing s16 argument to s32 and explicitly casting to s16 scored 770, losing the argument home store; retain original signature.",
+  "by": "manual-a994b03ae10f4846",
+  "created_at": 1798321184.59488,
+  "score_before": 65,
+  "score_after": 65
+ },
+ {
+  "function": "func_8004464C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 300 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1570 under its own settings (the saved C: 50); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328729.372289,
+  "score_before": 50,
+  "score_after": 300,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
+ },
+ {
+  "function": "func_8004464C",
+  "text": "Named s16 command = 0xD before the address calculation and used it in the existing command store; IDO 5.3 O2 mips1 ties saved 50, ten register rows. No save. osSendMesg is the established three-argument SDK API despite a3 target-argument heuristic.",
+  "by": "manual-48a7561ac2f041e2",
+  "created_at": 1798356661.780398,
+  "score_before": 50,
+  "score_after": 50
  }
 ]
