@@ -32,6 +32,7 @@ extern Gfx *D_8010FFC8;
 extern char D_00067828[];
 extern int D_8006697C;
 void func_8000907C(void) {
+    int *__base_D_8006697C;
     u8 *temp_v1;
     u8 *temp_v1_2;
     u8 *temp_v1_3;
@@ -39,11 +40,12 @@ void func_8000907C(void) {
     gRawWords(D_8010FFC8++, 0xBC000006, 0);
     gRawWords(D_8010FFC8++, 0x06000000, &D_67938);
 
-{
+__base_D_8006697C = &D_8006697C;
+    if ((*__base_D_8006697C) != 0) {
  Gfx *_g = D_8010FFC8++;
 _g->words.w1 = (unsigned int) (&D_00067828);
  _g->words.w0 = 0x6000000;
-D_8006697C = 0;
+(*__base_D_8006697C) = 0;
 
  }
     gRawWords(D_8010FFC8++, 0x06000000, &D_67910);

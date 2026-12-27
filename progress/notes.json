@@ -2768,15 +2768,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2ffec34697b74e3a4b3da051d11a1ff3db3114801340e73bd46f4452a11af9e0"
  },
  {
-  "function": "func_8000907C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 805 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), the saved C scores 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949991.052015,
-  "score_before": 1485,
-  "score_after": 805,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:400924a7c2d18192a990bc94599d36a7f408d2a20e0878475847810cb622e8e6"
- },
- {
   "function": "func_8002A0CC",
   "text": "Profile probe: this saved C scores 267 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 522 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7142,15 +7133,6 @@
   "score_before": 2206,
   "score_after": 1360,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c80d13362819ed68f901d45703020ef7537fe4a13f57c7e4b67d6a78117aaba8"
- },
- {
-  "function": "func_8000907C",
-  "text": "Display-list writer: each block reserves 8 bytes from D_8010FFC8 and writes two words (0xBC000006/0 first, then 0x06000000 with the address of D_67938, D_67828 under the D_8006697C flag, and D_67910). Tried: u32 * cursor (1495), the same with a shared 0x06000000 local (1495 with identical output: the target keeps the constant in $a2 from a lui at the top but our compile keeps reloading it), a u32 ** alias through &D_8010FFC8 (2130, worse). The saved draft (1485) is the best so far. Remaining diff: the target loads &D_8010FFC8 into $a1 once and reads and writes the cursor through $a1, with the first lui of the cursor at the top; ours uses $v1 directly. The flag branch is beqz with sw $zero to D_8006697C in the delay path of the target; ours is beql. Next step: check the target's $a2 constant is produced at the top (lui $a2, 0x600) and write the first block with it; then test the flag store as a separate statement after the second block.",
-  "by": "claude-haiku-179",
-  "created_at": 1798045536.748184,
-  "score_before": 1485,
-  "score_after": 1485,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:400924a7c2d18192a990bc94599d36a7f408d2a20e0878475847810cb622e8e6"
  },
  {
   "function": "func_80038160",
@@ -14589,15 +14571,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
  },
  {
-  "function": "func_8000907C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 805 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127408.5493708,
-  "score_before": 1485,
-  "score_after": 805,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:400924a7c2d18192a990bc94599d36a7f408d2a20e0878475847810cb622e8e6"
- },
- {
   "function": "func_8002FE4C",
   "text": "Profile probe: this saved C scores 2060 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 3581 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -21313,15 +21286,6 @@
   "score_before": 1620,
   "score_after": 2465,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ccbeca64ee9dde307232ccd78369a4188fd848e82668c1f136eb7bed9306fa90"
- },
- {
-  "function": "func_8000907C",
-  "text": "Profile probe: this saved C scores 695 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304540.9661381,
-  "score_before": 850,
-  "score_after": 695,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:400924a7c2d18192a990bc94599d36a7f408d2a20e0878475847810cb622e8e6"
  },
  {
   "function": "func_800357C4",
@@ -28572,5 +28536,41 @@
   "score_before": 140,
   "score_after": 70,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:248c680d7e28ab7fc3063289009e677f464b62121784646c51082ae61485f2c9"
+ },
+ {
+  "function": "func_8000907C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 805 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), the saved C scores 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949991.052015,
+  "score_before": 1485,
+  "score_after": 805,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:400924a7c2d18192a990bc94599d36a7f408d2a20e0878475847810cb622e8e6"
+ },
+ {
+  "function": "func_8000907C",
+  "text": "Display-list writer: each block reserves 8 bytes from D_8010FFC8 and writes two words (0xBC000006/0 first, then 0x06000000 with the address of D_67938, D_67828 under the D_8006697C flag, and D_67910). Tried: u32 * cursor (1495), the same with a shared 0x06000000 local (1495 with identical output: the target keeps the constant in $a2 from a lui at the top but our compile keeps reloading it), a u32 ** alias through &D_8010FFC8 (2130, worse). The saved draft (1485) is the best so far. Remaining diff: the target loads &D_8010FFC8 into $a1 once and reads and writes the cursor through $a1, with the first lui of the cursor at the top; ours uses $v1 directly. The flag branch is beqz with sw $zero to D_8006697C in the delay path of the target; ours is beql. Next step: check the target's $a2 constant is produced at the top (lui $a2, 0x600) and write the first block with it; then test the flag store as a separate statement after the second block.",
+  "by": "claude-haiku-179",
+  "created_at": 1798045536.748184,
+  "score_before": 1485,
+  "score_after": 1485,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:400924a7c2d18192a990bc94599d36a7f408d2a20e0878475847810cb622e8e6"
+ },
+ {
+  "function": "func_8000907C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 805 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127408.5493708,
+  "score_before": 1485,
+  "score_after": 805,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:400924a7c2d18192a990bc94599d36a7f408d2a20e0878475847810cb622e8e6"
+ },
+ {
+  "function": "func_8000907C",
+  "text": "Profile probe: this saved C scores 695 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304540.9661381,
+  "score_before": 850,
+  "score_after": 695,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:400924a7c2d18192a990bc94599d36a7f408d2a20e0878475847810cb622e8e6"
  }
 ]
