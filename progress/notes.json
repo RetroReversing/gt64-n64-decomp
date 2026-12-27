@@ -4712,15 +4712,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
  },
  {
-  "function": "func_80013C8C",
-  "text": "Profile probe: this saved C scores 1020 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950060.223784,
-  "score_before": 3490,
-  "score_after": 1020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c96a86da0fc6125da533796148d93ebe0615b9a9aa0bb4f7f788fe734d6884f"
- },
- {
   "function": "func_800211D0",
   "text": "Profile probe: this saved C scores 1845 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10109,15 +10100,6 @@
   "score_before": 3025,
   "score_after": 3025,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
- },
- {
-  "function": "func_80013C8C",
-  "text": "Best 3490 (55.2%). Sibling of func_80013B54 (same straight-line store form, 2/0x2000 constants, 0.0f at 0x128 and 104.0f at 0x12C). Remaining diff: constant 2 kept in $a2 instead of $a1 (target loads addiu a1,zero,2 after the 0x1810 call), mtc1 $zero,$f0 scheduled before the 0x22 store, and the D_800DB5D4 store placement. Next step: make the 0.0f stores write in the order 0x64, 0x128, then 0x22 short, and keep the constant 2 in a local so it stays in $a1.\nstraight-line stores copied from sibling with constant 2\n3490 (55.2%)",
-  "by": "claude-haiku-178",
-  "created_at": 1798051062.041396,
-  "score_before": 3490,
-  "score_after": 3490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c96a86da0fc6125da533796148d93ebe0615b9a9aa0bb4f7f788fe734d6884f"
  },
  {
   "function": "func_800211D0",
@@ -18267,15 +18249,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9744993373faec3bc927d711ee1780b6a0ef46fe11a7ca173bd7980c94e3bb57"
  },
  {
-  "function": "func_80013C8C",
-  "text": "Profile probe: this saved C scores 1020 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127474.285127,
-  "score_before": 3490,
-  "score_after": 1020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c96a86da0fc6125da533796148d93ebe0615b9a9aa0bb4f7f788fe734d6884f"
- },
- {
   "function": "func_800243B4",
   "text": "Profile probe: this saved C scores 690 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2965 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -26281,15 +26254,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:713ca083684b4e62bc2a3011d2366c639bf99019e540a51e29414cd19c0bf4fb"
  },
  {
-  "function": "func_80013C8C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1020 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304827.754694,
-  "score_before": 2615,
-  "score_after": 1020,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c96a86da0fc6125da533796148d93ebe0615b9a9aa0bb4f7f788fe734d6884f"
- },
- {
   "function": "func_801BEA8C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4146 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 4717 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31189,14 +31153,6 @@
   "score_after": 4372
  },
  {
-  "function": "func_80013C8C",
-  "text": "Reproduced saved 550 under IDO 5.3 -O3 -mips1 and 670 for the same source under default O2. Fully typed state and control record with verified callbacks and variadic formatter scored 760 on O2/O3. The subtype uses signed channel at 0x150 and the actual signed readback when calculating 0x152. A separate u16 local holding the child's 0x16a mode before storing the root 0x158 mode improved the typed candidate to 555 on both O2 and O3 (675 at -g3). Capturing root across publication instead scored 1060 and retaining a separate child pointer 1080. Sharing the static record pointer or root address regressed. A signed word, signed halfword, or const unsigned halfword for the final literal did not change CSE of the two index/mode literals. No better exact or faithful scored candidate was saved.",
-  "by": "manual-1a41f5ab14e54782",
-  "created_at": 1798342937.954983,
-  "score_before": 550,
-  "score_after": 550
- },
- {
   "function": "func_8002FC80",
   "text": "Saved verified 1460\u2192410 under active IDO 5.3 -O2 -mips1, attempt 395136999720. Recovered full f64 destination stores at +0x158/+0x160/+0x170 (including complete default double sources +0x108/+0x100) and preserved target intermediate growth rounding f64\u2192f32\u2192f64. Preserves ordered compares and repeated actual f64 loads after clamp stores; tail is f64 multiply/divide/divide/multiply ordered exactly. Typed 1225; direct final clamp reread 725; direct field comparisons 535; direct growing compound +505; staged first coefficient before growth field 410. Corrected offset/footer staging controls 1225/1215. All 100 instructions present, remaining 42 floating register differences plus schedule for mtc1 of 4.0 high word around output input load. Growth add source operands select opposite registers and clamp f0/f2 pair roles swap. No profile change.",
   "by": "manual-612f43c3619c4214",
@@ -32553,5 +32509,49 @@
   "score_before": 7100,
   "score_after": 4165,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:653816f1bff659d615f6f51962515a3956c45a5721dcfaff4e293d9d0c662e0b"
+ },
+ {
+  "function": "func_80013C8C",
+  "text": "Profile probe: this saved C scores 1020 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950060.223784,
+  "score_before": 3490,
+  "score_after": 1020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c96a86da0fc6125da533796148d93ebe0615b9a9aa0bb4f7f788fe734d6884f"
+ },
+ {
+  "function": "func_80013C8C",
+  "text": "Best 3490 (55.2%). Sibling of func_80013B54 (same straight-line store form, 2/0x2000 constants, 0.0f at 0x128 and 104.0f at 0x12C). Remaining diff: constant 2 kept in $a2 instead of $a1 (target loads addiu a1,zero,2 after the 0x1810 call), mtc1 $zero,$f0 scheduled before the 0x22 store, and the D_800DB5D4 store placement. Next step: make the 0.0f stores write in the order 0x64, 0x128, then 0x22 short, and keep the constant 2 in a local so it stays in $a1.\nstraight-line stores copied from sibling with constant 2\n3490 (55.2%)",
+  "by": "claude-haiku-178",
+  "created_at": 1798051062.041396,
+  "score_before": 3490,
+  "score_after": 3490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c96a86da0fc6125da533796148d93ebe0615b9a9aa0bb4f7f788fe734d6884f"
+ },
+ {
+  "function": "func_80013C8C",
+  "text": "Profile probe: this saved C scores 1020 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127474.285127,
+  "score_before": 3490,
+  "score_after": 1020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c96a86da0fc6125da533796148d93ebe0615b9a9aa0bb4f7f788fe734d6884f"
+ },
+ {
+  "function": "func_80013C8C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1020 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304827.754694,
+  "score_before": 2615,
+  "score_after": 1020,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c96a86da0fc6125da533796148d93ebe0615b9a9aa0bb4f7f788fe734d6884f"
+ },
+ {
+  "function": "func_80013C8C",
+  "text": "Reproduced saved 550 under IDO 5.3 -O3 -mips1 and 670 for the same source under default O2. Fully typed state and control record with verified callbacks and variadic formatter scored 760 on O2/O3. The subtype uses signed channel at 0x150 and the actual signed readback when calculating 0x152. A separate u16 local holding the child's 0x16a mode before storing the root 0x158 mode improved the typed candidate to 555 on both O2 and O3 (675 at -g3). Capturing root across publication instead scored 1060 and retaining a separate child pointer 1080. Sharing the static record pointer or root address regressed. A signed word, signed halfword, or const unsigned halfword for the final literal did not change CSE of the two index/mode literals. No better exact or faithful scored candidate was saved.",
+  "by": "manual-1a41f5ab14e54782",
+  "created_at": 1798342937.954983,
+  "score_before": 550,
+  "score_after": 550
  }
 ]
