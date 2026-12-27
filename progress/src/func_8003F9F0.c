@@ -24,9 +24,8 @@ void func_8003F9F0(void) {
 
     M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x1C) - D_800DB24A);
     if (M2C_FIELD(D_800DB5D0, s32 *, 0x1C) <= 0) {
-        temp_t0 = M2C_FIELD(D_800DB5D0, void **, 0xC);
-        D_800DB5D4 = temp_t0;
-        M2C_FIELD(temp_t0, s32 *, 0x1C) = 2;
+        D_800DB5D4 = M2C_FIELD(D_800DB5D0, void **, 0xC);
+        M2C_FIELD(D_800DB5D4, s32 *, 0x1C) = 2;
         M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8003FA70;
     }
     func_8000DEA8(1);
