@@ -8259,14 +8259,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7a5a7c95d520e5df9d4ede56f79165ad8f656779e2ef297aa48c6cb65e3b3e1c"
  },
  {
-  "function": "func_80035724",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 1096 (72.6%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler, not recorded). Source: extern void *D_800DB5D0; extern char D_80164DA0[]; void func_80035724(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) { u16 v; char *p; v = *(u16 *)((char *)D_800DB5D0 + 0x22) - 1; if (arg0 != 0) { *(f32 *)((char*)arg0+0x40)=arg2; +0x44=arg3; +0x4C=arg5; +0x48=arg4; +0x54=arg7; +0x50=arg6; return; } p = D_80164DA0 + v * 168; *(f32*)(p+0x40)=arg2; +0x44=arg3; +0x48=arg4; +0x4C=arg5; +0x50=arg6; +0x54=arg7; }. Key finding: the target computes the index v = (lhu 0x22) - 1 before the null test, so the index must be computed above the if. Remaining diff: (a) our compile spills arg1 (sw $a1,4($sp)) and the target does not; (b) the target maps arg2 to $f13 and arg3 to $f12 (mtc1 a3 first); (c) the stack args land in a different order. A struct Vec2 parameter for arg2/arg3 scored 2235 (the struct goes to the stack), so it is wrong. Sibling func_80035684 has the same structure at offsets +0x20. Next step: try the stack args in the order the target loads them (0x14 then 0x10 for the 0x4C/0x48 pair), and find which parameter form stops the arg1 spill.",
-  "by": "claude-haiku-178",
-  "created_at": 1798046031.376699,
-  "score_before": 2865,
-  "score_after": 2865
- },
- {
   "function": "func_800357C4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Same shape as func_80035724 (offsets +0x20 there, +0x60 here). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler), score 1096 (72.6%): index v = *(u16 *)((char *)D_800DB5D0 + 0x22) - 1 computed before the arg0 != 0 test; the arg0 path stores arg2,arg3 at +0x60/+0x64, arg5 at +0x6C, arg4 at +0x68, arg7 at +0x74, arg6 at +0x70 and returns; the else path uses p = D_80164DA0 + v * 168 with stores at +0x60..+0x74 in order. Remaining diff is the same as its sibling: our compile spills arg1 (sw $a1,4($sp)) which the target does not, and the target puts arg2 in $f13 and arg3 in $f12 (mtc1 a3 first). Project profile for the candidate was not measured here. Next step: find a parameter form that stops the arg1 spill (for example, drop the s32 arg1 name or use a void* there); the same fix should carry over to func_80035724 and func_80035684.",
   "by": "claude-haiku-178",
@@ -12207,15 +12199,6 @@
   "score_before": 3125,
   "score_after": 1670,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99200904c7548b15f604ebf8cae6d20535622b0076e6b2c68500663a5ac2ee9f"
- },
- {
-  "function": "func_80035724",
-  "text": "Not matched. Best 1346 (66.3%) under the project profile ido-7.1 -O2 -mips2, with the C in revision e5f27ab752cc7ecf9112: `v = *(u16*)(D_800DB5D0+0x22) - 1` computed before `if (arg0 != NULL) {6 stores; return;}`, then `p = D_80164DA0 + v*168` and six stores. The asm agrees with this shape: the target hoists v into $v0 (andi $t7 + or $v0 in the branch delay slot), and the non-null path falls through. Remaining diff: our build spills arg1 (`sw $a1,4($sp)`) and the target does not; float arg registers and stack slots are permuted as a result. Tried with no change (all 1346): cast `(u16)(... - 1)`, arg1 retyped to `void *`, `(void)arg1;` added, `(s32)v*168`. Earlier ido-5.3 -mips1 profile reached 1096 only.\nNext step: try arg1 removed from the prototype or its real type changed to a pointer/float-free type, and check whether ido keeps the spill; or try the stores in the null path written as a single `*(f32*)(D_80164DA0 + v*168 + off)` with v as s32.",
-  "by": "claude-haiku-179",
-  "created_at": 1798056926.06439,
-  "score_before": 2865,
-  "score_after": 1346,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
  },
  {
   "function": "func_800357C4",
@@ -16640,15 +16623,6 @@
   "score_before": 1346,
   "score_after": 1097,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
- },
- {
-  "function": "func_80035724",
-  "text": "Profile probe: this saved C scores 1097 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1346 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127414.258503,
-  "score_before": 1346,
-  "score_after": 1097,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
  },
  {
   "function": "func_80004080",
@@ -21718,15 +21692,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
  },
  {
-  "function": "func_80035724",
-  "text": "Profile probe: this saved C scores 731 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (it shows a narrow value narrowed through a temporary, which IDO 7.1 never writes), 1346 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288369.6554902,
-  "score_before": 1346,
-  "score_after": 731,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
- },
- {
   "function": "func_8003F6C4",
   "text": "Profile probe: this saved C scores 4 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 462 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24298,15 +24263,6 @@
   "score_before": 1195,
   "score_after": 360,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
- },
- {
-  "function": "func_80035724",
-  "text": "Profile probe: this saved C scores 716 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (it shows a narrow value narrowed through a temporary, which IDO 7.1 never writes), 1331 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304539.676367,
-  "score_before": 1331,
-  "score_after": 716,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
  },
  {
   "function": "func_801AC6CC",
@@ -28168,15 +28124,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a52cdf7714304cae255a85465b72f2d20ecf3eec28cc364ec888fc3118a3d9d"
  },
  {
-  "function": "func_80035724",
-  "text": "Profile probe: this saved C scores 701 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328765.599286,
-  "score_before": 876,
-  "score_after": 701,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
- },
- {
   "function": "func_800357C4",
   "text": "Profile probe: this saved C scores 701 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30354,5 +30301,58 @@
   "score_before": 657,
   "score_after": 405,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:01ea3f676121669dbdb457d5fc8aa4cb7ba95d42ca1e22bf8cd612a94a931416"
+ },
+ {
+  "function": "func_80035724",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 1096 (72.6%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler, not recorded). Source: extern void *D_800DB5D0; extern char D_80164DA0[]; void func_80035724(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) { u16 v; char *p; v = *(u16 *)((char *)D_800DB5D0 + 0x22) - 1; if (arg0 != 0) { *(f32 *)((char*)arg0+0x40)=arg2; +0x44=arg3; +0x4C=arg5; +0x48=arg4; +0x54=arg7; +0x50=arg6; return; } p = D_80164DA0 + v * 168; *(f32*)(p+0x40)=arg2; +0x44=arg3; +0x48=arg4; +0x4C=arg5; +0x50=arg6; +0x54=arg7; }. Key finding: the target computes the index v = (lhu 0x22) - 1 before the null test, so the index must be computed above the if. Remaining diff: (a) our compile spills arg1 (sw $a1,4($sp)) and the target does not; (b) the target maps arg2 to $f13 and arg3 to $f12 (mtc1 a3 first); (c) the stack args land in a different order. A struct Vec2 parameter for arg2/arg3 scored 2235 (the struct goes to the stack), so it is wrong. Sibling func_80035684 has the same structure at offsets +0x20. Next step: try the stack args in the order the target loads them (0x14 then 0x10 for the 0x4C/0x48 pair), and find which parameter form stops the arg1 spill.",
+  "by": "claude-haiku-178",
+  "created_at": 1798046031.376699,
+  "score_before": 2865,
+  "score_after": 2865
+ },
+ {
+  "function": "func_80035724",
+  "text": "Not matched. Best 1346 (66.3%) under the project profile ido-7.1 -O2 -mips2, with the C in revision e5f27ab752cc7ecf9112: `v = *(u16*)(D_800DB5D0+0x22) - 1` computed before `if (arg0 != NULL) {6 stores; return;}`, then `p = D_80164DA0 + v*168` and six stores. The asm agrees with this shape: the target hoists v into $v0 (andi $t7 + or $v0 in the branch delay slot), and the non-null path falls through. Remaining diff: our build spills arg1 (`sw $a1,4($sp)`) and the target does not; float arg registers and stack slots are permuted as a result. Tried with no change (all 1346): cast `(u16)(... - 1)`, arg1 retyped to `void *`, `(void)arg1;` added, `(s32)v*168`. Earlier ido-5.3 -mips1 profile reached 1096 only.\nNext step: try arg1 removed from the prototype or its real type changed to a pointer/float-free type, and check whether ido keeps the spill; or try the stores in the null path written as a single `*(f32*)(D_80164DA0 + v*168 + off)` with v as s32.",
+  "by": "claude-haiku-179",
+  "created_at": 1798056926.06439,
+  "score_before": 2865,
+  "score_after": 1346,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
+ },
+ {
+  "function": "func_80035724",
+  "text": "Profile probe: this saved C scores 1097 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1346 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127414.258503,
+  "score_before": 1346,
+  "score_after": 1097,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
+ },
+ {
+  "function": "func_80035724",
+  "text": "Profile probe: this saved C scores 731 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (it shows a narrow value narrowed through a temporary, which IDO 7.1 never writes), 1346 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288369.6554902,
+  "score_before": 1346,
+  "score_after": 731,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
+ },
+ {
+  "function": "func_80035724",
+  "text": "Profile probe: this saved C scores 716 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (it shows a narrow value narrowed through a temporary, which IDO 7.1 never writes), 1331 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304539.676367,
+  "score_before": 1331,
+  "score_after": 716,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
+ },
+ {
+  "function": "func_80035724",
+  "text": "Profile probe: this saved C scores 701 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328765.599286,
+  "score_before": 876,
+  "score_after": 701,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
  }
 ]
