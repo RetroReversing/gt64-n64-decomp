@@ -109417,6 +109417,92 @@
    "vram": 2147545644,
    "unit": "local_source_395136991482",
    "mode": "rom"
+  },
+  "func_800422F8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "185711aa025aa878dfaeed29c61053b1acc371d69eeaafe46d5812cad8df9ec2",
+   "recorded_at": 1798324773.2711759,
+   "attempt_id": 395136998687,
+   "source_sha256": "f3e84be5d1fdfaa2f202ff21e735ecf86e0e25c0aaa5d1861963b319ca4aa5d7",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "1b39ce8aab7e96ee0c2262abb4a55cdc249eb0b1e26413fe38ba0e1fcd927789",
+   "relocations_sha256": "d99f5fbe8ff28dc2f13bb73935474d724358af03acba87f6508e835dc3d5c7eb",
+   "vram": 2147754744,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -110650,7 +110736,8 @@
   "6c32818d1e3d1efc786f1526e9f5de964ed73c8fbd75faee163ea17567327220": "extern void *D_800DB5D0;\n\nvoid func_8002456C(s32 arg0) {\n    s32 temp_v0;\n\n    temp_v0 = *(s32 *)(*(char **)((char *)D_800DB5D0 + 0x88) + 8);\n    temp_v0 += arg0 << 5;\n    *(s32 *)((char *)D_800DB5D0 + 0x90) = 0x30;\n    *(s32 *)((char *)D_800DB5D0 + 0x94) = temp_v0;\n    *(s16 *)((char *)D_800DB5D0 + 0x98) = 0x100;\n    *(s16 *)((char *)D_800DB5D0 + 0x9A) = 0x1F;\n    *(s16 *)((char *)D_800DB5D0 + 0x9C) = 0;\n    *(s16 *)((char *)D_800DB5D0 + 0x9E) = 0;\n    *(s32 *)((char *)D_800DB5D0 + 0xA0) = temp_v0;\n    *(s32 *)((char *)D_800DB5D0 + 0xA4) = -1;\n}\n",
   "35152ab00fc1c41127730813870e0fe9055e46bb83f3d1fd0fd735a31ff5763e": "/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern void *D_800DB5D0;\n\nvoid func_8000F37C(void) {\n    s16 var_t6;\n    s16 var_v0;\n    u16 temp_a0;\n\n    var_v0 = (s16) (s32) M2C_FIELD(D_800DB5D0, f64 *, 0x48);\n    if (var_v0 < 0) {\n        do {\n            var_v0 += M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 2);\n        } while (var_v0 < 0);\n    }\n    do { temp_a0 = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 2); } while (0);\n    var_t6 = ((u16) var_v0) << 5;\n    if (var_v0 >= (s32) temp_a0) {\n        do {\n            var_v0 -= temp_a0;\n        } while (var_v0 >= (s32) temp_a0);\n        var_t6 = ((u16) var_v0) << 5;\n    }\n    M2C_FIELD(D_800DB5D0, s16 *, 0xB0) = var_t6;\n}\n",
   "f45d2714a1b5c8708681b057f2b072176cce261d611509f6cb78c1de091d369b": "extern void func_80042118(u8 *, u8 *, u32);\nextern void func_80048EE0(void *, s32);\nextern void osInvalDCache(void *, s32);\nextern void osInvalICache(void *, s32);\nextern s8 D_8011A598;\n\nu8 *func_80001A6C(void *arg0, s32 arg1, void *arg2, s32 arg3, u8 *arg4, u32 arg5, void *arg6, s32 arg7, u8 *arg8) {\n    if (D_8011A598 <= 0) {\n        if (arg1 != 0) {\n            osInvalICache(arg0, arg1);\n        }\n        if (arg3 != 0) {\n            osInvalDCache(arg2, arg3);\n        }\n        func_80042118(arg4, arg8, arg5);\n        if (arg7 != 0) {\n            func_80048EE0(arg6, arg7);\n        }\n        return arg8 + arg5;\n    }\n    return 0;\n}\n",
-  "3c008727c0056325c473144e7e6e0bfe016762288cea1a186365e526f01c68da": "extern void *D_800DB5D0;\n\nvoid func_8000F22C(void) {\n    s16 var_t6;\n    s16 var_v0;\n    s32 temp_a0;\n\n    var_v0 = (s16) (s32) *(f64 *)((s8 *)D_800DB5D0 + 0x48);\n    if (var_v0 < 0) {\n        do {\n            var_v0 += *(u16 *)(*(u8 **)((s8 *)D_800DB5D0 + 0x88) + 2);\n        } while (var_v0 < 0);\n        goto block_6;\n    }\n    temp_a0 = *(u16 *)(*(u8 **)((s8 *)D_800DB5D0 + 0x88) + 2);\n    var_t6 = ((u16) var_v0) << 5;\n    if (var_v0 >= (s32) temp_a0) {\n        do {\n            var_v0 -= temp_a0;\n        } while (var_v0 >= (s32) temp_a0);\nblock_6:\n        var_t6 = ((u16) var_v0) << 5;\n    }\n    *(s16 *)((s8 *)D_800DB5D0 + 0xB0) = var_t6;\n}\n"
+  "3c008727c0056325c473144e7e6e0bfe016762288cea1a186365e526f01c68da": "extern void *D_800DB5D0;\n\nvoid func_8000F22C(void) {\n    s16 var_t6;\n    s16 var_v0;\n    s32 temp_a0;\n\n    var_v0 = (s16) (s32) *(f64 *)((s8 *)D_800DB5D0 + 0x48);\n    if (var_v0 < 0) {\n        do {\n            var_v0 += *(u16 *)(*(u8 **)((s8 *)D_800DB5D0 + 0x88) + 2);\n        } while (var_v0 < 0);\n        goto block_6;\n    }\n    temp_a0 = *(u16 *)(*(u8 **)((s8 *)D_800DB5D0 + 0x88) + 2);\n    var_t6 = ((u16) var_v0) << 5;\n    if (var_v0 >= (s32) temp_a0) {\n        do {\n            var_v0 -= temp_a0;\n        } while (var_v0 >= (s32) temp_a0);\nblock_6:\n        var_t6 = ((u16) var_v0) << 5;\n    }\n    *(s16 *)((s8 *)D_800DB5D0 + 0xB0) = var_t6;\n}\n",
+  "f3e84be5d1fdfaa2f202ff21e735ecf86e0e25c0aaa5d1861963b319ca4aa5d7": "/* its saved C fitted to the target by autopilot */\ntypedef struct {\n    u8 pad0[2];\n    u16 index;\n    u8 pad1[6];\n    u8 flags;\n    u8 id;\n    s32 ptr;\n} Ctl;\n\nextern Ctl D_80199FF0;\nextern s16 D_800958BE[];\nextern u8 D_80191490[];\nextern u8 D_800953A8[];\nextern u8 D_800953F8[];\nextern u8 *D_8019A094;\nextern u8 *D_8019A098;\n\ns32 func_800454E4(u8 *);\nvoid func_80045D18(s32, s32);\n\ns32 func_800422F8(s16 arg0) {\n    s32 temp_v0;\n\n    if (D_80199FF0.id != 0) {\n        if (arg0 == D_80199FF0.id) {\n            return 1;\n        }\n        return 2;\n    }\n    if (arg0 != 1) {\n        return -1;\n    }\n    temp_v0 = func_800454E4(D_80191490 + D_800958BE[D_80199FF0.index] * 4);\n    D_80199FF0.ptr = temp_v0;\n    if (temp_v0 != 0) {\n        D_80199FF0.id = (s16)(u16)arg0;\n        D_80199FF0.flags = D_80199FF0.flags | 0x80;\n        func_80045D18((s32)D_8019A094, (s32)D_8019A098);\n    } else {\n        D_80199FF0.id = 0;\n        D_80199FF0.flags = D_80199FF0.flags & 0xFF7F;\n        func_80045D18((s32)D_800953A8, (s32)D_800953F8);\n    }\n    return 0;\n}"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
