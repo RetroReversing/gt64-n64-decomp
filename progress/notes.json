@@ -13363,15 +13363,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:32b936067813aaea1c0e3503ed884787377d14254dad3b6f2ee6f694cb695c05"
  },
  {
-  "function": "func_801BF124",
-  "text": "Target: lw D_800DB5D0 into v1, addiu v1,0x120, spill v1 to 0x1C(sp), jal func_80002518 (no args), reload v1 from stack, sh 0x32 at 6(v1); then lw global again for sb 0x32 at 0x85 and sw func_801BF180 (0x801BF180) at 0. Best C (revision 33ab11d09efbc03e63b2): 1290 default, 1290 under ido-7.1 and ido-5.3 -mips1. Local repairs: no improvement (sum_shape variant 1310, the others tie or worse). Remaining diff: the global is loaded into t6 instead of v1 and the spill slot is not used by the reference; target keeps temp in v1 across the call so the sh reads 1C(sp) directly. Next step: write the temp as an explicit spilled local that is reassigned after the call (temp_v1 = (u8*)D_800DB5D0 + 0x120 again) so the reload comes from the stack slot.",
-  "by": "claude-haiku-178",
-  "created_at": 1798092560.6591601,
-  "score_before": 1290,
-  "score_after": 1290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:068f8e8443652602969685ac792a005897b6b82a81c54438d51d302ebaecf2b6"
- },
- {
   "function": "func_801BF9B4",
   "text": "Best under -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (ido-5.3): 590. Source: extern u8 *D_800DB5D0; void func_8000DEA8(s32 a); void func_8000BFFC(void); p = D_800DB5D0; q = *(u8**)(p+0xC); *(u8**)0x800DB5D4 = q; if (*(s16*)(q+0x120) != 0) *(u8*)(p+0x85) = 0x60; else *(u8*)(p+0x85) = 0xFF; func_8000DEA8(1); func_8000BFFC(). The u8 store (not s8) is worth 175 points. Tried: raw p load (mips1 860, default 1450), default profile symbol form 1175. Remaining diff is the global load/store order and register choice (target loads p into $v0 with lui 0x800E / lw -0x4A30 and reuses it; the branch is beqz on the lh result with the 0x60 store in the delay slot).\n-O2 -mips1 under ido-5.3, with u8 store on the 0xFF branch\n590 (from 735 for s8)",
   "by": "claude-haiku-179",
@@ -21375,15 +21366,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
  },
  {
-  "function": "func_801BF124",
-  "text": "Profile probe: this saved C scores 350 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304478.583929,
-  "score_before": 470,
-  "score_after": 350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:068f8e8443652602969685ac792a005897b6b82a81c54438d51d302ebaecf2b6"
- },
- {
   "function": "func_801A3FFC",
   "text": "Profile probe: this saved C scores 460 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28521,5 +28503,32 @@
   "score_before": 2145,
   "score_after": 2145,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fd143d4089447516e5f4abf717cf3df0e3c40316feb4b93d54c610542a447106"
+ },
+ {
+  "function": "func_801BF124",
+  "text": "Target: lw D_800DB5D0 into v1, addiu v1,0x120, spill v1 to 0x1C(sp), jal func_80002518 (no args), reload v1 from stack, sh 0x32 at 6(v1); then lw global again for sb 0x32 at 0x85 and sw func_801BF180 (0x801BF180) at 0. Best C (revision 33ab11d09efbc03e63b2): 1290 default, 1290 under ido-7.1 and ido-5.3 -mips1. Local repairs: no improvement (sum_shape variant 1310, the others tie or worse). Remaining diff: the global is loaded into t6 instead of v1 and the spill slot is not used by the reference; target keeps temp in v1 across the call so the sh reads 1C(sp) directly. Next step: write the temp as an explicit spilled local that is reassigned after the call (temp_v1 = (u8*)D_800DB5D0 + 0x120 again) so the reload comes from the stack slot.",
+  "by": "claude-haiku-178",
+  "created_at": 1798092560.6591601,
+  "score_before": 1290,
+  "score_after": 1290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:068f8e8443652602969685ac792a005897b6b82a81c54438d51d302ebaecf2b6"
+ },
+ {
+  "function": "func_801BF124",
+  "text": "Profile probe: this saved C scores 350 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304478.583929,
+  "score_before": 470,
+  "score_after": 350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:068f8e8443652602969685ac792a005897b6b82a81c54438d51d302ebaecf2b6"
+ },
+ {
+  "function": "func_801BF124",
+  "text": "Corrected saved source pointer to D_800DB5D0+0x120: target stores halfword at that pointer+6, not base+6. Existing sum_compound_steps separates base assignment/increment; submitted faithful 350 to 40 under current IDO 5.3 -O2 -mips1. Remaining 8 rows are register allocation for shared constant 50 and callback address. A local constant shared by both stores plus typed function-pointer store scored 40 unchanged. All-family proof from corrected source found no further gain in 88 followups. Saved source retains M2C macros; callback type warning remains.",
+  "by": "manual-2d30d03160e64271",
+  "created_at": 1798330047.25445,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:068f8e8443652602969685ac792a005897b6b82a81c54438d51d302ebaecf2b6"
  }
 ]
