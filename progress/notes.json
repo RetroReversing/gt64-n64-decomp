@@ -7765,15 +7765,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1efc3f0baa4bf6fbb1847b0b079bb491b62f14a9d150f3da712d6d4451d60619"
  },
  {
-  "function": "func_80020A88",
-  "text": "Best 1565 (71%) at revision ecb9800dcb783fb0d5af, not matched. Source: globals D_800DB5D0 (u8*), D_800DB5D4 (void*), direct field accesses with (u8*) offsets; sprintf prototype takes char*. Remaining diff: target loads the global pointer once via lui+addiu address in a register (`lui $v1,%hi(D_800DB5D0); addiu $v1,$v1,%lo; lw $a0,($v1)`) and reuses that register for D_800DB5D0 stores; ours uses %lo-immediate loads and reloads per statement. Tried and worse: local temps temp_a0/temp_v1 copied from the globals (3485), volatile D_800DB5D0 (1965), wide_sum temp (1630), struct record for D_800DB5D4 (1565 unchanged), outlined string (1565 unchanged), statement swap of the vtable store (2095). Next step: test a form where the global's address is taken once (e.g. a pointer-to-pointer `void **pD = &D_800DB5D0`), or check whether D_800DB5D0 should be declared as a struct-typed global rather than a pointer.",
-  "by": "claude-haiku-178",
-  "created_at": 1798048090.820577,
-  "score_before": 1565,
-  "score_after": 1565,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:40fe31b88547bcfc151bedb39241b4ad5b1051c6a145c3f7617a3cc557f2a319"
- },
- {
   "function": "func_8000BF0C",
   "text": "Not matched. Saved C scores 4945 under its own profile; try_compiler ido-7.1 -O2 -mips1 scores 3025 (not exact, nothing recorded). Target reloads the global D_800DB5D0 (lw $t9/$a3) before each of the record stores at +8,+C,+10,+14,+30; our C hoists one load. A u8*-based rewrite of the record stores scored 4945 (worse, reverted). Next step: keep the saved C, try a record struct typedef with s32 key at +4 and the pointer fields, and check whether the -mips1 profile (3025) is the right one before more spellings.",
   "by": "claude-haiku-178",
@@ -28547,5 +28538,14 @@
   "score_before": 400,
   "score_after": 110,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:babd02c95b5decbfaaab590f70b7e119fb6c7c23895f28a570465e1ee19efba2"
+ },
+ {
+  "function": "func_80020A88",
+  "text": "Best 1565 (71%) at revision ecb9800dcb783fb0d5af, not matched. Source: globals D_800DB5D0 (u8*), D_800DB5D4 (void*), direct field accesses with (u8*) offsets; sprintf prototype takes char*. Remaining diff: target loads the global pointer once via lui+addiu address in a register (`lui $v1,%hi(D_800DB5D0); addiu $v1,$v1,%lo; lw $a0,($v1)`) and reuses that register for D_800DB5D0 stores; ours uses %lo-immediate loads and reloads per statement. Tried and worse: local temps temp_a0/temp_v1 copied from the globals (3485), volatile D_800DB5D0 (1965), wide_sum temp (1630), struct record for D_800DB5D4 (1565 unchanged), outlined string (1565 unchanged), statement swap of the vtable store (2095). Next step: test a form where the global's address is taken once (e.g. a pointer-to-pointer `void **pD = &D_800DB5D0`), or check whether D_800DB5D0 should be declared as a struct-typed global rather than a pointer.",
+  "by": "claude-haiku-178",
+  "created_at": 1798048090.820577,
+  "score_before": 1565,
+  "score_after": 1565,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:40fe31b88547bcfc151bedb39241b4ad5b1051c6a145c3f7617a3cc557f2a319"
  }
 ]
