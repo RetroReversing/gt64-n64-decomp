@@ -1,4 +1,3 @@
-/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,21 +17,25 @@ extern f32 m2c_fbits;
 #endif
 
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
+typedef long Mtx_t[4][4];
+typedef union {
+    Mtx_t m;
+    long long int force_structure_alignment;
+} Mtx;
 extern Gfx *D_8010FFC8;
-void func_8004CAE4(s32 arg0, f32 a1, f32 a2, f32 a3, f32 a4);
+void func_8004CAE4(Mtx *arg0, f32 a1, f32 a2, f32 a3, f32 a4);
 u32 osVirtualToPhysical(void* vaddr);
-M2C_UNK guMtxCatL(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK guTranslate(M2C_UNK *, s32, s32, s32);      /* extern */
+M2C_UNK guMtxCatL(Mtx *, Mtx *, Mtx *);             /* extern */
+M2C_UNK guTranslate(Mtx *, s32, s32, s32);          /* extern */
 extern M2C_UNK D_8006695C;
 extern f32 D_800AA620;
 extern M2C_UNK D_80110050;
 extern M2C_UNK D_80110090;
-extern M2C_UNK *D_8011EA40;
+extern Mtx *D_8011EA40;
 
 void func_80009AA0(void *arg0) {
-    int pad[26];
-    M2C_UNK sp90;
-    M2C_UNK sp50;
+    Mtx sp90;
+    Mtx sp50;
     Gfx *sp4C;
     Gfx *sp48;
     Gfx *temp_v1;
@@ -94,23 +97,22 @@ void func_80009AA0(void *arg0) {
     }
     guTranslate(D_8011EA40, M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD(arg0, s32 *, 0x20));
     if (!(M2C_FIELD(temp_s1, u8 *, 4) & 0x20)) {
-        func_8004CAE4((s32) &sp90, M2C_FIELD(temp_s1, f32 *, 0x38), 0.0f, 0.0f, D_800AA620);
-        func_8004CAE4((s32) &sp50, M2C_FIELD(temp_s1, f32 *, 0x30), 1.0f, 0.0f, 0.0f);
+        func_8004CAE4(&sp90, M2C_FIELD(temp_s1, f32 *, 0x38), 0.0f, 0.0f, D_800AA620);
+        func_8004CAE4(&sp50, M2C_FIELD(temp_s1, f32 *, 0x30), 1.0f, 0.0f, 0.0f);
         guMtxCatL(&sp90, &sp50, &sp90);
-        func_8004CAE4((s32) &sp50, M2C_FIELD(temp_s1, f32 *, 0x34), 0.0f, 1.0f, 0.0f);
+        func_8004CAE4(&sp50, M2C_FIELD(temp_s1, f32 *, 0x34), 0.0f, 1.0f, 0.0f);
         guMtxCatL(&sp90, &sp50, &sp90);
         guMtxCatL(&sp90, D_8011EA40, D_8011EA40);
-    }
- else {
+    } else {
         guMtxCatL(temp_s1 + 0x30, D_8011EA40, D_8011EA40);
     }
     temp_v1_6 = D_8010FFC8;
     D_8010FFC8 = temp_v1_6 + (1);
     temp_v1_6->words.w0 = 0x01020040;
-    temp_v1_6->words.w1 = (u32) (D_8011EA40 + (536870912));
+    temp_v1_6->words.w1 = (u32) (D_8011EA40 + (33554432));
     temp_v1_7 = D_8010FFC8;
     D_8010FFC8 = temp_v1_7 + (1);
     temp_v1_7->words.w0 = 0x06000000;
     temp_v1_7->words.w1 = M2C_FIELD(temp_s1, u32 *, 0x70);
-    D_8011EA40 += 16;
+    D_8011EA40 += 1;
 }

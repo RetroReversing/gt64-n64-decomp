@@ -1,35 +1,71 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-typedef struct { u32 w[20]; } Tbl50;
+typedef void (*Callback)(void);
 
-#define G_PTR (*(u8 **)0x800DB5D0)
+typedef union {
+    u32 words[20];
+    u16 values[40];
+} MenuTemplates;
 
-extern char func_801B1E08[];
+typedef struct {
+    u16 values[11];
+} MenuEntry;
+
+typedef struct {
+    Callback callback;
+    u8 pad04[0x1E];
+    u16 activeEntry;
+    u8 pad24[0xFC];
+    s16 command;
+    u8 pad122[6];
+    u16 base;
+    u16 templateValues[5];
+    u16 tail;
+} MenuState;
+
+extern MenuTemplates D_801C136C;
+extern MenuEntry D_8015FD98[];
+extern MenuState *D_800DB5D0;
+extern u16 D_800E8868;
+void func_801B1E08(void);
+
 void func_801B2470(void) {
-    int pad[2];
-    Tbl50 sp10;
-    u8 *a0;
-    u8 *a1;
+    MenuTemplates templates;
+    MenuState *state;
+    MenuEntry *entry;
+    u16 *end;
+    u16 value;
 
-    sp10 = *(Tbl50 *)0x801C136C;
-    a0 = (u8 *)0x8015FD98 + (*(u16 *)(G_PTR + 0x22)) * 22;
-    *(s16 *)(a0 + 6) = 0;
+    templates = D_801C136C;
+    state = D_800DB5D0;
+    entry = &D_8015FD98[state->activeEntry];
+    entry->values[3] = 0;
+    state->base = 0;
 
-    a1 = (u8 *)&sp10 + (*(u16 *)0x800E8868) * 10;
-    *(u16 *)(a0 + 8) = *(u16 *)(a1 - 10);
-
-
-
-
-
-
-
-    *(u16 *)(a0 + 0x132) = *(u16 *)(a1 - 8);
-
-
-    *(s16 *)(a0 + 0x10) = 0;
-*(u16 *)(G_PTR + 0x134) = 0;
-    *(s16 *)(G_PTR + 0x120) = 1;
-    *(s32 *)(G_PTR + 0x0) = &func_801B1E08;
-
+    end = (u16 *)((u8 *)templates.values + D_800E8868 * 0xA);
+    value = end[-5];
+    state = D_800DB5D0;
+    entry->values[4] = value;
+    state->templateValues[0] = value;
+    value = end[-4];
+    state = D_800DB5D0;
+    entry->values[5] = value;
+    state->templateValues[1] = value;
+    value = end[-3];
+    state = D_800DB5D0;
+    entry->values[6] = value;
+    state->templateValues[2] = value;
+    value = end[-2];
+    state = D_800DB5D0;
+    entry->values[7] = value;
+    state->templateValues[3] = value;
+    value = *--end;
+    state = D_800DB5D0;
+    entry->values[8] = value;
+    state->templateValues[4] = value;
+    state = D_800DB5D0;
+    entry->values[9] = 0;
+    state->tail = 0;
+    state = D_800DB5D0;
+    state->command = 1;
+    state = D_800DB5D0;
+    state->callback = func_801B1E08;
 }

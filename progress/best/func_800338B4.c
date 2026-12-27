@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -78,16 +79,17 @@ void func_800338B4(void *arg0, s32 arg1) {
             temp_fv0_2 = func_800374E4(M2C_FIELD(arg0, f64 *, 0x160), temp_fa1, M2C_FIELD(arg0, s32 *, 0x178), M2C_FIELD(M2C_FIELD(arg0, s32 **, 0), u16 *, 0x10));
             M2C_FIELD(arg0, f64 *, 0x110) = temp_fv0_2;
             M2C_FIELD(arg0, f64 *, 0x100) = func_8003741C(temp_fv0_2, (s32) M2C_FIELD(arg0, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(arg0, s32 **, 0), u16 *, 0x10));
+*(float *) ((char *) arg0 + 0x108) = *(float *) ((char *) arg0 + 0x110);
 
-            M2C_FIELD(arg0, f32 *, 0x10C) = M2C_BITWISE(f32, M2C_FIELD(arg0, f64 *, 0x110));
+            M2C_FIELD(arg0, f32 *, 0x10C) = *(float *) ((char *) arg0 + 0x114);
         }
  else {
             if (D_800AB7B0 < temp_fa1) {
                 M2C_FIELD(arg0, f64 *, 0x160) = (f64) (temp_fa1 - D_800AB7C8);
-                temp_fv0_3 = func_800374E4(M2C_FIELD(arg0, f64 *, 0x160), temp_fa1, M2C_FIELD(arg0, s16 *, 0x178), M2C_FIELD(M2C_FIELD(arg0, s32 **, 0), u16 *, 0x10));
+                temp_fv0_3 = func_800374E4(M2C_FIELD(arg0, f64 *, 0x160), temp_fa1, M2C_FIELD(arg0, s32 *, 0x178), M2C_FIELD(M2C_FIELD(arg0, s32 **, 0), u16 *, 0x10));
                 M2C_FIELD(arg0, f64 *, 0x110) = temp_fv0_3;
                 var_fv0 = func_8003741C(temp_fv0_3, (s32) M2C_FIELD(arg0, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(arg0, s32 **, 0), u16 *, 0x10));
-                M2C_FIELD(arg0, f64 *, 0x100) = (f32) 0.0;
+                M2C_FIELD(arg0, f64 *, 0x100) = var_fv0;
             }
  else {
                 M2C_FIELD(arg0, f64 *, 0x160) = (f64) (temp_fa1 - D_800AB7D0);
@@ -97,7 +99,7 @@ void func_800338B4(void *arg0, s32 arg1) {
                 temp_fv0_4 = func_800374E4(M2C_FIELD(arg0, f64 *, 0x160), M2C_FIELD(arg0, f64 *, 0x160), M2C_FIELD(arg0, s16 *, 0x178), M2C_FIELD(M2C_FIELD(arg0, s32 **, 0), u16 *, 0x10));
                 M2C_FIELD(arg0, f64 *, 0x110) = temp_fv0_4;
                 var_fv0 = func_8003741C(temp_fv0_4, (s32) M2C_FIELD(arg0, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(arg0, s32 **, 0), u16 *, 0x10));
-                M2C_FIELD(arg0, f64 *, 0x100) = (f32) 0.0;
+                M2C_FIELD(arg0, f64 *, 0x100) = var_fv0;
             }
 
         }

@@ -1,43 +1,91 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-typedef struct { u32 w[3]; } Tbl12;
+typedef struct { f32 values[3]; } FloatTable;
+typedef struct { s32 values[3]; } WordTable;
 
-extern Tbl12 D_801C8FC4;
-extern Tbl12 D_801C8FD0;
-extern u8 *D_800DB5D0;
-extern f32 D_801CB0E4;
-extern u8 D_801CB0B4[];
-extern s32 D_80162D80;
-void func_8000E04C(void *a);
-void func_801BD950(s32 a, void *b, void *c, s32 d);
-s32 sprintf(void *a, void *fmt, s32 v);
+typedef struct {
+    u8 pad00[0xA];
+    u16 flags;
+} MenuMetadata;
+
+typedef struct {
+    u8 pad00[0x120];
+    MenuMetadata metadata;
+} ReferenceState;
+
+typedef struct {
+    u8 pad00[0xC];
+    ReferenceState *reference;
+} MenuLink;
+
+typedef struct {
+    char time[0x10];
+    char label[4];
+    u16 flags;
+    u16 group;
+    s32 position;
+    u8 pad1C[4];
+    f64 angle;
+} TimeDisplay;
+
+typedef struct {
+    u8 pad00[0xC];
+    MenuLink *link;
+    u8 pad10[0x30];
+    f64 angle;
+    f64 distance;
+    u8 pad50[8];
+    f32 scale;
+    u8 pad5C[0xC4];
+    TimeDisplay display;
+} MenuState;
+
+typedef struct {
+    char label[4];
+    u32 packedTime;
+} TimingEntry;
+
+extern FloatTable D_801C8FC4;
+extern WordTable D_801C8FD0;
+extern MenuState *D_800DB5D0;
+extern TimingEntry *D_80162D80;
 extern u8 D_801C8FB0[];
+extern f32 D_801CB0E4;
+extern char D_801CB0B4[];
 
-void func_801BDCC8(s32 arg0) {
-    s32 *home0 = &arg0;
-    s32 sp34[3];
-    f32 sp40[3];
-    u8 *sp30;
-    s32 sp28;
-    u8 *s0;
-    u8 *v0;
-    u8 *t1;
+void func_8000E04C(void *);
+void func_801BD950(u32, char *);
+s32 sprintf(char *, const char *, ...);
 
-    *(Tbl12 *)sp40 = D_801C8FC4;
-    *(Tbl12 *)sp34 = D_801C8FD0;
-    v0 = *(u8 **)D_800DB5D0;
-    s0 = v0 + 0x120;
-    sp30 = *(u8 **)(*(u8 **)(v0 + 0xC) + 0xC) + 0x120;
+void func_801BDCC8(s32 index) {
+    MenuState *p800DB5D0;
+    MenuState *state;
+    TimeDisplay *display;
+    FloatTable distances;
+    WordTable positions;
+    MenuMetadata *metadata;
+    s32 offset;
+
+    distances = D_801C8FC4;
+    positions = D_801C8FD0;
+    p800DB5D0 = D_800DB5D0;
+    state = p800DB5D0;
+    metadata = &state->link->reference->metadata;
+    display = &state->display;
     func_8000E04C(D_801C8FB0);
-    *(f32 *)(*(u8 **)D_800DB5D0 + 0x58) = D_801CB0E4;
 
-    sp28 = arg0 * 8;
-    *(s32 *)(s0 + 0x18) = sp34[arg0];
-    t1 = *(u8 **)D_800DB5D0;
-    *(f32 *)(s0 + 0x20) = *(f32 *)(t1 + 0x40);
-    *(f32 *)(s0 + 0x24) = *(f32 *)(t1 + 0x44);
-    func_801BD950(*(s32 *)((u8 *)D_80162D80 + sp28 + 0x34), s0, &D_800DB5D0, arg0);
-    *(s16 *)(s0 + 0x16) = (s16)((((u32)*(s32 *)((u8 *)D_80162D80 + sp28 + 0x34)) >> 24) & 0xFF);
-    sprintf(s0 + 0x10, D_801CB0B4, *(s32 *)((u8 *)D_80162D80 + sp28 + 0x30) );
-    *(s16 *)(s0 + 0x14) = (s16)(*(u16 *)(sp30 + 0xA) & 0xF);
+    {
+        f32 next = D_801CB0E4;
+        p800DB5D0 = D_800DB5D0;
+        p800DB5D0->scale = next;
+    }
+    p800DB5D0 = D_800DB5D0;
+    p800DB5D0->distance = distances.values[index];
+    display->position = positions.values[index];
+    p800DB5D0 = D_800DB5D0;
+    display->angle = p800DB5D0->angle;
+
+    offset = index * sizeof(TimingEntry);
+    func_801BD950(((TimingEntry *)((u8 *)D_80162D80 + offset + 0x30))->packedTime, display->time);
+    display->group = (((TimingEntry *)((u8 *)D_80162D80 + offset + 0x30))->packedTime >> 24) & 0xFF;
+    sprintf(display->label, D_801CB0B4, (u8 *)D_80162D80 + offset + 0x30);
+    display->flags = metadata->flags & 0xF;
 }

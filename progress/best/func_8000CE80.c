@@ -20,23 +20,22 @@ extern f32 m2c_fbits;
 extern u8 D_8011A594;
 extern s16 D_8013F624[];
 int strlen(char *a0);
-M2C_UNK sprintf(s32, M2C_UNK *, s8 *, s16);         /* extern */
-extern M2C_UNK D_8013F628;
-extern s32 D_8015F228;
+int sprintf(char *, const char *, ...);         /* extern */
+extern u8 D_8013F628[];
+extern char *D_8015F228;
 
 void func_8000CE80(s8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, u16 arg5) {
-    s16 *temp_v1;
     void *temp_v0;
 
-    temp_v0 = (D_8011A594 * 0x1400) + ((u16) D_8013F624[D_8011A594] * 0x14) + (s8 *)&D_8013F628;
+    temp_v0 = (D_8011A594 * 0x1400) + ((u16) D_8013F624[D_8011A594] * 0x14) + D_8013F628;
     M2C_FIELD(temp_v0, s32 *, 0) = (s32) D_8015F228;
     M2C_FIELD(temp_v0, s32 *, 4) = arg1;
 
     M2C_FIELD(temp_v0, s32 *, 8) = arg2;
+    M2C_FIELD(temp_v0, s16 *, 0xC) = arg3;
     M2C_FIELD(temp_v0, s16 *, 0xE) = arg4;
     M2C_FIELD(temp_v0, u16 *, 0x10) = arg5;
-    sprintf(D_8015F228, "%s", arg0, arg3);
+    sprintf(D_8015F228, "%s", arg0);
     D_8015F228 = D_8015F228 + strlen(arg0) + 1;
-    temp_v1 = &D_8013F624[D_8011A594];
-    *temp_v1 = (u16) *temp_v1 + 1;
+    D_8013F624[D_8011A594] = (u16) D_8013F624[D_8011A594] + 1;
 }

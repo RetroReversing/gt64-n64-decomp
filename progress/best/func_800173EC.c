@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -133,13 +134,13 @@ block_9:
         temp_v1 = D_80093790;
         switch (temp_v1) {                          /* irregular */
         case 0:
-            func_8000CD84(D_800DB5D0 + 0x138, 0x40, (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 24.0f), 7, 3);
+            func_8000CD84(D_800DB5D0 + 0x138, 0x7, (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 24.0f), 312, 3);
             break;
         case 1:
-            func_8000CD84(D_800DB5D0 + 0x138, 0x45, (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 24.0f), 7, 3);
+            func_8000CD84(D_800DB5D0 + 0x138, 0x7, (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 24.0f), 312, 3);
             break;
         case 2:
-            func_8000CD84(D_800DB5D0 + 0x138, 0x4A, (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 24.0f), 7, 3);
+            func_8000CD84(D_800DB5D0 + 0x138, 0x7, (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 24.0f), 312, 3);
             break;
         }
         temp_v0_7 = (temp_v1 * 8) + &D_80093850;

@@ -1,5 +1,6 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
 
@@ -74,8 +75,8 @@ void func_8001F5C8(void) {
             spA4 = var_v0;
             spAC = var_t0;
             sp84[1] = var_fv1;
-            func_8004CAE4((s32) sp38, sp84[2], 0.0f, 1.0f, 0.0f);
             var_v0 = spA4;
+            func_8004CAE4((s32) sp38, sp84[2], 0.0f, 1.0f, 0.0f);
             guMtxXFML(sp38, 0, M2C_FIELD(spA4, s32 *, 8), sp84[1], sp84, &sp80, &sp7C);
             var_t0 = spAC;
             M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) ((M2C_FIELD(var_v0, f32 *, 0) * 2) + sp84[0]);
@@ -119,8 +120,9 @@ void func_8001F5C8(void) {
         M2C_FIELD(temp_s1, f64 *, 8) = M2C_FIELD(D_800DB5D0, f64 *, 0x40);
         M2C_FIELD(temp_s1, f64 *, 0x10) = M2C_FIELD(D_800DB5D0, f32 *, 0x48);
 
-        M2C_FIELD(temp_s1, f32 *, 0x14) = 0.0f;
+        M2C_FIELD(temp_s1, f32 *, 0x14) = *(float *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x4c);
         M2C_FIELD(temp_s1, f32 *, 0x18) = M2C_FIELD(D_800DB5D0, f64 *, 0x50);
+*(short *) ((char *) temp_s1 + 0x54) = temp_v0;
         M2C_FIELD(D_800DB5D0, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(func_8000B8F0(temp_s1, temp_v0, D_800DB5D4), f32 *, 0xF0) + D_800AAD70);
         M2C_FIELD(D_800DB5D0, u8 *, 0x82) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x82) | 1);
     }

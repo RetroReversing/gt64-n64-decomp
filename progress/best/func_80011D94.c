@@ -28,13 +28,14 @@ void func_80011D94(void) {
     p = D_8015FD68 + n;
     *(void (**)(void))D_800DB5D0 = func_800120A4;
     t = p[0];
-    if (t != 0) {
+    switch (t) {
+    case 0:
         if (p[1] == 4) {
             e->ptr = D_8008EE00;
             *(void (**)(void))D_800DB5D0 = func_80011ECC;
         }
-    }
- else if (t == 4) {
+        break;
+    case 4:
         if (p[1] == 0) {
             e->ptr = D_8008EE08;
             *(void (**)(void))D_800DB5D0 = func_80011ECC;
@@ -45,13 +46,14 @@ void func_80011D94(void) {
             e->ptr = D_8008EE10;
             *(void (**)(void))D_800DB5D0 = func_80011ECC;
         }
-    }
- else if (t == 7) {
+        break;
+    case 7:
         if (p[1] == 4) {
             e->val = 0x186A0;
             e->dir = -1;
             e->ptr = D_8008EE18;
             *(void (**)(void))D_800DB5D0 = func_80011ECC;
         }
+        break;
     }
 }

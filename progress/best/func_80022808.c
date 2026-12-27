@@ -1,47 +1,67 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-extern void *D_800DB5D0;
-extern void *D_800DB5D4;
+typedef struct LabelEntry {
+    u8 prefix[4];
+    char name[12];
+} LabelEntry;
+
+typedef struct DisplayState {
+    void (*next)(void);
+    u8 pad04[8];
+    struct DisplayState *child;
+    u8 pad10[0xC];
+    s32 timer;
+    u8 pad20[0x104];
+    f32 scale;
+    u8 pad128[4];
+    f32 y;
+    u8 pad130[0x1C];
+    LabelEntry *labels;
+    s16 selection;
+} DisplayState;
+
+extern DisplayState *D_800DB5D0;
+extern DisplayState *D_800DB5D4;
 extern s16 D_800E884C;
 extern u16 D_800E884E;
 extern s16 D_8015FC34;
-extern void func_8000172C(void);
-void func_8000CD84(s32, s32, s32, s32, s32);
-void func_80042480(s32, s32, s32);
+
+void func_8000CD84(char *, s32, s32, s16, s16);
+s16 func_80042480(s16, s16, s16);
+void func_8000172C(void);
 
 void func_80022808(void) {
-    s16 temp_a0;
-    s32 temp_v0;
-    s32 var_t0;
-    s32 var_v1;
-    u8 *temp_v1;
+    DisplayState *state = D_800DB5D0;
+    DisplayState *child;
+    LabelEntry *entry;
+    s32 timer = state->timer;
+    s32 selection;
+    s32 offset;
 
-    var_v1 = *(s32 *)((u8 *)D_800DB5D0 + 0x1C);
-    if (!(var_v1 & 0x10)) {
-        temp_v1 = *(u8 **)((u8 *)D_800DB5D0 + 0xC);
-        D_800DB5D4 = temp_v1;
-        if (*(f32 *)(temp_v1 + 0x124) == 1.0) {
-            var_t0 = 0x48;
+    if ((timer & 0x10) == 0) {
+        D_800DB5D4 = state->child;
+        child = D_800DB5D4;
+        if ((f64)child->scale == 1.0) {
+            offset = 104;
+        } else {
+            offset = 72;
         }
- else {
-            var_t0 = 0x1;
+        selection = child->selection;
+        entry = child->labels + selection - 1;
+        if (D_800E884C == 1 && D_800E884E == 3 && D_8015FC34 == selection) {
+            func_8000CD84(entry->name, 120, (s32)(child->y + (f32)offset + 24.0f), 7, 6);
+        } else {
+            func_8000CD84(entry->name, 120, (s32)(child->y + (f32)offset), 7, 6);
         }
-        temp_a0 = *(s16 *)(temp_v1 + 0x150);
-        temp_v0 = ((temp_a0 * 0x10) + *(s32 *)(temp_v1 + 0x14C)) - 0x10;
-        if ((D_800E884C == 1 && D_800E884E == 3 && D_8015FC34 == temp_a0) || 0 == 1) {
-            func_8000CD84(temp_v0 + 4, 0x78, (s32)(*(f32 *)(temp_v1 + 0x12C) + (f32)var_t0 + 24.0f), 7, 6);
-        }
- else {
-            func_8000CD84(temp_v0 + 4, 0x78, (s32)(*(f32 *)(temp_v1 + 0x12C) + (f32)var_t0), 7, 6);
-        }
-        var_v1 = *(s32 *)((u8 *)D_800DB5D0 + 0x1C);
+        state = D_800DB5D0;
+        timer = state->timer;
     }
-    if (!(var_v1 & 0x1F)) {
+
+    if ((timer & 0x1F) == 0) {
         func_80042480(4, 0x1F, 0x80);
-        var_v1 = *(s32 *)((u8 *)D_800DB5D0 + 0x1C);
+        state = D_800DB5D0;
+        timer = state->timer;
     }
-    *(s32 *)((u8 *)D_800DB5D0 + 0x1C) = var_v1 + 1;
-    if (*(s32 *)((u8 *)D_800DB5D0 + 0x1C) >= 0x60) {
-        *(void **)((u8 *)D_800DB5D0 + 0) = (void *)func_8000172C;
+    state->timer = (s32)((u32)timer + 1U);
+    if (D_800DB5D0->timer >= 0x60) {
+        D_800DB5D0->next = func_8000172C;
     }
 }

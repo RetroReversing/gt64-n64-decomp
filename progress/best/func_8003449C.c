@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_800348FC(f64, M2C_UNK);                    /* extern */
+f64 func_800348FC(f64, f64);                    /* extern */
 
 void func_8003449C(void *arg0) {
     f32 temp_ft4;
-    f32 var_fv0;
+    f64 var_fv0;
     f64 temp_fv1;
     s32 var_t1;
     s32 var_t6;
@@ -39,9 +39,8 @@ void func_8003449C(void *arg0) {
         var_t7 = 1;
     }
     if (var_t6 & var_t7) {
-        M2C_FIELD(arg0, f64 *, 0x198) = (f64) (temp_fv1 + (2.0 * (f64) temp_ft4));
-        var_fv0 = func_800348FC(M2C_FIELD(arg0, f64 *, 0x198), 0);
-        M2C_FIELD(arg0, f64 *, 0x198) = var_fv0;
+        M2C_FIELD(arg0, f64 *, 0x198) = (f64) (temp_fv1 + ((f64) temp_ft4 + (f64) temp_ft4));
+        var_fv0 = func_800348FC(M2C_FIELD(arg0, f64 *, 0x198), 30.0);
         goto block_12;
     }
     var_t9 = 0;
@@ -50,14 +49,13 @@ void func_8003449C(void *arg0) {
     }
     var_t1 = var_t9 & 0;
     if (temp_fv1 < 0.0) {
-        var_t1 = var_t9 + 1;
+        var_t1 = var_t9 & 1;
     }
     if (var_t1 != 0) {
-        M2C_FIELD(arg0, f64 *, 0x198) = (f64) (temp_fv1 + (2.0 * (f64) temp_ft4));
-        var_fv0 = func_800348FC(M2C_FIELD(arg0, f64 *, 0x198), 0);
+        M2C_FIELD(arg0, f64 *, 0x198) = (f64) (temp_fv1 + ((f64) temp_ft4 + (f64) temp_ft4));
+        var_fv0 = func_800348FC(M2C_FIELD(arg0, f64 *, 0x198), 30.0);
 
 block_12:
-        M2C_FIELD(arg0, f32 *, 0x198) = var_fv0;
-*(float *) ((char *) arg0 + 0x19c) = var_fv0;
+        M2C_FIELD(arg0, f64 *, 0x198) = var_fv0;
     }
 }

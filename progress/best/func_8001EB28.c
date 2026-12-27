@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -33,6 +34,7 @@ extern void *D_8015FD58;
 extern void *D_801608E4;
 
 void func_8001EB28(void) {
+    int pad[24];
     M2C_UNK spA8;
     M2C_UNK sp68;
     f32 sp64;
@@ -177,6 +179,7 @@ void func_8001EB28(void) {
         M2C_FIELD(temp_s2, f64 *, 0x28) = (f64) sp60;
 
         M2C_FIELD(temp_s2, f64 *, 0x30) = (f64) sp5C;
+*(short *) ((char *) temp_s2 + 0x54) = var_v0;
         M2C_FIELD(temp_s2, u16 *, 0x56) = (u16) M2C_FIELD(D_800DB5D4, u16 *, 0x16A);
         temp_v0_2 = func_8000B8F0(temp_s2);
         M2C_FIELD(D_800DB5D0, u8 *, 0x82) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x82) | 1);

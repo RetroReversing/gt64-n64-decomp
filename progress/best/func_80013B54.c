@@ -42,6 +42,7 @@ extern M2C_UNK func_80013DC4;
 extern M2C_UNK func_800247FC;
 
 void func_80013B54(void) {
+    u16 __repair_narrow_0;
     Inner *temp_t4;
 
     sprintf(&D_800DB5D0->pad2[2], "REP CONTROL");
@@ -49,14 +50,14 @@ void func_80013B54(void) {
     D_800DB5D0->index = 1;
     M2C_FIELD(D_800DB5D0, f32 *, 0x64) = 0.0f;
     M2C_FIELD(&D_8008E950, s16 *, 0) = 1;
+    M2C_FIELD(D_800DB5D0, f32 *, 0x12C) = 0.0f;
     M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x120) = &D_8008E950;
     M2C_FIELD(D_800DB5D0, f32 *, 0x128) = 104.0f;
-    M2C_FIELD(D_800DB5D0, f32 *, 0x12C) = 0.0f;
     M2C_FIELD(D_800DB5D0, f32 *, 0x124) = 0.5f;
     M2C_FIELD(D_800DB5D0, s16 *, 0x80) = 0x1000;
-    temp_t4 = D_800DB5D0->inner;
-    D_800DB5D4 = temp_t4;
-    M2C_FIELD(D_800DB5D0, u16 *, 0x158) = (u16) temp_t4->mode;
+    D_800DB5D4 = D_800DB5D0->inner;
+    __repair_narrow_0 = (u16) D_800DB5D4->mode;
+    M2C_FIELD(D_800DB5D0, u16 *, 0x158) = __repair_narrow_0;
     D_800DB5D0->channel = -1;
     D_800DB5D0->unk152 = D_800DB5D0->channel + 1;
     M2C_FIELD(D_800DB5D0, s16 *, 0x154) = -1;

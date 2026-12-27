@@ -16,7 +16,7 @@ typedef struct {
     u8 m19;
 } Rec_func_800433C8_var_v0;
 
-void func_800433C8(s16 arg0, s32 arg1) {
+void func_800433C8(s16 arg0, u8 arg1) {
     void *sp1C;
     s32 temp_v1_2;
     u8 temp_t3;
@@ -29,7 +29,7 @@ void func_800433C8(s16 arg0, s32 arg1) {
     temp_a2 = (arg0 * 0x1C) + D_80199FF0;
     if (((u32) (((Rec_func_800433C8_temp_a2 *) temp_a2)->m60) >> 0x1F) != 0) {
         var_v0 = temp_a2 + 0x60;
-        if ((arg1 & 0xFF) == 1) {
+        if (arg1 == 1) {
             var_v0 = temp_a2 + 0x60;
             temp_v1 = (((Rec_func_800433C8_var_v0 *) var_v0)->m18);
             temp_t3 = temp_v1 - 0x10;

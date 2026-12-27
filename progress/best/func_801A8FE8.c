@@ -1,58 +1,57 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct OverlayState {
+    u8 pad00[0xC];
+    struct OverlayState *child;
+    u8 pad10[0x30];
+    f64 x;
+    u8 pad48[0x2E];
+    u16 tile;
+    u8 pad78[0xD];
+    u8 opacity;
+    u8 pad86[0x92];
+    u8 displayFlags;
+    u8 pad119[7];
+    u16 selection;
+    u8 pad122[2];
+    f32 startX;
+    u8 pad128[0xC];
+    s16 childSelection;
+} OverlayState;
 
-s32 func_8000BFFC();
-s32 func_8000DEA8();
+extern OverlayState *D_800DB5D0;
+extern OverlayState *D_800DB5D4;
+extern s16 D_80162CB4;
+extern u16 D_800E8858[];
+extern u16 D_801C0798[];
+void func_8000DEA8(u8);
+void func_8000BFFC(void);
 
 void func_801A8FE8(void) {
-    u16 temp_a2;
-    u16 temp_v1;
-    void *temp_t6;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *temp_v0_4;
+    OverlayState *state;
+    OverlayState *child;
+    u16 selection;
+    u16 tile;
 
-    temp_v0 = *(void **)0x800DB5D0;
-    temp_t6 = M2C_FIELD(temp_v0, s32 **, 0xC);
-    *(void **)0x800DB5D4 = temp_t6;
-    M2C_FIELD(temp_v0, f64 *, 0x40) = (f64) ((f64) M2C_FIELD(temp_v0, f32 *, 0x124) - M2C_FIELD(temp_t6, f64 *, 0x40));
-    temp_v0_2 = *(void **)0x800DB5D0;
-    temp_v1 = M2C_FIELD(temp_v0_2, u16 *, 0x120);
-    if (temp_v1 == M2C_FIELD(*(void **)0x800DB5D4, s16 *, 0x134)) {
-        M2C_FIELD(temp_v0_2, u8 *, 0x85) = 0xFF;
-        M2C_FIELD(*(void **)0x800DB5D0, u16 *, 0x76) = (u16) M2C_FIELD(((*(s16 *)0x80162CB4 * 2) + 0x801C0000), u16 *, 0x798);
-        temp_v0_3 = *(void **)0x800DB5D0;
-        M2C_FIELD(temp_v0_3, u8 *, 0x118) |= 0x80;
-
-        func_8000DEA8();
-func_8000BFFC();
+    state = D_800DB5D0;
+    D_800DB5D4 = state->child;
+    child = D_800DB5D4;
+    state->x = (f64)state->startX - child->x;
+    state = D_800DB5D0;
+    selection = state->selection;
+    if (selection == D_800DB5D4->childSelection) {
+        state->opacity = 0xFF;
+        D_800DB5D0->tile = D_801C0798[D_80162CB4];
+        D_800DB5D0->displayFlags |= 0x80;
+        func_8000DEA8(1);
+        func_8000BFFC();
         return;
     }
-    M2C_FIELD(temp_v0_2, u8 *, 0x85) = 0x80;
-    temp_a2 = M2C_FIELD(((temp_v1 * 2) + 0x800F0000), u16 *, -0x77A8);
-    if (temp_a2 != 0xFFFF) {
-        M2C_FIELD(*(void **)0x800DB5D0, u16 *, 0x76) = (u16) M2C_FIELD(((temp_a2 * 2) + 0x801C0000), u16 *, 0x798);
-        temp_v0_4 = *(void **)0x800DB5D0;
-        M2C_FIELD(temp_v0_4, u8 *, 0x118) |= 0x80;
 
-        func_8000DEA8();
+    state->opacity = 0x80;
+    tile = D_800E8858[selection];
+    if (tile != 0xFFFF) {
+        D_800DB5D0->tile = D_801C0798[tile];
+        D_800DB5D0->displayFlags |= 0x80;
+        func_8000DEA8(1);
+        func_8000BFFC();
     }
-func_8000BFFC();
 }

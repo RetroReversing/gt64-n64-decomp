@@ -1,21 +1,20 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct MotionState {
+    u8 pad00[4];
+    f32 *factor;
+    u8 pad08[0xF8];
+    f64 initialValue;
+    f64 initialOffset;
+    u8 pad110[0x10];
+    f64 input;
+    u8 pad128[0x30];
+    f64 offset;
+    f64 value;
+    f64 nextValue;
+    f64 output;
+    s16 mode;
+    u8 pad17A[0x86];
+    s16 growing;
+} MotionState;
 
 extern f64 D_800AB590;
 extern f64 D_800AB598;
@@ -23,38 +22,30 @@ extern f64 D_800AB5A0;
 extern f64 D_800AB5A8;
 extern f64 D_800AB5B0;
 
-void func_8002FC80(void *arg0) {
-    f64 temp_fv1;
-    f64 temp_fv1_2;
+void func_8002FC80(MotionState *state) {
+    f64 value;
+    f64 scale;
 
-    if (M2C_FIELD(arg0, s16 *, 0x178) == 1) {
-        if (M2C_FIELD(arg0, s16 *, 0x200) != 0) {
-            temp_fv1 = M2C_FIELD(arg0, f64 *, 0x160);
-            M2C_FIELD(arg0, f32 *, 0x164) = M2C_BITWISE(f32, (temp_fv1 + (f64) (f32) (temp_fv1 * D_800AB590 * D_800AB598)));
+    if (state->mode == 1) {
+        if (state->growing != 0) {
+            scale = D_800AB590;
+            value = state->value;
+            state->value = value + (f64)(f32)(value * scale * D_800AB598);
+        } else {
+            state->value -= 160.0;
+        }
 
+        if (D_800AB5A0 <= state->value) {
+            state->value = D_800AB5A0;
+        } else if (state->value < 0.0) {
+            state->value = 0.0;
         }
- else {
-            M2C_FIELD(arg0, f64 *, 0x160) = (f64) (M2C_FIELD(arg0, f64 *, 0x160) - 160.0);
-        }
-        temp_fv1_2 = M2C_FIELD(arg0, f64 *, 0x160);
-        if (D_800AB5A0 <= temp_fv1_2) {
-            M2C_FIELD(arg0, f64 *, 0x160) = (f64) D_800AB5A0;
-        }
- else if (temp_fv1_2 < 0.0) {
-            M2C_FIELD(arg0, f64 *, 0x160) = 0.0;
-        }
-        M2C_FIELD(arg0, f64 *, 0x168) = M2C_FIELD(arg0, f64 *, 0x160);
-        M2C_FIELD(arg0, f32 *, 0x158) = *(float *) ((char *) arg0 + 0x108);
-*(float *) ((char *) arg0 + 0x158) = *(float *) ((char *) arg0 + 0x108);
-        M2C_FIELD(arg0, f32 *, 0x15C) = *(float *) ((char *) arg0 + 0x10c);
+        state->nextValue = state->value;
+        state->offset = state->initialOffset;
+    } else {
+        state->offset = state->initialOffset;
+        state->value = state->initialValue;
     }
- else {
-*(float *) ((char *) arg0 + 0x158) = *(float *) ((char *) arg0 + 0x108);
-*(float *) ((char *) arg0 + 0x15c) = *(float *) ((char *) arg0 + 0x10c);
-        M2C_FIELD(arg0, f32 *, 0x158) = (f64) M2C_FIELD(arg0, f64 *, 0x108);
-        M2C_FIELD(arg0, f64 *, 0x160) = (f64) M2C_FIELD(arg0, f64 *, 0x104);
 
-    }
-    M2C_FIELD(arg0, f32 *, 0x170) = M2C_BITWISE(f32, ((f64) *M2C_FIELD(arg0, f32 **, 4) * (((M2C_FIELD(arg0, f64 *, 0x120) * 4.0) / D_800AB5A8) / D_800AB5B0)));
-
+    state->output = (f64)*state->factor * (((state->input * 4.0) / D_800AB5A8) / D_800AB5B0);
 }

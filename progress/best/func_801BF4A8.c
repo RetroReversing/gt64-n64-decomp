@@ -1,53 +1,65 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#endif
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    u16 w;
+    u8 text[3][0x18];
+} E;
 
-extern void *D_800DB5D0;
-extern void *D_800DB5D4;
+typedef struct Meta {
+    u16 flags;
+    u8 pad02[2];
+    E *data;
+} Meta;
 
-void func_801BF638(u16, void *);
-M2C_UNK func_8000BFFC();
-M2C_UNK func_8000DEA8(M2C_UNK);
+typedef struct Details {
+    u16 kind;
+    u8 pad02[2];
+    u16 value;
+    u16 limit;
+    u8 pad08[4];
+    Meta *meta;
+} Details;
 
-extern char func_8000172C[];
-extern char func_801BF59C[];
+typedef struct Child {
+    u8 pad00[0x120];
+    Details details;
+} Child;
+
+typedef struct State {
+    void (*next)(void);
+    u8 pad04[8];
+    Child *child;
+    u8 pad10[0xC];
+    s32 timer;
+    u8 pad20[0x65];
+    u8 step;
+} State;
+
+extern State *D_800DB5D0;
+extern Child *D_800DB5D4;
+void func_801BF638(u16, E *);
+void func_8000DEA8(u8);
+void func_8000BFFC(void);
+void func_801BF59C(void);
+void func_8000172C(void);
+
 void func_801BF4A8(void) {
-    u16 var_v0;
-    void *temp_a2;
-    void *temp_t6;
-    void *temp_v1;
-
-    temp_v1 = D_800DB5D0;
-    temp_t6 = M2C_FIELD(temp_v1, void **, 0xC);
-    D_800DB5D4 = temp_t6;
-    temp_a2 = (u8 *)temp_t6 + 0x120;
-    if (M2C_FIELD(temp_a2, u16 *, 0) == 6) {
-        var_v0 = M2C_FIELD(temp_a2, u16 *, 6);
+    Details *details;
+    s32 value;
+    D_800DB5D4 = D_800DB5D0->child;
+    details = &D_800DB5D4->details;
+    if (details->kind == 6) value = details->limit;
+    else value = D_800DB5D0->step - 5;
+    if (value <= 0) {
+        D_800DB5D0->timer = 0x2ee0;
+        value = 0;
+        if (details->kind == 6) D_800DB5D0->next = func_8000172C;
+        else D_800DB5D0->next = func_801BF59C;
     }
- else {
-        var_v0 = M2C_FIELD(temp_v1, u8 *, 0x85) - 5;
-    }
-    if ((s32) var_v0 <= 0) {
-        M2C_FIELD(temp_v1, s32 *, 0x1C) = 0x2EE0;
-        var_v0 = 0;
-        if (M2C_FIELD(temp_a2, u16 *, 0) == 6) {
-            M2C_FIELD(D_800DB5D0, s32 *, 0) = &func_8000172C;
-        }
- else {
-*(s8 *) ((u8 *) temp_v1 + 0x85) = 0;
-            M2C_FIELD(D_800DB5D0, s32 *, 0) = &func_801BF59C;
-        }
-    }
-    M2C_FIELD(D_800DB5D0, s8 *, 0x85) = (s8) var_v0;
-    if (*M2C_FIELD(temp_a2, u16 **, 0xC) & 2) {
-        M2C_FIELD(temp_a2, u16 *, 4) = var_v0;
-func_801BF638(*(unsigned short *) ((char *) temp_t6 + 0x4), *(int *) ((char *) (*(int *) ((char *) temp_t6 + 0xC)) + 0x4));
-    }
-
+    D_800DB5D0->step = value;
+    if (details->meta->flags & 2) details->value = value;
+    func_801BF638(details->value, details->meta->data);
     func_8000DEA8(1);
     func_8000BFFC();
 }

@@ -37,6 +37,6 @@ void func_800282A8(void *arg0) {
     if (var_fv0_2 < -16.0) {
         M2C_FIELD(D_800DB5D0, f32 *, 0x150) = -16.0f;
     }
-    M2C_FIELD(D_800DB5D0, f32 *, 0x154) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x54) * D_800AB170);
-    M2C_FIELD(D_800DB5D0, f32 *, 0x158) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x54) * D_800AB170);
+    M2C_FIELD(D_800DB5D0, f32 *, 0x154) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x54) * 1.1);
+    M2C_FIELD(D_800DB5D0, f32 *, 0x158) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x54) * 1.1);
 }

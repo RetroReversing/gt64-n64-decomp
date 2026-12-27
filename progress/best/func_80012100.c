@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -38,7 +39,7 @@ typedef struct {
     u8 id;
     s32 ptr;
 } Ctl;
-extern u8 D_8008E7D0[];
+extern s16 D_8008E7D0[];
 extern State *D_800DB5D0;
 extern s8 D_800E8837;
 extern s16 D_800E884C;
@@ -144,6 +145,7 @@ void func_80012100(void) {
     }
 
 
+*(s16 *) &D_8015FD60 = 0;
     func_80011964((s32) (D_800E8868 - 1) >> 1, &D_800DB5D0);
     if (D_800E886E != 0x1234) {
         D_80160918 = *(M2C_UNK *)((s8 *)&D_8008EBB4 + (D_800E8868 * 4));
@@ -167,6 +169,7 @@ loop_7:
     } while ((u32) var_a1 < (u32) &D_80160930);
     var_v0_2 = &D_80160858;
     do {
+*(s16 *) ((u8 *) var_v0_3 + -0x10) = 0;
 
 
 

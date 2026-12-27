@@ -28,6 +28,7 @@ extern M2C_UNK func_800247FC;
 
 void func_80013C8C(void) {
     void *temp_t4;
+    M2C_UNK *temp;
 
     sprintf(D_800DB5D0 + 0x26, "REP CONTROL");
     func_800015C0(&func_800247FC, 0x1810, 1);
@@ -39,9 +40,9 @@ void func_80013C8C(void) {
     M2C_FIELD(D_800DB5D0, f32 *, 0x12C) = 104.0f;
     M2C_FIELD(D_800DB5D0, f32 *, 0x124) = 0.5f;
     M2C_FIELD(D_800DB5D0, s16 *, 0x80) = 0x2000;
-    temp_t4 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
-    D_800DB5D4 = temp_t4;
-    M2C_FIELD(D_800DB5D0, u16 *, 0x158) = (u16) M2C_FIELD(temp_t4, u16 *, 0x16A);
+    temp = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
+    D_800DB5D4 = temp;
+    M2C_FIELD(D_800DB5D0, u16 *, 0x158) = (u16) M2C_FIELD(D_800DB5D4, u16 *, 0x16A);
     M2C_FIELD(D_800DB5D0, s16 *, 0x150) = -1;
     M2C_FIELD(D_800DB5D0, s16 *, 0x152) = (s16) (M2C_FIELD(D_800DB5D0, s16 *, 0x150) + 1);
     M2C_FIELD(D_800DB5D0, s16 *, 0x154) = -1;

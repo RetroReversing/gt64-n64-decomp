@@ -1,5 +1,6 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -137,7 +138,7 @@ loop_2:
             sp12C = (f32) ((f64) (f32) (temp_v0_2 & 0x7F) / 100.0);
             temp_fv1 = (f32) (M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x44)) - (f64) (M2C_FIELD(var_s0, f32 *, 0) * 2.0f));
             sp11C = temp_fv1;
-            temp_ft4 = (f32) (M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x54)) - (f64) (M2C_FIELD(var_s0, f32 *, 4) * 2.0f));
+            temp_ft4 = (f32) (M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x54)) - (f64) (M2C_FIELD(var_s0, f32 *, 64) * 2.0f));
             sp118 = temp_ft4;
             sp114 = func_8000C25C((f64) temp_fv1, (f64) temp_ft4, D_80162754, arg0);
             temp_fv0 = func_80050070((temp_fv1 * temp_fv1) + (temp_ft4 * temp_ft4));
@@ -175,7 +176,7 @@ loop_2:
             sp148 = (f64) (M2C_FIELD(temp_a1, f32 *, 0) * 2.0f);
             sp138 = (f64) (M2C_FIELD(temp_a1, f32 *, 4) * 2.0f);
             unksp144 = M2C_BITWISE(f32, (f64) M2C_FIELD(temp_a1, s16 *, 8));
-            sp140 = 0.0;
+
             break;
         case 2:
             temp_ft2 = (f64) (M2C_FIELD(var_s0, f32 *, 0) * 2.0f);
@@ -236,7 +237,7 @@ loop_2:
 
                 }
  else {
-                    M2C_FIELD(arg1, f64 *, 8) = M2C_BITWISE(f64, unksp9C);
+
                     M2C_FIELD(arg1, f64 *, 0x18) = sp90;
                     M2C_FIELD(arg1, f64 *, 0x10) = (f64) ((f64) M2C_FIELD(var_s0, f32 *, 8) + M2C_FIELD(arg0, f64 *, 0x48));
                 }
@@ -255,7 +256,7 @@ loop_2:
             sp140 = M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x4C)) + (f64) M2C_FIELD(temp_a1, s16 *, 8);
             sp6C = M2C_FIELD(temp_a1, f32 *, 0);
             spC8 = temp_a1;
-            sp148 = 0.0;
+
             unksp14C = M2C_BITWISE(f32, temp_ft5_3);
             temp_a2 = M2C_FIELD(temp_a1, s16 *, 0xC);
             temp_fa0_4 = func_8000C25C((f64) (f32) (temp_ft5_3 - (f64) (M2C_FIELD(var_s0, f32 *, 0) * 2.0f)), (*(int *) ((char *) D_80162754 + 0x10)) + ((-1 - temp_v0_2) * 16), (void *) temp_a0, temp_a1, D_80162754, arg0) + M2C_FIELD(temp_a1, f32 *, 4);

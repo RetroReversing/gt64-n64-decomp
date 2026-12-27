@@ -1,50 +1,68 @@
-/* its saved C fitted to the target by autopilot */
-s32 func_80013404(s16, void **);
-extern u8 *D_800DB5D0;
-extern u8 *D_800DB5D4;
+typedef struct ResultChild {
+    u8 pad00[0x22];
+    u16 index;
+} ResultChild;
+
+typedef struct ResultState {
+    void (*next)(void);
+    u8 pad04[8];
+    ResultChild *child;
+    u8 pad10[0x12];
+    u16 index;
+    u8 pad24[0x100];
+    f32 scale;
+    f32 x;
+    f32 y;
+    s32 start;
+    s32 end;
+    u8 pad138[0x10];
+    char *result;
+    char *labels;
+} ResultState;
+
+extern ResultState *D_800DB5D0;
+extern ResultChild *D_800DB5D4;
 extern s16 D_800E884C;
 extern u16 D_800E884E;
-extern u8 D_8015FDF8[];
-extern u8 D_8015FE78[];
-extern u8 D_80160650[];
-extern u8 func_8001CED0[];
-extern u8 func_8001D4E8[];
-extern u8 func_8001D8B0[];
+extern char D_8015FDF8[];
+extern char D_8015FE78[];
+extern char D_80160650[];
+
+void func_80013404(void);
+void func_8001CED0(void);
+void func_8001D4E8(void);
+void func_8001D8B0(void);
 
 void func_8001CD00(void) {
-    u8 *temp_t6;
-    s32 sw;
+    ResultState *state = D_800DB5D0;
+    ResultChild *child = state->child;
 
-    temp_t6 = *(u8 **)(D_800DB5D0 + 0xC);
-    D_800DB5D4 = temp_t6;
-    *(u16 *)(D_800DB5D0 + 0x22) = *(u16 *)(temp_t6 + 0x22);
-    *(s32 *)(D_800DB5D0 + 0x130) = 0;
-    *(s32 *)(D_800DB5D0 + 0x134) = 0;
-    *(f32 *)(D_800DB5D0 + 0x128) = 0.0f;
-    *(f32 *)(D_800DB5D0 + 0x12C) = 0.0f;
-    *(f32 *)(D_800DB5D0 + 0x124) = 1.0f;
-    sw = D_800E884C;
-    switch (sw) {
-case 1:
+    D_800DB5D4 = child;
+    state->index = child->index;
+    D_800DB5D0->start = 0;
+    D_800DB5D0->end = 0;
+    D_800DB5D0->x = 0.0f;
+    D_800DB5D0->y = 0.0f;
+    D_800DB5D0->scale = 1.0f;
 
-*(int *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x148) = (((*(unsigned short *) ((char *) (*(int *) ((char *) &D_800DB5D4 + 0x0)) + 0x22)) - 1) * 128) + (char *) (&D_8015FDF8);
-if (D_800E884E == 3) {
-*(int *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x0) = &func_8001CED0;
-}
-break;
-case 5:
-
-        *(u8 **)(D_800DB5D0 + 0x148) = D_8015FE78;
-        *(u8 **)(D_800DB5D0 + 0x14C) = D_80160650;
-        func_80013404(sw, (void **)&D_800DB5D4);
-        *(void **)D_800DB5D0 = (void *)func_8001D4E8;
-        return;
-    case 0xa:
-
-        *(void **)D_800DB5D0 = (void *)func_8001D8B0;
+    switch (D_800E884C) {
+    case 1: {
+        s32 index = D_800DB5D4->index;
+        index -= 1;
+        D_800DB5D0->result = D_8015FDF8 + index * 0x80;
+        if (D_800E884E == 3) {
+            D_800DB5D0->next = func_8001CED0;
+        }
         break;
-    default:
-
-return;
-}
+    }
+    case 5:
+        D_800DB5D0->result = D_8015FE78;
+        D_800DB5D0->labels = D_80160650;
+        func_80013404();
+        D_800DB5D0->next = func_8001D4E8;
+        break;
+    case 10:
+        D_800DB5D0->next = func_8001D8B0;
+        break;
+    }
 }

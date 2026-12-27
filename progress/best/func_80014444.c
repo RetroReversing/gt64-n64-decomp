@@ -38,7 +38,7 @@ s32 func_80014444(void) {
         var_t6 = temp_a1 * 2;
 loop_2:
         temp_v1_2 = D_80160920 + var_t6 + var_a0;
-        if ((temp_v1 & 0xFF) != *temp_v1_2) {
+        if (((u8)temp_v1) != *temp_v1_2) {
             temp_a3 = *(u16 *)(D_80160918 + (var_a0 * 2));
             var_t0 = (*(u16 *)(D_80160918 + (var_a0 * 2))) + 1;
             if (D_800E886E != 0x1234) {

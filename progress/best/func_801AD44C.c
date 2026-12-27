@@ -1,51 +1,50 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Vector3 {
+    f32 x;
+    f32 y;
+    f32 z;
+} Vector3;
 
-extern void *D_800DB5D0;
-extern void *D_801C0D98[];
+typedef struct PositionState {
+    u8 pad0[0x40];
+    f64 x;
+    f64 y;
+    f64 z;
+    f32 amount;
+    f32 delta_x;
+    f32 delta_y;
+    f32 delta_z;
+    u8 pad68[0xC];
+    s16 index;
+    u8 pad76[0x92];
+    s32 reset;
+} PositionState;
+
+extern PositionState *D_800DB5D0;
+extern Vector3 *D_801C0D98[];
 extern f64 D_801C9D48;
 
-void func_801AD44C(u8 arg0) {
-    f64 temp_f0;
-    s16 temp_v1;
-    s32 temp_a1;
-    void *temp_a3;
-    void *temp_v0;
-    void *temp_v0_2;
+void func_801AD44C(u8 flags) {
+    PositionState *initial = D_800DB5D0;
+    s16 index = initial->index;
+    Vector3 *position;
+    Vector3 *base;
+    f64 scale;
 
-    temp_v0 = D_800DB5D0;
-    temp_v1 = M2C_FIELD(temp_v0, s16 *, 0x74);
-    temp_a1 = arg0 & 0xFF;
-    if (temp_v1 > 0) {
-        temp_a3 = (s8 *)D_801C0D98[temp_v1] + ((temp_a1 & 1) * 0xC);
-        temp_f0 = D_801C9D48;
-        M2C_FIELD(temp_v0, f64 *, 0x40) = (f64) ((f64) M2C_FIELD(temp_a3, f32 *, 0) * temp_f0);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x48) = (f64) ((f64) M2C_FIELD(temp_a3, f32 *, 4) * temp_f0);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x50) = (f64) ((f64) M2C_FIELD(temp_a3, f32 *, 8) * temp_f0);
-        M2C_FIELD(D_800DB5D0, f32 *, 0x5C) = 0.0f;
-        M2C_FIELD(D_800DB5D0, f32 *, 0x64) = 0.0f;
-        M2C_FIELD(D_800DB5D0, f32 *, 0x60) = 0.0f;
-        M2C_FIELD(D_800DB5D0, f32 *, 0x58) = 1.0f;
-        M2C_FIELD(D_800DB5D0, s32 *, 0x108) = 0;
-        if (temp_a1 & 2) {
-            temp_v0_2 = D_800DB5D0;
-            M2C_FIELD(temp_v0_2, f64 *, 0x40) = (f64) -M2C_FIELD(temp_v0_2, f64 *, 0x40);
+    if (index > 0) {
+        base = D_801C0D98[index];
+        position = base + (flags & 1);
+        scale = D_801C9D48;
+        initial->x = (f64)position->x * scale;
+        D_800DB5D0->y = (f64)position->y * scale;
+        D_800DB5D0->z = (f64)position->z * scale;
+        D_800DB5D0->delta_x = 0.0f;
+        D_800DB5D0->delta_z = 0.0f;
+        D_800DB5D0->delta_y = 0.0f;
+        D_800DB5D0->amount = 1.0f;
+        D_800DB5D0->reset = 0;
+        if (flags & 2) {
+            PositionState *current = D_800DB5D0;
+            current->x = -current->x;
         }
     }
 }

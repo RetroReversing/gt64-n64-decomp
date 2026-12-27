@@ -1,42 +1,86 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-typedef struct { s32 w[3]; } Vec12;
-extern Vec12 D_801C8F98;
-extern Vec12 D_801C8FA4;
+typedef struct { f32 values[3]; } FloatTable;
+typedef struct { s32 values[3]; } WordTable;
+
+typedef struct {
+    u8 pad00[0xA];
+    u16 flags;
+} MenuMetadata;
+
+typedef struct {
+    u8 pad00[0x120];
+    MenuMetadata metadata;
+} ReferenceState;
+
+typedef struct {
+    u8 pad00[0xC];
+    ReferenceState *reference;
+} MenuLink;
+
+typedef struct {
+    char time[0x10];
+    char label[4];
+    u16 flags;
+    u16 group;
+    s32 position;
+    u8 pad1C[4];
+    f64 angle;
+} TimeDisplay;
+
+typedef struct {
+    u8 pad00[0xC];
+    MenuLink *link;
+    u8 pad10[0x30];
+    f64 angle;
+    f64 distance;
+    u8 pad50[8];
+    f32 scale;
+    u8 pad5C[0xC4];
+    TimeDisplay display;
+} MenuState;
+
+typedef struct {
+    char label[4];
+    u32 packedTime;
+} TimingEntry;
+
+extern FloatTable D_801C8F98;
+extern WordTable D_801C8FA4;
+extern MenuState *D_800DB5D0;
+extern TimingEntry *D_80162D80;
 extern u8 D_801C8F84[];
 extern f32 D_801CB0E0;
-extern u8 D_801CB0B0[];
-extern s32 D_80162D80;
-extern s32 D_800DB5D0;
+extern char D_801CB0B0[];
+
 void func_8000E04C(void *);
-void func_801BD950(s32, void *, void *, s32);
-s32 sprintf(u8 *, u8 *, ...);
+void func_801BD950(u32, char *);
+s32 sprintf(char *, const char *, ...);
 
-void func_801BD9E8(s32 arg0) {
-    u8 sp[256];
-    Vec12 sp3C;
-    Vec12 sp30;
-    u8 *sp2C;
-    s32 temp_v1;
-    u8 *temp_s0;
-    u8 *temp_v0;
-    u8 *temp_t1;
+void func_801BD9E8(s32 index) {
+    MenuState *p800DB5D0;
+    MenuState *state;
+    FloatTable distances;
+    WordTable positions;
+    MenuMetadata *metadata;
+    TimeDisplay *display;
 
-    temp_s0 = temp_v0 + 0x120;
-    sp3C = D_801C8F98;
-    sp30 = D_801C8FA4;
-    temp_v0 = *(u8 **)&D_800DB5D0;
-    sp2C = *(u8 **)(*(u8 **)(*(u8 **)(temp_v0 + 0xC) + 0xC)) + 0x120;
+    distances = D_801C8F98;
+    positions = D_801C8FA4;
+    p800DB5D0 = D_800DB5D0;
+    state = p800DB5D0;
+    metadata = &state->link->reference->metadata;
+    display = &state->display;
     func_8000E04C(D_801C8F84);
-    *(f32 *)(*(u8 **)&D_800DB5D0 + 0x58) = D_801CB0E0;
 
-    *(s32 *)(temp_s0 + 0x18) = ((s32 *)&sp30)[arg0];
-    temp_t1 = *(u8 **)&D_800DB5D0;
-    temp_v1 = arg0 * 8;
-    *(f32 *)(temp_s0 + 0x24) = *(f32 *)(temp_t1 + 0x40);
+    p800DB5D0 = D_800DB5D0;
+    p800DB5D0->scale = D_801CB0E0;
+    p800DB5D0 = D_800DB5D0;
+    p800DB5D0->distance = distances.values[index];
+    display->position = positions.values[index];
+    p800DB5D0 = D_800DB5D0;
+    display->angle = p800DB5D0->angle;
 
-    func_801BD950(*(s32 *)(D_80162D80 + temp_v1 + 4), temp_s0, &D_800DB5D0, arg0);
-    *(s16 *)(temp_s0 + 0x16) = (s16)((*(u32 *)(D_80162D80 + temp_v1 + 4) >> 24) & 0xFF);
-    sprintf(temp_s0 + 0x10, D_801CB0B0, D_80162D80 + temp_v1);
-    *(s16 *)(temp_s0 + 0x14) = (s16)(*(u16 *)(sp2C + 0xA) & 0xF);
+    func_801BD950(D_80162D80[index].packedTime, display->time);
+    display->group = (D_80162D80[index].packedTime >> 24) & 0xFF;
+    sprintf(display->label, D_801CB0B0, D_80162D80[index].label);
+    display->flags = metadata->flags & 0xF;
 }
