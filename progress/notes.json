@@ -2399,15 +2399,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9425760a26c2d39545bf371d29c6bcf19c6b1be7620d34fd7aee0aae83084243"
  },
  {
-  "function": "func_80044424",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 915 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 1270 under its own settings (the saved C: 710); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949962.99354,
-  "score_before": 710,
-  "score_after": 915,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99e3d9b243a021c8c31ea8e6da1be1793cfe409eca052aeff197d02366e0d8fa"
- },
- {
   "function": "func_80023B4C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1165 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1305 under its own settings (the saved C: 880); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7039,15 +7030,6 @@
   "score_before": 790,
   "score_after": 165,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:454518d20f72bd22858ee27e60ee5f2b7a6f057c504d845848f5976d24f0cd5d"
- },
- {
-  "function": "func_80044424",
-  "text": "Best 415 (from 710 draft). Target stores the unextended arg0 to its stack slot (sw $a0,0($sp)) before the lui for D_800F1398, while the sign-extension (sll/sra 16) goes to $t6/$t7. Our code never spills it. Tried: s16 arg0 vs s32 arg0 with (s16) index (695 -> 415), u16/u8 index casts in return (worse, 610-715), an extra s16 idx local (no change). Next step: find what makes IDO spill the s32 argument to its home slot (maybe a use of &arg0 or a volatile-like local); the rest is register naming.\n(The best attempt is now C that does what the game does, score 415: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-179",
-  "created_at": 1798032891.9109602,
-  "score_before": 710,
-  "score_after": 415,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99e3d9b243a021c8c31ea8e6da1be1793cfe409eca052aeff197d02366e0d8fa"
  },
  {
   "function": "func_80046B78",
@@ -16096,15 +16078,6 @@
   "score_before": 1160,
   "score_after": 1020,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c12968852a94ae85392f1adf9a1d8812dec0eec758ad7a59d7dede85a417493c"
- },
- {
-  "function": "func_80044424",
-  "text": "Profile probe: this saved C scores 195 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127376.428545,
-  "score_before": 415,
-  "score_after": 195,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99e3d9b243a021c8c31ea8e6da1be1793cfe409eca052aeff197d02366e0d8fa"
  },
  {
   "function": "func_80006C84",
@@ -28355,5 +28328,32 @@
   "score_before": 1425,
   "score_after": 30,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee22cb4a6a8b1f6a69282cfaf59844c09bea971b458dcfb793277743ddbdb92d"
+ },
+ {
+  "function": "func_80044424",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 915 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 1270 under its own settings (the saved C: 710); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949962.99354,
+  "score_before": 710,
+  "score_after": 915,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99e3d9b243a021c8c31ea8e6da1be1793cfe409eca052aeff197d02366e0d8fa"
+ },
+ {
+  "function": "func_80044424",
+  "text": "Best 415 (from 710 draft). Target stores the unextended arg0 to its stack slot (sw $a0,0($sp)) before the lui for D_800F1398, while the sign-extension (sll/sra 16) goes to $t6/$t7. Our code never spills it. Tried: s16 arg0 vs s32 arg0 with (s16) index (695 -> 415), u16/u8 index casts in return (worse, 610-715), an extra s16 idx local (no change). Next step: find what makes IDO spill the s32 argument to its home slot (maybe a use of &arg0 or a volatile-like local); the rest is register naming.\n(The best attempt is now C that does what the game does, score 415: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-179",
+  "created_at": 1798032891.9109602,
+  "score_before": 710,
+  "score_after": 415,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99e3d9b243a021c8c31ea8e6da1be1793cfe409eca052aeff197d02366e0d8fa"
+ },
+ {
+  "function": "func_80044424",
+  "text": "Profile probe: this saved C scores 195 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127376.428545,
+  "score_before": 415,
+  "score_after": 195,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99e3d9b243a021c8c31ea8e6da1be1793cfe409eca052aeff197d02366e0d8fa"
  }
 ]
