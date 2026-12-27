@@ -3182,15 +3182,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ead5e348e9e922941a1f740c61ee2e0f8be922364ab268566e6d134c9f82643"
  },
  {
-  "function": "func_80008734",
-  "text": "Profile probe: this saved C scores 495 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950007.017,
-  "score_before": 985,
-  "score_after": 495,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:16102244da0a833252c8a0f45db5a1c76ece8e80d402af6fbdfc19fa049083f9"
- },
- {
   "function": "func_800380A0",
   "text": "Profile probe: this saved C scores 815 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7720,15 +7711,6 @@
   "score_before": 3343,
   "score_after": 2428,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66bbf3bcbaee5d7fac4848f86dacd6ba5fa627cc9bf84f9fd5e43008ccd8603b"
- },
- {
-  "function": "func_80008734",
-  "text": "Best attempt 985 (stored by the first machine-style version with char* arg0 and temp_v0 computed first). Stuck on scheduling: target computes D_80066924 address (lui/addiu) and arg3*8 before the 0x58/0x5C/0x2C stores, and does the 0x3C (0x1000) store between lw of temp_v0[0] and sw to 0x38; ours emits the arg0 stores first and copies arg0 to s0 early (extra move at the start). Tried: arg0 as s32*, indexed stores (1185), temp_v0 hoisted (985), try_local_repairs families (no gain). Next step (untested): write the function with the stores grouped as target order (58,5C,2C, then temp_v0 load, 3C, 38, 44, 40, then 20, 1C) and keep arg0 in a local copy only after the first stores, or test whether the struct type (not char*) changes the scheduling.",
-  "by": "claude-haiku-178",
-  "created_at": 1798046640.1638012,
-  "score_before": 985,
-  "score_after": 985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:16102244da0a833252c8a0f45db5a1c76ece8e80d402af6fbdfc19fa049083f9"
  },
  {
   "function": "func_8002840C",
@@ -15541,15 +15523,6 @@
   "created_at": 1798127422.821782,
   "score_before": 2045,
   "score_after": 1295
- },
- {
-  "function": "func_80008734",
-  "text": "Profile probe: this saved C scores 495 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127423.118217,
-  "score_before": 985,
-  "score_after": 495,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:16102244da0a833252c8a0f45db5a1c76ece8e80d402af6fbdfc19fa049083f9"
  },
  {
   "function": "func_8002840C",
@@ -28409,5 +28382,32 @@
   "score_before": 290,
   "score_after": 440,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a52cdf7714304cae255a85465b72f2d20ecf3eec28cc364ec888fc3118a3d9d"
+ },
+ {
+  "function": "func_80008734",
+  "text": "Profile probe: this saved C scores 495 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950007.017,
+  "score_before": 985,
+  "score_after": 495,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:16102244da0a833252c8a0f45db5a1c76ece8e80d402af6fbdfc19fa049083f9"
+ },
+ {
+  "function": "func_80008734",
+  "text": "Best attempt 985 (stored by the first machine-style version with char* arg0 and temp_v0 computed first). Stuck on scheduling: target computes D_80066924 address (lui/addiu) and arg3*8 before the 0x58/0x5C/0x2C stores, and does the 0x3C (0x1000) store between lw of temp_v0[0] and sw to 0x38; ours emits the arg0 stores first and copies arg0 to s0 early (extra move at the start). Tried: arg0 as s32*, indexed stores (1185), temp_v0 hoisted (985), try_local_repairs families (no gain). Next step (untested): write the function with the stores grouped as target order (58,5C,2C, then temp_v0 load, 3C, 38, 44, 40, then 20, 1C) and keep arg0 in a local copy only after the first stores, or test whether the struct type (not char*) changes the scheduling.",
+  "by": "claude-haiku-178",
+  "created_at": 1798046640.1638012,
+  "score_before": 985,
+  "score_after": 985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:16102244da0a833252c8a0f45db5a1c76ece8e80d402af6fbdfc19fa049083f9"
+ },
+ {
+  "function": "func_80008734",
+  "text": "Profile probe: this saved C scores 495 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127423.118217,
+  "score_before": 985,
+  "score_after": 495,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:16102244da0a833252c8a0f45db5a1c76ece8e80d402af6fbdfc19fa049083f9"
  }
 ]
