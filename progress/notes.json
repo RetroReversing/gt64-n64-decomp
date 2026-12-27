@@ -2399,15 +2399,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a1b33c4a1fc1de10e73c0ec4335e693c8f95d31d2b02849889b7b0fa808911f4"
  },
  {
-  "function": "func_80006CE0",
-  "text": "Profile probe: this saved C scores 380 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949964.447005,
-  "score_before": 570,
-  "score_after": 380,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0145e2f61dddc0bb2634751c17f233e15ee7a190e22f95fc2817805793ce1fb3"
- },
- {
   "function": "func_800191EC",
   "text": "Profile probe: this saved C scores 360 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 540 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7487,15 +7478,6 @@
   "score_before": 540,
   "score_after": 180,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1dba4a66bbdd2cb6522b5fb038c047b18cfbd76bfc19756555824d03c819c670"
- },
- {
-  "function": "func_80006CE0",
-  "text": "Best saved C scores 570 (start_from is this draft). Target: lw $v1,D_800DB5D0 once; lui $t6/$at hoisted before lh; lh $a0,0x120($v1) via $v0=v1+0x120; the bnez delay slot holds addiu $t6; the zero path reloads D_800DB5D0 before sw $t6; the negative path stores &func_80007400 through cached $v1 without reload.\nTried: (1) local temp_t6 = func_80007084 hoisted, stores at v1+0x144/0x146: 955. (2) temp_v0 = (s16*)(v1+0x120), temp_v0[0] lh, [0x12]/[0x13] stores: 925. Both: base pointer lands in $a0/$v0 instead of $v1.\ntry_compiler ido-7.1 -O2 -mips1 on the saved C: 380, not exact (branch offset differs by one insn, bytes 14800007 vs 14800008). Project profile is -mips2, so this is a probe only.\nNext step: keep the saved C, and test whether the zero-path reload of D_800DB5D0 is forced by aliasing with the sh to D_8015FC0C (e.g. move D_8015FC0C store after the stores, or use a volatile-free re-read), then check operand order.\n(The best attempt is now C that does what the game does, score 570: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-178",
-  "created_at": 1798040112.105852,
-  "score_before": 570,
-  "score_after": 570,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0145e2f61dddc0bb2634751c17f233e15ee7a190e22f95fc2817805793ce1fb3"
  },
  {
   "function": "func_80023B4C",
@@ -15899,15 +15881,6 @@
   "score_before": 1820,
   "score_after": 1280,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d47bc48084162b671a019d6b83efaffd222f22bde00463ead36e427e98a5ee2b"
- },
- {
-  "function": "func_80006CE0",
-  "text": "Profile probe: this saved C scores 380 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127375.91579,
-  "score_before": 570,
-  "score_after": 380,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0145e2f61dddc0bb2634751c17f233e15ee7a190e22f95fc2817805793ce1fb3"
  },
  {
   "function": "func_80023B4C",
@@ -28364,5 +28337,32 @@
   "score_before": 370,
   "score_after": 260,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6a345581d4cb473bde96515666450d0990fa6520c3670c28f6b4dc134da2e480"
+ },
+ {
+  "function": "func_80006CE0",
+  "text": "Profile probe: this saved C scores 380 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949964.447005,
+  "score_before": 570,
+  "score_after": 380,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0145e2f61dddc0bb2634751c17f233e15ee7a190e22f95fc2817805793ce1fb3"
+ },
+ {
+  "function": "func_80006CE0",
+  "text": "Best saved C scores 570 (start_from is this draft). Target: lw $v1,D_800DB5D0 once; lui $t6/$at hoisted before lh; lh $a0,0x120($v1) via $v0=v1+0x120; the bnez delay slot holds addiu $t6; the zero path reloads D_800DB5D0 before sw $t6; the negative path stores &func_80007400 through cached $v1 without reload.\nTried: (1) local temp_t6 = func_80007084 hoisted, stores at v1+0x144/0x146: 955. (2) temp_v0 = (s16*)(v1+0x120), temp_v0[0] lh, [0x12]/[0x13] stores: 925. Both: base pointer lands in $a0/$v0 instead of $v1.\ntry_compiler ido-7.1 -O2 -mips1 on the saved C: 380, not exact (branch offset differs by one insn, bytes 14800007 vs 14800008). Project profile is -mips2, so this is a probe only.\nNext step: keep the saved C, and test whether the zero-path reload of D_800DB5D0 is forced by aliasing with the sh to D_8015FC0C (e.g. move D_8015FC0C store after the stores, or use a volatile-free re-read), then check operand order.\n(The best attempt is now C that does what the game does, score 570: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-178",
+  "created_at": 1798040112.105852,
+  "score_before": 570,
+  "score_after": 570,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0145e2f61dddc0bb2634751c17f233e15ee7a190e22f95fc2817805793ce1fb3"
+ },
+ {
+  "function": "func_80006CE0",
+  "text": "Profile probe: this saved C scores 380 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127375.91579,
+  "score_before": 570,
+  "score_after": 380,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0145e2f61dddc0bb2634751c17f233e15ee7a190e22f95fc2817805793ce1fb3"
  }
 ]

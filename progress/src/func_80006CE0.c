@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,7 +26,7 @@ void func_80006CE0(void) {
     void *temp_v0;
 
     temp_v0 = D_800DB5D0 + 0x120;
-    temp_a0 = M2C_FIELD(D_800DB5D0, s16 *, 0x120);
+    temp_a0 = M2C_FIELD(temp_v0, s16 *, 0x0);
     if (temp_a0 == 0) {
         D_8015FC0C = 0;
         M2C_FIELD(temp_v0, s16 *, 0x24) = 0;
