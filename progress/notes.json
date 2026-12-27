@@ -3353,15 +3353,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2184efba03653ed59389cc4de9152ef91b4012ce5c4a89ca66232269e0d5b34f"
  },
  {
-  "function": "func_8000F22C",
-  "text": "Profile probe: this saved C scores 40 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 2945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950002.497129,
-  "score_before": 2945,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ac1444244c9acbb3af5b43d92771d775bf7154010c157d2ba915d6259de634ef"
- },
- {
   "function": "func_8000F180",
   "text": "Profile probe: this saved C scores 40 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 2945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8495,14 +8486,6 @@
   "score_after": 2945
  },
  {
-  "function": "func_8000F22C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under the -mips1 profile (ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712; try_compiler) the target matches the structure: best 70 (98.4%), register-only diff. Source: extern void *D_800DB5D0; void func_8000F22C(void) { s16 var_t6; s16 var_v0; s32 temp_a0; var_v0 = (s16)(s32)*(f64 *)((s8 *)D_800DB5D0 + 0x48); if (var_v0 < 0) { do { var_v0 += *(u16 *)(*(u8 **)((s8 *)D_800DB5D0 + 0x88) + 2); } while (var_v0 < 0); goto block_6; } temp_a0 = *(u16 *)(*(u8 **)((s8 *)D_800DB5D0 + 0x88) + 2); var_t6 = var_v0 << 5; if (var_v0 >= (s32)temp_a0) { do { var_v0 -= temp_a0; } while (var_v0 >= (s32)temp_a0); block_6: var_t6 = var_v0 << 5; } *(s16 *)((s8 *)D_800DB5D0 + 0xB0) = var_t6; }. Key: the 0x48 field is an f64 converted with truncation (the 'ctc1' sequence), 0x88 is a pointer to a struct with u16 at +2. Using -mips2 (function default) the draft scores 2945; the -mips1 profile is the one that matches. Tried: u16 temp_a0 (85), reuse of the 0x88 load per branch (90), s32 var_v0 (450; s16 truncation needed), s32 var_t6 (70, same). Remaining: target keeps lhu in a0 and uses t6 for the shifted value; ours uses t9/t8/a1. Next step (untested): try_local_repairs on the 70 candidate with the mips1 profile, or a compare variant that reorders the goto/do-loop structure.",
-  "by": "claude-haiku-178",
-  "created_at": 1798046330.8047192,
-  "score_before": 2945,
-  "score_after": 2945
- },
- {
   "function": "func_80023C48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 scores 850 (80%). Source: s32 func_8000CF80(); void func_8000172C(void); extern u16 D_80093790; extern char D_80093850[]; extern u16 D_800DB24A; extern void *D_800DB5D0, *D_800DB5D4; extern s16 D_8015FC30; then *(s32*)(D_800DB5D0+0x1C) -= D_800DB24A; if <= 0: temp_t0 = *(void**)(D_800DB5D0+0xC); D_800DB5D4 = temp_t0; D_8015FC30 |= *(u16*)(temp_t0+0x22); *(void(**)(void))D_800DB5D0 = func_8000172C; then temp_v0 = (s8*)D_80093850 + D_80093790*8; func_8000CF80(*(s32*)(temp_v0+0xC78), *(s16*)(temp_v0+0xC7C), *(s16*)(temp_v0+0xC7E), 4, 6). Note: the typed-pointer form with s8* temp_v0 is needed; void* + offset fails in ido. Remaining diff: target keeps &D_800DB5D4 and &D_8015FC30 as separate addiu's (lui/addiu then sw/lh 0(reg)) and loads temp_t0 before the lui; ours folds %lo into the store and reorders the function-pointer store. Also the arg 4 is loaded before the lui of D_80093790 in target. Tried: none beyond this single compile. Next step: test declaring D_800DB5D4 and D_8015FC30 so the compiler does not fold their %lo, e.g. via a local pointer `s16 *p = &D_8015FC30;` used for the read-modify-write.",
   "by": "claude-haiku-179",
@@ -12503,14 +12486,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:262bd09e92008be42fb67d81a9590b57eb6be9256bc32add92be887c37a145f3"
  },
  {
-  "function": "func_8000F22C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under the project profile (ido-7.1 -O2 -mips2; the saved C there scores 2945). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler, not recorded) the saved C scores 20 (99.5%). All 4 remaining rows are register allocation: the target keeps var_t6 in $t6 (`sll $t6,$v0,5`, `sh $t6,0xb0($v1)`), ours uses $t5, and the rest matches. Tried under ido-5.3 with no gain: reordering the declarations (score 20); `s32 var_t6` (20); `s32 temp_a0` first (20). A pointer local `base = (s8*)D_800DB5D0` made it worse (115, the load goes into $v0 instead of $v1).\nNext step: try ido-5.3 with `var_t6` assigned only in the two places it is needed, or with the `goto block_6` replaced by a `do { } while` that reuses `var_v0`. If it reaches 0, suggest(compiler=\"ido-5.3\", flags=...) with that C; that is a per-function match, not a project-profile one.",
-  "by": "claude-haiku-179",
-  "created_at": 1798057018.122536,
-  "score_before": 2945,
-  "score_after": 2945
- },
- {
   "function": "func_8001FBBC",
   "text": "Not matched. Best 1280 (70.2%) under the project profile ido-7.1 -O2 -mips2, revision 4c40ba056b38ec225cc6: the saved C with the two f64 args changed to `f32` (the target loads 0x18 and 0x1C of s0 into the stack slots 0x10/0x14 as two f32s). Under ido-5.3 -mips1 the saved C (f64 args) scored 262, and under ido-7.1 -mips1 also 262.\nRemaining diff: `unk_a1`, the uninitialised a1 argument of func_80020140, is a local that the target never writes: the target passes whatever is in $a1 after the call to func_80034A7C. Ours keeps it in a stack slot (`sw/lw $a1,0x28($sp)`) and the frame is 0x30, the target is 0x28. Also the call's loads are reordered: the target does `lui/lw $a0,D_800DB5D0` after the two f32 loads.\nTried with no gain (all 1280): `0xFFFFU`, the `(u8*)` cast on the first call argument, a pointer-to-global indirection, and the spill declaration order.\nNext step: find a way to keep the undefined a1 live in its register without a stack slot (e.g. a function prototype whose parameter is that a1 slot, or move the `unk_a1` declaration so ido sees no use across the first jal).",
   "by": "claude-haiku-179",
@@ -13951,15 +13926,6 @@
   "created_at": 1798060104.3883488,
   "score_before": 3808,
   "score_after": 3808
- },
- {
-  "function": "func_8000F22C",
-  "text": "Target is -mips1 (ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712). Under that flag set, the best C is ido-7.1 try_compiler score 70 (98.4%), all register-only diffs: extern void *D_800DB5D0; void func_8000F22C(void){ s16 var_t6; s16 var_v0; s32 temp_a0; var_v0=(s16)(s32)*(f64*)((s8*)D_800DB5D0+0x48); if(var_v0<0){ do{ var_v0 += *(u16*)(*(u8**)((s8*)D_800DB5D0+0x88)+2); }while(var_v0<0); goto block_6;} temp_a0=*(u16*)(*(u8**)((s8*)D_800DB5D0+0x88)+2); var_t6=var_v0<<5; if(var_v0>=(s32)temp_a0){ do{ var_v0 -= temp_a0; }while(var_v0>=(s32)temp_a0); block_6: var_t6=var_v0<<5; } *(s16*)((s8*)D_800DB5D0+0xB0)=var_t6; }. ido-5.3 -mips1 gives 20 (4 regalloc: target uses $t6 for the shifted value, ours $t5; declaration order/type changes did not move it). Remaining diffs (ido-7.1 mips1): target narrows the first (s16) cast via a fresh $t7 (sll t7,v0,16; sra v0,t7,16) and loads the 0x88 pointer into $t9/$t2 rather than $t7/$t8; the sll-then-sra in the loop is a separate temp. Tried and worse under ido-7.1 mips1: staging the loop add/sub through s32 temp_v0 (380). Project flags (mips2) score 2945 (structure differs: float conversion sequence is mips1-style). Next step: under ido-7.1 mips1, try a local temp for the narrowed (s16) cast of the f64 value (e.g. s32 tmp = (s32)d; var_v0 = (s16)tmp) to get the t7 temp, then re-check the t9/t2 pointer loads; if exact, suggest(function, compiler=ido-7.1, flags=mips1 set, source) for this function only.",
-  "by": "claude-haiku-178",
-  "created_at": 1798060115.552931,
-  "score_before": 2945,
-  "score_after": 2945,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ac1444244c9acbb3af5b43d92771d775bf7154010c157d2ba915d6259de634ef"
  },
  {
   "function": "func_8001CC50",
@@ -17032,15 +16998,6 @@
   "score_before": 2945,
   "score_after": 40,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b690d6adc193737278963bc2cc1a0c01e727ee337ea94be2fcf24c5d80cb9a07"
- },
- {
-  "function": "func_8000F22C",
-  "text": "Profile probe: this saved C scores 40 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 2945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127418.417899,
-  "score_before": 2945,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ac1444244c9acbb3af5b43d92771d775bf7154010c157d2ba915d6259de634ef"
  },
  {
   "function": "func_80023C48",
@@ -22224,15 +22181,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5cb97dbfa9f4e1a05b243993081f8918e60d2bc1f67bac8a0f265408c3943480"
  },
  {
-  "function": "func_8000F22C",
-  "text": "Profile probe: this saved C scores 40 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 2945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288375.311614,
-  "score_before": 2945,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ac1444244c9acbb3af5b43d92771d775bf7154010c157d2ba915d6259de634ef"
- },
- {
   "function": "func_8000F180",
   "text": "Profile probe: this saved C scores 40 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 2945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24849,15 +24797,6 @@
   "score_before": 1392,
   "score_after": 672,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:01ea3f676121669dbdb457d5fc8aa4cb7ba95d42ca1e22bf8cd612a94a931416"
- },
- {
-  "function": "func_8000F22C",
-  "text": "Profile probe: this saved C scores 40 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 2945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304550.2144299,
-  "score_before": 2945,
-  "score_after": 40,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ac1444244c9acbb3af5b43d92771d775bf7154010c157d2ba915d6259de634ef"
  },
  {
   "function": "func_8000F180",
@@ -28116,14 +28055,6 @@
   "score_after": 1080
  },
  {
-  "function": "func_8000F22C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 trial 5cc02de22f12ccd9ea17 scores 40. Existing closer attempt scores 20; prove_chain field_pointer_local_read_again also scored 20, with 150 children unjudged at the 400 cap. No exact. Function profile remains IDO 7.1 mips2.",
-  "by": "manual-afa4968f12ba40bc",
-  "created_at": 1798322690.141848,
-  "score_before": 2945,
-  "score_after": 2945
- },
- {
   "function": "func_80029BBC",
   "text": "Matched via existing typed_draft family: typed object and global record member accesses replaced raw-offset casts; score 30 to 0 under IDO 5.3 -O2 -mips1. Exact compiler experiment 7b9bb41eb06fe27fe88b was reverified and applied for this function. Generated local record declarations remain in saved source; no new repair required.",
   "by": "manual-d9a331ac7f434804",
@@ -28338,5 +28269,82 @@
   "score_before": 726,
   "score_after": 110,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ad951bd1db068d521d3c93497d528301368c7ba6ac798082cda8ddfea2556801"
+ },
+ {
+  "function": "func_8000F22C",
+  "text": "Profile probe: this saved C scores 40 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 2945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950002.497129,
+  "score_before": 2945,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ac1444244c9acbb3af5b43d92771d775bf7154010c157d2ba915d6259de634ef"
+ },
+ {
+  "function": "func_8000F22C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under the -mips1 profile (ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712; try_compiler) the target matches the structure: best 70 (98.4%), register-only diff. Source: extern void *D_800DB5D0; void func_8000F22C(void) { s16 var_t6; s16 var_v0; s32 temp_a0; var_v0 = (s16)(s32)*(f64 *)((s8 *)D_800DB5D0 + 0x48); if (var_v0 < 0) { do { var_v0 += *(u16 *)(*(u8 **)((s8 *)D_800DB5D0 + 0x88) + 2); } while (var_v0 < 0); goto block_6; } temp_a0 = *(u16 *)(*(u8 **)((s8 *)D_800DB5D0 + 0x88) + 2); var_t6 = var_v0 << 5; if (var_v0 >= (s32)temp_a0) { do { var_v0 -= temp_a0; } while (var_v0 >= (s32)temp_a0); block_6: var_t6 = var_v0 << 5; } *(s16 *)((s8 *)D_800DB5D0 + 0xB0) = var_t6; }. Key: the 0x48 field is an f64 converted with truncation (the 'ctc1' sequence), 0x88 is a pointer to a struct with u16 at +2. Using -mips2 (function default) the draft scores 2945; the -mips1 profile is the one that matches. Tried: u16 temp_a0 (85), reuse of the 0x88 load per branch (90), s32 var_v0 (450; s16 truncation needed), s32 var_t6 (70, same). Remaining: target keeps lhu in a0 and uses t6 for the shifted value; ours uses t9/t8/a1. Next step (untested): try_local_repairs on the 70 candidate with the mips1 profile, or a compare variant that reorders the goto/do-loop structure.",
+  "by": "claude-haiku-178",
+  "created_at": 1798046330.8047192,
+  "score_before": 2945,
+  "score_after": 2945
+ },
+ {
+  "function": "func_8000F22C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under the project profile (ido-7.1 -O2 -mips2; the saved C there scores 2945). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler, not recorded) the saved C scores 20 (99.5%). All 4 remaining rows are register allocation: the target keeps var_t6 in $t6 (`sll $t6,$v0,5`, `sh $t6,0xb0($v1)`), ours uses $t5, and the rest matches. Tried under ido-5.3 with no gain: reordering the declarations (score 20); `s32 var_t6` (20); `s32 temp_a0` first (20). A pointer local `base = (s8*)D_800DB5D0` made it worse (115, the load goes into $v0 instead of $v1).\nNext step: try ido-5.3 with `var_t6` assigned only in the two places it is needed, or with the `goto block_6` replaced by a `do { } while` that reuses `var_v0`. If it reaches 0, suggest(compiler=\"ido-5.3\", flags=...) with that C; that is a per-function match, not a project-profile one.",
+  "by": "claude-haiku-179",
+  "created_at": 1798057018.122536,
+  "score_before": 2945,
+  "score_after": 2945
+ },
+ {
+  "function": "func_8000F22C",
+  "text": "Target is -mips1 (ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712). Under that flag set, the best C is ido-7.1 try_compiler score 70 (98.4%), all register-only diffs: extern void *D_800DB5D0; void func_8000F22C(void){ s16 var_t6; s16 var_v0; s32 temp_a0; var_v0=(s16)(s32)*(f64*)((s8*)D_800DB5D0+0x48); if(var_v0<0){ do{ var_v0 += *(u16*)(*(u8**)((s8*)D_800DB5D0+0x88)+2); }while(var_v0<0); goto block_6;} temp_a0=*(u16*)(*(u8**)((s8*)D_800DB5D0+0x88)+2); var_t6=var_v0<<5; if(var_v0>=(s32)temp_a0){ do{ var_v0 -= temp_a0; }while(var_v0>=(s32)temp_a0); block_6: var_t6=var_v0<<5; } *(s16*)((s8*)D_800DB5D0+0xB0)=var_t6; }. ido-5.3 -mips1 gives 20 (4 regalloc: target uses $t6 for the shifted value, ours $t5; declaration order/type changes did not move it). Remaining diffs (ido-7.1 mips1): target narrows the first (s16) cast via a fresh $t7 (sll t7,v0,16; sra v0,t7,16) and loads the 0x88 pointer into $t9/$t2 rather than $t7/$t8; the sll-then-sra in the loop is a separate temp. Tried and worse under ido-7.1 mips1: staging the loop add/sub through s32 temp_v0 (380). Project flags (mips2) score 2945 (structure differs: float conversion sequence is mips1-style). Next step: under ido-7.1 mips1, try a local temp for the narrowed (s16) cast of the f64 value (e.g. s32 tmp = (s32)d; var_v0 = (s16)tmp) to get the t7 temp, then re-check the t9/t2 pointer loads; if exact, suggest(function, compiler=ido-7.1, flags=mips1 set, source) for this function only.",
+  "by": "claude-haiku-178",
+  "created_at": 1798060115.552931,
+  "score_before": 2945,
+  "score_after": 2945,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ac1444244c9acbb3af5b43d92771d775bf7154010c157d2ba915d6259de634ef"
+ },
+ {
+  "function": "func_8000F22C",
+  "text": "Profile probe: this saved C scores 40 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 2945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127418.417899,
+  "score_before": 2945,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ac1444244c9acbb3af5b43d92771d775bf7154010c157d2ba915d6259de634ef"
+ },
+ {
+  "function": "func_8000F22C",
+  "text": "Profile probe: this saved C scores 40 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 2945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288375.311614,
+  "score_before": 2945,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ac1444244c9acbb3af5b43d92771d775bf7154010c157d2ba915d6259de634ef"
+ },
+ {
+  "function": "func_8000F22C",
+  "text": "Profile probe: this saved C scores 40 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 2945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304550.2144299,
+  "score_before": 2945,
+  "score_after": 40,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ac1444244c9acbb3af5b43d92771d775bf7154010c157d2ba915d6259de634ef"
+ },
+ {
+  "function": "func_8000F22C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 trial 5cc02de22f12ccd9ea17 scores 40. Existing closer attempt scores 20; prove_chain field_pointer_local_read_again also scored 20, with 150 children unjudged at the 400 cap. No exact. Function profile remains IDO 7.1 mips2.",
+  "by": "manual-afa4968f12ba40bc",
+  "created_at": 1798322690.141848,
+  "score_before": 2945,
+  "score_after": 2945
+ },
+ {
+  "function": "func_8000F22C",
+  "text": "Matched retained 20-point alternate source by casting var_v0 to u16 before both shifts, same fix as F180/F2D8/F37C. IDO 5.3 -O2 -mips1 exact trial c0c8a76b8a7fc8a7f20b applied. Shared repair/learning already merged (#7457/#10178).",
+  "by": "manual-316426299ee94edb",
+  "created_at": 1798324673.581889,
+  "score_before": 2945,
+  "score_after": 0
  }
 ]
