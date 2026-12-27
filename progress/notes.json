@@ -5387,15 +5387,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c6b8554e4e0bdea7d50453b7d0a4051aeec7efedb1aa160115fed9866e077bda"
  },
  {
-  "function": "func_80037AC0",
-  "text": "Profile probe: this saved C scores 2640 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950098.142177,
-  "score_before": 3185,
-  "score_after": 2640,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2276bf59a4886a9e8d2f349bb69acf3f7974c6ae72bc682172bdfb71ccf539cd"
- },
- {
   "function": "func_80013404",
   "text": "Profile probe: this saved C scores 2855 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10529,15 +10520,6 @@
   "score_before": 8225,
   "score_after": 8225,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7da2abe3e61a48589f432a939ab4c70817af9c3da61449c9f62e5604e5a0a7"
- },
- {
-  "function": "func_80037AC0",
-  "text": "Best candidate revision 78d238c360bfb14483b3, score 2230 (78.1%), 101 vs 102 insns. Wins over the m2c draft (3185): (1) store D_800DB5D4 = *(D_800DB5D0+0xC) before the float zeroing; (2) zero floats via temp_s0 at offsets 0/4/8/C; (3) 0xFFFF store as u16 (ori, not addiu -1); (4) explicit if/else for var_v0 (0xA / 0) gives the bne+b shape. Tried and no effect: swapping arg0+var_v0 operand order; try_local_repairs families operand_temporary, merge_integer_lifetimes, signedness on the current revision. Remaining diffs: register choice for D_800DB5D4 reload (target re-addresses via lui/addiu into $a1 before the 0x31 test; candidate reuses $a2), extra lw from ($s1) x2, and 0xFFFF store scheduling (target places it after the 0x22 copy). Next step: try a source form where D_800DB5D4 is re-read after the if/else via its address (e.g. recompute through a temporary pointer) to match the target's lui/addiu $a1 reload before the D_800E8839 test.",
-  "by": "claude-haiku-179",
-  "created_at": 1798052651.204468,
-  "score_before": 3185,
-  "score_after": 2230,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2276bf59a4886a9e8d2f349bb69acf3f7974c6ae72bc682172bdfb71ccf539cd"
  },
  {
   "function": "func_80028894",
@@ -30807,5 +30789,23 @@
   "created_at": 1798336693.805647,
   "score_before": 1105,
   "score_after": 1105
+ },
+ {
+  "function": "func_80037AC0",
+  "text": "Profile probe: this saved C scores 2640 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950098.142177,
+  "score_before": 3185,
+  "score_after": 2640,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2276bf59a4886a9e8d2f349bb69acf3f7974c6ae72bc682172bdfb71ccf539cd"
+ },
+ {
+  "function": "func_80037AC0",
+  "text": "Best candidate revision 78d238c360bfb14483b3, score 2230 (78.1%), 101 vs 102 insns. Wins over the m2c draft (3185): (1) store D_800DB5D4 = *(D_800DB5D0+0xC) before the float zeroing; (2) zero floats via temp_s0 at offsets 0/4/8/C; (3) 0xFFFF store as u16 (ori, not addiu -1); (4) explicit if/else for var_v0 (0xA / 0) gives the bne+b shape. Tried and no effect: swapping arg0+var_v0 operand order; try_local_repairs families operand_temporary, merge_integer_lifetimes, signedness on the current revision. Remaining diffs: register choice for D_800DB5D4 reload (target re-addresses via lui/addiu into $a1 before the 0x31 test; candidate reuses $a2), extra lw from ($s1) x2, and 0xFFFF store scheduling (target places it after the 0x22 copy). Next step: try a source form where D_800DB5D4 is re-read after the if/else via its address (e.g. recompute through a temporary pointer) to match the target's lui/addiu $a1 reload before the D_800E8839 test.",
+  "by": "claude-haiku-179",
+  "created_at": 1798052651.204468,
+  "score_before": 3185,
+  "score_after": 2230,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2276bf59a4886a9e8d2f349bb69acf3f7974c6ae72bc682172bdfb71ccf539cd"
  }
 ]
