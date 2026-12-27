@@ -129343,6 +129343,92 @@
    "vram": 2147659592,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_8004447C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "185711aa025aa878dfaeed29c61053b1acc371d69eeaafe46d5812cad8df9ec2",
+   "recorded_at": 1798376365.5926578,
+   "attempt_id": 395137000007,
+   "source_sha256": "8bb3480fcdeee26e5df2367ead290a6b68cf3ab8cb6ec9c6dc35cbda592d8152",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "76b66fe0761ba08743ab905a765143022b26d76bb5c7294a2b1e57d0b2e84a8e",
+   "relocations_sha256": "3b1538b4c7276b4b49c6bd1d8aab582c2f1d12b14f8614a23c818f6cb7affe30",
+   "vram": 2147763324,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -130807,7 +130893,8 @@
   "4a8ba3d2c9c145a17eed8594e13e817237f2ba42c860c311ed39027856ef64da": "void func_8000DEA8(s32);\nvoid func_8000BFFC(void);\n\nvoid func_801C0378(void) {\n    func_8000DEA8(1);\n    func_8000BFFC();\n}",
   "c907f6e404b480fa573c1ad8296f7b0da5f91d529015371574ceebbd1ab1f630": "typedef struct { void (*unk0)(void); u8 pad4[0x18]; s32 unk1C; u16 unk20; } S;\nextern S *D_800DB5D0;\nvoid D_8000172C(void);\nvoid func_8000DEA8(s32);\nvoid func_8000BFFC(void);\n\nvoid func_801ACBC0(void) {\n    D_800DB5D0->unk1C -= 16.0;\n    if (D_800DB5D0->unk1C <= 0) {\n        D_800DB5D0->unk0 = D_8000172C;\n        D_800DB5D0->unk20 |= 1;\n    } else {\n        func_8000DEA8(1);\n        func_8000BFFC();\n    }\n}\n",
   "9945ad17fb95d940bd7470c0fe18e810e3dc1c11ecddc882ca8a36eace3f6e8a": "typedef struct { void (*unk0)(void); u8 pad4[0x18]; s32 unk1C; u16 unk20; } S;\nextern S *D_800DB5D0;\nvoid D_8000172C(void);\nvoid func_8000DEA8(s32);\nvoid func_8000BFFC(void);\n\nvoid func_801ACF1C(void) {\n    D_800DB5D0->unk1C -= 16.0;\n    if (D_800DB5D0->unk1C <= 0) {\n        D_800DB5D0->unk0 = D_8000172C;\n        D_800DB5D0->unk20 |= 1;\n    } else {\n        func_8000DEA8(1);\n        func_8000BFFC();\n    }\n}\n",
-  "878ff79d900c135a07cb976ec964a2915e8fadf703c83b9146f52f814080f9c5": "typedef void (*TraversalUpdate)(void);\n\ntypedef struct Entry {\n    u8 pad00[0xC];\n    u16 to;\n    u8 pad0E[0x46];\n    f32 rate;\n    u8 pad58[0x50];\n} Entry;\n\ntypedef struct Owner {\n    TraversalUpdate next;\n    u8 pad04[0x14];\n    TraversalUpdate resume;\n    u8 pad1C[6];\n    u16 index;\n    u8 pad24[0x1C];\n    f64 x;\n    f64 y;\n    f64 z;\n    u8 pad58[0xC8];\n    f64 savedX;\n    f64 savedY;\n    f64 savedZ;\n    u8 pad138[0x38];\n    u32 flags;\n} Owner;\n\nextern Owner *D_800DB5D0;\nextern s16 D_8015FC30;\nextern Entry D_80162758[];\n\nvoid func_80026DEC(Entry *, s32);\ns32 func_800276E4(Entry *);\nvoid func_8002A59C(void *);\ns32 func_80031B54(void);\nvoid func_8003D84C(u8, f32);\n\nvoid func_8002AF48(void) {\n    Entry *entry = &D_80162758[D_800DB5D0->index - 1];\n    f64 rate = (f64)entry->rate;\n    f64 minRate;\n    s32 random;\n    s32 delta;\n    s16 active;\n    u32 index;\n\n    if (rate < 34.6923076923076934) {\n        entry->rate = (f32)(rate + 0.4);\n    } else {\n        random = func_80031B54() & 0x13;\n        delta = random;\n        if (random & 0x10) {\n            delta = -(random & 3);\n        }\n        minRate = 34.6923076923076934;\n        entry->rate = (f32)((f64)entry->rate + (f64)(f32)delta / 10.0);\n        rate = (f64)entry->rate;\n        if (rate < minRate) {\n            entry->rate = 34.69230652f;\n        } else if (36.6923076923076934 < rate) {\n            entry->rate = 36.69230652f;\n        }\n    }\n\n    func_80026DEC(entry, entry->to);\n    if (func_800276E4(entry) < 0) {\n        D_800DB5D0->savedX = D_800DB5D0->x;\n        D_800DB5D0->savedY = D_800DB5D0->y;\n        D_800DB5D0->savedZ = D_800DB5D0->z;\n        func_8003D84C(3, entry->rate);\n        active = D_8015FC30;\n        if (!(active & 0x4000)) {\n            D_8015FC30 = (s16)(active | (1U << (D_800DB5D0->index - 1)));\n        }\n        index = D_800DB5D0->index;\n        if (index == 1) {\n            D_800DB5D0->flags |= 1U;\n        } else if (index == 2) {\n            D_800DB5D0->flags |= 2U;\n        }\n        D_800DB5D0->next = D_800DB5D0->resume;\n    }\n    func_8002A59C(entry);\n}\n"
+  "878ff79d900c135a07cb976ec964a2915e8fadf703c83b9146f52f814080f9c5": "typedef void (*TraversalUpdate)(void);\n\ntypedef struct Entry {\n    u8 pad00[0xC];\n    u16 to;\n    u8 pad0E[0x46];\n    f32 rate;\n    u8 pad58[0x50];\n} Entry;\n\ntypedef struct Owner {\n    TraversalUpdate next;\n    u8 pad04[0x14];\n    TraversalUpdate resume;\n    u8 pad1C[6];\n    u16 index;\n    u8 pad24[0x1C];\n    f64 x;\n    f64 y;\n    f64 z;\n    u8 pad58[0xC8];\n    f64 savedX;\n    f64 savedY;\n    f64 savedZ;\n    u8 pad138[0x38];\n    u32 flags;\n} Owner;\n\nextern Owner *D_800DB5D0;\nextern s16 D_8015FC30;\nextern Entry D_80162758[];\n\nvoid func_80026DEC(Entry *, s32);\ns32 func_800276E4(Entry *);\nvoid func_8002A59C(void *);\ns32 func_80031B54(void);\nvoid func_8003D84C(u8, f32);\n\nvoid func_8002AF48(void) {\n    Entry *entry = &D_80162758[D_800DB5D0->index - 1];\n    f64 rate = (f64)entry->rate;\n    f64 minRate;\n    s32 random;\n    s32 delta;\n    s16 active;\n    u32 index;\n\n    if (rate < 34.6923076923076934) {\n        entry->rate = (f32)(rate + 0.4);\n    } else {\n        random = func_80031B54() & 0x13;\n        delta = random;\n        if (random & 0x10) {\n            delta = -(random & 3);\n        }\n        minRate = 34.6923076923076934;\n        entry->rate = (f32)((f64)entry->rate + (f64)(f32)delta / 10.0);\n        rate = (f64)entry->rate;\n        if (rate < minRate) {\n            entry->rate = 34.69230652f;\n        } else if (36.6923076923076934 < rate) {\n            entry->rate = 36.69230652f;\n        }\n    }\n\n    func_80026DEC(entry, entry->to);\n    if (func_800276E4(entry) < 0) {\n        D_800DB5D0->savedX = D_800DB5D0->x;\n        D_800DB5D0->savedY = D_800DB5D0->y;\n        D_800DB5D0->savedZ = D_800DB5D0->z;\n        func_8003D84C(3, entry->rate);\n        active = D_8015FC30;\n        if (!(active & 0x4000)) {\n            D_8015FC30 = (s16)(active | (1U << (D_800DB5D0->index - 1)));\n        }\n        index = D_800DB5D0->index;\n        if (index == 1) {\n            D_800DB5D0->flags |= 1U;\n        } else if (index == 2) {\n            D_800DB5D0->flags |= 2U;\n        }\n        D_800DB5D0->next = D_800DB5D0->resume;\n    }\n    func_8002A59C(entry);\n}\n",
+  "8bb3480fcdeee26e5df2367ead290a6b68cf3ab8cb6ec9c6dc35cbda592d8152": "s32 func_80043BFC(s32, s32);\ns32 osMotorInit(s32, void *, s32);\ntypedef struct OSMesgQueue OSMesgQueue;\ntypedef struct OSPfs {\n    s32 status;\n    OSMesgQueue* queue;\n    s32 channel;\n    u8 id[32];\n    u8 label[32];\n    s32 version;\n    s32 dir_size;\n    s32 inode_table;\n    s32 minode_table;\n    s32 dir_table;\n    s32 inode_start_page;\n    u8 banks;\n    u8 activebank;\n} OSPfs;\ns32 osPfsInitPak(OSMesgQueue *, OSPfs *, s32);\ntypedef struct {\n    u8 unk0;\n    u8 pad1[0x17];\n} Rec_D_8019A2E0;\nextern s16 D_800F1398[];\nextern s32 D_8019A0A0[];\nextern Rec_D_8019A2E0 D_8019A2E0[];\nextern OSPfs D_8019A0B0[4];\nextern OSMesgQueue *D_8019C58C;\n\ns32 func_8004447C(s16 arg0, OSPfs **arg1) {\n    s32 temp_v0;\n    s32 var_s0;\n\n    arg0 = D_800F1398[arg0];\n    if (arg0 >= 4) {\n        return 0;\n    }\n    for (var_s0 = 0; var_s0 < 4; var_s0 = (var_s0 + 1) & 0xFFFF) {\n        temp_v0 = osPfsInitPak(D_8019C58C, &D_8019A0B0[arg0], arg0);\n        if (temp_v0 != 2) {\n            break;\n        }\n    }\n    if (temp_v0 == 0xA || temp_v0 == 0xB) {\n        D_8019A0A0[arg0] = 1;\n        D_8019A2E0[arg0].unk0 &= 0xFFF0;\n        if (osMotorInit((s32)D_8019C58C, &D_8019A0B0[arg0], arg0) == 0) {\n            D_8019A2E0[arg0].unk0 = (D_8019A2E0[arg0].unk0 & 0xFF0F) | 0x10;\n            func_80043BFC(0, arg0);\n        } else {\n            D_8019A2E0[arg0].unk0 &= 0xFF0F;\n        }\n    } else {\n        D_8019A0A0[arg0] = temp_v0;\n        D_8019A2E0[arg0].unk0 &= 0xFF0F;\n    }\n    *arg1 = &D_8019A0B0[arg0];\n    return temp_v0;\n}"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
