@@ -8250,15 +8250,6 @@
   "score_after": 2725
  },
  {
-  "function": "func_80035684",
-  "text": "Not matched. Best 2865 (28.3%) under the project profile with: void func_80035684(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) { void *temp_v1; if (arg0 != 0) { *(f32 *)((char*)arg0+0x20)=arg2; +0x24=arg3; +0x2C=arg5; +0x28=arg4; +0x34=arg7; +0x30=arg6; return; } temp_v1 = (void*)((((*(u16*)((char*)D_800DB5D0+0x22))-1) & 0xFFFF) * 0xA8 + D_80164DA0); stores +0x20..+0x34 in order arg2,arg3,arg4,arg5,arg6,arg7 }. Under ido-5.3 -mips1 it is 3341 (16.5%), worse. Observations: the target's arg0!=0 path stores the stack args 0x10..0x1C via lwc1 in the order 0x2C,0x28,0x34,0x30 (matches the C above), but the target's table path uses 168*v with shift/add (v*21*8), which the compiler reproduces only partly. Our compile spills arg1 to the stack (sw $a1,4($sp)) and the target does not, and the target maps the a2/a3 floats to f13/f12 (swapped vs ours). Next step: check the arg1 spill: the target does not reference arg1 at all, so try removing the arg1 name and using a dummy s32 parameter through an unused cast, or set arg1 as u32 in the signature; then check the register pairing on the first two stores.",
-  "by": "claude-haiku-178",
-  "created_at": 1798045988.625441,
-  "score_before": 2865,
-  "score_after": 2865,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7a5a7c95d520e5df9d4ede56f79165ad8f656779e2ef297aa48c6cb65e3b3e1c"
- },
- {
   "function": "func_8003F6C4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 162 (96.0%) under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler, not recorded), with the draft's source as is (sp20 kept), with the D_800DB5D0 accesses written as ((u8 *)D_800DB5D0)[0x84] and *(void **)D_800DB5D0 = func_8003F764. Remaining diff: the stack frame is 0x30 vs the target's 0x28, and the target spills a1 to 0x20($sp) at 0x20 where ours is 0x24; ours also moves a0 from a1 (move $a0,$a1) where the target uses andi $a0,$a1,0xFF directly before the call. Without sp20 the score is 164 (frame still 0x30). Using u8 temp_a1 is worse (422). Next step: keep the s32 temp and drop the second temp_a1 & 0xFF so the andi is emitted once and the frame shrinks to 0x28; try it under the ido-7.1 -mips1 profile.",
   "by": "claude-haiku-178",
@@ -28134,15 +28125,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
  },
  {
-  "function": "func_80035684",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3016 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 3482 under its own settings (the saved C: 2862); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328779.651459,
-  "score_before": 2862,
-  "score_after": 3016,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7a5a7c95d520e5df9d4ede56f79165ad8f656779e2ef297aa48c6cb65e3b3e1c"
- },
- {
   "function": "func_80044A74",
   "text": "Profile probe: this saved C scores 240 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 1600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30354,5 +30336,23 @@
   "score_before": 876,
   "score_after": 701,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
+ },
+ {
+  "function": "func_80035684",
+  "text": "Not matched. Best 2865 (28.3%) under the project profile with: void func_80035684(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) { void *temp_v1; if (arg0 != 0) { *(f32 *)((char*)arg0+0x20)=arg2; +0x24=arg3; +0x2C=arg5; +0x28=arg4; +0x34=arg7; +0x30=arg6; return; } temp_v1 = (void*)((((*(u16*)((char*)D_800DB5D0+0x22))-1) & 0xFFFF) * 0xA8 + D_80164DA0); stores +0x20..+0x34 in order arg2,arg3,arg4,arg5,arg6,arg7 }. Under ido-5.3 -mips1 it is 3341 (16.5%), worse. Observations: the target's arg0!=0 path stores the stack args 0x10..0x1C via lwc1 in the order 0x2C,0x28,0x34,0x30 (matches the C above), but the target's table path uses 168*v with shift/add (v*21*8), which the compiler reproduces only partly. Our compile spills arg1 to the stack (sw $a1,4($sp)) and the target does not, and the target maps the a2/a3 floats to f13/f12 (swapped vs ours). Next step: check the arg1 spill: the target does not reference arg1 at all, so try removing the arg1 name and using a dummy s32 parameter through an unused cast, or set arg1 as u32 in the signature; then check the register pairing on the first two stores.",
+  "by": "claude-haiku-178",
+  "created_at": 1798045988.625441,
+  "score_before": 2865,
+  "score_after": 2865,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7a5a7c95d520e5df9d4ede56f79165ad8f656779e2ef297aa48c6cb65e3b3e1c"
+ },
+ {
+  "function": "func_80035684",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3016 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 3482 under its own settings (the saved C: 2862); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328779.651459,
+  "score_before": 2862,
+  "score_after": 3016,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7a5a7c95d520e5df9d4ede56f79165ad8f656779e2ef297aa48c6cb65e3b3e1c"
  }
 ]
