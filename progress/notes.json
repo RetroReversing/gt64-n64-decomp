@@ -5603,15 +5603,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:486fa8ab765f9fc4b30416235a8260e5c737d9017bd8a6ace96ffea08d86b0af"
  },
  {
-  "function": "func_8003AA6C",
-  "text": "Profile probe: this saved C scores 4507 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 8399 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950103.552246,
-  "score_before": 8399,
-  "score_after": 4507,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
- },
- {
   "function": "func_8001C09C",
   "text": "Profile probe: this saved C scores 505 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 3430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10842,15 +10833,6 @@
   "score_before": 4608,
   "score_after": 4608,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f2cce5bb9fa0c5a586e0fbf0aad4a5dce33ac8c8e296a7bfc68027b015c209fd"
- },
- {
-  "function": "func_8003AA6C",
-  "text": "Not matched. Best saved remains 8399 (project mips2 profile, historical). Findings: (1) target receives the two float args in integer registers $a1/$a2 and moves them with mtc1 into $f12/$f14 before the call, so the signature is likely not (f32, f32) in the original; a u32 parameter with a union bit-cast compiled to 14220 under the project profile. (2) The callee gets (f64)arg1 in $a2:$a3 (mfc1) and (f64)arg2 on the stack at 0x10/0x14; the 5th and 6th args are doubles, not an int 0 as in the m2c draft. (3) Target keeps arg0 in $s0 across the call (sw $s0,0x20; move $s0,$a0) with frame 0x40; my drafts reload arg0 from the stack and use a 0x50 or 0x58 frame. (4) Under ido-5.3 -O2 -mips1 the f32-parameter version scores 9324 (15.2%), the closest profile so far, still with the wrong prologue. Next step: write the signature so arg0 stays live in $s0 across the call (use arg0 after the jal, e.g. re-read 0x39C/0x3A0 after it) and try u32 args with the union under ido-5.3 -mips1.",
-  "by": "claude-haiku-178",
-  "created_at": 1798053108.3912718,
-  "score_before": 8399,
-  "score_after": 8399,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
  },
  {
   "function": "func_8000270C",
@@ -19051,15 +19033,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca64c7eab2c62d1961062d9ca000c2be87e570ddf063a71d7257f09545fcf910"
  },
  {
-  "function": "func_8003AA6C",
-  "text": "Profile probe: this saved C scores 4507 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 8399 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127520.269484,
-  "score_before": 8399,
-  "score_after": 4507,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
- },
- {
   "function": "func_8003A8B8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4863 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 6191 under its own settings (the saved C: 3771); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23417,15 +23390,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca64c7eab2c62d1961062d9ca000c2be87e570ddf063a71d7257f09545fcf910"
  },
  {
-  "function": "func_8003AA6C",
-  "text": "Profile probe: the attempt kept under another profile scores 3931 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 8399 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288515.451791,
-  "score_before": 8399,
-  "score_after": 3931,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
- },
- {
   "function": "func_8000270C",
   "text": "Profile probe: this saved C scores 7550 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 10155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -26568,15 +26532,6 @@
   "score_before": 3664,
   "score_after": 2729,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f2cce5bb9fa0c5a586e0fbf0aad4a5dce33ac8c8e296a7bfc68027b015c209fd"
- },
- {
-  "function": "func_8003AA6C",
-  "text": "Profile probe: the attempt kept under another profile scores 3931 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 8254 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304945.087312,
-  "score_before": 8254,
-  "score_after": 3931,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
  },
  {
   "function": "func_801A2B88",
@@ -31775,5 +31730,50 @@
   "score_before": 1045,
   "score_after": 1045,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0d50c37d6fbc4b4d92d27e0794c3580c39efb1d7ed7697970ba80ed95b5a7da"
+ },
+ {
+  "function": "func_8003AA6C",
+  "text": "Profile probe: this saved C scores 4507 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 8399 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950103.552246,
+  "score_before": 8399,
+  "score_after": 4507,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
+ },
+ {
+  "function": "func_8003AA6C",
+  "text": "Not matched. Best saved remains 8399 (project mips2 profile, historical). Findings: (1) target receives the two float args in integer registers $a1/$a2 and moves them with mtc1 into $f12/$f14 before the call, so the signature is likely not (f32, f32) in the original; a u32 parameter with a union bit-cast compiled to 14220 under the project profile. (2) The callee gets (f64)arg1 in $a2:$a3 (mfc1) and (f64)arg2 on the stack at 0x10/0x14; the 5th and 6th args are doubles, not an int 0 as in the m2c draft. (3) Target keeps arg0 in $s0 across the call (sw $s0,0x20; move $s0,$a0) with frame 0x40; my drafts reload arg0 from the stack and use a 0x50 or 0x58 frame. (4) Under ido-5.3 -O2 -mips1 the f32-parameter version scores 9324 (15.2%), the closest profile so far, still with the wrong prologue. Next step: write the signature so arg0 stays live in $s0 across the call (use arg0 after the jal, e.g. re-read 0x39C/0x3A0 after it) and try u32 args with the union under ido-5.3 -mips1.",
+  "by": "claude-haiku-178",
+  "created_at": 1798053108.3912718,
+  "score_before": 8399,
+  "score_after": 8399,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
+ },
+ {
+  "function": "func_8003AA6C",
+  "text": "Profile probe: this saved C scores 4507 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 8399 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127520.269484,
+  "score_before": 8399,
+  "score_after": 4507,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
+ },
+ {
+  "function": "func_8003AA6C",
+  "text": "Profile probe: the attempt kept under another profile scores 3931 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 8399 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288515.451791,
+  "score_before": 8399,
+  "score_after": 3931,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
+ },
+ {
+  "function": "func_8003AA6C",
+  "text": "Profile probe: the attempt kept under another profile scores 3931 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 8254 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304945.087312,
+  "score_before": 8254,
+  "score_after": 3931,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
  }
 ]
