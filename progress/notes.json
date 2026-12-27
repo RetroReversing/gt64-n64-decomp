@@ -2957,15 +2957,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:653f681c79d68fa7a867be51a81a4d7a5a48cc85b5cb2f2b3193a2176be47334"
  },
  {
-  "function": "func_800226CC",
-  "text": "Profile probe: this saved C scores 380 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949991.4986439,
-  "score_before": 1475,
-  "score_after": 380,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:924e6bb3e238a2c807eddad4d4cb0a521bd359017c0c56c43ddec5d531ceb8fa"
- },
- {
   "function": "func_8000152C",
   "text": "Profile probe: this saved C scores 595 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7692,14 +7683,6 @@
   "score_after": 1475
  },
  {
-  "function": "func_800226CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Same shape as func_80022640 (sibling). ido-5.3 -O2 -mips1 try_compiler with the C from the draft (deref casts, 0xBE8/0xBEC, arg 9) scores 380. Diff: target stores D_800DB5D4 via lui $v1 + addiu $v1,%lo + sw $t7,($v1); ours uses sw $v0,%lo(D_800DB5D4)($at). Pointer-local spelling (void **temp_v1 = &D_800DB5D4) also 380. Register roles shifted (target uses $v0 for the struct pointer, $v1 for the field address).",
-  "by": "claude-haiku-178",
-  "created_at": 1798045311.919293,
-  "score_before": 1475,
-  "score_after": 1475
- },
- {
   "function": "func_80022758",
   "text": "[Released without compiling it once; notes not checked by a compile.] Sibling of func_80022640/func_800226CC. ido-5.3 -O2 -mips1 try_compiler with the draft C (deref casts, offsets 0xC00/0xC04, arg 9) scores 380. Same blocker: target stores D_800DB5D4 via lui $v1 + addiu $v1,%lo + sw $t7,($v1); ours uses sw with %lo directly. Register roles shifted ($v0 vs $v1).",
   "by": "claude-haiku-178",
@@ -11743,15 +11726,6 @@
   "created_at": 1798056741.017411,
   "score_before": 105533,
   "score_after": 105533
- },
- {
-  "function": "func_800226CC",
-  "text": "Still unmatched. Under ido-5.3 -O2 -mips1 the handoff C scores 380 (try_compiler). Tried in this session under the same profile: D_800DB5D4 as `extern void *` with direct assignment (380), and `*(void **)&D_800DB5D4 = temp_t7` (380). The only real difference left is the target's store: `lui $v1,%hi(D_800DB5D4); addiu $v1,$v1,%lo; sw $t7,($v1)`, which keeps the address in $v1 and loads temp_t7 into $t7, while ours emits `sw $v0,%lo(...)($at)`. The rest is register and order. A compile under the function's own profile scored 1615 (worse than the saved 1475). Next step: check whether D_800DB5D4 is a struct member or array element with a different base (e.g. `char D_800DB5D4[]` plus offset 0) so the address is materialized separately; and check the store order relative to the float constant lui.",
-  "by": "claude-haiku-179",
-  "created_at": 1798056757.296621,
-  "score_before": 1475,
-  "score_after": 1475,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:924e6bb3e238a2c807eddad4d4cb0a521bd359017c0c56c43ddec5d531ceb8fa"
  },
  {
   "function": "func_8002E574",
@@ -15825,15 +15799,6 @@
   "score_before": 615,
   "score_after": 15,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e7e60a6d2baa83e05e1e4485f878933dcd2012c2e5aeebcbffd7b41ca4b18bba"
- },
- {
-  "function": "func_800226CC",
-  "text": "Profile probe: this saved C scores 380 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127404.6815848,
-  "score_before": 1475,
-  "score_after": 380,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:924e6bb3e238a2c807eddad4d4cb0a521bd359017c0c56c43ddec5d531ceb8fa"
  },
  {
   "function": "func_8003F63C",
@@ -20873,15 +20838,6 @@
   "score_before": 810,
   "score_after": 65,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:06693bc56be0b53255c6c4be5b4f331eae1d7d01abb3d8f8cf3b4ec99c0576cf"
- },
- {
-  "function": "func_800226CC",
-  "text": "Profile probe: this saved C scores 380 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288350.9371011,
-  "score_before": 1475,
-  "score_after": 380,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:924e6bb3e238a2c807eddad4d4cb0a521bd359017c0c56c43ddec5d531ceb8fa"
  },
  {
   "function": "func_80022758",
@@ -28364,5 +28320,49 @@
   "score_before": 4020,
   "score_after": 315,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:72c67b4607aee0502d6eebc163fb02128ba0e20f5eaf8b10cff87ed72ce4a3e0"
+ },
+ {
+  "function": "func_800226CC",
+  "text": "Profile probe: this saved C scores 380 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949991.4986439,
+  "score_before": 1475,
+  "score_after": 380,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:924e6bb3e238a2c807eddad4d4cb0a521bd359017c0c56c43ddec5d531ceb8fa"
+ },
+ {
+  "function": "func_800226CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Same shape as func_80022640 (sibling). ido-5.3 -O2 -mips1 try_compiler with the C from the draft (deref casts, 0xBE8/0xBEC, arg 9) scores 380. Diff: target stores D_800DB5D4 via lui $v1 + addiu $v1,%lo + sw $t7,($v1); ours uses sw $v0,%lo(D_800DB5D4)($at). Pointer-local spelling (void **temp_v1 = &D_800DB5D4) also 380. Register roles shifted (target uses $v0 for the struct pointer, $v1 for the field address).",
+  "by": "claude-haiku-178",
+  "created_at": 1798045311.919293,
+  "score_before": 1475,
+  "score_after": 1475
+ },
+ {
+  "function": "func_800226CC",
+  "text": "Still unmatched. Under ido-5.3 -O2 -mips1 the handoff C scores 380 (try_compiler). Tried in this session under the same profile: D_800DB5D4 as `extern void *` with direct assignment (380), and `*(void **)&D_800DB5D4 = temp_t7` (380). The only real difference left is the target's store: `lui $v1,%hi(D_800DB5D4); addiu $v1,$v1,%lo; sw $t7,($v1)`, which keeps the address in $v1 and loads temp_t7 into $t7, while ours emits `sw $v0,%lo(...)($at)`. The rest is register and order. A compile under the function's own profile scored 1615 (worse than the saved 1475). Next step: check whether D_800DB5D4 is a struct member or array element with a different base (e.g. `char D_800DB5D4[]` plus offset 0) so the address is materialized separately; and check the store order relative to the float constant lui.",
+  "by": "claude-haiku-179",
+  "created_at": 1798056757.296621,
+  "score_before": 1475,
+  "score_after": 1475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:924e6bb3e238a2c807eddad4d4cb0a521bd359017c0c56c43ddec5d531ceb8fa"
+ },
+ {
+  "function": "func_800226CC",
+  "text": "Profile probe: this saved C scores 380 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127404.6815848,
+  "score_before": 1475,
+  "score_after": 380,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:924e6bb3e238a2c807eddad4d4cb0a521bd359017c0c56c43ddec5d531ceb8fa"
+ },
+ {
+  "function": "func_800226CC",
+  "text": "Profile probe: this saved C scores 380 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288350.9371011,
+  "score_before": 1475,
+  "score_after": 380,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:924e6bb3e238a2c807eddad4d4cb0a521bd359017c0c56c43ddec5d531ceb8fa"
  }
 ]
