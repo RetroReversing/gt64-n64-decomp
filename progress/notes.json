@@ -1526,15 +1526,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bf03d1a7094788e4db70536a4a180f31c9133e611fb16d8014f8e4d8d55cdb67"
  },
  {
-  "function": "func_80002624",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3432 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 6465 under its own settings (the saved C: 300); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739924.9100711,
-  "score_before": 300,
-  "score_after": 3432,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:30d1850fe0948bbbb9fdceaca9f5dccd673f7bbc27d71c265f6aa29c6b2c8891"
- },
- {
   "function": "osCartRomInit",
   "text": "Profile probe: this saved C scores 2215 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9171,15 +9162,6 @@
   "score_before": 1282,
   "score_after": 1282,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:237703b102234f24f5a41b979aa8139d049a84a9b4f46e1765f16cf8c572607b"
- },
- {
-  "function": "func_80002624",
-  "text": "Not matched. Saved best is still the machine-draft goto form (score 300, revision 74d5d9e8f2c77e38b27e). Rewrites tried this session: (a) plain do-while with s16 pointers and +=8: 7725; (b) same with the 0x800E8850 stores moved first and D_800E884C=0 after them: 1540; (c) same with += 4 (8-byte stride, matching the target's addiu +8 on both pointers): 1395, current revision cf256c93efd52e8d9bb0. Remaining diffs in (c): the target does `addiu $v0,8` at loop top and `addiu $v1,8` after the 3rd v1 store; the compiler here puts the v0 increment on the wrong side, so v0 stores come out at 2/4/6($v0) instead of -6/-4/-2 post-increment. Also the D_800E884C store is still placed before the 0x800E8850 pair in the target (lui $at,%hi(D_800E884C) then sh $zero,%lo(...) right after the lui $a1 setup).\ndo-while with s16 pointers, += 4 stride, D_800E8850 stores first\n1395 (vs saved best 300)",
-  "by": "claude-haiku-179",
-  "created_at": 1798048629.800201,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:30d1850fe0948bbbb9fdceaca9f5dccd673f7bbc27d71c265f6aa29c6b2c8891"
  },
  {
   "function": "func_8000E150",
@@ -28151,14 +28133,6 @@
   "score_after": 250
  },
  {
-  "function": "func_80002624",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 1000. Proof 365 uses unsafe/suspicious pointer-to-s32 integer staging and nested do-while(0) scaffolding; not submitted. Faithful u8 pointer cursors with +=8 and verified one-arg func_8000BF00 scored 1245 due loop increment scheduling. Pinned repair library reported unavailable at setup; proof printed fmt.rs invalid-digit panics during generation. Re-examine typed pointer-loop layout and keep C fidelity.",
-  "by": "manual-1571b8445199436d",
-  "created_at": 1798325187.460433,
-  "score_before": 300,
-  "score_after": 300
- },
- {
   "function": "func_800446B0",
   "text": "Reconfirmed saved score 75 under current IDO 5.3 -O2 -mips1. Existing all-family proof scored 60 only with redundant temp_t9=var_s0 after the reverse copy; diagnostic scaffolding, not submitted. 219 further children did not improve that 60. A meaningful u16 do-while counter with increment scored 440. Proof generated repeated fmt.rs ParseIntError panics, but exited successfully. No source/profile change.",
   "by": "manual-5a3545c2096c41bf",
@@ -28864,15 +28838,6 @@
   "score_before": 140,
   "score_after": 70,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:248c680d7e28ab7fc3063289009e677f464b62121784646c51082ae61485f2c9"
- },
- {
-  "function": "func_80002624",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4272 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 6490 under its own settings (the saved C: 845); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328818.5878139,
-  "score_before": 845,
-  "score_after": 4272,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:30d1850fe0948bbbb9fdceaca9f5dccd673f7bbc27d71c265f6aa29c6b2c8891"
  },
  {
   "function": "func_80019EC0",
@@ -30838,14 +30803,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1de754f6ee972d381c05c08faac445deaa925b336e69a0fdb012c6c51c22fe4e"
  },
  {
-  "function": "func_80002624",
-  "text": "Saved loop initializes its stepped/compared cursor from D_8015FD18 and ends at unrelated D_800E8858, then increments the second cursor by eight words. Native 0x80002678\u20130x800026A0 advances by eight bytes per bank and compares the cursor starting at D_8015FD08 with its end D_8015FD18. The other bank starts at D_800E8858 and is not the bound. Each bank is eight halfwords, cleared as two interleaved groups of four. Existing C can overrun and fail to terminate under intended array bounds. Correct model: s16 left[8] rooted at D_8015FD08, s16 right[8] rooted at D_800E8858, end = left + 8. At each iteration advance the left cursor by four halfwords, interleave right[1..3] with left[-3..-1], advance right by four halfwords, then clear right[-4] and left[-4] and branch if left != end. The verified helper func_8000BF00 takes one word 0. Bounded typed goto scored 1245, preserving the previous right-row pointer scored 985, and unsigned N64 uint32 address arithmetic for the left cursor scored 855, all against historical 845 at active IDO 5.3 -O2 -mips1. Increments and prologue address/halfword-store scheduling remain. No better scored faithful candidate was saved.",
-  "by": "manual-d45c01ec4d65499f",
-  "created_at": 1798342219.878842,
-  "score_before": 300,
-  "score_after": 300
- },
- {
   "function": "func_8004040C",
   "text": "No improvement from live 1035 under IDO 5.3 -O2 -mips1. Verified genuine transform inputs: state, nested linked child, and three f32 values narrowed from f64 at owner+0x128/+0x130/+0x138. Preserve both child global publications in order, exact 64-byte copy from original child+0x120 to owner+0x88, and decrement source child byte +0x18B when flag 0x40 is set. The inherited source with real void(u8) func_8000DEA8, void(s16) func_8000BB70 and typed callback alone scores 1135. Fully typed payload/block variant 2497 because IDO folds both +0x120 projections and saves a raw child at sp+0x20, versus target explicitly forming both payload bases and spilling child payload at sp+0x24. Byte projections, direct casts, a typed union block, a separate slot pointer and simple tail changes leave that score unchanged. Explicit early xyz locals 2527. No source or profile change. Further attempts need a distinct supported live-range or layout explanation for the child payload spill, and must preserve actual call ABI.",
   "by": "manual-61d43b9199a74be0",
@@ -32561,5 +32518,48 @@
   "score_before": 1112,
   "score_after": 45,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1efc3f0baa4bf6fbb1847b0b079bb491b62f14a9d150f3da712d6d4451d60619"
+ },
+ {
+  "function": "func_80002624",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3432 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 6465 under its own settings (the saved C: 300); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739924.9100711,
+  "score_before": 300,
+  "score_after": 3432,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:30d1850fe0948bbbb9fdceaca9f5dccd673f7bbc27d71c265f6aa29c6b2c8891"
+ },
+ {
+  "function": "func_80002624",
+  "text": "Not matched. Saved best is still the machine-draft goto form (score 300, revision 74d5d9e8f2c77e38b27e). Rewrites tried this session: (a) plain do-while with s16 pointers and +=8: 7725; (b) same with the 0x800E8850 stores moved first and D_800E884C=0 after them: 1540; (c) same with += 4 (8-byte stride, matching the target's addiu +8 on both pointers): 1395, current revision cf256c93efd52e8d9bb0. Remaining diffs in (c): the target does `addiu $v0,8` at loop top and `addiu $v1,8` after the 3rd v1 store; the compiler here puts the v0 increment on the wrong side, so v0 stores come out at 2/4/6($v0) instead of -6/-4/-2 post-increment. Also the D_800E884C store is still placed before the 0x800E8850 pair in the target (lui $at,%hi(D_800E884C) then sh $zero,%lo(...) right after the lui $a1 setup).\ndo-while with s16 pointers, += 4 stride, D_800E8850 stores first\n1395 (vs saved best 300)",
+  "by": "claude-haiku-179",
+  "created_at": 1798048629.800201,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:30d1850fe0948bbbb9fdceaca9f5dccd673f7bbc27d71c265f6aa29c6b2c8891"
+ },
+ {
+  "function": "func_80002624",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 1000. Proof 365 uses unsafe/suspicious pointer-to-s32 integer staging and nested do-while(0) scaffolding; not submitted. Faithful u8 pointer cursors with +=8 and verified one-arg func_8000BF00 scored 1245 due loop increment scheduling. Pinned repair library reported unavailable at setup; proof printed fmt.rs invalid-digit panics during generation. Re-examine typed pointer-loop layout and keep C fidelity.",
+  "by": "manual-1571b8445199436d",
+  "created_at": 1798325187.460433,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_80002624",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4272 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 6490 under its own settings (the saved C: 845); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328818.5878139,
+  "score_before": 845,
+  "score_after": 4272,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:30d1850fe0948bbbb9fdceaca9f5dccd673f7bbc27d71c265f6aa29c6b2c8891"
+ },
+ {
+  "function": "func_80002624",
+  "text": "Saved loop initializes its stepped/compared cursor from D_8015FD18 and ends at unrelated D_800E8858, then increments the second cursor by eight words. Native 0x80002678\u20130x800026A0 advances by eight bytes per bank and compares the cursor starting at D_8015FD08 with its end D_8015FD18. The other bank starts at D_800E8858 and is not the bound. Each bank is eight halfwords, cleared as two interleaved groups of four. Existing C can overrun and fail to terminate under intended array bounds. Correct model: s16 left[8] rooted at D_8015FD08, s16 right[8] rooted at D_800E8858, end = left + 8. At each iteration advance the left cursor by four halfwords, interleave right[1..3] with left[-3..-1], advance right by four halfwords, then clear right[-4] and left[-4] and branch if left != end. The verified helper func_8000BF00 takes one word 0. Bounded typed goto scored 1245, preserving the previous right-row pointer scored 985, and unsigned N64 uint32 address arithmetic for the left cursor scored 855, all against historical 845 at active IDO 5.3 -O2 -mips1. Increments and prologue address/halfword-store scheduling remain. No better scored faithful candidate was saved.",
+  "by": "manual-d45c01ec4d65499f",
+  "created_at": 1798342219.878842,
+  "score_before": 300,
+  "score_after": 300
  }
 ]
