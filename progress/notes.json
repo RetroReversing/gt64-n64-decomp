@@ -3101,15 +3101,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:347400f4b5f04fbeee7359ae1eb0d11abf8937792a63064271cf82ed7241d300"
  },
  {
-  "function": "func_80001A6C",
-  "text": "Profile probe: this saved C scores 110 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949991.2437959,
-  "score_before": 1350,
-  "score_after": 110,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ad951bd1db068d521d3c93497d528301368c7ba6ac798082cda8ddfea2556801"
- },
- {
   "function": "func_800432AC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1005 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 1650 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8217,15 +8208,6 @@
   "score_before": 1255,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c06b69cad23839aa785a4a75187673a498be1e4aaf8422c07b888ffba6c44b88"
- },
- {
-  "function": "func_80001A6C",
-  "text": "The draft C (9 s32 params, if (D_8011A598 <= 0) { if (arg1) osInvalICache(); if (arg3) osInvalDCache((void*)arg2, arg3); func_80042118(arg4, arg8, arg5); if (arg7) func_80048EE0(arg6, arg7); return arg8 + arg5; } return 0;) scores 110 (97.0%) under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, not a match. Under the project default -mips2 it scores 1350. The stack-argument reads match the target (arg4 at 0x28, arg5 at 0x2c, arg6/arg7 at 0x30/0x34, arg8 at 0x38). Remaining diff under mips1: the draft spills $a0 to 0x18($sp) (homes unused arg0) and the target does not; the target puts sw $ra at 0x14 with no spill, and the bgtz branch is at offset 0x80 vs 0x84. search_flags: -O1 -mips2 1275, -O3 -mips2 1350, -g3 -O2 1540, none exact. Next step: try dropping the unused first parameter (make the function take only the arguments the target reads, or spell arg0 through a void cast in the call) under mips1, then re-check the branch offset.",
-  "by": "claude-haiku-179",
-  "created_at": 1798045426.8877518,
-  "score_before": 1350,
-  "score_after": 1350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ad951bd1db068d521d3c93497d528301368c7ba6ac798082cda8ddfea2556801"
  },
  {
   "function": "func_8000152C",
@@ -24734,15 +24716,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7da60930f3e6e26b1c367f8b4c095b8a9cd9729c9abcaf22545815faabd9f94e"
  },
  {
-  "function": "func_80001A6C",
-  "text": "Profile probe: the attempt kept under another profile scores 110 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 726 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304516.790221,
-  "score_before": 726,
-  "score_after": 110,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ad951bd1db068d521d3c93497d528301368c7ba6ac798082cda8ddfea2556801"
- },
- {
   "function": "func_80021138",
   "text": "Profile probe: this saved C scores 270 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28338,5 +28311,32 @@
   "created_at": 1798324515.18619,
   "score_before": 2940,
   "score_after": 0
+ },
+ {
+  "function": "func_80001A6C",
+  "text": "Profile probe: this saved C scores 110 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949991.2437959,
+  "score_before": 1350,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ad951bd1db068d521d3c93497d528301368c7ba6ac798082cda8ddfea2556801"
+ },
+ {
+  "function": "func_80001A6C",
+  "text": "The draft C (9 s32 params, if (D_8011A598 <= 0) { if (arg1) osInvalICache(); if (arg3) osInvalDCache((void*)arg2, arg3); func_80042118(arg4, arg8, arg5); if (arg7) func_80048EE0(arg6, arg7); return arg8 + arg5; } return 0;) scores 110 (97.0%) under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, not a match. Under the project default -mips2 it scores 1350. The stack-argument reads match the target (arg4 at 0x28, arg5 at 0x2c, arg6/arg7 at 0x30/0x34, arg8 at 0x38). Remaining diff under mips1: the draft spills $a0 to 0x18($sp) (homes unused arg0) and the target does not; the target puts sw $ra at 0x14 with no spill, and the bgtz branch is at offset 0x80 vs 0x84. search_flags: -O1 -mips2 1275, -O3 -mips2 1350, -g3 -O2 1540, none exact. Next step: try dropping the unused first parameter (make the function take only the arguments the target reads, or spell arg0 through a void cast in the call) under mips1, then re-check the branch offset.",
+  "by": "claude-haiku-179",
+  "created_at": 1798045426.8877518,
+  "score_before": 1350,
+  "score_after": 1350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ad951bd1db068d521d3c93497d528301368c7ba6ac798082cda8ddfea2556801"
+ },
+ {
+  "function": "func_80001A6C",
+  "text": "Profile probe: the attempt kept under another profile scores 110 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 726 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304516.790221,
+  "score_before": 726,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ad951bd1db068d521d3c93497d528301368c7ba6ac798082cda8ddfea2556801"
  }
 ]
