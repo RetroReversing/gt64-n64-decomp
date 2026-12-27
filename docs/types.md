@@ -55,7 +55,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_801652F8` | 8 | 32 bytes | 0 | 5: `func_80038508`, `func_80038814`, `func_80038C00`, `func_80038FC0`, `func_80039510` |
 | `S_D_80165348` | 8 | 32 bytes | 0 | 5: `func_80038508`, `func_80038814`, `func_80038C00`, `func_80038FC0`, `func_80039510` |
 | `S_D_800F1420` | 7 | 10 bytes | 0 | 5: `func_80008128`, `func_800081F0`, [func\_80012CD8](../src/main/func_80012CD8.c "[[func_80012CD8]]"), [func\_80012D84](../src/main/func_80012D84.c "[[func_80012D84]]"), `func_80033050` |
-| `S_D_8013F628` | 7 | 18 bytes | 0 | 5: `func_8000CA9C`, `func_8000CD84`, `func_8000CE80`, `func_8000CF80`, [func\_8000D018](../src/main/func_8000D018.c "[[func_8000D018]]") |
+| `S_D_8013F628` | 7 | 18 bytes | 0 | 5: `func_8000CA9C`, [func\_8000CD84](../progress/src/func_8000CD84.c "[[func_8000CD84]]"), [func\_8000CE80](../progress/src/func_8000CE80.c "[[func_8000CE80]]"), `func_8000CF80`, [func\_8000D018](../src/main/func_8000D018.c "[[func_8000D018]]") |
 | `S___osEepPifRam` | 3 | 14 bytes | 0 | 5: `func_80053C10`, [\_\_osPackEepWriteData](../src/main/__osPackEepWriteData.c "[[__osPackEepWriteData]]"), `__osEepStatus`, `func_80054300`, [\_\_osPackEepReadData](../src/main/__osPackEepReadData.c "[[__osPackEepReadData]]") |
 | `S_D_80165388` | 2 | 8 bytes | 0 | 5: `func_80038814`, `func_80038C00`, `func_80038FC0`, `func_80039510`, `func_80039AA4` |
 | `S_func_80009698_arg0` | 18 | 120 bytes | 2 | 4: [func\_8000244C](../src/main/func_8000244C.c "[[func_8000244C]]"), `func_80009698`, `func_80009AA0`, `func_8000A570` |
@@ -185,7 +185,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8003BD2C_arg0` | 6 | 744 bytes | 0 | 1: `func_8003BD2C` |
 | `S_type3183` | 6 | 752 bytes | 0 | 1: `func_80040844` |
 | `S_type3188` | 6 | 752 bytes | 0 | 1: `func_80040A84` |
-| `S_type3191` | 6 | 752 bytes | 0 | 1: `func_80040C10` |
+| `S_type3191` | 6 | 752 bytes | 0 | 1: [func\_80040C10](../progress/src/func_80040C10.c "[[func_80040C10]]") |
 | `S_func_80041ACC_arg1` | 6 | 88 bytes | 0 | 1: [func\_80041ACC](../progress/src/func_80041ACC.c "[[func_80041ACC]]") |
 | `S_func_80041ACC_arg0` | 6 | 88 bytes | 0 | 1: [func\_80041ACC](../progress/src/func_80041ACC.c "[[func_80041ACC]]") |
 | `S_func_80041B7C_arg0` | 6 | 32 bytes | 0 | 1: [func\_80041B7C](../src/main/func_80041B7C.c "[[func_80041B7C]]") |
