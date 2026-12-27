@@ -29,21 +29,17 @@ extern M2C_UNK D_80110928;
 void func_80008F10(void) {
     int v0;
     int v1;
-    int v2;
-    int v3;
     int v4;
-    int v5;
+    char *v5;
     v0 = D_8011A594;
     v1 = v0 * 120;
     *(short *) ((char *) ((v0 * 0x1E08) + (char *) (&D_80110928)) + 0x0) = 0;
-    v2 = v1 + (char *) (&D_800F5DD8);
-    *(short *) ((char *) v2 + 0x74) = 0;
-    *(int *) ((char *) v2 + 0x70) = 0;
+    *(short *) ((char *) (v1 + (char *) (&D_800F5DD8)) + 0x74) = 0;
+    *(int *) ((char *) (v1 + (char *) (&D_800F5DD8)) + 0x70) = 0;
     v4 = v0 * 4;
-    v3 = *(int *) ((char *) ((char *) (&D_80110920) + ((D_8011A595 & -129) * 4)) + 0x0);
     v5 = (char *) (&D_80110920) + v4;
-    *(int *) ((char *) v5 + 0x0) = v3;
-*(int *) ((char *) (v4 + (char *) (&D_80110918)) + 0x0) = v3;
-    func_8000C8A0(v1 + (char *) (&D_800F5C68));
+    *(int *)v5 = *(int *)((char *)&D_80110920 + ((D_8011A595 & -129) * 4));
+    *(int *)(v4 + (char *)&D_80110918) = *(int *)v5;
+    func_8000C8A0((s32)(v1 + (char *)&D_800F5C68));
 
 }
