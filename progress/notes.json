@@ -4091,15 +4091,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:596d975969d5fc915291a850977cb32b185d5da4ce8b18d072c40a3ff50dd4c8"
  },
  {
-  "function": "func_80037088",
-  "text": "Profile probe: this saved C scores 2003 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4102 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950032.884421,
-  "score_before": 4102,
-  "score_after": 2003,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:17318b05ddb922f3efe7b623481faf103d4d17e8293b00d7c5520945751e301e"
- },
- {
   "function": "func_80020BFC",
   "text": "Profile probe: this saved C scores 925 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9105,14 +9096,6 @@
   "score_after": 1841
  },
  {
-  "function": "func_80037088",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 my rewrite with a four-f64 call to func_800313B0 scores 2700 (55.7%), worse than the handoff's saved draft at 2003 under the same profile. Target frame is 0x48 with arg0 spilled to 0x48/0x4c, and the two f32 table reads come after a mul.d; ours uses 0x50/0x54 and converts the index with cvt.d.w (mtc1 path). The target computes the abs/index as negu/slti and feeds the callee from t8 (table base); the mtc1/cvt index path is wrong for ido-5.3 -mips1. Previous session's matched neighbour func_80036BC0 used the same callee with the same profile, so compare against it.\nfour f64 callee args, index via var_v1 with explicit negation (2700)\n2700, frame and index conversion differ",
-  "by": "claude-haiku-178",
-  "created_at": 1798048821.5904782,
-  "score_before": 4102,
-  "score_after": 4102
- },
- {
   "function": "func_80007E60",
   "text": "Not matched. My cleaned-up version (s32 locals, explicit calls, do/while with the loop-tail re-check) scores 2048 (66.9%) under the project default, worse than the saved best 1103. Target frame is 0x48 with ra at 0x24, sw $s2 at 0x1c and arg1 spilled to 0x4c, so the locals are bigger than two s32s: likely an OSMesg array or struct for sp2C and the message pointer at sp44 need a wider type. The loop re-checks func_8004BF30 inside the body and again after the loop; the target's second test uses func_8004BF70 with the same arg0 register, and it branches with bne $v0,$s2 at both sites. Start from the saved best (1103) rather than this rewrite.\ncleaned s32 locals and explicit do/while (2048)\n2048, frame 0x38 vs 0x48",
   "by": "claude-haiku-178",
@@ -12463,15 +12446,6 @@
   "score_before": 1841,
   "score_after": 1770,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:596d975969d5fc915291a850977cb32b185d5da4ce8b18d072c40a3ff50dd4c8"
- },
- {
-  "function": "func_80037088",
-  "text": "Stopping: the closest candidate under ido-5.3 -O2 -mips1 is 2700 (the saved draft is 2003 there), and the own-profile best stays 4102. The target keeps arg0 as two words at 0x48/0x4c with a 0x48 frame, and my f64 parameter layout produces a 0x50 frame with sdc1 spills; I could not get the frame to match after three rewrites. Next step: check whether the arg0 parameter should be typed as two s32 words in a union, or whether the multiply by D_800AB920 must come before the table reads, under ido-5.3.\npointer table read variant (ido-5.3 2700); own-profile variant (5251)\nno improvement over saved",
-  "by": "claude-haiku-179",
-  "created_at": 1798057514.203244,
-  "score_before": 4102,
-  "score_after": 4102,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:17318b05ddb922f3efe7b623481faf103d4d17e8293b00d7c5520945751e301e"
  },
  {
   "function": "func_8004447C",
@@ -17265,15 +17239,6 @@
   "score_before": 5640,
   "score_after": 1075,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
- },
- {
-  "function": "func_80037088",
-  "text": "Profile probe: this saved C scores 2003 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4102 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127451.469426,
-  "score_before": 4102,
-  "score_after": 2003,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:17318b05ddb922f3efe7b623481faf103d4d17e8293b00d7c5520945751e301e"
  },
  {
   "function": "func_8002DFA8",
@@ -30833,5 +30798,49 @@
   "score_before": 2730,
   "score_after": 745,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:18af09d06cd9aef00e2a69d325b048406bf902a5f86e5664f6596a433ef56f9c"
+ },
+ {
+  "function": "func_80037088",
+  "text": "Profile probe: this saved C scores 2003 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4102 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950032.884421,
+  "score_before": 4102,
+  "score_after": 2003,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:17318b05ddb922f3efe7b623481faf103d4d17e8293b00d7c5520945751e301e"
+ },
+ {
+  "function": "func_80037088",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 my rewrite with a four-f64 call to func_800313B0 scores 2700 (55.7%), worse than the handoff's saved draft at 2003 under the same profile. Target frame is 0x48 with arg0 spilled to 0x48/0x4c, and the two f32 table reads come after a mul.d; ours uses 0x50/0x54 and converts the index with cvt.d.w (mtc1 path). The target computes the abs/index as negu/slti and feeds the callee from t8 (table base); the mtc1/cvt index path is wrong for ido-5.3 -mips1. Previous session's matched neighbour func_80036BC0 used the same callee with the same profile, so compare against it.\nfour f64 callee args, index via var_v1 with explicit negation (2700)\n2700, frame and index conversion differ",
+  "by": "claude-haiku-178",
+  "created_at": 1798048821.5904782,
+  "score_before": 4102,
+  "score_after": 4102
+ },
+ {
+  "function": "func_80037088",
+  "text": "Stopping: the closest candidate under ido-5.3 -O2 -mips1 is 2700 (the saved draft is 2003 there), and the own-profile best stays 4102. The target keeps arg0 as two words at 0x48/0x4c with a 0x48 frame, and my f64 parameter layout produces a 0x50 frame with sdc1 spills; I could not get the frame to match after three rewrites. Next step: check whether the arg0 parameter should be typed as two s32 words in a union, or whether the multiply by D_800AB920 must come before the table reads, under ido-5.3.\npointer table read variant (ido-5.3 2700); own-profile variant (5251)\nno improvement over saved",
+  "by": "claude-haiku-179",
+  "created_at": 1798057514.203244,
+  "score_before": 4102,
+  "score_after": 4102,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:17318b05ddb922f3efe7b623481faf103d4d17e8293b00d7c5520945751e301e"
+ },
+ {
+  "function": "func_80037088",
+  "text": "Profile probe: this saved C scores 2003 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4102 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127451.469426,
+  "score_before": 4102,
+  "score_after": 2003,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:17318b05ddb922f3efe7b623481faf103d4d17e8293b00d7c5520945751e301e"
+ },
+ {
+  "function": "func_80037088",
+  "text": "Saved 2003\u2192505 by correcting func_800313B0 to matched four-f64 ABI; call is interpolation(table[i],table[i+1],arg0,10.0), not six arguments or 2.5625f bits. Remaining sign/absolute branch scheduling, f64 registers and one missing branch. No overflow-domain assumptions added.",
+  "by": "manual-4902d105f764466a",
+  "created_at": 1798340418.274339,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:17318b05ddb922f3efe7b623481faf103d4d17e8293b00d7c5520945751e301e"
  }
 ]
