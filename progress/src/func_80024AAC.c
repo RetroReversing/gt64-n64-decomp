@@ -32,32 +32,30 @@ typedef struct {
 extern State *D_800DB5D0;
 extern Inner *D_800DB5D4;
 extern u16 D_800E8868;
-M2C_UNK func_8000E238(State *, void *, s32);        /* extern */
+void func_8000E238(void);        /* extern */
 M2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008F760;
 extern M2C_UNK func_80024944;
 
 void func_80024AAC(void) {
-    Inner *temp_t6;
     s32 temp_a2;
     void *temp_a1;
 
     sprintf(&D_800DB5D0->pad2[2], "Demo BackG");
-    temp_t6 = D_800DB5D0->inner;
-    D_800DB5D4 = temp_t6;
-    M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) M2C_FIELD(temp_t6, f32 *, 0x138);
-    M2C_FIELD(D_800DB5D0, f32 *, 0x4C) = 0.0f;
+    D_800DB5D4 = D_800DB5D0->inner;
+    M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) M2C_FIELD(D_800DB5D4, f32 *, 0x138);
+    M2C_FIELD(D_800DB5D0, f64 *, 0x48) = 0.0;
 
     M2C_FIELD(D_800DB5D0, f64 *, 0x50) = (f64) M2C_FIELD(D_800DB5D4, f32 *, 0x128);
     M2C_FIELD(D_800DB5D0, f32 *, 0x58) = (f32) M2C_FIELD(D_800DB5D4, f32 *, 0x124);
     M2C_FIELD(D_800DB5D0, s16 *, 0x80) = 0;
-    D_800DB5D0->pad2[0x5F] = 0;
     D_800DB5D0->pad2[0x5E] = 0x90;
+    D_800DB5D0->pad2[0x5F] = 0;
     temp_a1 = M2C_FIELD(D_800DB5D4, M2C_UNK **, 0x120);
     M2C_FIELD(D_800DB5D0, s32 *, 0x84) = (s32) M2C_FIELD(temp_a1, s32 *, 0x50);
     temp_a2 = D_800E8868 - 1;
     M2C_FIELD(D_800DB5D0, s32 *, 0x88) = (s32) *(M2C_UNK *)((s8 *)&D_8008F760 + ((temp_a2 >> 1) * 4));
-    func_8000E238(D_800DB5D0, temp_a1, temp_a2);
+    func_8000E238();
     M2C_FIELD(D_800DB5D0, s32 *, 0xA4) = 0;
     M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_80024944;
 }

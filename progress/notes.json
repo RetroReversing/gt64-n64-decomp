@@ -4586,15 +4586,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4bcf5018ec93b6a5c9b877a018e3da68a5931d819e7dc34904f877cff336828f"
  },
  {
-  "function": "func_80024AAC",
-  "text": "Profile probe: this saved C scores 1585 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950055.414801,
-  "score_before": 2785,
-  "score_after": 1585,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
- },
- {
   "function": "func_8001CD00",
   "text": "Profile probe: this saved C scores 2000 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 2720 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9869,15 +9860,6 @@
   "created_at": 1798051003.466101,
   "score_before": 2720,
   "score_after": 2720
- },
- {
-  "function": "func_80024AAC",
-  "text": "Best 2785 (both m2c draft and my typed-pointer rewrite, same object). Diff is the f64 field stores: target does `cvt.d.s ft1,ft0` then two swc1 (0x44 from ft1, 0x40 from ft1f), and the 0.0f stores at 0x48/0x4C are `mtc1 $zero` pairs, i.e. ido splits these double-typed stores into two word stores, while `*(f64*)` gives sdc1. Also the sprintf call precedes temp_t6 load, and D_800DB5D4 register allocation (v1 vs t0) differs. Next step: try a struct with two f32 halves at 0x40/0x44 and 0x48/0x4C for the double stores, so ido emits swc1 pairs.\ntyped u8* pointer rewrite of m2c draft\n2785 (same as draft)",
-  "by": "claude-haiku-178",
-  "created_at": 1798051007.802494,
-  "score_before": 2785,
-  "score_after": 2785,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
  },
  {
   "function": "func_800222B0",
@@ -22524,15 +22506,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4bcf5018ec93b6a5c9b877a018e3da68a5931d819e7dc34904f877cff336828f"
  },
  {
-  "function": "func_80024AAC",
-  "text": "Profile probe: this saved C scores 1445 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288458.744692,
-  "score_before": 2645,
-  "score_after": 1445,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
- },
- {
   "function": "func_8002DDF0",
   "text": "Profile probe: this saved C scores 877 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 5336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25314,15 +25287,6 @@
   "score_before": 5412,
   "score_after": 4308,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f090519b6cc36a17d6d787e7766f02d040f6c064b80147297f6ba5323b78b592"
- },
- {
-  "function": "func_80024AAC",
-  "text": "Profile probe: this saved C scores 1495 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304714.4499881,
-  "score_before": 1945,
-  "score_after": 1495,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
  },
  {
   "function": "func_801A33E8",
@@ -30824,5 +30788,41 @@
   "score_before": 2582,
   "score_after": 2225,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b4739446f65a25bca665bba48a67fc6ef9486eeaa63d73f2d9da2ca4fa7c52f2"
+ },
+ {
+  "function": "func_80024AAC",
+  "text": "Profile probe: this saved C scores 1585 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950055.414801,
+  "score_before": 2785,
+  "score_after": 1585,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
+ },
+ {
+  "function": "func_80024AAC",
+  "text": "Best 2785 (both m2c draft and my typed-pointer rewrite, same object). Diff is the f64 field stores: target does `cvt.d.s ft1,ft0` then two swc1 (0x44 from ft1, 0x40 from ft1f), and the 0.0f stores at 0x48/0x4C are `mtc1 $zero` pairs, i.e. ido splits these double-typed stores into two word stores, while `*(f64*)` gives sdc1. Also the sprintf call precedes temp_t6 load, and D_800DB5D4 register allocation (v1 vs t0) differs. Next step: try a struct with two f32 halves at 0x40/0x44 and 0x48/0x4C for the double stores, so ido emits swc1 pairs.\ntyped u8* pointer rewrite of m2c draft\n2785 (same as draft)",
+  "by": "claude-haiku-178",
+  "created_at": 1798051007.802494,
+  "score_before": 2785,
+  "score_after": 2785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
+ },
+ {
+  "function": "func_80024AAC",
+  "text": "Profile probe: this saved C scores 1445 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288458.744692,
+  "score_before": 2645,
+  "score_after": 1445,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
+ },
+ {
+  "function": "func_80024AAC",
+  "text": "Profile probe: this saved C scores 1495 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304714.4499881,
+  "score_before": 1945,
+  "score_after": 1495,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
  }
 ]
