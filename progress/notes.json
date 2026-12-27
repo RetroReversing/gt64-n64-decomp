@@ -18739,15 +18739,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f1d9b66bd0fe13f7fdd420b06de65f9eb110837d04bc0835aa48126547a4be3"
  },
  {
-  "function": "func_801AB720",
-  "text": "Profile probe: this saved C scores 8182 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 12632 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127500.285443,
-  "score_before": 12632,
-  "score_after": 8182,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ce8baf7f0c40d1e4de98b642e1dd320aec9d025b3457f3b516c1eb8158031af"
- },
- {
   "function": "func_8002ADB8",
   "text": "Profile probe: this saved C scores 1268 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4883 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20421,15 +20412,6 @@
   "score_before": 11110,
   "score_after": 7185,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7cc58d61eb012a3d7598db9bf11e15de3f088cf8d00f23e4282825b72f4355c6"
- },
- {
-  "function": "func_801AB720",
-  "text": "Best 7907. Structure matches: loop over u8 index array, 0x18-stride table at 0x80093850, conditional pointer choosing &sp4C vs &sp48 on the two 0x1234 flags. Remaining gap is the frame: target is addiu sp,-0x58 with s0-s7 saved and no fp; mine is -0x68 and saves fp. Target copies the 8-byte struct from 0x801C0C84 with lw@0 and lwr/swr@6 (bytes 4-5 not copied), so the Blob8 layout may be wrong. Tried: direct conditional assignment to var_s1 (8982, worse); ?: form needs parenthesised condition to compile.\n(The best attempt is now C that does what the game does, score 7907: the lower-scoring C before it doesn't.)\nBlob8 {s32 a; u8 pad[2]; s16 b;} copy plus var_v0 conditional selecting &sp4C/&sp48\nscore 7907; frame -0x68 vs target -0x58, extra fp save",
-  "by": "claude-haiku-179",
-  "created_at": 1798152402.907682,
-  "score_before": 12632,
-  "score_after": 7907,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ce8baf7f0c40d1e4de98b642e1dd320aec9d025b3457f3b516c1eb8158031af"
  },
  {
   "function": "func_801A4A98",
@@ -23121,15 +23103,6 @@
   "score_before": 3172,
   "score_after": 1052,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d72eeea7753d40899858c77b28a261bf697779aab0c1f2b08521ca0e5007d4dc"
- },
- {
-  "function": "func_801AB720",
-  "text": "Profile probe: this saved C scores 6213 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 7907 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288498.436661,
-  "score_before": 7907,
-  "score_after": 6213,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ce8baf7f0c40d1e4de98b642e1dd320aec9d025b3457f3b516c1eb8158031af"
  },
  {
   "function": "func_8001CAC0",
@@ -31266,5 +31239,32 @@
   "score_before": 12806,
   "score_after": 2394,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:64b4a06499344e787f176763b328e9e4924d77958e33157f47368cbe770646d9"
+ },
+ {
+  "function": "func_801AB720",
+  "text": "Profile probe: this saved C scores 8182 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 12632 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127500.285443,
+  "score_before": 12632,
+  "score_after": 8182,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ce8baf7f0c40d1e4de98b642e1dd320aec9d025b3457f3b516c1eb8158031af"
+ },
+ {
+  "function": "func_801AB720",
+  "text": "Best 7907. Structure matches: loop over u8 index array, 0x18-stride table at 0x80093850, conditional pointer choosing &sp4C vs &sp48 on the two 0x1234 flags. Remaining gap is the frame: target is addiu sp,-0x58 with s0-s7 saved and no fp; mine is -0x68 and saves fp. Target copies the 8-byte struct from 0x801C0C84 with lw@0 and lwr/swr@6 (bytes 4-5 not copied), so the Blob8 layout may be wrong. Tried: direct conditional assignment to var_s1 (8982, worse); ?: form needs parenthesised condition to compile.\n(The best attempt is now C that does what the game does, score 7907: the lower-scoring C before it doesn't.)\nBlob8 {s32 a; u8 pad[2]; s16 b;} copy plus var_v0 conditional selecting &sp4C/&sp48\nscore 7907; frame -0x68 vs target -0x58, extra fp save",
+  "by": "claude-haiku-179",
+  "created_at": 1798152402.907682,
+  "score_before": 12632,
+  "score_after": 7907,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ce8baf7f0c40d1e4de98b642e1dd320aec9d025b3457f3b516c1eb8158031af"
+ },
+ {
+  "function": "func_801AB720",
+  "text": "Profile probe: this saved C scores 6213 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 7907 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288498.436661,
+  "score_before": 7907,
+  "score_after": 6213,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ce8baf7f0c40d1e4de98b642e1dd320aec9d025b3457f3b516c1eb8158031af"
  }
 ]
