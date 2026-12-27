@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #endif
 
 void * func_80015504(void); /* matched callee */
-void func_800206B0(void *); /* matched callee */
+s16 func_800206B0(void *); /* matched callee */
 f32 func_8004FD40(f32); /* matched callee */
 f32 func_8004FF00(f32); /* matched callee */
 void *func_8000B8F0(void *);                        /* extern */
 M2C_UNK func_8000CD84(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_80025B38(M2C_UNK, s16);                /* extern */
+M2C_UNK func_80025B38(s32, s16);                    /* extern */
 extern f64 D_800AAC18;
 extern f64 D_800AAC20;
 extern f64 D_800AAC28;
@@ -83,12 +83,12 @@ typedef struct {
 } Rec_func_80015DB8_temp_t7_2;
 
 void func_80015DB8(void) {
-    s32 unset_v0;
     s32 sp34;
     f32 sp30;
     f32 temp_fa0;
     f32 var_fa0;
     f64 temp_fv0;
+    s32 temp_v0;
     void *temp_s0;
     void *temp_t7;
     void *temp_t7_2;
@@ -118,9 +118,9 @@ void func_80015DB8(void) {
         (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16C) = (s16) (s32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16C) + 2.0);
         (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m56) = (u16) (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m16A);
     }
-    func_800206B0(temp_s0);
-    sp34 = unset_v0;
-    func_80025B38(unset_v0, (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m15C));
+    temp_v0 = func_800206B0(temp_s0);
+    sp34 = temp_v0;
+    func_80025B38(temp_v0, (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m15C));
     (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m15C) = (s16) sp34;
     (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m64) = (f32) ((f64) M2C_FIELD(func_8000B8F0(temp_s0), f32 *, 0xF0) + D_800AAC28);
     (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m108) = func_80015504();

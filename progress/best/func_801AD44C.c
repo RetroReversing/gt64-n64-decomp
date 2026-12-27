@@ -17,7 +17,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801AD44C(s32 arg0) {
+extern void *D_800DB5D0;
+extern void *D_801C0D98[];
+extern f64 D_801C9D48;
+
+void func_801AD44C(u8 arg0) {
     f64 temp_f0;
     s16 temp_v1;
     s32 temp_a1;
@@ -25,22 +29,22 @@ void func_801AD44C(s32 arg0) {
     void *temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = *(void **)0x800DB5D0;
+    temp_v0 = D_800DB5D0;
     temp_v1 = M2C_FIELD(temp_v0, s16 *, 0x74);
     temp_a1 = arg0 & 0xFF;
     if (temp_v1 > 0) {
-        temp_a3 = M2C_FIELD(((temp_v1 * 4) + 0x801C0000), s32 *, 0xD98) + ((temp_a1 & 255) * 0xC);
-        temp_f0 = *(f64 *)0x801C9D48;
+        temp_a3 = (s8 *)D_801C0D98[temp_v1] + ((temp_a1 & 1) * 0xC);
+        temp_f0 = D_801C9D48;
         M2C_FIELD(temp_v0, f64 *, 0x40) = (f64) ((f64) M2C_FIELD(temp_a3, f32 *, 0) * temp_f0);
-        M2C_FIELD(*(void **)0x800DB5D0, f64 *, 0x48) = (f64) ((f64) M2C_FIELD(temp_a3, f32 *, 4) * temp_f0);
-        M2C_FIELD(*(void **)0x800DB5D0, f64 *, 0x50) = (f64) ((f64) M2C_FIELD(temp_a3, f32 *, 8) * temp_f0);
-        M2C_FIELD(*(void **)0x800DB5D0, f32 *, 0x5C) = 0.0f;
-        M2C_FIELD(*(void **)0x800DB5D0, f32 *, 0x64) = 0.0f;
-        M2C_FIELD(*(void **)0x800DB5D0, f32 *, 0x60) = 0.0f;
-        M2C_FIELD(*(void **)0x800DB5D0, f32 *, 0x58) = 1.0f;
-        M2C_FIELD(*(void **)0x800DB5D0, s32 *, 0x108) = 0;
+        M2C_FIELD(D_800DB5D0, f64 *, 0x48) = (f64) ((f64) M2C_FIELD(temp_a3, f32 *, 4) * temp_f0);
+        M2C_FIELD(D_800DB5D0, f64 *, 0x50) = (f64) ((f64) M2C_FIELD(temp_a3, f32 *, 8) * temp_f0);
+        M2C_FIELD(D_800DB5D0, f32 *, 0x5C) = 0.0f;
+        M2C_FIELD(D_800DB5D0, f32 *, 0x64) = 0.0f;
+        M2C_FIELD(D_800DB5D0, f32 *, 0x60) = 0.0f;
+        M2C_FIELD(D_800DB5D0, f32 *, 0x58) = 1.0f;
+        M2C_FIELD(D_800DB5D0, s32 *, 0x108) = 0;
         if (temp_a1 & 2) {
-            temp_v0_2 = *(void **)0x800DB5D0;
+            temp_v0_2 = D_800DB5D0;
             M2C_FIELD(temp_v0_2, f64 *, 0x40) = (f64) -M2C_FIELD(temp_v0_2, f64 *, 0x40);
         }
     }

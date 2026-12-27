@@ -12,11 +12,12 @@ extern Vec3 D_80092D3C[];
 extern Vec3 D_80092D84[];
 extern u8 *D_800DB5D0;
 s32 guRandom(void);
-void func_800355E4(void *p, s32 idx, f64 a, f64 b, f64 c);
+void func_800355E4(void *p, f64 a, f64 b, f64 c);
 
 void func_800358D0(u8 *arg0, s32 arg1) {
     s32 v;
     s32 cnt;
+    s32 cnt_old;
     s32 t1;
     s32 r;
     Vec3 *e;
@@ -28,15 +29,17 @@ void func_800358D0(u8 *arg0, s32 arg1) {
     v = FLD(D_800DB5D0, s32, 0x170);
     if ((v & 0x1000) && !(v & 0x8000)) {
         e = &D_80092D84[arg1];
-        func_800355E4(arg0 + 0x218, arg1, e->x, e->y, e->z);
+        func_800355E4(arg0 + 0x218, e->x, e->y, e->z);
         FLD(arg0, s16, 0x2B8) = 1;
         return;
     }
     if (v & 0x2000) {
         if (!(v & 0x8000)) {
             cnt = FLD(arg0, s16, 0x2BA);
-            FLD(arg0, s16, 0x2BA) = cnt - 1;
-            if (cnt <= 0) {
+            cnt_old = cnt;
+            cnt = cnt - 1;
+            FLD(arg0, s16, 0x2BA) = cnt;
+            if (cnt_old <= 0) {
                 FLD(arg0, s32, 0x2BC) = 0;
                 if (guRandom() % 100 >= 0x32) {
                     FLD(arg0, s32, 0x2BC) |= 0x10;
@@ -46,7 +49,7 @@ void func_800358D0(u8 *arg0, s32 arg1) {
                 }
                 r = (guRandom() % 8) & 0xFF;
                 e = &D_80092D84[r];
-                func_800355E4(arg0 + 0x218, r, e->x, e->y, e->z);
+                func_800355E4(arg0 + 0x218, e->x, e->y, e->z);
                 FLD(arg0, s16, 0x2BA) = (s16) ((guRandom() % 30) * 4 + 0x3C);
             }
             v = FLD(arg0, s32, 0x2BC);
@@ -68,7 +71,7 @@ void func_800358D0(u8 *arg0, s32 arg1) {
     var_t8 = v & 0x4000;
     if (var_t8 != 0 && !(v & 0x8000)) {
         e = &D_80092D00[0];
-        func_800355E4(arg0 + 0x218, arg1, e->x, e->y, e->z);
+        func_800355E4(arg0 + 0x218, e->x, e->y, e->z);
         FLD(D_800DB5D0, s32, 0x170) |= 0x40;
         FLD(arg0, s16, 0x2B8) = 3;
         return;
@@ -77,13 +80,13 @@ void func_800358D0(u8 *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
         e = &D_80092D00[arg1];
-        func_800355E4(arg0 + 0x218, arg1, e->x, e->y, e->z);
+        func_800355E4(arg0 + 0x218, e->x, e->y, e->z);
         FLD(D_800DB5D0, s32, 0x170) |= 0x40;
         FLD(arg0, s16, 0x2B8) = 1;
         return;
     case 1:
         e = &D_80092D3C[t1];
-        func_800355E4(arg0 + 0x218, arg1, e->x, e->y, e->z);
+        func_800355E4(arg0 + 0x218, e->x, e->y, e->z);
         FLD(arg0, s16, 0x2B8) = 4;
         return;
     case 2:
@@ -91,7 +94,7 @@ void func_800358D0(u8 *arg0, s32 arg1) {
     case 4:
     case 5:
         e = &D_80092D00[arg1];
-        func_800355E4(arg0 + 0x218, arg1, e->x, e->y, e->z);
+        func_800355E4(arg0 + 0x218, e->x, e->y, e->z);
         FLD(arg0, s16, 0x2B8) = 0;
         return;
     default:

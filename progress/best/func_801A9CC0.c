@@ -33,19 +33,20 @@ void func_801A9CC0(void) {
     s32 temp_v0;
 
     func_801A2610(&D_80162CE0, 0xDU);
-*(short *) ((char *) D_800DB5D0 + 0x74) = (s16) (*(s16 *)0x80162CE0 + 1);
+temp_v0 = *(s16 *)0x80162CE0;
+    *(short *) ((char *) D_800DB5D0 + 0x74) = (s16) (temp_v0 + 1);
     temp_v0 = func_801A27B8(0);
     if (temp_v0 > 0) {
 *(int *) ((char *) D_800DB5D0 + 0x108) = &D_801C0528;
-*(short *) ((char *) &D_80162CA0 + 0x18) = (s16) (M2C_FIELD((void *)0x80162CA0, s16 *, 0x18) & 0xFFEF);
+*(short *) ((char *) &D_80162CA0 + 0x18) = (s16) (M2C_FIELD(D_80162CA0, s16 *, 0x18) & 0xFFEF);
         func_800015C0(&func_801AA924, 0x4B81, 1);
         func_800015C0(&func_801AAA74, 0x4B82, 1);
 *(short *) ((char *) D_800DB5D0 + 0x160) = 1;
 *(int *) ((char *) D_800DB5D0 + 0x0) = &func_801A9DB8;
     }
  else if (temp_v0 < 0) {
-*(short *) ((char *) &D_80162CA0 + 0x18) = (s16) (M2C_FIELD((void *)0x80162CA0, s16 *, 0x18) | 0x10);
-*(short *) ((char *) &D_80162CA0 + 0x18) = (s16) (M2C_FIELD((void *)0x80162CA0, s16 *, 0x18) & 0xFFFE);
+*(short *) ((char *) &D_80162CA0 + 0x18) = (s16) (M2C_FIELD(D_80162CA0, s16 *, 0x18) | 0x10);
+*(short *) ((char *) &D_80162CA0 + 0x18) = (s16) (M2C_FIELD(D_80162CA0, s16 *, 0x18) & 0xFFFE);
     }
     func_801A9A84();
 }

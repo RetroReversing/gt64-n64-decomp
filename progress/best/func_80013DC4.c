@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 typedef struct {
     u8 pad0[8];
@@ -97,7 +98,7 @@ void func_80013DC4(void) {
                 }
  else {
                     D_8015FC34 = D_8015FC38;
-                    (((Rec_func_80013DC4_D_800DB5D0 *) D_800DB5D0)->m0) = &func_80017A04;
+
                 }
             }
  else {
@@ -126,7 +127,7 @@ block_15:
                 (((Rec_func_80013DC4_D_800DB5D0 *) D_800DB5D0)->m154) = -2;
                 D_8015FC30 = 1;
                 D_801626F2 = 0xFE;
-                (((Rec_func_80013DC4_D_800DB5D0 *) D_800DB5D0)->m0) = &func_80018904;
+
             }
         }
  else {

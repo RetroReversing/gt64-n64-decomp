@@ -1,40 +1,46 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Entry {
+    u8 pad0;
+    s8 active;
+    s8 type;
+    u8 pad3[7];
+    s16 count;
+    s16 phase;
+    u8 padE[0x9A];
+} Entry;
 
-s32 func_80026DEC();
-s32 func_80031B90();
-s32 func_80032874();
-extern void *D_800DB5D0;
-extern void *D_80162754;
-extern char D_80162758[];
-extern s32 func_800284C0;
+typedef struct Owner {
+    void (*update)(void);
+    u8 pad4[0x1E];
+    u16 index;
+} Owner;
+
+typedef struct Limits {
+    u8 pad0[0x14];
+    u16 count;
+} Limits;
+
+extern Owner *D_800DB5D0;
+extern Limits *D_80162754;
+extern Entry D_80162758[];
+void *func_80031B90(s16);
+void func_80026DEC(Entry *, s32);
+void func_80032874(void *, s32);
+void func_800284C0(void);
 
 void func_8002840C(void) {
-    void *sp1C;
-    s32 sp18;
-    u16 temp_v0;
-    void *temp_a2;
+    u16 index = D_800DB5D0->index;
+    Entry *entry;
+    Entry *volatile saved_entry;
+    void *group;
 
-    temp_v0 = M2C_FIELD(D_800DB5D0, u16 *, 0x22);
-    temp_a2 = (temp_v0 * 0xA8) - 0xA8 + D_80162758;
-    sp1C = temp_a2;
-    sp18 = func_80031B90((s16) temp_v0, temp_a2);
-    M2C_FIELD(sp1C, s16 *, 0xA) = (s16) (M2C_FIELD(D_80162754, u16 *, 0x14) - 1);
-    M2C_FIELD(sp1C, s16 *, 0xC) = 0;
-    M2C_FIELD(sp1C, s8 *, 1) = 0;
-    M2C_FIELD(sp1C, s8 *, 2) = 1;
-    func_80026DEC(sp1C, 0);
-    func_80032874(sp18, 0x20000004);
-    M2C_FIELD(D_800DB5D0, s32 **, 0) = &func_800284C0;
+    saved_entry = (Entry *)((u8 *)D_80162758 + ((s32)index * 0xA8 - 0xA8));
+    group = func_80031B90((s16)index);
+    entry = saved_entry;
+    entry->count = (s16)(D_80162754->count - 1);
+    entry->phase = 0;
+    entry->active = 0;
+    entry->type = 1;
+    func_80026DEC(entry, 0);
+    func_80032874(group, 0x20000004);
+    D_800DB5D0->update = func_800284C0;
 }

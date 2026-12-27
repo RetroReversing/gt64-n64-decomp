@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 
 void * func_80015504(void); /* matched callee */
 s32 func_80015548(void); /* matched callee */
-void func_800206B0(void *); /* matched callee */
+s16 func_800206B0(void *); /* matched callee */
 f32 func_8004FD40(f32); /* matched callee */
 f32 func_8004FF00(f32); /* matched callee */
 void *func_8000B8F0(void *);                        /* extern */
-M2C_UNK func_80025B38(M2C_UNK, s16);                /* extern */
+M2C_UNK func_80025B38(s32, s16);                    /* extern */
 extern f64 D_800AAC88;
 extern f64 D_800AAC90;
 extern f64 D_800AAC98;
@@ -44,7 +44,6 @@ extern s16 D_8015FC30;
 extern u8 D_801626F2;
 
 void func_80016C6C(void) {
-    s32 unset_v0;
     f32 sp2C;
     void *sp28;
     s32 sp20;
@@ -58,6 +57,7 @@ void func_80016C6C(void) {
     s16 temp_a0;
     s16 temp_v1;
     s16 temp_v1_2;
+    s32 temp_v0_2;
     void *temp_a2;
     void *temp_v0;
 
@@ -150,13 +150,13 @@ void func_80016C6C(void) {
         M2C_FIELD(temp_a2, f32 *, 8) = (f32) 0.0;
         M2C_FIELD(sp28, f64 *, 0x18) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x50) - (f64) ((f32) (M2C_FIELD(D_800DB5D0, s16 *, 0x16C) + 0x145) * func_8004FF00(temp_fa0)));
         M2C_FIELD(sp28, f64 *, 0x10) = (f64) ((f64) M2C_FIELD(D_800DB5D0, f32 *, 0x168) + D_800AACE8);
-        M2C_FIELD(sp28, f64 *, 0x24) = (f64) M2C_FIELD(D_800DB5D4, f32 *, 0x40);
+        M2C_FIELD(sp28, f64 *, 0x20) = (f64) M2C_FIELD(D_800DB5D4, f32 *, 0x40);
         M2C_FIELD(sp28, f64 *, 0x30) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x50);
-        M2C_FIELD(sp28, f32 *, 0x28) = M2C_BITWISE(f32, (f64) (M2C_FIELD(D_800DB5D0, f32 *, 0x168) + 106.0f));
-
-        func_800206B0(sp28);
-        sp20 = unset_v0;
-        func_80025B38(unset_v0, M2C_FIELD(D_800DB5D0, s16 *, 0x15C));
+        M2C_FIELD(sp28, f32 *, 0x2C) = M2C_BITWISE(f32, (f64) (M2C_FIELD(D_800DB5D0, f32 *, 0x168) + 106.0f));
+        M2C_FIELD(sp28, f32 *, 0x28) = *(float *) ((char *) (*(int *) ((char *) &D_800DB5D4 + 0x0)) + 0x50);
+        temp_v0_2 = func_800206B0(sp28);
+        sp20 = temp_v0_2;
+        func_80025B38(temp_v0_2, M2C_FIELD(D_800DB5D0, s16 *, 0x15C));
         M2C_FIELD(D_800DB5D0, s16 *, 0x15C) = (s16) sp20;
         M2C_FIELD(sp28, u16 *, 0x56) = (u16) M2C_FIELD(D_800DB5D4, u16 *, 0x16A);
         M2C_FIELD(D_800DB5D0, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(func_8000B8F0(sp28), f32 *, 0xF0) + D_800AACF0);

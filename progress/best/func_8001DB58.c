@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -257,7 +258,7 @@ loop_2:
             sp148 = 0.0;
             unksp14C = M2C_BITWISE(f32, temp_ft5_3);
             temp_a2 = M2C_FIELD(temp_a1, s16 *, 0xC);
-            temp_fa0_4 = func_8000C25C((f64) (f32) (temp_ft5_3 - (f64) (M2C_FIELD(var_s0, f32 *, 0) * 2.0f)), (f64) (f32) (M2C_BITWISE(f64, sp13C) - (f64) (M2C_FIELD(var_s0, f32 *, 4) * 2.0f)), (void *) temp_a0, temp_a1, D_80162754, arg0) + M2C_FIELD(temp_a1, f32 *, 4);
+            temp_fa0_4 = func_8000C25C((f64) (f32) (temp_ft5_3 - (f64) (M2C_FIELD(var_s0, f32 *, 0) * 2.0f)), (*(int *) ((char *) D_80162754 + 0x10)) + ((-1 - temp_v0_2) * 16), (void *) temp_a0, temp_a1, D_80162754, arg0) + M2C_FIELD(temp_a1, f32 *, 4);
             temp_v0_3 = (s32) temp_fa0_4 - temp_a2;
             var_v0 = temp_v0_3;
             if (temp_v0_3 >= 0xB5) {

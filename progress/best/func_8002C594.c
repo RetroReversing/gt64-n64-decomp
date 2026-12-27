@@ -1,61 +1,64 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct FuelChild {
+    u8 pad00[0x48];
+    f64 labelY;
+    u8 pad50[0xD0];
+    u16 flags;
+} FuelChild;
 
-M2C_UNK func_8000CD84(M2C_UNK *, M2C_UNK, s32, M2C_UNK, s32); /* extern */
-M2C_UNK func_80042944(M2C_UNK, M2C_UNK, void **);   /* extern */
-M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s32);         /* extern */
+typedef struct FuelState {
+    void (*next)(void);
+    u8 pad04[8];
+    FuelChild *child;
+    u8 pad10[0xC];
+    u32 timer;
+    u8 pad20[0x100];
+    s16 level;
+} FuelState;
+
+extern FuelState *D_800DB5D0;
+extern FuelChild *D_800DB5D4;
 extern u16 D_80093790;
-extern void *D_800DB5D0;
-extern void *D_800DB5D4;
-extern M2C_UNK func_8000172C;
+extern const char D_800AAE38[];
+extern const char D_800AAE48[];
+extern const char D_800AAE54[];
+
+s32 func_80042944(s16, s16);
+void func_8000172C(void);
+void func_8000CD84(char *, s32, s32, s16, s16);
+int sprintf(char *, const char *, ...);
 
 void func_8002C594(void) {
-    int pad[4];
-    M2C_UNK sp38;
-    s32 temp_a2;
-    s32 var_a0;
-    void *temp_v0;
+    char buffer[24];
+    FuelState *state;
+    s32 timer;
+    s32 level;
 
-    D_800DB5D4 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
-    M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x1C) - 0x14D);
-    temp_v0 = D_800DB5D0;
-    var_a0 = M2C_FIELD(temp_v0, s32 *, 0x1C);
-    if (var_a0 < 0) {
-        func_80042944(9, 9, &D_800DB5D0);
-        M2C_FIELD(D_800DB5D4, u16 *, 0x120) = (u16) (M2C_FIELD(D_800DB5D4, u16 *, 0x120) | 1);
-        M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8000172C;
-        var_a0 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
+    state = D_800DB5D0;
+    D_800DB5D4 = state->child;
+    state->timer -= 333U;
+    state = D_800DB5D0;
+    timer = (s32)state->timer;
+    if (timer < 0) {
+        func_80042944(4, 9);
+        D_800DB5D4->flags |= 1;
+        D_800DB5D0->next = func_8000172C;
+        state = D_800DB5D0;
+        timer = (s32)state->timer;
     }
-    temp_a2 = M2C_FIELD(temp_v0, s16 *, 0x120) - (var_a0 / 5000);
-    switch (D_80093790) {                           /* irregular */
+
+    level = state->level - timer / 5000;
+    switch (D_80093790) {
     case 0:
-        sprintf(&sp38, "GAS LEVEL %3db", temp_a2);
-        func_8000CD84(&sp38, 0x64, (s32) (M2C_FIELD(D_800DB5D4, f64 *, 0x48) + 48.0), 0, 3);
-        return;
+        sprintf(buffer, D_800AAE38, level);
+        func_8000CD84(buffer, 100, (s32)(D_800DB5D4->labelY + 48.0), 0, 3);
+        break;
     case 1:
-        sprintf(&sp38, "NIVEAU %3db", temp_a2);
-        func_8000CD84(&sp38, 0x64, (s32) (M2C_FIELD(D_800DB5D4, f64 *, 0x48) + 48.0), 0, 3);
-        return;
+        sprintf(buffer, D_800AAE48, level);
+        func_8000CD84(buffer, 100, (s32)(D_800DB5D4->labelY + 48.0), 0, 3);
+        break;
     case 2:
-        sprintf(&sp38, "BENZINSTAND %3db", temp_a2);
-        func_8000CD84(&sp38, 0x64, (s32) (M2C_FIELD(D_800DB5D4, f64 *, 0x48) + 48.0), 0, 3);
-        return;
+        sprintf(buffer, D_800AAE54, level);
+        func_8000CD84(buffer, 100, (s32)(D_800DB5D4->labelY + 48.0), 0, 3);
+        break;
     }
 }

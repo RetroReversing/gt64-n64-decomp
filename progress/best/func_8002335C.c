@@ -29,12 +29,12 @@ void func_8002335C(void) {
     void *temp_v0;
 
     sp2C = D_8008F2DC;
-    M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x1C) - 1);
+    { s32 __word_first = M2C_FIELD(D_800DB5D0, s32 *, 0x1C); M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32) (__word_first - 1); }
     temp_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
     if (temp_v1 < 0) {
         M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8000172C;
         return;
     }
-    temp_v0 = (*(&sp2C + ((temp_v1 >> 5) & 1)) * 0x18) + (D_80093790[0] * 8) + &D_80093850;
+    temp_v0 = (((u8 *)&sp2C)[(temp_v1 >> 5) & 1] * 0x18) + (D_80093790[0] * 8) + &D_80093850;
     func_8000CD84(M2C_FIELD(temp_v0, s32 *, 0), M2C_FIELD(temp_v0, s16 *, 4), M2C_FIELD(temp_v0, s16 *, 6), 6, 1);
 }

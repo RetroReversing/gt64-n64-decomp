@@ -35,7 +35,7 @@ D_8015FD98 = *(short *) ((char *) &D_80162CE4 + 0x0);
         M2C_FIELD(D_800DB5D0, s16 *, 0x160) = 0x2;
         M2C_FIELD(D_800DB5D0, s32 *, 0) = func_801A9E78;
     }
- else if (temp_v0 < 0) {
+ if (temp_v0 < 0) {
 
 
 *(int *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x108) = &D_801C0520;

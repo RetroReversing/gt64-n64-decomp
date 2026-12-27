@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #endif
 
 void * func_80015504(void); /* matched callee */
-void func_800206B0(void *); /* matched callee */
+s16 func_800206B0(void *); /* matched callee */
 f32 func_8004FD40(f32); /* matched callee */
 f32 func_8004FF00(f32); /* matched callee */
 void *func_8000B8F0(void *);                        /* extern */
-M2C_UNK func_80025B38(M2C_UNK, s16);                /* extern */
+M2C_UNK func_80025B38(s32, s16);                    /* extern */
 extern f64 D_800AAC00;
 extern f64 D_800AAC08;
 extern f64 D_800AAC10;
@@ -81,12 +81,12 @@ typedef struct {
 } Rec_func_80015960_temp_t3;
 
 void func_80015960(void) {
-    s32 unset_v0;
     f32 sp34;
     s32 sp28;
     f32 temp_fa0;
     f32 var_fa0;
     f64 temp_fv0;
+    s32 temp_v0;
     void *temp_s0;
     void *temp_t3;
     void *temp_t6;
@@ -113,9 +113,9 @@ void func_80015960(void) {
         (((Rec_func_80015960_D_800DB5D0 *) D_800DB5D0)->m168) = (f32) ((f64) (((Rec_func_80015960_D_800DB5D0 *) D_800DB5D0)->m168) + 2.0);
         (((Rec_func_80015960_D_800DB5D0 *) D_800DB5D0)->m16C) = (s16) (s32) ((f64) (((Rec_func_80015960_D_800DB5D0 *) D_800DB5D0)->m16C) + 2.0);
     }
-    func_800206B0(temp_s0);
-    sp28 = unset_v0;
-    func_80025B38(unset_v0, (((Rec_func_80015960_D_800DB5D0 *) D_800DB5D0)->m15C));
+    temp_v0 = func_800206B0(temp_s0);
+    sp28 = temp_v0;
+    func_80025B38(temp_v0, (((Rec_func_80015960_D_800DB5D0 *) D_800DB5D0)->m15C));
     (((Rec_func_80015960_D_800DB5D0 *) D_800DB5D0)->m15C) = (s16) sp28;
     (((Rec_func_80015960_temp_s0 *) temp_s0)->m56) = (u16) (((Rec_func_80015960_D_800DB5D4 *) D_800DB5D4)->m16A);
     (((Rec_func_80015960_D_800DB5D0 *) D_800DB5D0)->m64) = (f32) ((f64) M2C_FIELD(func_8000B8F0(temp_s0), f32 *, 0xF0) + D_800AAC10);

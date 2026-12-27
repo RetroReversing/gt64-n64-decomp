@@ -1,6 +1,7 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -129,7 +130,7 @@ osViSetSpecialFeatures(66);
 sprintf(((var_s0_2 * 120) + (char *) (&D_800F5830)) + 4, &D_800AA4B4, var_s0_2);
             M2C_FIELD(temp_a0, s32 *, 0) = -1;
             M2C_FIELD(temp_a0, s32 *, 0x14) = (s32) (*(u16 *) &D_800AA4B4);
-            func_800087E8(temp_a0);
+
             temp_t8 = (*(u16 *) &D_800AA4B4) + 1;
             var_s0 = temp_t8 & 0xFFFF;
             var_a2 = var_s0;
@@ -158,7 +159,7 @@ sprintf(((var_s0_2 * 120) + (char *) (&D_800F5830)) + 4, &D_800AA4B4, var_s0_2);
             temp_a0_2 = ((*(u16 *) &D_800AA4B4) * 0x78) + (s8 *)&D_800F5C68;
             M2C_FIELD(temp_a0_2, s32 *, 0x14) = -1;
             M2C_FIELD(temp_a0_2, s32 *, 0) = -1;
-            M2C_FIELD(temp_a0_2, M2C_UNK **, 0x68) = (void *) ((s8 *)&D_800FAFC8 + ((*(u16 *) &D_800AA4B4) << 0xB));
+            M2C_FIELD(temp_a0_2, M2C_UNK **, 0x68) = 0x800;
             M2C_FIELD(temp_a0_2, s32 *, 0x6C) = 0x800;
             func_800087E8(temp_a0_2);
             sprintf(((*(u16 *) &D_800AA4B4) * 0x78) + 4 + (s8 *)&D_800F5DD8, "OBJ TASK %d", (*(u16 *) &D_800AA4B4));

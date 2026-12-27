@@ -23,16 +23,16 @@ extern f32 D_80093140[];
 extern u8 D_80093780[];
 extern s32 **D_800DB5D0;
 f64 func_800375EC(f64 arg0, f64 arg1);
-f64 func_80037594(f64, f64);                        /* extern */
+f64 func_80037594(f64, f64, f64);                        /* extern */
 extern f64 D_800AB978;
 extern f64 D_800AB980;
 
-f64 func_800374E4(s32 arg2, s32 arg3) {
-    int pad[10];
-    f64 sp20;
+f64 func_800374E4(f64 arg0, s32 arg2, s32 arg3) {
     f64 temp_fv1;
 
     temp_fv1 = (f64) D_80093140[D_80093780[M2C_FIELD(D_800DB5D0, s16 *, 0x74)]];
-    sp20 = temp_fv1;
-    return func_800375EC(func_80037594((f64) D_80093128[arg2], (f64) D_8009312C[arg3]) * temp_fv1, D_800AB978) * D_800AB980;
+    { f64 first = (f64) D_80093128[arg2];
+      f64 second = (f64) D_8009312C[arg3];
+      f64 ratio = func_80037594(arg0, first, second);
+      return func_800375EC(ratio * temp_fv1, D_800AB978) * D_800AB980; }
 }

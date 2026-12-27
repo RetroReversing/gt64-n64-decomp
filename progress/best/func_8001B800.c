@@ -15,21 +15,23 @@ extern u8 D_80160850;
 extern s16 D_8016090E;
 
 extern char D_800AA9D0[];
+typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char pad_24[264]; float field_12C; unsigned char pad_130[50]; short field_162; } __repair_record_D_800DB5D0;
 void func_8001B800(void) {
     s32 y;
     s32 x;
     s32 yy;
     char buf[8];
 
-    if (!(D_80160850 & M2C_FIELD(D_800DB5D0, u16 *, 0x22))) {
+    if (!(D_80160850 & ((__repair_record_D_800DB5D0*)D_800DB5D0)->field_22)) {
         if (D_80160850 & 0x7F) {
             y = 0x10;
             x = 0xBC;
             yy = 0x78;
         }
  else {
-            yy = (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 16.0f);
+            yy = (s32) (((__repair_record_D_800DB5D0*)D_800DB5D0)->field_12C + 16.0f);
             x = 0x54;
+            y = yy;
 
         }
         func_8000CF80(M2C_FIELD((D_80093790 * 8) + D_80093850, s32 *, 0xA50),
@@ -50,7 +52,7 @@ sprintf(buf, &D_800AA9D0, D_8015FC34);
                           M2C_FIELD((D_80093790 * 8) + D_80093850, s16 *, 0xAFC), y + x, 5, 9);
         }
         if (D_8015FC30 & 3) {
-            if (M2C_FIELD(D_800DB5D0, s16 *, 0x162) == 1) {
+            if (((__repair_record_D_800DB5D0*)D_800DB5D0)->field_162 == 1) {
                 func_8000CD84(M2C_FIELD((D_80093790 * 8) + D_80093850, s32 **, 0xB10),
                               M2C_FIELD((D_80093790 * 8) + D_80093850, s16 *, 0xB14), y + 8, 6, 8);
             }

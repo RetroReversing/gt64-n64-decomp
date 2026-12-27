@@ -15,7 +15,7 @@ void func_801AA134(void) {
     s16 *flags;
 
     func_801A263C(&D_80162CE2, 0xD);
-*(short *) ((char *) D_800DB5D0 + 0x74) = *(s16 *)0x80162CE2 + 1;
+temp_v0 = *(s16 *)0x80162CE2; *(short *) ((char *) D_800DB5D0 + 0x74) = temp_v0 + 1;
     temp_v0 = func_801A27B8(1);
     flags = (s16 *)0x80162CA0;
     if (temp_v0 > 0) {

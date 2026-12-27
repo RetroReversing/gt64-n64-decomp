@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void * func_80031B90(s16); /* matched callee */
 f32 func_8004FD40(f32); /* matched callee */
 f32 func_8000C25C(f64, f64, void *);                /* extern */
-void *func_80031B90(s16, void *);                   /* extern */
 extern M2C_UNK D_800AAEB0;
 extern f64 D_800AAEB8;
 extern f64 D_800AAEC0;
@@ -67,7 +67,7 @@ s32 func_80025F14(void *arg0, void *arg1) {
     s32 var_v0;
 
     temp_fa0 = M2C_FIELD(arg1, f32 *, 0x54);
-    temp_fv0 = temp_fa0 - (f32) M2C_FIELD(func_80031B90(M2C_FIELD(arg0, s16 *, 0x22), arg0), f64 *, 0x1E8);
+    temp_fv0 = temp_fa0 - (f32) M2C_FIELD(func_80031B90(M2C_FIELD(arg0, s16 *, 0x22)), f64 *, 0x1E8);
     if (temp_fv0 <= 0.0f) {
         return 0;
     }

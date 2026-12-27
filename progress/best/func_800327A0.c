@@ -1,59 +1,54 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-typedef struct {
-    char pad0[0x3E8];
-    void *m3E8;
-} Rec_func_800327A0_arg0;
+typedef struct RenderEntries {
+    s16 count;
+    u8 pad02[6];
+    void *items;
+} RenderEntries;
 
-typedef struct {
-  char pad_0[0x18];
-  s32 m18;
-  char pad_1C[0x18];
-  f32 m38;
-  f32 m3C;
-  f32 m40;
-  char pad_40[0x4];
-  f32 m44;
-} Rec_func_800327A0_temp_v0;
+typedef struct RenderState {
+    u8 pad00[0x18];
+    u32 flags;
+    u8 pad1C[0x1C];
+    f64 first;
+    f64 second;
+    u8 pad48[0x18];
+    RenderEntries entries;
+} RenderState;
 
-typedef struct {
-  char pad_0[0x22];
-  u16 m22;
-  char pad_24[0x1C];
-  f32 m40;
-  f32 m44;
-  char pad_48[0xC];
-  f32 m50;
-  f32 m54;
-  char pad_5C[0x10E];
-  u16 m16A;
-  u16 m16C;
-  char pad_16E[0x2];
-} Rec_func_800327A0_D_800DB5D0;
+typedef struct Owner {
+    u8 pad00[0x3E8];
+    RenderState *state;
+} Owner;
 
-void func_8003EE1C(void *, void **);
-extern void *D_800DB5D0;
+typedef struct Scene {
+    u8 pad00[0x22];
+    u16 index;
+    u8 pad24[0x1C];
+    f64 first;
+    u8 pad48[8];
+    f64 second;
+    u8 pad58[0x112];
+    u16 current;
+    u16 previous;
+} Scene;
 
-void func_800327A0(void *arg0, s32 arg1) {
-    void *sp1C;
-    s32 temp_t7;
-    u8 *temp_v0;
-    void *d;
+extern Scene *D_800DB5D0;
+void func_8003EE1C(void *);
 
-    temp_v0 = (((Rec_func_800327A0_arg0 *) arg0)->m3E8);
-    temp_t7 = (((Rec_func_800327A0_temp_v0 *) temp_v0)->m18) & 0x9FFFFFFF;
-    (((Rec_func_800327A0_temp_v0 *) temp_v0)->m18) = temp_t7;
-    (((Rec_func_800327A0_temp_v0 *) temp_v0)->m18) = (s32) (temp_t7 | arg1);
-    if (arg1 == 0x60000000) {
-        temp_v0[0x18] = (s8) ((((((Rec_func_800327A0_D_800DB5D0 *) D_800DB5D0)->m22) * 2) & 0x1E) | (temp_v0[0x18] & 0xFFE1));
+void func_800327A0(Owner *owner, u32 mask) {
+    RenderState *state = owner->state;
+    u32 word;
+
+    state->flags &= 0x9FFFFFFF;
+    state->flags |= mask;
+    if (mask == 0x60000000) {
+        u8 *bytes = (u8 *)&state->flags;
+        bytes[0] = ((u8)(D_800DB5D0->index * 2) & 0x1E) | (bytes[0] & 0xFFE1);
     }
-    d = D_800DB5D0;
-    (((Rec_func_800327A0_temp_v0 *) temp_v0)->m38) = (f32) (((Rec_func_800327A0_D_800DB5D0 *) d)->m40);
-    (((Rec_func_800327A0_temp_v0 *) temp_v0)->m3C) = (f32) (((Rec_func_800327A0_D_800DB5D0 *) d)->m44);
 
-    (((Rec_func_800327A0_temp_v0 *) temp_v0)->m44) = (f32) (((Rec_func_800327A0_D_800DB5D0 *) d)->m54);
-    sp1C = temp_v0;
-    func_8003EE1C(temp_v0 + 0x60, &D_800DB5D0);
-    (((Rec_func_800327A0_D_800DB5D0 *) D_800DB5D0)->m16C) = (u16) (((Rec_func_800327A0_D_800DB5D0 *) D_800DB5D0)->m16A);
-    (((Rec_func_800327A0_D_800DB5D0 *) D_800DB5D0)->m16A) = (u16) ((((Rec_func_800327A0_temp_v0 *) temp_v0)->m18) & 0x3FF);
+    state->first = D_800DB5D0->first;
+    state->second = D_800DB5D0->second;
+    func_8003EE1C(&state->entries);
+    D_800DB5D0->previous = D_800DB5D0->current;
+    word = state->flags;
+    D_800DB5D0->current = word & 0x3FF;
 }

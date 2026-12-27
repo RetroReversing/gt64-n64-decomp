@@ -1,36 +1,29 @@
-/* its saved C fitted to the target by autopilot */
-/* Partial candidate from function #339302416900 in project #79; rechecked locally. */
+typedef struct RenderCommand {
+    u32 word0;
+    u32 word1;
+} RenderCommand;
+
 extern u16 D_800A93A4;
 
-void emitSpriteRenderState(u32 **arg0) {
-    u32 *dl;
-    u32 *p;
+#define EMIT(packet, cursor, first, second) do { (packet) = (cursor)++; (packet)->word0 = (first); (packet)->word1 = (second); } while (0)
 
-    dl = *arg0;
-    p = dl;
-    dl += 2;
-p[0] = 0xBB000000;
-    p[1] = 0x80008000;
+void emitSpriteRenderState(RenderCommand **output) {
+    RenderCommand *cursor = *output;
+    RenderCommand *packet;
+    RenderCommand *next;
 
-    p = dl;
-    dl += 2;
-    p[0] = 0xFCFFFFFF;
-    p[1] = 0xFFFE793C;
+    packet = cursor++;
+    next = cursor++;
+    packet->word0 = 0xBB000000;
+    packet->word1 = 0x80008000;
+    next->word0 = 0xFCFFFFFF;
+    next->word1 = 0xFFFE793C;
     if (D_800A93A4 & 1) {
-        p = dl;
-        dl += 2;
-        p[0] = 0xB900031D;
-        p[1] = 0x0F0A4000;
+        EMIT(packet, cursor, 0xB900031D, 0x0F0A4000);
     }
     if (D_800A93A4 & 2) {
-        p = dl;
-        dl += 2;
-        p[0] = 0xB9000002;
-        p[1] = 0;
+        EMIT(packet, cursor, 0xB9000002, 0);
     }
-    p = dl;
-    dl += 2;
-    p[0] = 0xB8000000;
-    p[1] = 0;
-    *arg0 = dl;
+    EMIT(packet, cursor, 0xB8000000, 0);
+    *output = cursor;
 }
