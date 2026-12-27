@@ -7248,15 +7248,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
  },
  {
-  "function": "func_80046858",
-  "text": "Best 285. Control flow matches (beq/beql/b structure). Remaining: register and order only. Target loads 0xF6/0xF5 into t5/t6 and uses t7=1 for the store, and hoists `lui t4,0x7fff` / `ori` before the first branch. Tried: `big` hoisted to the top (still 285, same diff), byte loads hoisted above the if (575, worse). Next step: try the 0x7FFFFFFF constant as a local declared with the same type as the 0x104 field, or write the else-branch store first; otherwise accept the register-only gap.\n(The best attempt is now C that does what the game does, score 285: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-179",
-  "created_at": 1798033334.978564,
-  "score_before": 285,
-  "score_after": 285,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab8919ca3481209ba6b7919ad588844ba75dbad70f43d4890db09563253e28c1"
- },
- {
   "function": "func_80044D8C",
   "text": "Straight-line function, no branches. Best score 365 (86%): the first draft with the same stores as the target, but it returns arg1 instead of arg1+1. Correct return is arg1+1 (target ends with `or $v0,$a1,$zero` after the increment), so that fix still needs trying. Remaining diff is only register allocation and order. Tried: named locals for the base pointers (370), u16* pointer for the halfword stores (365, no change), and returning a separate temp_a1 (395). Reassigning arg1 and returning it (415) was worse. Target order: lbu idx; lbu *arg1; addiu a1,a1,1; addu v0=a0+idx (0x10D base); sll idx*4; addu a2=a0+idx*4 (0x74/0x88/0x9C base); stores; sll idx*2; addu a2=a0+idx*2 for 0xCE/0xD8.\nfirst-draft source with same stores; return arg1 (wrong)\nscore 365, one extra addu and register differences only",
   "by": "claude-haiku-178",
@@ -28698,15 +28689,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
  },
  {
-  "function": "func_80046858",
-  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 820 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328733.130622,
-  "score_before": 820,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab8919ca3481209ba6b7919ad588844ba75dbad70f43d4890db09563253e28c1"
- },
- {
   "function": "func_80037268",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1870 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2090 under its own settings (the saved C: 1909); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31266,5 +31248,23 @@
   "score_before": 4260,
   "score_after": 2637,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:55a5663cfadaaece2f84d8fda4fcbab9ff4254fde7c3030f1b61fc4706e630b5"
+ },
+ {
+  "function": "func_80046858",
+  "text": "Best 285. Control flow matches (beq/beql/b structure). Remaining: register and order only. Target loads 0xF6/0xF5 into t5/t6 and uses t7=1 for the store, and hoists `lui t4,0x7fff` / `ori` before the first branch. Tried: `big` hoisted to the top (still 285, same diff), byte loads hoisted above the if (575, worse). Next step: try the 0x7FFFFFFF constant as a local declared with the same type as the 0x104 field, or write the else-branch store first; otherwise accept the register-only gap.\n(The best attempt is now C that does what the game does, score 285: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-179",
+  "created_at": 1798033334.978564,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab8919ca3481209ba6b7919ad588844ba75dbad70f43d4890db09563253e28c1"
+ },
+ {
+  "function": "func_80046858",
+  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 820 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328733.130622,
+  "score_before": 820,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab8919ca3481209ba6b7919ad588844ba75dbad70f43d4890db09563253e28c1"
  }
 ]
