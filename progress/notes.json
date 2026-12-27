@@ -3533,15 +3533,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
  },
  {
-  "function": "func_8002335C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1145 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950008.4308171,
-  "score_before": 1455,
-  "score_after": 1145,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1de754f6ee972d381c05c08faac445deaa925b336e69a0fdb012c6c51c22fe4e"
- },
- {
   "function": "func_800326EC",
   "text": "Profile probe: this saved C scores 8 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 267 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8484,15 +8475,6 @@
   "score_before": 494,
   "score_after": 494,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b18f4a45798f5b35c782c6a68d4d4d8be66837f3f3f6070b3127118070412c2"
- },
- {
-  "function": "func_8002335C",
-  "text": "Not matched. Current best 1560 (revision 39be0cb1ded1f4374ddc): `u16 sp2C[2]; sp2C[0] = D_8008F2DC; *(s32*)(D_800DB5D0+0x1C) -= 1; if (v < 0) { *(void**)D_800DB5D0 = func_8000172C; return; } temp_v0 = D_80093850 + (*((u8*)sp2C + ((v>>5)&1)) * 0x18) + D_80093790*8; func_8000CD84(*(s32*)temp_v0, *(s16*)(temp_v0+4), *(s16*)(temp_v0+6), 6, 1);`. The local now sits at 0x2C as in the target, so the byte-index read matches. Remaining: ido loads D_8008F2DC first (lui t6) and D_800DB5D0 second, and the target stores the copied halfword after both. Local repairs (call_arity, sum_shape, symbol_address_local, store_run_move, address_temporary, global_first_element) gave nothing better: best variant equal, others 1561 to 2127. Saved historical best 1455 is from another source. Next step: try reading D_8008F2DC into a temp before the D_800DB5D0 store, or swap the -= 1 and the halfword copy order.\nu16 sp2C[2] with sp2C[0] = D_8008F2DC; byte-indexed read; local repairs (call_arity, sum_shape, symbol_address_local, store_run_move, address_temporary, global_first_element)\nscore 1560; local now at 0x2C; scheduling still differs (D_8008F2DC load first)",
-  "by": "claude-haiku-179",
-  "created_at": 1798046685.067283,
-  "score_before": 1455,
-  "score_after": 1455,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1de754f6ee972d381c05c08faac445deaa925b336e69a0fdb012c6c51c22fe4e"
  },
  {
   "function": "func_8002C24C",
@@ -21784,15 +21766,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c066667ae8d5d0a8a6ad87f66a344edd1834255d46a844d795c8a58b2677aece"
  },
  {
-  "function": "func_8002335C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1085 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), the saved C scores 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288382.328419,
-  "score_before": 1455,
-  "score_after": 1085,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1de754f6ee972d381c05c08faac445deaa925b336e69a0fdb012c6c51c22fe4e"
- },
- {
   "function": "func_800374E4",
   "text": "Profile probe: this saved C scores 1166 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2418 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29587,15 +29560,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:23af312fc818d571ae76fe3405e51b6efad2aeca8fa57b09386dc4f6b4ed7f7c"
  },
  {
-  "function": "func_8002335C",
-  "text": "Target writes D_8008F2DC as a halfword at sp+0x2c and selects one of its two bytes via lbu with index `(timer >> 5) & 1`. Saved draft incorrectly used `*(&sp2C + index)` (u16 indexing and possible out-of-bounds). Corrected `((u8 *)&sp2C)[index]`, plus a local holding the decremented original word, was saved 1140\u21921131 under IDO 5.3 -O2 -mips1. Main remaining issue is explicit halfword frame home/address generation and allocation. Proof chain reached 617 only with an unsupported volatile cast on D_8008F2DC, so this is diagnostic, not submitted. No profile change.",
-  "by": "manual-84519213ce1a4f0e",
-  "created_at": 1798336571.694344,
-  "score_before": 1140,
-  "score_after": 1131,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1de754f6ee972d381c05c08faac445deaa925b336e69a0fdb012c6c51c22fe4e"
- },
- {
   "function": "func_80008128",
   "text": "Reconfirmed saved 135 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. All 27 differences are registers. Raw direct 6-byte input stride makes the first D_800F13D0 base use t7 and preserves t6 through the stride, but shifts the D_800F1440 base and keeps the shared scaled controller index in v1 instead of target a1; score 180 with 36 register rows. Staging the earlier button read with the direct stride scores 165. Factored byte address ties 135. Explicit signed/unsigned shared 2-byte offsets score 155 with the original input subscript and 180 with direct stride. Initial halfword cast or mask, repeat-mask operand order, widened previous/current carriers and explicit decrement give 135 or worse; postfix decrement scores 350. No source or profile change. The next evidence-driven question is what makes the halfword byte index use a1 and keeps the repeat-result pointer in t0 in the target when the stride is already in place.",
   "by": "manual-df35ff3501434f1e",
@@ -30833,5 +30797,41 @@
   "score_before": 3890,
   "score_after": 1680,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6535df2c918126a6adf876f5c00ca618433397868c45020c383c84a92f15f7b6"
+ },
+ {
+  "function": "func_8002335C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1145 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950008.4308171,
+  "score_before": 1455,
+  "score_after": 1145,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1de754f6ee972d381c05c08faac445deaa925b336e69a0fdb012c6c51c22fe4e"
+ },
+ {
+  "function": "func_8002335C",
+  "text": "Not matched. Current best 1560 (revision 39be0cb1ded1f4374ddc): `u16 sp2C[2]; sp2C[0] = D_8008F2DC; *(s32*)(D_800DB5D0+0x1C) -= 1; if (v < 0) { *(void**)D_800DB5D0 = func_8000172C; return; } temp_v0 = D_80093850 + (*((u8*)sp2C + ((v>>5)&1)) * 0x18) + D_80093790*8; func_8000CD84(*(s32*)temp_v0, *(s16*)(temp_v0+4), *(s16*)(temp_v0+6), 6, 1);`. The local now sits at 0x2C as in the target, so the byte-index read matches. Remaining: ido loads D_8008F2DC first (lui t6) and D_800DB5D0 second, and the target stores the copied halfword after both. Local repairs (call_arity, sum_shape, symbol_address_local, store_run_move, address_temporary, global_first_element) gave nothing better: best variant equal, others 1561 to 2127. Saved historical best 1455 is from another source. Next step: try reading D_8008F2DC into a temp before the D_800DB5D0 store, or swap the -= 1 and the halfword copy order.\nu16 sp2C[2] with sp2C[0] = D_8008F2DC; byte-indexed read; local repairs (call_arity, sum_shape, symbol_address_local, store_run_move, address_temporary, global_first_element)\nscore 1560; local now at 0x2C; scheduling still differs (D_8008F2DC load first)",
+  "by": "claude-haiku-179",
+  "created_at": 1798046685.067283,
+  "score_before": 1455,
+  "score_after": 1455,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1de754f6ee972d381c05c08faac445deaa925b336e69a0fdb012c6c51c22fe4e"
+ },
+ {
+  "function": "func_8002335C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1085 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), the saved C scores 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288382.328419,
+  "score_before": 1455,
+  "score_after": 1085,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1de754f6ee972d381c05c08faac445deaa925b336e69a0fdb012c6c51c22fe4e"
+ },
+ {
+  "function": "func_8002335C",
+  "text": "Target writes D_8008F2DC as a halfword at sp+0x2c and selects one of its two bytes via lbu with index `(timer >> 5) & 1`. Saved draft incorrectly used `*(&sp2C + index)` (u16 indexing and possible out-of-bounds). Corrected `((u8 *)&sp2C)[index]`, plus a local holding the decremented original word, was saved 1140\u21921131 under IDO 5.3 -O2 -mips1. Main remaining issue is explicit halfword frame home/address generation and allocation. Proof chain reached 617 only with an unsupported volatile cast on D_8008F2DC, so this is diagnostic, not submitted. No profile change.",
+  "by": "manual-84519213ce1a4f0e",
+  "created_at": 1798336571.694344,
+  "score_before": 1140,
+  "score_after": 1131,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1de754f6ee972d381c05c08faac445deaa925b336e69a0fdb012c6c51c22fe4e"
  }
 ]
