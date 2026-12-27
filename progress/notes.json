@@ -14411,15 +14411,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7471b095f61c97c4c47d4e71d47213e0e4ad769f095ff104129f2dd477853fb3"
  },
  {
-  "function": "func_801BDEC8",
-  "text": "Not matched. Target is ido-5.3 -O2 -mips1. Best revision e1f9892af340611ff1b0 scores 927 under -mips1 (default mips2 gives 3627 because it uses trunc.w.d, not the cfc1/ctc1 rounding the target has). Source: D_800DB5D4 = D_800DB5D0->0xC; s0 = D_800DB5D0+0x120; t = (s32)*(f64*)(D_800DB5D4+0x40); *(f64*)(D_800DB5D0+0x40) = (f64)t + *(f64*)(s0+0x20); two func_8000CF80 calls with args (s0, t+0xA4, s0->0x18, 7, 3) and (s0+0x10, t+0xF4, ...); if D_800DB5D0->0x76 != 0xFFFF call func_8000DEA8(1) and func_8000BFFC(). Remaining diffs: frame (target keeps t at sp+0x2C, mine at sp+0x28) and register choice for the f64 loads (target lwc1 f17/f16 pair). Tried an extra dummy s32 local: no change. Next step: make t live across the first call with a 4-byte pad local ahead of it, or try the m2c layout (sp2C = temp_f6) and judge under -mips1.",
-  "by": "claude-haiku-178",
-  "created_at": 1798098240.67131,
-  "score_before": 3627,
-  "score_after": 3627,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1726f2a33ba17ce02422da2d52c32a6b8b6e5460d396a8ac277883b6cd4795c2"
- },
- {
   "function": "func_801A4134",
   "text": "Best 3050 (46.4%) at the source above. Remaining diff: the raw data address 0x80162CAE is emitted as `ori $a0,$a0,0x2cae`, but the target uses `addiu`, so it is a relocated symbol address rather than a constant. Declaring it as `extern char D_80162CAE[]` gave `%lo(D_80162758+0x556)` (3790), a different symbol base, so that is wrong. Raw `(void*)0x80162CAE` is the best form so far. Also the `lw` at 0x80162D0C is a raw load at a non-symbol address. Register roles differ in the `r > 0` branch: target reuses $t6 for the lh result. Next step (untested): find which symbol the header maps around 0x80162CAE (D_80162758 base) and rename or retype it so the call arg becomes a plain symbol address; then re-check the lh register.\n(The best attempt is now C that does what the game does, score 3050: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-179",
@@ -15537,14 +15528,6 @@
   "created_at": 1798127445.1760151,
   "score_before": 3050,
   "score_after": 2265
- },
- {
-  "function": "func_801BDEC8",
-  "text": "Profile probe: this saved C scores 927 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3627 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127445.855674,
-  "score_before": 3627,
-  "score_after": 927
  },
  {
   "function": "func_8001FAD4",
@@ -22264,15 +22247,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec71e17788d8f66ce08a6c7c076a25018358d4dcdc2847c49f908c0379c198a4"
  },
  {
-  "function": "func_801BDEC8",
-  "text": "Profile probe: this saved C scores 1301 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2681 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304624.2431018,
-  "score_before": 2681,
-  "score_after": 1301,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1726f2a33ba17ce02422da2d52c32a6b8b6e5460d396a8ac277883b6cd4795c2"
- },
- {
   "function": "func_8000C198",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8815 under ido-7.1 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 13840 under its own settings (the saved C: 2065); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28427,5 +28401,48 @@
   "score_before": 1105,
   "score_after": 715,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d56f9ea57bac6ac9d2271e3e1262c5957783a731b2516d3c56883b2da1f8f3fb"
+ },
+ {
+  "function": "func_801BDEC8",
+  "text": "Not matched. Target is ido-5.3 -O2 -mips1. Best revision e1f9892af340611ff1b0 scores 927 under -mips1 (default mips2 gives 3627 because it uses trunc.w.d, not the cfc1/ctc1 rounding the target has). Source: D_800DB5D4 = D_800DB5D0->0xC; s0 = D_800DB5D0+0x120; t = (s32)*(f64*)(D_800DB5D4+0x40); *(f64*)(D_800DB5D0+0x40) = (f64)t + *(f64*)(s0+0x20); two func_8000CF80 calls with args (s0, t+0xA4, s0->0x18, 7, 3) and (s0+0x10, t+0xF4, ...); if D_800DB5D0->0x76 != 0xFFFF call func_8000DEA8(1) and func_8000BFFC(). Remaining diffs: frame (target keeps t at sp+0x2C, mine at sp+0x28) and register choice for the f64 loads (target lwc1 f17/f16 pair). Tried an extra dummy s32 local: no change. Next step: make t live across the first call with a 4-byte pad local ahead of it, or try the m2c layout (sp2C = temp_f6) and judge under -mips1.",
+  "by": "claude-haiku-178",
+  "created_at": 1798098240.67131,
+  "score_before": 3627,
+  "score_after": 3627,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1726f2a33ba17ce02422da2d52c32a6b8b6e5460d396a8ac277883b6cd4795c2"
+ },
+ {
+  "function": "func_801BDEC8",
+  "text": "Profile probe: this saved C scores 927 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3627 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127445.855674,
+  "score_before": 3627,
+  "score_after": 927
+ },
+ {
+  "function": "func_801BDEC8",
+  "text": "Profile probe: this saved C scores 1301 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2681 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304624.2431018,
+  "score_before": 2681,
+  "score_after": 1301,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1726f2a33ba17ce02422da2d52c32a6b8b6e5460d396a8ac277883b6cd4795c2"
+ },
+ {
+  "function": "func_801BDEC8",
+  "text": "Profile probe: the attempt kept under another profile scores 27 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (49 functions of this project were built with it), the saved C scores 1301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328812.7594008,
+  "score_before": 1301,
+  "score_after": 27,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1726f2a33ba17ce02422da2d52c32a6b8b6e5460d396a8ac277883b6cd4795c2"
+ },
+ {
+  "function": "func_801BDEC8",
+  "text": "Verified byte-identical in app with compiler trial 97b1d2ddc7bcb3badd53 applied. The historical active profile scored 1301. Under verified IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, the kept alternate source is actually 27 (historical receipt 927). Existing typed_draft gives 2 by restoring FPU register allocation around the double load, integer round-trip and addition. Existing allocation_lever changes the declaration order of the signed spill local and the interior record pointer, moving both spill offsets from 0x28 to 0x2c. The cleaned typed ABI variant also scores 0, and is saved. Caching the root pointer in raw-offset source scored 1678, and a local copy of the published pointer scored 630.",
+  "by": "manual-061a5b5e2b744298",
+  "created_at": 1798332848.350502,
+  "score_before": 2681,
+  "score_after": 0
  }
 ]
