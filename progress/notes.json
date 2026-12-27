@@ -11172,14 +11172,6 @@
   "score_after": 2408
  },
  {
-  "function": "func_80046424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target looks like ido-5.3 -O2 -mips1 (nops after loads and mflo). Under that profile, the current draft scores 4030 (69%). Rewriting with plain locals and a ternary for the 0x8000 saturation, plus a single `pan` byte for the mE3 compare, gives 2555 (80.3%). Remaining: the target hoists `lui/addiu D_8019C910` and the D_8019C69C load ahead of the multiplies, the multiply operands are in swapped registers, and the `divu` path places `mflo $v0` before the `bnez` (target order). Not exact.",
-  "by": "claude-haiku-178",
-  "created_at": 1798053866.673822,
-  "score_before": 2275,
-  "score_after": 2275
- },
- {
   "function": "func_80040DBC",
   "text": "[Released without compiling it once; notes not checked by a compile.] One probe only. A hand-transcribed version of the draft under ido-5.3 -O2 -mips1 scores 7257 (45.4%), not a match. It is worse than the handoff's 5566 for the draft, so my transcription changed something: I used s32 externs for the function symbols and a u8 pointer for temp_t0. The diff shows the target keeps `&D_800DB5D0` in $t2 and loads $s0 from it, with a 0x60-byte frame, while mine uses a 0x70 frame and loads 0x178 directly from $a3. Next step: re-run the exact draft text from get_function(section=draft) under ido-5.3 -mips1 before editing, so the baseline is the draft and not a transcription.",
   "by": "claude-haiku-179",
@@ -13192,15 +13184,6 @@
   "score_before": 13039,
   "score_after": 13039,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d29084ca7fcc943fa60aca5b08b44fa4d649838d7da3b7aeca67982b633c45da"
- },
- {
-  "function": "func_80046424",
-  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 2310 (82.2%), using the plain-locals source in the previous note (shared vol >>= 0xF after the mBE branch, struct Rec for the fields). Under this function's own profile the same source is 2715 (saved best 2275). Tried hoisting the D_8019C910 address and the D_8019C69C load into locals before the multiply chain: 5694 under ido-5.3 (56.2%), much worse; the locals spill to a 0x38 frame and the lui/lw placement moves. Keep the loads inline. Next step: keep the 2310 source and only reorder the mBE branch so the mB6 compare uses the value before the shift, or try the pan branch as bnel layout (if (pan == arg0->mE3) skip), measured under ido-5.3 with try_compiler.",
-  "by": "claude-haiku-179",
-  "created_at": 1798058300.971459,
-  "score_before": 2275,
-  "score_after": 2275,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2a25bfd882dd341540e9cc2965541a0bb0a388752febcc659ad387d057e0f7cf"
  },
  {
   "function": "func_800410CC",
@@ -29489,15 +29472,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ae139d05d11507f034518e3ac8f40542d7b5060540315f2d8bbcca3c02ada90"
  },
  {
-  "function": "func_80046424",
-  "text": "Profile probe: the attempt kept under another profile scores 10 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), the saved C scores 2755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798329109.725555,
-  "score_before": 2755,
-  "score_after": 10,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2a25bfd882dd341540e9cc2965541a0bb0a388752febcc659ad387d057e0f7cf"
- },
- {
   "function": "func_80022DCC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5686 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 7042 under its own settings (the saved C: 2397); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -32012,14 +31986,6 @@
   "score_after": 2265
  },
  {
-  "function": "func_80046424",
-  "text": "Generic volume/pan state, no musical data. Under IDO 5.3 -O2 -mips2 current saved source scores 2120; existing merge_disjoint_temporaries scores 620. Diagnostic only: inherited product byte*byte*byte*s16 is signed before cast and can overflow whereas target wraps multu; division preconditions also remain unverified. The noted score-10 prior alternate was no longer retained in profile_attempts (current record is 2310 mips1).",
-  "by": "manual-930c772e6d764d7a",
-  "created_at": 1798349338.966718,
-  "score_before": 2275,
-  "score_after": 2275
- },
- {
   "function": "func_800450B8",
   "text": "Matched 1284 to 0 (57 instructions), exact per-function trial 62d44aa8f59cbc757d54 under IDO 5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Typed 0x120 record and direct cursor advancement plus fifth call argument state->depth++ preserve the old depth value and increment before the call. Decrement memory after the call and update matching records on nonzero result. The same typed source scores 835 on old MIPS I or 330 with -g3 on MIPS II. Separate old value capture and explicit counter increment score 390 on the exact profile; naming zero arguments and varying cursor-advance syntax tie at exact.",
   "by": "manual-9133bf2695cc43a0",
@@ -32044,22 +32010,6 @@
   "score_before": 1855,
   "score_after": 1855,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99d1fb5575805663e7b88f0f668ff70e0b3f3710b92381b36e0de4cbc7727abb"
- },
- {
-  "function": "func_80046424",
-  "text": "Fidelity warning: saved source omits target `sh v0,0xB6(s0)` inside changed-volume branch before alSynSetVol. Defined unsigned initial multiplication plus existing local merge scores 620 under IDO 5.3 -O2 -mips2, but still omits that write; do not use as faithful. Prepared target-store restoration at /tmp/gt64-80046424-corrected.c. Division zero and other integer overflow semantics remain to review.",
-  "by": "manual-930c772e6d764d7a",
-  "created_at": 1798349384.674312,
-  "score_before": 2275,
-  "score_after": 2275
- },
- {
-  "function": "func_80046424",
-  "text": "Target store and unsigned initial product restored in /tmp/gt64-80046424-corrected.c; diagnostic IDO 5.3 -O2 -mips2 score 130, 26 register rows only. Not saved because profile is alternate and arg1 index arithmetic/divisor domains still need verification. Target writes sh v0,+0xB6 before alSynSetVol; current saved 2755 omits it.",
-  "by": "manual-930c772e6d764d7a",
-  "created_at": 1798349451.269048,
-  "score_before": 2275,
-  "score_after": 2275
  },
  {
   "function": "func_800236FC",
@@ -32553,5 +32503,55 @@
   "score_before": 440,
   "score_after": 235,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
+ },
+ {
+  "function": "func_80046424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target looks like ido-5.3 -O2 -mips1 (nops after loads and mflo). Under that profile, the current draft scores 4030 (69%). Rewriting with plain locals and a ternary for the 0x8000 saturation, plus a single `pan` byte for the mE3 compare, gives 2555 (80.3%). Remaining: the target hoists `lui/addiu D_8019C910` and the D_8019C69C load ahead of the multiplies, the multiply operands are in swapped registers, and the `divu` path places `mflo $v0` before the `bnez` (target order). Not exact.",
+  "by": "claude-haiku-178",
+  "created_at": 1798053866.673822,
+  "score_before": 2275,
+  "score_after": 2275
+ },
+ {
+  "function": "func_80046424",
+  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 2310 (82.2%), using the plain-locals source in the previous note (shared vol >>= 0xF after the mBE branch, struct Rec for the fields). Under this function's own profile the same source is 2715 (saved best 2275). Tried hoisting the D_8019C910 address and the D_8019C69C load into locals before the multiply chain: 5694 under ido-5.3 (56.2%), much worse; the locals spill to a 0x38 frame and the lui/lw placement moves. Keep the loads inline. Next step: keep the 2310 source and only reorder the mBE branch so the mB6 compare uses the value before the shift, or try the pan branch as bnel layout (if (pan == arg0->mE3) skip), measured under ido-5.3 with try_compiler.",
+  "by": "claude-haiku-179",
+  "created_at": 1798058300.971459,
+  "score_before": 2275,
+  "score_after": 2275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2a25bfd882dd341540e9cc2965541a0bb0a388752febcc659ad387d057e0f7cf"
+ },
+ {
+  "function": "func_80046424",
+  "text": "Profile probe: the attempt kept under another profile scores 10 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), the saved C scores 2755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329109.725555,
+  "score_before": 2755,
+  "score_after": 10,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2a25bfd882dd341540e9cc2965541a0bb0a388752febcc659ad387d057e0f7cf"
+ },
+ {
+  "function": "func_80046424",
+  "text": "Generic volume/pan state, no musical data. Under IDO 5.3 -O2 -mips2 current saved source scores 2120; existing merge_disjoint_temporaries scores 620. Diagnostic only: inherited product byte*byte*byte*s16 is signed before cast and can overflow whereas target wraps multu; division preconditions also remain unverified. The noted score-10 prior alternate was no longer retained in profile_attempts (current record is 2310 mips1).",
+  "by": "manual-930c772e6d764d7a",
+  "created_at": 1798349338.966718,
+  "score_before": 2275,
+  "score_after": 2275
+ },
+ {
+  "function": "func_80046424",
+  "text": "Fidelity warning: saved source omits target `sh v0,0xB6(s0)` inside changed-volume branch before alSynSetVol. Defined unsigned initial multiplication plus existing local merge scores 620 under IDO 5.3 -O2 -mips2, but still omits that write; do not use as faithful. Prepared target-store restoration at /tmp/gt64-80046424-corrected.c. Division zero and other integer overflow semantics remain to review.",
+  "by": "manual-930c772e6d764d7a",
+  "created_at": 1798349384.674312,
+  "score_before": 2275,
+  "score_after": 2275
+ },
+ {
+  "function": "func_80046424",
+  "text": "Target store and unsigned initial product restored in /tmp/gt64-80046424-corrected.c; diagnostic IDO 5.3 -O2 -mips2 score 130, 26 register rows only. Not saved because profile is alternate and arg1 index arithmetic/divisor domains still need verification. Target writes sh v0,+0xB6 before alSynSetVol; current saved 2755 omits it.",
+  "by": "manual-930c772e6d764d7a",
+  "created_at": 1798349451.269048,
+  "score_before": 2275,
+  "score_after": 2275
  }
 ]
