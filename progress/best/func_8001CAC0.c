@@ -1,60 +1,66 @@
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef void (*Callback)(void);
 
-M2C_UNK func_80014524(M2C_UNK, void **);            /* extern */
-M2C_UNK func_800157A8(s32, u16);  /* extern */
-M2C_UNK func_8001C25C();                            /* extern */
-M2C_UNK func_8001C4A4(s16 *);                       /* extern */
-extern void *D_800DB5D0;
-extern void *D_800DB5D4;
+typedef struct HudState {
+    Callback update;
+    u8 pad04[8];
+    struct HudState *child;
+    u8 pad10[8];
+    Callback secondaryUpdate;
+    u8 pad1C[6];
+    u16 index;
+    u8 pad24[0xFD];
+    u8 completed;
+    u8 pad122;
+    u8 trigger;
+    u8 pad124[0x2C];
+    s16 progress;
+    u8 pad152[8];
+    u16 display;
+    u8 pad15C[6];
+    s16 mode;
+    u8 pad164[6];
+    u16 linkId;
+} HudState;
+
+extern HudState *D_800DB5D0;
+extern HudState *D_800DB5D4;
 extern s16 D_8015FC30;
 extern s16 D_8015FC34;
 extern s16 D_8016090E;
-extern M2C_UNK func_8001C864;
-extern M2C_UNK func_8001CA20;
-extern M2C_UNK func_8002B1B4;
+
+s16 func_80014524(s32);
+void func_800157A8(s32, s32);
+void func_8001C25C(void);
+void func_8001C4A4(void);
+void func_8001C864(void);
+void func_8001CA20(void);
+void func_8002B1B4(void);
 
 void func_8001CAC0(void) {
-    void *temp_t6;
-    void *temp_v1;
+    D_800DB5D4 = D_800DB5D0->child;
+    D_800DB5D0->display = D_800DB5D4->linkId;
+    func_80014524(0);
+    func_800157A8(D_800DB5D0->index - 1, D_800DB5D4->linkId);
+    if (D_800DB5D0->mode == 1) {
+        D_8016090E = D_800DB5D0->progress;
+    }
+    if (D_800DB5D0->progress >= D_8015FC34) {
+        D_800DB5D4->child->completed |= D_800DB5D0->index;
+        D_8015FC30 |= 0x4000;
+        D_800DB5D4->secondaryUpdate = func_8002B1B4;
+        D_800DB5D0->update = func_8001CA20;
+    } else if (D_800DB5D4->child->trigger != 0) {
+        D_8015FC30 |= 0x4000;
+        D_800DB5D4->secondaryUpdate = func_8002B1B4;
+        D_800DB5D0->update = func_8001CA20;
+    }
+    {
+        s32 flags = D_8015FC30;
 
-    temp_t6 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
-    D_800DB5D4 = temp_t6;
-    M2C_FIELD(D_800DB5D0, u16 *, 0x15A) = (u16) M2C_FIELD(temp_t6, u16 *, 0x16A);
-    func_80014524(0, &D_800DB5D4);
-    func_800157A8(M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1, M2C_FIELD(D_800DB5D4, u16 *, 0x16A));
-    if (M2C_FIELD(D_800DB5D0, s16 *, 0x162) == 1) {
-        D_8016090E = M2C_FIELD(D_800DB5D0, s16 *, 0x150);
+        if ((flags >> (D_800DB5D0->index - 1)) & 1) {
+            D_800DB5D0->update = func_8001C864;
+        }
     }
-    if (M2C_FIELD(D_800DB5D0, s16 *, 0x150) >= D_8015FC34) {
-        temp_v1 = M2C_FIELD(D_800DB5D4, M2C_UNK **, 0xC);
-        M2C_FIELD(temp_v1, u8 *, 0x121) = (u8) (M2C_FIELD(temp_v1, u8 *, 0x121) | M2C_FIELD(D_800DB5D0, u16 *, 0x22));
-        D_8015FC30 |= 0x4000;
-        M2C_FIELD(D_800DB5D4, M2C_UNK **, 0x18) = &func_8002B1B4;
-        M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8001CA20;
-    } else if (M2C_FIELD(M2C_FIELD(D_800DB5D4, M2C_UNK **, 0xC), u8 *, 0x123) != 0) {
-        D_8015FC30 |= 0x4000;
-        M2C_FIELD(D_800DB5D4, M2C_UNK **, 0x18) = &func_8002B1B4;
-        M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8001CA20;
-    }
-    if (((s16) D_8015FC30 >> (M2C_FIELD(D_800DB5D0, u16 *, 0x22) + 0x1F)) & 1) {
-        M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8001C864;
-    }
-    func_8001C4A4(&D_8015FC30);
+    func_8001C4A4();
     func_8001C25C();
 }

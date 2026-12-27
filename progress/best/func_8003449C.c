@@ -1,61 +1,31 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct MotionCorrection {
+    u8 pad00[0x198];
+    f64 angle;
+    u8 pad1A0[0x68];
+    f32 step;
+} MotionCorrection;
 
-f64 func_800348FC(f64, f64);                    /* extern */
+f64 func_800348FC(f64, f64);
 
-void func_8003449C(void *arg0) {
-    f32 temp_ft4;
-    f64 var_fv0;
-    f64 temp_fv1;
-    s32 var_t1;
-    s32 var_t6;
-    s32 var_t7;
-    s32 var_t9;
+void func_8003449C(MotionCorrection *state) {
+    f32 step = state->step;
+    s32 negativeStep = step < 0.0f;
+    f64 angle = state->angle;
+    s32 positiveAngle = 0.0 < angle;
+    s32 positiveStep;
+    s32 negativeAngle;
+    if (negativeStep & positiveAngle) {
+        f64 delta = (f64)step;
+        state->angle = angle + (delta + delta);
+        state->angle = func_800348FC(state->angle, 30.0);
+        return;
+    }
 
-    temp_ft4 = M2C_FIELD(arg0, f32 *, 0x208);
-    temp_fv1 = M2C_FIELD(arg0, f64 *, 0x198);
-    var_t6 = 0;
-    if (temp_ft4 < 0.0f) {
-        var_t6 = 1;
-    }
-    var_t7 = 0;
-    if (temp_fv1 > 0.0) {
-        var_t7 = 1;
-    }
-    if (var_t6 & var_t7) {
-        M2C_FIELD(arg0, f64 *, 0x198) = (f64) (temp_fv1 + ((f64) temp_ft4 + (f64) temp_ft4));
-        var_fv0 = func_800348FC(M2C_FIELD(arg0, f64 *, 0x198), 30.0);
-        goto block_12;
-    }
-    var_t9 = 0;
-    if (temp_ft4 > 0.0f) {
-        var_t9 = 1;
-    }
-    var_t1 = var_t9 & 0;
-    if (temp_fv1 < 0.0) {
-        var_t1 = var_t9 & 1;
-    }
-    if (var_t1 != 0) {
-        M2C_FIELD(arg0, f64 *, 0x198) = (f64) (temp_fv1 + ((f64) temp_ft4 + (f64) temp_ft4));
-        var_fv0 = func_800348FC(M2C_FIELD(arg0, f64 *, 0x198), 30.0);
-
-block_12:
-        M2C_FIELD(arg0, f64 *, 0x198) = var_fv0;
+    positiveStep = 0.0f < step;
+    negativeAngle = angle < 0.0;
+    if (positiveStep & negativeAngle) {
+        f64 delta = (f64)step;
+        state->angle = angle + (delta + delta);
+        state->angle = func_800348FC(state->angle, 30.0);
     }
 }

@@ -24,7 +24,6 @@ extern ControllerRecord D_800F1420[];
 extern ControllerRecord *D_800F13E8[];
 
 void func_800081F0(void) {
-    s16 *state = D_800F1450;
     s32 index = 0;
     s16 value;
     s32 remaining;
@@ -35,12 +34,12 @@ void func_800081F0(void) {
     ControllerRecord *input;
 
     do {
-        value = *state;
+        value = D_800F1450[index];
         if ((value == -1) || (value == -2)) {
             record = &D_800F1420[index];
             *record = *D_800F13E8[index];
             func_80008128(index);
-            if ((*state == -2) && (D_800E8848 > 0)) {
+            if ((D_800F1450[index] == -2) && (D_800E8848 > 0)) {
                 D_800E8844->buttons = record->frame.buttons & 0xFFF0;
                 D_800E8844->stick_x = record->frame.stick_x;
                 D_800E8844->stick_y = record->frame.stick_y;
@@ -75,6 +74,5 @@ void func_800081F0(void) {
             func_80008128(index);
         }
         index++;
-        state++;
     } while (index != 2);
 }

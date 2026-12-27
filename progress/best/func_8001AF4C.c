@@ -19,7 +19,7 @@ typedef struct HudState {
 extern HudState *D_800DB5D0;
 extern HudState *D_800DB5D4;
 extern s16 D_8015FC30;
-extern s16 D_8015FD50[];
+extern s16 D_8015FD50[2];
 
 s32 func_80015548(void);
 s32 func_8001A568(void);
@@ -35,7 +35,7 @@ void func_8001AF4C(void) {
     D_800DB5D0->display_id = D_800DB5D4->current_id;
     current = D_800DB5D4;
     if (current->child->state_ready != 0) {
-        *(s16 *)((u32)D_8015FD50 + 2U * D_800DB5D0->index - 2U) |= 0x8000;
+        D_8015FD50[D_800DB5D0->index - 1] |= 0x8000;
         current->alternate = func_8002B1B4;
         D_8015FC30 |= 0x4000;
         D_800DB5D0->update = func_8001AC8C;
@@ -43,7 +43,11 @@ void func_8001AF4C(void) {
         D_800DB5D4->child->event_flags |= D_800DB5D0->index;
         D_8015FC30 &= ~D_800DB5D0->index;
     }
-    if (((s32)D_8015FC30 >> ((D_800DB5D0->index + 31U) & 31U)) & 1U) {
-        D_800DB5D0->update = func_8001AA90;
+    {
+        s32 flags = D_8015FC30;
+
+        if ((flags >> (D_800DB5D0->index - 1)) & 1U) {
+            D_800DB5D0->update = func_8001AA90;
+        }
     }
 }

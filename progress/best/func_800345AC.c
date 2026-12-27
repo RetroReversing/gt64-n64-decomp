@@ -50,7 +50,7 @@ void func_800345AC(void *arg0) {
     void *temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    temp_fv0 = func_800343F0(M2C_FIELD(arg0, f64 *, 0x30) + M2C_FIELD(arg0, f64 *, 0xD8), (f64) M2C_FIELD(temp_v0, f32 *, 0x14), (f64) M2C_FIELD(temp_v0, f32 *, 4), M2C_FIELD(arg0, f64 *, 0x1E0));
+    temp_fv0 = func_800343F0(M2C_FIELD(arg0, f64 *, 0xD8) + M2C_FIELD(arg0, f64 *, 0x30), (f64) M2C_FIELD(temp_v0, f32 *, 0x14), (f64) M2C_FIELD(temp_v0, f32 *, 4), M2C_FIELD(arg0, f64 *, 0x1E0));
     temp_fa1 = M2C_FIELD(arg0, f32 *, 0x208);
     if (temp_fa1 == 0.0f) {
         temp_fa0 = M2C_FIELD(arg0, f64 *, 0x198);

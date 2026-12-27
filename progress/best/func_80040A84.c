@@ -11,7 +11,7 @@ extern void func_80040C10(void);
 void func_80040A84(void) {
     u8 *sp30;
     u16 var_t0;
-    s16 var_v0;
+    s32 var_v0;
     s32 temp_v1;
     u8 temp_a0;
     u8 *temp_a1;

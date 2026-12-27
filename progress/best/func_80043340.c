@@ -22,27 +22,25 @@ extern char D_80199FF0[];
 
 void func_80043340(s16 arg0, f32 arg1) {
     s32 temp_a0;
-    s32 temp_t2;
     s32 var_at;
-    s32 var_v0;
+    u16 var_v0;
     void *temp_v1;
 
-
+    var_v0 = 0;
 loop_1:
     temp_v1 = D_80199FF0 + (var_v0 * 4);
-    temp_t2 = (var_v0 + 1) & 0xFFFF;
-    if (arg0 == ((u32) (M2C_FIELD(temp_v1, s32 *, 0x10) << 0x15) >> 0x16)) {
+    var_v0++;
+    if (arg0 == ((M2C_FIELD(temp_v1, u32 *, 0x10) << 0x15) >> 0x16)) {
         temp_a0 = M2C_FIELD(temp_v1, s32 *, 0x40);
-        var_at = temp_t2 < 8;
+        var_at = var_v0 < 8;
         if (temp_a0 != 0) {
             func_80045BAC(temp_a0, arg1);
             return;
         }
         goto block_5;
     }
-    var_at = temp_t2 < 8;
+    var_at = var_v0 < 8;
 block_5:
-    var_v0 = temp_t2;
     if (var_at == 0) {
         return;
     }

@@ -1,87 +1,94 @@
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct SceneGroup {
+    u8 pad00[0x212];
+    s16 event;
+    u8 pad214[0x90];
+    f32 progress;
+} SceneGroup;
 
-M2C_UNK func_800358D0(u8);                          /* extern */
-extern void *D_800DB5D0;
+typedef struct SceneOwner {
+    u8 pad00[0x166];
+    u8 standardSelection;
+    u8 alternateSelection;
+    u8 pad168[8];
+    u32 flags;
+} SceneOwner;
 
-void func_800360E0(void *arg0) {
-    s32 temp_v1;
-    s32 temp_v1_2;
-    u8 var_a1;
-    u8 var_a1_2;
-    u8 var_v1;
-    u8 var_v1_2;
+extern SceneOwner *D_800DB5D0;
+void func_800358D0(SceneGroup *, s32);
 
-    if (M2C_FIELD(arg0, s16 *, 0x212) == 3) {
-        temp_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x170);
-        if (temp_v1 & 0x1000) {
-            M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (temp_v1 & ~0x1000);
-            M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) | 0x2000);
-            M2C_FIELD(arg0, f32 *, 0x2A4) = 0.0f;
-        } else if (temp_v1 & 0x2000) {
-            M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (temp_v1 & ~0x2000);
+void func_800360E0(SceneGroup *group) {
+    SceneOwner **root = &D_800DB5D0;
+    SceneOwner *owner;
+    u32 flags;
+    s16 event;
+    u32 selection;
+
+    if (group->event == 3) {
+        owner = (*root);
+        flags = owner->flags;
+        if (flags & 0x1000) {
+            owner->flags = flags & ~0x1000u;
+            (*root)->flags |= 0x2000u;
+            group->progress = 0.0f;
+        } else if (flags & 0x2000) {
+            owner->flags = flags & ~0x2000u;
         } else {
-            M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (temp_v1 | 0x1000);
-            M2C_FIELD(arg0, f32 *, 0x2A4) = 0.0f;
+            owner->flags = flags | 0x1000u;
+            group->progress = 0.0f;
         }
     }
-    temp_v1_2 = M2C_FIELD(D_800DB5D0, s32 *, 0x170);
-    if (temp_v1_2 & 0x1000) {
-        if (M2C_FIELD(arg0, s16 *, 0x212) == 1) {
-            M2C_FIELD(D_800DB5D0, u8 *, 0x167) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x167) - 1);
+
+    owner = (*root);
+    flags = owner->flags;
+    if (flags & 0x1000) {
+        event = group->event;
+        if (event == 1) {
+            owner->alternateSelection--;
+            owner = (*root);
+            event = group->event;
         }
-        if (M2C_FIELD(arg0, s16 *, 0x212) == 2) {
-            M2C_FIELD(D_800DB5D0, u8 *, 0x167) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x167) + 1);
+        if (event == 2) {
+            owner->alternateSelection++;
+            owner = (*root);
         }
-        var_a1 = M2C_FIELD(D_800DB5D0, u8 *, 0x167);
-        var_v1 = var_a1;
-        if (var_a1 == 0xFF) {
-            M2C_FIELD(D_800DB5D0, u8 *, 0x167) = 7U;
-            var_a1 = M2C_FIELD(D_800DB5D0, u8 *, 0x167);
-            var_v1 = var_a1;
+        selection = owner->alternateSelection;
+        if (selection == 0xFF) {
+            owner->alternateSelection = 7;
+            owner = (*root);
+            selection = owner->alternateSelection;
         }
-        if (var_v1 >= 8U) {
-            M2C_FIELD(D_800DB5D0, u8 *, 0x167) = 0U;
-            var_a1 = M2C_FIELD(D_800DB5D0, u8 *, 0x167);
+        if (selection >= 8) {
+            owner->alternateSelection = 0;
+            selection = (*root)->alternateSelection;
         }
-        func_800358D0(var_a1);
+        func_800358D0(group, selection);
         return;
     }
-    if (temp_v1_2 & 0x2000) {
-        func_800358D0(0U);
+
+    if (flags & 0x2000) {
+        func_800358D0(group, 0);
         return;
     }
-    if (M2C_FIELD(arg0, s16 *, 0x212) == 1) {
-        M2C_FIELD(D_800DB5D0, u8 *, 0x166) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x166) - 1);
+
+    event = group->event;
+    if (event == 1) {
+        owner->standardSelection--;
+        owner = (*root);
+        event = group->event;
     }
-    if (M2C_FIELD(arg0, s16 *, 0x212) == 2) {
-        M2C_FIELD(D_800DB5D0, u8 *, 0x166) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x166) + 1);
+    if (event == 2) {
+        owner->standardSelection++;
+        owner = (*root);
     }
-    var_a1_2 = M2C_FIELD(D_800DB5D0, u8 *, 0x166);
-    var_v1_2 = var_a1_2;
-    if (var_a1_2 == 0xFF) {
-        M2C_FIELD(D_800DB5D0, u8 *, 0x166) = 0U;
-        var_a1_2 = M2C_FIELD(D_800DB5D0, u8 *, 0x166);
-        var_v1_2 = var_a1_2;
+    selection = owner->standardSelection;
+    if (selection == 0xFF) {
+        owner->standardSelection = 0;
+        owner = (*root);
+        selection = owner->standardSelection;
     }
-    if (var_v1_2 >= 5U) {
-        M2C_FIELD(D_800DB5D0, u8 *, 0x166) = 4U;
-        var_a1_2 = M2C_FIELD(D_800DB5D0, u8 *, 0x166);
+    if (selection >= 5) {
+        owner->standardSelection = 4;
+        selection = (*root)->standardSelection;
     }
-    func_800358D0(var_a1_2);
+    func_800358D0(group, selection);
 }

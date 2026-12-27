@@ -31,7 +31,7 @@ extern ReplayObject *D_800DB5D0;
 extern ReplayObject *D_800DB5D4;
 extern s16 D_8015FC30;
 extern s16 D_8015FC34;
-extern u16 D_8015FD4E[];
+extern s16 D_8015FD50[2];
 
 s16 func_800434D8(s16);
 void *func_800015C0(ReplayCallback, u32, s32);
@@ -49,7 +49,7 @@ s32 func_8001653C(void) {
 
     trigger = D_80162754;
     object = D_800DB5D4;
-    if (trigger->mode == object->mode) {
+    if (object->mode == trigger->mode) {
         x = trigger->x - object->x;
         z = trigger->z - object->z;
         x *= x;
@@ -58,7 +58,7 @@ s32 func_8001653C(void) {
         if (x + z <= (f64)(radius * radius)) {
             func_800434D8((s16)(D_800DB5D0->index - 1));
             if (D_8015FC34 == 0x18) {
-                D_8015FD4E[D_800DB5D0->index] = 0;
+                D_8015FD50[D_800DB5D0->index - 1] = 0;
                 func_800015C0(func_800211D0, 0x1400, 1);
                 object = D_800DB5D4;
                 object->previous = object->update;
@@ -72,7 +72,7 @@ s32 func_8001653C(void) {
                 object = D_800DB5D4;
                 object->flags |= 0x8000;
             }
-            D_8015FC30 &= ~(1U << ((D_800DB5D0->index + 0x1FU) & 31U));
+            D_8015FC30 &= ~(1U << (D_800DB5D0->index - 1));
             matched = 1;
         }
     }

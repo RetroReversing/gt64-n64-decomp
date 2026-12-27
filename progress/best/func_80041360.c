@@ -46,8 +46,11 @@ void func_80041360(void) {
     }
 
     if (D_801653C0 != 0) {
+        u16 inverted;
+
         func_8000DEA8(0);
-        func_8000BB70(~D_800DB5D4->index & 3);
+        inverted = (u16)~D_800DB5D4->index;
+        func_8000BB70(inverted & 3U);
         return;
     }
     func_8000DEA8(0);

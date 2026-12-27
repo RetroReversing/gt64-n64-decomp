@@ -1,113 +1,56 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void func_8000E04C(void *); /* matched callee */
-M2C_UNK func_800015C0(); /* extern */
-M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK sprintf(void *, M2C_UNK);      /* extern */
-
-extern char func_801AD07C[];
-extern char func_801BE2FC[];
-extern char func_801BE358[];
-extern char func_801BE3B4[];
-extern char func_801BE428[];
-extern char D_801CB0B8[];
-extern char D_801C902C[];
-extern char func_801BEA30[];
-extern char func_801BE6FC[];
-extern int D_800DB5D4;
-extern short D_801CB460;
-extern short D_801CB462;
-extern short D_801CB464;
-extern short D_801CB466;
+typedef struct { s16 row, column, length; u8 pad[2]; s32 value; } Selection;
+typedef struct { u8 pad[0x1c]; s32 value; } Child;
+typedef struct { void (*update)(void); u8 pad04[8]; Child *child; u8 pad10[0x30]; f64 x, y; u8 pad50[0x26]; s16 sprite; u8 pad78[0xa0]; u8 flags; u8 pad119[7]; Selection selection; } Owner;
+extern Owner *D_800DB5D0;
+extern Child *D_800DB5D4;
+extern u16 D_80093790;
+extern s16 D_801CB460, D_801CB462, D_801CB464, D_801CB466;
+extern char D_801CB0B8[], D_801C902C[];
+void func_801AD07C(void), func_801BE2FC(void), func_801BE358(void), func_801BE3B4(void), func_801BE428(void), func_801BEA30(void), func_801BE6FC(void);
+void *func_800015C0(void (*)(void), s32, s32);
+void func_8000E04C(void *);
+void func_8000D0B8(s32, s32, s32, s32);
+s32 sprintf(char *, const char *, ...);
 void func_801BE484(void) {
-    void *sp1C;
-    s16 var_v1;
-    u8 *var_v0;
-    u8 *temp_a0;
-    u8 *temp_a3;
-    u8 *temp_v0;
-    void *temp_v0_2;
-
-    func_800015C0(&func_801AD07C, 0x5001, 0);
-    func_800015C0(&func_801BE2FC, 0x5002, 0);
-    func_800015C0(&func_801BE358, 0x5010, 0);
-    func_800015C0(&func_801BE3B4, 0x5011, 0);
-    func_800015C0(&func_801BE428, 0x5012, 0);
-    temp_v0 = *(void **)0x800DB5D0;
-    temp_a3 = temp_v0 + 0xFFFFFFFF;
-    if (*(u16 *)0x80093790 == 0) {
-
-
-
-D_801CB460 = 9;
-D_801CB462 = 3;
-D_801CB460 = 9;
-D_801CB462 = 3;
-        *(s16 *)0x801CB466 = 0x70;
+    Owner *owner;
+    Selection *selection;
+    Child *child;
+    s16 length;
+    u8 *cursor;
+    func_800015C0(func_801AD07C, 0x5001, 0);
+    func_800015C0(func_801BE2FC, 0x5002, 0);
+    func_800015C0(func_801BE358, 0x5010, 0);
+    func_800015C0(func_801BE3B4, 0x5011, 0);
+    func_800015C0(func_801BE428, 0x5012, 0);
+    owner = D_800DB5D0;
+    selection = &owner->selection;
+    if (D_80093790 == 0) {
+        D_801CB460 = 9; D_801CB462 = 3; D_801CB464 = 45; D_801CB466 = 112;
+    } else {
+        D_801CB460 = 10; D_801CB462 = 3; D_801CB464 = 34; D_801CB466 = 112;
     }
- else {
-
-D_801CB462 = 10;
-*(short *) ((char *) temp_v0 + 0x122) = 3;
-        *(s16 *)0x801CB464 = 0x3;
-D_801CB460 = 34;
-
-        *(s16 *)0x801CB466 = 0x70;
+    child = D_800DB5D4 = owner->child;
+    if (child->value == -1) {
+        selection->length = 0;
+        sprintf((char *)&selection->value, D_801CB0B8);
+        selection->row = 0;
+        selection->column = 0;
+    } else {
+        length = 0;
+        cursor = (u8 *)&child->value;
+        while (length != 4 && *cursor != 0) { length++; cursor++; }
+        selection->length = length;
+        selection->value = D_800DB5D4->value;
+        D_800DB5D4->value = -1;
+        selection->row = 9;
+        selection->column = 3;
     }
-    temp_a0 = M2C_FIELD(temp_v0, M2C_UNK **, 0xC);
-
-    var_v0 = temp_a0 + 0x1C;
-    if (M2C_FIELD(temp_a0, s32 *, 0x1C) == -1) {
-
-*(short *) ((char *) temp_v0 + 0x4) = 0;
-        sp1C = temp_a3;
-D_801CB464 = 34;
-
-
-        M2C_FIELD(temp_a3, s16 *, 2) = 0;
-    }
- else {
-        var_v1 = 0;
-loop_6:
-        if (*var_v0 != 0) {
-
-            var_v0 += 1;
-            if (var_v1 != 4) {
-                goto loop_6;
-            }
-        }
-
-*(int *) ((char *) temp_v0 + 0x128) = (s32) M2C_FIELD(*(void **)0x800DB5D4, s32 *, 0x1C);
-        M2C_FIELD(*(void **)0x800DB5D4, s32 *, 0x1C) = -1;
-        M2C_FIELD(temp_v0, s16 *, 0x120) = 4294967295;
-        M2C_FIELD(temp_a3, s16 *, 2) = 9;
-    }
-    sp1C = temp_a3;
-    func_8000E04C(&D_801C902C);
-    M2C_FIELD(*(s32 *)0x800DB5D0, f64 *, 0x40) = (f64) (*(s16 *)0x801CB464 + (M2C_FIELD(temp_v0, s16 *, 0x120) * 0x16));
-    M2C_FIELD(*(s32 *)0x800DB5D0, f64 *, 0x48) = (f64) (*(s16 *)0x801CB466 - (M2C_FIELD(temp_a3, s16 *, 2) * 0x1A));
-    M2C_FIELD(*(s32 *)0x800DB5D0, s16 *, 0x76) = 0xE5;
-    temp_v0_2 = *(s32 *)0x800DB5D0;
-    M2C_FIELD(temp_v0_2, u8 *, 0x118) = (u8) (M2C_FIELD(temp_v0_2, u8 *, 0x118) | 0x80);
-    func_800015C0(&func_801BEA30, 0x5020, 1);
-    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
-*(int *) ((char *) temp_v0 + 0x0) = &func_801BE6FC;
+    func_8000E04C(D_801C902C);
+    D_800DB5D0->x = (f64)(D_801CB464 + selection->row * 22);
+    D_800DB5D0->y = (f64)(D_801CB466 - selection->column * 26);
+    D_800DB5D0->sprite = 0xe5;
+    D_800DB5D0->flags |= 0x80;
+    func_800015C0(func_801BEA30, 0x5020, 1);
+    func_8000D0B8(0xff, 0xff, 0xff, 0x10);
+    D_800DB5D0->update = func_801BE6FC;
 }

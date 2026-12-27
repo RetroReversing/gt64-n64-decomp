@@ -24,5 +24,6 @@ s32 func_8003A6D8(void *arg0, void *arg1, void *arg2, void *arg3) {
     c2 = first <= 1.0;
     c3 = second >= 0.0;
     c4 = second <= 1.0;
-    return (c1 & c2 & c3 & c4) != 0;
+    if (c1 & c2 & c3 & c4) return 1;
+    return 0;
 }

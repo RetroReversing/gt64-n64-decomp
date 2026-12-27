@@ -20,27 +20,25 @@ void func_800253B4(void) {
     s32 edge_count = D_80162754->count - 1;
     f32 *angle = D_8016226C;
     f32 scale = 2.0f;
-    f64 first_x = (f64)(point->x * scale);
-    f64 first_z = (f64)(point->z * scale);
+    f64 first_x = (f64)(point->x * 2);
+    f64 first_z = (f64)(point->z * 2);
     f64 dx;
     f64 dz;
     s32 i;
 
     if (edge_count > 0) {
-        i = 0;
-        do {
+        for (i = 0; i != edge_count; i++, angle++) {
             f32 edge_scale = scale;
             dx = (f64)(point->x * edge_scale);
             dz = (f64)(point->z * edge_scale);
             point++;
             dx = (f64)(point->x * edge_scale) - dx;
             dz = (f64)(point->z * edge_scale) - dz;
-            *angle++ = func_8000C25C(dx, dz);
-            i++;
-        } while (i != edge_count);
+            *angle = func_8000C25C(dx, dz);
+        }
 
-        dx = (f64)(point->x * scale) - dx;
-        dz = (f64)(point->z * scale) - dz;
+        dx = (f64)(point->x * 2) - dx;
+        dz = (f64)(point->z * 2) - dz;
         *angle = func_8000C25C(first_x - dx, first_z - dz);
     }
 }

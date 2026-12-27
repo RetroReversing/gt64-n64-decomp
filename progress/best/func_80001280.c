@@ -42,7 +42,7 @@ void func_80001280(void) {
     if (node != END) {
         do {
             key = node->key;
-            if (!(((s32) D_800E87E2 >> ((key & 0xF000) >> 12)) & 1)) {
+            if (!(((s32) D_800E87E2 >> ((u16)((s32)(key & 0xF000) >> 12))) & 1)) {
                 if (*(u16 *)(D_800F13F8 + 0xC) & 0x20) {
                     func_800489BC(D_800AA368, node->name, key, (s32) node->fn);
                 }

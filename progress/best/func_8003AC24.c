@@ -71,9 +71,9 @@ void func_8003AC24(void *arg0) {
             var_fv0 = (f64) M2C_FIELD(arg0, f32 *, 0x3A4);
             M2C_FIELD(arg0, f64 *, 0x3B8) += var_fv0;
         }
-        M2C_FIELD(arg0, f32 *, 0x39C) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x39C) * D_800ABB40);
+        M2C_FIELD(arg0, f32 *, 0x39C) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x39C) * 0.9);
         temp_fv1_2 = M2C_FIELD(arg0, f32 *, 0x39C);
-        M2C_FIELD(arg0, f32 *, 0x3A0) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x3A0) * D_800ABB40);
+        M2C_FIELD(arg0, f32 *, 0x3A0) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x3A0) * 0.9);
         M2C_FIELD(arg0, f32 *, 0x3A4) = (f32) (var_fv0 * D_800ABB48);
         if (temp_fv1_2 < 0.0f) {
             var_fv0_2 = -temp_fv1_2;
@@ -111,7 +111,8 @@ void func_8003AC24(void *arg0) {
         if ((((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m170) & 3) {
             M2C_FIELD(arg0, f64 *, 0x3C0) += (f64) var_fv1;
 
-            M2C_FIELD(arg0, f64 *, 0x3B8) -= (func_8002FBE0(M2C_FIELD(arg0, f64 *, 0x3C0), M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x3B8))) * D_800ABB68);
+            M2C_FIELD(arg0, f64 *, 0x3B8) -= (func_8002FBE0(M2C_FIELD(arg0, f64 *, 0x3C0), M2C_FIELD(arg0, f64 *, 0x3B8)) * D_800ABB68);
+            var_ft5 = D_800ABB60;
             var_fv1 = M2C_FIELD(arg0, f32 *, 0x3A8);
             M2C_FIELD(arg0, f32 *, 0x3CC) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x3CC) * D_800ABB70);
         }

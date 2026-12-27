@@ -46,21 +46,19 @@ typedef struct ControlRow {
 extern ControlState *D_800DB5D0;
 extern ControlChild *D_800DB5D4;
 extern s16 D_800E884C;
-extern ControlRow D_8015FDC8[];
+extern ControlRow D_8015FDC8[2];
 
 void func_80021308(void);
 
 void func_800211D0(void) {
-    ControlState *state = D_800DB5D0;
-    ControlChild *child = state->child;
+    ControlState *state;
     ControlRecord *record;
-    ControlRow *row;
     s32 index;
-    s16 current;
 
-    D_800DB5D4 = child;
+    state = D_800DB5D0;
+    D_800DB5D4 = state->child;
     record = &state->record;
-    state->index = child->index;
+    state->index = D_800DB5D4->index;
     state = D_800DB5D0;
     index = state->index - 1;
     if (index == 0) {
@@ -72,21 +70,18 @@ void func_800211D0(void) {
     } else {
         state->y = 128.0;
     }
-
-    row = &D_8015FDC8[index];
-    record->first = row->first;
-    record->second = row->second;
-    record->third = row->third;
+    record->first = D_8015FDC8[index].first;
+    record->second = D_8015FDC8[index].second;
+    record->third = D_8015FDC8[index].third;
     record->flags = 0;
     record->current = D_800DB5D4->data->current;
-    current = record->current;
-    if (current <= 0) {
+    if (record->current <= 0) {
         record->remaining = 9;
         record->previous = 0;
         D_800DB5D0->timer = 1;
     } else {
-        record->remaining = 10 - current;
-        record->previous = current - 1;
+        record->remaining = 10 - record->current;
+        record->previous = record->current - 1;
         D_800DB5D0->timer = 0;
     }
     record->mode = 0;

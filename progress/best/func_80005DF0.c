@@ -54,16 +54,13 @@ s32 func_80005DF0(void) {
     var_v1 = D_800668DC;
     var_v0_2 = (D_800EADE8 + 8);
     var_a0 = 0;
-loop_5:
-    temp_t7 = *var_v1;
-    var_v1 += 1;
-    if (temp_t7 == *var_v0_2) {
+    do {
+        temp_t7 = *var_v1;
+        var_v1 += 1;
+        if (temp_t7 != *var_v0_2) break;
         var_a0 += 1;
         var_v0_2 += 1;
-
-            if (var_a0 < 8) goto loop_5;
-        
-    }
+    } while (var_a0 < 8);
     var_a0_2 = 0;
     if ((var_a0 < 8) != 0) {
         D_800E8870 = 0;

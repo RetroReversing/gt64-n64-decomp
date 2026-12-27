@@ -31,6 +31,7 @@ extern f64 D_800ABBB0;
 extern f64 D_800ABBB8;
 
 void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
+    f32 heldConstant;
     f32 sp20;
     f32 sp18;
     f32 temp_fa0;
@@ -68,11 +69,12 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
     temp_fa0 = (f32) func_8002FBE0((f64) arg2, (f64) var_ft5);
     var_ft4 = temp_ft4;
     var_t7 = 0;
-    if (temp_fa0 < 60.0f) {
+    heldConstant = 60.0f;
+    if (temp_fa0 < heldConstant) {
         var_t7 = 1;
     }
     var_t8 = 0;
-    if (temp_fa0 > -60.0f) {
+    if (temp_fa0 > -heldConstant) {
         var_t8 = 1;
     }
     if (var_t7 & var_t8) {
@@ -95,7 +97,7 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
     }
  else {
         var_t0 = 0;
-        if (temp_fa0 > 60.0f) {
+        if (temp_fa0 > heldConstant) {
             var_t0 = 1;
         }
         var_t1 = 0;
@@ -128,7 +130,7 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
         }
  else {
             var_t3 = 0;
-            if (temp_fa0 < -60.0f) {
+            if (temp_fa0 < -heldConstant) {
                 var_t3 = 1;
             }
             var_t4 = 0;
@@ -175,6 +177,10 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
     sp20 = var_ft4;
     func_8003AA6C(arg0, -var_ft4, arg2);
     func_8003AA6C(arg1, var_ft4, arg2);
-    M2C_FIELD(arg0, f64 *, 0x108) = (f64) (M2C_FIELD(arg0, f64 *, 0x108) * D_800ABBB8);
-    M2C_FIELD(arg0, f32 *, 0x110) = (f64) (M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x110)) * D_800ABBB8);
+    {
+        f64 x = M2C_FIELD(arg0, f64 *, 0x108) * D_800ABBB8;
+        f64 z = M2C_FIELD(arg0, f64 *, 0x110) * D_800ABBB8;
+        M2C_FIELD(arg0, f64 *, 0x108) = x;
+        M2C_FIELD(arg0, f64 *, 0x110) = z;
+    }
 }
