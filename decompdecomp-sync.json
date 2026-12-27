@@ -840,7 +840,7 @@
     "src/main/func_80029ED8.c": "f16ea95dcebd5558c8cef78d0f0a26eddbef5c58de3ad67a74d149dd38e6171b",
     "src/main/func_80003700.c": "2fa845d26e8e1a62d9956b2d42a7cf050de7580d22fe2a89d49436e59da75c41",
     "src/main/func_8003E328.c": "2f9e8014a85ce079f14e17d79e778514b49dc3754261b274172b2777d2b9747f",
-    "src/main/func_800349A0.c": "8eb0325c47142ecefb6faad17a60db4f1acbccaa6313c1be150d3f5e9e8839d7",
+    "src/main/func_800349A0.c": "0e079daa4329675148a1a1e2d5679656fca0fdbdc2212bff680cc8177291b021",
     "src/main/readPiWord.c": "adcf7ad14fe897cdde6de23c7dba85b51b98f24d870e49086106afe14ca3e3fe",
     "src/main/func_80010A90.c": "706f5025fe727b8b0f2e2beec2a0686e2c4ceb64694ae215e7cb9bc1d083adb0",
     "src/main/_freePVoice.c": "8faedb0b6561f968c3ea41ec8111b3d9c0e52f31e39835b0b01976c09fc5d90b",
@@ -1471,7 +1471,12 @@
     "src/main/func_80043238.c": "5bec5ca30358e69da8e9b3d3f9ff1b7d9e5a7d116baf81471996532f2496a208",
     "src/main/func_800409CC.c": "8deb1a152ae2d8219e5eb75b7c3d27d94e0ab09b0c2a9ea504e095fc320a9595",
     "src/main/func_8002B634.c": "96b353a3852b16c97829ffecc7661bec77dd388b1176fc2b42e00c88293dae52",
-    "src/main/func_800447CC.c": "a7cbf88c2778551e5a4840703ed780d0b989900c245930b4593cb2089e76da25"
+    "src/main/func_800447CC.c": "a7cbf88c2778551e5a4840703ed780d0b989900c245930b4593cb2089e76da25",
+    "src/code_801BF4A8/func_801BF4A8.c": "8449f0744b3a3021d86d2ea68704d1cde85851fb6e429c26a135837bd38ffe0a",
+    "src/code_801B8A08/func_801B8A08.c": "6e127198955656c8d0051b6b4274b990edc4548019997ea0c316183268ce446d",
+    "src/main/func_8001B090.c": "779fb19e6b845171f8767a5e5944fd7bb22d63e4c31ac364b63da52ffb99689e",
+    "src/main/func_8002D4D0.c": "c10b4ef0eae96da1e2fb7e8be7588705ea86fd80ad76a14f0e3f7a44a324c765",
+    "src/main/func_800358D0.c": "8ecd765c12bb075703e0c908c1a0e2709c7511d8c5966cb2711b11792c3eb511"
   },
   "accepted": [
     "_Putfld",
@@ -1866,6 +1871,7 @@
     "func_8001AEB8",
     "func_8001AED8",
     "func_8001AEF8",
+    "func_8001B090",
     "func_8001B3D8",
     "func_8001B424",
     "func_8001B4BC",
@@ -2041,6 +2047,7 @@
     "func_8002D068",
     "func_8002D0BC",
     "func_8002D110",
+    "func_8002D4D0",
     "func_8002D698",
     "func_8002D7B4",
     "func_8002D800",
@@ -2120,6 +2127,7 @@
     "func_800357C4",
     "func_80035864",
     "func_800358BC",
+    "func_800358D0",
     "func_80036310",
     "func_800363B0",
     "func_800363FC",
@@ -2759,6 +2767,7 @@
     "func_801B8560",
     "func_801B8678",
     "func_801B87E4",
+    "func_801B8A08",
     "func_801B8E18",
     "func_801B8E40",
     "func_801B8EB4",
@@ -2875,6 +2884,7 @@
     "func_801BF288",
     "func_801BF33C",
     "func_801BF3EC",
+    "func_801BF4A8",
     "func_801BF59C",
     "func_801BF638",
     "func_801BF6F8",
@@ -2955,14 +2965,10 @@
     {
       "function": "gl_Genld",
       "reason": "Isolating extra bodies did not produce one compilable entry; preserve assembly."
-    },
-    {
-      "function": "func_801B8A08",
-      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0xDDEDA (in or after func_801B8A08); sizes 12582912 vs 12582912\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1472,
+  "matched_app": 1476,
   "build_tools": {
     "build.py": "113bc48c717b50803767b7143e9acbf4cfc1397d99bcad9f388220f96d98ba0b",
     "export_entry.py": "b9a1d2bd6f68acdcd02e39216b566da1254bc6c2b4eb8e859d464434e7e19649"

@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80035864(s32, s32);                    /* extern */
 M2C_UNK func_800358BC(s32, s32);                    /* extern */
-M2C_UNK func_800358D0(s32, M2C_UNK);                /* extern */
+void func_800358D0(void *, u8);                /* extern */
 M2C_UNK func_80035CD4(s32);                         /* extern */
 extern void *D_800DB5D0;
 
 void func_800349A0(s32 arg0, s32 arg1) {
     M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) | 0x8000);
-    func_800358D0(arg0, 1);
+    func_800358D0((void *)arg0, 1);
     func_80035864(arg0, arg1);
     func_800358BC(arg0, arg1);
     func_80035CD4(arg0);
