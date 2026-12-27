@@ -23453,6 +23453,21 @@
    "timeout": 20,
    "vram": 2149271572,
    "function": "func_801B4814"
+  },
+  "278072:2147758648": {
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips1",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "vram": 2147758648,
+   "function": "func_80043238"
   }
  },
  "gp": 0,
@@ -39735,7 +39750,9 @@
    "seg": "main",
    "vram": 2147758648,
    "rom": 278072,
-   "asm": "asm/nonmatchings/main/func_80043238.s"
+   "asm": "asm/nonmatchings/main/func_80043238.s",
+   "c": "src/main/func_80043238.c",
+   "own": {}
   },
   {
    "name": "func_80043260",

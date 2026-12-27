@@ -1,28 +1,75 @@
 #include "decompdecomp_sync_7c01c817098e0f44779c.h"
 #line 1 "func.c"
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef union Transform64 {
+    s32 words[16];
+    s64 align;
+} Transform64;
 
-M2C_UNK func_80041524(M2C_UNK, s32);                /* extern */
-extern void *D_800DB5D0;
-extern s32 D_800DB5D4;
+typedef struct SceneState {
+    u8 pad00[0x40];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 pad58[0x30];
+    Transform64 transform;
+} SceneState;
+
+typedef struct { s32 words[16]; } Block64;
+
+typedef struct SceneObject SceneObject;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Offset;
+
+typedef union {
+    struct {
+        u8 pad00[8];
+        f64 offsetX;
+        f64 offsetY;
+        f64 offsetZ;
+        u8 pad20[0x10];
+        f64 x;
+        f64 y;
+        f64 z;
+        s16 selected;
+    } owner;
+    struct {
+        Block64 block;
+        u8 pad40[8];
+        const u8 *selectors;
+        u8 pad4C[4];
+        u32 firstMask;
+        u32 secondMask;
+        u8 pad58[8];
+        u8 perSlot[4];
+        u8 pad64[5];
+        u8 total;
+    } child;
+} ScenePayload;
+
+struct SceneObject {
+    union {
+        SceneState state;
+        struct {
+            void (*step)(void);
+            u8 pad04[8];
+            SceneObject *child;
+        } links;
+    } header;
+    u8 padC8[0x58];
+    ScenePayload payload;
+};
+
+extern SceneObject *D_800DB5D0;
+extern SceneObject *D_800DB5D4;
+void func_80041524(s16, u32 *);
 
 void func_800414E8(void) {
-    s32 temp_v0;
-
-    temp_v0 = M2C_FIELD(D_800DB5D0, s32 *, 0xC);
-    D_800DB5D4 = temp_v0;
-    func_80041524(5, D_800DB5D4 + 0x174);
+    SceneObject *child = D_800DB5D0->header.links.child;
+    D_800DB5D4 = child;
+    func_80041524(5, &D_800DB5D4->payload.child.secondMask);
 }
 

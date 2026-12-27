@@ -10,7 +10,7 @@ extern s32 * D_800DB5D0;
 extern u8 D_8000172C[];
 
 void func_800431F4(void); /* matched callee */
-M2C_UNK func_80043238(s16);                         /* extern */
+void func_80043238(s16);                         /* extern */
 
 void func_801ABD9C(void) {
     D_800DB3D8 &= 0x7F;
@@ -18,3 +18,4 @@ void func_801ABD9C(void) {
     func_800431F4();
     *D_800DB5D0 = &D_8000172C;
 }
+
