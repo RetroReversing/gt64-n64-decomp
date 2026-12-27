@@ -3821,15 +3821,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63e27930f6da1c83c18db46dbf14430b94dff0cdb52db8bf083d8a640d68ff88"
  },
  {
-  "function": "func_80029DFC",
-  "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950024.068203,
-  "score_before": 1410,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a0496d6b69918ec01ab4325282d215727cd3b9fed22e3e1a79771a6aa04563a6"
- },
- {
   "function": "func_80028FEC",
   "text": "Profile probe: this saved C scores 480 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8823,15 +8814,6 @@
   "score_before": 1365,
   "score_after": 875,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63e27930f6da1c83c18db46dbf14430b94dff0cdb52db8bf083d8a640d68ff88"
- },
- {
-  "function": "func_80029DFC",
-  "text": "Not matched. Under the project profile the best is 1360 (revision f5eacd910a1e25c440bf). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the same C scores 200 (96.4%), with one instruction off: target has `andi $a1, $zero, 0xffff` for the 2nd argument of func_80026DEC; candidate gives `move $a1, $zero`. Helpful: u16 store of 0xFFFF, *(s16*)+0xC = 0, *(s32**)D_800DB5D0 = &func_80029ED8. Tried: `0 & 0xFFFF` and a zero local masked to 16 bits; both fold to move. Untested: a u16 argument from a runtime-zero field, or a different prototype for func_80026DEC.",
-  "by": "claude-haiku-179",
-  "created_at": 1798048227.163713,
-  "score_before": 1410,
-  "score_after": 1360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a0496d6b69918ec01ab4325282d215727cd3b9fed22e3e1a79771a6aa04563a6"
  },
  {
   "function": "func_80020F80",
@@ -17047,15 +17029,6 @@
   "score_before": 3395,
   "score_after": 985,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5765a472e3e0219121e0dff8ca3b6bf1616e83e489872b9d6f15811ca3014aa5"
- },
- {
-  "function": "func_80029DFC",
-  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127439.801415,
-  "score_before": 1360,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a0496d6b69918ec01ab4325282d215727cd3b9fed22e3e1a79771a6aa04563a6"
  },
  {
   "function": "func_8001817C",
@@ -28355,5 +28328,32 @@
   "score_before": 415,
   "score_after": 195,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99e3d9b243a021c8c31ea8e6da1be1793cfe409eca052aeff197d02366e0d8fa"
+ },
+ {
+  "function": "func_80029DFC",
+  "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950024.068203,
+  "score_before": 1410,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a0496d6b69918ec01ab4325282d215727cd3b9fed22e3e1a79771a6aa04563a6"
+ },
+ {
+  "function": "func_80029DFC",
+  "text": "Not matched. Under the project profile the best is 1360 (revision f5eacd910a1e25c440bf). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the same C scores 200 (96.4%), with one instruction off: target has `andi $a1, $zero, 0xffff` for the 2nd argument of func_80026DEC; candidate gives `move $a1, $zero`. Helpful: u16 store of 0xFFFF, *(s16*)+0xC = 0, *(s32**)D_800DB5D0 = &func_80029ED8. Tried: `0 & 0xFFFF` and a zero local masked to 16 bits; both fold to move. Untested: a u16 argument from a runtime-zero field, or a different prototype for func_80026DEC.",
+  "by": "claude-haiku-179",
+  "created_at": 1798048227.163713,
+  "score_before": 1410,
+  "score_after": 1360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a0496d6b69918ec01ab4325282d215727cd3b9fed22e3e1a79771a6aa04563a6"
+ },
+ {
+  "function": "func_80029DFC",
+  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127439.801415,
+  "score_before": 1360,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a0496d6b69918ec01ab4325282d215727cd3b9fed22e3e1a79771a6aa04563a6"
  }
 ]

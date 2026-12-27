@@ -16,7 +16,7 @@ void func_80029DFC(void) {
     *(s8 *)((s8 *)temp_s0 + 1) = 0;
     *(s32 *)((s8 *)temp_s0 + 0x10) = *(s32 *)((s8 *)D_80162750 + 0x14);
     *(u16 *)((s8 *)temp_s0 + 0xE) = *(u16 *)((s8 *)D_80162750 + 0x58);
-    func_80026DEC(temp_s0, 0);
+    func_80026DEC(temp_s0, *(u16 *)((s8 *)temp_s0 + 0xC));
     func_800276E4(temp_s0);
     func_80028604(temp_s0, func_80031B90((s16) *(u16 *)((s8 *)D_800DB5D0 + 0x22)));
     if (*(s16 *)((s8 *)temp_s0 + 8) < 0) {
