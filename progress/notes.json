@@ -15819,15 +15819,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:494fd3db40452004df08643e6057fbffae2da10ad472c8567486201bb58efdfe"
  },
  {
-  "function": "func_801AC6CC",
-  "text": "Best 2420 (36.3%). Source: pointer p=*(u8**)0x800DB5D0; if (*(s16*)(p+0x120)==0) { *(s16*)0x800E8870=0; if (*(u16*)0x80162D78!=0x1234){*(s16*)0x80162CE8=3; *(s16*)0x80162CA8=3;} *(void(**)(void))p=func_801ABDF0; } e = D_80093850 + *(u16*)0x80093790*8; func_8000CF80(*(s32*)(e+0x1068), *(s16*)(e+0x106C), *(s16*)(e+0x106E), 6, 9). Tried: ido-5.3 -O2 -mips1 (2415, no better); extern globals for 0x80162D78/0x800E8870 (worse, 3165, symbol mapping mismatched raw addresses); int-cast function-pointer store (2420, lui/ori instead of lui/addiu, no gain). Remaining diff: target's prologue/scheduling; target loads 0x800DB5D0 via lui 0x800E with lw; ours uses t6; target computes 0x801ABDF0 as lui 0x801B + addiu -0x4210 (symbol form), and the 0x80093790/0x80093850 index is loaded in the fallthrough after the if. Next step: try ordering the fallthrough e-computation with raw base (lui 0x8009 + addiu 0x3850) and a separate pointer to the 0x2CE8 store to get the shared-constant-3 register pattern.",
-  "by": "claude-haiku-178",
-  "created_at": 1798096011.800916,
-  "score_before": 2525,
-  "score_after": 2420,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ccbeca64ee9dde307232ccd78369a4188fd848e82668c1f136eb7bed9306fa90"
- },
- {
   "function": "func_801A61B8",
   "text": "Best default-profile 2900 (revision 6dd92c88b40969a3a421): typedef struct { s32 a; s32 b; } S8; extern S8 D_801C05B0; extern u16 D_8015FD80[2]; body: S8 sp18; sp18 = D_801C05B0; D_800E884C = 1; D_8015FC38 = ((s16 *)&sp18)[D_8015FD80[1]]; D_8015FC3A = D_8015FD80[0]; D_800E8835 = 2; func_8000BFE8(); func_800017B4(0x4000, 0x4FFF); *D_800DB5D0 = func_8000172C; with extern void **D_800DB5D0. The 8-byte struct copy gives the lw/sw pairs and the 0x20 frame (sp18 at 0x18) as the target does. Per-word copy (3950) was worse. Remaining: target computes the D_8015FD80 base (lui 0x8016 / addiu -0x280) before the D_800E884C store and keeps it in $v1; ours recomputes it after. Register choices differ throughout. The target shows no nop after its loads, so this is probably the default profile; judge with default. Next step: try local repairs on the register/order of the D_8015FD80 accesses, or write the two u16 reads through one pointer p = D_8015FD80 (u16 *p) before the D_800E884C store.",
   "by": "claude-haiku-179",
@@ -17005,14 +16996,6 @@
   "score_before": 995,
   "score_after": 435,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bceccb2f7967fe55bad90c00a216dd15543cb6bb2c69afffd6b08497ad78e56a"
- },
- {
-  "function": "func_801AC6CC",
-  "text": "Profile probe: this saved C scores 1825 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127412.8283808,
-  "score_before": 2420,
-  "score_after": 1825
  },
  {
   "function": "func_8001CE30",
@@ -24931,15 +24914,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
  },
  {
-  "function": "func_801AC6CC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2465 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 2770 under its own settings (the saved C: 1620); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304540.2790341,
-  "score_before": 1620,
-  "score_after": 2465,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ccbeca64ee9dde307232ccd78369a4188fd848e82668c1f136eb7bed9306fa90"
- },
- {
   "function": "func_8000907C",
   "text": "Profile probe: this saved C scores 695 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30729,15 +30703,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:47816a03f606710da3046374e955b6fb1f503e7e2a1fa217a1975e74e17be056"
  },
  {
-  "function": "func_801AC6CC",
-  "text": "Saved 1110\u2192515 by restoring D_80162CE8=3 and correcting D_80162CA8=3 under target u16 0x1234 comparison, removing duplicate D_800E8870 store, and typing known globals. Remaining target uses explicit address carrier for D_80162CE8 plus 13 registers; no meaningful need for artificial local discovered.",
-  "by": "manual-c76ac4f6f0754f0c",
-  "created_at": 1798338697.945636,
-  "score_before": 1110,
-  "score_after": 515,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ccbeca64ee9dde307232ccd78369a4188fd848e82668c1f136eb7bed9306fa90"
- },
- {
   "function": "func_801B0404",
   "text": "Target ignores input registers and computes signed remainder of D_8015FC40 by 600000, then remainder by 10000, using quotient/multiply/subtract with compiler division guards. Replacing unrelated interpolation draft with this calculation saved 1385\u219285 under IDO 5.3 -O2 -mips1; target and candidate both 40 instructions, 17 register rows remain. Literal `%` spelling scores 3135. Existing loop_weight_scope inserted one-shot do/while fence and scored 65, but that fence has no semantic role and was not submitted. No profile change.",
   "by": "manual-cee9fa0f2ff84014",
@@ -31775,5 +31740,40 @@
   "score_before": 3472,
   "score_after": 310,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
+ },
+ {
+  "function": "func_801AC6CC",
+  "text": "Best 2420 (36.3%). Source: pointer p=*(u8**)0x800DB5D0; if (*(s16*)(p+0x120)==0) { *(s16*)0x800E8870=0; if (*(u16*)0x80162D78!=0x1234){*(s16*)0x80162CE8=3; *(s16*)0x80162CA8=3;} *(void(**)(void))p=func_801ABDF0; } e = D_80093850 + *(u16*)0x80093790*8; func_8000CF80(*(s32*)(e+0x1068), *(s16*)(e+0x106C), *(s16*)(e+0x106E), 6, 9). Tried: ido-5.3 -O2 -mips1 (2415, no better); extern globals for 0x80162D78/0x800E8870 (worse, 3165, symbol mapping mismatched raw addresses); int-cast function-pointer store (2420, lui/ori instead of lui/addiu, no gain). Remaining diff: target's prologue/scheduling; target loads 0x800DB5D0 via lui 0x800E with lw; ours uses t6; target computes 0x801ABDF0 as lui 0x801B + addiu -0x4210 (symbol form), and the 0x80093790/0x80093850 index is loaded in the fallthrough after the if. Next step: try ordering the fallthrough e-computation with raw base (lui 0x8009 + addiu 0x3850) and a separate pointer to the 0x2CE8 store to get the shared-constant-3 register pattern.",
+  "by": "claude-haiku-178",
+  "created_at": 1798096011.800916,
+  "score_before": 2525,
+  "score_after": 2420,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ccbeca64ee9dde307232ccd78369a4188fd848e82668c1f136eb7bed9306fa90"
+ },
+ {
+  "function": "func_801AC6CC",
+  "text": "Profile probe: this saved C scores 1825 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127412.8283808,
+  "score_before": 2420,
+  "score_after": 1825
+ },
+ {
+  "function": "func_801AC6CC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2465 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 2770 under its own settings (the saved C: 1620); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304540.2790341,
+  "score_before": 1620,
+  "score_after": 2465,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ccbeca64ee9dde307232ccd78369a4188fd848e82668c1f136eb7bed9306fa90"
+ },
+ {
+  "function": "func_801AC6CC",
+  "text": "Saved 1110\u2192515 by restoring D_80162CE8=3 and correcting D_80162CA8=3 under target u16 0x1234 comparison, removing duplicate D_800E8870 store, and typing known globals. Remaining target uses explicit address carrier for D_80162CE8 plus 13 registers; no meaningful need for artificial local discovered.",
+  "by": "manual-c76ac4f6f0754f0c",
+  "created_at": 1798338697.945636,
+  "score_before": 1110,
+  "score_after": 515,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ccbeca64ee9dde307232ccd78369a4188fd848e82668c1f136eb7bed9306fa90"
  }
 ]
