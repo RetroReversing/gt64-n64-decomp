@@ -4532,15 +4532,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
  },
  {
-  "function": "func_800383F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 625 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 2080 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950049.736755,
-  "score_before": 2080,
-  "score_after": 625,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76988970105ca23b8c2637da2203b47a9baef9a66d72cfc1f50693c76a0fb86c"
- },
- {
   "function": "func_80022B64",
   "text": "Profile probe: this saved C scores 1780 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9948,15 +9939,6 @@
   "created_at": 1798050851.3120909,
   "score_before": 1180,
   "score_after": 1180
- },
- {
-  "function": "func_800383F0",
-  "text": "Best saved is 2080 (rev 8b71d361d1c970997e2a). Target loads the f64 at 0x158 as two lwc1 words (0x15c -> $f0, 0x158 -> $f1), where the candidate emits one ldc1. Target also keeps arg2 in $f14 (mtc1 $a2,$f14), while the candidate puts it in $f12. Target frame is 0x18; the union variant used 0x40. Tried: local repairs on 8b71d361d1c970997e2a (families 1-6): none beat 2080; variant with D_800AB9E0 as array scored 2530. Tried: union {f64; struct{f32 hi,lo}} read of the field: 2485, worse, with stack spills and a 0x40 frame. Next step: test whether the field is read through a struct of two f32 members at 0x158/0x15c (not a union) so the double load is split, then check the 0x18 frame before register work.\n(The best attempt is now C that does what the game does, score 2080: the lower-scoring C before it doesn't.)\nunion-based two-word read of the f64 field, plus local repairs families 1-6\nunion variant scored 2485 (worse than 2080); local repairs no better than baseline",
-  "by": "claude-haiku-179",
-  "created_at": 1798050862.7210429,
-  "score_before": 2080,
-  "score_after": 2080,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76988970105ca23b8c2637da2203b47a9baef9a66d72cfc1f50693c76a0fb86c"
  },
  {
   "function": "func_80022B64",
@@ -29975,15 +29957,6 @@
   "score_after": 485
  },
  {
-  "function": "func_800383F0",
-  "text": "Saved 475 -> 100 by parameter_copy_drop; FP arithmetic order unchanged. Remaining 20 FP register rows. Retyping scalar D_800AB9E0 as array scored 95 but no array evidence, not submitted. prove_chain hit 400 cap with 627 children unjudged.",
-  "by": "manual-8caebdfb4f7f4022",
-  "created_at": 1798331961.929631,
-  "score_before": 475,
-  "score_after": 100,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76988970105ca23b8c2637da2203b47a9baef9a66d72cfc1f50693c76a0fb86c"
- },
- {
   "function": "func_80033794",
   "text": "Saved 575 reproduces under IDO 5.3 and 7.1 O2 MIPS I, but omits a real double store. Target writes the second complementary weight at 0x1CC/0x1C8 before the transient f32 sum at 0x1AC and the second scaled result at 0x1BC/0x1B8. The final f32 write to 0x1AC reads offset 0 of the nested rates record, and both f32 writes must remain. The second divide starts before the first product/store group in the target. Restoring the omitted store in the draft scores 2365 under both profiles. Best faithful candidate scored 1410 under current IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul with 6 register, 2 operand, 11 reorder, 6 insertion and 4 deletion annotations. It still issues the second divide later than target. Six tail-store orderings scored 1410 to 2365; early quotient/result staging and record typing gave 2365. A shared f32 one constant gives 2060. Compound subtract, register qualifiers, scopes, and named float conversion compile identically to 1410. Nested weight-store assignments scored 1410 or 1415; storing the scale as f32 and promoting each use scored 3840. No candidate submitted. Compare compiler output before and after as1 scheduling for the two divisions and the two double literal halves.\n\nBest faithful isolated candidate follows.\n\n\ntypedef struct {\n    f32 output;\n    f32 scale;\n} Rates;\n\ntypedef struct {\n    u8 pad00[4];\n    Rates *rates;\n    u8 pad08[0x18];\n    f64 first;\n    u8 pad28[0xA0];\n    f64 second;\n    u8 padD0[0xDC];\n    f32 output;\n    f64 first_scaled;\n    f64 second_scaled;\n    f64 first_weight;\n    f64 second_weight;\n} State;\n\nvoid func_80033794(State *state) {\n    f64 first = state->first;\n    f64 second = state->second;\n    Rates *rates = state->rates;\n    f64 scale = rates->scale;\n    f64 total = first + second;\n    f64 first_weight = 1.0 - first / total;\n    f64 second_weight;\n\n    state->first_weight = first_weight;\n    state->first_scaled = scale * first_weight;\n    second_weight = 1.0 - second / total;\n    state->second_weight = second_weight;\n    state->second_scaled = scale * second_weight;\n    state->output = (f32) total;\n    state->output = rates->output;\n}",
   "by": "manual-4de8930eb4ef42b1",
@@ -30337,5 +30310,32 @@
   "score_before": 1267,
   "score_after": 745,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c4d2dc663dcafee9aa3f05d109d594b0fae3d3c7c9a672a225104a044fabf77"
+ },
+ {
+  "function": "func_800383F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 625 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 2080 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950049.736755,
+  "score_before": 2080,
+  "score_after": 625,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76988970105ca23b8c2637da2203b47a9baef9a66d72cfc1f50693c76a0fb86c"
+ },
+ {
+  "function": "func_800383F0",
+  "text": "Best saved is 2080 (rev 8b71d361d1c970997e2a). Target loads the f64 at 0x158 as two lwc1 words (0x15c -> $f0, 0x158 -> $f1), where the candidate emits one ldc1. Target also keeps arg2 in $f14 (mtc1 $a2,$f14), while the candidate puts it in $f12. Target frame is 0x18; the union variant used 0x40. Tried: local repairs on 8b71d361d1c970997e2a (families 1-6): none beat 2080; variant with D_800AB9E0 as array scored 2530. Tried: union {f64; struct{f32 hi,lo}} read of the field: 2485, worse, with stack spills and a 0x40 frame. Next step: test whether the field is read through a struct of two f32 members at 0x158/0x15c (not a union) so the double load is split, then check the 0x18 frame before register work.\n(The best attempt is now C that does what the game does, score 2080: the lower-scoring C before it doesn't.)\nunion-based two-word read of the f64 field, plus local repairs families 1-6\nunion variant scored 2485 (worse than 2080); local repairs no better than baseline",
+  "by": "claude-haiku-179",
+  "created_at": 1798050862.7210429,
+  "score_before": 2080,
+  "score_after": 2080,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76988970105ca23b8c2637da2203b47a9baef9a66d72cfc1f50693c76a0fb86c"
+ },
+ {
+  "function": "func_800383F0",
+  "text": "Saved 475 -> 100 by parameter_copy_drop; FP arithmetic order unchanged. Remaining 20 FP register rows. Retyping scalar D_800AB9E0 as array scored 95 but no array evidence, not submitted. prove_chain hit 400 cap with 627 children unjudged.",
+  "by": "manual-8caebdfb4f7f4022",
+  "created_at": 1798331961.929631,
+  "score_before": 475,
+  "score_after": 100,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76988970105ca23b8c2637da2203b47a9baef9a66d72cfc1f50693c76a0fb86c"
  }
 ]
