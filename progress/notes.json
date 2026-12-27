@@ -6224,15 +6224,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:654c8bed5a4624e4ccb1c1fac54e968fbdc9e21f254fa641014dc8a8bc81ea67"
  },
  {
-  "function": "func_8003C048",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6655 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 10908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950143.1539872,
-  "score_before": 10908,
-  "score_after": 6655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8107566636cc159edbac444a6cf58d2adcaf4aa6374099a818dad82ad8398341"
- },
- {
   "function": "func_80006160",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 19112 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 21890 under its own settings (the saved C: 16180); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11510,14 +11501,6 @@
   "score_after": 10237
  },
  {
-  "function": "func_8003C048",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Profile confirmed: the cleaned draft (without the __repair_home0 hack) scores 6655 (61%) under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Remaining diff: the target keeps arg1 in a stack slot (swc1 $f12,0x1c($sp)) across the func_80031B54 call and reloads it for the final compare; ours keeps it in callee-saved $f20. Target frame is 0x18 (saves $ra and $a0 at 0x14/0x18); ours is 0x20. Tried: taking &arg1 to force a stack home: 11255 (worse, the prologue and switch both change). Next step: keep arg1 as a plain value but store it to a local (f32 saved = arg1) before the switch, so the call-live copy lives in a stack slot; leave the &arg1 form out.",
-  "by": "claude-haiku-179",
-  "created_at": 1798054930.116707,
-  "score_before": 10908,
-  "score_after": 10908
- },
- {
   "function": "func_8003F110",
   "text": "[Released without compiling it once; notes not checked by a compile.] Profile confirmed: a cleaned rewrite of the draft (typed struct pointers replaced with explicit casts, arg1 kept as s32 *, D_80094CBC/D_80094C80/D_80094CE0 as s32) scores 5365 (69%) under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. That beats the saved 6840 under the same profile, so use it as the start. Remaining diff: 89 regalloc rows; the target keeps arg0's m4 and arg2 in $s7/$fp (sra of arg2 stored through arg0 as s16 before the loop), and the D_800E8868 index is computed as 8*idx-8 in the target, ours uses sll 4 then sll 5. The target's loop variable ordering differs (var_s4/var_s5 vs ours).",
   "by": "claude-haiku-179",
@@ -13376,14 +13359,6 @@
   "score_after": 24379
  },
  {
-  "function": "func_8003C048",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the cleaned draft (no __repair_home0 hack, arg0 & 0xFFFF) scores 6655 (61%), confirmed with try_compiler. Mismatch: target frame is 0x18 with sw $a0,0x18($sp) and sw $ra,0x14($sp); arg1 arrives in $f12 (mtc1 $a1,$f12) and is spilled to 0x1c($sp) before each func_80031B54 call and reloaded (lwc1 $f12,0x1c) after. Our build keeps arg1 in callee-saved $f20 (frame 0x20, extra sdc1/swc1 saves). Tried under mips1: __repair_home0 hack on arg0 -> 6970 (worse); copying arg1 to a local 'saved' before the switch -> 6655 (unchanged). Earlier agent: address-taken arg1 -> 11255 (worse). Under the function's own mips2 profile the best is 10908, which is not the target profile. Next step (untested): find a source shape where arg1 is consumed as a call argument but not live across calls in a register, e.g. a helper macro so each case re-reads a stack-homed arg1 with the frame size 0x18; or test compiler_experiments for -mips1 vs -O1 on the spill pattern.",
-  "by": "claude-haiku-178",
-  "created_at": 1798059264.121557,
-  "score_before": 10908,
-  "score_after": 10908
- },
- {
   "function": "func_800194EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The saved C (with `s32 D_80160438[]` indexed as an array) scores 1844 (93.8%) under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Remaining diffs are almost all register allocation (98 regalloc rows). The target keeps temp_v0_2 in $a3 (`move $a3,$v0`, `sll $t1,$a3,2`) and spills it to 0x3c($sp). Mine keeps it in $a2 and spills to 0x2c. Removing sp2C (passing temp_a2 straight to func_80044734) made it worse (2176, frame 0x38 vs 0x40). Next: make temp_v0_2 the array index for D_80160438 and keep sp3C as its own stack slot, so that the frame grows by 0x10.",
   "by": "claude-haiku-179",
@@ -14158,15 +14133,6 @@
   "score_before": 9775,
   "score_after": 9775,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:71ecdc0072ea5528bf6e39866328ac3598f88f43ce633c4aef653fa51bdb7aa4"
- },
- {
-  "function": "func_8003C048",
-  "text": "Not matched. Saved best remains the handoff draft (10908 under mips2; 6655 under ido-7.1 -g3 -O2 -mips1). This session's resubmission of the cleaned C (no __repair_home0) under the function's mips2 profile scores 11006 (not better). Linker check on this candidate: the jump table jtbl_800ABC50 entries differ from ROM (ours 80 03 c2 4c / c1 64 / c0 f0 / c2 c0 / c0 7c / c1 d8; ROM 80 03 c2 10 / c1 48 / c0 e4 / c2 74 / c0 80 / c1 ac). So the case-block addresses (the case order of the 6-entry switch on temp_t6) do not line up, and the stack layout differs (target frame 0x18 with sw $a0 at 0x18 and arg1 spilled at 0x1c, ours 0x20 with sdc1 $f20). Untested next step: under -g3 -O2 -mips1 only, check whether the switch cases should be written in ROM order (case 0 first) so the case blocks land at the table addresses, and keep arg1 in a stack slot as the handoff suggested.",
-  "by": "claude-haiku-179",
-  "created_at": 1798060588.027796,
-  "score_before": 10908,
-  "score_after": 10908,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8107566636cc159edbac444a6cf58d2adcaf4aa6374099a818dad82ad8398341"
  },
  {
   "function": "func_8001D544",
@@ -19519,15 +19485,6 @@
   "score_before": 8872,
   "score_after": 6532,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:296a270e98562e8440986c262d4cea90f41f9a7d69de6a6978024dc0c9e5f38b"
- },
- {
-  "function": "func_8003C048",
-  "text": "Profile probe: the attempt kept under another profile scores 6655 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 10908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127558.853687,
-  "score_before": 10908,
-  "score_after": 6655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8107566636cc159edbac444a6cf58d2adcaf4aa6374099a818dad82ad8398341"
  },
  {
   "function": "func_80003DC8",
@@ -26969,15 +26926,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c856ae3b135d03ba5124e90db04632f009ea0975472278ef40a19e524f8e7e89"
  },
  {
-  "function": "func_8003C048",
-  "text": "Profile probe: this saved C scores 4015 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 6983 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305144.4638321,
-  "score_before": 6983,
-  "score_after": 4015,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8107566636cc159edbac444a6cf58d2adcaf4aa6374099a818dad82ad8398341"
- },
- {
   "function": "func_80009AA0",
   "text": "Profile probe: this saved C scores 1287 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3140 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31275,5 +31223,57 @@
   "score_before": 1535,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
+ },
+ {
+  "function": "func_8003C048",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6655 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 10908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950143.1539872,
+  "score_before": 10908,
+  "score_after": 6655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8107566636cc159edbac444a6cf58d2adcaf4aa6374099a818dad82ad8398341"
+ },
+ {
+  "function": "func_8003C048",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Profile confirmed: the cleaned draft (without the __repair_home0 hack) scores 6655 (61%) under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Remaining diff: the target keeps arg1 in a stack slot (swc1 $f12,0x1c($sp)) across the func_80031B54 call and reloads it for the final compare; ours keeps it in callee-saved $f20. Target frame is 0x18 (saves $ra and $a0 at 0x14/0x18); ours is 0x20. Tried: taking &arg1 to force a stack home: 11255 (worse, the prologue and switch both change). Next step: keep arg1 as a plain value but store it to a local (f32 saved = arg1) before the switch, so the call-live copy lives in a stack slot; leave the &arg1 form out.",
+  "by": "claude-haiku-179",
+  "created_at": 1798054930.116707,
+  "score_before": 10908,
+  "score_after": 10908
+ },
+ {
+  "function": "func_8003C048",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the cleaned draft (no __repair_home0 hack, arg0 & 0xFFFF) scores 6655 (61%), confirmed with try_compiler. Mismatch: target frame is 0x18 with sw $a0,0x18($sp) and sw $ra,0x14($sp); arg1 arrives in $f12 (mtc1 $a1,$f12) and is spilled to 0x1c($sp) before each func_80031B54 call and reloaded (lwc1 $f12,0x1c) after. Our build keeps arg1 in callee-saved $f20 (frame 0x20, extra sdc1/swc1 saves). Tried under mips1: __repair_home0 hack on arg0 -> 6970 (worse); copying arg1 to a local 'saved' before the switch -> 6655 (unchanged). Earlier agent: address-taken arg1 -> 11255 (worse). Under the function's own mips2 profile the best is 10908, which is not the target profile. Next step (untested): find a source shape where arg1 is consumed as a call argument but not live across calls in a register, e.g. a helper macro so each case re-reads a stack-homed arg1 with the frame size 0x18; or test compiler_experiments for -mips1 vs -O1 on the spill pattern.",
+  "by": "claude-haiku-178",
+  "created_at": 1798059264.121557,
+  "score_before": 10908,
+  "score_after": 10908
+ },
+ {
+  "function": "func_8003C048",
+  "text": "Not matched. Saved best remains the handoff draft (10908 under mips2; 6655 under ido-7.1 -g3 -O2 -mips1). This session's resubmission of the cleaned C (no __repair_home0) under the function's mips2 profile scores 11006 (not better). Linker check on this candidate: the jump table jtbl_800ABC50 entries differ from ROM (ours 80 03 c2 4c / c1 64 / c0 f0 / c2 c0 / c0 7c / c1 d8; ROM 80 03 c2 10 / c1 48 / c0 e4 / c2 74 / c0 80 / c1 ac). So the case-block addresses (the case order of the 6-entry switch on temp_t6) do not line up, and the stack layout differs (target frame 0x18 with sw $a0 at 0x18 and arg1 spilled at 0x1c, ours 0x20 with sdc1 $f20). Untested next step: under -g3 -O2 -mips1 only, check whether the switch cases should be written in ROM order (case 0 first) so the case blocks land at the table addresses, and keep arg1 in a stack slot as the handoff suggested.",
+  "by": "claude-haiku-179",
+  "created_at": 1798060588.027796,
+  "score_before": 10908,
+  "score_after": 10908,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8107566636cc159edbac444a6cf58d2adcaf4aa6374099a818dad82ad8398341"
+ },
+ {
+  "function": "func_8003C048",
+  "text": "Profile probe: the attempt kept under another profile scores 6655 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 10908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127558.853687,
+  "score_before": 10908,
+  "score_after": 6655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8107566636cc159edbac444a6cf58d2adcaf4aa6374099a818dad82ad8398341"
+ },
+ {
+  "function": "func_8003C048",
+  "text": "Profile probe: this saved C scores 4015 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 6983 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305144.4638321,
+  "score_before": 6983,
+  "score_after": 4015,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8107566636cc159edbac444a6cf58d2adcaf4aa6374099a818dad82ad8398341"
  }
 ]
