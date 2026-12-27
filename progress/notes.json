@@ -3983,15 +3983,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0ea0cc772ca2ff2bf449ba29d7ba5d2f793035c848df42f072c93889883dc6b"
  },
  {
-  "function": "func_80018020",
-  "text": "Profile probe: this saved C scores 670 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950037.747218,
-  "score_before": 1065,
-  "score_after": 670,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
- },
- {
   "function": "func_80021E80",
   "text": "Profile probe: this saved C scores 630 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4535 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8802,15 +8793,6 @@
   "score_before": 6260,
   "score_after": 4800,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:050975c9a6a9d12261f4a7a516138c9c58112357f8080292d9915728482db364"
- },
- {
-  "function": "func_80018020",
-  "text": "Best is revision 1285b608a03a66639925, score 676 at project -mips2. Change from the draft: sp18 = (s16)(*(u16*)(D_800DB5D0+0x22) - 1) directly, which removed the spilled s16 temp (1065 -> 676). Tried and rejected: separate s16 temp_v1 used for both func_800434D8 args and copied to sp18 (1065). Remaining diff: target re-sign-extends once more (sra t0,a0,16; move a0,t0; move a1,t9) and spills the s32 at 0x18(sp), where mine spills at 0x1c. Register choice in the tail (lui/lw of D_800DB5D0, addiu 8 into t9 vs t1) is secondary. Next step: at the 676 revision, run compiler_experiments with ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the handoff says the saved C scored 670 under that profile, 8 of 12 neighbours built with it). If that profile is the real one, check whether the 676 source is exact there before reworking the spill.\nsp18 direct s16 cast; separate s16 temp_v1 copy\n676 (direct cast) vs 1065 (temp copy)",
-  "by": "claude-haiku-179",
-  "created_at": 1798049046.3754282,
-  "score_before": 1065,
-  "score_after": 676,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
  },
  {
   "function": "func_8000CE80",
@@ -16837,15 +16819,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
  },
  {
-  "function": "func_80018020",
-  "text": "Profile probe: this saved C scores 286 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 676 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127456.269106,
-  "score_before": 676,
-  "score_after": 286,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
- },
- {
   "function": "func_800434D8",
   "text": "Profile probe: this saved C scores 1770 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 3125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -21384,15 +21357,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4c6387aac4e821c041a74b9582823d77011c47f318310789457861baf88ab8bd"
  },
  {
-  "function": "func_80018020",
-  "text": "Profile probe: this saved C scores 286 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 676 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288436.428618,
-  "score_before": 676,
-  "score_after": 286,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
- },
- {
   "function": "func_800190F0",
   "text": "Profile probe: this saved C scores 40 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23967,15 +23931,6 @@
   "score_before": 4045,
   "score_after": 1075,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
- },
- {
-  "function": "func_80018020",
-  "text": "Profile probe: this saved C scores 286 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 676 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304648.708255,
-  "score_before": 676,
-  "score_after": 286,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
  },
  {
   "function": "func_801AA134",
@@ -28364,5 +28319,50 @@
   "score_before": 305,
   "score_after": 305,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2edd4a943767b429b7d3a77f02b86b68d4f1fbfea03c265c5ab4350939ab45df"
+ },
+ {
+  "function": "func_80018020",
+  "text": "Profile probe: this saved C scores 670 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950037.747218,
+  "score_before": 1065,
+  "score_after": 670,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
+ },
+ {
+  "function": "func_80018020",
+  "text": "Best is revision 1285b608a03a66639925, score 676 at project -mips2. Change from the draft: sp18 = (s16)(*(u16*)(D_800DB5D0+0x22) - 1) directly, which removed the spilled s16 temp (1065 -> 676). Tried and rejected: separate s16 temp_v1 used for both func_800434D8 args and copied to sp18 (1065). Remaining diff: target re-sign-extends once more (sra t0,a0,16; move a0,t0; move a1,t9) and spills the s32 at 0x18(sp), where mine spills at 0x1c. Register choice in the tail (lui/lw of D_800DB5D0, addiu 8 into t9 vs t1) is secondary. Next step: at the 676 revision, run compiler_experiments with ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the handoff says the saved C scored 670 under that profile, 8 of 12 neighbours built with it). If that profile is the real one, check whether the 676 source is exact there before reworking the spill.\nsp18 direct s16 cast; separate s16 temp_v1 copy\n676 (direct cast) vs 1065 (temp copy)",
+  "by": "claude-haiku-179",
+  "created_at": 1798049046.3754282,
+  "score_before": 1065,
+  "score_after": 676,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
+ },
+ {
+  "function": "func_80018020",
+  "text": "Profile probe: this saved C scores 286 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 676 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127456.269106,
+  "score_before": 676,
+  "score_after": 286,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
+ },
+ {
+  "function": "func_80018020",
+  "text": "Profile probe: this saved C scores 286 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 676 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288436.428618,
+  "score_before": 676,
+  "score_after": 286,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
+ },
+ {
+  "function": "func_80018020",
+  "text": "Profile probe: this saved C scores 286 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 676 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304648.708255,
+  "score_before": 676,
+  "score_after": 286,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
  }
 ]
