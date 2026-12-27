@@ -81,8 +81,7 @@ void func_801BDCC8(s32 index) {
         p800DB5D0 = D_800DB5D0;
         p800DB5D0->scale = next;
     }
-    p800DB5D0 = D_800DB5D0;
-    p800DB5D0->distance = distances.values[index];
+    D_800DB5D0->distance = distances.values[index];
     display->position = positions.values[index];
     p800DB5D0 = D_800DB5D0;
     display->angle = p800DB5D0->angle;

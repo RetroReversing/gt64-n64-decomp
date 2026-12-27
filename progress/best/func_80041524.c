@@ -1,114 +1,156 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef union Transform64 {
+    s32 words[16];
+    s64 align;
+} Transform64;
 
-M2C_UNK func_80041ACC(f32, void *, void *, f32, f32, f32); /* extern */
-M2C_UNK func_80041B7C(f32, void *, s16, M2C_UNK, f64, f64, f64, void *); /* extern */
-s32 guRandom(); /* extern */
-extern u8 D_80092DF0[];
-extern f64 D_800AD4E8;
-extern f64 D_800AD4F0;
-extern f64 D_800AD4F8;
-extern u8 *D_800DB5D0;
-extern u8 *D_800DB5D4;
-extern M2C_UNK func_8000172C;
-extern M2C_UNK func_80041888;
+typedef struct SceneState {
+    u8 pad00[0x40];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 pad58[0x30];
+    Transform64 transform;
+} SceneState;
 
-void func_80041524(s16 arg0, s32 *arg1) {
-    f32 sp60;
-    f32 sp5C;
-    f32 sp58;
-    u8 sp54;
-    void *sp50;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    f32 var_fa0;
-    f32 var_fv0;
-    f32 var_fv1;
-    s16 var_a2;
-    s16 var_v0;
-    s32 temp_a0;
-    s32 temp_a3;
-    s32 temp_hi;
-    s32 temp_v1;
-    void *temp_s0;
-    u8 *temp_t0;
-    void *temp_t7;
-    void *temp_v1_2;
+typedef struct { s32 words[16]; } Block64;
 
-    temp_a3 = *arg1;
-    var_v0 = 0;
-    var_a2 = 3;
-    temp_t0 = D_800DB5D4 + 0x120;
-loop_1:
-    temp_v1 = 8 >> var_v0;
-    if (temp_a3 & temp_v1) {
-        *arg1 = temp_a3 & ~temp_v1;
-    }
- else {
-        var_v0 += 1;
-        var_a2 = (var_a2 - 1) & 0xFFFF;
-        if (var_v0 < 4) {
-            goto loop_1;
+typedef struct SceneObject SceneObject;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Offset;
+
+typedef union {
+    struct {
+        u8 pad00[8];
+        f64 offsetX;
+        f64 offsetY;
+        f64 offsetZ;
+        u8 pad20[0x10];
+        f64 x;
+        f64 y;
+        f64 z;
+        s16 selected;
+    } owner;
+    struct {
+        Block64 block;
+        u8 pad40[8];
+        const u8 *selectors;
+        u8 pad4C[4];
+        u32 firstMask;
+        u32 secondMask;
+        u8 pad58[8];
+        u8 perSlot[4];
+        u8 pad64[5];
+        u8 total;
+    } child;
+} ScenePayload;
+
+struct SceneObject {
+    union {
+        SceneState state;
+        struct {
+            void (*step)(void);
+            u8 pad04[8];
+            SceneObject *child;
+        } links;
+    } header;
+    u8 padC8[0x58];
+    ScenePayload payload;
+};
+
+extern SceneObject *D_800DB5D0;
+extern SceneObject *D_800DB5D4;
+extern const Offset D_80092DF0[6][2];
+extern f64 D_800AD4E8, D_800AD4F0, D_800AD4F8;
+
+void func_8000172C(void);
+void func_80041888(void);
+s32 guRandom(void);
+void func_80041ACC(SceneState *, SceneState *, f32, f32, f32);
+void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
+
+void func_80041524(s16 mode, u32 *requested) {
+    ScenePayload *parentPayload;
+    SceneObject *owner;
+    ScenePayload *ownerPayload;
+    SceneObject *nested;
+    u32 mask;
+    s16 scanned;
+    u16 slot;
+    struct {
+        unsigned char top : 1;
+        unsigned char flipX : 1;
+        unsigned char flipY : 1;
+        unsigned char flipZ : 1;
+        unsigned char index : 4;
+    } selector;
+    s32 half;
+    f32 x, y, z;
+    s32 remainder;
+    f64 zJitter;
+
+    parentPayload = &D_800DB5D4->payload;
+    mask = *requested;
+    scanned = 0;
+    slot = 3;
+    do {
+        u32 bit = 8 >> scanned;
+        if (mask & bit) {
+            *requested = mask & ~bit;
+            break;
         }
-    }
-    if ((var_v0 == 4) || (temp_v1_2 = temp_t0 + var_a2, (((s32) M2C_FIELD(temp_t0, u8 *, 0x69) < 6) == 0)) || ((s32) M2C_FIELD(temp_v1_2, u8 *, 0x60) >= 3)) {
-        M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8000172C;
+        scanned++;
+        slot--;
+    } while (scanned < 4);
+    if (scanned == 4 || parentPayload->child.total >= 6 ||
+        parentPayload->child.perSlot[slot] >= 3) {
+        D_800DB5D0->header.links.step = func_8000172C;
         return;
     }
-    M2C_FIELD(D_800DB5D0, s16 *, 0x168) = var_a2;
-    sp54 = *(s32 *)(M2C_FIELD(temp_t0, s32 *, 0x48) + var_a2);
 
-    temp_a0 = (var_a2 >> 1) * 0xC;
+    owner = D_800DB5D0;
+    ownerPayload = &owner->payload;
+    ownerPayload->owner.selected = slot;
+    /* IDO places all selector fields in this first byte on big-endian MIPS. */
+    *(u8 *)&selector = parentPayload->child.selectors[slot];
+    half = slot >> 1;
+    parentPayload->child.perSlot[slot]++;
+    parentPayload->child.total++;
 
-*(signed char *) ((char *) (D_800DB5D0 + temp_a0) + 0x180) = (u8) (M2C_FIELD(temp_v1_2, u8 *, 0x0) + 1);
-    var_fv1 = *(D_80092DF0 + ((sp54 & 0xF) * 0x18) + temp_a0);
-    temp_s0 = D_800DB5D0 + 0x120;
-    if ((s32) sp54 & 0x40000000) {
-        var_fv1 = 0.0f - var_fv1;
+    x = D_80092DF0[selector.index][half].x;
+    if (selector.flipX) {
+        x = 0.0f - x;
     }
-    var_fa0 = (f32) ((f64) M2C_FIELD((D_80092DF0 + ((sp54 & 0xF) * 0x18) + temp_a0), f32 *, 4) - D_800AD4E8);
-    if ((s32) sp54 & 0x20000000) {
-        var_fa0 = 0.0f - var_fa0;
+    y = (f32)((f64)D_80092DF0[selector.index][half].y - D_800AD4E8);
+    if (selector.flipY) {
+        y = 0.0f - y;
     }
-    var_fv0 = (f32) ((f64) M2C_FIELD((D_80092DF0 + ((sp54 & 0xF) * 0x18) + temp_a0), f32 *, 8) - 2.0);
-    if ((s32) sp54 & 0x10000000) {
-        var_fv0 = 0.0f - var_fv0;
+    z = (f32)((f64)D_80092DF0[selector.index][half].z - 2.0);
+    if (selector.flipZ) {
+        z = 0.0f - z;
     }
-    sp50 = temp_t0;
-    sp58 = var_fv0;
-    sp60 = var_fv1;
-    sp5C = var_fa0;
-    temp_fv1 = (f32) ((f64) var_fv1 + (((f64) (f32) (guRandom(var_fa0, &D_80092DF0, temp_a0, D_80092DF0, var_a2, temp_a3) % 1800) * D_800AD4F0) - 9.0));
-    sp60 = temp_fv1;
-    temp_hi = guRandom() % 1000;
-    temp_t7 = M2C_FIELD(M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC), M2C_UNK **, 0xC);
 
+    remainder = guRandom() % 1800;
+    x = (f32)((f64)x + ((f64)(f32)remainder * D_800AD4F0 - 9.0));
+    remainder = guRandom() % 1000;
+    nested = D_800DB5D0->header.links.child->header.links.child;
+    D_800DB5D4 = nested;
 
-
-M2C_FIELD(temp_s0, f64 *, 0x34) = (f64) M2C_FIELD(temp_t7, f64 *, 0x40);
-D_800DB5D4 = temp_t7;
-
-    temp_fv0 = (f32) ((f64) var_fv0 + (((f64) (f32) temp_hi * D_800AD4F8) - 5.0));
-M2C_FIELD(temp_s0, f64 *, 0x30) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x48);
-    sp58 = ((f32) ((f64) var_fv0 + (((f64) (f32) temp_hi * D_800AD4F8) - 5.0)));
-    func_80041ACC(var_fa0, D_800DB5D0, D_800DB5D4, temp_fv1, var_fa0, temp_fv0);
-    func_80041B7C(var_fa0, arg0, arg0, 0.0, (f64) temp_fv1, (double) temp_fv1, (f64) temp_fv0, temp_t0);
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_80041888;
+    zJitter = (f64)(f32)remainder * D_800AD4F8;
+    ownerPayload->owner.x = nested->header.state.x;
+    nested = D_800DB5D4;
+    zJitter -= 5.0;
+    ownerPayload->owner.y = nested->header.state.y;
+    nested = D_800DB5D4;
+    zJitter = (f64)z + zJitter;
+    ownerPayload->owner.z = nested->header.state.z;
+    z = (f32)zJitter;
+    nested = D_800DB5D4;
+    owner = D_800DB5D0;
+    func_80041ACC(&owner->header.state, &nested->header.state, x, y, z);
+    func_80041B7C(ownerPayload, mode, (f64)x, (f64)y, (f64)z, &parentPayload->child.block);
+    D_800DB5D0->header.links.step = func_80041888;
 }

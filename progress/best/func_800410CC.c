@@ -1,112 +1,148 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef union Transform64 {
+    s32 words[16];
+    s64 align;
+} Transform64;
 
-typedef union Transform64 { s32 words[16]; s64 align; } Transform64;
-typedef struct SceneState { u8 pad00[0x40]; f64 x, y, z; u8 pad58[0x30]; Transform64 transform; } SceneState;
-typedef struct { s32 words[0x10]; } Block64;
+typedef struct SceneState {
+    u8 pad00[0x40];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 pad58[0x30];
+    Transform64 transform;
+} SceneState;
+
+typedef struct { s32 words[16]; } Block64;
+
+typedef struct SceneObject SceneObject;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Offset;
+
+typedef union {
+    struct {
+        u8 pad00[8];
+        f64 offsetX;
+        f64 offsetY;
+        f64 offsetZ;
+        u8 pad20[0x10];
+        f64 x;
+        f64 y;
+        f64 z;
+        s16 selected;
+    } owner;
+    struct {
+        Block64 block;
+        u8 pad40[8];
+        const u8 *selectors;
+        u8 pad4C[0x18];
+        u8 pending;
+        u8 running;
+    } child;
+} ScenePayload;
+
+struct SceneObject {
+    union {
+        SceneState state;
+        struct {
+            void (*step)(void);
+            u8 pad04[8];
+            SceneObject *child;
+        } links;
+    } header;
+    u8 padC8[0x58];
+    ScenePayload payload;
+};
+
+extern SceneObject *D_800DB5D0;
+extern SceneObject *D_800DB5D4;
+extern const Offset D_80092DF0[6][2];
+extern f64 D_800AD4E0;
+
+void func_8000172C(void);
+void func_80041360(void);
 void func_80041ACC(SceneState *, SceneState *, f32, f32, f32);
 void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
-extern s8 D_80092DF0[];
-extern f64 D_800AD4E0;
-extern M2C_UNK **D_800DB5D0;
-extern void *D_800DB5D4;
-extern M2C_UNK func_8000172C;
-extern M2C_UNK func_80041360;
 
 void func_800410CC(void) {
-    f32 sp64;
-    f32 sp60;
-    f32 sp5C;
-    u8 sp58;
-    void *sp54;
-    M2C_UNK **temp_s0;
-    f32 temp_fv1;
-    f32 var_fa0;
-    f32 var_fa1;
-    f32 var_fv1;
-    f64 var_fv0;
-    s16 var_a0;
-    s16 var_v1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    u8 temp_a1;
-    void *temp_t0;
-    void *temp_t5;
-    u8 *temp_t6;
+    SceneObject *owner = D_800DB5D0;
+    SceneObject *child = owner->header.links.child;
+    ScenePayload *childPayload;
+    ScenePayload *ownerPayload;
+    u8 pending;
+    u16 slot;
+    struct {
+        unsigned char top : 1;
+        unsigned char flipX : 1;
+        unsigned char flipY : 1;
+        unsigned char flipZ : 1;
+        unsigned char index : 4;
+    } selector;
+    u16 half;
+    f32 x, y, z;
+    f64 lift;
+    f64 zWide;
 
-    temp_t6 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
-    D_800DB5D4 = temp_t6;
-    temp_t0 = temp_t6 + 0x120;
-    temp_a1 = M2C_FIELD(temp_t0, u8 *, 0x64);
-    var_v1 = 0;
-    var_a0 = 0;
-loop_1:
-    temp_v0 = 1 << var_a0;
-    if (temp_a1 & temp_v0) {
-        M2C_FIELD(temp_t0, u8 *, 0x64) = (u8) (temp_a1 & ~temp_v0);
-        M2C_FIELD(temp_t0, u8 *, 0x65) = (u8) (M2C_FIELD(temp_t0, u8 *, 0x65) | temp_v0);
-    }
- else {
-        var_a0 = (var_v1 + 1) & 0xFFFF;
-        var_v1 = var_a0;
-
-        if (var_a0 < 4) {
-            goto loop_1;
+    D_800DB5D4 = child;
+    childPayload = &child->payload;
+    pending = childPayload->child.pending;
+    slot = 0;
+    do {
+        u32 mask = 1U << slot;
+        if (pending & mask) {
+            /* Read both masks before publishing either update. */
+            u8 running = childPayload->child.running;
+            childPayload->child.pending = pending & ~mask;
+            childPayload->child.running = running | mask;
+            owner = D_800DB5D0;
+            break;
         }
-    }
-    if (var_a0 == 4) {
-        M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8000172C;
+        slot++;
+    } while (slot < 4);
+    if (slot == 4) {
+        owner->header.links.step = func_8000172C;
         return;
     }
-    temp_s0 = (M2C_UNK **)((u8 *)D_800DB5D0 + 0x120);
-    M2C_FIELD(temp_s0, s16 *, 0x48) = var_a0;
-    sp58 = *(u8 *)(M2C_FIELD(temp_t0, u8 **, 0x48) + var_v1);
-    temp_v0_2 = (var_a0 >> 1) * 0xC;
-    var_fa1 = *(f32 *)(D_80092DF0 + ((sp58 & 0xF) * 0x18) + temp_v0_2);
-    if (sp58 & 0x40) {
-        var_fa1 = 0.0f - var_fa1;
+
+    ownerPayload = &owner->payload;
+    ownerPayload->owner.selected = slot;
+    /* IDO places all selector fields in this first byte on big-endian MIPS. */
+    *(u8 *)&selector = childPayload->child.selectors[slot];
+    half = slot >> 1;
+    x = D_80092DF0[selector.index][half].x;
+    if (selector.flipX) {
+        x = 0.0f - x;
     }
-    var_fa0 = (f32) ((f64) M2C_FIELD((D_80092DF0 + ((sp58 & 0xF) * 0x18) + temp_v0_2), f32 *, 4) - 16.0);
-    if (sp58 & 0x20) {
-        var_fa0 = 0.0f - var_fa0;
+    y = (f32)((f64)D_80092DF0[selector.index][half].y - 16.0);
+    if (selector.flipY) {
+        y = 0.0f - y;
     }
-    var_fv1 = M2C_FIELD((D_80092DF0 + ((sp58 & 0xF) * 0x18) + temp_v0_2), f32 *, 8);
-    if (sp58 & 0x10) {
-        var_fv1 = 0.0f - var_fv1;
+    z = D_80092DF0[selector.index][half].z;
+    if (selector.flipZ) {
+        z = 0.0f - z;
     }
-    if (var_a0 >= 2) {
-        var_fv0 = D_800AD4E0;
+    if (slot < 2) {
+        lift = 20.0;
+    } else {
+        lift = D_800AD4E0;
     }
- else {
-        var_fv0 = 20.0;
-    }
-    temp_t5 = M2C_FIELD(M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC), M2C_UNK **, 0xC);
-    temp_fv1 = (f32) ((f64) var_fv1 - var_fv0);
-    D_800DB5D4 = temp_t5;
-    M2C_FIELD(temp_s0, f64 *, 0x30) = (f64) M2C_FIELD(temp_t5, f64 *, 0x40);
-    M2C_FIELD(temp_s0, f64 *, 0x38) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x48);
-    M2C_FIELD(temp_s0, f64 *, 0x40) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x50);
-    sp64 = var_fa1;
-    sp60 = var_fa0;
-    sp5C = temp_fv1;
-    sp54 = temp_t0;
-    func_80041ACC((SceneState *)D_800DB5D0, (SceneState *)D_800DB5D4, var_fa1, var_fa0, temp_fv1);
-    func_80041B7C(temp_s0, 7, (f64) var_fa1, (f64) var_fa0, (f64) temp_fv1, (Block64 *)temp_t0);
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_80041360;
+
+    owner = D_800DB5D0;
+    zWide = (f64)z;
+    child = owner->header.links.child;
+    zWide -= lift;
+    child = child->header.links.child;
+    z = (f32)zWide;
+    D_800DB5D4 = child;
+    ownerPayload->owner.x = D_800DB5D4->header.state.x;
+    ownerPayload->owner.y = D_800DB5D4->header.state.y;
+    ownerPayload->owner.z = D_800DB5D4->header.state.z;
+    child = D_800DB5D4;
+    owner = D_800DB5D0;
+    func_80041ACC(&owner->header.state, &child->header.state, x, y, z);
+    func_80041B7C(ownerPayload, 7, (f64)x, (f64)y, (f64)z, &childPayload->child.block);
+    D_800DB5D0->header.links.step = func_80041360;
 }

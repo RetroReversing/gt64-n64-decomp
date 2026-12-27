@@ -29,7 +29,12 @@ f32 func_80038FC0(f64 arg0, f64 arg1, s32 arg4, s32 arg5) {
     temp_fs2 = D_800ABA20;
     spA8 = temp_fa0;
     do {
-        F(D_801652E4, f64, 0x60) = F(D_801652E4, f64, 0x60) * ((9.0 + (f64)func_8004FF00(temp_fs4)) * temp_fs2);
+        f32 wave;
+        u8 *scaleOwner;
+
+        wave = func_8004FF00(temp_fs4);
+        scaleOwner = D_801652E4;
+        F(scaleOwner, f64, 0x60) *= (9.0 + (f64)wave) * temp_fs2;
         var_fs0 += arg1;
         func_8002FAB4(&spC8, &spC0, D_80165380, var_fs0);
         F(D_801652E8[arg4], f64, 0x40) = D_801652F8[arg4] - (F(D_800DB5D0, f64, 0x40) - (F(D_801652E4, f64, 0x78) + spC8));

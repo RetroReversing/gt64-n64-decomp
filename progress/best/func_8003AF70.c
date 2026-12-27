@@ -32,13 +32,10 @@ extern f64 D_800ABBB8;
 
 void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
     f32 heldConstant;
-    f32 sp20;
-    f32 sp18;
     f32 temp_fa0;
-    f32 temp_ft4;
     f32 temp_fv0;
-    f32 temp_fv1;
-    f32 var_ft4;
+    f32 leftMagnitude;
+    f32 rightSpeed;
     f32 var_ft4_2;
     f32 var_ft5;
     f32 var_fv1;
@@ -54,20 +51,15 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
     s32 var_t7;
     s32 var_t8;
 
-    temp_fv1 = (f32) M2C_FIELD(arg1, f64 *, 0x1E8);
-    temp_ft4 = (f32) M2C_FIELD(arg0, f64 *, 0x1E8);
-    if (temp_fv1 >= 0.0f) {
-        sp20 = temp_ft4;
-        sp18 = temp_fv1;
+    rightSpeed = (f32) M2C_FIELD(arg1, f64 *, 0x1E8);
+    leftMagnitude = (f32) M2C_FIELD(arg0, f64 *, 0x1E8);
+    if (rightSpeed >= 0.0f) {
         var_ft5 = (f32) func_8002FB58(M2C_FIELD(arg1, f64 *, 0x3C0) + D_800ABB80);
     }
  else {
         var_ft5 = (f32) M2C_FIELD(arg1, f64 *, 0x3C0);
     }
-    sp18 = temp_fv1;
-    sp20 = temp_ft4;
     temp_fa0 = (f32) func_8002FBE0((f64) arg2, (f64) var_ft5);
-    var_ft4 = temp_ft4;
     var_t7 = 0;
     heldConstant = 60.0f;
     if (temp_fa0 < heldConstant) {
@@ -78,7 +70,7 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
         var_t8 = 1;
     }
     if (var_t7 & var_t8) {
-        temp_fv0 = var_ft4 + temp_fv1;
+        temp_fv0 = leftMagnitude + rightSpeed;
         if (temp_fv0 < 0.0f) {
             var_ft4_2 = -temp_fv0;
         }
@@ -92,8 +84,14 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
  else {
             var_fv0 = temp_fv1_2;
         }
-        sp20 = var_ft4_2;
-        var_ft4 = var_ft4_2 * func_8004FF00((f32) var_fv0);
+
+        {
+            f32 wave;
+
+            leftMagnitude = var_ft4_2;
+            wave = func_8004FF00((f32)var_fv0);
+            leftMagnitude *= wave;
+        }
     }
  else {
         var_t0 = 0;
@@ -105,20 +103,20 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
             var_t1 = 1;
         }
         if (var_t0 & var_t1) {
-            if (var_ft4 < temp_fv1) {
-                var_ft4 = -(var_ft4 - temp_fv1);
+            if (leftMagnitude < rightSpeed) {
+                leftMagnitude = -(leftMagnitude - rightSpeed);
             }
  else {
-                var_ft4 -= temp_fv1;
+                leftMagnitude -= rightSpeed;
             }
-            if (var_ft4 < 10.0f) {
-                var_ft4 = 10.0f;
+            if (leftMagnitude < 10.0f) {
+                leftMagnitude = 10.0f;
             }
-            if (var_ft4 > 50.0f) {
+            if (leftMagnitude > 50.0f) {
                 var_fv1 = 50.0f;
             }
  else {
-                var_fv1 = var_ft4;
+                var_fv1 = leftMagnitude;
             }
             if (temp_fa0 <= 90.0f) {
                 var_fv0_2 = D_800ABB98;
@@ -138,20 +136,20 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
                 var_t4 = 1;
             }
             if (var_t3 & var_t4) {
-                if (var_ft4 < temp_fv1) {
-                    var_ft4 = -(var_ft4 - temp_fv1);
+                if (leftMagnitude < rightSpeed) {
+                    leftMagnitude = -(leftMagnitude - rightSpeed);
                 }
  else {
-                    var_ft4 -= temp_fv1;
+                    leftMagnitude -= rightSpeed;
                 }
-                if (var_ft4 < 10.0f) {
-                    var_ft4 = 10.0f;
+                if (leftMagnitude < 10.0f) {
+                    leftMagnitude = 10.0f;
                 }
-                if (var_ft4 > 50.0f) {
+                if (leftMagnitude > 50.0f) {
                     var_fv1_2 = 50.0f;
                 }
  else {
-                    var_fv1_2 = var_ft4;
+                    var_fv1_2 = leftMagnitude;
                 }
                 if (temp_fa0 >= -90.0f) {
                     var_fv0_3 = D_800ABBA8;
@@ -162,21 +160,20 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
                 M2C_FIELD(arg1, f32 *, 0x3A4) = (f32) (var_fv0_3 * (f64) var_fv1_2);
             }
  else if ((temp_fa0 > 120.0f) || (temp_fa0 < -120.0f)) {
-                if (var_ft4 < temp_fv1) {
-                    var_ft4 = -(var_ft4 - temp_fv1);
+                if (leftMagnitude < rightSpeed) {
+                    leftMagnitude = -(leftMagnitude - rightSpeed);
                 }
  else {
-                    var_ft4 -= temp_fv1;
+                    leftMagnitude -= rightSpeed;
                 }
             }
         }
     }
-    if (var_ft4 < 10.0f) {
-        var_ft4 = 10.0f;
+    if (leftMagnitude < 10.0f) {
+        leftMagnitude = 10.0f;
     }
-    sp20 = var_ft4;
-    func_8003AA6C(arg0, -var_ft4, arg2);
-    func_8003AA6C(arg1, var_ft4, arg2);
+    func_8003AA6C(arg0, -leftMagnitude, arg2);
+    func_8003AA6C(arg1, leftMagnitude, arg2);
     {
         f64 x = M2C_FIELD(arg0, f64 *, 0x108) * D_800ABBB8;
         f64 z = M2C_FIELD(arg0, f64 *, 0x110) * D_800ABBB8;
