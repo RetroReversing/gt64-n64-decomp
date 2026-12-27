@@ -3254,15 +3254,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4257f827774ad64b395a0035f727628daba403a8a0c14fafbd4b6d9ca7345738"
  },
  {
-  "function": "func_8002C008",
-  "text": "Profile probe: this saved C scores 687 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2612 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950008.321627,
-  "score_before": 2612,
-  "score_after": 687,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ed91a4f0bc1b89f1811665605d344020f02821c5a5c255abe7fd237abf95a2b"
- },
- {
   "function": "func_8002D800",
   "text": "Profile probe: this saved C scores 970 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 4105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7835,15 +7826,6 @@
   "score_before": 2036,
   "score_after": 775,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:233d2bfd74ceaa23cf32e491b8a26cc6657cd9700661344a76d2e37f8ba07750"
- },
- {
-  "function": "func_8002C008",
-  "text": "Not matched. Best candidate 1765 (revision 252f25c0aac5c40d5841), built from plain char-pointer C: v0 = D_800DB5D0; v1 = *(s32*)(v0+0x1C); if ((v1&7)==0) { func_80042480(4,0x1D,0x80,(void**)&D_800DB5D0); v0 = D_800DB5D0; v1 = ...reload; } *(v0+0x1C) = v1-1; if (*(D_800DB5D0+0x1C) < 0) {...}. Reloading v0 in the call path fixed the 0x20 spill frame (now 0x18, matching). Remaining diffs: ido emits `bnel` (branch-likely) where the target has `bnez` with the a1 setup in its delay slot, and the count lands in $a0 instead of $v1. Tried and worse: keeping v0 live across the call (2892), m2c-style macros (compile error). Next step: try a form where the count is read into a local only after the branch (so the delay slot holds `addiu a1`), or test compiler flags for the branch-likely choice via search_flags.",
-  "by": "claude-haiku-179",
-  "created_at": 1798046569.212557,
-  "score_before": 2612,
-  "score_after": 1765,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ed91a4f0bc1b89f1811665605d344020f02821c5a5c255abe7fd237abf95a2b"
  },
  {
   "function": "func_8002A900",
@@ -15738,15 +15720,6 @@
   "score_before": 150,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bf439e46d34ee84800b1f7e0accce743d85874b2f7297aee9b11c06a12a5282a"
- },
- {
-  "function": "func_8002C008",
-  "text": "Profile probe: this saved C scores 430 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127422.500731,
-  "score_before": 1765,
-  "score_after": 430,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ed91a4f0bc1b89f1811665605d344020f02821c5a5c255abe7fd237abf95a2b"
  },
  {
   "function": "func_800374E4",
@@ -28400,5 +28373,32 @@
   "score_before": 1505,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ab7d9065e4560c607803dfe3580ba09f9e34c610cd7a20e0ead6cce5dd10242"
+ },
+ {
+  "function": "func_8002C008",
+  "text": "Profile probe: this saved C scores 687 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2612 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950008.321627,
+  "score_before": 2612,
+  "score_after": 687,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ed91a4f0bc1b89f1811665605d344020f02821c5a5c255abe7fd237abf95a2b"
+ },
+ {
+  "function": "func_8002C008",
+  "text": "Not matched. Best candidate 1765 (revision 252f25c0aac5c40d5841), built from plain char-pointer C: v0 = D_800DB5D0; v1 = *(s32*)(v0+0x1C); if ((v1&7)==0) { func_80042480(4,0x1D,0x80,(void**)&D_800DB5D0); v0 = D_800DB5D0; v1 = ...reload; } *(v0+0x1C) = v1-1; if (*(D_800DB5D0+0x1C) < 0) {...}. Reloading v0 in the call path fixed the 0x20 spill frame (now 0x18, matching). Remaining diffs: ido emits `bnel` (branch-likely) where the target has `bnez` with the a1 setup in its delay slot, and the count lands in $a0 instead of $v1. Tried and worse: keeping v0 live across the call (2892), m2c-style macros (compile error). Next step: try a form where the count is read into a local only after the branch (so the delay slot holds `addiu a1`), or test compiler flags for the branch-likely choice via search_flags.",
+  "by": "claude-haiku-179",
+  "created_at": 1798046569.212557,
+  "score_before": 2612,
+  "score_after": 1765,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ed91a4f0bc1b89f1811665605d344020f02821c5a5c255abe7fd237abf95a2b"
+ },
+ {
+  "function": "func_8002C008",
+  "text": "Profile probe: this saved C scores 430 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127422.500731,
+  "score_before": 1765,
+  "score_after": 430,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ed91a4f0bc1b89f1811665605d344020f02821c5a5c255abe7fd237abf95a2b"
  }
 ]
