@@ -1,0 +1,51 @@
+typedef struct PositionInput {
+    u8 pad00[6];
+    u16 tableIndex;
+    u8 pad08[0xC];
+    u16 mode;
+} PositionInput;
+
+typedef struct PositionState {
+    PositionInput *input;
+    u8 pad04[0x94];
+    f64 scale;
+    f64 x;
+    f64 y;
+    u8 padB0[0x90];
+    f64 nextScale;
+    f64 nextX;
+    f64 nextY;
+} PositionState;
+
+typedef struct ScaleRow {
+    f32 scale;
+    f32 remainder[2];
+} ScaleRow;
+
+extern f32 D_800934A0[];
+extern ScaleRow D_80093508[];
+extern ScaleRow D_80093548[];
+extern f64 D_800ABCA8;
+extern f64 D_800ABCB0;
+
+void func_8003CABC(PositionState *state, u16 mode) {
+    PositionInput *input;
+
+    if (mode == 0) {
+        state->input->mode = 0;
+        input = state->input;
+        state->x = D_800934A0[input->tableIndex];
+        state->y = D_800934A0[input->tableIndex];
+        state->scale = D_80093508[input->tableIndex].scale * D_800ABCA8;
+    } else if (mode == 1) {
+        state->input->mode = 1;
+        input = state->input;
+        state->x = D_800934A0[input->tableIndex + 5];
+        state->y = D_800934A0[input->tableIndex + 5];
+        state->scale = D_80093548[input->tableIndex].scale * D_800ABCB0;
+    }
+
+    state->nextX = state->x;
+    state->nextY = state->y;
+    state->nextScale = state->scale;
+}
