@@ -8,11 +8,10 @@ void func_8000E04C(void *);
 void func_8000DEA8(s32);
 void func_8000BFFC(void);
 void func_800015C0(void (*)(void), s32, s32);
-typedef struct { u16 id; u8 pad[0xE]; } E;
-extern E D_801CB320[];
+extern u16 D_801CB320[128];
 extern u8 D_801CB428[];
 extern s16 D_801CB420;
-s32 func_801B4814(E *);
+s32 func_801B4814(u16 *);
 void func_801B4CE4(void);
 void func_801B48D8(void);
 
@@ -23,8 +22,8 @@ void func_801B4B90(void) {
 
     if (n == 0) {
         for (i = 0; i < 4; i++) {
-            if (((E *)((i << 4) + (u8 *)D_801CB320))->id != 0xFFFF) {
-                D_801CB428[i] = func_801B4814((E *)((i << 4) + (u8 *)D_801CB320));
+            if (*(u16 *)((i << 4) + (u8 *)&D_801CB320) != 0xFFFF) {
+                D_801CB428[i] = func_801B4814((u16 *)((i << 4) + (u8 *)&D_801CB320));
             } else {
                 D_801CB428[i] = 1;
             }
