@@ -17,10 +17,7 @@ extern void *D_800DB5D4;
 extern M2C_UNK func_800100C4;
 
 void func_8001008C(void) {
-    void *temp_t7;
-
-    temp_t7 = M2C_FIELD(D_800DB5D0, void **, 0xC);
-    D_800DB5D4 = temp_t7;
-    M2C_FIELD(temp_t7, s16 *, 0x122) = -2;
+    D_800DB5D4 = M2C_FIELD(D_800DB5D0, void **, 0xC);
+    M2C_FIELD(D_800DB5D4, s16 *, 0x122) = -2;
     M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_800100C4;
 }

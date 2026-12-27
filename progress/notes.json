@@ -2192,15 +2192,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:316a14c5509512ea47e68f40ea3c9248ae57fbeca2e195832fb0c7e1b97c3f1a"
  },
  {
-  "function": "func_8001008C",
-  "text": "Profile probe: this saved C scores 290 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949943.562164,
-  "score_before": 545,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02ac085dd918886ba7e1765c31d426c8eab91ec335a573fe345e697a8ff6e2ab"
- },
- {
   "function": "func_800348FC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 365 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7343,15 +7334,6 @@
   "score_before": 1300,
   "score_after": 250,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2089d4f7d2dda7de4df3288d9152e1c99d6203b0288cdb7d14fd446d832d41e5"
- },
- {
-  "function": "func_8001008C",
-  "text": "Not matched. Best saved 545 (from the handoff C). Target: v1=&D_800DB5D0, t6=*v1 (cached), t7=0xC(t6), v0=&D_800DB5D4 computed before the lw t7 (lui v0 hoisted), t8=-2 loaded after the store, sh t8,0x122(t7), then t1=*v1 reloaded and sw of func address into 0(t1). Tried: explicit temps, D_800DB5D4 store via pointer p4=&D, reordering. Best rewrites score 685-700 because the compiler places lui $at for D4 and the -2 constant before the lw. Next step: try a `s16 k = -2;` local and assign D4 through a `void **` cached before the lw, to get the lui v0 hoisting.",
-  "by": "claude-haiku-178",
-  "created_at": 1798037193.9902,
-  "score_before": 545,
-  "score_after": 545,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02ac085dd918886ba7e1765c31d426c8eab91ec335a573fe345e697a8ff6e2ab"
  },
  {
   "function": "func_800348FC",
@@ -15863,15 +15845,6 @@
   "score_before": 250,
   "score_after": 45,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2089d4f7d2dda7de4df3288d9152e1c99d6203b0288cdb7d14fd446d832d41e5"
- },
- {
-  "function": "func_8001008C",
-  "text": "Profile probe: this saved C scores 290 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127367.3751612,
-  "score_before": 545,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02ac085dd918886ba7e1765c31d426c8eab91ec335a573fe345e697a8ff6e2ab"
  },
  {
   "function": "func_80009000",
@@ -28355,5 +28328,32 @@
   "score_before": 365,
   "score_after": 155,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5cb97dbfa9f4e1a05b243993081f8918e60d2bc1f67bac8a0f265408c3943480"
+ },
+ {
+  "function": "func_8001008C",
+  "text": "Profile probe: this saved C scores 290 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949943.562164,
+  "score_before": 545,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02ac085dd918886ba7e1765c31d426c8eab91ec335a573fe345e697a8ff6e2ab"
+ },
+ {
+  "function": "func_8001008C",
+  "text": "Not matched. Best saved 545 (from the handoff C). Target: v1=&D_800DB5D0, t6=*v1 (cached), t7=0xC(t6), v0=&D_800DB5D4 computed before the lw t7 (lui v0 hoisted), t8=-2 loaded after the store, sh t8,0x122(t7), then t1=*v1 reloaded and sw of func address into 0(t1). Tried: explicit temps, D_800DB5D4 store via pointer p4=&D, reordering. Best rewrites score 685-700 because the compiler places lui $at for D4 and the -2 constant before the lw. Next step: try a `s16 k = -2;` local and assign D4 through a `void **` cached before the lw, to get the lui v0 hoisting.",
+  "by": "claude-haiku-178",
+  "created_at": 1798037193.9902,
+  "score_before": 545,
+  "score_after": 545,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02ac085dd918886ba7e1765c31d426c8eab91ec335a573fe345e697a8ff6e2ab"
+ },
+ {
+  "function": "func_8001008C",
+  "text": "Profile probe: this saved C scores 290 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127367.3751612,
+  "score_before": 545,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02ac085dd918886ba7e1765c31d426c8eab91ec335a573fe345e697a8ff6e2ab"
  }
 ]
