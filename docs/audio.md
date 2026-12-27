@@ -28,7 +28,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x800451AC` | `func_800451AC` |  | Calls alHeapDBAlloc, alHeapInit, alSynAddPlayer and 1 more | Not matched yet |
 | `0x80045D2C` | `func_80045D2C` |  | Calls alSynSetFXMix, alSynStopVoice | Not matched yet |
 | `0x80045FD8` | `func_80045FD8` |  | Calls alSynSetFXMix, alSynStartVoice, alSynStopVoice | Not matched yet |
-| `0x80046424` | [func\_80046424](../progress/src/func_80046424.c "[[func_80046424]]") |  | Calls alSynSetPan, alSynSetVol | Not matched yet |
+| `0x80046424` | [func\_80046424](../src/main/func_80046424.c "[[func_80046424]]") |  | Calls alSynSetPan, alSynSetVol | Not matched yet |
 | `0x8004662C` | `func_8004662C` |  | Calls alSynSetPitch | Not matched yet |
 | `0x80046F78` | `func_80046F78` |  | Calls alHeapDBAlloc | Not matched yet |
 | `0x800470C8` | [musRandomRange](../src/main/musRandomRange.c "[[musRandomRange]]") |  | Its name | Matched C |
