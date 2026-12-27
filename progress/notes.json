@@ -4118,15 +4118,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:51d4eb5f929aa3eb08b061abdd570d2e4bf1b1bdf6b5c3efc2cc167cfcc61902"
  },
  {
-  "function": "func_8002B438",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 835 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950032.227226,
-  "score_before": 1975,
-  "score_after": 835,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6565f233c0c97c26368ef9a4f761450f16fd030cbca4e73db4e54e71429d5540"
- },
- {
   "function": "func_80037E30",
   "text": "Profile probe: this saved C scores 2177 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2586 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9244,14 +9235,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d56f9ea57bac6ac9d2271e3e1262c5957783a731b2516d3c56883b2da1f8f3fb"
  },
  {
-  "function": "func_8002B438",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 the best I measured is 1040 (82.4%). The draft as written scores 1190 under that profile (handoff's 835 did not reproduce). Fixing the nonzero-branch float constant from 128.0 to 3.5f (target loads 0x40600000) brought 1190 to 1040. The constants 3.5f, 3.375f, 2.875f now match the target's lui values (0x4060, 0x4058, 0x4038). Remaining diff: target stores D_800DB5D4 with addiu-computed address before the sw; target has a third 0x48 store after the 0x4038 path with a separate constant; ours has an extra lw of D_800DB5D0 for each store and a different branch-target layout. Under ido-7.1 -mips2 (project default) the saved draft is 1975.\nfloat constant fix 128.0 -> 3.5f (1190 -> 1040)\n1040; constants now match, store and reload layout differ",
-  "by": "claude-haiku-178",
-  "created_at": 1798048762.613747,
-  "score_before": 1975,
-  "score_after": 1975
- },
- {
   "function": "func_8000EA98",
   "text": "Near match, not exact. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best is score 10 (99.8%), 2 regalloc rows only (both c.eq.s operands: target $f4,$f0 vs ours $f0,$f4, for the two `!= 0.0f` tests). Source for that: `temp_fv0 = *(f32 *)((u8 *)D_800DB5D0 + 0x68);` then `if (temp_fv0 != 0.0f) { *(f64 *)(D+0x40) = *(f64 *)(D+0x40) + (f64) temp_fv0; func_8000EBFC(); }`, same for 0x6C/0x48 with func_8000EC60, then `*(s16 *)(D+0xC0) = (s16)(*(u8 *)(D+0x83) + *(u16 *)(*(void **)(D+0x88) + 0xE));` and the 0x82 & 0x20 flag. Key finding: re-read the global D_800DB5D0 after each call instead of keeping a saved temp (that removed the stack frame, 1232 -> 30). Spelling changes to the compare (0.0f != x, !(x == 0.0f), x != 0) did not move the two c.eq.s rows. Own profile (ido-7.1 -mips2) of this source: 2920, so the profile is the problem, not the C. Next step: suggest the ido-7.1 -O2 -mips1 profile to the user for this function, or try a temp for the float in a different declaration position to swap $f0/$f4.",
   "by": "claude-haiku-179",
@@ -12683,15 +12666,6 @@
   "score_before": 1425,
   "score_after": 935,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d2284fd1db3d7687540703911314977aa2a39d10ac187aa87fa2acc77e16156c"
- },
- {
-  "function": "func_8002B438",
-  "text": "Under the function's own profile (ido-7.1 -mips2) the saved best is 1975; under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler) the draft-style C with constants 3.5f, 3.375f, 2.875f and void * D_800DB5D4 scores 1040 (82.4%). Remaining diff: the target loads D_800DB5D0 into $v1 once and reads the next D_800DB5D0 pointer after the store; it materialises &D_800DB5D4 into $a0 with addiu before sw, while mine stores through $at directly; the target's bnez/beq branch order differs too. Tried: s32 D_800DB5D4 (same 1040), a cached base pointer (3072), reloading the 0x22 field from memory (2370 own profile). Stopping here; the best C is the 1040 ido-5.3 version.\nvoid * and s32 D_800DB5D4 variants and a cached base pointer under ido-5.3\n1040 best under ido-5.3; cached base 3072",
-  "by": "claude-haiku-179",
-  "created_at": 1798057459.2005131,
-  "score_before": 1975,
-  "score_after": 1975,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6565f233c0c97c26368ef9a4f761450f16fd030cbca4e73db4e54e71429d5540"
  },
  {
   "function": "func_800222B0",
@@ -17650,15 +17624,6 @@
   "score_before": 2920,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1a42f7931413a3307521446dfe3387ad1cbe9c027014f9cf71bd015b2bde018b"
- },
- {
-  "function": "func_8002B438",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 835 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 1975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127446.7397661,
-  "score_before": 1975,
-  "score_after": 835,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6565f233c0c97c26368ef9a4f761450f16fd030cbca4e73db4e54e71429d5540"
  },
  {
   "function": "func_801AE568",
@@ -25337,15 +25302,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:51d4eb5f929aa3eb08b061abdd570d2e4bf1b1bdf6b5c3efc2cc167cfcc61902"
  },
  {
-  "function": "func_8002B438",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 835 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 1700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304641.894637,
-  "score_before": 1700,
-  "score_after": 835,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6565f233c0c97c26368ef9a4f761450f16fd030cbca4e73db4e54e71429d5540"
- },
- {
   "function": "func_800422F8",
   "text": "Profile probe: the attempt kept under another profile scores 130 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 1330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30337,5 +30293,49 @@
   "score_before": 970,
   "score_after": 535,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c6fc297302bf1ba4cdb0762cc63a0f09c571391da61896ef8522ec9c7674f5e"
+ },
+ {
+  "function": "func_8002B438",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 835 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950032.227226,
+  "score_before": 1975,
+  "score_after": 835,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6565f233c0c97c26368ef9a4f761450f16fd030cbca4e73db4e54e71429d5540"
+ },
+ {
+  "function": "func_8002B438",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 the best I measured is 1040 (82.4%). The draft as written scores 1190 under that profile (handoff's 835 did not reproduce). Fixing the nonzero-branch float constant from 128.0 to 3.5f (target loads 0x40600000) brought 1190 to 1040. The constants 3.5f, 3.375f, 2.875f now match the target's lui values (0x4060, 0x4058, 0x4038). Remaining diff: target stores D_800DB5D4 with addiu-computed address before the sw; target has a third 0x48 store after the 0x4038 path with a separate constant; ours has an extra lw of D_800DB5D0 for each store and a different branch-target layout. Under ido-7.1 -mips2 (project default) the saved draft is 1975.\nfloat constant fix 128.0 -> 3.5f (1190 -> 1040)\n1040; constants now match, store and reload layout differ",
+  "by": "claude-haiku-178",
+  "created_at": 1798048762.613747,
+  "score_before": 1975,
+  "score_after": 1975
+ },
+ {
+  "function": "func_8002B438",
+  "text": "Under the function's own profile (ido-7.1 -mips2) the saved best is 1975; under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler) the draft-style C with constants 3.5f, 3.375f, 2.875f and void * D_800DB5D4 scores 1040 (82.4%). Remaining diff: the target loads D_800DB5D0 into $v1 once and reads the next D_800DB5D0 pointer after the store; it materialises &D_800DB5D4 into $a0 with addiu before sw, while mine stores through $at directly; the target's bnez/beq branch order differs too. Tried: s32 D_800DB5D4 (same 1040), a cached base pointer (3072), reloading the 0x22 field from memory (2370 own profile). Stopping here; the best C is the 1040 ido-5.3 version.\nvoid * and s32 D_800DB5D4 variants and a cached base pointer under ido-5.3\n1040 best under ido-5.3; cached base 3072",
+  "by": "claude-haiku-179",
+  "created_at": 1798057459.2005131,
+  "score_before": 1975,
+  "score_after": 1975,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6565f233c0c97c26368ef9a4f761450f16fd030cbca4e73db4e54e71429d5540"
+ },
+ {
+  "function": "func_8002B438",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 835 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 1975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127446.7397661,
+  "score_before": 1975,
+  "score_after": 835,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6565f233c0c97c26368ef9a4f761450f16fd030cbca4e73db4e54e71429d5540"
+ },
+ {
+  "function": "func_8002B438",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 835 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 1700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304641.894637,
+  "score_before": 1700,
+  "score_after": 835,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6565f233c0c97c26368ef9a4f761450f16fd030cbca4e73db4e54e71429d5540"
  }
 ]
