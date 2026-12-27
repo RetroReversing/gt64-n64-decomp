@@ -7,18 +7,18 @@ typedef s32 M2C_UNK;
 
 f32 func_80026324(s32, void *);
 s32 func_80026750(void *);
-M2C_UNK func_80026870(void *, s32, void *);
+void func_80026870(void *, void *);
 extern f64 D_800AB0E0;
 extern void *D_800DB5D0;
 
 void func_80027534(void *arg0) {
+    s32 temp_v0_2;
     f32 temp_fa0;
+    s32 temp_v0;
     f32 temp_fv0;
     f32 temp_fv0_2;
     f32 temp_fv1;
-    s32 temp_v0_2;
     s32 var_t8;
-    u8 temp_v0;
 
     if (!(M2C_FIELD(arg0, u8 *, 0) & 0x52)) {
         temp_v0 = M2C_FIELD(arg0, u8 *, 1);
@@ -31,7 +31,7 @@ void func_80027534(void *arg0) {
                 if (M2C_FIELD(arg0, s8 *, 4) < 0) {
                     temp_v0_2 = func_80026750(arg0);
                     if (temp_v0_2 != 0) {
-                        func_80026870(arg0, temp_v0_2, arg0);
+                        func_80026870(arg0, (void *) temp_v0_2);
                         M2C_FIELD(arg0, s8 *, 4) = 0;
                         M2C_FIELD(arg0, s32 *, 0x80) = temp_v0_2;
                     } else {

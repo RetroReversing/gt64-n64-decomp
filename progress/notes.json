@@ -5432,15 +5432,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:de3dbf3c878502f5c973174279cb77e2daf2679f01c81c0c3f1e2cfb7ef80da1"
  },
  {
-  "function": "func_80027534",
-  "text": "Profile probe: this saved C scores 594 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3539 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950099.7483149,
-  "score_before": 3539,
-  "score_after": 594,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60f53fc5a698eab531ee81e4c41ee37ce07594bfc06f93b4c0b70a235585e9ac"
- },
- {
   "function": "func_80032E94",
   "text": "Profile probe: this saved C scores 2422 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3487 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10575,15 +10566,6 @@
   "score_before": 8847,
   "score_after": 8847,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fb06dc89df74e432ca872e2cad6709b92935484ef8b711077e4e294176a84f8f"
- },
- {
-  "function": "func_80027534",
-  "text": "Best candidate revision fc9c0822e26ff3aed18c, score 3537 (67.2%), 103 vs 108 insns. The control flow matches the target in shape: the outer !(flags & 0x52) test, the 0x10 clear, the !(flags & 0xD1) branch, the D_800DB5D0->0x119 & 0x20 gate, the func_80026750/func_80026870 path, and the f32 comparison block with D_800AB0E0. Remaining: (1) frame: target is 0x20, ours 0x30, and the target keeps arg0 in $a2 and spills it to 0x20($sp) while ours uses $a3 and 0x30; (2) the target loads D_800AB0E0 with lwc1 pairs (f9 from %lo) and branches with bc1f, ours uses bc1fl and an extra move $a3,$a0; (3) the goto block_10 is probably wrong in the target: the target has the 0xD1 test and the 0x98 test as separate branches before the bnez $t7. try_local_repairs spill_normalization and stack_padding: no applicable repairs. Tried: removing the sp1C local (3539 to 3537, negligible). Next step: test the source with arg0 declared as u8 *, so the first flags test is a byte load with 0x52 mask, and move the 0x98 mask into the else-if branch (no goto) to remove the extra andi, then recheck the frame.",
-  "by": "claude-haiku-179",
-  "created_at": 1798052853.118936,
-  "score_before": 3539,
-  "score_after": 3537,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60f53fc5a698eab531ee81e4c41ee37ce07594bfc06f93b4c0b70a235585e9ac"
  },
  {
   "function": "func_80020CF4",
@@ -18679,15 +18661,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:475bd26b835d8a9ca10392889a63ab7a2ba87768093db92261f662cfbee34242"
  },
  {
-  "function": "func_80027534",
-  "text": "Profile probe: this saved C scores 592 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3537 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127515.544298,
-  "score_before": 3537,
-  "score_after": 592,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60f53fc5a698eab531ee81e4c41ee37ce07594bfc06f93b4c0b70a235585e9ac"
- },
- {
   "function": "func_80020CF4",
   "text": "Profile probe: this saved C scores 835 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2965 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22989,15 +22962,6 @@
   "score_before": 2965,
   "score_after": 835,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9bbc3da2a63973432ad58240bd042f98e725fec603491a0bce55720ab3178ac3"
- },
- {
-  "function": "func_80027534",
-  "text": "Profile probe: this saved C scores 592 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3537 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288511.451275,
-  "score_before": 3537,
-  "score_after": 592,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60f53fc5a698eab531ee81e4c41ee37ce07594bfc06f93b4c0b70a235585e9ac"
  },
  {
   "function": "func_80032E94",
@@ -30354,5 +30318,41 @@
   "score_before": 730,
   "score_after": 1195,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a007746365fa78bf2b47bbe0f2b2c5ae3be7b35fcb1bce0db512638d0fa6d2db"
+ },
+ {
+  "function": "func_80027534",
+  "text": "Profile probe: this saved C scores 594 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3539 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950099.7483149,
+  "score_before": 3539,
+  "score_after": 594,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60f53fc5a698eab531ee81e4c41ee37ce07594bfc06f93b4c0b70a235585e9ac"
+ },
+ {
+  "function": "func_80027534",
+  "text": "Best candidate revision fc9c0822e26ff3aed18c, score 3537 (67.2%), 103 vs 108 insns. The control flow matches the target in shape: the outer !(flags & 0x52) test, the 0x10 clear, the !(flags & 0xD1) branch, the D_800DB5D0->0x119 & 0x20 gate, the func_80026750/func_80026870 path, and the f32 comparison block with D_800AB0E0. Remaining: (1) frame: target is 0x20, ours 0x30, and the target keeps arg0 in $a2 and spills it to 0x20($sp) while ours uses $a3 and 0x30; (2) the target loads D_800AB0E0 with lwc1 pairs (f9 from %lo) and branches with bc1f, ours uses bc1fl and an extra move $a3,$a0; (3) the goto block_10 is probably wrong in the target: the target has the 0xD1 test and the 0x98 test as separate branches before the bnez $t7. try_local_repairs spill_normalization and stack_padding: no applicable repairs. Tried: removing the sp1C local (3539 to 3537, negligible). Next step: test the source with arg0 declared as u8 *, so the first flags test is a byte load with 0x52 mask, and move the 0x98 mask into the else-if branch (no goto) to remove the extra andi, then recheck the frame.",
+  "by": "claude-haiku-179",
+  "created_at": 1798052853.118936,
+  "score_before": 3539,
+  "score_after": 3537,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60f53fc5a698eab531ee81e4c41ee37ce07594bfc06f93b4c0b70a235585e9ac"
+ },
+ {
+  "function": "func_80027534",
+  "text": "Profile probe: this saved C scores 592 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3537 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127515.544298,
+  "score_before": 3537,
+  "score_after": 592,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60f53fc5a698eab531ee81e4c41ee37ce07594bfc06f93b4c0b70a235585e9ac"
+ },
+ {
+  "function": "func_80027534",
+  "text": "Profile probe: this saved C scores 592 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3537 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288511.451275,
+  "score_before": 3537,
+  "score_after": 592,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60f53fc5a698eab531ee81e4c41ee37ce07594bfc06f93b4c0b70a235585e9ac"
  }
 ]
