@@ -7641,15 +7641,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:15527b9297aa4e1ee358f86b8b96fec4b2d6520bfe34d11ffdba4a3d030a6149"
  },
  {
-  "function": "func_80011964",
-  "text": "Not matched. Saved best 915 (not the current 1050 candidate). Target loads &D_8015FD6C into $v0 via lui/addiu, then sw $t7,0($v0), and computes D_8008EDF0[arg0] into $t7 first. Plain global store and a local pointer `p = &D_8015FD6C; *p = temp;` both give 1050: ido emits sw $v0,%lo(D_8015FD6C)($at) instead. Untested next step: try a volatile or struct-member alias for D_8015FD6C, or check whether D_8015FD6C is part of a larger struct.",
-  "by": "claude-haiku-179",
-  "created_at": 1798038885.553257,
-  "score_before": 915,
-  "score_after": 915,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a007746365fa78bf2b47bbe0f2b2c5ae3be7b35fcb1bce0db512638d0fa6d2db"
- },
- {
   "function": "func_8000244C",
   "text": "Not matched under the project's -mips2 profile (best 1405: ido emits beql and no load-delay nops). Under -O2 -mips1 with the same other flags the C scores 10 (99.5%), leaving only 2 regalloc differences: target keeps the inner loaded value in $t7 and $v1 is free; my C uses $v1. Tried under -mips1 via try_compiler, all still 10: temp declared inside the inner loop, temp declared first, temp as s32*, outer if testing var_a0, and an extra var_v1 reassignment before the inner loop. Not tried: a while-form inner loop, or moving the var_v0 update. Next step: try a while (temp = ...) loop shape under -mips1 and check whether the target's $v1 stays live across the inner loop. Note for the user: the project's default profile -mips2 cannot match this function, so it likely needs the -mips1 profile.",
   "by": "claude-haiku-179",
@@ -24201,15 +24192,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85125cba510f674742759fcf0a02ed83a323bbd7f27165b4c82598d7d36a522c"
  },
  {
-  "function": "func_80011964",
-  "text": "Profile probe: this saved C scores 730 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304449.007246,
-  "score_before": 890,
-  "score_after": 730,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a007746365fa78bf2b47bbe0f2b2c5ae3be7b35fcb1bce0db512638d0fa6d2db"
- },
- {
   "function": "func_80023B4C",
   "text": "Profile probe: this saved C scores 480 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28086,15 +28068,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2089d4f7d2dda7de4df3288d9152e1c99d6203b0288cdb7d14fd446d832d41e5"
  },
  {
-  "function": "func_80011964",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1195 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1435 under its own settings (the saved C: 730); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328723.716513,
-  "score_before": 730,
-  "score_after": 1195,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a007746365fa78bf2b47bbe0f2b2c5ae3be7b35fcb1bce0db512638d0fa6d2db"
- },
- {
   "function": "func_801B70F0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2440 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 2910 under its own settings (the saved C: 485); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30354,5 +30327,32 @@
   "score_before": 1660,
   "score_after": 370,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33a8923a2bced9f634f27b5b6f6ec1262e4846a826ae6151723cdbecebd8b260"
+ },
+ {
+  "function": "func_80011964",
+  "text": "Not matched. Saved best 915 (not the current 1050 candidate). Target loads &D_8015FD6C into $v0 via lui/addiu, then sw $t7,0($v0), and computes D_8008EDF0[arg0] into $t7 first. Plain global store and a local pointer `p = &D_8015FD6C; *p = temp;` both give 1050: ido emits sw $v0,%lo(D_8015FD6C)($at) instead. Untested next step: try a volatile or struct-member alias for D_8015FD6C, or check whether D_8015FD6C is part of a larger struct.",
+  "by": "claude-haiku-179",
+  "created_at": 1798038885.553257,
+  "score_before": 915,
+  "score_after": 915,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a007746365fa78bf2b47bbe0f2b2c5ae3be7b35fcb1bce0db512638d0fa6d2db"
+ },
+ {
+  "function": "func_80011964",
+  "text": "Profile probe: this saved C scores 730 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304449.007246,
+  "score_before": 890,
+  "score_after": 730,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a007746365fa78bf2b47bbe0f2b2c5ae3be7b35fcb1bce0db512638d0fa6d2db"
+ },
+ {
+  "function": "func_80011964",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1195 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1435 under its own settings (the saved C: 730); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328723.716513,
+  "score_before": 730,
+  "score_after": 1195,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a007746365fa78bf2b47bbe0f2b2c5ae3be7b35fcb1bce0db512638d0fa6d2db"
  }
 ]
