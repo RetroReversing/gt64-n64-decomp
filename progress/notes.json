@@ -4136,15 +4136,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4b5f787b36e3d73b2179c35fac31467109a7bc30bf61d1c9bbeb6979067504d5"
  },
  {
-  "function": "func_80041C74",
-  "text": "Profile probe: this saved C scores 4465 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 6950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950032.662379,
-  "score_before": 6950,
-  "score_after": 4465,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
- },
- {
   "function": "func_80034A7C",
   "text": "Profile probe: this saved C scores 605 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7398,15 +7389,6 @@
   "score_before": 1870,
   "score_after": 1245,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b85121a0f9059b619d472b4e07e9b04c216968587b2f7821ee6cee601331fe20"
- },
- {
-  "function": "func_80041C74",
-  "text": "Target spills arg1 to the stack and reloads it per block, which is what a union parameter gives. Under ido-5.3 -O2 -mips1 (try_compiler, not recorded) the best so far is 1075 (82%) with: typedef union { s32 word; u8 bytes[4]; } U32Bytes; param U32Bytes arg1; s32 stride = 0xC (a variable so ido emits multu, not shifts); each block recomputes base + (arg1.bytes[0] & 0xF) * stride and tests arg1.word & 0x40000000/0x20000000/0x10000000 with 0.0f - x. Remaining diff: ours copies &arg1 into a register (addiu $v1,$sp,4 then lbu (v1)) where target does lbu 4($sp) directly; the stride register and mflo/multu order differ. The project ido-7.1 -mips2 profile gives much worse scores for the same source (5640 for the plain-s32 form), so the mips1 profile looks right for this function. Next step: find a form where ido reads the union byte straight off the stack slot (maybe a direct arg1.bytes[0] with no temp pointer, or s32 with byte reads via (u8*)&arg1 after the first store).",
-  "by": "claude-haiku-179",
-  "created_at": 1798035857.40461,
-  "score_before": 6950,
-  "score_after": 5640,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
  },
  {
   "function": "func_80041B7C",
@@ -17634,15 +17616,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ca4792bc58dd5b43d749c684fee281379457a8c535815f9617426017d2d0b2f"
  },
  {
-  "function": "func_80041C74",
-  "text": "Profile probe: the attempt kept under another profile scores 1075 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 5640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127451.189475,
-  "score_before": 5640,
-  "score_after": 1075,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
- },
- {
   "function": "func_80037088",
   "text": "Profile probe: this saved C scores 2003 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4102 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22446,15 +22419,6 @@
   "score_after": 5132
  },
  {
-  "function": "func_80041C74",
-  "text": "Profile probe: the attempt kept under another profile scores 1075 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 5640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288428.960604,
-  "score_before": 5640,
-  "score_after": 1075,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
- },
- {
   "function": "func_8002DFA8",
   "text": "Profile probe: this saved C scores 811 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25254,15 +25218,6 @@
   "score_before": 2967,
   "score_after": 5132,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e45e53278eb6ef9ce4a896bd470250a973c120e59db7fb77411dbf0f633aafc9"
- },
- {
-  "function": "func_80041C74",
-  "text": "Profile probe: the attempt kept under another profile scores 1075 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 4045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304647.170242,
-  "score_before": 4045,
-  "score_after": 1075,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
  },
  {
   "function": "func_80018020",
@@ -30538,15 +30493,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d07d53652ceb1536e1a58c49bcf61ab271cf55f82e45c1f0afa8376123116daf"
  },
  {
-  "function": "func_80041C74",
-  "text": "Saved 1988\u21921075 with packed u32 selector, high byte low nibble indexing and bits 30/29/28 sign controls. Draft incorrectly converted first float bits as integer and used uninitialized indices when sign bits clear. Original target reloads input pointer each component; candidate retains this. Direct ((u8*)&arg1)[0] instead of local byte pointer still 1075, target uses direct stack lbu vs candidate stack address local.",
-  "by": "manual-dde1044e577f4a18",
-  "created_at": 1798339610.385571,
-  "score_before": 1988,
-  "score_after": 1075,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
- },
- {
   "function": "func_80020938",
   "text": "Confirmed no score improvement from 750 under active IDO 5.3 -O2 -mips1. Uniform typed node next at +0xC, fields +0x60/+0x120/+0x124/+0x160, and verified helpers void func_8000DEA8(u8) and void func_8000BFFC(void), match all shapes except six reload rows. Both initial child publications and all f32/f64 arithmetic match. Three reloads after upper clamp store, lower clamp store, and final current-value store need target LUI v0 then LW v0,%lo(owner)(v0). Candidate reuses LW v0,0(a0) with earlier owner slot address. Global-child and all-global spellings tie 750; reused leaf local 855, singleton address carrier 820, chained publication assignments 800, two leaf locals 805. No source or profile change. Future attempt needs supported lifetime/alias evidence to explain rematerialization.",
   "by": "manual-33d5e3eb4a064a5c",
@@ -31775,5 +31721,59 @@
   "score_before": 1284,
   "score_after": 1058,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5e97bbc9d81fdd764411c69d9a9f2ab93fe7a2ab234d47cd882ebb6835023500"
+ },
+ {
+  "function": "func_80041C74",
+  "text": "Profile probe: this saved C scores 4465 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 6950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950032.662379,
+  "score_before": 6950,
+  "score_after": 4465,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
+ },
+ {
+  "function": "func_80041C74",
+  "text": "Target spills arg1 to the stack and reloads it per block, which is what a union parameter gives. Under ido-5.3 -O2 -mips1 (try_compiler, not recorded) the best so far is 1075 (82%) with: typedef union { s32 word; u8 bytes[4]; } U32Bytes; param U32Bytes arg1; s32 stride = 0xC (a variable so ido emits multu, not shifts); each block recomputes base + (arg1.bytes[0] & 0xF) * stride and tests arg1.word & 0x40000000/0x20000000/0x10000000 with 0.0f - x. Remaining diff: ours copies &arg1 into a register (addiu $v1,$sp,4 then lbu (v1)) where target does lbu 4($sp) directly; the stride register and mflo/multu order differ. The project ido-7.1 -mips2 profile gives much worse scores for the same source (5640 for the plain-s32 form), so the mips1 profile looks right for this function. Next step: find a form where ido reads the union byte straight off the stack slot (maybe a direct arg1.bytes[0] with no temp pointer, or s32 with byte reads via (u8*)&arg1 after the first store).",
+  "by": "claude-haiku-179",
+  "created_at": 1798035857.40461,
+  "score_before": 6950,
+  "score_after": 5640,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
+ },
+ {
+  "function": "func_80041C74",
+  "text": "Profile probe: the attempt kept under another profile scores 1075 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 5640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127451.189475,
+  "score_before": 5640,
+  "score_after": 1075,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
+ },
+ {
+  "function": "func_80041C74",
+  "text": "Profile probe: the attempt kept under another profile scores 1075 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 5640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288428.960604,
+  "score_before": 5640,
+  "score_after": 1075,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
+ },
+ {
+  "function": "func_80041C74",
+  "text": "Profile probe: the attempt kept under another profile scores 1075 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 4045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304647.170242,
+  "score_before": 4045,
+  "score_after": 1075,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
+ },
+ {
+  "function": "func_80041C74",
+  "text": "Saved 1988\u21921075 with packed u32 selector, high byte low nibble indexing and bits 30/29/28 sign controls. Draft incorrectly converted first float bits as integer and used uninitialized indices when sign bits clear. Original target reloads input pointer each component; candidate retains this. Direct ((u8*)&arg1)[0] instead of local byte pointer still 1075, target uses direct stack lbu vs candidate stack address local.",
+  "by": "manual-dde1044e577f4a18",
+  "created_at": 1798339610.385571,
+  "score_before": 1988,
+  "score_after": 1075,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
  }
 ]
