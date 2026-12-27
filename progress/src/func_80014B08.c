@@ -26,12 +26,10 @@ extern s32 D_8015FC40;
 
 void func_80014B08(s16 arg0) {
     s32 temp_a0;
-    s32 temp_t8;
 
     if (M2C_FIELD(D_800DB5D0, u8 *, 0x172) == 0) {
-        temp_t8 = D_8015FC40 - 0x14D;
-        D_8015FC40 = temp_t8;
-        if (temp_t8 <= 0) {
+        D_8015FC40 -= 0x14D;
+        if (D_8015FC40 <= 0) {
             D_8015FC40 = 0;
             M2C_FIELD(D_800DB5D0, u8 *, 0x172) = 1U;
         }
