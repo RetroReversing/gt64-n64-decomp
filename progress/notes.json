@@ -14828,15 +14828,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:32b936067813aaea1c0e3503ed884787377d14254dad3b6f2ee6f694cb695c05"
  },
  {
-  "function": "func_801ADF0C",
-  "text": "Best: revision e612c90b8340a1e1d84d, score 860, under ido-7.1 -O2 -mips2. Source: extern u16 D_80093790; extern u8 D_80093850[]; temp_v0 = D_80093850 + D_80093790 * 8; func_8000CF80(*(s32*)(temp_v0+0x3A8), *(s16*)(temp_v0+0x3AC), *(s16*)(temp_v0+0x3AE), 8, 3); func_8000DEA8(1); func_8000BFFC(). Symbol addresses already match lui/addiu/lhu. Remaining diff is scheduling: target computes the table address (lui/lhu/lui/addiu/sll/addu) before the addiu $sp frame setup; candidate emits the frame first. -O2 -mips1 (both ido-5.3 and ido-7.1) also gives 860; &D_80093850[idx*8] form also 860.",
-  "by": "claude-haiku-179",
-  "created_at": 1798092559.4994009,
-  "score_before": 860,
-  "score_after": 860,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:825a94c8b582ff873d74c80dd3cad99730ee09c2f10b6e506352113ad3d94c84"
- },
- {
   "function": "func_801BF124",
   "text": "Target: lw D_800DB5D0 into v1, addiu v1,0x120, spill v1 to 0x1C(sp), jal func_80002518 (no args), reload v1 from stack, sh 0x32 at 6(v1); then lw global again for sb 0x32 at 0x85 and sw func_801BF180 (0x801BF180) at 0. Best C (revision 33ab11d09efbc03e63b2): 1290 default, 1290 under ido-7.1 and ido-5.3 -mips1. Local repairs: no improvement (sum_shape variant 1310, the others tie or worse). Remaining diff: the global is loaded into t6 instead of v1 and the spill slot is not used by the reference; target keeps temp in v1 across the call so the sh reads 1C(sp) directly. Next step: write the temp as an explicit spilled local that is reassigned after the call (temp_v1 = (u8*)D_800DB5D0 + 0x120 again) so the reload comes from the stack slot.",
   "by": "claude-haiku-178",
@@ -28355,5 +28346,23 @@
   "score_before": 545,
   "score_after": 290,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02ac085dd918886ba7e1765c31d426c8eab91ec335a573fe345e697a8ff6e2ab"
+ },
+ {
+  "function": "func_801ADF0C",
+  "text": "Best: revision e612c90b8340a1e1d84d, score 860, under ido-7.1 -O2 -mips2. Source: extern u16 D_80093790; extern u8 D_80093850[]; temp_v0 = D_80093850 + D_80093790 * 8; func_8000CF80(*(s32*)(temp_v0+0x3A8), *(s16*)(temp_v0+0x3AC), *(s16*)(temp_v0+0x3AE), 8, 3); func_8000DEA8(1); func_8000BFFC(). Symbol addresses already match lui/addiu/lhu. Remaining diff is scheduling: target computes the table address (lui/lhu/lui/addiu/sll/addu) before the addiu $sp frame setup; candidate emits the frame first. -O2 -mips1 (both ido-5.3 and ido-7.1) also gives 860; &D_80093850[idx*8] form also 860.",
+  "by": "claude-haiku-179",
+  "created_at": 1798092559.4994009,
+  "score_before": 860,
+  "score_after": 860,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:825a94c8b582ff873d74c80dd3cad99730ee09c2f10b6e506352113ad3d94c84"
+ },
+ {
+  "function": "func_801ADF0C",
+  "text": "The existing stack_constant_fifth_argument rule generated a score-0 candidate directly from the saved score 204 baseline under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. The app-saved exact version uses a typed record row from matching neighbors and an explicit prototype. See compiler finding PR 10204.",
+  "by": "manual-0fba53e0b6c947a8",
+  "created_at": 1798327741.078607,
+  "score_before": 204,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:825a94c8b582ff873d74c80dd3cad99730ee09c2f10b6e506352113ad3d94c84"
  }
 ]
