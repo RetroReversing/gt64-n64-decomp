@@ -9915,14 +9915,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:55a5663cfadaaece2f84d8fda4fcbab9ff4254fde7c3030f1b61fc4706e630b5"
  },
  {
-  "function": "func_80037680",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 1565 (80.4%). Source: D_800DB5D4 = *(u8 **)(D_800DB5D0+0xC); sprintf(D_800DB5D0+0x26,\"SHADOW\",&D_800DB5D4); copy the six f32 fields 0x40..0x54 in pairs (load a=src+0x40, b=src+0x44, store both, then next pair): the pair ordering matters (all-loads-then-stores scored 3035). Then 0.0f stores at 0x5C/0x64/0x60, u8 0x20 at 0x80, s32 0 at 0x108, 1.0f at 0x58, s16/u16 copies at 0x74/0x22, s16 9 at 0x76, |= 0x80 at 0x118, and *(void**)D_800DB5D0 = func_800377C0. Remaining diff is register allocation: target reloads D_800DB5D0 through $v0 each pair, and the zero constant is kept in $f0 via one mtc1. Not tried: compile with the project default ido-7.1 -mips2 (the brief says the target is mips1), and a local pointer for the source base. Next step: try the same C with -O2 -mips1 under compiler_experiments and permute the order of the 0x5C/0x64/0x60 zero stores relative to the pairs.",
-  "by": "claude-haiku-178",
-  "created_at": 1798051252.931072,
-  "score_before": 2735,
-  "score_after": 2735
- },
- {
   "function": "func_80007084",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 3528 (56.4%), plain C: p = D_800DB5D0 + 0x120; func_801A2668(p+0x26, 0xF, D_800E8885); func_80006D34(*(s16*)(p+0x26)); if (*(s32*)(p+0xC) > 0) two func_8000CF80 calls with D_80094180/D_80094198 indexed by D_80093790*2 as u32 arrays; v = D_800F1410[D_800E8884]; t = v & 0x5000; the 0x8000 branch with D_800EADA8[idx]==0 sets *D_800DB5D0 = func_800071C8, then final *D_800DB5D0 = func_80007400 when t != 0. Remaining diff: target keeps the p pointer on the stack (sw at 0x2c, reloaded after the call) with frame -0x30 and ra at 0x1c; mine keeps it in $s0 with frame -0x28. Splitting p into separate sp2C / sp24 locals gave the same score (no codegen change). Next step: try making the pointer local address-taken or volatile-free spill (e.g. pass &p to a dummy), or compare to a matched twin with a -0x30 frame, to force the stack spill.",
   "by": "claude-haiku-178",
@@ -12600,14 +12592,6 @@
   "score_after": 4745
  },
  {
-  "function": "func_80037680",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best under the target's real profile (ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; try_compiler, not recorded): 745 (90.7%), down from 1565. Key change: per copy pair, declare `u8 *src = D_800DB5D4;` and `dst = D_800DB5D0;` inside each block and load a/b from src, store to D_800DB5D0 (globals reloaded per pair, matching the target's lw/lwc1 pattern). Remaining diff is register allocation: target keeps dst in $v0 reloaded from &D_800DB5D0 per store; ours hoists dst into $a3. The variant that uses D_800DB5D0 directly for stores scored 1565 (worse). Not matched; the function's own profile (ido-7.1) was not used for the 745 variant.",
-  "by": "claude-haiku-179",
-  "created_at": 1798057790.953673,
-  "score_before": 2735,
-  "score_after": 2735
- },
- {
   "function": "func_80005774",
   "text": "[Released without compiling it once; notes not checked by a compile.] The machine draft is wrong: the 4th arg to func_80001A24 is spurious (target calls it with 3 args: a0=a3, a1=D_800665D4[t9/2], a2=v1[4]-a3). The table is word-indexed: v1=&D_800665B4[t9], t9=(sp20 & 0xFE). Under ido-5.3 -O2 -mips1 the best is 3313 (try_compiler): var_s0 reused for sp20 and t9, D_800665D4[var_s0/2]. Remaining diffs: the target keeps var_s0 in $s0 across calls and saves it (sw $s0,0x18(sp), frame 0x28; ours frame 0x30). The target loads &D_F0500 into $a0 first (lui v1,D_F0500) then &D_129700 into $t8; ours is the reverse. Tried: pointer temp_v1 for the table (3454, no gain). Next step: give var_s0 a single declaration reused across the call (the frame size should drop to 0x28 once s0 is saved), and try swapping the two address computations for the func_80001A24 first call.",
   "by": "claude-haiku-178",
@@ -13719,14 +13703,6 @@
   "score_before": 1180,
   "score_after": 1180,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaf5955cfd9e58bddbf4e10ee697d0fbf6c9a714f62464901d8daa288ae426a2"
- },
- {
-  "function": "func_80037680",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the handoff C (per-pair src/dst locals, a/b temps) reproduces at 745 (90.7%), not matched. Tried: (a) direct field-to-field copies with no a/b temps: 3035, worse (loads and stores reorder); (b) block-scoped a/b per pair: 905, worse (dst reloaded before the stores); (c) handoff form with b declared before a: 745, unchanged. Remaining: 57 register rows only. Target keeps the same load/store order and reloads src and dst per pair, but uses fresh FP registers per pair (f5/f4, f7/f6, f9/f8) where ours reuses f0/f2, and it puts the zero constant in f0 (ours uses f12). Next step: untested. Try to make ido keep a separate FP temporary per pair (e.g. a dummy assignment through a third f32 local, or storing a pair through a struct copy) so the allocator does not reuse f0/f2.",
-  "by": "claude-haiku-178",
-  "created_at": 1798060229.658424,
-  "score_before": 2735,
-  "score_after": 2735
  },
  {
   "function": "func_8001AF4C",
@@ -17844,15 +17820,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2505e2495ad695b4dfa6a1ab9568bbaa1cd380d4716b7f44d1b377bb7d96eff1"
  },
  {
-  "function": "func_80037680",
-  "text": "Profile probe: the attempt kept under another profile scores 745 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127477.490303,
-  "score_before": 2735,
-  "score_after": 745,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:18af09d06cd9aef00e2a69d325b048406bf902a5f86e5664f6596a433ef56f9c"
- },
- {
   "function": "func_80029F8C",
   "text": "Profile probe: this saved C scores 2667 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20462,15 +20429,6 @@
   "created_at": 1798153171.090455,
   "score_before": 2545,
   "score_after": 2545
- },
- {
-  "function": "func_80037680",
-  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 745 (90.7%), the saved C. Structure matches; the remaining rows are register allocation: the target keeps the pointer for each pair in $v0/$v1 and loads offset 0x40 into $f5 and 0x44 into $f4, while mine uses $f0/$f2 and $a3 for the destination base. Tried: swapped a/b declaration order (805, worse, under -mips1); explicit `f32 zero = 0.0f` local for the three zero stores (own profile 2925, no change). Own profile (ido-7.1 -O2 -mips2): saved best 2735. Next step: under -mips1, load the pair through the `dst` pointer first (`dst = D_800DB5D0; src = D_800DB5D4;` order swapped) to test whether the $v0/$v1 base assignment follows.\nexplicit zero local for the three 0.0f stores\nown profile 2925 unchanged",
-  "by": "claude-haiku-179",
-  "created_at": 1798153179.869654,
-  "score_before": 2735,
-  "score_after": 2735,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:18af09d06cd9aef00e2a69d325b048406bf902a5f86e5664f6596a433ef56f9c"
  },
  {
   "function": "func_800321C8",
@@ -25157,15 +25115,6 @@
   "score_before": 4372,
   "score_after": 2107,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99d1fb5575805663e7b88f0f668ff70e0b3f3710b92381b36e0de4cbc7727abb"
- },
- {
-  "function": "func_80037680",
-  "text": "Profile probe: the attempt kept under another profile scores 745 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304731.804405,
-  "score_before": 2730,
-  "score_after": 745,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:18af09d06cd9aef00e2a69d325b048406bf902a5f86e5664f6596a433ef56f9c"
  },
  {
   "function": "func_800153C0",
@@ -30833,5 +30782,56 @@
   "score_before": 2090,
   "score_after": 1060,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bc8f5103cd761e51865de80f29efec16876d869d6636ef281710c581ea9a4a24"
+ },
+ {
+  "function": "func_80037680",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 1565 (80.4%). Source: D_800DB5D4 = *(u8 **)(D_800DB5D0+0xC); sprintf(D_800DB5D0+0x26,\"SHADOW\",&D_800DB5D4); copy the six f32 fields 0x40..0x54 in pairs (load a=src+0x40, b=src+0x44, store both, then next pair): the pair ordering matters (all-loads-then-stores scored 3035). Then 0.0f stores at 0x5C/0x64/0x60, u8 0x20 at 0x80, s32 0 at 0x108, 1.0f at 0x58, s16/u16 copies at 0x74/0x22, s16 9 at 0x76, |= 0x80 at 0x118, and *(void**)D_800DB5D0 = func_800377C0. Remaining diff is register allocation: target reloads D_800DB5D0 through $v0 each pair, and the zero constant is kept in $f0 via one mtc1. Not tried: compile with the project default ido-7.1 -mips2 (the brief says the target is mips1), and a local pointer for the source base. Next step: try the same C with -O2 -mips1 under compiler_experiments and permute the order of the 0x5C/0x64/0x60 zero stores relative to the pairs.",
+  "by": "claude-haiku-178",
+  "created_at": 1798051252.931072,
+  "score_before": 2735,
+  "score_after": 2735
+ },
+ {
+  "function": "func_80037680",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best under the target's real profile (ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul; try_compiler, not recorded): 745 (90.7%), down from 1565. Key change: per copy pair, declare `u8 *src = D_800DB5D4;` and `dst = D_800DB5D0;` inside each block and load a/b from src, store to D_800DB5D0 (globals reloaded per pair, matching the target's lw/lwc1 pattern). Remaining diff is register allocation: target keeps dst in $v0 reloaded from &D_800DB5D0 per store; ours hoists dst into $a3. The variant that uses D_800DB5D0 directly for stores scored 1565 (worse). Not matched; the function's own profile (ido-7.1) was not used for the 745 variant.",
+  "by": "claude-haiku-179",
+  "created_at": 1798057790.953673,
+  "score_before": 2735,
+  "score_after": 2735
+ },
+ {
+  "function": "func_80037680",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the handoff C (per-pair src/dst locals, a/b temps) reproduces at 745 (90.7%), not matched. Tried: (a) direct field-to-field copies with no a/b temps: 3035, worse (loads and stores reorder); (b) block-scoped a/b per pair: 905, worse (dst reloaded before the stores); (c) handoff form with b declared before a: 745, unchanged. Remaining: 57 register rows only. Target keeps the same load/store order and reloads src and dst per pair, but uses fresh FP registers per pair (f5/f4, f7/f6, f9/f8) where ours reuses f0/f2, and it puts the zero constant in f0 (ours uses f12). Next step: untested. Try to make ido keep a separate FP temporary per pair (e.g. a dummy assignment through a third f32 local, or storing a pair through a struct copy) so the allocator does not reuse f0/f2.",
+  "by": "claude-haiku-178",
+  "created_at": 1798060229.658424,
+  "score_before": 2735,
+  "score_after": 2735
+ },
+ {
+  "function": "func_80037680",
+  "text": "Profile probe: the attempt kept under another profile scores 745 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127477.490303,
+  "score_before": 2735,
+  "score_after": 745,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:18af09d06cd9aef00e2a69d325b048406bf902a5f86e5664f6596a433ef56f9c"
+ },
+ {
+  "function": "func_80037680",
+  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 745 (90.7%), the saved C. Structure matches; the remaining rows are register allocation: the target keeps the pointer for each pair in $v0/$v1 and loads offset 0x40 into $f5 and 0x44 into $f4, while mine uses $f0/$f2 and $a3 for the destination base. Tried: swapped a/b declaration order (805, worse, under -mips1); explicit `f32 zero = 0.0f` local for the three zero stores (own profile 2925, no change). Own profile (ido-7.1 -O2 -mips2): saved best 2735. Next step: under -mips1, load the pair through the `dst` pointer first (`dst = D_800DB5D0; src = D_800DB5D4;` order swapped) to test whether the $v0/$v1 base assignment follows.\nexplicit zero local for the three 0.0f stores\nown profile 2925 unchanged",
+  "by": "claude-haiku-179",
+  "created_at": 1798153179.869654,
+  "score_before": 2735,
+  "score_after": 2735,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:18af09d06cd9aef00e2a69d325b048406bf902a5f86e5664f6596a433ef56f9c"
+ },
+ {
+  "function": "func_80037680",
+  "text": "Profile probe: the attempt kept under another profile scores 745 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304731.804405,
+  "score_before": 2730,
+  "score_after": 745,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:18af09d06cd9aef00e2a69d325b048406bf902a5f86e5664f6596a433ef56f9c"
  }
 ]
