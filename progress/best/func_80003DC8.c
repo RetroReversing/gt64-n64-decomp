@@ -38,7 +38,8 @@ void func_80003DC8(void) {
         if (D_800E884E == 0) {
             t = (u32)guRandom() + (u32)D_800E8830;
             if (D_8015FD82 == 3) {
-                src = (u8 *) &sp70.w[sp30.b[t & 0x3F]];
+                off = (s32)sp30.b[t & 0x3F] * 4;
+                src = (u8 *)&sp70 + off;
 
 
 
@@ -48,7 +49,8 @@ void func_80003DC8(void) {
                 D_8015FD68[3] = src[3];
             }
  else {
-                src = (u8 *) ((u16 *) &spD4 + spB4.b[t & 0x1F]);
+                off = (s32)spB4.b[t & 0x1F] * 2;
+                src = (u8 *)&spD4 + off;
                 D_8015FD68[0] = src[0];
                 D_8015FD68[3] = src[1];
             }

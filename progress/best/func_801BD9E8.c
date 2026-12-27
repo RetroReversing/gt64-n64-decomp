@@ -71,8 +71,7 @@ void func_801BD9E8(s32 index) {
     display = &state->display;
     func_8000E04C(D_801C8F84);
 
-    p800DB5D0 = D_800DB5D0;
-    p800DB5D0->scale = D_801CB0E0;
+    D_800DB5D0->scale = D_801CB0E0;
     p800DB5D0 = D_800DB5D0;
     p800DB5D0->distance = distances.values[index];
     display->position = positions.values[index];

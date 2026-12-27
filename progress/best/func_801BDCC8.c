@@ -46,7 +46,12 @@ typedef struct {
 extern FloatTable D_801C8FC4;
 extern WordTable D_801C8FD0;
 extern MenuState *D_800DB5D0;
-extern TimingEntry *D_80162D80;
+typedef struct {
+    u8 prefix[0x30];
+    TimingEntry rows[3];
+} TimingPreset;
+
+extern TimingPreset *D_80162D80;
 extern u8 D_801C8FB0[];
 extern f32 D_801CB0E4;
 extern char D_801CB0B4[];
@@ -62,7 +67,6 @@ void func_801BDCC8(s32 index) {
     FloatTable distances;
     WordTable positions;
     MenuMetadata *metadata;
-    s32 offset;
 
     distances = D_801C8FC4;
     positions = D_801C8FD0;
@@ -83,9 +87,8 @@ void func_801BDCC8(s32 index) {
     p800DB5D0 = D_800DB5D0;
     display->angle = p800DB5D0->angle;
 
-    offset = index * sizeof(TimingEntry);
-    func_801BD950(((TimingEntry *)((u8 *)D_80162D80 + offset + 0x30))->packedTime, display->time);
-    display->group = (((TimingEntry *)((u8 *)D_80162D80 + offset + 0x30))->packedTime >> 24) & 0xFF;
-    sprintf(display->label, D_801CB0B4, (u8 *)D_80162D80 + offset + 0x30);
+    func_801BD950(D_80162D80->rows[index].packedTime, display->time);
+    display->group = (D_80162D80->rows[index].packedTime >> 24) & 0xFF;
+    sprintf(display->label, D_801CB0B4, D_80162D80->rows[index].label);
     display->flags = metadata->flags & 0xF;
 }
