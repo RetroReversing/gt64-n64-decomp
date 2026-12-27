@@ -33,8 +33,6 @@ s32 func_80018BB0(void) {
         if (D_8015FC40 <= 0) {
             return 1;
         }
-        /* Duplicate return node #4. Try simplifying control flow for better match */
-        return 0;
     }
     return 0;
 }

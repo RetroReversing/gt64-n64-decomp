@@ -2786,15 +2786,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:59cebf727e4bdbe02b14630cd6e5de3ba2021a9d67067340d63937137d630664"
  },
  {
-  "function": "func_80018BB0",
-  "text": "Profile probe: this saved C scores 270 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949985.518559,
-  "score_before": 360,
-  "score_after": 270,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ed5dce2eb96f4a91e8b70f1a0690bd70af0b32117f0888dfeb5efcafc27bf63c"
- },
- {
   "function": "func_80043340",
   "text": "Profile probe: this saved C scores 555 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7664,15 +7655,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a49685d5728b6f93678d517b08685e7f7cec04c53874bd945cadf082ab1fa6dd"
- },
- {
-  "function": "func_80018BB0",
-  "text": "Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 270 (92.1%) with the source: D_800DB5D4 = *(void **)(D_800DB5D0+0xC); func_80015548(); *(u16*)(D_800DB5D0+0x15A) = *(u16*)(D_800DB5D4+0x16A); if (func_80014524(1) >= 0) { func_800015C0(&func_800227E4, 0x1801, 1); if (D_8015FC40 <= 0) return 1; return 0; } return 0; The target's final block: bgtz t1 jumps to the return-0 move in its delay slot; ours emits an extra b. Tried under -mips1 and worse: 'if (D > 0) return 0; return 1;' (400), 'ret=0 then conditional ret=1' (1580). Claim profile gives 360. Next step: under -mips1 try 'if (D_8015FC40 > 0) return 0; else return 1;' inside an else block, or a ret variable assigned only in the if-arm.\nido-5.3 -mips1 try_compiler: 270 best; blez/bgtz inverted form 400; ret-variable form 1580\n270 (92.1%) under -mips1",
-  "by": "claude-haiku-179",
-  "created_at": 1798045027.636898,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ed5dce2eb96f4a91e8b70f1a0690bd70af0b32117f0888dfeb5efcafc27bf63c"
  },
  {
   "function": "func_8001FFF0",
@@ -21130,15 +21112,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
  },
  {
-  "function": "func_80018BB0",
-  "text": "Profile probe: this saved C scores 270 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288371.5733771,
-  "score_before": 360,
-  "score_after": 270,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ed5dce2eb96f4a91e8b70f1a0690bd70af0b32117f0888dfeb5efcafc27bf63c"
- },
- {
   "function": "func_8000F2D8",
   "text": "Profile probe: this saved C scores 35 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 2940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28364,5 +28337,32 @@
   "score_before": 1245,
   "score_after": 262,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d099603c125a686ebab73a85eff28920d0ac66d138565d83ed4a7a4ecaa139a6"
+ },
+ {
+  "function": "func_80018BB0",
+  "text": "Profile probe: this saved C scores 270 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949985.518559,
+  "score_before": 360,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ed5dce2eb96f4a91e8b70f1a0690bd70af0b32117f0888dfeb5efcafc27bf63c"
+ },
+ {
+  "function": "func_80018BB0",
+  "text": "Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 270 (92.1%) with the source: D_800DB5D4 = *(void **)(D_800DB5D0+0xC); func_80015548(); *(u16*)(D_800DB5D0+0x15A) = *(u16*)(D_800DB5D4+0x16A); if (func_80014524(1) >= 0) { func_800015C0(&func_800227E4, 0x1801, 1); if (D_8015FC40 <= 0) return 1; return 0; } return 0; The target's final block: bgtz t1 jumps to the return-0 move in its delay slot; ours emits an extra b. Tried under -mips1 and worse: 'if (D > 0) return 0; return 1;' (400), 'ret=0 then conditional ret=1' (1580). Claim profile gives 360. Next step: under -mips1 try 'if (D_8015FC40 > 0) return 0; else return 1;' inside an else block, or a ret variable assigned only in the if-arm.\nido-5.3 -mips1 try_compiler: 270 best; blez/bgtz inverted form 400; ret-variable form 1580\n270 (92.1%) under -mips1",
+  "by": "claude-haiku-179",
+  "created_at": 1798045027.636898,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ed5dce2eb96f4a91e8b70f1a0690bd70af0b32117f0888dfeb5efcafc27bf63c"
+ },
+ {
+  "function": "func_80018BB0",
+  "text": "Profile probe: this saved C scores 270 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288371.5733771,
+  "score_before": 360,
+  "score_after": 270,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ed5dce2eb96f4a91e8b70f1a0690bd70af0b32117f0888dfeb5efcafc27bf63c"
  }
 ]
