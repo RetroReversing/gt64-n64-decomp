@@ -127359,6 +127359,98 @@
    "vram": 2147753076,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_800457A8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "185711aa025aa878dfaeed29c61053b1acc371d69eeaafe46d5812cad8df9ec2",
+   "recorded_at": 1798350656.363292,
+   "attempt_id": 395136999873,
+   "source_sha256": "4358ab58208a25906ba4eca4cd08e97a8f5ca9b4fc139dbafd31886c863cd900",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 540,
+   "compiler": {
+    "toolchain": "ido-7.1",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-7.1",
+    "registry_sha256": "ea87735cbb7ecc9d72af8fc64eff30124cbb7d5b4069bc146c795cd8901aa37b",
+    "install_sha256": "a89e916fb5a463b9f6862f83fe4f534e7bdb08442efb62e910e45801908e2552",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-7.1",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-woff",
+      "649,838,712"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-7.1/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_395136992259",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "902f453c462b1eabd7e58c0a53cb07e71ebbe0e8c2af1304fc1ee527e8b5b77a",
+   "relocations_sha256": "3ef84335226d7c385590de892a3d6bf4ec6dd52e521357f7e450d529065e9ab6",
+   "vram": 2147768232,
+   "unit": "local_source_395136992259",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -128800,7 +128892,8 @@
   "894cfb66c9ef7d08bf559d6fd9a2ff4c243476a62d66b0b923d84ed6a2945e54": "typedef struct {\n    char *text;\n    s32 x;\n    s32 y;\n    u16 layer;\n    s16 color;\n    u16 alpha;\n} TextEntry;\n\nextern u8 D_8011A594;\nextern u16 D_8013F624[];\nextern char *D_8015F228;\nint sprintf(char *, const char *, ...);\nunsigned int strlen(const char *);\nextern TextEntry D_8013F628[][256];\n\nvoid func_8000CE80(const char *text, s32 x, s32 y, u16 layer, s16 color, u16 alpha) {\n    TextEntry *entry = &D_8013F628[D_8011A594][D_8013F624[D_8011A594]];\n\n    entry->text = D_8015F228;\n    entry->x = x;\n    entry->y = y;\n    entry->layer = layer;\n    entry->color = color;\n    entry->alpha = alpha;\n    sprintf(D_8015F228, \"%s\", text);\n    D_8015F228 += strlen(text) + 1;\n    D_8013F624[D_8011A594] += 1;\n}\n",
   "639a988eb340ca3cec24e068169de060d36434019263cdc3ac38ebf353316b59": "typedef struct {\n    char *text;\n    s32 x;\n    s32 y;\n    u16 layer;\n    s16 color;\n    u16 alpha;\n} TextEntry;\n\nextern u8 D_8011A594;\nextern u16 D_8013F624[];\nextern char *D_8015F228;\nint sprintf(char *, const char *, ...);\nunsigned int strlen(const char *);\nextern TextEntry D_8013F628[][256];\n\nvoid func_8000CD84(const char *text, s32 x, s32 y, u16 layer, s16 color) {\n    TextEntry *entry = &D_8013F628[D_8011A594][D_8013F624[D_8011A594]];\n\n    entry->text = D_8015F228;\n    entry->x = x;\n    entry->y = y;\n    entry->layer = layer;\n    entry->color = color;\n    entry->alpha = 0xFF;\n    sprintf(D_8015F228, \"%s\", text);\n    D_8015F228 += strlen(text) + 1;\n    D_8013F624[D_8011A594] += 1;\n}\n",
   "4b31596a96bef49ca8c540596008e7476a6d37dce75eca265f8a4f6baa6a8e76": "typedef struct {\n    u8 pad00[0x14];\n    s32 handle;\n    u8 pad18[8];\n    u32 depth;\n    u8 pad24[0xCB];\n    u8 selectorA;\n    u8 padF0[2];\n    u8 selectorB;\n    u8 padF3[0x2D];\n} State;\n\ns32 func_800457A8(s32, s32, s32, s32, s32, f32, u8);\nextern s32 D_8019C698;\nextern State *D_8019E9AC;\n\nu8 *func_800450B8(State *state, u8 *cursor) {\n    s32 value = *cursor++;\n    s32 result;\n    s32 i;\n    State *entry;\n\n    if (value >= 0x80) {\n        value = *cursor++ + ((value & 0x7F) << 8);\n    }\n    result = func_800457A8(value, state->selectorA, state->selectorB, 0,\n                         state->depth++, 0.0f, 0);\n    state->depth--;\n    if (result == 0) {\n        return cursor;\n    }\n    entry = D_8019E9AC;\n    i = 0;\n    if (D_8019C698 > 0) {\n        do {\n            i++;\n            if (result == entry->handle) {\n                entry->handle = state->handle;\n            }\n            entry++;\n        } while (i < D_8019C698);\n    }\n    return cursor;\n}\n",
-  "d333b549c8a3424c8be7e110c53c0b7585c88d37d6c39c49e381a3fda8305eb8": "typedef struct FloatVector {\n    f32 x;\n    f32 y;\n    f32 z;\n} FloatVector;\n\ntypedef struct VectorTable {\n    u8 pad00[4];\n    const FloatVector *vectors;\n} VectorTable;\n\ntypedef struct VectorSelector {\n    unsigned char unused : 1;\n    unsigned char negate_x : 1;\n    unsigned char negate_y : 1;\n    unsigned char negate_z : 1;\n    unsigned char index : 4;\n} VectorSelector;\n\ntypedef char VerifySelectorSize[(sizeof(VectorSelector) == 1) ? 1 : -1];\n\nvoid func_80041C74(VectorTable *table, VectorSelector selector, f32 *x, f32 *y, f32 *z) {\n    *x = table->vectors[selector.index].x;\n    if (selector.negate_x != 0) {\n        *x = 0.0f - *x;\n    }\n    *y = table->vectors[selector.index].y;\n    if (selector.negate_y != 0) {\n        *y = 0.0f - *y;\n    }\n    *z = table->vectors[selector.index].z;\n    if (selector.negate_z != 0) {\n        *z = 0.0f - *z;\n    }\n}\n"
+  "d333b549c8a3424c8be7e110c53c0b7585c88d37d6c39c49e381a3fda8305eb8": "typedef struct FloatVector {\n    f32 x;\n    f32 y;\n    f32 z;\n} FloatVector;\n\ntypedef struct VectorTable {\n    u8 pad00[4];\n    const FloatVector *vectors;\n} VectorTable;\n\ntypedef struct VectorSelector {\n    unsigned char unused : 1;\n    unsigned char negate_x : 1;\n    unsigned char negate_y : 1;\n    unsigned char negate_z : 1;\n    unsigned char index : 4;\n} VectorSelector;\n\ntypedef char VerifySelectorSize[(sizeof(VectorSelector) == 1) ? 1 : -1];\n\nvoid func_80041C74(VectorTable *table, VectorSelector selector, f32 *x, f32 *y, f32 *z) {\n    *x = table->vectors[selector.index].x;\n    if (selector.negate_x != 0) {\n        *x = 0.0f - *x;\n    }\n    *y = table->vectors[selector.index].y;\n    if (selector.negate_y != 0) {\n        *y = 0.0f - *y;\n    }\n    *z = table->vectors[selector.index].z;\n    if (selector.negate_z != 0) {\n        *z = 0.0f - *z;\n    }\n}\n",
+  "4358ab58208a25906ba4eca4cd08e97a8f5ca9b4fc139dbafd31886c863cd900": "typedef struct {\n    u8 pad00[0x20];\n    s32 rank;\n    u8 pad24[0x34];\n    u32 busy;\n    u8 pad5C[0x62];\n    u16 key;\n    u8 padC0[0x60];\n} Record;\n\ns32 func_8004744C(Record *, s32, s32, s32, s32, f32, u8);\nextern s32 D_8019C698;\nextern s32 *D_8019C6AC;\nextern Record *D_8019E9AC;\n\ns32 func_800457A8(s32 key, s32 valueA, s32 valueB, s32 reuse,\n                  s32 rank, f32 amount, u8 option) {\n    Record *entry;\n    s32 i;\n    struct {\n        Record *entry;\n        s32 rank;\n    } selected;\n\n    if (rank == -1) {\n        rank = D_8019C6AC[key];\n    }\n    if (reuse != 0) {\n        entry = D_8019E9AC;\n        i = 0;\n        if (D_8019C698 > 0) {\n            do {\n                i++;\n                if ((s32)entry->key == key) {\n                    return func_8004744C(entry, key, valueA, valueB, rank, amount, option);\n                }\n                entry++;\n            } while (i < D_8019C698);\n        }\n    }\n    selected.rank = rank + 1;\n    entry = D_8019E9AC;\n    i = 0;\n    if (D_8019C698 > 0) {\n        do {\n            i++;\n            if (entry->busy == 0) {\n                return func_8004744C(entry, key, valueA, valueB, rank, amount, option);\n            }\n            if (entry->key != 0 && entry->rank < selected.rank) {\n                selected.rank = entry->rank;\n                selected.entry = entry;\n            }\n            entry++;\n        } while (i < D_8019C698);\n    }\n    if (selected.rank < rank) {\n        return func_8004744C(selected.entry, key, valueA, valueB, rank, amount, option);\n    }\n    return 0;\n}"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"

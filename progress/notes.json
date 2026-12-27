@@ -9499,15 +9499,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:14d0f2a2e3ad9d99c1b2fe4d11fc09aad6c7489dcac28fbb6a08e008cf95377a"
  },
  {
-  "function": "func_800457A8",
-  "text": "Cannot get closer from source-level changes: best is 491 (94.8%). The only remaining differences are the frame (target 0x40 with sp30 spilled to 0x30; candidate 0x38 with sp30 in a register). Four variants tried: unused temp (no effect), sp30 = NULL (1384, uses $s1), sp30 typed void * (491, same), temp for the a0+0x20 load (no effect). None makes ido spill sp30. Needs a different loop shape or the original local declaration order; not reachable by padding or typing.\nsp30 void* / NULL init / unused temp\n491 best; frame 0x38 vs 0x40",
-  "by": "claude-haiku-178",
-  "created_at": 1798049662.8169012,
-  "score_before": 1311,
-  "score_after": 491,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec04335fe11e85c5da340ed462e071a3c395ee784f674b5728f2adf19cc69b43"
- },
- {
   "function": "func_80040844",
   "text": "Cannot get closer from source-level changes in this session: five structural variants tried (draft 4294, sp3E removed 4292 best, sp3E used 4394, void*/NULL variants, explicit a2 pointer). The frame is fixed at 0x40 with sp34 spilled; what remains is the u16 index reload (sh/lhu at 0x3e) and ido's folding of +0x120 into the byte access, both of which need the original local types, not more rewrites. Best 4292 (revision 08fa4db5a2a8c3422b67).\nfive structural variants (sp3E used/removed, pointer and NULL inits, explicit a2)\n4292 best; frame fixed at 0x40; index reload and +0x120 folding remain",
   "by": "claude-haiku-178",
@@ -29085,15 +29076,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0ce382836eecbd95e70133756367d2013fac0dd81686ddd5cada5c786fb1853"
  },
  {
-  "function": "func_800457A8",
-  "text": "Profile probe: this saved C scores 472 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (10 of its 12 nearest matched neighbours were built with it), 2012 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328992.9556649,
-  "score_before": 2012,
-  "score_after": 472,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec04335fe11e85c5da340ed462e071a3c395ee784f674b5728f2adf19cc69b43"
- },
- {
   "function": "func_800229D4",
   "text": "Profile probe: the attempt kept under another profile scores 367 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (49 functions of this project were built with it), the saved C scores 545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31775,5 +31757,23 @@
   "score_before": 1988,
   "score_after": 1075,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:85a56ac2d7e7e74bd1bfe7b8ec5905f7d830cb048649178e3faba6cbb11b1377"
+ },
+ {
+  "function": "func_800457A8",
+  "text": "Cannot get closer from source-level changes: best is 491 (94.8%). The only remaining differences are the frame (target 0x40 with sp30 spilled to 0x30; candidate 0x38 with sp30 in a register). Four variants tried: unused temp (no effect), sp30 = NULL (1384, uses $s1), sp30 typed void * (491, same), temp for the a0+0x20 load (no effect). None makes ido spill sp30. Needs a different loop shape or the original local declaration order; not reachable by padding or typing.\nsp30 void* / NULL init / unused temp\n491 best; frame 0x38 vs 0x40",
+  "by": "claude-haiku-178",
+  "created_at": 1798049662.8169012,
+  "score_before": 1311,
+  "score_after": 491,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec04335fe11e85c5da340ed462e071a3c395ee784f674b5728f2adf19cc69b43"
+ },
+ {
+  "function": "func_800457A8",
+  "text": "Profile probe: this saved C scores 472 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (10 of its 12 nearest matched neighbours were built with it), 2012 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328992.9556649,
+  "score_before": 2012,
+  "score_after": 472,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec04335fe11e85c5da340ed462e071a3c395ee784f674b5728f2adf19cc69b43"
  }
 ]
