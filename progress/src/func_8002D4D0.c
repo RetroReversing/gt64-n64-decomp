@@ -40,9 +40,7 @@ void func_8002C7B4(s32);                     /* extern */
 void func_8003E1D4(void);                         /* extern */
 s32 sprintf(char *, const char *, ...);                 /* extern */
 extern const char D_800AAE90[];
-extern f32 D_800AB310;
 extern f32 D_800AB314;
-extern f64 D_800AB318;
 extern DemoRoot *D_800DB5D0;
 extern u16 D_800E8850[2];
 extern DemoRoot *D_801608E0;
@@ -66,7 +64,7 @@ void func_8002D4D0(void) {
     D_801608E0 = D_800DB5D0;
     D_800DB5D0->configuration = D_800E8850[0];
     func_8002C7B4(0);
-    start = D_800AB310;
+    start = 0.4f;
     D_800DB5D0->reset = 0;
     D_800DB5D0->flags = 0;
     D_80162758.flags = 0;
@@ -81,7 +79,7 @@ void func_8002D4D0(void) {
     D_80162758.q5C = start;
 
     D_80162758.enabled = 0;
-    D_80162758.q64 = (f32) (D_800AB318 / ((f64) D_80162758.q58 - 200.0));
+    D_80162758.q64 = (f32) (90.0 / ((f64) D_80162758.q58 - 200.0));
     D_80162758.q6C = 1.0f;
     D_80162758.q70 = 0.0f;
 

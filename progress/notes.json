@@ -5684,15 +5684,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b3f4d80975304b59342ff11317665c7c101773da89b3e72f2003dfa2894d089"
  },
  {
-  "function": "func_8002D4D0",
-  "text": "Profile probe: this saved C scores 1210 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 1735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950107.021687,
-  "score_before": 1735,
-  "score_after": 1210,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
- },
- {
   "function": "func_800365E0",
   "text": "Profile probe: this saved C scores 3761 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 5996 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10958,14 +10949,6 @@
   "score_after": 5870
  },
  {
-  "function": "func_8002D4D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, score 1210 (89.4%). The C uses an F(p,type,off) accessor, sprintf(char*, const char*, ...) with the 'END DEMO CAR' string as D_800AAE90, and D_800AB318 as the f64 divisor. Remaining: (1) operands only: target's lui for the 0xAB318 double names D_800AB31C (the second word, since big-endian even reg loads +4 first), and the 200.0 divisor is a literal lui 0x4069 with mtc1 into $f11; (2) statement order is scheduled by ido identically whether the 0x6C/0x70 stores are before or after the divide (tried, same 1210). Next step: express the divisor as a double literal (e.g. D_800AB318 / (F(...,f32,0x58) - 200.0) is already this) and try expressing the double constant as f32 pair with (D_800AB31C) word access, or test 'D_800AB318' declared as f64 at 0x800AB31C under ido-5.3 -mips1.",
-  "by": "claude-haiku-178",
-  "created_at": 1798053314.445837,
-  "score_before": 1735,
-  "score_after": 1735
- },
- {
   "function": "func_800365E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, score 3019 (73.5%), 48 register, 9 stack, 7 operand rows. The C uses an F(p,type,off) accessor; the table lookup D_80093780[s16 at 0x74] * 0x18 + (arg0&1)*0xC + D_80092DF0 and the float copies match the target instruction set. Differences: (1) the target keeps &D_800DB5D4 in $t1 for the store (lui/addiu then sw through $t1), my source stores through %lo directly; (2) the target frame is 0x20 with arg0/arg1 saved at 0x20/0x24 and temp_v1 at 0x1C, mine is 0x30, so my locals spill more; (3) the target reads arg0 as lbu 0x23(sp) and arg1 as lbu 0x27(sp), a sign of the u8 parameters living in the save area. Next step: make temp_v1 and temp_a0 the only live pointer locals across the first call (declare temp_v0 after the call), and write the D_800DB5D4 store through a pointer variable (u8 **pp = &D_800DB5D4) under ido-5.3 -mips1.",
   "by": "claude-haiku-178",
@@ -13174,15 +13157,6 @@
   "created_at": 1798058135.6955369,
   "score_before": 11150,
   "score_after": 11150
- },
- {
-  "function": "func_8002D4D0",
-  "text": "Not a match. Best is the handoff C: 1210 under ido-5.3 -O2 -mips1 (not saved), 1735 under the function's own profile (saved). Interleaving the D_80162758 field stores with the D_800DB5D0 stores (the next step) scored 4365 under the own profile, worse; the reorder is not the fix. Still open: the f64 divisor D_800AB318 is read as lui %hi(D_800AB31C) with lwc1 %lo(D_800AB318), the same mixed-symbol pattern as func_8003A3FC; the target's order of the 0x58..0x70 stores is also different.\nhandoff C under ido-5.3 (1210); interleaved store reorder under own profile (4365, worse)\nreorder moved the 0x48-0x54 stores before the call and broke the register order",
-  "by": "claude-haiku-179",
-  "created_at": 1798058159.4050229,
-  "score_before": 1735,
-  "score_after": 1735,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
  },
  {
   "function": "func_80041D70",
@@ -26767,15 +26741,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:593eb30ecc8548b86cb674e33579206f3499177c661e7a9707fd988d4b2a8148"
  },
  {
-  "function": "func_8002D4D0",
-  "text": "Profile probe: the attempt kept under another profile scores 1210 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1630 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304966.307935,
-  "score_before": 1630,
-  "score_after": 1210,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
- },
- {
   "function": "func_800021C0",
   "text": "Profile probe: this saved C scores 3745 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 5636 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31118,15 +31083,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9db7db51c65d3ef1208bc88660ff28957c1d83c9cbad4cddb731a970caf7a3c1"
  },
  {
-  "function": "func_8002D4D0",
-  "text": "App saved 810\u2192205 (attempt 395136999705) on active IDO 5.3 -O2 -mips1, with all 114 instructions present. Restore the state reset at +0x108 after func_8002C7B4, preserve the initial state publication/index update and use the actual zero-argument func_8003E1D4 call. Other mapped callers omit setup of fa0 and the callee reaches a call before reading it. Stage one f32 load of D_800AB310 immediately after the first helper and reuse it for the two entity stores. Corrected reset order alone scored 930, corrected ABI and layout without the shared f32 local scored 980, and adding the early shared local scored 205. Preserve unsigned shift/low-mask tag arithmetic.\n\nRemaining rows are the rotation of temporary float roles for one, zero and the shared coordinate, and the high relocation's symbol spelling D_800AB31C versus D_800AB318. Both low FPU word loads already agree. Explicit one/zero locals and four declaration orders tied, literal aligned divisor address scored 550, using its low-word label to recover the full aligned address scored 700, and reconstructing a private union from both words scored 1452. Do not invent an argument to reserve fa0.",
-  "by": "manual-499e16b70e684994",
-  "created_at": 1798342546.225622,
-  "score_before": 810,
-  "score_after": 205,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
- },
- {
   "function": "func_800282A8",
   "text": "Saved 2000\u2192990 with existing double_literal_global rule; D_800AB170 bytes 3ff199999999999a confirm 1.1 double. Remaining target div.s by 8.0f vs compiler strength-reduces identical source to mul.s 0.125f, plus FPU register/branch scheduling. No volatile/alias fence added.",
   "by": "manual-94f9aa2dbfd6423d",
@@ -32960,14 +32916,6 @@
   "score_before": 935,
   "score_after": 260,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2def287e178ad8d4c9bf237078a869883ddc5ac40d3c9efd63a6f9201964a38"
- },
- {
-  "function": "func_8002D4D0",
-  "text": "Reconfirmed live 205 under IDO 5.3 -O2 -mips1. All 114 instruction positions are present. Eleven rows rotate the 1.0f, 0.0f and shared position register roles. Remaining high relocation annotation differs between the two words of the same mapped double, whose numeric high address is identical. Local ROM confirms the original position/denominator/numerator scalar symbols and an in-range final f32 demotion. Preserve q58 published-field reload, f64 subtraction/division and final f32 conversion. Reusing dead position local for result was 215, named difference 235, same-object readback/chains 525\u20131095. Post-helper named seed locals and register position tied, early seed initialization regressed, and alternate 7.1 MIPS I scored 240. No profile/source change. First generated register variant had a field qualifier typo, corrected and rejudged at 2290.",
-  "by": "manual-51ab566307f045d9",
-  "created_at": 1798353906.504554,
-  "score_before": 205,
-  "score_after": 205
  },
  {
   "function": "func_801A8FE8",
@@ -38130,5 +38078,83 @@
   "created_at": 1798379599.451837,
   "score_before": 220,
   "score_after": 220
+ },
+ {
+  "function": "func_8002D4D0",
+  "text": "Profile probe: this saved C scores 1210 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 1735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950107.021687,
+  "score_before": 1735,
+  "score_after": 1210,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
+ },
+ {
+  "function": "func_8002D4D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, score 1210 (89.4%). The C uses an F(p,type,off) accessor, sprintf(char*, const char*, ...) with the 'END DEMO CAR' string as D_800AAE90, and D_800AB318 as the f64 divisor. Remaining: (1) operands only: target's lui for the 0xAB318 double names D_800AB31C (the second word, since big-endian even reg loads +4 first), and the 200.0 divisor is a literal lui 0x4069 with mtc1 into $f11; (2) statement order is scheduled by ido identically whether the 0x6C/0x70 stores are before or after the divide (tried, same 1210). Next step: express the divisor as a double literal (e.g. D_800AB318 / (F(...,f32,0x58) - 200.0) is already this) and try expressing the double constant as f32 pair with (D_800AB31C) word access, or test 'D_800AB318' declared as f64 at 0x800AB31C under ido-5.3 -mips1.",
+  "by": "claude-haiku-178",
+  "created_at": 1798053314.445837,
+  "score_before": 1735,
+  "score_after": 1735
+ },
+ {
+  "function": "func_8002D4D0",
+  "text": "Not a match. Best is the handoff C: 1210 under ido-5.3 -O2 -mips1 (not saved), 1735 under the function's own profile (saved). Interleaving the D_80162758 field stores with the D_800DB5D0 stores (the next step) scored 4365 under the own profile, worse; the reorder is not the fix. Still open: the f64 divisor D_800AB318 is read as lui %hi(D_800AB31C) with lwc1 %lo(D_800AB318), the same mixed-symbol pattern as func_8003A3FC; the target's order of the 0x58..0x70 stores is also different.\nhandoff C under ido-5.3 (1210); interleaved store reorder under own profile (4365, worse)\nreorder moved the 0x48-0x54 stores before the call and broke the register order",
+  "by": "claude-haiku-179",
+  "created_at": 1798058159.4050229,
+  "score_before": 1735,
+  "score_after": 1735,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
+ },
+ {
+  "function": "func_8002D4D0",
+  "text": "Profile probe: the attempt kept under another profile scores 1210 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 1630 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304966.307935,
+  "score_before": 1630,
+  "score_after": 1210,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
+ },
+ {
+  "function": "func_8002D4D0",
+  "text": "App saved 810\u2192205 (attempt 395136999705) on active IDO 5.3 -O2 -mips1, with all 114 instructions present. Restore the state reset at +0x108 after func_8002C7B4, preserve the initial state publication/index update and use the actual zero-argument func_8003E1D4 call. Other mapped callers omit setup of fa0 and the callee reaches a call before reading it. Stage one f32 load of D_800AB310 immediately after the first helper and reuse it for the two entity stores. Corrected reset order alone scored 930, corrected ABI and layout without the shared f32 local scored 980, and adding the early shared local scored 205. Preserve unsigned shift/low-mask tag arithmetic.\n\nRemaining rows are the rotation of temporary float roles for one, zero and the shared coordinate, and the high relocation's symbol spelling D_800AB31C versus D_800AB318. Both low FPU word loads already agree. Explicit one/zero locals and four declaration orders tied, literal aligned divisor address scored 550, using its low-word label to recover the full aligned address scored 700, and reconstructing a private union from both words scored 1452. Do not invent an argument to reserve fa0.",
+  "by": "manual-499e16b70e684994",
+  "created_at": 1798342546.225622,
+  "score_before": 810,
+  "score_after": 205,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
+ },
+ {
+  "function": "func_8002D4D0",
+  "text": "Reconfirmed live 205 under IDO 5.3 -O2 -mips1. All 114 instruction positions are present. Eleven rows rotate the 1.0f, 0.0f and shared position register roles. Remaining high relocation annotation differs between the two words of the same mapped double, whose numeric high address is identical. Local ROM confirms the original position/denominator/numerator scalar symbols and an in-range final f32 demotion. Preserve q58 published-field reload, f64 subtraction/division and final f32 conversion. Reusing dead position local for result was 215, named difference 235, same-object readback/chains 525\u20131095. Post-helper named seed locals and register position tied, early seed initialization regressed, and alternate 7.1 MIPS I scored 240. No profile/source change. First generated register variant had a field qualifier typo, corrected and rejudged at 2290.",
+  "by": "manual-51ab566307f045d9",
+  "created_at": 1798353906.504554,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_8002D4D0",
+  "text": "R201 saved and freshly verified 205 to 55 on active IDO 5.3 -O2 -mips1, attempt 395137000058, revision 69efce31009b6b2c23c3. Transfer the already documented binary64 constant-pool behavior from sibling 8002D2FC: replace immutable linked D_800AB318 with exact 90.0. Owned ROM bits 0x4056800000000000. Mapped-code scan of 122072 words including overlays found only paired lwc1 at 8002D59C/A0 and no low-address store or materialization; whole ROM has no aligned absolute reference. Literal emits native high relocation D_800AB31C and both linked low-half loads. Keeps q58 publication/readback, the original conversions/subtraction and division widths, all stores and calls and opaque label. All 114 instruction positions align; eleven FPR rows remain rotating one, zero and initial position. Named numerator 575, explicit FP/store interleave 585. Existing rule/guide covers this behavior; no new rule or profile applied.",
+  "by": "manual-ee45cec1602049b1",
+  "created_at": 1798388514.578419,
+  "score_before": 205,
+  "score_after": 55,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
+ },
+ {
+  "function": "func_8002D4D0",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-ee45cec1602049b1",
+  "created_at": 1798388514.669638,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
+ },
+ {
+  "function": "func_8002D4D0",
+  "text": "R195 active IDO 5.3 -O2 -mips1 canonical 55 reverified. Actual f32 one local initialized immediately after the first helper and before shared position load, actual zero local assigned after the owner flag write and before car flag/phase stores, or both, all tie 55 in 114 aligned instructions and unchanged 11 FPR rows. Their f32 seed values and lifetimes across native store groups remain genuine. Preserved exact 90.0 binary64 pool, published q58 float readback, stage precision, call and store order. No source/profile change.",
+  "by": "manual-a2ae125c0d2246fe",
+  "created_at": 1798389295.915648,
+  "score_before": 55,
+  "score_after": 55
  }
 ]
