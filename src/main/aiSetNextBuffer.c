@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80082110 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80311BD0 in WAR GODS (matched), with its names changed by decompdecomp */
 /* identical to func_800447A0_program_8002C990 in MLB FEATURING K G JR (matched), with its names changed by decompdecomp */
@@ -54,3 +54,4 @@ s32 aiSetNextBuffer(void* buffer, u32 size) {
     *(volatile u32*)0xA4500004 = size;
     return 0;
 }
+

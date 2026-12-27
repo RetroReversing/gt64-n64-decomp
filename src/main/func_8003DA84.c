@@ -1,5 +1,5 @@
-#include "common_local_source_395136992110.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 void func_8002C7B4(s32);
 int sprintf(char *, const char *, ...);
 extern char *D_800DB5D0;
@@ -44,3 +44,4 @@ void func_8003DA84(char *arg0) {
     *(s8 *)(D_800DB5D0 + 0x165) = 0;
     *(s8 *)(D_800DB5D0 + 0x168) = 0;
 }
+

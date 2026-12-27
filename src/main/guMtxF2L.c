@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80103720 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in F-ZERO X (local match library) (matched), with its names changed by decompdecomp */
@@ -49,3 +49,4 @@ void guMtxF2L(float mf[4][4], Mtx *m)
         *(fracPart++) = ((fix1 << 16) & 0xffff0000) | (fix2 & 0xffff);
     }
 }
+

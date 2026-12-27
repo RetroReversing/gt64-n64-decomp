@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_80003A0C (96% similar) by autopilot */
 extern s32 func_80001854(void *, void *);
 extern s32 func_80001A24(s32, void *, s32);
@@ -34,3 +34,4 @@ func_800430C4();
     func_80001854(&func_800018A8, &func_80004124);
     *(s32 *)((u8 *)D_800DB5D0 + 0x1C) = 4;
 }
+

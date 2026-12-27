@@ -1,5 +1,5 @@
-#include "common_local_source_395136992636.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 #define M2C_FIELD(e,t,o) (*(t)((s8 *)(e) + (o)))
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
@@ -18,3 +18,4 @@ void func_801A557C(void) {
         *(s32 *)temp_v0 = *(s32 *)((s8 *)temp_v0 + 0x18);
     }
 }
+

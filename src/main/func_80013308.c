@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80013014 (matched), with its names changed by decompdecomp */
 typedef struct { char b[20]; s16 h; } Blk;
 void sprintf(char *, const char *);
@@ -25,3 +25,4 @@ void func_80013308(void)
     func_8002C998(1);
     *(void **)D_800DB5D0 = (void *)func_80031BD4;
 }
+

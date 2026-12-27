@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to _freePVoice in Fox Sports Hoops 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80107E90 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _freePVoice in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
@@ -44,3 +44,4 @@ void _freePVoice(s32 arg0, s32 arg1) {
     alUnlink(arg1);
     alLink(arg1, arg0 + 0x14);
 }
+

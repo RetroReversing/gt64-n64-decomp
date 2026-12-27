@@ -1,5 +1,5 @@
-#include "common_local_source_395136993013.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct { u16 v[11]; } E;
 extern E D_8015FD98[];
 
@@ -14,3 +14,4 @@ u16 func_801B7044(u8 *a0, s32 a1) {
     }
     return sum;
 }
+

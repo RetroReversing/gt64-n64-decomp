@@ -1,5 +1,5 @@
-#include "common_local_source_395136991407.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 s32 func_8004BA80(s32 arg0, void *arg1);
 extern void *D_800DB250;
 
@@ -19,3 +19,4 @@ void func_800079C4(void **arg0) {
     }
     func_8004BA80(temp, arg0);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_395136993088.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct { void (*unk0)(void); } S0;
 extern S0 *D_800DB5D0;
 extern u16 D_80160910;
@@ -35,3 +35,4 @@ void func_801BC878(void) {
     func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
     D_800DB5D0->unk0 = func_801BC998;
 }
+

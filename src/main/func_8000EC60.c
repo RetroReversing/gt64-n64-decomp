@@ -1,5 +1,5 @@
-#include "common_local_source_395136991478.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 void func_8000EF54(void);
 void func_8000F22C(void);
 void func_8000F37C(void);
@@ -19,3 +19,4 @@ void func_8000EC60(void) {
     }
     func_8000F22C();
 }
+

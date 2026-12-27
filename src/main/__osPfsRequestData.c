@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to __osPfsRequestData in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to __osPfsRequestData in MULTI RACING (matched), with its names changed by decompdecomp */
 
@@ -668,3 +668,5 @@ void __osPfsRequestData(u8 cmd) {
     }
     *ptr = 0xFE;
 }
+
+

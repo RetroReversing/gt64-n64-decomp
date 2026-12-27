@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800847B0 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_8007E880_program_8006A8A0 in KEN GRIFFEY SLUGFEST (matched), with its names changed by decompdecomp */
 /* identical to osViSwapBuffer in WAR GODS (matched), with its names changed by decompdecomp */
@@ -53,3 +53,4 @@ void osViSwapBuffer(s32 arg0) {
     M2C_FIELD(D_800A9CF4, u16 *, 0) = (u16) (M2C_FIELD(D_800A9CF4, u16 *, 0) | 0x10);
     func_80051F90(sp1C);
 }
+

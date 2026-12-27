@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_802AE57C in CRUIS'N WORLD (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_800505E8 in HEXEN (matched), with its names changed by decompdecomp */
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink;
@@ -91,3 +91,4 @@ void func_80047EFC(void) {
     D_800A8174 = 0;
     D_800A8170++;
 }
+

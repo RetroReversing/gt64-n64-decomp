@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to __osLeoResume in GOLDEN NUGGET 64 (matched), with its names changed by decompdecomp */
 /* identical to __osLeoResume in HEXEN (matched), with its names changed by decompdecomp */
 /* identical to __osLeoResume in Indiana Jones (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@ void func_80051C4C(OSThread **queue, OSThread *t);
         func_80051C4C(&__osRunQueue, __osPopThread(&msgQueue->mtqueue));
     }
 }
+

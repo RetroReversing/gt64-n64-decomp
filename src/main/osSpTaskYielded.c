@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800846B0 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_8007E120_program_8006A8A0 in KEN GRIFFEY SLUGFEST (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in MLB FEATURING K G JR (matched), with its names changed by decompdecomp */
@@ -55,3 +55,4 @@ s32 osSpTaskYielded(void *arg0) {
     }
     return sp18;
 }
+

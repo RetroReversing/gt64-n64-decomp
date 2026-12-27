@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800955B8 in PIAZZA STRIKEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_803115E8 in WAR GODS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80107F28 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
@@ -49,3 +49,4 @@ void func_80050E68(s32 *arg0) {
     p800AFAF0 = p800AFAF0_2;
     (*(s32 **)((s8 *)p800AFAF0 + 0x2C)) = arg0;
 }
+

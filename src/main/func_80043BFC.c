@@ -1,5 +1,5 @@
-#include "common_local_source_395136992201.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 s32 osSendMesg();
 extern u8 D_8019A2E0[];
 extern u8 D_8019A340[];
@@ -25,3 +25,4 @@ s32 func_80043BFC(s32 arg0, s32 arg1) {
     }
     return 0;
 }
+

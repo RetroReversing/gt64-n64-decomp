@@ -1,5 +1,5 @@
-#include "common_local_source_395136991977.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct {
     u32 w[32];
 } Block80;
@@ -20,3 +20,4 @@ s32 func_80031454(s32 arg0, f32 arg1, s32 arg2) {
     *(Block80 *)arg0 = *(Block80 *)arg2;
     return arg0;
 }
+

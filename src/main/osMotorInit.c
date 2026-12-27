@@ -1,5 +1,5 @@
-#include "common_local_source_395136992340.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 s32 _MakeMotorData();
 s32 __osContRamRead();
 s32 __osContRamWrite();

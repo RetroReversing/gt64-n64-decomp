@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to osAiSetFrequency in GOEMONS GREAT ADV (matched), with its names changed by decompdecomp */
 /* identical to func_80081A00 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to osAiSetFrequency in WAR GODS (matched), with its names changed by decompdecomp */
@@ -49,3 +49,4 @@ s32 osAiSetFrequency(u32 frequency) {
     *(volatile u32*)0xA4500008 = 1;
     return D_800A8198 / (s32)dacRate;
 }
+

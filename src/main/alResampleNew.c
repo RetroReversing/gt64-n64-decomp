@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80088B8C in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80082E4C_program_8006A8A0 in KEN GRIFFEY SLUGFEST (matched), with its names changed by decompdecomp */
 /* identical to alResampleNew in WAR GODS (matched), with its names changed by decompdecomp */
@@ -52,3 +52,4 @@ void alResampleNew(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, f32 *, 0x20) = 0.0f;
     M2C_FIELD(arg0, f32 *, 0x18) = 1.0f;
 }
+

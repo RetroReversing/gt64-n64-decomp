@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to main in Diddy Kong Racing (local match library) (matched), with its names changed by decompdecomp */
 /* identical to main in Cruis'n USA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to main in BIOFREAKS (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ void main(void) {
     osCreateThread(&D_800C6D20, 1, &func_800004A8, 0, &D_800CB230, 0);
     osStartThread(&D_800C6D20);
 }
+

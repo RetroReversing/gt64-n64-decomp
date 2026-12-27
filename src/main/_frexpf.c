@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80083698 in Fox Sports Hoops 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801107A8 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _frexpf in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
@@ -68,3 +68,4 @@ f64 _frexpf(f64 arg0, s32 *arg2) {
     }
     return var_fv1;
 }
+

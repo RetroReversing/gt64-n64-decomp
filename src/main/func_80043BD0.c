@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800857E4 in Fox Sports Hoops 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010DB44 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80282224 in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ extern M2C_UNK D_8019A348;
 void func_80043BD0(void) {
     osSendMesg(&D_8019A348, 0, 0);
 }
+

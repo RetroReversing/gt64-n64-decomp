@@ -1,5 +1,5 @@
-#include "common_local_source_395136993145.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct { void *a; s16 b; s16 c; } E;
 extern E D_80093850[];
 extern u16 D_80093790;
@@ -29,3 +29,4 @@ void func_801BEC30(void) {
         func_8000CF80(D_80093850[D_80093790 + 0xB1].a, D_80093850[D_80093790 + 0xB1].b, y, 8, 3);
     }
 }
+

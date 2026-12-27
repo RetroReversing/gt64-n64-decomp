@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to __osPfsGetNextPage in GOLDEN NUGGET 64 (matched), with its names changed by decompdecomp */
 /* identical to __osPfsGetNextPage in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to __osPfsGetNextPage in MULTI RACING (matched), with its names changed by decompdecomp */
@@ -664,3 +664,5 @@ s32 __osPfsGetNextPage(OSPfs *pfs, u8 *bank, __OSInode *inode, __OSInodeUnit *pa
     }
     return 0;
 }
+
+

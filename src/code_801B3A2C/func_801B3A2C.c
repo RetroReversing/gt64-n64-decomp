@@ -1,5 +1,5 @@
-#include "common_local_source_395136992946.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct {
     u16 h0; u16 h2; u16 h4; u16 h6; u16 sum; u16 ta; u16 tb; u8 pad[2]; u8 data[0x68];
 } Rec801B3A2C;
@@ -47,3 +47,4 @@ void func_801B3A2C(void) {
     }
     D_800E8882 = 0xFFFF;
 }
+

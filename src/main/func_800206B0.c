@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80020674 (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 pad0[8];

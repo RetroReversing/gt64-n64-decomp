@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to alLoadNew in WAR GODS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010F114 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80086344 in CASTLEVANIA (local match library) (matched), with its names changed by decompdecomp */
@@ -42,3 +42,4 @@ void alLoadNew(void *arg0, s32 (*arg1)(void *), s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x40) = 1;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
 }
+

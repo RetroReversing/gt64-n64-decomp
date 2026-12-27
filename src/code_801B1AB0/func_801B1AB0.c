@@ -1,5 +1,5 @@
-#include "common_local_source_395136992911.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct { s32 v[8]; } A801C1278;
 typedef struct { s32 v[2]; } B801C1298;
 typedef struct { s32 v[10]; } C801C12A0;
@@ -53,3 +53,4 @@ void func_801B1AB0(s32 arg0, s32 arg1) {
         func_8000D018(d.v[D_800DB5D0->unk120[10]], 0xE0, y, 0xD, 2, c);
     }
 }
+

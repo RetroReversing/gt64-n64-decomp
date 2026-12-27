@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern char D_801A959C[];
 void *func_800015C0(void *, s32, s32);
 

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* adapted from similar verified C in osDestroyThread in VIRTUALCHESS (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osDestroyThread in JET FORCE GEMINI (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osDestroyThread in HEXEN (matched), with its names changed by decompdecomp */

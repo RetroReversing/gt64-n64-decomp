@@ -1,5 +1,5 @@
-#include "common_local_source_395136991800.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 #define OFF(p, t, o) (*(t *)((u8 *)(p) + (o)))
 
 void func_8000CD84(void *, s32, s32, s32, s32);
@@ -33,3 +33,4 @@ void func_80022C80(void) {
         OFF(D_800DB5D0, void *, 0) = func_8000172C;
     }
 }
+

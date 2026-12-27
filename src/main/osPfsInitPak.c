@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike osPfsInitPak in W.G. 3DHOCKEY98 (100% similar) by autopilot */
 typedef void* OSMesg;
 typedef struct OSThreadContext {
@@ -137,3 +137,4 @@ s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
     pfs->status |= 1;
     return result;
 }
+

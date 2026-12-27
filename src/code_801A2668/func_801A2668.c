@@ -1,5 +1,5 @@
-#include "common_local_source_395136992575.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern u16 D_800F1418[];
 void func_80042480(s32, s32, s32);
 
@@ -45,3 +45,4 @@ void func_801A2668(s16 *a0, u8 n, u8 c) {
         func_80042480(4, 2, 0x80);
     }
 }
+

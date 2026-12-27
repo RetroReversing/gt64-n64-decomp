@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_8008B360 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80061EA0 in KEN GRIFFEY SLUGFEST (matched), with its names changed by decompdecomp */
 /* identical to osPiRawReadIo in WAR GODS (matched), with its names changed by decompdecomp */
@@ -38,3 +38,6 @@ s32 osPiRawReadIo(u32 arg0, u32* arg1) {
     *arg1 = *(u32*)((D_80000308 | arg0) | 0xA0000000);
     return 0;
 }
+
+ 
+

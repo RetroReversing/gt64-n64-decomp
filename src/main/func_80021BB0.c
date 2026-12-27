@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80021D9C (matched), with its names changed by decompdecomp */
 s32 func_8000CF80();
 extern u16 D_80093790;
@@ -26,3 +26,4 @@ void func_80021BB0(void) {
     func_8000CF80(*(s32 **)(D_80093850 + D_80093790 * 8 + 0xBA0), *(s16 *)(D_80093850 + D_80093790 * 8 + 0xBA4), *(s16 *)(D_80093850 + D_80093790 * 8 + 0xBA6), 8, (s16) v1);
     func_8000CF80(D_800DB5D0 + 0x120, 0xDC, 0x1C, 0, (s16) v1);
 }
+

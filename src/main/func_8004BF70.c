@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800071E0 in RUSH 2 (matched), with its names changed by decompdecomp */
 /* identical to func_800955E0 in MortalKombatTrilogy (matched), with its names changed by decompdecomp */
 /* identical to func_800C28D0 in Shadow of the Empire (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@ void *func_8004BF70(void) {
     func_80051F90(saveMask);
     return framep;
 }
+

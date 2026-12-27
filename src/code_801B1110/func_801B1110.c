@@ -1,5 +1,5 @@
-#include "common_local_source_395136992904.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct { u16 v; } S2;
 typedef struct { u16 v[10]; } S20;
 typedef struct {
@@ -74,3 +74,4 @@ void func_801B1110(s32 arg0, s32 arg1, s32 arg2) {
         func_8000CE80(&e.v[D_800DB5D0->unk120[10]], (s32) (D_800DB5D0->unk40 + 24.0), y + 4, 0xD, 2, color);
     }
 }
+

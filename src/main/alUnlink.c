@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to alUnlink in Fox Sports Hoops 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80107D70 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alUnlink in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ void alUnlink(void *arg0) {
         *temp_v0_2 = M2C_FIELD(arg0, void **, 0);
     }
 }
+

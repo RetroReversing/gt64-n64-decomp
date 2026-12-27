@@ -1,5 +1,5 @@
-#include "common_local_source_395136991435.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern void *D_8010FFCC;
 extern void *D_8011BA38;
 
@@ -21,3 +21,4 @@ void func_8000A280(void *arg0_in) {
     *(f32 *)((u8 *)D_8011BA38 + 0x1C) = (f32)(*(f64 *)((u8 *)arg0 + 0x10) - *(f64 *)((u8 *)D_8010FFCC + 0xE0));
     *(f32 *)((u8 *)D_8011BA38 + 0x20) = (f32)(*(f64 *)((u8 *)arg0 + 0x18) - *(f64 *)((u8 *)D_8010FFCC + 0xE8));
 }
+

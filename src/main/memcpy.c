@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_8006CD40 in AeroGauge (local match library) (matched), with its names changed by decompdecomp */
 void *memcpy(void *s1, const void *s2, u32 n) {
     u8 *su1 = (u8 *)s1;
@@ -11,3 +11,4 @@ void *memcpy(void *s1, const void *s2, u32 n) {
     }
     return (void *)s1;
 }
+

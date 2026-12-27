@@ -1,5 +1,5 @@
-#include "common_local_source_395136992135.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern void *D_800DB5D0;
 extern s8 D_800E8835;
 void func_8000BFFC(void);
@@ -28,3 +28,4 @@ void func_8003F6C4(void) {
     func_8000DEA8(1);
     func_8000BFFC();
 }
+

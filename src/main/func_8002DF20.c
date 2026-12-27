@@ -1,5 +1,5 @@
-#include "common_local_source_395136991939.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 f64 func_8002DF20(f64 arg0, f64 arg1) {
     f64 r;
 
@@ -10,3 +10,4 @@ f64 func_8002DF20(f64 arg0, f64 arg1) {
     }
     return r * arg0;
 }
+

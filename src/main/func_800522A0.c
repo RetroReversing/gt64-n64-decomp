@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800761E0 in WORLD DRIVER CHAMP (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A47C0 in PIAZZA STRIKEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80313A00 in WAR GODS (local match library) (matched), with its names changed by decompdecomp */

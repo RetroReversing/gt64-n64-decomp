@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern void *D_800DB5D0;
 void func_8004CAE4(void *, void *, f32, f32, f32);
 void guMtxCatL(void *, void *, void *);
@@ -16,3 +16,4 @@ void func_800326EC(void) {
     guMtxCatL(sp60, spA0, sp20);
     guMtxCatL(spE0, sp20, (s8 *)D_800DB5D0 + 0x88);
 }
+

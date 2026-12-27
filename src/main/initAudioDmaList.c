@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_8006D924 in Big Mountain 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80205204 in AERO FIGHTERS ASSAUL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {

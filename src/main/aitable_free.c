@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800299C8 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80056E2C in RAMPAGE (matched), with its names changed by decompdecomp */
 /* identical to func_8001A378 in Quake (matched), with its names changed by decompdecomp */

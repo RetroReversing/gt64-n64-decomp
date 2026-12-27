@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80077500 in WORLD DRIVER CHAMP (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AA030 in PIAZZA STRIKEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80314E00 in WAR GODS (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ extern s32 D_A4040010;
 void func_80056540(s32 arg0) {
     *(volatile s32 *)0xA4040010 = arg0;
 }
+

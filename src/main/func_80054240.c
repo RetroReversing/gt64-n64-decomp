@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80085750 in Fox Sports Hoops 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80282190 in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80012D50 in F1 WORLD GRAND PRIX (local match library) (matched), with its names changed by decompdecomp */

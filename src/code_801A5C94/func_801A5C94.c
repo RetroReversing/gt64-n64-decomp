@@ -1,5 +1,5 @@
-#include "common_local_source_395136992647.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct Trip {
     s32 a;
     s32 b;

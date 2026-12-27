@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* adapted from similar verified C in gl__VirtualToPhysicalTask in AEROGAUGE (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in _VirtualToPhysicalTask in GOLDENEYE (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in _VirtualToPhysicalTask in BIOFREAKS (matched), with its names changed by decompdecomp */
@@ -56,3 +56,5 @@ s32 *_VirtualToPhysicalTask(s32 arg0) {
   }
   return sp1C;
 }
+
+

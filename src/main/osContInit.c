@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to osContInit in HEXEN (matched), with its names changed by decompdecomp */
 /* identical to osContInit in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to osContInit in MULTI RACING (matched), with its names changed by decompdecomp */
@@ -673,3 +673,5 @@ s32 osContInit(OSMesgQueue* mq, u8* bitpattern, OSContStatus* data) {
 void func_8004C408(u8* pattern, OSContStatus* data);
 
 void __osPackRequestData(u8 cmd);
+
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800CF02C in KNIFE EDGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009D8B0 in SNOWBOARD KIDS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80076618 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
@@ -17,3 +17,4 @@ void func_800454BC(s32 arg0, s32 arg1) {
         D_8019C6BA = arg1;
     }
 }
+

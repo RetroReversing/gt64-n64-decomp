@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_8008B200 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to osPiGetCmdQueue in WAR GODS (matched), with its names changed by decompdecomp */
 /* identical to osPiGetCmdQueue in MLB FEATURING K G JR (matched), with its names changed by decompdecomp */

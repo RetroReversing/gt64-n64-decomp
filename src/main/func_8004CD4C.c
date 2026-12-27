@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_8000F6F4 in GOEMONS GREAT ADV (matched), with its names changed by decompdecomp */
 /* identical to func_800562E4 in HEXEN (matched), with its names changed by decompdecomp */
 /* identical to func_800808BC in I S S 64 (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ void func_8004CD4C(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     guRotateRPYF(sp18, arg1, arg2, arg3);
     guMtxF2L(sp18, arg0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to __osClearPage in GOLDEN NUGGET 64 (matched), with its names changed by decompdecomp */
 /* identical to func_800B6208 in W.G. 3DHOCKEY98 (matched), with its names changed by decompdecomp */
 /* identical to __osClearPage in Madden NFL 2000 (matched), with its names changed by decompdecomp */

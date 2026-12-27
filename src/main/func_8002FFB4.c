@@ -1,5 +1,5 @@
-#include "common_local_source_395136991960.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern f64 D_800AB5B8;
 extern f64 D_800AB5C0;
 

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to __osPackReadData in HEXEN (matched), with its names changed by decompdecomp */
 /* identical to __osPackReadData in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to __osPackReadData in MULTI RACING (matched), with its names changed by decompdecomp */
@@ -661,3 +661,4 @@ void __osPackReadData(void) {
     }
     *ptr = 0xfe ;
 }
+

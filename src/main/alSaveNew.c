@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to alSaveNew in Fox Sports Hoops 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010EFA0 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveNew in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
@@ -44,3 +44,4 @@ void alSaveNew(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 1;
 }
+

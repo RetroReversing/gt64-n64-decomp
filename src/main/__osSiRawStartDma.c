@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* adapted from similar verified C in __osSiRawStartDma in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 s32 __osSiRawStartDma(s32 direction, void *dramAddr) {
     if (func_8005A290 ())
@@ -20,3 +20,4 @@ s32 __osSiRawStartDma(s32 direction, void *dramAddr) {
 
     return 0;
 }
+

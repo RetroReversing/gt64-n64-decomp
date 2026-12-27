@@ -1,5 +1,5 @@
-#include "common_local_source_395136991258.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern s32 **D_80114580;
 
 void func_8000244C(void) {
@@ -22,3 +22,4 @@ void func_8000244C(void) {
         } while (var_v1 != NULL);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_395136991609.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 void *func_8000B8F0(void *);
 s32 func_80015504();
 s32 func_800206B0(void *);
@@ -36,3 +36,4 @@ s32 func_80015548(void) {
     *(f32 *)((s8 *)D_800DB5D4 + 0x110) = (f32) (D_800AABF8 - (f64) *(f32 *)((s8 *)sp2C + 0xF4));
     return sp24;
 }
+

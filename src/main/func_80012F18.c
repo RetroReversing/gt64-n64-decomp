@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_80013308 (98% similar) by autopilot */
 /* adapted from similar verified C in func_80013014 (matched), with its names changed by decompdecomp */
 typedef struct { char b[20]; s16 h; } Blk;
@@ -26,3 +26,4 @@ void func_80012F18(void)
     func_8002C998(0);
     *(void **)D_800DB5D0 = (void *)func_80031BD4;
 }
+

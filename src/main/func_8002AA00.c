@@ -1,5 +1,5 @@
-#include "common_local_source_395136991887.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 s32 func_80029C84();
 s32 func_8002A59C();
 s32 func_80031B90();
@@ -21,3 +21,4 @@ void func_8002AA00(void) {
     }
     func_8002A59C(sp1C);
 }
+

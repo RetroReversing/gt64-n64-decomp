@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80088CBC in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80082F7C_program_8006A8A0 in KEN GRIFFEY SLUGFEST (matched), with its names changed by decompdecomp */
 /* identical to alEnvmixerNew in WAR GODS (matched), with its names changed by decompdecomp */
@@ -61,3 +61,4 @@ void alEnvmixerNew(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
 }
+

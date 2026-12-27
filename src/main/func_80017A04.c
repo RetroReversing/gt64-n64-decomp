@@ -1,5 +1,5 @@
-#include "common_local_source_395136991632.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 struct Obj { void *f0; void *f4; void *f8; void *fC; };
 extern struct Obj *D_800DB5D0;
 extern void *D_800DB5D4;
@@ -20,3 +20,4 @@ void func_80017A04(void) {
     *(void (**)(void))D_800DB5D0 = func_80017A9C;
     func_80016750();
 }
+

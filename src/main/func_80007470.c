@@ -1,5 +1,5 @@
-#include "common_local_source_395136991402.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 void osCreateMesgQueue(void *, s32, s32);
 s32 func_8004B4A0(s32);
 s32 osCreateThread(void *, s32, void *, s32, void *, s32);
@@ -68,3 +68,4 @@ void func_80007470(s32 arg0, u8 arg1) {
     osCreateThread(D_800F1160, 0xE, func_80007C80, 0, D_800F0E00, 0x74);
     osStartThread(D_800F1160);
 }
+

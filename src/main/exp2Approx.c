@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800520B8 in HEXEN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007858C in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C728 in Big Mountain 2000 (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ f32 exp2Approx(f32 arg0) {
     temp_fa1 = temp_fv1 * temp_fv1;
     return (f32) (1.0 / (((f64) arg0 * D_800AD580) + 1.0 + ((f64) temp_fv1 * D_800AD588) + ((f64) (temp_fv1 * arg0) * D_800AD590) + ((f64) temp_fa1 * D_800AD598) + ((f64) (temp_fa1 * arg0) * D_800AD5A0) + ((f64) (temp_fa1 * temp_fv1) * D_800AD5A8)));
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_8001DE0C in F1 WORLD GRAND PRIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800205AC in DeadlyArts (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023CD1C in AERO FIGHTERS ASSAUL (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ void func_8004FA1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_801A1160 = arg1;
     D_801A1164 = arg3;
 }
+

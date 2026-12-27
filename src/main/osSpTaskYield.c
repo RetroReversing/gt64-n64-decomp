@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to osSpTaskYield in Fox Sports Hoops 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801045F0 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYield in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ M2C_UNK func_80056540(M2C_UNK);                     /* extern */
 void osSpTaskYield(void) {
     func_80056540(0x400);
 }
+

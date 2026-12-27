@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_8003FB4C (78% similar) by autopilot */
 /* adapted from similar verified C in func_8003F550 (matched), with its names changed by decompdecomp */
 extern void *D_800DB5D0;
@@ -21,3 +21,4 @@ void func_800223E0(void) {
     func_8000DEA8(1);
     func_8000BFFC();
 }
+

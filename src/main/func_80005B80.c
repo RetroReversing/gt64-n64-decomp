@@ -1,5 +1,5 @@
-#include "common_local_source_395136991371.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -76,3 +76,4 @@ s16 func_80005B80(s16 *arg0) {
     }
     return (s16) var_v1;
 }
+

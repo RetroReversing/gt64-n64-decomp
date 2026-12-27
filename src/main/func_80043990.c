@@ -1,5 +1,5 @@
-#include "common_local_source_395136992197.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 void func_80043B90();
 void func_80043BD0();
 s32 osMotorInit();

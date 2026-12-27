@@ -1,5 +1,5 @@
-#include "common_local_source_395136993029.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct { f32 v[16]; } Tbl801C1694;
 extern Tbl801C1694 D_801C1694;
 extern s32 D_801C1670[];
@@ -37,3 +37,4 @@ void func_801B87E4(void) {
         D_8015FC4C[i] = (s32) (d * (1.0 - r)) + x + v;
     }
 }
+

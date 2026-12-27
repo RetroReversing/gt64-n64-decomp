@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to alInit in Fox Sports Hoops 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alInit in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alInit in F1 WORLD GRAND PRIX (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ void alInit(s32 arg0) {
         alSynNew();
     }
 }
+

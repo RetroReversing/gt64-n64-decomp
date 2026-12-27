@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80113260 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C8D0 in CASTLEVANIA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80020970 in WCWvs.NWO:World Tour (local match library) (matched), with its names changed by decompdecomp */
@@ -64,3 +64,4 @@ void alSynAddPlayer(void *arg0, void *arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = arg1;
     func_8004BA80(temp_a0, arg1);
 }
+

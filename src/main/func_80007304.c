@@ -1,5 +1,5 @@
-#include "common_local_source_395136991398.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 s32 func_80006D34();
 s32 func_8000CF80();
@@ -31,3 +31,4 @@ void func_80007304(void) {
 
 func_8000CF80(*(int *) ((char *) ((D_80093790 * 8) + (char *) (&D_80093850)) + 0x990), *(short *) ((char *) ((D_80093790 * 8) + (char *) (&D_80093850)) + 0x994), 204, 0, 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80062000 in HEXEN (matched), with its names changed by decompdecomp */
 /* identical to osPiRawWriteIo in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to osPiRawWriteIo in MULTI RACING (matched), with its names changed by decompdecomp */
@@ -11,3 +11,4 @@ s32 osPiRawWriteIo(OSPiHandle *pihandle, u32 devAddr, u32 data) {
     *(vu32 *)((pihandle->baseAddress | devAddr) | 0xA0000000) = data;
     return 0;
 }
+

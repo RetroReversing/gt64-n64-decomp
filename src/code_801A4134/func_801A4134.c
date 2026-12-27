@@ -1,5 +1,5 @@
-#include "common_local_source_395136992611.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 /* fitted from the matched look-alike func_801A36E0 (80% similar) by autopilot; 380 with the settings that one is built with: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul */
 extern void * D_800DB5D0;

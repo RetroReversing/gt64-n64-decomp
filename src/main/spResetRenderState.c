@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern s16 D_800A93A4;
 extern s32 D_801A1160;
 extern s32 D_801A1164;
@@ -32,3 +32,4 @@ void spResetRenderState(void **arg0) {
     gRawWords(gfx++, 0xB900031D, 0x0F0A7008);
     *arg0 = gfx;
 }
+

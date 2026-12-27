@@ -1,5 +1,5 @@
-#include "common_local_source_395136992621.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern s16 D_801C0550[];
 extern s16 D_800E8858[];
 extern s32 D_800E8830;
@@ -14,3 +14,4 @@ void func_801A4864(s32 a0) {
     D_800E8858[a0] = D_801C0550[i];
     D_801C0550[i] = -1;
 }
+

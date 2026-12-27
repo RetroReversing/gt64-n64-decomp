@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to fsin in GOEMONS GREAT ADV (matched), with its names changed by decompdecomp */
 /* identical to func_8008D3C0 in GOLDEN NUGGET 64 (matched), with its names changed by decompdecomp */
 /* identical to func_8004FD40 in HEXEN (matched), with its names changed by decompdecomp */
@@ -63,3 +63,4 @@ f32 func_8004FD40(f32 x) {
     }
     return zero.f;
 }
+

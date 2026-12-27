@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80071580 in WORLD DRIVER CHAMP (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guScaleF in WAR GODS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801033B0 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ void guScaleF(f32 m[4][4], f32 x, f32 y, f32 z) {
     m[2][2] = z;
     m[3][3] = 1;
 }
+

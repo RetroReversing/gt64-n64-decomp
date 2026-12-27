@@ -1,5 +1,5 @@
-#include "common_local_source_395136992038.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 #define OFF(p, t, o) (*(t *)((u8 *)(p) + (o)))
 
 void func_8004CAE4(void *, f32, f32, f32, f32);
@@ -28,3 +28,4 @@ void func_80036404(void) {
     guMtxCatL(spB8, sp78, sp38);
     guMtxCatL(sp38, D_800DB5D4 + 0x88, D_800DB5D0 + 0x88);
 }
+

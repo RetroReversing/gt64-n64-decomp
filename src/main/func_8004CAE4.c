@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80011C00 in GOEMONS GREAT ADV (matched), with its names changed by decompdecomp */
 /* identical to func_80056234 in HEXEN (matched), with its names changed by decompdecomp */
 /* identical to func_80080714 in I S S 64 (matched), with its names changed by decompdecomp */

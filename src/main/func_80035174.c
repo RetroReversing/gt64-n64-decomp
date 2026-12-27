@@ -1,5 +1,5 @@
-#include "common_local_source_395136992024.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void func_8004CAE4(s32, f32, f32, f32, f32);
@@ -40,3 +40,4 @@ void func_80035174(void *arg0, u16 arg1) {
     M2C_FIELD(arg0, f64 *, 0x30) = (f64) (f32) (M2C_FIELD(temp_s0, f64 *, 0x50) + (f64) sp40);
     M2C_FIELD(arg0, f32 *, 0x38) = (f32) M2C_FIELD(temp_s0, f64 *, 0x70);
 }
+

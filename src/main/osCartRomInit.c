@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to osCartRomInit in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to osCartRomInit in MULTI RACING (matched), with its names changed by decompdecomp */
 
@@ -545,3 +545,4 @@ OSPiHandle* osCartRomInit(void) {
     func_80051F90(saveMask);
     return &D_801A1170;
 }
+

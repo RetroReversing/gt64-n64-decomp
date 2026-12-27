@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to osPfsReadWriteFile in MULTI RACING (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 status;
@@ -119,3 +119,4 @@ s32 osPfsReadWriteFile(PfsT *pfs, s32 file_no, u8 flag, int offset, int size_in_
     }
     return 0;
 }
+

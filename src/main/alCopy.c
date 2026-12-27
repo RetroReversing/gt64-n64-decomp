@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to alCopy in AeroGauge (local match library) (matched), with its names changed by decompdecomp */
 void alCopy(void *src, void *dest, s32 len)
 {
@@ -11,3 +11,4 @@ void alCopy(void *src, void *dest, s32 len)
         *d++ = *s++;
     }
 }
+

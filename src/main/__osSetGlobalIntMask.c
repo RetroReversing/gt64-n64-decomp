@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80090200 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80066840 in KEN GRIFFEY SLUGFEST (matched), with its names changed by decompdecomp */
 /* identical to __osSetGlobalIntMask in MLB FEATURING K G JR (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ void __osSetGlobalIntMask(s32 mask) {
     D_800A81A0 |= mask;
     func_80051F90(sr);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800864FC in Fox Sports Hoops 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strlen in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strlen in F-ZERO X (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ int strlen(char *a0) {
     }
     return p - a0;
 }
+

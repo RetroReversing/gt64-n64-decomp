@@ -1,5 +1,5 @@
-#include "common_local_source_395136992047.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 f64 func_800313B0(f64, f64, f64, f64);
 extern s32 D_800930CC[];
 extern f64 D_800AB8D0;
@@ -19,3 +19,4 @@ f64 func_80036BC0(s32 arg0, f64 arg2, s32 arg3) {
     }
     return var_fv1;
 }
+

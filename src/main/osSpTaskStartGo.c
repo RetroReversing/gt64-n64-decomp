@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to osSpTaskStartGo in Fox Sports Hoops 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8010493C in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ void osSpTaskStartGo(s32 arg0) {
     }
     func_80056540(0x125);
 }
+

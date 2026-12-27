@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to __osPackRamWriteData in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to __osPackRamWriteData in MULTI RACING (matched), with its names changed by decompdecomp */
 
@@ -663,3 +663,4 @@ for (i = 0; i < 16; i++) { __osPfsPifRam.ramarray[i] = 0; }
     ptr += sizeof(__OSContRamReadFormat);
     ptr[0] = 0xfe ;
 }
+

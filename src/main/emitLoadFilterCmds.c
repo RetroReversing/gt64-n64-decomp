@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to emitLoadFilterCmds in GOEMONS GREAT ADV (matched), with its names changed by decompdecomp */
 /* identical to func_80095AD0 in GOLDEN NUGGET 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80060680 in HEXEN (matched), with its names changed by decompdecomp */
@@ -1848,3 +1848,4 @@ alLoadParam(void *filter, s32 paramID, void *param);
     f->first = 0;
     return ptr;
 }
+

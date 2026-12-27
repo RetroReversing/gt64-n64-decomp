@@ -1,5 +1,5 @@
-#include "common_local_source_395136992671.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern void *D_800DB5D0;
 void func_801C0784(void);
 void func_801A63EC(void);
@@ -14,3 +14,4 @@ void func_801A6C88(void) {
     *(u8 *)((u8 *)D_800DB5D0 + 0x118) = *(u8 *)((u8 *)D_800DB5D0 + 0x118) | 0x80;
     *(void (**)(void))D_800DB5D0 = func_801A63EC;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_8000129C in Fox Sports Hoops 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802AE360 in CRUIS'N WORLD (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800096B8 in CHOPPER_ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ void func_80047CE0(s32 arg0) {
         (*__base_D_80031304) = 0;
     }
 }
+

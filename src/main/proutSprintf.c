@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80074250 in WORLD DRIVER CHAMP (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8030E0E0 in WAR GODS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80081C60 in F1 POLE POSITION 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -53,3 +53,4 @@ s32 memcpy(s32, s32, s32 arg2);                                /* extern */
 s32 proutSprintf(s32 arg0, s32 arg1, s32 arg2) {
     return memcpy(arg0, arg1, arg2) + arg2;
 }
+

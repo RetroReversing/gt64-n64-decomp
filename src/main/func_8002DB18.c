@@ -1,5 +1,5 @@
-#include "common_local_source_395136991936.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 f32 func_8004FF00(f32);
 s32 func_80042480();
 s32 func_80042944();
@@ -36,3 +36,4 @@ void func_8002DB18(void *arg0, s16 arg1) {
     func_80042944((s16) temp_v0, 0x21);
     *(s32 *)((s8 *)D_800DB5D0 + 0x170) &= ~0x10;
 }
+

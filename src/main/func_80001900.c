@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80007780 in DeadlyArts (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800043E8 in BOMBERMAN64U2 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -22,3 +22,4 @@ extern M2C_UNK D_800EAAE0;
 void func_80001900(s32 arg0) {
     osSendMesg(&D_800EAAE0, arg0, 1);
 }
+

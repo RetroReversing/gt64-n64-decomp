@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to __osPfsReleasePages in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to __osPfsReleasePages in MULTI RACING (matched), with its names changed by decompdecomp */
 
@@ -670,3 +670,5 @@ s32 __osPfsReleasePages(OSPfs *pfs, __OSInode *inode, u8 start_page, u16 *sum, u
     return 0;
 }
 s32 __osBlockSum(OSPfs *pfs, u8 page_no, u16 *sum, u8 bank);
+
+

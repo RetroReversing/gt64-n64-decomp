@@ -1,5 +1,5 @@
-#include "common_local_source_395136991260.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern u16 D_800F1410[];
 extern s32 D_800F1448;
 
@@ -22,3 +22,4 @@ s32 func_80002518(void) {
     }
     return sum;
 }
+

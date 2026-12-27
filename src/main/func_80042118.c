@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike dmaRomToRam in HEXEN (98% similar) by autopilot */
 typedef struct { s32 pad[6]; } OSIoMesg;
 extern s32 D_801675B8[];
@@ -22,3 +22,4 @@ void func_80042118(u8 *romAddr, u8 *ramAddr, u32 len) {
         ramAddr += n;
     }
 }
+

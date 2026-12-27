@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to guTranslateF in F-ZERO X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guTranslateF in F1 POLE POSITION 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80005D80 in DONKEY KONG 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -25,3 +25,4 @@ void guTranslateF(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     M2C_FIELD(arg0, f32 *, 0x34) = arg2;
     M2C_FIELD(arg0, f32 *, 0x38) = arg3;
 }
+

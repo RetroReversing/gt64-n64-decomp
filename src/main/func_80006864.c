@@ -1,5 +1,5 @@
-#include "common_local_source_395136991382.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 s32 func_8004447C(s16, s32 *);
 s32 osPfsFileState(s32, s32, void *);
 s32 osPfsFreeBlocks(s32, u8 *);
@@ -35,3 +35,4 @@ s32 func_80006864(u8 *arg0) {
     } while (var_s0 != 0x10);
     return osPfsFreeBlocks(D_800EABA0, arg0 + 4);
 }
+

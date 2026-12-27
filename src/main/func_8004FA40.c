@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_8009C140 in PIAZZA STRIKEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8030CF20 in WAR GODS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001B7B4 in Shadow of the Empire (local match library) (matched), with its names changed by decompdecomp */
@@ -23,3 +23,4 @@ void func_8004FA40(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s16 *, 0) = arg1;
     M2C_FIELD(arg0, s16 *, 2) = arg2;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80085C58 in CASTLEVANIA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80016C98 in WCWvs.NWO:World Tour (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BE0B8 in Shadow of the Empire (local match library) (matched), with its names changed by decompdecomp */
@@ -70,3 +70,4 @@ void _collectPVoices(u8 *arg0) {
         } while (var_s0 != 0);
     }
 }
+

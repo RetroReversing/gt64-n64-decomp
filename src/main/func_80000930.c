@@ -1,5 +1,5 @@
-#include "common_local_source_395136991236.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern short D_800DB494;
 extern char D_800DB420[];
 extern s32 *D_800DB5D0;
@@ -16,3 +16,4 @@ void func_80000930(void) {
     *(s16 *)((s8 *)D_800DB5D0 + 0x76) = 0;
     *(u8 *)((s8 *)D_800DB5D0 + 0x118) |= 0x80;
 }
+

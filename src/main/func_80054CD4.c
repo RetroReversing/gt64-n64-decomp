@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80099524 in GOLDEN NUGGET 64 (matched), with its names changed by decompdecomp */
 /* identical to func_8008D124 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80008F70 in World Cup 98 (matched), with its names changed by decompdecomp */
@@ -106,3 +106,4 @@ s32 func_80054CD4(u8 *arg0) {
     }
     return 0;
 }
+

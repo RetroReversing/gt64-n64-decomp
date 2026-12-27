@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_8002C13C (99% similar) by autopilot */
 s32 func_80042480();
 s32 guRandom();
@@ -32,3 +32,4 @@ void func_8002BDC0(void) {
         }
     }
 }
+

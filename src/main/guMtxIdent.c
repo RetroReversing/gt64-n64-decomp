@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80077418 in WORLD DRIVER CHAMP (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdent in WAR GODS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801038A8 in FLYING DRAGON (local match library) (matched), with its names changed by decompdecomp */
@@ -46,3 +46,4 @@ void guMtxIdent(s32 arg0) {
     guMtxIdentF(sp18);
     guMtxF2L(sp18, arg0);
 }
+

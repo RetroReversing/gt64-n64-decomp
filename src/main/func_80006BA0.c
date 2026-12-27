@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800C75C0 in BANJO TOOIE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802A7A2C in Banjo-Kazooie (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -23,3 +23,4 @@ void func_80006BA0(void) {
     func_8000DEA8(1);
     func_8000BFFC();
 }
+

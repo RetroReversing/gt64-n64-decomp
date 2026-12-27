@@ -1,5 +1,5 @@
-#include "common_local_source_395136991406.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct Node {
     struct Node *next;
     struct Node *prev;
@@ -26,3 +26,4 @@ void func_80007944(Node *arg0, s32 arg1, s16 arg2) {
     }
     func_8004BA80(temp_v0);
 }
+

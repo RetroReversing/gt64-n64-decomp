@@ -1,5 +1,5 @@
-#include "common_local_source_395136991780.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 s32 func_8000CF80();
 extern u16 D_80093790;
 extern char D_80093850[];
@@ -25,3 +25,4 @@ void func_80021D9C(void) {
     func_8000CF80(*(s32 **)(D_80093850 + D_80093790 * 8 + 0xBB8), *(s16 *)(D_80093850 + D_80093790 * 8 + 0xBBC), *(s16 *)(D_80093850 + D_80093790 * 8 + 0xBBE), 8, (s16) v1);
     func_8000CF80(D_800DB5D0 + 0x120, 0xDC, 0x30, 0, (s16) v1);
 }
+

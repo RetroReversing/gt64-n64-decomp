@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_8002E384 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006CA80 in Big Mountain 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_800523E0 in HEXEN (local match library) (matched), with its names changed by decompdecomp */
@@ -87,3 +87,4 @@ int musRandomRange(int range) {
     f /= (1 << 16);
     return ((int)((float)(range) * f));
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_8008C9A0 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to __osPfsGetStatus in World Cup 98 (matched), with its names changed by decompdecomp */
 /* identical to __osPfsGetStatus in Wipeout 64 (matched), with its names changed by decompdecomp */
@@ -54,3 +54,4 @@ s32 __osPfsGetStatus(s32 arg0, s32 arg1) {
     }
     return sp34;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to __osPackEepWriteData in MULTI RACING (matched), with its names changed by decompdecomp */
 
 typedef volatile unsigned long long vu64;    
@@ -659,3 +659,5 @@ void __osPackEepWriteData(u8 address, u8* buffer) {
     ptr[0] = 0xfe ;
 }
 s32 __osEepStatus(OSMesgQueue* mq, OSContStatus* data);
+
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_80016CC0 in GOEMONS GREAT ADV (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80097000 in GOLDEN NUGGET 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80061BB0 in HEXEN (local match library) (matched), with its names changed by decompdecomp */
@@ -81,3 +81,4 @@ s32 func_800584C0(Obj14 *arg0, s32 arg1, s32 arg2)
   }
   return 0;
 }
+

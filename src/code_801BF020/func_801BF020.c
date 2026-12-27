@@ -1,5 +1,5 @@
-#include "common_local_source_395136993149.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern u8 *D_800DB5D0;
 s32 func_80002518(void);
 void func_801BEFAC(void);
@@ -15,3 +15,4 @@ void func_801BF020(void) {
         *(void **)D_800DB5D0 = func_801BEFAC;
     }
 }
+

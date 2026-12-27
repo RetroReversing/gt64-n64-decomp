@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to guMtxIdentF in AeroGauge (local match library) (matched), with its names changed by decompdecomp */
 void guMtxIdentF(void *arg0)
 {
@@ -44,3 +44,4 @@ void guMtxIdentF(void *arg0)
     goto loop;
   }
 }
+

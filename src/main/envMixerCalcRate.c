@@ -1,5 +1,5 @@
-#include "common_local_source_395136992535.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to envmixerPullFilter in GOEMONS GREAT ADV (matched), with its names changed by decompdecomp */
 /* identical to func_80096764 in GOLDEN NUGGET 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80061314 in HEXEN (matched), with its names changed by decompdecomp */
@@ -663,3 +663,4 @@ f32 envMixerRampedVolume(f32 ivol, s32 samples, s16 ratem, u16 ratel)
     ivol *= a;
     return ivol;
 }
+

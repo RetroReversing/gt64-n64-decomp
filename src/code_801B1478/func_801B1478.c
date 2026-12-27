@@ -1,5 +1,5 @@
-#include "common_local_source_395136992905.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct { u16 unk120; } O;
 typedef struct { void (*unk0)(void); u8 pad4[8]; O *unkC; u8 pad10[0x12]; u16 unk22; u8 pad24[0xFC]; s16 unk120; s16 unk122; s16 unk124; s16 unk126; s16 unk128; s16 unk12A; s16 unk12C; s16 unk12E; s16 unk130; s16 unk132; s16 unk134; u8 pad136[0xA]; s16 unk140; u8 pad142; u8 unk143; } S0;
 typedef struct { u8 pad0[0x120]; u16 unk120; } P;
@@ -57,3 +57,4 @@ void func_801B1478(void) {
     func_8000DEA8(1);
     func_8000BFFC();
 }
+

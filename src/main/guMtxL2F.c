@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to guMtxL2F in HEXEN (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxL2F in I S S 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxL2F in MULTI RACING (local match library) (matched), with its names changed by decompdecomp */
@@ -646,3 +646,5 @@ void guMtxL2F(float mf[4][4], Mtx *m)
 void guMtxIdentF(float mf[4][4]);
 
 void guMtxIdent(Mtx *m);
+
+

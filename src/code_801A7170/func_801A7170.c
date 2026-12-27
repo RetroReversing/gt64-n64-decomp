@@ -1,5 +1,5 @@
-#include "common_local_source_395136992680.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0x120]; void *unk120; } Obj;
 extern u8 *D_800DB5D0;
 extern u8 D_801C0630[];
@@ -14,3 +14,4 @@ void func_801A7170(void) {
     func_800015C0(func_801A64EC, 0x4012, 1)->unk120 = D_801C0658;
     D_800DB5D0[0x150] = 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to osPiRawStartDma in GOEMONS GREAT ADV (matched), with its names changed by decompdecomp */
 /* identical to func_8008B690 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80061F40 in KEN GRIFFEY SLUGFEST (matched), with its names changed by decompdecomp */
@@ -52,3 +52,4 @@ s32 osPiRawStartDma(s32 direction, u32 devAddr, s32 dramAddr, u32 size) {
 
     return 0;
 }
+

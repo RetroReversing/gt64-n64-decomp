@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to _Putfld in GOEMONS GREAT ADV (matched), with its names changed by decompdecomp */
 /* identical to _Putfld in GOLDEN NUGGET 64 (matched), with its names changed by decompdecomp */
 /* identical to _Putfld in HEXEN (matched), with its names changed by decompdecomp */
@@ -278,3 +278,4 @@ static void _Putfld(_Pft *px, va_list *pap, char code, char *ac) {
             break;
     }
 }
+

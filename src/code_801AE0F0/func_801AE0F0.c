@@ -1,5 +1,5 @@
-#include "common_local_source_395136992834.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern char D_800DB5D0[];
 extern char D_801C0EF4[];
 extern unsigned short D_801C0DF0[];
@@ -18,3 +18,4 @@ void func_801AE0F0(void) {
     *(unsigned char *) (obj + 0x118) = (unsigned char) (*(unsigned char *) (obj + 0x118) | 0x80);
     *(char **) *(unsigned char **) D_800DB5D0 = D_801AE16C;
 }
+

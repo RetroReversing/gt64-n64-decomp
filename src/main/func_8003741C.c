@@ -1,5 +1,5 @@
-#include "common_local_source_395136992059.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern f32 *D_80093128;
 extern f32 D_8009312C[];
 extern f32 D_80093140[];
@@ -27,3 +27,4 @@ f64 func_8003741C(f64 arg0, s32 arg2, s32 arg3) {
     }
     return (arg0 * D_800AB960 * D_800AB968 * D_800AB970 * var_ft4 * var_fa1) / denom;
 }
+

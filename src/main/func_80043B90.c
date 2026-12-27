@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_800609A0 in RAMPAGE (matched), with its names changed by decompdecomp */
 /* identical to func_80085C80 in PIAZZA STRIKEZONE (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8004F000 in ROBOTRON-64 (matched), with its names changed by decompdecomp */

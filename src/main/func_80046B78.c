@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike musChannelTickWobble in HEXEN (100% similar) by autopilot */
 typedef struct { u16 wave; u16 adsr; u8 pan; u8 pitch; } drum_t;
 typedef struct {
@@ -35,3 +35,4 @@ void func_80046B78(channel_t *channel) {
         }
     }
 }
+

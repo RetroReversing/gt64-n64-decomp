@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 /* identical to func_8009A3C4 in GOLDEN NUGGET 64 (matched), with its names changed by decompdecomp */
 /* identical to func_8008F104 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80106644 in WWF War Zone (matched), with its names changed by decompdecomp */

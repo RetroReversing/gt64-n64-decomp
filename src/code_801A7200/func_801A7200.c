@@ -1,5 +1,5 @@
-#include "common_local_source_395136992681.h"
-
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
 extern void * D_800DB5D0;
 extern u8 D_801C9B4C[];
 extern u8 D_801C05B8[];
@@ -22,3 +22,4 @@ void func_801A7200(s32 arg0) {
     M2C_FIELD(temp_v0, u8 *, 0x118) = (u8) (M2C_FIELD(temp_v0, u8 *, 0x118) | 0x80);
     M2C_FIELD(D_800DB5D0, s32 *, 0) = func_801A62EC;
 }
+
