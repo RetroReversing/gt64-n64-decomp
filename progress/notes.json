@@ -5405,15 +5405,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
  },
  {
-  "function": "func_8000DEA8",
-  "text": "Profile probe: this saved C scores 2888 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950094.341876,
-  "score_before": 5918,
-  "score_after": 2888,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c9723239101b30ece59b0c302427ec77134006ce405acd86ec1b46aef74ecbf"
- },
- {
   "function": "func_80043650",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2505 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), the saved C scores 3129 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10599,15 +10590,6 @@
   "score_before": 1045,
   "score_after": 1045,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66cd2515d0bed56bad5a9060d33510c850814fc50477430d17da6f39ae194300"
- },
- {
-  "function": "func_8000DEA8",
-  "text": "Saved best remains 5918 (machine-draft revision f9dd1d9fea8c7d5688e4). Clean rewrites scored worse: local obj pointer 8531 (frame 0x38); direct global access 6697 (frame 0x28, target frame 0x18). Target keeps &D_800DB5D0 in $a2 and spills arg0 to 0x18($sp) and a1 to 0x1B($sp) around the func_8000DA40 call. The f64 accumulations are at 0x40/0x48 (double), with f32 sources at 0x68/0x6C. Next step (untested): write the arg0 spill explicitly (keep a copy of arg0 in a local used after the call) to bring the frame to 0x18, then compare.\nclean rewrite with local obj pointer; direct global access rewrite\nbest saved 5918; clean rewrites 8531 and 6697, frame 0x38/0x28 vs target 0x18",
-  "by": "claude-haiku-178",
-  "created_at": 1798052728.94264,
-  "score_before": 5918,
-  "score_after": 5918,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c9723239101b30ece59b0c302427ec77134006ce405acd86ec1b46aef74ecbf"
  },
  {
   "function": "func_8003D6AC",
@@ -26242,15 +26224,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33a80c0f50192cb8fa19232b8086e8fa534b49e814e32c448d2d90912721fecd"
  },
  {
-  "function": "func_8000DEA8",
-  "text": "Profile probe: this saved C scores 1723 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5293 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304937.191586,
-  "score_before": 5293,
-  "score_after": 1723,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c9723239101b30ece59b0c302427ec77134006ce405acd86ec1b46aef74ecbf"
- },
- {
   "function": "func_8002CC1C",
   "text": "Profile probe: this saved C scores 10 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31275,5 +31248,32 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
+ },
+ {
+  "function": "func_8000DEA8",
+  "text": "Profile probe: this saved C scores 2888 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950094.341876,
+  "score_before": 5918,
+  "score_after": 2888,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c9723239101b30ece59b0c302427ec77134006ce405acd86ec1b46aef74ecbf"
+ },
+ {
+  "function": "func_8000DEA8",
+  "text": "Saved best remains 5918 (machine-draft revision f9dd1d9fea8c7d5688e4). Clean rewrites scored worse: local obj pointer 8531 (frame 0x38); direct global access 6697 (frame 0x28, target frame 0x18). Target keeps &D_800DB5D0 in $a2 and spills arg0 to 0x18($sp) and a1 to 0x1B($sp) around the func_8000DA40 call. The f64 accumulations are at 0x40/0x48 (double), with f32 sources at 0x68/0x6C. Next step (untested): write the arg0 spill explicitly (keep a copy of arg0 in a local used after the call) to bring the frame to 0x18, then compare.\nclean rewrite with local obj pointer; direct global access rewrite\nbest saved 5918; clean rewrites 8531 and 6697, frame 0x38/0x28 vs target 0x18",
+  "by": "claude-haiku-178",
+  "created_at": 1798052728.94264,
+  "score_before": 5918,
+  "score_after": 5918,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c9723239101b30ece59b0c302427ec77134006ce405acd86ec1b46aef74ecbf"
+ },
+ {
+  "function": "func_8000DEA8",
+  "text": "Profile probe: this saved C scores 1723 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5293 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304937.191586,
+  "score_before": 5293,
+  "score_after": 1723,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c9723239101b30ece59b0c302427ec77134006ce405acd86ec1b46aef74ecbf"
  }
 ]
