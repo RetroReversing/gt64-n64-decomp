@@ -5945,15 +5945,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
  },
  {
-  "function": "func_800341D0",
-  "text": "Profile probe: this saved C scores 5240 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 11690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950124.012248,
-  "score_before": 11690,
-  "score_after": 5240,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
- },
- {
   "function": "func_8000C680",
   "text": "Profile probe: this saved C scores 3259 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 5189 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11284,14 +11275,6 @@
   "score_after": 7182
  },
  {
-  "function": "func_800341D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler, not recorded): the draft with s32 arg2 scores 5240 (61.5%). The target reads the f64 argument straight from $a2/$a3 (mtc1 $a3,$f14; mtc1 $a2,$f15), so the middle s32 parameter is probably wrong. Dropping it (f64 arg3 as third parameter) scores 11130 and spills $a2/$a3 to the stack, so that layout is not it. Next step: try the signature (f32 arg0, f64 *arg1, f64 arg2), which keeps the double in an aligned $a2/$a3 pair, and check whether ido still spills. Then fix the branch order: the target uses c.lt.d against $f16 (a constant pair) at the top and the sign tests use 0.0.",
-  "by": "claude-haiku-179",
-  "created_at": 1798054174.574198,
-  "score_before": 11690,
-  "score_after": 11690
- },
- {
   "function": "func_8001519C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Clean C under ido-5.3 -O2 -mips1 (try_compiler, not recorded) scores 11486 (16.2%), the same as the saved draft under this profile. Frame is 0x20 in the target and 0x38 in mine. The target copies D_801601F8 -> D_80162D80+0x68 with one pointer and one index (v1), with the stores at fixed offsets. Mine derives the index from (&D_80162D80 - &D_801601F8) and runs extra address arithmetic, which is why the loop is 84 rows longer. The sprintf calls take &D_80162D80 as a stray vararg in every draft; check the real call shape against the target's jal and argument setup before the next compile. Next step: write the copy loop as one index over D_801601F8 with fixed store offsets (0x68/0x6C/0x70/0x74), no pointer subtraction, then compare the frame.",
   "by": "claude-haiku-179",
@@ -13166,14 +13149,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fd9c2f306b1d80072f1db0366966a7290950dc4cbb6bd6a3f455ad8752a8e19d"
  },
  {
-  "function": "func_800341D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 the saved C (s32 arg2, f64 arg3) scores 5240 (61.5%). Re-checked: the three-parameter signature with f64 as the third argument scores 11130 and spills $a2/$a3 to the frame, so the original uses a different argument list. Remaining diff is register allocation of the f64 pipeline (mtc1 $a3,$f14 / mtc1 $a2,$f15 setup and the lwc1 pairs from arg1), plus the sign-test branch order. Next step: keep the s32-arg2 signature, then try an explicit local copy of arg3 (f64 temp) before the first compare to pin the a2/a3 use, and check the ordering of the two cvt.d.s/add.d chains.",
-  "by": "claude-haiku-178",
-  "created_at": 1798058351.013241,
-  "score_before": 11690,
-  "score_after": 11690
- },
- {
   "function": "func_8001519C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 the cleaner C scores 11486 (16.2%); the saved draft under its own profile is 14865. Frame 0x38 vs target 0x20: the sprintf calls with the extra &D_80162D80 and temp_t7 arguments add outgoing/spill space that the target does not have. The target copies D_801601F8 -> D_80162D80+0x68 with one index register (v1) and fixed store offsets, and does its shifts of the 16-bit D_800DB5D0+0x74 value before the loop. Not tried: removing the sprintf calls from the draft to check the frame size without them (a diagnostic only), then re-adding them. Next step: confirm whether the target has the sprintf call at all (check the call count in get_assembly), since the frame size suggests it may take 4 args in a different shape.",
   "by": "claude-haiku-178",
@@ -14163,15 +14138,6 @@
   "score_before": 11150,
   "score_after": 11150,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0e5ad2c2f21096372c4731df496db29bb2c382c7258eecd83bec40acad7ef20a"
- },
- {
-  "function": "func_800341D0",
-  "text": "Next agent: the argument list is the first thing to fix. Options: make arg2 an f64 (the target uses a2:a3 as the double) and check the frame; the handoff said that scored 11130 with spills, so also try collapsing the duplicated return blocks into one shared return (the target has a single exit per branch arm).",
-  "by": "claude-haiku-178",
-  "created_at": 1798060492.5623062,
-  "score_before": 11690,
-  "score_after": 11690,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
  },
  {
   "function": "func_8001519C",
@@ -19347,15 +19313,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a6b2ab50509872325dece748cc48c3db2a46d585931e0a3afebfb3be27179f32"
  },
  {
-  "function": "func_800341D0",
-  "text": "Profile probe: this saved C scores 5240 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 11690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127540.282374,
-  "score_before": 11690,
-  "score_after": 5240,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
- },
- {
   "function": "func_8000A350",
   "text": "Profile probe: this saved C scores 3582 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 7816 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23650,15 +23607,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ef1cc0987b3752d010ff3f57fa4ca9160e6a3132a6c5eb651e455ccca4ddc1c3"
  },
  {
-  "function": "func_800341D0",
-  "text": "Profile probe: the attempt kept under another profile scores 3805 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 11690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288539.7899652,
-  "score_before": 11690,
-  "score_after": 3805,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
- },
- {
   "function": "func_8001626C",
   "text": "Profile probe: this saved C scores 1687 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -26945,15 +26893,6 @@
   "score_before": 5794,
   "score_after": 5169,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:735bf254eb8f9d0fb00881665cbe0e50a611109bfe1165e996b6762a2513b7e6"
- },
- {
-  "function": "func_800341D0",
-  "text": "Profile probe: the attempt kept under another profile scores 3805 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 11030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305065.1309152,
-  "score_before": 11030,
-  "score_after": 3805,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
  },
  {
   "function": "func_8001B800",
@@ -31266,5 +31205,66 @@
   "score_before": 4293,
   "score_after": 4293,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fb1f7ac4e8f2be33a0df5c7b9cd2c77fba9ad2c68a85833a3a0dd1738eaa0abf"
+ },
+ {
+  "function": "func_800341D0",
+  "text": "Profile probe: this saved C scores 5240 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 11690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950124.012248,
+  "score_before": 11690,
+  "score_after": 5240,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
+ },
+ {
+  "function": "func_800341D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler, not recorded): the draft with s32 arg2 scores 5240 (61.5%). The target reads the f64 argument straight from $a2/$a3 (mtc1 $a3,$f14; mtc1 $a2,$f15), so the middle s32 parameter is probably wrong. Dropping it (f64 arg3 as third parameter) scores 11130 and spills $a2/$a3 to the stack, so that layout is not it. Next step: try the signature (f32 arg0, f64 *arg1, f64 arg2), which keeps the double in an aligned $a2/$a3 pair, and check whether ido still spills. Then fix the branch order: the target uses c.lt.d against $f16 (a constant pair) at the top and the sign tests use 0.0.",
+  "by": "claude-haiku-179",
+  "created_at": 1798054174.574198,
+  "score_before": 11690,
+  "score_after": 11690
+ },
+ {
+  "function": "func_800341D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 the saved C (s32 arg2, f64 arg3) scores 5240 (61.5%). Re-checked: the three-parameter signature with f64 as the third argument scores 11130 and spills $a2/$a3 to the frame, so the original uses a different argument list. Remaining diff is register allocation of the f64 pipeline (mtc1 $a3,$f14 / mtc1 $a2,$f15 setup and the lwc1 pairs from arg1), plus the sign-test branch order. Next step: keep the s32-arg2 signature, then try an explicit local copy of arg3 (f64 temp) before the first compare to pin the a2/a3 use, and check the ordering of the two cvt.d.s/add.d chains.",
+  "by": "claude-haiku-178",
+  "created_at": 1798058351.013241,
+  "score_before": 11690,
+  "score_after": 11690
+ },
+ {
+  "function": "func_800341D0",
+  "text": "Next agent: the argument list is the first thing to fix. Options: make arg2 an f64 (the target uses a2:a3 as the double) and check the frame; the handoff said that scored 11130 with spills, so also try collapsing the duplicated return blocks into one shared return (the target has a single exit per branch arm).",
+  "by": "claude-haiku-178",
+  "created_at": 1798060492.5623062,
+  "score_before": 11690,
+  "score_after": 11690,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
+ },
+ {
+  "function": "func_800341D0",
+  "text": "Profile probe: this saved C scores 5240 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 11690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127540.282374,
+  "score_before": 11690,
+  "score_after": 5240,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
+ },
+ {
+  "function": "func_800341D0",
+  "text": "Profile probe: the attempt kept under another profile scores 3805 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 11690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288539.7899652,
+  "score_before": 11690,
+  "score_after": 3805,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
+ },
+ {
+  "function": "func_800341D0",
+  "text": "Profile probe: the attempt kept under another profile scores 3805 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 11030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305065.1309152,
+  "score_before": 11030,
+  "score_after": 3805,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
  }
 ]
