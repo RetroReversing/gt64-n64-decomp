@@ -15644,15 +15644,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8182461c1eda78121f93d314edb5d4d9972453b7aae38d90e5ed3eb391f0158e"
  },
  {
-  "function": "func_801B4814",
-  "text": "Best saved score 1365 (revision dcbc2015461e2a28cc0f; u32 sum, s32 t7, p=arg0+4 set before sum load, do-while with i++, sum += *p, t7 = sum & 0xFFFF, sum = t7, p++; then if (*(u16*)(arg0+2) != t7) with 0xFFFF stores at 0, p+0, p+4, p+2, p+=6, second do-while (i=3; i+=4; three stores; p+=8; store p-8), *(u16*)(arg0+2)=0, return 1). The control flow and store set match; the remaining 28 differing rows are register allocation: the target keeps the pointer in $a1 (copied to $v1 for the loop) and the sum in $v0, we put them in $v0/$v1 and $a3. Tried without gain: u16 t7 (1530), t7 = sum (1525), loop counter renames (4200-4405), reordering p/sum loads (equal 1365), separate store pointer q (1390). Next step (untested): compile with the loop pointer as a for-loop index over arg0 (p = arg0 + i + 4) so the pointer is not a separate live value, or try_compiler/search_flags with the -mips2 profile on this shape.",
-  "by": "claude-haiku-178",
-  "created_at": 1798095498.991134,
-  "score_before": 1620,
-  "score_after": 1365,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b3662f243aea5102f6653e73fe311dee7f3036401633facf72c93133849e241"
- },
- {
   "function": "func_801B3424",
   "text": "Best 1550 (revision 52391fff70d49756f706): struct S { void (*unk0)(void); u8 pad4[0x11C]; s16 unk120; u8 pad122[0x2A]; s16 unk14C; }; extern S *D_800DB5D0; direct D_800DB5D0->field accesses. Branch structure, s16 compares and the 8/7/3 stores match. Remaining diff: target keeps &D_800DB5D0 in a1 (lui 0x800E + addiu -0x4A30) and reloads via lw 0(a1); candidate folds %lo into the lw. The 0x801B2F94 / 0x801B3224 constants are materialised with addiu in the target but ori in candidates, and (u32) casts did not change that. Tried and worse: local S **gp = &D_800DB5D0 (3795); local S *temp_v1 = D_800DB5D0 (1570); extern function-pointer targets func_801B2F94/func_801B3224 (2020, %lo on function label).",
   "by": "claude-haiku-179",
@@ -16760,14 +16751,6 @@
   "score_before": 420,
   "score_after": 65,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7673520b9e5ead4a5aec6523c377733e0cfd63d9770a794aa8fdeed8d210dac1"
- },
- {
-  "function": "func_801B4814",
-  "text": "Profile probe: this saved C scores 1170 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 1365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127407.7842932,
-  "score_before": 1365,
-  "score_after": 1170
  },
  {
   "function": "func_800423F0",
@@ -20380,15 +20363,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee22cb4a6a8b1f6a69282cfaf59844c09bea971b458dcfb793277743ddbdb92d"
  },
  {
-  "function": "func_801B4814",
-  "text": "Small-model attempt at func_801B4814: 1 tries.\n  best 190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 195 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 800 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 995 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 6825 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nNear-miss 190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul kept as compiler trial e26f6d1f9baf9bc74e63 (not applied).",
-  "by": "manual-9826e213ab034d32",
-  "created_at": 1798130352.84631,
-  "score_before": 1365,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b3662f243aea5102f6653e73fe311dee7f3036401633facf72c93133849e241"
- },
- {
   "function": "func_801B2470",
   "text": "Best score 5796 (rev 961bc45893851bf6d3da, uses *(void**)0x800DB5D0 casts). Extern-symbol form with u32 pad[2] after sp10 (rev 1101e90988677086c8c1, score 6285) matches the 0x60 frame and lui/addiu pairs. Remaining diff: register allocation and copy shape. Tried and rejected: explicit word-loop copy (score 9681, 0% match, frame 0x70); struct element variants u8[0x50], s16[40], extra u32 field (no gain or worse). Next step: keep the struct-assignment copy and try moving the a3=sp+0x10 live variable and the ptr reload order.\nexplicit word loop copy and struct-type variants\nword loop: score 9681, worse; variants: no gain",
   "by": "claude-haiku-179",
@@ -22056,14 +22030,6 @@
   "score_before": 1475,
   "score_after": 380,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9f5d4f20bbabb06e354172aea2692869aac5d7564a5086e81b87160a38c1cd17"
- },
- {
-  "function": "func_801B4814",
-  "text": "Profile probe: the attempt kept under another profile scores 190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288357.4981902,
-  "score_before": 995,
-  "score_after": 190
  },
  {
   "function": "func_801A3D90",
@@ -24656,14 +24622,6 @@
   "score_before": 2618,
   "score_after": 874,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66a63550d44dbde3946629f5a3c2b502fb62a8ae20bc2b0a4fc9232897025ed0"
- },
- {
-  "function": "func_801B4814",
-  "text": "Profile probe: the attempt kept under another profile scores 190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304514.952162,
-  "score_before": 995,
-  "score_after": 190
  },
  {
   "function": "func_80033794",
@@ -28397,15 +28355,6 @@
   "created_at": 1798327258.817492,
   "score_before": 570,
   "score_after": 570
- },
- {
-  "function": "func_801B4814",
-  "text": "App saved 195\u2192190 (attempt 395136998746) under unchanged IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. The source compares the additive checksum with its stored halfword in the target register order. The first byte loop now agrees. The halfword reset is natively unrolled, but the target uses v1 for the sentinel (candidate a3), stages destination with move v0,a1, then emits the first three stores at offsets 0,4,2, before a loop with v0 pointer, a2 progress and a1 bound. Candidate lacks the move, uses 4,2,0 first-store ordering and v1 bound. Existing bounded chain judged 150 variants from 190 with no improvement. Declaration order, loop comparison and literal spelling tie at best. Manual split fill groups are at least 540. Separate checksum and fill counters disturb native unrolling (2970 or worse), including local or shared sentinel variants and fill-local cursor. IDO 5.3 -g3/O3 tie and IDO 7.1 gives 800. Next lead is comparing the pre/post unroll compiler passes for a loop retaining the same counter but expressing an address cursor copy at the peel.",
-  "by": "manual-7c0e87a884b045b1",
-  "created_at": 1798327669.147769,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b3662f243aea5102f6653e73fe311dee7f3036401633facf72c93133849e241"
  },
  {
   "function": "func_800053BC",
@@ -34573,14 +34522,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:06ecaed49622b51d6fe5f1331784e1a294238484387cead1ff84127164c3e7ef"
  },
  {
-  "function": "func_801B4814",
-  "text": "IDO 5.3 -O2 -mips1: defer existing data pointer initialization until mismatch branch, preserving shared loop counter and all checksum/fill operations; ties canonical 190. The 11 checksum bytes and 11 halfword stores stay within the 22-byte data member. No save or profile change.",
-  "by": "manual-4c85048630a74a00",
-  "created_at": 1798372956.796171,
-  "score_before": 190,
-  "score_after": 190
- },
- {
   "function": "func_800301D0",
   "text": "R109 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 300 reproduced. The two local-linked tables are each 60 bytes with 12-byte row stride and f32 column stride. Real f32[5][3] with a u16 local column projected from the incoming s32 argument preserves f64 operation order and gives 285. In-place column narrowing scores 300, named widened row 380, f32 load carriers 600, and flat f32[15] 1080. Caller 800302A4/800303FC pass the u16 pair from slot->configuration +0xC/+0xE; modes literal 0/1. Chain is 80031BD4 then 8002F900/8002F81C into these callers. 8000313C sets both fields to 2 on each 22-byte row D_8015FD98/D_8015FDAE. Six 80031BD4 constructors copy these to D_8015FDC8/D_8015FDDE; 8003DCA8/8003E1D4 bind the original rows. The two-row 8002AA00 rebind is reached from already verified 1/2 producer 8001653C via 8002A654\u21928002A7EC\u21928002A860\u21928002A900/8002A9B0. 8001901C copies row contents back with both fields preserved; 80021308 mutates other offsets. All direct symbol references and a 158-body callback closure audited for the relevant field writes. No compiler profile change.",
   "by": "manual-e2625eeb106f4213",
@@ -35286,5 +35227,73 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1526b449bf231c902dd763721b3147247d3b0d3e0eed6e1b14b5de2e1e51875c"
+ },
+ {
+  "function": "func_801B4814",
+  "text": "Best saved score 1365 (revision dcbc2015461e2a28cc0f; u32 sum, s32 t7, p=arg0+4 set before sum load, do-while with i++, sum += *p, t7 = sum & 0xFFFF, sum = t7, p++; then if (*(u16*)(arg0+2) != t7) with 0xFFFF stores at 0, p+0, p+4, p+2, p+=6, second do-while (i=3; i+=4; three stores; p+=8; store p-8), *(u16*)(arg0+2)=0, return 1). The control flow and store set match; the remaining 28 differing rows are register allocation: the target keeps the pointer in $a1 (copied to $v1 for the loop) and the sum in $v0, we put them in $v0/$v1 and $a3. Tried without gain: u16 t7 (1530), t7 = sum (1525), loop counter renames (4200-4405), reordering p/sum loads (equal 1365), separate store pointer q (1390). Next step (untested): compile with the loop pointer as a for-loop index over arg0 (p = arg0 + i + 4) so the pointer is not a separate live value, or try_compiler/search_flags with the -mips2 profile on this shape.",
+  "by": "claude-haiku-178",
+  "created_at": 1798095498.991134,
+  "score_before": 1620,
+  "score_after": 1365,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b3662f243aea5102f6653e73fe311dee7f3036401633facf72c93133849e241"
+ },
+ {
+  "function": "func_801B4814",
+  "text": "Profile probe: this saved C scores 1170 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 1365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127407.7842932,
+  "score_before": 1365,
+  "score_after": 1170
+ },
+ {
+  "function": "func_801B4814",
+  "text": "Small-model attempt at func_801B4814: 1 tries.\n  best 190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 195 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 800 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 995 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 6825 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nNear-miss 190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul kept as compiler trial e26f6d1f9baf9bc74e63 (not applied).",
+  "by": "manual-9826e213ab034d32",
+  "created_at": 1798130352.84631,
+  "score_before": 1365,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b3662f243aea5102f6653e73fe311dee7f3036401633facf72c93133849e241"
+ },
+ {
+  "function": "func_801B4814",
+  "text": "Profile probe: the attempt kept under another profile scores 190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288357.4981902,
+  "score_before": 995,
+  "score_after": 190
+ },
+ {
+  "function": "func_801B4814",
+  "text": "Profile probe: the attempt kept under another profile scores 190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304514.952162,
+  "score_before": 995,
+  "score_after": 190
+ },
+ {
+  "function": "func_801B4814",
+  "text": "App saved 195\u2192190 (attempt 395136998746) under unchanged IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. The source compares the additive checksum with its stored halfword in the target register order. The first byte loop now agrees. The halfword reset is natively unrolled, but the target uses v1 for the sentinel (candidate a3), stages destination with move v0,a1, then emits the first three stores at offsets 0,4,2, before a loop with v0 pointer, a2 progress and a1 bound. Candidate lacks the move, uses 4,2,0 first-store ordering and v1 bound. Existing bounded chain judged 150 variants from 190 with no improvement. Declaration order, loop comparison and literal spelling tie at best. Manual split fill groups are at least 540. Separate checksum and fill counters disturb native unrolling (2970 or worse), including local or shared sentinel variants and fill-local cursor. IDO 5.3 -g3/O3 tie and IDO 7.1 gives 800. Next lead is comparing the pre/post unroll compiler passes for a loop retaining the same counter but expressing an address cursor copy at the peel.",
+  "by": "manual-7c0e87a884b045b1",
+  "created_at": 1798327669.147769,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b3662f243aea5102f6653e73fe311dee7f3036401633facf72c93133849e241"
+ },
+ {
+  "function": "func_801B4814",
+  "text": "IDO 5.3 -O2 -mips1: defer existing data pointer initialization until mismatch branch, preserving shared loop counter and all checksum/fill operations; ties canonical 190. The 11 checksum bytes and 11 halfword stores stay within the 22-byte data member. No save or profile change.",
+  "by": "manual-4c85048630a74a00",
+  "created_at": 1798372956.796171,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "func_801B4814",
+  "text": "R123 saved and freshly rechecked 190\u21925 (attempt 395137000009) under IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Sole native caller 801B4B90 uses four 16-byte starts in D_801CB320; producers 801B4928 and 801B518C set the same 0x100-byte I/O buffer, and next symbol is D_801CB420. Maximum touched extent is 48+26=74 bytes. Represent overlapping native spans as halfwords within the whole buffer. The 11 additive-check bytes are read from object representation; the mismatch reset stores 11 halfwords, then clears the check word. Shared for initializer i=0, data=arg0+2 and advancing halfword cursor restore native reset stores, scheduling, and counter allocation. Named sentinel, local base and reversed equality spelling tie 5; explicit peel 915, indexed fill 195, named stored halfword 290, word sum 10, early equality exit 320. Only branch operands are reversed (beq t7,t8 vs native beq t8,t7). Exact-only caller declaration aligned to extern u16 D_801CB320[128] and s32 func_801B4814(u16 *), with byte projection from the whole buffer. Caller stays matched at verified score 0; app keeps original exact source in history. Two open producer drafts declare u8 storage, to align when improving those functions. No profile change.",
+  "by": "manual-5e195e5de9c24b80",
+  "created_at": 1798377244.854478,
+  "score_before": 190,
+  "score_after": 5,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b3662f243aea5102f6653e73fe311dee7f3036401633facf72c93133849e241"
  }
 ]
