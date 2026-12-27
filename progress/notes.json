@@ -4802,15 +4802,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
  },
  {
-  "function": "func_800247FC",
-  "text": "Profile probe: this saved C scores 2080 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2970 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950068.072761,
-  "score_before": 2970,
-  "score_after": 2080,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b4739446f65a25bca665bba48a67fc6ef9486eeaa63d73f2d9da2ca4fa7c52f2"
- },
- {
   "function": "func_80036404",
   "text": "Profile probe: this saved C scores 1432 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4507 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10061,14 +10052,6 @@
   "score_after": 4472
  },
  {
-  "function": "func_800247FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at the session claim cap. The saved C scores 2080 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (per the handoff); next step: try_compiler with that profile on the saved C.",
-  "by": "claude-haiku-178",
-  "created_at": 1798051334.95892,
-  "score_before": 2970,
-  "score_after": 2970
- },
- {
   "function": "func_800246B4",
   "text": "Under the project compiler (ido-7.1 -mips2) the best is 3900. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the source above scores 325 (96%, not exact, via try_compiler; not recorded as an attempt). The target stores doubles as two swc1 halves (no sdc1), so -mips1 is the right profile. Remaining: the call argument goes through $t0 with a move in the jal delay slot (target: lbu a0; sll t0,a0,1; jal; or a0,t0,0), and register choice for the float constants. Note: func_800245E0 takes a single s32 (only $a0 is set) and returns f64 in $f0/$f1; D->0x48 is stored as that f64 via swc1 pairs.\n(The best attempt is now C that does what the game does, score 3075: the lower-scoring C before it doesn't.)\nido-7.1 -mips1 via try_compiler: split t1/t2 float temporaries, andi mask 0xFFFE, reloading D->0x83 after the store\n325 (96%); remaining is the call-argument move in the delay slot and float register numbering",
   "by": "claude-haiku-179",
@@ -12798,15 +12781,6 @@
   "created_at": 1798057900.4950578,
   "score_before": 2531,
   "score_after": 2531
- },
- {
-  "function": "func_800247FC",
-  "text": "Best is revision dd531141d84364f75da0, score 2802 (was 2970). Not a match. Compiled next step d8dd2bcbddce713cfd09 (local p for the first group, same union store): unchanged at 2802. The union store forces a 0x30 stack frame where the target has 0x18, and the double is written as two swc1 from one cvt.d.s result with no stack temp. Target also loads 0.0f into two FP regs (mtc1 $zero,$f0 and $f1). Local repairs (stack_padding, spill_normalization) had nothing applicable. Plain f64 store gave 2970 (sdc1, not the target's two swc1). Next step: find a source form that keeps the cvt.d.s value in registers with no stack temp, e.g. a struct copy or a different field type at 0x50, then re-check the register order of the first group.\nf64 store split via union (2802); local pointer for first group on top of it (2802, unchanged); plain f64 store (2970)\nframe 0x30 vs target 0x18 remains the largest structural diff",
-  "by": "claude-haiku-179",
-  "created_at": 1798057931.71246,
-  "score_before": 2970,
-  "score_after": 2802,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b4739446f65a25bca665bba48a67fc6ef9486eeaa63d73f2d9da2ca4fa7c52f2"
  },
  {
   "function": "func_800303FC",
@@ -18099,15 +18073,6 @@
   "score_before": 6289,
   "score_after": 1025,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a918507ff30a07b30ba222bd4a0bb6da8417d175d086867ae7462683c4cefecc"
- },
- {
-  "function": "func_800247FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2802 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127480.9383411,
-  "score_before": 2802,
-  "score_after": 2225,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b4739446f65a25bca665bba48a67fc6ef9486eeaa63d73f2d9da2ca4fa7c52f2"
  },
  {
   "function": "func_8002A370",
@@ -25675,15 +25640,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c11443b6113ea64367040b5f0545eb61af36013581ed105ab9c34053f4a8ed60"
  },
  {
-  "function": "func_800247FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2582 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304800.773864,
-  "score_before": 2582,
-  "score_after": 2225,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b4739446f65a25bca665bba48a67fc6ef9486eeaa63d73f2d9da2ca4fa7c52f2"
- },
- {
   "function": "func_801A39B8",
   "text": "Profile probe: this saved C scores 1060 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30824,5 +30780,49 @@
   "created_at": 1798331288.370301,
   "score_before": 412,
   "score_after": 412
+ },
+ {
+  "function": "func_800247FC",
+  "text": "Profile probe: this saved C scores 2080 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2970 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950068.072761,
+  "score_before": 2970,
+  "score_after": 2080,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b4739446f65a25bca665bba48a67fc6ef9486eeaa63d73f2d9da2ca4fa7c52f2"
+ },
+ {
+  "function": "func_800247FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: released at the session claim cap. The saved C scores 2080 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (per the handoff); next step: try_compiler with that profile on the saved C.",
+  "by": "claude-haiku-178",
+  "created_at": 1798051334.95892,
+  "score_before": 2970,
+  "score_after": 2970
+ },
+ {
+  "function": "func_800247FC",
+  "text": "Best is revision dd531141d84364f75da0, score 2802 (was 2970). Not a match. Compiled next step d8dd2bcbddce713cfd09 (local p for the first group, same union store): unchanged at 2802. The union store forces a 0x30 stack frame where the target has 0x18, and the double is written as two swc1 from one cvt.d.s result with no stack temp. Target also loads 0.0f into two FP regs (mtc1 $zero,$f0 and $f1). Local repairs (stack_padding, spill_normalization) had nothing applicable. Plain f64 store gave 2970 (sdc1, not the target's two swc1). Next step: find a source form that keeps the cvt.d.s value in registers with no stack temp, e.g. a struct copy or a different field type at 0x50, then re-check the register order of the first group.\nf64 store split via union (2802); local pointer for first group on top of it (2802, unchanged); plain f64 store (2970)\nframe 0x30 vs target 0x18 remains the largest structural diff",
+  "by": "claude-haiku-179",
+  "created_at": 1798057931.71246,
+  "score_before": 2970,
+  "score_after": 2802,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b4739446f65a25bca665bba48a67fc6ef9486eeaa63d73f2d9da2ca4fa7c52f2"
+ },
+ {
+  "function": "func_800247FC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2802 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127480.9383411,
+  "score_before": 2802,
+  "score_after": 2225,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b4739446f65a25bca665bba48a67fc6ef9486eeaa63d73f2d9da2ca4fa7c52f2"
+ },
+ {
+  "function": "func_800247FC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2225 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2582 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304800.773864,
+  "score_before": 2582,
+  "score_after": 2225,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b4739446f65a25bca665bba48a67fc6ef9486eeaa63d73f2d9da2ca4fa7c52f2"
  }
 ]
