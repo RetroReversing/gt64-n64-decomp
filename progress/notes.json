@@ -8259,14 +8259,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7a5a7c95d520e5df9d4ede56f79165ad8f656779e2ef297aa48c6cb65e3b3e1c"
  },
  {
-  "function": "func_800357C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Same shape as func_80035724 (offsets +0x20 there, +0x60 here). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler), score 1096 (72.6%): index v = *(u16 *)((char *)D_800DB5D0 + 0x22) - 1 computed before the arg0 != 0 test; the arg0 path stores arg2,arg3 at +0x60/+0x64, arg5 at +0x6C, arg4 at +0x68, arg7 at +0x74, arg6 at +0x70 and returns; the else path uses p = D_80164DA0 + v * 168 with stores at +0x60..+0x74 in order. Remaining diff is the same as its sibling: our compile spills arg1 (sw $a1,4($sp)) which the target does not, and the target puts arg2 in $f13 and arg3 in $f12 (mtc1 a3 first). Project profile for the candidate was not measured here. Next step: find a parameter form that stops the arg1 spill (for example, drop the s32 arg1 name or use a void* there); the same fix should carry over to func_80035724 and func_80035684.",
-  "by": "claude-haiku-178",
-  "created_at": 1798046038.4567308,
-  "score_before": 2865,
-  "score_after": 2865
- },
- {
   "function": "func_8003F6C4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 162 (96.0%) under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler, not recorded), with the draft's source as is (sp20 kept), with the D_800DB5D0 accesses written as ((u8 *)D_800DB5D0)[0x84] and *(void **)D_800DB5D0 = func_8003F764. Remaining diff: the stack frame is 0x30 vs the target's 0x28, and the target spills a1 to 0x20($sp) at 0x20 where ours is 0x24; ours also moves a0 from a1 (move $a0,$a1) where the target uses andi $a0,$a1,0xFF directly before the call. Without sp20 the score is 164 (frame still 0x30). Using u8 temp_a1 is worse (422). Next step: keep the s32 temp and drop the second temp_a1 & 0xFF so the andi is emitted once and the frame shrinks to 0x28; try it under the ido-7.1 -mips1 profile.",
   "by": "claude-haiku-178",
@@ -12199,15 +12191,6 @@
   "score_before": 3125,
   "score_after": 1670,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99200904c7548b15f604ebf8cae6d20535622b0076e6b2c68500663a5ac2ee9f"
- },
- {
-  "function": "func_800357C4",
-  "text": "Not matched. Same plateau as func_80035724: best 1346 (66.3%) under ido-7.1 -O2 -mips2, with the same shape (v hoisted before `if (arg0 != NULL)`, six stores at +0x60..+0x74, six stores in the null path). Target asm has the same structure as the sibling. Remaining diff: our build spills arg1 (`sw $a1,4($sp)`), hoists `lui $t8,%hi(D_80164DA0)` before the branch, and permutes float registers and stack slots. Tried with no change (1346): `if (arg0)` form; removing the `p` local and indexing `D_80164DA0 + v*168 + off` directly. Under ido-5.3 -mips1 the sibling reached 1096 in an earlier session, untested here.\nNext step: try an arg1-free prototype or a different `arg1` type to see if the spill goes; the same experiment applies to func_80035724.",
-  "by": "claude-haiku-179",
-  "created_at": 1798056941.074782,
-  "score_before": 2865,
-  "score_after": 1346,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
  },
  {
   "function": "func_8000F2D8",
@@ -16614,15 +16597,6 @@
   "score_before": 10,
   "score_after": 545,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7a7e0ce1b0d778535db900ab2d21735adb346fb154f62fca1cef3929444611f0"
- },
- {
-  "function": "func_800357C4",
-  "text": "Profile probe: this saved C scores 1097 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1346 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127414.172224,
-  "score_before": 1346,
-  "score_after": 1097,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
  },
  {
   "function": "func_80004080",
@@ -21701,15 +21675,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:262bd09e92008be42fb67d81a9590b57eb6be9256bc32add92be887c37a145f3"
  },
  {
-  "function": "func_800357C4",
-  "text": "Profile probe: this saved C scores 731 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (it shows a narrow value narrowed through a temporary, which IDO 7.1 never writes), 1346 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288371.3769631,
-  "score_before": 1346,
-  "score_after": 731,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
- },
- {
   "function": "func_80018BB0",
   "text": "Profile probe: this saved C scores 270 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24281,15 +24246,6 @@
   "score_before": 850,
   "score_after": 695,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:400924a7c2d18192a990bc94599d36a7f408d2a20e0878475847810cb622e8e6"
- },
- {
-  "function": "func_800357C4",
-  "text": "Profile probe: this saved C scores 716 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (it shows a narrow value narrowed through a temporary, which IDO 7.1 never writes), 1331 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304541.7289238,
-  "score_before": 1331,
-  "score_after": 716,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
  },
  {
   "function": "func_8000F37C",
@@ -28124,15 +28080,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a52cdf7714304cae255a85465b72f2d20ecf3eec28cc364ec888fc3118a3d9d"
  },
  {
-  "function": "func_800357C4",
-  "text": "Profile probe: this saved C scores 701 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328766.411974,
-  "score_before": 876,
-  "score_after": 701,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
- },
- {
   "function": "func_80042A88",
   "text": "Profile probe: the attempt kept under another profile scores 300 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (49 functions of this project were built with it), the saved C scores 785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30354,5 +30301,58 @@
   "score_before": 876,
   "score_after": 701,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab0d690a7696002e22e4fbc084f1affa3fda88d07272091a6c828a916317a9e2"
+ },
+ {
+  "function": "func_800357C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Same shape as func_80035724 (offsets +0x20 there, +0x60 here). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler), score 1096 (72.6%): index v = *(u16 *)((char *)D_800DB5D0 + 0x22) - 1 computed before the arg0 != 0 test; the arg0 path stores arg2,arg3 at +0x60/+0x64, arg5 at +0x6C, arg4 at +0x68, arg7 at +0x74, arg6 at +0x70 and returns; the else path uses p = D_80164DA0 + v * 168 with stores at +0x60..+0x74 in order. Remaining diff is the same as its sibling: our compile spills arg1 (sw $a1,4($sp)) which the target does not, and the target puts arg2 in $f13 and arg3 in $f12 (mtc1 a3 first). Project profile for the candidate was not measured here. Next step: find a parameter form that stops the arg1 spill (for example, drop the s32 arg1 name or use a void* there); the same fix should carry over to func_80035724 and func_80035684.",
+  "by": "claude-haiku-178",
+  "created_at": 1798046038.4567308,
+  "score_before": 2865,
+  "score_after": 2865
+ },
+ {
+  "function": "func_800357C4",
+  "text": "Not matched. Same plateau as func_80035724: best 1346 (66.3%) under ido-7.1 -O2 -mips2, with the same shape (v hoisted before `if (arg0 != NULL)`, six stores at +0x60..+0x74, six stores in the null path). Target asm has the same structure as the sibling. Remaining diff: our build spills arg1 (`sw $a1,4($sp)`), hoists `lui $t8,%hi(D_80164DA0)` before the branch, and permutes float registers and stack slots. Tried with no change (1346): `if (arg0)` form; removing the `p` local and indexing `D_80164DA0 + v*168 + off` directly. Under ido-5.3 -mips1 the sibling reached 1096 in an earlier session, untested here.\nNext step: try an arg1-free prototype or a different `arg1` type to see if the spill goes; the same experiment applies to func_80035724.",
+  "by": "claude-haiku-179",
+  "created_at": 1798056941.074782,
+  "score_before": 2865,
+  "score_after": 1346,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
+ },
+ {
+  "function": "func_800357C4",
+  "text": "Profile probe: this saved C scores 1097 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1346 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127414.172224,
+  "score_before": 1346,
+  "score_after": 1097,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
+ },
+ {
+  "function": "func_800357C4",
+  "text": "Profile probe: this saved C scores 731 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (it shows a narrow value narrowed through a temporary, which IDO 7.1 never writes), 1346 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288371.3769631,
+  "score_before": 1346,
+  "score_after": 731,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
+ },
+ {
+  "function": "func_800357C4",
+  "text": "Profile probe: this saved C scores 716 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (it shows a narrow value narrowed through a temporary, which IDO 7.1 never writes), 1331 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304541.7289238,
+  "score_before": 1331,
+  "score_after": 716,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
+ },
+ {
+  "function": "func_800357C4",
+  "text": "Profile probe: this saved C scores 701 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328766.411974,
+  "score_before": 876,
+  "score_after": 701,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4dbf3662388be2d651ad91938b37b27ce60f65b6862b44f47094a1090ed27092"
  }
 ]
