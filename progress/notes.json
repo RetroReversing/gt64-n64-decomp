@@ -3767,15 +3767,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d299b854db79c4f5b652c722800c5b6fe7bf55fefd14980a5dfd8b3ada3c6529"
  },
  {
-  "function": "func_80032338",
-  "text": "Profile probe: this saved C scores 615 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950040.221296,
-  "score_before": 4918,
-  "score_after": 615,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d03975bc979b5c9c80134afcdf3147a4dc2d44222f9c66d07ec2770545afaf5d"
- },
- {
   "function": "func_80005CEC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1595 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 1885 under its own settings (the saved C: 1325); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8484,14 +8475,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4be15a84b40537e2af33d02ef81f8a9249ef186a350a786ebdf2ef72262021c6"
  },
  {
-  "function": "func_80032338",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved draft scores 615 (not exact; own-profile score 4918).\n\nTarget facts: frame 0x38, ra at 0x1c, a0 stored at 0x38. Locals: sp28 f64 (passed as &sp28 in a0), sp30 f64 (as a1), sp26 u16 at 0x26. Target keeps the 'arg0' pointer in $t6 (move $t6,$a0) and does not spill it as an extra slot.\n\nTried, no gain: copying arg0 into a local 'u8 *obj' (score still 615; frame grows to 0x48 because arg0 is spilled across the calls).\n\nNext step: reduce the stack by one local or make sp26 not live across the first call (e.g. read the u16 field after func_8002FE10 instead of before). Also try the argument order of the call to func_8002FE10 so that the f64 pair lands at 0x28/0x30 as in the target.",
-  "by": "claude-haiku-178",
-  "created_at": 1798050363.4955032,
-  "score_before": 4918,
-  "score_after": 4918
- },
- {
   "function": "func_80034B70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 656 (not exact). Source differs from the saved draft in three ways: a local 'f32 four = 4.0f;' used as sp18 = four and in the multiply '(f64) four * ((f64) var_fv0_2 * 0.0625)'; the second abs branch is kept (var_fv0_2 is required); the 4.0 constant has to be single precision (the target loads 0x40800000 and converts with cvt.d.s; the draft's '(f64) 4.0f' folds to a double constant 0x4010 and scored 1011).\n\nTried and worse: reusing var_fv0 instead of var_fv0_2 (score 1536, the target does need the second abs).\n\nRemaining diff at 656: sp18 spill at 0x18 in the target vs 0x1c here (one extra local word); branch layout around the second abs (target uses bc1f .L54 / b .L8c and c.lt.s $f2,$f12 with the value kept in $f2); register choices (mtc1 $zero, $f12 vs $f10).\n\nNext step: try removing the 'four' local and instead writing the constant as a float literal in a single expression, or hoist 'sp18 = four' before the first abs so its slot is allocated before the second abs.",
   "by": "claude-haiku-178",
@@ -11263,14 +11246,6 @@
   "score_after": 8782
  },
  {
-  "function": "func_80032338",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler, not the function's own profile): the saved C scores 615 (90.5%). Reordering the locals to u16 sp26, f64 sp28, f64 sp30 gives 605 (90.7%), the best so far. Moving the sp26 read after the first call gives 2383, worse. Remaining mismatch is frame layout: target frame is -0x38 with arg0 spilled at 0x38, sp26 at 0x26, sp28 at 0x28, sp30 at 0x30; ours is -0x40 with an extra 0x14 outgoing slot and arg0 at 0x40. Target does lhu of 0x2D4 before the call and keeps a0 in t6. Next step: try writing the first call's arguments so only 6 outgoing words are needed (e.g. hoist the 0x2710 constant out of the call expression), or read the u16 at 0x2D4 through a temp declared before the f64s.",
-  "by": "claude-haiku-179",
-  "created_at": 1798057639.059959,
-  "score_before": 4918,
-  "score_after": 4918
- },
- {
   "function": "func_80034B70",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler): the saved C scores 1011 (84.4%). Writing 4.0f as a float local 'four' (sp18 = four; (f64) four in the scale) gives 645 (90.1%), the best so far. A bare '(f64) 4.0f' literal makes the compiler load the double 0x40100000, not the float 0x40800000, which costs a lot. The remaining diff: the target spills a float to 0x20($sp) and reloads it, which the 645 candidate does not; the first abs result is in f16 vs ours in f18/f16 swap. Next step: keep the 'four' local and add a float temp for the first abs result (temp_fv1 < 0 ? -x : x) so a single spill at 0x20 appears, then fix the register choice for the scale constant.\n\n[Released without compiling it once; notes not checked by a compile.] Re-tried the 645 candidate with a separate float 'spill' local for the first abs result (ido-5.3 -O2 -mips1): still 645 (90.1%). Same diffs: target spills a float to 0x20($sp) and reloads it before the scale constant, and the f4/f16 register choice for the 0x18 store differs. Next step: find the source form that produces the 0x20 spill (maybe the abs is done on the f64 value, not the f32 temp) and compare register rows afterwards.",
   "by": "claude-haiku-179",
@@ -12293,15 +12268,6 @@
   "created_at": 1798060130.384528,
   "score_before": 1105,
   "score_after": 1105
- },
- {
-  "function": "func_80032338",
-  "text": "Compiled the handoff C under the project profile: 5058 (22.1%), worse than saved 4918. Its structure differs at the top: target loads the f64 constants as paired lwc1 halves (D_800AB6F8 and +4), its sp28/sp30 are accessed with lwc1/swc1 at 0x28/0x2c/0x34 (f32-sized slots), and the frame is 0x38, not 0x40. Ours uses ldc1/sdc1 at 0x30 and a 0x40 frame. This points to sp28 and sp30 being declared differently (likely f32 pieces or a struct/union of two f32s) rather than f64 locals. Next step (untested): declare the two stack values as f32 locals (or a struct of two f32) and keep the double product via a temporary, then check the frame size first. Not tried yet under -mips1 (ido-5.3 -mips1 gave 605 on the handoff C).",
-  "by": "claude-haiku-178",
-  "created_at": 1798060137.959548,
-  "score_before": 4918,
-  "score_after": 4918,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d03975bc979b5c9c80134afcdf3147a4dc2d44222f9c66d07ec2770545afaf5d"
  },
  {
   "function": "func_80044240",
@@ -15688,15 +15654,6 @@
   "score_before": 6965,
   "score_after": 4447,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4be15a84b40537e2af33d02ef81f8a9249ef186a350a786ebdf2ef72262021c6"
- },
- {
-  "function": "func_80032338",
-  "text": "Profile probe: the attempt kept under another profile scores 605 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 4918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127458.217254,
-  "score_before": 4918,
-  "score_after": 605,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d03975bc979b5c9c80134afcdf3147a4dc2d44222f9c66d07ec2770545afaf5d"
  },
  {
   "function": "func_801AD44C",
@@ -19924,15 +19881,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5765a472e3e0219121e0dff8ca3b6bf1616e83e489872b9d6f15811ca3014aa5"
  },
  {
-  "function": "func_80032338",
-  "text": "Profile probe: the attempt kept under another profile scores 22 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 4918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288442.225887,
-  "score_before": 4918,
-  "score_after": 22,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d03975bc979b5c9c80134afcdf3147a4dc2d44222f9c66d07ec2770545afaf5d"
- },
- {
   "function": "func_80034B70",
   "text": "Profile probe: this saved C scores 645 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22255,15 +22203,6 @@
   "score_before": 1555,
   "score_after": 2177,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4b5f787b36e3d73b2179c35fac31467109a7bc30bf61d1c9bbeb6979067504d5"
- },
- {
-  "function": "func_80032338",
-  "text": "Profile probe: the attempt kept under another profile scores 22 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 4588 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304662.659801,
-  "score_before": 4588,
-  "score_after": 22,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d03975bc979b5c9c80134afcdf3147a4dc2d44222f9c66d07ec2770545afaf5d"
  },
  {
   "function": "func_80005CEC",
@@ -24772,14 +24711,6 @@
   "created_at": 1798322805.486106,
   "score_before": 1730,
   "score_after": 0
- },
- {
-  "function": "func_80032338",
-  "text": "The durable alternative-profile source now scores 6 (compiler_experiments trial 0a4a98dba8ee832c16e0, verified in profile_attempts), from retained 22 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Existing stack_run_array groups the adjacent double locals in a two-element array and places them at exact 0x28/0x30; register allocation, instruction order, calls, and all other stack offsets already match. The remaining six rows are the two adjustments (target +/-0x38 vs ours +/-0x40), the input pointer's two home references (0x38 vs 0x40), and the halfword's store/reload (0x26 vs 0x3e).\nUnder this profile, reversing the declarations, putting the halfword first in a padded struct with both doubles, or scoping the halfword below the array all scores 22: the group of double accesses moved $sp+8 with the frame still 0x40. A two-double record, s16 vs u16 local, register qualifier, address-taken halfword, and ignored return prototypes changed nothing (6). Reading the object field as signed instead of the target's unsigned lhu scored 206. Next: use allocation/stack-home diagnostics to find what reserves the extra aligned eight bytes, or a faithful spelling that puts the across-call halfword in the low 0x26 slot without sliding the doubles up. On the current profile the saved best is still 4588; the better profile was retained and did not apply until it becomes exact. The existing stack_run_array rewrite needs no new repair.",
-  "by": "manual-9778608a746f41a4",
-  "created_at": 1798322890.359919,
-  "score_before": 4588,
-  "score_after": 4588
  },
  {
   "function": "func_8000F180",
@@ -28461,5 +28392,74 @@
   "score_before": 2020,
   "score_after": 1470,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:768b82670758bb77d2443fd1d709eecac6f98267e5ed61d10faebb80cc83f5a1"
+ },
+ {
+  "function": "func_80032338",
+  "text": "Profile probe: this saved C scores 615 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950040.221296,
+  "score_before": 4918,
+  "score_after": 615,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d03975bc979b5c9c80134afcdf3147a4dc2d44222f9c66d07ec2770545afaf5d"
+ },
+ {
+  "function": "func_80032338",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved draft scores 615 (not exact; own-profile score 4918).\n\nTarget facts: frame 0x38, ra at 0x1c, a0 stored at 0x38. Locals: sp28 f64 (passed as &sp28 in a0), sp30 f64 (as a1), sp26 u16 at 0x26. Target keeps the 'arg0' pointer in $t6 (move $t6,$a0) and does not spill it as an extra slot.\n\nTried, no gain: copying arg0 into a local 'u8 *obj' (score still 615; frame grows to 0x48 because arg0 is spilled across the calls).\n\nNext step: reduce the stack by one local or make sp26 not live across the first call (e.g. read the u16 field after func_8002FE10 instead of before). Also try the argument order of the call to func_8002FE10 so that the f64 pair lands at 0x28/0x30 as in the target.",
+  "by": "claude-haiku-178",
+  "created_at": 1798050363.4955032,
+  "score_before": 4918,
+  "score_after": 4918
+ },
+ {
+  "function": "func_80032338",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler, not the function's own profile): the saved C scores 615 (90.5%). Reordering the locals to u16 sp26, f64 sp28, f64 sp30 gives 605 (90.7%), the best so far. Moving the sp26 read after the first call gives 2383, worse. Remaining mismatch is frame layout: target frame is -0x38 with arg0 spilled at 0x38, sp26 at 0x26, sp28 at 0x28, sp30 at 0x30; ours is -0x40 with an extra 0x14 outgoing slot and arg0 at 0x40. Target does lhu of 0x2D4 before the call and keeps a0 in t6. Next step: try writing the first call's arguments so only 6 outgoing words are needed (e.g. hoist the 0x2710 constant out of the call expression), or read the u16 at 0x2D4 through a temp declared before the f64s.",
+  "by": "claude-haiku-179",
+  "created_at": 1798057639.059959,
+  "score_before": 4918,
+  "score_after": 4918
+ },
+ {
+  "function": "func_80032338",
+  "text": "Compiled the handoff C under the project profile: 5058 (22.1%), worse than saved 4918. Its structure differs at the top: target loads the f64 constants as paired lwc1 halves (D_800AB6F8 and +4), its sp28/sp30 are accessed with lwc1/swc1 at 0x28/0x2c/0x34 (f32-sized slots), and the frame is 0x38, not 0x40. Ours uses ldc1/sdc1 at 0x30 and a 0x40 frame. This points to sp28 and sp30 being declared differently (likely f32 pieces or a struct/union of two f32s) rather than f64 locals. Next step (untested): declare the two stack values as f32 locals (or a struct of two f32) and keep the double product via a temporary, then check the frame size first. Not tried yet under -mips1 (ido-5.3 -mips1 gave 605 on the handoff C).",
+  "by": "claude-haiku-178",
+  "created_at": 1798060137.959548,
+  "score_before": 4918,
+  "score_after": 4918,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d03975bc979b5c9c80134afcdf3147a4dc2d44222f9c66d07ec2770545afaf5d"
+ },
+ {
+  "function": "func_80032338",
+  "text": "Profile probe: the attempt kept under another profile scores 605 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 4918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127458.217254,
+  "score_before": 4918,
+  "score_after": 605,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d03975bc979b5c9c80134afcdf3147a4dc2d44222f9c66d07ec2770545afaf5d"
+ },
+ {
+  "function": "func_80032338",
+  "text": "Profile probe: the attempt kept under another profile scores 22 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 4918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288442.225887,
+  "score_before": 4918,
+  "score_after": 22,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d03975bc979b5c9c80134afcdf3147a4dc2d44222f9c66d07ec2770545afaf5d"
+ },
+ {
+  "function": "func_80032338",
+  "text": "Profile probe: the attempt kept under another profile scores 22 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 4588 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304662.659801,
+  "score_before": 4588,
+  "score_after": 22,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d03975bc979b5c9c80134afcdf3147a4dc2d44222f9c66d07ec2770545afaf5d"
+ },
+ {
+  "function": "func_80032338",
+  "text": "The durable alternative-profile source now scores 6 (compiler_experiments trial 0a4a98dba8ee832c16e0, verified in profile_attempts), from retained 22 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Existing stack_run_array groups the adjacent double locals in a two-element array and places them at exact 0x28/0x30; register allocation, instruction order, calls, and all other stack offsets already match. The remaining six rows are the two adjustments (target +/-0x38 vs ours +/-0x40), the input pointer's two home references (0x38 vs 0x40), and the halfword's store/reload (0x26 vs 0x3e).\nUnder this profile, reversing the declarations, putting the halfword first in a padded struct with both doubles, or scoping the halfword below the array all scores 22: the group of double accesses moved $sp+8 with the frame still 0x40. A two-double record, s16 vs u16 local, register qualifier, address-taken halfword, and ignored return prototypes changed nothing (6). Reading the object field as signed instead of the target's unsigned lhu scored 206. Next: use allocation/stack-home diagnostics to find what reserves the extra aligned eight bytes, or a faithful spelling that puts the across-call halfword in the low 0x26 slot without sliding the doubles up. On the current profile the saved best is still 4588; the better profile was retained and did not apply until it becomes exact. The existing stack_run_array rewrite needs no new repair.",
+  "by": "manual-9778608a746f41a4",
+  "created_at": 1798322890.359919,
+  "score_before": 4588,
+  "score_after": 4588
  }
 ]
