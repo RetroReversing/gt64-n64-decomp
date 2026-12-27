@@ -4892,15 +4892,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:893814e1d1ef781a0bdd10ce1cf7f899438daf506ee1878712646270eca0699d"
  },
  {
-  "function": "func_8001B510",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1530 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950072.510701,
-  "score_before": 2115,
-  "score_after": 1530,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
- },
- {
   "function": "func_80043EBC",
   "text": "Profile probe: this saved C scores 2070 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 2810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10104,14 +10095,6 @@
   "score_after": 5515
  },
  {
-  "function": "func_8001B510",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the best C scores 1285 (85.1%); the cleaned draft scored 1585 and the handoff draft 1530. Changes that helped: the else-branch pointer is `&func_80018400` (declared as its own extern, not func_800183A0+0x60), and the `sp20` temporary is removed (temp_v0 is passed to both calls directly). Remaining diffs: the target computes the first argument of func_800434D8 as sign-extended via sll/sra and passes it in $a0 from a separate temporary, and the bgez/branch layout differs by one slot at the top (ori $a1,0xfff0 placed after the lh). Next step: write the first call as func_800434D8((s16) temp, temp) with the s16 cast on an s32 temporary, and try a `D_8015FD18 < 0` test as `(s32) D_8015FD18 < 0`.\nido-5.3 -mips1: func_80018400 pointer, sp20 removed\nscore 1285 under -mips1 (from 1585 cleaned draft)",
-  "by": "claude-haiku-179",
-  "created_at": 1798051570.941778,
-  "score_before": 2115,
-  "score_after": 2115
- },
- {
   "function": "func_80013A00",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the cleaned draft (field accesses as explicit byte offsets through D_800DB5D0 and D_8008E7D0) scores 1700 (80.0%), matching the handoff's saved C. Structure matches: order of stores, D_800DB5D0 reloaded before each store, temp_t4 read from +0xC before the D_800DB5D4 store. The 48 regalloc rows are the problem, plus 4 operand rows: the target sets $a0 = &D_8008E7D0 before the 0x58/0x5A/0x5C stores and loads the constant 1 into $t6 before the sh, while ours uses $a1/$a3. Next step: write the D_8008E7D0 stores through a local `s16 *p = (s16 *)&D_8008E7D0;` and move the sprintf argument to a local, then compare the register picture with try_local_repairs.\nido-5.3 -mips1: cleaned draft with explicit byte offsets\nscore 1700 under -mips1 (unchanged from saved C)",
   "by": "claude-haiku-179",
@@ -12661,15 +12644,6 @@
   "created_at": 1798057677.9104042,
   "score_before": 4330,
   "score_after": 4330
- },
- {
-  "function": "func_8001B510",
-  "text": "Stalled at 2485 (rechecked; saved 2115 is historical). Remaining diff is scheduling/placement, not logic: (1) target computes &D_800DB5D4 (lui $v1) before the `lw $t7,0xC($t6)` and stores in the jal delay slot; ours computes it after. (2) target hoists `lui $t9,%hi(D_8015FD18)` into the block before `beqz $t6` (branch offset 4 vs our 5). (3) addiu for func_8001AC8C/func_80028CD8 placed differently. Tried: m2c-style M2C_FIELD version (2485), struct-typed Ctl/Inner version (2485), void(*)(void) function-pointer typing (2485), try_local_repairs families (none better). Struct typing with f0/fC/f14/f20/f22/f0C/f123 offsets is confirmed correct (compiles, same instruction count except the lui placements).\nstruct-typed Ctl/Inner with void(*) function pointers\n2485 unchanged; diff is only lui/addiu placement and a hoisted lui $t9 for D_8015FD18",
-  "by": "claude-haiku-178",
-  "created_at": 1798057695.940655,
-  "score_before": 2115,
-  "score_after": 2115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
  },
  {
   "function": "func_8002D698",
@@ -18226,15 +18200,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9887702efe459065a85681e8798c5a0997e9a2de8d17d4f441e541752a76ea61"
  },
  {
-  "function": "func_8001B510",
-  "text": "Profile probe: the attempt kept under another profile scores 1285 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127486.536913,
-  "score_before": 2115,
-  "score_after": 1285,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
- },
- {
   "function": "func_800302A4",
   "text": "Profile probe: the attempt kept under another profile scores 3461 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 10190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22701,15 +22666,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8fdf4726337eb4c915ac918cc9da3437cd72d75378cd3ed591d8d37d1e9fba59"
  },
  {
-  "function": "func_8001B510",
-  "text": "Profile probe: this saved C scores 970 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1880 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288476.9312232,
-  "score_before": 1880,
-  "score_after": 970,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
- },
- {
   "function": "func_801B57EC",
   "text": "Profile probe: this saved C scores 3797 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25556,15 +25512,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:def44306679d3fe0da4be716f26c73157f38c3d77dd03aacdbb9328b539a3868"
  },
  {
-  "function": "func_8001B510",
-  "text": "Profile probe: this saved C scores 45 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304768.29921,
-  "score_before": 985,
-  "score_after": 45,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
- },
- {
   "function": "func_801B57EC",
   "text": "Profile probe: this saved C scores 3795 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28355,5 +28302,58 @@
   "score_before": 365,
   "score_after": 65,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6a0d137e068a615fdbc0c4553d3e92ab4ad5d5a4fb84ca5dcb8fd561e933c303"
+ },
+ {
+  "function": "func_8001B510",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1530 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950072.510701,
+  "score_before": 2115,
+  "score_after": 1530,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
+ },
+ {
+  "function": "func_8001B510",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the best C scores 1285 (85.1%); the cleaned draft scored 1585 and the handoff draft 1530. Changes that helped: the else-branch pointer is `&func_80018400` (declared as its own extern, not func_800183A0+0x60), and the `sp20` temporary is removed (temp_v0 is passed to both calls directly). Remaining diffs: the target computes the first argument of func_800434D8 as sign-extended via sll/sra and passes it in $a0 from a separate temporary, and the bgez/branch layout differs by one slot at the top (ori $a1,0xfff0 placed after the lh). Next step: write the first call as func_800434D8((s16) temp, temp) with the s16 cast on an s32 temporary, and try a `D_8015FD18 < 0` test as `(s32) D_8015FD18 < 0`.\nido-5.3 -mips1: func_80018400 pointer, sp20 removed\nscore 1285 under -mips1 (from 1585 cleaned draft)",
+  "by": "claude-haiku-179",
+  "created_at": 1798051570.941778,
+  "score_before": 2115,
+  "score_after": 2115
+ },
+ {
+  "function": "func_8001B510",
+  "text": "Stalled at 2485 (rechecked; saved 2115 is historical). Remaining diff is scheduling/placement, not logic: (1) target computes &D_800DB5D4 (lui $v1) before the `lw $t7,0xC($t6)` and stores in the jal delay slot; ours computes it after. (2) target hoists `lui $t9,%hi(D_8015FD18)` into the block before `beqz $t6` (branch offset 4 vs our 5). (3) addiu for func_8001AC8C/func_80028CD8 placed differently. Tried: m2c-style M2C_FIELD version (2485), struct-typed Ctl/Inner version (2485), void(*)(void) function-pointer typing (2485), try_local_repairs families (none better). Struct typing with f0/fC/f14/f20/f22/f0C/f123 offsets is confirmed correct (compiles, same instruction count except the lui placements).\nstruct-typed Ctl/Inner with void(*) function pointers\n2485 unchanged; diff is only lui/addiu placement and a hoisted lui $t9 for D_8015FD18",
+  "by": "claude-haiku-178",
+  "created_at": 1798057695.940655,
+  "score_before": 2115,
+  "score_after": 2115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
+ },
+ {
+  "function": "func_8001B510",
+  "text": "Profile probe: the attempt kept under another profile scores 1285 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127486.536913,
+  "score_before": 2115,
+  "score_after": 1285,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
+ },
+ {
+  "function": "func_8001B510",
+  "text": "Profile probe: this saved C scores 970 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1880 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288476.9312232,
+  "score_before": 1880,
+  "score_after": 970,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
+ },
+ {
+  "function": "func_8001B510",
+  "text": "Profile probe: this saved C scores 45 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304768.29921,
+  "score_before": 985,
+  "score_after": 45,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
  }
 ]
