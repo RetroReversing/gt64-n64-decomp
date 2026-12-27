@@ -2678,15 +2678,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9d828fcc3bcc911c964f4b66a39cbfaa20099e83036596790577ab23420b505f"
  },
  {
-  "function": "func_8000F8A4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 555 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 705 under its own settings (the saved C: 575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949981.5865312,
-  "score_before": 575,
-  "score_after": 555,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:23330383211519b92339cd2f2189f5f4c9b9dabe2feed7d5d724b8536606534d"
- },
- {
   "function": "func_800334B0",
   "text": "Profile probe: this saved C scores 60 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7217,15 +7208,6 @@
   "score_before": 2773,
   "score_after": 2773,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
- },
- {
-  "function": "func_8000F8A4",
-  "text": "Best probe is the m2c draft with direct (u8*)D_800DB5D0 + offset accesses (s32 fields; subtract D_800DB24A; if <0 store D_800DB5D4 = obj->0xC, set s16 at 0x122 = -1, *D_800DB5D0 = func_8000F924; then func_8000DEA8(1), func_8000BFFC()). Under ido-7.1 -O2 -mips1 (try_compiler) it scores 555; under the project's -mips2 profile the saved C is 575 and the draft 705 (first hand-written variant). Remaining diff with mips1: target keeps one &D_800DB5D0 in $v1 for all three accesses and a0 = &D_800DB5D4 computed before the store; ours recomputes lui for each global. Tried and worse: void **pp = &D_800DB5D0 (1730 mips2, 1320 mips1). Next step: untested, write the object pointer as a local loaded once from D_800DB5D0 and check whether the store to D_800DB5D4 is computed via a0 before the sub.\ndirect (u8*) offsets (705 on project profile); void **pp alias (1730 on project, 1320 on mips1); draft under ido-7.1 -mips1 (555)\nproject profile best remains saved 575; mips1 draft 555; pp alias worse",
-  "by": "claude-haiku-178",
-  "created_at": 1798044719.395102,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:23330383211519b92339cd2f2189f5f4c9b9dabe2feed7d5d724b8536606534d"
  },
  {
   "function": "func_80007944",
@@ -15112,15 +15094,6 @@
   "score_before": 2773,
   "score_after": 1874,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
- },
- {
-  "function": "func_8000F8A4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 555 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 705 under its own settings (the saved C: 575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127400.005611,
-  "score_before": 575,
-  "score_after": 555,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:23330383211519b92339cd2f2189f5f4c9b9dabe2feed7d5d724b8536606534d"
  },
  {
   "function": "func_8001020C",
@@ -28409,5 +28382,32 @@
   "score_before": 985,
   "score_after": 495,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:16102244da0a833252c8a0f45db5a1c76ece8e80d402af6fbdfc19fa049083f9"
+ },
+ {
+  "function": "func_8000F8A4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 555 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 705 under its own settings (the saved C: 575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949981.5865312,
+  "score_before": 575,
+  "score_after": 555,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:23330383211519b92339cd2f2189f5f4c9b9dabe2feed7d5d724b8536606534d"
+ },
+ {
+  "function": "func_8000F8A4",
+  "text": "Best probe is the m2c draft with direct (u8*)D_800DB5D0 + offset accesses (s32 fields; subtract D_800DB24A; if <0 store D_800DB5D4 = obj->0xC, set s16 at 0x122 = -1, *D_800DB5D0 = func_8000F924; then func_8000DEA8(1), func_8000BFFC()). Under ido-7.1 -O2 -mips1 (try_compiler) it scores 555; under the project's -mips2 profile the saved C is 575 and the draft 705 (first hand-written variant). Remaining diff with mips1: target keeps one &D_800DB5D0 in $v1 for all three accesses and a0 = &D_800DB5D4 computed before the store; ours recomputes lui for each global. Tried and worse: void **pp = &D_800DB5D0 (1730 mips2, 1320 mips1). Next step: untested, write the object pointer as a local loaded once from D_800DB5D0 and check whether the store to D_800DB5D4 is computed via a0 before the sub.\ndirect (u8*) offsets (705 on project profile); void **pp alias (1730 on project, 1320 on mips1); draft under ido-7.1 -mips1 (555)\nproject profile best remains saved 575; mips1 draft 555; pp alias worse",
+  "by": "claude-haiku-178",
+  "created_at": 1798044719.395102,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:23330383211519b92339cd2f2189f5f4c9b9dabe2feed7d5d724b8536606534d"
+ },
+ {
+  "function": "func_8000F8A4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 555 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 705 under its own settings (the saved C: 575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127400.005611,
+  "score_before": 575,
+  "score_after": 555,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:23330383211519b92339cd2f2189f5f4c9b9dabe2feed7d5d724b8536606534d"
  }
 ]
