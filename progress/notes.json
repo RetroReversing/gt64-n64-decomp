@@ -2975,15 +2975,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2a63ec960f74ffe01b6eab56eb0e3a6c2f37e448b5bbe78e93b0387d1df23c38"
  },
  {
-  "function": "func_80016158",
-  "text": "Profile probe: this saved C scores 807 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1497 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949995.549349,
-  "score_before": 1497,
-  "score_after": 807,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bceccb2f7967fe55bad90c00a216dd15543cb6bb2c69afffd6b08497ad78e56a"
- },
- {
   "function": "func_8003412C",
   "text": "Profile probe: this saved C scores 5 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7562,15 +7553,6 @@
   "score_before": 750,
   "score_after": 750,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:36caf8127a2c5ff88acd3e6de0d6e22eb4e8df70d934762b50fdd148afea88fd"
- },
- {
-  "function": "func_80016158",
-  "text": "Best: revision 2e82ba59dab726f12d69, score 995 (74.4%). Source uses `extern u8 *D_800DB5D0;` and direct `*(s32 *)(D_800DB5D0 + 0x1C)` accesses, `func_80043260(v & 0xFF)` inside `if (field < 0xFF)`, and `if (*(s32*)(*(u8**)(D_800DB5D0+0xC)+0x1C) < 0) *(void**)D_800DB5D0 = func_800161F4`. Target loads the global's address into $a0 (lui/addiu) and derefs once (lw $v1,($a0)), then reloads via %lo(D_800DB5D0) for the later accesses. Ours uses $a1/$a2 and the reload pattern differs. Tried: a local pointer `pp = &D_800DB5D0` used for all accesses (2585); local `p = D_800DB5D0` used for the first block only (1095); both worse than 995. Next step: untested, make the first load go through `&D_800DB5D0` (pointer to pointer) and keep the later reloads from the global symbol, with the reread after the `sw 0xFF` path reloaded through the global.\npp=&D local for all accesses; p local for first block; direct global version\n995 best, 2585 and 1095 worse",
-  "by": "claude-haiku-179",
-  "created_at": 1798045761.602001,
-  "score_before": 1497,
-  "score_after": 995,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bceccb2f7967fe55bad90c00a216dd15543cb6bb2c69afffd6b08497ad78e56a"
  },
  {
   "function": "func_80020B60",
@@ -15488,15 +15470,6 @@
   "score_before": 1922,
   "score_after": 1622,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:494fd3db40452004df08643e6057fbffae2da10ad472c8567486201bb58efdfe"
- },
- {
-  "function": "func_80016158",
-  "text": "Profile probe: this saved C scores 435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127412.68164,
-  "score_before": 995,
-  "score_after": 435,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bceccb2f7967fe55bad90c00a216dd15543cb6bb2c69afffd6b08497ad78e56a"
  },
  {
   "function": "func_801AC6CC",
@@ -28400,5 +28373,32 @@
   "score_before": 700,
   "score_after": 440,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:08f0a94c3ef8adc50d03898d2e6b08a2ebc7f8e9b3277169dbc8a19cb943dffb"
+ },
+ {
+  "function": "func_80016158",
+  "text": "Profile probe: this saved C scores 807 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1497 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949995.549349,
+  "score_before": 1497,
+  "score_after": 807,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bceccb2f7967fe55bad90c00a216dd15543cb6bb2c69afffd6b08497ad78e56a"
+ },
+ {
+  "function": "func_80016158",
+  "text": "Best: revision 2e82ba59dab726f12d69, score 995 (74.4%). Source uses `extern u8 *D_800DB5D0;` and direct `*(s32 *)(D_800DB5D0 + 0x1C)` accesses, `func_80043260(v & 0xFF)` inside `if (field < 0xFF)`, and `if (*(s32*)(*(u8**)(D_800DB5D0+0xC)+0x1C) < 0) *(void**)D_800DB5D0 = func_800161F4`. Target loads the global's address into $a0 (lui/addiu) and derefs once (lw $v1,($a0)), then reloads via %lo(D_800DB5D0) for the later accesses. Ours uses $a1/$a2 and the reload pattern differs. Tried: a local pointer `pp = &D_800DB5D0` used for all accesses (2585); local `p = D_800DB5D0` used for the first block only (1095); both worse than 995. Next step: untested, make the first load go through `&D_800DB5D0` (pointer to pointer) and keep the later reloads from the global symbol, with the reread after the `sw 0xFF` path reloaded through the global.\npp=&D local for all accesses; p local for first block; direct global version\n995 best, 2585 and 1095 worse",
+  "by": "claude-haiku-179",
+  "created_at": 1798045761.602001,
+  "score_before": 1497,
+  "score_after": 995,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bceccb2f7967fe55bad90c00a216dd15543cb6bb2c69afffd6b08497ad78e56a"
+ },
+ {
+  "function": "func_80016158",
+  "text": "Profile probe: this saved C scores 435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127412.68164,
+  "score_before": 995,
+  "score_after": 435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bceccb2f7967fe55bad90c00a216dd15543cb6bb2c69afffd6b08497ad78e56a"
  }
 ]
