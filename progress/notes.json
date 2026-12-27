@@ -7132,15 +7132,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:746d953d329e6d795c8396dd8530dcf3ff21371a4e176c191fde702705d344af"
  },
  {
-  "function": "func_80044C3C",
-  "text": "Best 230 (86.4%), revision 8f9fd567cc05e6aebf67: `u8 v; s16 t; v = *arg1; arg1 = arg1 + 1; if (v < 0x80) { store (s16)v to arg0+0xC0; return arg1; } t = (v & 0x7F) << 8; store t; store t + *arg1; arg1 = arg1 + 1; return arg1;`.\n\nRemaining diff: target's first-branch arg1 increment is in-place and the return reuses $a1 (`move $v0,$a1`), while ours recomputes `addiu $v0,$a1,1`; the target also loads the second byte into $t9 and computes t+byte with addu into $t0. try_local_repairs (6 families) gave no better result.\n\nNext step: make the return in the else path `return arg1 + 0` via a separate `u8 *q = arg1;` so the register copy becomes a move, or store the second byte through a local `u8 b` loaded before the first store.",
-  "by": "claude-haiku-179",
-  "created_at": 1798032717.654985,
-  "score_before": 625,
-  "score_after": 230,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6b97791cf99dc5ed09848458a2c852409a36f46a1a79e8fe6225c0af7043b427"
- },
- {
   "function": "func_80044CB0",
   "text": "Best 425 (76.3%), revision df275604a6aa418bf9d0: `void *func_80044CB0(void *arg0, u8 *arg1) { s32 v; v = *arg1; arg1 = arg1 + 1; if (v & 0x80) { v |= ~0xFF; } *(f32 *)((u8 *)arg0 + 0x2C) = (f32)((f64)(f32)v / 100.0); return arg1; }`.\n\nRemaining diff: the target's sign-extension is `addiu $at,$zero,-0x100` before the `addiu $a1` increment, and its branch is a plain `beqz $t6` with `or $t7,$v1,$at; move $v1,$t7` (no mtc1 in the branch). Ours uses `beql` and an extra mtc1 in the branch, so the if-body is being turned into a likely branch.\n\nNext step: write the sign extension as an else-free conditional on a u8 copy (for example `v = (s8)*arg1` in a branch-free form, or `v = *arg1 | (v & 0x80 ? ~0xFF : 0)`), and keep the arg1 increment after the constant load.",
   "by": "claude-haiku-179",
@@ -28463,15 +28454,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:44b15915c645b538dfd44dc054d6977c4c7a3cbbd508744ba1dc07f42c7e77f5"
  },
  {
-  "function": "func_80044C3C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 820 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 920 under its own settings (the saved C: 230); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328724.36846,
-  "score_before": 230,
-  "score_after": 820,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6b97791cf99dc5ed09848458a2c852409a36f46a1a79e8fe6225c0af7043b427"
- },
- {
   "function": "func_801BE9D8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1330 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 1870 under its own settings (the saved C: 595); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29700,15 +29682,6 @@
   "created_at": 1798330401.727243,
   "score_before": 545,
   "score_after": 545
- },
- {
-  "function": "func_80044C3C",
-  "text": "Saved 230\u219215 via existing early_return_tail_else and local_weight_ladder; one-shot scope retained. Remaining AND masked-value register and ADD operand register choices. Swapping sum operands scored 15 unchanged. 44 children of 204 left unjudged at proof cap.",
-  "by": "manual-82596d5a42184a49",
-  "created_at": 1798330428.310585,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6b97791cf99dc5ed09848458a2c852409a36f46a1a79e8fe6225c0af7043b427"
  },
  {
   "function": "func_800120A4",
@@ -34579,14 +34552,6 @@
   "score_after": 7595
  },
  {
-  "function": "func_80044C3C",
-  "text": "Canonical 15 verified on active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Early returns with the second cursor advanced in the return (as in exact neighbor 8004494C/80044C90) scored 220; independent high mask or second-byte staging scored 230 each. Keeps long-path intermediate halfword store before the alias-sensitive second byte read, then the complete halfword store. Short path stores once. Inputs are opaque bytes only. Saved residue remains three register positions; no source/profile save.",
-  "by": "manual-9b6cf5df92204951",
-  "created_at": 1798373297.176732,
-  "score_before": 15,
-  "score_after": 15
- },
- {
   "function": "func_80043114",
   "text": "Saved and rechecked 190 to 30 on IDO 5.3 -O2 -mips1, attempt 395136999989. Reuse u32 boolean as bounded loop carrier after resetting it; cast the masked 0..2 value to s32 for the final comparison. All calls, post-call byte load before handle clear, and stores remain ordered. Target and candidate both 56 instructions; six remaining rows are register allocation from post-call byte read through masked increment. No compiler change or scaffolding.",
   "by": "manual-f2de225b410941b3",
@@ -34818,15 +34783,6 @@
   "score_before": 1022,
   "score_after": 617,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:06ecaed49622b51d6fe5f1331784e1a294238484387cead1ff84127164c3e7ef"
- },
- {
-  "function": "func_80044C3C",
-  "text": "Saved/rechecked 15\u21925 (attempt 395136999999), active IDO 5.3 -O2 -mips1, 17/17 instructions. Genuine u16 local with in-place mask and shift replaces the one-shot fence. Direct masked initializer then shift and second-byte postincrement tie 5, u32 local scores 35. Preserves the observable first output halfword store before the optional second input byte is read, then final store. Only pure commutative addu source order remains. Reversed final source expression ties 5 and named low-byte carrier scores 15. No profile change.",
-  "by": "manual-b4034a0742e3448c",
-  "created_at": 1798374872.004026,
-  "score_before": 15,
-  "score_after": 5,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6b97791cf99dc5ed09848458a2c852409a36f46a1a79e8fe6225c0af7043b427"
  },
  {
   "function": "func_80042A88",
@@ -35295,5 +35251,49 @@
   "score_before": 190,
   "score_after": 5,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b3662f243aea5102f6653e73fe311dee7f3036401633facf72c93133849e241"
+ },
+ {
+  "function": "func_80044C3C",
+  "text": "Best 230 (86.4%), revision 8f9fd567cc05e6aebf67: `u8 v; s16 t; v = *arg1; arg1 = arg1 + 1; if (v < 0x80) { store (s16)v to arg0+0xC0; return arg1; } t = (v & 0x7F) << 8; store t; store t + *arg1; arg1 = arg1 + 1; return arg1;`.\n\nRemaining diff: target's first-branch arg1 increment is in-place and the return reuses $a1 (`move $v0,$a1`), while ours recomputes `addiu $v0,$a1,1`; the target also loads the second byte into $t9 and computes t+byte with addu into $t0. try_local_repairs (6 families) gave no better result.\n\nNext step: make the return in the else path `return arg1 + 0` via a separate `u8 *q = arg1;` so the register copy becomes a move, or store the second byte through a local `u8 b` loaded before the first store.",
+  "by": "claude-haiku-179",
+  "created_at": 1798032717.654985,
+  "score_before": 625,
+  "score_after": 230,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6b97791cf99dc5ed09848458a2c852409a36f46a1a79e8fe6225c0af7043b427"
+ },
+ {
+  "function": "func_80044C3C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 820 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 920 under its own settings (the saved C: 230); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328724.36846,
+  "score_before": 230,
+  "score_after": 820,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6b97791cf99dc5ed09848458a2c852409a36f46a1a79e8fe6225c0af7043b427"
+ },
+ {
+  "function": "func_80044C3C",
+  "text": "Saved 230\u219215 via existing early_return_tail_else and local_weight_ladder; one-shot scope retained. Remaining AND masked-value register and ADD operand register choices. Swapping sum operands scored 15 unchanged. 44 children of 204 left unjudged at proof cap.",
+  "by": "manual-82596d5a42184a49",
+  "created_at": 1798330428.310585,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6b97791cf99dc5ed09848458a2c852409a36f46a1a79e8fe6225c0af7043b427"
+ },
+ {
+  "function": "func_80044C3C",
+  "text": "Canonical 15 verified on active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Early returns with the second cursor advanced in the return (as in exact neighbor 8004494C/80044C90) scored 220; independent high mask or second-byte staging scored 230 each. Keeps long-path intermediate halfword store before the alias-sensitive second byte read, then the complete halfword store. Short path stores once. Inputs are opaque bytes only. Saved residue remains three register positions; no source/profile save.",
+  "by": "manual-9b6cf5df92204951",
+  "created_at": 1798373297.176732,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_80044C3C",
+  "text": "Saved/rechecked 15\u21925 (attempt 395136999999), active IDO 5.3 -O2 -mips1, 17/17 instructions. Genuine u16 local with in-place mask and shift replaces the one-shot fence. Direct masked initializer then shift and second-byte postincrement tie 5, u32 local scores 35. Preserves the observable first output halfword store before the optional second input byte is read, then final store. Only pure commutative addu source order remains. Reversed final source expression ties 5 and named low-byte carrier scores 15. No profile change.",
+  "by": "manual-b4034a0742e3448c",
+  "created_at": 1798374872.004026,
+  "score_before": 15,
+  "score_after": 5,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6b97791cf99dc5ed09848458a2c852409a36f46a1a79e8fe6225c0af7043b427"
  }
 ]
