@@ -1472,15 +1472,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a5f4f9b2865432a13fb180deb394733fac7a26eb220180a2dd04c317daaa77cb"
  },
  {
-  "function": "func_80025340",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3990 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 9390 under its own settings (the saved C: 145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739895.865653,
-  "score_before": 145,
-  "score_after": 3990,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
- },
- {
   "function": "func_8002BAC4",
   "text": "Profile probe: this saved C scores 170 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -2730,15 +2721,6 @@
   "score_before": 1680,
   "score_after": 320,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63ac955f7d9b9666db9c9743f3e0fe40eaa9f87f69bd71a29afae214eada6452"
- },
- {
-  "function": "func_80025340",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3850 under ido-7.1 -g3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 9390 under its own settings (the saved C: 145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949974.730481,
-  "score_before": 145,
-  "score_after": 3850,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
  },
  {
   "function": "func_8002456C",
@@ -7891,15 +7873,6 @@
   "score_before": 1295,
   "score_after": 595,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ebb05af4ddaab4d0af993b1d65f5bc15b0b9522ee00f24f1e3cf984443d2e1d2"
- },
- {
-  "function": "func_80025340",
-  "text": "Target is a 64-record init loop (0x80160950 .. 0x80161D50, stride 0x50): each record writes s32 -1 / s32 0 x3 / s16 0 at four 0x14 sub-records, in the order sub1, sub2, sub3, sub0 per iteration, with a pointer increment of 0x50 before the first store and a bne against D_80161D50. The saved draft (145) is the best so far. The extern char[] variant compiled a pointer-difference divide (divu by 0x140), so it is wrong. A do/while on char * with s32 externs was submitted but the compile hung past 9 minutes and returned no result. Next step: recompile that do/while source with a single compile_and_diff and check the store order against the target before changing the loop shape.\nchar[] externs with do/while (score 9245, divu emitted); s32 externs with char* do/while (compile hung, no result)\nsaved draft 145 remains best",
-  "by": "claude-haiku-178",
-  "created_at": 1798043859.792159,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
  },
  {
   "function": "func_8003E390",
@@ -16463,15 +16436,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6a0d137e068a615fdbc0c4553d3e92ab4ad5d5a4fb84ca5dcb8fd561e933c303"
  },
  {
-  "function": "func_80025340",
-  "text": "Profile probe: this saved C scores 3705 under ido-7.1 -g3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 9245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127395.958961,
-  "score_before": 9245,
-  "score_after": 3705,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
- },
- {
   "function": "func_800298B8",
   "text": "Profile probe: the attempt kept under another profile scores 185 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -21815,15 +21779,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bb2757adc90391c4426788cb2923cae565b8ec6ea922e84401cb04f890cef468"
  },
  {
-  "function": "func_80025340",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3850 under ido-7.1 -g3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 9390 under its own settings (the saved C: 285); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288333.42215,
-  "score_before": 285,
-  "score_after": 3850,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
- },
- {
   "function": "func_80037368",
   "text": "Profile probe: this saved C scores 1874 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2773 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24414,15 +24369,6 @@
   "score_before": 390,
   "score_after": 280,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bc54a01cad55d8002a5414ba406e491cb453b2918f103388b37be71690326787"
- },
- {
-  "function": "func_80025340",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3850 under ido-7.1 -g3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 9390 under its own settings (the saved C: 140); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304476.936126,
-  "score_before": 140,
-  "score_after": 3850,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
  },
  {
   "function": "func_8001D834",
@@ -28102,14 +28048,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41841eb52aec354e0c0ca9e6e0550f67f536097b11dd94416cc65c2c20b5a4e3"
  },
  {
-  "function": "func_80025340",
-  "text": "Reconfirmed saved 140 under current IDO 5.3 -O2 -mips1. All-family proof scored 125 by collapsing entire body to one line (scheduling artifact; not submitted), capped at 400 with 39 unjudged. A typed 0x14 Entry array do/while preserving field order scored 9490: pointer-difference division and loop unrolling, as earlier char-array notes predicted. Saved source retains __repair_rows and M2C scaffolding. No source or profile change.",
-  "by": "manual-8ab38d44f0b944f6",
-  "created_at": 1798326529.287111,
-  "score_before": 140,
-  "score_after": 140
- },
- {
   "function": "func_8000192C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved 300, current IDO5.3 MIPS I agrees except three extra NOPs before unreachable epilogue. All-family proof 149 children no gain. IDO7.1 -g3 -O2 MIPS I alternate recorded trial 614bb153112f591e9546 at 220, one missing NOP plus save-order differences; profile not applied.",
   "by": "manual-ff831afad8e1418b",
@@ -28327,15 +28265,6 @@
   "score_before": 240,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
- },
- {
-  "function": "func_80025340",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5345 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 9490 under its own settings (the saved C: 140); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328733.101162,
-  "score_before": 140,
-  "score_after": 5345,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
  },
  {
   "function": "func_80046858",
@@ -30807,5 +30736,76 @@
   "score_before": 4500,
   "score_after": 1337,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d4f6918e7dba4076a7f6f9225adc067d52afdf5bde5f254ed31d998bc8efedf8"
+ },
+ {
+  "function": "func_80025340",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3990 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 9390 under its own settings (the saved C: 145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739895.865653,
+  "score_before": 145,
+  "score_after": 3990,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
+ },
+ {
+  "function": "func_80025340",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3850 under ido-7.1 -g3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 9390 under its own settings (the saved C: 145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949974.730481,
+  "score_before": 145,
+  "score_after": 3850,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
+ },
+ {
+  "function": "func_80025340",
+  "text": "Target is a 64-record init loop (0x80160950 .. 0x80161D50, stride 0x50): each record writes s32 -1 / s32 0 x3 / s16 0 at four 0x14 sub-records, in the order sub1, sub2, sub3, sub0 per iteration, with a pointer increment of 0x50 before the first store and a bne against D_80161D50. The saved draft (145) is the best so far. The extern char[] variant compiled a pointer-difference divide (divu by 0x140), so it is wrong. A do/while on char * with s32 externs was submitted but the compile hung past 9 minutes and returned no result. Next step: recompile that do/while source with a single compile_and_diff and check the store order against the target before changing the loop shape.\nchar[] externs with do/while (score 9245, divu emitted); s32 externs with char* do/while (compile hung, no result)\nsaved draft 145 remains best",
+  "by": "claude-haiku-178",
+  "created_at": 1798043859.792159,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
+ },
+ {
+  "function": "func_80025340",
+  "text": "Profile probe: this saved C scores 3705 under ido-7.1 -g3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 9245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127395.958961,
+  "score_before": 9245,
+  "score_after": 3705,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
+ },
+ {
+  "function": "func_80025340",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3850 under ido-7.1 -g3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 9390 under its own settings (the saved C: 285); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288333.42215,
+  "score_before": 285,
+  "score_after": 3850,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
+ },
+ {
+  "function": "func_80025340",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3850 under ido-7.1 -g3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 9390 under its own settings (the saved C: 140); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304476.936126,
+  "score_before": 140,
+  "score_after": 3850,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
+ },
+ {
+  "function": "func_80025340",
+  "text": "Reconfirmed saved 140 under current IDO 5.3 -O2 -mips1. All-family proof scored 125 by collapsing entire body to one line (scheduling artifact; not submitted), capped at 400 with 39 unjudged. A typed 0x14 Entry array do/while preserving field order scored 9490: pointer-difference division and loop unrolling, as earlier char-array notes predicted. Saved source retains __repair_rows and M2C scaffolding. No source or profile change.",
+  "by": "manual-8ab38d44f0b944f6",
+  "created_at": 1798326529.287111,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "func_80025340",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5345 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 9490 under its own settings (the saved C: 140); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328733.101162,
+  "score_before": 140,
+  "score_after": 5345,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
  }
 ]
