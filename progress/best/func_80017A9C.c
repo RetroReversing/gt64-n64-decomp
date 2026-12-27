@@ -26,7 +26,7 @@ extern s16 D_8015FC30;
 extern s16 D_8015FC34;
 extern u8 D_801626F2;
 extern float D_801626F4;
-M2C_UNK func_800015C0(s32 *, M2C_UNK, M2C_UNK, s16 *); /* extern */
+M2C_UNK func_800015C0(s32 *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8000CD84(s32, s16, s16, M2C_UNK, s32); /* extern */
 M2C_UNK func_80014524(M2C_UNK);                     /* extern */
 M2C_UNK func_80014660(s16);                         /* extern */
@@ -35,11 +35,10 @@ M2C_UNK func_80016750();                            /* extern */
 s32 guRandom();                                     /* extern */
 extern u16 D_8008EE34;
 extern s32 D_800E8830;
-extern M2C_UNK D_8015FC48;
+extern u32 D_8015FC48[];
 extern M2C_UNK func_80017D5C;
 
 void func_80017A9C(void) {
-    u8 sp[256];
     u16 sp3C;
     f64 temp_fv0;
     s32 temp_t4;
@@ -50,16 +49,16 @@ void func_80017A9C(void) {
     D_800DB5D4 = (s32) D_800DB5D0->fC;
     func_80014524(0);
     if (M2C_FIELD(D_800DB5D0, s16 *, 0x150) < 0) {
-        M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x1C) + 1);
-        temp_v0 = &D_80093850[(M2C_FIELD((sp + (((s32) M2C_FIELD(D_800DB5D0, s32 *, 0x1C) >> 5) & 1)), u8 *, 0x3C) * 0x18) + (D_80093790 * 8)];
+        M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32) ((u32) M2C_FIELD(D_800DB5D0, s32 *, 0x1C) + 1U);
+        temp_v0 = &D_80093850[(((u8 *)&sp3C)[((s32) M2C_FIELD(D_800DB5D0, s32 *, 0x1C) >> 5) & 1] * 0x18) + (D_80093790 * 8)];
         func_8000CD84(M2C_FIELD(temp_v0, s32 *, 0), M2C_FIELD(temp_v0, s16 *, 4), M2C_FIELD(temp_v0, s16 *, 6), 6, 1);
     } else {
         D_8015FC30 &= 0xDFFF;
         D_801626F2 &= 0xFFFE;
         D_8015FC30 |= 1;
-        M2C_FIELD(((s8 *)&D_8015FC48 + (M2C_FIELD(D_800DB5D0, u16 *, 0x22) * 4)), s32 *, -4) = (s32) (((s32) M2C_FIELD(D_800DB5D0, s32 *, 0x134) / 10) & 0xFFFFFF);
-        M2C_FIELD(((s8 *)&D_8015FC48 + (M2C_FIELD(D_800DB5D0, u16 *, 0x22) * 4)), s32 *, -4) = (s32) (D_8015FC34 << 0x18);
-        func_800015C0(&func_800239A4, 0x1801, 1, &D_8015FC30);
+        D_8015FC48[M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1] = (s32) (((s32) M2C_FIELD(D_800DB5D0, s32 *, 0x134) / 10) & 0xFFFFFF);
+        D_8015FC48[M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1] = (s32) ((u32) D_8015FC34 << 0x18);
+        func_800015C0(&func_800239A4, 0x1801, 1);
         D_800DB5D0->f0 = &func_80017D5C;
     }
     if (D_8015FC30 & 0xFFF) {
@@ -68,7 +67,7 @@ void func_80017A9C(void) {
     func_800157A8(M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1, M2C_FIELD(D_800DB5D4, u16 *, 0x16A));
     func_80016750();
     if (((s32) M2C_FIELD(D_800DB5D0, s32 *, 0x1C) % 8) == 0) {
-        temp_t4 = (guRandom() + D_800E8830) & 0x13;
+        temp_t4 = ((u32) guRandom() + (u32) D_800E8830) & 0x13;
         var_v1 = temp_t4;
         if (temp_t4 & 0x10) {
             var_v1 = -(temp_t4 & 3);

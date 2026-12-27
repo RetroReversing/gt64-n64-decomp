@@ -1,5 +1,6 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,7 +27,10 @@ extern char D_801C9BF4[];
 extern char D_801C9BF8[];
 extern char D_801C9C18[];
 extern char D_801C9C2C[];
-extern char D_801C9C3C[];
+extern char D_801C9C4C[];
+extern char D_80093850[];
+extern unsigned short D_80093790;
+extern int D_800DB5D4;
 void func_801AACC0(void) {
     s32 sp85;
     u8 sp[256];
@@ -72,7 +76,7 @@ void func_801AACC0(void) {
     M2C_FIELD(&sp68, s32 *, 0xC) = (s32) M2C_FIELD((void *)0x801C0C44, s32 *, 0xC);
     M2C_FIELD(&sp68, s32 *, 8) = (s32) M2C_FIELD((void *)0x801C0C44, s32 *, 8);
     temp_t3 = M2C_FIELD(*(void **)0x800DB5D0, M2C_UNK **, 0xC);
-    *(void **)0x800DB5D4 = temp_t3;
+D_800DB5D4 = temp_t3;
     temp_t8 = M2C_FIELD(temp_t3, s32 *, 0x164);
     var_s4 = 0x48;
     var_s1 = &sp80;
@@ -88,16 +92,16 @@ void func_801AACC0(void) {
         }
         temp_s0 = var_v0 & 0xFFFF;
 
-        if (var_s2 == 3) {
-            var_s4 += 0x9;
-            func_8000D018(*(s32 *)((sp85 * 0x18) + 0x80093850 + (*(u16 *)0x80093790 * 8)), temp_s3, var_s4, 4, 9, temp_s0);
-        }
+
         if (var_s2 < 4) {
+func_8000D018(*(int *) ((char *) (((char *) (&D_80093850) + ((*(unsigned char *) ((char *) var_s1_2 + 0x0)) * 24)) + (D_80093790 * 8)) + 0x0), temp_t8 + 32, var_s4, 4, 9, var_v0 & 0xFFFF);
+if (var_s2_2 == 3) {
             func_8000D018(&D_801C9BF4, sp98 + 0x9C, var_s4, 4, 9, temp_s0);
+}
         }
         var_s2 += 1;
         var_s1 += 1;
-        var_s4 += 0x18;
+
     } while (var_s2 < 1);
     var_s2_2 = 0;
     var_s0 = &sp68;
@@ -159,7 +163,7 @@ void func_801AACC0(void) {
             }
         }
  else {
-            sp8C = var_v1_3;
+
             sprintf(&sp58, &D_801C9C18, temp_s2_2);
             func_8000CE80(&sp58, temp_s1, 0x78, 3, 5, sp8C);
         }
@@ -175,12 +179,12 @@ void func_801AACC0(void) {
  else {
                     sp8C = var_v1_3;
                     sprintf(&sp58, &D_801C9C2C, temp_s2_3);
-                    func_8000CE80(&sp58, temp_s1, 0x78, 3, 5, sp8C);
+                    func_8000CE80(&sp58, temp_s1, 0x3, 3, 5, sp8C);
                 }
             }
  else {
                 sp8C = var_v1_3;
-                sprintf(&sp58, &D_801C9C3C, temp_s2_3);
+                sprintf(&sp58, &D_801C9C4C, temp_s2_3);
                 func_8000CE80(&sp58, temp_s1, 0x78, 3, 5, sp8C);
             }
         }

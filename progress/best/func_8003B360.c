@@ -13,7 +13,6 @@ f64 func_8002FBE0(f64, f64);
 void func_8003AA6C(void *, f32, f32);
 
 void func_8003B360(void *arg0, void *arg1, f32 arg2) {
-    f32 sp48;
     f32 sp44;
     f32 sp2C;
     f32 temp_fs0;
@@ -24,9 +23,8 @@ void func_8003B360(void *arg0, void *arg1, f32 arg2) {
     f64 sp20;
     f64 c;
 
-    temp_ft2 = (f32) FLD(arg1, f64, 0x1E8);
-    sp48 = temp_ft2;
     temp_fs0 = (f32) FLD(arg0, f64, 0x1E8);
+    temp_ft2 = (f32) FLD(arg1, f64, 0x1E8);
     if (temp_ft2 >= 0.0f) {
         var_fv1 = (f32) func_8002FB58(FLD(arg1, f64, 0x3C0) + D_800ABBC0);
     } else {
@@ -46,20 +44,20 @@ void func_8003B360(void *arg0, void *arg1, f32 arg2) {
     } else {
         ab = func_8004FD40(sp2C);
     }
-    if (temp_fs0 < ab * sp48) {
+    if (temp_fs0 < ab * temp_ft2) {
         if (func_8004FD40(sp2C) < 0.0f) {
             ab = -func_8004FD40(sp2C);
         } else {
             ab = func_8004FD40(sp2C);
         }
-        temp_fs0 = -(temp_fs0 - ab * sp48);
+        temp_fs0 = -(temp_fs0 - ab * temp_ft2);
     } else {
         if (func_8004FD40(sp2C) < 0.0f) {
             ab = -func_8004FD40(sp2C);
         } else {
             ab = func_8004FD40(sp2C);
         }
-        temp_fs0 = temp_fs0 - ab * sp48;
+        temp_fs0 = temp_fs0 - ab * temp_ft2;
     }
     if (temp_fs0 < 10.0f) {
         temp_fs0 = 10.0f;

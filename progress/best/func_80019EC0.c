@@ -1,32 +1,38 @@
-/* its saved C fitted to the target by autopilot */
-s32 func_8000CD84(s32, s32, s32, s32, s32);
-extern void *D_800DB5D0;
+typedef struct MenuStatusRow {
+    char text[16];
+} MenuStatusRow;
 
-void func_80019EC0(s16 arg0) {
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_v0;
-    s16 saved;
+typedef struct MenuStatusOwner {
+    u8 pad00[0x1C];
+    u32 blink;
+    u8 pad20[0x12C];
+    MenuStatusRow *rows;
+} MenuStatusOwner;
 
-    saved = arg0;
-    var_s2 = *(s32 *)((s8 *)D_800DB5D0 + 0x14C);
-    var_s0 = 0x28;
-    var_s1 = 0;
+extern MenuStatusOwner *D_800DB5D0;
+void func_8000CD84(const char *, s32, s32, s16, s16);
+
+void func_80019EC0(s16 row) {
+    s32 y = 0x28;
+    s16 selected = row;
+    s32 offset = 0;
+    MenuStatusRow *text = D_800DB5D0->rows;
     do {
-        if ((saved * 0x10) == var_s1) {
-            *(s32 *)((s8 *)D_800DB5D0 + 0x1C) = *(s32 *)((s8 *)D_800DB5D0 + 0x1C) + 1;
-            var_v0 = 0;
-            if ((*(s32 *)((s8 *)D_800DB5D0 + 0x1C) & 0x10) || 0 == 1) {
-                var_v0 = 6;
+        if (selected * 16 == offset) {
+            s32 color;
+            D_800DB5D0->blink += 1;
+            if (D_800DB5D0->blink & 0x10) {
+                color = 6;
+            } else {
+                color = 0;
             }
-            func_8000CD84(var_s2, 0x18, var_s0, 0, var_v0);
+            func_8000CD84(text->text, 0x18, y, 0, color);
+            offset += 0x10;
+        } else {
+            func_8000CD84(text->text, 0x18, y, 0, 0);
+            offset += 0x10;
         }
- else {
-            func_8000CD84(var_s2, 0x18, var_s0, 0, 0);
-        }
-        var_s1 += 0x10;
-        var_s2 += 0x10;
-        var_s0 += 8;
-    } while (var_s1 != 0x30);
+        ++text;
+        y += 8;
+    } while (offset != 0x30);
 }

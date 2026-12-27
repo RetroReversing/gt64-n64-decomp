@@ -1,49 +1,57 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-s32 func_80042CCC(s16, s32, s16);
-extern u32 D_80095A0C;
+typedef union {
+    u32 word;
+    u16 halves[2];
+    u8 bytes[4];
+} StateFlags;
+
+typedef struct {
+    u32 words[3];
+} Setting;
+
+typedef struct {
+    StateFlags flags;
+    u8 pad04[4];
+    f32 current;
+    u8 pad0C[4];
+    u32 count;
+    Setting *setting;
+    u8 phase;
+    u8 lastPhase;
+    u8 pad1A[2];
+} State;
+
+s32 func_80042CCC(s16, f32);
+extern Setting D_80095A0C[];
 extern u8 D_800E8837;
 extern s16 D_800E884C;
 extern u8 D_80199FF0[];
 
-s32 func_80042BAC(s16 arg0, s16 arg1) {
-    s16 var_a2;
-    u8 temp_t9;
-    u8 *temp_v0;
-    u8 *temp_v1;
-
+s32 func_80042BAC(s16 slot, s16 mode) {
+    State *state;
 
     if (D_800E8837 & 1) {
         return -2;
     }
-    if (arg0 >= 2) {
+    if (slot >= 2) {
         return -2;
     }
-    temp_v1 = (arg0 * 0x1C) + D_80199FF0;
-    temp_v0 = temp_v1 + 0x60;
-    if (((u32) *(u32 *)temp_v0 >> 0x1F) != 0) {
+    state = (State *)(D_80199FF0 + (0x60 + slot * (s32)sizeof(State)));
+    if (state->flags.word >> 31) {
         return -1;
     }
     if (D_800E884C == 4) {
-        var_a2 = 2;
-        if (arg0 == 0) {
-            var_a2 = 0;
-        }
+        mode = slot == 0 ? 0 : 2;
     }
-    temp_t9 = *temp_v0 | 0x80;
-if (0 == 1) {
-*(signed char *) ((char *) ((arg0 * 28) + (char *) (&D_80199FF0)) + 0x0) = (*(unsigned char *) ((char *) ((arg0 * 28) + (char *) (&D_80199FF0)) + 0x0)) | 128;
-}
-    *temp_v0 = temp_t9;
-    *temp_v0 = temp_t9 & 0xDF;
-    *(u16 *)temp_v0 = *(u16 *)temp_v0 | 0x1FF0;
-    temp_v0[1] = (var_a2 & 15) | ((temp_v0[1]) & 0xFFF0);
-    *(void **)(temp_v0 + 0x14) = (var_a2 * 12) + (char *) (&D_80095A0C);
-    *(s32 *)(temp_v0 + 0x10) = 0;
-    temp_v0[0x18] = 0;
-    temp_v0[2] = 0;
-    temp_v0[0x19] = 0;
-    *(f32 *)(temp_v0 + 8) = 0.0f;
-    func_80042CCC(arg0, 0x43480000, var_a2);
+    state->flags.bytes[0] |= 0x80;
+    state->flags.bytes[0] &= 0xDF;
+    state->flags.halves[0] |= 0x1FF0;
+    state->flags.bytes[1] = (mode & 0xF) | (state->flags.bytes[1] & 0xFFF0);
+    state->setting = &D_80095A0C[mode];
+    state->count = 0;
+    state->phase = 0;
+    state->flags.bytes[2] = 0;
+    state->lastPhase = 0;
+    state->current = 0.0f;
+    func_80042CCC(slot, 200.0f);
     return 0;
 }

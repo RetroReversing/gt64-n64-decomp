@@ -1,6 +1,7 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 void func_8000CD84(void *, s32, s32, s32, s32);
 void func_8000CE80(void *, s32, u16, s32, s32, s32);
 void func_8000CF80(s32, s32, s32, s32, s32);
@@ -10,6 +11,8 @@ void sprintf(void *, ...);
 extern char D_80093850[];
 extern char D_801CAF64[];
 extern char D_801CAF44[];
+extern char D_801CAF24[];
+extern char D_801CAF7C[];
 void func_801BA0AC(void) {
     s32 spAC[16];
     s32 spA0;
@@ -63,7 +66,7 @@ func_8000CD84(sp6C, 44, 58, 0, 0);
 
         }
  else {
-            sprintf(sp6C, (char *)0x801CAF24, *(u16 *)0x800E886A, *(u32 *)(0x801C0000 + (temp_v1 << 5) + (*(u16 *)0x800E8868 * 4) + 0x1594));
+            sprintf(sp6C, &D_801CAF24, *(u16 *)0x800E886A, *(u32 *)(0x801C0000 + (temp_v1 << 5) + (*(u16 *)0x800E8868 * 4) + 0x1594));
             func_8000CD84(sp6C, 0x2C, 0x3A, 0, 0);
 
 
@@ -173,7 +176,7 @@ sprintf(sp6C, &D_801CAF64, ((unsigned int) (var_s0_2 & 0xFF000000)) >> 24);
     if ((*(u16 *)0x8015FD20 == *(u16 *)0x800E8850) && !(*(s32 *)0x800F1318 & 8)) {
         var_s6 = 0x80;
     }
-    sprintf(sp6C, (char *)0x801CAF7C, (u16)(*(u32 *)0x8015FD24 / 60000U), (*(u32 *)0x8015FD24 % 60000) / 1000U, (*(u32 *)0x8015FD24 % 60000) % 1000);
+    sprintf(sp6C, &D_801CAF7C, (u16)(*(u32 *)0x8015FD24 / 60000U), (*(u32 *)0x8015FD24 % 60000) / 1000U, (*(u32 *)0x8015FD24 % 60000) % 1000);
     temp_s2_2 = var_s6 & 0xFFFF;
     func_8000CE80(sp6C, 0x50, 0xCC, 0, 3, temp_s2_2);
     temp_s4_2 = *(u16 *)0x8015FD20;

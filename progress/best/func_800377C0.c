@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 typedef union Mtx {
     s32 words[4][4];
     s64 alignment;
@@ -39,6 +40,7 @@ void func_8000DEA8(u8);
 void func_8000BB70(s16);
 
 void func_800377C0(void) {
+    int pad[16];
     ShadowGroup *group;
     ShadowState *state;
     Mtx rotationX;

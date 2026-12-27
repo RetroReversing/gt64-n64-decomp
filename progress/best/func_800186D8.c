@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800015C0();
+s32 func_800015C0(void *, s32, s32);
 s32 func_80014524();
 s32 func_800147FC();
 s32 func_80014D78();
 s32 func_80015548();
 s32 func_80015940();
 s32 func_80042480();
-s32 func_800434D8();
-s32 func_80044734();
+void func_800434D8(s16);
+s32 func_80044734(u16, s16);
 extern void *D_800DB5D0;
 extern void *D_800DB5D4;
 extern s16 D_8015FC30;
@@ -46,15 +46,15 @@ void func_800186D8(void) {
     D_800DB5D4 = M2C_FIELD(D_800DB5D0, s32 **, 0xC);
     temp_v0 = func_80014524(1);
     if (temp_v0 >= 0) {
-        temp_a3 = *(s32 *)(M2C_FIELD(D_800DB5D0, s32 *, 0x148) + ((temp_v0 & 0x1F) * 4));
+        temp_a3 = M2C_FIELD(D_800DB5D0, u32 **, 0x148)[temp_v0 & 0x1F];
         temp_lo = temp_a3 / 10U;
         if (temp_lo < (u32) D_8015FC48) {
 
 D_8015FC48 = temp_a3 / 10;
-            func_800015C0(&func_800227E4, 0x1801, 1, temp_a3);
+            func_800015C0(&func_800227E4, 0x1801, 1);
         }
  else {
-            func_800015C0(&func_800227E4, 0x1801, 1, temp_a3);
+            func_800015C0(&func_800227E4, 0x1801, 1);
         }
     }
     if ((D_8015FC34 >= 0) && (M2C_FIELD(D_800DB5D0, s16 *, 0x150) >= D_8015FC34)) {
@@ -68,7 +68,8 @@ D_8015FC48 = temp_a3 / 10;
         temp_a1 = M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1;
         sp20 = (s32) temp_a1;
 
-        func_80044734(1, (s16) sp20, sp20);
+        func_800434D8((s16) sp20);
+        func_80044734(1, (s16) sp20);
         func_80015940();
         func_80042480(4, 0xB, 0x80);
         M2C_FIELD(D_800DB5D0, s32 **, 0) = &func_800188D4;

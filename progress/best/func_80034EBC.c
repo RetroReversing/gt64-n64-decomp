@@ -17,36 +17,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef union { s32 words[16]; long long alignment; } LocalMtx;
 extern char D_80164DA0[];
-void func_8004CAE4(s32 arg0, f32 a1, f32 a2, f32 a3, f32 a4);
-M2C_UNK guMtxCatL(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK guMtxXFML(M2C_UNK *, f32, f32, f32, f32 *, f32 *, f32 *); /* extern */
+void func_8004CAE4(LocalMtx *arg0, f32 a1, f32 a2, f32 a3, f32 a4);
+void guMtxCatL(LocalMtx *, LocalMtx *, LocalMtx *); /* extern */
+void guMtxXFML(LocalMtx *, f32, f32, f32, f32 *, f32 *, f32 *); /* extern */
 
 void func_80034EBC(void *arg0, u16 arg1) {
-    int pad[60];
-    M2C_UNK sp100;
-    M2C_UNK spC0;
-    M2C_UNK sp80;
-    M2C_UNK sp40;
+    LocalMtx sp100;
+    LocalMtx spC0;
+    LocalMtx sp80;
+    LocalMtx sp40;
     f32 sp3C;
     f32 sp38;
     f32 sp34;
     void *temp_s0;
 
     temp_s0 = (arg1 * 0xA8) + D_80164DA0;
-    func_8004CAE4((s32) &sp100, (f32) M2C_FIELD(temp_s0, f64 *, 0x60), 1.0f, 0.0f, 0.0f);
-    func_8004CAE4((s32) &spC0, (f32) M2C_FIELD(temp_s0, f64 *, 0x68), 0.0f, 1.0f, 0.0f);
-    func_8004CAE4((s32) &sp80, (f32) M2C_FIELD(temp_s0, f64 *, 0x70), 0.0f, 0.0f, 1.0f);
+    func_8004CAE4(&sp100, (f32) M2C_FIELD(temp_s0, f64 *, 0x60), 1.0f, 0.0f, 0.0f);
+    func_8004CAE4(&spC0, (f32) M2C_FIELD(temp_s0, f64 *, 0x68), 0.0f, 1.0f, 0.0f);
+    func_8004CAE4(&sp80, (f32) M2C_FIELD(temp_s0, f64 *, 0x70), 0.0f, 0.0f, 1.0f);
     guMtxCatL(&sp80, &sp100, &sp40);
     guMtxCatL(&sp40, &spC0, &sp100);
-    M2C_MEMCPY_ALIGNED(&sp40, &sp100, 0x3C);
-    guMtxXFML(&sp40, (f32) M2C_FIELD(temp_s0, f64 *, 0), (f32) M2C_FIELD(temp_s0, f64 *, 12), (f32) M2C_FIELD(temp_s0, f64 *, 0x10), &sp3C, &sp38, &sp34);
+    sp40 = sp100;
+    guMtxXFML(&sp40, (f32) M2C_FIELD(temp_s0, f64 *, 0), (f32) M2C_FIELD(temp_s0, f64 *, 8), (f32) M2C_FIELD(temp_s0, f64 *, 0x10), &sp3C, &sp38, &sp34);
     M2C_FIELD(arg0, f64 *, 8) = (f64) (f32) (M2C_FIELD(temp_s0, f64 *, 0x40) + (f64) sp3C);
     M2C_FIELD(arg0, f64 *, 0x10) = (f64) (f32) (M2C_FIELD(temp_s0, f64 *, 0x48) + (f64) sp38);
     M2C_FIELD(arg0, f64 *, 0x18) = (f64) (f32) (M2C_FIELD(temp_s0, f64 *, 0x50) + (f64) sp34);
     guMtxXFML(&sp40, (f32) M2C_FIELD(temp_s0, f64 *, 0x20), (f32) M2C_FIELD(temp_s0, f64 *, 0x28), (f32) M2C_FIELD(temp_s0, f64 *, 0x30), &sp3C, &sp38, &sp34);
     M2C_FIELD(arg0, f64 *, 0x20) = (f64) (f32) (M2C_FIELD(arg0, f64 *, 8) + (f64) sp3C);
-    M2C_FIELD(arg0, f64 *, 0x28) = (f64) (f32) (M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x14)) + (f64) sp38);
-    M2C_FIELD(arg0, f64 *, 0x30) = (f64) (f32) (M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x1C)) + (f64) sp34);
+    M2C_FIELD(arg0, f64 *, 0x28) = (f64) (f32) (M2C_FIELD(arg0, f64 *, 0x10) + (f64) sp38);
+    M2C_FIELD(arg0, f64 *, 0x30) = (f64) (f32) (M2C_FIELD(arg0, f64 *, 0x18) + (f64) sp34);
     M2C_FIELD(arg0, f32 *, 0x38) = (f32) M2C_FIELD(temp_s0, f64 *, 0x70);
 }

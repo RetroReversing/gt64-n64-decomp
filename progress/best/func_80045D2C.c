@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -88,7 +89,7 @@ s32 func_80045D2C(s32 arg0) {
             if ((((Rec_func_80045D2C_var_s0 *) var_s0)->m58) != 0) {
                 temp_t0 = (((Rec_func_80045D2C_var_s0 *) var_s0)->m0) + (((Rec_func_80045D2C_var_s0 *) var_s0)->mB8);
                 (((Rec_func_80045D2C_var_s0 *) var_s0)->m0) = temp_t0;
-                if (((((Rec_func_80045D2C_var_s0 *) var_s0)->mBC) != 0x7FFF) && ((u32) (((Rec_func_80045D2C_var_s0 *) var_s0)->mC) < temp_t0) && ((((Rec_func_80045D2C_var_s0 *) var_s0)->m58) != 0)) {
+                if (((((Rec_func_80045D2C_var_s0 *) var_s0)->mBC) != 0x1) && ((u32) (((Rec_func_80045D2C_var_s0 *) var_s0)->mC) < temp_t0) && ((((Rec_func_80045D2C_var_s0 *) var_s0)->m58) != 0)) {
 loop_8:
                     func_80045FD8(var_s0, var_s1);
                     if ((u32) (((Rec_func_80045D2C_var_s0 *) var_s0)->mC) < (u32) (((Rec_func_80045D2C_var_s0 *) var_s0)->m0)) {

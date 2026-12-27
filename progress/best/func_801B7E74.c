@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,6 +24,7 @@ M2C_UNK func_80042480(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK, s16);           /* extern */
 
 extern char D_801CADC4[];
+extern char D_801CADE0[];
 void func_801B7E74(void) {
     s32 sp70;
     M2C_UNK sp64;
@@ -70,7 +72,7 @@ void func_801B7E74(void) {
     }
     temp_t3 = ((temp_v1 & 0x7F) << 9) + 0x80160450;
     var_s2 = 0x5E;
-    var_s4 = temp_t3 + (var_v1 * 0x10) + 4;
+    var_s4 = temp_t3 + (var_v1 * 0x10) + 14224;
     sp54 = temp_t3;
     var_s3 = 0;
     do {
@@ -102,7 +104,7 @@ void func_801B7E74(void) {
     if (var_s0 < *(s16 *)0x8015FC38) {
         temp_v0_5 = *(s32 *)0x800DB5D0;
         if (M2C_FIELD(temp_v0_5, s32 *, 0x1C) & 0x10) {
-            func_8000CF80(0x801CADE0, (s32) ((M2C_FIELD(temp_v0_5, f64 *, 0x40) + 56.0) - 5.0), var_s2 - 6, 0, 0);
+            func_8000CF80(&D_801CADE0, (s32) ((M2C_FIELD(temp_v0_5, f64 *, 0x40) + 56.0) - 5.0), var_s2 - 6, 0, 0);
         }
     }
     temp_s2 = var_s2 + 8;

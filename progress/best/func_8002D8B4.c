@@ -3,12 +3,13 @@
 extern u8 *D_800DB5D0;
 extern f64 D_800AB328;
 extern f64 D_800AB330;
-extern f64 D_800AB330;
+extern f64 D_800AB338;
 extern s16 D_8015FD16[];
 
-extern void func_80042480(s16, s32, s32, void *);
+extern s16 func_80042480(s16, s16, s16);
 
 void func_8002D8B4(void *arg0, s16 arg1) {
+    u16 id = *(u16 *)((u8 *)arg0 + 0x2D4);
     f64 temp_fv0;
     f64 var_fv1;
 
@@ -27,14 +28,14 @@ void func_8002D8B4(void *arg0, s16 arg1) {
     }
  else if (arg1 != 0) {
 
-*(float *) ((char *) arg0 + 0x184) = (*(float *) ((char *) arg0 + 0x184)) + (*(float *) &D_800AB328);
+        *(f64 *)((u8 *)arg0 + 0x180) += D_800AB328;
         if (*(f64 *)((u8 *)arg0 + 0x180) >= 1.0) {
             *(f64 *)((u8 *)arg0 + 0x180) = 1.0;
         }
         if ((*(s16 *)((u8 *)arg0 + 0x3B4) >= 0x14) && (*(s16 *)((u8 *)arg0 + 0x3B4) < 0x29)) {
             *(s32 *)(D_800DB5D0 + 0x174) |= 0x04000000;
             *(s16 *)((u8 *)arg0 + 0x3B4) = 0;
-            func_80042480(*(u16 *)((u8 *)arg0 + 0x2D4), 0xF, 0x80, arg0);
+            func_80042480((s16)id, 0xF, 0x80);
         }
  else {
             *(s16 *)((u8 *)arg0 + 0x3B4) = 0;
@@ -43,7 +44,11 @@ void func_8002D8B4(void *arg0, s16 arg1) {
  else {
 
 
-        if (D_800AB330 <= *(f64 *)((u8 *)arg0 + 0x180)) {
+        *(f64 *)((u8 *)arg0 + 0x180) -= D_800AB330;
+        if (*(f64 *)((u8 *)arg0 + 0x180) < 0.0) {
+            *(f64 *)((u8 *)arg0 + 0x180) = 0.0;
+        }
+        if (D_800AB338 <= *(f64 *)((u8 *)arg0 + 0x160)) {
             *(s16 *)((u8 *)arg0 + 0x3B4) = 0x3C;
         }
     }

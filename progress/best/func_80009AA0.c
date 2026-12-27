@@ -26,11 +26,11 @@ extern Gfx *D_8010FFC8;
 void func_8004CAE4(Mtx *arg0, f32 a1, f32 a2, f32 a3, f32 a4);
 u32 osVirtualToPhysical(void* vaddr);
 M2C_UNK guMtxCatL(Mtx *, Mtx *, Mtx *);             /* extern */
-M2C_UNK guTranslate(Mtx *, s32, s32, s32);          /* extern */
-extern M2C_UNK D_8006695C;
+void guTranslate(Mtx *, f32, f32, f32);          /* extern */
+extern u32 D_8006695C[];
 extern f32 D_800AA620;
-extern M2C_UNK D_80110050;
-extern M2C_UNK D_80110090;
+extern void *D_80110050[];
+extern void *D_80110090[];
 extern Mtx *D_8011EA40;
 
 void func_80009AA0(void *arg0) {
@@ -62,12 +62,12 @@ void func_80009AA0(void *arg0) {
         D_8010FFC8 = temp_v1 + (1);
         temp_v1->words.w0 = 0xBC001406;
         sp4C = temp_v1;
-        sp4C->words.w1 = osVirtualToPhysical(*(M2C_UNK *)((s8 *)&D_80110050 + (M2C_FIELD(temp_s1, s16 *, 2) * 4)));
+        sp4C->words.w1 = osVirtualToPhysical(D_80110050[M2C_FIELD(temp_s1, s16 *, 2)]);
         temp_v1_2 = D_8010FFC8;
         D_8010FFC8 = temp_v1_2 + (1);
         temp_v1_2->words.w0 = 0xBC002406;
         sp48 = temp_v1_2;
-        sp48->words.w1 = osVirtualToPhysical(*(M2C_UNK *)((s8 *)&D_80110090 + (M2C_FIELD(temp_s1, s16 *, 2) * 4)));
+        sp48->words.w1 = osVirtualToPhysical(D_80110090[M2C_FIELD(temp_s1, s16 *, 2)]);
     }
     temp_v0_2 = M2C_FIELD(temp_s1, M2C_UNK **, 0x74);
     if (temp_v0_2 != NULL) {
@@ -79,8 +79,8 @@ void func_80009AA0(void *arg0) {
         do {
             temp_v1_3 = D_8010FFC8;
             D_8010FFC8 = temp_v1_3 + (1);
-            temp_t3 = ((var_a1 & 0xFF) << 0x10) | 0x03000000 | 0x10;
-            var_a0 -= 1;
+            temp_t3 = (((u16) (var_a1 & 0xFF)) << 0x10) | 0x03000000 | 0x10;
+            var_a0 = (s32) ((u32) var_a0 - 1U);
             temp_v1_3->words.w1 = var_a2;
             var_a2 += 0x10;
             var_a1 += 2;
@@ -93,9 +93,9 @@ void func_80009AA0(void *arg0) {
         temp_v1_5 = D_8010FFC8;
         D_8010FFC8 = temp_v1_5 + (1);
         temp_v1_5->words.w0 = 0xBC000002;
-        temp_v1_5->words.w1 = (*(M2C_UNK *)((s8 *)&D_8006695C + (temp_t1 * 4)) << 5) + 0x80000020;
+        temp_v1_5->words.w1 = (D_8006695C[temp_t1] << 5) + 0x80000020U;
     }
-    guTranslate(D_8011EA40, M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C), M2C_FIELD(arg0, s32 *, 0x20));
+    guTranslate(D_8011EA40, M2C_FIELD(arg0, f32 *, 0x18), M2C_FIELD(arg0, f32 *, 0x1C), M2C_FIELD(arg0, f32 *, 0x20));
     if (!(M2C_FIELD(temp_s1, u8 *, 4) & 0x20)) {
         func_8004CAE4(&sp90, M2C_FIELD(temp_s1, f32 *, 0x38), 0.0f, 0.0f, D_800AA620);
         func_8004CAE4(&sp50, M2C_FIELD(temp_s1, f32 *, 0x30), 1.0f, 0.0f, 0.0f);
@@ -109,7 +109,7 @@ void func_80009AA0(void *arg0) {
     temp_v1_6 = D_8010FFC8;
     D_8010FFC8 = temp_v1_6 + (1);
     temp_v1_6->words.w0 = 0x01020040;
-    temp_v1_6->words.w1 = (u32) (D_8011EA40 + (33554432));
+    temp_v1_6->words.w1 = ((u32) D_8011EA40 + 0x80000000U);
     temp_v1_7 = D_8010FFC8;
     D_8010FFC8 = temp_v1_7 + (1);
     temp_v1_7->words.w0 = 0x06000000;

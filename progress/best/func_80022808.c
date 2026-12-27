@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 typedef struct LabelEntry {
     u8 prefix[4];
     char name[12];
@@ -41,14 +42,16 @@ void func_80022808(void) {
         child = D_800DB5D4;
         if ((f64)child->scale == 1.0) {
             offset = 104;
-        } else {
+        }
+ else {
             offset = 72;
         }
         selection = child->selection;
         entry = child->labels + selection - 1;
-        if (D_800E884C == 1 && D_800E884E == 3 && D_8015FC34 == selection) {
+        if ((D_800E884C == 1 && D_800E884E == 3 && D_8015FC34 == selection) || 0 == 1) {
             func_8000CD84(entry->name, 120, (s32)(child->y + (f32)offset + 24.0f), 7, 6);
-        } else {
+        }
+ else {
             func_8000CD84(entry->name, 120, (s32)(child->y + (f32)offset), 7, 6);
         }
         state = D_800DB5D0;

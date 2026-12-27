@@ -1,5 +1,6 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -375,8 +376,8 @@ void func_8002E574(u8 *arg0) {
 
         sp144 = M2C_BITWISE(f32, temp_fa1);
         if ((f64) var_fv0_6 < D_800AB478) {
-            M2C_FIELD(arg0, f32 *, 0x3CC) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x3CC) * D_800AB480);
-            sp140 = temp_fa1;
+            M2C_FIELD(arg0, f32 *, 0x140) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x3CC) * D_800AB480);
+
         }
     }
     temp_fv1_4 = M2C_FIELD(arg0, f32 *, 0x3CC);
@@ -530,7 +531,7 @@ block_118:
         }
     }
     if (M2C_FIELD(D_800DB5D0, s32 *, 0x170) & 0x40000000) {
-        func_80042480((s16) (M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1), 0x1B, 0x80);
+        func_80042480((s16) (M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1), 0x1B, 0x1B);
     }
  else {
         func_80042944((s16) (M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1), 0x1B);

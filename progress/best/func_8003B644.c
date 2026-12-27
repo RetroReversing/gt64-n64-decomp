@@ -25,9 +25,9 @@ void func_8003B644(void *arg0, void *arg1, f32 arg2) {
     f64 sp20;
     f64 c;
 
+    var_fs0 = (f32) FLD(arg0, f64, 0x1E8);
     temp_ft2 = (f32) FLD(arg1, f64, 0x1E8);
     sp48 = temp_ft2;
-    var_fs0 = (f32) FLD(arg0, f64, 0x1E8);
     if (temp_ft2 >= 0.0f) {
         var_fv1 = (f32) func_8002FB58(FLD(arg1, f64, 0x3C0) + D_800ABBF0);
     } else {

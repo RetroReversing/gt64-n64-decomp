@@ -28,7 +28,7 @@ void func_8000BFFC(void);
 void func_801A8FE8(void) {
     OverlayState *state;
     OverlayState *child;
-    u16 selection;
+    s32 selection;
     u16 tile;
 
     state = D_800DB5D0;
@@ -37,7 +37,7 @@ void func_801A8FE8(void) {
     state->x = (f64)state->startX - child->x;
     state = D_800DB5D0;
     selection = state->selection;
-    if (selection == D_800DB5D4->childSelection) {
+    if ((u16)selection == D_800DB5D4->childSelection) {
         state->opacity = 0xFF;
         D_800DB5D0->tile = D_801C0798[D_80162CB4];
         D_800DB5D0->displayFlags |= 0x80;
@@ -47,7 +47,7 @@ void func_801A8FE8(void) {
     }
 
     state->opacity = 0x80;
-    tile = D_800E8858[selection];
+    tile = D_800E8858[(u16)selection];
     if (tile != 0xFFFF) {
         D_800DB5D0->tile = D_801C0798[tile];
         D_800DB5D0->displayFlags |= 0x80;

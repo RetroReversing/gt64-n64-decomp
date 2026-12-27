@@ -1,68 +1,80 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-s32 func_80008128(s32);
-extern u8 *D_800E8844;
+typedef struct {
+    u16 buttons;
+    s8 stick_x;
+    s8 stick_y;
+} ControllerFrame;
+
+typedef struct {
+    ControllerFrame frame;
+    u16 extra;
+} ControllerRecord;
+
+void func_80008128(s32);
+
+typedef struct {
+    u16 buttons;
+    u8 stick_x;
+    u8 stick_y;
+} ReplayPacket;
+
+extern ReplayPacket *D_800E8844;
 extern s32 D_800E8848;
-extern char D_800F1450[];
-extern char D_800F1420[];
-extern s16 D_800F13E8;
+extern s16 D_800F1450[];
+extern ControllerRecord D_800F1420[];
+extern ControllerRecord *D_800F13E8[];
 
 void func_800081F0(void) {
-    s16 *var_s4;
-    s16 temp_v0;
-    s32 var_s1;
-    u16 temp_t0;
-    s8 *temp_s0;
-    u8 *temp_s0_2;
-    u8 *temp_s0_3;
-    char *temp_t9;
+    s16 *state = D_800F1450;
+    s32 index = 0;
+    s16 value;
+    s32 remaining;
+    ControllerRecord *record;
+    ReplayPacket *frame;
+    u16 buttons;
+    u8 stick_x;
+    ControllerRecord *input;
 
-    var_s4 = &D_800F13E8;
-    var_s1 = 0;
     do {
-        temp_v0 = *var_s4;
-        if ((temp_v0 == -1) || (temp_v0 == -2)) {
-            temp_t9 = *(char **)(D_800F1450 + (var_s1 * 4));
-            temp_s0 = D_800F1420 + (var_s1 * 6);
-            *(u32 *)temp_s0 = *(u32 *)temp_t9;
-            *(u16 *)(temp_s0 + 4) = *(u16 *)(temp_t9 + 4);
-            func_80008128(var_s1);
-            if ((*var_s4 == -2) && (D_800E8848 > 0)) {
-                *(u16 *)D_800E8844 = *(u16 *)temp_s0 & 0xFFF0;
-                *(u8 *)(D_800E8844 + 2) = temp_s0[2];
-                *(u8 *)(D_800E8844 + 3) = temp_s0[3];
-                D_800E8844 += 4;
-                D_800E8848 -= 1;
+        value = *state;
+        if ((value == -1) || (value == -2)) {
+            record = &D_800F1420[index];
+            *record = *D_800F13E8[index];
+            func_80008128(index);
+            if ((*state == -2) && (D_800E8848 > 0)) {
+                D_800E8844->buttons = record->frame.buttons & 0xFFF0;
+                D_800E8844->stick_x = record->frame.stick_x;
+                D_800E8844->stick_y = record->frame.stick_y;
+                D_800E8844++;
+                D_800E8848--;
             }
-        }
- else if (temp_v0 == -3) {
-            temp_s0_2 = D_800F1420 + (var_s1 * 6);
-            if (D_800E8848 > 0) {
-                temp_t0 = *(u16 *)D_800E8844;
-                *(u16 *)temp_s0_2 = temp_t0;
-
-
-*(signed char *) ((char *) ((char *) (&D_800F1420) + (var_s1 * 6)) + 0x2) = *(unsigned char *) ((char *) (*(int *) ((char *) &D_800E8844 + 0x0)) + 0x2);
-*(signed char *) ((char *) ((char *) (&D_800F1420) + (var_s1 * 6)) + 0x3) = *(unsigned char *) ((char *) (*(int *) ((char *) &D_800E8844 + 0x0)) + 0x3);
-                *(u16 *)temp_s0_2 = temp_t0 | (*(u16 *)*(char **)(D_800F1450 + (var_s1 * 4)) & 0xF);
-
-
+        } else if (value == -3) {
+            remaining = D_800E8848;
+            record = &D_800F1420[index];
+            if (remaining > 0) {
+                frame = D_800E8844;
+                buttons = frame->buttons;
+                record->frame.buttons = buttons;
+                stick_x = frame->stick_x;
+                input = D_800F13E8[index];
+                record->frame.stick_x = stick_x;
+                record->frame.stick_y = frame->stick_y;
+                record->frame.buttons = buttons | (input->frame.buttons & 0xF);
+                D_800E8844 = frame + 1;
+                D_800E8848 = remaining - 1;
+            } else {
+                record->frame.buttons = 0;
+                record->frame.stick_x = 0;
+                record->frame.stick_y = 0;
             }
- else {
-                *(u16 *)temp_s0_2 = 0;
-                temp_s0_2[2] = 0;
-                temp_s0_2[3] = 0;
-            }
-            func_80008128(var_s1);
+            func_80008128(index);
+        } else if (value == 0) {
+            record = &D_800F1420[index];
+            record->frame.buttons = 0;
+            record->frame.stick_x = 0;
+            record->frame.stick_y = 0;
+            func_80008128(index);
         }
- else if (temp_v0 == 0) {
-            temp_s0_3 = D_800F1420 + (var_s1 * 6);
-            *(s16 *)temp_s0_3 = 0;
-            temp_s0_3[2] = 0;
-            temp_s0_3[3] = 0;
-            func_80008128(var_s1);
-        }
-        var_s1 += 1;
-        var_s4 += 1;
-    } while (var_s1 != 2);
+        index++;
+        state++;
+    } while (index != 2);
 }

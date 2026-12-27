@@ -1,24 +1,34 @@
-extern void *D_800DB5D0;
+typedef struct {
+    u16 index;
+    u16 flag;
+    void *ptr;
+    s32 value;
+    s16 direction;
+} EntityState;
+typedef struct {
+    void (*callback)(void);
+    u8 pad04[0x11C];
+    EntityState state;
+} Entity;
+extern Entity *D_800DB5D0;
 extern s16 D_8016090E;
 extern void func_8000172C(void);
 extern void func_80011D94(void);
 
-void func_800120A4(void) {
-    s32 var_a0;
-    u8 *var_v1;
-    u8 *var_v0;
 
-    var_a0 = D_8016090E;
-    var_v1 = D_800DB5D0;
-    var_v0 = var_v1 + 0x120;
-    if (var_a0 < 0) {
-        var_a0 = 0;
+void func_800120A4(void) {
+    u8 *payload = (u8 *)D_800DB5D0 + 0x120;
+    s32 timer = D_8016090E;
+    Entity *owner = (Entity *)(payload - 0x120);
+
+    if (timer < 0) {
+        timer = 0;
     }
-    if ((var_a0 & 7) == 0) {
-        if (*(u16 *)var_v0 == 4) {
-            *(void **)var_v1 = func_8000172C;
+    if ((timer & 7) == 0) {
+        if (((EntityState *)payload)->index == 4) {
+            owner->callback = func_8000172C;
             return;
         }
-        *(void **)var_v1 = func_80011D94;
+        owner->callback = func_80011D94;
     }
 }

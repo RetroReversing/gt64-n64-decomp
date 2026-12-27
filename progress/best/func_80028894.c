@@ -1,47 +1,75 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
+typedef struct {
+    u8 flags;
+    u8 pad01[9];
+    u16 from;
+    u16 to;
+    u16 length;
+    void *data;
+    u8 pad14[0x24];
+    f64 x;
+    f64 z;
+    u8 pad48[0xC];
+    f32 rate;
+    u8 pad58[0x50];
+} MotionEntry;
+
+typedef struct {
+    void *evenData;
+    void *oddData;
+    u8 *choices;
+} TrackConfig;
+
+typedef struct {
+    void (*next)(void);
+    u8 pad04[0x1E];
+    u16 player;
+    u8 pad24[0x1C];
+    f64 x;
+    u8 pad48[8];
+    f64 z;
+    u8 pad58[0x118];
+    u32 flags;
+} MotionOwner;
+
+extern MotionOwner *D_800DB5D0;
 extern s16 D_8015FC30;
 extern s16 D_8015FC78[];
-extern void *D_80162758;
+extern TrackConfig *D_80162750;
+extern MotionEntry D_80162758[];
 extern f32 D_801626F4;
-extern u8 *D_800DB5D0;
-extern void func_80026DEC(void *, s32, void *, s32);
-extern void func_8003D84C(s32, s32, void *);
-extern void func_80028A78(void);
+
+void func_80026DEC(MotionEntry *, u16);
+void func_8003D84C(u8, f32);
+void func_80028A78(void);
 
 void func_80028894(void) {
-    u8 *a2;
-    u8 *volatile sp1C;
-    s32 a3;
-    u16 idx;
-    u8 t8;
+    if ((D_8015FC30 & 0x8000) == 0) {
+        u16 player = D_800DB5D0->player;
+        s16 initial = D_8015FC78[0];
+        s32 selection = D_8015FC78[player - 1] - initial + ((initial & 1) + 6);
+        MotionEntry *entry = &D_80162758[player - 1];
+        u8 next;
 
-    if (!(D_8015FC30 & 0x8000)) {
-        idx = *(u16 *)(D_800DB5D0 + 0x22);
-        a3 = (D_8015FC78[idx - 1] - D_8015FC78[0]) + ((D_8015FC78[0] & 1) + 4294967128);
-        a2 = ((u8 *) D_80162758) + idx * 0xA8 - 0xA8;
-        if (!(a3 & 1)) {
-            *(s32 *)(a2 + 0x10) = *(s32 *)D_80162758;
+        entry->length = 0x80;
+        if ((selection & 1) == 0) {
+            entry->data = D_80162750->evenData;
+        } else {
+            entry->data = D_80162750->oddData;
         }
- else {
-            *(s32 *)(a2 + 0x10) = *(s32 *)((u8 *)D_80162758 + 4);
-        }
-        *(s16 *)(a2 + 0xE) = 0x80;
-        *(s16 *)(a2 + 0xA) = -1;
-        t8 = *(u8 *)(*(u8 **)((u8 *)D_80162758 + 8) + a3);
-        *(s16 *)(a2 + 0xC) = t8;
-        *(f32 *)(a2 + 0x3C) = *(f32 *)(D_800DB5D0 + 0x40);
-        *(f32 *)(a2 + 0x44) = *(f32 *)(D_800DB5D0 + 0x54);
-        a2[0] |= 0x40;
+        entry->from = 0xFFFF;
 
+        next = D_80162750->choices[selection];
+        entry->to = next;
+        entry->x = D_800DB5D0->x;
+        entry->z = D_800DB5D0->z;
+        entry->flags |= 0x40;
+        entry->rate = D_801626F4;
+        func_80026DEC(entry, next);
 
-        *(f32 *)(a2 + 0x54) = D_801626F4;
-        sp1C = a2;
-        func_80026DEC(a2, t8 & 0xFFFF, a2, a3);
-        if (*(u16 *)(D_800DB5D0 + 0x22) == 1) {
-            func_8003D84C(3, *(s32 *)(sp1C + 0x54), sp1C);
+        if (D_800DB5D0->player == 1) {
+            func_8003D84C(3, entry->rate);
         }
-        *(s32 *)(D_800DB5D0 + 0x170) &= ~0x10;
-        *(void **)D_800DB5D0 = (void *)func_80028A78;
+        D_800DB5D0->flags &= ~0x10u;
+        D_800DB5D0->next = func_80028A78;
     }
 }

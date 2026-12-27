@@ -46,8 +46,8 @@ void func_800112D0(void) {
                 var_v0 = &D_800E8878;
 loop_5:
                 if (var_a1 == *(u8 *)var_v0) {
-                    var_v1 = -1;
                     var_a1 = (s32) (var_a1 + 1) % 7;
+                    var_v1 = -1;
                 }
  else {
                     var_v1 += 1;

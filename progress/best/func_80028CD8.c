@@ -1,7 +1,7 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
-s32 func_80026DEC(void *, s32, void *, void *);
-s32 func_80028EDC(void *);
+s32 func_80026DEC(void *, s32);
+void func_80028EDC(void);
 extern u16 D_8008EC0E[];
 extern u8 D_800919C0[];
 extern u8 D_80091A10[];
@@ -42,12 +42,13 @@ void func_80028CD8(void) {
     *(f32 *)(rec + 0x50) = 1.0f * temp_f0;
     *(f32 *)(rec + 0x64) = (f32) (D_800AB178 / (f64) (f32) ((f64) *(f32 *)(rec + 0x58) - 200.0));
 
+    *(u8 *)(rec + 2) = 1;
     *(f32 *)(rec + 0x54) = (f32) (((f64) *(f32 *)((u8 *)D_800DB5D0 + 0x15C) * D_800AB180) * D_800AB188);
-    func_80026DEC(rec, 0, &D_80162754, &D_800DB5D0);
+    func_80026DEC(rec, 0);
     if (*(u8 *)(rec + 2) == 0) {
         *(f32 *)((u8 *)D_800DB5D0 + 0x64) = *(f32 *)(rec + 0x1C);
     }
     *(u8 *)((u8 *)D_800DB5D0 + 0x119) |= 0x80;
-    func_80028EDC(rec);
+    func_80028EDC();
     *(void **)D_800DB5D0 = (void *) func_80028EDC;
 }

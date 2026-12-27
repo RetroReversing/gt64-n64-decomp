@@ -1,84 +1,70 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Entry {
+    u8 pad00[0x1C];
+    f32 adjustment;
+    u32 flags;
+} Entry;
 
-f32 func_8003C048(s32, f32);                        /* extern */
-extern M2C_UNK D_8009360C;
-extern void *D_800DB5D0;
+typedef struct SceneGroup {
+    u8 pad00[0x3D8];
+    Entry *entries[4];
+} SceneGroup;
 
-void func_8003CCCC(s32 arg0, s32 arg1) {
-    u16 sp50;
-    u16 sp4E;
-    u16 sp4C;
-    u16 sp4A;
-    u16 sp48;
-    s32 temp_at;
-    s32 temp_t7;
-    s32 temp_t9;
-    s32 var_s0;
-    s32 var_s0_2;
-    u16 var_v1;
-    u32 temp_t4;
-    void *temp_s1;
-    void *temp_v0;
+typedef struct SceneState {
+    u8 pad00[0x119];
+    u8 flags;
+} SceneState;
 
-    M2C_FIELD(&sp48, s32 *, 0) = (s32) M2C_FIELD(&D_8009360C, s32 *, 0);
-    M2C_FIELD(&sp48, s32 *, 4) = (s32) M2C_FIELD(&D_8009360C, s32 *, 4);
-    M2C_FIELD(&sp48, s32 *, 8) = (u16) M2C_FIELD(&D_8009360C, u16 *, 8);
-    var_s0 = 0;
-    if ((arg1 & 0xFFFF) == 1) {
+typedef struct CategoryCounts {
+    u16 values[5];
+} CategoryCounts;
+
+extern CategoryCounts D_8009360C;
+extern SceneState *D_800DB5D0;
+
+f32 func_8003C048(s32, f32);
+
+void func_8003CCCC(SceneGroup *group, u16 enabled) {
+    CategoryCounts counts = D_8009360C;
+    s32 i = 0;
+    u16 highest;
+    Entry *entry;
+
+    if (enabled == 1) {
         do {
-            temp_s1 = arg0 + (var_s0 * 4);
-            temp_t4 = (u32) (M2C_FIELD(M2C_FIELD(temp_s1, M2C_UNK **, 0x3D8), s32 *, 0x20) << 0x12) >> 0x1C;
-            switch (temp_t4) {                      /* irregular */
-            default:
-                sp50 += 1;
-                break;
+            switch ((group->entries[i]->flags << 18) >> 28) {
             case 4:
-                sp48 += 1;
+                counts.values[0]++;
                 break;
             case 2:
-                sp4A += 1;
+                counts.values[1]++;
                 break;
             case 1:
-                sp4C += 1;
+                counts.values[2]++;
                 break;
             case 5:
-                sp4E += 1;
+                counts.values[3]++;
+                break;
+            default:
+                counts.values[4]++;
                 break;
             }
-            temp_v0 = M2C_FIELD(temp_s1, M2C_UNK **, 0x3D8);
-            temp_t7 = (var_s0 + 1) & 0xFFFF;
-            temp_at = temp_t7 < 4;
-            var_s0 = temp_t7;
-            M2C_FIELD(M2C_FIELD(temp_s1, M2C_UNK **, 0x3D8), f32 *, 0x1C) = func_8003C048(((u32) (M2C_FIELD(temp_v0, s32 *, 0x20) << 0x12) >> 0x1C) & 0xFFFF, M2C_FIELD(temp_v0, f32 *, 0x1C));
-        } while (temp_at != 0);
-        if (sp50 != 4) {
-            var_v1 = M2C_FIELD(&sp48, u16 *, 0);
-            var_s0_2 = 1;
+
+            entry = group->entries[i];
+            group->entries[i]->adjustment = func_8003C048((u16)((entry->flags << 18) >> 28), entry->adjustment);
+            i = (u16)(i + 1);
+        } while (i < 4);
+
+        if (counts.values[4] != 4) {
+            highest = counts.values[0];
+            i = 1;
             do {
-                if ((s32) var_v1 < (s32) (&sp48)[var_s0_2]) {
-                    var_v1 = (&sp48)[var_s0_2 & 0xFFFF];
+                if (highest < counts.values[i]) {
+                    highest = counts.values[(u16)i];
                 }
-                temp_t9 = (var_s0_2 + 1) & 0xFFFF;
-                var_s0_2 = temp_t9;
-            } while (temp_t9 < 4);
-            M2C_FIELD(D_800DB5D0, u8 *, 0x119) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x119) | (var_v1 & 7));
+                i = (u16)(i + 1);
+            } while (i < 4);
+
+            D_800DB5D0->flags |= highest & 7;
         }
     }
 }

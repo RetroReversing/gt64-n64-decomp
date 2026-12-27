@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,6 +21,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_8000CD84(s32, s32, s32, M2C_UNK, s32); /* extern */
 M2C_UNK func_8000CF80(void *, s32, s32, M2C_UNK, s32); /* extern */
 
+extern char D_80160450[];
 void func_801B7288(void) {
     s32 sp28;
     s32 var_t0;
@@ -44,7 +46,7 @@ void func_801B7288(void) {
     case 0:
         temp_s0 = *(s32 *)0x800DB5D0;
         sp28 = var_t0;
-        func_8000CF80(temp_s0 + 0x130, (s32) M2C_FIELD(temp_s0, f64 *, 0x40), (s32) (M2C_BITWISE(f64, M2C_FIELD(temp_s0, f32 *, 0x48)) + 7.0), 0, 0);
+        func_8000CF80(temp_s0 + 0x130, (s32) M2C_FIELD(temp_s0, f64 *, 0x40), (int) ((*(float *) ((char *) temp_s0 + 0x4c)) + 0.0f), 0, 0);
 block_9:
         var_t1 = (u16 *)0x80093790;
         break;
@@ -76,5 +78,5 @@ block_9:
         func_8000CD84(M2C_FIELD(temp_v0_4, s32 *, 0x5E8), (s32) ((f64) M2C_FIELD(temp_v0_4, s16 *, 0x5EC) + M2C_BITWISE(f64, M2C_FIELD(temp_s0_4, f32 *, 0x40))), (s32) (M2C_BITWISE(f64, M2C_FIELD(temp_s0_4, f32 *, 0x40)) - 10.0), 0, var_t0);
         var_v0 = M2C_FIELD(*(s32 *)0x800DB5D0, u16 *, 0x120);
     }
-    func_8000CD84((M2C_FIELD(*(s32 *)0x800DB5D0, u16 *, 0x22) << 9) + (var_v0 * 0x10) + 4 + 0x80160450, (s32) (M2C_FIELD(*(s32 *)0x800DB5D0, f64 *, 0x40) + 32.0), (s32) M2C_FIELD(*(u16 *)0x800DB5D0, s32 *, 0x4C), 4, 3);
+    func_8000CD84(((((*(unsigned short *) ((char *) temp_s0 + 0x22)) * 0x200) + (var_v0 * 16)) + (char *) (&D_80160450)) + 4, (s32) (M2C_FIELD(*(s32 *)0x800DB5D0, f64 *, 0x40) + 32.0), (s32) M2C_FIELD(*(u16 *)0x800DB5D0, s32 *, 0x4C), 7, 3);
 }

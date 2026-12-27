@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 
 f64 func_8002FB58(f64); /* matched callee */
 f64 func_8002FBE0(f64, f64); /* matched callee */
+void func_8003AA6C(void *, f32, f32); /* matched callee */
 f32 func_8004FF00(f32); /* matched callee */
-M2C_UNK func_8003AA6C();    /* extern */
 extern f64 D_800ABB80;
 extern f64 D_800ABB88;
 extern f64 D_800ABB90;
@@ -173,7 +173,7 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
         var_ft4 = 10.0f;
     }
     sp20 = var_ft4;
-    func_8003AA6C(arg0, -var_ft4, arg2, arg1);
+    func_8003AA6C(arg0, -var_ft4, arg2);
     func_8003AA6C(arg1, var_ft4, arg2);
     M2C_FIELD(arg0, f64 *, 0x108) = (f64) (M2C_FIELD(arg0, f64 *, 0x108) * D_800ABBB8);
     M2C_FIELD(arg0, f32 *, 0x110) = (f64) (M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x110)) * D_800ABBB8);
