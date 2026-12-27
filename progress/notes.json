@@ -15786,15 +15786,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:087c332946a62c24083b89f26adcd2e210e3770495cfb59913018793ab19cfc7"
  },
  {
-  "function": "func_801AE568",
-  "text": "Not matched. Target is ido-5.3 -O2 -mips1. Best revision e5c7affcf225443dbe16: plain do/while loop, s0 = 0xA8 start, s1 counter, s2 = *(s32**)(v0+0x124) advanced by 1 each step, func_8000D018 calls with (*s2, 0x48, s0, 4, 1 or 9, 0xFF or 0x60), compare D_801CB110[*(s16*)(D_800DB5D0+0x120)] == v1 - s1, s0 -= 0x14. Scores 930 under -mips1 (default mips2 2195). Remaining diffs: the target loads the base D_801CB110 into $s4 before the loop and keeps the s2 pointer in $a0 until the first iteration (move $s2,$a0), and branch layout at the loop head (bltz then move s1). Tried moving s1=0 into the if body (no change). Next step: hoist the base as a pointer local before the loop, and write the loop head as while(1) with an explicit break so the bltz guard is a forward branch.",
-  "by": "claude-haiku-178",
-  "created_at": 1798098293.999206,
-  "score_before": 2195,
-  "score_after": 2195,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee22cb4a6a8b1f6a69282cfaf59844c09bea971b458dcfb793277743ddbdb92d"
- },
- {
   "function": "func_801BAE10",
   "text": "Not matched. Target is ido-5.3 -O2 -mips1. Best revision 2dc3ec303cf1bf804951: scores 650 under -mips1 (mips2 default about 3350). Source: Arr8 sp28 = D_801C17D4 (struct of 8 s32, extern); f64 d = ((208.0 - D_800DB5D0->f64@0x48) + 16.0) - 8.0; func_8000CF80(sp28.w[D_800DB5D0->u16@0x122], 0x100, (s32)d, 7, 3); func_8000DEA8(1); func_8000BFFC(). Frame now matches (the extra f64 local gives the 0x48 frame; an extra s32 local made it 0x50). Remaining diffs: register and order of the 8-word copy (target loads 0,4,8,... with $at/$t9 interleaved), and the target loads D_800DB5D0 into $v0 after the copy, while mine loads it before the double math. Next step: reorder so the (s32)d cast is computed after the D_800DB5D0 load in the first statement, or copy the struct as two 4-word halves.",
   "by": "claude-haiku-178",
@@ -17251,14 +17242,6 @@
   "score_before": 1975,
   "score_after": 835,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6565f233c0c97c26368ef9a4f761450f16fd030cbca4e73db4e54e71429d5540"
- },
- {
-  "function": "func_801AE568",
-  "text": "Profile probe: this saved C scores 930 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127448.7982929,
-  "score_before": 2195,
-  "score_after": 930
  },
  {
   "function": "func_80034A7C",
@@ -19976,15 +19959,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bee061262715258040924ccc81ed203ca068a8a2b5cc71e74f1c55d18a3d6c66"
  },
  {
-  "function": "func_801AE568",
-  "text": "Small-model attempt at func_801AE568: 1 tries.\n  best 630 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 630 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 630 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 2040 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 9520 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nNear-miss 630 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul kept as compiler trial 26251a84d97f04fcf2d4 (not applied).",
-  "by": "manual-65db6eed83584b00",
-  "created_at": 1798129041.964979,
-  "score_before": 2195,
-  "score_after": 2030,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee22cb4a6a8b1f6a69282cfaf59844c09bea971b458dcfb793277743ddbdb92d"
- },
- {
   "function": "func_801B4814",
   "text": "Small-model attempt at func_801B4814: 1 tries.\n  best 190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 195 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 800 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 995 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 6825 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nNear-miss 190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul kept as compiler trial e26f6d1f9baf9bc74e63 (not applied).",
   "by": "manual-9826e213ab034d32",
@@ -22028,14 +22002,6 @@
   "score_before": 4230,
   "score_after": 730,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:51d4eb5f929aa3eb08b061abdd570d2e4bf1b1bdf6b5c3efc2cc167cfcc61902"
- },
- {
-  "function": "func_801AE568",
-  "text": "Profile probe: this saved C scores 630 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288427.5839128,
-  "score_before": 2030,
-  "score_after": 630
  },
  {
   "function": "func_80034A7C",
@@ -24719,15 +24685,6 @@
   "score_before": 1615,
   "score_after": 630,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:596d975969d5fc915291a850977cb32b185d5da4ce8b18d072c40a3ff50dd4c8"
- },
- {
-  "function": "func_801AE568",
-  "text": "Profile probe: the attempt kept under another profile scores 30 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 1425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304637.2414012,
-  "score_before": 1425,
-  "score_after": 30,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee22cb4a6a8b1f6a69282cfaf59844c09bea971b458dcfb793277743ddbdb92d"
  },
  {
   "function": "func_80014D78",
@@ -28355,5 +28312,48 @@
   "score_before": 935,
   "score_after": 160,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d2284fd1db3d7687540703911314977aa2a39d10ac187aa87fa2acc77e16156c"
+ },
+ {
+  "function": "func_801AE568",
+  "text": "Not matched. Target is ido-5.3 -O2 -mips1. Best revision e5c7affcf225443dbe16: plain do/while loop, s0 = 0xA8 start, s1 counter, s2 = *(s32**)(v0+0x124) advanced by 1 each step, func_8000D018 calls with (*s2, 0x48, s0, 4, 1 or 9, 0xFF or 0x60), compare D_801CB110[*(s16*)(D_800DB5D0+0x120)] == v1 - s1, s0 -= 0x14. Scores 930 under -mips1 (default mips2 2195). Remaining diffs: the target loads the base D_801CB110 into $s4 before the loop and keeps the s2 pointer in $a0 until the first iteration (move $s2,$a0), and branch layout at the loop head (bltz then move s1). Tried moving s1=0 into the if body (no change). Next step: hoist the base as a pointer local before the loop, and write the loop head as while(1) with an explicit break so the bltz guard is a forward branch.",
+  "by": "claude-haiku-178",
+  "created_at": 1798098293.999206,
+  "score_before": 2195,
+  "score_after": 2195,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee22cb4a6a8b1f6a69282cfaf59844c09bea971b458dcfb793277743ddbdb92d"
+ },
+ {
+  "function": "func_801AE568",
+  "text": "Profile probe: this saved C scores 930 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127448.7982929,
+  "score_before": 2195,
+  "score_after": 930
+ },
+ {
+  "function": "func_801AE568",
+  "text": "Small-model attempt at func_801AE568: 1 tries.\n  best 630 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 630 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 630 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 2040 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 9520 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nNear-miss 630 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul kept as compiler trial 26251a84d97f04fcf2d4 (not applied).",
+  "by": "manual-65db6eed83584b00",
+  "created_at": 1798129041.964979,
+  "score_before": 2195,
+  "score_after": 2030,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee22cb4a6a8b1f6a69282cfaf59844c09bea971b458dcfb793277743ddbdb92d"
+ },
+ {
+  "function": "func_801AE568",
+  "text": "Profile probe: this saved C scores 630 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288427.5839128,
+  "score_before": 2030,
+  "score_after": 630
+ },
+ {
+  "function": "func_801AE568",
+  "text": "Profile probe: the attempt kept under another profile scores 30 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 1425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304637.2414012,
+  "score_before": 1425,
+  "score_after": 30,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee22cb4a6a8b1f6a69282cfaf59844c09bea971b458dcfb793277743ddbdb92d"
  }
 ]
