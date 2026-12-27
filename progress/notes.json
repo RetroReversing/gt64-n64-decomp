@@ -2246,15 +2246,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6990f614f29a73f8949e431d933fe19e7dc58098edc70915a0de4dbb87c70e9c"
  },
  {
-  "function": "func_80043238",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 205 under ido-7.1 -g3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 500 under its own settings (the saved C: 105); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949943.8729558,
-  "score_before": 105,
-  "score_after": 205,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b659cf86225b7127ed95a4bc4b2573e9a77630f23df54c1beacbe31a7f52ac1a"
- },
- {
   "function": "func_80044910",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 645 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 745 under its own settings (the saved C: 465); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7121,15 +7112,6 @@
   "score_before": 35,
   "score_after": 30,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7144f47f069a8c1eff37b68278519ab0ba83e415fb194ddbc2e3564259575d41"
- },
- {
-  "function": "func_80043238",
-  "text": "Best 105 (89.5%): `void func_80043238(s32 arg0) { s32 *home = &arg0; func_80045CA0((*home) & 0xFFFF); }`. Taking the address of arg0 forces the spill `sw a0,0x18(sp)` which matches the target. Missing: target copies a0 into t6 (`move $t6,$a0`) before the andi; ours uses a0 directly. Variants with a local copy (v = *home, t6 = *home) all stay at 105 with no move. (u16)arg0 without the address gives 205.\nNext step: try a conditional/alias form that forces a second live copy (e.g. read *home twice, or assign through home into a s32 used only by the andi).",
-  "by": "claude-haiku-178",
-  "created_at": 1798032618.081633,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b659cf86225b7127ed95a4bc4b2573e9a77630f23df54c1beacbe31a7f52ac1a"
  },
  {
   "function": "func_800414AC",
@@ -28209,15 +28191,6 @@
   "score_after": 90
  },
  {
-  "function": "func_80043238",
-  "text": "Improved 105 to 10 with existing home_pointer_narrow_param: u16 arg0 and func_80045CA0(arg0 & 0xFFFF). Remaining target uses t6 where ours uses a1 for move and andi. All-family proof: no further improvement; fp-flip baseline failed to compile. On new source -g3 -O1 and -O2 each scored 205. Suggested local repair discovery paused at generation budget without producing variants. Matched callee declares s16; using that prototype and passing arg0 directly scored 520 because compiler sign-extends. No profile change.",
-  "by": "manual-c82765d1815b452d",
-  "created_at": 1798321908.487418,
-  "score_before": 105,
-  "score_after": 10,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b659cf86225b7127ed95a4bc4b2573e9a77630f23df54c1beacbe31a7f52ac1a"
- },
- {
   "function": "func_80031B90",
   "text": "prove_chain all scored 50 children with no improvement from 245. Changing parameter s32 to s16 scores 345: reproduces initial sw a0 but introduces sign-extension before subtraction; u16 scores 455, u32 scores 1040. Target sw a0 then move t7,a0 remains the key missing shape.",
   "by": "manual-a9ccd1feec58437b",
@@ -28651,15 +28624,6 @@
   "score_before": 20,
   "score_after": 60,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5dedcfee1e4a6850ef04f183b6fd6dd18242c7bcfdf0573ca53dd1be81e66c"
- },
- {
-  "function": "func_80043238",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 385 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 500 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328723.515966,
-  "score_before": 10,
-  "score_after": 385,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b659cf86225b7127ed95a4bc4b2573e9a77630f23df54c1beacbe31a7f52ac1a"
  },
  {
   "function": "func_80008FBC",
@@ -36156,5 +36120,41 @@
   "created_at": 1798379828.140929,
   "score_before": 358,
   "score_after": 358
+ },
+ {
+  "function": "func_80043238",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 205 under ido-7.1 -g3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 500 under its own settings (the saved C: 105); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949943.8729558,
+  "score_before": 105,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b659cf86225b7127ed95a4bc4b2573e9a77630f23df54c1beacbe31a7f52ac1a"
+ },
+ {
+  "function": "func_80043238",
+  "text": "Best 105 (89.5%): `void func_80043238(s32 arg0) { s32 *home = &arg0; func_80045CA0((*home) & 0xFFFF); }`. Taking the address of arg0 forces the spill `sw a0,0x18(sp)` which matches the target. Missing: target copies a0 into t6 (`move $t6,$a0`) before the andi; ours uses a0 directly. Variants with a local copy (v = *home, t6 = *home) all stay at 105 with no move. (u16)arg0 without the address gives 205.\nNext step: try a conditional/alias form that forces a second live copy (e.g. read *home twice, or assign through home into a s32 used only by the andi).",
+  "by": "claude-haiku-178",
+  "created_at": 1798032618.081633,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b659cf86225b7127ed95a4bc4b2573e9a77630f23df54c1beacbe31a7f52ac1a"
+ },
+ {
+  "function": "func_80043238",
+  "text": "Improved 105 to 10 with existing home_pointer_narrow_param: u16 arg0 and func_80045CA0(arg0 & 0xFFFF). Remaining target uses t6 where ours uses a1 for move and andi. All-family proof: no further improvement; fp-flip baseline failed to compile. On new source -g3 -O1 and -O2 each scored 205. Suggested local repair discovery paused at generation budget without producing variants. Matched callee declares s16; using that prototype and passing arg0 directly scored 520 because compiler sign-extends. No profile change.",
+  "by": "manual-c82765d1815b452d",
+  "created_at": 1798321908.487418,
+  "score_before": 105,
+  "score_after": 10,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b659cf86225b7127ed95a4bc4b2573e9a77630f23df54c1beacbe31a7f52ac1a"
+ },
+ {
+  "function": "func_80043238",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 385 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 500 under its own settings (the saved C: 10); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328723.515966,
+  "score_before": 10,
+  "score_after": 385,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b659cf86225b7127ed95a4bc4b2573e9a77630f23df54c1beacbe31a7f52ac1a"
  }
 ]
