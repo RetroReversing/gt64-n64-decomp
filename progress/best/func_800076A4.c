@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -22,7 +23,7 @@ extern s8 D_800DB24D;
 extern M2C_UNK D_800DB250;
 extern M2C_UNK D_800DB254;
 extern M2C_UNK D_800DB3C4;
-extern M2C_UNK D_800DB3C6;
+extern M2C_UNK func_80007A3C;
 extern M2C_UNK *D_800E8810;
 extern u32 D_800E8830;
 extern M2C_UNK D_800F1310;
@@ -60,7 +61,7 @@ loop_2:
             D_800E8810 = &func_8000261C;
             func_80001118();
             func_800015C0(&func_80007A3C, 1, 0);
-            func_800078F0((s32) &D_800DB3C6);
+            func_800078F0((s32) &func_80007A3C);
         }
         if (M2C_FIELD(&D_800F1310, s32 *, 0) != 0) {
             goto loop_2;

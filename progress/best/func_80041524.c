@@ -77,6 +77,7 @@ void func_80041524(s16 mode, u32 *requested) {
     SceneObject *owner;
     ScenePayload *ownerPayload;
     SceneObject *nested;
+    u8 *perSlot;
     u32 mask;
     s16 scanned;
     u16 slot;
@@ -106,7 +107,7 @@ void func_80041524(s16 mode, u32 *requested) {
         slot--;
     } while (scanned < 4);
     if (scanned == 4 || parentPayload->child.total >= 6 ||
-        parentPayload->child.perSlot[slot] >= 3) {
+        *(perSlot = &parentPayload->child.perSlot[slot]) >= 3) {
         D_800DB5D0->header.links.step = func_8000172C;
         return;
     }
@@ -117,7 +118,7 @@ void func_80041524(s16 mode, u32 *requested) {
     /* IDO places all selector fields in this first byte on big-endian MIPS. */
     *(u8 *)&selector = parentPayload->child.selectors[slot];
     half = slot >> 1;
-    parentPayload->child.perSlot[slot]++;
+    (*perSlot)++;
     parentPayload->child.total++;
 
     x = D_80092DF0[selector.index][half].x;

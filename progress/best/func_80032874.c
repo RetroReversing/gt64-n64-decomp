@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 typedef struct MotionDescriptor {
     u8 pad00[0x18];
     u32 packed;
@@ -19,11 +20,11 @@ typedef struct MotionObject {
 
 typedef struct MotionScene {
     u8 pad00[0x40];
-    f64 x, y, z;
+    f64 x; f64 y; f64 z;
     u8 pad58[0xC];
     f32 angle;
     u8 pad68[0xB8];
-    f64 savedX, savedY, savedZ;
+    f64 savedX; f64 savedY; f64 savedZ;
     u8 pad138[0x38];
     u32 flags;
     u32 pending;
@@ -75,7 +76,7 @@ void func_80032874(MotionObject *arg0, s32 arg1) {
             func_8003A3FC(arg0);
             sp20 = var_s1 & 4;
         } else {
-            func_800327A0(arg0, 0x60000000);
+            func_800327A0(arg0, 0x40000000);
             temp_t8 = var_s1 & 4;
             sp20 = temp_t8;
             sp24 = (u32) (arg0->descriptor->packed << 7) >> 0x15;

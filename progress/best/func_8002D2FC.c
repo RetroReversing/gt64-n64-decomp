@@ -45,7 +45,6 @@ extern f32 D_800AB2F8;
 extern f32 D_800AB2FC;
 extern f32 D_800AB300;
 extern f32 D_800AB304;
-extern f64 D_800AB308;
 extern DemoRoot *D_800DB5D0;
 extern u16 D_800E8852;
 extern DemoRoot *D_801608E4;
@@ -88,7 +87,7 @@ void func_8002D2FC(void) {
     D_80162758[1].q60 = start;
     D_80162758[1].q5C = start;
     D_80162758[1].q54 = offset;
-    D_80162758[1].q64 = (f32)(D_800AB308 / ((f64)second - 200.0));
+    D_80162758[1].q64 = (f32)(90.0 / ((f64)second - 200.0));
     D_80162758[1].q70 = 0.0f;
     D_80162758[1].q6C = 1.0f;
     func_8003E1D4();

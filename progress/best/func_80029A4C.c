@@ -43,7 +43,6 @@ s32 func_80029A4C(void *arg0) {
             M2C_FIELD(arg0, u8 *, 0x2) = 16;
             M2C_FIELD(arg0, f32 *, 0x70) = finish_scale;
         }
-        return 0;
     }
     return 0;
 }
