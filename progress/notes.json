@@ -2822,15 +2822,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
  },
  {
-  "function": "func_80037368",
-  "text": "Profile probe: this saved C scores 1874 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2773 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949979.86506,
-  "score_before": 2773,
-  "score_after": 1874,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
- },
- {
   "function": "func_8002BAC4",
   "text": "Profile probe: this saved C scores 50 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7927,15 +7918,6 @@
   "score_before": 1725,
   "score_after": 1725,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
- },
- {
-  "function": "func_80037368",
-  "text": "Best C is the saved m2c draft (score 2913 rechecked). Target: if arg0 == 0.0 return 0.0 (bc1t to the return path). Otherwise it passes arg0 through in $f12 with no reload, puts a double 0.0 in $f14 and on the stack at 0x10, and stores D_800AB948 as two words at 0x18/0x1C. The result is divided by 4.0 (lui 0x4010). Tried: four-double prototype f64 func_800371F8(f64,f64,f64,f64) with 0.0, 0.0, D_800AB948 (3085, worse). The target also loads a 1.0 high word into a register that is then overwritten; unexplained. The m2c 1.875f/0.0f float args don't match the target's stores. Next step: untested, find the real callee prototype from its callers or guess_struct, then try (arg0, 0.0 in f14, stack double 0.0, stack D_800AB948).\nfour-double prototype func_800371F8(f64,f64,f64,f64) with arg0 pass-through\n3085 (worse than saved 2913)",
-  "by": "claude-haiku-178",
-  "created_at": 1798044688.698422,
-  "score_before": 2773,
-  "score_after": 2773,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
  },
  {
   "function": "func_8000F8A4",
@@ -16489,15 +16471,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ab7d9065e4560c607803dfe3580ba09f9e34c610cd7a20e0ead6cce5dd10242"
  },
  {
-  "function": "func_80037368",
-  "text": "Profile probe: this saved C scores 1874 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2773 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127399.290556,
-  "score_before": 2773,
-  "score_after": 1874,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
- },
- {
   "function": "func_8000F8A4",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 555 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 705 under its own settings (the saved C: 575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -21820,15 +21793,6 @@
   "score_before": 285,
   "score_after": 3850,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
- },
- {
-  "function": "func_80037368",
-  "text": "Profile probe: this saved C scores 1874 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2773 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288337.192082,
-  "score_before": 2773,
-  "score_after": 1874,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
  },
  {
   "function": "func_80015728",
@@ -30354,5 +30318,41 @@
   "created_at": 1798335576.249116,
   "score_before": 760,
   "score_after": 760
+ },
+ {
+  "function": "func_80037368",
+  "text": "Profile probe: this saved C scores 1874 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2773 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949979.86506,
+  "score_before": 2773,
+  "score_after": 1874,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
+ },
+ {
+  "function": "func_80037368",
+  "text": "Best C is the saved m2c draft (score 2913 rechecked). Target: if arg0 == 0.0 return 0.0 (bc1t to the return path). Otherwise it passes arg0 through in $f12 with no reload, puts a double 0.0 in $f14 and on the stack at 0x10, and stores D_800AB948 as two words at 0x18/0x1C. The result is divided by 4.0 (lui 0x4010). Tried: four-double prototype f64 func_800371F8(f64,f64,f64,f64) with 0.0, 0.0, D_800AB948 (3085, worse). The target also loads a 1.0 high word into a register that is then overwritten; unexplained. The m2c 1.875f/0.0f float args don't match the target's stores. Next step: untested, find the real callee prototype from its callers or guess_struct, then try (arg0, 0.0 in f14, stack double 0.0, stack D_800AB948).\nfour-double prototype func_800371F8(f64,f64,f64,f64) with arg0 pass-through\n3085 (worse than saved 2913)",
+  "by": "claude-haiku-178",
+  "created_at": 1798044688.698422,
+  "score_before": 2773,
+  "score_after": 2773,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
+ },
+ {
+  "function": "func_80037368",
+  "text": "Profile probe: this saved C scores 1874 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2773 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127399.290556,
+  "score_before": 2773,
+  "score_after": 1874,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
+ },
+ {
+  "function": "func_80037368",
+  "text": "Profile probe: this saved C scores 1874 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2773 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288337.192082,
+  "score_before": 2773,
+  "score_after": 1874,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
  }
 ]
