@@ -19,9 +19,7 @@ extern s16 D_8016090E;
 
 s32 func_8001B090(void) {
     s32 sp54;
-    s32 var_v0_2;
     s32 var_v0;
-    void *temp_v1;
 
     sp54 = 0;
     func_80015548();
@@ -47,26 +45,26 @@ s32 func_8001B090(void) {
         func_8000CD84(buffers.label, 0xF8, 0x20, 3, var_v0);
         func_8000CF80((s32)D_800AA994, 0x100, 0x20, 3, 9);
         func_8000CF80((s32)D_800AA998, 0xF2, 0x18, 0, 0);
-        var_v0_2 = *(s16 *)((u8 *)D_800DB5D0 + 0x150);
-        if (var_v0_2 < 0) {
-            var_v0_2 = 0;
+        var_v0 = *(s16 *)((u8 *)D_800DB5D0 + 0x150);
+        if (var_v0 < 0) {
+            var_v0 = 0;
         }
         func_80014660(-1);
         switch (D_80093790) {
         case 0:
-            sprintf(buffers.label, D_800AA99C, var_v0_2 + 1);
+            sprintf(buffers.label, D_800AA99C, var_v0 + 1);
             func_8000CD84(buffers.label, 0x18, 0x18, 0, 3);
             sprintf(buffers.label, D_800AA9A4, D_8015FC34);
             func_8000CD84(buffers.label, 0x40, 0x18, 0, 6);
             break;
         case 1:
-            sprintf(buffers.label, D_800AA9AC, var_v0_2 + 1);
+            sprintf(buffers.label, D_800AA9AC, var_v0 + 1);
             func_8000CD84(buffers.label, 0x18, 0x18, 0, 3);
             sprintf(buffers.label, D_800AA9B4, D_8015FC34);
             func_8000CD84(buffers.label, 0x46, 0x18, 0, 6);
             break;
         case 2:
-            sprintf(buffers.label, D_800AA9BC, var_v0_2 + 1);
+            sprintf(buffers.label, D_800AA9BC, var_v0 + 1);
             func_8000CD84(buffers.label, 0x18, 0x18, 0, 3);
             sprintf(buffers.label, D_800AA9C4, D_8015FC34);
             func_8000CD84(buffers.label, 0x4C, 0x18, 0, 6);
@@ -76,6 +74,8 @@ s32 func_8001B090(void) {
         func_8000CD84(buffers.time, 0x18, 0x20, 7, 3);
     }
  else {
+        void *temp_v1;
+
         temp_v1 = *(void **)((u8 *)D_800DB5D4 + 0xC);
         *(u8 *)((u8 *)temp_v1 + 0x121) |= *(u16 *)((u8 *)D_800DB5D0 + 0x22);
         D_8015FC30 &= ~*(u16 *)((u8 *)D_800DB5D0 + 0x22);
