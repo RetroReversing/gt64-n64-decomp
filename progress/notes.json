@@ -7801,15 +7801,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2ff935472870f678055cd6fe1c77037480272710a048ce6a43d91ae12fb26bbb"
  },
  {
-  "function": "func_80020F80",
-  "text": "Not matched. Best 2145 (revision fa80aeeed2125d29c09d; same pattern as func_80020EA4 and func_80020A88): `extern u8 *volatile D_800DB5D0;` plus direct field accesses. Remaining diff is the D_800DB5D4 address reuse: target stores it with %lo immediate, then rebuilds &D_800DB5D4 with lui+addiu for later loads, and the float loads are ordered differently. Next step: a sibling-level experiment on D_800DB5D4 declaration/access form, shared with func_80020EA4 and func_80020A88.",
-  "by": "claude-haiku-178",
-  "created_at": 1798048163.697481,
-  "score_before": 2240,
-  "score_after": 2145,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fd143d4089447516e5f4abf717cf3df0e3c40316feb4b93d54c610542a447106"
- },
- {
   "function": "func_8002105C",
   "text": "Not matched. Same family as func_80020A88/func_80020EA4/func_80020F80 (these are 1-to-1 copies with different constants). Best saved here is the pointer-to-global form at 2535 (rejected: the `void **pD4 = &D_800DB5D4` form reloads D_800DB5D4 per use and reorders the stores). Volatile D_800DB5D0 (2145 in the sibling) is the better base. Next step: use the sibling's best revision once it is recorded and try only the D_800DB5D4 access form; do not re-derive the struct layout.",
   "by": "claude-haiku-178",
@@ -7817,15 +7808,6 @@
   "score_before": 2240,
   "score_after": 2240,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c612d2a6da3b729d3b675b1273dbebd6bf35f3437997ca5e8b3106020a4e0aa"
- },
- {
-  "function": "func_80020F80",
-  "text": "Not matched. Best stays 2145 (revision fa80aeeed2125d29c09d). Tried: (1) `extern void *volatile D_800DB5D4;` gives 2145 with a different shape: the store becomes `sw ($v1)` after a full lui/addiu, reads use `lw ($v1)` x4. Same score, worse structure. (2) Reads through `void **pp = &D_800DB5D4;` gives 2145; the store still uses a fresh lui/addiu and the lw/lhu register chain is reordered. Neither reproduces the target's `sw $t7, %lo(D_800DB5D4)($at)` followed by a re-materialized lui/addiu $a0 for later reads. Same family as func_80020EA4 / func_80020A88 / func_8002105C. Next step: the target keeps the %lo store and rebuilds &D_800DB5D4 only after the jal. Try caching D_800DB5D0 in a local after sprintf and writing fields through that local, and check whether the D_800AADB4/B0 float loads are hoisted above the lhu sequence in the target.\nvolatile D_800DB5D4 and address-of-global read pointer variants\nboth 2145, same mismatch family; target keeps %lo store and re-materializes &D_800DB5D4 after jal",
-  "by": "claude-haiku-178",
-  "created_at": 1798048234.09899,
-  "score_before": 2145,
-  "score_after": 2145,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fd143d4089447516e5f4abf717cf3df0e3c40316feb4b93d54c610542a447106"
  },
  {
   "function": "func_8003FC80",
@@ -28521,5 +28503,23 @@
   "score_before": 525,
   "score_after": 45,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76ebc270ff22b0ead25fb099af5787120feab3f81171625eead05e3880eb82bd"
+ },
+ {
+  "function": "func_80020F80",
+  "text": "Not matched. Best 2145 (revision fa80aeeed2125d29c09d; same pattern as func_80020EA4 and func_80020A88): `extern u8 *volatile D_800DB5D0;` plus direct field accesses. Remaining diff is the D_800DB5D4 address reuse: target stores it with %lo immediate, then rebuilds &D_800DB5D4 with lui+addiu for later loads, and the float loads are ordered differently. Next step: a sibling-level experiment on D_800DB5D4 declaration/access form, shared with func_80020EA4 and func_80020A88.",
+  "by": "claude-haiku-178",
+  "created_at": 1798048163.697481,
+  "score_before": 2240,
+  "score_after": 2145,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fd143d4089447516e5f4abf717cf3df0e3c40316feb4b93d54c610542a447106"
+ },
+ {
+  "function": "func_80020F80",
+  "text": "Not matched. Best stays 2145 (revision fa80aeeed2125d29c09d). Tried: (1) `extern void *volatile D_800DB5D4;` gives 2145 with a different shape: the store becomes `sw ($v1)` after a full lui/addiu, reads use `lw ($v1)` x4. Same score, worse structure. (2) Reads through `void **pp = &D_800DB5D4;` gives 2145; the store still uses a fresh lui/addiu and the lw/lhu register chain is reordered. Neither reproduces the target's `sw $t7, %lo(D_800DB5D4)($at)` followed by a re-materialized lui/addiu $a0 for later reads. Same family as func_80020EA4 / func_80020A88 / func_8002105C. Next step: the target keeps the %lo store and rebuilds &D_800DB5D4 only after the jal. Try caching D_800DB5D0 in a local after sprintf and writing fields through that local, and check whether the D_800AADB4/B0 float loads are hoisted above the lhu sequence in the target.\nvolatile D_800DB5D4 and address-of-global read pointer variants\nboth 2145, same mismatch family; target keeps %lo store and re-materializes &D_800DB5D4 after jal",
+  "by": "claude-haiku-178",
+  "created_at": 1798048234.09899,
+  "score_before": 2145,
+  "score_after": 2145,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fd143d4089447516e5f4abf717cf3df0e3c40316feb4b93d54c610542a447106"
  }
 ]
