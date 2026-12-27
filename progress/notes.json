@@ -4478,15 +4478,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76988970105ca23b8c2637da2203b47a9baef9a66d72cfc1f50693c76a0fb86c"
  },
  {
-  "function": "func_80022B64",
-  "text": "Profile probe: this saved C scores 1780 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950050.397045,
-  "score_before": 4330,
-  "score_after": 1780,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6535df2c918126a6adf876f5c00ca618433397868c45020c383c84a92f15f7b6"
- },
- {
   "function": "func_800206EC",
   "text": "Profile probe: this saved C scores 95 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9761,14 +9752,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76988970105ca23b8c2637da2203b47a9baef9a66d72cfc1f50693c76a0fb86c"
  },
  {
-  "function": "func_80022B64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: best 1680 (76.3%) using the draft with the 0x48/0x68 choice written as if/else (the target's else arm has the extra b .L58). The draft as-is scores 1780. Not matched. Remaining: (1) register allocation (12 rows): the target loads D_800DB5D0 as a plain global (lui v0 / lw v0,%lo) but ours goes through a t1 base with addiu, and the target sets $a0 = &D_800DB5D4 before the bnez and stores through it; (2) the target's bnez to 0xb4 vs ours 0xc0 is the extra andi $t9 staged early in ours; (3) the lh of 0x160 uses a different register. Next step: read D_800DB5D0 directly as a typed global (e.g. extern s32 *D_800DB5D0) so the load is lw v0,%lo(D_800DB5D0); and store D_800DB5D4 through a local pointer &D_800DB5D4 taken before the branch.",
-  "by": "claude-haiku-178",
-  "created_at": 1798050874.83016,
-  "score_before": 4330,
-  "score_after": 4330
- },
- {
   "function": "func_80029930",
   "text": "Key finding: the target is built with -mips1 (no ldc1/sdc1; f64 field access is split into lwc1/swc1 pairs). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the C from the saved draft scores 1657, and the source below scores 1491 (79.0%), not a match. Best under this profile: `volatile f32 two; two = 2.0f; arg2 = arg2 / two;` keeps div.s and the sw $a2,0x48 slot (1491). Without volatile, `arg2 /= 2.0f` becomes mul.s by 0.5 (1657), and a plain local `half = 2.0f` gives 1516. Remaining diffs: register allocation across the f64 pair loads (lwc1 $f10/$f11 order), a 0x40 frame vs 0x3c spill slot, and an extra lwc1/swc1 pair for the constant spill. Tried under mips2 (compile_and_diff, project default): 5007, worse than saved 4587 (ldc1/sdc1 cannot match mips1 targets). Next step: run search_flags on this function with the mips1 profile, and try volatile only on the constant, or move the division after the first func_8004FD40 call, before any register-order work.\nido-5.3 -mips1 try_compiler with volatile divisor\n1491 (79.0%), best under mips1; saved mips2 best 4587 unchanged",
   "by": "claude-haiku-179",
@@ -12609,14 +12592,6 @@
   "score_after": 1180
  },
  {
-  "function": "func_80022B64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released before any compile, so nothing was tested here. The handoff's best is 1680 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (if/else for the 0x48/0x68 choice). Next step: the untested suggestion from the previous agent, declare D_800DB5D0 as a typed global so its load is a plain lw %lo, then re-check the register rows.",
-  "by": "claude-haiku-179",
-  "created_at": 1798057677.9104042,
-  "score_before": 4330,
-  "score_after": 4330
- },
- {
   "function": "func_8001B510",
   "text": "Stalled at 2485 (rechecked; saved 2115 is historical). Remaining diff is scheduling/placement, not logic: (1) target computes &D_800DB5D4 (lui $v1) before the `lw $t7,0xC($t6)` and stores in the jal delay slot; ours computes it after. (2) target hoists `lui $t9,%hi(D_8015FD18)` into the block before `beqz $t6` (branch offset 4 vs our 5). (3) addiu for func_8001AC8C/func_80028CD8 placed differently. Tried: m2c-style M2C_FIELD version (2485), struct-typed Ctl/Inner version (2485), void(*)(void) function-pointer typing (2485), try_local_repairs families (none better). Struct typing with f0/fC/f14/f20/f22/f0C/f123 offsets is confirmed correct (compiles, same instruction count except the lui placements).\nstruct-typed Ctl/Inner with void(*) function pointers\n2485 unchanged; diff is only lui/addiu placement and a hoisted lui $t9 for D_8015FD18",
   "by": "claude-haiku-178",
@@ -13762,14 +13737,6 @@
   "score_before": 1180,
   "score_after": 1180,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaf5955cfd9e58bddbf4e10ee697d0fbf6c9a714f62464901d8daa288ae426a2"
- },
- {
-  "function": "func_80022B64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: the handoff if/else C reproduces at 1680 (76.3%), not matched. Tried: (a) D_800DB5D0 declared as extern s32 * and indexed (D_800DB5D0[7]) with the if/else shape: 1780, same mismatch as the u8* version; (b) typed-global form with the func_8000CD84 call duplicated in both arms: 3545, worse. Remaining mismatch: target re-reads D_800DB5D0 with lui %hi + lw %lo(D_800DB5D0) at each use (x4, also after the call), while ours computes the address into t1 (addiu t1,t1,%lo) and reuses it. Target's else arm also has the extra b .L58 and the 0x48/0x68 register choice differs. Next step: find a source form that makes ido emit a fresh %lo load of the global at each use (e.g. a separate read for the final store to D_800DB5D0, or a field access not CSE'd across the call), then recheck the register rows.",
-  "by": "claude-haiku-178",
-  "created_at": 1798060198.276605,
-  "score_before": 4330,
-  "score_after": 4330
  },
  {
   "function": "func_80037680",
@@ -17733,15 +17700,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7c2aa492bc14279aa7909b58be4d314aa768629df44cc6b5e0b20f1d412611bf"
  },
  {
-  "function": "func_80022B64",
-  "text": "Profile probe: this saved C scores 1780 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127468.652906,
-  "score_before": 4330,
-  "score_after": 1780,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6535df2c918126a6adf876f5c00ca618433397868c45020c383c84a92f15f7b6"
- },
- {
   "function": "func_800042E8",
   "text": "Profile probe: this saved C scores 435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 2390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20534,14 +20492,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:815b6d806b6ea34069653b0f57cb9bfe53a1fe0ce763fe127306d97687bf7a2f"
  },
  {
-  "function": "func_80022B64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: best 1680 (76.3%) with the if/else selection of var_t0 (0x68 when the f64 field at 0x124 is 1.0, else 0x48). The default-then-override form scores 1780 and does not match the target's branch shape (target: bc1f plus an explicit b to the join). Remaining diffs: (1) the target reloads D_800DB5D0 each use as `lui $v0,%hi` + `lw $v0,%lo(D_800DB5D0)($v0)` (four times), while mine inserts an `addiu $t1,$t1,%lo(...)` and loads through a register; (2) the `D_800DB5D4` store uses `lui $a0,%hi` + `addiu` in the target, mine folds `%lo` into the sw; (3) register assignment of the lh 0x160 load (target t9, mine t8). Next step: express the D_800DB5D4 store as a separate statement before the first read of D_800DB5D0 and read the context pointer into a local at the top, then compare (1) again.",
-  "by": "claude-haiku-178",
-  "created_at": 1798153156.544141,
-  "score_before": 4330,
-  "score_after": 4330
- },
- {
   "function": "func_8001AF4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the handoff C scores 1435 (82.3%). Frame and branch structure match; the 47 remaining rows are register assignment (for example the D_800DB5D0 address goes to a3 where the target uses v1, and the sub/obj pointer load uses v0 where the target uses t1). Reordering the locals (idx/sub/obj) gives the same 1435, so declaration order alone does not change the allocation. Also off: the target places `lui a1,%hi(D_8015FC30)` before the func_8001A568 call's arguments and branches to .L104 where mine goes to .L110 (the else-if join). Next step: try the else-if as a nested if (not else-if) so the join block moves, and write the D_800DB5D0 reads through one local pointer taken at the top, then compare the register rows again.",
   "by": "claude-haiku-178",
@@ -20850,14 +20800,6 @@
   "score_after": 7332
  },
  {
-  "function": "func_80022B64",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. try_compiler ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 on the handoff C (if/else var_t0): 1680 (76.3%), 12 regalloc, 6 operand. Remaining diffs: target loads D_800DB5D0 once as `lui $v0,%hi; lw $v0,%lo($v0)` and reuses $v0 for the 0x1c/0xc/0x160 field loads; mine computes `lui; addiu; lw` (extra addiu) and spills to $t0. Target's D_800DB5D4 store is `lui $a0,%hi; sw $v1,%lo via $a0` order. Tried: caching D_800DB5D0 in a local `u8 *g` -> score 2737 (worse, frame 0x30 with spills). Target frame is 0x20 with ra at 0x1c. Next step: keep the handoff C (1680) and try ordering the D_800DB5D4 store before the 0x124 compare, and the `var_t0` ternary as `s32 var_t0 = (cond) ? 0x68 : 0x48` under ido-5.3 to match the target branch `bnez $t6,0xb4`.",
-  "by": "claude-haiku-179",
-  "created_at": 1798153748.149647,
-  "score_before": 4330,
-  "score_after": 4330
- },
- {
   "function": "func_801B8A08",
   "text": "Not matched. Under ido-5.3 -O2 -mips1 (try_compiler, diagnostic) the extern-symbol C scores 4060 (74.6%). The literal-address version scores 3568. Under the function's own profile the saved C scores 9475, and that is where this claim's compile budget ran out. Tried this session (all ido-5.3, not recorded as attempts): (1) k read directly as D_801CB090 inside the if block instead of hoisted: 4659, frame drops to 0xe8 vs target 0xf8; (2) a local `f64 one = 1.0` in place of the literal: 4064, no real change. Remaining differences: (a) the target's frame is 0xf8, and it saves f20-f25 with swc1 (single-word saves); ours uses sdc1 and has 0x100; (b) the target loads the double 1.0 (lui $at,0x3ff0; mtc1 into f23, low word zero in f22) before it loads k (lwc1 f21/f20 from 0x801CB090/94), and ours loads k first; (c) the target's literal lui/addiu pairs (0x801c/0x16d4, 0x8016/-0x3b4) are rendered as %hi/%lo by the extern version; those are rendering only. Next step: try an 8-byte-smaller frame by moving the struct copies `a` and `b` into one local, or by making `a` and `b` a single array of two Tbl structs, then compare the order of the 1.0 and k loads under ido-5.3.",
   "by": "claude-haiku-178",
@@ -20987,15 +20929,6 @@
   "score_before": 7332,
   "score_after": 6179,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f3755cd84ac4b2d0389ac1f327b35f04cc7939361bac716f9b615b23798bdaf"
- },
- {
-  "function": "func_80022B64",
-  "text": "Released without a match (claude-haiku-178). Own-profile score improved 4330 -> 3890 (candidate revision 9551f3a8df462a5d7ea5, the M2C_FIELD form). Probe under ido-5.3 -O2 -mips1 is 1680 for the if/else var_t0 form. Open differences: the target reads D_800DB5D0 once as lui/lw %lo and reuses $v0 for the 0x1c, 0xc and 0x160 loads; the candidate adds an addiu after the lui and re-reads through $t1. The branch shape also differs: the target uses bnez to skip the block and then an explicit b, while the candidate uses bnel.\nNext step: declare D_800DB5D0 as a struct pointer (fields at 0x1c, 0xc, 0x120, 0x160) so the loads become lw %lo through $v0, then compare the first mismatch under ido-5.3.",
-  "by": "claude-haiku-178",
-  "created_at": 1798154112.315229,
-  "score_before": 4330,
-  "score_after": 3890,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6535df2c918126a6adf876f5c00ca618433397868c45020c383c84a92f15f7b6"
  },
  {
   "function": "func_800236FC",
@@ -22360,15 +22293,6 @@
   "score_before": 6230,
   "score_after": 4755,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1fa3336892dc303ca843d5cd4ad247239d11f64686878dae1379e6a7ff2f6f5d"
- },
- {
-  "function": "func_80022B64",
-  "text": "Profile probe: this saved C scores 1680 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288452.708533,
-  "score_before": 3890,
-  "score_after": 1680,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6535df2c918126a6adf876f5c00ca618433397868c45020c383c84a92f15f7b6"
  },
  {
   "function": "func_80017D5C",
@@ -30833,5 +30757,81 @@
   "score_before": 2540,
   "score_after": 730,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec71e17788d8f66ce08a6c7c076a25018358d4dcdc2847c49f908c0379c198a4"
+ },
+ {
+  "function": "func_80022B64",
+  "text": "Profile probe: this saved C scores 1780 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950050.397045,
+  "score_before": 4330,
+  "score_after": 1780,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6535df2c918126a6adf876f5c00ca618433397868c45020c383c84a92f15f7b6"
+ },
+ {
+  "function": "func_80022B64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: best 1680 (76.3%) using the draft with the 0x48/0x68 choice written as if/else (the target's else arm has the extra b .L58). The draft as-is scores 1780. Not matched. Remaining: (1) register allocation (12 rows): the target loads D_800DB5D0 as a plain global (lui v0 / lw v0,%lo) but ours goes through a t1 base with addiu, and the target sets $a0 = &D_800DB5D4 before the bnez and stores through it; (2) the target's bnez to 0xb4 vs ours 0xc0 is the extra andi $t9 staged early in ours; (3) the lh of 0x160 uses a different register. Next step: read D_800DB5D0 directly as a typed global (e.g. extern s32 *D_800DB5D0) so the load is lw v0,%lo(D_800DB5D0); and store D_800DB5D4 through a local pointer &D_800DB5D4 taken before the branch.",
+  "by": "claude-haiku-178",
+  "created_at": 1798050874.83016,
+  "score_before": 4330,
+  "score_after": 4330
+ },
+ {
+  "function": "func_80022B64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released before any compile, so nothing was tested here. The handoff's best is 1680 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (if/else for the 0x48/0x68 choice). Next step: the untested suggestion from the previous agent, declare D_800DB5D0 as a typed global so its load is a plain lw %lo, then re-check the register rows.",
+  "by": "claude-haiku-179",
+  "created_at": 1798057677.9104042,
+  "score_before": 4330,
+  "score_after": 4330
+ },
+ {
+  "function": "func_80022B64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: the handoff if/else C reproduces at 1680 (76.3%), not matched. Tried: (a) D_800DB5D0 declared as extern s32 * and indexed (D_800DB5D0[7]) with the if/else shape: 1780, same mismatch as the u8* version; (b) typed-global form with the func_8000CD84 call duplicated in both arms: 3545, worse. Remaining mismatch: target re-reads D_800DB5D0 with lui %hi + lw %lo(D_800DB5D0) at each use (x4, also after the call), while ours computes the address into t1 (addiu t1,t1,%lo) and reuses it. Target's else arm also has the extra b .L58 and the 0x48/0x68 register choice differs. Next step: find a source form that makes ido emit a fresh %lo load of the global at each use (e.g. a separate read for the final store to D_800DB5D0, or a field access not CSE'd across the call), then recheck the register rows.",
+  "by": "claude-haiku-178",
+  "created_at": 1798060198.276605,
+  "score_before": 4330,
+  "score_after": 4330
+ },
+ {
+  "function": "func_80022B64",
+  "text": "Profile probe: this saved C scores 1780 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127468.652906,
+  "score_before": 4330,
+  "score_after": 1780,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6535df2c918126a6adf876f5c00ca618433397868c45020c383c84a92f15f7b6"
+ },
+ {
+  "function": "func_80022B64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: best 1680 (76.3%) with the if/else selection of var_t0 (0x68 when the f64 field at 0x124 is 1.0, else 0x48). The default-then-override form scores 1780 and does not match the target's branch shape (target: bc1f plus an explicit b to the join). Remaining diffs: (1) the target reloads D_800DB5D0 each use as `lui $v0,%hi` + `lw $v0,%lo(D_800DB5D0)($v0)` (four times), while mine inserts an `addiu $t1,$t1,%lo(...)` and loads through a register; (2) the `D_800DB5D4` store uses `lui $a0,%hi` + `addiu` in the target, mine folds `%lo` into the sw; (3) register assignment of the lh 0x160 load (target t9, mine t8). Next step: express the D_800DB5D4 store as a separate statement before the first read of D_800DB5D0 and read the context pointer into a local at the top, then compare (1) again.",
+  "by": "claude-haiku-178",
+  "created_at": 1798153156.544141,
+  "score_before": 4330,
+  "score_after": 4330
+ },
+ {
+  "function": "func_80022B64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. try_compiler ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 on the handoff C (if/else var_t0): 1680 (76.3%), 12 regalloc, 6 operand. Remaining diffs: target loads D_800DB5D0 once as `lui $v0,%hi; lw $v0,%lo($v0)` and reuses $v0 for the 0x1c/0xc/0x160 field loads; mine computes `lui; addiu; lw` (extra addiu) and spills to $t0. Target's D_800DB5D4 store is `lui $a0,%hi; sw $v1,%lo via $a0` order. Tried: caching D_800DB5D0 in a local `u8 *g` -> score 2737 (worse, frame 0x30 with spills). Target frame is 0x20 with ra at 0x1c. Next step: keep the handoff C (1680) and try ordering the D_800DB5D4 store before the 0x124 compare, and the `var_t0` ternary as `s32 var_t0 = (cond) ? 0x68 : 0x48` under ido-5.3 to match the target branch `bnez $t6,0xb4`.",
+  "by": "claude-haiku-179",
+  "created_at": 1798153748.149647,
+  "score_before": 4330,
+  "score_after": 4330
+ },
+ {
+  "function": "func_80022B64",
+  "text": "Released without a match (claude-haiku-178). Own-profile score improved 4330 -> 3890 (candidate revision 9551f3a8df462a5d7ea5, the M2C_FIELD form). Probe under ido-5.3 -O2 -mips1 is 1680 for the if/else var_t0 form. Open differences: the target reads D_800DB5D0 once as lui/lw %lo and reuses $v0 for the 0x1c, 0xc and 0x160 loads; the candidate adds an addiu after the lui and re-reads through $t1. The branch shape also differs: the target uses bnez to skip the block and then an explicit b, while the candidate uses bnel.\nNext step: declare D_800DB5D0 as a struct pointer (fields at 0x1c, 0xc, 0x120, 0x160) so the loads become lw %lo through $v0, then compare the first mismatch under ido-5.3.",
+  "by": "claude-haiku-178",
+  "created_at": 1798154112.315229,
+  "score_before": 4330,
+  "score_after": 3890,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6535df2c918126a6adf876f5c00ca618433397868c45020c383c84a92f15f7b6"
+ },
+ {
+  "function": "func_80022B64",
+  "text": "Profile probe: this saved C scores 1680 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3890 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288452.708533,
+  "score_before": 3890,
+  "score_after": 1680,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6535df2c918126a6adf876f5c00ca618433397868c45020c383c84a92f15f7b6"
  }
 ]
