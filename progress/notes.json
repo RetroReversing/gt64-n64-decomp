@@ -30461,15 +30461,6 @@
   "score_after": 644
  },
  {
-  "function": "func_801A9CC0",
-  "text": "Saved 1345\u2192785\u2192140 replacing absolute 0x80162CA0 reads with linked symbol in both branches; staged signed 0x80162CE0 load in temp_v0 gave 10. Two remaining register rows: target lh/addiu use t6, candidate v0. Distinct local for value also scored 10. Existing draft has pointer/integer warnings and one numeric overlay read; standalone export requires symbol cleanup.",
-  "by": "manual-a280b94df4de4c67",
-  "created_at": 1798338315.638322,
-  "score_before": 785,
-  "score_after": 10,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9dcccfa230ce997424187e50144961d20f8c7c9058001672f195d944794eee1d"
- },
- {
   "function": "func_80034A7C",
   "text": "Saved 605\u2192200 (attempt 395136999583), IDO 5.3 -O2 -mips1. All 59 reachable instructions and jump-table data now exact. Verified all three helpers expect (void *, u16); forwarding the untouched incoming argument in a0 and passing the decremented index in a1 restores the real ABI. Load the child index through the immediately published global and switch directly on the indexed halfword. The ABI-only form scored 605, published global readback with local switch discriminator 240, and direct switch 200. The sole discrepancy is the unreachable bare return pair at 0x80034B68/0x80034B6C.\n\nBoundary report pending at 0x80034B68. The native switch and real epilogue cannot reach this pair. The boundary packet listed no reference, an independent scan of 122072 mapped instruction words found no direct edges, and a whole-ROM scan found no aligned absolute pointer to either address. Computed references remain unresolved. Consider a mapped split preserving both words if reviewing this report. No layout change applied.",
   "by": "manual-4efa2a4ce3b74448",
@@ -30807,5 +30798,14 @@
   "score_before": 540,
   "score_after": 410,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b1486f446204f41cfb364fa5d1e4804cfa1a29d4d36081412a49410ca94e11cb"
+ },
+ {
+  "function": "func_801A9CC0",
+  "text": "Saved 1345\u2192785\u2192140 replacing absolute 0x80162CA0 reads with linked symbol in both branches; staged signed 0x80162CE0 load in temp_v0 gave 10. Two remaining register rows: target lh/addiu use t6, candidate v0. Distinct local for value also scored 10. Existing draft has pointer/integer warnings and one numeric overlay read; standalone export requires symbol cleanup.",
+  "by": "manual-a280b94df4de4c67",
+  "created_at": 1798338315.638322,
+  "score_before": 785,
+  "score_after": 10,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9dcccfa230ce997424187e50144961d20f8c7c9058001672f195d944794eee1d"
  }
 ]

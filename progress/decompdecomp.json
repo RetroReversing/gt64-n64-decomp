@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798339978.284398,
- "revision": 2189,
+ "saved_at": 1798340076.906429,
+ "revision": 2190,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -12954,6 +12954,21 @@
    "timeout": 20,
    "function": "func_801AA134",
    "vram": 2149228852
+  },
+  "848064:2149227712": {
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips1",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "function": "func_801A9CC0",
+   "vram": 2149227712
   }
  },
  "instructions": "",
@@ -13501,7 +13516,8 @@
   "code_801BCFC0": "common_code_801BCFC0.h",
   "code_801B3990": "common_code_801B3990.h",
   "code_801BDBE4": "common_code_801BDBE4.h",
-  "code_801AA134": "common_code_801AA134.h"
+  "code_801AA134": "common_code_801AA134.h",
+  "code_801A9CC0": "common_code_801A9CC0.h"
  },
  "functions": {
   "main": {
@@ -21786,8 +21802,8 @@
   },
   "func_801A9CC0": {
    "vram": 2149227712,
-   "best_score": 10,
-   "best_by": "manual-a280b94df4de4c67"
+   "matched_by": "manual-1e8d74ab10c7413b",
+   "readable": false
   },
   "func_801A9DB8": {
    "vram": 2149227960,
