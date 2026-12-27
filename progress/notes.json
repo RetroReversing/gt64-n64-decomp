@@ -2984,15 +2984,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1e7f63eea03ca87df198c48308dc525bcdd5741158e6dcea01666049fd6acf3c"
  },
  {
-  "function": "func_800446B0",
-  "text": "Profile probe: this saved C scores 275 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949985.926052,
-  "score_before": 635,
-  "score_after": 275,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67d9df8483892f65b0e2ea1a1d6d3800cdad44f0d6e4a7f17c773e61e9f2fa64"
- },
- {
   "function": "func_8003E584",
   "text": "Profile probe: this saved C scores 425 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7219,15 +7210,6 @@
   "score_before": 1323,
   "score_after": 986,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:04e0ee8dd0b009d85372404b5659d5985783af66c95a713691bacda78bfbd563"
- },
- {
-  "function": "func_800446B0",
-  "text": "Loop over 4 entries of 0x18 bytes at D_8019A2E0: if ((u32)entry[0] >> 28) != 0 then entry[1]=0, entry[2]=0, func_80043BFC(0, i). Best 575 (82.5%): do/while with var_s0 = var_s0+1; temp_t9 = var_s0 & 0xFFFF; var_s0 = temp_t9. Tried a for-loop with u16 i (725, worse) and the original draft (635). Remaining diff: target uses beqz with nop in delay slot and keeps the increment after the if join; ours puts the addiu in a beql delay slot. Next step: make the join not hoistable, e.g. move the increment into the loop head or use a separate u16 counter for the andi.",
-  "by": "claude-haiku-178",
-  "created_at": 1798033633.800981,
-  "score_before": 635,
-  "score_after": 575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67d9df8483892f65b0e2ea1a1d6d3800cdad44f0d6e4a7f17c773e61e9f2fa64"
  },
  {
   "function": "func_80043340",
@@ -16541,15 +16523,6 @@
   "score_before": 986,
   "score_after": 3,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:04e0ee8dd0b009d85372404b5659d5985783af66c95a713691bacda78bfbd563"
- },
- {
-  "function": "func_800446B0",
-  "text": "Profile probe: this saved C scores 75 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127403.6122508,
-  "score_before": 575,
-  "score_after": 75,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67d9df8483892f65b0e2ea1a1d6d3800cdad44f0d6e4a7f17c773e61e9f2fa64"
  },
  {
   "function": "func_80010188",
@@ -28012,14 +27985,6 @@
   "score_after": 300
  },
  {
-  "function": "func_800446B0",
-  "text": "Reconfirmed saved score 75 under current IDO 5.3 -O2 -mips1. Existing all-family proof scored 60 only with redundant temp_t9=var_s0 after the reverse copy; diagnostic scaffolding, not submitted. 219 further children did not improve that 60. A meaningful u16 do-while counter with increment scored 440. Proof generated repeated fmt.rs ParseIntError panics, but exited successfully. No source/profile change.",
-  "by": "manual-5a3545c2096c41bf",
-  "created_at": 1798325418.035466,
-  "score_before": 575,
-  "score_after": 575
- },
- {
   "function": "func_800298B8",
   "text": "Saved faithful 480 -> 185 under the current IDO 5.3 -O2 -mips1 profile. prove_chain scored 135 children with no improvement; setup warned some Rust-only families missing. Ternary return scored 185 unchanged. Remaining: target hoists sub.s before branch, zeroes f0 in false arm, stack adjust in jr slot; candidate subtracts inside arm, zeroes f2 and moves to f0 in jr slot.",
   "by": "manual-8bd39b7bdbe1457e",
@@ -30354,5 +30319,40 @@
   "score_before": 2773,
   "score_after": 1874,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
+ },
+ {
+  "function": "func_800446B0",
+  "text": "Profile probe: this saved C scores 275 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 635 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949985.926052,
+  "score_before": 635,
+  "score_after": 275,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67d9df8483892f65b0e2ea1a1d6d3800cdad44f0d6e4a7f17c773e61e9f2fa64"
+ },
+ {
+  "function": "func_800446B0",
+  "text": "Loop over 4 entries of 0x18 bytes at D_8019A2E0: if ((u32)entry[0] >> 28) != 0 then entry[1]=0, entry[2]=0, func_80043BFC(0, i). Best 575 (82.5%): do/while with var_s0 = var_s0+1; temp_t9 = var_s0 & 0xFFFF; var_s0 = temp_t9. Tried a for-loop with u16 i (725, worse) and the original draft (635). Remaining diff: target uses beqz with nop in delay slot and keeps the increment after the if join; ours puts the addiu in a beql delay slot. Next step: make the join not hoistable, e.g. move the increment into the loop head or use a separate u16 counter for the andi.",
+  "by": "claude-haiku-178",
+  "created_at": 1798033633.800981,
+  "score_before": 635,
+  "score_after": 575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67d9df8483892f65b0e2ea1a1d6d3800cdad44f0d6e4a7f17c773e61e9f2fa64"
+ },
+ {
+  "function": "func_800446B0",
+  "text": "Profile probe: this saved C scores 75 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 575 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127403.6122508,
+  "score_before": 575,
+  "score_after": 75,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67d9df8483892f65b0e2ea1a1d6d3800cdad44f0d6e4a7f17c773e61e9f2fa64"
+ },
+ {
+  "function": "func_800446B0",
+  "text": "Reconfirmed saved score 75 under current IDO 5.3 -O2 -mips1. Existing all-family proof scored 60 only with redundant temp_t9=var_s0 after the reverse copy; diagnostic scaffolding, not submitted. 219 further children did not improve that 60. A meaningful u16 do-while counter with increment scored 440. Proof generated repeated fmt.rs ParseIntError panics, but exited successfully. No source/profile change.",
+  "by": "manual-5a3545c2096c41bf",
+  "created_at": 1798325418.035466,
+  "score_before": 575,
+  "score_after": 575
  }
 ]
