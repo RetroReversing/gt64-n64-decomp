@@ -7418,15 +7418,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c129e9654c9bec2cc8970812bd2d0a3aa9fd21c6f3b9b7609439dba7456f3302"
  },
  {
-  "function": "func_80046C60",
-  "text": "Best saved: 560 (88.8%), pointer-chain version: p1 = ptr+1 stored to 0x60 before the branch; b1 = *p1; p2 = p1+1; tail reads *p2. Remaining diff is register allocation only: target keeps const 1 in $a2 across the loop (sh $a2 in else arm), count in $t8/$t9, ptr in $v1, p1 in $t1. Tried: declaration reordering (no change), swapped if arms to b0<0x80 first (2190, worse), count via temp (no change), try_local_repairs timed out with no submission. Next step: force the const 1 into a long-lived local declared before the loop to reproduce the $a2 hoist; untested.",
-  "by": "claude-haiku-179",
-  "created_at": 1798035470.861362,
-  "score_before": 855,
-  "score_after": 560,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0d50c37d6fbc4b4d92d27e0794c3580c39efb1d7ed7697970ba80ed95b5a7da"
- },
- {
   "function": "func_80043114",
   "text": "Under ido-5.3 -O2 -mips1 (try_compiler, not recorded) the current C scores 190 (96.6%); under the project ido-7.1 -mips2 it scores 1245 (saved). The mips1 branch layout (plain beqz/b with delay-slot addiu) matches the target, so -mips1 looks like the right profile for this function. Remaining mismatch under mips1: target keeps const 1 in $s0 for both D_8019A088/D_8019A08A stores and flag (=1 / =0) in $s1; the sltu $v0,$zero,$s1 + beqz $v0 test on flag is missing (ours does beqz $s0 directly); 'u32 flag' and 'if (flag > 0)' gave the same 190. Tried: s32 flag (385), flag set to 0 then 1 (545), u32 flag (190). Next step: find a source form that materialises (flag != 0) as sltu (e.g. a boolean expression stored in a temp), or check whether the loop's (u32)entry[0x60]>>31 and the i*0x1C index change the register pick.",
   "by": "claude-haiku-179",
@@ -28915,15 +28906,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
  },
  {
-  "function": "func_80046C60",
-  "text": "Profile probe: this saved C scores 265 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 1175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328792.0208151,
-  "score_before": 1175,
-  "score_after": 265,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0d50c37d6fbc4b4d92d27e0794c3580c39efb1d7ed7697970ba80ed95b5a7da"
- },
- {
   "function": "func_801B3138",
   "text": "Profile probe: this saved C scores 830 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31455,15 +31437,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
  },
  {
-  "function": "func_80046C60",
-  "text": "Saved 1175 to 1045, attempt 395136999784 under active IDO 5.3 -O2 -mips1. Typed cursor state and direct cursor postincrement preserve all three cursor publications on the wide case; inherited C erroneously went back to cursor + 1 after reading the third byte. Separate count-- and branch on updated count plus shared first/second byte local give diagnostic 75 under IDO 7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, trial 572798afb3fecda19a7c. Same 50 instructions with 15 register-only rows. Remaining register differences center on high-byte mask/shift and final read, long-lived 1, and latch limit load. Active profile preserved.",
-  "by": "manual-a38ae3e60d4d449d",
-  "created_at": 1798346191.98868,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0d50c37d6fbc4b4d92d27e0794c3580c39efb1d7ed7697970ba80ed95b5a7da"
- },
- {
   "function": "func_80032E94",
   "text": "Saved 2132\u2192322, attempt 395136999785, with IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Typed the 8-byte table slots and 6-byte track marker rows, corrected probability to native halfword at row+4, and used one no-argument SDK guRandom draw with signed remainder by 100. Preserved native double comparison, signed narrow marker difference, and both observable stores when a track entry wraps. Explicit advance/retreat local staging restores native branch delay scheduling. Fully typed single next temporary 547, captured owner 347, scoped distinct next temporaries 322 with maintained staging. -O3 ties on equivalent tested source, no profile change. 108/108 instructions and remaining register/stack layout differences plus early address/load scheduling. Frame remains 0x30 vs target 0x20 and halfword crosses call at sp+0x1C vs native sp+0x1A.",
   "by": "manual-18fce917f3c042b4",
@@ -31775,5 +31748,32 @@
   "score_before": 2008,
   "score_after": 1543,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6aff7b3f8b2ec7c6fe6646276a24eaf4f5895cc22e4676b22847d8fd02e5e8df"
+ },
+ {
+  "function": "func_80046C60",
+  "text": "Best saved: 560 (88.8%), pointer-chain version: p1 = ptr+1 stored to 0x60 before the branch; b1 = *p1; p2 = p1+1; tail reads *p2. Remaining diff is register allocation only: target keeps const 1 in $a2 across the loop (sh $a2 in else arm), count in $t8/$t9, ptr in $v1, p1 in $t1. Tried: declaration reordering (no change), swapped if arms to b0<0x80 first (2190, worse), count via temp (no change), try_local_repairs timed out with no submission. Next step: force the const 1 into a long-lived local declared before the loop to reproduce the $a2 hoist; untested.",
+  "by": "claude-haiku-179",
+  "created_at": 1798035470.861362,
+  "score_before": 855,
+  "score_after": 560,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0d50c37d6fbc4b4d92d27e0794c3580c39efb1d7ed7697970ba80ed95b5a7da"
+ },
+ {
+  "function": "func_80046C60",
+  "text": "Profile probe: this saved C scores 265 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 1175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328792.0208151,
+  "score_before": 1175,
+  "score_after": 265,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0d50c37d6fbc4b4d92d27e0794c3580c39efb1d7ed7697970ba80ed95b5a7da"
+ },
+ {
+  "function": "func_80046C60",
+  "text": "Saved 1175 to 1045, attempt 395136999784 under active IDO 5.3 -O2 -mips1. Typed cursor state and direct cursor postincrement preserve all three cursor publications on the wide case; inherited C erroneously went back to cursor + 1 after reading the third byte. Separate count-- and branch on updated count plus shared first/second byte local give diagnostic 75 under IDO 7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, trial 572798afb3fecda19a7c. Same 50 instructions with 15 register-only rows. Remaining register differences center on high-byte mask/shift and final read, long-lived 1, and latch limit load. Active profile preserved.",
+  "by": "manual-a38ae3e60d4d449d",
+  "created_at": 1798346191.98868,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0d50c37d6fbc4b4d92d27e0794c3580c39efb1d7ed7697970ba80ed95b5a7da"
  }
 ]

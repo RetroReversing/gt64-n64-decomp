@@ -11,7 +11,6 @@ typedef struct {
 
 void func_80046C60(CursorState *state) {
     u8 byte;
-    u8 final;
     u16 high;
 
     if (state->position < state->limit) {
@@ -26,8 +25,7 @@ void func_80046C60(CursorState *state) {
                     if (byte >= 0x80) {
                         high = (byte & 0x7F) << 8;
                         state->count = high;
-                        final = *state->cursor++;
-                        state->count = high + final + 2;
+                        state->count += *state->cursor++ + 2;
                     } else {
                         state->count = byte + 2;
                     }
