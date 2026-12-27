@@ -3497,15 +3497,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8ec0c555e91f515c9c3cb4d8cb5417ef2e1b6e055575af0418a939539ca645b0"
  },
  {
-  "function": "func_800380A0",
-  "text": "Profile probe: this saved C scores 815 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950008.319954,
-  "score_before": 1105,
-  "score_after": 815,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4257f827774ad64b395a0035f727628daba403a8a0c14fafbd4b6d9ca7345738"
- },
- {
   "function": "func_8002C008",
   "text": "Profile probe: this saved C scores 687 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2612 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8610,15 +8601,6 @@
   "score_before": 150,
   "score_after": 130,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3c2578f457b7a55d128a092726bdba88c1f552f4b4342a771deb97219b351cf6"
- },
- {
-  "function": "func_800380A0",
-  "text": "Not matched. Best 815 under ido-7.1 -O2 -mips1 (trial e8488d633df3add39d1d, revision fe0da7f174dad2f2056e); 1510 under project -mips2. Target uses -mips1-style lw/lbu. Remaining diff: target re-materializes &D_800DB5D4 (lui+addiu) before each access and keeps temp in $t7 while the store uses $v0 as address; ours CSEs the address into $at. Tried: u8* temp with reloaded global (1510, no change); struct-record repair (variant 3, same score); base-pointer repair (variant 2, same score); *(void**)&D_800DB5D4 cast under mips1 (815, no change). Next step: try declaring D_800DB5D4 as a struct pointer (not void*) under -mips1 with compiler_experiments, so the field loads use the struct type.",
-  "by": "claude-haiku-179",
-  "created_at": 1798046865.817434,
-  "score_before": 1105,
-  "score_after": 1105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4257f827774ad64b395a0035f727628daba403a8a0c14fafbd4b6d9ca7345738"
  },
  {
   "function": "func_80020140",
@@ -28474,15 +28456,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
  },
  {
-  "function": "func_800380A0",
-  "text": "Profile probe: this saved C scores 815 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 1110 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328778.400716,
-  "score_before": 1110,
-  "score_after": 815,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4257f827774ad64b395a0035f727628daba403a8a0c14fafbd4b6d9ca7345738"
- },
- {
   "function": "func_8002840C",
   "text": "Profile probe: this saved C scores 134 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 414 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29974,14 +29947,6 @@
   "score_after": 135
  },
  {
-  "function": "func_800380A0",
-  "text": "App retained alternate diagnostic 7ffa66fe7b14f1078300 at 10 under IDO 7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Active historical score stays 1110. Recovered alternate 815. Direct typed child publication and guard readback, verified void matrix helper, and an unsigned-byte setup helper reduce the score to 10. The final draw helper receives 0\u20133 via the promoted integer argument; target callee uses the incoming word only for a halfword store. A promotion-only declaration and explicit s32 tied 10. The independently recovered s16 declaration scored 405 by adding sign-extension instructions. u16/u8 variants scored 255 due extra masking. The target has not t5,a0 and andi a0,t5,3 in the jal delay slot, while the best has not a0,a0 and andi a0,a0,3. Explicit loaded locals and staged complement scored 60 or higher. Debug-profile best was 450. Volatile child views scored 80 or 215, and staged address local started 520 then typed_draft reached 10. IDO5.3 best 305. No profile applied; use get_compiler_trial to recover the candidate.",
-  "by": "manual-7bb66169a7f641cb",
-  "created_at": 1798336693.805647,
-  "score_before": 1105,
-  "score_after": 1105
- },
- {
   "function": "func_80029A4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved 317 has signed 1 << (u16 index - 1), potentially undefined count/sign. All-family candidate 12 retains this UB and was not saved. Defined 1U << ((u32)temp_a2 & 31) scores 642. Target passes incoming a1 through to func_80027DE0 without setting it; matched callers appear one-arg, so caller/callee ABI needs evidence before changing. Candidate also has redundant byte stores: verify target semantics.",
   "by": "manual-2ba62e5f74844d0e",
@@ -30807,5 +30772,40 @@
   "score_before": 140,
   "score_after": 5345,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
+ },
+ {
+  "function": "func_800380A0",
+  "text": "Profile probe: this saved C scores 815 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950008.319954,
+  "score_before": 1105,
+  "score_after": 815,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4257f827774ad64b395a0035f727628daba403a8a0c14fafbd4b6d9ca7345738"
+ },
+ {
+  "function": "func_800380A0",
+  "text": "Not matched. Best 815 under ido-7.1 -O2 -mips1 (trial e8488d633df3add39d1d, revision fe0da7f174dad2f2056e); 1510 under project -mips2. Target uses -mips1-style lw/lbu. Remaining diff: target re-materializes &D_800DB5D4 (lui+addiu) before each access and keeps temp in $t7 while the store uses $v0 as address; ours CSEs the address into $at. Tried: u8* temp with reloaded global (1510, no change); struct-record repair (variant 3, same score); base-pointer repair (variant 2, same score); *(void**)&D_800DB5D4 cast under mips1 (815, no change). Next step: try declaring D_800DB5D4 as a struct pointer (not void*) under -mips1 with compiler_experiments, so the field loads use the struct type.",
+  "by": "claude-haiku-179",
+  "created_at": 1798046865.817434,
+  "score_before": 1105,
+  "score_after": 1105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4257f827774ad64b395a0035f727628daba403a8a0c14fafbd4b6d9ca7345738"
+ },
+ {
+  "function": "func_800380A0",
+  "text": "Profile probe: this saved C scores 815 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 1110 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328778.400716,
+  "score_before": 1110,
+  "score_after": 815,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4257f827774ad64b395a0035f727628daba403a8a0c14fafbd4b6d9ca7345738"
+ },
+ {
+  "function": "func_800380A0",
+  "text": "App retained alternate diagnostic 7ffa66fe7b14f1078300 at 10 under IDO 7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Active historical score stays 1110. Recovered alternate 815. Direct typed child publication and guard readback, verified void matrix helper, and an unsigned-byte setup helper reduce the score to 10. The final draw helper receives 0\u20133 via the promoted integer argument; target callee uses the incoming word only for a halfword store. A promotion-only declaration and explicit s32 tied 10. The independently recovered s16 declaration scored 405 by adding sign-extension instructions. u16/u8 variants scored 255 due extra masking. The target has not t5,a0 and andi a0,t5,3 in the jal delay slot, while the best has not a0,a0 and andi a0,a0,3. Explicit loaded locals and staged complement scored 60 or higher. Debug-profile best was 450. Volatile child views scored 80 or 215, and staged address local started 520 then typed_draft reached 10. IDO5.3 best 305. No profile applied; use get_compiler_trial to recover the candidate.",
+  "by": "manual-7bb66169a7f641cb",
+  "created_at": 1798336693.805647,
+  "score_before": 1105,
+  "score_after": 1105
  }
 ]
