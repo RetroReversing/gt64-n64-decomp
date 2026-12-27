@@ -2525,15 +2525,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:03db7b597dc824b6e54256b8dc28a44ce7fbb216787456836ac16be92554bf46"
  },
  {
-  "function": "func_8001DADC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 790 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1045 under its own settings (the saved C: 775); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949974.306656,
-  "score_before": 775,
-  "score_after": 790,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:08f0a94c3ef8adc50d03898d2e6b08a2ebc7f8e9b3277169dbc8a19cb943dffb"
- },
- {
   "function": "func_80018FA8",
   "text": "Profile probe: this saved C scores 320 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -12664,15 +12655,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:96e04e4cb6594aa8874840a32bcde40bc036799a53f6af0333eee9a82702d9fe"
  },
  {
-  "function": "func_8001DADC",
-  "text": "One hand rewrite (typed as u8 pointers and a s32 counter) scored 1045, worse than the saved 775. Not a match. Target has four nops and loads D_800DB5D4 address into $a1 before the store, and the call to func_8001DB50 is written with $a1 as its base. The candidate instead computes the address in $at and $t3. Next step: take the saved 775 C (or the draft, 790 under -mips1) as the start, and check whether the nops are delay-slot or alignment artifacts before changing any source.\nhand rewrite with u8 pointer arithmetic\n1045, worse than saved 775",
-  "by": "claude-haiku-178",
-  "created_at": 1798059967.750278,
-  "score_before": 775,
-  "score_after": 775,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:08f0a94c3ef8adc50d03898d2e6b08a2ebc7f8e9b3277169dbc8a19cb943dffb"
- },
- {
   "function": "func_80013110",
   "text": "Best 3295 (candidate 56e77e4beb93b95063b6, field-by-field u32 copies). Target copies D_8015FD98 -> D_8015FDC8 with lwl/lwr/swl/swr pairs, i.e. an inlined unaligned block copy, not separate lw/sw words. A memcpy(\u2026, 0x16) call scored 3570 (worse) and emitted a jal memcpy instead. Other differences: the arg reg for func_800015C0 and the lui/addiu ordering around D_800DB5D0. Next step: find a source form that makes the compiler emit lwl/lwr (look at how other copies of this struct are written in matched functions via find_similar), rather than memcpy.\nfield-by-field u32/u16 copies; memcpy of 0x16 bytes\n3295 best; memcpy 3570 worse",
   "by": "claude-haiku-178",
@@ -22484,15 +22466,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:068f8e8443652602969685ac792a005897b6b82a81c54438d51d302ebaecf2b6"
  },
  {
-  "function": "func_8001DADC",
-  "text": "Profile probe: this saved C scores 440 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304480.201207,
-  "score_before": 700,
-  "score_after": 440,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:08f0a94c3ef8adc50d03898d2e6b08a2ebc7f8e9b3277169dbc8a19cb943dffb"
- },
- {
   "function": "func_801A3FFC",
   "text": "Profile probe: this saved C scores 460 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28400,5 +28373,32 @@
   "score_before": 1195,
   "score_after": 360,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
+ },
+ {
+  "function": "func_8001DADC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 790 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1045 under its own settings (the saved C: 775); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949974.306656,
+  "score_before": 775,
+  "score_after": 790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:08f0a94c3ef8adc50d03898d2e6b08a2ebc7f8e9b3277169dbc8a19cb943dffb"
+ },
+ {
+  "function": "func_8001DADC",
+  "text": "One hand rewrite (typed as u8 pointers and a s32 counter) scored 1045, worse than the saved 775. Not a match. Target has four nops and loads D_800DB5D4 address into $a1 before the store, and the call to func_8001DB50 is written with $a1 as its base. The candidate instead computes the address in $at and $t3. Next step: take the saved 775 C (or the draft, 790 under -mips1) as the start, and check whether the nops are delay-slot or alignment artifacts before changing any source.\nhand rewrite with u8 pointer arithmetic\n1045, worse than saved 775",
+  "by": "claude-haiku-178",
+  "created_at": 1798059967.750278,
+  "score_before": 775,
+  "score_after": 775,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:08f0a94c3ef8adc50d03898d2e6b08a2ebc7f8e9b3277169dbc8a19cb943dffb"
+ },
+ {
+  "function": "func_8001DADC",
+  "text": "Profile probe: this saved C scores 440 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304480.201207,
+  "score_before": 700,
+  "score_after": 440,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:08f0a94c3ef8adc50d03898d2e6b08a2ebc7f8e9b3277169dbc8a19cb943dffb"
  }
 ]
