@@ -64,7 +64,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8000A280_arg0` | 10 | 44 bytes | 0 | 4: [func\_8000244C](../src/main/func_8000244C.c "[[func_8000244C]]"), [func\_8000A280](../src/main/func_8000A280.c "[[func_8000A280]]"), [func\_80020140](../src/main/func_80020140.c "[[func_80020140]]"), `func_800201F8` |
 | `S_func_80050E68_arg0` | 10 | 28 bytes | 0 | 4: [func\_80050E68](../src/main/func_80050E68.c "[[func_80050E68]]"), `__allocParam`, `alSynNew`, `alEnvmixerPull` |
 | `S_D_801A10F8` | 8 | 32 bytes | 0 | 4: `__osTimerServicesInit`, `__osTimerInterrupt`, `__osInsertTimer`, `osSetTimer` |
-| `S_func_800327A0_ret` | 7 | 72 bytes | 0 | 4: `func_800327A0`, `func_80032874`, [func\_8003A3FC](../progress/src/func_8003A3FC.c "[[func_8003A3FC]]"), [func\_8003CEAC](../src/main/func_8003CEAC.c "[[func_8003CEAC]]") |
+| `S_func_800327A0_ret` | 7 | 72 bytes | 0 | 4: [func\_800327A0](../progress/src/func_800327A0.c "[[func_800327A0]]"), `func_80032874`, [func\_8003A3FC](../progress/src/func_8003A3FC.c "[[func_8003A3FC]]"), [func\_8003CEAC](../src/main/func_8003CEAC.c "[[func_8003CEAC]]") |
 | `S__saveBuffer_arg0` | 6 | 37 bytes | 0 | 4: `_saveBuffer`, `_loadBuffer`, `_loadOutputBuffer`, `alFxPull` |
 | `S_D_800F13F8` | 5 | 16 bytes | 0 | 4: `func_800009DC`, `func_80001280`, `func_8000270C`, [func\_80033484](../src/main/func_80033484.c "[[func_80033484]]") |
 | `S_D_80160950` | 5 | 18 bytes | 0 | 4: `func_8000A570`, [func\_800258A0](../src/main/func_800258A0.c "[[func_800258A0]]"), [func\_800259FC](../src/main/func_800259FC.c "[[func_800259FC]]"), [func\_80025AC8](../src/main/func_80025AC8.c "[[func_80025AC8]]") |
