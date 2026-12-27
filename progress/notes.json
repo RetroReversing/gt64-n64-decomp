@@ -9002,15 +9002,6 @@
   "handoff_inputs": "085a400f7f5dab002eb4d7edb5ea763058025d54342ea32b91fcc7cf373f85b7:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f4c2b0a22997319704228be53a909e39c9f2e8584338e067590102fb2285987b"
  },
  {
-  "function": "func_800327A0",
-  "text": "Best candidate 997 at revision 9a3b80db02ed4dc79a8e (81.1%, not matched). Source: sp1C spill kept, temp_v0 is u8*, branch uses temp_v0[0x18] (lbu at 0x18, not 0x1b), float block reads D_800DB5D0 via local d. Tried: reading D via global for second float pair (1007), dropping d (1107), both reverted. Unresolved: frame is 0x28 vs target 0x20, and the target reloads D (a1) once more for the 0x50/0x54 pair plus extra nop. Next step: try_local_repairs(spill_normalization, stack_padding) on the 997 revision to shrink the frame; or drop sp1C and move the store of v0 into the 0x18 slot.\nsp1C spill + local d for float block; D via global for second pair; no sp1C\n997 (81.1%); frame 0x28 vs 0x20; second D load and nop differ",
-  "by": "claude-haiku-178",
-  "created_at": 1798048020.617741,
-  "score_before": 1632,
-  "score_after": 997,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1efc3f0baa4bf6fbb1847b0b079bb491b62f14a9d150f3da712d6d4451d60619"
- },
- {
   "function": "func_80020A88",
   "text": "Best 1565 (71%) at revision ecb9800dcb783fb0d5af, not matched. Source: globals D_800DB5D0 (u8*), D_800DB5D4 (void*), direct field accesses with (u8*) offsets; sprintf prototype takes char*. Remaining diff: target loads the global pointer once via lui+addiu address in a register (`lui $v1,%hi(D_800DB5D0); addiu $v1,$v1,%lo; lw $a0,($v1)`) and reuses that register for D_800DB5D0 stores; ours uses %lo-immediate loads and reloads per statement. Tried and worse: local temps temp_a0/temp_v1 copied from the globals (3485), volatile D_800DB5D0 (1965), wide_sum temp (1630), struct record for D_800DB5D4 (1565 unchanged), outlined string (1565 unchanged), statement swap of the vtable store (2095). Next step: test a form where the global's address is taken once (e.g. a pointer-to-pointer `void **pD = &D_800DB5D0`), or check whether D_800DB5D0 should be declared as a struct-typed global rather than a pointer.",
   "by": "claude-haiku-178",
@@ -30376,15 +30367,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b18f4a45798f5b35c782c6a68d4d4d8be66837f3f3f6070b3127118070412c2"
  },
  {
-  "function": "func_800327A0",
-  "text": "Saved 1112\u2192235\u219255\u219245 under IDO 5.3 -O2 -mips1. Linked target confirms two f64 transfers Scene+0x40/0x50 to render state+0x38/0x40; inherited C omitted the +0x40 half and mis-typed both pairs. Helper func_8003EE1C only reads incoming a0, overwrites a1 before its only use, and receives the entry batch at render state+0x60. Compound &=/|= preserved both flag stores and candidate has target 0x20 frame and 0x1c spill. Original 0xFFE1 byte mask brought score 90, and widening-safe u8 modulo narrowing of twice unsigned halfword index brought 55. Staging full u32 flags after copying current halfword to previous brought 45. Nine register rows remain: seven in the guarded byte merge (target t0 root, t2 index, t3 shift, t4 index mask, t5 byte, t6 byte mask, t7 result; candidate t2/t3/t5/t6/t0/t1/t7), two in tail word read (target t1, candidate a0) and its andi. Target uses lbu at 0x18, not 0x1B. Reversed OR, u16 narrowing, result cast and staged final mask tied 55 before tail word staging; staging index/product was 90\u201395, narrowing the index before multiply 285, narrowing the tail word before mask 250, and caching the root-slot address 1605. Keep the corrected layout and ABI. Try operand-specific allocation proposals against the saved 45 if revisited.",
-  "by": "manual-782a1368cde0419d",
-  "created_at": 1798338119.658955,
-  "score_before": 1112,
-  "score_after": 45,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1efc3f0baa4bf6fbb1847b0b079bb491b62f14a9d150f3da712d6d4451d60619"
- },
- {
   "function": "func_8002A370",
   "text": "Saved 644 contains undefined signed 1 << (u16 index + 31); target MIPS variable shift masks count. All-family proof 644 to 502 retains undefined shift and changes load repetition/prototypes; not submitted. Defined unsigned masked shift on proof scored 687 under same IDO 5.3 O2 mips1; no safe improvement. Verify callee signatures and read order in any follow-up.",
   "by": "manual-0794b7ea21054c9e",
@@ -32561,5 +32543,23 @@
   "score_before": 2730,
   "score_after": 24,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
+ },
+ {
+  "function": "func_800327A0",
+  "text": "Best candidate 997 at revision 9a3b80db02ed4dc79a8e (81.1%, not matched). Source: sp1C spill kept, temp_v0 is u8*, branch uses temp_v0[0x18] (lbu at 0x18, not 0x1b), float block reads D_800DB5D0 via local d. Tried: reading D via global for second float pair (1007), dropping d (1107), both reverted. Unresolved: frame is 0x28 vs target 0x20, and the target reloads D (a1) once more for the 0x50/0x54 pair plus extra nop. Next step: try_local_repairs(spill_normalization, stack_padding) on the 997 revision to shrink the frame; or drop sp1C and move the store of v0 into the 0x18 slot.\nsp1C spill + local d for float block; D via global for second pair; no sp1C\n997 (81.1%); frame 0x28 vs 0x20; second D load and nop differ",
+  "by": "claude-haiku-178",
+  "created_at": 1798048020.617741,
+  "score_before": 1632,
+  "score_after": 997,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1efc3f0baa4bf6fbb1847b0b079bb491b62f14a9d150f3da712d6d4451d60619"
+ },
+ {
+  "function": "func_800327A0",
+  "text": "Saved 1112\u2192235\u219255\u219245 under IDO 5.3 -O2 -mips1. Linked target confirms two f64 transfers Scene+0x40/0x50 to render state+0x38/0x40; inherited C omitted the +0x40 half and mis-typed both pairs. Helper func_8003EE1C only reads incoming a0, overwrites a1 before its only use, and receives the entry batch at render state+0x60. Compound &=/|= preserved both flag stores and candidate has target 0x20 frame and 0x1c spill. Original 0xFFE1 byte mask brought score 90, and widening-safe u8 modulo narrowing of twice unsigned halfword index brought 55. Staging full u32 flags after copying current halfword to previous brought 45. Nine register rows remain: seven in the guarded byte merge (target t0 root, t2 index, t3 shift, t4 index mask, t5 byte, t6 byte mask, t7 result; candidate t2/t3/t5/t6/t0/t1/t7), two in tail word read (target t1, candidate a0) and its andi. Target uses lbu at 0x18, not 0x1B. Reversed OR, u16 narrowing, result cast and staged final mask tied 55 before tail word staging; staging index/product was 90\u201395, narrowing the index before multiply 285, narrowing the tail word before mask 250, and caching the root-slot address 1605. Keep the corrected layout and ABI. Try operand-specific allocation proposals against the saved 45 if revisited.",
+  "by": "manual-782a1368cde0419d",
+  "created_at": 1798338119.658955,
+  "score_before": 1112,
+  "score_after": 45,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1efc3f0baa4bf6fbb1847b0b079bb491b62f14a9d150f3da712d6d4451d60619"
  }
 ]

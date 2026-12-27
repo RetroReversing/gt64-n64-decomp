@@ -4,9 +4,18 @@ typedef struct RenderEntries {
     void *items;
 } RenderEntries;
 
+typedef union RenderFlags {
+    u32 word;
+    struct {
+        unsigned char high : 3;
+        unsigned char selector : 4;
+        unsigned char low : 1;
+    } packed;
+} RenderFlags;
+
 typedef struct RenderState {
     u8 pad00[0x18];
-    u32 flags;
+    RenderFlags flags;
     u8 pad1C[0x1C];
     f64 first;
     f64 second;
@@ -36,19 +45,16 @@ void func_8003EE1C(void *);
 
 void func_800327A0(Owner *owner, u32 mask) {
     RenderState *state = owner->state;
-    u32 word;
 
-    state->flags &= 0x9FFFFFFF;
-    state->flags |= mask;
+    state->flags.word &= 0x9FFFFFFF;
+    state->flags.word |= mask;
     if (mask == 0x60000000) {
-        u8 *bytes = (u8 *)&state->flags;
-        bytes[0] = ((u8)(D_800DB5D0->index * 2) & 0x1E) | (bytes[0] & 0xFFE1);
+        state->flags.packed.selector = D_800DB5D0->index;
     }
 
     state->first = D_800DB5D0->first;
     state->second = D_800DB5D0->second;
     func_8003EE1C(&state->entries);
     D_800DB5D0->previous = D_800DB5D0->current;
-    word = state->flags;
-    D_800DB5D0->current = word & 0x3FF;
+    D_800DB5D0->current = state->flags.word & 0x3FFU;
 }
