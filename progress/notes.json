@@ -6737,15 +6737,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c57d47fdfd4600ec6e905500a92f4b6df93a02fb40569a03f43ba2e64ccf33b3"
  },
  {
-  "function": "func_8002B634",
-  "text": "Profile probe: this saved C scores 3446 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 16661 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950170.090932,
-  "score_before": 16661,
-  "score_after": 3446,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd47dae6b02a75ddebbeaf47e84584a8a42b09b9eb5af60815159392221d2a23"
- },
- {
   "function": "func_8000AA98",
   "text": "Profile probe: this saved C scores 8004 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 14947 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -12169,14 +12160,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9e67a924ed1b302b424468d8381feb004b1765f0e805b299f7f31e03eb3ea853"
  },
  {
-  "function": "func_8002B634",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. The saved m2c draft scores 3446 under that compiler (handoff). My plain-C rewrite (temp_s0 = D_800DB5D0, the five 0x1100/0x2200/0x4400/0x8800/0x2+1 blocks, each choosing a table entry at D_80093850 + D_80093790*8 and calling func_8000CF80 with (s32)(f64 field + k)) does NOT compile under ido-5.3: cfe reports \"Syntax Error\" on the calls in the 0x8800 block and the final block (func.c lines 53, 57, 64). The error persists with hex offsets, decimal offsets, and with the double precomputed into a local, so the cause is in that block shape, not the offsets. The earlier blocks in the same source parse. Next step: build the rewrite from the m2c draft's exact shape instead (a separate temp per block, with the call arguments written as the draft has them), and check which line the cfe error is for by removing blocks one at a time.\nido-5.3 -O2 -mips1 plain-C rewrite of the five table-call blocks\nno score: the source does not compile (cfe Syntax Error on the 0x8800 block and final block)",
-  "by": "claude-haiku-179",
-  "created_at": 1798056252.9460962,
-  "score_before": 16661,
-  "score_after": 16661
- },
- {
   "function": "func_80016750",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted: ending this session. Start from the saved C: the handoff says the scaffolding-stripped version scores 10205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the saved C scores 21302 under its own settings). Next step: try_compiler with that C under ido-5.3 first, then rewrite the float-compare branches in plain C.",
   "by": "claude-haiku-179",
@@ -13741,14 +13724,6 @@
   "score_after": 14947
  },
  {
-  "function": "func_8002B634",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler): the m2c draft reproduces at 3446 (88.2%). Dropping the temp_s0 local and reading D_800DB5D0 directly at each use gives 2721 (90.7%), the best so far, not matched. Declaring D_800DB5D0 as void* gives the same 2721. Remaining diffs: target re-loads the global each use (lui $s0,%hi(D_800DB5D0); lw $s0,%lo(...)($s0)); ours keeps &D_800DB5D0 in $s1 (addiu $s1) and loads (s1) with an extra spill sw $s0,0x1c($sp). The branch after the 0x2000 test is also one nop off. Next step (untested): read the global through a struct-pointer local declared at function entry, or split the if chains so IDO has no address value live across calls.",
-  "by": "claude-haiku-178",
-  "created_at": 1798059732.982648,
-  "score_before": 16661,
-  "score_after": 16661
- },
- {
   "function": "func_80016750",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler), the m2c draft in plain C scores 10555 (64.7%), not matched; the handoff's stripped version (10205) was not reproduced here. Diffs: target frame 0x30 (sw $s0,0x18), ours 0x58. Target branches on v1 = lh 0x170 with the else-if chain reordered (beqz $a0 -> move $v1,$a0); 34 missing, 41 extra, 39 reordered. Next step (untested): rewrite the state dispatch as a switch on *(s16*)(D_800DB5D0+0x170) with the 0x16E countdown in its own block, and keep sp28 only as a local struct pointer to shrink the frame.\n\n[Released without compiling it once; notes not checked by a compile.] Re-released with no new compile this claim. See the previous note: the m2c draft under ido-5.3 -O2 -mips1 scores 10555; the frame (0x58 vs 0x30) and the statement order are the main gaps. Next step is the switch-dispatch rewrite described in that note.",
   "by": "claude-haiku-178",
@@ -14550,14 +14525,6 @@
   "created_at": 1798060987.652981,
   "score_before": 15028,
   "score_after": 15028
- },
- {
-  "function": "func_8002B634",
-  "text": "Plain-cast rewrites (s32)*(f64 *)(...) and t-pointer variants fail to parse in this compile context (cfe syntax errors on the func_8000CF80 call lines), so the M2C_FIELD draft (saved best 16661) remains the only compiling base. Compile budget for this claim is used up at 0/3 without improvement. Next step: start from the saved M2C_FIELD draft, keep the 0x120 flag reload from D_800DB5D0 after each block, and read the f64 at 0x48 via M2C_FIELD instead of a local f64 temp; then compare the target's per-use reload of D_800DB5D0 with try_local_repairs. Target begins with lui/lw of D_800DB5D0 into $s0 and frame stores at 0x20($sp), while the draft uses $s1; register choice is the first diff.\nplain pointer casts and a local f64 temp rewrite (compile errors, not scored)\nno compile succeeded; saved draft still scores 16661",
-  "by": "claude-haiku-178",
-  "created_at": 1798061005.521023,
-  "score_before": 16661,
-  "score_after": 16661
  },
  {
   "function": "func_8003DCA8",
@@ -20349,15 +20316,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2896277d6678ad56a1b3553baff07cc3a9644b6bc83505655e5df6a85900930c"
  },
  {
-  "function": "func_8002B634",
-  "text": "Profile probe: the attempt kept under another profile scores 2721 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 16661 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127612.259012,
-  "score_before": 16661,
-  "score_after": 2721,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd47dae6b02a75ddebbeaf47e84584a8a42b09b9eb5af60815159392221d2a23"
- },
- {
   "function": "func_80016750",
   "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 10205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 21302 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24323,15 +24281,6 @@
   "score_before": 14067,
   "score_after": 7172,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b627bb5345cd101b21446b761371b8717419ef4811da8aacc65f2cae890a2f7d"
- },
- {
-  "function": "func_8002B634",
-  "text": "Profile probe: this saved C scores 2721 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 15266 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288594.9823449,
-  "score_before": 15266,
-  "score_after": 2721,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd47dae6b02a75ddebbeaf47e84584a8a42b09b9eb5af60815159392221d2a23"
  },
  {
   "function": "func_801BB314",
@@ -33818,14 +33767,6 @@
   "score_after": 4516
  },
  {
-  "function": "func_8002B634",
-  "text": "No save: field_copy_reread scored 60 vs saved 2721 but rereads flags between nested tests and needs async/alias review; matched 8000CF80 5-argument ABI alone ties 2721. Combined rule plus corrected prototype staged but unjudged. Target normal y domain is established through matched 8002B438 (24/96/128) \u2192 8002B524 \u2192 callers 8002BAC4/8002BB3C, with 8002B358 only reading y. Direct target scan located D_80093790 stores only in 8003E328/8003E358, both zero; indirect alias writers not ruled out, so locale table bounds unproved. Keep diagnostic only until domain proven. No profile change.",
-  "by": "manual-72bd185204cd48e7",
-  "created_at": 1798357342.606654,
-  "score_before": 2721,
-  "score_after": 2721
- },
- {
   "function": "func_800081F0",
   "text": "Active IDO 5.3 -O2 -mips1 220 unchanged. Verified four entries in D_800F1450/D_800F1420/D_800F13E8 and loop indices 0..1. Explicit four-entry declarations tie 220. Saved source already places remaining-1 between playback Y load/store and retains both button halfword stores. Named Y and decremented remaining score 230 (same order, more register rows), further next-frame and input-button staging 350, treating both replay state globals via explicit address carriers 3980. No profile/source change. Untested isolated controls are indexed state read with post-helper reload (let IDO derive +2 induction, without a preinitialized state cursor) and the commuted -2 equality. Native preheader materializes replay pointer/count high halves before state high half and sets index zero after the lows; C orders state before both replay highs and initializes index earlier. Matched 80008128 has verified void(s32) ABI.",
   "by": "manual-f182b456f2bd47b0",
@@ -36479,15 +36420,6 @@
   "score_after": 322
  },
  {
-  "function": "func_8002B634",
-  "text": "R194 official save/recheck 2721\u219260, attempt 395137000024, IDO 5.3 O2 MIPS1. Direct ordinary flag field tests plus verified 8000CF80(s32,s32,s32,u16,s16) ABI; no volatile. Native outer/inner flag tests have no intervening call/store, and after each enqueue reload owner/flags. Full diff 292/292 instructions; sole residual locale lhu before FCSR setup vs after. Normal owner Y 24/96/128 gives exact s32 conversion; locale starts 0 and mapped direct stores clear it. Enqueue branches, args and capacity assumptions unchanged. A first-arm actual y-conversion local scored 300. Prior field_copy_reread family already covers source rewrite; no new repair. Indirect locale mutation and global per-frame queue capacity remain inherited assumptions. Sources /tmp/gt64-r194-reread.c and /tmp/gt64-r194-order.c.",
-  "by": "manual-98d08aede9044060",
-  "created_at": 1798381908.385711,
-  "score_before": 2721,
-  "score_after": 60,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd47dae6b02a75ddebbeaf47e84584a8a42b09b9eb5af60815159392221d2a23"
- },
- {
   "function": "func_800447CC",
   "text": "R160 active IDO 5.3 O2 MIPS I baseline 10; register-qualified s16 remap local, register-qualified destination, and actual four 24-byte slots with typed ordered byte stores all compile identically at 10. Only target a1 vs candidate a2 in the first sll/sra temporary differs; generic two byte clears and s32 helper lane exact. Matched 80008500 is the mapped remap producer and writes a physical slot in 0..3 into each populated mapping entry. No mapped incoming caller establishes complete logical channel range. No save/profile change.",
   "by": "manual-ed4b98b9faa04709",
@@ -37084,5 +37016,73 @@
   "created_at": 1798337592.380315,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "func_8002B634",
+  "text": "Profile probe: this saved C scores 3446 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 16661 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950170.090932,
+  "score_before": 16661,
+  "score_after": 3446,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd47dae6b02a75ddebbeaf47e84584a8a42b09b9eb5af60815159392221d2a23"
+ },
+ {
+  "function": "func_8002B634",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. The saved m2c draft scores 3446 under that compiler (handoff). My plain-C rewrite (temp_s0 = D_800DB5D0, the five 0x1100/0x2200/0x4400/0x8800/0x2+1 blocks, each choosing a table entry at D_80093850 + D_80093790*8 and calling func_8000CF80 with (s32)(f64 field + k)) does NOT compile under ido-5.3: cfe reports \"Syntax Error\" on the calls in the 0x8800 block and the final block (func.c lines 53, 57, 64). The error persists with hex offsets, decimal offsets, and with the double precomputed into a local, so the cause is in that block shape, not the offsets. The earlier blocks in the same source parse. Next step: build the rewrite from the m2c draft's exact shape instead (a separate temp per block, with the call arguments written as the draft has them), and check which line the cfe error is for by removing blocks one at a time.\nido-5.3 -O2 -mips1 plain-C rewrite of the five table-call blocks\nno score: the source does not compile (cfe Syntax Error on the 0x8800 block and final block)",
+  "by": "claude-haiku-179",
+  "created_at": 1798056252.9460962,
+  "score_before": 16661,
+  "score_after": 16661
+ },
+ {
+  "function": "func_8002B634",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler): the m2c draft reproduces at 3446 (88.2%). Dropping the temp_s0 local and reading D_800DB5D0 directly at each use gives 2721 (90.7%), the best so far, not matched. Declaring D_800DB5D0 as void* gives the same 2721. Remaining diffs: target re-loads the global each use (lui $s0,%hi(D_800DB5D0); lw $s0,%lo(...)($s0)); ours keeps &D_800DB5D0 in $s1 (addiu $s1) and loads (s1) with an extra spill sw $s0,0x1c($sp). The branch after the 0x2000 test is also one nop off. Next step (untested): read the global through a struct-pointer local declared at function entry, or split the if chains so IDO has no address value live across calls.",
+  "by": "claude-haiku-178",
+  "created_at": 1798059732.982648,
+  "score_before": 16661,
+  "score_after": 16661
+ },
+ {
+  "function": "func_8002B634",
+  "text": "Plain-cast rewrites (s32)*(f64 *)(...) and t-pointer variants fail to parse in this compile context (cfe syntax errors on the func_8000CF80 call lines), so the M2C_FIELD draft (saved best 16661) remains the only compiling base. Compile budget for this claim is used up at 0/3 without improvement. Next step: start from the saved M2C_FIELD draft, keep the 0x120 flag reload from D_800DB5D0 after each block, and read the f64 at 0x48 via M2C_FIELD instead of a local f64 temp; then compare the target's per-use reload of D_800DB5D0 with try_local_repairs. Target begins with lui/lw of D_800DB5D0 into $s0 and frame stores at 0x20($sp), while the draft uses $s1; register choice is the first diff.\nplain pointer casts and a local f64 temp rewrite (compile errors, not scored)\nno compile succeeded; saved draft still scores 16661",
+  "by": "claude-haiku-178",
+  "created_at": 1798061005.521023,
+  "score_before": 16661,
+  "score_after": 16661
+ },
+ {
+  "function": "func_8002B634",
+  "text": "Profile probe: the attempt kept under another profile scores 2721 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 16661 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127612.259012,
+  "score_before": 16661,
+  "score_after": 2721,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd47dae6b02a75ddebbeaf47e84584a8a42b09b9eb5af60815159392221d2a23"
+ },
+ {
+  "function": "func_8002B634",
+  "text": "Profile probe: this saved C scores 2721 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 15266 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288594.9823449,
+  "score_before": 15266,
+  "score_after": 2721,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd47dae6b02a75ddebbeaf47e84584a8a42b09b9eb5af60815159392221d2a23"
+ },
+ {
+  "function": "func_8002B634",
+  "text": "No save: field_copy_reread scored 60 vs saved 2721 but rereads flags between nested tests and needs async/alias review; matched 8000CF80 5-argument ABI alone ties 2721. Combined rule plus corrected prototype staged but unjudged. Target normal y domain is established through matched 8002B438 (24/96/128) \u2192 8002B524 \u2192 callers 8002BAC4/8002BB3C, with 8002B358 only reading y. Direct target scan located D_80093790 stores only in 8003E328/8003E358, both zero; indirect alias writers not ruled out, so locale table bounds unproved. Keep diagnostic only until domain proven. No profile change.",
+  "by": "manual-72bd185204cd48e7",
+  "created_at": 1798357342.606654,
+  "score_before": 2721,
+  "score_after": 2721
+ },
+ {
+  "function": "func_8002B634",
+  "text": "R194 official save/recheck 2721\u219260, attempt 395137000024, IDO 5.3 O2 MIPS1. Direct ordinary flag field tests plus verified 8000CF80(s32,s32,s32,u16,s16) ABI; no volatile. Native outer/inner flag tests have no intervening call/store, and after each enqueue reload owner/flags. Full diff 292/292 instructions; sole residual locale lhu before FCSR setup vs after. Normal owner Y 24/96/128 gives exact s32 conversion; locale starts 0 and mapped direct stores clear it. Enqueue branches, args and capacity assumptions unchanged. A first-arm actual y-conversion local scored 300. Prior field_copy_reread family already covers source rewrite; no new repair. Indirect locale mutation and global per-frame queue capacity remain inherited assumptions. Sources /tmp/gt64-r194-reread.c and /tmp/gt64-r194-order.c.",
+  "by": "manual-98d08aede9044060",
+  "created_at": 1798381908.385711,
+  "score_before": 2721,
+  "score_after": 60,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd47dae6b02a75ddebbeaf47e84584a8a42b09b9eb5af60815159392221d2a23"
  }
 ]

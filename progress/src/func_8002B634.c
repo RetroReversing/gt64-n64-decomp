@@ -34,8 +34,7 @@ void func_8002B634(void) {
 
     if (M2C_FIELD(D_800DB5D0, u16 *, 0x120) & 0x1100) {
         if (M2C_FIELD(D_800DB5D0, u16 *, 0x120) & 0x1000) {
-            temp_v0 = (D_80093790 * 8) + D_80093850;
-            func_8000CF80(M2C_FIELD(temp_v0, s32 *, 0), M2C_FIELD(temp_v0, s16 *, 4), (s32) M2C_FIELD(D_800DB5D0, f64 *, 0x48), 0, 6);
+            temp_v0 = (D_80093790 * 8) + D_80093850; func_8000CF80(M2C_FIELD(temp_v0, s32 *, 0), M2C_FIELD(temp_v0, s16 *, 4), (s32) M2C_FIELD(D_800DB5D0, f64 *, 0x48), 0, 6);
         } else {
             temp_v0_2 = (D_80093790 * 8) + D_80093850;
             func_8000CF80(M2C_FIELD(temp_v0_2, s32 *, 0x18), M2C_FIELD(temp_v0_2, s16 *, 0x1C), (s32) M2C_FIELD(D_800DB5D0, f64 *, 0x48), 0, 3);
