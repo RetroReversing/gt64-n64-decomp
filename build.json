@@ -23468,6 +23468,51 @@
    "timeout": 20,
    "vram": 2147758648,
    "function": "func_80043238"
+  },
+  "180788:2147661364": {
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips1",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "vram": 2147661364,
+   "function": "func_8002B634"
+  },
+  "267724:2147748300": {
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips1",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "vram": 2147748300,
+   "function": "func_800409CC"
+  },
+  "283596:2147764172": {
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips1",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "vram": 2147764172,
+   "function": "func_800447CC"
   }
  },
  "gp": 0,
@@ -23486,7 +23531,18 @@
   "-EB",
   "--no-check-sections"
  ],
- "data_mappings": [],
+ "data_mappings": [
+  {
+   "rom_start": 984208,
+   "rom_end": 984212,
+   "vram": 2149363856
+  },
+  {
+   "rom_start": 984212,
+   "rom_end": 984216,
+   "vram": 2149363860
+  }
+ ],
  "assembly": [
   {
    "kind": "asm",
@@ -37219,7 +37275,9 @@
    "seg": "main",
    "vram": 2147661364,
    "rom": 180788,
-   "asm": "asm/nonmatchings/main/func_8002B634.s"
+   "asm": "asm/nonmatchings/main/func_8002B634.s",
+   "c": "src/main/func_8002B634.c",
+   "own": {}
   },
   {
    "name": "func_8002BAC4",
@@ -39498,7 +39556,9 @@
    "seg": "main",
    "vram": 2147748300,
    "rom": 267724,
-   "asm": "asm/nonmatchings/main/func_800409CC.s"
+   "asm": "asm/nonmatchings/main/func_800409CC.s",
+   "c": "src/main/func_800409CC.c",
+   "own": {}
   },
   {
    "name": "func_80040A84",
@@ -39940,7 +40000,9 @@
    "seg": "main",
    "vram": 2147764172,
    "rom": 283596,
-   "asm": "asm/nonmatchings/main/func_800447CC.s"
+   "asm": "asm/nonmatchings/main/func_800447CC.s",
+   "c": "src/main/func_800447CC.c",
+   "own": {}
   },
   {
    "name": "func_80044828",

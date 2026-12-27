@@ -1468,7 +1468,10 @@
     "src/main/func_80001F44.c": "aedf9cea17b92c349b2adb5f539e900643998bd067d0ae69de570bec881828f2",
     "src/main/func_800046C4.c": "2096332d5121b0d4738795f4467e632cd7a22bb88ce6f37612292b070ce420dc",
     "src/code_801B4814/func_801B4814.c": "00d74426cb67539a0bbf819088ce59b8545d28f6143567f25c43eb9795a83b21",
-    "src/main/func_80043238.c": "5bec5ca30358e69da8e9b3d3f9ff1b7d9e5a7d116baf81471996532f2496a208"
+    "src/main/func_80043238.c": "5bec5ca30358e69da8e9b3d3f9ff1b7d9e5a7d116baf81471996532f2496a208",
+    "src/main/func_800409CC.c": "8deb1a152ae2d8219e5eb75b7c3d27d94e0ab09b0c2a9ea504e095fc320a9595",
+    "src/main/func_8002B634.c": "96b353a3852b16c97829ffecc7661bec77dd388b1176fc2b42e00c88293dae52",
+    "src/main/func_800447CC.c": "a7cbf88c2778551e5a4840703ed780d0b989900c245930b4593cb2089e76da25"
   },
   "accepted": [
     "_Putfld",
@@ -2008,6 +2011,7 @@
     "func_8002B358",
     "func_8002B438",
     "func_8002B524",
+    "func_8002B634",
     "func_8002BAC4",
     "func_8002BB3C",
     "func_8002BC08",
@@ -2202,6 +2206,7 @@
     "func_8003FBB4",
     "func_8003FC1C",
     "func_8004067C",
+    "func_800409CC",
     "func_80040C10",
     "func_80040FD0",
     "func_80041360",
@@ -2227,6 +2232,7 @@
     "func_8004447C",
     "func_8004464C",
     "func_800446B0",
+    "func_800447CC",
     "func_80044828",
     "func_800448F0",
     "func_8004494C",
@@ -2949,10 +2955,14 @@
     {
       "function": "gl_Genld",
       "reason": "Isolating extra bodies did not produce one compilable entry; preserve assembly."
+    },
+    {
+      "function": "func_801B8A08",
+      "reason": "Individual check passed, but the full rebuilt image differed. Repository source retained. differs: first difference at offset 0xDDEDA (in or after func_801B8A08); sizes 12582912 vs 12582912\n"
     }
   ],
   "verified_build": true,
-  "matched_app": 1468,
+  "matched_app": 1472,
   "build_tools": {
     "build.py": "113bc48c717b50803767b7143e9acbf4cfc1397d99bcad9f388220f96d98ba0b",
     "export_entry.py": "b9a1d2bd6f68acdcd02e39216b566da1254bc6c2b4eb8e859d464434e7e19649"
