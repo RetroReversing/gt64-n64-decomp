@@ -2750,15 +2750,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
  },
  {
-  "function": "func_8002456C",
-  "text": "Profile probe: this saved C scores 925 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949974.767665,
-  "score_before": 1295,
-  "score_after": 925,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ebb05af4ddaab4d0af993b1d65f5bc15b0b9522ee00f24f1e3cf984443d2e1d2"
- },
- {
   "function": "func_80025AC8",
   "text": "Profile probe: this saved C scores 325 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7945,15 +7936,6 @@
   "score_before": 730,
   "score_after": 730,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33f677daa0edfc592d740d510ad15b8367107dfeae8c37ac844accb2b68c7e11"
- },
- {
-  "function": "func_8002456C",
-  "text": "Best: revision e00fecea408387b5eca4, score 595 (from 1295). Source: temp_v0 = load(D_800DB5D0->0x88)->8; store 0x90=0x30; temp_v0 += arg0<<5; then the 0x94/0x98/0x9A/0x9C/0x9E/0xA0/0xA4 stores. Remaining diff: the target hoists `sll` before the 0x90 store and uses the 0x30 constant in a different register; the target reloads D_800DB5D0 for each store. Hoisting the shift into a local and signedness/declaration-order variants gave no change (595). Next experiment: try computing the shift as a separate statement after the 0x88 load but before the 0x90 store, using arg0 as the shift source.\nsplit temp into load, store 0x90, then += arg0<<5 (595); hoisting the shift into a local (no change); signedness and declaration-order variants (no change)\n1295 -> 1090 -> 595; remaining diff is sll placement and 0x30 register",
-  "by": "claude-haiku-178",
-  "created_at": 1798043183.901263,
-  "score_before": 1295,
-  "score_after": 595,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ebb05af4ddaab4d0af993b1d65f5bc15b0b9522ee00f24f1e3cf984443d2e1d2"
  },
  {
   "function": "func_80025340",
@@ -16621,15 +16603,6 @@
   "score_before": 1986,
   "score_after": 226,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:125a319a9f2549882c5233e56be73615774f2dc4b22359e632bf8bd8e4db17df"
- },
- {
-  "function": "func_8002456C",
-  "text": "Profile probe: this saved C scores 20 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 595 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127395.6410072,
-  "score_before": 595,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ebb05af4ddaab4d0af993b1d65f5bc15b0b9522ee00f24f1e3cf984443d2e1d2"
  },
  {
   "function": "func_801A3FFC",
@@ -28330,5 +28303,32 @@
   "score_before": 380,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:24e9331da6a2e846ff286b53ee7c3af76dbada24bfa02c06182408817874615b"
+ },
+ {
+  "function": "func_8002456C",
+  "text": "Profile probe: this saved C scores 925 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949974.767665,
+  "score_before": 1295,
+  "score_after": 925,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ebb05af4ddaab4d0af993b1d65f5bc15b0b9522ee00f24f1e3cf984443d2e1d2"
+ },
+ {
+  "function": "func_8002456C",
+  "text": "Best: revision e00fecea408387b5eca4, score 595 (from 1295). Source: temp_v0 = load(D_800DB5D0->0x88)->8; store 0x90=0x30; temp_v0 += arg0<<5; then the 0x94/0x98/0x9A/0x9C/0x9E/0xA0/0xA4 stores. Remaining diff: the target hoists `sll` before the 0x90 store and uses the 0x30 constant in a different register; the target reloads D_800DB5D0 for each store. Hoisting the shift into a local and signedness/declaration-order variants gave no change (595). Next experiment: try computing the shift as a separate statement after the 0x88 load but before the 0x90 store, using arg0 as the shift source.\nsplit temp into load, store 0x90, then += arg0<<5 (595); hoisting the shift into a local (no change); signedness and declaration-order variants (no change)\n1295 -> 1090 -> 595; remaining diff is sll placement and 0x30 register",
+  "by": "claude-haiku-178",
+  "created_at": 1798043183.901263,
+  "score_before": 1295,
+  "score_after": 595,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ebb05af4ddaab4d0af993b1d65f5bc15b0b9522ee00f24f1e3cf984443d2e1d2"
+ },
+ {
+  "function": "func_8002456C",
+  "text": "Profile probe: this saved C scores 20 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 595 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127395.6410072,
+  "score_before": 595,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ebb05af4ddaab4d0af993b1d65f5bc15b0b9522ee00f24f1e3cf984443d2e1d2"
  }
 ]
