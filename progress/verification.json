@@ -127795,6 +127795,92 @@
    "vram": 2147564684,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_80013B54": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "185711aa025aa878dfaeed29c61053b1acc371d69eeaafe46d5812cad8df9ec2",
+   "recorded_at": 1798352920.471416,
+   "attempt_id": 395136999903,
+   "source_sha256": "d0a6e37a70fd24c0538eab7d658046d692c1765bde07b2add08413e2e7c3273d",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "8dfaf56674a32a1171c2d37c81be3560dfb4497907ed3cd967aff1faefa24c0d",
+   "relocations_sha256": "54c1bbf5e3a91fb82db7ff3cbda09e92fd428a0850cb8e42aff1e7e37d81a51f",
+   "vram": 2147564372,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -129241,7 +129327,8 @@
   "c907f6e404b480fa573c1ad8296f7b0da5f91d529015371574ceebbd1ab1f630": "typedef struct { void (*unk0)(void); u8 pad4[0x18]; s32 unk1C; u16 unk20; } S;\nextern S *D_800DB5D0;\nvoid D_8000172C(void);\nvoid func_8000DEA8(s32);\nvoid func_8000BFFC(void);\n\nvoid func_801ACBC0(void) {\n    D_800DB5D0->unk1C -= 16.0;\n    if (D_800DB5D0->unk1C <= 0) {\n        D_800DB5D0->unk0 = D_8000172C;\n        D_800DB5D0->unk20 |= 1;\n    } else {\n        func_8000DEA8(1);\n        func_8000BFFC();\n    }\n}\n",
   "9945ad17fb95d940bd7470c0fe18e810e3dc1c11ecddc882ca8a36eace3f6e8a": "typedef struct { void (*unk0)(void); u8 pad4[0x18]; s32 unk1C; u16 unk20; } S;\nextern S *D_800DB5D0;\nvoid D_8000172C(void);\nvoid func_8000DEA8(s32);\nvoid func_8000BFFC(void);\n\nvoid func_801ACF1C(void) {\n    D_800DB5D0->unk1C -= 16.0;\n    if (D_800DB5D0->unk1C <= 0) {\n        D_800DB5D0->unk0 = D_8000172C;\n        D_800DB5D0->unk20 |= 1;\n    } else {\n        func_8000DEA8(1);\n        func_8000BFFC();\n    }\n}\n",
   "f50cac1ad9061a5076c280f46085249c41497324152718c89caa4142be9b2742": "f32 func_80031D48(f32 arg0, u16 arg1) {\n    f32 value;\n\n    switch (arg1) {\n    case 0:\n        value = (f32)((f64)arg0);\n        break;\n    case 9:\n        value = (f32)((f64) arg0 * 0.9);\n        break;\n    case 8:\n        value = (f32)((f64) arg0 * 0.8);\n        break;\n    case 7:\n        value = (f32)((f64) arg0 * 0.7);\n        break;\n    case 6:\n        value = (f32)((f64) arg0 * 0.6);\n        break;\n    case 5:\n        value = (f32)((f64) arg0 * 0.5);\n        break;\n    case 4:\n        value = (f32)((f64) arg0 * 0.4);\n        break;\n    case 3:\n        value = (f32)((f64) arg0 * 0.3);\n        break;\n    case 2:\n        value = (f32)((f64) arg0 * 0.2);\n        break;\n    case 1:\n        value = (f32)((f64) arg0 * 0.1);\n        break;\n    default:\n        value = (f32)((f64) arg0 * 0.1);\n        break;\n    }\n    return value;\n}\n",
-  "7ee814d2366f345de499fbc0a6b9f7c2ce00500ae97020014d992bd4270dff81": "typedef void (*ReplayCallback)(void);\n\ntypedef struct ReplayConfig {\n    u16 player;\n    u8 padding2[0x56];\n    s16 default_a;\n    s16 default_b;\n    s16 default_c;\n} ReplayConfig;\n\ntypedef struct ReplayChild {\n    u8 padding0[0x16A];\n    u16 mode;\n} ReplayChild;\n\ntypedef struct ReplayState {\n    ReplayCallback update;\n    u8 padding4[8];\n    ReplayChild *child;\n    u8 padding10[0x12];\n    u16 index;\n    u8 padding24[2];\n    char title[12];\n    u8 padding32[0x32];\n    f32 reset_value;\n    u8 padding68[0x18];\n    s16 flags;\n    u8 padding82[0x9E];\n    ReplayConfig *config;\n    f32 scale;\n    f32 position_a;\n    f32 position_b;\n    u8 padding130[0x18];\n    u8 *setting_a;\n    u8 *setting_b;\n    s16 channel;\n    s16 next_channel;\n    s16 previous_channel;\n    u8 padding156[2];\n    u16 mode;\n} ReplayState;\n\nextern ReplayState *D_800DB5D0;\nextern ReplayChild *D_800DB5D4;\nextern ReplayConfig D_8008E9B0;\nextern u8 D_8015FDF8[];\nextern u8 D_80160450[];\nextern const char D_800AA824[];\n\nvoid func_800247FC(void);\nvoid func_80013DC4(void);\nvoid *func_800015C0(ReplayCallback, u32, s32);\ns32 sprintf(char *, const char *, ...);\n\nvoid func_80013C8C(void) {\n    ReplayState *owner;\n    u16 index;\n\n    sprintf(D_800DB5D0->title, D_800AA824);\n    func_800015C0(func_800247FC, 0x1810, 1);\n    index = 2;\n    D_800DB5D0->index = index;\n    D_800DB5D0->reset_value = 0.0f;\n    D_8008E9B0.player = index;\n    D_800DB5D0->config = &D_8008E9B0;\n    D_800DB5D0->position_a = 0.0f;\n    D_800DB5D0->position_b = 104.0f;\n    D_800DB5D0->scale = 0.5f;\n    D_800DB5D0->flags = 0x2000;\n\n    owner = D_800DB5D0;\n    D_800DB5D4 = owner->child;\n    owner->mode = D_800DB5D4->mode;\n    D_800DB5D0->channel = -1;\n    owner = D_800DB5D0;\n    owner->next_channel = owner->channel + 1;\n    D_800DB5D0->previous_channel = -1;\n\n    D_8008E9B0.default_a = 5;\n    D_8008E9B0.default_b = 4;\n    D_8008E9B0.default_c = 2;\n    D_800DB5D0->setting_a = D_8015FDF8;\n    D_800DB5D0->setting_b = D_80160450;\n    D_800DB5D0->update = func_80013DC4;\n}\n"
+  "7ee814d2366f345de499fbc0a6b9f7c2ce00500ae97020014d992bd4270dff81": "typedef void (*ReplayCallback)(void);\n\ntypedef struct ReplayConfig {\n    u16 player;\n    u8 padding2[0x56];\n    s16 default_a;\n    s16 default_b;\n    s16 default_c;\n} ReplayConfig;\n\ntypedef struct ReplayChild {\n    u8 padding0[0x16A];\n    u16 mode;\n} ReplayChild;\n\ntypedef struct ReplayState {\n    ReplayCallback update;\n    u8 padding4[8];\n    ReplayChild *child;\n    u8 padding10[0x12];\n    u16 index;\n    u8 padding24[2];\n    char title[12];\n    u8 padding32[0x32];\n    f32 reset_value;\n    u8 padding68[0x18];\n    s16 flags;\n    u8 padding82[0x9E];\n    ReplayConfig *config;\n    f32 scale;\n    f32 position_a;\n    f32 position_b;\n    u8 padding130[0x18];\n    u8 *setting_a;\n    u8 *setting_b;\n    s16 channel;\n    s16 next_channel;\n    s16 previous_channel;\n    u8 padding156[2];\n    u16 mode;\n} ReplayState;\n\nextern ReplayState *D_800DB5D0;\nextern ReplayChild *D_800DB5D4;\nextern ReplayConfig D_8008E9B0;\nextern u8 D_8015FDF8[];\nextern u8 D_80160450[];\nextern const char D_800AA824[];\n\nvoid func_800247FC(void);\nvoid func_80013DC4(void);\nvoid *func_800015C0(ReplayCallback, u32, s32);\ns32 sprintf(char *, const char *, ...);\n\nvoid func_80013C8C(void) {\n    ReplayState *owner;\n    u16 index;\n\n    sprintf(D_800DB5D0->title, D_800AA824);\n    func_800015C0(func_800247FC, 0x1810, 1);\n    index = 2;\n    D_800DB5D0->index = index;\n    D_800DB5D0->reset_value = 0.0f;\n    D_8008E9B0.player = index;\n    D_800DB5D0->config = &D_8008E9B0;\n    D_800DB5D0->position_a = 0.0f;\n    D_800DB5D0->position_b = 104.0f;\n    D_800DB5D0->scale = 0.5f;\n    D_800DB5D0->flags = 0x2000;\n\n    owner = D_800DB5D0;\n    D_800DB5D4 = owner->child;\n    owner->mode = D_800DB5D4->mode;\n    D_800DB5D0->channel = -1;\n    owner = D_800DB5D0;\n    owner->next_channel = owner->channel + 1;\n    D_800DB5D0->previous_channel = -1;\n\n    D_8008E9B0.default_a = 5;\n    D_8008E9B0.default_b = 4;\n    D_8008E9B0.default_c = 2;\n    D_800DB5D0->setting_a = D_8015FDF8;\n    D_800DB5D0->setting_b = D_80160450;\n    D_800DB5D0->update = func_80013DC4;\n}\n",
+  "d0a6e37a70fd24c0538eab7d658046d692c1765bde07b2add08413e2e7c3273d": "typedef void (*ReplayCallback)(void);\n\ntypedef struct ReplayConfig {\n    u16 player;\n    u8 padding2[0x56];\n    s16 default_a;\n    s16 default_b;\n    s16 default_c;\n} ReplayConfig;\n\ntypedef struct ReplayChild {\n    u8 padding0[0x16A];\n    u16 mode;\n} ReplayChild;\n\ntypedef struct ReplayState {\n    ReplayCallback update;\n    u8 padding4[8];\n    ReplayChild *child;\n    u8 padding10[0x12];\n    u16 index;\n    u8 padding24[2];\n    char title[12];\n    u8 padding32[0x32];\n    f32 reset_value;\n    u8 padding68[0x18];\n    s16 flags;\n    u8 padding82[0x9E];\n    ReplayConfig *config;\n    f32 scale;\n    f32 position_a;\n    f32 position_b;\n    u8 padding130[0x18];\n    u8 *setting_a;\n    u8 *setting_b;\n    s16 channel;\n    s16 next_channel;\n    s16 previous_channel;\n    u8 padding156[2];\n    u16 mode;\n} ReplayState;\n\nextern ReplayState *D_800DB5D0;\nextern ReplayChild *D_800DB5D4;\nextern ReplayConfig D_8008E950;\nextern u8 D_8015FDF8[];\nextern u8 D_80160450[];\nextern const char D_800AA818[];\n\nvoid func_800247FC(void);\nvoid func_80013DC4(void);\nvoid *func_800015C0(ReplayCallback, u32, s32);\ns32 sprintf(char *, const char *, ...);\n\nvoid func_80013B54(void) {\n    ReplayState *owner;\n    u16 index;\n\n    sprintf(D_800DB5D0->title, D_800AA818);\n    func_800015C0(func_800247FC, 0x1810, 1);\n    index = 1;\n    D_800DB5D0->index = index;\n    D_800DB5D0->reset_value = 0.0f;\n    D_8008E950.player = index;\n    D_800DB5D0->config = &D_8008E950;\n    D_800DB5D0->position_a = 104.0f;\n    D_800DB5D0->position_b = 0.0f;\n    D_800DB5D0->scale = 0.5f;\n    D_800DB5D0->flags = 0x1000;\n\n    owner = D_800DB5D0;\n    D_800DB5D4 = owner->child;\n    owner->mode = D_800DB5D4->mode;\n    D_800DB5D0->channel = -1;\n    owner = D_800DB5D0;\n    owner->next_channel = owner->channel + 1;\n    D_800DB5D0->previous_channel = -1;\n\n    D_8008E950.default_a = 5;\n    D_8008E950.default_b = 4;\n    D_8008E950.default_c = 2;\n    D_800DB5D0->setting_a = D_8015FDF8;\n    D_800DB5D0->setting_b = D_80160450;\n    D_800DB5D0->update = func_80013DC4;\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"

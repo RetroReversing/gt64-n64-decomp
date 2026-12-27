@@ -54,10 +54,9 @@ s32 sprintf(char *, const char *, ...);
 
 void func_80013B54(void) {
     ReplayState *owner;
-    ReplayChild *child;
     u16 index;
 
-    sprintf(D_800DB5D0->title, "REP CONTROL");
+    sprintf(D_800DB5D0->title, D_800AA818);
     func_800015C0(func_800247FC, 0x1810, 1);
     index = 1;
     D_800DB5D0->index = index;
@@ -70,10 +69,11 @@ void func_80013B54(void) {
     D_800DB5D0->flags = 0x1000;
 
     owner = D_800DB5D0;
-    child = D_800DB5D4 = owner->child;
-    owner->mode = child->mode;
+    D_800DB5D4 = owner->child;
+    owner->mode = D_800DB5D4->mode;
     D_800DB5D0->channel = -1;
-    D_800DB5D0->next_channel = D_800DB5D0->channel + 1;
+    owner = D_800DB5D0;
+    owner->next_channel = owner->channel + 1;
     D_800DB5D0->previous_channel = -1;
 
     D_8008E950.default_a = 5;

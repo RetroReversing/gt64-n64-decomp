@@ -4703,15 +4703,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:babd02c95b5decbfaaab590f70b7e119fb6c7c23895f28a570465e1ee19efba2"
  },
  {
-  "function": "func_80013B54",
-  "text": "Profile probe: this saved C scores 1165 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3025 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950059.2827132,
-  "score_before": 3025,
-  "score_after": 1165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
- },
- {
   "function": "func_800211D0",
   "text": "Profile probe: this saved C scores 1845 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10091,15 +10082,6 @@
   "score_before": 5531,
   "score_after": 5336,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
- },
- {
-  "function": "func_80013B54",
-  "text": "Best 3025 (61.2%): straight-line stores through u8* at D_800DB5D0 offsets, D_8008E950 as s16 array, sprintf + func_800015C0 first. Remaining diff: the 0.0f stores (mtc1 $zero,$f0) are scheduled differently, and target keeps the 0x128/0x12C/0x124 float stores in a different order with $f0 reused for 0x12C. Also target's `sh` argument 1 lives in $a1 across the calls, mine uses $a2. The 0x1810 call is `func_800015C0(&func_800247FC, 0x1810, 1)` (a1=0x1810).\nstraight-line u8* stores with D_8008E950 s16 array\n3025 unchanged vs draft",
-  "by": "claude-haiku-178",
-  "created_at": 1798051049.591729,
-  "score_before": 3025,
-  "score_after": 3025,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
  },
  {
   "function": "func_800211D0",
@@ -18258,15 +18240,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:babd02c95b5decbfaaab590f70b7e119fb6c7c23895f28a570465e1ee19efba2"
  },
  {
-  "function": "func_80013B54",
-  "text": "Profile probe: this saved C scores 1165 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3025 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127474.310016,
-  "score_before": 3025,
-  "score_after": 1165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
- },
- {
   "function": "func_8002DDF0",
   "text": "Profile probe: this saved C scores 877 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 5336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -26281,15 +26254,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0393a137eb62dc0a0f65dcdc8f0c8a091a4347452a9b4f9940b2e7c9ff35863e"
  },
  {
-  "function": "func_80013B54",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1165 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304833.4212532,
-  "score_before": 2130,
-  "score_after": 1165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
- },
- {
   "function": "func_8002C7B4",
   "text": "Profile probe: the attempt kept under another profile scores 2095 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 4185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31483,15 +31447,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b37e86cecbfc4d86424b3de256fe1835280452849df5c5d3f2d7942889c4addd"
  },
  {
-  "function": "func_80013B54",
-  "text": "Saved 440\u2192235, attempt 395136999774, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Typed replay objects preserve actual writes, root reloads, and verified callback/allocator contracts. Correct native float/store sequence is config pointer +0x120, 104.0f at +0x128, 0.0f at +0x12C, then 0.5f at +0x124. Capture owner and the child written to the global in one chained assignment so the next mode load uses that child. Share one unsigned-halfword local for the value 1 stored in both owner selection and config player to reproduce one materialization. Raw corrected order 480. Fully typed combined child capture 510; separate child capture 1150; inline child 495. Signed-word local 510, reused across allocator call 655, raw shared signed halfword 630. -O3 concurs on raw corrected and first typed candidate. All 78 target instruction positions on saved result, with 47 register-only differences. No profile change.",
-  "by": "manual-ff3cf76620ec42f5",
-  "created_at": 1798345668.014223,
-  "score_before": 440,
-  "score_after": 235,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
- },
- {
   "function": "func_80007AC4",
   "text": "Correctness warning: saved draft receives from wrong queue into wrong global, uses uninitialized state, reverses yield outcome and misaddresses task/completion fields. Target receives D_800DB334 into D_80066910, old task at D_800DB250+17c; yield result nonzero\u2192state1 else state2; current task at +178, optional notification +180 via D_800DB2FC. Faithful reconstruction scored 4890 vs unfaithful 2729, mainly differing persistent register allocation, shared constant 1, stack msg slot. Generic RSP task scheduling only.",
   "by": "manual-43ee24441c1c4a22",
@@ -32553,5 +32508,50 @@
   "created_at": 1798342937.954983,
   "score_before": 550,
   "score_after": 550
+ },
+ {
+  "function": "func_80013B54",
+  "text": "Profile probe: this saved C scores 1165 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3025 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950059.2827132,
+  "score_before": 3025,
+  "score_after": 1165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
+ },
+ {
+  "function": "func_80013B54",
+  "text": "Best 3025 (61.2%): straight-line stores through u8* at D_800DB5D0 offsets, D_8008E950 as s16 array, sprintf + func_800015C0 first. Remaining diff: the 0.0f stores (mtc1 $zero,$f0) are scheduled differently, and target keeps the 0x128/0x12C/0x124 float stores in a different order with $f0 reused for 0x12C. Also target's `sh` argument 1 lives in $a1 across the calls, mine uses $a2. The 0x1810 call is `func_800015C0(&func_800247FC, 0x1810, 1)` (a1=0x1810).\nstraight-line u8* stores with D_8008E950 s16 array\n3025 unchanged vs draft",
+  "by": "claude-haiku-178",
+  "created_at": 1798051049.591729,
+  "score_before": 3025,
+  "score_after": 3025,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
+ },
+ {
+  "function": "func_80013B54",
+  "text": "Profile probe: this saved C scores 1165 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3025 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127474.310016,
+  "score_before": 3025,
+  "score_after": 1165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
+ },
+ {
+  "function": "func_80013B54",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1165 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304833.4212532,
+  "score_before": 2130,
+  "score_after": 1165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
+ },
+ {
+  "function": "func_80013B54",
+  "text": "Saved 440\u2192235, attempt 395136999774, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Typed replay objects preserve actual writes, root reloads, and verified callback/allocator contracts. Correct native float/store sequence is config pointer +0x120, 104.0f at +0x128, 0.0f at +0x12C, then 0.5f at +0x124. Capture owner and the child written to the global in one chained assignment so the next mode load uses that child. Share one unsigned-halfword local for the value 1 stored in both owner selection and config player to reproduce one materialization. Raw corrected order 480. Fully typed combined child capture 510; separate child capture 1150; inline child 495. Signed-word local 510, reused across allocator call 655, raw shared signed halfword 630. -O3 concurs on raw corrected and first typed candidate. All 78 target instruction positions on saved result, with 47 register-only differences. No profile change.",
+  "by": "manual-ff3cf76620ec42f5",
+  "created_at": 1798345668.014223,
+  "score_before": 440,
+  "score_after": 235,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
  }
 ]
