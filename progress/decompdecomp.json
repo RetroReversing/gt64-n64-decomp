@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798333426.034914,
- "revision": 2037,
+ "saved_at": 1798333517.772486,
+ "revision": 2038,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -13451,6 +13451,21 @@
    "timeout": 20,
    "function": "func_800312C0",
    "vram": 2147685056
+  },
+  "208328:2147688904": {
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips1",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "function": "func_800321C8",
+   "vram": 2147688904
   }
  },
  "instructions": "",
@@ -18206,8 +18221,8 @@
   },
   "func_800321C8": {
    "vram": 2147688904,
-   "best_score": 3976,
-   "best_by": "autopilot"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_8003230C": {
    "vram": 2147689228,
