@@ -4001,15 +4001,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1a276dd0a0dd286a0bc4680429ff4530b72a5017ea2f584eec736c00f8ecec77"
  },
  {
-  "function": "func_8000E150",
-  "text": "Profile probe: this saved C scores 3730 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4650 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950028.659465,
-  "score_before": 4650,
-  "score_after": 3730,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec71e17788d8f66ce08a6c7c076a25018358d4dcdc2847c49f908c0379c198a4"
- },
- {
   "function": "func_8001FAD4",
   "text": "Profile probe: this saved C scores 140 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9036,15 +9027,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:30d1850fe0948bbbb9fdceaca9f5dccd673f7bbc27d71c265f6aa29c6b2c8891"
- },
- {
-  "function": "func_8000E150",
-  "text": "Not matched; stalled. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 3730 (draft as-is). Tested without change: u32 temps (3730); if/else fixup (6420, worse); (s16)(var_fa0*4.0) without the (s32) step (3730). Own profile on current revision 0f4bbf0c205b74de1eed: 4780 (saved 4650). Target differences: temp_fa0 = (208-arg0)+16 is scheduled before the flag branch; the unsigned fixup is one bgez with a single add.s on the negative path; a ctc1/cfc1 rounding-mode save/restore appears at the final s16 cast; none of these came from source-level spellings tried here. Next step: check whether the ctc1/cfc1 is a trunc from a double-to-int helper before tuning the arithmetic.",
-  "by": "claude-haiku-179",
-  "created_at": 1798048674.35635,
-  "score_before": 4650,
-  "score_after": 4650,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec71e17788d8f66ce08a6c7c076a25018358d4dcdc2847c49f908c0379c198a4"
  },
  {
   "function": "func_800046C4",
@@ -17298,15 +17280,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:102149b37833e10a04166fbffb7baa9b6c946091562ba72daf3ed1b545ab6088"
  },
  {
-  "function": "func_8000E150",
-  "text": "Profile probe: this saved C scores 3730 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4650 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127446.654615,
-  "score_before": 4650,
-  "score_after": 3730,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec71e17788d8f66ce08a6c7c076a25018358d4dcdc2847c49f908c0379c198a4"
- },
- {
   "function": "func_8000EA98",
   "text": "Profile probe: this saved C scores 10 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24776,15 +24749,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63214846d61915cdbb8f971ace356b906839b90619b25f0d3c342227fd0348c0"
  },
  {
-  "function": "func_8000E150",
-  "text": "Profile probe: this saved C scores 2675 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304623.888248,
-  "score_before": 3935,
-  "score_after": 2675,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec71e17788d8f66ce08a6c7c076a25018358d4dcdc2847c49f908c0379c198a4"
- },
- {
   "function": "func_801BDEC8",
   "text": "Profile probe: this saved C scores 1301 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2681 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30824,5 +30788,50 @@
   "score_before": 665,
   "score_after": 210,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f5034ab94938763d01ced7e01791b1bf57cdf956651ce905155c06b1fe07348d"
+ },
+ {
+  "function": "func_8000E150",
+  "text": "Profile probe: this saved C scores 3730 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4650 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950028.659465,
+  "score_before": 4650,
+  "score_after": 3730,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec71e17788d8f66ce08a6c7c076a25018358d4dcdc2847c49f908c0379c198a4"
+ },
+ {
+  "function": "func_8000E150",
+  "text": "Not matched; stalled. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 3730 (draft as-is). Tested without change: u32 temps (3730); if/else fixup (6420, worse); (s16)(var_fa0*4.0) without the (s32) step (3730). Own profile on current revision 0f4bbf0c205b74de1eed: 4780 (saved 4650). Target differences: temp_fa0 = (208-arg0)+16 is scheduled before the flag branch; the unsigned fixup is one bgez with a single add.s on the negative path; a ctc1/cfc1 rounding-mode save/restore appears at the final s16 cast; none of these came from source-level spellings tried here. Next step: check whether the ctc1/cfc1 is a trunc from a double-to-int helper before tuning the arithmetic.",
+  "by": "claude-haiku-179",
+  "created_at": 1798048674.35635,
+  "score_before": 4650,
+  "score_after": 4650,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec71e17788d8f66ce08a6c7c076a25018358d4dcdc2847c49f908c0379c198a4"
+ },
+ {
+  "function": "func_8000E150",
+  "text": "Profile probe: this saved C scores 3730 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4650 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127446.654615,
+  "score_before": 4650,
+  "score_after": 3730,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec71e17788d8f66ce08a6c7c076a25018358d4dcdc2847c49f908c0379c198a4"
+ },
+ {
+  "function": "func_8000E150",
+  "text": "Profile probe: this saved C scores 2675 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304623.888248,
+  "score_before": 3935,
+  "score_after": 2675,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec71e17788d8f66ce08a6c7c076a25018358d4dcdc2847c49f908c0379c198a4"
+ },
+ {
+  "function": "func_8000E150",
+  "text": "Saved 2540\u2192730 under IDO 5.3 -O2 -mips1 through existing dead_param_inplace_reuse: reuse dead f64 arg0 for `(208.0 - arg0) + 16.0`, preserving target operation order. Target loads u16 at child+2 and in flag 0x10 path converts it to f32, multiplies by root f32+0x58, then promotes; other path converts u16 directly to f64. Both subtract from the base and multiply by 4 before truncating to s16. Remaining mismatch is load scheduling, unsigned conversion branches and FP registers; do not alter precision or field width without evidence. No profile change.",
+  "by": "manual-9941b2f4642a46da",
+  "created_at": 1798340625.819271,
+  "score_before": 2540,
+  "score_after": 730,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec71e17788d8f66ce08a6c7c076a25018358d4dcdc2847c49f908c0379c198a4"
  }
 ]
