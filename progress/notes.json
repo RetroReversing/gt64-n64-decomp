@@ -15757,15 +15757,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f1e2afd31bea2d9c24f5a5b29b03d1dfd8c7579e8647c37fcfcdb9e87e5d43d5"
  },
  {
-  "function": "func_801AA55C",
-  "text": "Not matched. Under the function's own ido-7.1 -mips2 profile the best is 2760; under ido-5.3 -O2 -mips1 (the profile the brief says the target was built with) the best is 1240 (75.7%) using start_from. Findings: the target has no ldc1 (mips1), so the f64 field at 0x40 is two lwc1 loads; use extern D_800DB5D0/D_800DB5D4 symbols (lui/addiu), not raw ints (ori); the 0x12C compare must stay 32-bit (s32 temp, not s16/u16, which add sll/sra or andi). Remaining diff is regalloc (24 rows) and operand order of the table index addu (target: sll t3 then addu v1=base+t3, ours addu t2=idx+base), plus the target reloads D_800DB5D0 into a1 for each use.\n(The best attempt is now C that does what the game does, score 2320: the lower-scoring C before it doesn't.)\nextern globals, f64 field as lwc1 pairs, s32 vs s16/u16 temporary, u16 table read\n1515 -> 1440 -> 1240 under ido-5.3 mips1; still 24 regalloc rows",
-  "by": "claude-haiku-179",
-  "created_at": 1798097096.412183,
-  "score_before": 2760,
-  "score_after": 2320,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a881870a541e7520ee30b316a0c8afc5a2daa47f5e4370af1a48751003092ba3"
- },
- {
   "function": "func_801A9BF0",
   "text": "Not matched. Best saved 3300: M2C_FIELD on literal *(void **)0x800DB5D0 reloaded per group, float constants *(f32*)0x801C9D38/3C, five func_800015C0 calls, final store 0x801A9CC0. Remaining diffs: (1) target loads D_800DB5D0 as lui 0x800E + addiu -0x4A30 then lw 0(v0); literal form gives lui 0x800D + ori 0xB5D0, extern form caches the address in $s0 and adds a 0x20 frame. (2) Call arguments: target uses lui 0x801B + addiu -0x5894/-0x5844/-0x5808/-0x57CC/-0x575C (addresses 0x801AA76C, 0x801AA7BC, 0x801AA7F8, 0x801AA834, 0x801AA8A4); literal ints and (void*) casts give lui 0x801A + ori; &func_801AA76C symbols give lui/addiu but the rest changes (3640). Tried: extern void *D_800DB5D0 (4050-4827), s32 literal args (4050). Next step: combine the 3300 literal-pointer form with &func symbols for the five args, and check that the stack-slot order matches (target has no s0 save and sw ra at 0x14 with frame 0x18).",
   "by": "claude-haiku-178",
@@ -17209,14 +17200,6 @@
   "score_before": 480,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d7f335b8362854d8a800eac0c958d661dd0ab4dff9db16dde9fea8c9fc505f13"
- },
- {
-  "function": "func_801AA55C",
-  "text": "Profile probe: this saved C scores 1240 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127434.858143,
-  "score_before": 2320,
-  "score_after": 1240
  },
  {
   "function": "func_801B6924",
@@ -24898,15 +24881,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:24e9331da6a2e846ff286b53ee7c3af76dbada24bfa02c06182408817874615b"
  },
  {
-  "function": "func_801AA55C",
-  "text": "Profile probe: the attempt kept under another profile scores 660 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304609.400353,
-  "score_before": 1945,
-  "score_after": 660,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a881870a541e7520ee30b316a0c8afc5a2daa47f5e4370af1a48751003092ba3"
- },
- {
   "function": "func_80014444",
   "text": "Profile probe: this saved C scores 1785 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 3105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30354,5 +30328,31 @@
   "created_at": 1798325418.035466,
   "score_before": 575,
   "score_after": 575
+ },
+ {
+  "function": "func_801AA55C",
+  "text": "Not matched. Under the function's own ido-7.1 -mips2 profile the best is 2760; under ido-5.3 -O2 -mips1 (the profile the brief says the target was built with) the best is 1240 (75.7%) using start_from. Findings: the target has no ldc1 (mips1), so the f64 field at 0x40 is two lwc1 loads; use extern D_800DB5D0/D_800DB5D4 symbols (lui/addiu), not raw ints (ori); the 0x12C compare must stay 32-bit (s32 temp, not s16/u16, which add sll/sra or andi). Remaining diff is regalloc (24 rows) and operand order of the table index addu (target: sll t3 then addu v1=base+t3, ours addu t2=idx+base), plus the target reloads D_800DB5D0 into a1 for each use.\n(The best attempt is now C that does what the game does, score 2320: the lower-scoring C before it doesn't.)\nextern globals, f64 field as lwc1 pairs, s32 vs s16/u16 temporary, u16 table read\n1515 -> 1440 -> 1240 under ido-5.3 mips1; still 24 regalloc rows",
+  "by": "claude-haiku-179",
+  "created_at": 1798097096.412183,
+  "score_before": 2760,
+  "score_after": 2320,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a881870a541e7520ee30b316a0c8afc5a2daa47f5e4370af1a48751003092ba3"
+ },
+ {
+  "function": "func_801AA55C",
+  "text": "Profile probe: this saved C scores 1240 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127434.858143,
+  "score_before": 2320,
+  "score_after": 1240
+ },
+ {
+  "function": "func_801AA55C",
+  "text": "Profile probe: the attempt kept under another profile scores 660 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304609.400353,
+  "score_before": 1945,
+  "score_after": 660,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a881870a541e7520ee30b316a0c8afc5a2daa47f5e4370af1a48751003092ba3"
  }
 ]
