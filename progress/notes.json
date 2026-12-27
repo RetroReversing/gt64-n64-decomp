@@ -5234,15 +5234,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f2cce5bb9fa0c5a586e0fbf0aad4a5dce33ac8c8e296a7bfc68027b015c209fd"
  },
  {
-  "function": "func_8003542C",
-  "text": "Profile probe: this saved C scores 310 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3675 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950103.428819,
-  "score_before": 3675,
-  "score_after": 310,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b25fd66b5beca3fc4d436769ee7c19e004b7d1dd556dce033ff3ab7cf759e18"
- },
- {
   "function": "func_8000270C",
   "text": "Profile probe: this saved C scores 8525 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 11070 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10168,15 +10159,6 @@
   "score_before": 6191,
   "score_after": 3771,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:21da0b0b0934b1f6e4b4962ecfc740bd70921f1ecf3a0592f0dde6d690ca0c3e"
- },
- {
-  "function": "func_8003542C",
-  "text": "Structure matches under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (score 310, 97.2%). Only register allocation differs (62 rows). Target copies 0x80 bytes through $at/$t3/$t6 in a repeating pattern (lw; nop; sw per word); my C rotates through $t1..$t9. Tried: plain per-word copy (310), struct-field copy with Blk {s32 f[32]; u8 pad[0x20]; s16 h;} (310, same allocation). try_local_repairs under the project mips2 profile (baseline 3675) gave no improvement; its variants were measured against the wrong profile. Next step: try a copy shape that keeps only three live temps, e.g. a local s32 pair per iteration, or a source form that makes the loaded value short-lived (for example loads written into a single temp declared inside each statement), under ido-5.3 -mips1.\nper-word copy and struct-field copy under ido-5.3 -O2 -mips1\nscore 310, register-only diff (62 rows); no improvement",
-  "by": "claude-haiku-178",
-  "created_at": 1798053062.4208372,
-  "score_before": 3675,
-  "score_after": 3675,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b25fd66b5beca3fc4d436769ee7c19e004b7d1dd556dce033ff3ab7cf759e18"
  },
  {
   "function": "func_800076A4",
@@ -17924,15 +17906,6 @@
   "score_before": 5877,
   "score_after": 3033,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:399259a4230f0d19282e268114d13cb35cbb6c00997d4191c929cbb305da2c7e"
- },
- {
-  "function": "func_8003542C",
-  "text": "Profile probe: this saved C scores 310 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3675 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127520.694818,
-  "score_before": 3675,
-  "score_after": 310,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b25fd66b5beca3fc4d436769ee7c19e004b7d1dd556dce033ff3ab7cf759e18"
  },
  {
   "function": "func_8001C864",
@@ -28364,5 +28337,32 @@
   "score_before": 1475,
   "score_after": 380,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9f5d4f20bbabb06e354172aea2692869aac5d7564a5086e81b87160a38c1cd17"
+ },
+ {
+  "function": "func_8003542C",
+  "text": "Profile probe: this saved C scores 310 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3675 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950103.428819,
+  "score_before": 3675,
+  "score_after": 310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b25fd66b5beca3fc4d436769ee7c19e004b7d1dd556dce033ff3ab7cf759e18"
+ },
+ {
+  "function": "func_8003542C",
+  "text": "Structure matches under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (score 310, 97.2%). Only register allocation differs (62 rows). Target copies 0x80 bytes through $at/$t3/$t6 in a repeating pattern (lw; nop; sw per word); my C rotates through $t1..$t9. Tried: plain per-word copy (310), struct-field copy with Blk {s32 f[32]; u8 pad[0x20]; s16 h;} (310, same allocation). try_local_repairs under the project mips2 profile (baseline 3675) gave no improvement; its variants were measured against the wrong profile. Next step: try a copy shape that keeps only three live temps, e.g. a local s32 pair per iteration, or a source form that makes the loaded value short-lived (for example loads written into a single temp declared inside each statement), under ido-5.3 -mips1.\nper-word copy and struct-field copy under ido-5.3 -O2 -mips1\nscore 310, register-only diff (62 rows); no improvement",
+  "by": "claude-haiku-178",
+  "created_at": 1798053062.4208372,
+  "score_before": 3675,
+  "score_after": 3675,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b25fd66b5beca3fc4d436769ee7c19e004b7d1dd556dce033ff3ab7cf759e18"
+ },
+ {
+  "function": "func_8003542C",
+  "text": "Profile probe: this saved C scores 310 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3675 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127520.694818,
+  "score_before": 3675,
+  "score_after": 310,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b25fd66b5beca3fc4d436769ee7c19e004b7d1dd556dce033ff3ab7cf759e18"
  }
 ]
