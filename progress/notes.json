@@ -5000,15 +5000,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:399259a4230f0d19282e268114d13cb35cbb6c00997d4191c929cbb305da2c7e"
  },
  {
-  "function": "func_8001C864",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950104.727008,
-  "score_before": 3035,
-  "score_after": 975,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa8e2f09669236023812c8fe146ba84dbf789521c4a109859f6a2bf8afae5ae4"
- },
- {
   "function": "func_8003A3FC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2266 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 5870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9598,15 +9589,6 @@
   "created_at": 1798053180.552311,
   "score_before": 3430,
   "score_after": 3430
- },
- {
-  "function": "func_8001C864",
-  "text": "Best C: revision 610b02b6a468814d41db, score 2330 (79.0%), frame 0x28 matches. Changes that helped from the draft: temp_v0 typed s32 (the s16 local gave sll/sra narrowing in the wrong place) and the narrowing written as temp_v0 = (s16)(M2C_FIELD(D_800DB5D0,u16*,0x22) - 1). Remaining diff: scheduling/regalloc. Target emits lw t6,(s0); lw t7,0xc(t6); then lui/addiu &D_800DB5D4 into $a2 for the store and first call; ours hoists lui $a2 before the first load and puts the address in $a1. Also the target narrows the (u16-1) value twice (sll/sra into $a1 then $a0) and passes move $a0,$t0 and move $a1,$t9; ours narrows through $a2. Local repair families tried: variant 5 (dropping the &D_800DB5D4 argument to func_8001653C) scored 2725 but is semantically wrong, ignore it; variant 1 (adding arg1 to func_80014524) is worse; others equal. Next step (untested): write the second narrowing explicitly as a separate s16 local, e.g. s16 t = (s16)(...); sp20 = t; func_800434D8(t, (s16)t), so the compiler re-narrows for the second argument, and try the first statement as D_800DB5D4 = ...; func_80014524(0, &D_800DB5D4) with no intermediate local.",
-  "by": "claude-haiku-179",
-  "created_at": 1798053180.760293,
-  "score_before": 3035,
-  "score_after": 2330,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa8e2f09669236023812c8fe146ba84dbf789521c4a109859f6a2bf8afae5ae4"
  },
  {
   "function": "func_8002CC1C",
@@ -16953,15 +16935,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:399259a4230f0d19282e268114d13cb35cbb6c00997d4191c929cbb305da2c7e"
  },
  {
-  "function": "func_8001C864",
-  "text": "Profile probe: this saved C scores 340 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127520.8786108,
-  "score_before": 2330,
-  "score_after": 340,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa8e2f09669236023812c8fe146ba84dbf789521c4a109859f6a2bf8afae5ae4"
- },
- {
   "function": "func_8003A3FC",
   "text": "Profile probe: this saved C scores 798 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5564 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23504,15 +23477,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7da2abe3e61a48589f432a939ab4c70817af9c3da61449c9f62e5604e5a0a7"
  },
  {
-  "function": "func_8001C864",
-  "text": "Profile probe: the attempt kept under another profile scores 360 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 1990 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304935.4953878,
-  "score_before": 1990,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa8e2f09669236023812c8fe146ba84dbf789521c4a109859f6a2bf8afae5ae4"
- },
- {
   "function": "func_8000C8F0",
   "text": "Profile probe: this saved C scores 3860 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 5270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28418,5 +28382,41 @@
   "score_before": 4340,
   "score_after": 365,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ef64c188e7c489aea33666d11a5f51d9a84ce8b3912a4e5a7fac1f6fcdc7afec"
+ },
+ {
+  "function": "func_8001C864",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950104.727008,
+  "score_before": 3035,
+  "score_after": 975,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa8e2f09669236023812c8fe146ba84dbf789521c4a109859f6a2bf8afae5ae4"
+ },
+ {
+  "function": "func_8001C864",
+  "text": "Best C: revision 610b02b6a468814d41db, score 2330 (79.0%), frame 0x28 matches. Changes that helped from the draft: temp_v0 typed s32 (the s16 local gave sll/sra narrowing in the wrong place) and the narrowing written as temp_v0 = (s16)(M2C_FIELD(D_800DB5D0,u16*,0x22) - 1). Remaining diff: scheduling/regalloc. Target emits lw t6,(s0); lw t7,0xc(t6); then lui/addiu &D_800DB5D4 into $a2 for the store and first call; ours hoists lui $a2 before the first load and puts the address in $a1. Also the target narrows the (u16-1) value twice (sll/sra into $a1 then $a0) and passes move $a0,$t0 and move $a1,$t9; ours narrows through $a2. Local repair families tried: variant 5 (dropping the &D_800DB5D4 argument to func_8001653C) scored 2725 but is semantically wrong, ignore it; variant 1 (adding arg1 to func_80014524) is worse; others equal. Next step (untested): write the second narrowing explicitly as a separate s16 local, e.g. s16 t = (s16)(...); sp20 = t; func_800434D8(t, (s16)t), so the compiler re-narrows for the second argument, and try the first statement as D_800DB5D4 = ...; func_80014524(0, &D_800DB5D4) with no intermediate local.",
+  "by": "claude-haiku-179",
+  "created_at": 1798053180.760293,
+  "score_before": 3035,
+  "score_after": 2330,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa8e2f09669236023812c8fe146ba84dbf789521c4a109859f6a2bf8afae5ae4"
+ },
+ {
+  "function": "func_8001C864",
+  "text": "Profile probe: this saved C scores 340 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 2330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127520.8786108,
+  "score_before": 2330,
+  "score_after": 340,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa8e2f09669236023812c8fe146ba84dbf789521c4a109859f6a2bf8afae5ae4"
+ },
+ {
+  "function": "func_8001C864",
+  "text": "Profile probe: the attempt kept under another profile scores 360 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 1990 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304935.4953878,
+  "score_before": 1990,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa8e2f09669236023812c8fe146ba84dbf789521c4a109859f6a2bf8afae5ae4"
  }
 ]
