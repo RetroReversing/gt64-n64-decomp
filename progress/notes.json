@@ -7212,15 +7212,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e67512a45be7fb2e50e6f37113120cb120556869667c55d9c38d8763ba9ec873"
  },
  {
-  "function": "func_800447CC",
-  "text": "Best in claim 245 (89%); saved historical 110 (m2c-style, not reproduced). Shape is right: temp = D_800F1398[arg0] (lh), p = &D_8019A2E0 + temp*24 (sll/subu/sll), p[1]=0, p[2]=0, func_80043BFC(0, temp). Remaining: the sign-extension of arg0 is done with sll 16/sra 16 into a1 in the target and reused as the index; ours keeps a copy in a2 and recomputes. Array-indexed, pointer-arithmetic and `*(s16*)((char*)&D_800F1398 + arg0*2)` forms all gave 245.\nNext step: make the s16 arg0 index explicitly used once (e.g. `s32 i = arg0; temp = D_800F1398[i]`) and check whether the sra result is reused for the address term.",
-  "by": "claude-haiku-178",
-  "created_at": 1798032935.7289212,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eb5ce03c3aeecaf1c48985c20867f08ae4454d6bbf15df5dd104e190611a71fd"
- },
- {
   "function": "func_80044CF8",
   "text": "Best 134 (from draft 1269). Body matches apart from the frame: target uses addiu sp,-0x18 with ra at 0x14 and stores p at 0x1c(sp) (outside its own frame, looks like a caller-area slot); ours uses frame 0x20 and spills p at 0x18. Tried: s16/u32 locals, p = arg1+1 with the read before p+=1 (279 -> 134), p = p + 1 (no change). Next step: find a local layout that gives a 0x18 frame (e.g. p as a char* local with v as u16, or split p into a separate call-site temp) without changing the body; if none, release.\n(The best attempt is now C that does what the game does, score 134: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-179",
@@ -28124,14 +28115,6 @@
   "score_after": 1631
  },
  {
-  "function": "func_800447CC",
-  "text": "Blocked at score 60 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Compiler trial bdfea517df222a8ca165 retains the exact candidate text and flags. The current saved score is 110 historically but rechecks to 670 under ido-7.1. The all-family repair chain reduced the fresh score to 185, with an unwanted unsigned-index andi. Correct candidate uses s16 lookup data, a 24-byte record, reuses signed arg0 for the loaded row index, and calls the callee with its matched s32 signature. On 5.3 every instruction is correct apart from one scheduling swap: target sll $t8,$a1,2 before lui $t9,%hi(D_8019A2E0), candidate flips them. The usual -g3 makes it 495, separate pointer local or separate *24 scaling and source-line compaction keep 60, split *3 then *8 gives 215, and no prior C matches. Next likely probe is a source-level schedule dependency or different as1 scheduling profile which preserves the existing prologue and delay slots. No project compiler settings were changed.",
-  "by": "manual-9208787ecd7642e5",
-  "created_at": 1798322588.740131,
-  "score_before": 110,
-  "score_after": 110
- },
- {
   "function": "func_8001B6BC",
   "text": "Reconfirmed saved alternate source at score 20 under IDO 5.3 -O2 -mips1; all-family proof scored 239 children without improvement. Remaining tail target lhu t1 / addiu t2,t1 / srav v0,t0,t2 / andi t3,v0 versus candidate lhu v0 / addiu t1,v0 / srav t2,t0,t1 / andi t3,t2. Changing idx from u16 to s32 leaves score 20 and identical four differences. Alternate trial/source already recorded; profile unchanged.",
   "by": "manual-a67df358b5394d8c",
@@ -36420,22 +36403,6 @@
   "score_after": 322
  },
  {
-  "function": "func_800447CC",
-  "text": "R160 active IDO 5.3 O2 MIPS I baseline 10; register-qualified s16 remap local, register-qualified destination, and actual four 24-byte slots with typed ordered byte stores all compile identically at 10. Only target a1 vs candidate a2 in the first sll/sra temporary differs; generic two byte clears and s32 helper lane exact. Matched 80008500 is the mapped remap producer and writes a physical slot in 0..3 into each populated mapping entry. No mapped incoming caller establishes complete logical channel range. No save/profile change.",
-  "by": "manual-ed4b98b9faa04709",
-  "created_at": 1798381921.196134,
-  "score_before": 10,
-  "score_after": 10
- },
- {
-  "function": "func_800447CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-ed4b98b9faa04709",
-  "created_at": 1798381921.395849,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "func_80013DC4",
   "text": "Native 80013E1C\u201348 stores result of matched 80020674(NearestTrackPoint*) and passes it to matched 80025968(s32); saved source discards result and uses uninitialized unset_v0. Preceding 80034A7C takes just one pointer. Declaration/call/return-only correction /tmp/gt64-80013DC4-abi.c scores 12448 under IDO 5.3 -O2 -mips1 vs recorded 12662 (incumbent profile unverified). Jump-table target addresses still differ; target frame 0x20 candidate 0x28. No save pending remaining branch, callback, index and FP review.",
   "by": "manual-c2d083f5a673499f",
@@ -37084,5 +37051,38 @@
   "score_before": 2721,
   "score_after": 60,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd47dae6b02a75ddebbeaf47e84584a8a42b09b9eb5af60815159392221d2a23"
+ },
+ {
+  "function": "func_800447CC",
+  "text": "Best in claim 245 (89%); saved historical 110 (m2c-style, not reproduced). Shape is right: temp = D_800F1398[arg0] (lh), p = &D_8019A2E0 + temp*24 (sll/subu/sll), p[1]=0, p[2]=0, func_80043BFC(0, temp). Remaining: the sign-extension of arg0 is done with sll 16/sra 16 into a1 in the target and reused as the index; ours keeps a copy in a2 and recomputes. Array-indexed, pointer-arithmetic and `*(s16*)((char*)&D_800F1398 + arg0*2)` forms all gave 245.\nNext step: make the s16 arg0 index explicitly used once (e.g. `s32 i = arg0; temp = D_800F1398[i]`) and check whether the sra result is reused for the address term.",
+  "by": "claude-haiku-178",
+  "created_at": 1798032935.7289212,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eb5ce03c3aeecaf1c48985c20867f08ae4454d6bbf15df5dd104e190611a71fd"
+ },
+ {
+  "function": "func_800447CC",
+  "text": "Blocked at score 60 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Compiler trial bdfea517df222a8ca165 retains the exact candidate text and flags. The current saved score is 110 historically but rechecks to 670 under ido-7.1. The all-family repair chain reduced the fresh score to 185, with an unwanted unsigned-index andi. Correct candidate uses s16 lookup data, a 24-byte record, reuses signed arg0 for the loaded row index, and calls the callee with its matched s32 signature. On 5.3 every instruction is correct apart from one scheduling swap: target sll $t8,$a1,2 before lui $t9,%hi(D_8019A2E0), candidate flips them. The usual -g3 makes it 495, separate pointer local or separate *24 scaling and source-line compaction keep 60, split *3 then *8 gives 215, and no prior C matches. Next likely probe is a source-level schedule dependency or different as1 scheduling profile which preserves the existing prologue and delay slots. No project compiler settings were changed.",
+  "by": "manual-9208787ecd7642e5",
+  "created_at": 1798322588.740131,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_800447CC",
+  "text": "R160 active IDO 5.3 O2 MIPS I baseline 10; register-qualified s16 remap local, register-qualified destination, and actual four 24-byte slots with typed ordered byte stores all compile identically at 10. Only target a1 vs candidate a2 in the first sll/sra temporary differs; generic two byte clears and s32 helper lane exact. Matched 80008500 is the mapped remap producer and writes a physical slot in 0..3 into each populated mapping entry. No mapped incoming caller establishes complete logical channel range. No save/profile change.",
+  "by": "manual-ed4b98b9faa04709",
+  "created_at": 1798381921.196134,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_800447CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-ed4b98b9faa04709",
+  "created_at": 1798381921.395849,
+  "score_before": 10,
+  "score_after": 10
  }
 ]

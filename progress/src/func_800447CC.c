@@ -20,12 +20,11 @@ extern s16 D_800F1398[];
 extern u8 D_8019A2E0[];
 s32 func_80043BFC(s32 arg0, s32 arg1);
 void func_800447CC(s16 arg0) {
-    s16 temp_a1;
     void *temp_v0;
 
-    temp_a1 = D_800F1398[arg0];
-    temp_v0 = (temp_a1 * 0x18) + D_8019A2E0;
+    arg0 = D_800F1398[arg0];
+    temp_v0 = (arg0 * 0x18) + D_8019A2E0;
     M2C_FIELD(temp_v0, s8 *, 1) = 0;
     M2C_FIELD(temp_v0, s8 *, 2) = 0;
-    func_80043BFC(0, (s32) temp_a1);
+    func_80043BFC(0, (s32) arg0);
 }
