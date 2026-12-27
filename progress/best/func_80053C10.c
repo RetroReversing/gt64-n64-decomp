@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern u8 __osEepPifRam[];
 extern s8 __osContLastCmd;
 extern s32 D_801A132C;
@@ -30,7 +31,10 @@ s32 func_80053C10(s32 arg0, u8 arg1, s32 arg2) {
     }
     if (sp3E != 0x8000) {
         if (sp3E != 0xC000) {
-            func_800542D4();
+func_800542D4();
+if (arg1 >= 0x101) {
+func_800542D4();
+}
             return 8;
         }
 if (0 == 1) {

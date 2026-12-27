@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 void func_80042480(s32, s32, s32, s32);
 int sprintf(char *, const char *, ...);
 extern char *D_800DB5D0;
@@ -49,8 +50,10 @@ void func_80022DCC(void) {
             *(f32 *)(D_800DB5D0 + 0x44) = 0.0f;
         }
         sp24 = temp_a3;
-        func_80042480(4, 0x4, 0x80, temp_a3);
+        func_80042480(4, 0x22, 0x80, temp_a3);
         sprintf(D_800DB5D0 + 0x120, "FINAL LAP", sp24);
+*(int *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x0) = &func_8000172C;
+if (0 == 1) {
 block_15:
         if (*(f32 *)(D_800DB5D4 + 0x124) == 1.0) {
             *(f32 *)(D_800DB5D0 + 0x4C) = *(f32 *)(D_800DB5D4 + 0x12C) + 88.0f;
@@ -61,6 +64,7 @@ block_15:
         }
         *(s32 *)(D_800DB5D0 + 0x1C) = 0x30;
         *(void **)D_800DB5D0 = &func_80022FD4;
+}
         return;
     }
 

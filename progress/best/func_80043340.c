@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,7 +27,7 @@ void func_80043340(s16 arg0, f32 arg1) {
     s32 var_v0;
     void *temp_v1;
 
-    var_v0 = 0;
+
 loop_1:
     temp_v1 = D_80199FF0 + (var_v0 * 4);
     temp_t2 = (var_v0 + 1) & 0xFFFF;

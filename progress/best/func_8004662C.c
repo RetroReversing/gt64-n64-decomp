@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +20,7 @@ extern f32 m2c_fbits;
 
 f32 exp2Approx(f32); /* matched callee */
 M2C_UNK alSynSetPitch(M2C_UNK, M2C_UNK *, s32, f32); /* extern */
-extern f64 D_800AD540;
+extern f64 D_800AD53C;
 extern s32 D_8019C69C;
 extern s32 D_8019C6A4;
 extern M2C_UNK D_8019C910;
@@ -51,26 +52,28 @@ void func_8004662C(void *arg0, s32 arg1) {
         temp_fa0 = M2C_FIELD(arg0, f32 *, 0x3C);
         var_ft4 = (f32) temp_v0_2;
 
-        var_fv1 = temp_fa0 + (((var_fv1 - temp_fa0) / var_ft4) * M2C_FIELD(arg0, f32 *, 0x40));
+
     }
-    temp_ft2 = (f32) (1 - M2C_FIELD(arg0, u8 *, 0xE7));
+    temp_ft2 = (f32) (4294967040 - M2C_FIELD(arg0, u8 *, 0xE7));
     M2C_FIELD(arg0, f32 *, 0x4C) = var_fv1;
-    M2C_FIELD(arg0, u8 *, 0xE7) = 0U;
+
     temp_t0 = M2C_FIELD(arg0, u8 *, 0x11C);
     var_ft2 = (f32) temp_t0;
     if ((s32) temp_t0 < 0) {
 
     }
-    temp_t1 = M2C_FIELD(arg0, u8 *, 0xF0);
+    temp_t1 = M2C_FIELD(arg0, u8 *, 0xEA);
     var_ft3 = (f32) temp_t1;
     if ((s32) temp_t1 < 0) {
 
     }
 *(s8 *) ((u8 *) arg0 + 0xe7) = 0;
-    temp_fv1 = (f32) ((f64) (var_fv1 + (M2C_FIELD(arg0, f32 *, 0x48) + ((f32) M2C_FIELD(arg0, s8 *, 0x11C) * temp_ft2) + M2C_FIELD(arg0, f32 *, 0x2C) + (f32) M2C_FIELD(arg0, s8 *, 0x11E)) + *(s32 *)(D_8019C6A4 + (M2C_FIELD(arg0, u16 *, 0xCC) * 4))) + ((f64) var_ft2 * 0.015625 * ((f64) var_ft3 - 64.0))) + M2C_FIELD(arg0, f32 *, 0x50);
+if ((temp_t1 != 0) && (temp_t1 >= (*(unsigned short *) ((char *) arg0 + 0xc6)))) {
+    temp_fv1 = (f32) ((f64) (var_fv1 + (M2C_FIELD(arg0, f32 *, 0x3C) + ((f32) M2C_FIELD(arg0, s8 *, 0x11C) * temp_ft2) + M2C_FIELD(arg0, f32 *, 0x2C) + (f32) M2C_FIELD(arg0, s8 *, 0x11E)) + *(s32 *)(D_8019C6A4 + (M2C_FIELD(arg0, u16 *, 0xCC) * 4))) + ((f64) var_ft2 * 0.015625 * ((f64) var_ft3 - 64.0))) + M2C_FIELD(arg0, f32 *, 0x24);
+}
     if (temp_fv1 != M2C_FIELD(arg0, f32 *, 0x24)) {
         M2C_FIELD(arg0, f32 *, 0x24) = temp_fv1;
-        temp_fv0 = exp2Approx((f32) ((f64) temp_fv1 * D_800AD540));
+        temp_fv0 = exp2Approx((f32) ((f64) temp_fv1 * D_800AD53C));
         var_fv1_2 = temp_fv0;
         if (temp_fv0 < 0.0f) {
             var_fv1_2 = 0.0f;

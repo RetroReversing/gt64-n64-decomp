@@ -34,7 +34,7 @@ s32 func_80001F44(s32 arg0) {
     s32 temp_v0_4;
     s32 var_s0;
 
-    var_s0 = arg0;
+    
     if (D_800E886E != 0x1234) {
         D_80162668 = 9;
         D_8016266A = 0xE;
@@ -46,59 +46,59 @@ s32 func_80001F44(s32 arg0) {
     switch (D_800E884C) {
     case 1:
         D_800E8840 = 1;
-        var_s0 = func_80001C10(var_s0, 8);
+        arg0 = func_80001C10(arg0, 8);
         break;
     case 2:
     case 3:
         D_800E8840 = 1;
         M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
-        var_s0 = func_80001C10(var_s0, 1);
+        arg0 = func_80001C10(arg0, 1);
         break;
     case 8:
         D_800E8840 = 1;
         M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
-        temp_v0 = func_80001C10(var_s0, 1);
+        temp_v0 = func_80001C10(arg0, 1);
         var_v1 = 0x18;
         D_80162668 = 0x18;
-        var_s0 = temp_v0;
-block_12:
+        arg0 = temp_v0;
         D_8016266A = 24;
         break;
     case 4:
         D_800E8840 = 2;
         M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
         M2C_FIELD(&D_800E8858, u16 *, 2) = (u16) M2C_FIELD(&D_800E8850, u16 *, 2);
-        temp_v0_2 = func_80001C10(var_s0, 2);
+        temp_v0_2 = func_80001C10(arg0, 2);
         D_80162668 = 8;
-        var_s0 = temp_v0_2;
+        arg0 = temp_v0_2;
         D_8016266A = 0xA;
         break;
     case 5:
         D_800E8840 = 1;
         M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
         M2C_FIELD(&D_800E8858, u16 *, 2) = (u16) M2C_FIELD(&D_800E8850, u16 *, 2);
-        var_s0 = func_80001C10(var_s0, 2);
+        arg0 = func_80001C10(arg0, 2);
         break;
     case 9:
         D_800E8840 = 2;
         M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
         M2C_FIELD(&D_800E8858, u16 *, 2) = (u16) M2C_FIELD(&D_800E8850, u16 *, 2);
-        temp_v0_3 = func_80001C10(var_s0, 2);
+        temp_v0_3 = func_80001C10(arg0, 2);
         var_v1 = 0xC;
         D_80162668 = 0xC;
-        var_s0 = temp_v0_3;
+        arg0 = temp_v0_3;
         D_8016266A = var_v1;
           break;
     case 10:
         D_800E8840 = 2;
         M2C_FIELD(&D_800E8858, u16 *, 0) = (u16) M2C_FIELD(&D_800E8850, u16 *, 0);
         M2C_FIELD(&D_800E8858, u16 *, 2) = (u16) M2C_FIELD(&D_800E8850, u16 *, 2);
-        temp_v0_4 = func_80001C10(var_s0, 2);
+        temp_v0_4 = func_80001C10(arg0, 2);
         var_v1 = 0xC;
         D_80162668 = 0xC;
-        var_s0 = temp_v0_4;
+        arg0 = temp_v0_4;
 D_8016266A = 12;
-        goto block_12;
+        D_8016266A = 24;
+        break;
     }
-    return var_s0;
+    return arg0;
 }

@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern char D_800AA990[], D_800AA994[], D_800AA998[], D_800AA9BC[], D_800AA9C4[];
 extern char D_800AA9AC[], D_800AA9B4[], D_800AA99C[], D_800AA9A4[];
 s32 func_8000CD84(void *, s32, s32, s32, s32);
@@ -36,12 +37,12 @@ s32 func_8001B090(void) {
         }
         func_800157A8(sp48, D_800AA990, *(s16 *)((u8 *)D_800DB5D0 + 0x162));
         if (*(s16 *)((u8 *)D_800DB5D0 + 0x162) == 1) {
-            var_v0 = 32;
+            var_v0 = 8;
         }
  else {
-            var_v0 = 3;
+            var_v0 = 9;
         }
-        func_8000CD84(sp48, 0xF8, 0x20, 248, var_v0);
+        func_8000CD84(sp48, 0xF8, 0x20, 3, var_v0);
         func_8000CF80(D_800AA994, 0x100, 0x20, 3, 9);
         func_8000CF80(D_800AA998, 0xF2, 0x18, 0, 0);
         var_v0_2 = *(s16 *)((u8 *)D_800DB5D0 + 0x150);

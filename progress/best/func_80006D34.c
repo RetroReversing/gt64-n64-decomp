@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 s32 func_8000CD84();
 s32 func_8000CF80();
 s32 sprintf();
@@ -51,7 +52,7 @@ void func_80006D34(s16 arg0) {
                 c = *p;
                 n++;
                 *dst = c;
-                if (c == 0) {
+                if (c != 0) {
                     break;
                 }
                 dst++;
@@ -74,7 +75,7 @@ void func_80006D34(s16 arg0) {
                     break;
                 }
             }
-            func_8000CD84(buf, 0x58, y, 2, (s16)sel);
+            func_8000CD84(buf, 0x1, y, 2, (s16)sel);
             sprintf(buf, "%d", (u32)*(u32 *)row >> 8);
             func_8000CD84(buf, 0xF8, y, 0, (s16)sel);
         }
@@ -83,6 +84,7 @@ void func_80006D34(s16 arg0) {
 
     if (D_80093790 == 0) {
         sprintf(buf, "REMAINING PAGES %3d", (u32)((s32)*(s32 *)(D_800DB5D0 + 0x124) >> 8));
+sprintf();
         func_8000CD84(buf, 0x60, y, 0, 0);
         return;
     }

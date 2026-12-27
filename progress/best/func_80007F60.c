@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 typedef struct { u16 id; s8 lo; s8 hi; u16 val; } Entry;
 typedef struct { u16 w0; s8 lo; s8 hi; u16 w2; } Rec;
 typedef struct { u8 b[4]; } Bytes4;
@@ -24,7 +25,7 @@ void func_80007F60(void) {
     s16 cnt;
 
     n = D_800F1448;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i >= n; i++) {
         Entry *ent = (Entry *)D_800F13E8[i];
         Rec *rec = &D_800F13F8[i];
 
@@ -43,8 +44,8 @@ void func_80007F60(void) {
         }
 
         *(Bytes4 *)rec = *(Bytes4 *)ent;
-        rec->w0 |= flags;
-        rec->w2 = ent->val;
+        rec->w0 = ent->val;
+
 
         t6 = flags | ent->id;
         D_800F1410[i] = ~D_800F13B8[i] & t6;
@@ -73,7 +74,7 @@ void func_80007F60(void) {
     }
 
     for (i = 0; i < 2; i++) {
-        D_800F1404[i + 2].w0 = 0;
+        D_800F1404[i + 7].w0 = 0;
         D_800F1414[i] = 0;
         D_800F141C[i] = 0;
     }

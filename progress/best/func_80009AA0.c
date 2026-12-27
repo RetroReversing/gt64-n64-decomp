@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -57,13 +57,11 @@ void func_80009AA0(void *arg0) {
     if ((temp_v0 > 0) && (temp_v0 < 0xF)) {
         temp_v1 = D_8010FFC8;
         D_8010FFC8 = temp_v1 + (1);
-D_8010FFC8 = temp_v1_2 + (1);
         temp_v1->words.w0 = 0xBC001406;
         sp4C = temp_v1;
         sp4C->words.w1 = osVirtualToPhysical(*(M2C_UNK *)((s8 *)&D_80110050 + (M2C_FIELD(temp_s1, s16 *, 2) * 4)));
-*(int *) ((char *) &D_8010FFC8 + 0x0) = (char *) temp_v1 + 8;
         temp_v1_2 = D_8010FFC8;
-
+        D_8010FFC8 = temp_v1_2 + (1);
         temp_v1_2->words.w0 = 0xBC002406;
         sp48 = temp_v1_2;
         sp48->words.w1 = osVirtualToPhysical(*(M2C_UNK *)((s8 *)&D_80110090 + (M2C_FIELD(temp_s1, s16 *, 2) * 4)));

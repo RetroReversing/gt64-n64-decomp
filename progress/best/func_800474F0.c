@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -111,7 +112,7 @@ void func_800474F0(s32 arg0, void *arg1, s32 arg2, void *arg3, s32 arg4, s32 arg
     D_8019E9A0 = alHeapDBAlloc(0, 0, (((Rec_func_800474F0_arg1 *) arg1)->m14), 1, arg4 * 6 * 8);
     D_8019E9A4 = alHeapDBAlloc(0, 0, (((Rec_func_800474F0_arg1 *) arg1)->m14), 1, temp_v1 * 4);
     temp_fv0 = ((f32) (((Rec_func_800474F0_arg3 *) arg3)->m4) * (f32) (((Rec_func_800474F0_arg1 *) arg1)->m18)) / (f32) arg6;
-    var_v1 = (s32) temp_fv0;
+
     D_8019E970 = var_v1;
     temp_t5 = var_v1 + 1;
     if ((f32) var_v1 < temp_fv0) {

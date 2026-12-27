@@ -21,7 +21,7 @@ void func_8000152C(void) {
 
     var_s0 = &D_800DB5D8;
     D_800DB5D0 = &D_800DB5D8;
-    if (&D_800DB5D8 != (M2C_UNK *)0xFFFF) {
+    if (D_800DB5D0 != (M2C_UNK *)0xFFFF) {
         do {
             if ((u32) M2C_FIELD(var_s0, u32 *, 0x10) >= 0xF000U) {
                 M2C_FIELD(var_s0, M2C_UNK (**)(), 0)();

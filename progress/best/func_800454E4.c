@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 s32 func_800471C8(void *);
 s32 func_800472B4(void *, s32);
 extern s32 D_8019C6BC;
@@ -34,7 +35,7 @@ s32 func_800454E4(u8 *arg0) {
 
         }
     }
-    k = 0;
+
     off = 0;
     if (count > 0) {
         do {

@@ -1,4 +1,6 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern u8 D_800DB5D0[];
 extern u8 D_800DB5D4[];
 extern u8 D_801ABC6C[];
@@ -27,9 +29,9 @@ void func_801ABA98(void) {
 
     temp_t7 = *(void **)((u8 *)*(void **)D_800DB5D0 + 0xC);
     *(void **)D_800DB5D4 = temp_t7;
-    temp_s0 = *(s32 *)((u8 *)temp_t7 + 0x164) + 0x40;
+    temp_s0 = *(s32 *)((u8 *)temp_t7 + 0x164) + 0x30;
     func_801AB720(temp_s0, 0x40);
-    temp_s0_2 = temp_s0 + 0x80;
+    temp_s0_2 = temp_s0 + 0x60;
     func_801A2610((s32)((u8 *)*(void **)D_800DB5D0 + 0x120), 1U);
     if (*(s16 *)((u8 *)*(void **)D_800DB5D0 + 0x120) == 0) {
         var_v0 = 0xFF;
@@ -37,14 +39,14 @@ void func_801ABA98(void) {
  else {
         var_v0 = 0x40;
     }
-    func_8000CE80(*(s32 *)(0x80090000 + (*(u16 *)0x80093790 * 8) + 0x4738), temp_s0_2, 0x60, 3, 5, var_v0);
+    func_8000CE80(*(s32 *)(0x80090000 + (*(u16 *)0x80093790 * 8) + 0x4738), temp_s0_2, 3, 3, 5, var_v0);
     if (*(s16 *)((u8 *)*(void **)D_800DB5D0 + 0x120) != 0) {
         var_v0_2 = 0xFF;
     }
  else {
         var_v0_2 = 0x40;
     }
-    func_8000CE80(*(s32 *)(0x80090000 + (*(u16 *)0x80093790 * 8) + 0x4750), temp_s0_2 + 0x40, 0x60, 3, 5, var_v0_2);
+    func_8000CE80(*(s32 *)(0x80090000 + (*(u16 *)0x80093790 * 8) + 0x4750), (*(int *) ((char *) temp_t7 + 0x164)) + 240, 0x60, 3, 5, var_v0_2);
     temp_v0 = *(void **)D_800DB5D0;
     temp_v1 = *(u16 *)((u8 *)0x801C0000 + (((*(s16 *)((u8 *)temp_v0 + 0x120) + (*(s16 *)0x80162CA8 * 2)) * 2)) + 0x9F8);
     if (temp_v1 != *(u16 *)((u8 *)temp_v0 + 0x76)) {

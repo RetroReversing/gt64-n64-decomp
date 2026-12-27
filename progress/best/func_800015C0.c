@@ -1,5 +1,4 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -59,7 +58,9 @@ loop_5:
         if (arg1 >= (u32) M2C_FIELD(var_v0, u32 *, 0x10)) {
             var_a2 = var_v0;
             var_v0 = M2C_FIELD(var_v0, M2C_UNK **, 4);
-
+            if (var_v0 != (M2C_UNK *)0xFFFF) {
+                goto loop_5;
+            }
         }
     }
     M2C_FIELD(temp_a3, M2C_UNK **, 8) = var_a2;
@@ -77,13 +78,12 @@ loop_5:
     var_v0_2 = 0;
     if (arg2 != 0) {
         M2C_FIELD(temp_a3, s32 ***, 0xC) = (s32 **) D_800DB5D0;
-    }
- else {
+    } else {
         M2C_FIELD(temp_a3, s32 ***, 0xC) = NULL;
     }
     var_v1 = temp_a3 + 0x80;
     do {
-        temp_t5 = (var_v0_2 + 128) & 0xFFFF;
+        temp_t5 = (var_v0_2 + 1) & 0xFFFF;
         temp_at = temp_t5 < 0x4CU;
         var_v0_2 = temp_t5;
         *var_v1 = 0;

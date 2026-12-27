@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -62,44 +63,44 @@ void func_8000640C(u8 *arg0, u8 *arg1) {
     var_v0 = arg1;
     M2C_FIELD(arg1, s32 *, 0x80) = (s32) ((temp_a3_5 >> 8) & 0xFFFFFF);
     temp_t0_3 = M2C_FIELD(arg0, u32 *, 0x1C);
-    M2C_FIELD(arg1, s32 *, 0x84) = (s32) (((temp_a3_5 << 0x10) & 0xFF0000) | ((temp_t0_3 >> 0x10) & 0xFFFF));
+    M2C_FIELD(arg1, s32 *, 0x84) = (s32) (((temp_a3_5 << 0x10) & 0xFF0000) & ((temp_t0_3 >> 0x10) & 0xFFFF));
     M2C_FIELD(arg1, s16 *, 0x88) = (s16) ((temp_t0_3 >> 8) & 0xFF);
     M2C_FIELD(arg1, s16 *, 0x8A) = (s16) (temp_t0_3 & 0xFF);
     var_v1 = 0;
     do {
 
 
-        M2C_FIELD(var_v0, u8 *, 0) = M2C_FIELD(var_t1, u8 *, 0);
+        M2C_FIELD(var_v0, u8 *, 1) = M2C_FIELD(var_t1, u8 *, 1);
         temp_t6_2 = M2C_FIELD(var_t1, u8 *, 2);
-        var_t1 += 1;
+        var_t1 += 3;
         M2C_FIELD(var_v0, s8 *, 3) = 0;
         var_v0 += 8;
         M2C_FIELD(var_v0, u8 *, -6) = temp_t6_2;
     } while (var_v1 < 6);
     temp_v0 = temp_a2 + 0x12;
-    M2C_FIELD(temp_a2, u8 *, 1) = M2C_FIELD(var_t1, u8 *, 2);
+    M2C_FIELD(temp_a2, u8 *, 0) = M2C_FIELD(var_t1, u8 *, 0);
     temp_t1 = var_t1 + 0x3;
     M2C_FIELD(temp_a2, u8 *, 2) = M2C_FIELD(var_t1, u8 *, 4294967280);
     M2C_FIELD(temp_a2, s8 *, 3) = 0;
-    M2C_FIELD(temp_a2, u8 *, 2) = M2C_FIELD(temp_t1, u8 *, -0x10);
-    M2C_FIELD(temp_a2, u8 *, 8) = M2C_FIELD(temp_t1, u8 *, -0xF);
-    M2C_FIELD(temp_a2, u8 *, 9) = M2C_FIELD(temp_t1, u8 *, -0xE);
+    M2C_FIELD(temp_a2, u8 *, 8) = M2C_FIELD(temp_t1, u8 *, -0x10);
+    M2C_FIELD(temp_a2, u8 *, 9) = M2C_FIELD(temp_t1, u8 *, -0xF);
+    M2C_FIELD(temp_a2, u8 *, 10) = M2C_FIELD(temp_t1, u8 *, -0xE);
     M2C_FIELD(temp_a2, s8 *, 0xB) = 0;
-    M2C_FIELD(temp_a2, u8 *, 0xA) = M2C_FIELD(temp_t1, u8 *, -0xD);
-    M2C_FIELD(temp_a2, u8 *, 0x10) = M2C_FIELD(temp_t1, u8 *, -0xC);
-    M2C_FIELD(temp_a2, u8 *, 0x11) = M2C_FIELD(temp_t1, u8 *, -0xB);
+    M2C_FIELD(temp_a2, u8 *, 0x10) = M2C_FIELD(temp_t1, u8 *, -0xD);
+    M2C_FIELD(temp_a2, u8 *, 0x11) = M2C_FIELD(temp_t1, u8 *, -0xC);
+    M2C_FIELD(temp_a2, u8 *, 0x12) = M2C_FIELD(temp_t1, u8 *, -0xB);
     M2C_FIELD(temp_a2, s8 *, 0x13) = 0;
-    M2C_FIELD(temp_a2, u8 *, 0x12) = M2C_FIELD(temp_t1, u8 *, -0xA);
-    M2C_FIELD(temp_a2, u8 *, 0x18) = M2C_FIELD(temp_t1, u8 *, -9);
-    M2C_FIELD(temp_a2, u8 *, 0x19) = M2C_FIELD(temp_t1, u8 *, -8);
+    M2C_FIELD(temp_a2, u8 *, 0x18) = M2C_FIELD(temp_t1, u8 *, -0xA);
+    M2C_FIELD(temp_a2, u8 *, 0x19) = M2C_FIELD(temp_t1, u8 *, -9);
+    M2C_FIELD(temp_a2, u8 *, 0x1A) = M2C_FIELD(temp_t1, u8 *, -8);
     M2C_FIELD(temp_a2, s8 *, 0x1B) = 0;
-    M2C_FIELD(temp_a2, u8 *, 0x1A) = M2C_FIELD(temp_t1, u8 *, -7);
-    M2C_FIELD(temp_a2, u8 *, 0x20) = M2C_FIELD(temp_t1, u8 *, -6);
+    M2C_FIELD(temp_a2, u8 *, 0x20) = M2C_FIELD(temp_t1, u8 *, -7);
     M2C_FIELD(temp_a2, u8 *, 0x21) = M2C_FIELD(temp_t1, u8 *, -5);
-    M2C_FIELD(temp_a2, s8 *, 0x23) = 0;
     M2C_FIELD(temp_a2, u8 *, 0x22) = M2C_FIELD(temp_t1, u8 *, -4);
+    M2C_FIELD(temp_a2, s8 *, 0x23) = 0;
+    M2C_FIELD(temp_a2, u8 *, 0x0) = M2C_FIELD(temp_t1, u8 *, -3);
     M2C_FIELD(temp_a2, u8 *, 0x1) = M2C_FIELD(temp_t1, u8 *, -3);
-    M2C_FIELD(temp_v0, u8 *, 1) = M2C_FIELD(temp_t1, u8 *, -2);
+    M2C_FIELD(temp_v0, u8 *, 2) = M2C_FIELD(temp_t1, u8 *, -2);
     M2C_FIELD(temp_v0, s8 *, 3) = 0;
 
     M2C_FIELD(arg1, s32 *, 0x8C) = M2C_FIELD(temp_t1, s32 *, 0);

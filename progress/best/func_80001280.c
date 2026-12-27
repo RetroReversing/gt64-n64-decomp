@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 typedef struct Node {
     void (*fn)(void);      /* 0x00 */
     struct Node *next;     /* 0x04 */
@@ -36,7 +37,7 @@ void func_80001280(void) {
 
     D_800DB5D0 = &D_800DB5D8;
     D_800E87F8 = NULL;
-    node = D_800DB5D0;
+
     if (node != END) {
         do {
             key = node->key;

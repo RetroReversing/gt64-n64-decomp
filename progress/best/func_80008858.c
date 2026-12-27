@@ -1,4 +1,6 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -51,7 +53,6 @@ extern M2C_UNK D_800F5BF0;
 extern M2C_UNK D_800F5BF4;
 extern u8 *D_800F5C58;
 extern M2C_UNK D_800F5C68;
-extern u16 D_800F5D58;
 extern M2C_UNK D_800F5D60;
 extern M2C_UNK D_800F5D64;
 extern M2C_UNK D_800F5DD8;
@@ -79,6 +80,7 @@ extern void *D_8012AF48;
 
 extern char D_800F5830[];
 extern char D_800AA4B4[];
+extern unsigned short D_800F5D58;
 void func_80008858(void) {
     s16 *sp60;
     M2C_UNK *temp_t3;
@@ -110,7 +112,7 @@ osViSetSpecialFeatures(66);
     temp_t3 = "RCP INIT";
 
 
-    M2C_FIELD(&D_800F5BF4, u8 *, 8) = (u8) M2C_FIELD(temp_t3, u8 *, 8);
+
     M2C_FIELD(&D_800AA4A0, s32 *, 0x3D4) = 8;
     M2C_FIELD(&D_800AA4A0, s32 *, 0x3C0) = -1;
     M2C_FIELD(&D_800AA4A0, s32 *, 0x3D8) = 0;
@@ -118,20 +120,20 @@ osViSetSpecialFeatures(66);
     M2C_FIELD(&D_800AA4A0, s32 *, 0x42C) = 0x100;
     func_800087E8(&D_800F5BF0);
     var_s0 = 0 & 0xFFFF;
-    D_800F5D58 = 0;
+
     var_a2 = var_s0;
     if (var_s0 < 8) {
         do {
 
-            temp_a0 = (D_800F5D58 * 0x78) + (s8 *)&D_800AA4A0;
+            temp_a0 = ((*(u16 *) &D_800AA4B4) * 0x78) + (s8 *)&D_800AA4A0;
 sprintf(((var_s0_2 * 120) + (char *) (&D_800F5830)) + 4, &D_800AA4B4, var_s0_2);
             M2C_FIELD(temp_a0, s32 *, 0) = -1;
-            M2C_FIELD(temp_a0, s32 *, 0x14) = (s32) D_800F5D58;
+            M2C_FIELD(temp_a0, s32 *, 0x14) = (s32) (*(u16 *) &D_800AA4B4);
             func_800087E8(temp_a0);
-            temp_t8 = D_800F5D58 + 1;
+            temp_t8 = (*(u16 *) &D_800AA4B4) + 1;
             var_s0 = temp_t8 & 0xFFFF;
             var_a2 = var_s0;
-            D_800F5D58 = temp_t8;
+            (*(u16 *) &D_800AA4B4) = temp_t8;
         } while (var_s0 < 8);
     }
     temp_t7_2 = "BG SPRITE";
@@ -146,34 +148,34 @@ sprintf(((var_s0_2 * 120) + (char *) (&D_800F5830)) + 4, &D_800AA4B4, var_s0_2);
     M2C_FIELD(&D_800F5D60, s16 *, 0x74) = 0;
     M2C_FIELD(&D_800F5D60, s32 *, 0x6C) = 0x800;
     func_800087E8(&D_800F5D60);
-D_800F5D58 = 0;
+(*(u16 *) &D_800AA4B4) = 0;
 
 
 
     if (var_s0_2 < 2) {
         do {
             sprintf((var_s0_2 * 0x78) + 4 + (s8 *)&D_800F5C68, "FIX SPRITE-%d", var_s0_2);
-            temp_a0_2 = (D_800F5D58 * 0x78) + (s8 *)&D_800F5C68;
+            temp_a0_2 = ((*(u16 *) &D_800AA4B4) * 0x78) + (s8 *)&D_800F5C68;
             M2C_FIELD(temp_a0_2, s32 *, 0x14) = -1;
             M2C_FIELD(temp_a0_2, s32 *, 0) = -1;
-            M2C_FIELD(temp_a0_2, M2C_UNK **, 0x68) = (void *) ((s8 *)&D_800FAFC8 + (D_800F5D58 << 0xB));
+            M2C_FIELD(temp_a0_2, M2C_UNK **, 0x68) = (void *) ((s8 *)&D_800FAFC8 + ((*(u16 *) &D_800AA4B4) << 0xB));
             M2C_FIELD(temp_a0_2, s32 *, 0x6C) = 0x800;
             func_800087E8(temp_a0_2);
-            sprintf((D_800F5D58 * 0x78) + 4 + (s8 *)&D_800F5DD8, "OBJ TASK %d", D_800F5D58);
-            temp_a0_3 = (D_800F5D58 * 0x78) + (s8 *)&D_800F5DD8;
+            sprintf(((*(u16 *) &D_800AA4B4) * 0x78) + 4 + (s8 *)&D_800F5DD8, "OBJ TASK %d", (*(u16 *) &D_800AA4B4));
+            temp_a0_3 = ((*(u16 *) &D_800AA4B4) * 0x78) + (s8 *)&D_800F5DD8;
             M2C_FIELD(temp_a0_3, s32 *, 0x14) = 0;
             M2C_FIELD(temp_a0_3, s32 *, 0x70) = 0;
             M2C_FIELD(temp_a0_3, s16 *, 0x74) = 0;
-            M2C_FIELD(temp_a0_3, M2C_UNK **, 0x68) = (void *) ((s8 *)&D_800F5FC8 + (D_800F5D58 << 0xD));
+            M2C_FIELD(temp_a0_3, M2C_UNK **, 0x68) = (char *) (&D_800F5FC8) + (D_800F5D58 * (0x2000));
             M2C_FIELD(temp_a0_3, s32 *, 0x6C) = 0x2000;
             func_800087E8(temp_a0_3);
-            temp_t2 = D_800F5D58 + 1;
+            temp_t2 = (*(u16 *) &D_800AA4B4) + 1;
             var_s0_2 = temp_t2 & 0xFFFF;
             var_a2_2 = var_s0_2;
-            D_800F5D58 = temp_t2;
+            (*(u16 *) &D_800AA4B4) = temp_t2;
         } while (var_s0_2 < 2);
-        D_800F5D58 = 0;
-D_800F5D58 = 0;
+        (*(u16 *) &D_800AA4B4) = 0;
+(*(u16 *) &D_800AA4B4) = 0;
     }
     D_8011A590 = &D_80114590;
     D_80114580 = NULL;

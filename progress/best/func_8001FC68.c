@@ -1,5 +1,4 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void * func_80015504();
 s32 func_800015C0();
 void *func_8000B8F0();
-s32 func_80015504();
 s32 func_8001E7A4();
 extern char D_8008F144[];
 extern char D_8008F164[];
 extern f64 D_800AAD78;
-extern f64 D_800AAD84;
+extern f64 D_800AAD80;
 extern void *D_800DB5D0;
 extern void *D_800DB5D4;
 extern s8 D_800E8836;
@@ -33,7 +32,6 @@ extern s32 func_8001FE34;
 extern s32 func_8001FEC4;
 extern s32 func_8001FFF0;
 
-extern float D_800AAD7C;
 void func_8001FC68(void) {
     void *sp20;
     s16 temp_a2;
@@ -53,32 +51,24 @@ void func_8001FC68(void) {
         temp_a3_2 = M2C_FIELD(D_800DB5D0, s32 **, 0x120);
         if (temp_v0 >= 0) {
             if (temp_v0 > 0) {
-
-
-*(float *) ((char *) temp_a3_2 + 0x20) = *(float *) ((char *) (*(int *) ((char *) &D_800DB5D4 + 0x0)) + 0x44);
-*(float *) ((char *) temp_a3_2 + 0x24) = *(float *) ((char *) (*(int *) ((char *) &D_800DB5D4 + 0x0)) + 0x44);
-M2C_FIELD(temp_a3_2, f32 *, 0x30) = (f32) M2C_FIELD(D_800DB5D4, f32 *, 0x54);
-                M2C_FIELD(temp_a3_2, f32 *, 0x34) = (f32) M2C_FIELD(D_800DB5D4, f32 *, 0x54);
-*(float *) ((char *) temp_a3_2 + 0x28) = *(float *) ((char *) (*(int *) ((char *) &D_800DB5D4 + 0x0)) + 0x4C);
-*(float *) ((char *) temp_a3_2 + 0x2c) = *(float *) ((char *) (*(int *) ((char *) &D_800DB5D4 + 0x0)) + 0x4c);
-
+                M2C_FIELD(temp_a3_2, f64 *, 0x20) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x40);
+                M2C_FIELD(temp_a3_2, f64 *, 0x30) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x50);
+                M2C_FIELD(temp_a3_2, f64 *, 0x28) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x48);
             }
             sp20 = temp_a3_2;
             func_800015C0(&func_8001FEC4, 0xF000, 1, temp_a3_2);
             func_800015C0(&func_8001FFF0, 0xF001, 1);
-        }
- else {
+        } else {
             D_800E8836 = -1;
             M2C_FIELD(D_800DB5D0, s32 **, 0) = &func_8001FE34;
         }
         temp_v0_2 = func_8000B8F0(temp_a3_2);
-        M2C_FIELD(D_800DB5D0, f32 *, 0x64) = (float) (((double) (*(float *) ((char *) temp_v0_2 + 0xf0))) + D_800AAD7C);
-        M2C_FIELD(D_800DB5D0, f32 *, 0x5C) = (float) (D_800AAD84 - ((double) (*(float *) ((char *) temp_v0_2 + 0xf4))));
-    }
- else {
+        M2C_FIELD(D_800DB5D0, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(temp_v0_2, f32 *, 0xF0) + D_800AAD78);
+        M2C_FIELD(D_800DB5D0, f32 *, 0x5C) = (f32) (D_800AAD80 - (f64) M2C_FIELD(temp_v0_2, f32 *, 0xF4));
+    } else {
         func_8001E7A4(temp_a3, temp_a2, temp_a3);
     }
-    M2C_FIELD(D_800DB5D4, s32 *, 0x108) = func_80015504();
+    M2C_FIELD(D_800DB5D4, s32 **, 0x108) = func_80015504();
     M2C_FIELD(D_800DB5D4, f32 *, 0x10C) = (f32) M2C_FIELD(D_800DB5D0, f32 *, 0x64);
     M2C_FIELD(D_800DB5D4, f32 *, 0x110) = (f32) M2C_FIELD(D_800DB5D0, f32 *, 0x5C);
 }

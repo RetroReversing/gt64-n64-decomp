@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* fitted from the matched look-alike __osViSwapContext in AERO FIGHTERS ASSAUL (96% similar) by autopilot; 4587 with the settings that one is built with: ido-5.3 -O1 -mips2 -Wab,-r4300_mul -non_shared -G 0 */
 typedef void* OSMesg;
 typedef struct OSThreadContext {
@@ -72,11 +73,11 @@ extern u32 osVirtualToPhysical(void* address);
 extern OSViContext* D_800A9CF4;
 extern u32 osVirtualToPhysical(void* address);
 extern OSViContext* D_800A9CF0;
-extern int D_A4400004;
-extern int D_A4400014;
+extern int D_A4400020;
+extern int D_A4400028;
 extern int D_A440002C;
-extern int D_A4400008;
-extern int D_A440000C;
+extern int D_A4400024;
+extern int D_A4400030;
 void func_800561C0(void) {
     register OSViMode* mode;
     register OSViContext* context;
@@ -108,29 +109,25 @@ void func_800561C0(void) {
     if (context->state & 0x20) {
         hStart = 0;
     }
-    if (context->state << 0x40) {
-        context->y.scale = 0;
-        origin = osVirtualToPhysical(context->framep);
-*(s32 *) ((u8 *) context + 0x2c) = 0;
-    }
+
     if (context->state & 0x80) {
         context->y.scale = (context->y.offset << 16) & 0x03FF0000;
-        origin = osVirtualToPhysical(context->framep);
+
     }
-D_A4400004 = origin;
-D_A4400008 = mode->width;
-D_A4400014 = mode->burst;
+D_A4400020 = origin;
+D_A4400024 = mode->width;
+D_A4400028 = mode->burst;
     *(volatile u32*)0xA4400018 = mode->vSync;
 D_A440002C = mode->hSync;
     *(volatile u32*)0xA4400020 = mode->leap;
 
 
     *(volatile u32*)0xA440002C = mode->fldRegs[field].vBurst;
-D_A440000C = mode->fldRegs[field].vIntr;
+D_A4400030 = mode->fldRegs[field].vIntr;
     *(volatile u32*)0xA4400030 = context->x.scale;
-    *(volatile u32*)0xA4400034 = context->y.scale;
-    *(volatile u32*)0xA4400000 = context->control;
-    D_800A9CF4 = D_800A9CF0;
-    D_800A9CF0 = context;
+
+
+
+
     *D_800A9CF4 = *D_800A9CF0;
 }

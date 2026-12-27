@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -58,14 +59,15 @@ extern u8 D_8011A594;
 extern u8 D_8011A595;
 
 void func_80000540(s32 arg0) {
-    s16 spA6;
+    int pad[14];
+    M2C_UNK *temp_t7;
     s16 *spA0;
     M2C_UNK sp96;
     M2C_UNK sp88;
     M2C_UNK sp70;
     M2C_UNK sp50;
-    M2C_UNK *temp_t7;
-    u8 var_v1;
+    s16 spA6;
+    s32 var_v1;
 
     D_800F1318 = 0;
     spA0 = NULL;
@@ -113,6 +115,7 @@ void func_80000540(s32 arg0) {
                     if (D_800F1414 & 0x1000) {
                         D_800DB24C = 0;
 
+D_800DB24C = 4;
                         func_80000930();
                     }
                     D_8011A595 = D_8011A594 | 0x80;

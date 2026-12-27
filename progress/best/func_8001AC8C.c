@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 extern void *D_800DB5D0;
@@ -42,7 +43,7 @@ void func_8001AC8C(void) {
         return;
     }
     if (temp_a0 & M2C_FIELD(D_800DB5D0, u16 *, 0x22)) {
-        func_800015C0(&func_80022640, 0x1, 6145);
+        func_800015C0(&func_80022640, 0x1801, 1);
         M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = 0x7530;
         M2C_FIELD(D_800DB5D0, f32 *, 0x164) = 180.0f;
         M2C_FIELD(D_800DB5D0, s16 *, 0x16C) = 0x40;

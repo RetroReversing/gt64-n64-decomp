@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,15 +19,15 @@ extern f32 m2c_fbits;
 
 void func_8004FA1C();
 void func_8004FA40();
+void spResetRenderState(void **); /* matched callee */
+s32 emitSpriteRenderState();
 s32 func_80008734();
 s32 func_8000C8F0();
 s32 func_8000D184();
 s32 func_8000D638();
-s32 emitSpriteRenderState();
-s32 spResetRenderState();
 s32 func_8004FA60();
 s32 func_8004FA80();
-s32 spScale();
+s32 spDraw();
 s32 spScale();
 extern char D_67910[];
 extern char D_679A0[];
@@ -53,10 +54,10 @@ void func_8000CA9C(void *arg0) {
     void *temp_t5;
     char *var_s0;
 
-    var_s2 = *(u16 *)(D_8013F624 + (D_8011A595 * 2));
+    var_s2 = *(D_8013F624 + (D_8011A595 * 2));
     if (var_s2 == 0) {
         if (D_8015FC0C == 0) {
-            if (D_8015FC24 != 0) {
+            if (D_8015FC24 == 0) {
                 goto block_3;
             }
         }
@@ -79,17 +80,17 @@ block_4:
         temp_a0_2 = D_8015F22C;
         D_8015F22C = temp_a0_2 + 8;
         M2C_FIELD(temp_a0_2, s32 **, 4) = D_67910;
-
+        M2C_FIELD(temp_a0_2, s32 *, 0) = 0x06000000;
         temp_a0_3 = D_8015F22C;
         D_8015F22C = temp_a0_3 + 8;
-
+        M2C_FIELD(temp_a0_3, s32 *, 0) = 0xB6000000;
         M2C_FIELD(temp_a0_3, s32 *, 4) = 0x33205;
         if (var_s2 != 0) {
             temp_t5 = (D_8011A595 * 0x44) + D_8008E180;
             D_8013F620 = temp_t5;
             var_s0 = (D_8011A595 * 0x1400) + D_8013F628;
             M2C_FIELD(temp_t5, s32 *, 0x3C) = (s32) M2C_FIELD(temp_t5, s32 *, 0x38);
-            spResetRenderState(&D_8015F22C, &D_8011A595);
+            spResetRenderState(&D_8015F22C);
             func_8004FA60(D_8013F620, 1);
             func_8004FA1C(0x10, 0x130, 0x10, 0xE0);
             if ((s32) var_s2 > 0) {
@@ -100,8 +101,9 @@ block_4:
                     func_8004FA80(D_8013F620, temp_a1, temp_a1, temp_a1 & 0xFF, 0xFF);
 
                     temp_a0_4 = D_8015F22C;
-                    temp_t9 = spScale(D_8013F620) + 0x3F800000;
-                    D_8015F22C = temp_a0_4 + 8;
+                    spScale();
+                    temp_t9 = spDraw(D_8013F620) + 0x3F800000;
+
 
                     var_s0 += 0x14;
                     M2C_FIELD(temp_a0_4, s32 *, 4) = temp_t9;
@@ -124,7 +126,7 @@ block_4:
         temp_a0_6 = D_8015F22C;
         D_8015F22C = temp_a0_6 + 8;
         M2C_FIELD(temp_a0_6, s32 *, 4) = 0;
-        M2C_FIELD(temp_a0_6, s32 *, 0) = 0xE9000000;
+        M2C_FIELD(temp_a0_6, s32 *, 0) = 0xB8000000;
         var_s2 = ((s32) (D_8015F22C - M2C_FIELD(arg0, s32 *, 0x68)) >> 3) * 8;
     }
     func_80008734(arg0, M2C_FIELD(arg0, s32 *, 0x68), var_s2, 6, 0xC0000000);

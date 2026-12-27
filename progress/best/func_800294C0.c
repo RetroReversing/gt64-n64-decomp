@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 f32 func_8004FD40(f32);
 f32 func_8004FF00(f32);
@@ -7,10 +8,9 @@ void func_80029930();
 extern u16 D_8008EC10[];
 extern u8 D_80091BB0[];
 extern f64 D_800AB1B0;
-extern f64 D_800AB1BC;
+extern f64 D_800AB1B8;
 extern s32 D_800DB240;
 extern u8 D_801608D8;
-extern void *D_801608E0[];
 extern void *D_80162754;
 
 void func_800294C0(void) {
@@ -48,7 +48,7 @@ void func_800294C0(void) {
     if ((s32) temp_v0 > 0) {
         do {
             if ((var_s5 == 0) || (((var_s5 ^ D_800DB240) & 1) == 1)) {
-                temp_s1 = D_801608E0[var_s5];
+                temp_s1 = ((void * *) D_8008EC10)[var_s5];
                 if (M2C_FIELD(temp_s1, u8 *, 0x119) & 0x40) {
                     temp_s6 = M2C_FIELD(temp_s1, u16 *, 0x16A);
                     var_s3 = 1;
@@ -65,10 +65,10 @@ void func_800294C0(void) {
                                 temp_fs1 = (M2C_FIELD(temp_s4, f32 *, 4) - sp9C) * func_8004FD40(temp_fs0);
                                 temp_fv1 = (M2C_FIELD(temp_s4, f32 *, 4) - sp9C) * func_8004FF00(temp_fs0);
                                 sp90 = M2C_FIELD(temp_s1, f64 *, 0x40) + (f64) temp_fs1;
-                                sp88 = M2C_FIELD(temp_s1, f64 *, 0x50) + (f64) temp_fv1;
+                                sp88 = M2C_FIELD(temp_s1, f64 *, 0x40) + (f64) temp_fv1;
                             }
                             if (var_s5 != var_s2) {
-                                temp_s0 = D_801608E0[var_s2];
+                                temp_s0 = ((void * *) D_8008EC10)[var_s2];
                                 var_v0 = M2C_FIELD(temp_s0, u16 *, 0x16A) - temp_s6;
                                 if (var_v0 < -1) {
                                     var_v0 += M2C_FIELD(D_80162754, u16 *, 0x16);
@@ -78,12 +78,12 @@ void func_800294C0(void) {
                                     temp_fs1_2 = M2C_FIELD(temp_v0_2, f32 *, 0);
                                     temp_fs3 = M2C_FIELD(temp_v0_2, f32 *, 4) - temp_fs1_2;
                                     temp_fs4 = M2C_FIELD(temp_v0_2, f32 *, 8) - temp_fs1_2;
-                                    temp_fs0_2 = (f32) ((f64) (M2C_FIELD(temp_s0, f32 *, 0x64) / 180.0f) * D_800AB1BC);
+                                    temp_fs0_2 = (f32) ((f64) (M2C_FIELD(temp_s0, f32 *, 0x64) / 180.0f) * D_800AB1B8);
                                     temp_fs5 = (f64) (func_8004FD40(temp_fs0_2) * temp_fs3) + M2C_FIELD(temp_s0, f64 *, 0x40);
                                     temp_fs2 = (f64) (func_8004FF00(temp_fs0_2) * temp_fs3) + M2C_FIELD(temp_s0, f64 *, 0x50);
                                     temp_fs3_2 = M2C_FIELD(temp_s0, f64 *, 0x40) - (f64) (func_8004FD40(temp_fs0_2) * temp_fs4);
                                     temp_fs0_3 = temp_fs1_2 + sp9C;
-                                    temp_fv0 = func_800298B8(unksp94, sp88, 0, (f32) temp_fs3_2, M2C_FIELD(temp_s0, f64 *, 0x50) - (f64) (func_8004FF00(temp_fs0_2) * temp_fs4), temp_fs0_3);
+                                    temp_fv0 = func_800298B8(unksp94, sp88, 0, (f32) temp_fs3_2, M2C_FIELD(temp_s0, f64 *, 0x54) - (f64) (func_8004FF00(temp_fs0_2) * temp_fs4), temp_fs0_3);
                                     if (temp_fv0 == 0.0f) {
 
 

@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -43,11 +43,11 @@ loop_1:
     do {
         osRecvMesg(&D_800F1320, &D_8011A598, 1);
         if ((M2C_FIELD(D_8011A598, s32 *, 0x5C) != 0) || (temp_v0 = M2C_FIELD(D_8011A598, s32 *, 0x1C), var_t2 = temp_v0 & 0xC0000000, ((temp_v0 & 1) != 0))) {
-
+            func_80007E60(M2C_FIELD(D_8011A598, s32 *, 0x20), D_8011A598 + 4);
             if (M2C_FIELD(&D_800DB250, s32 *, 0x178) != 0) {
                 M2C_FIELD(&D_800DB250, M2C_UNK **, 0x180) = (void *) D_8011A598;
-                osRecvMesg(&D_800DB2FC, &sp44, 1);
                 M2C_FIELD(&D_800DB250, M2C_UNK **, 0x180) = NULL;
+                osRecvMesg(&D_800DB2FC, &sp44, 1);
             }
             M2C_FIELD(&D_800DB250, M2C_UNK **, 0x17C) = (void *) D_8011A598;
             osSpTaskLoad(D_8011A598 + 0x28);
@@ -58,7 +58,7 @@ loop_1:
             var_t2 = M2C_FIELD(D_8011A598, s32 *, 0x1C) & 0xC0000000;
         }
         if (var_t2 == 0xC0000000) {
-
+            osViSwapBuffer(M2C_FIELD(D_8011A598, s32 *, 0x20));
             D_800DB36C += 1;
             D_800F1314 = 0;
             D_800F1310 = 0;

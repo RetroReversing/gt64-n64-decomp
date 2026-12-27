@@ -1,4 +1,6 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -61,20 +63,20 @@ void func_8000AA98(void *arg0) {
     u8 *var_t1;
 
     temp_t9 = (D_8011A595 << 0xB) + &D_800F9FC8;
-    D_8010FFC8 = temp_t9;
+    D_8010FFC8 = (D_8011A595 * 0x800) + (char *) (&D_800F9FC8);
     temp_t1 = M2C_FIELD(arg0, M2C_UNK **, 0x70);
     if (temp_t1 != NULL) {
-        M2C_FIELD(arg0, s32 **, 0x68) = temp_t9;
+        M2C_FIELD(arg0, s32 **, 0x68) = (D_8011A595 * 0x800) + (char *) (&D_800F9FC8);
         sp44 = temp_t1;
         var_t1 = temp_t1;
-        func_80009174();
+        func_80009174(arg0);
         do {
             if (*M2C_FIELD(var_t1, u8 **, 8) & 1) {
                 temp_v0 = M2C_FIELD(var_t1, M2C_UNK **, 0x30);
                 if ((M2C_FIELD(temp_v0, u16 *, 6) != 0) && (M2C_FIELD(temp_v0, u16 *, 0xE) != 0)) {
                     temp_a0 = *M2C_FIELD(var_t1, void ***, 0x10);
                     if (temp_a0 != NULL) {
-                        gRawWords(D_8010FFC8++, (((s32) ((f32) M2C_FIELD(temp_a0, s32 *, 4) * 4.0f) & 0xFFF) << 0xC) | 0xED000000 | ((s32) ((f32) M2C_FIELD(temp_a0, s32 *, 4) * 4.0f) & 0xFFF), ((M2C_FIELD(temp_a0, s32 *, 0) & 3) << 0xC) | (((s32) ((f32) M2C_FIELD(temp_a0, s32 *, 0xC) * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) M2C_FIELD(temp_a0, s32 *, 0x10) * 4.0f) & 0xFFF));
+                        gRawWords(D_8010FFC8++, (((s32) ((f32) M2C_FIELD(temp_a0, s32 *, 4) * 4.0f) & 0xFFF) << 0xC) | 0xED000000 | ((s32) ((f32) M2C_FIELD(temp_a0, s32 *, 4) * 4.0f) & 0xFFF), ((M2C_FIELD(temp_a0, s32 *, 0) & 4095) << 0xC) | (((s32) ((f32) M2C_FIELD(temp_a0, s32 *, 0x10) * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) M2C_FIELD(temp_a0, s32 *, 0x8) * 4.0f) & 0xFFF));
                     }
                     temp_t6 = M2C_FIELD(var_t1, M2C_UNK **, 0x14);
                     temp_a0_2 = var_t1 + 0x18;
@@ -107,7 +109,7 @@ void func_8000AA98(void *arg0) {
         gRawWords(D_8010FFC8++, 0xB8000000, 0);
         temp_a1 = M2C_FIELD(arg0, s32 **, 0x68);
         _cur1 = D_8010FFC8;
-        M2C_FIELD(arg0, s32 *, 0x6C) = (s32) (((s32) (_cur1 - temp_a1) >> 3) * 8);
+        M2C_FIELD(arg0, s32 *, 0x6C) = ((temp_a1 - _cur1) >> 3) * 8;
         func_80008734(arg0, temp_a1, 0, 6, 1);
     }
 }

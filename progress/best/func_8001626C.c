@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -56,22 +57,25 @@ void func_8001626C(void) {
     if (D_800E884C == 4) {
         if (temp_v1 == 0) {
             var_s0 = 0x28;
-        } else {
+        }
+ else {
             var_s0 = 0x90;
         }
-    } else {
+    }
+ else {
         var_s0 = 0x50;
     }
     temp_t2 = -1 - (&D_8015FD18)[temp_v1];
     sp34 = temp_t2;
-    temp_v0 = &D_80093850[(*(u16 *)((s8 *)&sp3C + temp_v1) * 0x18) + (D_80093790 * 8)];
+    temp_v0 = &D_80093850[(*(u8 *)((s8 *)&sp3C + temp_v1) * 0x18) + (D_80093790 * 8)];
     func_8000CD84(M2C_FIELD(temp_v0, s32 *, 0), M2C_FIELD(temp_v0, s16 *, 4), var_s0, 6, 3);
     temp_v0_2 = &D_80093850[(M2C_FIELD((sp + temp_t2), u8 *, 0x38) * 0x18) + (D_80093790 * 8)];
     func_8000CD84(M2C_FIELD(temp_v0_2, s32 *, 0), M2C_FIELD(temp_v0_2, s16 *, 4), var_s0 + 0x14, 6, 3);
     if (D_800E884E == 3) {
         temp_v0_3 = D_80093850 + (D_80093790 * 8);
         func_8000CD84(M2C_FIELD(temp_v0_3, s32 *, 0xA20), M2C_FIELD(temp_v0_3, s16 *, 0xA24), var_s0 + 0x28, 6, 3);
-    } else {
+    }
+ else {
         temp_v0_4 = D_80093850 + (D_80093790 * 8);
         func_8000CD84(M2C_FIELD(temp_v0_4, s32 *, 0xAE0), M2C_FIELD(temp_v0_4, s16 *, 0xAE4), var_s0 + 0x30, 6, 3);
         D_8015FC40 = 0;

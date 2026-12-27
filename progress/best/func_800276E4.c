@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -86,9 +87,7 @@ s32 func_800276E4(void *arg0) {
 
     temp_fv0 = M2C_FIELD(arg0, f32 *, 0x28);
     var_fs0 = temp_fv0;
-    if (temp_fv0 < 0.0f) {
-        var_fs0 = -var_fs0;
-    }
+
     if ((var_fs0 <= M2C_FIELD(arg0, f32 *, 0x74)) && !(M2C_FIELD(arg0, u8 *, 0) & 0x50)) {
         var_fv1 = (f64) temp_fv0;
     }
@@ -148,7 +147,7 @@ s32 func_800276E4(void *arg0) {
             }
  else if (temp_v0 & 2) {
                 M2C_FIELD(arg0, u8 *, 1) = 0x10U;
-                M2C_FIELD(arg0, f64 *, 0x38) = (f64) M2C_FIELD(arg0, f64 *, 0x8C);
+                M2C_FIELD(arg0, f64 *, 0x38) = (f64) M2C_FIELD(arg0, f64 *, 0x90);
 
                 M2C_FIELD(arg0, f32 *, 0x44) = M2C_BITWISE(f32, M2C_FIELD(arg0, f64 *, 0x88));
             }
@@ -157,7 +156,7 @@ s32 func_800276E4(void *arg0) {
                 M2C_FIELD(arg0, f64 *, 0x38) = (f64) M2C_FIELD(arg0, f64 *, 0x8C);
                 M2C_FIELD(arg0, f32 *, 0x40) = (f64) M2C_FIELD(arg0, f64 *, 0x88);
                 M2C_FIELD(arg0, f64 *, 0x38) = (f64) M2C_FIELD(arg0, f64 *, 0x90);
-                M2C_FIELD(arg0, f64 *, 0x90) = (f32) 0.0;
+
                 M2C_FIELD(arg0, f32 *, 0x94) = (f32) M2C_FIELD(arg0, f64 *, 0x98);
             }
  else {
@@ -205,7 +204,7 @@ s32 func_800276E4(void *arg0) {
             temp_fa0_2 = (f32) ((f64) (temp_fv0_3 / 180.0f) * D_800AB120);
             sp2C = temp_fa0_2;
             M2C_FIELD(arg0, f32 *, 0x3C) = M2C_BITWISE(f32, ((f64) (func_8004FD40(temp_fa0_2) * temp_fs0_4) + (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m40)));
-            M2C_FIELD(arg0, f64 *, 0x38) = (f32) 0.0;
+
             M2C_FIELD(arg0, f32 *, 0x40) = (f64) ((f64) (func_8004FF00(temp_fa0_2) * temp_fs0_4) + (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m50));
         }
     }

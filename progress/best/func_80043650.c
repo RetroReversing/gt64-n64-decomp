@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 s32 func_8003F408();
 s32 func_80042480();
 s32 func_80045AE4();
@@ -34,7 +35,7 @@ block_10:
                 }
             }
             if (D_8019A048 == 0) {
-                func_80042480(arg0, 0x14, 0x14, &D_8019A092);
+                func_80042480(arg0, 0x14, 0x80, &D_8019A092);
             }
             if (D_8019A048 != 0) {
                 func_80045AE4(D_8019A048, (s16) D_8019A092 / 2);

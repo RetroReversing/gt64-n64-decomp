@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 s32 func_8000CD84();
@@ -13,6 +14,7 @@ extern s16 D_8015FC34;
 extern u8 D_80160850;
 extern s16 D_8016090E;
 
+extern char D_800AA9D0[];
 void func_8001B800(void) {
     s32 y;
     s32 x;
@@ -40,8 +42,9 @@ void func_8001B800(void) {
             sprintf(buf, "%2d", v);
         }
         func_8000CD84(buf, 0x20, yy + 0x54, 7, 3);
+sprintf(buf, &D_800AA9D0, D_8015FC34);
 
-        func_8000CD84(buf, 0x30, yy + 0x54, 7, 44);
+        func_8000CD84(buf, 0x30, yy + 0x54, 7, 6);
         if (D_800F1318 & 0x20) {
             func_8000CD84(M2C_FIELD((D_80093790 * 8) + D_80093850, s32 **, 0xAF8),
                           M2C_FIELD((D_80093790 * 8) + D_80093850, s16 *, 0xAFC), y + x, 5, 9);
@@ -52,8 +55,8 @@ void func_8001B800(void) {
                               M2C_FIELD((D_80093790 * 8) + D_80093850, s16 *, 0xB14), y + 8, 6, 8);
             }
  else {
-                func_8000CD84(M2C_FIELD((D_80093790 * 8) + D_80093850, s32 **, 0x3C),
-                              M2C_FIELD((D_80093790 * 8) + D_80093850, s16 *, 0xB2C), y + 6, 8, 9);
+                func_8000CD84(M2C_FIELD((D_80093790 * 8) + D_80093850, s32 **, 0xB28),
+                              M2C_FIELD((D_80093790 * 8) + D_80093850, s16 *, 0xB2C), y + 8, 6, 9);
             }
         }
     }

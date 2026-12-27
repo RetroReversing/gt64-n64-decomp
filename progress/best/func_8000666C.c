@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -58,10 +59,13 @@ if (var_v1 != 0x20) goto __repair_rows;
     func_80043BD0();
     if (sp20 == 8) {
         sp28 = 1;
+func_80043B90();
     }
 
     temp_s0 = func_80048FB0(&D_800F1368, ((arg0 * 32) + 16) & 255, &D_800EAB20, 0x78);
     func_80043BD0();
+if (temp_s0 == 8) {
 
+}
     return sp28;
 }

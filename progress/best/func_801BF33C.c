@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 void func_8000BFFC(void);
 void func_8000DEA8(s32);
 void func_801BF638(u16, s32);
@@ -16,7 +17,7 @@ void func_801BF33C(void) {
     q = (u8 *)D_800DB5D4 + 0x120;
     v = *(u8 *)(p + 0x85) + 2;
     if (v >= 0xFF) {
-        *(s32 *)(p + 0x1C) = 0x36B0;
+        *(s32 *)(p + 0x1C) = 0x120;
         *(void (**)(void))D_800DB5D0 = func_801BF3EC;
         v = 0xFF;
     }

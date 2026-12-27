@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -101,7 +101,6 @@ void func_8000D638(void) {
     D_8015F22C = temp_v0_2 + 8;
     M2C_FIELD(temp_v0_2, s32 *, 4) = 0x8000;
     M2C_FIELD(temp_v0_2, s32 *, 0) = 0xBA000E02;
-*(int *) ((char *) &D_8015F22C + 0x0) = (char *) temp_v0 + 8;
     temp_v0_3 = D_8015F22C;
     D_8015F22C = temp_v0_3 + 8;
     M2C_FIELD(temp_v0_3, M2C_UNK **, 4) = &D_8008E638;
@@ -111,7 +110,6 @@ void func_8000D638(void) {
         D_8015F22C = temp_v0_4 + 8;
         M2C_FIELD(temp_v0_4, s32 *, 4) = 0x5041C8;
         M2C_FIELD(temp_v0_4, s32 *, 0) = 0xB900031D;
-*(int *) ((char *) &D_8015F22C + 0x0) = (char *) temp_v0 + 8;
         temp_v0_5 = D_8015F22C;
         D_8015F22C = temp_v0_5 + 8;
         M2C_FIELD(temp_v0_5, s32 *, 4) = 0xFF2FFFFF;
@@ -159,6 +157,7 @@ void func_8000D638(void) {
     M2C_FIELD(temp_v0_14, M2C_UNK **, 4) = &D_8015F8C0;
     temp_v0_15 = D_8015F22C;
     D_8015F22C = temp_v0_15 + 8;
+*(int *) ((char *) &D_8015F22C + 0x0) = (char *) temp_v0 + 8;
     M2C_FIELD(temp_v0_15, M2C_UNK **, 4) = &D_8015F590;
     M2C_FIELD(temp_v0_15, s32 *, 0) = 0xC1000017;
     temp_v0_16 = D_8015F22C;

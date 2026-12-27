@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,15 +27,16 @@ extern char func_801B2F94[];
 extern char func_801B3EF4[];
 extern char func_801B4064[];
 extern int D_800DB5D0;
-void func_801B3F60(u8 *arg0, s32 **arg3) {
+void func_801B3F60(int arg2, u8 *arg0, s32 **arg3) {
     s16 temp_v1;
     void *temp_a1;
 
     temp_a1 = arg0 + 0x120;
     temp_v1 = M2C_FIELD(arg0, s16 *, 0x0);
     if (temp_v1 == 0) {
-        M2C_FIELD(temp_a1, s32 *, 0x1C) = &D_801CB120;
-        M2C_FIELD(arg0, s16 *, 0x120) = 0xF;
+
+*(int *) ((char *) arg0 + 0x1C) = &D_801CB120;
+        M2C_FIELD(arg0, s16 *, 0x0) = 0xF;
         M2C_FIELD(temp_a1, s32 *, 0x14) = 0;
         M2C_FIELD(temp_a1, s32 *, 0x18) = 0x200;
         osSendMesg(&D_800F1330, temp_a1, 1);

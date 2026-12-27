@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* Partial candidate from function #236223202011 in project #55; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -39,9 +40,9 @@ extern signed char D_801A0FB2;
 extern int D_801A0FB4;
 extern int D_800A81F4;
 void func_8004B4A0(s32 arg0) {
-int *__repair_home0 = &arg0;
 
     s32 sp2C;
+int *__repair_home0 = &arg0;
     s32 sp28;
     s32 sp24;
     s32 temp_v0;

@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 typedef struct { f32 v[16]; } Tbl801C16D4;
 extern Tbl801C16D4 D_801C16D4;
 extern Tbl801C16D4 D_801C1714;
@@ -25,7 +26,7 @@ void func_801B8A08(void) {
 
     for (i = 1; i < 8; i++) {
         x = D_801C1670[D_800E8868];
-guRandom();
+
         v = guRandom() + D_800E8830;
         if (D_8015FD64 != 7) {
             r = a.v[v & 0xF];

@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,6 +15,7 @@ extern u8 D_80162670[];
 extern u8 *D_80162750;
 extern u8 *D_80162754;
 
+s32 func_800276E4();
 s32 func_80029A4C(void *arg0, s32 arg1) {
     s32 temp_a2;
     u8 temp_t0;
@@ -21,7 +23,7 @@ s32 func_80029A4C(void *arg0, s32 arg1) {
     temp_a2 = M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1;
     func_80027DE0(arg0, arg1, temp_a2);
     func_80026DEC(arg0, M2C_FIELD(arg0, u16 *, 0xC));
-    if (func_80026DEC(arg0) > 0) {
+    if (func_800276E4(arg0) > 0) {
         if (M2C_FIELD(arg0, u16 *, 0xC) == (M2C_FIELD(D_80162750, u8 **, 0xC)[temp_a2] + 1)) {
             D_80162670[M2C_FIELD(arg0, u16 *, 0xA)] &= ~(1 << temp_a2);
             M2C_FIELD(arg0, u16 *, 0xA) = 0xFFFF;

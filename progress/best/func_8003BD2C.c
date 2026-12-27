@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -23,7 +23,7 @@ extern M2C_UNK D_80093380;
 extern void *D_800DB5D0;
 
 void func_8003BD2C(u8 *arg0, s32 arg1) {
-    int pad[14];
+    int pad[16];
 int *__repair_home1 = &arg1;
 
     f32 spAC;
@@ -39,18 +39,17 @@ int *__repair_home1 = &arg1;
     if (((*__repair_home1) & 0xFF) == 1) {
         func_8004CAE4((s32) &sp60, M2C_FIELD(D_800DB5D0, f32 *, 0x64), 0.0f, 1.0f, 0.0f);
         var_s1 = arg0 + 0x2D8;
-        var_s0 = (temp_s6 * 0x30) + &D_80093380;
+        var_s0 = (temp_s6- 0x30) + &D_80093380;
         var_s2 = 0;
         do {
             guMtxXFML(&sp60, M2C_FIELD(var_s0, s32 *, 0), M2C_FIELD(var_s0, s32 *, 4), M2C_FIELD(var_s0, s32 *, 8), &spAC, &spA8, &spA4);
-
-
-
-
-
+            var_s2 += 0xC;
+            M2C_FIELD(var_s1, f64 *, 0) = (f64) (M2C_FIELD(D_800DB5D0, f64 *, 0x40) + (f64) spAC);
+            var_s0 += 0xC;
+            M2C_FIELD(var_s1, f64 *, 8) = (f64) (M2C_FIELD(D_800DB5D0, f64 *, 0x48) + (f64) spA8);
+            var_s1 += 0x18;
             M2C_FIELD(var_s1, f32 *, -4) = M2C_BITWISE(f32, (M2C_FIELD(D_800DB5D0, f64 *, 0x50) + (f64) spA4));
-*(float *) ((char *) var_s1 + 0x8) = *(float *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0xA8);
-            M2C_FIELD(var_s1, f32 *, -8) = *(float *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0xA4);
+
         } while (var_s2 != 0x30);
         M2C_FIELD(D_800DB5D0, s8 *, 0x168) = 1;
         return;

@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+extern s16 D_8015FD60;
 f32 func_8003BEB0(s32, M2C_UNK);                    /* extern */
 extern M2C_UNK D_80093510;
 extern M2C_UNK D_8009354C;
-extern s16 D_8015FD60;
 
 void func_8003C2F4(void *arg0) {
     f32 sp2C;
@@ -40,7 +40,7 @@ void func_8003C2F4(void *arg0) {
     temp_a1 = M2C_FIELD(temp_v0, u16 *, 6);
     if (temp_v1 == 0) {
         if (D_8015FD60 >= 3) {
-            sp24 = *((M2C_UNK *)((s8 *)&D_80093510 + (temp_a1 * 0xC)));
+            sp24 = *(M2C_UNK *)((s8 *)&D_80093510 + (temp_a1 * 0xC));
         }
  else {
             sp24 = 1.0f;
@@ -48,7 +48,7 @@ void func_8003C2F4(void *arg0) {
     }
  else if (temp_v1 == 1) {
         if (D_8015FD60 < 3) {
-            sp24 = *((M2C_UNK *)((s8 *)&D_8009354C + (temp_a1 * 0xC)));
+            sp24 = *(M2C_UNK *)((s8 *)&D_8009354C + (temp_a1 * 0xC));
         }
  else {
             sp24 = 1.0f;
@@ -66,7 +66,7 @@ void func_8003C2F4(void *arg0) {
         var_fv0 = temp_fv1;
     }
     temp_fa0 = (f64) sp24;
-    M2C_FIELD(arg0, f32 *, 0x9C) = M2C_BITWISE(f32, (M2C_FIELD(arg0, f64 *, 0x98) - (var_fv0 * temp_fa0 * ((f64) sp2C * 0.5))));
+    M2C_FIELD(arg0, f32 *, 0x98) = M2C_BITWISE(f32, (M2C_FIELD(arg0, f64 *, 0x98) - (var_fv0 * temp_fa0 * ((f64) sp2C * 0.5))));
 
     if (temp_fv1 < 0.0) {
         var_fv0_2 = -temp_fv1;
@@ -74,5 +74,5 @@ void func_8003C2F4(void *arg0) {
  else {
         var_fv0_2 = temp_fv1;
     }
-    M2C_FIELD(arg0, f64 *, 0x144) = (f64) (M2C_FIELD(arg0, f64 *, 0x144) - (var_fv0_2 * temp_fa0 * ((f64) temp_fa1 * 0.5)));
+    M2C_FIELD(arg0, f64 *, 0x140) = (f64) (M2C_FIELD(arg0, f64 *, 0x140) - (var_fv0_2 * temp_fa0 * ((f64) temp_fa1 * 0.5)));
 }

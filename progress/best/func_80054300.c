@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 s32 __osSiRawStartDma(s32, void *);
 void func_80054290(void);
 void func_800542D4(void);
@@ -52,7 +53,7 @@ s32 func_80054300(s32 arg0, u8 arg1, u8 *arg2) {
             __osEepStatus(arg0, st);
         } while (st[2] & 0x80);
     }
-    __osPackEepReadData(arg1);
+
     ret = __osSiRawStartDma(1, __osEepPifRam);
     osRecvMesg(arg0, 0, 1);
 
@@ -75,7 +76,7 @@ s32 func_80054300(s32 arg0, u8 arg1, u8 *arg2) {
 
         do {
 
-            i++;
+
 
         } while (i < 8);
     }

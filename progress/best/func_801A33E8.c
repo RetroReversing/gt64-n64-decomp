@@ -1,5 +1,4 @@
-/* its saved C fitted to the target by autopilot */
-/* fitted from the matched look-alike func_801A36E0 (90% similar) by autopilot; 390 with the settings that one is built with: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul */
+/* fitted from the matched look-alike func_801A36E0 (90% similar) by autopilot */
 extern void * D_800DB5D0;
 extern s32 D_80162D0C;
 extern u8 D_80162CA2[];
@@ -36,7 +35,7 @@ if ((*(short *) ((char *) &D_80162CA2 + 0x0)) == 0) {
         return;
     }
     if (temp_v0 < 0) {
-        M2C_FIELD(D_800DB5D0, s16 *, 0x15A) = 0x4200;
+        M2C_FIELD(D_800DB5D0, s16 *, 0x158) = 0x4200;
         M2C_FIELD(D_800DB5D0, s16 *, 0x15A) = 0x42FF;
         M2C_FIELD(D_800DB5D0, s32 *, 0) = func_801A31FC;
     }

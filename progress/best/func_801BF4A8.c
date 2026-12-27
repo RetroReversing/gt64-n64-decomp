@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -44,6 +45,7 @@ void func_801BF4A8(void) {
     M2C_FIELD(D_800DB5D0, s8 *, 0x85) = (s8) var_v0;
     if (*M2C_FIELD(temp_a2, u16 **, 0xC) & 2) {
         M2C_FIELD(temp_a2, u16 *, 4) = var_v0;
+func_801BF638(*(unsigned short *) ((char *) temp_t6 + 0x4), *(int *) ((char *) (*(int *) ((char *) temp_t6 + 0xC)) + 0x4));
     }
 
     func_8000DEA8(1);

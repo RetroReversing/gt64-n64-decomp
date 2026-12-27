@@ -1,4 +1,6 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,7 +26,7 @@ M2C_UNK func_8000DEA8(M2C_UNK, s32);                /* extern */
 M2C_UNK func_801B70F0(s32);       /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK, s32, void **);  /* extern */
 
-extern char D_801CAB04[];
+extern char D_801CAB0C[];
 extern char D_800DB5D0[];
 extern char D_801CAB0C[];
 extern char D_801CAB14[];
@@ -48,17 +50,18 @@ void func_801B6AA0(void) {
 
     temp_v0 = *(void **)0x800DB5D0;
     M2C_FIELD(&sp48[0], s32 *, 4) = (s32) M2C_FIELD((void *)0x801C156C, s32 *, 4);
-    sp40 = temp_v0 + 0x120;
+    sp40 = temp_v0 + 0x60;
     temp_t4 = (&sp48[0])[M2C_FIELD(temp_v0, u16 *, 0x22)];
     sp3C = (s32) temp_t4;
     var_s0 = 0x60;
-    M2C_FIELD(temp_v0, f64 *, 0x48) = (f64) (0xD6 - temp_t4);
+    M2C_FIELD(temp_v0, f64 *, 0x48) = (f64) (0x120 - temp_t4);
+D_800DB5D4 = temp_t6;
     temp_v0_2 = *(void **)0x800DB5D0;
     temp_t6 = M2C_FIELD(temp_v0_2, M2C_UNK **, 0xC);
-D_800DB5D4 = temp_t6;
     if (M2C_FIELD(temp_v0_2, u16 *, 0x22) == M2C_FIELD(temp_t6, s16 *, 0x14A)) {
         M2C_FIELD(temp_t6, u16 *, 0x74) = (u16) M2C_FIELD(sp40, u16 *, 0);
         func_801B70F0(M2C_FIELD(sp40, s32 *, 64));
+func_801B70F0(*(int *) ((char *) temp_v0_2 + 0x4));
         var_a3 = (void **)0x800DB5D0;
         var_s0 = 0xFF;
     }
@@ -69,14 +72,14 @@ D_800DB5D4 = temp_t6;
                 var_a1 = sp38;
             }
  else {
-                sprintf(&sp50, &D_801CAB04, M2C_FIELD(*(void **)0x800DB5D0, u16 *, 0x22) + 1, &D_800DB5D0);
+                sprintf(&sp50, &D_801CAB0C, M2C_FIELD(*(void **)0x800DB5D0, u16 *, 0x22) + 1, &D_800DB5D0);
                 func_8000CE80(&sp50, 0x30, sp3C, 7, 3, var_s0);
                 var_a1 = 0x68;
                 goto block_9;
             }
         }
  else {
-            sprintf(&sp50, &D_801CAB0C, M2C_FIELD(*(void **)0x800DB5D0, u16 *, 0x22) + 1, &D_800DB5D0);
+            sprintf(&sp50, &D_801CAB14, M2C_FIELD(*(void **)0x800DB5D0, u16 *, 0x22) + 1, &D_800DB5D0);
             func_8000CE80(&sp50, 0x30, sp3C, 7, 3, var_s0);
             var_a1 = 0x60;
             goto block_9;

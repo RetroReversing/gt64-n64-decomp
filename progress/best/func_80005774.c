@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 s32 func_80001A24();
 s32 func_80001C10(s32, s32);
 s32 func_800021C0(s32);
@@ -43,7 +44,7 @@ void func_80005774(void) {
     D_800E8868 = var_s0;
     func_800021C0(5);
     func_80001A24(&D_F0500, &D_801A2520, &D_129700 - (s32) &D_F0500);
-    var_s0 = var_s0 - 1;
+
     sp20 = var_s0;
     D_800E883C = func_8000239C(sp20);
     var_s0 = sp20 & 0xFE;

@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,7 +23,6 @@ extern M2C_UNK D_800AA0FC;
 extern M2C_UNK D_800AA10C;
 extern M2C_UNK D_800AA130;
 extern M2C_UNK D_800AA144;
-extern M2C_UNK D_800AA158;
 extern M2C_UNK D_800AA16C;
 extern f64 D_800AA340;
 extern M2C_UNK *D_800DB5D0;
@@ -137,7 +137,7 @@ void func_800009DC(void) {
     }
     func_800489BC(&D_800AA130);
     func_800489BC(&D_800AA144);
-    func_800489BC(&D_800AA158);
+    func_800489BC(&(*(M2C_UNK *) &D_800DB5D0));
     func_800489BC(&D_800AA16C, (((Rec_func_800009DC_D_800DB5D0 *) D_800DB5D0)->m76));
     func_8000DEA8(1);
 }

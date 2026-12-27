@@ -1,8 +1,9 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #define FLD(p, t, o) (*(t *)((u8 *)(p) + (o)))
 #define GS D_800DB5D0
 #define PS D_800DB5D4
-#define SLOT(i) ((u8 *)D_80162758 + 0xA8 * ((i) - 1))
+#define SLOT(i) ((u8 *)((u8 *) D_8015FC30) + 0xA8 * ((i) - 1))
 #define PA1 ((s32 *)D_8015FC48 + FLD(GS, u16, 0x22))
 
 extern void *D_800DB5D0;
@@ -19,7 +20,6 @@ extern s16 D_8015FD20;
 extern u32 D_8015FD24;
 extern s16 D_8016090E;
 extern void *D_80162754;
-extern u8 D_80162758[];
 
 s32 func_80014444();
 s32 func_80014524();
@@ -80,7 +80,7 @@ func_800157A8((*(unsigned short *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0
  else if (FLD(FLD(PS, void *, 0xC), u8, 0x122) != 0) {
             sp20 = ((u32)((s32 *)FLD(GS, void *, 0x148))[FLD(GS, s16, 0x150) - 1] / (u16)FLD(D_80162754, u16, 0x16))
                 * ((u16)FLD(D_80162754, u16, 0x16) - FLD(PS, u16, 0x16) + 1);
-            PA1[-1] = (FLD(GS, s32, 0x134) + (sp20 + ((D_800E8830 + guRandom(sp20)) % 10000))) / 10U;
+            PA1[-1] = (FLD(GS, s32, 0x20) + (sp20 + ((D_800E8830 + guRandom(sp20)) % 10000))) / 10U;
             PA1[-1] |= ((D_8015FC34 - FLD(GS, s16, 0x150)) - 1) << 24;
             D_8015FC66[FLD(GS, u16, 0x22)] = -1;
             FLD(GS, void *, 0) = func_8001D47C;

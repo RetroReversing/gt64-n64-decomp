@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -63,9 +63,9 @@ void func_80037C58(void) {
         if (temp_a0 & 0x10) {
             var_t6 = temp_a0 & 0x40;
             if (M2C_FIELD(temp_a1, u16 *, 0x12) != temp_t2) {
-                M2C_FIELD(D_800DB5D0, u16 *, 0x76) = temp_t2;
+                M2C_FIELD(D_800DB5D0, u16 *, 0x76) = (var_v0_2 + temp_a2) & 0xFFFF;
                 M2C_FIELD(D_800DB5D0, u8 *, 0x118) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x118) | 0x80);
-                M2C_FIELD(temp_a1, u16 *, 0x12) = temp_t2;
+                M2C_FIELD(temp_a1, u16 *, 0x12) = (var_v0_2 + temp_a2) & 0xFFFF;
                 var_a0 = M2C_FIELD(D_800DB5D4, s32 *, 0x170);
                 goto block_12;
             }
@@ -73,9 +73,9 @@ void func_80037C58(void) {
  else {
             var_t6 = temp_a0 & 0x40;
             if (M2C_FIELD(temp_a1, u16 *, 0x12) != temp_t1) {
-                M2C_FIELD(D_800DB5D0, u16 *, 0x76) = temp_t1;
+                M2C_FIELD(D_800DB5D0, u16 *, 0x76) = (var_v0 + temp_a2) & 0xFFFF;
                 M2C_FIELD(D_800DB5D0, u8 *, 0x118) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x118) | 0x80);
-*(short *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x12) = temp_t1;
+                M2C_FIELD(temp_a1, u16 *, 0x12) = (var_v0 + temp_a2) & 0xFFFF;
                 var_a0 = M2C_FIELD(D_800DB5D4, s32 *, 0x170);
 block_12:
                 var_t6 = var_a0 & 0x40;

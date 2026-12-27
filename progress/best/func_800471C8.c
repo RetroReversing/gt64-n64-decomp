@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 #define FLD(p, t, o) (*(t *)((char *)(p) + (o)))
 
 extern f32 D_800AD5B0;
@@ -27,7 +28,7 @@ loop:
     FLD(arg0, u8, 0xE3) = 0xFF;
     FLD(arg0, f32, 0x24) = D_800AD5B0;
     t = (u16) (0x6000 / D_8019C6B4);
-    FLD(arg0, s16, 0xBA) = t;
+
     FLD(arg0, s16, 0xB8) = t;
     FLD(arg0, s16, 0xBC) = 1;
     FLD(arg0, u8, 0xED) = 0;

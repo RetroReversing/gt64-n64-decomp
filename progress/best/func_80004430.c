@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern s8 D_800E8834;
 extern s8 D_800E8835;
 extern s16 D_800E884C;
@@ -34,15 +35,18 @@ void func_80004430(void) {
     t9 = (s32)(D_800E8868 - 1) & 0xFE;
     if (D_800E884C != 4 && D_800E884C != 9) {
         v = func_80001A24((void *)D_800665B4[t9], D_800665D4[t9 / 2], D_800665B4[t9 + 1] - D_800665B4[t9], t9);
+D_800E883C = v;
     }
  else {
-D_800E883C = v;
         v = func_80001A24((void *)D_800665B4[t9], D_800665D4[t9 / 2], D_800665B4[t9 + 1] - D_800665B4[t9], t9);
+D_800E883C = v;
     }
-    D_800E883C = v;
-    D_800E8839 = 0;
-    func_80008FBC();
+
+if (D_800E884C < 8) {
 D_800E8839 = 0;
+}
+D_800E8839 = 0;
+    func_80008FBC();
     D_800E883C = func_80001F44(D_800E883C);
     func_80031B48(0);
     func_80044734(0, 0);

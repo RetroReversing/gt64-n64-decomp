@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -48,7 +49,7 @@ f64 func_80033530(f64 arg0, f64 arg1, f32 arg2, f32 arg3, f64 arg4, s32 arg5, s3
         }
  else {
             sp1C = temp_v0;
-            arg2 = arg3;
+
             arg3 = (f32) var_fa1;
             sp20 = temp_ft4;
             var_fv1 = (f64) func_8004FD40((f32) ((f64) ((f32) ((temp_ft4 - temp_ft5) * (f64) M2C_FIELD(temp_v0, f32 *, 4)) / 180.0f) * M2C_BITWISE(f64, D_800AB798))) * (f64) M2C_FIELD(temp_v0, f32 *, 8);

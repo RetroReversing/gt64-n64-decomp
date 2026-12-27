@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -52,7 +53,7 @@ sp44[*var_s1] = 0;
                 temp_v1 = &sp44[*var_s2];
                 *temp_v0 += 2;
                 var_s0 += 1;
-                temp_t6 = *temp_v1 + 2;
+                temp_t6 = *temp_v1 + 1;
                 var_s1 += 1;
                 var_s2 += 1;
                 *temp_v1 = temp_t6;

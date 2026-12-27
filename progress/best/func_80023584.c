@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 typedef s32 M2C_UNK;
 extern M2C_UNK func_8000BFFC();
@@ -50,10 +51,12 @@ void func_80023584(s32 *arg2, M2C_UNK arg3) {
                 if (temp_a0 == 1) {
                     if (temp_v1 > 0) {
                         (((Rec_func_80023584_D_800DB5D0 *) D_800DB5D0)->m1C) = (s32) ((((Rec_func_80023584_D_800DB5D0 *) D_800DB5D0)->m1C) + M2C_FIELD(&var_a2[temp_v1], s32 *, -4));
-                    } else {
+                    }
+ else {
                         goto block_7;
                     }
-                } else {
+                }
+ else {
 block_7:
                     if ((temp_a0 == 2) && (temp_v1 < 0)) {
                         (((Rec_func_80023584_D_800DB5D0 *) D_800DB5D0)->m1C) = (s32) ((((Rec_func_80023584_D_800DB5D0 *) D_800DB5D0)->m1C) + M2C_FIELD(&var_a2[-temp_v1], s32 *, -4));
@@ -65,6 +68,7 @@ block_7:
         (((Rec_func_80023584_D_800DB5D0 *) D_800DB5D0)->m0) = &func_800236FC;
     }
     (((Rec_func_80023584_D_800DB5D0 *) D_800DB5D0)->m122) = (s16) ((((Rec_func_80023584_D_800DB5D0 *) D_800DB5D0)->m122) + 1);
-    func_8000DEA8(1, &D_800DB5D0, (s32 *) var_a2, var_a3);
+func_8000BFFC();
+
     func_8000BFFC();
 }

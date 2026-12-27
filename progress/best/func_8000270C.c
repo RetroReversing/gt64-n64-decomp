@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 void func_800015C0(void *, s32, s32);
 void func_80001A24(void *, void *, s32);
 void func_800021C0(s32);
@@ -40,6 +41,7 @@ void func_8000270C(void) {
     }
  else {
 
+*(short *) ((char *) &D_800E88B0 + 0x8) = 0x3637;
         *(u32 *)(D_800E88B0 + 4) = 0x4E474345;
         src = D_80066510;
 

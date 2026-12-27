@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern u8 *D_800DB5D0;
 void func_80001854(void *, void *);
 void osSendMesg(void *, void *, s32);
@@ -35,7 +36,7 @@ void func_801B4928(void) {
                         func_80001854(&func_801B2F94, &func_801B506C);
                         return;
                     }
-                    *(s16 *)(D_800DB5D0 + 0x14C) = 7;
+
 
                 }
  else {
@@ -43,7 +44,7 @@ void func_801B4928(void) {
                 }
             }
  else {
-                if (*(s32 *)(temp_a1 + 4) < 0x300 || *(s32 *)(temp_a1 + 0xC) >= 0x300) {
+                if (*(s32 *)(temp_a1 + 4) < 0x300 || *(s32 *)(temp_a1 + 0xC) >= 0x10) {
                     *(s16 *)(D_800DB5D0 + 0x14C) = 5;
                     func_80001854(&func_801B2F94, &func_801B506C);
                     return;

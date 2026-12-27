@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern void func_800015C0(void *, s32, s32);
 extern void func_800421E4(s32);
 extern void func_800422F8(s32);
@@ -33,7 +34,7 @@ void func_801A2B88(void) {
         *(u16 *)D_80162CE8 = 6U;
     }
  else {
-        *(u16 *)D_80162CE8 = 11496;
+        *(u16 *)D_80162CE8 = 3;
     }
     temp_t6 = *(void **)D_800DB5D0;
     *(s16 *)(D_80162CA0 + 0) = 0;

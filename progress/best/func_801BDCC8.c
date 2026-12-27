@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 typedef struct { u32 w[3]; } Tbl12;
 
 extern Tbl12 D_801C8FC4;
@@ -30,11 +31,11 @@ void func_801BDCC8(s32 arg0) {
     func_8000E04C(D_801C8FB0);
     *(f32 *)(*(u8 **)D_800DB5D0 + 0x58) = D_801CB0E4;
 
+    sp28 = arg0 * 8;
     *(s32 *)(s0 + 0x18) = sp34[arg0];
     t1 = *(u8 **)D_800DB5D0;
-    sp28 = arg0 * 8;
     *(f32 *)(s0 + 0x20) = *(f32 *)(t1 + 0x40);
-    *(f32 *)(s0 + 0x20) = *(f32 *)(t1 + 0x44);
+    *(f32 *)(s0 + 0x24) = *(f32 *)(t1 + 0x44);
     func_801BD950(*(s32 *)((u8 *)D_80162D80 + sp28 + 0x34), s0, &D_800DB5D0, arg0);
     *(s16 *)(s0 + 0x16) = (s16)((((u32)*(s32 *)((u8 *)D_80162D80 + sp28 + 0x34)) >> 24) & 0xFF);
     sprintf(s0 + 0x10, D_801CB0B4, *(s32 *)((u8 *)D_80162D80 + sp28 + 0x30) );

@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -28,7 +29,7 @@ void func_8000E66C(void) {
     t5 = (s32) M2C_FIELD(D_800DB5D0, f64 *, 0x40);
     M2C_FIELD(D_800DB5D0, u16 *, 0xAC) = (u16) ((t5 + 0x10) << 2);
 
-    if (M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 0) < 0x121) {
+    if (M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 0) >= 0x121) {
         M2C_FIELD(D_800DB5D0, u16 *, 0xAE) = M2C_FIELD(D_800DB5D0, u16 *, 0xAA);
     }
  else {
@@ -42,14 +43,14 @@ void func_8000E66C(void) {
 
     M2C_FIELD(D_800DB5D0, u16 *, 0xB4) = (u16) func_8000E150(M2C_FIELD(D_800DB5D0, f64 *, 0x50));
 
-    if (M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 2) < 0xD0) {
+    if (M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 2) >= 0xD0) {
         M2C_FIELD(D_800DB5D0, u16 *, 0xB6) = M2C_FIELD(D_800DB5D0, u16 *, 0xB2);
     }
  else {
         M2C_FIELD(D_800DB5D0, u16 *, 0xB6) = 0x340;
     }
 
-    M2C_FIELD(D_800DB5D0, s32 *, 0xB8) = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x4), s32 *, 4);
+    M2C_FIELD(D_800DB5D0, s32 *, 0xB8) = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), s32 *, 4);
     M2C_FIELD(D_800DB5D0, u16 *, 0xBC) = 0xFFF4;
     M2C_FIELD(D_800DB5D0, u8 *, 0xBE) = 2;
     M2C_FIELD(D_800DB5D0, u8 *, 0xBF) = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u8 *, 0x10);

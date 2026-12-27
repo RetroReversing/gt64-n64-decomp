@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 s32 func_80008128(s32);
 extern u8 *D_800E8844;
 extern s32 D_800E8848;
@@ -39,11 +40,13 @@ void func_800081F0(void) {
             if (D_800E8848 > 0) {
                 temp_t0 = *(u16 *)D_800E8844;
                 *(u16 *)temp_s0_2 = temp_t0;
-                temp_s0_2[2] = D_800E8844[2];
-                temp_s0_2[2] = D_800E8844[3];
-                *(u16 *)temp_s0_2 = temp_t0 | (*(u8 *)*(char **)(D_800F1450 + (var_s1 * 4)) & 0xF);
 
-                D_800E8848 -= 1;
+
+*(signed char *) ((char *) ((char *) (&D_800F1420) + (var_s1 * 6)) + 0x2) = *(unsigned char *) ((char *) (*(int *) ((char *) &D_800E8844 + 0x0)) + 0x2);
+*(signed char *) ((char *) ((char *) (&D_800F1420) + (var_s1 * 6)) + 0x3) = *(unsigned char *) ((char *) (*(int *) ((char *) &D_800E8844 + 0x0)) + 0x3);
+                *(u16 *)temp_s0_2 = temp_t0 | (*(u16 *)*(char **)(D_800F1450 + (var_s1 * 4)) & 0xF);
+
+
             }
  else {
                 *(u16 *)temp_s0_2 = 0;

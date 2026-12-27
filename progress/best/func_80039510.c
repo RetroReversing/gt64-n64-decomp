@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -60,10 +61,10 @@ typedef struct {
     f64 m88;
 } Rec_func_80039510_D_801652E4;
 typedef struct {
-    char pad0[0x40];
-    f64 m40;
-    char pad48[0x8];
-    f64 m50;
+  f64 m50;
+  char pad_8[0x38];
+  f64 m40;
+  char pad_48[0x10];
 } Rec_func_80039510_D_800DB5D0;
 typedef struct {
     char pad0[0x78];
@@ -117,18 +118,18 @@ f32 func_80039510(f64 arg0, f64 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     temp_fs4 = (f32) ((spA8 / D_800ABA40) * D_800ABA50);
     var_s3 = 0;
 loop_6:
-    var_fs0 += arg1;
+
 
     func_8002FAB4(&spC8, &spC0, D_801652E0, D_8016537C, 0.0, M2C_BITWISE(f32, var_fs0));
-    M2C_FIELD(*temp_s4, f64 *, 0x40) = (f64) (*(s32 *)(temp_v0_2 + (s8 *)&D_801652F8) - ((((Rec_func_80039510_D_800DB5D0 *) (*(s32 ** *) &D_801652E4))->m40) - ((((Rec_func_80039510_D_801652E0 *) D_800DB5D0)->m78) + spC8)));
-    M2C_FIELD(*temp_s4, f64 *, 0x48) = (f64) (*(s32 *)(temp_v0_2 + (s8 *)&D_80165348) - ((((Rec_func_80039510_D_800DB5D0 *) (*(s32 ** *) &D_801652E4))->m50) - ((((Rec_func_80039510_D_801652E0 *) D_800DB5D0)->m88) + spC0)));
+    M2C_FIELD(*temp_s4, f64 *, 0x60) = (f64) (*(s32 *)(temp_v0_2 + (s8 *)&D_801652F8) - ((((Rec_func_80039510_D_800DB5D0 *) (*(s32 ** *) &D_801652E4))->m40) - ((((Rec_func_80039510_D_801652E0 *) D_800DB5D0)->m78) + spC8)));
+    M2C_FIELD(*temp_s4, f64 *, 0x40) = (f64) (*(s32 *)(temp_v0_2 + (s8 *)&D_80165348) - ((((Rec_func_80039510_D_800DB5D0 *) (*(s32 ** *) &D_801652E4))->m50) - ((((Rec_func_80039510_D_801652E0 *) D_800DB5D0)->m88) + spC0)));
     func_8003EE1C(*(s8 *) temp_s4 + 0x68);
     temp_s0 = (arg5 * 4) + (s8 *)&D_801652E8;
-    if (!(M2C_FIELD(*temp_s4, f32 *, 0x24) < 0.0f)) {
+    if (!(M2C_FIELD(*temp_s4, f32 *, 0xC0) < 0.0f)) {
         temp_v0_3 = arg5 * 8;
-        M2C_FIELD(*temp_s0, f64 *, 0x40) = (f64) (*(s32 *)((s8 *)D_801652F8 + temp_v0_3) - ((((Rec_func_80039510_D_800DB5D0 *) (*(s32 ** *) &D_801652E4))->m40) - ((((Rec_func_80039510_D_801652E0 *) D_800DB5D0)->m78) + spC8)));
+
         M2C_FIELD(*temp_s0, f64 *, 0x48) = (f64) (*(s32 *)((s8 *)D_80165348 + temp_v0_3) - ((((Rec_func_80039510_D_800DB5D0 *) (*(s32 ** *) &D_801652E4))->m50) - ((((Rec_func_80039510_D_801652E0 *) D_800DB5D0)->m88) + spC0)));
-        func_8003EE1C(*(s8 *) temp_s0 + 0x68);
+        func_8003EE1C(*(s32 *) temp_s0 + 0x68);
         var_s3 += 1;
         if (M2C_FIELD(*temp_s0, f32 *, 0x24) >= 0.0f) {
             func_8002FAB4(&spC8, &spC0, D_80165388, D_8016538C, 0.0, M2C_BITWISE(f32, var_fs0));

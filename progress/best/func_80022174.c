@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern u8 *D_800DB5D0;
 extern u16 D_800E8868;
 extern u16 D_8015FD74;
@@ -29,7 +30,7 @@ void func_80022174(void) {
         func_8000E04C(D_8008F238);
         h = (s16 *)&a18;
         idx = ((D_800E8868 - 1) & 0xE) >> 1;
-        *(s16 *)(D_800DB5D0 + 0x120) = h[16 + idx];
+        *(s16 *)(D_800DB5D0 + 0x122) = h[16 + idx];
 
         *(u16 *)(D_800DB5D0 + 0x76) = D_8008F26A[D_800E8868];
         D_800DB5D0[0x118] |= 0x80;

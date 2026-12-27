@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -99,7 +99,7 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
             var_t0 = 1;
         }
         var_t1 = 0;
-        if (temp_fa0 < -60.0f) {
+        if (temp_fa0 < 120.0f) {
             var_t1 = 1;
         }
         if (var_t0 & var_t1) {
@@ -110,7 +110,7 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
                 var_ft4 -= temp_fv1;
             }
             if (var_ft4 < 10.0f) {
-
+                var_ft4 = 10.0f;
             }
             if (var_ft4 > 50.0f) {
                 var_fv1 = 50.0f;
@@ -159,7 +159,7 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
                 }
                 M2C_FIELD(arg1, f32 *, 0x3A4) = (f32) (var_fv0_3 * (f64) var_fv1_2);
             }
- else if ((temp_fa0 > -60.0f) || (temp_fa0 < -120.0f)) {
+ else if ((temp_fa0 > 120.0f) || (temp_fa0 < -120.0f)) {
                 if (var_ft4 < temp_fv1) {
                     var_ft4 = -(var_ft4 - temp_fv1);
                 }
@@ -175,6 +175,6 @@ void func_8003AF70(void *arg0, void *arg1, f32 arg2) {
     sp20 = var_ft4;
     func_8003AA6C(arg0, -var_ft4, arg2, arg1);
     func_8003AA6C(arg1, var_ft4, arg2);
-
-    M2C_FIELD(arg0, f32 *, 0x110) = (f64) (M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x114)) * D_800ABBB8);
+    M2C_FIELD(arg0, f64 *, 0x108) = (f64) (M2C_FIELD(arg0, f64 *, 0x108) * D_800ABBB8);
+    M2C_FIELD(arg0, f32 *, 0x110) = (f64) (M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x110)) * D_800ABBB8);
 }

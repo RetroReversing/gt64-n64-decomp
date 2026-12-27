@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 typedef struct {
     char pad0[0x3E8];
     void *m3E8;
@@ -10,8 +11,8 @@ typedef struct {
   char pad_1C[0x18];
   f32 m38;
   f32 m3C;
-  char pad_3C[0x4];
   f32 m40;
+  char pad_40[0x4];
   f32 m44;
 } Rec_func_800327A0_temp_v0;
 
@@ -49,7 +50,7 @@ void func_800327A0(void *arg0, s32 arg1) {
     d = D_800DB5D0;
     (((Rec_func_800327A0_temp_v0 *) temp_v0)->m38) = (f32) (((Rec_func_800327A0_D_800DB5D0 *) d)->m40);
     (((Rec_func_800327A0_temp_v0 *) temp_v0)->m3C) = (f32) (((Rec_func_800327A0_D_800DB5D0 *) d)->m44);
-    (((Rec_func_800327A0_temp_v0 *) temp_v0)->m40) = (f32) (((Rec_func_800327A0_D_800DB5D0 *) d)->m50);
+
     (((Rec_func_800327A0_temp_v0 *) temp_v0)->m44) = (f32) (((Rec_func_800327A0_D_800DB5D0 *) d)->m54);
     sp1C = temp_v0;
     func_8003EE1C(temp_v0 + 0x60, &D_800DB5D0);

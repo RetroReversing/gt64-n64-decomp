@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 typedef struct { u16 v[8]; } A801C1830;
 typedef struct { s32 v[8]; } B801C1840;
 typedef struct { s32 str; s16 x; s16 y; } E80093850;
@@ -12,7 +13,7 @@ extern u16 D_80093790;
 extern s32 D_800F1318;
 extern s16 D_8015FC68[];
 extern u16 D_800E8858[];
-extern u16 D_8015FD08[];
+extern s32 D_8015FD08[];
 extern s32 D_801C1610[];
 extern u16 D_800E886A;
 extern u8 D_8015FCC8[][8];
@@ -39,7 +40,7 @@ void func_801BB314(void) {
     s32 idx;
     s32 car;
 
-    func_8000CF80((s32) D_801CB024, 0x18, 0x50, 8, 3);
+    func_8000CF80((s32) D_801CB024, 0x1, 0x18, 80, 3);
     func_8000CF80(D_80093850[76][D_80093790].str, D_80093850[76][D_80093790].x, D_80093850[76][D_80093790].y, 8, 3);
     func_8000CF80(D_80093850[77][D_80093790].str, D_80093850[77][D_80093790].x, D_80093850[77][D_80093790].y, 8, 3);
     name = &b.v[D_800DB5D0->unk140];
@@ -54,7 +55,7 @@ void func_801BB314(void) {
         idx = D_800DB5D0->unk120[i];
         car = D_8015FC68[i];
         py = &a.v[idx];
-        func_8000D018(b.v[car], 0x20, *py, 8, 216, color);
+        func_8000D018(b.v[car], 0x20, *py, 8, 3, color);
         x = 0xC0;
         name = &D_801C1610[D_800E8858[i]];
         func_8000D018(*name, 0x2C, *py, 0xC, 3, color);

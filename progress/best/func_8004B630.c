@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -69,10 +70,10 @@ loop_3:
             sp24[1] = 0;
         }
         sp24[0] = __osBaseCounter;
-        __osBaseCounter = func_80052B40();
+        __osBaseCounter = (((unsigned int) ((__osBaseCounter - __osBaseCounter) + D_801A12B4)) < ((unsigned int) D_801A12B4)) + __osCurrentTime;
         temp_t8 = __osBaseCounter - sp24[0];
         temp_t5 = temp_t8 + D_801A12B4;
-        __osCurrentTime += temp_t5 < (u32) D_801A12B4;
+        __osCurrentTime = (((unsigned int) ((__osBaseCounter - __osBaseCounter) + D_801A12B4)) < ((unsigned int) D_801A12B4)) + __osCurrentTime;
         sp24[0] = temp_t8;
 
         goto loop_3;

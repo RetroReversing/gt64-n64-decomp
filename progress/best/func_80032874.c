@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800326EC();                            /* extern */
+void func_800326EC(void); /* matched callee */
 M2C_UNK func_800327A0(void *, M2C_UNK);             /* extern */
 M2C_UNK func_80032E94(void *);                      /* extern */
 M2C_UNK func_80038508(M2C_UNK, u32);                /* extern */
@@ -47,7 +47,7 @@ void func_80032874(void *arg0, s32 arg1) {
         temp_t1 = temp_t0 & 2;
         var_s1 = temp_t0;
         M2C_FIELD(arg0, f64 *, 0x158) = (f64) (M2C_FIELD(arg0, f64 *, 0x1E8) * D_800AB730 * D_800AB738);
-        M2C_FIELD(arg0, f64 *, 0x3C4) = (f64) M2C_FIELD(D_800DB5D0, f32 *, 0x64);
+        M2C_FIELD(arg0, f64 *, 0x3C0) = (f64) M2C_FIELD(D_800DB5D0, f32 *, 0x64);
         M2C_FIELD(D_800DB5D0, f64 *, 0x120) = (f64) M2C_FIELD(D_800DB5D0, f64 *, 0x40);
         M2C_FIELD(D_800DB5D0, f64 *, 0x128) = (f64) M2C_FIELD(D_800DB5D0, f64 *, 0x48);
         M2C_FIELD(D_800DB5D0, f32 *, 0x134) = (f32) 0.0;
@@ -63,7 +63,7 @@ void func_80032874(void *arg0, s32 arg1) {
             sp20 = var_s1 & 4;
         }
  else {
-            func_800327A0(arg0, 0x40000000);
+            func_800327A0(arg0, 0x60000000);
             temp_t8 = var_s1 & 4;
             sp20 = temp_t8;
             if (temp_t8 != 0) {

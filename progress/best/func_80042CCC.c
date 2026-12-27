@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -85,7 +86,7 @@ loop_7:
     M2C_FIELD(temp_s0, u8 *, 2) = (u8) (s32) (M2C_FIELD(temp_a3, f32 *, 0) + (M2C_FIELD(temp_a3, f32 *, 4) * (f32) (s16) temp_ft5));
     temp_fv0 = (f64) M2C_FIELD(temp_t0_2, f32 *, 8);
     temp_v0 = M2C_FIELD(temp_t0, u32 *, 0x60);
-    M2C_FIELD(temp_s0, f32 *, 8) = (f32) ((f64) M2C_FIELD(temp_t0_2, f32 *, 4) + (temp_fv0 * (f64) (s16) ((s16) temp_ft5 - *(s32 *)(M2C_FIELD(temp_a3, s32 *, 8) + var_v1))) + (temp_fv0 * (temp_fa1 - (f64) (s16) temp_ft5)));
+    M2C_FIELD(temp_s0, f32 *, 8) = (f32) ((f64) M2C_FIELD(temp_t0_2, f32 *, 4) + (temp_fv0 * (f64) (s16) ((s16) temp_ft5 - *(u8 *)(M2C_FIELD(temp_a3, s32 *, 8) + var_v1))) + (temp_fv0 * (temp_fa1 - (f64) (s16) temp_ft5)));
     temp_t1 = M2C_FIELD((temp_t0_2 + ((u32) (temp_v0 * 4) >> 0x1F)), u8 *, 1);
     if (((u32) (temp_v0 * 8) >> 0x17) != temp_t1) {
         M2C_FIELD(temp_t0, u32 *, 0x60) = (s16) (((temp_t1 * 0x10) & 0x1FF0) | ((u16) M2C_FIELD(temp_t0, u32 *, 0x60) & 0xE00F));
@@ -94,7 +95,7 @@ loop_7:
     if (D_8019A088 == 0) {
         if (M2C_FIELD(temp_t0, u32 *, 0x60) & 0x40000000) {
             temp_a0 = M2C_FIELD(temp_s0, s32 *, 0x10);
-            M2C_FIELD(temp_t0, u32 *, 0x60) = (s8) ((u8) M2C_FIELD(temp_t0, u32 *, 0x60) & 0xFFBF);
+
             if (temp_a0 != 0) {
                 sp34 = temp_t0_2;
                 func_80045AE4(temp_a0, 0);
@@ -105,7 +106,7 @@ loop_7:
  else {
             sp34 = temp_t0_2;
             func_80045BAC(M2C_FIELD(temp_s0, s32 *, 0x10), M2C_FIELD(temp_s0, f32 *, 8));
-            func_80045AE4(M2C_FIELD(temp_s0, s32 *, 0x10), M2C_FIELD(temp_s0, u8 *, 0x19) + M2C_FIELD(temp_s0, u8 *, 2) + M2C_FIELD(temp_t0_2, u8 *, 3));
+            func_80045AE4(M2C_FIELD(temp_s0, s32 *, 0x10), M2C_FIELD(temp_s0, u8 *, 0x19) + M2C_FIELD(temp_s0, u8 *, 3) + M2C_FIELD(temp_t0_2, u8 *, 2));
         }
     }
     return 0;

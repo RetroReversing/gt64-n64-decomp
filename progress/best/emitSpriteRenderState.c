@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* Partial candidate from function #339302416900 in project #79; rechecked locally. */
 extern u16 D_800A93A4;
 
@@ -8,8 +9,9 @@ void emitSpriteRenderState(u32 **arg0) {
     dl = *arg0;
     p = dl;
     dl += 2;
+p[0] = 0xBB000000;
     p[1] = 0x80008000;
-    p[0] = 0xBB000000;
+
     p = dl;
     dl += 2;
     p[0] = 0xFCFFFFFF;

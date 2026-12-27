@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 typedef struct { u8 v[4]; } A801C0C54;
 typedef struct { u8 v[3]; } B801C0C58;
 typedef struct { s32 v[4]; } D801C0C60;
@@ -54,7 +55,7 @@ void func_801AB3A4(void) {
     }
     y = 0x68;
     color = D_80162CBE == 1 ? 0xFF : 0x80;
-    for (i = 0; i <= 4; i++) {
+    for (i = 0; i < 4; i++) {
         if (i == D_8015FD92) {
             func_8000CE80(d.v[i], x + 0x80 + i * 0x20, y, 3, 5, color);
         }

@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,21 +17,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8000C458(f64);                             /* extern */
+f64 func_8000C458(f64); /* matched callee */
 extern f32 D_80066980;
 extern f64 D_800AA658;
 extern f64 D_800AA660;
 extern f64 D_800AA668;
 extern f64 D_800AA670;
 
-extern float D_800AA65C;
 f32 func_8000C25C(f64 arg0, f64 arg1, f32 arg3, f32 arg2) {
     s32 sp2C;
-    f32 sp20[2];
-    f32 temp_fv0;
-    f32 temp_fv0_2;
+    f32 sp24;
+    f32 sp20;
     f32 var_fv1;
     f64 temp_fa1;
+    f64 temp_fv0;
+    f64 temp_fv0_2;
     s32 temp_cond;
     s32 var_t8;
     s32 var_v1;
@@ -50,21 +50,25 @@ f32 func_8000C25C(f64 arg0, f64 arg1, f32 arg3, f32 arg2) {
         return 180.0f;
     }
     sp2C = 0;
-
+    arg2 = arg3;
     arg3 = (f32) arg1;
-if (((double) D_80066980) < D_800AA65C) {
     temp_fv0 = func_8000C458(arg0);
-}
-
-    sp20[1] = temp_fv0;
-
+    sp20 = 0.0;
+    sp24 = M2C_BITWISE(f32, temp_fv0);
+    temp_fv0_2 = func_8000C458((f64) arg2);
     var_v1 = sp2C;
     temp_fa1 = (f64) arg2;
     if ((f64) D_80066980 < D_800AA658) {
         var_v0 = (var_v1 * 8) + &D_80066980;
 loop_10:
         var_t8 = var_v1 * 8;
+        if (!((f32) (M2C_BITWISE(f64, sp20) / temp_fv0_2) <= M2C_FIELD(var_v0, f32 *, 4))) {
+            var_v1 += 1;
+            temp_cond = (f64) M2C_FIELD(var_v0, f32 *, 8) < D_80066980;
+            var_v0 += 8;
 
+            goto loop_10;
+        }
     }
  else {
 block_12:

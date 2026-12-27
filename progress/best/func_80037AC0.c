@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -35,16 +36,17 @@ void func_80037AC0(u16 arg0) {
     M2C_FIELD(temp_s0, u16 *, 0x10) = arg0;
     if (D_800E8839 == 0x31) {
         var_v0 = 0xA;
-    } else {
+    }
+ else {
         var_v0 = 0;
     }
     M2C_FIELD(D_800DB5D0, s16 *, 0x76) = (s16) (var_v0 + arg0);
     M2C_FIELD(D_800DB5D0, u8 *, 0x118) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x118) | 0x80);
     M2C_FIELD(func_80031B90((s16) M2C_FIELD(D_800DB5D0, u16 *, 0x22)), M2C_UNK **, 0x3E8) = temp_s0;
-    M2C_FIELD(temp_s0, f32 *, 0x38) = (f32) M2C_FIELD(D_800DB5D0, f32 *, 0x40);
-    M2C_FIELD(temp_s0, f32 *, 0x3C) = (f32) M2C_FIELD(D_800DB5D0, f32 *, 0x44);
-    M2C_FIELD(temp_s0, f32 *, 0x40) = (f32) M2C_FIELD(D_800DB5D0, f32 *, 0x50);
-    M2C_FIELD(temp_s0, f32 *, 0x44) = (f32) M2C_FIELD(D_800DB5D0, f32 *, 0x54);
+    M2C_FIELD(temp_s0, f32 *, 0x3C) = (f32) M2C_FIELD(D_800DB5D0, f32 *, 0x40);
+    M2C_FIELD(temp_s0, f32 *, 0x44) = (f32) M2C_FIELD(D_800DB5D0, f32 *, 0x50);
+
+
     func_8003F110(temp_s0 + 0x60, temp_s0 + 0x18, 1, (s16) M2C_FIELD(D_800DB5D4, u16 *, 0x22));
     temp_t0 = M2C_FIELD(temp_s0, s32 *, 0x18) | 0x60000000;
     M2C_FIELD(temp_s0, s32 *, 0x18) = temp_t0;

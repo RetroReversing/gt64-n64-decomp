@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern u8 *D_800DB5D0;
 
 extern char func_801A31FC[];
@@ -11,7 +12,7 @@ void func_801A3FFC(void) {
     if (*(s16 *)(p + 0x162) != 0) {
         if (*(u16 *)0x801CB102 == 0xD) {
 
-D_80162CA8 = 6;
+D_80162CA8 = 11496;
 D_80162D78 = 0x1234;
         }
         *(s16 *)(p + 0x158) = 0x4500;

@@ -1,4 +1,6 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,10 +34,11 @@ extern char D_801CAF10[];
 extern char D_801CAF14[];
 extern char D_801CAEDC[];
 extern unsigned short D_800E886A;
-extern unsigned short D_80093790;
 extern unsigned short D_800E8868;
-extern char D_801CAEEC[];
+extern unsigned short D_800E8868;
+extern char D_801CAEDC[];
 extern char D_80093850[];
+extern char D_801CAEEC[];
 void func_801B8F74(void) {
     s32 spA4[16];
     s32 sp98;
@@ -78,20 +81,21 @@ void func_801B8F74(void) {
         break;
     case 1:
 
-sprintf(&sp64, &D_801CAEDC, D_800E886A, *(int *) ((char *) ((D_80093790 * 32) + (D_800E8868 * 4)) + -0x7fe3ea6c));
+sprintf(&sp64, &D_801CAEDC, D_800E886A, *(int *) ((char *) ((D_800E8868 * 32) + (D_800E8868 * 4)) + -0x7fe3ea6c));
         func_8000CD84(&sp64, 0x2C, 0x3A, 0, 0);
         temp_v0_2 = (*(u16 *)0x80093790 * 8) + 0x80093850;
 
         break;
     case 2:
 
-sprintf(&sp64, &D_801CAEEC, D_800E886A, *(int *) ((char *) ((D_80093790 * 32) + (D_800E8868 * 4)) + -0x7fe3ea6c));
+sprintf(&sp64, &D_801CAEEC, D_800E886A, *(int *) ((char *) ((D_800E8868 * 32) + (D_800E8868 * 4)) + -0x7fe3ea6c));
         func_8000CD84(&sp64, 0x2C, 0x3A, 0, 0);
         /* fallthrough */
     default:
         temp_v0_3 = (*(u16 *)0x80093790 * 8) + 0x80093850;
 
-func_8000CF80(*(int *) ((char *) ((D_80093790 * 8) + (char *) (&D_80093850)) + 0x660), *(short *) ((char *) ((D_80093790 * 8) + (char *) (&D_80093850)) + 0x664), *(short *) ((char *) ((D_80093790 * 8) + (char *) (&D_80093850)) + 0x666), 0, 0);
+
+func_8000CF80(*(int *) ((char *) ((temp_v1 * 8) + (char *) (&D_80093850)) + 0x660), *(short *) ((char *) ((temp_v1 * 8) + (char *) (&D_80093850)) + 0x664), *(short *) ((char *) ((temp_v1 * 8) + (char *) (&D_80093850)) + 0x666), 0, 0);
         break;
     }
     func_8000CF80(&D_801CAEF8, 0x1C, 0x50, 8, 3);
@@ -100,8 +104,8 @@ func_8000CF80(*(int *) ((char *) ((D_80093790 * 8) + (char *) (&D_80093850)) + 0
     temp_v0_5 = (*(u16 *)0x80093790 * 8) + 0x80093850;
     func_8000CF80(M2C_FIELD(temp_v0_5, s32 *, 0x690), M2C_FIELD(temp_v0_5, s16 *, 0x694), M2C_FIELD(temp_v0_5, s16 *, 0x696), 8, 3);
     temp_v0_6 = (*(u16 *)0x80093790 * 8) + 0x80093850;
-    func_8000CF80(M2C_FIELD(temp_v0_6, s32 *, 0x6A8), M2C_FIELD(temp_v0_6, s16 *, 0x6AC), M2C_FIELD(temp_v0_6, s16 *, 0x6AE), 8, 3);
     var_s5 = 0;
+    func_8000CF80(M2C_FIELD(temp_v0_6, s32 *, 0x6A8), M2C_FIELD(temp_v0_6, s16 *, 0x6AC), M2C_FIELD(temp_v0_6, s16 *, 0x6AE), 8, 3);
     if (*(u16 *)0x800F1410 & 0x400) {
         temp_v0_7 = *(void **)0x800DB5D0;
         temp_a0 = M2C_FIELD(temp_v0_7, s16 *, 0x120);
@@ -133,15 +137,12 @@ func_8000CF80(*(int *) ((char *) ((D_80093790 * 8) + (char *) (&D_80093850)) + 0
             sprintf(&sp64, &D_801CAEFC, temp_v1_2 + 1);
             temp_s0 = &(&spA4[0])[sp98];
             temp_s1 = var_s3 & 0xFFFF;
-            func_8000CE80(&sp64, 0x20, *temp_s0, 0, 3, temp_s1);
             temp_t2 = temp_s2 * 4;
+            func_8000CE80(&sp64, 0x20, *temp_s0, 0, 3, temp_s1);
             func_8000D018(*(s32 *)(0x801C1610 + temp_t2), 52, *temp_s0 + 2, 0xC, 3, temp_s1);
             temp_v0_10 = *(s32 *)(0x8015FC48 + temp_t5);
             if (temp_v0_10 != -1) {
-if (0 == 0xEA60) {
-if ((-1 == 0xEA60) && (temp_v0_10 == 0x80000000)) {
-}
-}
+
                 sprintf(&sp64, &D_801CAF00, (*(int *) ((char *) ((var_s5 * 4) + (char *) (&D_8015FC48)) + 0x0)) / 0xEA60, ((*(int *) ((char *) ((var_s5 * 4) + (char *) (&D_8015FC48)) + 0x0)) - (((*(int *) ((char *) ((var_s5 * 4) + (char *) (&D_8015FC48)) + 0x0)) / 0xEA60) * 0xEA60)) / 0x3E8, ((*(int *) ((char *) ((var_s5 * 4) + (char *) (&D_8015FC48)) + 0x0)) - (((*(int *) ((char *) ((var_s5 * 4) + (char *) (&D_8015FC48)) + 0x0)) / 0xEA60) * 0xEA60)) - ((((*(int *) ((char *) ((var_s5 * 4) + (char *) (&D_8015FC48)) + 0x0)) - (((*(int *) ((char *) ((var_s5 * 4) + (char *) (&D_8015FC48)) + 0x0)) / 0xEA60) * 0xEA60)) / 0x3E8) * 0x3E8));
                 func_8000CE80(&sp64, 0x50, *temp_s0, 0, 3, temp_s1);
             }
@@ -153,13 +154,13 @@ if ((-1 == 0xEA60) && (temp_v0_10 == 0x80000000)) {
             func_8000D018(M2C_FIELD(((M2C_FIELD(((temp_s2 * 2) + 0x80090000), u16 *, -0x13F0) * 4) + 0x801C0000), s32 *, 0x15F8), 0xA0, *temp_s0, 0xB, 3, temp_s1);
             var_a0 = M2C_FIELD(*(s32 *)0x800DB5D0, s16 *, 0x120);
         }
-        var_s5 += 1;
+
         var_s6 += 1;
         var_s7 += 1;
         var_s3 = 0xFF;
     } while (var_s5 != 8);
     if (!(*(s32 *)0x800F1318 & 8)) {
-        var_s3 = 0x5A;
+        var_s3 = 0x80;
     }
     if (var_a0 > 0) {
         func_8000D018(&D_801CAF10, 0x14, 0x5AU, 0, 0, var_s3);

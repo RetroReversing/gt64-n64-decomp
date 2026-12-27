@@ -1,11 +1,14 @@
-void *func_80044910(void *arg0, u8 *arg1) {
+void *func_80044910(void *arg0, u8 *p) {
     u16 v;
-    u8 *p = arg1;
+    u8 temp;
 
-    v = *p;
+    temp = *p;
+    v = temp;
     p++;
     if (v & 0x80) {
-        v = ((v & 0x7F) << 8) | *p;
+        v &= 0x7F;
+        v <<= 8;
+        v |= *p;
         p++;
     }
     *(s16 *)((u8 *)arg0 + 0xCC) = v;

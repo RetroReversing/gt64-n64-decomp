@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 typedef struct {
     s32 w[16];
 } Blk64;
@@ -24,14 +25,14 @@ void func_80040C10(void) {
     temp_a3 = temp_t6 + 0x120;
     temp_v0 = func_80031B90(*(s16 *)(D_800DB5D4 + 0x22), temp_a1, (void **)&D_800DB5D4);
     temp_t2 = (u8 *)(temp_v0 + (*(s16 *)(temp_a1 + 0x48) * 0x18));
-    *(f32 *)(D_800DB5D0 + 0x40) = *(f32 *)(temp_t2 + 0x2D8);
-    *(f32 *)(D_800DB5D0 + 0x44) = *(f32 *)(temp_t2 + 0x2DC);
+    *(f32 *)(D_800DB5D0 + 0x44) = *(f32 *)(temp_t2 + 0x2D8);
+
     temp_t2 = (u8 *)(temp_v0 + (*(s16 *)(temp_a1 + 0x48) * 0x18));
-    *(f32 *)(D_800DB5D0 + 0x48) = *(f32 *)(temp_t2 + 0x2E0);
-    *(f32 *)(D_800DB5D0 + 0x4C) = *(f32 *)(temp_t2 + 0x2E4);
+    *(f32 *)(D_800DB5D0 + 0x4C) = *(f32 *)(temp_t2 + 0x2E0);
+
     temp_t2 = (u8 *)(temp_v0 + (*(s16 *)(temp_a1 + 0x48) * 0x18));
-    *(f32 *)(D_800DB5D0 + 0x50) = *(f32 *)(temp_t2 + 0x2E8);
-    *(f32 *)(D_800DB5D0 + 0x54) = *(f32 *)(temp_t2 + 0x2EC);
+    *(f32 *)(D_800DB5D0 + 0x54) = *(f32 *)(temp_t2 + 0x2E8);
+
     *(Blk64 *)(D_800DB5D0 + 0x88) = *(Blk64 *)(D_800DB5D4 + 0x88);
     if (*(u8 *)(D_800DB5D0 + 0x118) & 0x40) {
         *(u8 *)(temp_a3 + 0x68) = *(u8 *)(temp_a3 + 0x68) ^ (1 << *(s16 *)(temp_a1 + 0x48));

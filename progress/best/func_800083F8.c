@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 void func_80043B90(void);
 void func_80043BD0(void);
 s32 osContStartReadData(void *);
@@ -19,6 +20,7 @@ void func_800083F8(void) {
     osCreateMesgQueue(sp70, (s32) sp50, 8);
     func_80007944(sp38, sp70, 0);
     while (1) {
+        s16 temp;
         sp34 = NULL;
         func_80043B90();
         osContStartReadData(D_800F1368);
@@ -29,8 +31,9 @@ void func_800083F8(void) {
             continue;
         }
         *sp34 = func_80005B80(sp34);
-        if (*sp34 != 0) {
-            *sp34 = -*sp34;
+        temp = *sp34;
+        if (temp != 0) {
+
         }
     }
 }

@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -35,6 +36,7 @@ loop_2:
         if ((temp_a1 == 0) || (temp_a1 == 0xA)) {
             M2C_FIELD(var_a2, s32 *, 0) = (s32) *M2C_FIELD(temp_t1, s32 **, 0);
             M2C_FIELD(var_a2, s32 *, 4) = (s32) M2C_FIELD(M2C_FIELD(temp_t1, s32 **, 4), s32 *, 4);
+*(short *) ((char *) var_a2 + 0x0) = -1;
             M2C_FIELD(var_a2, s32 *, 8) = (s32) M2C_FIELD(M2C_FIELD(temp_t1, s32 **, 0), s32 *, 8);
 
             M2C_FIELD(var_a2, s32 *, 0xC) = (s32) M2C_FIELD(M2C_FIELD(temp_t1, s32 **, 0), s32 *, 0xC);
@@ -50,7 +52,7 @@ loop_2:
 
             M2C_FIELD(var_a2, s32 *, -8) = (s32) M2C_FIELD(temp_t9, s32 *, 8);
             M2C_FIELD(var_a2, s32 *, -4) = (s32) M2C_FIELD(temp_t9, s32 *, 0x0);
-            var_t2 += *(M2C_FIELD(temp_t1, s32 **, 0) + temp_v1);
+            var_t2 += *(M2C_FIELD(temp_t1, s16 **, 0) + temp_v1);
             if (var_t0 != 0) {
                 goto loop_2;
             }

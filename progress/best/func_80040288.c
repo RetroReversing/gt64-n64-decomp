@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,7 +29,7 @@ extern void *D_800DB5D4;
 extern M2C_UNK func_8004040C;
 
 void func_80040288(void) {
-    s32 subroutine_arg1;
+    u8 subroutine_arg1;
     f32 sp114;
     f32 sp110;
     f32 sp10C;

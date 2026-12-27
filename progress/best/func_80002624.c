@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,15 +21,15 @@ extern M2C_UNK **D_800DB5D0;
 extern s8 D_800E8834;
 extern s16 D_800E884C;
 extern M2C_UNK D_800E8850;
-extern M2C_UNK D_800E8858;
+extern M2C_UNK D_8015FD08;
 extern s16 D_800E8868;
 extern s16 D_800E886A;
 extern s16 D_800E886C;
 extern s16 D_800E886E;
 extern s16 D_8011A620;
 extern s16 D_8015FC0C;
-extern M2C_UNK D_8015FD08;
 extern M2C_UNK D_8015FD18;
+extern M2C_UNK D_800E8858;
 extern s16 D_8015FD64;
 extern M2C_UNK func_8000270C;
 
@@ -43,10 +44,10 @@ void func_80002624(void) {
     D_800E884C = 0;
     M2C_FIELD(&D_800E8850, s16 *, 0) = 0;
     M2C_FIELD(&D_800E8850, s16 *, 2) = 0;
-    var_v0 = &D_8015FD08;
-    var_v1 = &D_800E8858;
+    var_v0 = &D_8015FD18;
+    var_v1 = &D_8015FD08;
     __repair_rows: {
-        var_v0 += 8;
+        var_v0 += 2;
         M2C_FIELD(var_v1, s16 *, 2) = 0;
         M2C_FIELD(var_v0, s16 *, -6) = 0;
         M2C_FIELD(var_v1, s16 *, 4) = 0;
@@ -57,7 +58,7 @@ void func_80002624(void) {
         M2C_FIELD(var_v1, s16 *, -8) = 0;
         M2C_FIELD(var_v0, s16 *, -8) = 0;
     }
-if (var_v0 != &D_8015FD18) goto __repair_rows;
+if (var_v0 != &D_800E8858) goto __repair_rows;
     D_800E8868 = 1;
     D_800E886A = 1;
     D_800E886C = 0;

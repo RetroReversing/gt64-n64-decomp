@@ -1,4 +1,6 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 typedef struct { s32 a[10]; } Arr40;
 typedef struct { s32 a[5]; } Arr20;
 
@@ -38,7 +40,7 @@ void func_80021308(void) {
             menu[0] = 3;
         }
     }
- else if (sum + 0x400) {
+ else if (sum & 0x400) {
         menu[0] += 1;
         if (menu[0] >= 4) {
             menu[0] = 0;
@@ -50,7 +52,9 @@ void func_80021308(void) {
         if (sum & 0x100) {
             menu[mode + 1] += 1;
             if (cnt < menu[mode + 1]) {
-                menu[mode + 1] = 0;
+if ((*(short *) ((char *) ((*(int *) ((char *) &D_800DB5D0 + 0x0)) + (mode * 2)) + 0x2)) < 0) {
+menu[mode + 1] = 0;
+}
             }
         }
 
@@ -61,7 +65,7 @@ void func_80021308(void) {
         p = (s32 *)(D_80093850 + sp90[row] * 0x18 + D_80093790 * 8);
         func_8000D018(*p, 0x8C, fp - 2, 0, 0, c & 0xFFFF);
         x = 0x8C;
-        for (k = 0; k < 3; k++) {
+        for (k = 0; k < 5; k++) {
             if (k == menu[row + 1]) {
                 func_8000D018(sp94.a[k], x, fp + 8, 0xD, 3, c & 0xFFFF);
             }
@@ -80,12 +84,12 @@ void func_80021308(void) {
     if (*fl & 0x8000) {
         ent = D_8015FDC8 + i * 22;
         *(s16 *)(ent + 6) = menu[1];
-        D_8015FD50[i] = menu[4] + *(s32 *)(D_800DB5D0 + 0x1C);
+        D_8015FD50[i] = (*(short *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x128)) + (*(int *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x5C));
         if (D_8015FD50[i] != 0) {
             *(u16 *)(ent + 0x12) = menu[5] + *(s32 *)(D_800DB5D0 + 0x1C) + menu[4];
         }
  else {
-            *(u16 *)(ent + 0x12) = menu[4] + 1;
+            *(u16 *)(ent + 0x12) = menu[5] + 1;
         }
         if (*(u16 *)(ent + 0x12) >= 10) {
             *(u16 *)(ent + 0x12) = 0;
@@ -101,7 +105,7 @@ void func_80021308(void) {
             }
         }
         D_8015FD50[*(u16 *)(D_800DB5D0 + 0x22) - 1] |= 0x4000;
-        *(void **)D_800DB5D0 = (void *)func_8000172C;
+        *(void **)D_800DB5D0 = (void *)D_8015FD50;
         return;
     }
     if (D_8015FD50[i] & 0x8000) {

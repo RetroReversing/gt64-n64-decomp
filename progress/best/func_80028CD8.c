@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 s32 func_80026DEC(void *, s32, void *, void *);
 s32 func_80028EDC(void *);
 extern u16 D_8008EC0E[];
@@ -22,9 +23,10 @@ void func_80028CD8(void) {
     *(s32 *)((u8 *)D_800DB5D0 + 0x170) &= ~3;
     *(s32 *)(rec + 0x10) = *(s32 *)D_80162754;
 
-    *(s16 *)(rec + 0xC) = 0;
+
 *(u16 *)(rec + 0xE) = *(u16 *)((u8 *)D_80162754 + 0x14);
     *(s16 *)(rec + 0xA) = (s16) (*(u16 *)((u8 *)D_80162754 + 0x14) - 1);
+*(s16 *)(rec + 0xC) = 0;
     *(s8 *)(rec + 1) = 0;
     *(s32 *)(rec + 0x18) = 0;
     *(f32 *)(rec + 0x54) = 0.0f;

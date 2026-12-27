@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 typedef struct { s32 a; u16 b; } S6;
 struct Obj {
     void *f0;
@@ -46,10 +47,10 @@ void func_800236FC(void) {
     if (D_800DB5D0->f1C <= 0) {
         D_80160906[D_800DB5D0->f22] = D_800DB5D0->f122;
         D_8015FC30 |= D_800DB5D0->f22;
-        D_800DB5D0->f1C = 0xCA;
+        D_800DB5D0->f1C = 0x1388;
         D_800DB5D0->f76 = 0xCA;
         D_800DB5D0->f118 |= 0x80;
-        func_80042480(4, 0x20, 0x20, (s32)&D_8015FC30);
+        func_80042480(4, 0x20, 0x80, (s32)&D_8015FC30);
         D_800DB5D0->f0 = func_80023884;
     }
     func_8000DEA8(1);

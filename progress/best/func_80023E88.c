@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -45,8 +46,8 @@ void func_80023E88(void) {
     temp_a3 = M2C_FIELD(temp_t6, s16 *, 0x158);
     temp_t7 = M2C_FIELD(temp_t6, s32 **, 0xC);
 
-    temp_f2 = D_80162268[temp_a3];
 D_800DB5D4 = temp_t7;
+    temp_f2 = D_80162268[temp_a3];
     var_fv1 = (f32) ((f64) temp_f2 - ((f64) M2C_FIELD(temp_t7, f32 *, 0x64) - D_800AADE8));
     if (D_800E886E == 0x1234) {
         var_fv1 = (f32) ((f64) var_fv1 + D_800AADF0);
@@ -82,7 +83,7 @@ loop_10:
                     var_v0 = 0;
                 }
                 var_t4 = var_v0 * 4;
-                if (var_v1 != 2) {
+                if (var_v1 == 2) {
                     goto loop_10;
                 }
             }
@@ -142,7 +143,7 @@ loop_24:
             M2C_FIELD(D_800DB5D0, s32 *, 0x1C) -= D_800DB24A;
             if (M2C_FIELD(D_800DB5D0, s32 *, 0x1C) <= 0) {
                 M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = 0x2710;
-                func_80042480(4, 0x4, 0x80);
+                func_80042480(4, 0x28, 0x80);
             }
         }
     }

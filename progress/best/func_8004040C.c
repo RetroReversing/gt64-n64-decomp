@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 typedef struct { u32 w[16]; } Blk64;
 
 extern void func_8000BB70(s32);
@@ -24,7 +25,7 @@ void func_8004040C(void) {
     *(Blk64 *)(D_800DB5D0 + 0x88) = *(Blk64 *)temp_v1;
     if (D_800DB5D0[0x118] & 0x40) {
         temp_v1[0x6B] = temp_v1[0x6B] - 1;
-        *(s32 *)D_800DB5D0 = func_8000172C;
+        *(s32 *)D_800DB5D0 = &func_8000172C;
     }
     if (D_801653C0 != 0) {
         func_8000DEA8(0);

@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern f64 func_8002DF20(f64, f64);
 extern f64 func_8002FE4C(u8 *, f64, f64, f64, f64, f64);
 
@@ -16,7 +17,7 @@ void func_8002E250(u8 *arg0, f64 arg1) {
     v0 = *(u8 **)(arg0 + 4);
     p2 = arg0 + 8;
     p3 = arg0 + 0xB0;
-    t = func_8002FE4C(arg0, arg1, *(f32 *)(v0 + 0x14), *(f32 *)(v0 + 4), *(f64 *)(arg0 + 0x1D8), *(f64 *)(arg0 + 0x1E0));
+    t = func_8002FE4C(arg0, arg1, *(f32 *)(v0 + 0x4), *(f32 *)(v0 + 4), *(f64 *)(arg0 + 0x1D8), *(f64 *)(arg0 + 0x1E0));
     cur = *(f64 *)(arg0 + 0x2C0);
     if (cur < t) {
         cur = cur + (t - cur) * 0.5;
@@ -28,7 +29,7 @@ void func_8002E250(u8 *arg0, f64 arg1) {
     }
     if ((cur < 0.0 ? -cur : cur) < 1.0) {
 
-        *(f64 *)(arg0 + 0x2C0) = cur;
+        *(f64 *)(arg0 + 0x2C0) = 0.0f;
     }
     fs0 = *(f64 *)(arg0 + 0x1C0) * cur;
     fs1 = *(f64 *)(arg0 + 0x1C8) * cur;

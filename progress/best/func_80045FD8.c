@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #define FLD(p, t, o) (*(t *)((u8 *)(p) + (o)))
 
 extern int (*D_800A8040[])();
@@ -97,7 +98,7 @@ loop_3:
                         var_ft3 += 4294967296.0f;
                     }
                     FLD(arg0, f32, 0x28) = var_ft3;
-                    FLD(arg0, u8 *, 0x58) = temp_v0_4 + 1;
+
                 }
             }
             temp_v0_5 = FLD(arg0, s32, 0xC);
@@ -129,7 +130,7 @@ loop_3:
                     FLD(arg0, u8, 0xE4) = 255;
                     FLD(arg0, s16, 0xB6) = 0xFFFF;
                     FLD(arg0, s8, 0xE3) = 0xFF;
-                    alSynStartVoice(D_8019C910, (arg1 * 0x1C) + D_8019C69C, *(s32 *) (D_8019C6B0 + (var_s0_2 * 4)));
+                    alSynStartVoice(D_8019C910, (arg1 * 0x1C) + D_8019C69C, *(s32 *) (D_8019C6B0 + (var_s0_2 * 8)));
                 }
                 FLD(arg0, s8, 0x100) = (*(u8 *) (D_8019C6A0 + var_s0_2) + FLD(arg0, u8, 0xFF)) - 5;
                 sp20 = arg1 * 0x1C;
@@ -152,7 +153,7 @@ loop_3:
             }
             if ((s32) FLD(arg0, u8, 0xF9) < 4) {
                 FLD(arg0, u8, 0xF9) = 4;
-                FLD(arg0, s8, 0xFB) = 1;
+
                 FLD(arg0, s32, 0x104) = FLD(arg0, s32, 0);
                 FLD(arg0, u8, 0x108) = FLD(arg0, u8, 0xFA);
             }

@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -48,6 +49,7 @@ s32 func_80029C84(void *arg0) {
 
         M2C_FIELD(arg0, s8 *, 1) = 0;
         M2C_FIELD(arg0, f32 *, 0x54) = (f32) D_800AB1F0;
+*(short *) ((char *) arg0 + 0xc) = temp_t7;
         M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(D_80162750, s32 *, 0x14);
         M2C_FIELD(arg0, u16 *, 0xE) = (u16) M2C_FIELD(D_80162750, u16 *, 0x58);
         func_80026DEC(arg0, temp_t7 & 0xFFFF, temp_a2, D_801626B0);

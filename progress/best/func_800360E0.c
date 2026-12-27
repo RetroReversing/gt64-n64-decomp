@@ -1,5 +1,4 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -34,11 +33,9 @@ void func_800360E0(void *arg0) {
             M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (temp_v1 & ~0x1000);
             M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) | 0x2000);
             M2C_FIELD(arg0, f32 *, 0x2A4) = 0.0f;
-        }
- else if (temp_v1 & 0x2000) {
+        } else if (temp_v1 & 0x2000) {
             M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (temp_v1 & ~0x2000);
-        }
- else {
+        } else {
             M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (temp_v1 | 0x1000);
             M2C_FIELD(arg0, f32 *, 0x2A4) = 0.0f;
         }
@@ -69,7 +66,7 @@ void func_800360E0(void *arg0) {
         func_800358D0(0U);
         return;
     }
-    if ((M2C_FIELD(arg0, s16 *, 0x212) == 1) || (*(short *) ((char *) arg0 + 0x212)) == 1) {
+    if (M2C_FIELD(arg0, s16 *, 0x212) == 1) {
         M2C_FIELD(D_800DB5D0, u8 *, 0x166) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x166) - 1);
     }
     if (M2C_FIELD(arg0, s16 *, 0x212) == 2) {

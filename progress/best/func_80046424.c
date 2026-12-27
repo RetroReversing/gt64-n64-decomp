@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -64,7 +65,8 @@ void func_80046424(void *arg0, s32 arg1, s16 arg2) {
     }
     if ((((Rec_func_80046424_arg0 *) arg0)->mBE) == 0) {
         var_v0_2 = var_v0 * D_8019C6BA;
-    } else {
+    }
+ else {
         var_v0_2 = var_v0 * D_8019C6B8;
     }
     temp_v1 = (((Rec_func_80046424_arg0 *) arg0)->m18);
@@ -73,7 +75,7 @@ void func_80046424(void *arg0, s32 arg1, s16 arg2) {
         var_v0_3 = (u32) (temp_v1 * var_v0_3) / (u32) (((Rec_func_80046424_arg0 *) arg0)->m1C);
     }
     if (var_v0_3 != (((Rec_func_80046424_arg0 *) arg0)->mB6)) {
-        (((Rec_func_80046424_arg0 *) arg0)->mB6) = (u16) var_v0_3;
+
         alSynSetVol(&D_8019C910, (arg1 * 0x1C) + D_8019C69C, (s16) var_v0_3, 0xF4240 / (s32) D_8019C6B4);
     }
     if ((arg2 == 0) && (temp_t0 = ((s32) ((((Rec_func_80046424_arg0 *) arg0)->mF2) * (((Rec_func_80046424_arg0 *) arg0)->mB2)) >> 7) & 0x7F, (temp_t0 != (((Rec_func_80046424_arg0 *) arg0)->mE3)))) {

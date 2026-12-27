@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -51,7 +52,7 @@ void func_80046F78(u8 *arg0, s32 arg1) {
                     var_v0 = *(s32 *)(D_8019C6B0 + var_a0);
                 }
                 if (M2C_FIELD(var_v0, u8 *, 8) == 0) {
-                    M2C_FIELD(var_v0, M2C_UNK **, 0x10) = (void *) ((s32)M2C_FIELD(var_v0, M2C_UNK **, 0x10) + (s32)arg0);
+                    M2C_FIELD(var_v0, M2C_UNK **, 0x10) = (void *) ((s32)M2C_FIELD(var_v0, M2C_UNK **, 0x0) + (s32)arg0);
                 }
             }
             var_a2 += 1;

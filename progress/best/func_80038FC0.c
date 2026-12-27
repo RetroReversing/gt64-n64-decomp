@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define OBJ(i) (*(u8 **)((u8 *)&D_801652E8 + (i) * 4))
 
@@ -40,7 +41,7 @@ f32 func_80038FC0(f64 arg0, f64 arg1, s32 arg4, s32 arg5) {
 
     var_fs0 = arg0;
     temp_fs1 = func_8002FB58((f64) (*(s16 *) ((u8 *) &D_80165370 + arg4 * 2) + 0xB4));
-    temp_fa1 = (f64) func_8000C25C(M2C_FIELD(OBJ(arg4), f64 *, 0x40) - M2C_FIELD(OBJ(arg4), f64 *, 0x44), M2C_FIELD(OBJ(arg4), f64 *, 0x50) - M2C_FIELD(OBJ(arg4), f64 *, 0x54));
+    temp_fa1 = (f64) func_8000C25C(M2C_FIELD(OBJ(arg4), f64 *, 0x40) - M2C_FIELD(OBJ(arg4), f64 *, 0x50), M2C_FIELD(OBJ(arg4), f64 *, 0x48) - M2C_FIELD(OBJ(arg4), f64 *, 0x60));
     if (func_8002FBE0(temp_fs1, temp_fa1) < 0.0) {
         var_fv1 = -func_8002FBE0(temp_fs1, temp_fa1);
     }
@@ -61,10 +62,10 @@ f32 func_80038FC0(f64 arg0, f64 arg1, s32 arg4, s32 arg5) {
         M2C_FIELD(D_801652E4, f64 *, 0x60) = M2C_FIELD(D_801652E4, f64 *, 0x60) * ((9.0 + (f64) func_8004FF00(temp_fs4)) * temp_fs2);
 
 
-        M2C_FIELD(OBJ(arg4), f64 *, 0x48) = (f64) (*(s32 *) ((u8 *) &D_80165348 + arg4 * 8)) - (M2C_FIELD(D_800DB5D0, f64 *, 0x50) - (M2C_FIELD(D_801652E4, f64 *, 0x88) + spC0));
+        M2C_FIELD(OBJ(arg4), f64 *, 0x48) = (f64) (*(s32 *) ((u8 *) &D_80165348 + arg4 * 8)) - (M2C_FIELD(D_800DB5D0, f64 *, 0x0) - (M2C_FIELD(D_801652E4, f64 *, 0x78) + spC0));
         func_8003EE1C(OBJ(arg4) + 0x68);
         if (!(M2C_FIELD(OBJ(arg4), f32 *, 0x24) < 0.0f)) {
-            M2C_FIELD(OBJ(arg5), f64 *, 0x40) = (f64) (*(s32 *) ((u8 *) &D_80165380 + arg5 * 8)) - (M2C_FIELD(D_800DB5D0, f64 *, 0x40) - (M2C_FIELD(D_801652E4, f64 *, 0x78) + spC8));
+            M2C_FIELD(OBJ(arg5), f64 *, 0x48) = (f64) (*(s32 *) ((u8 *) &D_80165380 + arg5 * 8)) - (M2C_FIELD(D_800DB5D0, f64 *, 0x88) - (M2C_FIELD(D_801652E4, f64 *, 0xC4) + spC8));
 
             func_8003EE1C(OBJ(arg5) + 0x68);
             var_s3 += 1;

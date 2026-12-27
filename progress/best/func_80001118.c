@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 typedef struct Rec10 {
     u32 w0;
     u32 w4;
@@ -7,7 +8,7 @@ typedef struct Rec10 {
 } Rec10;
 
 extern Rec10 D_800AA350;
-extern Rec10 D_800AA35C;
+extern Rec10 D_800DB5FE;
 extern Rec10 D_800DB5FE;
 extern Rec10 D_800DB79E;
 extern u8 D_800DB5D8[];
@@ -20,7 +21,7 @@ extern s16 D_800E87E2;
 extern s16 D_800E87E4;
 extern void func_80001110(void);
 
-extern u8 D_800AA354[];
+extern u8 D_800AA348[];
 void func_80001118(void) {
     u8 *v0;
     s32 i;
@@ -42,6 +43,7 @@ void func_80001118(void) {
 
 *(int *) ((char *) &D_800E87DC + 0x0) = (*(int *) ((char *) &D_800E87DC + 0x0)) + 4;
         *D_800E87DC = v0;
+*(int *) ((char *) &D_800E87DC + 0x0) = (*(int *) ((char *) &D_800E87DC + 0x0)) + 4;
 
 
 
@@ -50,18 +52,26 @@ void func_80001118(void) {
     *(void **) (D_800DB5D8 + 4) = D_800DB778;
     *(s32 *) (D_800DB5D8 + 8) = 0xFFFF;
     *(s32 *) (D_800DB5D8 + 0x10) = 0;
-    *(void **) D_800DB5D8 = (void *) func_80001110;
+
 *(signed char *) ((char *) &D_800DB5FE + 0x9) = *(unsigned char *) ((char *) &D_800AA350 + 0x9);
-*(int *) ((char *) &D_800DB5D8 + 0x1a4) = 0xFFFF;
+*(int *) ((char *) &D_800DB5D8 + 0x1a4) = &D_800DB778;
 *(int *) ((char *) &D_800DB5D8 + 0x1b0) = 0xFFFF;
-*(int *) ((char *) &D_800DB5D8 + 0x1a0) = &func_80001110;
+*(int *) ((char *) &D_800DB5D8 + 0x1a0) = 0;
 
 
 
 
 
     D_800E87DC = (void **) func_80001110;
-    D_800E87D8 = D_800AA354 + 8;
+    D_800E87D8 = D_800AA348 + 8;
+*(signed char *) ((char *) &D_800DB5FE + 0x8) = *(unsigned char *) ((char *) &D_800AA350 + 0x9);
+*(signed char *) ((char *) &D_800DB5FE + 0x9) = *(unsigned char *) ((char *) &D_800AA350 + 0x8);
+*(int *) ((char *) &D_800DB5D8 + 0x1a4) = 0xFFFF;
+*(int *) ((char *) &D_800DB5D8 + 0x1b0) = 0xFFFF;
+*(int *) ((char *) &D_800DB5D8 + 0x1a0) = &func_80001110;
+*(signed char *) ((char *) &D_800DB79E + 0x8) = *(unsigned char *) ((char *) &D_800DB5FE + 0x8);
+
+*(void **) D_800DB5D8 = (void *) func_80001110;
     D_800E87E2 = 0;
     D_800E87E4 = 0;
     D_800E87E0 = 2;

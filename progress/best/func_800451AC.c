@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,21 +17,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alHeapInit(void *, s32, s32);
-void alSynAddPlayer(void *, void *);
-void func_800454BC(s32, s32);
-s32 alHeapDBAlloc(M2C_UNK, M2C_UNK, s32 *, M2C_UNK, s32);
-M2C_UNK alSynAllocVoice(M2C_UNK *, s32, s16 *);
-M2C_UNK func_80046F78(s32, s32);
-M2C_UNK func_800471C8(s32);
-M2C_UNK func_80047414(s32, M2C_UNK, s32);
-M2C_UNK func_800474F0(s32, s32 *, s32, s32 *, s32, s32, s32);
+void alHeapInit(void *, s32, s32); /* matched callee */
+void alSynAddPlayer(void *, void *); /* matched callee */
+void func_800454BC(s32, s32); /* matched callee */
+void func_80047414(u8 *, u8, u32); /* matched callee */
+u8 *alHeapDBAlloc(M2C_UNK, M2C_UNK, s32 *, M2C_UNK, s32); /* extern */
+M2C_UNK alSynAllocVoice(M2C_UNK *, u8 *, s16 *);    /* extern */
+M2C_UNK func_80046F78(s32, s32);                    /* extern */
+M2C_UNK func_800471C8(u8 *);                        /* extern */
+M2C_UNK func_800474F0(s32, s32 *, s32, s32 *, s32, s32, s32); /* extern */
 extern s32 D_80000300;
 extern M2C_UNK D_8019C670;
 extern s32 D_8019C688;
 extern s32 D_8019C68C;
 extern s32 D_8019C698;
-extern s32 D_8019C69C;
+extern u8 *D_8019C69C;
 extern s32 D_8019C6A0;
 extern s32 D_8019C6A4;
 extern s32 D_8019C6A8;
@@ -42,12 +43,12 @@ extern s32 D_8019C6C8;
 extern s16 D_8019C6D0;
 extern s16 D_8019C6D2;
 extern M2C_UNK D_8019C910;
-extern s32 D_8019E9AC;
+extern u8 *D_8019E9AC;
 extern M2C_UNK func_80045D2C;
 
 s32 func_800451AC(void *arg0) {
+    int pad[4];
     s8 sp94;
-    s32 spPad2[2];
     s16 sp92;
     s16 sp90;
     s8 sp88;
@@ -75,12 +76,12 @@ s32 func_800451AC(void *arg0) {
  else {
         D_8019C6B4 = 0x3C;
     }
-    func_80047414(M2C_FIELD(arg0, s32 *, 0xC), 0, M2C_FIELD(arg0, s32 *, 0x10));
-    alHeapInit(&D_8019C688, M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x10));
+    func_80047414(M2C_FIELD(arg0, u8 **, 0xC), 0U, M2C_FIELD(arg0, u32 *, 0x10));
+    alHeapInit(&D_8019C688, (s32) M2C_FIELD(arg0, u8 **, 0x10), (s32) M2C_FIELD(arg0, u32 *, 0x10));
     D_8019C69C = alHeapDBAlloc(0, 0, &D_8019C688, 1, D_8019C698 * 0x1C);
     D_8019E9AC = alHeapDBAlloc(0, 0, &D_8019C688, 1, D_8019C698 * 0x120);
-    func_80047414(D_8019C69C, 0, D_8019C698 * 0x1C);
-    func_80047414(D_8019E9AC, 0, D_8019C698 * 0x120);
+    func_80047414(D_8019C69C, 0U, D_8019C698 * 0x1C);
+    func_80047414(D_8019E9AC, 0U, D_8019C698 * 0x120);
     sp6C = D_8019C698;
     sp70 = D_8019C698;
     sp7C = 0;
@@ -88,7 +89,7 @@ s32 func_800451AC(void *arg0) {
     sp84 = 0;
     sp80 = &D_8019C688;
     sp74 = M2C_FIELD(arg0, s32 *, 0x2C);
-
+    sp60[0] = M2C_FIELD(arg0, s32 *, 0x0);
     sp60[1] = M2C_FIELD(arg0, s32 *, 0x38);
     sp60[2] = M2C_FIELD(arg0, s32 *, 0x34);
     func_800474F0(M2C_FIELD(arg0, s32 *, 4), &sp6C, M2C_FIELD(arg0, s32 *, 8), sp60, M2C_FIELD(arg0, s32 *, 0x3C), M2C_FIELD(arg0, s32 *, 0x40), D_8019C6B4);
@@ -106,12 +107,12 @@ s32 func_800451AC(void *arg0) {
     var_s2 = 0;
     if (D_8019C698 > 0) {
         do {
-            M2C_FIELD((D_8019E9AC + var_s0), s8 *, 0xE4) = 0;
-            func_800471C8(var_s0 + D_8019E9AC);
+            M2C_FIELD(&D_8019E9AC[var_s0], s8 *, 0xE4) = 0;
+            func_800471C8(&D_8019E9AC[var_s0]);
             sp94 = 0;
             sp92 = 0;
             sp90 = (s16) M2C_FIELD(arg0, s32 *, 8);
-            alSynAllocVoice(&D_8019C910, var_s2 + D_8019C69C, &sp90);
+            alSynAllocVoice(&D_8019C910, &D_8019C69C[var_s2], &sp90);
             var_s1 += 1;
             var_s0 += 0x120;
             var_s2 += 0x1C;

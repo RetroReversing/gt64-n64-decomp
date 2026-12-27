@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 s32 func_80031B90(s16);
 s32 func_80041B7C(void *, s32, s32, s32, f32, f32, f32, f32, void *);
 extern u8 *D_800DB5D0;
@@ -47,8 +48,8 @@ loop_1:
     D_800DB5D4 = temp_t3;
     sp30 = temp_v1_2;
     temp_v1_3 = (u8 *)func_80031B90(*(s16 *)(temp_t3 + 0x22)) + (var_t0 * 0x18);
-    *(f32 *)(D_800DB5D0 + 0x40) = *(f32 *)(temp_v1_3 + 0x2D8);
-    *(f32 *)(D_800DB5D0 + 0x44) = *(f32 *)(temp_v1_3 + 0x2E4);
+    *(f32 *)(D_800DB5D0 + 0x44) = *(f32 *)(temp_v1_3 + 0x2D8);
+    *(f32 *)(D_800DB5D0 + 0x48) = *(f32 *)(temp_v1_3 + 0x2E4);
     *(f32 *)(D_800DB5D0 + 0x4C) = *(f32 *)(temp_v1_3 + 0x2EC);
     *(f32 *)(D_800DB5D0 + 0x54) = *(f32 *)(temp_v1_3 + 0x2E8);
 

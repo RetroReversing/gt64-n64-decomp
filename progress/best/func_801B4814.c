@@ -8,7 +8,7 @@ s32 func_801B4814(R *arg0) {
     for (i = 0; i < 11; i++) {
         sum += *p++;
     }
-    if (arg0->check != sum) {
+    if (sum != arg0->check) {
         arg0->seed = 0xFFFF;
         for (i = 0; i < 11; i++) {
             data[i] = 0xFFFF;

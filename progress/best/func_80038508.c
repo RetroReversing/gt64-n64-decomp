@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -27,12 +27,12 @@ extern char D_80165320[];
 extern char D_80165348[];
 
 typedef struct {
-    char pad0[0x22];
-    s16 m22;
-    char pad24[0x1C];
-    f64 m40;
-    f64 m48;
-    f64 m50;
+  char pad_0[0x22];
+  s16 m22;
+  char pad_24[0x1C];
+  f64 m40;
+  f64 m50;
+  char pad_50[0x8];
 } Rec_func_80038508_D_800DB5D0;
 typedef struct {
     char pad0[0x4];
@@ -103,7 +103,7 @@ loop_1:
         if (var_s1 != 0) {
             if (var_s1 != 1) {
                 if (var_s1 != 2) {
-                    if (var_s1 != 3) {
+                    if (var_s1 == 3) {
 
                     }
  else {
@@ -131,17 +131,16 @@ loop_1:
 
         temp_a3 = temp_a1 + (s8 *)&D_80165348;
         temp_v0_5 = *temp_s0;
-*(float *) ((char *) temp_a3 + 0x0) = *(float *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x50);
-
+        *temp_a3 = (((Rec_func_80038508_D_800DB5D0 *) D_800DB5D0)->m50) + (f64) sp78;
         (((Rec_func_80038508_temp_v0_5 *) temp_v0_5)->m20) &= 0x9FFFFFFF;
         temp_v0_6 = *temp_s0;
         (((Rec_func_80038508_temp_v0_6 *) temp_v0_6)->m20) |= arg0;
         temp_v0_7 = *temp_s0;
         temp_t0 = (((Rec_func_80038508_temp_v0_7 *) temp_v0_7)->m20);
         (((Rec_func_80038508_temp_v0_7 *) temp_v0_7)->m20) = (u32) (((u32) (((arg1 & 0x7FF) ^ (temp_t0 >> 0xE)) << 0x15) >> 7) ^ temp_t0);
-
-
-        func_8003EE1C(*(s8 *) temp_s0 + 0x68, temp_a1, temp_a2, temp_a3);
+        M2C_FIELD(*temp_s0, f64 *, 0x40) = (f64) *temp_a2;
+        M2C_FIELD(*temp_s0, f64 *, 0x48) = (f64) *temp_a3;
+        func_8003EE1C(*(s32 *) temp_s0 + 0x68, temp_a1, temp_a2, temp_a3);
         var_s1 += 1;
         var_v0 = var_s1 * 4;
         if (var_s1 < 4) {

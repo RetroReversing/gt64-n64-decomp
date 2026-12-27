@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 s32 func_80005F30(void *, void *, s32, void *);
@@ -28,7 +29,7 @@ void func_80006160(u8 *arg0, u32 *arg1) {
     dst[5] = ((*(u32 *)(arg0 + 0x78) << 24) & 0xFF000000) | (*(u32 *)(arg0 + 0x7C) & 0xFFFFFF);
     dst[6] = ((*(u32 *)(arg0 + 0x80) << 8) & 0xFFFFFF00) | ((*(u32 *)(arg0 + 0x84) >> 16) & 0xFF);
     dst[7] = ((*(u32 *)(arg0 + 0x84) << 16) & 0xFFFF0000) | ((*(u16 *)(arg0 + 0x88) << 8) & 0xFF00) | (*(u16 *)(arg0 + 0x8A) & 0xFF);
-    out8 = (u8 *)(arg1 + 8);
+
     for (i = 0; i < 6; i++) {
         out8[0] = arg0[0];
         out8[1] = arg0[1];
@@ -37,6 +38,6 @@ void func_80006160(u8 *arg0, u32 *arg1) {
         arg0 += 8;
     }
     out8[0] = arg0[0x30];
-    out8[1] = 0;
+
     func_80005F30(arg1, arg1, 0, arg0);
 }

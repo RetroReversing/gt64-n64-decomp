@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #define FLD(type, base, off) (*(type *)((u8 *)(base) + (off)))
 
 typedef struct {
@@ -14,7 +15,8 @@ void func_80041B7C(void *arg0, s16 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     FLD(f32, arg0, 0x14) = arg5;
     FLD(f32, arg0, 0x10) = arg4;
     FLD(f32, arg0, 0x1C) = 1.0f;
-    FLD(f32, arg0, 0x58) = arg6;
+    FLD(f32, arg0, 0x18) = arg6;
+*(short *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x22) = *(unsigned short *) ((char *) (*(int *) ((char *) &D_800DB5D4 + 0x0)) + 0x22);
     FLD(u16, D_800DB5D0, 0x74) = 15;
 
     FLD(s16, D_800DB5D0, 0x74) = 0xF;

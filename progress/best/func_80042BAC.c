@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 s32 func_80042CCC(s16, s32, s16);
 extern u32 D_80095A0C;
 extern u8 D_800E8837;
@@ -30,7 +31,9 @@ s32 func_80042BAC(s16 arg0, s16 arg1) {
         }
     }
     temp_t9 = *temp_v0 | 0x80;
-*(signed char *) ((char *) ((arg0 * 28) + (char *) (&D_80199FF0)) + 0x0) = (*(unsigned char *) ((char *) ((arg0 * 28) + (char *) (&D_80199FF0)) + 0x60)) | 128;
+if (0 == 1) {
+*(signed char *) ((char *) ((arg0 * 28) + (char *) (&D_80199FF0)) + 0x0) = (*(unsigned char *) ((char *) ((arg0 * 28) + (char *) (&D_80199FF0)) + 0x0)) | 128;
+}
     *temp_v0 = temp_t9;
     *temp_v0 = temp_t9 & 0xDF;
     *(u16 *)temp_v0 = *(u16 *)temp_v0 | 0x1FF0;

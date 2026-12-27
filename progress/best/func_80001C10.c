@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -73,7 +74,7 @@ s32 func_80001C10(s32 arg0, s32 arg1) {
             while (1) {
             var_s5 += 1;
             if (*(&D_80066604 + (*var_s1 * 2)) == 1) {
-                var_s5 = 0;
+
 if ((*(unsigned short *) ((char *) ((char *) (&D_80066604) + ((*(unsigned short *) ((char *) var_s1 + 0x0)) * 2)) + 0x0)) == 1) {
                 func_80009000(2, var_s6);
                 temp_v0 = func_80001A24(&D_847AB0, var_s6, (char *) (&D_00855BF0) - (char *) (&D_00847AB0));
@@ -98,7 +99,7 @@ if ((*(unsigned short *) ((char *) ((char *) (&D_80066604) + ((*(unsigned short 
             while (1) {
             var_s5 += 1;
             if (*(&D_80066604 + (*var_s1_2 * 2)) == 2) {
-                var_s5 = 0;
+
 if ((*(unsigned short *) ((char *) ((char *) (&D_80066604) + ((*(unsigned short *) ((char *) var_s1_2 + 0x0)) * 2)) + 0x0)) == 2) {
                 func_80009000(3, var_s6);
                 temp_v0_2 = func_80001A24(&D_857470, var_s6, &D_85DAE0 - (s32) &D_857470);

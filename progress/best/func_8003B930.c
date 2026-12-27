@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -59,7 +60,7 @@ void func_8003B930(u8 *arg0) {
     var_fs1 = -1.0;
     sp74 = 0;
     var_s5 = 0;
-    var_t6 = 0 * 4;
+
     do {
         temp_v0 = *(&D_801608E0 + var_t6);
         if ((temp_v0 != NULL) && (M2C_FIELD(D_800DB5D0, u16 *, 0x22) != M2C_FIELD(temp_v0, u16 *, 0x22))) {
@@ -86,7 +87,7 @@ void func_8003B930(u8 *arg0) {
                     sp74 = (s32) *(&D_80093780 + M2C_FIELD(temp_v0, s16 *, 0x74));
                 }
             }
-            if ((M2C_FIELD(temp_v0, u8 *, 0x168) != 0) && (func_8003A610(M2C_FIELD(D_800DB5D0, f64 *, 0x40), (f64) M2C_FIELD(D_800DB5D0, f32 *, 0x40), M2C_FIELD(temp_v0, f64 *, 0x40), 0.0, M2C_BITWISE(f32, M2C_FIELD(temp_v0, f64 *, 0x50))) == 0)) {
+            if ((M2C_FIELD(temp_v0, u8 *, 0x168) != 0) && (func_8003A610(M2C_FIELD(D_800DB5D0, f64 *, 0x44), (f64) M2C_FIELD(D_800DB5D0, f32 *, 0x40), M2C_FIELD(temp_v0, f64 *, 0x40), 0.0, M2C_BITWISE(f32, M2C_FIELD(temp_v0, f64 *, 0x50))) == 0)) {
                 temp_v0_2 = func_80031B90((s16) M2C_FIELD(temp_v0, u16 *, 0x22));
                 if (func_8003A8B8(arg0 + 0x2D8, temp_v0_2 + 0x2D8) != 0) {
                     temp_v0_3 = M2C_FIELD(D_800DB5D0, s32 *, 0x170);
@@ -97,13 +98,13 @@ void func_8003B930(u8 *arg0) {
                         M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (temp_v0_3 | 0x200000);
                     }
                     func_80044018(1, (s16) (M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1));
-                    temp_fs0 = (f32) (f64) func_8000C25C(M2C_FIELD(temp_v0, f64 *, 0x120) - M2C_FIELD(D_800DB5D0, f64 *, 0x120), M2C_FIELD(temp_v0, f64 *, 0x124) - M2C_FIELD(D_800DB5D0, f64 *, 0x130));
+                    temp_fs0 = (f32) (f64) func_8000C25C(M2C_FIELD(temp_v0, f64 *, 0x120) - M2C_FIELD(D_800DB5D0, f64 *, 0x120), M2C_FIELD(temp_v0, f64 *, 0x130) - M2C_FIELD(D_800DB5D0, f64 *, 0x130));
                     temp_fv1_2 = (f32) func_8002FBE0(M2C_FIELD(arg0, f64 *, 0x3C0), (f64) temp_fs0);
                     if ((temp_fv1_2 < 60.0f) && (temp_fv1_2 > -60.0f)) {
                         func_8003AF70(arg0, temp_v0_2, temp_fs0);
                     }
  else {
-                        var_t1 = 0;
+
                         if (temp_fv1_2 > 60.0f) {
                             var_t1 = 1;
                         }
@@ -115,7 +116,7 @@ void func_8003B930(u8 *arg0) {
                             func_8003B360(arg0, temp_v0_2, temp_fs0);
                         }
  else {
-                            var_t4 = 0;
+
                             if (temp_fv1_2 < -60.0f) {
                                 var_t4 = 1;
                             }

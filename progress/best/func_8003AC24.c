@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,16 +17,31 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 func_8002FBE0(f64, f32);                        /* extern */
+extern s32 **D_800DB5D0;
+f64 func_8002FBE0(f64 arg0, f64 arg1);
 extern f64 D_800ABB40;
-extern f64 D_800ABB4C;
+extern f64 D_800ABB48;
 extern f64 D_800ABB50;
 extern f64 D_800ABB58;
 extern f64 D_800ABB60;
-extern f64 D_800ABB60;
-extern f64 D_800ABB74;
+extern f64 D_800ABB68;
+extern f64 D_800ABB70;
 extern f64 D_800ABB78;
-extern void *D_800DB5D0;
+
+typedef struct {
+    char pad0[0x40];
+    f64 m40;
+    char pad48[0x8];
+    f64 m50;
+    char pad58[0xC];
+    f32 m64;
+    char pad68[0xB8];
+    f64 m120;
+    char pad128[0x8];
+    f64 m130;
+    char pad138[0x38];
+    s32 m170;
+} Rec_func_8003AC24_D_800DB5D0;
 
 void func_8003AC24(void *arg0) {
     f32 temp_fv1;
@@ -44,22 +59,22 @@ void func_8003AC24(void *arg0) {
 
     temp_fv1 = M2C_FIELD(arg0, f32 *, 0x39C);
     if ((temp_fv1 != 0.0f) || (M2C_FIELD(arg0, f32 *, 0x3A0) != 0.0f) || (M2C_FIELD(arg0, f32 *, 0x3A4) != 0.0f)) {
-        if (M2C_FIELD(D_800DB5D0, s32 *, 0x170) & 4) {
-            M2C_FIELD(D_800DB5D0, f64 *, 0x40) += (f64) temp_fv1;
-
-            M2C_FIELD(D_800DB5D0, f32 *, 0x64) += M2C_FIELD(arg0, f32 *, 0x3A0);
+        if ((((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m170) & 4) {
+            (((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m40) += (f64) temp_fv1;
+            (((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m50) += (f64) M2C_FIELD(arg0, f32 *, 0x3A0);
+            (((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m64) += M2C_FIELD(arg0, f32 *, 0x3A4);
             var_fv0 = (f64) M2C_FIELD(arg0, f32 *, 0x3A4);
         }
  else {
-            M2C_FIELD(D_800DB5D0, f64 *, 0x120) += (f64) temp_fv1;
-            M2C_FIELD(D_800DB5D0, f64 *, 0x130) += (f64) M2C_FIELD(arg0, f32 *, 0x3A0);
+            (((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m120) += (f64) temp_fv1;
+            (((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m130) += (f64) M2C_FIELD(arg0, f32 *, 0x3A0);
             var_fv0 = (f64) M2C_FIELD(arg0, f32 *, 0x3A4);
-            M2C_FIELD(arg0, f64 *, 0x3BC) += var_fv0;
+            M2C_FIELD(arg0, f64 *, 0x3B8) += var_fv0;
         }
-
+        M2C_FIELD(arg0, f32 *, 0x39C) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x39C) * D_800ABB40);
         temp_fv1_2 = M2C_FIELD(arg0, f32 *, 0x39C);
         M2C_FIELD(arg0, f32 *, 0x3A0) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x3A0) * D_800ABB40);
-        M2C_FIELD(arg0, f32 *, 0x3A4) = (f32) (var_fv0 * D_800ABB4C);
+        M2C_FIELD(arg0, f32 *, 0x3A4) = (f32) (var_fv0 * D_800ABB48);
         if (temp_fv1_2 < 0.0f) {
             var_fv0_2 = -temp_fv1_2;
         }
@@ -93,12 +108,12 @@ void func_8003AC24(void *arg0) {
     var_fv1 = M2C_FIELD(arg0, f32 *, 0x3A8);
     var_ft5 = D_800ABB58;
     if (var_fv1 != 0.0f) {
-        if (M2C_FIELD(D_800DB5D0, s32 *, 0x170) & 3) {
+        if ((((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m170) & 3) {
+            M2C_FIELD(arg0, f64 *, 0x3C0) += (f64) var_fv1;
 
-
-            M2C_FIELD(arg0, f64 *, 0x3B8) -= (func_8002FBE0(M2C_FIELD(arg0, f64 *, 0x3C0), M2C_FIELD(arg0, f32 *, 0x3BC)) * D_800ABB60);
+            M2C_FIELD(arg0, f64 *, 0x3B8) -= (func_8002FBE0(M2C_FIELD(arg0, f64 *, 0x3C0), M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x3B8))) * D_800ABB68);
             var_fv1 = M2C_FIELD(arg0, f32 *, 0x3A8);
-            M2C_FIELD(arg0, f32 *, 0x3CC) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x3CC) * D_800ABB74);
+            M2C_FIELD(arg0, f32 *, 0x3CC) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x3CC) * D_800ABB70);
         }
         M2C_FIELD(arg0, f32 *, 0x3A8) = (f32) ((f64) var_fv1 * D_800ABB78);
         temp_fv1_5 = M2C_FIELD(arg0, f32 *, 0x3A8);

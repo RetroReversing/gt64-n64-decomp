@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,7 +21,6 @@ M2C_UNK func_8000BFFC();                            /* extern */
 M2C_UNK func_8000CF80(u8 *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_8000DEA8(M2C_UNK);                     /* extern */
 
-extern int D_800DB5D4;
 void func_801BEA8C(void) {
     s32 sp28;
     f32 var_f1;
@@ -39,13 +38,12 @@ void func_801BEA8C(void) {
 
     temp_v0 = *(void **)0x800DB5D0;
     temp_t6 = M2C_FIELD(temp_v0, s32 *, 0xC);
-    *(s32 *)0x800DB5D4 = temp_t6;
+
     temp_a1 = temp_t6 + 0x120;
     temp_t0 = M2C_FIELD(temp_a1, s16 *, 4);
     var_a0 = 0;
     temp_s0 = temp_v0 + 0x120;
     if (temp_t0 >= 0) {
-D_800DB5D4 = temp_t6;
         var_v1 = temp_s0;
         var_v0 = temp_a1 + 8;
 loop_2:
@@ -83,7 +81,7 @@ loop_2:
     *(temp_s0 + var_a0) = 0;
     if ((temp_t0 >= 4) && (*(s32 *)0x800F1318 & 4)) {
         sp28 = (s32) temp_t0;
-        func_8000CF80(temp_s0, 0xD8, 0x3E, 216, 8);
+        func_8000CF80(temp_s0, 0xD8, 0xD8, 62, 8);
         var_f1 = 0.0;
     }
  else {
@@ -93,7 +91,7 @@ loop_2:
     }
     if (temp_t0 < 4) {
         temp_t1 = *(s32 *)0x800DB5D0;
-*(float *) ((char *) temp_v0 + 0x40) = var_f1;
+
         M2C_FIELD(temp_t1, f32 *, 0x44) = M2C_BITWISE(f32, (f64) ((temp_t0 * 0x10) + 0xD0));
         func_8000DEA8(1);
         func_8000BFFC();

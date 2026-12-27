@@ -1,8 +1,26 @@
+/* its saved C fitted to the target by autopilot */
 /* fitted from the matched look-alike sendAudioFrame in HEXEN (98% similar) by autopilot */
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink;
 typedef struct { ALLink node; u32 startAddr; u32 lastFrame; char *ptr; } AMDMABuffer;
 typedef struct { u32 w0; u32 w1; } AmCmd;
-typedef struct { u32 type; u32 flags; u64 *ucode_boot; u32 ucode_boot_size; u64 *ucode; u32 ucode_size; u64 *ucode_data; u32 ucode_data_size; u64 *dram_stack; u32 dram_stack_size; u64 *output_buff; u64 *output_buff_size; u64 *data_ptr; u32 data_size; u64 *yield_data_ptr; u32 yield_data_size; } AmTask_t;
+typedef struct {
+  u32 type;
+  u32 flags;
+  u32 ucode_boot_size;
+  u64 *ucode;
+  u64 *ucode_data;
+  char pad_14[0x4];
+  u32 ucode_data_size;
+  u64 *dram_stack;
+  u32 dram_stack_size;
+  u64 *output_buff;
+  u64 *output_buff_size;
+  u64 *yield_data_ptr;
+  u64 *data_ptr;
+  u32 data_size;
+  u32 yield_data_size;
+  char pad_3C[0x4];
+} AmTask_t;
 typedef struct AmScTask_s { struct AmScTask_s *next; u32 state; u32 flags; void *framebuffer; AmTask_t t; void *msgQ; void *msg; u32 pad[4]; } AmScTask;
 struct AmInfo_s;
 typedef union { struct { s16 type; } gen; struct { s16 type; struct AmInfo_s *info; } done; s32 app[8]; } AmMsg;
@@ -52,7 +70,7 @@ u32 func_80047B20(AmInfo *info, AmInfo *lastInfo) {
     t->t.data_ptr = (u64 *) D_8019C6D8.ACMDList[D_800A8178];
     t->t.data_size = (cmdList - D_8019C6D8.ACMDList[D_800A8178]) * sizeof(AmCmd);
     t->t.type = 2;
-    t->t.ucode_boot = 2;
+
     t->t.ucode_boot_size = ((s32) D_8005CAA0 - (s32) func_8005C9D0);
     t->t.flags = 0;
     t->t.ucode = 0;
@@ -65,6 +83,7 @@ u32 func_80047B20(AmInfo *info, AmInfo *lastInfo) {
     t->t.yield_data_ptr = 0;
     t->t.yield_data_size = 0;
     osSendMesg(func_80007AB8(&retraceSched), (void *) t, 1);
+*(s32 *) ((u8 *) info + 0x54) = 0;
     D_800A8178 ^= 1;
     return 1;
 }

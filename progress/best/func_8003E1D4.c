@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,6 +31,7 @@ extern char D_8015FD98[];
 extern s32 func_8003FC80;
 
 void func_8003E1D4(void) {
+    char *__base_D_80093660;
     s32 sp20;
     s8 *temp_v0;
     u8 temp_t9;
@@ -43,12 +45,14 @@ void func_8003E1D4(void) {
     M2C_FIELD(D_800DB5D0, s32 *, 0x170) = 0;
     M2C_FIELD(D_800DB5D0, s32 *, 0x170) |= 4;
     temp_t9 = *(D_80093780 + M2C_FIELD(D_800DB5D0, s16 *, 0x74));
+    __base_D_80093660 = D_80093660;
+    M2C_FIELD(temp_v0, s32 **, 4) = (void *) ((temp_t9 * 0x30) + __base_D_80093660);
     M2C_FIELD(temp_v0, s32 **, 0) = D_8015FD98;
-    M2C_FIELD(temp_v0, s32 **, 4) = (void *) ((temp_t9 * 0x30) + D_80093660);
     M2C_FIELD(temp_v0, s32 *, 0x2D0) = (s32) temp_t9;
-    M2C_FIELD(temp_v0, f32 *, 0x3C8) = 0.0f;
+
     M2C_FIELD(temp_v0, f64 *, 0x3B8) = (f64) M2C_FIELD(D_800DB5D0, f32 *, 0x64);
     M2C_FIELD(temp_v0, f64 *, 0x3C0) = (f64) M2C_FIELD(D_800DB5D0, f32 *, 0x64);
+M2C_FIELD(temp_v0, f32 *, 0x3C8) = 0.0f;
     M2C_FIELD(temp_v0, f32 *, 0x3CC) = 0.0f;
     func_800326EC();
     func_80032E7C(temp_v0);

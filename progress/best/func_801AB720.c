@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 typedef struct { s32 a; u8 pad[2]; s16 b; } Blob8;
 
 void func_801AB720(s32 arg0, s32 arg1) {
@@ -26,7 +27,7 @@ void func_801AB720(s32 arg0, s32 arg1) {
 
             }
  else {
-                func_8000CD84(*(s32 *)(0x80093850 + (*var_s1 * 0x18) + (*(u16 *)0x80093790 * 4)), arg0, var_s2 - 0xC, 3, 9);
+                func_8000CD84(*(s32 *)(0x80093850 + (*var_s1 * 0x18) + (*(u16 *)0x80093790 * 4)), arg0, var_s2 - 0xC, 14224, 9);
             }
             var_s0 += 1;
             var_s1 += 1;

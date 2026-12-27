@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -91,17 +92,16 @@ s32 func_80045D2C(s32 arg0) {
 loop_8:
                     func_80045FD8(var_s0, var_s1);
                     if ((u32) (((Rec_func_80045D2C_var_s0 *) var_s0)->mC) < (u32) (((Rec_func_80045D2C_var_s0 *) var_s0)->m0)) {
-                        if ((((Rec_func_80045D2C_var_s0 *) var_s0)->m58) != 0) {
-                            goto loop_8;
-                        }
+
                     }
                 }
                 if ((((Rec_func_80045D2C_var_s0 *) var_s0)->m58) == 0) {
 
-                } else {
-                    if ((((Rec_func_80045D2C_var_s0 *) var_s0)->m60) != 0) {
+                }
+ else {
+
                         func_80046C60(var_s0);
-                    }
+                    
                     if ((((Rec_func_80045D2C_var_s0 *) var_s0)->m68) != 0) {
                         func_80046D28(var_s0);
                     }

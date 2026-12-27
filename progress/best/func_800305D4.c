@@ -1,4 +1,6 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -40,7 +42,8 @@ extern f64 D_800AB620;
 extern f64 D_800AB628;
 extern void *D_800DB5D0;
 
-f64 func_800305D4(void *arg0, void *arg1, f64 arg2, M2C_UNK arg3) {
+extern float D_800AB614;
+f64 func_800305D4(void *arg0, void *arg1, int arg4, f64 arg2, M2C_UNK arg3) {
     s32 unksp10C;
     s32 unkspFC;
     f64 sp108;
@@ -133,15 +136,15 @@ f64 func_800305D4(void *arg0, void *arg1, f64 arg2, M2C_UNK arg3) {
     spC4 = 0.0f;
     temp_fa1 = M2C_BITWISE(f64, (0.0)) * M2C_BITWISE(f64, sp100);
     sp4C = M2C_BITWISE(f32, temp_fa1);
-    sp108 = M2C_FIELD(arg0, f64 *, 0x20) + M2C_FIELD(arg0, f64 *, 0xC8);
+    sp108 = M2C_FIELD(arg0, f64 *, 0xCC) + M2C_FIELD(arg0, f64 *, 0xC8);
     sp48 = 0.0;
     temp_fv0 = func_80031ACC(temp_fa1 - (arg2 * arg2), temp_fa1);
-    M2C_FIELD(arg1, f64 *, 0x2C) = temp_fv0;
+    M2C_FIELD(arg1, f64 *, 0x28) = temp_fv0;
     temp_fv1 = M2C_BITWISE(f64, sp100) * D_800AB5E8;
     if (temp_fv0 <= temp_fv1) {
         M2C_FIELD(arg1, f64 *, 0x28) = temp_fv1;
     }
-    temp_fv0_2 = M2C_FIELD(arg1, f64 *, 0x18);
+    temp_fv0_2 = M2C_FIELD(arg1, f64 *, 0x38);
     sp44 = M2C_BITWISE(f32, temp_fv1);
     sp40 = 0.0;
     temp_fv0_3 = func_80031ACC(M2C_BITWISE(f64, sp48) - (temp_fv0_2 * temp_fv0_2), M2C_BITWISE(f64, sp48));
@@ -153,7 +156,7 @@ f64 func_800305D4(void *arg0, void *arg1, f64 arg2, M2C_UNK arg3) {
         var_fv0 = spF8;
     }
  else {
-        var_fv0 = -spF8;
+
     }
     if (var_fv0 < M2C_BITWISE(f64, sp104)) {
         spA0 = 0.0;
@@ -183,7 +186,7 @@ f64 func_800305D4(void *arg0, void *arg1, f64 arg2, M2C_UNK arg3) {
  else {
             var_fa0 = temp_fv1_2;
         }
-        var_ft5 = var_fa0;
+
     }
     temp_fv0_4 = func_80036FF8((f64) M2C_FIELD(arg0, f32 *, 0x1A8), unksp10C, (f32) var_ft5);
     var_ft5_2 = temp_fv0_4;
@@ -194,7 +197,7 @@ f64 func_800305D4(void *arg0, void *arg1, f64 arg2, M2C_UNK arg3) {
     }
     temp_fa0 = M2C_FIELD(arg1, f64 *, 0x60);
     if (temp_fa0 == 0.0) {
-        var_ft5f = 0.0f;
+
         var_ft5_2 = 0.0;
     }
     spE0 = var_ft5f;
@@ -261,10 +264,10 @@ f64 func_800305D4(void *arg0, void *arg1, f64 arg2, M2C_UNK arg3) {
     var_fa1 = func_800372E8(spC8, sp108 * D_800AB5F0);
     if (spA0 != 0.0) {
         temp_fv1_4 = M2C_FIELD(arg1, f32 *, 0x64);
-        var_fa1 = 0.0;
-        temp_fa0_2 = *(D_80092590 + (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u16 *, 4) * 8)) * M2C_FIELD(arg0, f64 *, 0x188);
+
+        temp_fa0_2 = *(D_80092590 + (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u16 *, 4) * 8)) * M2C_FIELD(arg0, f64 *, 0x64);
         M2C_FIELD(arg1, f32 *, 0x68) = 0.0f;
-        M2C_FIELD(arg1, f32 *, 0x6C) = 0.0f;
+        M2C_FIELD(arg1, f32 *, 0x68) = 0.0f;
         if (M2C_BITWISE(f64, temp_fv1_4) > 0.0) {
             var_ft4_3 = -temp_fa0_2;
             if ((M2C_BITWISE(f64, temp_fv1_4) + var_ft4_3) <= 0.0) {
@@ -330,7 +333,7 @@ f64 func_800305D4(void *arg0, void *arg1, f64 arg2, M2C_UNK arg3) {
         if (var_fa0_3 < var_fv0_7) {
             M2C_FIELD(arg1, f32 *, 0x68) = 0.0;
 
-            M2C_FIELD(arg1, f64 *, 0x60) = (f32) 0.0;
+            M2C_FIELD(arg1, f64 *, 0x68) = (f32) 0.0;
         }
  else {
             if (temp_fa1_2 < 0.0) {
@@ -421,7 +424,7 @@ block_101:
                 M2C_FIELD(D_800DB5D0, s32 *, 0x174) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x174) | 0xC0);
                 M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) | 0x40000000);
                 M2C_FIELD(arg1, f64 *, 0x70) = (f32) 0.0;
-                M2C_FIELD(arg1, f32 *, 0x74) = M2C_BITWISE(f32, D_800AB610);
+                M2C_FIELD(arg1, f32 *, 0x74) = D_800AB614;
                 M2C_FIELD(arg1, f32 *, 0x5C) = M2C_BITWISE(f32, (M2C_FIELD(arg1, f64 *, 0x58) + D_800AB610));
                 M2C_FIELD(arg1, f64 *, 0x58) = (f32) 0.0;
             }

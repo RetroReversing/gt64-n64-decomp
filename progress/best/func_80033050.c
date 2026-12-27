@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -50,37 +51,44 @@ void func_80033050(void *arg0, s32 arg1, s32 arg2) {
     temp_v1 = (arg1 * 6) + &D_800F1420;
     if (M2C_FIELD(temp_v1, u16 *, 0) & 0x8000) {
         M2C_FIELD(arg0, s16 *, 0) = 0x100;
-    } else {
+    }
+ else {
         M2C_FIELD(arg0, s16 *, 0) = 0;
     }
     if (M2C_FIELD(temp_v1, u16 *, 0) & 0x4000) {
         M2C_FIELD(arg0, s16 *, 4) = 0x100;
-    } else {
+    }
+ else {
         M2C_FIELD(arg0, s16 *, 4) = 0;
     }
     temp_v0 = M2C_FIELD(temp_v1, u16 *, 0);
     if (temp_v0 & 0x10) {
         M2C_FIELD(arg0, s16 *, 2) = 0x100;
-    } else if (temp_v0 & 0x2020) {
+    }
+ else if (temp_v0 & 0x2020) {
         M2C_FIELD(arg0, s16 *, 2) = -0x100;
-    } else {
+    }
+ else {
         M2C_FIELD(arg0, s16 *, 2) = 0;
     }
     temp_v0_2 = M2C_FIELD(temp_v1, u16 *, 0);
     var_fv0 = (f32) M2C_FIELD(temp_v1, s8 *, 2);
     if (temp_v0_2 & 0x100) {
         var_fv0 = 100.0f;
-    } else if (temp_v0_2 & 0x200) {
+    }
+ else if (temp_v0_2 & 0x200) {
         var_fv0 = -100.0f;
     }
     if (var_fv0 < 0.0f) {
         var_fv1 = -var_fv0;
-    } else {
+    }
+ else {
         var_fv1 = var_fv0;
     }
     if ((f64) var_fv1 < 4.0) {
         var_fv0_2 = 0.0f;
-    } else {
+    }
+ else {
         var_v0 = -4;
         if (var_fv0 >= 0.0f) {
             var_v0 = 4;
@@ -89,13 +97,15 @@ void func_80033050(void *arg0, s32 arg1, s32 arg2) {
     }
     if (var_fv0_2 < 0.0f) {
         var_fv1_2 = -var_fv0_2;
-    } else {
+    }
+ else {
         var_fv1_2 = var_fv0_2;
     }
     if (D_800AB750 < (f64) var_fv1_2) {
         if (var_fv0_2 >= 0.0f) {
             var_fv0_2 = (f32) D_800AB750;
-        } else {
+        }
+ else {
             var_fv0_2 = (f32) D_800AB758;
         }
     }
@@ -103,14 +113,17 @@ void func_80033050(void *arg0, s32 arg1, s32 arg2) {
     temp_fv0 = func_8004FD40((f32) ((f64) ((f32) ((f64) var_fv0_2 * D_800AB760) / 180.0f) * D_800AB768));
     if (temp_fv0 >= 0.0f) {
         if (temp_fv0 < 0.0f) {
-            var_fv0_3 = --temp_fv0;
-        } else {
+
+        }
+ else {
             var_fv0_3 = -temp_fv0;
         }
-    } else {
+    }
+ else {
         if (temp_fv0 < 0.0f) {
             var_fv1_3 = -temp_fv0;
-        } else {
+        }
+ else {
             var_fv1_3 = temp_fv0;
         }
         var_fv0_3 = var_fv1_3;
@@ -121,7 +134,8 @@ void func_80033050(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, f32 *, 8) = (f32) (temp_fv1 + (temp_fa0 * D_80092BA0[arg2]));
     if (var_fv0_3 < 0.0f) {
         var_fv1_4 = -var_fv0_3;
-    } else {
+    }
+ else {
         var_fv1_4 = var_fv0_3;
     }
     sp18 = temp_v1;
@@ -131,16 +145,20 @@ void func_80033050(void *arg0, s32 arg1, s32 arg2) {
         if (temp_v0_3 & 8) {
             if (M2C_FIELD(arg0, s16 *, 0x12) & 0x8000) {
                 M2C_FIELD(arg0, s16 *, 0x12) = 1;
-            } else {
+            }
+ else {
                 M2C_FIELD(arg0, s16 *, 0x12) = 0;
             }
-        } else if (temp_v0_3 & 4) {
+        }
+ else if (temp_v0_3 & 4) {
             if (M2C_FIELD(arg0, s16 *, 0x12) & 0x8000) {
                 M2C_FIELD(arg0, s16 *, 0x12) = 2;
-            } else {
+            }
+ else {
                 M2C_FIELD(arg0, s16 *, 0x12) = 0;
             }
-        } else if (temp_v0_3 & 1) {
+        }
+ else if (temp_v0_3 & 1) {
             if ((D_800E884C < 8) && !(D_8015FC30 & 0x2000)) {
                 M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) | 0x4000);
             }
@@ -148,14 +166,17 @@ void func_80033050(void *arg0, s32 arg1, s32 arg2) {
                 if (D_800E884C >= 8) {
                     M2C_FIELD(arg0, s16 *, 0x12) = 3;
                 }
-            } else {
+            }
+ else {
                 M2C_FIELD(arg0, s16 *, 0x12) = 0;
             }
-        } else if (temp_v0_3 & 2) {
+        }
+ else if (temp_v0_3 & 2) {
             if ((D_800E884C < 8) && !(D_8015FC30 & 0x2000)) {
                 M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) | 0x4000);
             }
-        } else {
+        }
+ else {
             M2C_FIELD(arg0, s16 *, 0x12) = -0x8000;
             M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) & ~0x4000);
         }

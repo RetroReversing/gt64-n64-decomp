@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* fitted from the matched look-alike func_80010790 (76% similar) by autopilot; 595 with the settings that one is built with: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul */
+/* fitted from the matched look-alike func_80010790 (76% similar) by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,7 +27,6 @@ void func_801BE9D8(void) {
 
 if (D_8015FC0C == -4) {
 D_800DB5D4 = *(int *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0xc);
-*(int *) ((char *) (*(int *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x8)) + 0x1c) = *(int *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x128);
         M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_801BEA28;
 }
     

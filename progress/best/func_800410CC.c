@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -52,7 +52,7 @@ void func_800410CC(void) {
     temp_t0 = temp_t6 + 0x120;
     temp_a1 = M2C_FIELD(temp_t0, u8 *, 0x64);
     var_v1 = 0;
-
+    var_a0 = 0;
 loop_1:
     temp_v0 = 1 << var_a0;
     if (temp_a1 & temp_v0) {
@@ -95,7 +95,7 @@ loop_1:
     temp_t5 = M2C_FIELD(M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC), M2C_UNK **, 0xC);
     temp_fv1 = (f32) ((f64) var_fv1 - var_fv0);
     D_800DB5D4 = temp_t5;
-
+    M2C_FIELD(temp_s0, f64 *, 0x30) = (f64) M2C_FIELD(temp_t5, f64 *, 0x40);
     M2C_FIELD(temp_s0, f64 *, 0x38) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x48);
     M2C_FIELD(temp_s0, f64 *, 0x40) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x50);
     sp64 = var_fa1;

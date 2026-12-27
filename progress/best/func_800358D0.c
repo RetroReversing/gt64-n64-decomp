@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 #define FLD(p, t, o) (*(t *)((u8 *)(p) + (o)))
 
 typedef struct {
@@ -28,7 +29,7 @@ void func_800358D0(u8 *arg0, s32 arg1) {
     if ((v & 0x1000) && !(v & 0x8000)) {
         e = &D_80092D84[arg1];
         func_800355E4(arg0 + 0x218, arg1, e->x, e->y, e->z);
-        FLD(arg0, s16, 0x2B8) = 0;
+        FLD(arg0, s16, 0x2B8) = 1;
         return;
     }
     if (v & 0x2000) {
@@ -52,11 +53,13 @@ void func_800358D0(u8 *arg0, s32 arg1) {
             if (v & 0x10) {
                 if (v & 0x20) {
                     FLD(arg0, f32, 0x2A4) = FLD(arg0, f32, 0x2A4) + 1.0f;
-                } else {
+                }
+ else {
                     FLD(arg0, f32, 0x2A4) = FLD(arg0, f32, 0x2A4) - 1.0f;
                 }
                 FLD(arg0, s16, 0x2B8) = 2;
-            } else {
+            }
+ else {
                 FLD(arg0, s16, 0x2B8) = 0;
             }
             return;

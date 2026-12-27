@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern void *D_800DB5D0;
 extern void *D_800DB5D4;
 extern s16 D_800E884C;
@@ -20,18 +21,18 @@ void func_80022808(void) {
         temp_v1 = *(u8 **)((u8 *)D_800DB5D0 + 0xC);
         D_800DB5D4 = temp_v1;
         if (*(f32 *)(temp_v1 + 0x124) == 1.0) {
-            var_t0 = 0x68;
+            var_t0 = 0x48;
         }
  else {
-            var_t0 = 0x48;
+            var_t0 = 0x1;
         }
         temp_a0 = *(s16 *)(temp_v1 + 0x150);
         temp_v0 = ((temp_a0 * 0x10) + *(s32 *)(temp_v1 + 0x14C)) - 0x10;
-        if (D_800E884C == 1 && D_800E884E == 3 && D_8015FC34 == temp_a0) {
+        if ((D_800E884C == 1 && D_800E884E == 3 && D_8015FC34 == temp_a0) || 0 == 1) {
             func_8000CD84(temp_v0 + 4, 0x78, (s32)(*(f32 *)(temp_v1 + 0x12C) + (f32)var_t0 + 24.0f), 7, 6);
         }
  else {
-            func_8000CD84(temp_v0 + 4, 0x78, (s32)(*(f32 *)(temp_v1 + 0x12C) + (f32)var_t0), 6, 6);
+            func_8000CD84(temp_v0 + 4, 0x78, (s32)(*(f32 *)(temp_v1 + 0x12C) + (f32)var_t0), 7, 6);
         }
         var_v1 = *(s32 *)((u8 *)D_800DB5D0 + 0x1C);
     }

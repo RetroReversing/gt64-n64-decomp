@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 void func_8000CF80(void *, s32, s16, s32, s32);
 void func_8000B8F0(s32);
 
@@ -16,9 +17,9 @@ void func_801BCFC0(void) {
     f32 *temp_v0_4;
 
     sp28 = *(Quad *)0x801C198C;
-    temp_v0 = *(void **)0x800DB5D0;
     temp_v1 = *(s32 *)((u8 *)temp_v0 + 0x1C);
     *(s32 *)((u8 *)temp_v0 + 0x1C) = temp_v1 + 98;
+    temp_v0 = *(void **)0x800DB5D0;
     temp_v0_2 = *(u8 **)0x800DB5D0;
     func_8000CF80(temp_v0_2 + 0x5, *(s32 *)(temp_v0_2 + 0x130), 0x62, 5, sp28.v[(temp_v1 >> 2) & 3]);
     temp_v0_3 = (u8 *)((*(u16 *)0x80093790 * 8) + 0x80093850);

@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* Partial candidate from function #738734374974 in project #172; rechecked locally. */
+/* Partial candidate from function #377957126166 in project #88; rechecked locally. */
 typedef struct { u8 b[40]; } PifBuf;
 
 s32 __osSiRawStartDma();
@@ -27,13 +27,6 @@ s32 osMotorStop(void *arg0) {
     {
  i = 0;
 
-        if (((s32 *)arg0)[2] > 0) {
-            do {
-                i = i + 1;
-                p = p + 28;
-            } while (i < ((s32 *)arg0)[2]);
-        }
-    
  }
     buf = *(PifBuf *)p;
     ret = (buf.b[2] & 0xC0) >> 4;

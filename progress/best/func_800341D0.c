@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 extern f64 D_800AB810;
 extern f64 D_800AB818;
 
-f64 func_800341D0(f32 arg0, f64 *arg1, M2C_UNK arg2, f64 arg3) {
+f64 func_800341D0(f32 arg0, f64 *arg1, M2C_UNK arg2, f64 arg3, int arg5, int arg4) {
     f32 var_fa0;
     f64 temp_fv1;
     f64 temp_fv1_2;
@@ -40,7 +40,7 @@ f64 func_800341D0(f32 arg0, f64 *arg1, M2C_UNK arg2, f64 arg3) {
         if (arg3 > 0.0) {
             var_fa0 = (f32) (2.0 * (f64) var_fa0);
         }
-        *arg1 = temp_fv1 + (f64) var_fa0;
+        *arg1 = (*arg1) + ((double) var_fa0);
         temp_fv1_2 = *arg1;
         if (temp_fv1_2 < 0.0) {
             var_fv0 = -temp_fv1_2;
@@ -63,7 +63,7 @@ f64 func_800341D0(f32 arg0, f64 *arg1, M2C_UNK arg2, f64 arg3) {
         if (arg3 < 0.0) {
             var_fa0 = (f32) (2.0 * (f64) var_fa0);
         }
-        *arg1 = temp_fv1_3 + (f64) var_fa0;
+        *arg1 = (*arg1) + ((double) var_fa0);
         temp_fv1_4 = *arg1;
         if (temp_fv1_4 < 0.0) {
             var_fv0_2 = -temp_fv1_4;
@@ -87,7 +87,7 @@ f64 func_800341D0(f32 arg0, f64 *arg1, M2C_UNK arg2, f64 arg3) {
         var_fv0_3 = temp_fv1_5;
     }
     if (var_fv0_3 < D_800AB818) {
-
+        *arg1 = 0.0f;
     }
     return *arg1;
 }

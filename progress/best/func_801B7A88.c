@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 typedef struct {
     char p0[0x22];
     u16 m22;
@@ -41,12 +42,12 @@ void func_801B7A88(void) {
         func_8000CD84(*(s32 *) (ent + 0x630), (s32) ((f64) *(s16 *) (ent + 0x634) + ctx->m40), (s32) (ctx->m48 - 10.0), 0, var_t0);
     }
  else if (flags & 0x800) {
-if ((flags & 0x800) != 0) {
+
         ent = D_80093850 + D_80093790 * 8;
         ctx = *(Ctx801B7A88 **) 0x800DB5D0;
-        func_8000CD84(*(s32 *) (ent + 0x648), (s32) ((f64) *(s16 *) (ent + 0x64C) + ctx->m40), (int) ((*(float *) ((char *) ctx + 0x44)) - 0.0f), 0, var_t0);
-}
+        func_8000CD84(*(s32 *) (ent + 0x648), (s32) ((f64) *(s16 *) (ent + 0x64C) + ctx->m40), (int) ((*(float *) ((char *) ctx + 0x4c)) - 0.0f), 0, var_t0);
+
     }
     ctx = *(Ctx801B7A88 **) 0x800DB5D0;
-    func_8000CD84((((ctx->m22 * 0x200) + (ctx->m120 * 16)) + (char *) (&D_80160450)) + 3, (s32) (ctx->m40 + 32.0), (int) (*(float *) ((char *) ctx + 0x44)), 7, 3);
+    func_8000CD84((((ctx->m22 * 0x200) + (ctx->m120 * 16)) + (char *) (&D_80160450)) + 1104, (s32) (ctx->m40 + 32.0), (int) (*(float *) ((char *) ctx + 0x48)), 7, 3);
 }

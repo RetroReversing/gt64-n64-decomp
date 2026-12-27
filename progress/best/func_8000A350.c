@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern f64 D_800AA628;
 extern f64 D_800AA630;
 extern f64 D_800AA638;
@@ -37,7 +38,7 @@ void func_8000A350(s32 arg0) {
 
     }
  else {
-        lim = *(s16 *)((u8 *)D_8010FFCC + 0xFE);
+        lim = *(s16 *)((u8 *)D_8010FFCC + 0x100);
     }
     count = 0;
     if (lim > 0) {
@@ -66,7 +67,7 @@ void func_8000A350(s32 arg0) {
             }
             func_8000A280(i * 0x28 + arg0);
 
-            i++;
+
         } while (count != lim);
     }
 }

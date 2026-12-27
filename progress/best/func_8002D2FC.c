@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern u8 *D_800DB5D0;
 extern u16 D_800E8852;
 extern void *D_801608E4;
@@ -42,10 +43,11 @@ void func_8002D2FC(void) {
     *(f32 *)(D_80162758 + 0x104) = D_800AB300;
     *(f32 *)(D_80162758 + 0xFC) = D_800AB304;
     *(f32 *)(D_80162758 + 0x118) = 0.0f;
-    *(f32 *)(D_80162758 + 0x114) = 1.0f;
-*(s32 *)(D_80162758 + 0xC0) = 0;
+    *(f32 *)(D_80162758 + 0x114) = D_800AB304;
     *(f32 *)(D_80162758 + 0x10C) = (f32)(D_800AB308 / ((f64)D_800AB304 - 200.0));
 *(float *) ((char *) &D_80162758 + 0x118) = 0.0f;
+*(s32 *)(D_80162758 + 0xC0) = 0;
+*(float *) ((char *) &D_80162758 + 0x114) = 1.0f;
     func_8003E1D4(D_800AB300);
     temp_s0 = ((*(s32 *)(D_800DB5D0 + 0x10) * 0x10) & 0xFFF) + 0x1000;
     func_800015C0((void *)func_8002C964, temp_s0 + 1, 1);

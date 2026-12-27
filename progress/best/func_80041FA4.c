@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern s32 func_80007944(s32 *, char *, s32);
 extern s32 func_800079C4(s32 *);
 extern s32 func_80044828(void);
@@ -31,7 +32,7 @@ loop_1:
         if ((((u32)(*(u32 *)(temp_s0 + 0x10)) << 21) >> 22) != 0) {
             if (*(s32 *)(temp_s0 + 0x40) == 0) {
                 *(u16 *)(temp_s0 + 0x12) &= 0xF801;
-*(signed char *) ((char *) ((char *) (&D_80199FF0) + (temp_t3 * 4)) + 0x10) = (*(unsigned char *) ((char *) ((char *) (&D_80199FF0) + (temp_t3 * 4)) + 0x10)) & 0xFF80;
+*(signed char *) ((char *) ((char *) (&D_80199FF0) + (temp_t3 * 1)) + 0x10) = (*(unsigned char *) ((char *) ((char *) (&D_80199FF0) + (temp_t3 * 1)) + 0x10)) & 0xFF80;
 
             }
             temp_v0 = *(s16 *)(temp_v1 + 0x30);
@@ -40,7 +41,7 @@ loop_1:
             }
             if (func_80045A90(*(s32 *)(temp_s0 + 0x40)) == 0) {
                 *(u16 *)(temp_s0 + 0x12) &= 0xF801;
-*(signed char *) ((char *) ((char *) (&D_80199FF0) + (temp_t3 * 1)) + 0x10) = (*(unsigned char *) ((char *) ((char *) (&D_80199FF0) + (temp_t3 * 4)) + 0x10)) & 0xFF80;
+*(signed char *) ((char *) ((char *) (&D_80199FF0) + (temp_t3 * 1)) + 0x10) = (*(unsigned char *) ((char *) ((char *) (&D_80199FF0) + (temp_t3 * 1)) + 0x10)) & 0xFF80;
 
             }
         }

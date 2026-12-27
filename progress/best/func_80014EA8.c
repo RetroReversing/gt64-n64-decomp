@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern void *D_800DB5D0;
 extern s16 D_800E884C;
 extern u32 D_8015FD30, D_8015FD34, D_8015FD38;
@@ -58,6 +59,7 @@ u32 func_80014EA8(s32 arg0) {
             D_8015FD34 = s0;
             D_8015FD4C = D_8015FD4A;
             D_8015FD4A = arg0;
+*(int *) ((char *) (*(int *) ((char *) &D_80162D80 + 0x0)) + 0x14) = *(int *) ((char *) (*(int *) ((char *) &D_80162D80 + 0x0)) + 0xc);
             D_80162D80[4] = D_80162D80[0];
 
             D_80162D80[3] = t3 | s0;

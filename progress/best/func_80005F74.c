@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -43,13 +44,13 @@ s32 func_80005F74(s32 arg0) {
     }
 
 
-    func_80043B90();
+
     sp24 = osEepromLongRead(&D_800F1368, (u8) arg0, &D_800EAB20, 0x78);
     func_80043BD0();
 func_8000640C(&D_800EAB20, *(int *) ((char *) &D_80162D80 + 0x0));
     if (sp24 != 8) {
 
-        if (func_80005F30(&D_800EAB20) != M2C_FIELD(D_80162D80, s32 *, 0x8C)) {
+        if (func_80005F30(&D_800EAB20) == M2C_FIELD(D_80162D80, s32 *, 0x8C)) {
             goto block_6;
         }
     }
@@ -62,9 +63,10 @@ block_6:
 
 
         var_v0 = D_80162D80 + 8;
+*(s32 *) ((u8 *) var_v0 + 0x0) = 0;
         __repair_rows: {
             var_v1 += 4;
-*(s32 *) ((u8 *) var_v0 + 0x0) = 0;
+
             M2C_FIELD(var_v0, s32 *, 4) = 0;
             M2C_FIELD(var_v0, s32 *, 8) = 0;
             M2C_FIELD(var_v0, s32 *, 0xC) = 0;

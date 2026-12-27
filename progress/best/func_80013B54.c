@@ -1,5 +1,4 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,22 +16,37 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef struct {
+    u8 pad[0x16A];
+    u16 mode;
+} Inner;
+typedef struct {
+    /* 0x000 */ u8 pad0[0xC];
+    /* 0x00C */ Inner *inner;
+    /* 0x010 */ u8 pad1[0x12];
+    /* 0x022 */ u16 index;
+    /* 0x024 */ u8 pad2[0x12C];
+    /* 0x150 */ s16 channel;
+    /* 0x152 */ s16 unk152;                         /* inferred */
+} State;                                            /* size = 0x154 */
+extern State *D_800DB5D0;
+extern Inner *D_800DB5D4;
+
+
 M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
+M2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008E950;
-extern u8 *D_800DB5D0;
-extern void *D_800DB5D4;
 extern M2C_UNK D_8015FDF8;
 extern M2C_UNK D_80160450;
-extern M2C_UNK D_8015FDF8;
+extern M2C_UNK func_80013DC4;
 extern M2C_UNK func_800247FC;
 
 void func_80013B54(void) {
-    void *temp_t4;
+    Inner *temp_t4;
 
-    sprintf(D_800DB5D0 + 0x26, "REP CONTROL");
+    sprintf(&D_800DB5D0->pad2[2], "REP CONTROL");
     func_800015C0(&func_800247FC, 0x1810, 1);
-    M2C_FIELD(D_800DB5D0, s16 *, 0x22) = 1;
+    D_800DB5D0->index = 1;
     M2C_FIELD(D_800DB5D0, f32 *, 0x64) = 0.0f;
     M2C_FIELD(&D_8008E950, s16 *, 0) = 1;
     M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x120) = &D_8008E950;
@@ -40,16 +54,16 @@ void func_80013B54(void) {
     M2C_FIELD(D_800DB5D0, f32 *, 0x12C) = 0.0f;
     M2C_FIELD(D_800DB5D0, f32 *, 0x124) = 0.5f;
     M2C_FIELD(D_800DB5D0, s16 *, 0x80) = 0x1000;
-    temp_t4 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
-
-    M2C_FIELD(D_800DB5D0, s16 *, 0x150) = -1;
-    M2C_FIELD(D_800DB5D0, u16 *, 0x158) = (u16) M2C_FIELD(temp_t4, u16 *, 0x16A);
+    temp_t4 = D_800DB5D0->inner;
+    D_800DB5D4 = temp_t4;
+    M2C_FIELD(D_800DB5D0, u16 *, 0x158) = (u16) temp_t4->mode;
+    D_800DB5D0->channel = -1;
+    D_800DB5D0->unk152 = D_800DB5D0->channel + 1;
     M2C_FIELD(D_800DB5D0, s16 *, 0x154) = -1;
-    M2C_FIELD(D_800DB5D0, s16 *, 0x152) = (s16) (M2C_FIELD(D_800DB5D0, s16 *, 0x150) + 1);
     M2C_FIELD(&D_8008E950, s16 *, 0x58) = 5;
     M2C_FIELD(&D_8008E950, s16 *, 0x5A) = 4;
     M2C_FIELD(&D_8008E950, s16 *, 0x5C) = 2;
     M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x148) = &D_8015FDF8;
     M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x14C) = &D_80160450;
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &D_8015FDF8;
+    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_80013DC4;
 }
