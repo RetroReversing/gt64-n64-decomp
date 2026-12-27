@@ -3434,15 +3434,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fded7e6e10140512a193c1a393aa2665bf08299fb59aee18d3d7719b36306ae5"
  },
  {
-  "function": "func_8003BF7C",
-  "text": "Profile probe: this saved C scores 725 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950018.027488,
-  "score_before": 1225,
-  "score_after": 725,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
- },
- {
   "function": "func_80042118",
   "text": "Profile probe: this saved C scores 534 under ido-7.1 -g3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 814 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7880,14 +7871,6 @@
   "score_after": 3597
  },
  {
-  "function": "func_8003BF7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: best 440 (91.4%), not saved. Source: `void func_8003BF7C(s32 arg0, u16 arg1)`; switch(arg1) { case 4: *(s32*)((s8*)D_800DB5D0+0x174) |= D_800935BC[arg0]; *(s32*)(...+0x170) |= 0x10000; return; case 2: same with D_800935CC[arg0]; case 0: case 1: case 3: case 5: default: return; }. The target has a jump table on (arg1 & 0xFFFF) with an sltiu 6 bound check (so all six cases 0..5 must be listed), and it masks arg0 (andi ..., 0xffff) into a temp. Tried: both args u16 (690), masked temps like the draft (2195). Remaining: 26 regalloc rows and the andi/sltiu/spill of a0 to (sp) before the table jump. Next step: keep s32 arg0 and add `s32 temp_t6 = arg0 & 0xFFFF;` used only for the array index (not the switch), then try the draft's temp_t7 order.",
-  "by": "claude-haiku-178",
-  "created_at": 1798047577.670464,
-  "score_before": 1225,
-  "score_after": 1225
- },
- {
   "function": "func_8004BF30",
   "text": "Matched with func_800071E0 in RUSH 2's C under its own profile, ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
@@ -11376,15 +11359,6 @@
   "score_before": 3597,
   "score_after": 3597,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e848b5365d56462edc5873ffaebe2453f87216357415a0182f03301f42cca3b7"
- },
- {
-  "function": "func_8003BF7C",
-  "text": "Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, the saved switch version (s32 arg0, u16 arg1, switch on arg1) scores 440 (91.4%) and is the best. Tried: u16 arg0 (690), u16 idx local (640), s32 kind/idx split (640), u16 kind copy of arg1 (940 under own profile). Remaining diff: target masks arg1 into $t7 first and spills the original arg0 (sw $a0,($sp)) and reassigns the masked a0 before the range check; mine masks arg1 in place and spills a1. The jump table jtbl_800ABC38 also differs from ROM (case target addresses), which points at case block ordering or the number of case labels, so check the jump-table entries after the register work.\nu16 kind copy of arg1 used for the switch, with arg0 s32\n940 under own profile; jump table entries differ from ROM",
-  "by": "claude-haiku-179",
-  "created_at": 1798057398.630424,
-  "score_before": 1225,
-  "score_after": 940,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
  },
  {
   "function": "func_8001CD00",
@@ -15619,15 +15593,6 @@
   "score_before": 1012,
   "score_after": 102,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
- },
- {
-  "function": "func_8003BF7C",
-  "text": "Profile probe: this saved C scores 430 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127434.1320379,
-  "score_before": 940,
-  "score_after": 430,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
  },
  {
   "function": "func_80006864",
@@ -20161,15 +20126,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5691a3994fd2cfe51283b6ffdbf619d8d99532016fc41bfb166f8c3c060fe83e"
  },
  {
-  "function": "func_8003BF7C",
-  "text": "Profile probe: this saved C scores 430 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288403.215009,
-  "score_before": 940,
-  "score_after": 430,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
- },
- {
   "function": "func_800245E0",
   "text": "Profile probe: the attempt kept under another profile scores 2423 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), the saved C scores 4662 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22482,15 +22438,6 @@
   "score_before": 3577,
   "score_after": 425,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e848b5365d56462edc5873ffaebe2453f87216357415a0182f03301f42cca3b7"
- },
- {
-  "function": "func_8003BF7C",
-  "text": "Profile probe: this saved C scores 385 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304587.473058,
-  "score_before": 930,
-  "score_after": 385,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
  },
  {
   "function": "func_801B6924",
@@ -28409,5 +28356,67 @@
   "score_before": 770,
   "score_after": 480,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c12968852a94ae85392f1adf9a1d8812dec0eec758ad7a59d7dede85a417493c"
+ },
+ {
+  "function": "func_8003BF7C",
+  "text": "Profile probe: this saved C scores 725 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950018.027488,
+  "score_before": 1225,
+  "score_after": 725,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
+ },
+ {
+  "function": "func_8003BF7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: best 440 (91.4%), not saved. Source: `void func_8003BF7C(s32 arg0, u16 arg1)`; switch(arg1) { case 4: *(s32*)((s8*)D_800DB5D0+0x174) |= D_800935BC[arg0]; *(s32*)(...+0x170) |= 0x10000; return; case 2: same with D_800935CC[arg0]; case 0: case 1: case 3: case 5: default: return; }. The target has a jump table on (arg1 & 0xFFFF) with an sltiu 6 bound check (so all six cases 0..5 must be listed), and it masks arg0 (andi ..., 0xffff) into a temp. Tried: both args u16 (690), masked temps like the draft (2195). Remaining: 26 regalloc rows and the andi/sltiu/spill of a0 to (sp) before the table jump. Next step: keep s32 arg0 and add `s32 temp_t6 = arg0 & 0xFFFF;` used only for the array index (not the switch), then try the draft's temp_t7 order.",
+  "by": "claude-haiku-178",
+  "created_at": 1798047577.670464,
+  "score_before": 1225,
+  "score_after": 1225
+ },
+ {
+  "function": "func_8003BF7C",
+  "text": "Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, the saved switch version (s32 arg0, u16 arg1, switch on arg1) scores 440 (91.4%) and is the best. Tried: u16 arg0 (690), u16 idx local (640), s32 kind/idx split (640), u16 kind copy of arg1 (940 under own profile). Remaining diff: target masks arg1 into $t7 first and spills the original arg0 (sw $a0,($sp)) and reassigns the masked a0 before the range check; mine masks arg1 in place and spills a1. The jump table jtbl_800ABC38 also differs from ROM (case target addresses), which points at case block ordering or the number of case labels, so check the jump-table entries after the register work.\nu16 kind copy of arg1 used for the switch, with arg0 s32\n940 under own profile; jump table entries differ from ROM",
+  "by": "claude-haiku-179",
+  "created_at": 1798057398.630424,
+  "score_before": 1225,
+  "score_after": 940,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
+ },
+ {
+  "function": "func_8003BF7C",
+  "text": "Profile probe: this saved C scores 430 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127434.1320379,
+  "score_before": 940,
+  "score_after": 430,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
+ },
+ {
+  "function": "func_8003BF7C",
+  "text": "Profile probe: this saved C scores 430 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288403.215009,
+  "score_before": 940,
+  "score_after": 430,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
+ },
+ {
+  "function": "func_8003BF7C",
+  "text": "Profile probe: this saved C scores 385 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304587.473058,
+  "score_before": 930,
+  "score_after": 385,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
+ },
+ {
+  "function": "func_8003BF7C",
+  "text": "Profile probe: this saved C scores 385 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 435 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328787.816053,
+  "score_before": 435,
+  "score_after": 385,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
  }
 ]
