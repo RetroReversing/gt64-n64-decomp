@@ -3002,15 +3002,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2118390f9133e08d2619510bd118f1a71150f418d5f93d41b759cc777468c3b4"
  },
  {
-  "function": "func_8000D018",
-  "text": "Profile probe: this saved C scores 560 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 1390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949995.6338089,
-  "score_before": 1390,
-  "score_after": 560,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
- },
- {
   "function": "func_80003A0C",
   "text": "Profile probe: this saved C scores 10 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7609,14 +7600,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7a7e0ce1b0d778535db900ab2d21735adb346fb154f62fca1cef3929444611f0"
  },
  {
-  "function": "func_8000D018",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The target is -mips1 (brief's compiler check). Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is score 400 (90%), source: `extern u8 D_8011A594; extern u16 D_8013F624[]; extern u8 D_8013F628[];` and `void func_8000D018(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, u16 arg5) { u8 *e; u16 *c; c = &D_8013F624[D_8011A594]; e = D_8013F628 + D_8011A594 * 0x1400 + *c * 0x14; *(s32*)(e+0)=arg0; *(s32*)(e+4)=arg1; *(s32*)(e+8)=arg2; *(s16*)(e+0xC)=arg3; *(s16*)(e+0xE)=arg4; *(u16*)(e+0x10)=arg5; c = &D_8013F624[D_8011A594]; *c += 1; }`. Remaining diff: target spills a3 (`sw $a3,0xc($sp)`, `move $t6,$a3`, `or $a3,$t6,$zero`) before the stores, and reads the counter with lhu in the first half; ours does not have the a3 move. Tried: index loaded into a u8 local with the counter copied into s16 temp (1755, worse). Next step: untested, reproduce the a3 spill with `s16 a3copy = arg3` or declare arg3 as s32 and store through a s16 cast. Project-flag (ido-7.1 -mips2) build of this source was not measured.",
-  "by": "claude-haiku-179",
-  "created_at": 1798045882.8864598,
-  "score_before": 1390,
-  "score_after": 1390
- },
- {
   "function": "func_8001CE30",
   "text": "[Released without compiling it once; notes not checked by a compile.] Near match under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: score 135 (96.6%), only register differences. Source: `extern u8 *D_800DB5D0; extern s32 D_801601F8[]; void func_8001CE30(s32 arg0) { s32 *p; s8 v; s32 a0; p = &D_801601F8[arg0]; v = *(s8 *)(D_800DB5D0 + 0x163); if ((s32)(*p & 0xFF000000) >= 0) { *p = (*(s32 *)(D_800DB5D0 + 0x134) / 10) & 0xFFFFFF; *(s8 *)p = v; return; } a0 = *(s32 *)((u8 *)p + 0x120); if (a0 > 0) { *(s32 *)((u8 *)p + 0x120) = ((*(s32 *)(D_800DB5D0 + 0x134) / 10) - (a0 & 0xFFFFFF)) & 0xFFFFFF; *(s8 *)((u8 *)p + 0x120) = -v; } }`. Note the `(s32)` cast on the mask compare is required: without it the unsigned constant makes `>= 0` always true and the stub drops the second case (score 3795). Tried: hoisting the base pointer and moving the byte load (800, worse). Next step: untested, the target keeps the pointer in $a2 and the byte in $v0 and loads D_800DB5D0 into $v1 before computing the address; try `s32 *p` declared after a `u8 *base` local and the byte load into a separate s32 temp to change the allocation.",
   "by": "claude-haiku-179",
@@ -11396,15 +11379,6 @@
   "score_before": 1580,
   "score_after": 1385,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:653f681c79d68fa7a867be51a81a4d7a5a48cc85b5cb2f2b3193a2176be47334"
- },
- {
-  "function": "func_8000D018",
-  "text": "Under the project profile the handoff C (u16 table, pointer-based stores) scores 1215 (69.6%), better than the saved 1390, not matched. Remaining: the target spills arg3 to 0xc(sp) and copies it into $t6 twice (move $t6,$a3) before the stores; ours sign-extends arg3 with sll/sra. Also the index and multiply order differs (target computes the byte index into $t1, then uses sll 1 / sll 2 separately). Under ido-5.3 -O2 -mips1 the handoff's best is 400 (90%), not matched; the earlier agent's notes say a temp copy of arg3 made it worse (1755). Why I'm moving on: effort budget is low. Next step (untested): under ido-5.3 -mips1 reproduce the arg3 spill with a plain `s16 t = arg3;` copy before the table lookup, not after, and check whether the move $t6,$a3 lines up.",
-  "by": "claude-haiku-178",
-  "created_at": 1798056874.538435,
-  "score_before": 1390,
-  "score_after": 1215,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
  },
  {
   "function": "func_8001CE30",
@@ -15558,15 +15532,6 @@
   "score_before": 1670,
   "score_after": 125,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99200904c7548b15f604ebf8cae6d20535622b0076e6b2c68500663a5ac2ee9f"
- },
- {
-  "function": "func_8000D018",
-  "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 1215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127413.988629,
-  "score_before": 1215,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
  },
  {
   "function": "func_80003A0C",
@@ -20295,15 +20260,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2a63ec960f74ffe01b6eab56eb0e3a6c2f37e448b5bbe78e93b0387d1df23c38"
  },
  {
-  "function": "func_8000D018",
-  "text": "Profile probe: this saved C scores 360 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 1195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288368.938041,
-  "score_before": 1195,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
- },
- {
   "function": "func_80035724",
   "text": "Profile probe: this saved C scores 731 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (it shows a narrow value narrowed through a temporary, which IDO 7.1 never writes), 1346 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22633,15 +22589,6 @@
   "score_before": 1065,
   "score_after": 940,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c80d13362819ed68f901d45703020ef7537fe4a13f57c7e4b67d6a78117aaba8"
- },
- {
-  "function": "func_8000D018",
-  "text": "Profile probe: this saved C scores 360 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 1195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304533.679908,
-  "score_before": 1195,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
  },
  {
   "function": "func_80035724",
@@ -28400,5 +28347,58 @@
   "score_before": 700,
   "score_after": 440,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:478a4bcbcc0b8e2463553fb9cda12c3f69e96aaf4555e525605b6ad269473a26"
+ },
+ {
+  "function": "func_8000D018",
+  "text": "Profile probe: this saved C scores 560 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 1390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949995.6338089,
+  "score_before": 1390,
+  "score_after": 560,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
+ },
+ {
+  "function": "func_8000D018",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The target is -mips1 (brief's compiler check). Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is score 400 (90%), source: `extern u8 D_8011A594; extern u16 D_8013F624[]; extern u8 D_8013F628[];` and `void func_8000D018(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, u16 arg5) { u8 *e; u16 *c; c = &D_8013F624[D_8011A594]; e = D_8013F628 + D_8011A594 * 0x1400 + *c * 0x14; *(s32*)(e+0)=arg0; *(s32*)(e+4)=arg1; *(s32*)(e+8)=arg2; *(s16*)(e+0xC)=arg3; *(s16*)(e+0xE)=arg4; *(u16*)(e+0x10)=arg5; c = &D_8013F624[D_8011A594]; *c += 1; }`. Remaining diff: target spills a3 (`sw $a3,0xc($sp)`, `move $t6,$a3`, `or $a3,$t6,$zero`) before the stores, and reads the counter with lhu in the first half; ours does not have the a3 move. Tried: index loaded into a u8 local with the counter copied into s16 temp (1755, worse). Next step: untested, reproduce the a3 spill with `s16 a3copy = arg3` or declare arg3 as s32 and store through a s16 cast. Project-flag (ido-7.1 -mips2) build of this source was not measured.",
+  "by": "claude-haiku-179",
+  "created_at": 1798045882.8864598,
+  "score_before": 1390,
+  "score_after": 1390
+ },
+ {
+  "function": "func_8000D018",
+  "text": "Under the project profile the handoff C (u16 table, pointer-based stores) scores 1215 (69.6%), better than the saved 1390, not matched. Remaining: the target spills arg3 to 0xc(sp) and copies it into $t6 twice (move $t6,$a3) before the stores; ours sign-extends arg3 with sll/sra. Also the index and multiply order differs (target computes the byte index into $t1, then uses sll 1 / sll 2 separately). Under ido-5.3 -O2 -mips1 the handoff's best is 400 (90%), not matched; the earlier agent's notes say a temp copy of arg3 made it worse (1755). Why I'm moving on: effort budget is low. Next step (untested): under ido-5.3 -mips1 reproduce the arg3 spill with a plain `s16 t = arg3;` copy before the table lookup, not after, and check whether the move $t6,$a3 lines up.",
+  "by": "claude-haiku-178",
+  "created_at": 1798056874.538435,
+  "score_before": 1390,
+  "score_after": 1215,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
+ },
+ {
+  "function": "func_8000D018",
+  "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 1215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127413.988629,
+  "score_before": 1215,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
+ },
+ {
+  "function": "func_8000D018",
+  "text": "Profile probe: this saved C scores 360 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 1195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288368.938041,
+  "score_before": 1195,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
+ },
+ {
+  "function": "func_8000D018",
+  "text": "Profile probe: this saved C scores 360 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 1195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304533.679908,
+  "score_before": 1195,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cb88bcd46665837935c123fa8b4bb60a89769d9f76657d0fb6006749a6f1f46b"
  }
 ]
