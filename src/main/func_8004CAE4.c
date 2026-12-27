@@ -1,5 +1,11 @@
 #include "decompdecomp_sync_7c01c817098e0f44779c.h"
 #line 1 "func.c"
+typedef long Mtx_t[4][4];
+typedef union {
+    Mtx_t m;
+    long long int force_structure_alignment;
+} Mtx;
+
 /* identical to func_80011C00 in GOEMONS GREAT ADV (matched), with its names changed by decompdecomp */
 /* identical to func_80056234 in HEXEN (matched), with its names changed by decompdecomp */
 /* identical to func_80080714 in I S S 64 (matched), with its names changed by decompdecomp */
@@ -26,12 +32,12 @@
 /* identical to func_800C1CE4 in CLAYFIGHTER 63 (matched), with its names changed by decompdecomp */
 /* identical to func_800BE744 in VIRTUALCHESS (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80098C44 in Stunt Racer 64 (matched), with its names changed by decompdecomp */
-void guRotateF(s32 *, f32, f32, f32, f32);
-void guMtxF2L(s32 *, s32);
+void guRotateF(f32 (*)[4], f32, f32, f32, f32);
+void guMtxF2L(f32 (*)[4], Mtx *);
 
-void func_8004CAE4(s32 arg0, f32 a1, f32 a2, f32 a3, f32 a4)
+void func_8004CAE4(Mtx *arg0, f32 a1, f32 a2, f32 a3, f32 a4)
 {
-    s32 mtx[16];
+    f32 mtx[4][4];
 
     guRotateF(mtx, a1, a2, a3, a4);
     guMtxF2L(mtx, arg0);
