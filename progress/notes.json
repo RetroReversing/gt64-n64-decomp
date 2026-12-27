@@ -15750,15 +15750,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:154f251e7aa844356ef3bcae4f261d374eade9af7151ed9724135f6cc5d0bf31"
  },
  {
-  "function": "func_801AE16C",
-  "text": "Best 2398 (revision 752b2b35f164b7aed4b7). Matches in part: 12-byte copy from 0x801C0F08 as struct {s32 v[3];} (u16 array struct gave lwl/lwr), D_800DB5D0 extern, store to 0x800DB5D4 via constant pointer, halfword index a1 = [0x122] - table(0x801D0000 + [0x120]*2 - 0x4EF0), u16 index into the copy, u->float: (f64)t7 with +2^32 when negative, two f32 stores at 0x48 (0.0f) and 0x4C, calls func_8000DEA8(1, a1, copy, 0x800DB5D4) then func_8000BFFC(). Main remaining diff: frame size (target 0x28, ours 0x48), so the local layout is wrong; and register roles (target loads 0xC pointer into $t0, uses $v0 for the D_800DB5D0 pointer). Tried: dropping the f6 local via ternary (3478, frame grew to 0x38). Next step (untested): find out what enlarges the frame (try removing the address-taken copy by passing the struct through a u16 * pointer variable declared at the top, or drop the 0.0f store), and check whether the table index should be a signed s16 local.",
-  "by": "claude-haiku-179",
-  "created_at": 1798096643.1055622,
-  "score_before": 3662,
-  "score_after": 2398,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e57a3773092cb19cfc16ebb0ce725aa82f1fce881829b353902b57938cd4875"
- },
- {
   "function": "func_801A45C8",
   "text": "Best 2925 (revision 14b598805b5ef01551b1): plain C copying the matched twin func_801A4520 style with extern u8 *D_800DB5D0, extern f32 D_801C9D08/D_801C9D0C, locals a=D_801C9D08, b=D_801C9D0C, stores to +0x140/+0x144/+0x40/+0x44, literal 0.0f to +0x148/+0x14C, sh 0 at +0x15C, func_801A8500(), func_800015C0((void*)0x801AC7D8,0x4080,1), +0x152=0x113, func_800015C0((void*)0x801ACC70,0x4080,1), +0x156=0x12E, *(s32*)D_800DB5D0=0x801A4680. Tried: no locals (3515); swapped local decl order (3295, worse). Remaining diff: target loads D_800DB5D0 into one reg per block and loads both floats once up front (lwc1 f1=a, f0=b) and reuses them for the second block; ours reloads the globals and the 0.0f stores use mtc1 zero. Note: the brief suggested ido-5.3 flags for this function (neighbours built with ido-5.3 -mips1); not yet tried with try_compiler/compiler_experiments. Next step: try_compiler(func_801A45C8, ido-5.3, \"-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the 2925 source before more source edits.",
   "by": "claude-haiku-178",
@@ -17060,14 +17051,6 @@
   "score_before": 494,
   "score_after": 134,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b18f4a45798f5b35c782c6a68d4d4d8be66837f3f3f6070b3127118070412c2"
- },
- {
-  "function": "func_801AE16C",
-  "text": "Profile probe: this saved C scores 1673 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 2398 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127425.207744,
-  "score_before": 2398,
-  "score_after": 1673
  },
  {
   "function": "func_80042780",
@@ -22164,14 +22147,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ead5e348e9e922941a1f740c61ee2e0f8be922364ab268566e6d134c9f82643"
  },
  {
-  "function": "func_801AE16C",
-  "text": "Profile probe: this saved C scores 1673 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 2398 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288387.915452,
-  "score_before": 2398,
-  "score_after": 1673
- },
- {
   "function": "func_800301D0",
   "text": "Profile probe: this saved C scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 1285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24834,15 +24809,6 @@
   "score_before": 162,
   "score_after": 2,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:37f0cc5a4bde726b1b885b298e064ec29d3a6987a667c09b3cf42a0ca681c93c"
- },
- {
-  "function": "func_801AE16C",
-  "text": "Profile probe: this saved C scores 1678 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 1893 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304571.767972,
-  "score_before": 1893,
-  "score_after": 1678,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e57a3773092cb19cfc16ebb0ce725aa82f1fce881829b353902b57938cd4875"
  },
  {
   "function": "func_80046BC8",
@@ -30182,14 +30148,6 @@
   "score_after": 1282
  },
  {
-  "function": "func_801AE16C",
-  "text": "Correctness warning: target stores full f64 at object+0x48/+0x4c; saved draft stores only f32 at +0x4c, and passes four args to one-arg func_8000DEA8. Faithful replacement using (f64)(u32)copied_u16[index] and matched one-arg prototype scored 1188; typed D_801C0F08 table and D_800DB5D4 pointer scored 988 vs unfaithful saved 868. Remaining frame 0x30 vs target 0x28 and global address carrier.",
-  "by": "manual-dba7d4b8b9a74231",
-  "created_at": 1798337267.068856,
-  "score_before": 868,
-  "score_after": 868
- },
- {
   "function": "func_8001728C",
   "text": "Verified score 20 from 705 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. All 88 instructions present. Four register rows remain in the nonzero arm. The low word is t8 in target and t7 in candidate, quotient is t7 and a2, and delta is a2 and t8. Compare the and, mflo, subu, and and rows.\n\nThe improvement keeps the signed divides and word and byte stores. Convert the zero-arm signed quotient to unsigned before applying the unsigned 24-bit mask. For the nonzero arm, put the mask before the signed-byte load and the quotient in C after the byte load. Controls scored 550 before the unsigned zero-arm cast, 35 with the cast and previous order, and 20 with the cast and revised order. The union alone scored 705 and using a word byte temporary or changing block scopes did not close the residual allocation. A separate delta and writing to the masked local both tied at 20. Reusing the test input or quotient scored 70 and an inline division 195. No other optimization level improved the baseline. No inline assembly or register bindings.",
   "by": "manual-ccd7b4587b2544fa",
@@ -30807,5 +30765,47 @@
   "score_before": 903,
   "score_after": 1568,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:882a7bc85f26935ffbced39cc8b52905219b60c8c8b019604003665b26fa7e39"
+ },
+ {
+  "function": "func_801AE16C",
+  "text": "Best 2398 (revision 752b2b35f164b7aed4b7). Matches in part: 12-byte copy from 0x801C0F08 as struct {s32 v[3];} (u16 array struct gave lwl/lwr), D_800DB5D0 extern, store to 0x800DB5D4 via constant pointer, halfword index a1 = [0x122] - table(0x801D0000 + [0x120]*2 - 0x4EF0), u16 index into the copy, u->float: (f64)t7 with +2^32 when negative, two f32 stores at 0x48 (0.0f) and 0x4C, calls func_8000DEA8(1, a1, copy, 0x800DB5D4) then func_8000BFFC(). Main remaining diff: frame size (target 0x28, ours 0x48), so the local layout is wrong; and register roles (target loads 0xC pointer into $t0, uses $v0 for the D_800DB5D0 pointer). Tried: dropping the f6 local via ternary (3478, frame grew to 0x38). Next step (untested): find out what enlarges the frame (try removing the address-taken copy by passing the struct through a u16 * pointer variable declared at the top, or drop the 0.0f store), and check whether the table index should be a signed s16 local.",
+  "by": "claude-haiku-179",
+  "created_at": 1798096643.1055622,
+  "score_before": 3662,
+  "score_after": 2398,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e57a3773092cb19cfc16ebb0ce725aa82f1fce881829b353902b57938cd4875"
+ },
+ {
+  "function": "func_801AE16C",
+  "text": "Profile probe: this saved C scores 1673 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 2398 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127425.207744,
+  "score_before": 2398,
+  "score_after": 1673
+ },
+ {
+  "function": "func_801AE16C",
+  "text": "Profile probe: this saved C scores 1673 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 2398 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288387.915452,
+  "score_before": 2398,
+  "score_after": 1673
+ },
+ {
+  "function": "func_801AE16C",
+  "text": "Profile probe: this saved C scores 1678 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 1893 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304571.767972,
+  "score_before": 1893,
+  "score_after": 1678,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e57a3773092cb19cfc16ebb0ce725aa82f1fce881829b353902b57938cd4875"
+ },
+ {
+  "function": "func_801AE16C",
+  "text": "Correctness warning: target stores full f64 at object+0x48/+0x4c; saved draft stores only f32 at +0x4c, and passes four args to one-arg func_8000DEA8. Faithful replacement using (f64)(u32)copied_u16[index] and matched one-arg prototype scored 1188; typed D_801C0F08 table and D_800DB5D4 pointer scored 988 vs unfaithful saved 868. Remaining frame 0x30 vs target 0x28 and global address carrier.",
+  "by": "manual-dba7d4b8b9a74231",
+  "created_at": 1798337267.068856,
+  "score_before": 868,
+  "score_after": 868
  }
 ]
