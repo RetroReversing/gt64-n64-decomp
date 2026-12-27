@@ -4919,15 +4919,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4d037b2e2e545e8f6c9b7b4549d28bd07118b36fddcd532ed5f86013f5b6c94b"
  },
  {
-  "function": "func_80041360",
-  "text": "Profile probe: this saved C scores 1807 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3532 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950069.272449,
-  "score_before": 3532,
-  "score_after": 1807,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
- },
- {
   "function": "func_80013A00",
   "text": "Profile probe: this saved C scores 1700 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9534,15 +9525,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19c003bafb99fd1aed8fd83991884de5c1f718918041737a1f97112f56eb71de"
- },
- {
-  "function": "func_80041360",
-  "text": "Cannot get closer from here with the current evidence: best candidate 3180 (revision eba305039e297249cf82). The first mismatch is the struct field type at c+0x10/c+0x18/c+8: the target loads these doubles as lwc1 pairs and the candidate uses ldc1, so the field type or struct layout is unresolved; source-level rewrites of the pointer locals (a/b/c variants, 3180-3340) only moved register allocation. Needs a struct guess for the D_800DB5D0 object (guess_struct on the call site) before more compiles.",
-  "by": "claude-haiku-178",
-  "created_at": 1798049417.869707,
-  "score_before": 3532,
-  "score_after": 3180,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
  },
  {
   "function": "func_8004040C",
@@ -18500,15 +18482,6 @@
   "score_before": 3865,
   "score_after": 1700,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:62b064fc8e7e0d9271158ed208a3e692b4f9b0401c75f5904b3fa109db3578ed"
- },
- {
-  "function": "func_80041360",
-  "text": "Profile probe: this saved C scores 560 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127484.145174,
-  "score_before": 3180,
-  "score_after": 560,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
  },
  {
   "function": "func_80032598",
@@ -29213,15 +29186,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2a56011c63a476c6abff325801047e5b7b217d177691c56debaf759a194072cd"
  },
  {
-  "function": "func_80041360",
-  "text": "Profile probe: this saved C scores 560 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328914.525881,
-  "score_before": 855,
-  "score_after": 560,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
- },
- {
   "function": "func_80046F78",
   "text": "Profile probe: this saved C scores 380 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 3305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31251,15 +31215,6 @@
   "score_before": 2610,
   "score_after": 1240,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c6b8554e4e0bdea7d50453b7d0a4051aeec7efedb1aa160115fed9866e077bda"
- },
- {
-  "function": "func_80041360",
-  "text": "Saved 855\u2192570 with active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, attempt 395136999745. Verified transform call takes two state pointers and three f32 inputs, confirmed 0DEA8 void(u8) and BB70 void(s16). Corrected native first child +0x185 byte, previously +0x65, by keeping that child payload at +0x120 before second publication sends the grandchild to the same global. Typed payloads preserve exact offsets, both global publications, and owner reload after the transform. Reordered local declarations restore frame 0x28 and both pointer spill slots. Signed/unsigned mask carrier variants tie 574. 83 target vs 86 compiled, with 14 register rows, one opcode substitution, and three inserted operations: one count mask preserving native MIPS low-five semantics in defined C, two sign-extension rows on the verified BB70 ABI. Profiles 5.3 and 7.1 MIPS I scored identical on the initial typed batch. No profile change.",
-  "by": "manual-e872ec9c42cc4de9",
-  "created_at": 1798344057.521919,
-  "score_before": 570,
-  "score_after": 570,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
  },
  {
   "function": "func_800377C0",
@@ -34022,15 +33977,6 @@
   "score_after": 1636
  },
  {
-  "function": "func_80041360",
-  "text": "R95 verified save 570\u2192430, attempt 395136999963, IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Keep exact BB70 void(s16) and DEA8 void(u8) forms. Materialize (u16)~D_800DB5D4->index after DEA8(0), then pass inverted & 3U to the s16 formal. Lower two bits are identical for every u16 index. Explicit cast, signed mask 3, and u8 complement all tie 430. Plain narrow masked result 570 (s16), 670 (u8/u16), in-place narrowed mask 670, XOR spelling 765. Staging the existing shifted flag modulo 32 into u8 alone gives 545; composing it with complement narrow gives 550, keeping byte write accurate. Retained saved 430 keeps explicit low-five mask and both actual global publications. Remaining three extra physical instructions reflect the defined shift count and two correct ABI sign-extension operations in a different call scheduling; plus 14 register and order rows. Target 83 vs compiled 86 instructions. No profile change.",
-  "by": "manual-80c607834ffe495b",
-  "created_at": 1798358068.569396,
-  "score_before": 570,
-  "score_after": 430,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
- },
- {
   "function": "func_800290CC",
   "text": "Diagnostic only: active IDO 5.3 -O2 -mips1 baseline 1431. Existing compound_operand_split stages the two f32 multiplies and scores 1186 (167 children scored); using actual 32-byte and 128-byte aggregate source declarations and unsigned modulo random addition retains 1186. Target frame 0xE0, aggregates at +0xB8/+0x38, versus candidate 0xE8 and +0xC8/+0x48; argument homes and 56 register rows differ. Three callers pass D_80162758 + 0xA8*(root u16 +0x22 - 1); BSS extent 0x628. 8002C998 initializes record+6 to zero but can replace it with a byte from D_80092300. Bounds for mode, selector and float-to-int conversion remain unproved. Source not submitted; local diagnostic /tmp/gt64-800290CC-diagnostic.c. Profile unchanged.",
   "by": "manual-cacde1d904d94520",
@@ -34657,5 +34603,68 @@
   "score_before": 315,
   "score_after": 110,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:336644b1257fceb2ec969d42883385be71bb3c398beee1c073c26361c0688612"
+ },
+ {
+  "function": "func_80041360",
+  "text": "Profile probe: this saved C scores 1807 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3532 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950069.272449,
+  "score_before": 3532,
+  "score_after": 1807,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
+ },
+ {
+  "function": "func_80041360",
+  "text": "Cannot get closer from here with the current evidence: best candidate 3180 (revision eba305039e297249cf82). The first mismatch is the struct field type at c+0x10/c+0x18/c+8: the target loads these doubles as lwc1 pairs and the candidate uses ldc1, so the field type or struct layout is unresolved; source-level rewrites of the pointer locals (a/b/c variants, 3180-3340) only moved register allocation. Needs a struct guess for the D_800DB5D0 object (guess_struct on the call site) before more compiles.",
+  "by": "claude-haiku-178",
+  "created_at": 1798049417.869707,
+  "score_before": 3532,
+  "score_after": 3180,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
+ },
+ {
+  "function": "func_80041360",
+  "text": "Profile probe: this saved C scores 560 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3180 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127484.145174,
+  "score_before": 3180,
+  "score_after": 560,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
+ },
+ {
+  "function": "func_80041360",
+  "text": "Profile probe: this saved C scores 560 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328914.525881,
+  "score_before": 855,
+  "score_after": 560,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
+ },
+ {
+  "function": "func_80041360",
+  "text": "Saved 855\u2192570 with active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, attempt 395136999745. Verified transform call takes two state pointers and three f32 inputs, confirmed 0DEA8 void(u8) and BB70 void(s16). Corrected native first child +0x185 byte, previously +0x65, by keeping that child payload at +0x120 before second publication sends the grandchild to the same global. Typed payloads preserve exact offsets, both global publications, and owner reload after the transform. Reordered local declarations restore frame 0x28 and both pointer spill slots. Signed/unsigned mask carrier variants tie 574. 83 target vs 86 compiled, with 14 register rows, one opcode substitution, and three inserted operations: one count mask preserving native MIPS low-five semantics in defined C, two sign-extension rows on the verified BB70 ABI. Profiles 5.3 and 7.1 MIPS I scored identical on the initial typed batch. No profile change.",
+  "by": "manual-e872ec9c42cc4de9",
+  "created_at": 1798344057.521919,
+  "score_before": 570,
+  "score_after": 570,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
+ },
+ {
+  "function": "func_80041360",
+  "text": "R95 verified save 570\u2192430, attempt 395136999963, IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Keep exact BB70 void(s16) and DEA8 void(u8) forms. Materialize (u16)~D_800DB5D4->index after DEA8(0), then pass inverted & 3U to the s16 formal. Lower two bits are identical for every u16 index. Explicit cast, signed mask 3, and u8 complement all tie 430. Plain narrow masked result 570 (s16), 670 (u8/u16), in-place narrowed mask 670, XOR spelling 765. Staging the existing shifted flag modulo 32 into u8 alone gives 545; composing it with complement narrow gives 550, keeping byte write accurate. Retained saved 430 keeps explicit low-five mask and both actual global publications. Remaining three extra physical instructions reflect the defined shift count and two correct ABI sign-extension operations in a different call scheduling; plus 14 register and order rows. Target 83 vs compiled 86 instructions. No profile change.",
+  "by": "manual-80c607834ffe495b",
+  "created_at": 1798358068.569396,
+  "score_before": 570,
+  "score_after": 430,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
+ },
+ {
+  "function": "func_80041360",
+  "text": "Saved and freshly rechecked 430\u2192270, attempt 395136999986, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Sole installer 800410CC scans four bits, returns on index 4, and only successful 0..3 path sets owner payload+0x48 and installs this callback. Intervening 80041ACC writes owner +0x40..+0x57, 80041B7C writes passed payload +0x8..+0x1F and other owner fields below absolute +0x120. Separate +0x168 writer 80041524 belongs to distinct 800414AC/E8 callbacks. Thus shift count is 0..3 and direct C shift safely removes redundant low-five mask. Named count scored 330, explicit source byte read scored 740. Native 83 vs compiled 85; residue is sign extension before actual void(s16) 8000BB70 plus two register choices. With correct ABI the exact sibling inline signed-mask idiom scores 400, signed mask on current local ties 270. No profile change.",
+  "by": "manual-3d5a9ff6d1db4d8d",
+  "created_at": 1798372554.367576,
+  "score_before": 430,
+  "score_after": 270,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
  }
 ]
