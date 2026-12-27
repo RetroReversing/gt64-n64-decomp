@@ -20484,15 +20484,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
  },
  {
-  "function": "func_801ABA98",
-  "text": "Best saved C scores 5417 (53.7%). Uses extern u8 D_800DB5D0[], D_800DB5D4[], D_801ABC6C[], D_801AB900[]; the 0x80093790 and 0x80090000 accesses are raw constants and render correctly. Remaining diff: stack frame. The target frame is 0x28 with only s0, s1 and ra saved; our best spills temp_s0_2 (frame 0x58, extra sw a0 0x50(sp)). Target keeps &D_800DB5D0 in s1 and reloads through it. Tried and worse: local void **gp for the global (7167, frame 0x30, the s1 pattern did not come out, the store to D_800DB5D4 reorders). Next step (untested): compute temp_s0+0x80 inline at each call (as the target does with addiu s0, s0, 0x80) instead of a separate local, so there is no spill, then check the frame.",
-  "by": "claude-haiku-178",
-  "created_at": 1798152431.351016,
-  "score_before": 5417,
-  "score_after": 5417,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78e08ac7d61b766e1f33db7dcf7bec40af15ac08912ec4d986f8429e0ff95db6"
- },
- {
   "function": "func_801B6AA0",
   "text": "Profile: the saved C scores 9753 under the claim profile (-mips2), 7303 under ido-7.1 -g3 -O2 -mips1 (try_compiler). Neither matches. Target frame is 0x58 and it copies an 8-byte pair from 0x801C156C into a local at sp+0x48 (lw at/sw at, lw t9/sw t9, two words), then indexes that local as u16 with lhu 0x22(ptr)<<1. Our draft instead writes sp48[16] element by element and has frame 0xA0. A rewrite with a two-word local tbl[2] and ((u16*)tbl)[idx] scored 11529 (worse); the store order and register use (s0 for the 0xB5D0 pointer, a3 for the 0x800E global pointer) still differ. Next step (untested): under -mips1, make the copy a single s32 pair assignment and check whether the frame drops to 0x58 before touching the rest.",
   "by": "claude-haiku-178",
@@ -31266,5 +31257,14 @@
   "score_before": 11030,
   "score_after": 3805,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
+ },
+ {
+  "function": "func_801ABA98",
+  "text": "Best saved C scores 5417 (53.7%). Uses extern u8 D_800DB5D0[], D_800DB5D4[], D_801ABC6C[], D_801AB900[]; the 0x80093790 and 0x80090000 accesses are raw constants and render correctly. Remaining diff: stack frame. The target frame is 0x28 with only s0, s1 and ra saved; our best spills temp_s0_2 (frame 0x58, extra sw a0 0x50(sp)). Target keeps &D_800DB5D0 in s1 and reloads through it. Tried and worse: local void **gp for the global (7167, frame 0x30, the s1 pattern did not come out, the store to D_800DB5D4 reorders). Next step (untested): compute temp_s0+0x80 inline at each call (as the target does with addiu s0, s0, 0x80) instead of a separate local, so there is no spill, then check the frame.",
+  "by": "claude-haiku-178",
+  "created_at": 1798152431.351016,
+  "score_before": 5417,
+  "score_after": 5417,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78e08ac7d61b766e1f33db7dcf7bec40af15ac08912ec4d986f8429e0ff95db6"
  }
 ]
