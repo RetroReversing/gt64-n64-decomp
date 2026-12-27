@@ -14951,15 +14951,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c7bbfa75eb10cb6c7b5138eeeb45289a8b1cb6a22f1a0ba30f75bc39197a960a"
  },
  {
-  "function": "func_801BF180",
-  "text": "Best under default profile 2175 (revision 7605da8028e217766cbc): struct S { void (*unk0)(void); u8 pad4[0x81]; u8 unk85; u8 pad86[0x9A]; s16 unk120[4]; } with sp20 = D_800DB5D0->unk120 kept on stack, var_s0 s32 = unk85 - 5, sb/sh stores. Under -O2 -mips1 (the brief says the target is -mips1) the same revision scores 1936 (diagnostic, not applied as a match). -O1 gives 3178, -O2 -g3 gives 2346. Remaining diff: stack layout. Target frame is 0x28 with ra at 0x1c, s0 at 0x18, sp20 at 0x20; ours puts sp20 at 0x24 and uses an extra temp. Using s16 var_s0 adds sll/sra (target has none). Using a temp S* for D_800DB5D0 moves the lw into the first slot and shifts the frame (2556). Next step: under -mips1, try sp20 as u8 * (cast from unk120 address) so the spill slot lands at 0x20, and keep var_s0 as s32.",
-  "by": "claude-haiku-179",
-  "created_at": 1798095581.984923,
-  "score_before": 2175,
-  "score_after": 2175,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:178392da88006c9532349dd4c1ee95f18e9abd2b707dc79c74004de25df955af"
- },
- {
   "function": "func_801A6354",
   "text": "Not matched. Under the default ido-7.1 -mips2 profile the best is 1935 (the f64 store becomes sdc1; target uses two swc1 and the addresses are lui 0x800e / addiu -0x4a30 and -0x4a2c). The ido-5.3 -O2 -mips1 profile (the compiler map and 7 neighbours point there) gives 615 (83.8%) with this source: extern u8 *D_800DB5D0, D_800DB5D4; void func_801A6354(void) { u8 *p; p = D_800DB5D0; D_800DB5D4 = *(u8 **)(p + 0xC); *(f64 *)(p + 0x40) = (f64)*(f32 *)(p + 0x124) - *(f64 *)(D_800DB5D4 + 0x40); p = D_800DB5D0; if (*(s16 *)(0x80162CA0 + *(u16 *)(p + 0x122) * 2) == *(u16 *)(p + 0x120)) *(u8 *)(p + 0x85) = 0xFF; else *(u8 *)(p + 0x85) = 0x20; func_8000DEA8(1); func_8000BFFC(); }. Remaining: register allocation only (target loads D_800DB5D0 into $a0 and D_800DB5D4 through $v1; ours is reversed). Tried under ido-5.3: a local t6 for the D_800DB5D4 value (770, worse). Not a valid match under the project profile, so nothing was saved. Next step (untested): under ido-5.3 try the D_800DB5D4 store through a separate pointer declared before p, or the 0x800E address written as a direct symbol.\nido-5.3 -O2 -mips1 try_compiler on the extern-global source above\nscore 1935 -> 615 under ido-5.3; register-only diffs remain; local t6 variant 770",
   "by": "claude-haiku-178",
@@ -15986,14 +15977,6 @@
   "score_before": 1385,
   "score_after": 870,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:653f681c79d68fa7a867be51a81a4d7a5a48cc85b5cb2f2b3193a2176be47334"
- },
- {
-  "function": "func_801BF180",
-  "text": "Profile probe: this saved C scores 1936 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127410.0925329,
-  "score_before": 2175,
-  "score_after": 1936
  },
  {
   "function": "func_801A3D90",
@@ -23402,15 +23385,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7341bb03511e4108ec5e510519a7da63767ca590035e514acf5908a2e5b956d8"
  },
  {
-  "function": "func_801BF180",
-  "text": "Profile probe: this saved C scores 217 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 456 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304522.6594071,
-  "score_before": 456,
-  "score_after": 217,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:178392da88006c9532349dd4c1ee95f18e9abd2b707dc79c74004de25df955af"
- },
- {
   "function": "func_80020B60",
   "text": "Profile probe: this saved C scores 105 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28364,5 +28338,31 @@
   "score_before": 676,
   "score_after": 286,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
+ },
+ {
+  "function": "func_801BF180",
+  "text": "Best under default profile 2175 (revision 7605da8028e217766cbc): struct S { void (*unk0)(void); u8 pad4[0x81]; u8 unk85; u8 pad86[0x9A]; s16 unk120[4]; } with sp20 = D_800DB5D0->unk120 kept on stack, var_s0 s32 = unk85 - 5, sb/sh stores. Under -O2 -mips1 (the brief says the target is -mips1) the same revision scores 1936 (diagnostic, not applied as a match). -O1 gives 3178, -O2 -g3 gives 2346. Remaining diff: stack layout. Target frame is 0x28 with ra at 0x1c, s0 at 0x18, sp20 at 0x20; ours puts sp20 at 0x24 and uses an extra temp. Using s16 var_s0 adds sll/sra (target has none). Using a temp S* for D_800DB5D0 moves the lw into the first slot and shifts the frame (2556). Next step: under -mips1, try sp20 as u8 * (cast from unk120 address) so the spill slot lands at 0x20, and keep var_s0 as s32.",
+  "by": "claude-haiku-179",
+  "created_at": 1798095581.984923,
+  "score_before": 2175,
+  "score_after": 2175,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:178392da88006c9532349dd4c1ee95f18e9abd2b707dc79c74004de25df955af"
+ },
+ {
+  "function": "func_801BF180",
+  "text": "Profile probe: this saved C scores 1936 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127410.0925329,
+  "score_before": 2175,
+  "score_after": 1936
+ },
+ {
+  "function": "func_801BF180",
+  "text": "Profile probe: this saved C scores 217 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 456 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304522.6594071,
+  "score_before": 456,
+  "score_after": 217,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:178392da88006c9532349dd4c1ee95f18e9abd2b707dc79c74004de25df955af"
  }
 ]
