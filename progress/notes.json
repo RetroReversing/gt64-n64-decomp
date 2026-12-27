@@ -4928,15 +4928,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
  },
  {
-  "function": "func_80013A00",
-  "text": "Profile probe: this saved C scores 1700 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950069.561839,
-  "score_before": 3865,
-  "score_after": 1700,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:62b064fc8e7e0d9271158ed208a3e692b4f9b0401c75f5904b3fa109db3578ed"
- },
- {
   "function": "func_800303FC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4813 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 10152 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10325,14 +10316,6 @@
   "score_after": 2115
  },
  {
-  "function": "func_80013A00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the cleaned draft (field accesses as explicit byte offsets through D_800DB5D0 and D_8008E7D0) scores 1700 (80.0%), matching the handoff's saved C. Structure matches: order of stores, D_800DB5D0 reloaded before each store, temp_t4 read from +0xC before the D_800DB5D4 store. The 48 regalloc rows are the problem, plus 4 operand rows: the target sets $a0 = &D_8008E7D0 before the 0x58/0x5A/0x5C stores and loads the constant 1 into $t6 before the sh, while ours uses $a1/$a3. Next step: write the D_8008E7D0 stores through a local `s16 *p = (s16 *)&D_8008E7D0;` and move the sprintf argument to a local, then compare the register picture with try_local_repairs.\nido-5.3 -mips1: cleaned draft with explicit byte offsets\nscore 1700 under -mips1 (unchanged from saved C)",
-  "by": "claude-haiku-179",
-  "created_at": 1798051581.834111,
-  "score_before": 3865,
-  "score_after": 3865
- },
- {
   "function": "func_800303FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the draft scores 4813, and this rewrite scores 2444 (70.9%). Not recorded (try_compiler saves nothing, so there is no candidate revision). Key facts from the asm: sp50 is an f64 copied from arg0+0x150 and stored to v2+0xA0; sp58=f64(arg0+0x1C8), sp60=f64(arg0+0x170), sp68=f64(arg0+0x1F8), sp78=(f64)f32(v0+0x10), sp80=(f64)f32(v0+4), sp88=(f64)f32(v0+8); v0=*(arg0+4), v1=*arg0; func_800301D0(f64 arg0+0x1F0, u16 v1+0xC, u16 v1+0xE, 1); then v2=arg0+0xB0; func_80033530(sp68+r)*sp58 + (sp60*sp88)/sp80 + sp78 as first f64, v2+0x18 as second, arg0, sp78 as the stack double at 0x10, u16 v1+0xA at 0x18; stores fv0 to v2+0x18, sp50 to v2+0xA0, fv0*sp50 to v2+0x20. Remaining mismatch: frame size 0x98 vs 0x78 (target keeps all doubles spilled plus arg0 home slot), and load order of 0x1F8/0x1FC and 0x1F0. Reordering statements did not change the score. Next step: try declaring the f64 locals in reverse order, or with sp68/sp78 declared in the order that makes the stack slots land at 0x50/0x58/0x60/0x68/0x78/0x80/0x88.\nido-5.3 rewrite with f64 locals sp50/sp58/sp60/sp68/sp78/sp80/sp88 and v2 computed after the first call\nscore 2444 (70.9%); frame 0x78 vs target 0x98, 19 stack-offset rows differ",
   "by": "claude-haiku-178",
@@ -12833,15 +12816,6 @@
   "score_before": 3360,
   "score_after": 3360,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4d037b2e2e545e8f6c9b7b4549d28bd07118b36fddcd532ed5f86013f5b6c94b"
- },
- {
-  "function": "func_80013A00",
-  "text": "Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the handoff C scores 1700 (80.0%), not a match. I tested the suggested next step (a pointer temp for the D_800DB5D4 store): still 1700, unchanged. The remaining diff is order and register placement: the target loads temp_t4 from 0xc($v0) after the 0x124/0x80 stores and stores it through `lui $a1,%hi(D_800DB5D4)` + addiu; the target also computes `addiu $t6,$zero,1` and the D_8008E7D0 address (held in $a0) before the first D_800DB5D0 reload, and ours puts D_800E886E's lui ahead of the 0x150 stores. Under the function's own profile the 1700 source scores 3865, equal to the saved best. Why I stopped: store placement and register numbering are set by the compiler's scheduling of these stores, and no spelling I tried changed it. Next agent: try reordering the writes in source (0x22, 0x64, 0x120, 0x128/0x12c/0x124, 0x80 in the target's order) before any register-level edits.",
-  "by": "claude-haiku-178",
-  "created_at": 1798057582.9758642,
-  "score_before": 3865,
-  "score_after": 3865,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:62b064fc8e7e0d9271158ed208a3e692b4f9b0401c75f5904b3fa109db3578ed"
  },
  {
   "function": "func_80005CEC",
@@ -18490,15 +18464,6 @@
   "score_before": 3551,
   "score_after": 154,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0aec70b73eae35b68f3a5ed2e4fc12f01880d8a64abf918a0dda66dab9ad39d3"
- },
- {
-  "function": "func_80013A00",
-  "text": "Profile probe: this saved C scores 1700 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127484.075414,
-  "score_before": 3865,
-  "score_after": 1700,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:62b064fc8e7e0d9271158ed208a3e692b4f9b0401c75f5904b3fa109db3578ed"
  },
  {
   "function": "func_80041360",
@@ -26137,15 +26102,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bc8f5103cd761e51865de80f29efec16876d869d6636ef281710c581ea9a4a24"
  },
  {
-  "function": "func_80013A00",
-  "text": "Profile probe: the attempt kept under another profile scores 1700 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304803.314018,
-  "score_before": 2780,
-  "score_after": 1700,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:62b064fc8e7e0d9271158ed208a3e692b4f9b0401c75f5904b3fa109db3578ed"
- },
- {
   "function": "func_801BDCC8",
   "text": "Profile probe: this saved C scores 3329 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4124 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30807,5 +30763,49 @@
   "score_before": 3075,
   "score_after": 3075,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:672f0f78a55482676926f04f22e63c713021fbb770fdcca7bcc3ee26f1d3c7c1"
+ },
+ {
+  "function": "func_80013A00",
+  "text": "Profile probe: this saved C scores 1700 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950069.561839,
+  "score_before": 3865,
+  "score_after": 1700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:62b064fc8e7e0d9271158ed208a3e692b4f9b0401c75f5904b3fa109db3578ed"
+ },
+ {
+  "function": "func_80013A00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the cleaned draft (field accesses as explicit byte offsets through D_800DB5D0 and D_8008E7D0) scores 1700 (80.0%), matching the handoff's saved C. Structure matches: order of stores, D_800DB5D0 reloaded before each store, temp_t4 read from +0xC before the D_800DB5D4 store. The 48 regalloc rows are the problem, plus 4 operand rows: the target sets $a0 = &D_8008E7D0 before the 0x58/0x5A/0x5C stores and loads the constant 1 into $t6 before the sh, while ours uses $a1/$a3. Next step: write the D_8008E7D0 stores through a local `s16 *p = (s16 *)&D_8008E7D0;` and move the sprintf argument to a local, then compare the register picture with try_local_repairs.\nido-5.3 -mips1: cleaned draft with explicit byte offsets\nscore 1700 under -mips1 (unchanged from saved C)",
+  "by": "claude-haiku-179",
+  "created_at": 1798051581.834111,
+  "score_before": 3865,
+  "score_after": 3865
+ },
+ {
+  "function": "func_80013A00",
+  "text": "Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the handoff C scores 1700 (80.0%), not a match. I tested the suggested next step (a pointer temp for the D_800DB5D4 store): still 1700, unchanged. The remaining diff is order and register placement: the target loads temp_t4 from 0xc($v0) after the 0x124/0x80 stores and stores it through `lui $a1,%hi(D_800DB5D4)` + addiu; the target also computes `addiu $t6,$zero,1` and the D_8008E7D0 address (held in $a0) before the first D_800DB5D0 reload, and ours puts D_800E886E's lui ahead of the 0x150 stores. Under the function's own profile the 1700 source scores 3865, equal to the saved best. Why I stopped: store placement and register numbering are set by the compiler's scheduling of these stores, and no spelling I tried changed it. Next agent: try reordering the writes in source (0x22, 0x64, 0x120, 0x128/0x12c/0x124, 0x80 in the target's order) before any register-level edits.",
+  "by": "claude-haiku-178",
+  "created_at": 1798057582.9758642,
+  "score_before": 3865,
+  "score_after": 3865,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:62b064fc8e7e0d9271158ed208a3e692b4f9b0401c75f5904b3fa109db3578ed"
+ },
+ {
+  "function": "func_80013A00",
+  "text": "Profile probe: this saved C scores 1700 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127484.075414,
+  "score_before": 3865,
+  "score_after": 1700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:62b064fc8e7e0d9271158ed208a3e692b4f9b0401c75f5904b3fa109db3578ed"
+ },
+ {
+  "function": "func_80013A00",
+  "text": "Profile probe: the attempt kept under another profile scores 1700 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304803.314018,
+  "score_before": 2780,
+  "score_after": 1700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:62b064fc8e7e0d9271158ed208a3e692b4f9b0401c75f5904b3fa109db3578ed"
  }
 ]

@@ -54,9 +54,8 @@ void func_80013A00(void) {
     M2C_FIELD(D_800DB5D0, f32 *, 0x12C) = 0.0f;
     M2C_FIELD(D_800DB5D0, f32 *, 0x124) = 1.0f;
     M2C_FIELD(D_800DB5D0, s16 *, 0x80) = 0;
-    temp_t4 = D_800DB5D0->inner;
-    D_800DB5D4 = temp_t4;
-    M2C_FIELD(D_800DB5D0, u16 *, 0x158) = (u16) temp_t4->mode;
+    D_800DB5D4 = D_800DB5D0->inner;
+    M2C_FIELD(D_800DB5D0, u16 *, 0x158) = (u16) D_800DB5D4->mode;
     D_800DB5D0->channel = -1;
     D_800DB5D0->unk152 = D_800DB5D0->channel + 1;
     M2C_FIELD(D_800DB5D0, s16 *, 0x154) = -1;
