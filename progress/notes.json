@@ -2498,15 +2498,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:29a439123e4d1613d01c22e21afcaf00a7d759cb5fe0d43e14efe52ffbb9a121"
  },
  {
-  "function": "func_8003F8C0",
-  "text": "Profile probe: this saved C scores 300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949968.929662,
-  "score_before": 360,
-  "score_after": 300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4fc45c4645b57de722b5f99d2c1371bb122372524ea4d22069a72441cb1cd8b3"
- },
- {
   "function": "func_8003FC1C",
   "text": "Profile probe: this saved C scores 300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6735,15 +6726,6 @@
   "score_before": 410,
   "score_after": 20,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dac38ff308c6bbe0b5f1d12c17f42e464e01944bf410fb5545aa88746b0e7dd3"
- },
- {
-  "function": "func_8003F8C0",
-  "text": "Best 490 (saved historical 360): `temp_v0 = D_800DB5D0; temp_t6 = *(void**)((char*)temp_v0+0xC); D_800DB5D4 = temp_t6; temp_v1 = *(u8*)((char*)temp_t6+0x84); *(u8*)((char*)temp_v0+0x84) = temp_v1; if (temp_v1==0) *(void**)D_800DB5D0 = func_8000172C; func_8000DEA8(1, &D_800DB5D0); func_8000BFFC();`.\nRemaining diff: target materializes &D_800DB5D4 into a0 (lui a0 + addiu a0 + sw t6,0(a0)); ours uses lui at + sw ...%lo(at). Target also loads D_800DB5D0 via a1 (lui a1/addiu a1, lw v0,0(a1)) and reuses a1 for the later store; ours re-emits lui for the second access. Pointer-alias variants (temp_a1 = &D_800DB5D0, p = &D_800DB5D4) scored 735 and are worse. Same family as func_8001811C.\nNext step: try the store `D_800DB5D4` through an explicit `(&D_800DB5D4)` alias used in two places, or swap which global is read first, to see whether ido then keeps the address in a register.",
-  "by": "claude-haiku-178",
-  "created_at": 1798031904.66225,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4fc45c4645b57de722b5f99d2c1371bb122372524ea4d22069a72441cb1cd8b3"
  },
  {
   "function": "func_80009110",
@@ -15803,15 +15785,6 @@
   "score_before": 50,
   "score_after": 525,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a1b33c4a1fc1de10e73c0ec4335e693c8f95d31d2b02849889b7b0fa808911f4"
- },
- {
-  "function": "func_8003F8C0",
-  "text": "Profile probe: this saved C scores 300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127391.409411,
-  "score_before": 360,
-  "score_after": 300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4fc45c4645b57de722b5f99d2c1371bb122372524ea4d22069a72441cb1cd8b3"
  },
  {
   "function": "func_800120A4",
@@ -28364,5 +28337,32 @@
   "score_before": 390,
   "score_after": 280,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bb2757adc90391c4426788cb2923cae565b8ec6ea922e84401cb04f890cef468"
+ },
+ {
+  "function": "func_8003F8C0",
+  "text": "Profile probe: this saved C scores 300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949968.929662,
+  "score_before": 360,
+  "score_after": 300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4fc45c4645b57de722b5f99d2c1371bb122372524ea4d22069a72441cb1cd8b3"
+ },
+ {
+  "function": "func_8003F8C0",
+  "text": "Best 490 (saved historical 360): `temp_v0 = D_800DB5D0; temp_t6 = *(void**)((char*)temp_v0+0xC); D_800DB5D4 = temp_t6; temp_v1 = *(u8*)((char*)temp_t6+0x84); *(u8*)((char*)temp_v0+0x84) = temp_v1; if (temp_v1==0) *(void**)D_800DB5D0 = func_8000172C; func_8000DEA8(1, &D_800DB5D0); func_8000BFFC();`.\nRemaining diff: target materializes &D_800DB5D4 into a0 (lui a0 + addiu a0 + sw t6,0(a0)); ours uses lui at + sw ...%lo(at). Target also loads D_800DB5D0 via a1 (lui a1/addiu a1, lw v0,0(a1)) and reuses a1 for the later store; ours re-emits lui for the second access. Pointer-alias variants (temp_a1 = &D_800DB5D0, p = &D_800DB5D4) scored 735 and are worse. Same family as func_8001811C.\nNext step: try the store `D_800DB5D4` through an explicit `(&D_800DB5D4)` alias used in two places, or swap which global is read first, to see whether ido then keeps the address in a register.",
+  "by": "claude-haiku-178",
+  "created_at": 1798031904.66225,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4fc45c4645b57de722b5f99d2c1371bb122372524ea4d22069a72441cb1cd8b3"
+ },
+ {
+  "function": "func_8003F8C0",
+  "text": "Profile probe: this saved C scores 300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127391.409411,
+  "score_before": 360,
+  "score_after": 300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4fc45c4645b57de722b5f99d2c1371bb122372524ea4d22069a72441cb1cd8b3"
  }
 ]

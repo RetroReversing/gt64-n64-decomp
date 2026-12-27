@@ -13226,6 +13226,21 @@
    "timeout": 20,
    "function": "func_800183A0",
    "vram": 2147582880
+  },
+  "263360:2147743936": {
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips1",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "function": "func_8003F8C0",
+   "vram": 2147743936
   }
  },
  "instructions": "",
@@ -18787,8 +18802,8 @@
   },
   "func_8003F8C0": {
    "vram": 2147743936,
-   "best_score": 300,
-   "best_by": "autopilot"
+   "matched_by": "manual-a8349064aece4764",
+   "readable": false
   },
   "func_8003F920": {
    "vram": 2147744032,
