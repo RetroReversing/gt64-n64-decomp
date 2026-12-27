@@ -24,7 +24,8 @@ s32 func_80042B34(s16 arg0) {
 loop_1:
     temp_a0 = (void *)((u32)D_80199FF0 + ((u32)var_v0 * 4U));
     temp_a1 = M2C_FIELD(temp_a0, u32 *, 0x10);
-    temp_t3 = (var_v0 + 1) & 0xFFFF;
+    var_v0++;
+    temp_t3 = var_v0 & 0xFFFF;
     if ((arg0 == ((u32) (temp_a1 << 0x15) >> 0x16)) && (M2C_FIELD(temp_a0, s32 *, 0x40) != 0)) {
         if ((temp_a1 >> 0x1F) != 0) {
             return 0;

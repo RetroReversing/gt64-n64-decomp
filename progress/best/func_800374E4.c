@@ -29,9 +29,13 @@ extern f64 D_800AB980;
 
 f64 func_800374E4(f64 arg0, s32 arg2, s32 arg3) {
     f64 temp_fv1;
+    s32 mapped;
+    const f32 *firstTable;
 
-    temp_fv1 = (f64) D_80093140[D_80093780[M2C_FIELD(D_800DB5D0, s16 *, 0x74)]];
-    { f64 first = (f64) D_80093128[arg2];
+    mapped = D_80093780[M2C_FIELD(D_800DB5D0, s16 *, 0x74)];
+    firstTable = D_80093128;
+    temp_fv1 = (f64) D_80093140[mapped];
+    { f64 first = (f64) firstTable[arg2];
       f64 second = (f64) D_8009312C[arg3];
       f64 ratio = func_80037594(arg0, first, second);
       return func_800375EC(ratio * temp_fv1, D_800AB978) * D_800AB980; }

@@ -58,9 +58,13 @@ void func_8001BE28(void) {
         child->completed |= D_800DB5D0->index;
         D_8015FC30 &= ~D_800DB5D0->index;
     } else if (func_8001653C() != 0) {
-        s32 index = D_800DB5D0->index - 1;
-        func_800434D8((s16)index);
-        func_80044734(1, (s16)index);
+        s32 index = D_800DB5D0->index;
+        s16 handle;
+
+        index -= 1;
+        handle = (s16)index;
+        func_800434D8(handle);
+        func_80044734(1, handle);
         D_800DB5D0->update = func_8001C048;
     }
     func_8001BA40();

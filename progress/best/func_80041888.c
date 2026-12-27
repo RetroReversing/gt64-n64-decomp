@@ -46,12 +46,11 @@ extern s16 D_801653C0;
 void guMtxXFML(SceneMatrix *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_8000172C(void);
 void func_8000DEA8(u8);
-void func_8000BB70(s16);
+void func_8000BB70(u16);
 
 void func_80041888(void) {
     SceneState *child;
     ScenePayload *child_payload;
-    u8 *child_bytes;
     ScenePayload *payload;
     f32 dx;
     f32 dy;
@@ -61,7 +60,6 @@ void func_80041888(void) {
     payload = &D_800DB5D0->payload;
     D_800DB5D0->ticks = (s32)((u32)D_800DB5D0->ticks + 1U);
     child_payload = &child->payload;
-    child_bytes = (u8 *)child + 0x120;
     D_800DB5D4 = D_800DB5D0->child->child;
     payload->dy += D_800AD500 * (f64)(f32)D_800DB5D0->ticks;
     payload->dz += (f64)child_payload->time / 4.5 - 10.0;
@@ -71,7 +69,7 @@ void func_80041888(void) {
     D_800DB5D0->z = payload->base_z + (f64)dz;
     if (D_800DB5D0->flags & 0x40) {
         child_payload->counters[9]--;
-        child_bytes[0x60 + payload->counter_index]--;
+        child_payload->counters[payload->counter_index]--;
         D_800DB5D0->update = func_8000172C;
     }
     if (D_801653C0 != 0) {

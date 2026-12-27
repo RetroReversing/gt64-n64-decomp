@@ -16,21 +16,22 @@ typedef s32 M2C_UNK32;
 
 s32 func_80005CEC(void);             /* extern */
 void func_80043B90(void);                         /* extern */
-M2C_UNK func_80043BD0();                            /* extern */
-s32 osEepromProbe(M2C_UNK *);                       /* extern */
-s32 osEepromLongRead(M2C_UNK *, M2C_UNK, u8 *, M2C_UNK); /* extern */
+void func_80043BD0(void);                            /* extern */
+typedef struct OSMesgQueue_s OSMesgQueue;
+s32 osEepromProbe(OSMesgQueue *);                       /* extern */
+s32 osEepromLongRead(OSMesgQueue *, u8, u8 *, s32); /* extern */
 extern u8 D_800668C0[20];
 extern u8 D_800668DC[20];
 extern s16 D_800E8870;
 extern u8 D_800EADE8[16];
 extern s16 D_800EADFA;
-extern M2C_UNK D_800F1368;
+extern OSMesgQueue D_800F1368;
 
 s32 func_80005DF0(void) {
     s32 sp2C;
     s32 sp1C;
     s32 var_a0;
-    s32 var_a0_2;
+    s32 markerSize;
     s32 var_v0;
     u8 *var_v0_2;
     u8 *var_v0_3;
@@ -48,7 +49,8 @@ s32 func_80005DF0(void) {
     func_80043B90();
     sp1C = osEepromLongRead(&D_800F1368, 0xF0, D_800EADE8, 0x10);
     func_80043BD0();
-    if (sp1C == 8) {
+    markerSize = 8;
+    if (sp1C == markerSize) {
         return 1;
     }
     var_v1 = D_800668DC;
@@ -60,14 +62,14 @@ s32 func_80005DF0(void) {
         if (temp_t7 != *var_v0_2) break;
         var_a0 += 1;
         var_v0_2 += 1;
-    } while (var_a0 < 8);
-    var_a0_2 = 0;
-    if ((var_a0 < 8) != 0) {
+    } while (var_a0 < markerSize);
+    if (var_a0 != markerSize) {
         D_800E8870 = 0;
     }
  else {
         D_800E8870 = 0x1234;
     }
+    var_a0 = 0;
     D_800EADFA = 0;
     var_v1_2 = D_800668C0;
     var_v0_3 = D_800EADE8;
@@ -75,15 +77,15 @@ loop_11:
     temp_t0 = *var_v1_2;
     var_v1_2 += 1;
     if (temp_t0 == *var_v0_3) {
-        var_a0_2 += 1;
+        var_a0 += 1;
         var_v0_3 += 1;
-        if (var_a0_2 != 8) {
+        if (var_a0 != markerSize) {
             goto loop_11;
         }
     }
     var_v0 = 0;
-    if (var_a0_2 != 8) {
-        D_800EADFA = var_a0_2 + 1;
+    if (var_a0 != markerSize) {
+        D_800EADFA = var_a0 + 1;
         return func_80005CEC();
 
     }

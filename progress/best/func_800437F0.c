@@ -44,13 +44,13 @@ extern s16 D_8019A088;
 void func_800437F0(f32 arg0, s16 arg1, s16 arg2) {
     s16 sp26;
     f64 temp_fv0;
-    s16 var_s0;
     s32 var_a0;
+    u32 controlAddress;
+    u8 oldFlags;
 
-    var_s0 = arg1;
     if ((D_800E884C != 4) && (D_8019A088 == 0)) {
         if ((u32) arg1 >= 7U) {
-            var_s0 = 0;
+            arg1 = 0;
         }
         temp_fv0 = (f64) arg0;
         if ((temp_fv0 > 0.0) && (temp_fv0 < D_800AD530)) {
@@ -59,23 +59,25 @@ void func_800437F0(f32 arg0, s16 arg1, s16 arg2) {
  else {
             sp26 = 0;
         }
-        if (*(M2C_UNK *)((s8 *)&D_80095A64 + (var_s0 * 2)) == *(M2C_UNK *)((s8 *)&D_80095A64 + (arg2 * 2))) {
-            var_s0 = 6;
+        if (*(s16 *)((u32)&D_80095A64 + (u32)(s32)arg1 * 2U) == *(s16 *)((u32)&D_80095A64 + (u32)(s32)arg2 * 2U)) {
+            arg1 = 6;
         }
-        if (var_s0 != M2C_FIELD(&D_80199FF0, s16 *, 0)) {
-            if (M2C_FIELD(&D_80199FF0, s32 *, 0x5C) != 0) {
-                func_80045A1C(M2C_FIELD(&D_80199FF0, s32 *, 0x5C), 0);
+        controlAddress = (u32)&D_80199FF0;
+        if (arg1 != *(s16 *)controlAddress) {
+            if (*(s32 *)(controlAddress + 0x5CU) != 0) {
+                func_80045A1C(*(s32 *)(controlAddress + 0x5CU), 0);
             }
-            M2C_FIELD(&D_80199FF0, s16 *, 0x3E) = 0;
-            M2C_FIELD(&D_80199FF0, u8 *, 0x2C) = (u8) (M2C_FIELD(&D_80199FF0, u8 *, 0x2C) & 0xFF80);
+            oldFlags = *(u8 *)(controlAddress + 0x2CU);
+            *(s16 *)(controlAddress + 0x3EU) = 0;
+            *(u8 *)(controlAddress + 0x2CU) = oldFlags & 0x80U;
 
-*(int *) ((char *) &D_80199FF0 + 0x2c) = 0;
-            M2C_FIELD(&D_80199FF0, s32 *, 0x5C) = 0;
-            M2C_FIELD(&D_80199FF0, s16 *, 0) = var_s0;
+            *(s32 *)(controlAddress + 0x2CU) = 0;
+            *(s32 *)(controlAddress + 0x5CU) = 0;
+            *(s16 *)controlAddress = arg1;
         }
-        var_a0 = M2C_FIELD(&D_80199FF0, s32 *, 0x5C);
+        var_a0 = *(s32 *)(controlAddress + 0x5CU);
         if (var_a0 == 0) {
-            func_80042780(7, 4, *(M2C_UNK *)((s8 *)&D_80095A54 + (var_s0 * 2)), 0x80);
+            func_80042780(7, 4, *(s16 *)((u32)&D_80095A54 + (u32)(s32)arg1 * 2U), 0x80);
             var_a0 = D_8019A04C;
         }
         if (var_a0 != 0) {

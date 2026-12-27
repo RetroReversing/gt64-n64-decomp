@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798374954.569485,
- "revision": 2649,
+ "saved_at": 1798375940.367857,
+ "revision": 2668,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -12987,66 +12987,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "283212:2147763788": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O2",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "func_8004464C",
-   "vram": 2147763788
-  },
-  "824316:2149203964": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O2",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "func_801A3FFC",
-   "vram": 2149203964
-  },
-  "270176:2147750752": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O2",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "func_80041360",
-   "vram": 2147750752
-  },
-  "191820:2147672396": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O2",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "func_8002E14C",
-   "vram": 2147672396
   }
  },
  "instructions": "",
@@ -13598,9 +13538,7 @@
   "local_source_395136993183": "common_local_source_395136993183.h",
   "local_source_395136993184": "common_local_source_395136993184.h",
   "local_source_395136993186": "common_local_source_395136993186.h",
-  "local_source_395136993187": "common_local_source_395136993187.h",
-  "main": "common_main.h",
-  "code_801A3FFC": "common_code_801A3FFC.h"
+  "local_source_395136993187": "common_local_source_395136993187.h"
  },
  "functions": {
   "main": {
@@ -14418,13 +14356,13 @@
   },
   "func_80005CEC": {
    "vram": 2147507436,
-   "best_score": 165,
-   "best_by": "manual-382f1b2aaa234731"
+   "best_score": 150,
+   "best_by": "manual-90904cfaff53406a"
   },
   "func_80005DF0": {
    "vram": 2147507696,
-   "best_score": 844,
-   "best_by": "manual-1fc316a57c304444"
+   "best_score": 709,
+   "best_by": "manual-f0edb8e400bc472f"
   },
   "func_80005F30": {
    "vram": 2147508016,
@@ -16311,8 +16249,8 @@
   },
   "func_8001BE28": {
    "vram": 2147597864,
-   "best_score": 4,
-   "best_by": "manual-c48810d7eacb48b7"
+   "best_score": 2,
+   "best_by": "manual-229604be371643a6"
   },
   "func_8001C01C": {
    "vram": 2147598364,
@@ -17678,7 +17616,8 @@
   "func_8002E14C": {
    "vram": 2147672396,
    "matched_by": "manual-c46593b558344e1f",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_8002E14C.c"
   },
   "func_8002E250": {
    "vram": 2147672656,
@@ -17804,8 +17743,8 @@
   },
   "func_800301D0": {
    "vram": 2147680720,
-   "best_score": 300,
-   "best_by": "manual-d2269774fe154ca5"
+   "best_score": 285,
+   "best_by": "manual-e2625eeb106f4213"
   },
   "func_8003028C": {
    "vram": 2147680908,
@@ -18351,8 +18290,8 @@
   },
   "func_800374E4": {
    "vram": 2147710180,
-   "best_score": 57,
-   "best_by": "manual-30dfa6efcd2f45ac"
+   "best_score": 52,
+   "best_by": "manual-ae942e97702d4aaa"
   },
   "func_80037594": {
    "vram": 2147710356,
@@ -18386,8 +18325,8 @@
   },
   "func_800377C0": {
    "vram": 2147710912,
-   "best_score": 415,
-   "best_by": "autopilot"
+   "best_score": 10,
+   "best_by": "manual-d9d6340f004745b7"
   },
   "func_80037950": {
    "vram": 2147711312,
@@ -18409,8 +18348,8 @@
   },
   "func_80037C58": {
    "vram": 2147712088,
-   "best_score": 2030,
-   "best_by": "manual-75b2301e8d2649a7"
+   "best_score": 1910,
+   "best_by": "manual-c3c4b9c1bd644fce"
   },
   "func_80037E30": {
    "vram": 2147712560,
@@ -18873,8 +18812,8 @@
   },
   "func_8004040C": {
    "vram": 2147746828,
-   "best_score": 1035,
-   "best_by": "autopilot"
+   "best_score": 740,
+   "best_by": "manual-50337b57cf314632"
   },
   "func_80040560": {
    "vram": 2147747168,
@@ -18894,8 +18833,8 @@
   },
   "func_800409CC": {
    "vram": 2147748300,
-   "best_score": 315,
-   "best_by": "manual-e5a52535e66c44f3"
+   "best_score": 45,
+   "best_by": "manual-67ff8ae8dc2b4d66"
   },
   "func_80040A84": {
    "vram": 2147748484,
@@ -18916,7 +18855,8 @@
   "func_80040FD0": {
    "vram": 2147749840,
    "matched_by": "manual-c0af072f49994d6e",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_80040FD0.c"
   },
   "func_800410CC": {
    "vram": 2147750092,
@@ -18926,7 +18866,8 @@
   "func_80041360": {
    "vram": 2147750752,
    "matched_by": "manual-ba2a86bd677a450e",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_80041360.c"
   },
   "func_800414AC": {
    "vram": 2147751084,
@@ -18947,8 +18888,8 @@
   },
   "func_80041888": {
    "vram": 2147752072,
-   "best_score": 1023,
-   "best_by": "manual-3bd7e96e3faf4cf6"
+   "best_score": 617,
+   "best_by": "manual-6efff92afc674eb6"
   },
   "func_80041ACC": {
    "vram": 2147752652,
@@ -18986,8 +18927,8 @@
   },
   "func_800421E4": {
    "vram": 2147754468,
-   "best_score": 1315,
-   "best_by": "autopilot"
+   "best_score": 30,
+   "best_by": "manual-8cc002a122a9439d"
   },
   "func_800422F8": {
    "vram": 2147754744,
@@ -19023,13 +18964,13 @@
   },
   "func_80042A88": {
    "vram": 2147756680,
-   "best_score": 785,
-   "best_by": "claude-haiku-179"
+   "best_score": 190,
+   "best_by": "manual-930379ebf4a14e2c"
   },
   "func_80042B34": {
    "vram": 2147756852,
-   "best_score": 430,
-   "best_by": "manual-b785b04f86bd4e13"
+   "best_score": 135,
+   "best_by": "manual-ed84cb019ad14d76"
   },
   "func_80042BAC": {
    "vram": 2147756972,
@@ -19055,8 +18996,8 @@
   },
   "func_80043114": {
    "vram": 2147758356,
-   "best_score": 190,
-   "best_by": "claude-haiku-179"
+   "best_score": 30,
+   "best_by": "manual-f2de225b410941b3"
   },
   "func_800431F4": {
    "vram": 2147758580,
@@ -19097,8 +19038,8 @@
   },
   "func_800435D4": {
    "vram": 2147759572,
-   "best_score": 505,
-   "best_by": "manual-3ae7c41e11c44076"
+   "best_score": 385,
+   "best_by": "manual-2cc3799d80e541fd"
   },
   "func_80043650": {
    "vram": 2147759696,
@@ -19107,8 +19048,8 @@
   },
   "func_800437F0": {
    "vram": 2147760112,
-   "best_score": 2030,
-   "best_by": "autopilot"
+   "best_score": 1426,
+   "best_by": "manual-2c6c3f14746a4f54"
   },
   "func_80043990": {
    "vram": 2147760528,
@@ -19179,7 +19120,8 @@
   "func_8004464C": {
    "vram": 2147763788,
    "matched_by": "manual-326ce46acb9a46f2",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_8004464C.c"
   },
   "func_800446B0": {
    "vram": 2147763888,
@@ -19268,8 +19210,8 @@
   },
   "func_80044C3C": {
    "vram": 2147765308,
-   "best_score": 15,
-   "best_by": "manual-82596d5a42184a49"
+   "best_score": 5,
+   "best_by": "manual-b4034a0742e3448c"
   },
   "func_80044C80": {
    "vram": 2147765376,
@@ -19361,8 +19303,8 @@
   },
   "func_80044EC4": {
    "vram": 2147765956,
-   "best_score": 60,
-   "best_by": "autopilot"
+   "best_score": 10,
+   "best_by": "manual-9266ab6f71074d5f"
   },
   "func_80044ED8": {
    "vram": 2147765976,
@@ -21050,7 +20992,8 @@
   "func_801A3FFC": {
    "vram": 2149203964,
    "matched_by": "manual-09742b7c2a0141d3",
-   "readable": false
+   "readable": false,
+   "build": "src/code_801A3FFC/func_801A3FFC.c"
   },
   "func_801A4070": {
    "vram": 2149204080,
@@ -39570,12 +39513,12 @@
   },
   {
    "address": 2148382160,
-   "type": "u8 *",
+   "type": "SceneState *",
    "source": "match"
   },
   {
    "address": 2148382164,
-   "type": "u8 *",
+   "type": "SceneState *",
    "source": "match"
   },
   {
@@ -39750,7 +39693,7 @@
   },
   {
    "address": 2148436144,
-   "type": "u8[]",
+   "type": "char[32]",
    "source": "match"
   },
   {
@@ -39815,7 +39758,7 @@
   },
   {
    "address": 2148471600,
-   "type": "char[]",
+   "type": "char[24]",
    "source": "match"
   },
   {
@@ -40476,6 +40419,11 @@
   {
    "address": 2149163184,
    "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2149163600,
+   "type": "SaveRequest[4]",
    "source": "match"
   },
   {

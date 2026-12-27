@@ -26,7 +26,7 @@ extern u8 D_800E8839;
 
 void func_800379B8(void);
 void func_8000DEA8(u8);
-void func_8000BB70();
+void func_8000BB70(u16);
 void func_80043EBC(s16);
 
 void func_80037C58(void) {
@@ -39,10 +39,16 @@ void func_80037C58(void) {
     D_800DB5D4 = D_800DB5D0->child;
     selection = &D_800DB5D0->selection;
     if (!(D_800DB5D4->flags_at_119 & 0x20)) {
+        u8 mode;
+        s32 offset;
+
         func_800379B8();
+        mode = D_800E8839;
+        offset = mode == 0x31 ? 10 : 0;
         index = selection->base_index;
-        first_index = (u16)(index + (D_800E8839 == 0x31 ? 10 : 0));
-        second_index = (u16)(index + (D_800E8839 == 0x31 ? 11 : 1));
+        first_index = (u16)(index + offset);
+        offset = mode == 0x31 ? 11 : 1;
+        second_index = (u16)(index + offset);
         flags = D_800DB5D4->flags_at_170;
         if (flags & 0x10) {
             if (selection->saved_index != second_index) {
@@ -60,8 +66,11 @@ void func_80037C58(void) {
             }
         }
         if (flags & 0x40) {
+            u16 mask;
+
             func_8000DEA8(0);
-            func_8000BB70((u16)~D_800DB5D4->index_at_22 & 3);
+            mask = (u16)((~(u32)D_800DB5D4->index_at_22) & 3U);
+            func_8000BB70(mask);
         } else {
             func_8000DEA8(0);
             func_8000BB70(3);

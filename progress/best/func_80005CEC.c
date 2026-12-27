@@ -33,12 +33,14 @@ s32 func_80005CEC(void) {
 
     var_v0_2 = D_800EAB20;
     var_s0 = 0;
-    __repair_rows: {
-        var_s0 += 1;
-        *var_v0_2 = 0;
-        var_v0_2 += 1;
-    }
-if (var_s0 < 0x20) goto __repair_rows;
+ do
+ {
+   {
+          var_s0 += 1;
+          *var_v0_2 = 0;
+          var_v0_2 += 1;
+      }
+ } while (var_s0 < 0x20);
     var_s1 = 0;
     var_s0 = 0;
 loop_3:

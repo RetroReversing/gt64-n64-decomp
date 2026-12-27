@@ -23,7 +23,7 @@ extern RenderChild *D_800DB5D4;
 extern s16 D_801653C0;
 void func_8000172C(void);
 void func_8000DEA8(u8);
-void func_8000BB70(s16);
+void func_8000BB70(u16);
 
 void func_800409CC(void) {
     RenderTail *tail;
@@ -37,8 +37,8 @@ void func_800409CC(void) {
     }
     if (D_801653C0 != 0) {
         func_8000DEA8(0);
-        bits = ~D_800DB5D4->index;
-        func_8000BB70(bits & 3);
+        bits = (u16)((~(u32)D_800DB5D4->index) & 3U);
+        func_8000BB70(bits);
     } else {
         func_8000DEA8(0);
         func_8000BB70(3);

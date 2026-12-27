@@ -37,16 +37,15 @@ void *func_80031B90(s16);
 void func_8004CAE4(Mtx *, f32, f32, f32, f32);
 void guMtxCatL(Mtx *, Mtx *, Mtx *);
 void func_8000DEA8(u8);
-void func_8000BB70(s16);
+void func_8000BB70(u16);
 
 void func_800377C0(void) {
-    int pad[16];
     ShadowGroup *group;
     ShadowState *state;
-    Mtx rotationX;
-    Mtx rotationY;
-    Mtx rotationZ;
     Mtx yz;
+    Mtx rotationZ;
+    Mtx rotationY;
+    Mtx rotationX;
 
     group = func_80031B90((s16)D_800DB5D0->index);
     state = D_800DB5D0;
@@ -61,8 +60,11 @@ void func_800377C0(void) {
         guMtxCatL(&rotationZ, &rotationY, &yz);
         guMtxCatL(&rotationX, &yz, &D_800DB5D0->matrix);
         if ((D_800DB5D4->renderFlags & 0x40) != 0) {
+            u16 mask;
+
             func_8000DEA8(0);
-            func_8000BB70(~D_800DB5D4->index & 3);
+            mask = (u16)((~(u32)D_800DB5D4->index) & 3U);
+            func_8000BB70(mask);
             return;
         }
         func_8000DEA8(0);

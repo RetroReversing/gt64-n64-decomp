@@ -1,20 +1,14 @@
-extern u8 D_80092518[];
-extern u8 D_80092554[];
+extern f32 D_80092518[5][3];
+extern f32 D_80092554[5][3];
 
-f64 func_800301D0(f64 arg0, u16 arg2, s32 arg3, u16 arg4) {
-    f64 var_fv1;
-    s32 temp_t6;
+f64 func_800301D0(f64 scale, u16 row, s32 columnArg, u16 side) {
+    u16 column = (u16)columnArg;
+    f64 result = (f64)D_80092554[row][column] * scale;
 
-    temp_t6 = arg2;
-    arg3 = (arg3 & 0xFFFF) << 2;
-    var_fv1 = (f64) *(f32 *)(D_80092554 + ((((temp_t6 << 2) - temp_t6)) << 2) + arg3) * arg0;
-    arg2 = temp_t6;
-    if (arg4 == 0) {
-        var_fv1 *= (f64) *(f32 *)(D_80092518 + ((((temp_t6 << 2) - temp_t6)) << 2) + arg3);
-    } else {
-        if (arg4 == 1) {
-            var_fv1 *= 1.0 - (f64) *(f32 *)(D_80092518 + ((((arg2 << 2) - arg2)) << 2) + arg3);
-        }
+    if (side == 0) {
+        result *= (f64)D_80092518[row][column];
+    } else if (side == 1) {
+        result *= 1.0 - (f64)D_80092518[row][column];
     }
-    return var_fv1;
+    return result;
 }
