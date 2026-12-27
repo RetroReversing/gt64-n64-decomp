@@ -268,7 +268,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8003EE1C_arg0` | 3 | 12 bytes | 0 | 1: `func_8003EE1C` |
 | `S_func_8003F110_arg0` | 3 | 12 bytes | 0 | 1: `func_8003F110` |
 | `S_func_8002C930_ret` | 3 | 12 bytes | 0 | 1: `func_8003F110` |
-| `S_D_8019A250` | 3 | 36 bytes | 0 | 1: [func\_8004464C](../progress/src/func_8004464C.c "[[func_8004464C]]") |
+| `S_D_8019A250` | 3 | 36 bytes | 0 | 1: [func\_8004464C](../src/main/func_8004464C.c "[[func_8004464C]]") |
 | `S_func_80044B74_arg1` | 3 | 3 bytes | 0 | 1: [func\_80044B74](../src/main/func_80044B74.c "[[func_80044B74]]") |
 | `S_func_80044B74_arg0` | 3 | 266 bytes | 0 | 1: [func\_80044B74](../src/main/func_80044B74.c "[[func_80044B74]]") |
 | `S_func_80044BCC_arg1` | 3 | 3 bytes | 0 | 1: [func\_80044BCC](../src/main/func_80044BCC.c "[[func_80044BCC]]") |
