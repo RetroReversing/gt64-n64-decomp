@@ -9,12 +9,12 @@ extern u8 D_80162758[];
 
 void *func_80015504(void);
 s32 func_80014524(s32);
-s32 func_800157A8(s32, s32);
+void func_800157A8(s32, s32);
 void func_800290CC(s32, void *);
 void func_8001DA78(void);
 
 void func_8001D90C(void) {
-    u32 v0;
+    s32 v0;
     void *v1;
 
     D_800DB5D4 = FIELD(D_800DB5D0, void *, 0xC);
