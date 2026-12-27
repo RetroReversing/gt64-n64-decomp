@@ -3200,15 +3200,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5db8560b0ad3ba7be25bb655ee51b38a3d526cb77e2e69920751bfe95a40bb5b"
  },
  {
-  "function": "func_8001FBBC",
-  "text": "Profile probe: this saved C scores 766 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1494 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950002.656139,
-  "score_before": 1494,
-  "score_after": 766,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d099603c125a686ebab73a85eff28920d0ac66d138565d83ed4a7a4ecaa139a6"
- },
- {
   "function": "func_8000F2D8",
   "text": "Profile probe: this saved C scores 35 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 2940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8072,14 +8063,6 @@
   "score_after": 1300
  },
  {
-  "function": "func_8001FBBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Profile: ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler) is the right family; best seen 262 (93.9%). Source under -mips1: extern u8 *D_800DB5D0; extern s32 D_800DB5D4; extern u16 D_8015FC32; extern void func_8001FC68(void); s16 func_80020140(void *, s32, s32, s32, f64); void func_80025968(s32); void func_80034A7C(void *); void func_8001FBBC(void) { u8 *temp_s0; s32 unk_a1; D_800DB5D4 = *(s32 *)(D_800DB5D0 + 0xC); temp_s0 = *(u8 **)(D_800DB5D0 + 0x120); func_80034A7C(temp_s0); *(s16 *)(temp_s0 + 0x54) = func_80020140(D_800DB5D0 + 0x134, unk_a1, *(s32 *)(temp_s0 + 0x8), *(s32 *)(temp_s0 + 0xC), *(f64 *)(temp_s0 + 0x18)); func_80025968(*(s16 *)(temp_s0 + 0x54)); *(s16 *)(D_800DB5D0 + 0x15C) = *(s16 *)(temp_s0 + 0x54); D_8015FC32 = 0xFFFF; *(s16 *)(D_800DB5D0 + 0x134) = 0; *(void **)D_800DB5D0 = func_8001FC68; }. Remaining: the target passes a1 to func_80020140 with no setup (a1 is not spilled or reloaded), while every C version spills/reloads the value (+8 stack, 'lw $a1'); the second arg is probably an incidental register value. Also the target's frame is 0x28 (ours 0x30 with the spill). Next step (untested): find an arg source for a1 that needs no instruction (e.g. a value the callee leaves in a1 is not expressible; try a 2-arg prototype with the call placed before func_80034A7C, or check the callee's real parameter list with get_function on func_80020140).",
-  "by": "claude-haiku-178",
-  "created_at": 1798046363.724531,
-  "score_before": 1494,
-  "score_after": 1494
- },
- {
   "function": "func_800343F0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Correct arguments: f64 arg0 (f12), f64 arg1 (f14), f64 arg2 (a0:a1 spilled at 0x10), f64 arg3 (a2:a3 at 0x18). The draft's arg7/60 and '0.0' in the last branch are wrong: the final branch sets 30.0 (lui 0x403E). Under -mips1 (ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 via try_compiler) best 380 (91.2%): f64 func_800343F0(f64 arg0, f64 arg1, f64 arg2, f64 arg3) { f64 var_fv0; f64 var_fv1; if (arg0 == 0.0) var_fv0 = 0.0; else var_fv0 = (arg1 * arg3) / arg0; if (var_fv0 == 0.0) var_fv1 = 0.0; else var_fv1 = (arg2 * 60.0) / var_fv0; if ((arg3 == 0.0) && (arg0 != 0.0)) var_fv1 = 30.0; return var_fv1; }. Remaining: target re-materialises 0.0 into f0/f1 for the final compare (mtc1 $zero, $f0/$f1) and loads the lwc1 0x1c before the compare; ours uses f16 zero. Variants tried: swapped branch on arg0 != 0 (940), combined && ordering (995), nested if (380, same). Next step (untested): a 0.0 spelled as a separate local zero, or the final compare written against var_fv0 in its own scope.",
   "by": "claude-haiku-178",
@@ -11957,15 +11940,6 @@
   "score_before": 620,
   "score_after": 462,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:262bd09e92008be42fb67d81a9590b57eb6be9256bc32add92be887c37a145f3"
- },
- {
-  "function": "func_8001FBBC",
-  "text": "Not matched. Best 1280 (70.2%) under the project profile ido-7.1 -O2 -mips2, revision 4c40ba056b38ec225cc6: the saved C with the two f64 args changed to `f32` (the target loads 0x18 and 0x1C of s0 into the stack slots 0x10/0x14 as two f32s). Under ido-5.3 -mips1 the saved C (f64 args) scored 262, and under ido-7.1 -mips1 also 262.\nRemaining diff: `unk_a1`, the uninitialised a1 argument of func_80020140, is a local that the target never writes: the target passes whatever is in $a1 after the call to func_80034A7C. Ours keeps it in a stack slot (`sw/lw $a1,0x28($sp)`) and the frame is 0x30, the target is 0x28. Also the call's loads are reordered: the target does `lui/lw $a0,D_800DB5D0` after the two f32 loads.\nTried with no gain (all 1280): `0xFFFFU`, the `(u8*)` cast on the first call argument, a pointer-to-global indirection, and the spill declaration order.\nNext step: find a way to keep the undefined a1 live in its register without a stack slot (e.g. a function prototype whose parameter is that a1 slot, or move the `unk_a1` declaration so ido sees no use across the first jal).",
-  "by": "claude-haiku-179",
-  "created_at": 1798057069.000467,
-  "score_before": 1494,
-  "score_after": 1280,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d099603c125a686ebab73a85eff28920d0ac66d138565d83ed4a7a4ecaa139a6"
  },
  {
   "function": "func_8000F180",
@@ -16241,15 +16215,6 @@
   "score_before": 1300,
   "score_after": 850,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5db8560b0ad3ba7be25bb655ee51b38a3d526cb77e2e69920751bfe95a40bb5b"
- },
- {
-  "function": "func_8001FBBC",
-  "text": "Profile probe: the attempt kept under another profile scores 262 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 1280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127419.191006,
-  "score_before": 1280,
-  "score_after": 262,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d099603c125a686ebab73a85eff28920d0ac66d138565d83ed4a7a4ecaa139a6"
  },
  {
   "function": "func_800343F0",
@@ -23694,15 +23659,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c066667ae8d5d0a8a6ad87f66a344edd1834255d46a844d795c8a58b2677aece"
  },
  {
-  "function": "func_8001FBBC",
-  "text": "Profile probe: the attempt kept under another profile scores 262 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 1245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304553.4374819,
-  "score_before": 1245,
-  "score_after": 262,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d099603c125a686ebab73a85eff28920d0ac66d138565d83ed4a7a4ecaa139a6"
- },
- {
   "function": "func_800374E4",
   "text": "Profile probe: this saved C scores 1164 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28364,5 +28320,49 @@
   "score_before": 360,
   "score_after": 300,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fb284c4ebdd08f298daa8345d10d37d62e46a2936f05783afb89487a035bae96"
+ },
+ {
+  "function": "func_8001FBBC",
+  "text": "Profile probe: this saved C scores 766 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1494 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950002.656139,
+  "score_before": 1494,
+  "score_after": 766,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d099603c125a686ebab73a85eff28920d0ac66d138565d83ed4a7a4ecaa139a6"
+ },
+ {
+  "function": "func_8001FBBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Profile: ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler) is the right family; best seen 262 (93.9%). Source under -mips1: extern u8 *D_800DB5D0; extern s32 D_800DB5D4; extern u16 D_8015FC32; extern void func_8001FC68(void); s16 func_80020140(void *, s32, s32, s32, f64); void func_80025968(s32); void func_80034A7C(void *); void func_8001FBBC(void) { u8 *temp_s0; s32 unk_a1; D_800DB5D4 = *(s32 *)(D_800DB5D0 + 0xC); temp_s0 = *(u8 **)(D_800DB5D0 + 0x120); func_80034A7C(temp_s0); *(s16 *)(temp_s0 + 0x54) = func_80020140(D_800DB5D0 + 0x134, unk_a1, *(s32 *)(temp_s0 + 0x8), *(s32 *)(temp_s0 + 0xC), *(f64 *)(temp_s0 + 0x18)); func_80025968(*(s16 *)(temp_s0 + 0x54)); *(s16 *)(D_800DB5D0 + 0x15C) = *(s16 *)(temp_s0 + 0x54); D_8015FC32 = 0xFFFF; *(s16 *)(D_800DB5D0 + 0x134) = 0; *(void **)D_800DB5D0 = func_8001FC68; }. Remaining: the target passes a1 to func_80020140 with no setup (a1 is not spilled or reloaded), while every C version spills/reloads the value (+8 stack, 'lw $a1'); the second arg is probably an incidental register value. Also the target's frame is 0x28 (ours 0x30 with the spill). Next step (untested): find an arg source for a1 that needs no instruction (e.g. a value the callee leaves in a1 is not expressible; try a 2-arg prototype with the call placed before func_80034A7C, or check the callee's real parameter list with get_function on func_80020140).",
+  "by": "claude-haiku-178",
+  "created_at": 1798046363.724531,
+  "score_before": 1494,
+  "score_after": 1494
+ },
+ {
+  "function": "func_8001FBBC",
+  "text": "Not matched. Best 1280 (70.2%) under the project profile ido-7.1 -O2 -mips2, revision 4c40ba056b38ec225cc6: the saved C with the two f64 args changed to `f32` (the target loads 0x18 and 0x1C of s0 into the stack slots 0x10/0x14 as two f32s). Under ido-5.3 -mips1 the saved C (f64 args) scored 262, and under ido-7.1 -mips1 also 262.\nRemaining diff: `unk_a1`, the uninitialised a1 argument of func_80020140, is a local that the target never writes: the target passes whatever is in $a1 after the call to func_80034A7C. Ours keeps it in a stack slot (`sw/lw $a1,0x28($sp)`) and the frame is 0x30, the target is 0x28. Also the call's loads are reordered: the target does `lui/lw $a0,D_800DB5D0` after the two f32 loads.\nTried with no gain (all 1280): `0xFFFFU`, the `(u8*)` cast on the first call argument, a pointer-to-global indirection, and the spill declaration order.\nNext step: find a way to keep the undefined a1 live in its register without a stack slot (e.g. a function prototype whose parameter is that a1 slot, or move the `unk_a1` declaration so ido sees no use across the first jal).",
+  "by": "claude-haiku-179",
+  "created_at": 1798057069.000467,
+  "score_before": 1494,
+  "score_after": 1280,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d099603c125a686ebab73a85eff28920d0ac66d138565d83ed4a7a4ecaa139a6"
+ },
+ {
+  "function": "func_8001FBBC",
+  "text": "Profile probe: the attempt kept under another profile scores 262 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 1280 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127419.191006,
+  "score_before": 1280,
+  "score_after": 262,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d099603c125a686ebab73a85eff28920d0ac66d138565d83ed4a7a4ecaa139a6"
+ },
+ {
+  "function": "func_8001FBBC",
+  "text": "Profile probe: the attempt kept under another profile scores 262 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 1245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304553.4374819,
+  "score_before": 1245,
+  "score_after": 262,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d099603c125a686ebab73a85eff28920d0ac66d138565d83ed4a7a4ecaa139a6"
  }
 ]
