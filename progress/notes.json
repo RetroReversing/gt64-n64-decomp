@@ -5207,15 +5207,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab11212b4b729444a5eec1ed017631bcb71af22bc10872e70e1bb30ff3bde48f"
  },
  {
-  "function": "func_80037F1C",
-  "text": "Profile probe: this saved C scores 2665 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950082.792332,
-  "score_before": 4415,
-  "score_after": 2665,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
- },
- {
   "function": "func_800135AC",
   "text": "Profile probe: this saved C scores 610 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10469,15 +10460,6 @@
   "score_before": 4590,
   "score_after": 4590,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
- },
- {
-  "function": "func_80037F1C",
-  "text": "Saved best stays 4415 (revision 338fd706ad9a0ca28849). Compiled the named next step (if-test first, else store on the global, then-block stores through D_800DB5D0 directly): 5010, worse. The target's else path is a single lui/addiu pair plus sw, and the then-block loads D_800DB5D0 once into a register that all 0x40..0x80 stores reuse; ours reloads per store (lw $t1,($v0) repeatedly) and puts the bnel before the stores. Tried also: local obj from top (8112), obj after sprintf (7965), *(u8**)&D_800DB5D0 form (7970). Next step: restructure so the first pointer load for the then-block happens after the if, with the else store on a separate branch, and check whether ido keeps the loaded pointer in one register across the f32 stores.",
-  "by": "claude-haiku-178",
-  "created_at": 1798052288.382943,
-  "score_before": 4415,
-  "score_after": 4415,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
  },
  {
   "function": "func_80031948",
@@ -18658,15 +18640,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab11212b4b729444a5eec1ed017631bcb71af22bc10872e70e1bb30ff3bde48f"
  },
  {
-  "function": "func_80037F1C",
-  "text": "Profile probe: this saved C scores 2665 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127497.058309,
-  "score_before": 4415,
-  "score_after": 2665,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
- },
- {
   "function": "func_800135AC",
   "text": "Profile probe: this saved C scores 610 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23051,15 +23024,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f7f566370c3d8a3be9decdd4723795e977e232b4044a70a2fe825b47a9bd53da"
  },
  {
-  "function": "func_80037F1C",
-  "text": "Profile probe: this saved C scores 2665 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288494.5818481,
-  "score_before": 4415,
-  "score_after": 2665,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
- },
- {
   "function": "func_80040288",
   "text": "Profile probe: this saved C scores 4442 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 6434 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -26184,15 +26148,6 @@
   "score_before": 1045,
   "score_after": 580,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66cd2515d0bed56bad5a9060d33510c850814fc50477430d17da6f39ae194300"
- },
- {
-  "function": "func_80037F1C",
-  "text": "Profile probe: this saved C scores 1970 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3405 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304888.5655339,
-  "score_before": 3405,
-  "score_after": 1970,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
  },
  {
   "function": "func_800437F0",
@@ -31266,5 +31221,59 @@
   "score_before": 7907,
   "score_after": 6213,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ce8baf7f0c40d1e4de98b642e1dd320aec9d025b3457f3b516c1eb8158031af"
+ },
+ {
+  "function": "func_80037F1C",
+  "text": "Profile probe: this saved C scores 2665 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950082.792332,
+  "score_before": 4415,
+  "score_after": 2665,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
+ },
+ {
+  "function": "func_80037F1C",
+  "text": "Saved best stays 4415 (revision 338fd706ad9a0ca28849). Compiled the named next step (if-test first, else store on the global, then-block stores through D_800DB5D0 directly): 5010, worse. The target's else path is a single lui/addiu pair plus sw, and the then-block loads D_800DB5D0 once into a register that all 0x40..0x80 stores reuse; ours reloads per store (lw $t1,($v0) repeatedly) and puts the bnel before the stores. Tried also: local obj from top (8112), obj after sprintf (7965), *(u8**)&D_800DB5D0 form (7970). Next step: restructure so the first pointer load for the then-block happens after the if, with the else store on a separate branch, and check whether ido keeps the loaded pointer in one register across the f32 stores.",
+  "by": "claude-haiku-178",
+  "created_at": 1798052288.382943,
+  "score_before": 4415,
+  "score_after": 4415,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
+ },
+ {
+  "function": "func_80037F1C",
+  "text": "Profile probe: this saved C scores 2665 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127497.058309,
+  "score_before": 4415,
+  "score_after": 2665,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
+ },
+ {
+  "function": "func_80037F1C",
+  "text": "Profile probe: this saved C scores 2665 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288494.5818481,
+  "score_before": 4415,
+  "score_after": 2665,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
+ },
+ {
+  "function": "func_80037F1C",
+  "text": "Profile probe: this saved C scores 1970 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3405 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304888.5655339,
+  "score_before": 3405,
+  "score_after": 1970,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
+ },
+ {
+  "function": "func_80037F1C",
+  "text": "Exact 0 from correcting missing f64 zero stores at object offsets 0x40/0x48/0x50, float zeros at 0x5C/0x64/0x60, and changing incorrect nested conditional to target 16 if mode 0x31 else 8. Existing all-family proof from prior saved source did not improve within cap. IDO 5.3 -O2 -mips1, profile unchanged; case 395136992319.",
+  "by": "manual-1a526234a9b2458d",
+  "created_at": 1798345987.145744,
+  "score_before": 1535,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
  }
 ]

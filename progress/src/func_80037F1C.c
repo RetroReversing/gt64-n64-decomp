@@ -30,16 +30,11 @@ void func_80037F1C(void) {
     D_800DB5D4 = M2C_FIELD(D_800DB5D0, s32 **, 0xC);
     sprintf(D_800DB5D0 + 0x26, "WING", &D_800DB5D4);
     if (*(D_80093230 + M2C_FIELD(D_800DB5D4, s16 *, 0x74)) != 0) {
-*(float *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x54) = 0.0f;
+        M2C_FIELD(D_800DB5D0, f64 *, 0x40) = 0.0;
+        M2C_FIELD(D_800DB5D0, f64 *, 0x48) = 0.0;
+        M2C_FIELD(D_800DB5D0, f64 *, 0x50) = 0.0;
         M2C_FIELD(D_800DB5D0, f32 *, 0x5C) = 0.0f;
-
-*(float *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x64) = 0.0f;
-
-
-
-
-
-
+        M2C_FIELD(D_800DB5D0, f32 *, 0x64) = 0.0f;
         M2C_FIELD(D_800DB5D0, f32 *, 0x60) = 0.0f;
         M2C_FIELD(D_800DB5D0, f32 *, 0x58) = 1.0f;
         M2C_FIELD(D_800DB5D0, s16 *, 0x74) = (s16) M2C_FIELD(D_800DB5D4, s16 *, 0x74);
@@ -48,13 +43,9 @@ void func_80037F1C(void) {
         M2C_FIELD(D_800DB5D0, u8 *, 0x80) |= 0x40;
         M2C_FIELD(D_800DB5D0, s32 *, 0x108) = 0;
         if (D_800E8839 == 0x31) {
-*(short *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x76) = 16;
-if (0 == 1) {
-
-        }
- else {
+            M2C_FIELD(D_800DB5D0, s16 *, 0x76) = 16;
+        } else {
             M2C_FIELD(D_800DB5D0, s16 *, 0x76) = 8;
-}
         }
         M2C_FIELD(D_800DB5D0, u8 *, 0x118) |= 0x80;
         M2C_FIELD(D_800DB5D0, s32 **, 0) = &func_800380A0;
