@@ -13,8 +13,7 @@ extern void func_80011BB0(void);
 extern void func_80011D94(void);
 
 void func_800119B4(void) {
-    u8 *base = D_800DB5D0;
-    s16 *sub = (s16 *)(base + 0x120);
+    s16 *sub = (s16 *)(D_800DB5D0 + 0x120);
 
     if (D_800E884C == 1) {
         if (D_8015FC38 == 0x18) {
