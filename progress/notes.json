@@ -3785,15 +3785,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1a42f7931413a3307521446dfe3387ad1cbe9c027014f9cf71bd015b2bde018b"
  },
  {
-  "function": "func_8000DDBC",
-  "text": "Profile probe: this saved C scores 360 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950029.7106152,
-  "score_before": 925,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:102149b37833e10a04166fbffb7baa9b6c946091562ba72daf3ed1b545ab6088"
- },
- {
   "function": "func_8003208C",
   "text": "Profile probe: this saved C scores 1350 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8467,15 +8458,6 @@
   "score_before": 1585,
   "score_after": 1580,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:248c680d7e28ab7fc3063289009e677f464b62121784646c51082ae61485f2c9"
- },
- {
-  "function": "func_8000DDBC",
-  "text": "Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the plain-C draft scores 360 (93.9%); own profile 925 (current revision 7fba4577c41a34a8ceb9, same as saved). Tried: dropping the (s32) cast in the 0x7E shift (360, unchanged). Remaining diffs: the target spills arg1 to 0x1c($sp) (`sw $a1,0x1c($sp)`) where ours spills $ra at 0x14; the target's `andi $t6,$a1,0xff` (the flag test) is scheduled after the 0x7C/0x7E stores and its bnez targets 0x50, ours 0x4c; the sra for 0x7E comes after the lw of 0x8x. Next step: force arg1 to live across the 0x7C/0x7E stores (e.g. copy it into a local after the first two stores) to get the spill slot and the flag-test position to match.",
-  "by": "claude-haiku-179",
-  "created_at": 1798048728.686095,
-  "score_before": 925,
-  "score_after": 925,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:102149b37833e10a04166fbffb7baa9b6c946091562ba72daf3ed1b545ab6088"
  },
  {
   "function": "func_80004940",
@@ -16295,15 +16277,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d56f9ea57bac6ac9d2271e3e1262c5957783a731b2516d3c56883b2da1f8f3fb"
  },
  {
-  "function": "func_8000DDBC",
-  "text": "Profile probe: this saved C scores 360 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127446.625251,
-  "score_before": 925,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:102149b37833e10a04166fbffb7baa9b6c946091562ba72daf3ed1b545ab6088"
- },
- {
   "function": "func_8000E150",
   "text": "Profile probe: this saved C scores 3730 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4650 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23282,15 +23255,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1726f2a33ba17ce02422da2d52c32a6b8b6e5460d396a8ac277883b6cd4795c2"
  },
  {
-  "function": "func_8000DDBC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 360 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304626.391762,
-  "score_before": 920,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:102149b37833e10a04166fbffb7baa9b6c946091562ba72daf3ed1b545ab6088"
- },
- {
   "function": "func_8000C198",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8815 under ido-7.1 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 13840 under its own settings (the saved C: 2065); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28400,5 +28364,41 @@
   "score_before": 8320,
   "score_after": 1320,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:747c27920fcf8eab31a8938473fb212cf3d06b91f158955f0f1d1465594d9f39"
+ },
+ {
+  "function": "func_8000DDBC",
+  "text": "Profile probe: this saved C scores 360 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950029.7106152,
+  "score_before": 925,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:102149b37833e10a04166fbffb7baa9b6c946091562ba72daf3ed1b545ab6088"
+ },
+ {
+  "function": "func_8000DDBC",
+  "text": "Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the plain-C draft scores 360 (93.9%); own profile 925 (current revision 7fba4577c41a34a8ceb9, same as saved). Tried: dropping the (s32) cast in the 0x7E shift (360, unchanged). Remaining diffs: the target spills arg1 to 0x1c($sp) (`sw $a1,0x1c($sp)`) where ours spills $ra at 0x14; the target's `andi $t6,$a1,0xff` (the flag test) is scheduled after the 0x7C/0x7E stores and its bnez targets 0x50, ours 0x4c; the sra for 0x7E comes after the lw of 0x8x. Next step: force arg1 to live across the 0x7C/0x7E stores (e.g. copy it into a local after the first two stores) to get the spill slot and the flag-test position to match.",
+  "by": "claude-haiku-179",
+  "created_at": 1798048728.686095,
+  "score_before": 925,
+  "score_after": 925,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:102149b37833e10a04166fbffb7baa9b6c946091562ba72daf3ed1b545ab6088"
+ },
+ {
+  "function": "func_8000DDBC",
+  "text": "Profile probe: this saved C scores 360 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127446.625251,
+  "score_before": 925,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:102149b37833e10a04166fbffb7baa9b6c946091562ba72daf3ed1b545ab6088"
+ },
+ {
+  "function": "func_8000DDBC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 360 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304626.391762,
+  "score_before": 920,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:102149b37833e10a04166fbffb7baa9b6c946091562ba72daf3ed1b545ab6088"
  }
 ]
