@@ -5243,15 +5243,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:829364375b616ddd22b0288923e46429cef07f8e174e4d80037af204a0a917c9"
  },
  {
-  "function": "func_8001AA90",
-  "text": "Profile probe: this saved C scores 1230 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 3455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950120.834217,
-  "score_before": 3455,
-  "score_after": 1230,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:14f506e16cf428d9b022eb75e234d854a5321fbfc7365277c5bc2ab25257d612"
- },
- {
   "function": "func_80043CB4",
   "text": "Profile probe: this saved C scores 808 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2408 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9806,14 +9797,6 @@
   "score_after": 3385
  },
  {
-  "function": "func_8001AA90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips1 (not -mips2). Plain-C version under that profile reaches score 611 (95.2%); not exact. Fixes that helped: the `func_800183A0+0x60` address is really `func_80018400` (use that symbol directly), and `sp20` should be an s32 local assigned from `(s16)(u16 - 1)`. Remaining diff: target computes the s16 cast of the decremented value once and stores it to sp20 (sw $t5,0x20(sp)), then passes the same value to func_800434D8. Mine adds an extra sll/sra pair and a 0x30 frame. Also the `lui $a0,%hi(func_8001626C)` for the func_8001653C call is hoisted into the bgez delay slot in the target; mine recomputes it inside the branch. A separate s16 temp spills to the stack (0x30 frame) and is worse (997).",
-  "by": "claude-haiku-178",
-  "created_at": 1798053841.680555,
-  "score_before": 3455,
-  "score_after": 3455
- },
- {
   "function": "func_80043CB4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved C under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 scores 808 (93.8%), not a match. The target frame is -0x68 with the arg1 mask kept in $s2 and stored at 0x28($sp); mine is -0x70, so the local set differs. Tried: hoisting `sp4C = arg1 & 0xFF` to the top scored 868, worse. Remaining rows are mostly register allocation and call-argument order for osCreateMesgQueue/osCreateThread. Next step: remove the temp_v0_2 and temp_s2 locals and see whether the frame drops to -0x68 under mips1, then check the call argument order.",
   "by": "claude-haiku-179",
@@ -11657,15 +11640,6 @@
   "score_before": 4369,
   "score_after": 4369,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d89c23e3620736fb04e6e1cb8e1aa85c4d39f8e48eaa46e317caf20d8a0eed67"
- },
- {
-  "function": "func_8001AA90",
-  "text": "Not matched. Best measured under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 351 (97.2%). Under this function's own profile (ido-7.1 -O2 -mips2): 2631 (79.2%), candidate ae71ca58f7aa. The 351 source differs from the handoff C (611) only in sp20 = *(u16 *)(D_800DB5D0 + 0x22) - 1 (no s16 cast), which removes the duplicate sll/sra. Remaining diff under ido-5.3: (1) target has no separate lui/addiu for func_8001626C before the func_8001653C call; ours loads it there (a local temp for the address did not change the 351 score); (2) sp20 is at 0x20($sp) in the target and 0x24 in ours; (3) 8 register rows. Next step: make the func_8001626C address reuse the func_800015C0 branch's load (for example one shared address value), then retest under ido-5.3 via try_compiler; if it stays at 351, try an extra s32 temp for sp20 to move its stack slot.",
-  "by": "claude-haiku-179",
-  "created_at": 1798058269.012359,
-  "score_before": 3455,
-  "score_after": 2631,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:14f506e16cf428d9b022eb75e234d854a5321fbfc7365277c5bc2ab25257d612"
  },
  {
   "function": "osPfsInitPak",
@@ -17062,15 +17036,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f01c957b3a07e9ab1887d990b2da27fc120d171c1f54ed8d99e84cbaf24e25f"
  },
  {
-  "function": "func_8001AA90",
-  "text": "Profile probe: this saved C scores 351 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 2631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127533.527887,
-  "score_before": 2631,
-  "score_after": 351,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:14f506e16cf428d9b022eb75e234d854a5321fbfc7365277c5bc2ab25257d612"
- },
- {
   "function": "func_8000C480",
   "text": "Profile probe: the attempt kept under another profile scores 30 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 4780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20964,15 +20929,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:48b68de4a41e6a10743ef8e39dd21580ef714f7257d0fd1bb5d30fb43cbdcb1b"
  },
  {
-  "function": "func_8001AA90",
-  "text": "Profile probe: this saved C scores 351 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 2631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288535.678773,
-  "score_before": 2631,
-  "score_after": 351,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:14f506e16cf428d9b022eb75e234d854a5321fbfc7365277c5bc2ab25257d612"
- },
- {
   "function": "func_80022DCC",
   "text": "Profile probe: this saved C scores 3347 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4567 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23602,15 +23558,6 @@
   "score_before": 4078,
   "score_after": 2638,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7c4b17b13389bc467d1508c37463f9c7ceeebc9271573139eec61fd361e28a48"
- },
- {
-  "function": "func_8001AA90",
-  "text": "Profile probe: this saved C scores 351 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 2631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304985.8469682,
-  "score_before": 2631,
-  "score_after": 351,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:14f506e16cf428d9b022eb75e234d854a5321fbfc7365277c5bc2ab25257d612"
  },
  {
   "function": "func_800119B4",
@@ -28427,5 +28374,58 @@
   "score_before": 4215,
   "score_after": 730,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:51d4eb5f929aa3eb08b061abdd570d2e4bf1b1bdf6b5c3efc2cc167cfcc61902"
+ },
+ {
+  "function": "func_8001AA90",
+  "text": "Profile probe: this saved C scores 1230 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 3455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950120.834217,
+  "score_before": 3455,
+  "score_after": 1230,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:14f506e16cf428d9b022eb75e234d854a5321fbfc7365277c5bc2ab25257d612"
+ },
+ {
+  "function": "func_8001AA90",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips1 (not -mips2). Plain-C version under that profile reaches score 611 (95.2%); not exact. Fixes that helped: the `func_800183A0+0x60` address is really `func_80018400` (use that symbol directly), and `sp20` should be an s32 local assigned from `(s16)(u16 - 1)`. Remaining diff: target computes the s16 cast of the decremented value once and stores it to sp20 (sw $t5,0x20(sp)), then passes the same value to func_800434D8. Mine adds an extra sll/sra pair and a 0x30 frame. Also the `lui $a0,%hi(func_8001626C)` for the func_8001653C call is hoisted into the bgez delay slot in the target; mine recomputes it inside the branch. A separate s16 temp spills to the stack (0x30 frame) and is worse (997).",
+  "by": "claude-haiku-178",
+  "created_at": 1798053841.680555,
+  "score_before": 3455,
+  "score_after": 3455
+ },
+ {
+  "function": "func_8001AA90",
+  "text": "Not matched. Best measured under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 351 (97.2%). Under this function's own profile (ido-7.1 -O2 -mips2): 2631 (79.2%), candidate ae71ca58f7aa. The 351 source differs from the handoff C (611) only in sp20 = *(u16 *)(D_800DB5D0 + 0x22) - 1 (no s16 cast), which removes the duplicate sll/sra. Remaining diff under ido-5.3: (1) target has no separate lui/addiu for func_8001626C before the func_8001653C call; ours loads it there (a local temp for the address did not change the 351 score); (2) sp20 is at 0x20($sp) in the target and 0x24 in ours; (3) 8 register rows. Next step: make the func_8001626C address reuse the func_800015C0 branch's load (for example one shared address value), then retest under ido-5.3 via try_compiler; if it stays at 351, try an extra s32 temp for sp20 to move its stack slot.",
+  "by": "claude-haiku-179",
+  "created_at": 1798058269.012359,
+  "score_before": 3455,
+  "score_after": 2631,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:14f506e16cf428d9b022eb75e234d854a5321fbfc7365277c5bc2ab25257d612"
+ },
+ {
+  "function": "func_8001AA90",
+  "text": "Profile probe: this saved C scores 351 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 2631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127533.527887,
+  "score_before": 2631,
+  "score_after": 351,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:14f506e16cf428d9b022eb75e234d854a5321fbfc7365277c5bc2ab25257d612"
+ },
+ {
+  "function": "func_8001AA90",
+  "text": "Profile probe: this saved C scores 351 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 2631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288535.678773,
+  "score_before": 2631,
+  "score_after": 351,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:14f506e16cf428d9b022eb75e234d854a5321fbfc7365277c5bc2ab25257d612"
+ },
+ {
+  "function": "func_8001AA90",
+  "text": "Profile probe: this saved C scores 351 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 2631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304985.8469682,
+  "score_before": 2631,
+  "score_after": 351,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:14f506e16cf428d9b022eb75e234d854a5321fbfc7365277c5bc2ab25257d612"
  }
 ]
