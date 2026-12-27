@@ -164,7 +164,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type3310` | 8 | 24 bytes | 0 | 1: `func_80043EBC` |
 | `S_alResampleNew_arg0` | 8 | 52 bytes | 0 | 1: [alResampleNew](../src/main/alResampleNew.c "[[alResampleNew]]") |
 | `S_alRaw16Pull_arg0` | 8 | 72 bytes | 0 | 1: `alRaw16Pull` |
-| `S_func_801B4814_arg0` | 8 | 18 bytes | 0 | 1: `func_801B4814` |
+| `S_func_801B4814_arg0` | 8 | 18 bytes | 0 | 1: [func\_801B4814](../progress/src/func_801B4814.c "[[func_801B4814]]") |
 | `S_D_80066784` | 7 | 28 bytes | 0 | 1: `func_800021C0` |
 | `S_func_8001DB58_arg0` | 7 | 364 bytes | 0 | 1: `func_8001DB58` |
 | `S_D_80092BC0` | 7 | 28 bytes | 0 | 1: `func_80033530` |
