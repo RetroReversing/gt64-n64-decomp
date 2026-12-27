@@ -16194,15 +16194,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b1486f446204f41cfb364fa5d1e4804cfa1a29d4d36081412a49410ca94e11cb"
  },
  {
-  "function": "func_801BCFC0",
-  "text": "Best revision 17aa5f6cccc234c30032, score 2153 (65.8%). Source: copy the 16-byte block at 0x801C198C into a local struct `Quad { s32 v[4]; } sp28 = *(Quad *)0x801C198C;`, then two calls to func_8000CF80 using sp28.v[(temp_v1 >> 2) & 3] as the 5th arg, and func_8000B8F0(0x8008E7D0) at the end. Remaining diff: frame is 0x48 (target 0x38), the Quad sits at sp+0x38 (target sp+0x28), and the target loads 0x801C198C with lui/addiu rather than ori. Tried: unrolled copy loop 3148/3267; separate idx local 2294 (frame 0x50, worse). Next step: remove temp_v0/temp_v0_2/temp_v0_3 locals and let the compiler keep the loads in registers, or check ido-5.3 -mips1 flags, since the twins use that profile.",
-  "by": "claude-haiku-178",
-  "created_at": 1798098773.314581,
-  "score_before": 3148,
-  "score_after": 2153,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2f7bd25153bdba9e868a014d19682a1e2c6f90c7e01f16c73b364b318eb74bf1"
- },
- {
   "function": "func_801ABC6C",
   "text": "Best 2216 (from 2702). Target frame is 0x28 (saves ra@0x24, s0@0x20) and keeps temp_s0 in s0 across both calls; ours spills temp_s0_2/args to a 0x40 frame (sw a1,0x2c). Tried: removing var_v0_2 (neutral), splitting +0x30 into its own statement (improved 2702->2216), temp_t7 with GT ptr macro (3875, worse), ido-5.3 -mips1 and ido-7.1 -mips1 profiles (3217, worse). Next step: untested - write temp_s0 as a single variable updated in place (temp_s0 += 0x80 after the first call) with the second call using temp_s0 + 0x40, and keep the stack argument (5, var_v0) computed via a single shared local, to cut the spill.\nmerged var_v0/var_v0_2 and split +0x30 into a separate statement\nscore 2216, frame 0x40 (target 0x28), still spills to 0x2c",
   "by": "claude-haiku-179",
@@ -30807,5 +30798,14 @@
   "score_before": 3581,
   "score_after": 1823,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dd91ec591d4b8df3dc67c83293672e40b737bbd9d86772b467a916eb4f71a37b"
+ },
+ {
+  "function": "func_801BCFC0",
+  "text": "Best revision 17aa5f6cccc234c30032, score 2153 (65.8%). Source: copy the 16-byte block at 0x801C198C into a local struct `Quad { s32 v[4]; } sp28 = *(Quad *)0x801C198C;`, then two calls to func_8000CF80 using sp28.v[(temp_v1 >> 2) & 3] as the 5th arg, and func_8000B8F0(0x8008E7D0) at the end. Remaining diff: frame is 0x48 (target 0x38), the Quad sits at sp+0x38 (target sp+0x28), and the target loads 0x801C198C with lui/addiu rather than ori. Tried: unrolled copy loop 3148/3267; separate idx local 2294 (frame 0x50, worse). Next step: remove temp_v0/temp_v0_2/temp_v0_3 locals and let the compiler keep the loads in registers, or check ido-5.3 -mips1 flags, since the twins use that profile.",
+  "by": "claude-haiku-178",
+  "created_at": 1798098773.314581,
+  "score_before": 3148,
+  "score_after": 2153,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2f7bd25153bdba9e868a014d19682a1e2c6f90c7e01f16c73b364b318eb74bf1"
  }
 ]
