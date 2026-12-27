@@ -7506,15 +7506,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a68aa8d326e1ea0b2a0817a36dcdee5f291d282069b4ff8cf6e41277f92b14d9"
  },
  {
-  "function": "func_80032E7C",
-  "text": "func_80032E7C best 20: order matches; only the load/temp register differs (target t6/t7, candidate v0/t6).\n(The best attempt is now C that does what the game does, score 20: the lower-scoring C before it doesn't.)\ns32 v, u16 v, extra w temp: all keep v0. Store order fixed to match.\n20 (96.6%), 4 register diffs",
-  "by": "claude-haiku-178",
-  "created_at": 1798036876.5056372,
-  "score_before": 60,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5dedcfee1e4a6850ef04f183b6fd6dd18242c7bcfdf0573ca53dd1be81e66c"
- },
- {
   "function": "musRandomRange",
   "text": "Best 100 (98.4%), rev bb92979efdf01d74b5e4: 4x memory-form D_8019C6C0 updates (target reloads the global each time, so memory form is right), var_v0 counted 0..8 by 4, `f=(f32)D; g=f/65536; g=g/65536; return (s32)((f32)arg0*g)`. Ruled out (worse or equal): local `val` copy with a single store (5600), arg0 converted before the loop (220), copy `a1 = arg0` first (225), var_v0 with initializer (110, no effect), split temps (100, no change), sentinel/shared-temp/hoisted-pointer/loop-weight repairs (100 or worse). Remaining diffs: target does `move $a1,$a0` before the `move $v0,$zero` (ours has v0 init first), and the loop temps use a0 for the global load while our arg copy takes a1, plus float reg assignment (div/mul/trunc order). Next step (untested): find a way to make the loop's temp live in a0 (e.g. declare temp as a non-s32 or move the arg conversion after the do-loop with a different expression form) rather than further arg-copy variants.\nf32 conversion order, local val copy, a1 copy, loop-weight and sentinel repairs\nbest 100; others 110, 220, 225, 5600",
   "by": "claude-haiku-179",
@@ -27194,14 +27185,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:392de4c8f0f00ca90775e33027f306ea764b87b817f33a69b779e9a7d11b0ab5"
  },
  {
-  "function": "func_80032E7C",
-  "text": "Saved score 20. prove_chain all scored 79 children with no improvement; fp-flip starting source did not compile. IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul trial scored 20. compiler_passes shows local v coloured $v0, whereas target uses in-block $t6. Inlining D_800E8868 - 1 gives correct t6/t7 but scores 60 because zero store precedes the global load. Next lead: retain direct expression while forcing global load ahead of zero store, perhaps an empty global test.",
-  "by": "manual-bf8a00452f754b6c",
-  "created_at": 1798305193.524417,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_8000CA9C",
   "text": "Profile probe: this saved C scores 3837 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 7472 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -27886,22 +27869,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b9caf3426fb1b5e2a33be6b0603cda65286d6dbb217846bcc4852c632e15e705"
  },
  {
-  "function": "func_80032E7C",
-  "text": "Tried if (D_800E8868) {} before zero store plus direct D_800E8868 - 1 expression: score 315, address materialized in v0 and zero store still precedes load. Saved best remains 20.",
-  "by": "manual-be153a81a4ad49cb",
-  "created_at": 1798320672.141808,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "func_80032E7C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Combined expression D_800E8868 - (p[0x3B2 / 2] = 0) - 1 scored 270: clear still precedes load and compiler rereads cleared field. Saved best 20 unchanged.",
-  "by": "manual-a994b03ae10f4846",
-  "created_at": 1798320881.495445,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_8004464C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best remains 65: only register allocation differs. 174 all-family children no better; fp-flip did not compile. Changing s16 argument to s32 and explicitly casting to s16 scored 770, losing the argument home store; retain original signature.",
   "by": "manual-a994b03ae10f4846",
@@ -28385,15 +28352,6 @@
   "created_at": 1798328546.681041,
   "score_before": 645,
   "score_after": 645
- },
- {
-  "function": "func_80032E7C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 60 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 160 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328723.4661162,
-  "score_before": 20,
-  "score_after": 60,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5dedcfee1e4a6850ef04f183b6fd6dd18242c7bcfdf0573ca53dd1be81e66c"
  },
  {
   "function": "func_80043238",
@@ -30807,5 +30765,47 @@
   "score_before": 1909,
   "score_after": 1870,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b82e182974d7c206d9cca71e26e2a7d80b562e5f68479d3d33b72cd7dd0c91cb"
+ },
+ {
+  "function": "func_80032E7C",
+  "text": "func_80032E7C best 20: order matches; only the load/temp register differs (target t6/t7, candidate v0/t6).\n(The best attempt is now C that does what the game does, score 20: the lower-scoring C before it doesn't.)\ns32 v, u16 v, extra w temp: all keep v0. Store order fixed to match.\n20 (96.6%), 4 register diffs",
+  "by": "claude-haiku-178",
+  "created_at": 1798036876.5056372,
+  "score_before": 60,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5dedcfee1e4a6850ef04f183b6fd6dd18242c7bcfdf0573ca53dd1be81e66c"
+ },
+ {
+  "function": "func_80032E7C",
+  "text": "Saved score 20. prove_chain all scored 79 children with no improvement; fp-flip starting source did not compile. IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul trial scored 20. compiler_passes shows local v coloured $v0, whereas target uses in-block $t6. Inlining D_800E8868 - 1 gives correct t6/t7 but scores 60 because zero store precedes the global load. Next lead: retain direct expression while forcing global load ahead of zero store, perhaps an empty global test.",
+  "by": "manual-bf8a00452f754b6c",
+  "created_at": 1798305193.524417,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80032E7C",
+  "text": "Tried if (D_800E8868) {} before zero store plus direct D_800E8868 - 1 expression: score 315, address materialized in v0 and zero store still precedes load. Saved best remains 20.",
+  "by": "manual-be153a81a4ad49cb",
+  "created_at": 1798320672.141808,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80032E7C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Combined expression D_800E8868 - (p[0x3B2 / 2] = 0) - 1 scored 270: clear still precedes load and compiler rereads cleared field. Saved best 20 unchanged.",
+  "by": "manual-a994b03ae10f4846",
+  "created_at": 1798320881.495445,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80032E7C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 60 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 160 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328723.4661162,
+  "score_before": 20,
+  "score_after": 60,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5dedcfee1e4a6850ef04f183b6fd6dd18242c7bcfdf0573ca53dd1be81e66c"
  }
 ]
