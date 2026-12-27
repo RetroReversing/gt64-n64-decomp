@@ -4244,15 +4244,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f79e3bce5fcfece83ea61c39a11ca3bebb352c67150005f34337463220675b6"
  },
  {
-  "function": "func_8000CE80",
-  "text": "Profile probe: this saved C scores 1985 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 2460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950037.411915,
-  "score_before": 2460,
-  "score_after": 1985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a827cd69971a0b5bd39f1a8df9b5dc4647283dceb3981acc2c9b5005a6119ee"
- },
- {
   "function": "func_8002DCF0",
   "text": "Profile probe: this saved C scores 420 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 3725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9354,15 +9345,6 @@
   "score_before": 1065,
   "score_after": 676,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
- },
- {
-  "function": "func_8000CE80",
-  "text": "Profile: like sibling func_8000CD84, this looks like an ido-7.1 -O2 -mips1 function. Current revision 9f33fcf47d97e5a876fe scores 3325 at project -mips2 and 1660 at -mips1. Changing the temp_v0 index read to *(u16 *)(D_8013F624 + D_8011A594*2) gives 1465 at -mips1 (diagnostic trial d7a624e027ac1b67758b, not compile_and_diff). The saved best at -mips2 is still 2460 (draft form, u16 arg5). Remaining -mips1 diffs: the target copies arg3 through $t6 (move/move) before sprintf and the sh store, where mine sign-extends it (sll/sra 16). The sibling CD84 needed s32 arg3 and that was worse. Also register choice in the index math (lui/lhu D_8013F624, sll 1, addu, sll 2 chain) and the lui/addiu order for D_800AA684. Next step: from the 1465 mips1 revision, try writing the sprintf arg through a u16/s32 temporary to get the move-only pattern, then compile under -mips1 via compiler_experiments.\nu16 read of D_8013F624 index (compiler_experiments, -mips1)\n1660 -> 1465 at -mips1; 3325 at -mips2 (saved best 2460)",
-  "by": "claude-haiku-179",
-  "created_at": 1798049077.368723,
-  "score_before": 2460,
-  "score_after": 2460,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a827cd69971a0b5bd39f1a8df9b5dc4647283dceb3981acc2c9b5005a6119ee"
  },
  {
   "function": "func_800190F0",
@@ -17828,15 +17810,6 @@
   "score_before": 1625,
   "score_after": 1595,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f483adbd969adbb64ed4183196ce9de0ab95d67de9e90d5932b890f09726ad94"
- },
- {
-  "function": "func_8000CE80",
-  "text": "Profile probe: the attempt kept under another profile scores 1465 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 2460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127457.491536,
-  "score_before": 2460,
-  "score_after": 1465,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a827cd69971a0b5bd39f1a8df9b5dc4647283dceb3981acc2c9b5005a6119ee"
  },
  {
   "function": "func_801A33E8",
@@ -29014,15 +28987,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dd109f3cd6b74f2af303639787ee9392db6f19fd462aec058a508b65f6d84aa3"
  },
  {
-  "function": "func_8000CE80",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2205 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 2605 under its own settings (the saved C: 1470); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328866.756799,
-  "score_before": 1470,
-  "score_after": 2205,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a827cd69971a0b5bd39f1a8df9b5dc4647283dceb3981acc2c9b5005a6119ee"
- },
- {
   "function": "func_8002D698",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1767 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 2157 under its own settings (the saved C: 1007); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30846,15 +30810,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3dd5f97fb88425c7f5517e3066e4c358ca7225dfdfae1c2adfc733504b7f3c91"
  },
  {
-  "function": "func_8000CE80",
-  "text": "Saved 1470\u2192525 under IDO 5.3 -O2 -mips1 by restoring target store of arg3 at record+0xC, giving sprintf a variadic prototype and removing an unused fourth argument, typing the string cursor as char*, and keeping flat base addressing without asserting a 256-record bound. Existing array_pointer_local_inline produced the final improvement by inlining the counter pointer. Target and candidate have 64 vs 65 instructions, mostly register/order differences; explicit `(char *)arg0` for string calls ties 525. Compiler warned of pointer-type assignment at cursor advance; check shared header/type declarations when revisiting. No profile change.",
-  "by": "manual-039db8a83f944550",
-  "created_at": 1798341478.098893,
-  "score_before": 1470,
-  "score_after": 525,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a827cd69971a0b5bd39f1a8df9b5dc4647283dceb3981acc2c9b5005a6119ee"
- },
- {
   "function": "func_80036AEC",
   "text": "Verified byte-identical 412\u21920 under active IDO 5.3 -O2 -mips1 (50 instructions). Restored the linked two-float callee contract and child publication/readback, then narrowed the unsigned halfword complement before masking the draw argument. The typed checkpoint scores 305. Extended halfword_complement_before_masked_call for the direct relocated pointer load in merged decomp-repair PR #7652. It emitted the exact submitted C and independently judged 0, with the materialized-address control retaining generation and three negative global/base/result controls rejecting. Repair example 395136992295 remains unclassified because the matching connection was stopped before classification.",
   "by": "manual-64fca04009e34702",
@@ -31775,5 +31730,50 @@
   "score_before": 8254,
   "score_after": 3931,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
+ },
+ {
+  "function": "func_8000CE80",
+  "text": "Profile probe: this saved C scores 1985 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 2460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950037.411915,
+  "score_before": 2460,
+  "score_after": 1985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a827cd69971a0b5bd39f1a8df9b5dc4647283dceb3981acc2c9b5005a6119ee"
+ },
+ {
+  "function": "func_8000CE80",
+  "text": "Profile: like sibling func_8000CD84, this looks like an ido-7.1 -O2 -mips1 function. Current revision 9f33fcf47d97e5a876fe scores 3325 at project -mips2 and 1660 at -mips1. Changing the temp_v0 index read to *(u16 *)(D_8013F624 + D_8011A594*2) gives 1465 at -mips1 (diagnostic trial d7a624e027ac1b67758b, not compile_and_diff). The saved best at -mips2 is still 2460 (draft form, u16 arg5). Remaining -mips1 diffs: the target copies arg3 through $t6 (move/move) before sprintf and the sh store, where mine sign-extends it (sll/sra 16). The sibling CD84 needed s32 arg3 and that was worse. Also register choice in the index math (lui/lhu D_8013F624, sll 1, addu, sll 2 chain) and the lui/addiu order for D_800AA684. Next step: from the 1465 mips1 revision, try writing the sprintf arg through a u16/s32 temporary to get the move-only pattern, then compile under -mips1 via compiler_experiments.\nu16 read of D_8013F624 index (compiler_experiments, -mips1)\n1660 -> 1465 at -mips1; 3325 at -mips2 (saved best 2460)",
+  "by": "claude-haiku-179",
+  "created_at": 1798049077.368723,
+  "score_before": 2460,
+  "score_after": 2460,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a827cd69971a0b5bd39f1a8df9b5dc4647283dceb3981acc2c9b5005a6119ee"
+ },
+ {
+  "function": "func_8000CE80",
+  "text": "Profile probe: the attempt kept under another profile scores 1465 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 2460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127457.491536,
+  "score_before": 2460,
+  "score_after": 1465,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a827cd69971a0b5bd39f1a8df9b5dc4647283dceb3981acc2c9b5005a6119ee"
+ },
+ {
+  "function": "func_8000CE80",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2205 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 2605 under its own settings (the saved C: 1470); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328866.756799,
+  "score_before": 1470,
+  "score_after": 2205,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a827cd69971a0b5bd39f1a8df9b5dc4647283dceb3981acc2c9b5005a6119ee"
+ },
+ {
+  "function": "func_8000CE80",
+  "text": "Saved 1470\u2192525 under IDO 5.3 -O2 -mips1 by restoring target store of arg3 at record+0xC, giving sprintf a variadic prototype and removing an unused fourth argument, typing the string cursor as char*, and keeping flat base addressing without asserting a 256-record bound. Existing array_pointer_local_inline produced the final improvement by inlining the counter pointer. Target and candidate have 64 vs 65 instructions, mostly register/order differences; explicit `(char *)arg0` for string calls ties 525. Compiler warned of pointer-type assignment at cursor advance; check shared header/type declarations when revisiting. No profile change.",
+  "by": "manual-039db8a83f944550",
+  "created_at": 1798341478.098893,
+  "score_before": 1470,
+  "score_after": 525,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a827cd69971a0b5bd39f1a8df9b5dc4647283dceb3981acc2c9b5005a6119ee"
  }
 ]
