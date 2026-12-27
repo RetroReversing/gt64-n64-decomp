@@ -3515,15 +3515,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2780c99adff5f28a116979fc1a1210e47a259ab189f13e45cc0fb2cc668a56a2"
  },
  {
-  "function": "func_80028520",
-  "text": "Profile probe: this saved C scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 1810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950026.612937,
-  "score_before": 1810,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d762e5fe8f6e853cc553ccc5157440ea416252f21fedef77d992a58a2f8063e8"
- },
- {
   "function": "func_80021D9C",
   "text": "Profile probe: this saved C scores 1090 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7897,15 +7888,6 @@
   "score_before": 1440,
   "score_after": 943,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2780c99adff5f28a116979fc1a1210e47a259ab189f13e45cc0fb2cc668a56a2"
- },
- {
-  "function": "func_80028520",
-  "text": "Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: 45 (99.2%), with only register-allocation differences left. The key change: the first store is `*(volatile u8 *)temp_s0 = temp_t7;` followed by `*(u8 *)temp_s0 = (u8)(temp_t7 | 2);`. Without volatile, the compiler drops the first store as dead (100). volatile is a hypothesis for the original code, not a confirmed source shape; the original may use a different construct that keeps the store. Under the project profile the same source is 1870 (saved best stays 1810, revision e1241796a9d99f4ed7f4). Declaring temp_v0/temp_t7 as s32 made no change. Next step: try_local_repairs on the 45 variant for register allocation, or variable order for temp_t7/temp_v0.\nvolatile first store (45 under ido-5.3 -mips1; 1870 under project profile); s32 temps (45, no change)\n45 with only regalloc differing",
-  "by": "claude-haiku-179",
-  "created_at": 1798048434.6210492,
-  "score_before": 1810,
-  "score_after": 1810,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d762e5fe8f6e853cc553ccc5157440ea416252f21fedef77d992a58a2f8063e8"
  },
  {
   "function": "func_8002F81C",
@@ -15250,15 +15232,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5765a472e3e0219121e0dff8ca3b6bf1616e83e489872b9d6f15811ca3014aa5"
  },
  {
-  "function": "func_80028520",
-  "text": "Profile probe: this saved C scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127440.6359,
-  "score_before": 1810,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d762e5fe8f6e853cc553ccc5157440ea416252f21fedef77d992a58a2f8063e8"
- },
- {
   "function": "func_80028FEC",
   "text": "Profile probe: this saved C scores 265 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -21848,15 +21821,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a270e8398aee14e53023d3788cba3f38e177236503fca535a62c72a0fd198a6c"
  },
  {
-  "function": "func_80028520",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 290 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1370 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304616.490359,
-  "score_before": 1370,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d762e5fe8f6e853cc553ccc5157440ea416252f21fedef77d992a58a2f8063e8"
- },
- {
   "function": "func_800046C4",
   "text": "Profile probe: this saved C scores 535 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24506,14 +24470,6 @@
   "created_at": 1798323371.588836,
   "score_before": 2945,
   "score_after": 0
- },
- {
-  "function": "func_80028520",
-  "text": "New durable near-match: score 15 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, trial 6c6dd44078fd4c3502ac. The saved current-profile score remains 1370. The retained alternate previously scored 45. Its key behavior is both byte stores to the same address: target tests bit 0x20, writes masked byte (clear bit), then ORs with 2 and writes again with no reload. Keep both writes; the explicit volatile first access records the target's otherwise eliminable store. Changing only the clear-value temporary u8 to s16 fixes six register rows, including the later OR result t8, callback symbol t9, and state pointer base t0. An s8 local also scores 15, while u16 and s32 remain 45. Only three rows remain: target uses t7 for andi t7,v0,0xffdf, sb t7 and ori t8,t7,2; the candidate uses t6 for that value. Splitting/nesting the assignment, byte/halfword casts, scoped clears, pointer alias, volatile-field forms and register qualifiers did not get below 15. Explicit compound readback scored 170, because it adds a read. IDO 7.1 -mips1 on prior source was 45. Existing bounded prove-chain on prior source judged 302 children and stayed 45. The local-widening family makes no children, since it excludes plain AND assignments; queued extension 1798323481-6143 has both sources and measured evidence. No profile change applied.",
-  "by": "manual-bbf784cb160a4b36",
-  "created_at": 1798323494.439238,
-  "score_before": 1370,
-  "score_after": 1370
  },
  {
   "function": "func_8003654C",
@@ -28495,5 +28451,66 @@
   "score_before": 105,
   "score_after": 70,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2a63ec960f74ffe01b6eab56eb0e3a6c2f37e448b5bbe78e93b0387d1df23c38"
+ },
+ {
+  "function": "func_80028520",
+  "text": "Profile probe: this saved C scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 1810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950026.612937,
+  "score_before": 1810,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d762e5fe8f6e853cc553ccc5157440ea416252f21fedef77d992a58a2f8063e8"
+ },
+ {
+  "function": "func_80028520",
+  "text": "Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: 45 (99.2%), with only register-allocation differences left. The key change: the first store is `*(volatile u8 *)temp_s0 = temp_t7;` followed by `*(u8 *)temp_s0 = (u8)(temp_t7 | 2);`. Without volatile, the compiler drops the first store as dead (100). volatile is a hypothesis for the original code, not a confirmed source shape; the original may use a different construct that keeps the store. Under the project profile the same source is 1870 (saved best stays 1810, revision e1241796a9d99f4ed7f4). Declaring temp_v0/temp_t7 as s32 made no change. Next step: try_local_repairs on the 45 variant for register allocation, or variable order for temp_t7/temp_v0.\nvolatile first store (45 under ido-5.3 -mips1; 1870 under project profile); s32 temps (45, no change)\n45 with only regalloc differing",
+  "by": "claude-haiku-179",
+  "created_at": 1798048434.6210492,
+  "score_before": 1810,
+  "score_after": 1810,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d762e5fe8f6e853cc553ccc5157440ea416252f21fedef77d992a58a2f8063e8"
+ },
+ {
+  "function": "func_80028520",
+  "text": "Profile probe: this saved C scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127440.6359,
+  "score_before": 1810,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d762e5fe8f6e853cc553ccc5157440ea416252f21fedef77d992a58a2f8063e8"
+ },
+ {
+  "function": "func_80028520",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 290 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1370 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304616.490359,
+  "score_before": 1370,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d762e5fe8f6e853cc553ccc5157440ea416252f21fedef77d992a58a2f8063e8"
+ },
+ {
+  "function": "func_80028520",
+  "text": "New durable near-match: score 15 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, trial 6c6dd44078fd4c3502ac. The saved current-profile score remains 1370. The retained alternate previously scored 45. Its key behavior is both byte stores to the same address: target tests bit 0x20, writes masked byte (clear bit), then ORs with 2 and writes again with no reload. Keep both writes; the explicit volatile first access records the target's otherwise eliminable store. Changing only the clear-value temporary u8 to s16 fixes six register rows, including the later OR result t8, callback symbol t9, and state pointer base t0. An s8 local also scores 15, while u16 and s32 remain 45. Only three rows remain: target uses t7 for andi t7,v0,0xffdf, sb t7 and ori t8,t7,2; the candidate uses t6 for that value. Splitting/nesting the assignment, byte/halfword casts, scoped clears, pointer alias, volatile-field forms and register qualifiers did not get below 15. Explicit compound readback scored 170, because it adds a read. IDO 7.1 -mips1 on prior source was 45. Existing bounded prove-chain on prior source judged 302 children and stayed 45. The local-widening family makes no children, since it excludes plain AND assignments; queued extension 1798323481-6143 has both sources and measured evidence. No profile change applied.",
+  "by": "manual-bbf784cb160a4b36",
+  "created_at": 1798323494.439238,
+  "score_before": 1370,
+  "score_after": 1370
+ },
+ {
+  "function": "func_80028520",
+  "text": "Profile probe: the attempt kept under another profile scores 15 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (49 functions of this project were built with it), the saved C scores 100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328805.7148778,
+  "score_before": 100,
+  "score_after": 15,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d762e5fe8f6e853cc553ccc5157440ea416252f21fedef77d992a58a2f8063e8"
+ },
+ {
+  "function": "func_80028520",
+  "text": "App verified and saved exact compiler trial 789c30e2177f96455594 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Current historical 100, alternate fresh 15. Existing single_use_inline writes the mask expression directly to the first volatile byte store and retains the signed halfword mask local for the OR in the second store; 15 to 0. The target still compiles one mask and no extra load, with t7 for the mask in all three formerly differing rows. Typed-callee and proper callback declarations also compile exact. The no-volatile record views lose the overwritten first write (165); the volatile record field version scored 40. Other observed flag local types scored 15 or 25.",
+  "by": "manual-ca3b1590cc4b435a",
+  "created_at": 1798333672.0787,
+  "score_before": 100,
+  "score_after": 0
  }
 ]
