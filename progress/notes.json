@@ -15819,15 +15819,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:32ca1e33f547ed9efc782b024b9212d589454973f262de84be45b26280ccd66a"
  },
  {
-  "function": "func_801B3990",
-  "text": "Best 3075 (21.1%). Source: p=*(u8**)0x800DB5D0; v=*(s16*)(p+0x14A); if (*(u8*)(0x801CB428+v)!=0) *(s32*)(p+0x1C)=-1; else *(s32*)(p+0x1C)=*(s32*)(0x801CB120+v*0x78+0xA); *(s16*)0x800E87E2=0x40; func_800015C0(func_801BE484,0x5000,1); *(s32*)*(u8**)0x800DB5D0 = 0x801B3A2C. Tried: func_801BE484 as symbol (lui/addiu matches target's a0 pair but a second %hi copy appears, score 3170); func_801B3A2C as symbol (%hi/%lo form, target uses lui+addiu with raw constant, 3170); raw int 0x801B3A2C gives lui+ori (3075). Remaining diff: target uses lui 0x801C/addiu -0x1B7C for the 0x801BE484 arg and lui 0x801B/addiu 0x3A2C for the store, both as addiu pairs; our raw store is ori. Also the target does v*15<<3 with lh v0 loaded before table access; scheduling/regalloc differs. Next step: try making the store value an arithmetic expression (e.g. 0x801B0000 + 0x3A2C in an s32 add on a variable) so ido emits addiu, and try the call arg as (u32)0x801BE484 via a signed-offset expression.",
-  "by": "claude-haiku-178",
-  "created_at": 1798096057.440194,
-  "score_before": 3075,
-  "score_after": 3075,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:672f0f78a55482676926f04f22e63c713021fbb770fdcca7bcc3ee26f1d3c7c1"
- },
- {
   "function": "func_801A8268",
   "text": "Best 1725 (revision f530da542713970fd373). Addresses now match the target: D_800DB5D0 and the 0x800DB5D4 store pointer are handled per symbol/constant rules (extern D_800DB5D0 and D_80162CAE, constant pointers for 0x800DB5D4, 0x801C0520/0x801C0528 and the 0x8008E7D0 call arg). Remaining diff is register role: target loads the field into $t6 and holds &0x800DB5D4 in $v1 (lui+addiu, sw 0($v1)); mine loads into $v1 and stores via $t6. Tried and rejected: pointer-cast store variants (no change), all-constant 0x800DB5D0 (2380, ori instead of lui/addiu), local repair families (no gain; wide_sum, const pointer, typed temps, record struct all 1725 or worse).\naddress-form changes plus try_local_repairs families\nbest stays 1725; no local repair improved it",
   "by": "claude-haiku-179",
@@ -30807,5 +30798,14 @@
   "score_before": 3148,
   "score_after": 2153,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2f7bd25153bdba9e868a014d19682a1e2c6f90c7e01f16c73b364b318eb74bf1"
+ },
+ {
+  "function": "func_801B3990",
+  "text": "Best 3075 (21.1%). Source: p=*(u8**)0x800DB5D0; v=*(s16*)(p+0x14A); if (*(u8*)(0x801CB428+v)!=0) *(s32*)(p+0x1C)=-1; else *(s32*)(p+0x1C)=*(s32*)(0x801CB120+v*0x78+0xA); *(s16*)0x800E87E2=0x40; func_800015C0(func_801BE484,0x5000,1); *(s32*)*(u8**)0x800DB5D0 = 0x801B3A2C. Tried: func_801BE484 as symbol (lui/addiu matches target's a0 pair but a second %hi copy appears, score 3170); func_801B3A2C as symbol (%hi/%lo form, target uses lui+addiu with raw constant, 3170); raw int 0x801B3A2C gives lui+ori (3075). Remaining diff: target uses lui 0x801C/addiu -0x1B7C for the 0x801BE484 arg and lui 0x801B/addiu 0x3A2C for the store, both as addiu pairs; our raw store is ori. Also the target does v*15<<3 with lh v0 loaded before table access; scheduling/regalloc differs. Next step: try making the store value an arithmetic expression (e.g. 0x801B0000 + 0x3A2C in an s32 add on a variable) so ido emits addiu, and try the call arg as (u32)0x801BE484 via a signed-offset expression.",
+  "by": "claude-haiku-178",
+  "created_at": 1798096057.440194,
+  "score_before": 3075,
+  "score_after": 3075,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:672f0f78a55482676926f04f22e63c713021fbb770fdcca7bcc3ee26f1d3c7c1"
  }
 ]
