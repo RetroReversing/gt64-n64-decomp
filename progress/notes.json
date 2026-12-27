@@ -3092,15 +3092,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:52cdd3ea29da573eced1fcb8cdabc2a674b9749730c78800665a9ea56185da04"
  },
  {
-  "function": "func_8001CC50",
-  "text": "Profile probe: this saved C scores 140 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950006.772631,
-  "score_before": 1105,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76ebc270ff22b0ead25fb099af5787120feab3f81171625eead05e3880eb82bd"
- },
- {
   "function": "func_8002A900",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 702 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 882 under its own settings (the saved C: 322); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7418,14 +7409,6 @@
   "score_after": 150
  },
  {
-  "function": "func_8001CC50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under -mips1 (ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 via try_compiler) score 140 (96.8%), register-only (28 rows): target re-materialises &D_800DB5D0 into $v1 for each access, ours keeps one copy in $t0; target's pointer temp is $t6/$t8/$t9 etc. Source: s32 sprintf(void *, const char *, u16, void **); extern u8 *D_800DB5D0; extern void *D_800DB5D4; extern void func_8001CD00(void); void func_8001CC50(void) { void *temp_t6; temp_t6 = *(void **)(D_800DB5D0 + 0xC); D_800DB5D4 = temp_t6; *(u16 *)(D_800DB5D0 + 0x22) = *(u16 *)((u8 *)temp_t6 + 0x22); sprintf(D_800DB5D0 + 0x26, \"AI CONTROLLER%d\", *(u16 *)(D_800DB5D0 + 0x22), &D_800DB5D4); *(u16 *)(D_800DB5D0 + 0x158) = *(u16 *)((u8 *)D_800DB5D4 + 0x16A); *(s16 *)(D_800DB5D0 + 0x150) = -1; *(s16 *)(D_800DB5D0 + 0x152) = *(s16 *)(D_800DB5D0 + 0x150) + 1; *(s16 *)(D_800DB5D0 + 0x154) = -1; *(void **)D_800DB5D0 = func_8001CD00; }. Tried: void* global with s8 casts (same 140). Next step (untested): the reload pattern; try writing the global access through a local pointer copy per statement group, or compare the -mips1 result with -O1 via compiler_experiments.",
-  "by": "claude-haiku-178",
-  "created_at": 1798046488.463104,
-  "score_before": 1105,
-  "score_after": 1105
- },
- {
   "function": "func_80003D18",
   "text": "Not matched. Best candidate 775 (revision 3759eb6507ef088901c1): struct copy `buf = D_800667D0` (Blk of three s32), `D_800E8868 = ((u16 *)&buf)[D_800E886A - 1]`, `*D_800DB5D0 = (void *)func_80003DC8` / `func_80004068`, with two returns. Remaining diffs: target does `addi sp,-0x10` in the bne delay slot (ours before the compare), the struct copy uses $at for word 0 and the copy is ordered lw/sw with $t8, and the branch offset differs by one byte (14410017 vs 14410016). Tried and worse: three separate word copies (1745), field-by-field copy (1745), single-exit if/else (775, no change). try_local_repairs reported no applicable families at 775. Next step: find a source shape that makes ido put the frame setup in the first branch's delay slot (e.g. a local that is only live in the first branch).\nstruct copy of D_800667D0 into a local Blk, u16 read via ((u16 *)&buf)[D_800E886A - 1], two returns\nscore 775, delay-slot frame setup and struct-copy register still differ",
   "by": "claude-haiku-179",
@@ -10937,14 +10920,6 @@
   "score_after": 150
  },
  {
-  "function": "func_8001CC50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 140 (96.8%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler, not recorded) with the saved C. The ido-7.1 -mips1 probe gave the same 140. The project profile (ido-7.1 -mips2) scores the saved C 1105.\nRemaining diff: 28 register rows, no instruction differences. The target re-materialises &D_800DB5D0 for each statement (`lui $v1,%hi / addiu $v1,%lo / lw $v0,($v1)`), and the rest follows from that register choice. Ours keeps one copy of the pointer in $t0 and reuses it.\nTried with no gain: a `GP` macro `(*(u8**)&D_800DB5D0)` (140, same asm); `extern u8 * volatile D_800DB5D0` (745, an extra pointer load per access, worse).\nNext step: express the pointer reload per statement without volatile, e.g. a per-statement local `u8 **pp = &D_800DB5D0;` used in each statement, or reorder the sprintf call so the `D_800DB5D4` store comes after the sprintf. If an exact form under ido-5.3 -mips1 is found, suggest(compiler=\"ido-5.3\", flags=...).",
-  "by": "claude-haiku-179",
-  "created_at": 1798057154.8080251,
-  "score_before": 1105,
-  "score_after": 1105
- },
- {
   "function": "osMotorStart",
   "text": "Under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best C scores 850 (90.7%): loop shape right (do { p=p+1; i=i+1; } while (i < arg0[2])), 28 register rows, plus extra sw of i and the buf copy. Target keeps i at 0x4c($sp), p at 0x44($sp), arg0 at 0x50($sp), and copies the 40-byte PifBuf with lwl/lwr chunks at 0x1c($sp), then reads buf.b[2] as lbu 0x1e($sp). Tried: loop body order (861 -> 850); u8 buf[40] with a word copy (2320, worse: struct copy must stay a PifBuf). Under the project's -O2 profile the saved C is 3440 and the function does not match that profile's shape, so -O1 is the profile to keep. Next step: keep PifBuf struct copy, then try declaring i and p in the order the stack slots need (p first, then i) under -O1 to move the 0x44/0x4c slots.\nido-7.1 -O1 -mips2 PifBuf version compiled under project -O2 profile\n3440 under -O2 (profile mismatch); -O1 variant measured at 850 earlier",
   "by": "claude-haiku-178",
@@ -12154,14 +12129,6 @@
   "created_at": 1798060104.3883488,
   "score_before": 3808,
   "score_after": 3808
- },
- {
-  "function": "func_8001CC50",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler), the handoff C scores 140 (96.8%) with the same structure: 28 register-only rows, no opcode/order diffs. Target re-materialises &D_800DB5D0 (lui $v1 / addiu $v1 / lw) at the start and again after the sprintf call, and keeps the D_800DB5D4 address in $a3 only for the first store; ours keeps the D_800DB5D0 address in $t0 throughout, which shifts every later temporary. Re-running the same source with the local pointer variant produced the identical 140, so the per-statement local idea alone changes nothing. Next step (untested): make the post-sprintf accesses use a fresh pointer local (u8 *base = D_800DB5D0 declared after the sprintf call) so the address is recomputed there, then check whether the first block's temporaries move from $t6/$t8 to match. If it reaches 0, suggest(compiler=ido-7.1, flags=mips1 set) for this function only.",
-  "by": "claude-haiku-178",
-  "created_at": 1798060130.384528,
-  "score_before": 1105,
-  "score_after": 1105
  },
  {
   "function": "func_80044240",
@@ -18254,15 +18221,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c9dcaaf30f15f9b9790779375c83a3ba0820d28a32951195194fe8bae77f0924"
  },
  {
-  "function": "func_8001CC50",
-  "text": "Not matched. Own profile: 1105 (74.8%); the -mips1 compile (try_compiler) is the useful lead at 140 with 28 register-only rows. Tried under -mips1: per-statement u8 **pp pointer (140, unchanged); u16 *temp_t6 with temp_t6[0x11] (own profile 1105, unchanged). Target reloads &D_800DB5D0 at the start and after sprintf and keeps D_800DB5D4 in a3 for the store. Next step: under -mips1, move `D_800DB5D4 = temp_t6` after the sprintf call and compare the register rows.\nu16 * temp_t6 under the own profile; per-statement pointer under -mips1\nown profile 1105 unchanged; -mips1 140 unchanged",
-  "by": "claude-haiku-179",
-  "created_at": 1798153124.3526552,
-  "score_before": 1105,
-  "score_after": 1105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76ebc270ff22b0ead25fb099af5787120feab3f81171625eead05e3880eb82bd"
- },
- {
   "function": "func_80044240",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the handoff C scores 834 (93.1%), first mismatch the frame (target -0x20, mine -0x48, the a2 spill at sp+0x18 is at sp+0x3C/0x34). Dropping the var_fv1 f64 temp (single temp_fv0, the abs inline in the compare) gives the target frame 0x20 but scores 870 (92.8%): the remaining differences are register assignment (v0/v1 swapped around lw $v1,($t0) and the 0x1c spill, and t8/t9 for the D_8019A2E0 index), plus a 1-instruction extra. Swapping the v0/v1 declaration order gives 834 again with the frame back at 0x40. Next step: keep the single-temp version (frame right) and try reordering the D_8019A2E0 index expression (`*(u16*)(v1+0x22) * 6` written as a separate statement before the load) to move the lui/addu into the target's t8 registers, then the v0/v1 pointer roles.",
   "by": "claude-haiku-178",
@@ -21630,15 +21588,6 @@
   "score_before": 1460,
   "score_after": 95,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ead5e348e9e922941a1f740c61ee2e0f8be922364ab268566e6d134c9f82643"
- },
- {
-  "function": "func_8001CC50",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 140 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304562.990533,
-  "score_before": 900,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76ebc270ff22b0ead25fb099af5787120feab3f81171625eead05e3880eb82bd"
  },
  {
   "function": "func_80041ACC",
@@ -28512,5 +28461,65 @@
   "created_at": 1798333672.0787,
   "score_before": 100,
   "score_after": 0
+ },
+ {
+  "function": "func_8001CC50",
+  "text": "Profile probe: this saved C scores 140 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950006.772631,
+  "score_before": 1105,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76ebc270ff22b0ead25fb099af5787120feab3f81171625eead05e3880eb82bd"
+ },
+ {
+  "function": "func_8001CC50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under -mips1 (ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 via try_compiler) score 140 (96.8%), register-only (28 rows): target re-materialises &D_800DB5D0 into $v1 for each access, ours keeps one copy in $t0; target's pointer temp is $t6/$t8/$t9 etc. Source: s32 sprintf(void *, const char *, u16, void **); extern u8 *D_800DB5D0; extern void *D_800DB5D4; extern void func_8001CD00(void); void func_8001CC50(void) { void *temp_t6; temp_t6 = *(void **)(D_800DB5D0 + 0xC); D_800DB5D4 = temp_t6; *(u16 *)(D_800DB5D0 + 0x22) = *(u16 *)((u8 *)temp_t6 + 0x22); sprintf(D_800DB5D0 + 0x26, \"AI CONTROLLER%d\", *(u16 *)(D_800DB5D0 + 0x22), &D_800DB5D4); *(u16 *)(D_800DB5D0 + 0x158) = *(u16 *)((u8 *)D_800DB5D4 + 0x16A); *(s16 *)(D_800DB5D0 + 0x150) = -1; *(s16 *)(D_800DB5D0 + 0x152) = *(s16 *)(D_800DB5D0 + 0x150) + 1; *(s16 *)(D_800DB5D0 + 0x154) = -1; *(void **)D_800DB5D0 = func_8001CD00; }. Tried: void* global with s8 casts (same 140). Next step (untested): the reload pattern; try writing the global access through a local pointer copy per statement group, or compare the -mips1 result with -O1 via compiler_experiments.",
+  "by": "claude-haiku-178",
+  "created_at": 1798046488.463104,
+  "score_before": 1105,
+  "score_after": 1105
+ },
+ {
+  "function": "func_8001CC50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 140 (96.8%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler, not recorded) with the saved C. The ido-7.1 -mips1 probe gave the same 140. The project profile (ido-7.1 -mips2) scores the saved C 1105.\nRemaining diff: 28 register rows, no instruction differences. The target re-materialises &D_800DB5D0 for each statement (`lui $v1,%hi / addiu $v1,%lo / lw $v0,($v1)`), and the rest follows from that register choice. Ours keeps one copy of the pointer in $t0 and reuses it.\nTried with no gain: a `GP` macro `(*(u8**)&D_800DB5D0)` (140, same asm); `extern u8 * volatile D_800DB5D0` (745, an extra pointer load per access, worse).\nNext step: express the pointer reload per statement without volatile, e.g. a per-statement local `u8 **pp = &D_800DB5D0;` used in each statement, or reorder the sprintf call so the `D_800DB5D4` store comes after the sprintf. If an exact form under ido-5.3 -mips1 is found, suggest(compiler=\"ido-5.3\", flags=...).",
+  "by": "claude-haiku-179",
+  "created_at": 1798057154.8080251,
+  "score_before": 1105,
+  "score_after": 1105
+ },
+ {
+  "function": "func_8001CC50",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler), the handoff C scores 140 (96.8%) with the same structure: 28 register-only rows, no opcode/order diffs. Target re-materialises &D_800DB5D0 (lui $v1 / addiu $v1 / lw) at the start and again after the sprintf call, and keeps the D_800DB5D4 address in $a3 only for the first store; ours keeps the D_800DB5D0 address in $t0 throughout, which shifts every later temporary. Re-running the same source with the local pointer variant produced the identical 140, so the per-statement local idea alone changes nothing. Next step (untested): make the post-sprintf accesses use a fresh pointer local (u8 *base = D_800DB5D0 declared after the sprintf call) so the address is recomputed there, then check whether the first block's temporaries move from $t6/$t8 to match. If it reaches 0, suggest(compiler=ido-7.1, flags=mips1 set) for this function only.",
+  "by": "claude-haiku-178",
+  "created_at": 1798060130.384528,
+  "score_before": 1105,
+  "score_after": 1105
+ },
+ {
+  "function": "func_8001CC50",
+  "text": "Not matched. Own profile: 1105 (74.8%); the -mips1 compile (try_compiler) is the useful lead at 140 with 28 register-only rows. Tried under -mips1: per-statement u8 **pp pointer (140, unchanged); u16 *temp_t6 with temp_t6[0x11] (own profile 1105, unchanged). Target reloads &D_800DB5D0 at the start and after sprintf and keeps D_800DB5D4 in a3 for the store. Next step: under -mips1, move `D_800DB5D4 = temp_t6` after the sprintf call and compare the register rows.\nu16 * temp_t6 under the own profile; per-statement pointer under -mips1\nown profile 1105 unchanged; -mips1 140 unchanged",
+  "by": "claude-haiku-179",
+  "created_at": 1798153124.3526552,
+  "score_before": 1105,
+  "score_after": 1105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76ebc270ff22b0ead25fb099af5787120feab3f81171625eead05e3880eb82bd"
+ },
+ {
+  "function": "func_8001CC50",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 140 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304562.990533,
+  "score_before": 900,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76ebc270ff22b0ead25fb099af5787120feab3f81171625eead05e3880eb82bd"
+ },
+ {
+  "function": "func_8001CC50",
+  "text": "Saved 770\u2192525 (store order and one-shot scope)\u2192100 (target copy to 0x158 rather than 0x150; restore -1 stores at 0x150 and 0x154)\u219245 (existing temporary_hoist). Remaining diff register-only. 220 all-family children did not improve; pinned Rust library unavailable per setup and fmt.rs invalid-digit panics occurred. Preserved do-while(0) scope.",
+  "by": "manual-0b960ded999e483d",
+  "created_at": 1798326368.219992,
+  "score_before": 525,
+  "score_after": 45,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76ebc270ff22b0ead25fb099af5787120feab3f81171625eead05e3880eb82bd"
  }
 ]
