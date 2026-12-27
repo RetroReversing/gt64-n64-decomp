@@ -15803,14 +15803,6 @@
   "score_after": null
  },
  {
-  "function": "func_801ADE00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Profile: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Best 3000 (55.2%) with extern symbols: `extern u8 *D_800DB5D0; extern s16 D_800E884C; extern u16 D_800E884E; extern u8 D_8015FD68, D_8015FD6B;` and `s32 var_v1` (s16 var_v1 adds sll/sra pairs the target lacks). Body: func_8000E04C((void*)0x801C0E88); if (D_800E884C == 1) { var = ((D_8015FD6B or D_8015FD68 by D_800E884E < 3) + 1) >> 2) + 0x82; *(s16*)(D_800DB5D0+0x76) = var; D_800DB5D0[0x118] |= 0x80; } else if (==4 || ==5) { same with D_8015FD68 }; *(s32*)D_800DB5D0 = 0x801ADF0C. Raw-constant version scored 2490 (62.8%): the 0x800E pointer loads diverge there, so the symbol version is better on the pointer side. Remaining diff: register allocation and the 0x800E/0x800F/0x8016 lui placement, and the target's 0x118 store uses lbu/ori/sb with the base in v0 (ours uses addiu v0, 0x118). Next step: keep the symbol version, write the 0x118 store as a separate pointer local (u8 *p = D_800DB5D0 + 0x118 ... or *(u8*)(p) with p = (s8*)D_800DB5D0 reloaded), and check the ordering of the two lui 0x800F loads for the D_800E884E read.",
-  "by": "claude-haiku-178",
-  "created_at": 1798098897.254745,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_801B0CA4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: session stopped after six claims. Profile to try first: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target is mips1; this matched the f64 stores in func_801AD44C at 85%).",
   "by": "claude-haiku-178",
@@ -17409,15 +17401,6 @@
   "score_before": 6540,
   "score_after": 4605,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:634b9e43bed790ea77ca6ed390c652af126596fff3e42310763126bfd8c53c47"
- },
- {
-  "function": "func_801ADE00",
-  "text": "Profile probe: the attempt kept under another profile scores 2490 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 4435 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127461.668569,
-  "score_before": 4435,
-  "score_after": 2490,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:895c04de3940d0191c54fec2681a8956c38760562fe8cc1864c3bff02037603b"
  },
  {
   "function": "func_8003449C",
@@ -20164,14 +20147,6 @@
   "score_after": 4050
  },
  {
-  "function": "func_801ADE00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (checked with try_compiler). Best so far: score 1650 (75.4%), with these changes to the saved C: extern symbols D_801C0E88 (for the 0x801C0E88 arg), D_800DB5D0 (extern u8 *, loaded through the symbol) and L_801ADF0C (for the 0x801ADF0C store). The saved C scored 2490 there, and extern D_800DB5D0 alone scored 1700.\n\nStill differs (30 register rows, 10 operand rows):\n- Register choice: target uses $v0 for the lh of 0x800E884C and $t6 for the lhu of 0x800E884E; the candidate uses $t6 and $t7/$t8. The register rows follow from temp_v0/var_v1 lifetimes.\n- Target loads 0x800E884E with lhu, then compares < 3, using the same $t6 register; this order matches.\n- Operand rows: `lui $a0,0x801c; addiu $a0,0xe88` for the callee argument is in the right order but the candidate's first load differs.\n\nTried and judged (ido-5.3, same flags):\n- saved C: 2490\n- extern D_801C0E88 and D_800DB5D0: 1700\n- + extern L_801ADF0C: 1650 (best)\n- temp_v0 as s32 instead of s16 (with no (s32) casts on the >>2 terms): 1650 (no change)\n\nNext step: try moving the 0x800E884E < 3 test into its own temporary (`u16 mode = *(u16 *)0x800E884E;`) and see whether the lhu/lh register order changes; then try reversing the order of the two else-if branches.",
-  "by": "claude-haiku-179",
-  "created_at": 1798152692.359514,
-  "score_before": 4435,
-  "score_after": 4435
- },
- {
   "function": "func_801B8A08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler). Best so far: 4060 (74.6%), the saved C as it stands (no source change beyond the saved best). The saved best under its own profile is 9475.\n\nWhat still differs (24 operand rows, 2 reordered):\n- Symbol form: the target builds D_801C16D4 / D_801C1714 / D_800E8830 / D_800E8868 / D_801C1670 / D_8015FD64 / D_8015FC3A as plain lui+addiu literals, which is what the extern declarations already produce. The 'i' rows are a naming difference in the rendered text, not a real operand difference.\n- Real float differences: the target loads the 1.0 hi word with `lui $at,0x3ff0; mtc1 $at,$f23` at a different point than the candidate, and the candidate loads the 0x801CB090 double as lwc1 f21 then f20 in a different order than the target. The k value (D_801CB090 read as f64) is loaded in the loop prologue in the target.\n- Register rows: the target keeps $s1 = 0x8016 base for D_8015FC48+4, the candidate computes D_8015FC48[i] address differently (-0x3b4 offset from $s1).\n\nTried and judged: saved C under ido-5.3 -mips1 -O2: 4060. Not tried yet: the store form `D_8015FC48[i] = ...` as a pointer walk (`s32 *p = D_8015FC48 + 1`), and moving `v %= 1000` before the float compare.\n\nNext step: rewrite the store as a pointer walk over D_8015FC48 and compare under ido-5.3; check whether the f64 constant `k` should be read inside the if (r != 0.0f) block instead of hoisted.",
   "by": "claude-haiku-179",
@@ -20645,15 +20620,6 @@
   "score_before": 3715,
   "score_after": 3715,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7c2eac80d00a7cc3d1cc718f250a2baa08f6e0640905607c4ef74e552fe88cbd"
- },
- {
-  "function": "func_801ADE00",
-  "text": "Not matched. Under ido-5.3 -O2 -mips1 the best is 1650 (75.4%); under the recorded mips2 profile the same source is 2935. Remaining diffs are register allocation only: the target loads the mode halfword through $v0 (lui $v0,0x800f; lh $v0,-0x77b4($v0)), and it hoists &D_800DB5D0 (lui $a0,0x800e) before the mode branch so that $a0 is reused on both paths. Ours reloads it per branch. Renaming the locals (mode/temp_v0) did not change the score, so names are not the cause. The address forms already match once the D_ symbols are extern.",
-  "by": "claude-haiku-179",
-  "created_at": 1798153663.633281,
-  "score_before": 4435,
-  "score_after": 2935,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:895c04de3940d0191c54fec2681a8956c38760562fe8cc1864c3bff02037603b"
  },
  {
   "function": "func_801B3138",
@@ -22064,15 +22030,6 @@
   "score_before": 6540,
   "score_after": 4605,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:634b9e43bed790ea77ca6ed390c652af126596fff3e42310763126bfd8c53c47"
- },
- {
-  "function": "func_801ADE00",
-  "text": "Profile probe: this saved C scores 1650 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288446.617335,
-  "score_before": 2935,
-  "score_after": 1650,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:895c04de3940d0191c54fec2681a8956c38760562fe8cc1864c3bff02037603b"
  },
  {
   "function": "func_800433C8",
@@ -24739,15 +24696,6 @@
   "score_before": 1510,
   "score_after": 140,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:248c680d7e28ab7fc3063289009e677f464b62121784646c51082ae61485f2c9"
- },
- {
-  "function": "func_801ADE00",
-  "text": "Profile probe: this saved C scores 160 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1325 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304669.739634,
-  "score_before": 1325,
-  "score_after": 160,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:895c04de3940d0191c54fec2681a8956c38760562fe8cc1864c3bff02037603b"
  },
  {
   "function": "func_80044138",
@@ -28355,5 +28303,57 @@
   "score_before": 815,
   "score_after": 205,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45ad842c09b6f7dbd99531daa1c96fa58d1150590fc2f57e6dee1c21b4026cd9"
+ },
+ {
+  "function": "func_801ADE00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Profile: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Best 3000 (55.2%) with extern symbols: `extern u8 *D_800DB5D0; extern s16 D_800E884C; extern u16 D_800E884E; extern u8 D_8015FD68, D_8015FD6B;` and `s32 var_v1` (s16 var_v1 adds sll/sra pairs the target lacks). Body: func_8000E04C((void*)0x801C0E88); if (D_800E884C == 1) { var = ((D_8015FD6B or D_8015FD68 by D_800E884E < 3) + 1) >> 2) + 0x82; *(s16*)(D_800DB5D0+0x76) = var; D_800DB5D0[0x118] |= 0x80; } else if (==4 || ==5) { same with D_8015FD68 }; *(s32*)D_800DB5D0 = 0x801ADF0C. Raw-constant version scored 2490 (62.8%): the 0x800E pointer loads diverge there, so the symbol version is better on the pointer side. Remaining diff: register allocation and the 0x800E/0x800F/0x8016 lui placement, and the target's 0x118 store uses lbu/ori/sb with the base in v0 (ours uses addiu v0, 0x118). Next step: keep the symbol version, write the 0x118 store as a separate pointer local (u8 *p = D_800DB5D0 + 0x118 ... or *(u8*)(p) with p = (s8*)D_800DB5D0 reloaded), and check the ordering of the two lui 0x800F loads for the D_800E884E read.",
+  "by": "claude-haiku-178",
+  "created_at": 1798098897.254745,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_801ADE00",
+  "text": "Profile probe: the attempt kept under another profile scores 2490 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 4435 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127461.668569,
+  "score_before": 4435,
+  "score_after": 2490,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:895c04de3940d0191c54fec2681a8956c38760562fe8cc1864c3bff02037603b"
+ },
+ {
+  "function": "func_801ADE00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (checked with try_compiler). Best so far: score 1650 (75.4%), with these changes to the saved C: extern symbols D_801C0E88 (for the 0x801C0E88 arg), D_800DB5D0 (extern u8 *, loaded through the symbol) and L_801ADF0C (for the 0x801ADF0C store). The saved C scored 2490 there, and extern D_800DB5D0 alone scored 1700.\n\nStill differs (30 register rows, 10 operand rows):\n- Register choice: target uses $v0 for the lh of 0x800E884C and $t6 for the lhu of 0x800E884E; the candidate uses $t6 and $t7/$t8. The register rows follow from temp_v0/var_v1 lifetimes.\n- Target loads 0x800E884E with lhu, then compares < 3, using the same $t6 register; this order matches.\n- Operand rows: `lui $a0,0x801c; addiu $a0,0xe88` for the callee argument is in the right order but the candidate's first load differs.\n\nTried and judged (ido-5.3, same flags):\n- saved C: 2490\n- extern D_801C0E88 and D_800DB5D0: 1700\n- + extern L_801ADF0C: 1650 (best)\n- temp_v0 as s32 instead of s16 (with no (s32) casts on the >>2 terms): 1650 (no change)\n\nNext step: try moving the 0x800E884E < 3 test into its own temporary (`u16 mode = *(u16 *)0x800E884E;`) and see whether the lhu/lh register order changes; then try reversing the order of the two else-if branches.",
+  "by": "claude-haiku-179",
+  "created_at": 1798152692.359514,
+  "score_before": 4435,
+  "score_after": 4435
+ },
+ {
+  "function": "func_801ADE00",
+  "text": "Not matched. Under ido-5.3 -O2 -mips1 the best is 1650 (75.4%); under the recorded mips2 profile the same source is 2935. Remaining diffs are register allocation only: the target loads the mode halfword through $v0 (lui $v0,0x800f; lh $v0,-0x77b4($v0)), and it hoists &D_800DB5D0 (lui $a0,0x800e) before the mode branch so that $a0 is reused on both paths. Ours reloads it per branch. Renaming the locals (mode/temp_v0) did not change the score, so names are not the cause. The address forms already match once the D_ symbols are extern.",
+  "by": "claude-haiku-179",
+  "created_at": 1798153663.633281,
+  "score_before": 4435,
+  "score_after": 2935,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:895c04de3940d0191c54fec2681a8956c38760562fe8cc1864c3bff02037603b"
+ },
+ {
+  "function": "func_801ADE00",
+  "text": "Profile probe: this saved C scores 1650 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288446.617335,
+  "score_before": 2935,
+  "score_after": 1650,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:895c04de3940d0191c54fec2681a8956c38760562fe8cc1864c3bff02037603b"
+ },
+ {
+  "function": "func_801ADE00",
+  "text": "Profile probe: this saved C scores 160 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1325 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304669.739634,
+  "score_before": 1325,
+  "score_after": 160,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:895c04de3940d0191c54fec2681a8956c38760562fe8cc1864c3bff02037603b"
  }
 ]
