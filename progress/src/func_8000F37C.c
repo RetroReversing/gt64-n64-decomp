@@ -25,13 +25,13 @@ void func_8000F37C(void) {
             var_v0 += M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 2);
         } while (var_v0 < 0);
     }
-    temp_a0 = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 2);
-    var_t6 = var_v0 << 5;
+    do { temp_a0 = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 2); } while (0);
+    var_t6 = ((u16) var_v0) << 5;
     if (var_v0 >= (s32) temp_a0) {
         do {
             var_v0 -= temp_a0;
         } while (var_v0 >= (s32) temp_a0);
-        var_t6 = var_v0 << 5;
+        var_t6 = ((u16) var_v0) << 5;
     }
     M2C_FIELD(D_800DB5D0, s16 *, 0xB0) = var_t6;
 }
