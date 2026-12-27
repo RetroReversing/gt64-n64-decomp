@@ -259,9 +259,9 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80091BB0` | 3 | 12 bytes | 0 | 1: `func_800294C0` |
 | `S_D_80091BF8` | 3 | 12 bytes | 0 | 1: [func\_80029F8C](../src/main/func_80029F8C.c "[[func_80029F8C]]") |
 | `S_func_8002DFA8_arg0` | 3 | 968 bytes | 0 | 1: [func\_8002DFA8](../src/main/func_8002DFA8.c "[[func_8002DFA8]]") |
-| `S_D_80092D84` | 3 | 12 bytes | 0 | 1: [func\_800358D0](../progress/src/func_800358D0.c "[[func_800358D0]]") |
-| `S_D_80092D00` | 3 | 12 bytes | 0 | 1: [func\_800358D0](../progress/src/func_800358D0.c "[[func_800358D0]]") |
-| `S_D_80092D3C` | 3 | 12 bytes | 0 | 1: [func\_800358D0](../progress/src/func_800358D0.c "[[func_800358D0]]") |
+| `S_D_80092D84` | 3 | 12 bytes | 0 | 1: [func\_800358D0](../src/main/func_800358D0.c "[[func_800358D0]]") |
+| `S_D_80092D00` | 3 | 12 bytes | 0 | 1: [func\_800358D0](../src/main/func_800358D0.c "[[func_800358D0]]") |
+| `S_D_80092D3C` | 3 | 12 bytes | 0 | 1: [func\_800358D0](../src/main/func_800358D0.c "[[func_800358D0]]") |
 | `S_type2793` | 3 | 696 bytes | 0 | 1: `func_800377C0` |
 | `S_D_80093380` | 3 | 12 bytes | 0 | 1: `func_8003BD2C` |
 | `S_D_8009360C` | 3 | 10 bytes | 0 | 1: `func_8003CCCC` |
