@@ -6269,15 +6269,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0489607f1907a8f870119811eb1f0b43dad15044ad1c66ef1aff4e133873c96"
  },
  {
-  "function": "func_80034EBC",
-  "text": "Profile probe: this saved C scores 2884 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 14083 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950144.563942,
-  "score_before": 14083,
-  "score_after": 2884,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
- },
- {
   "function": "func_80035174",
   "text": "Profile probe: this saved C scores 34 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 8610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11616,14 +11607,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:296a270e98562e8440986c262d4cea90f41f9a7d69de6a6978024dc0c9e5f38b"
  },
  {
-  "function": "func_80034EBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the saved C scores 2884 (83.4%, the best). Switching the four 4x4 matrices (sp100, spC0, sp80, sp40) from s32 scalars to f32[16] arrays fixes the frame layout: target frame 0x148 with the matrices at 0x40/0x80/0xC0/0x100, and the array version puts them there too, but its frame is 0x150 because the extra f32 locals sp3C/sp38/sp34 and the loop counter stack differently. Its score is 4289 (worse). The target copies sp100 into sp40 with an unrolled-by-3 word loop (lw/sw at t9/t3 with +0xc stride, then -8/-4 offsets), not a 16-word loop, and the target loads the 0x60/0x68/0x70 doubles through f18/f19 with a different register order. Next step (untested): start from the saved 2884 C, change only the four matrix locals to f32[16] and copy sp100 into sp40 with a 12-byte-stride word copy (u32 pointers, 4 iterations of 3 words plus a final 4-word group), and keep the sp3C/sp38/sp34 locals at the bottom of the frame to get 0x148.",
-  "by": "claude-haiku-178",
-  "created_at": 1798054982.480675,
-  "score_before": 14083,
-  "score_after": 14083
- },
- {
   "function": "func_80009AA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Near match: a cleaned rewrite of the draft scores 1291 (92.6%) under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Key fixes: typedef s32 M2C_UNK, and Gfx as a union with words.w0/w1 writes in place of the draft's gRawWords/ _SHIFTL setup. Remaining diff: 50 regalloc rows; the target frame is 0xe8, ours 0xe0. Tried: sp90/sp50 as s32[16] arrays (same score, frame 0xe0); declaration order swapped (same score). Target spills the osVirtualToPhysical results to 0x4c and 0x48 and reloads them (ours use the 0x38 slot). Next step: make the two osVirtualToPhysical results go through separate locals so they get their own stack slots, which should add the missing 8 bytes of frame.",
   "by": "claude-haiku-179",
@@ -13289,14 +13272,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4bb330441657e37977cd7515d227802de2ba3ecaa9fd81b21af0ad7e15a051ef"
  },
  {
-  "function": "func_80034EBC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 the handoff's scalar-matrix C scores 2884. Changing the four 4x4 matrices to Mtx4 (typedef struct { f32 m[16]; }) and copying with `sp40 = sp100;` scores 622 (96.4%). Reordering the three float locals (sp34/sp38/sp3C) scores 618 (96.4%), the best. The remaining diff is stack layout: target frame 0x148 with matrices at 0x40/0x80/0xC0/0x100, ours at 0x48/0x88/0xC8/0x108, so our locals sit 8 bytes higher. The target's copy is an inlined 16-word lw/sw loop, which our struct copy matches. Next step: untested. Find the 8-byte extra below the matrices. Try moving the float locals into a struct or dropping the 8-byte pad that the (f64) casts on sp3C/sp38/sp34 create, e.g. by computing the f64 sum into a temporary before storing.\nMtx4 struct matrices, sp40 = sp100 copy, reordered float locals (ido-5.3 -mips1)\nscore 618 (96.4%), down from 2884",
-  "by": "claude-haiku-179",
-  "created_at": 1798058714.062387,
-  "score_before": 14083,
-  "score_after": 14083
- },
- {
   "function": "func_8000A7DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 (the handoff profile), the plain C from the handoff scores 8215. Replacing `*(s32 *)(D_8010FFCC + 0xC8) & 0xFFFF` with `*(u16 *)(D_8010FFCC + 0xC8)` scores 7490 (57.2%). That matches the target's lhu, so the change is real. Accessing the cursor through a `void **cur = &D_8010FFC8` pointer scores 10155 (worse). Remaining differences are register allocation around the cursor (target keeps %hi(D_8010FFC8) in $v1 and reuses it; ours uses $a0) and the target's frame of 0x28 with a spill at 4($sp) that ours lacks. Next step: untested. Keep the u16 read and try a single `s32 *cur_ptr` local that holds &D_8010FFC8 across the whole function, so the address is computed once into a register.\nu16 cast for the lhu field; void **cur pointer variant\nu16 version 7490 (from 8215); cur-pointer variant 10155 (worse)",
   "by": "claude-haiku-179",
@@ -14265,15 +14240,6 @@
   "created_at": 1798060649.405742,
   "score_before": 5948,
   "score_after": 5948
- },
- {
-  "function": "func_80034EBC",
-  "text": "Not matched. Under ido-5.3 -O2 -mips1 (try_compiler, not recorded) the Mtx4 version (f32 m[16] matrices, `sp40 = sp100;`, floats declared sp34/sp38/sp3C) scores 618 (96.4%). Remaining diff is a constant +8 stack offset on the matrices (target 0x100/0xc0/0x80/0x40, ours 0x108/0xc8/0x88/0x48). Moving the three f32 locals before the matrices gave 622 with a different offset pattern. Recorded under the function profile (-mips2): 12240, expected. Next step: find the 8-byte slot (probably the f64 temp from the (f32)(f64) casts) and keep it out of the frame below the matrices.",
-  "by": "claude-haiku-178",
-  "created_at": 1798060673.9795551,
-  "score_before": 14083,
-  "score_after": 12240,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
  },
  {
   "function": "func_8000A7DC",
@@ -19665,15 +19631,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0489607f1907a8f870119811eb1f0b43dad15044ad1c66ef1aff4e133873c96"
  },
  {
-  "function": "func_80034EBC",
-  "text": "Profile probe: this saved C scores 618 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 12240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127563.100799,
-  "score_before": 12240,
-  "score_after": 618,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
- },
- {
   "function": "func_80017A9C",
   "text": "Profile probe: this saved C scores 1422 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 6736 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24058,15 +24015,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aae187561ce389abe66539bef1645b4af86df2df54dc15c5191ef730c14ed13a"
  },
  {
-  "function": "func_80034EBC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3034 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 12209 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288581.491761,
-  "score_before": 12209,
-  "score_after": 3034,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
- },
- {
   "function": "func_80038C00",
   "text": "Profile probe: the attempt kept under another profile scores 4384 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 19924 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -27212,15 +27160,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0489607f1907a8f870119811eb1f0b43dad15044ad1c66ef1aff4e133873c96"
  },
  {
-  "function": "func_80034EBC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3034 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 11863 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305178.100422,
-  "score_before": 11863,
-  "score_after": 3034,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
- },
- {
   "function": "func_80042480",
   "text": "Profile probe: the attempt kept under another profile scores 2150 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 5873 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29527,15 +29466,6 @@
   "score_before": 7335,
   "score_after": 2255,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3171f5aa03ae51880863995c9235a2b53b3faadbbbc5bc3f85eb03d5ccc63aff"
- },
- {
-  "function": "func_80034EBC",
-  "text": "Profile probe: the attempt kept under another profile scores 618 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (49 functions of this project were built with it), the saved C scores 2730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798329218.172419,
-  "score_before": 2730,
-  "score_after": 618,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
  },
  {
   "function": "func_80000E18",
@@ -32114,15 +32044,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
  },
  {
-  "function": "func_80034EBC",
-  "text": "Saved 2730\u219224: four aligned 64-byte matrices, full 64-byte struct copy (target loop copies 15 words plus final), 8004CAE4 pointer ABI, target f64 input +8 not +12 and target output f64 +0x10/+0x18 rather than float halfwords. Target matrix offsets 0x40/0x80/0xc0/0x100 versus candidate +8; all 24 residual differences stack offsets and frame sizes match. Target requires proper aligned input/output double records and valid index. No profile change.",
-  "by": "manual-039230db5f8e4314",
-  "created_at": 1798350525.193845,
-  "score_before": 2730,
-  "score_after": 24,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
- },
- {
   "function": "func_8001519C",
   "text": "Saved 4954 to 1660: target copies 32 scoreboard bytes from D_801601F8 to D_80162D80+0x68, first ranking shift loads +0x3C into +0x44, uses three target format symbols, and shifts object field as u32. Used bounded eight-word array loop rather than cross-symbol pointer arithmetic. Remaining 137 vs 138 instructions mainly global-address staging and counter vs symbol-end loop. IDO 5.3 -O2 -mips1 unchanged.",
   "by": "manual-e7983f847268472d",
@@ -32561,5 +32482,84 @@
   "created_at": 1798345336.49218,
   "score_before": 1637,
   "score_after": 1637
+ },
+ {
+  "function": "func_80034EBC",
+  "text": "Profile probe: this saved C scores 2884 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 14083 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950144.563942,
+  "score_before": 14083,
+  "score_after": 2884,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
+ },
+ {
+  "function": "func_80034EBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the saved C scores 2884 (83.4%, the best). Switching the four 4x4 matrices (sp100, spC0, sp80, sp40) from s32 scalars to f32[16] arrays fixes the frame layout: target frame 0x148 with the matrices at 0x40/0x80/0xC0/0x100, and the array version puts them there too, but its frame is 0x150 because the extra f32 locals sp3C/sp38/sp34 and the loop counter stack differently. Its score is 4289 (worse). The target copies sp100 into sp40 with an unrolled-by-3 word loop (lw/sw at t9/t3 with +0xc stride, then -8/-4 offsets), not a 16-word loop, and the target loads the 0x60/0x68/0x70 doubles through f18/f19 with a different register order. Next step (untested): start from the saved 2884 C, change only the four matrix locals to f32[16] and copy sp100 into sp40 with a 12-byte-stride word copy (u32 pointers, 4 iterations of 3 words plus a final 4-word group), and keep the sp3C/sp38/sp34 locals at the bottom of the frame to get 0x148.",
+  "by": "claude-haiku-178",
+  "created_at": 1798054982.480675,
+  "score_before": 14083,
+  "score_after": 14083
+ },
+ {
+  "function": "func_80034EBC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 the handoff's scalar-matrix C scores 2884. Changing the four 4x4 matrices to Mtx4 (typedef struct { f32 m[16]; }) and copying with `sp40 = sp100;` scores 622 (96.4%). Reordering the three float locals (sp34/sp38/sp3C) scores 618 (96.4%), the best. The remaining diff is stack layout: target frame 0x148 with matrices at 0x40/0x80/0xC0/0x100, ours at 0x48/0x88/0xC8/0x108, so our locals sit 8 bytes higher. The target's copy is an inlined 16-word lw/sw loop, which our struct copy matches. Next step: untested. Find the 8-byte extra below the matrices. Try moving the float locals into a struct or dropping the 8-byte pad that the (f64) casts on sp3C/sp38/sp34 create, e.g. by computing the f64 sum into a temporary before storing.\nMtx4 struct matrices, sp40 = sp100 copy, reordered float locals (ido-5.3 -mips1)\nscore 618 (96.4%), down from 2884",
+  "by": "claude-haiku-179",
+  "created_at": 1798058714.062387,
+  "score_before": 14083,
+  "score_after": 14083
+ },
+ {
+  "function": "func_80034EBC",
+  "text": "Not matched. Under ido-5.3 -O2 -mips1 (try_compiler, not recorded) the Mtx4 version (f32 m[16] matrices, `sp40 = sp100;`, floats declared sp34/sp38/sp3C) scores 618 (96.4%). Remaining diff is a constant +8 stack offset on the matrices (target 0x100/0xc0/0x80/0x40, ours 0x108/0xc8/0x88/0x48). Moving the three f32 locals before the matrices gave 622 with a different offset pattern. Recorded under the function profile (-mips2): 12240, expected. Next step: find the 8-byte slot (probably the f64 temp from the (f32)(f64) casts) and keep it out of the frame below the matrices.",
+  "by": "claude-haiku-178",
+  "created_at": 1798060673.9795551,
+  "score_before": 14083,
+  "score_after": 12240,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
+ },
+ {
+  "function": "func_80034EBC",
+  "text": "Profile probe: this saved C scores 618 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 12240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127563.100799,
+  "score_before": 12240,
+  "score_after": 618,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
+ },
+ {
+  "function": "func_80034EBC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3034 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 12209 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288581.491761,
+  "score_before": 12209,
+  "score_after": 3034,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
+ },
+ {
+  "function": "func_80034EBC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3034 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 11863 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305178.100422,
+  "score_before": 11863,
+  "score_after": 3034,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
+ },
+ {
+  "function": "func_80034EBC",
+  "text": "Profile probe: the attempt kept under another profile scores 618 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (49 functions of this project were built with it), the saved C scores 2730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329218.172419,
+  "score_before": 2730,
+  "score_after": 618,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
+ },
+ {
+  "function": "func_80034EBC",
+  "text": "Saved 2730\u219224: four aligned 64-byte matrices, full 64-byte struct copy (target loop copies 15 words plus final), 8004CAE4 pointer ABI, target f64 input +8 not +12 and target output f64 +0x10/+0x18 rather than float halfwords. Target matrix offsets 0x40/0x80/0xc0/0x100 versus candidate +8; all 24 residual differences stack offsets and frame sizes match. Target requires proper aligned input/output double records and valid index. No profile change.",
+  "by": "manual-039230db5f8e4314",
+  "created_at": 1798350525.193845,
+  "score_before": 2730,
+  "score_after": 24,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
  }
 ]
