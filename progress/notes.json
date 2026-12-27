@@ -11053,15 +11053,6 @@
   "score_after": 5622
  },
  {
-  "function": "func_80008500",
-  "text": "Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul this source scores 1730 (85.5%). The for-loop with explicit index math replaced the m2c pointer-increment loop; the rest of the function is close. Remaining diff: the target saves only s0-s2 with a 0x48 frame and keeps sp+0x43 for the status byte; ours saves s0-s3 with a 0x50 frame, and the register assignment for the table bases differs. Next: try a pointer loop variable for D_800F1388 (status base) so it stays in one s-reg, or split the per-slot stores into a helper-free form.\n(The best attempt is now C that does what the game does, score 2265: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-178",
-  "created_at": 1798053601.0393028,
-  "score_before": 3822,
-  "score_after": 2265,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e36956f06bcc606cfbd0c6b64ef19807a8dff722cf232cc8bbd59e50110cbb8a"
- },
- {
   "function": "func_8003A6D8",
   "text": "Tried a plain f64 rewrite (cross-product denominator, offset vars, t/u quotients, combined range test). Scored 13667 at project flags (-mips2). Under -O2 -mips1 via compiler_experiments on revision 5f107f6cc162e2f2230f it scores 7407 (ido-7.1 and ido-5.3 agree), so the target is -mips1. Target frame is -0xd0 with about 18 double spills; candidate frame is -0x38, so spill/temporary structure is the main gap. Next step (untested): under -O2 -mips1, try the m2c draft's structure (products stored to named temporaries, t and u computed in separate statements) via compiler_experiments patches and compare frame size first.",
   "by": "claude-haiku-179",
@@ -19255,15 +19246,6 @@
   "score_before": 5636,
   "score_after": 3745,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4143866c474ed052a2193cb3c436321bdb5a8023f589747c983f97e3d253e941"
- },
- {
-  "function": "func_80008500",
-  "text": "Profile probe: this saved C scores 1730 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127531.0644212,
-  "score_before": 2265,
-  "score_after": 1730,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e36956f06bcc606cfbd0c6b64ef19807a8dff722cf232cc8bbd59e50110cbb8a"
  },
  {
   "function": "func_8003A6D8",
@@ -31266,5 +31248,23 @@
   "score_before": 820,
   "score_after": 200,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ab8919ca3481209ba6b7919ad588844ba75dbad70f43d4890db09563253e28c1"
+ },
+ {
+  "function": "func_80008500",
+  "text": "Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul this source scores 1730 (85.5%). The for-loop with explicit index math replaced the m2c pointer-increment loop; the rest of the function is close. Remaining diff: the target saves only s0-s2 with a 0x48 frame and keeps sp+0x43 for the status byte; ours saves s0-s3 with a 0x50 frame, and the register assignment for the table bases differs. Next: try a pointer loop variable for D_800F1388 (status base) so it stays in one s-reg, or split the per-slot stores into a helper-free form.\n(The best attempt is now C that does what the game does, score 2265: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-178",
+  "created_at": 1798053601.0393028,
+  "score_before": 3822,
+  "score_after": 2265,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e36956f06bcc606cfbd0c6b64ef19807a8dff722cf232cc8bbd59e50110cbb8a"
+ },
+ {
+  "function": "func_80008500",
+  "text": "Profile probe: this saved C scores 1730 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127531.0644212,
+  "score_before": 2265,
+  "score_after": 1730,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e36956f06bcc606cfbd0c6b64ef19807a8dff722cf232cc8bbd59e50110cbb8a"
  }
 ]
