@@ -4847,15 +4847,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
  },
  {
-  "function": "func_800135AC",
-  "text": "Profile probe: this saved C scores 610 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950083.0872252,
-  "score_before": 4590,
-  "score_after": 610,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
- },
- {
   "function": "_MakeMotorData",
   "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 2829 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (14 functions of this project were built with it), the saved C scores 4597 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9805,15 +9796,6 @@
   "score_before": 11270,
   "score_after": 6045,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:61baa3e60774e56de896ad6ae921b075cca9dc3949c47925016d0bc1b4da9443"
- },
- {
-  "function": "func_800135AC",
-  "text": "Not matched. Profile: the cleaned source (revision cbfd0b022a71, FIELD macros, sprintf/func_800015C0 externs, the same branch on D_800E886E) scores 610 (93.7%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler), but 4590 under the default -mips2 profile. Remaining under ido-5.3: 50 regalloc rows and one missing instruction in the else branch. The target rematerializes the constants 1 and 0xB per store (addiu $t8/$t1,$zero,...), while ours shares them. Target also has beq $t6,$at with one extra instruction before the branch. Next step (untested): write the second branch's stores with fresh constant expressions, or reorder the 0x58/0x5A/0x5C stores in the else branch, to get the extra addiu.\nclean FIELD-macro source under ido-5.3 -O2 -mips1 (try_compiler), 610\n610 under ido-5.3 -mips1; default profile 4590",
-  "by": "claude-haiku-179",
-  "created_at": 1798052234.5420501,
-  "score_before": 4590,
-  "score_after": 4590,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
  },
  {
   "function": "func_80037F1C",
@@ -17541,15 +17523,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
  },
  {
-  "function": "func_800135AC",
-  "text": "Profile probe: this saved C scores 610 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127497.235521,
-  "score_before": 4590,
-  "score_after": 610,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
- },
- {
   "function": "func_80019240",
   "text": "Profile probe: this saved C scores 1265 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22028,15 +22001,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:265d50944dfe9abbfc0769058051b32a3f8d3bfe67976b5806d8b2d05785326c"
  },
  {
-  "function": "func_800135AC",
-  "text": "Profile probe: this saved C scores 610 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288528.068539,
-  "score_before": 4590,
-  "score_after": 610,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
- },
- {
   "function": "func_801A4A98",
   "text": "Profile probe: this saved C scores 4165 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 6315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24738,15 +24702,6 @@
   "score_before": 2810,
   "score_after": 940,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9bbc3da2a63973432ad58240bd042f98e725fec603491a0bce55720ab3178ac3"
- },
- {
-  "function": "func_800135AC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 610 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304922.955765,
-  "score_before": 3030,
-  "score_after": 610,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
  },
  {
   "function": "func_8002A654",
@@ -28364,5 +28319,50 @@
   "score_before": 4916,
   "score_after": 1555,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d8e57633faca496c6b06c320a0466e368af5b15e46c16c7c72d08350a00b3287"
+ },
+ {
+  "function": "func_800135AC",
+  "text": "Profile probe: this saved C scores 610 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950083.0872252,
+  "score_before": 4590,
+  "score_after": 610,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
+ },
+ {
+  "function": "func_800135AC",
+  "text": "Not matched. Profile: the cleaned source (revision cbfd0b022a71, FIELD macros, sprintf/func_800015C0 externs, the same branch on D_800E886E) scores 610 (93.7%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler), but 4590 under the default -mips2 profile. Remaining under ido-5.3: 50 regalloc rows and one missing instruction in the else branch. The target rematerializes the constants 1 and 0xB per store (addiu $t8/$t1,$zero,...), while ours shares them. Target also has beq $t6,$at with one extra instruction before the branch. Next step (untested): write the second branch's stores with fresh constant expressions, or reorder the 0x58/0x5A/0x5C stores in the else branch, to get the extra addiu.\nclean FIELD-macro source under ido-5.3 -O2 -mips1 (try_compiler), 610\n610 under ido-5.3 -mips1; default profile 4590",
+  "by": "claude-haiku-179",
+  "created_at": 1798052234.5420501,
+  "score_before": 4590,
+  "score_after": 4590,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
+ },
+ {
+  "function": "func_800135AC",
+  "text": "Profile probe: this saved C scores 610 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127497.235521,
+  "score_before": 4590,
+  "score_after": 610,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
+ },
+ {
+  "function": "func_800135AC",
+  "text": "Profile probe: this saved C scores 610 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288528.068539,
+  "score_before": 4590,
+  "score_after": 610,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
+ },
+ {
+  "function": "func_800135AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 610 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304922.955765,
+  "score_before": 3030,
+  "score_after": 610,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
  }
 ]
