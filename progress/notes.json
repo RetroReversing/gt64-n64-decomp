@@ -7372,15 +7372,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d8410ee29da4073252a584f9a83b3d60f4f9d54ddc591a4f0fe0f65444d5ea0a"
  },
  {
-  "function": "func_800312C0",
-  "text": "Best 340 (85.8%); this is the 8-bit twin of func_80031260 (same structure, masks 0xFF and shifts 8). Only register differences remain: target keeps arg0-masked in $v1, arg1-masked in $a3, arg0 low byte in $a2 and arg1 low byte in $t0; candidate swaps $a2/$a3/$v1.\nTried: original draft 345; statement swap (kept 340); splitting mask and shift 340 (not in this twin); moving arg1 low byte first 350 (worse).\nNext step: check whether the original uses unsigned masks with a signed product (e.g. u32 arg types or a cast of the masked value), which would change the sra/multu operand registers; see get_repair_examples for the twin func_80031260.\n(The best attempt is now C that does what the game does, score 340: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-178",
-  "created_at": 1798040693.027178,
-  "score_before": 345,
-  "score_after": 340,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa2e44db4f9e4acc5f228f3848bc70e622f6b264a667e06b27c9f489bd6b0808"
- },
- {
   "function": "func_80031200",
   "text": "Best 90 (96.2%), not matched; saved best revision 15a15ae5d5cb9c23f289. All instruction operations match (multu/mflo/sll/addu structure); only register assignment differs. Best source: masked_a = arg0 & 0xFFFF0000; masked_b = arg1 & 0xFFFF0000; hi_b = (s32)masked_b >> 16; hi_a = (s32)masked_a >> 16; lo_a = arg0 & 0xFFFF; lo_b = arg1 & 0xFFFF; part1 = ((hi_a*hi_b)<<16) + (lo_a*hi_b); part2 = ((s32)(lo_a*lo_b)>>16) + (hi_a*lo_b); return part1+part2. Target registers: hi_a=$v1, hi_b=$a3, lo_a=$a2, lo_b=$t0. Tried: lo_b before lo_a (95), local_repairs on the 95 base (no gain, parameter_carriers families). Next step: try_local_repairs on 15a15ae5d5cb9c23f289 (its run was lost to a candidate change), or rename/reorder so lo_a is declared before hi_b.\nmasked-first staging; lo_b before lo_a; local repairs on the 95 base\nbest 90; swaps of lo_a/lo_b registers cost 5",
   "by": "claude-haiku-179",
@@ -28364,5 +28355,14 @@
   "score_before": 3675,
   "score_after": 310,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b25fd66b5beca3fc4d436769ee7c19e004b7d1dd556dce033ff3ab7cf759e18"
+ },
+ {
+  "function": "func_800312C0",
+  "text": "Best 340 (85.8%); this is the 8-bit twin of func_80031260 (same structure, masks 0xFF and shifts 8). Only register differences remain: target keeps arg0-masked in $v1, arg1-masked in $a3, arg0 low byte in $a2 and arg1 low byte in $t0; candidate swaps $a2/$a3/$v1.\nTried: original draft 345; statement swap (kept 340); splitting mask and shift 340 (not in this twin); moving arg1 low byte first 350 (worse).\nNext step: check whether the original uses unsigned masks with a signed product (e.g. u32 arg types or a cast of the masked value), which would change the sra/multu operand registers; see get_repair_examples for the twin func_80031260.\n(The best attempt is now C that does what the game does, score 340: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-178",
+  "created_at": 1798040693.027178,
+  "score_before": 345,
+  "score_after": 340,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fa2e44db4f9e4acc5f228f3848bc70e622f6b264a667e06b27c9f489bd6b0808"
  }
 ]
