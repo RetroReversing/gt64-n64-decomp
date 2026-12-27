@@ -5963,15 +5963,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b6013a5d0db0a13aa7ad99f7ec3560bcd477563f5d4ab1b0a4f2c35cbe43f476"
  },
  {
-  "function": "func_8001626C",
-  "text": "Profile probe: this saved C scores 2082 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950126.966683,
-  "score_before": 4030,
-  "score_after": 2082,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:82977e4c4681c293f9d1ed856c8607f12c6bdb7d409e54a03d8ab5257b698dcb"
- },
- {
   "function": "func_8000EF54",
   "text": "Profile probe: this saved C scores 4150 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 9985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11338,14 +11329,6 @@
   "score_after": 14865
  },
  {
-  "function": "func_8001626C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler, not recorded): the cleaned version scores 2422 (82.3%) with a fake u8 sp[256] array (frame 0x150); replacing it with u16 sp3C/sp38 and byte indexing (((u8*)&sp38)[temp_t2]) scores 2527 (81.6%), frame 0x50 vs target 0x40. Target copies D_8008EE2C into sp+0x3c through $at and D_8008EE30 into sp+0x38 (sh at 0x38 / 0x3c), with no extra stack slots. The sp34 = temp_t2 store is probably not in the original (remove it). Target also loads D_800DB5D4 = *(D_800DB5D0+0xC) into $a0 with a single store, then reads the 0x22 halfword. Next step: drop sp34 and sp[] entirely, copy sp3C/sp38 with a temporary (sh via $t0 = sp+0x3c), and recompile for the frame size.",
-  "by": "claude-haiku-179",
-  "created_at": 1798054210.225597,
-  "score_before": 4030,
-  "score_after": 4030
- },
- {
   "function": "func_8000C680",
   "text": "Not matched. Tried under ido-5.3 -O2 -mips1: saved draft 3259; struct rewrite 4845; struct rewrite with -1 held in a local across the second loop 4845 (no change). Under ido-7.1 the struct rewrite scored 6715 and the saved draft 5189. Target: 0x8 frame saving only $s0; the first loop keeps 0x400/0x800/2/4 in registers. Mine saves $s1 and uses a 0x10 frame. Next step: start from the saved draft under ido-5.3 and remove the extra callee-saved temp (the t1/t2 pair in the second loop), then check the frame size.\nstruct rewrite of both loops, with -1 in a local, under ido-5.3\n4845, unchanged from without the local; the struct rewrite is worse than the saved draft 3259",
   "by": "claude-haiku-178",
@@ -13211,14 +13194,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bd655bb9c274e44ddef196c2e68d71db314f2a7ecdc0213ebde43fe2edd1ba6c"
  },
  {
-  "function": "func_8001626C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the brief. Best known: 2422 (82.3%) under ido-5.3 -O2 -mips1 with the fake u8 sp[256] array (frame 0x150); u16 sp3C/sp38 with byte indexing scores 2527 (frame 0x50 vs target 0x40). Next step: make the local block 0x40 bytes (sp3C and sp38 as u16 at 0x3C/0x38 and a 4-byte index temp), then check the four func_8000CD84 call argument orders against the target.",
-  "by": "claude-haiku-178",
-  "created_at": 1798058365.378432,
-  "score_before": 4030,
-  "score_after": 4030
- },
- {
   "function": "func_8000A350",
   "text": "Not matched. Own profile: 7816 (42.5%), slightly better than the saved 7958. Under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the same explicit-locals source scores 3797 (72.1%). Remaining diff: the target does lui $v1 for D_8011BA38 and lui $t6 for D_8011A638 first, then the two stores, then loads D_8010FFCC; ours loads D_8010FFCC into s0 before the stores and saves s0 at 0x1c early. Under the own profile the float chain uses ldc1 for D_800AA628 where the target uses lwc1 pairs (bc1f), and the (s16) index casts add sll/sra pairs. Next step: remove the (s16) casts on the index (keep n and i as s32), and load D_8010FFCC only after the two D_8011BA38 stores.",
   "by": "claude-haiku-179",
@@ -14201,15 +14176,6 @@
   "score_before": 14865,
   "score_after": 14865,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
- },
- {
-  "function": "func_8001626C",
-  "text": "Next agent: remove the u8 sp[256] array entirely (it is what makes the frame 0x150). Keep sp3C and sp38 as u16 locals and index the table entry with a computed temp (the target reads sp3C via a shifted index). The sp[temp_t2 + 0x38] lookup in the second call is the one place a byte array is needed; try ((u8 *)&sp38)[...] or a single u16 index. Target frame 0x40 includes sp34 and the two halfwords.",
-  "by": "claude-haiku-178",
-  "created_at": 1798060510.2609742,
-  "score_before": 4030,
-  "score_after": 4030,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:82977e4c4681c293f9d1ed856c8607f12c6bdb7d409e54a03d8ab5257b698dcb"
  },
  {
   "function": "func_800230E0",
@@ -23688,15 +23654,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
  },
  {
-  "function": "func_8001626C",
-  "text": "Profile probe: this saved C scores 1687 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288540.6400561,
-  "score_before": 3500,
-  "score_after": 1687,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:82977e4c4681c293f9d1ed856c8607f12c6bdb7d409e54a03d8ab5257b698dcb"
- },
- {
   "function": "func_8000EF54",
   "text": "Profile probe: the attempt kept under another profile scores 3950 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 9985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31342,14 +31299,6 @@
   "score_after": 4799
  },
  {
-  "function": "func_8001626C",
-  "text": "Fidelity warning: saved source reads uninitialized sp[256] at sp+0x38+temp_t2; target indexes the initialized stack value corresponding to sp38. Corrected `*((u8 *)&sp38 + temp_t2)` with no volatile scored 1742 vs saved 1637 and was not submitted; index bounds remain unproven, so use a verified aggregate before trusting this. Proof score 1372 additionally inserts unsubstantiated volatile and is not saved.",
-  "by": "manual-2c41cac5677f4bd0",
-  "created_at": 1798345336.49218,
-  "score_before": 1637,
-  "score_after": 1637
- },
- {
   "function": "func_80044F44",
   "text": "Saved faithful 795 to 310 on active IDO 5.3 -O2 -mips1, attempt 395136999770. Original saved C advanced the argument after its last read, so the optimizer omitted the real cursor advance. Typed record computes offset A before the return-base pair, reads high B at cursor[4], advances by 5 and reads the low byte through *cursor. Negatively indexed forms and late base-pair staging were worse. Reversing the commutative spelling of the base-pair addition aligns both byte read positions. Official IDO 5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul trial 6ea9329a796d71e5a1e4 scores 115, with 25 target/candidate instructions and only 23 register rows. Active profile preserved.",
   "by": "manual-d3d7d2c51b0a4b3b",
@@ -32561,5 +32510,56 @@
   "created_at": 1798353532.804767,
   "score_before": 308,
   "score_after": 308
+ },
+ {
+  "function": "func_8001626C",
+  "text": "Profile probe: this saved C scores 2082 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950126.966683,
+  "score_before": 4030,
+  "score_after": 2082,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:82977e4c4681c293f9d1ed856c8607f12c6bdb7d409e54a03d8ab5257b698dcb"
+ },
+ {
+  "function": "func_8001626C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler, not recorded): the cleaned version scores 2422 (82.3%) with a fake u8 sp[256] array (frame 0x150); replacing it with u16 sp3C/sp38 and byte indexing (((u8*)&sp38)[temp_t2]) scores 2527 (81.6%), frame 0x50 vs target 0x40. Target copies D_8008EE2C into sp+0x3c through $at and D_8008EE30 into sp+0x38 (sh at 0x38 / 0x3c), with no extra stack slots. The sp34 = temp_t2 store is probably not in the original (remove it). Target also loads D_800DB5D4 = *(D_800DB5D0+0xC) into $a0 with a single store, then reads the 0x22 halfword. Next step: drop sp34 and sp[] entirely, copy sp3C/sp38 with a temporary (sh via $t0 = sp+0x3c), and recompile for the frame size.",
+  "by": "claude-haiku-179",
+  "created_at": 1798054210.225597,
+  "score_before": 4030,
+  "score_after": 4030
+ },
+ {
+  "function": "func_8001626C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the brief. Best known: 2422 (82.3%) under ido-5.3 -O2 -mips1 with the fake u8 sp[256] array (frame 0x150); u16 sp3C/sp38 with byte indexing scores 2527 (frame 0x50 vs target 0x40). Next step: make the local block 0x40 bytes (sp3C and sp38 as u16 at 0x3C/0x38 and a 4-byte index temp), then check the four func_8000CD84 call argument orders against the target.",
+  "by": "claude-haiku-178",
+  "created_at": 1798058365.378432,
+  "score_before": 4030,
+  "score_after": 4030
+ },
+ {
+  "function": "func_8001626C",
+  "text": "Next agent: remove the u8 sp[256] array entirely (it is what makes the frame 0x150). Keep sp3C and sp38 as u16 locals and index the table entry with a computed temp (the target reads sp3C via a shifted index). The sp[temp_t2 + 0x38] lookup in the second call is the one place a byte array is needed; try ((u8 *)&sp38)[...] or a single u16 index. Target frame 0x40 includes sp34 and the two halfwords.",
+  "by": "claude-haiku-178",
+  "created_at": 1798060510.2609742,
+  "score_before": 4030,
+  "score_after": 4030,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:82977e4c4681c293f9d1ed856c8607f12c6bdb7d409e54a03d8ab5257b698dcb"
+ },
+ {
+  "function": "func_8001626C",
+  "text": "Profile probe: this saved C scores 1687 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288540.6400561,
+  "score_before": 3500,
+  "score_after": 1687,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:82977e4c4681c293f9d1ed856c8607f12c6bdb7d409e54a03d8ab5257b698dcb"
+ },
+ {
+  "function": "func_8001626C",
+  "text": "Fidelity warning: saved source reads uninitialized sp[256] at sp+0x38+temp_t2; target indexes the initialized stack value corresponding to sp38. Corrected `*((u8 *)&sp38 + temp_t2)` with no volatile scored 1742 vs saved 1637 and was not submitted; index bounds remain unproven, so use a verified aggregate before trusting this. Proof score 1372 additionally inserts unsubstantiated volatile and is not saved.",
+  "by": "manual-2c41cac5677f4bd0",
+  "created_at": 1798345336.49218,
+  "score_before": 1637,
+  "score_after": 1637
  }
 ]
