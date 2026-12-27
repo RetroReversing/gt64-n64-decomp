@@ -15633,15 +15633,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a803bcd84123e3510d33e9e0713b5363fd557205db1f3153d2e6263672a1d61"
  },
  {
-  "function": "func_801A9DB8",
-  "text": "Not matched. Saved best 2965 uses literal addresses (func_801A2610(0x80162CE4,1), 0x80162CA0+0x18 halfword OR, 0x800DB5D0 pointer). Target uses symbol-style lui/addiu for 0x80162CE4 and 0x80162CA0, and for 0x800DB5D0 (lui 0x800E + addiu -0x4A30, then lw). Literal constants compile to ori or lui 0x800D, so they mismatch. Extern array symbols (D_80162CE4[], D_80162CA0[]) and extern void *D_800DB5D0 resolve through D_80162758+offset: scores 3595, worse. Second block (store 0x801C0520 at +0x108, call func_800017B4(0x4B80,0x4B8F,...)) also differs in ordering. Next step: find the project symbol name covering 0x80162CE4 and 0x800DB5D0 so the address is taken as a symbol; reload D_800DB5D0 per use instead of caching it.",
-  "by": "claude-haiku-178",
-  "created_at": 1798096971.159262,
-  "score_before": 2965,
-  "score_after": 2965,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f5034ab94938763d01ced7e01791b1bf57cdf956651ce905155c06b1fe07348d"
- },
- {
   "function": "func_801AEC00",
   "text": "Best 3690 (revision b5bbbf1239543ee4415a), not matched. Using raw addresses for globals plus declared function symbols for code pointers gets the lui/addiu pattern. Tried: nested != 0 layout (4630, worse); early return on the -4 guard (3690, no change); try_local_repairs families branch_orientation, guard_forward_jump, structured_backedge (none applicable). Remaining diff: target keeps the -4 guard as a plain forward bne with a non-hoisted delay slot (lui v0); ours emits bnel and moves lw ra into the call's shadow. Target's jal is followed by a nop, so the trailing epilogue may be tail-merged differently.\n(The best attempt is now C that does what the game does, score 3690: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-179",
@@ -16951,15 +16942,6 @@
   "score_before": 3645,
   "score_after": 2550,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
- },
- {
-  "function": "func_801A9DB8",
-  "text": "Profile probe: this saved C scores 2370 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 2765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127430.0645928,
-  "score_before": 2765,
-  "score_after": 2370,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f5034ab94938763d01ced7e01791b1bf57cdf956651ce905155c06b1fe07348d"
  },
  {
   "function": "func_801AA22C",
@@ -24587,15 +24569,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
  },
  {
-  "function": "func_801A9DB8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2570 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2965 under its own settings (the saved C: 1845); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304578.322176,
-  "score_before": 1845,
-  "score_after": 2570,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f5034ab94938763d01ced7e01791b1bf57cdf956651ce905155c06b1fe07348d"
- },
- {
   "function": "func_8001E7A4",
   "text": "Profile probe: the attempt kept under another profile scores 152 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 1195 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29717,15 +29690,6 @@
   "handoff_inputs": "fc59a00b44bfc0528d59c9b0fc7ea9b06e4238bce361c10cc263e75e5d085ba9:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:663ef1e7d644f87857d23867218440d767b7ab5eb93549d212a361648b1615a2"
  },
  {
-  "function": "func_801A9DB8",
-  "text": "Saved 665\u2192210 by changing else-if to independent if: target checks sign a second time after positive block, which contains no call and leaves result unchanged. Remaining diff only address-load schedule: target loads overlay flags base in blez delay slot then D_800DB5D0 high half later; candidate does reverse. Inherited matched-sibling source uses overlay symbol casts and pointer/integer warnings.",
-  "by": "manual-eefcd327188447c1",
-  "created_at": 1798336439.193663,
-  "score_before": 665,
-  "score_after": 210,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f5034ab94938763d01ced7e01791b1bf57cdf956651ce905155c06b1fe07348d"
- },
- {
   "function": "func_800229D4",
   "text": "App saved faithful 545\u2192532 under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, attempt 395136999544. Saved source has matched two-argument func_80021A58(s32,s32), variadic sprintf with target format symbols D_800AAAE8/D_800AAAF4/D_800AAAFC/D_800AAB00, real callback pointers, typed display/state table fields, and defined wraparound for the signed delta. Removed unused padding and unnecessary volatile qualifier. A diagnostic score 365 leaves the fabricated third time-helper argument and padding/volatile. Remaining faithful differences begin with 0x28 frame versus 0x30 and A1/A0/A2 allocation shifts in the time comparison, plus an extra copy into a0 before the positive branch formatter. The typed and raw-offset source, condition split after loading the first time, scoped locals and named text destinations tie at 532. Replacing direct shared pointer forwarding with a local read scores 1077, and loading the first time unconditionally scores 1227. Exact still open.",
   "by": "manual-78442aec75f1456e",
@@ -30824,5 +30788,41 @@
   "score_before": 1945,
   "score_after": 1495,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
+ },
+ {
+  "function": "func_801A9DB8",
+  "text": "Not matched. Saved best 2965 uses literal addresses (func_801A2610(0x80162CE4,1), 0x80162CA0+0x18 halfword OR, 0x800DB5D0 pointer). Target uses symbol-style lui/addiu for 0x80162CE4 and 0x80162CA0, and for 0x800DB5D0 (lui 0x800E + addiu -0x4A30, then lw). Literal constants compile to ori or lui 0x800D, so they mismatch. Extern array symbols (D_80162CE4[], D_80162CA0[]) and extern void *D_800DB5D0 resolve through D_80162758+offset: scores 3595, worse. Second block (store 0x801C0520 at +0x108, call func_800017B4(0x4B80,0x4B8F,...)) also differs in ordering. Next step: find the project symbol name covering 0x80162CE4 and 0x800DB5D0 so the address is taken as a symbol; reload D_800DB5D0 per use instead of caching it.",
+  "by": "claude-haiku-178",
+  "created_at": 1798096971.159262,
+  "score_before": 2965,
+  "score_after": 2965,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f5034ab94938763d01ced7e01791b1bf57cdf956651ce905155c06b1fe07348d"
+ },
+ {
+  "function": "func_801A9DB8",
+  "text": "Profile probe: this saved C scores 2370 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 2765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127430.0645928,
+  "score_before": 2765,
+  "score_after": 2370,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f5034ab94938763d01ced7e01791b1bf57cdf956651ce905155c06b1fe07348d"
+ },
+ {
+  "function": "func_801A9DB8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2570 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2965 under its own settings (the saved C: 1845); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304578.322176,
+  "score_before": 1845,
+  "score_after": 2570,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f5034ab94938763d01ced7e01791b1bf57cdf956651ce905155c06b1fe07348d"
+ },
+ {
+  "function": "func_801A9DB8",
+  "text": "Saved 665\u2192210 by changing else-if to independent if: target checks sign a second time after positive block, which contains no call and leaves result unchanged. Remaining diff only address-load schedule: target loads overlay flags base in blez delay slot then D_800DB5D0 high half later; candidate does reverse. Inherited matched-sibling source uses overlay symbol casts and pointer/integer warnings.",
+  "by": "manual-eefcd327188447c1",
+  "created_at": 1798336439.193663,
+  "score_before": 665,
+  "score_after": 210,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f5034ab94938763d01ced7e01791b1bf57cdf956651ce905155c06b1fe07348d"
  }
 ]
