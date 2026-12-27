@@ -3812,15 +3812,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:af2496917a26bd3b6b7cd46e61136be5072ad425a24042714433ce45771ec6c3"
  },
  {
-  "function": "func_800259FC",
-  "text": "Profile probe: this saved C scores 269 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1179 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950017.4089322,
-  "score_before": 1179,
-  "score_after": 269,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
- },
- {
   "function": "func_80036AEC",
   "text": "Profile probe: this saved C scores 117 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 712 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8805,15 +8796,6 @@
   "created_at": 1798047483.971122,
   "score_before": 4910,
   "score_after": 4910
- },
- {
-  "function": "func_800259FC",
-  "text": "Default ido-7.1 -mips2: best 1012 (80%). Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: 102 (98.0%), not saved. Source: temp_a1 = (s8*)&D_80160950 + arg0*0x14; temp_v0 = *(s16*)(temp_a1+0x10); if (temp_v0 == 0) { temp_v1 = (s8*)D_80161F58 + arg0*8; temp_t0 = *(s32*)(temp_v1+4); *(s32*)(temp_a1+8) = temp_t0; if (temp_t0 != 0) { temp_a2 = *(&D_80161D50 + D_80161F50); D_80161F50 = (D_80161F50+1)&0x7F; *(s32*)temp_a1 = temp_a2; *(s32*)(temp_a1+4) = *(s32*)temp_v1; *(s32*)(temp_a1+0xC) = *(s32*)temp_v1 - D_80161F5C; func_80001900(temp_a1); *(s16*)(temp_a1+0x10) += 1; } } else { *(s16*)(temp_a1+0x10) = temp_v0 + 1; }. The func_80001900 arg is void* (s32 cast was not needed). Remaining: frame 0x30 vs target 0x20 (the same frame excess as func_800258A0; the spill at 0x18 matches), and register allocation (target loads temp_t0 into t0 and the D_80161F5C/value pair in t7/t6). Declaration order of temp_a1/temp_v1 made no difference. Next step: try `*(s32*)(temp_v1+0)` read once into a local before the D_80161F50 block, and check whether the extra frame space goes away when the arg is passed through a non-void pointer local.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed without changes. Previous session: ido-7.1 -mips1 -woff 649,838,712 reached 102 (98%) with the source in the earlier notes (void* arg, temp_a1/temp_v1 as s8 pointer arithmetic). Still unresolved: frame 0x30 vs target 0x20 and register allocation of temp_t0/D_80161F5C. Next step: try the frame fix that worked for func_80036AEC (drop unused temporaries, check where the extra 0x10 comes from), then the regalloc reorder listed earlier.",
-  "by": "claude-haiku-178",
-  "created_at": 1798047511.9573078,
-  "score_before": 1179,
-  "score_after": 1012,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
  },
  {
   "function": "func_80030024",
@@ -17215,15 +17197,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e848b5365d56462edc5873ffaebe2453f87216357415a0182f03301f42cca3b7"
  },
  {
-  "function": "func_800259FC",
-  "text": "Profile probe: this saved C scores 102 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1012 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127434.1165068,
-  "score_before": 1012,
-  "score_after": 102,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
- },
- {
   "function": "func_8003BF7C",
   "text": "Profile probe: this saved C scores 430 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 940 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22136,15 +22109,6 @@
   "score_before": 3088,
   "score_after": 272,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:055e3e6073878465750b528e6d1fd3b26726db704b2d7c534a48457584aae717"
- },
- {
-  "function": "func_800259FC",
-  "text": "Profile probe: this saved C scores 102 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1012 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288401.317735,
-  "score_before": 1012,
-  "score_after": 102,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
  },
  {
   "function": "func_80042118",
@@ -27915,15 +27879,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63214846d61915cdbb8f971ace356b906839b90619b25f0d3c342227fd0348c0"
  },
  {
-  "function": "func_800259FC",
-  "text": "Improved 102 to 2 under current IDO 5.3 -O2 -mips1 with existing stored_temp_reread and symbol_address_local families. Sole remaining diff is stack frame adjustment 0x30 versus target 0x20 (entry and exit); spill is correct. Focused spill_normalization/stack_padding generated no children. Inlining temp_a2 at its store scored 229, frame unchanged with extra load and register differences. -g3 -O2 trial scored 671. Proof hit 400 cap with 353 children unjudged; best source saved by app, no profile change.",
-  "by": "manual-180611a75fe8469d",
-  "created_at": 1798324389.128478,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
- },
- {
   "function": "func_80031948",
   "text": "Reconfirmed retained alternate candidate at score 55 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Current-profile saved score is 3788. The retained routine multiplies 4x4 f64 matrices at temp+0x18, stores each of the three partial sum updates, preserves the original term order, then copies temporary result to arg3 and arg0. The target's paired lwc1/swc1, 0xa0 frame, output copies, and loop control all match. Only eleven FP-register rows differ: the first accumulation target add.d f6,f4,f18 uses the reloaded cell as left operand, candidate f6,f18,f4; second and third target reload cell into f4/f5 and add with it on the left, while candidate reloads into f18/f19 and f16/f17 respectively and uses the product on the left. The existing all-family proof judged 149 variants and stayed 55. Compound all/first/last scored 120/70/95, product local for all/first 137/117, and separate row pointers >9400. Explicit same-type casts, a typed right matrix and typed destinations stayed 55. No improvement or profile application. Next lead: identify the codegen operand evaluation rule by taking a ugen listing under IDO 5.3 when the profile can be selected, then try a faithful per-accumulation expression that preserves the target reload and add operand order without changing arithmetic association.",
   "by": "manual-e7a0438b4c4a4c54",
@@ -31275,5 +31230,50 @@
   "score_before": 6983,
   "score_after": 4015,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8107566636cc159edbac444a6cf58d2adcaf4aa6374099a818dad82ad8398341"
+ },
+ {
+  "function": "func_800259FC",
+  "text": "Profile probe: this saved C scores 269 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1179 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950017.4089322,
+  "score_before": 1179,
+  "score_after": 269,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
+ },
+ {
+  "function": "func_800259FC",
+  "text": "Default ido-7.1 -mips2: best 1012 (80%). Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: 102 (98.0%), not saved. Source: temp_a1 = (s8*)&D_80160950 + arg0*0x14; temp_v0 = *(s16*)(temp_a1+0x10); if (temp_v0 == 0) { temp_v1 = (s8*)D_80161F58 + arg0*8; temp_t0 = *(s32*)(temp_v1+4); *(s32*)(temp_a1+8) = temp_t0; if (temp_t0 != 0) { temp_a2 = *(&D_80161D50 + D_80161F50); D_80161F50 = (D_80161F50+1)&0x7F; *(s32*)temp_a1 = temp_a2; *(s32*)(temp_a1+4) = *(s32*)temp_v1; *(s32*)(temp_a1+0xC) = *(s32*)temp_v1 - D_80161F5C; func_80001900(temp_a1); *(s16*)(temp_a1+0x10) += 1; } } else { *(s16*)(temp_a1+0x10) = temp_v0 + 1; }. The func_80001900 arg is void* (s32 cast was not needed). Remaining: frame 0x30 vs target 0x20 (the same frame excess as func_800258A0; the spill at 0x18 matches), and register allocation (target loads temp_t0 into t0 and the D_80161F5C/value pair in t7/t6). Declaration order of temp_a1/temp_v1 made no difference. Next step: try `*(s32*)(temp_v1+0)` read once into a local before the D_80161F50 block, and check whether the extra frame space goes away when the arg is passed through a non-void pointer local.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed without changes. Previous session: ido-7.1 -mips1 -woff 649,838,712 reached 102 (98%) with the source in the earlier notes (void* arg, temp_a1/temp_v1 as s8 pointer arithmetic). Still unresolved: frame 0x30 vs target 0x20 and register allocation of temp_t0/D_80161F5C. Next step: try the frame fix that worked for func_80036AEC (drop unused temporaries, check where the extra 0x10 comes from), then the regalloc reorder listed earlier.",
+  "by": "claude-haiku-178",
+  "created_at": 1798047511.9573078,
+  "score_before": 1179,
+  "score_after": 1012,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
+ },
+ {
+  "function": "func_800259FC",
+  "text": "Profile probe: this saved C scores 102 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1012 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127434.1165068,
+  "score_before": 1012,
+  "score_after": 102,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
+ },
+ {
+  "function": "func_800259FC",
+  "text": "Profile probe: this saved C scores 102 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1012 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288401.317735,
+  "score_before": 1012,
+  "score_after": 102,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
+ },
+ {
+  "function": "func_800259FC",
+  "text": "Improved 102 to 2 under current IDO 5.3 -O2 -mips1 with existing stored_temp_reread and symbol_address_local families. Sole remaining diff is stack frame adjustment 0x30 versus target 0x20 (entry and exit); spill is correct. Focused spill_normalization/stack_padding generated no children. Inlining temp_a2 at its store scored 229, frame unchanged with extra load and register differences. -g3 -O2 trial scored 671. Proof hit 400 cap with 353 children unjudged; best source saved by app, no profile change.",
+  "by": "manual-180611a75fe8469d",
+  "created_at": 1798324389.128478,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
  }
 ]
