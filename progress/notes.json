@@ -2615,15 +2615,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:96092d3ac236b749b6dbdb6f8b75db1ef0c1d0cb35fc099965969331864f95cf"
  },
  {
-  "function": "func_80031ACC",
-  "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1505 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949979.002248,
-  "score_before": 1505,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ab7d9065e4560c607803dfe3580ba09f9e34c610cd7a20e0ead6cce5dd10242"
- },
- {
   "function": "func_800079C4",
   "text": "Profile probe: this saved C scores 270 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7316,15 +7307,6 @@
   "score_before": 315,
   "score_after": 270,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:687955f52612645232614dbdcf07fda0c2f1e1ab16f6e5204163ac015ced0a62"
- },
- {
-  "function": "func_80031ACC",
-  "text": "Best C is the m2c draft form (revision 8d4fa5b3aa6456949862, score 1505). Target is a Newton sqrt loop: early return 0.0 for arg0 <= 0, then do-while with a zero-guarded divide. Tried, not better: positive-case-first if (1965); ternary for the zero-guarded divide (1505, same). search_flags on the project profile: -O2 and -O3 both 1505; -O1 3145. try_compiler ido-5.3 -O2 -mips1 gives 400 with mismatch in the return path (target materializes 0.0 with two mtc1 $zero, not a mov). Target's branches are bc1f with unfilled nops, while ours emit bc1fl. Next step: untested, try a volatile-free zero constant local for the return 0.0 path, or try a local 'f64 zero = 0.0' so ido materializes it twice.\npositive-case-first if-structure; ternary for zero-guarded divide; search_flags; try_compiler ido-5.3 -mips1\npositive-first 1965 (worse); ternary 1505 (same); flags no gain; ido-5.3 400 (mismatch in return path)",
-  "by": "claude-haiku-178",
-  "created_at": 1798044644.98961,
-  "score_before": 1505,
-  "score_after": 1505,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ab7d9065e4560c607803dfe3580ba09f9e34c610cd7a20e0ead6cce5dd10242"
  },
  {
   "function": "func_800298B8",
@@ -15335,15 +15317,6 @@
   "score_before": 1725,
   "score_after": 185,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
- },
- {
-  "function": "func_80031ACC",
-  "text": "Profile probe: this saved C scores 400 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 1505 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127398.9333272,
-  "score_before": 1505,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ab7d9065e4560c607803dfe3580ba09f9e34c610cd7a20e0ead6cce5dd10242"
  },
  {
   "function": "func_80037368",
@@ -28400,5 +28373,32 @@
   "score_before": 585,
   "score_after": 585,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:649f443bfefe05870649d9f4e67f28fdd6c20b53cb1e84a068e589abaff67f7d"
+ },
+ {
+  "function": "func_80031ACC",
+  "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1505 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949979.002248,
+  "score_before": 1505,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ab7d9065e4560c607803dfe3580ba09f9e34c610cd7a20e0ead6cce5dd10242"
+ },
+ {
+  "function": "func_80031ACC",
+  "text": "Best C is the m2c draft form (revision 8d4fa5b3aa6456949862, score 1505). Target is a Newton sqrt loop: early return 0.0 for arg0 <= 0, then do-while with a zero-guarded divide. Tried, not better: positive-case-first if (1965); ternary for the zero-guarded divide (1505, same). search_flags on the project profile: -O2 and -O3 both 1505; -O1 3145. try_compiler ido-5.3 -O2 -mips1 gives 400 with mismatch in the return path (target materializes 0.0 with two mtc1 $zero, not a mov). Target's branches are bc1f with unfilled nops, while ours emit bc1fl. Next step: untested, try a volatile-free zero constant local for the return 0.0 path, or try a local 'f64 zero = 0.0' so ido materializes it twice.\npositive-case-first if-structure; ternary for zero-guarded divide; search_flags; try_compiler ido-5.3 -mips1\npositive-first 1965 (worse); ternary 1505 (same); flags no gain; ido-5.3 400 (mismatch in return path)",
+  "by": "claude-haiku-178",
+  "created_at": 1798044644.98961,
+  "score_before": 1505,
+  "score_after": 1505,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ab7d9065e4560c607803dfe3580ba09f9e34c610cd7a20e0ead6cce5dd10242"
+ },
+ {
+  "function": "func_80031ACC",
+  "text": "Profile probe: this saved C scores 400 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 1505 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127398.9333272,
+  "score_before": 1505,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ab7d9065e4560c607803dfe3580ba09f9e34c610cd7a20e0ead6cce5dd10242"
  }
 ]
