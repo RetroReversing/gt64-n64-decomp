@@ -71,7 +71,7 @@ void func_8002AF48(void) {
         func_8003D84C(3, entry->rate);
         active = D_8015FC30;
         if (!(active & 0x4000)) {
-            D_8015FC30 = (s16)(active | (1U << ((D_800DB5D0->index + 31U) & 31U)));
+            D_8015FC30 = (s16)(active | (1U << (D_800DB5D0->index - 1)));
         }
         index = D_800DB5D0->index;
         if (index == 1) {
