@@ -4829,15 +4829,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:713ca083684b4e62bc2a3011d2366c639bf99019e540a51e29414cd19c0bf4fb"
  },
  {
-  "function": "func_80031BD4",
-  "text": "Profile probe: this saved C scores 163 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2828 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950078.3409789,
-  "score_before": 2828,
-  "score_after": 163,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d1b2f7ccfdcedfa623be35cf921f6fa3cb62bc2950d4abcea0d9c8576fca9274"
- },
- {
   "function": "func_80029A4C",
   "text": "Profile probe: this saved C scores 1315 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2875 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9944,15 +9935,6 @@
   "score_before": 6601,
   "score_after": 4738,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
- },
- {
-  "function": "func_80031BD4",
-  "text": "Not matched. Target frame is 0x38 (saves s0/s1/ra, spills u16 a1 at 0x20, s16 at 0x22) and keeps &D_800DB5D0 in $s1, reloading pd via lw ($s1) per use. Our C (void **pd, folded constant address, f64 d local) builds 0x40 frame with lui/lw of D_800DB5D0 per use. Results: 72161adf source under ido-7.1: 4749; under ido-5.3 -mips1: 2555 (the earlier 163 did not reproduce). Adding local s16 t = pd->0x22 scored 5289 (ido-7.1) and 2925 (ido-5.3), both worse. Saved best 2828 is the m2c draft. Next step (untested): hold pd in a register-allocated local (for example via a volatile-free copy of the pointer loaded once) to get the $s1 pattern and the 0x38 frame.",
-  "by": "claude-haiku-179",
-  "created_at": 1798052131.419821,
-  "score_before": 2828,
-  "score_after": 2828,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d1b2f7ccfdcedfa623be35cf921f6fa3cb62bc2950d4abcea0d9c8576fca9274"
  },
  {
   "function": "func_80029C84",
@@ -17792,15 +17774,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:713ca083684b4e62bc2a3011d2366c639bf99019e540a51e29414cd19c0bf4fb"
  },
  {
-  "function": "func_80031BD4",
-  "text": "Profile probe: this saved C scores 163 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2828 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127492.2472079,
-  "score_before": 2828,
-  "score_after": 163,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d1b2f7ccfdcedfa623be35cf921f6fa3cb62bc2950d4abcea0d9c8576fca9274"
- },
- {
   "function": "func_801BEA8C",
   "text": "Profile probe: this saved C scores 4146 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5096 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24917,15 +24890,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:653816f1bff659d615f6f51962515a3956c45a5721dcfaff4e293d9d0c662e0b"
  },
  {
-  "function": "func_80031BD4",
-  "text": "Profile probe: the attempt kept under another profile scores 163 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 2688 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304824.246716,
-  "score_before": 2688,
-  "score_after": 163,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d1b2f7ccfdcedfa623be35cf921f6fa3cb62bc2950d4abcea0d9c8576fca9274"
- },
- {
   "function": "func_80024944",
   "text": "Profile probe: the attempt kept under another profile scores 315 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4020 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28364,5 +28328,41 @@
   "score_before": 1115,
   "score_after": 620,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c2f5befb110c566bdf5e82dbb8d7e8cfed2713b849e8308be0eea6cca8906ad"
+ },
+ {
+  "function": "func_80031BD4",
+  "text": "Profile probe: this saved C scores 163 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2828 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950078.3409789,
+  "score_before": 2828,
+  "score_after": 163,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d1b2f7ccfdcedfa623be35cf921f6fa3cb62bc2950d4abcea0d9c8576fca9274"
+ },
+ {
+  "function": "func_80031BD4",
+  "text": "Not matched. Target frame is 0x38 (saves s0/s1/ra, spills u16 a1 at 0x20, s16 at 0x22) and keeps &D_800DB5D0 in $s1, reloading pd via lw ($s1) per use. Our C (void **pd, folded constant address, f64 d local) builds 0x40 frame with lui/lw of D_800DB5D0 per use. Results: 72161adf source under ido-7.1: 4749; under ido-5.3 -mips1: 2555 (the earlier 163 did not reproduce). Adding local s16 t = pd->0x22 scored 5289 (ido-7.1) and 2925 (ido-5.3), both worse. Saved best 2828 is the m2c draft. Next step (untested): hold pd in a register-allocated local (for example via a volatile-free copy of the pointer loaded once) to get the $s1 pattern and the 0x38 frame.",
+  "by": "claude-haiku-179",
+  "created_at": 1798052131.419821,
+  "score_before": 2828,
+  "score_after": 2828,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d1b2f7ccfdcedfa623be35cf921f6fa3cb62bc2950d4abcea0d9c8576fca9274"
+ },
+ {
+  "function": "func_80031BD4",
+  "text": "Profile probe: this saved C scores 163 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2828 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127492.2472079,
+  "score_before": 2828,
+  "score_after": 163,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d1b2f7ccfdcedfa623be35cf921f6fa3cb62bc2950d4abcea0d9c8576fca9274"
+ },
+ {
+  "function": "func_80031BD4",
+  "text": "Profile probe: the attempt kept under another profile scores 163 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 2688 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304824.246716,
+  "score_before": 2688,
+  "score_after": 163,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d1b2f7ccfdcedfa623be35cf921f6fa3cb62bc2950d4abcea0d9c8576fca9274"
  }
 ]

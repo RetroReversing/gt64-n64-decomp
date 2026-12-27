@@ -1,4 +1,3 @@
-/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -52,29 +51,17 @@ typedef struct {
 } Rec_func_80031BD4_temp_v0;
 
 void func_80031BD4(void) {
-    s32 unksp22;
-    s32 sp24;
-    s32 sp20;
-    f64 temp_fv0;
-    f64 var_fv1;
+    u16 sp20;
     u16 temp_a1;
     u8 *temp_v0;
 
     temp_v0 = func_80031B90((((Rec_func_80031BD4_D_800DB5D0 *) D_800DB5D0)->m22));
     temp_a1 = (((Rec_func_80031BD4_temp_v0 *) temp_v0)->m2D4);
     sp20 = (s32) temp_a1;
-    func_80033050(temp_v0 + 0x200, temp_a1, M2C_FIELD((((Rec_func_80031BD4_temp_v0 *) temp_v0)->m0), u16 *, 2));
-    temp_fv0 = (((Rec_func_80031BD4_temp_v0 *) temp_v0)->m110);
-    if (temp_fv0 < 0.0) {
-        var_fv1 = -temp_fv0;
-    }
- else {
-        var_fv1 = temp_fv0;
-    }
-    if (var_fv1 > 10.0) {
+    func_80033050(temp_v0 + 0x200, (u16) (sp20), M2C_FIELD((((Rec_func_80031BD4_temp_v0 *) temp_v0)->m0), u16 *, 2));
+    if (((((Rec_func_80031BD4_temp_v0 *) temp_v0)->m110) < 0.0 ? -(((Rec_func_80031BD4_temp_v0 *) temp_v0)->m110) : (((Rec_func_80031BD4_temp_v0 *) temp_v0)->m110)) > 10.0) {
         (((Rec_func_80031BD4_D_800DB5D0 *) D_800DB5D0)->m170) = (s32) ((((Rec_func_80031BD4_D_800DB5D0 *) D_800DB5D0)->m170) | 0x100000);
-    }
- else {
+    } else {
         (((Rec_func_80031BD4_D_800DB5D0 *) D_800DB5D0)->m170) = (s32) ((((Rec_func_80031BD4_D_800DB5D0 *) D_800DB5D0)->m170) & 0xFFEFFFFF);
     }
     if (D_8015FC30 & (u16) (((Rec_func_80031BD4_D_800DB5D0 *) D_800DB5D0)->m22)) {
@@ -84,9 +71,8 @@ void func_80031BD4(void) {
     func_8003C4E0(temp_v0);
     func_8002F900(temp_v0);
     func_8003208C(temp_v0);
-    (((Rec_func_80031BD4_D_800DB5D0 *) D_800DB5D0)->m64) = (float) (*(float *) ((char *) temp_v0 + 0x3B8));
+    (((Rec_func_80031BD4_D_800DB5D0 *) D_800DB5D0)->m64) = (f32) (((Rec_func_80031BD4_temp_v0 *) temp_v0)->m3B8);
     func_80032874(temp_v0, 0x10000017);
-    sp24 = (s32) unksp22;
-    func_80042CCC(unksp22, (f32) (((Rec_func_80031BD4_temp_v0 *) temp_v0)->m168));
-    func_80043650(unksp22, (((Rec_func_80031BD4_D_800DB5D0 *) D_800DB5D0)->m16A));
+    func_80042CCC((s16) sp20, (f32) (((Rec_func_80031BD4_temp_v0 *) temp_v0)->m168));
+    func_80043650((s16) sp20, (((Rec_func_80031BD4_D_800DB5D0 *) D_800DB5D0)->m16A));
 }
