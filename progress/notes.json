@@ -2660,15 +2660,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6f1f5bf17887e8b62092c72ca727b3645dc9d47b08ceb74d102efa4aaa7b3f4c"
  },
  {
-  "function": "func_8001020C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 555 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 705 under its own settings (the saved C: 575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949981.559547,
-  "score_before": 575,
-  "score_after": 555,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5af8e673915a8b3e79b0b302fcbaafbc4d483f5604f765939b61f8886b144f85"
- },
- {
   "function": "func_80015728",
   "text": "Profile probe: this saved C scores 20 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7217,15 +7208,6 @@
   "score_before": 690,
   "score_after": 290,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d7274b9f917e6405d40f12b52f861f6912d69fcb36a25a36fd25b29bb43ff276"
- },
- {
-  "function": "func_8001020C",
-  "text": "Same shape as func_8000F8A4 (target stores -3 instead of -1 to 0x122 and calls func_8001028C). Hand-written direct-offset version scores 705 under the project profile (saved best 575 from the m2c draft; draft under -mips1 gives 555 for the F8A4 twin). try_local_repairs on revision 16f057bee153a76e097a: 6 variants, none better than 705 (record-struct 705; address temp 955; literal local 705; base-pointer alias 1220). Target keeps one lui $v1 for &D_800DB5D0 across all accesses and computes $a0 = &D_800DB5D4 right after the first load. Next step: untested, use the F8A4 mips1 draft (555) and the twin's result to decide the profile, then try the single-address form.\ndirect-offset version; local_repairs families (record struct, address temp, literal local, base alias)\n705 unchanged for the direct and record and literal variants; 955, 880 and 1220 for the others",
-  "by": "claude-haiku-178",
-  "created_at": 1798044758.46364,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5af8e673915a8b3e79b0b302fcbaafbc4d483f5604f765939b61f8886b144f85"
  },
  {
   "function": "func_80015728",
@@ -15085,15 +15067,6 @@
   "score_before": 2773,
   "score_after": 1874,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7e3c33ca01fd94d6caad3e6a16d87526772fc5808f468e548abda7f5c1bbcc96"
- },
- {
-  "function": "func_8001020C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 555 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 705 under its own settings (the saved C: 575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127400.042742,
-  "score_before": 575,
-  "score_after": 555,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5af8e673915a8b3e79b0b302fcbaafbc4d483f5604f765939b61f8886b144f85"
  },
  {
   "function": "func_800372E8",
@@ -28409,5 +28382,32 @@
   "score_before": 585,
   "score_after": 385,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8e9d10353a850cbec1f3d55547b77786312c37c86689c4f04a226feae275f1da"
+ },
+ {
+  "function": "func_8001020C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 555 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 705 under its own settings (the saved C: 575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949981.559547,
+  "score_before": 575,
+  "score_after": 555,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5af8e673915a8b3e79b0b302fcbaafbc4d483f5604f765939b61f8886b144f85"
+ },
+ {
+  "function": "func_8001020C",
+  "text": "Same shape as func_8000F8A4 (target stores -3 instead of -1 to 0x122 and calls func_8001028C). Hand-written direct-offset version scores 705 under the project profile (saved best 575 from the m2c draft; draft under -mips1 gives 555 for the F8A4 twin). try_local_repairs on revision 16f057bee153a76e097a: 6 variants, none better than 705 (record-struct 705; address temp 955; literal local 705; base-pointer alias 1220). Target keeps one lui $v1 for &D_800DB5D0 across all accesses and computes $a0 = &D_800DB5D4 right after the first load. Next step: untested, use the F8A4 mips1 draft (555) and the twin's result to decide the profile, then try the single-address form.\ndirect-offset version; local_repairs families (record struct, address temp, literal local, base alias)\n705 unchanged for the direct and record and literal variants; 955, 880 and 1220 for the others",
+  "by": "claude-haiku-178",
+  "created_at": 1798044758.46364,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5af8e673915a8b3e79b0b302fcbaafbc4d483f5604f765939b61f8886b144f85"
+ },
+ {
+  "function": "func_8001020C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 555 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 705 under its own settings (the saved C: 575); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127400.042742,
+  "score_before": 575,
+  "score_after": 555,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5af8e673915a8b3e79b0b302fcbaafbc4d483f5604f765939b61f8886b144f85"
  }
 ]
