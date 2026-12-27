@@ -3443,15 +3443,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:16102244da0a833252c8a0f45db5a1c76ece8e80d402af6fbdfc19fa049083f9"
  },
  {
-  "function": "func_8002C24C",
-  "text": "Profile probe: this saved C scores 95 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950008.202833,
-  "score_before": 945,
-  "score_after": 95,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8ec0c555e91f515c9c3cb4d8cb5417ef2e1b6e055575af0418a939539ca645b0"
- },
- {
   "function": "func_800380A0",
   "text": "Profile probe: this saved C scores 815 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8469,15 +8460,6 @@
   "score_before": 1455,
   "score_after": 1455,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1de754f6ee972d381c05c08faac445deaa925b336e69a0fdb012c6c51c22fe4e"
- },
- {
-  "function": "func_8002C24C",
-  "text": "Not matched. Best 945 (79%, revision 7a8eb45a9ae2bc58ce87). Source: `D->count -= 0x14D; if (D->count > 0) return; t9 = D->0xC; D_800DB5D4 = t9; t9->0x120 |= D->0x122 & 0xC00; D->count = (guRandom(&D_800DB5D0,&D_800DB5D4) + D_800E8830) & 0x27FF; D->count += 0x9C40; *(void**)D = func_8002C300;` (D = char* global D_800DB5D0). The only remaining real diff is the branch: target is a plain `bgtz $t8` with the ra reload in its delay slot, ours comes out `bgtzl` (branch-likely), and the target has two nops from load delays after the reload of D (lw v1,0($a0) then lw t8,0x1c(v1)). Both the `if (count <= 0) { ... }` and early-return forms give 945, and try_local_repairs had no applicable family. Next step: make the second read of D->count come from a fresh load of D (so ido keeps the two nops), or test whether a volatile-free re-read via a temp changes the branch to plain bgtz.\nearly-return form of the count<=0 check; if/else with the body after the branch; local repairs structured_backedge, guard_forward_jump, branch_orientation (none applicable)\nscore 945 unchanged; target keeps plain bgtz and two load-delay nops, ours is bgtzl",
-  "by": "claude-haiku-179",
-  "created_at": 1798046711.539006,
-  "score_before": 945,
-  "score_after": 945,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8ec0c555e91f515c9c3cb4d8cb5417ef2e1b6e055575af0418a939539ca645b0"
  },
  {
   "function": "func_800326EC",
@@ -16855,15 +16837,6 @@
   "score_before": 985,
   "score_after": 495,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:16102244da0a833252c8a0f45db5a1c76ece8e80d402af6fbdfc19fa049083f9"
- },
- {
-  "function": "func_8002C24C",
-  "text": "Profile probe: this saved C scores 95 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127425.059092,
-  "score_before": 945,
-  "score_after": 95,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8ec0c555e91f515c9c3cb4d8cb5417ef2e1b6e055575af0418a939539ca645b0"
  },
  {
   "function": "func_8002840C",
@@ -28355,5 +28328,32 @@
   "score_before": 945,
   "score_after": 95,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:97764140c5b4e87eff7f14433b57993c18d14f9ecd0459c3344ddff1689141e3"
+ },
+ {
+  "function": "func_8002C24C",
+  "text": "Profile probe: this saved C scores 95 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950008.202833,
+  "score_before": 945,
+  "score_after": 95,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8ec0c555e91f515c9c3cb4d8cb5417ef2e1b6e055575af0418a939539ca645b0"
+ },
+ {
+  "function": "func_8002C24C",
+  "text": "Not matched. Best 945 (79%, revision 7a8eb45a9ae2bc58ce87). Source: `D->count -= 0x14D; if (D->count > 0) return; t9 = D->0xC; D_800DB5D4 = t9; t9->0x120 |= D->0x122 & 0xC00; D->count = (guRandom(&D_800DB5D0,&D_800DB5D4) + D_800E8830) & 0x27FF; D->count += 0x9C40; *(void**)D = func_8002C300;` (D = char* global D_800DB5D0). The only remaining real diff is the branch: target is a plain `bgtz $t8` with the ra reload in its delay slot, ours comes out `bgtzl` (branch-likely), and the target has two nops from load delays after the reload of D (lw v1,0($a0) then lw t8,0x1c(v1)). Both the `if (count <= 0) { ... }` and early-return forms give 945, and try_local_repairs had no applicable family. Next step: make the second read of D->count come from a fresh load of D (so ido keeps the two nops), or test whether a volatile-free re-read via a temp changes the branch to plain bgtz.\nearly-return form of the count<=0 check; if/else with the body after the branch; local repairs structured_backedge, guard_forward_jump, branch_orientation (none applicable)\nscore 945 unchanged; target keeps plain bgtz and two load-delay nops, ours is bgtzl",
+  "by": "claude-haiku-179",
+  "created_at": 1798046711.539006,
+  "score_before": 945,
+  "score_after": 945,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8ec0c555e91f515c9c3cb4d8cb5417ef2e1b6e055575af0418a939539ca645b0"
+ },
+ {
+  "function": "func_8002C24C",
+  "text": "Profile probe: this saved C scores 95 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127425.059092,
+  "score_before": 945,
+  "score_after": 95,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8ec0c555e91f515c9c3cb4d8cb5417ef2e1b6e055575af0418a939539ca645b0"
  }
 ]
