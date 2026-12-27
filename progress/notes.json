@@ -2264,15 +2264,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:746d953d329e6d795c8396dd8530dcf3ff21371a4e176c191fde702705d344af"
  },
  {
-  "function": "func_80020104",
-  "text": "Profile probe: this saved C scores 55 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949946.665845,
-  "score_before": 350,
-  "score_after": 55,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:51dc0a200d4152d29e62b69897a448f0f6a1cf73cfee38b85fd3404aecac8262"
- },
- {
   "function": "func_80005F30",
   "text": "Profile probe: this saved C scores 535 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7550,15 +7541,6 @@
   "score_before": 640,
   "score_after": 515,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cae542115d32a9bc135efafcda52fd0c88e322d9ca748057a2407fc09ce73b02"
- },
- {
-  "function": "func_80020104",
-  "text": "Best 350 (76.6%): `if ((*(u8 *)((s8 *)D_800DB5D0 + 0x84) - 8) <= 0) { *(u8 *)((s8 *)D_800DB5D0 + 0x84) = 0; *(void (**)(void))D_800DB5D0 = func_8000172C; }`. Target: loads D once into v1 via a0=&D (lui/addiu a0), lui t6 for func_8000172C hoisted before the lbu, and reloads D via a0 for the store (lw t7,(a0)); the tail is `addiu v0,-8; bgtz v0`, so the comparison is on the subtraction. Ours: address in v1, `addiu t7,t6,-8; bgtz t7`, and the func address after the second load. Tried: `if (x<=8)` form (740), a local fn pointer hoisted before the if (350, no change), `void **pp = &D` (785, reloads the global each time). Next step (untested): keep the `&D` address in a register by writing the first load through a `void **` local and taking `*pp` only once, with the func constant placed in the then-block first.\nu8 compare forms, hoisted fn pointer, void ** pointer\n350 best; 740, 785 worse",
-  "by": "claude-haiku-179",
-  "created_at": 1798037610.750863,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:51dc0a200d4152d29e62b69897a448f0f6a1cf73cfee38b85fd3404aecac8262"
  },
  {
   "function": "func_80009000",
@@ -24378,15 +24360,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:865c04240db2f1932e5ca9fd65c4f64395081af0d856c5d49409e86ed198852b"
  },
  {
-  "function": "func_80020104",
-  "text": "Profile probe: this saved C scores 55 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304440.263969,
-  "score_before": 350,
-  "score_after": 55,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:51dc0a200d4152d29e62b69897a448f0f6a1cf73cfee38b85fd3404aecac8262"
- },
- {
   "function": "func_8002FE10",
   "text": "Profile probe: this saved C scores 260 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 370 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28355,5 +28328,32 @@
   "score_before": 1815,
   "score_after": 130,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0aa6d7737b469d30cf64829c2ecfd67cad1e054a1df44644d5f948a7f27af608"
+ },
+ {
+  "function": "func_80020104",
+  "text": "Profile probe: this saved C scores 55 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949946.665845,
+  "score_before": 350,
+  "score_after": 55,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:51dc0a200d4152d29e62b69897a448f0f6a1cf73cfee38b85fd3404aecac8262"
+ },
+ {
+  "function": "func_80020104",
+  "text": "Best 350 (76.6%): `if ((*(u8 *)((s8 *)D_800DB5D0 + 0x84) - 8) <= 0) { *(u8 *)((s8 *)D_800DB5D0 + 0x84) = 0; *(void (**)(void))D_800DB5D0 = func_8000172C; }`. Target: loads D once into v1 via a0=&D (lui/addiu a0), lui t6 for func_8000172C hoisted before the lbu, and reloads D via a0 for the store (lw t7,(a0)); the tail is `addiu v0,-8; bgtz v0`, so the comparison is on the subtraction. Ours: address in v1, `addiu t7,t6,-8; bgtz t7`, and the func address after the second load. Tried: `if (x<=8)` form (740), a local fn pointer hoisted before the if (350, no change), `void **pp = &D` (785, reloads the global each time). Next step (untested): keep the `&D` address in a register by writing the first load through a `void **` local and taking `*pp` only once, with the func constant placed in the then-block first.\nu8 compare forms, hoisted fn pointer, void ** pointer\n350 best; 740, 785 worse",
+  "by": "claude-haiku-179",
+  "created_at": 1798037610.750863,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:51dc0a200d4152d29e62b69897a448f0f6a1cf73cfee38b85fd3404aecac8262"
+ },
+ {
+  "function": "func_80020104",
+  "text": "Profile probe: this saved C scores 55 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304440.263969,
+  "score_before": 350,
+  "score_after": 55,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:51dc0a200d4152d29e62b69897a448f0f6a1cf73cfee38b85fd3404aecac8262"
  }
 ]

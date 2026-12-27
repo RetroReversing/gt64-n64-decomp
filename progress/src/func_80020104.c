@@ -20,7 +20,9 @@ extern void *D_800DB5D0;
 extern M2C_UNK func_8000172C;
 
 void func_80020104(void) {
-    if ((M2C_FIELD(D_800DB5D0, u8 *, 0x84) - 8) <= 0) {
+  int temp;
+    temp = M2C_FIELD(D_800DB5D0, u8 *, 0x84) - 8;
+    if (temp <= 0) {
         M2C_FIELD(D_800DB5D0, u8 *, 0x84) = 0U;
         M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8000172C;
     }
