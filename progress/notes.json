@@ -2723,15 +2723,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c74e3530c34803f68e51bf62a3f166386f21856d6402bcc646cc77577db0157a"
  },
  {
-  "function": "func_8003E390",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 510 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), the saved C scores 795 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949978.209665,
-  "score_before": 795,
-  "score_after": 510,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6a0d137e068a615fdbc0c4553d3e92ab4ad5d5a4fb84ca5dcb8fd561e933c303"
- },
- {
   "function": "func_8003837C",
   "text": "Profile probe: this saved C scores 30 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7811,15 +7802,6 @@
   "score_before": 145,
   "score_after": 145,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
- },
- {
-  "function": "func_8003E390",
-  "text": "Tried: s16 arg2 (725); s32 arg2 (365, best); (void)arg0 and an unused pad (no effect); void* arg0 (no effect). Remaining: target spills only a1 (0x1c) and a2 (0x20) in a 0x18 frame with no a0 spill; ours still spills a0 at 0x18. Next step (untested): find what makes ido skip the a0 spill, e.g. a different first-parameter type or a struct-pointer base for D_800DB5D0.",
-  "by": "claude-haiku-179",
-  "created_at": 1798044007.448313,
-  "score_before": 795,
-  "score_after": 365,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6a0d137e068a615fdbc0c4553d3e92ab4ad5d5a4fb84ca5dcb8fd561e933c303"
  },
  {
   "function": "func_80011178",
@@ -16372,15 +16354,6 @@
   "created_at": 1798127395.765043,
   "score_before": 1790,
   "score_after": 1225
- },
- {
-  "function": "func_8003E390",
-  "text": "Profile probe: this saved C scores 65 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127395.773663,
-  "score_before": 365,
-  "score_after": 65,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6a0d137e068a615fdbc0c4553d3e92ab4ad5d5a4fb84ca5dcb8fd561e933c303"
  },
  {
   "function": "func_80025340",
@@ -28355,5 +28328,32 @@
   "score_before": 805,
   "score_after": 45,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:04d4192793cc55c156f1e36ccf88aebb6e1aa3a3b0200271fd4f0459a8380bc5"
+ },
+ {
+  "function": "func_8003E390",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 510 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), the saved C scores 795 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949978.209665,
+  "score_before": 795,
+  "score_after": 510,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6a0d137e068a615fdbc0c4553d3e92ab4ad5d5a4fb84ca5dcb8fd561e933c303"
+ },
+ {
+  "function": "func_8003E390",
+  "text": "Tried: s16 arg2 (725); s32 arg2 (365, best); (void)arg0 and an unused pad (no effect); void* arg0 (no effect). Remaining: target spills only a1 (0x1c) and a2 (0x20) in a 0x18 frame with no a0 spill; ours still spills a0 at 0x18. Next step (untested): find what makes ido skip the a0 spill, e.g. a different first-parameter type or a struct-pointer base for D_800DB5D0.",
+  "by": "claude-haiku-179",
+  "created_at": 1798044007.448313,
+  "score_before": 795,
+  "score_after": 365,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6a0d137e068a615fdbc0c4553d3e92ab4ad5d5a4fb84ca5dcb8fd561e933c303"
+ },
+ {
+  "function": "func_8003E390",
+  "text": "Profile probe: this saved C scores 65 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127395.773663,
+  "score_before": 365,
+  "score_after": 65,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6a0d137e068a615fdbc0c4553d3e92ab4ad5d5a4fb84ca5dcb8fd561e933c303"
  }
 ]
