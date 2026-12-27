@@ -21,7 +21,7 @@ The compiler and flags each function is built with today. Matched functions are 
 | IDO 7.1 | `-O3 -G 0 -mips2 -32 -non_shared -Xcpluscomm -Wab,-r4300_mul -DNON_MATCHING` | 3: [func\_8004C7E4](../src/main/func_8004C7E4.c "[[func_8004C7E4]]"), [func\_8004CAE4](../src/main/func_8004CAE4.c "[[func_8004CAE4]]"), [func\_8004CD4C](../src/main/func_8004CD4C.c "[[func_8004CD4C]]") | 3 |
 | IDO 5.3 | `-O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul` | 2: [func\_800373E4](../src/main/func_800373E4.c "[[func_800373E4]]"), [func\_8003760C](../src/main/func_8003760C.c "[[func_8003760C]]") | 2 |
 | IDO 7.1 | `-O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712` | 2: [alResampleNew](../src/main/alResampleNew.c "[[alResampleNew]]"), [alEnvmixerNew](../src/main/alEnvmixerNew.c "[[alEnvmixerNew]]") | 2 |
-| IDO 7.1 NCC (C++) | `-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712` | 1: [func\_80046BC8](../progress/src/func_80046BC8.c "[[func_80046BC8]]") | 1 |
+| IDO 7.1 NCC (C++) | `-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712` | 1: [func\_80046BC8](../src/main/func_80046BC8.cpp "[[func_80046BC8]]") | 1 |
 | IDO 5.3 | `-O1 -mips2 -G 0 -non_shared -Xcpluscomm` | 1: [\_\_osPackEepReadData](../src/main/__osPackEepReadData.c "[[__osPackEepReadData]]") | 1 |
 | IDO 7.1 | `-G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -O1 -mips2 -32 -DNON_MATCHING` | 1: [setRspPcIfHalted](../src/main/setRspPcIfHalted.c "[[setRspPcIfHalted]]") | 1 |
 | IDO 5.3 | `-G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -O1 -mips2 -32 -DNON_MATCHING` | 1: [\_\_osLeoResume](../src/main/__osLeoResume.c "[[__osLeoResume]]") | 1 |
