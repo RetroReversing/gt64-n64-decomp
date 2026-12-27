@@ -2336,15 +2336,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ea99caafb48e7059dccac2f1592d63dd398351defb22d4bbb704a83d049566e3"
  },
  {
-  "function": "func_8002DAD4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949959.527761,
-  "score_before": 815,
-  "score_after": 205,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45ad842c09b6f7dbd99531daa1c96fa58d1150590fc2f57e6dee1c21b4026cd9"
- },
- {
   "function": "func_800363B0",
   "text": "Profile probe: this saved C scores 110 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 630 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7451,15 +7442,6 @@
   "score_before": 240,
   "score_after": 210,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9ebd51a0e06778f6e8719c7eb976aa24d0c753e5ca29249af539ee54c17169c3"
- },
- {
-  "function": "func_8002DAD4",
-  "text": "Target loads the global D_800AB340 as an f64 via two lwc1 (+4 into f12, +0 into f13), and loads field 0x188 as a double via lwc1 (+0x18C into f6, +0x188 into f7), then cvt.d.s of the float at 0x1AC into f14, jal func_800373E4, mul.d (field * result), mov.d. Tried: f64 global and ldc1 form (865, worse than saved 815). Saved best 815 is the m2c-style f32 draft, untouched.\nf64 global + ldc1 field deref\n865, worse than saved 815",
-  "by": "claude-haiku-179",
-  "created_at": 1798037989.9609768,
-  "score_before": 815,
-  "score_after": 815,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45ad842c09b6f7dbd99531daa1c96fa58d1150590fc2f57e6dee1c21b4026cd9"
  },
  {
   "function": "func_80031B90",
@@ -15952,15 +15934,6 @@
   "score_before": 545,
   "score_after": 350,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee663c0d227808a52ef83771c9cee86f84d0787bec9d4968c3682ad338bd3475"
- },
- {
-  "function": "func_8002DAD4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127371.40258,
-  "score_before": 815,
-  "score_after": 205,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45ad842c09b6f7dbd99531daa1c96fa58d1150590fc2f57e6dee1c21b4026cd9"
  },
  {
   "function": "func_800073C0",
@@ -28355,5 +28328,32 @@
   "score_before": 875,
   "score_after": 160,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63e27930f6da1c83c18db46dbf14430b94dff0cdb52db8bf083d8a640d68ff88"
+ },
+ {
+  "function": "func_8002DAD4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), the saved C scores 815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949959.527761,
+  "score_before": 815,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45ad842c09b6f7dbd99531daa1c96fa58d1150590fc2f57e6dee1c21b4026cd9"
+ },
+ {
+  "function": "func_8002DAD4",
+  "text": "Target loads the global D_800AB340 as an f64 via two lwc1 (+4 into f12, +0 into f13), and loads field 0x188 as a double via lwc1 (+0x18C into f6, +0x188 into f7), then cvt.d.s of the float at 0x1AC into f14, jal func_800373E4, mul.d (field * result), mov.d. Tried: f64 global and ldc1 form (865, worse than saved 815). Saved best 815 is the m2c-style f32 draft, untouched.\nf64 global + ldc1 field deref\n865, worse than saved 815",
+  "by": "claude-haiku-179",
+  "created_at": 1798037989.9609768,
+  "score_before": 815,
+  "score_after": 815,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45ad842c09b6f7dbd99531daa1c96fa58d1150590fc2f57e6dee1c21b4026cd9"
+ },
+ {
+  "function": "func_8002DAD4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127371.40258,
+  "score_before": 815,
+  "score_after": 205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45ad842c09b6f7dbd99531daa1c96fa58d1150590fc2f57e6dee1c21b4026cd9"
  }
 ]
