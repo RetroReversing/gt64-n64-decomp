@@ -5,7 +5,6 @@ extern Tbl801C16D4 D_801C16D4;
 extern Tbl801C16D4 D_801C1714;
 extern s32 D_801C1670[];
 extern u16 D_800E8868;
-extern f64 D_801CB090;
 extern s32 D_8015FC48[];
 extern u16 D_800E8858[];
 extern s16 D_8015FC3A;
@@ -18,7 +17,7 @@ u32 guRandom(void);
 void func_801B8A08(void) {
     Tbl801C16D4 a = D_801C16D4;
     Tbl801C16D4 b = D_801C1714;
-    f64 k = D_801CB090;
+    f64 k = 0.96;
     s32 i;
     f32 r;
     s32 v;

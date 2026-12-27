@@ -16263,15 +16263,6 @@
   "score_after": null
  },
  {
-  "function": "func_801B8A08",
-  "text": "Small-model attempt at func_801B8A08: 1 tries.\n  best 4060 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 4060 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 4365 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 9475 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 18311 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nNear-miss 4060 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul kept as compiler trial 518d576bf584e656e2ea (not applied).\nTwin of B87E4 (matched under ido-5.3 -mips1). Under mips1 a f64-local k = D_801CB090 is exact except as1 puts mtc1 1.0 (f23) after the k load (ROM has it first) - 1 ordering diff. A literal double would give that order but the judge says captured runtime banks do not agree at 0x801CB090.",
-  "by": "manual-49b788471ef34b16",
-  "created_at": 1798124616.694899,
-  "score_before": 9475,
-  "score_after": 9475,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7e2df764de84956f472bd923cded1c2f8e5cf7d03f88a5cb091eb79d718ed9"
- },
- {
   "function": "func_801AB3A4",
   "text": "Small-model attempt at func_801AB3A4: 1 tries.\n  best 6650 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 6650 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 7055 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 9415 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 32410 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nNear-miss 6650 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul kept as compiler trial b67305a5cb5d294610ce (not applied).\nHand-written from asm (ido-5.3 -mips1) 6650: frame and data exact; left: s-register assignment (x should be s6, y s4) and ROM does not constant-fold y=0x68/0x88 in the third loop.",
   "by": "manual-0338ed4464ac4be1",
@@ -19662,14 +19653,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:552e39436ac4cef84203adeba8492db25a79d30be2ae9a8b3d7e9cf1ade962e2"
  },
  {
-  "function": "func_801B8A08",
-  "text": "Profile probe: this saved C scores 4060 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 9475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127553.68662,
-  "score_before": 9475,
-  "score_after": 4060
- },
- {
   "function": "func_8000ECC4",
   "text": "Profile probe: this saved C scores 4690 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 9775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20813,14 +20796,6 @@
   "score_after": 4435
  },
  {
-  "function": "func_801B8A08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler). Best so far: 4060 (74.6%), the saved C as it stands (no source change beyond the saved best). The saved best under its own profile is 9475.\n\nWhat still differs (24 operand rows, 2 reordered):\n- Symbol form: the target builds D_801C16D4 / D_801C1714 / D_800E8830 / D_800E8868 / D_801C1670 / D_8015FD64 / D_8015FC3A as plain lui+addiu literals, which is what the extern declarations already produce. The 'i' rows are a naming difference in the rendered text, not a real operand difference.\n- Real float differences: the target loads the 1.0 hi word with `lui $at,0x3ff0; mtc1 $at,$f23` at a different point than the candidate, and the candidate loads the 0x801CB090 double as lwc1 f21 then f20 in a different order than the target. The k value (D_801CB090 read as f64) is loaded in the loop prologue in the target.\n- Register rows: the target keeps $s1 = 0x8016 base for D_8015FC48+4, the candidate computes D_8015FC48[i] address differently (-0x3b4 offset from $s1).\n\nTried and judged: saved C under ido-5.3 -mips1 -O2: 4060. Not tried yet: the store form `D_8015FC48[i] = ...` as a pointer walk (`s32 *p = D_8015FC48 + 1`), and moving `v %= 1000` before the float compare.\n\nNext step: rewrite the store as a pointer walk over D_8015FC48 and compare under ido-5.3; check whether the f64 constant `k` should be read inside the if (r != 0.0f) block instead of hoisted.",
-  "by": "claude-haiku-179",
-  "created_at": 1798152705.847981,
-  "score_before": 9475,
-  "score_after": 9475
- },
- {
   "function": "func_801B957C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler). Best so far: 6341 (71.9%), the saved C as it stands, no source change. Saved best under its own profile is 11811.\n\nWhat still differs:\n- Frame size: target sp -0x98, candidate sp -0xA8. The candidate keeps too many stack-resident values. The target's float spills sit at 0x40/0x44 (swc1 $f31/$f30) and the saved registers sit 8 bytes higher. Dropping or narrowing one local (candidates: `dbase` as a local f64 only inside the do-block, or `rate`/`r` as f32 locals reused) is the first thing to test; the frame size is a single measurable target.\n- Symbol form: the candidate's extern symbols emit the same lui/addiu as the target; those rows are naming only.\n- Float: the target loads D_801CB098/D_801CB09C with `lui $at,0x801d` + lwc1 at -0x4f68/-0x4f64, and loads the 0x4000/0x4059 constants with lui at. The candidate's double k order matches but its constant materialization is scheduled differently.\n\nNext step: remove `dbase` as a separate local (write `(f32) base` inline in the expression) and recompile under ido-5.3; if the frame becomes 0x98, then fix the float load order.",
   "by": "claude-haiku-179",
@@ -20861,14 +20836,6 @@
   "score_before": 15767,
   "score_after": 14741,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dc7b78673f61cf685942b6aed658bb238e50a53587f4f743434e796a5150f4e6"
- },
- {
-  "function": "func_801B8A08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: saved extern-symbol C scores 4060 (74.6%). Target uses literal lui 0x801c / 0x8016 / 0x800f offsets where it has %hi/%lo. A full literal-address rewrite (every global read as *(T *)0x... with the struct copies Tbl801C16D4 a = *(Tbl801C16D4 *)0x801C16D4) scores 3568 (77.7%): literal lui matches, but struct copies from a literal address emit ori instead of the target's addiu, and the f64 constant k loads in a different order (target: lui $at,0x3ff0 then mtc1 $at,$f23; lwc1 from lui 0x801d). Remaining diffs are regalloc and stack offsets (target frame 0xf8, mine 0x100).",
-  "by": "claude-haiku-178",
-  "created_at": 1798152812.705025,
-  "score_before": 9475,
-  "score_after": 9475
  },
  {
   "function": "func_801B7A88",
@@ -21336,15 +21303,6 @@
   "created_at": 1798153748.149647,
   "score_before": 4330,
   "score_after": 4330
- },
- {
-  "function": "func_801B8A08",
-  "text": "Not matched. Under ido-5.3 -O2 -mips1 (try_compiler, diagnostic) the extern-symbol C scores 4060 (74.6%). The literal-address version scores 3568. Under the function's own profile the saved C scores 9475, and that is where this claim's compile budget ran out. Tried this session (all ido-5.3, not recorded as attempts): (1) k read directly as D_801CB090 inside the if block instead of hoisted: 4659, frame drops to 0xe8 vs target 0xf8; (2) a local `f64 one = 1.0` in place of the literal: 4064, no real change. Remaining differences: (a) the target's frame is 0xf8, and it saves f20-f25 with swc1 (single-word saves); ours uses sdc1 and has 0x100; (b) the target loads the double 1.0 (lui $at,0x3ff0; mtc1 into f23, low word zero in f22) before it loads k (lwc1 f21/f20 from 0x801CB090/94), and ours loads k first; (c) the target's literal lui/addiu pairs (0x801c/0x16d4, 0x8016/-0x3b4) are rendered as %hi/%lo by the extern version; those are rendering only. Next step: try an 8-byte-smaller frame by moving the struct copies `a` and `b` into one local, or by making `a` and `b` a single array of two Tbl structs, then compare the order of the 1.0 and k loads under ido-5.3.",
-  "by": "claude-haiku-178",
-  "created_at": 1798153767.759291,
-  "score_before": 9475,
-  "score_after": 9475,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7e2df764de84956f472bd923cded1c2f8e5cf7d03f88a5cb091eb79d718ed9"
  },
  {
   "function": "func_8001AF4C",
@@ -24044,14 +24002,6 @@
   "score_before": 10467,
   "score_after": 2695,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b26d9fcee1f111677e9eb191c2f1cea8e2c76d64d7718a64fa53cdf117d63975"
- },
- {
-  "function": "func_801B8A08",
-  "text": "Profile probe: the attempt kept under another profile scores 3568 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 9475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288566.821694,
-  "score_before": 9475,
-  "score_after": 3568
  },
  {
   "function": "func_80042480",
@@ -27217,15 +27167,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:64b4a06499344e787f176763b328e9e4924d77958e33157f47368cbe770646d9"
  },
  {
-  "function": "func_801B8A08",
-  "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 6015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305111.668097,
-  "score_before": 6015,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7e2df764de84956f472bd923cded1c2f8e5cf7d03f88a5cb091eb79d718ed9"
- },
- {
   "function": "func_80028A78",
   "text": "Profile probe: the attempt kept under another profile scores 1770 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 6645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29952,14 +29893,6 @@
   "score_after": 280
  },
  {
-  "function": "func_801B8A08",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 200. Remaining mismatch is scheduling constant 1.0 double load versus global D_801CB090 double load; all-family proof scored 400 with 407 unjudged, no gain. IDO5.3 -g3 trial scored 490. No source edits applied.",
-  "by": "manual-35992aaa054d4098",
-  "created_at": 1798331155.815458,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "func_8001845C",
   "text": "Saved 185 from 230 at revision f024bfa67e33e0faa9a9 under existing IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Use a signed halfword local for the signed < 4 guard and cast it to u32 only in the switch; cases 1\u20133 and default are preserved for the full input range. Explicitly mask the shift count to five bits so it models MIPS SRAV even when the source count exceeds 31. The extra andi is the sole instruction addition. Removing that mask scores 85 but is diagnostic only because the C shift count can exceed 31. The remaining registers differ around global bases after func_800173EC. Target D_800DB5D0 base uses a2 and D_8015FC30 base uses a1, saved candidate uses a1 and v0. A named s16 before = D_8015FC30 followed by D_8015FC30 = before | 0x4000 fixes both base register classes and the selector but changes the halfword load to v0 instead of t3, shifting later temporary registers (190). Explicit call result stayed 185; local pointer staging scored 1285\u20134200, u16 cast on the switch 1110 and if-ladder 1615. Next try allocation evidence around the flag value itself while retaining the count mask and matched callbacks.",
   "by": "manual-019c904ca2ae463a",
@@ -30577,14 +30510,6 @@
   "score_before": 315,
   "score_after": 110,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:336644b1257fceb2ec969d42883385be71bb3c398beee1c073c26361c0688612"
- },
- {
-  "function": "func_801B8A08",
-  "text": "Reconfirmed saved active 200 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Four faithful FP literal/promotions (cast integer or float constant to f64, or explicitly cast r and use integer or float one) all produce the same 200 output. Moving k to a separate explicit assignment after declarations also ties 200. Three named double-one variants and explicit double delta staging each score 204 from four stack-offset rows. Loading k before the two table copies scores 847 and moves the copies. No profile or source changed. The only 200-point witness is in the entry block: target materializes high half of 1.0 into f23, then loads the two halves of k into f21/f20 while interleaving three independent lui. Candidate loads k first and moves the high 1.0 half into f23 after those lui. All arithmetic, ABI, loops and other instructions already align. Further work needs genuine evidence at the IDO pass that chooses the order of those independent entry loads.",
-  "by": "manual-563d1cc9c91c40b3",
-  "created_at": 1798337592.380315,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_80033794",
@@ -37084,5 +37009,80 @@
   "created_at": 1798378882.465264,
   "score_before": 45,
   "score_after": 45
+ },
+ {
+  "function": "func_801B8A08",
+  "text": "Small-model attempt at func_801B8A08: 1 tries.\n  best 4060 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\n  best 4060 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 4365 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 9475 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\n  best 18311 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712\nNear-miss 4060 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul kept as compiler trial 518d576bf584e656e2ea (not applied).\nTwin of B87E4 (matched under ido-5.3 -mips1). Under mips1 a f64-local k = D_801CB090 is exact except as1 puts mtc1 1.0 (f23) after the k load (ROM has it first) - 1 ordering diff. A literal double would give that order but the judge says captured runtime banks do not agree at 0x801CB090.",
+  "by": "manual-49b788471ef34b16",
+  "created_at": 1798124616.694899,
+  "score_before": 9475,
+  "score_after": 9475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7e2df764de84956f472bd923cded1c2f8e5cf7d03f88a5cb091eb79d718ed9"
+ },
+ {
+  "function": "func_801B8A08",
+  "text": "Profile probe: this saved C scores 4060 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 9475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127553.68662,
+  "score_before": 9475,
+  "score_after": 4060
+ },
+ {
+  "function": "func_801B8A08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler). Best so far: 4060 (74.6%), the saved C as it stands (no source change beyond the saved best). The saved best under its own profile is 9475.\n\nWhat still differs (24 operand rows, 2 reordered):\n- Symbol form: the target builds D_801C16D4 / D_801C1714 / D_800E8830 / D_800E8868 / D_801C1670 / D_8015FD64 / D_8015FC3A as plain lui+addiu literals, which is what the extern declarations already produce. The 'i' rows are a naming difference in the rendered text, not a real operand difference.\n- Real float differences: the target loads the 1.0 hi word with `lui $at,0x3ff0; mtc1 $at,$f23` at a different point than the candidate, and the candidate loads the 0x801CB090 double as lwc1 f21 then f20 in a different order than the target. The k value (D_801CB090 read as f64) is loaded in the loop prologue in the target.\n- Register rows: the target keeps $s1 = 0x8016 base for D_8015FC48+4, the candidate computes D_8015FC48[i] address differently (-0x3b4 offset from $s1).\n\nTried and judged: saved C under ido-5.3 -mips1 -O2: 4060. Not tried yet: the store form `D_8015FC48[i] = ...` as a pointer walk (`s32 *p = D_8015FC48 + 1`), and moving `v %= 1000` before the float compare.\n\nNext step: rewrite the store as a pointer walk over D_8015FC48 and compare under ido-5.3; check whether the f64 constant `k` should be read inside the if (r != 0.0f) block instead of hoisted.",
+  "by": "claude-haiku-179",
+  "created_at": 1798152705.847981,
+  "score_before": 9475,
+  "score_after": 9475
+ },
+ {
+  "function": "func_801B8A08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: saved extern-symbol C scores 4060 (74.6%). Target uses literal lui 0x801c / 0x8016 / 0x800f offsets where it has %hi/%lo. A full literal-address rewrite (every global read as *(T *)0x... with the struct copies Tbl801C16D4 a = *(Tbl801C16D4 *)0x801C16D4) scores 3568 (77.7%): literal lui matches, but struct copies from a literal address emit ori instead of the target's addiu, and the f64 constant k loads in a different order (target: lui $at,0x3ff0 then mtc1 $at,$f23; lwc1 from lui 0x801d). Remaining diffs are regalloc and stack offsets (target frame 0xf8, mine 0x100).",
+  "by": "claude-haiku-178",
+  "created_at": 1798152812.705025,
+  "score_before": 9475,
+  "score_after": 9475
+ },
+ {
+  "function": "func_801B8A08",
+  "text": "Not matched. Under ido-5.3 -O2 -mips1 (try_compiler, diagnostic) the extern-symbol C scores 4060 (74.6%). The literal-address version scores 3568. Under the function's own profile the saved C scores 9475, and that is where this claim's compile budget ran out. Tried this session (all ido-5.3, not recorded as attempts): (1) k read directly as D_801CB090 inside the if block instead of hoisted: 4659, frame drops to 0xe8 vs target 0xf8; (2) a local `f64 one = 1.0` in place of the literal: 4064, no real change. Remaining differences: (a) the target's frame is 0xf8, and it saves f20-f25 with swc1 (single-word saves); ours uses sdc1 and has 0x100; (b) the target loads the double 1.0 (lui $at,0x3ff0; mtc1 into f23, low word zero in f22) before it loads k (lwc1 f21/f20 from 0x801CB090/94), and ours loads k first; (c) the target's literal lui/addiu pairs (0x801c/0x16d4, 0x8016/-0x3b4) are rendered as %hi/%lo by the extern version; those are rendering only. Next step: try an 8-byte-smaller frame by moving the struct copies `a` and `b` into one local, or by making `a` and `b` a single array of two Tbl structs, then compare the order of the 1.0 and k loads under ido-5.3.",
+  "by": "claude-haiku-178",
+  "created_at": 1798153767.759291,
+  "score_before": 9475,
+  "score_after": 9475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7e2df764de84956f472bd923cded1c2f8e5cf7d03f88a5cb091eb79d718ed9"
+ },
+ {
+  "function": "func_801B8A08",
+  "text": "Profile probe: the attempt kept under another profile scores 3568 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 9475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288566.821694,
+  "score_before": 9475,
+  "score_after": 3568
+ },
+ {
+  "function": "func_801B8A08",
+  "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 6015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305111.668097,
+  "score_before": 6015,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7e2df764de84956f472bd923cded1c2f8e5cf7d03f88a5cb091eb79d718ed9"
+ },
+ {
+  "function": "func_801B8A08",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 200. Remaining mismatch is scheduling constant 1.0 double load versus global D_801CB090 double load; all-family proof scored 400 with 407 unjudged, no gain. IDO5.3 -g3 trial scored 490. No source edits applied.",
+  "by": "manual-35992aaa054d4098",
+  "created_at": 1798331155.815458,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_801B8A08",
+  "text": "Reconfirmed saved active 200 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Four faithful FP literal/promotions (cast integer or float constant to f64, or explicitly cast r and use integer or float one) all produce the same 200 output. Moving k to a separate explicit assignment after declarations also ties 200. Three named double-one variants and explicit double delta staging each score 204 from four stack-offset rows. Loading k before the two table copies scores 847 and moves the copies. No profile or source changed. The only 200-point witness is in the entry block: target materializes high half of 1.0 into f23, then loads the two halves of k into f21/f20 while interleaving three independent lui. Candidate loads k first and moves the high 1.0 half into f23 after those lui. All arithmetic, ABI, loops and other instructions already align. Further work needs genuine evidence at the IDO pass that chooses the order of those independent entry loads.",
+  "by": "manual-563d1cc9c91c40b3",
+  "created_at": 1798337592.380315,
+  "score_before": 200,
+  "score_after": 200
  }
 ]
