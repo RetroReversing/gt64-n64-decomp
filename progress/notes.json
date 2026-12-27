@@ -7947,15 +7947,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:07ce33c92d774a7a9a46cdbfecd6bcebb46f1acf0b2af7580e9971917f91d829"
  },
  {
-  "function": "func_8001901C",
-  "text": "Target is an unaligned 0x14-byte block copy D_8015FDC8 -> D_8015FD98 (lwl/lwr pairs, each word stored before the next is loaded), then the halfword at 0x12 of the destination is kept and restored, and the halfword at 0x14 is copied. Best C (score 2605): `*(__unaligned Blk14 *)D_8015FD98 = *(__unaligned Blk14 *)D_8015FDC8;` with `typedef struct { u8 b[0x14]; } Blk14;`, then keep/restore of u16 at 0x12 and a u16 copy at 0x14. This interleaves lwl/lwr correctly, but the target's registers are $at/$t9 with $t6 as base (ours uses $t7/$a0). Tried: per-word __unaligned s32 copies (3035); keep loaded before the copy (3320 with plain u8 copy, 3035 with words); Blk16 block plus a word at 0x10 (2820); keep loaded mid-copy after words 0 and 4 (3035, ido reorders the loads). The target's lhu of 0x12 sits between the word-4 and word-8 copies. Next step: untested, get the 0x14 block copy's register choice by making the base a local `u8 *src` loaded from D_8015FDC8 before the copy.\n__unaligned Blk14 struct copy plus keep/restore; per-word __unaligned s32 copies; Blk16 plus word; mid-copy keep\n2605 best (struct copy); others 2820 to 3035",
-  "by": "claude-haiku-178",
-  "created_at": 1798044832.265023,
-  "score_before": 4835,
-  "score_after": 2605,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db415c078ce936ac3ebc253a54b4994c805a051c5c03daeafff59965e077299d"
- },
- {
   "function": "func_80033794",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under the real profile (ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul) the best is 2510 (21.6%); the claim's saved 2955 under ido-7.1 is not the right profile. Shape from the target: a=*(f64*)(arg0+0x20), b=*(f64*)(arg0+0xC8), p=*(Pair**)(arg0+4) with Pair {f32 f0; f32 f4;}; sum=a+b; ta=1.0-a/sum stored at 0x1C0; pf4*ta stored at 0x1B0; tb=1.0-b/sum stored at 0x1C8; (f32)sum stored at 0x1AC; pf4*tb stored at 0x1B8; then p->f0 stored at 0x1AC. Target converts p->f4 (cvt.d.s) after the first division, and loads the 1.0 constant with mtc1 before the division; ours loads p->f4 early, and the store order and register allocation differ. Next step: move the p->f4 conversion after ta is computed and write 1.0 as a local so ido emits the mtc1 pair early; check the store at 0x1C0 happens before the 0x1B0 product.",
   "by": "claude-haiku-179",
@@ -28240,15 +28231,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6f1f5bf17887e8b62092c72ca727b3645dc9d47b08ceb74d102efa4aaa7b3f4c"
  },
  {
-  "function": "func_8001901C",
-  "text": "Profile probe: this saved C scores 2285 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 2605 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328741.447861,
-  "score_before": 2605,
-  "score_after": 2285,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db415c078ce936ac3ebc253a54b4994c805a051c5c03daeafff59965e077299d"
- },
- {
   "function": "func_8003054C",
   "text": "Profile probe: the attempt kept under another profile scores 350 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (49 functions of this project were built with it), the saved C scores 874 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30816,5 +30798,31 @@
   "score_before": 305,
   "score_after": 10,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:237703b102234f24f5a41b979aa8139d049a84a9b4f46e1765f16cf8c572607b"
+ },
+ {
+  "function": "func_8001901C",
+  "text": "Target is an unaligned 0x14-byte block copy D_8015FDC8 -> D_8015FD98 (lwl/lwr pairs, each word stored before the next is loaded), then the halfword at 0x12 of the destination is kept and restored, and the halfword at 0x14 is copied. Best C (score 2605): `*(__unaligned Blk14 *)D_8015FD98 = *(__unaligned Blk14 *)D_8015FDC8;` with `typedef struct { u8 b[0x14]; } Blk14;`, then keep/restore of u16 at 0x12 and a u16 copy at 0x14. This interleaves lwl/lwr correctly, but the target's registers are $at/$t9 with $t6 as base (ours uses $t7/$a0). Tried: per-word __unaligned s32 copies (3035); keep loaded before the copy (3320 with plain u8 copy, 3035 with words); Blk16 block plus a word at 0x10 (2820); keep loaded mid-copy after words 0 and 4 (3035, ido reorders the loads). The target's lhu of 0x12 sits between the word-4 and word-8 copies. Next step: untested, get the 0x14 block copy's register choice by making the base a local `u8 *src` loaded from D_8015FDC8 before the copy.\n__unaligned Blk14 struct copy plus keep/restore; per-word __unaligned s32 copies; Blk16 plus word; mid-copy keep\n2605 best (struct copy); others 2820 to 3035",
+  "by": "claude-haiku-178",
+  "created_at": 1798044832.265023,
+  "score_before": 4835,
+  "score_after": 2605,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db415c078ce936ac3ebc253a54b4994c805a051c5c03daeafff59965e077299d"
+ },
+ {
+  "function": "func_8001901C",
+  "text": "Profile probe: this saved C scores 2285 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 2605 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328741.447861,
+  "score_before": 2605,
+  "score_after": 2285,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db415c078ce936ac3ebc253a54b4994c805a051c5c03daeafff59965e077299d"
+ },
+ {
+  "function": "func_8001901C",
+  "text": "Saved 2605 is wrong_store: target saves original D_8015FD98+0x12, copies 20 bytes from D_8015FDC8 to D_8015FD98, restores saved halfword at +0x12, then copies source+0x14 to destination+0x14. Correct named-global source scored 2655 under IDO 5.3 -O2 -mips1, unchanged with explicit source/destination locals. Proof 415 reexpressed source as destination+0x30 and invented unrelated D_8015ED98+0x1000; both cross object boundaries and are rejected despite same linked address. No source submitted or profile change.",
+  "by": "manual-1abfc0b98d0c417a",
+  "created_at": 1798340978.553081,
+  "score_before": 2600,
+  "score_after": 2600
  }
 ]
