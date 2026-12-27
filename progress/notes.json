@@ -15090,15 +15090,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:553f9b2f6b974deeda9c744094987aa4610700356ff014d568aab28f78cf1602"
  },
  {
-  "function": "func_801BEF3C",
-  "text": "Best 2210 (revision 55cf43d575d16fd91a42 or a59ac9f0f5fafecc4e9e). Target: v0 = D+0x120 is materialized (addiu v0,v0,0x120 after lw t6,0x128(D)), sh at 0/2/4/6(v0), sw t9,0xC(v0); constant 0 term is not folded (andi t7,$zero,0xffff; sll 5); call args use lui 0x801C + addiu -0xD78 and the store uses lui 0x801C + addiu -0xFE0. My C folds q=D+0x120 into 0x120-offsets and folds the constants into ori. Tried: q=d+0x120 with/without loading 0x128 first, (u16)0<<5 term, 0x801C0000-0xD78 arithmetic. None changed the score. Next step: force a non-folded base by reading D+0x120 from a separate pointer variable, or try compiler_experiments on the constant handling.",
-  "by": "claude-haiku-178",
-  "created_at": 1798093307.223594,
-  "score_before": 2210,
-  "score_after": 2210,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:59b75b3df7023e1cf68e5ba41b0b557a9e813a37e5bd5ab2f0cda9bb52f00f5d"
- },
- {
   "function": "func_801A7FCC",
   "text": "Best score 2025 (27.6%) at revision b6c6b0cc1a2d8d6abffa. Global addresses match when declared as externs (D_800DB5D0 / D_800DB5D4 / D_801CB100 give the target's lui 0x800e + addiu -0x4a30). Remaining mismatch: target reads and writes the double at obj+0x40 and t6+0x40 as lwc1/swc1 word pairs (f8/f9 loads, f10/f11 stores); C *(f64*) gives ldc1/sdc1. Tried: literal addresses (2225); union F64U (no change, 2025); f32-pair view through a union temp (2227, stack temps, worse); search_flags: project flags as good as any (-O3 ties at 2025, -O1 2532).\nExterns for globals; union F64U for the double fields; f32-pair union temporary; search_flags over 5 flag variants.\nExterns fixed the global addresses (2225 -> 2025). Union and f32-pair temporaries did not reproduce the lwc1/swc1 word-pair access (no change, then 2227 with stack temps).",
   "by": "claude-haiku-179",
@@ -30363,5 +30354,23 @@
   "score_before": 885,
   "score_after": 415,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b30f9f92ba3975c9fde999509d8b02fb7ebfce1eb7d6f96350fc47bae996d88"
+ },
+ {
+  "function": "func_801BEF3C",
+  "text": "Best 2210 (revision 55cf43d575d16fd91a42 or a59ac9f0f5fafecc4e9e). Target: v0 = D+0x120 is materialized (addiu v0,v0,0x120 after lw t6,0x128(D)), sh at 0/2/4/6(v0), sw t9,0xC(v0); constant 0 term is not folded (andi t7,$zero,0xffff; sll 5); call args use lui 0x801C + addiu -0xD78 and the store uses lui 0x801C + addiu -0xFE0. My C folds q=D+0x120 into 0x120-offsets and folds the constants into ori. Tried: q=d+0x120 with/without loading 0x128 first, (u16)0<<5 term, 0x801C0000-0xD78 arithmetic. None changed the score. Next step: force a non-folded base by reading D+0x120 from a separate pointer variable, or try compiler_experiments on the constant handling.",
+  "by": "claude-haiku-178",
+  "created_at": 1798093307.223594,
+  "score_before": 2210,
+  "score_after": 2210,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:59b75b3df7023e1cf68e5ba41b0b557a9e813a37e5bd5ab2f0cda9bb52f00f5d"
+ },
+ {
+  "function": "func_801BEF3C",
+  "text": "Saved 1320\u2192335 by restoring target: read word at root+0x128, clear halfwords root+0x120,122,124,126, store prior word to root+0x12c, call func_800015C0((s32)func_801BF288,0x4100,1), assign func_801BF020 callback. Former saved C incorrectly called osSendMesg and initialized different fields. Callee best draft declares void *(s32,u32,s32); target call agrees. Current IDO 5.3 -O2 -mips1 leaves three target-only instructions `andi zero,0xffff; sll 5; addu` that add an unconditional zero plus seven register rows. No independent semantic basis for a volatile or unrelated dynamic zero. Proof scaffold_strip scored 330 but reordered load after the stores; retained target-order 335.",
+  "by": "manual-d6e4146fce2640e0",
+  "created_at": 1798335358.017756,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:59b75b3df7023e1cf68e5ba41b0b557a9e813a37e5bd5ab2f0cda9bb52f00f5d"
  }
 ]
