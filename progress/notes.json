@@ -3938,15 +3938,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a0496d6b69918ec01ab4325282d215727cd3b9fed22e3e1a79771a6aa04563a6"
  },
  {
-  "function": "func_80028FEC",
-  "text": "Profile probe: this saved C scores 480 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950024.3948789,
-  "score_before": 1515,
-  "score_after": 480,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1fd17bbf1e14c72f91e548936dc650c8ce62b284e8be847bff9a393cf44cf39b"
- },
- {
   "function": "func_8003FC80",
   "text": "Profile probe: this saved C scores 755 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 1935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9128,15 +9119,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b82059d0fa2884d18039c951527cb49bda13716e7362223a0eabbc58707fd513"
  },
  {
-  "function": "func_80028FEC",
-  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 290 (94.8%): s32 return, s32 var_v1, u8 temp_t3 and temp_t7, with var_v1 = temp inside each do/while. Under the project profile the same source scores 1520 (revision e83b18a1a34f2ac0904b). Tried: u8 var_v1 480; s32 var_v1 with u8 return 485; var_v1 declared first 290 (same); moving var_v1 = temp_t7 after the loop 895 (worse). Remaining diff: register allocation, plus a `move $v1,$t7` in the first branch before the D_8015FC34 test, and an extra andi on the guRandom result in the project profile. Next step: keep the 290 source and try storing var_v1 instead of temp_t7 into D_80162710 + arg0 in the first branch.\ns32 return and s32 var_v1; post-loop copy (895 under mips1, worse)\n290 under ido-5.3 -mips1 (best); 1520 under the project profile",
-  "by": "claude-haiku-179",
-  "created_at": 1798048322.2005382,
-  "score_before": 1515,
-  "score_after": 1515,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1fd17bbf1e14c72f91e548936dc650c8ce62b284e8be847bff9a393cf44cf39b"
- },
- {
   "function": "func_8002B358",
   "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 130 (97.7%), via try_compiler. Target uses lwc1 pairs for the f64 load, so the -mips1 profile looks right, not the project's -mips2. Source that scores 130 under that profile: `u32 v,q,r; *(u32*)(D+0x130) += 0x14D; v = *(u32*)(D+0x130); q = v / 10000U; r = v - q*10000U; sprintf(D+0x140, \"%2d\\\"%03d\", q, r/10U); func_8000CD84(D+0x140, 0x88, (s32)(*(f64*)(D+0x48) + 60.0), 0, 3);` (the target computes % 10000 as v - q*10000 via multu/mflo/subu, not mfhi). Remaining diff: one branch target, `bnez $t1, 0x44` vs ours 0x4c. ido hoists the addiu pair for the sprintf format and dst above the divu-by-zero trap check; the target keeps them after the trap label with the mflo. Tried variants (dst pointer var, separate lo var): still 130. Under the claim's own -mips2 profile the same source scores 1815 (saved best now this revision 2e32b40011dc80146250). Next step: try putting the f64 expression first, or a dst local declared before q, to change the scheduling around the divu trap.",
   "by": "claude-haiku-178",
@@ -9144,15 +9126,6 @@
   "score_before": 2315,
   "score_after": 1815,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0aa6d7737b469d30cf64829c2ecfd67cad1e054a1df44644d5f948a7f27af608"
- },
- {
-  "function": "func_80028FEC",
-  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 265 (95.3%), all-s32 version: `s32 func_80028FEC(s32 arg0)`, locals `s32 temp_t3, temp_t7, var_v1`, same control flow as the draft. Using u8 for the temps scores 290; u8 var_v1 adds a spurious andi. The current candidate in the claim's own -mips2 profile is revision 4c9c9da92e72c9c89be7, scoring 1035 (it's the all-s32 source). Remaining diff under -mips1: the target keeps the masked temp in $v1 (`move $v1,$t7` in the beqz delay slot, return via $v1), while ido puts the return variable in $a0/$a1. This is register allocation, not structure. Next step: try declaring var_v1 before temp_t7 (so the return value is allocated first), or assign the return through a single shared variable in the do-while, then check the `move $v1` in the delay slot.",
-  "by": "claude-haiku-178",
-  "created_at": 1798048360.9584892,
-  "score_before": 1515,
-  "score_after": 1035,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1fd17bbf1e14c72f91e548936dc650c8ce62b284e8be847bff9a393cf44cf39b"
  },
  {
   "function": "func_80021BB0",
@@ -17545,15 +17518,6 @@
   "score_before": 1815,
   "score_after": 130,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0aa6d7737b469d30cf64829c2ecfd67cad1e054a1df44644d5f948a7f27af608"
- },
- {
-  "function": "func_80028FEC",
-  "text": "Profile probe: this saved C scores 265 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127440.798768,
-  "score_before": 1035,
-  "score_after": 265,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1fd17bbf1e14c72f91e548936dc650c8ce62b284e8be847bff9a393cf44cf39b"
  },
  {
   "function": "func_80043114",
@@ -28503,15 +28467,6 @@
   "score_after": 1245
  },
  {
-  "function": "func_80028FEC",
-  "text": "Saved 265 -> 50 by folding redundant random-value temporaries into var_v1 across both loops; same RNG calls, predicates and storage order. Remaining 10 register-only rows include target t1 versus candidate t0 for arg0 reload and a one-register shift in following paths. prove_chain hit 400 cap leaving 40 children.",
-  "by": "manual-788242dc4c154786",
-  "created_at": 1798327231.231915,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1fd17bbf1e14c72f91e548936dc650c8ce62b284e8be847bff9a393cf44cf39b"
- },
- {
   "function": "func_80021138",
   "text": "Reconfirmed 270 under current IDO 5.3 -O2 -mips1; all-family proof narrowed/widened temp_a0 for 235, capped at 400 with 202 children unjudged. Neither was submitted: both saved source and 235 candidate declare and pass three args to func_8000DEA8, whose target computes a1 from a0 and sets a2 itself, supporting one u8 argument. Correcting to void func_8000DEA8(u8) and call (1) on 235 candidate scores 510, with global-address/register differences. Saved 270 source has the signature discrepancy and M2C macros. No source/profile change.",
   "by": "manual-9b33de4a575b4cc0",
@@ -30337,5 +30292,50 @@
   "score_before": 475,
   "score_after": 100,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76988970105ca23b8c2637da2203b47a9baef9a66d72cfc1f50693c76a0fb86c"
+ },
+ {
+  "function": "func_80028FEC",
+  "text": "Profile probe: this saved C scores 480 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950024.3948789,
+  "score_before": 1515,
+  "score_after": 480,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1fd17bbf1e14c72f91e548936dc650c8ce62b284e8be847bff9a393cf44cf39b"
+ },
+ {
+  "function": "func_80028FEC",
+  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 290 (94.8%): s32 return, s32 var_v1, u8 temp_t3 and temp_t7, with var_v1 = temp inside each do/while. Under the project profile the same source scores 1520 (revision e83b18a1a34f2ac0904b). Tried: u8 var_v1 480; s32 var_v1 with u8 return 485; var_v1 declared first 290 (same); moving var_v1 = temp_t7 after the loop 895 (worse). Remaining diff: register allocation, plus a `move $v1,$t7` in the first branch before the D_8015FC34 test, and an extra andi on the guRandom result in the project profile. Next step: keep the 290 source and try storing var_v1 instead of temp_t7 into D_80162710 + arg0 in the first branch.\ns32 return and s32 var_v1; post-loop copy (895 under mips1, worse)\n290 under ido-5.3 -mips1 (best); 1520 under the project profile",
+  "by": "claude-haiku-179",
+  "created_at": 1798048322.2005382,
+  "score_before": 1515,
+  "score_after": 1515,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1fd17bbf1e14c72f91e548936dc650c8ce62b284e8be847bff9a393cf44cf39b"
+ },
+ {
+  "function": "func_80028FEC",
+  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 265 (95.3%), all-s32 version: `s32 func_80028FEC(s32 arg0)`, locals `s32 temp_t3, temp_t7, var_v1`, same control flow as the draft. Using u8 for the temps scores 290; u8 var_v1 adds a spurious andi. The current candidate in the claim's own -mips2 profile is revision 4c9c9da92e72c9c89be7, scoring 1035 (it's the all-s32 source). Remaining diff under -mips1: the target keeps the masked temp in $v1 (`move $v1,$t7` in the beqz delay slot, return via $v1), while ido puts the return variable in $a0/$a1. This is register allocation, not structure. Next step: try declaring var_v1 before temp_t7 (so the return value is allocated first), or assign the return through a single shared variable in the do-while, then check the `move $v1` in the delay slot.",
+  "by": "claude-haiku-178",
+  "created_at": 1798048360.9584892,
+  "score_before": 1515,
+  "score_after": 1035,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1fd17bbf1e14c72f91e548936dc650c8ce62b284e8be847bff9a393cf44cf39b"
+ },
+ {
+  "function": "func_80028FEC",
+  "text": "Profile probe: this saved C scores 265 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127440.798768,
+  "score_before": 1035,
+  "score_after": 265,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1fd17bbf1e14c72f91e548936dc650c8ce62b284e8be847bff9a393cf44cf39b"
+ },
+ {
+  "function": "func_80028FEC",
+  "text": "Saved 265 -> 50 by folding redundant random-value temporaries into var_v1 across both loops; same RNG calls, predicates and storage order. Remaining 10 register-only rows include target t1 versus candidate t0 for arg0 reload and a one-register shift in following paths. prove_chain hit 400 cap leaving 40 children.",
+  "by": "manual-788242dc4c154786",
+  "created_at": 1798327231.231915,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1fd17bbf1e14c72f91e548936dc650c8ce62b284e8be847bff9a393cf44cf39b"
  }
 ]
