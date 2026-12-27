@@ -7309,15 +7309,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:98170bb619f705048bc7124a24efe6f9ac179cde9094fbf215282bb01846f884"
  },
  {
-  "function": "func_80031260",
-  "text": "Best 340 (85.8%); only register differences remain. Target: and $v1,$a0,mask (arg0 masked) then and $a3,$a1,mask, sra $t7,$a3 and sra $t6,$v1 (both products built from these), then andi $a2 = arg0&0xFFF and mul; the candidate puts arg1-masked in $a2 and arg0-masked in $v1 and reuses $a2.\nTried: original draft 345; swapping the two masked-shift statements 340 (kept); splitting mask and shift into separate temps (340, no change).\nNext step: try temp_a3 declared for the arg1 mask and computed before temp_t6 in the statement order, so $a3 is the arg1 value and $a2 is reserved for arg0&0xFFF.\n(The best attempt is now C that does what the game does, score 340: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-178",
-  "created_at": 1798040422.921626,
-  "score_before": 345,
-  "score_after": 340,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d8410ee29da4073252a584f9a83b3d60f4f9d54ddc591a4f0fe0f65444d5ea0a"
- },
- {
   "function": "func_80031200",
   "text": "Best 90 (96.2%), not matched; saved best revision 15a15ae5d5cb9c23f289. All instruction operations match (multu/mflo/sll/addu structure); only register assignment differs. Best source: masked_a = arg0 & 0xFFFF0000; masked_b = arg1 & 0xFFFF0000; hi_b = (s32)masked_b >> 16; hi_a = (s32)masked_a >> 16; lo_a = arg0 & 0xFFFF; lo_b = arg1 & 0xFFFF; part1 = ((hi_a*hi_b)<<16) + (lo_a*hi_b); part2 = ((s32)(lo_a*lo_b)>>16) + (hi_a*lo_b); return part1+part2. Target registers: hi_a=$v1, hi_b=$a3, lo_a=$a2, lo_b=$t0. Tried: lo_b before lo_a (95), local_repairs on the 95 base (no gain, parameter_carriers families). Next step: try_local_repairs on 15a15ae5d5cb9c23f289 (its run was lost to a candidate change), or rename/reorder so lo_a is declared before hi_b.\nmasked-first staging; lo_b before lo_a; local repairs on the 95 base\nbest 90; swaps of lo_a/lo_b registers cost 5",
   "by": "claude-haiku-179",
@@ -28391,5 +28382,23 @@
   "score_before": 1535,
   "score_after": 2085,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a1995a8576639a5723395143d6bcafb43e3e200f13c1d7bf163765bc44ba355d"
+ },
+ {
+  "function": "func_80031260",
+  "text": "Best 340 (85.8%); only register differences remain. Target: and $v1,$a0,mask (arg0 masked) then and $a3,$a1,mask, sra $t7,$a3 and sra $t6,$v1 (both products built from these), then andi $a2 = arg0&0xFFF and mul; the candidate puts arg1-masked in $a2 and arg0-masked in $v1 and reuses $a2.\nTried: original draft 345; swapping the two masked-shift statements 340 (kept); splitting mask and shift into separate temps (340, no change).\nNext step: try temp_a3 declared for the arg1 mask and computed before temp_t6 in the statement order, so $a3 is the arg1 value and $a2 is reserved for arg0&0xFFF.\n(The best attempt is now C that does what the game does, score 340: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-178",
+  "created_at": 1798040422.921626,
+  "score_before": 345,
+  "score_after": 340,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d8410ee29da4073252a584f9a83b3d60f4f9d54ddc591a4f0fe0f65444d5ea0a"
+ },
+ {
+  "function": "func_80031260",
+  "text": "Profile probe: this saved C scores 325 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328753.72649,
+  "score_before": 375,
+  "score_after": 325,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d8410ee29da4073252a584f9a83b3d60f4f9d54ddc591a4f0fe0f65444d5ea0a"
  }
 ]
