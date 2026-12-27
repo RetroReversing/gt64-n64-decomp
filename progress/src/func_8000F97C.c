@@ -20,7 +20,8 @@ extern M2C_UNK func_8000172C;
 void func_8000F97C(void) {
     s32 var_v0;
 
-    var_v0 = M2C_FIELD(D_800DB5D0, u8 *, 0x84) - 4;
+    var_v0 = M2C_FIELD(D_800DB5D0, u8 *, 0x84);
+    var_v0 = var_v0 - 4;
     if (var_v0 < 0) {
         M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8000172C;
         var_v0 = 0;
