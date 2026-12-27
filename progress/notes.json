@@ -5369,15 +5369,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:06ecaed49622b51d6fe5f1331784e1a294238484387cead1ff84127164c3e7ef"
  },
  {
-  "function": "func_8001C25C",
-  "text": "Profile probe: this saved C scores 465 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950129.957668,
-  "score_before": 3495,
-  "score_after": 465,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:58d8bb988c49566360691d038c8e9c6bca8ed66d87313af33835c6f9186e26d9"
- },
- {
   "function": "func_8000313C",
   "text": "Profile probe: this saved C scores 7369 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 10309 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10030,14 +10021,6 @@
   "score_after": 10816
  },
  {
-  "function": "func_8001C25C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Profile: the target needs ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (claim profile ido-7.1 -mips2 is wrong for this target). Under that profile, the body below scores 265 (98.2%) via try_compiler (not recorded as candidate). Changes that helped from the draft (465 -> 265): replace the s32 sp28 with char buf[8] for both sprintf calls; var_a2 as s32 (s16 caused a spurious sll/sra); one temp_v0 reused per branch. Remaining: frame 0x38 vs target 0x30, buffer at sp+0x30 vs target sp+0x28 (so 8 extra bytes of stack). Other rows match. Next step: under mips1, find what adds the 8 bytes (try dropping the s32 var_a2 for an inline expression, or declaring temp_v0 once at the top), then compare frame size first.",
-  "by": "claude-haiku-179",
-  "created_at": 1798054397.951954,
-  "score_before": 3495,
-  "score_after": 3495
- },
- {
   "function": "func_8000313C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Profile probe only, no rewrite done. Saved C: ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 gives 7369 (per handoff); ido-5.3 -O2 -mips1 gives 8049 (45.2%, 60 extra rows, frame 0x30 vs target 0x28). Target frame is 0x28 and the initial-setup block is ordered differently (D_800E8834/35/884C/8868 stores, then the D_000F0500/D_00129700 call). Note the machine draft fails to compile (unacceptable operand of '-' on the D_800665B4 subtraction), so use the saved C and cast the subtraction to (s32). Next step: under ido-7.1 -mips1, rewrite the first 4 stores and the func_80001A24 call with an explicit (s32) cast on the end-pointer difference, then compare the frame before tuning registers.",
   "by": "claude-haiku-179",
@@ -11735,15 +11718,6 @@
   "score_before": 10816,
   "score_after": 5990,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:59215fe70081450d67fa5c6a9ad450d7c7c3dfc5d7c2aecefa7cd33eb754ba1a"
- },
- {
-  "function": "func_8001C25C",
-  "text": "Not matched. Under the profile from the brief (ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), the handoff C scores 265 (98.2%). Its only remaining diff is the stack frame: the target's frame is 0x30 with buf at 0x28, and mine is 0x38 with buf at 0x30. Block-scoping var_a2 or temp_v0 did not fix it. A variant with block-scoped temp_v0 scored 695, which is worse. The own-profile compile (3295) is not the same profile and is not meaningful for the match. Next step: test without -g3 to see whether -g3 adds the extra 8 bytes to the frame, or find the local that takes the bottom 8 bytes.",
-  "by": "claude-haiku-178",
-  "created_at": 1798058573.2395709,
-  "score_before": 3495,
-  "score_after": 3295,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:58d8bb988c49566360691d038c8e9c6bca8ed66d87313af33835c6f9186e26d9"
  },
  {
   "function": "func_80033530",
@@ -17125,15 +17099,6 @@
   "score_before": 5990,
   "score_after": 375,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:59215fe70081450d67fa5c6a9ad450d7c7c3dfc5d7c2aecefa7cd33eb754ba1a"
- },
- {
-  "function": "func_8001C25C",
-  "text": "Profile probe: this saved C scores 265 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127545.987632,
-  "score_before": 3295,
-  "score_after": 265,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:58d8bb988c49566360691d038c8e9c6bca8ed66d87313af33835c6f9186e26d9"
  },
  {
   "function": "func_800141F0",
@@ -28444,5 +28409,49 @@
   "created_at": 1798332848.350502,
   "score_before": 2681,
   "score_after": 0
+ },
+ {
+  "function": "func_8001C25C",
+  "text": "Profile probe: this saved C scores 465 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3495 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950129.957668,
+  "score_before": 3495,
+  "score_after": 465,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:58d8bb988c49566360691d038c8e9c6bca8ed66d87313af33835c6f9186e26d9"
+ },
+ {
+  "function": "func_8001C25C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Profile: the target needs ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (claim profile ido-7.1 -mips2 is wrong for this target). Under that profile, the body below scores 265 (98.2%) via try_compiler (not recorded as candidate). Changes that helped from the draft (465 -> 265): replace the s32 sp28 with char buf[8] for both sprintf calls; var_a2 as s32 (s16 caused a spurious sll/sra); one temp_v0 reused per branch. Remaining: frame 0x38 vs target 0x30, buffer at sp+0x30 vs target sp+0x28 (so 8 extra bytes of stack). Other rows match. Next step: under mips1, find what adds the 8 bytes (try dropping the s32 var_a2 for an inline expression, or declaring temp_v0 once at the top), then compare frame size first.",
+  "by": "claude-haiku-179",
+  "created_at": 1798054397.951954,
+  "score_before": 3495,
+  "score_after": 3495
+ },
+ {
+  "function": "func_8001C25C",
+  "text": "Not matched. Under the profile from the brief (ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), the handoff C scores 265 (98.2%). Its only remaining diff is the stack frame: the target's frame is 0x30 with buf at 0x28, and mine is 0x38 with buf at 0x30. Block-scoping var_a2 or temp_v0 did not fix it. A variant with block-scoped temp_v0 scored 695, which is worse. The own-profile compile (3295) is not the same profile and is not meaningful for the match. Next step: test without -g3 to see whether -g3 adds the extra 8 bytes to the frame, or find the local that takes the bottom 8 bytes.",
+  "by": "claude-haiku-178",
+  "created_at": 1798058573.2395709,
+  "score_before": 3495,
+  "score_after": 3295,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:58d8bb988c49566360691d038c8e9c6bca8ed66d87313af33835c6f9186e26d9"
+ },
+ {
+  "function": "func_8001C25C",
+  "text": "Profile probe: this saved C scores 265 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127545.987632,
+  "score_before": 3295,
+  "score_after": 265,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:58d8bb988c49566360691d038c8e9c6bca8ed66d87313af33835c6f9186e26d9"
+ },
+ {
+  "function": "func_8001C25C",
+  "text": "Profile probe: this saved C scores 265 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 415 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329128.922933,
+  "score_before": 415,
+  "score_after": 265,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:58d8bb988c49566360691d038c8e9c6bca8ed66d87313af33835c6f9186e26d9"
  }
 ]
