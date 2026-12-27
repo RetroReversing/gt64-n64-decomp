@@ -14071,14 +14071,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:74f815e3138c2e04a07cd5350525ac75e114e5ee13691387cf40ec115ab551b0"
  },
  {
-  "function": "func_801A8D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler) score 985 (81.4%). Source: extern void *D_800DB5D0, *D_800DB5D4; temp_v0=D_800DB5D0; temp_t6=temp_v0->0xC; D_800DB5D4=temp_t6; *(f64*)(temp_v0+0x40) = (f64)*(f32*)(temp_v0+0x124) - *(f64*)(temp_t6+0x40); temp_a0=*(s16*)0x80162CB4; if (temp_a0 != *(u16*)(D5D0+0x12C)) { *(u16*)(D5D0+0x12C)=temp_a0; *(u16*)(D5D0+0x76) = *(u16*)(*(void**)(D5D0+0x128) + (*(u16*)(D5D0+0x12C)*2)); *(u8*)(D5D0+0x118) |= 0x80; } if (*(s16*)(D5D4+0x160)==3) { func_8000DEA8(1,&D_800DB5D0,&D_800DB5D4); func_8000BFFC(); }. Raw 0x80162CB4 matches target (lui 0x8016 + lh). Remaining diffs are register allocation only: target keeps &D_800DB5D4 in $a2 and reloads via $a1; ours uses $a3 for the store address and moves it into $a2 for the call. Using separate pointer variables (p0=&D5D0, p4=&D5D4) made it worse (1860). Next step: try ordering the store to D_800DB5D4 after the f64 computation, or call func_8000DEA8 with a2 kept from the store.\ntry_compiler ido-5.3 -O2 -mips1 variants: raw 0x80162CB4, &D_800DB5D0 pointer args, p0/p4 pointer variables (1860)\n985 best; pointer variables worse",
-  "by": "claude-haiku-179",
-  "created_at": 1798097466.3283231,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_801B3138",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session ended before this claim was started. No attempts recorded.",
   "by": "claude-haiku-179",
@@ -15161,15 +15153,6 @@
   "score_before": 4050,
   "score_after": 2555,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
- },
- {
-  "function": "func_801A8D00",
-  "text": "Profile probe: the attempt kept under another profile scores 985 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127438.92039,
-  "score_before": 3395,
-  "score_after": 985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5765a472e3e0219121e0dff8ca3b6bf1616e83e489872b9d6f15811ca3014aa5"
  },
  {
   "function": "func_80028FEC",
@@ -18011,14 +17994,6 @@
   "score_after": 3715
  },
  {
-  "function": "func_801A8D00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 985 (81.4%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the saved closer attempt (extern D_800DB5D0/D_800DB5D4, temp_v0 base). Tried: literal 0x800DB5D0/0x800DB5D4 globals (1345, the address-argument form renders as ori, not lui/addiu); extern with temp_v0 used as base throughout (2575). Remaining diffs: the target keeps temp_v0 in $v0 and loads D_800DB5D0 into $a1 once; ours uses $v1 for temp and reloads through $a1. Also 0x80162CB4 loads with lui $a0, where ours uses lui $t6. Next step (untested): keep the 985 source and try a temp_v0 declared after the first load of D_800DB5D0 to change which register IDO assigns.",
-  "by": "claude-haiku-178",
-  "created_at": 1798152678.00287,
-  "score_before": 3395,
-  "score_after": 3395
- },
- {
   "function": "func_801B3138",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: this session stopped before any compile on this function. The saved C is the m2c draft with a goto-based loop (__repair_rows) that is not valid C style; start from the 2555 profile result under ido-5.3 -O2 -mips1 and rewrite the 0x67-count loop as a plain for.",
   "by": "claude-haiku-178",
@@ -18448,15 +18423,6 @@
   "score_before": 15028,
   "score_after": 15028,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:da6151c186f84ec917f092b7ef767767ee4c200efa84d41e6fbee600b7b5574d"
- },
- {
-  "function": "func_801A8D00",
-  "text": "Not matched. Under ido-5.3 -O2 -mips1 (try_compiler), the extern-global form scores 985 (81.4%); the temp_v0 and temp_a0 variants tried gave 985, and a literal `*(void**)0x800DB5D0` base scored 700 with a different register choice. The 985 version is the best under mips1. Remaining diffs are all register allocation: target keeps the D_800DB5D0 pointer in $v0 and the &D_800DB5D4 address in $a2 for the whole function. Ours puts the pointer in $v1 and rematerializes the address with lui/addiu. The compiled double load/store pattern is consistent with mips1 (target uses lwc1 pairs, not ldc1). Under the recorded mips2 profile the 985 source scores 2850 and that is expected.",
-  "by": "claude-haiku-179",
-  "created_at": 1798153622.777846,
-  "score_before": 3395,
-  "score_after": 2850,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5765a472e3e0219121e0dff8ca3b6bf1616e83e489872b9d6f15811ca3014aa5"
  },
  {
   "function": "func_801B3F60",
@@ -19624,15 +19590,6 @@
   "score_before": 1595,
   "score_after": 1305,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f483adbd969adbb64ed4183196ce9de0ab95d67de9e90d5932b890f09726ad94"
- },
- {
-  "function": "func_801A8D00",
-  "text": "Profile probe: the attempt kept under another profile scores 700 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288441.216168,
-  "score_before": 2850,
-  "score_after": 700,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5765a472e3e0219121e0dff8ca3b6bf1616e83e489872b9d6f15811ca3014aa5"
  },
  {
   "function": "func_80044968",
@@ -21768,15 +21725,6 @@
   "score_before": 2065,
   "score_after": 8815,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
- },
- {
-  "function": "func_801A8D00",
-  "text": "Profile probe: the attempt kept under another profile scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304631.642913,
-  "score_before": 2115,
-  "score_after": 100,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5765a472e3e0219121e0dff8ca3b6bf1616e83e489872b9d6f15811ca3014aa5"
  },
  {
   "function": "func_80034A7C",
@@ -28530,5 +28478,65 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:068f8e8443652602969685ac792a005897b6b82a81c54438d51d302ebaecf2b6"
+ },
+ {
+  "function": "func_801A8D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (try_compiler) score 985 (81.4%). Source: extern void *D_800DB5D0, *D_800DB5D4; temp_v0=D_800DB5D0; temp_t6=temp_v0->0xC; D_800DB5D4=temp_t6; *(f64*)(temp_v0+0x40) = (f64)*(f32*)(temp_v0+0x124) - *(f64*)(temp_t6+0x40); temp_a0=*(s16*)0x80162CB4; if (temp_a0 != *(u16*)(D5D0+0x12C)) { *(u16*)(D5D0+0x12C)=temp_a0; *(u16*)(D5D0+0x76) = *(u16*)(*(void**)(D5D0+0x128) + (*(u16*)(D5D0+0x12C)*2)); *(u8*)(D5D0+0x118) |= 0x80; } if (*(s16*)(D5D4+0x160)==3) { func_8000DEA8(1,&D_800DB5D0,&D_800DB5D4); func_8000BFFC(); }. Raw 0x80162CB4 matches target (lui 0x8016 + lh). Remaining diffs are register allocation only: target keeps &D_800DB5D4 in $a2 and reloads via $a1; ours uses $a3 for the store address and moves it into $a2 for the call. Using separate pointer variables (p0=&D5D0, p4=&D5D4) made it worse (1860). Next step: try ordering the store to D_800DB5D4 after the f64 computation, or call func_8000DEA8 with a2 kept from the store.\ntry_compiler ido-5.3 -O2 -mips1 variants: raw 0x80162CB4, &D_800DB5D0 pointer args, p0/p4 pointer variables (1860)\n985 best; pointer variables worse",
+  "by": "claude-haiku-179",
+  "created_at": 1798097466.3283231,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_801A8D00",
+  "text": "Profile probe: the attempt kept under another profile scores 985 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127438.92039,
+  "score_before": 3395,
+  "score_after": 985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5765a472e3e0219121e0dff8ca3b6bf1616e83e489872b9d6f15811ca3014aa5"
+ },
+ {
+  "function": "func_801A8D00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 985 (81.4%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, the saved closer attempt (extern D_800DB5D0/D_800DB5D4, temp_v0 base). Tried: literal 0x800DB5D0/0x800DB5D4 globals (1345, the address-argument form renders as ori, not lui/addiu); extern with temp_v0 used as base throughout (2575). Remaining diffs: the target keeps temp_v0 in $v0 and loads D_800DB5D0 into $a1 once; ours uses $v1 for temp and reloads through $a1. Also 0x80162CB4 loads with lui $a0, where ours uses lui $t6. Next step (untested): keep the 985 source and try a temp_v0 declared after the first load of D_800DB5D0 to change which register IDO assigns.",
+  "by": "claude-haiku-178",
+  "created_at": 1798152678.00287,
+  "score_before": 3395,
+  "score_after": 3395
+ },
+ {
+  "function": "func_801A8D00",
+  "text": "Not matched. Under ido-5.3 -O2 -mips1 (try_compiler), the extern-global form scores 985 (81.4%); the temp_v0 and temp_a0 variants tried gave 985, and a literal `*(void**)0x800DB5D0` base scored 700 with a different register choice. The 985 version is the best under mips1. Remaining diffs are all register allocation: target keeps the D_800DB5D0 pointer in $v0 and the &D_800DB5D4 address in $a2 for the whole function. Ours puts the pointer in $v1 and rematerializes the address with lui/addiu. The compiled double load/store pattern is consistent with mips1 (target uses lwc1 pairs, not ldc1). Under the recorded mips2 profile the 985 source scores 2850 and that is expected.",
+  "by": "claude-haiku-179",
+  "created_at": 1798153622.777846,
+  "score_before": 3395,
+  "score_after": 2850,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5765a472e3e0219121e0dff8ca3b6bf1616e83e489872b9d6f15811ca3014aa5"
+ },
+ {
+  "function": "func_801A8D00",
+  "text": "Profile probe: the attempt kept under another profile scores 700 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2850 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288441.216168,
+  "score_before": 2850,
+  "score_after": 700,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5765a472e3e0219121e0dff8ca3b6bf1616e83e489872b9d6f15811ca3014aa5"
+ },
+ {
+  "function": "func_801A8D00",
+  "text": "Profile probe: the attempt kept under another profile scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304631.642913,
+  "score_before": 2115,
+  "score_after": 100,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5765a472e3e0219121e0dff8ca3b6bf1616e83e489872b9d6f15811ca3014aa5"
+ },
+ {
+  "function": "func_801A8D00",
+  "text": "App verified and saved exact trial cb7a82e7cf056b98eeb3 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Active historical 925; recovered 100 alternate retained unsupported extra helper arguments, so it was only a diagnostic. The one-argument typed readback baseline scored 80, then temporary_hoist_block scored 50. With direct typed child publication and no redundant child local, load the record table into a u16* local, advance it by the reread u16 index, and dereference it. This preserves both raw source halfword semantics and target reloads. Direct child publication plus address-of indexed element scores 60; explicit old selection local with that scores 20; address staging without dropping the child local scored 85. Together, direct publication and the two-statement pointer advance score 0.",
+  "by": "manual-608f6f6a59d24073",
+  "created_at": 1798334100.808781,
+  "score_before": 2115,
+  "score_after": 0
  }
 ]
