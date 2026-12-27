@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 guRandom();                                /* extern */
+s32 guRandom(void);                                /* extern */
 extern void *D_800DB5D0;
 extern void *D_800DB5D4;
 extern s32 D_800E8830;
@@ -21,9 +21,8 @@ extern M2C_UNK func_8002BDC0;
 void func_8002BD54(void) {
     void *temp_t6;
 
-    temp_t6 = M2C_FIELD(D_800DB5D0, void **, 0xC);
-    D_800DB5D4 = temp_t6;
-    M2C_FIELD(D_800DB5D0, u16 *, 0x22) = (u16) M2C_FIELD(temp_t6, u16 *, 0x22);
-    M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32) ((guRandom() + D_800E8830) & 7);
+    D_800DB5D4 = M2C_FIELD(D_800DB5D0, void **, 0xC);
+    M2C_FIELD(D_800DB5D0, u16 *, 0x22) = (u16) M2C_FIELD(D_800DB5D4, u16 *, 0x22);
+    M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32) (((u32)guRandom() + (u32)D_800E8830) & 7);
     M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8002BDC0;
 }

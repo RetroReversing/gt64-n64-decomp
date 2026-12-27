@@ -7327,15 +7327,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a52a407424c815d05faf587d870a729bce3fa80a264766a07e57102e46a9ce88"
  },
  {
-  "function": "func_8002BD54",
-  "text": "Best C: machine draft, revision 4323872896e5855bc59c, rechecks to 330 (historical 190 not reproduced). Remaining diff is register allocation and global addressing: target loads D_800DB5D0 into $v0 and stores to D_800DB5D4 via an addiu address temp; candidate uses %lo globals directly.",
-  "by": "claude-haiku-179",
-  "created_at": 1798041541.29602,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:40b2e0c8ecedfb68d713ad3dd68885cc2028cc5b7636c3c3f621749bcdac0066"
- },
- {
   "function": "func_8000597C",
   "text": "Stalled at score 10 (best revision 4711a3444f11ab12c658; a8f28ce6b0a0a4555c1b is equivalent with a size local). Only diff is register choice for the hi temp of D_C7920: target `lui $v0`/`addiu $a0,$v0`, ours `$a0` for both. Everything else (28 insns, order, stores, call sequence) matches. Tried with no change: local char* for D_C7920; store reordering; base local at top; size local before stores; (u32)/(char*)/(s32) casts on the subtraction (casts to 110/910); &D_C7920[0] and &D_801A2520[0] args; extern type changes (u8/s32 arrays, s32 scalar). Flags: project flags are best (-O3 also 10). Extern declarations must be in source (context header has none). Next step (untested): this looks like a temp-lifetime choice; try a file-level change to D_C7920's declared type/section or check whether another matched function with the same D_C7920 hi/lo pattern (find_similar on func_80001A24 callers) uses a different staging.\nlocal pointer/size temps, store reorder, casts, address-of args, extern type changes, flag variants\nscore stays 10; register-only diff on the D_C7920 hi temp",
   "by": "claude-haiku-178",
@@ -28400,5 +28391,14 @@
   "score_before": 765,
   "score_after": 345,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c5188cce981fd185f74018c13672857379e74893727bc9268abad0423d8261f"
+ },
+ {
+  "function": "func_8002BD54",
+  "text": "Best C: machine draft, revision 4323872896e5855bc59c, rechecks to 330 (historical 190 not reproduced). Remaining diff is register allocation and global addressing: target loads D_800DB5D0 into $v0 and stores to D_800DB5D4 via an addiu address temp; candidate uses %lo globals directly.",
+  "by": "claude-haiku-179",
+  "created_at": 1798041541.29602,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:40b2e0c8ecedfb68d713ad3dd68885cc2028cc5b7636c3c3f621749bcdac0066"
  }
 ]
