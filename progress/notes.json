@@ -16866,15 +16866,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7eab0b109d6b4885b528ee9108037de81c93cbefcac16cf06dd1e76e2492c2e8"
  },
  {
-  "function": "func_801A4218",
-  "text": "Profile probe: this saved C scores 4140 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 5050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127480.845741,
-  "score_before": 5050,
-  "score_after": 4140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45cf7ba0c0cab8b1ddbf1791867d6496c96d9d75c540df89854201abdeb17f10"
- },
- {
   "function": "func_800246B4",
   "text": "Profile probe: this saved C scores 60 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -18864,15 +18855,6 @@
   "score_before": 4630,
   "score_after": 4630,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bc8f5103cd761e51865de80f29efec16876d869d6636ef281710c581ea9a4a24"
- },
- {
-  "function": "func_801A4218",
-  "text": "Not matched. Best 4520 (revision 5ae865369113e11b9ffa): symbolic externs (D_800DB5D0, D_8015FD98, D_80162CA0, D_80162CB0) with &D_... address-of, which gives the target's lui 0x800e/addiu -0x4a30 pairs. try_local_repairs compare on that revision: variant 2 (extern D_80162D14 array store) 4795, variant 1 and 3 unchanged. Remaining diff: the target's blez delay slot holds `lui $v1,0x800E` (pointer load hoisted into the delay slot); ours puts a nop there. The 0x2CB0/0x2CA0 addresses also render as %hi/%lo of a symbol instead of the target's plain lui/addiu, so the extern names for those globals are probably wrong (the compiler assigns them to a base D_80162758). Next step: declare D_80162CB0 and D_80162CA0 as one struct-typed global covering 0x80162CA0..0x80162CB0 and recompile under ido-5.3 -mips1 to see whether the hoisted delay-slot load appears.",
-  "by": "claude-haiku-178",
-  "created_at": 1798152130.107238,
-  "score_before": 5050,
-  "score_after": 4520,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45cf7ba0c0cab8b1ddbf1791867d6496c96d9d75c540df89854201abdeb17f10"
  },
  {
   "function": "func_801B3290",
@@ -21127,15 +21109,6 @@
   "score_before": 3482,
   "score_after": 1152,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
- },
- {
-  "function": "func_801A4218",
-  "text": "Profile probe: this saved C scores 3585 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288472.399811,
-  "score_before": 4520,
-  "score_after": 3585,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45cf7ba0c0cab8b1ddbf1791867d6496c96d9d75c540df89854201abdeb17f10"
  },
  {
   "function": "func_80020938",
@@ -23730,15 +23703,6 @@
   "score_before": 3567,
   "score_after": 3167,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2f20e0bd621478b158a4d73acf6e00fead7965e5256fefdf0cc8aa107af89cc0"
- },
- {
-  "function": "func_801A4218",
-  "text": "Profile probe: this saved C scores 400 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304757.079375,
-  "score_before": 1340,
-  "score_after": 400,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45cf7ba0c0cab8b1ddbf1791867d6496c96d9d75c540df89854201abdeb17f10"
  },
  {
   "function": "func_8002F96C",
@@ -28400,5 +28364,41 @@
   "score_before": 1910,
   "score_after": 300,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2af58999f504f9587bd164cc482df6820945d8101fc77d09424ee77b446c3b19"
+ },
+ {
+  "function": "func_801A4218",
+  "text": "Profile probe: this saved C scores 4140 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 5050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127480.845741,
+  "score_before": 5050,
+  "score_after": 4140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45cf7ba0c0cab8b1ddbf1791867d6496c96d9d75c540df89854201abdeb17f10"
+ },
+ {
+  "function": "func_801A4218",
+  "text": "Not matched. Best 4520 (revision 5ae865369113e11b9ffa): symbolic externs (D_800DB5D0, D_8015FD98, D_80162CA0, D_80162CB0) with &D_... address-of, which gives the target's lui 0x800e/addiu -0x4a30 pairs. try_local_repairs compare on that revision: variant 2 (extern D_80162D14 array store) 4795, variant 1 and 3 unchanged. Remaining diff: the target's blez delay slot holds `lui $v1,0x800E` (pointer load hoisted into the delay slot); ours puts a nop there. The 0x2CB0/0x2CA0 addresses also render as %hi/%lo of a symbol instead of the target's plain lui/addiu, so the extern names for those globals are probably wrong (the compiler assigns them to a base D_80162758). Next step: declare D_80162CB0 and D_80162CA0 as one struct-typed global covering 0x80162CA0..0x80162CB0 and recompile under ido-5.3 -mips1 to see whether the hoisted delay-slot load appears.",
+  "by": "claude-haiku-178",
+  "created_at": 1798152130.107238,
+  "score_before": 5050,
+  "score_after": 4520,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45cf7ba0c0cab8b1ddbf1791867d6496c96d9d75c540df89854201abdeb17f10"
+ },
+ {
+  "function": "func_801A4218",
+  "text": "Profile probe: this saved C scores 3585 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288472.399811,
+  "score_before": 4520,
+  "score_after": 3585,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45cf7ba0c0cab8b1ddbf1791867d6496c96d9d75c540df89854201abdeb17f10"
+ },
+ {
+  "function": "func_801A4218",
+  "text": "Profile probe: this saved C scores 400 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1340 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304757.079375,
+  "score_before": 1340,
+  "score_after": 400,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45cf7ba0c0cab8b1ddbf1791867d6496c96d9d75c540df89854201abdeb17f10"
  }
 ]
