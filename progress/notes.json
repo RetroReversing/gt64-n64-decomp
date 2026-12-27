@@ -9949,14 +9949,6 @@
   "score_after": 4330
  },
  {
-  "function": "func_8002D698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the draft scores 1487 (79.1%). Not matched. Differences: the index expression. Target computes the element offset with sll $t8,$t8,2 and then a later sll 3 (the x*0xA8 term is staged as an intermediate), ours is a single sll 3 and a separate addiu -0xa8. Also the target loads D_80162754 twice (once for ->0 and once for ->0x14) with the lw reused, and the 0x10 store comes after the 0x14 halfword load. Next step: express the offset as ((u16)D_800DB5D0->0x22 * 21) << 3 - 0xA8 with the -0xA8 folded into the base, and move the D_80162754->0x14 read before the field stores.",
-  "by": "claude-haiku-178",
-  "created_at": 1798050888.390503,
-  "score_before": 1617,
-  "score_after": 1617
- },
- {
   "function": "func_80029930",
   "text": "Key finding: the target is built with -mips1 (no ldc1/sdc1; f64 field access is split into lwc1/swc1 pairs). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the C from the saved draft scores 1657, and the source below scores 1491 (79.0%), not a match. Best under this profile: `volatile f32 two; two = 2.0f; arg2 = arg2 / two;` keeps div.s and the sw $a2,0x48 slot (1491). Without volatile, `arg2 /= 2.0f` becomes mul.s by 0.5 (1657), and a plain local `half = 2.0f` gives 1516. Remaining diffs: register allocation across the f64 pair loads (lwc1 $f10/$f11 order), a 0x40 frame vs 0x3c spill slot, and an extra lwc1/swc1 pair for the constant spill. Tried under mips2 (compile_and_diff, project default): 5007, worse than saved 4587 (ldc1/sdc1 cannot match mips1 targets). Next step: run search_flags on this function with the mips1 profile, and try volatile only on the constant, or move the division after the first func_8004FD40 call, before any register-order work.\nido-5.3 -mips1 try_compiler with volatile divisor\n1491 (79.0%), best under mips1; saved mips2 best 4587 unchanged",
   "by": "claude-haiku-179",
@@ -12858,14 +12850,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
  },
  {
-  "function": "func_8002D698",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (the target's real profile), the tail now matches: the 0x3B8/0x3BC stores come from one double. Use `f64 d = (f64) M2C_FIELD(D_800DB5D0, f32 *, 0x64); M2C_FIELD(sp20, f64 *, 0x3B8) = d;` (try_compiler: 1182, 83.4%, was 1487). Remaining diff is the head: the target loads *D_80162754 (lw t1,(v0); lw t2,(t1)) before computing the D_80162758 base, and reloads D_80162754 for lhu 0x14. The stride is x*21 << 3 - 0xA8 (sll 2; addu; sll 2; addu; sll 3). Writing it as (idx*21)<<3 made things worse (3242). Reordering the base computation alone did not change the score. Own-profile (ido-7.1) best still 1617; not saved as a match.",
-  "by": "claude-haiku-179",
-  "created_at": 1798057754.833277,
-  "score_before": 1617,
-  "score_after": 1617
- },
- {
   "function": "func_800302A4",
   "text": "Target uses lwc1/swc1 pairs for doubles (no ldc1/sdc1), so it is built with ido-5.3 -mips1, not the project's ido-7.1 -mips2. Under ido-7.1 the best is 10190; under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the best is 3461 (try_compiler, not recorded as attempt). Source that gives 3461: sp80=(f64)*(f32*)(p+4), sp88=(f64)*(f32*)(p+8), sp68=*(f64*)(arg0+0x1F8), sp60=*(f64*)(arg0+0x170), sp58=*(f64*)(arg0+0x1C0), sp78=(f64)*(f32*)(p+0xC), sp50=*(f64*)(arg0+0xA8), q=*(u8**)arg0, temp_ft3=sp78+(sp68+func_800301D0(*(f64*)(arg0+0x1F0),*(u16*)(q+0xC),*(u16*)(q+0xE),0))*sp58, temp_fv0=func_80033530(temp_ft3+(-(sp60*sp88))/sp80, *(f64*)(v+0x18), arg0, sp78, (s32)*(u16*)(q+8)) with v=arg0+8, then store temp_fv0 to v+0x18, sp50 to v+0xA0, temp_fv0*sp50 to v+0x20. Remaining diffs: target frame is 0x98 (ours 0x70), target loads p+4 into $f6 and p+8 into $f4 with sp88 cvt delayed, and the lwc1 pairs for the call args (0x1F0/0x1F4) are hoisted earlier in the target.",
   "by": "claude-haiku-178",
@@ -14019,15 +14003,6 @@
   "created_at": 1798060198.276605,
   "score_before": 4330,
   "score_after": 4330
- },
- {
-  "function": "func_8002D698",
-  "text": "Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the handoff C (f64 tail via local d) scores 1182 (83.4%), confirmed; not a match. The remaining diff is the head: the target computes the index as x*21 (sll 2, addu, sll 2, addu, sll 3, giving x*168), subtracts 0xA8 by folding the -1 into the base, and loads *D_80162754 (lw t1,(v0); lw t2,(t1)) before the table address. Tried: hoisting the D_80162754 read to the top (ido-5.3: 2057, worse); index as ((x*21)<<3) - 0xA8 (ido-5.3: 2937, worse); explicit intermediate temps t=(t*5)*4+t then (t<<3)-0xA8 (function's own profile: 4417, worse than saved 1617, not tried under ido-5.3). Next step (untested): under ido-5.3 try the same explicit-temp index with the 1182 C's tail; check whether the target's staging of the x*168 term needs the -0xA8 applied after the shift.\nhoisting the D_80162754 read; index as ((x*21)<<3)-0xA8; explicit intermediate temps for x*21\nido-5.3 variants 2057 and 2937 (worse); own-profile explicit-temp variant 4417 (worse than saved 1617)",
-  "by": "claude-haiku-179",
-  "created_at": 1798060219.559123,
-  "score_before": 1617,
-  "score_after": 1617,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7febdc49609443432f884f9f14e29932e4ab47be561ef1ca226394cebe859109"
  },
  {
   "function": "func_80037680",
@@ -29024,15 +28999,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a827cd69971a0b5bd39f1a8df9b5dc4647283dceb3981acc2c9b5005a6119ee"
  },
  {
-  "function": "func_8002D698",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1767 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 2157 under its own settings (the saved C: 1007); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328872.257047,
-  "score_before": 1007,
-  "score_after": 1767,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7febdc49609443432f884f9f14e29932e4ab47be561ef1ca226394cebe859109"
- },
- {
   "function": "func_80048FB0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4308 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), the saved C scores 5512 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30807,5 +30773,39 @@
   "score_before": 785,
   "score_after": 10,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9dcccfa230ce997424187e50144961d20f8c7c9058001672f195d944794eee1d"
+ },
+ {
+  "function": "func_8002D698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the draft scores 1487 (79.1%). Not matched. Differences: the index expression. Target computes the element offset with sll $t8,$t8,2 and then a later sll 3 (the x*0xA8 term is staged as an intermediate), ours is a single sll 3 and a separate addiu -0xa8. Also the target loads D_80162754 twice (once for ->0 and once for ->0x14) with the lw reused, and the 0x10 store comes after the 0x14 halfword load. Next step: express the offset as ((u16)D_800DB5D0->0x22 * 21) << 3 - 0xA8 with the -0xA8 folded into the base, and move the D_80162754->0x14 read before the field stores.",
+  "by": "claude-haiku-178",
+  "created_at": 1798050888.390503,
+  "score_before": 1617,
+  "score_after": 1617
+ },
+ {
+  "function": "func_8002D698",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (the target's real profile), the tail now matches: the 0x3B8/0x3BC stores come from one double. Use `f64 d = (f64) M2C_FIELD(D_800DB5D0, f32 *, 0x64); M2C_FIELD(sp20, f64 *, 0x3B8) = d;` (try_compiler: 1182, 83.4%, was 1487). Remaining diff is the head: the target loads *D_80162754 (lw t1,(v0); lw t2,(t1)) before computing the D_80162758 base, and reloads D_80162754 for lhu 0x14. The stride is x*21 << 3 - 0xA8 (sll 2; addu; sll 2; addu; sll 3). Writing it as (idx*21)<<3 made things worse (3242). Reordering the base computation alone did not change the score. Own-profile (ido-7.1) best still 1617; not saved as a match.",
+  "by": "claude-haiku-179",
+  "created_at": 1798057754.833277,
+  "score_before": 1617,
+  "score_after": 1617
+ },
+ {
+  "function": "func_8002D698",
+  "text": "Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the handoff C (f64 tail via local d) scores 1182 (83.4%), confirmed; not a match. The remaining diff is the head: the target computes the index as x*21 (sll 2, addu, sll 2, addu, sll 3, giving x*168), subtracts 0xA8 by folding the -1 into the base, and loads *D_80162754 (lw t1,(v0); lw t2,(t1)) before the table address. Tried: hoisting the D_80162754 read to the top (ido-5.3: 2057, worse); index as ((x*21)<<3) - 0xA8 (ido-5.3: 2937, worse); explicit intermediate temps t=(t*5)*4+t then (t<<3)-0xA8 (function's own profile: 4417, worse than saved 1617, not tried under ido-5.3). Next step (untested): under ido-5.3 try the same explicit-temp index with the 1182 C's tail; check whether the target's staging of the x*168 term needs the -0xA8 applied after the shift.\nhoisting the D_80162754 read; index as ((x*21)<<3)-0xA8; explicit intermediate temps for x*21\nido-5.3 variants 2057 and 2937 (worse); own-profile explicit-temp variant 4417 (worse than saved 1617)",
+  "by": "claude-haiku-179",
+  "created_at": 1798060219.559123,
+  "score_before": 1617,
+  "score_after": 1617,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7febdc49609443432f884f9f14e29932e4ab47be561ef1ca226394cebe859109"
+ },
+ {
+  "function": "func_8002D698",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1767 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 2157 under its own settings (the saved C: 1007); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328872.257047,
+  "score_before": 1007,
+  "score_after": 1767,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7febdc49609443432f884f9f14e29932e4ab47be561ef1ca226394cebe859109"
  }
 ]
