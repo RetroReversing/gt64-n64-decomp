@@ -2552,15 +2552,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fe347073b7e9fd63f5f8723ea49a08960062db6b4e0d54a526f11e6cf130b00b"
  },
  {
-  "function": "func_8001D834",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 790 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1045 under its own settings (the saved C: 775); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949974.697752,
-  "score_before": 775,
-  "score_after": 790,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:478a4bcbcc0b8e2463553fb9cda12c3f69e96aaf4555e525605b6ad269473a26"
- },
- {
   "function": "func_8002A7EC",
   "text": "Profile probe: this saved C scores 2 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 182 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6519,15 +6510,6 @@
   "score_before": 595,
   "score_after": 595,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:32910514bb425c0e497083430d4cfb09a3bc4206b0c66f86dd34c7f9c2601526"
- },
- {
-  "function": "func_8001D834",
-  "text": "Not matched. Best kept is the saved 775 (draft-style C with M2C_FIELD on D_800DB5D0 offsets 0x1C/0xC/0x122/0x22, temp_t0). My rewrite with u8* typed derefs scored 1045 under mips2.\n\nKey finding: the target is built with -mips1 (load-delay nops at positions 3,5,9,11 of the target, and the D_800DB5D4 store uses `lui $a1`/`addiu $a1` then `sw $t0,($a1)`). Under ido-7.1 -O2 -mips1 (and ido-5.3 -mips1), the rewrite scores 790 (72.8%) with only register/operand diffs left, so the claim profile (-mips2) is the wrong one for this function. Trials: compiler_experiments on revision dc8a4504a62f41de0025.\n\nNext step: under -mips1, start from the 775 C and check whether the nops and `lui $a1` ordering match with the D_800DB5D4 store written as the last use; then retry the profile with -mips1 in compiler_experiments.",
-  "by": "claude-haiku-179",
-  "created_at": 1798032107.624771,
-  "score_before": 775,
-  "score_after": 775,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:478a4bcbcc0b8e2463553fb9cda12c3f69e96aaf4555e525605b6ad269473a26"
  },
  {
   "function": "func_8003B360",
@@ -22537,15 +22519,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a21d1ea29ca1ad200329dbfe0fc7bbfefa8221818a2ebf40cb43a3d747e02ea7"
  },
  {
-  "function": "func_8001D834",
-  "text": "Profile probe: this saved C scores 440 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304478.557864,
-  "score_before": 700,
-  "score_after": 440,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:478a4bcbcc0b8e2463553fb9cda12c3f69e96aaf4555e525605b6ad269473a26"
- },
- {
   "function": "func_801BF124",
   "text": "Profile probe: this saved C scores 350 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 470 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28400,5 +28373,32 @@
   "score_before": 1890,
   "score_after": 225,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9c4476598e39839b91b24838ddceca7811b5ca06176faa170cf5795b3a9e963f"
+ },
+ {
+  "function": "func_8001D834",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 790 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1045 under its own settings (the saved C: 775); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949974.697752,
+  "score_before": 775,
+  "score_after": 790,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:478a4bcbcc0b8e2463553fb9cda12c3f69e96aaf4555e525605b6ad269473a26"
+ },
+ {
+  "function": "func_8001D834",
+  "text": "Not matched. Best kept is the saved 775 (draft-style C with M2C_FIELD on D_800DB5D0 offsets 0x1C/0xC/0x122/0x22, temp_t0). My rewrite with u8* typed derefs scored 1045 under mips2.\n\nKey finding: the target is built with -mips1 (load-delay nops at positions 3,5,9,11 of the target, and the D_800DB5D4 store uses `lui $a1`/`addiu $a1` then `sw $t0,($a1)`). Under ido-7.1 -O2 -mips1 (and ido-5.3 -mips1), the rewrite scores 790 (72.8%) with only register/operand diffs left, so the claim profile (-mips2) is the wrong one for this function. Trials: compiler_experiments on revision dc8a4504a62f41de0025.\n\nNext step: under -mips1, start from the 775 C and check whether the nops and `lui $a1` ordering match with the D_800DB5D4 store written as the last use; then retry the profile with -mips1 in compiler_experiments.",
+  "by": "claude-haiku-179",
+  "created_at": 1798032107.624771,
+  "score_before": 775,
+  "score_after": 775,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:478a4bcbcc0b8e2463553fb9cda12c3f69e96aaf4555e525605b6ad269473a26"
+ },
+ {
+  "function": "func_8001D834",
+  "text": "Profile probe: this saved C scores 440 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304478.557864,
+  "score_before": 700,
+  "score_after": 440,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:478a4bcbcc0b8e2463553fb9cda12c3f69e96aaf4555e525605b6ad269473a26"
  }
 ]
