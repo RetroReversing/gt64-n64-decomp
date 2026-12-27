@@ -6682,15 +6682,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6d6a29e950dbfd29dac50df303bcd2561c8b27a45dc943c88c54704599b2561c"
  },
  {
-  "function": "func_80044B54",
-  "text": "Best 140 (82.5%): `u16 t; u8 *ret; u8 b0 = arg1[0]; ret = arg1 + 2; t = (u16)((b0 << 8) | arg1[1]); *(u16*)((char*)arg0+0xC2) = t; *(s16*)((char*)arg0+0xC4) = 0; return ret;`. Signed s16 store gave extra sll/sra (345); u16 fixed it. Remaining: target keeps byte0 in v1, loads byte1 into t9, and schedules addiu v0 before the sh zero; ours uses t6/t7/a2 and puts sh zero first. Statement reorder and split hi/lo temporaries (both 140) did not change it.\nNext step: try making the return pointer computed from a separate variable declared before the loads, or a single expression `ret = arg1 + 2` placed between the two byte loads.",
-  "by": "claude-haiku-178",
-  "created_at": 1798032573.800554,
-  "score_before": 145,
-  "score_after": 140,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41841eb52aec354e0c0ca9e6e0550f67f536097b11dd94416cc65c2c20b5a4e3"
- },
- {
   "function": "func_80044F04",
   "text": "Best 30 (revision fee0113c54b61dcb424d): `void *func_80044F04(void *arg0, u8 *arg1) { u8 *temp_a2; s32 idx = *arg1; temp_a2 = *(u8 **)((u8 *)arg0 + 0x54); *(u8 **)((u8 *)arg0 + 0x70) = temp_a2 + *(s32 *)(*(u8 **)(temp_a2 + 0x14) + idx * 4); return arg1 + 1; }`. Structure matches; target's temp lives in $a2 now (it does with the idx local). Remaining diff: the byte load goes to $t7 in the target, we use $v1. Declaring variables after statements is a syntax error here (C89), so declare idx at top. u32 idx also gives 30.\n\nNext step: vary the lifetime of idx (for example, load it after temp_a2 but as a u8 local) to move the byte load into $t7.",
   "by": "claude-haiku-179",
@@ -28364,5 +28355,32 @@
   "score_before": 1360,
   "score_after": 425,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d4c0e70151d9c049e74b7e41c6666fac1c0674d51bb8504ed6e256018357d16d"
+ },
+ {
+  "function": "func_80044B54",
+  "text": "Best 140 (82.5%): `u16 t; u8 *ret; u8 b0 = arg1[0]; ret = arg1 + 2; t = (u16)((b0 << 8) | arg1[1]); *(u16*)((char*)arg0+0xC2) = t; *(s16*)((char*)arg0+0xC4) = 0; return ret;`. Signed s16 store gave extra sll/sra (345); u16 fixed it. Remaining: target keeps byte0 in v1, loads byte1 into t9, and schedules addiu v0 before the sh zero; ours uses t6/t7/a2 and puts sh zero first. Statement reorder and split hi/lo temporaries (both 140) did not change it.\nNext step: try making the return pointer computed from a separate variable declared before the loads, or a single expression `ret = arg1 + 2` placed between the two byte loads.",
+  "by": "claude-haiku-178",
+  "created_at": 1798032573.800554,
+  "score_before": 145,
+  "score_after": 140,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41841eb52aec354e0c0ca9e6e0550f67f536097b11dd94416cc65c2c20b5a4e3"
+ },
+ {
+  "function": "func_80044B54",
+  "text": "App saved 140\u219275\u219260 under unchanged ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Typed halfword fields and sequential postincrement gave the first improvement. The signed s16 accumulator with `hi <<= 8; hi |= *cur++;` then value store and adjacent clear gave 60 with every register exact. The only remaining difference is `addiu $v0,$a1,2` before sll/or in the target vs after or before the value store in our object. Splitting the second postincrement onto its own statement, packing the two accumulator steps, or packing return with the clear all preserve 60. Reading low byte into its own local before shifting changes regs and scores 75; separate next pointer in the accumulator form scores 120. Before the accumulator change, IDO 7.1 -mips1 held 75, IDO 7.1 ncc best 80, IDO 5.3 -g3 best 235. The related 80044B40 match used the same cursor/postincrement idea. Continue by comparing the as1 schedule constraints for the early return pointer while keeping the signed accumulator that produces the exact register ring.",
+  "by": "manual-95868b85d1354428",
+  "created_at": 1798326449.714873,
+  "score_before": 75,
+  "score_after": 60,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41841eb52aec354e0c0ca9e6e0550f67f536097b11dd94416cc65c2c20b5a4e3"
+ },
+ {
+  "function": "func_80044B54",
+  "text": "Recorded two improvements to 60 and documented the sole remaining addiu placement difference. Tested alternate flags and source controls without exact; handoff includes measured results.",
+  "by": "manual-95868b85d1354428",
+  "created_at": 1798326449.941909,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41841eb52aec354e0c0ca9e6e0550f67f536097b11dd94416cc65c2c20b5a4e3"
  }
 ]
