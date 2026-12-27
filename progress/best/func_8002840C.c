@@ -36,7 +36,10 @@ void func_8002840C(void) {
     saved_entry = (Entry *)((u8 *)D_80162758 + ((s32)index * 0xA8 - 0xA8));
     group = func_80031B90((s16)index);
     entry = saved_entry;
-    entry->count = (s16)(D_80162754->count - 1);
+    {
+        s32 limit = D_80162754->count;
+        entry->count = (s16)(limit - 1);
+    }
     entry->phase = 0;
     entry->active = 0;
     entry->type = 1;

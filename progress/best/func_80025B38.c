@@ -37,8 +37,9 @@ void func_80025B38(s32 arg0, s32 arg1) {
             do {
                 var_s0 += 1;
 
+                temp_a0 = *var_s1;
                 temp_t2 = &sp44[*var_s2];
-sp44[*var_s1] = 0;
+                sp44[temp_a0] = 0;
                 var_s1 += 1;
                 var_s2 += 1;
                 *temp_t2 = 0;

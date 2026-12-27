@@ -14,14 +14,14 @@ typedef struct SceneOwner {
 } SceneOwner;
 
 extern SceneOwner *D_800DB5D0;
-void func_800358D0(SceneGroup *, s32);
+void func_800358D0(void *, u8);
 
 void func_800360E0(SceneGroup *group) {
     SceneOwner **root = &D_800DB5D0;
     SceneOwner *owner;
     u32 flags;
     s16 event;
-    u32 selection;
+    u8 selection;
 
     if (group->event == 3) {
         owner = (*root);
