@@ -1,46 +1,41 @@
-/* its saved C fitted to the target by autopilot */
-#define FLD(type, off) (*(type *)((u8 *)arg0 + (off)))
-
-void func_80046C60(void *arg0) {
+typedef struct {
+    u32 limit;
+    u32 position;
+    u8 pad08[0x58];
+    u8 *cursor;
+    u8 pad64[0x64];
     u16 count;
-    u8 *ptr;
-    u8 *p1;
-    u8 *p2;
-    u8 b0;
-    u8 b1;
-    u16 tmp;
+    u8 padCA[0x25];
+    u8 value;
+} CursorState;
 
-    if (FLD(u32, 4) < FLD(u32, 0)) {
+void func_80046C60(CursorState *state) {
+    u8 byte;
+    u8 final;
+    u16 high;
+
+    if (state->position < state->limit) {
         do {
-            FLD(u32, 4) += 0x100;
-            count = FLD(u16, 0xC8) - 1;
-            FLD(u16, 0xC8) = count;
-            if (count == 0) {
-                ptr = FLD(u8 *, 0x60);
-                b0 = *ptr;
-                p1 = ptr + 1;
-                FLD(u8 *, 0x60) = p1;
-                if (b0 >= 0x80) {
-                    FLD(u8, 0xEF) = b0 & 0x7F;
-                    b1 = *p1;
-                    p2 = p1 + 1;
-                    FLD(u8 *, 0x60) = p2;
-                    if (b1 >= 0x80) {
-                        tmp = (b1 & 0x7F) << 8;
-                        FLD(u16, 0xC8) = tmp;
-
-                        FLD(u16, 0xC8) = tmp + *p2 + 2;
-*(int *) ((char *) arg0 + 0x60) = (char *) ptr + 1;
+            state->position += 0x100;
+            state->count--;
+            if (!state->count) {
+                byte = *state->cursor++;
+                if (byte >= 0x80) {
+                    state->value = byte & 0x7F;
+                    byte = *state->cursor++;
+                    if (byte >= 0x80) {
+                        high = (byte & 0x7F) << 8;
+                        state->count = high;
+                        final = *state->cursor++;
+                        state->count = high + final + 2;
+                    } else {
+                        state->count = byte + 2;
                     }
- else {
-                        FLD(u16, 0xC8) = b1 + 2;
-                    }
-                }
- else {
-                    FLD(u8, 0xEF) = b0;
-                    FLD(u16, 0xC8) = 1;
+                } else {
+                    state->value = byte;
+                    state->count = 1;
                 }
             }
-        } while (FLD(u32, 4) < FLD(u32, 0));
+        } while (state->position < state->limit);
     }
 }

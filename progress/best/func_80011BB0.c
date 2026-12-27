@@ -28,7 +28,7 @@ extern s32 D_8015FD6C;
 
 extern char D_800AA6F0[];
 void func_80011BB0(void) {
-    M2C_UNK sp30;
+    char sp30[16];
     s32 var_v1;
     u16 temp_t5;
     u16 temp_t7;
@@ -37,7 +37,7 @@ void func_80011BB0(void) {
     if ((D_800F1414 & 0x8000) && (temp_t7 = D_8015FD64 + 1, (D_8015FD64 != 7))) {
         D_8015FD64 = (D_8015FD64) + 1;
 
-func_800118C0(*(int *) ((char *) (D_8015FD6C + (((D_8015FD64 + 1) & 0xFFFF) * 4)) + 0x0));
+func_800118C0(*(int *) ((char *) (D_8015FD6C + (D_8015FD64 * 4)) + 0x0));
         M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = 0x96;
     }
  else if (D_800F1414 & 0x4000) {
@@ -45,7 +45,7 @@ func_800118C0(*(int *) ((char *) (D_8015FD6C + (((D_8015FD64 + 1) & 0xFFFF) * 4)
         if (D_8015FD64 != 0) {
             D_8015FD64 = (D_8015FD64) - 1;
 
-func_800118C0(*(int *) ((char *) (D_8015FD6C + (((D_8015FD64 - 1) & 0xFFFF) * 4)) + 0x0));
+func_800118C0(*(int *) ((char *) (D_8015FD6C + (D_8015FD64 * 4)) + 0x0));
             M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = 0x96;
         }
     }
@@ -55,21 +55,21 @@ func_800118C0(*(int *) ((char *) (D_8015FD6C + (((D_8015FD64 - 1) & 0xFFFF) * 4)
         switch (D_80093790) {                       /* irregular */
         case 0:
 
-sprintf(&sp30, &D_800AA6F0, D_8015FD64, &D_8015FD64);
-            func_8000CD84(&sp30, 0x30, 0xD0, 0, 0);
+sprintf((M2C_UNK *)sp30, &D_800AA6F0, D_8015FD64, &D_8015FD64);
+            func_8000CD84((M2C_UNK *)sp30, 0x30, 0xD0, 0, 0);
             var_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
             break;
         case 1:
-            sprintf(&sp30, "WETEO=%d", D_8015FD64, &D_8015FD64);
-            func_8000CD84(&sp30, 0x30, 0xD0, 0, 0);
+            sprintf((M2C_UNK *)sp30, "WETEO=%d", D_8015FD64, &D_8015FD64);
+            func_8000CD84((M2C_UNK *)sp30, 0x30, 0xD0, 0, 0);
             var_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
             break;
         case 2:
-            sprintf(&sp30, "WETTER=%d", D_8015FD64, &D_8015FD64);
-            func_8000CD84(&sp30, 0x30, 0xD0, 0, 0);
+            sprintf((M2C_UNK *)sp30, "WETTER=%d", D_8015FD64, &D_8015FD64);
+            func_8000CD84((M2C_UNK *)sp30, 0x30, 0xD0, 0, 0);
             var_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
             break;
         }
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = (s32) (var_v1 - 1);
+        M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32) (var_v1 - 1);
     }
 }

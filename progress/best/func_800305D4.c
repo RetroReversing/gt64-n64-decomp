@@ -2,6 +2,7 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -281,7 +282,7 @@ f64 func_800305D4(void *arg0, void *arg1, int arg4, f64 arg2, M2C_UNK arg3) {
             var_ft4_3 = temp_fa0_2;
             if ((M2C_BITWISE(f64, temp_fv1_4) + temp_fa0_2) >= 0.0) {
 
-                M2C_FIELD(arg1, f64 *, 0x60) = 0.0;
+                M2C_FIELD(arg1, f64 *, 0x60) = 0.0f;
             }
         }
     }
@@ -298,6 +299,7 @@ f64 func_800305D4(void *arg0, void *arg1, int arg4, f64 arg2, M2C_UNK arg3) {
             var_fv0_5 = temp_ft5_2;
         }
         if (var_fv0_5 <= D_800AB600) {
+*(f32 *) ((u8 *) arg1 + 0x68) = 0.0f;
             M2C_FIELD(arg1, f32 *, 0x6C) = 0.0f;
         }
     }
@@ -333,6 +335,7 @@ f64 func_800305D4(void *arg0, void *arg1, int arg4, f64 arg2, M2C_UNK arg3) {
         }
         if (var_fa0_3 < var_fv0_7) {
             M2C_FIELD(arg1, f32 *, 0x68) = 0.0;
+*(f32 *) ((u8 *) arg1 + 0x6c) = 0.0f;
 
             M2C_FIELD(arg1, f64 *, 0x68) = (f32) 0.0;
         }

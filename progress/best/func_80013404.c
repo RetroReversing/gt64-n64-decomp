@@ -24,11 +24,11 @@ extern void *D_800DB5D0;
 extern s16 D_8015FC34;
 
 void func_80013404(void) {
-    s16 temp_a0;
+    int temp_a0 ;
     s32 var_s0;
     s32 var_s1;
     s32 var_v0;
-    s16 phi_a0;
+    int phi_a0 ;
 
     M2C_FIELD(D_800DB5D0, s32 *, 0x130) = 0;
     M2C_FIELD(D_800DB5D0, s32 *, 0x134) = 0;
@@ -62,7 +62,7 @@ void func_80013404(void) {
             var_s1 += 0x10;
         } while (var_s0 < phi_a0);
     }
-    if (temp_a0 > 0) {
+    if (phi_a0 > 0) {
         switch (D_80093790) {                       /* switch 2; irregular */
         case 0:                                     /* switch 2 */
             sprintf(var_s1, &D_800AA7AC);

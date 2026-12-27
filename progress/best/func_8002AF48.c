@@ -1,78 +1,85 @@
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef void (*TraversalUpdate)(void);
 
-extern u8 *D_800DB5D0;
+typedef struct Entry {
+    u8 pad00[0xC];
+    u16 to;
+    u8 pad0E[0x46];
+    f32 rate;
+    u8 pad58[0x50];
+} Entry;
+
+typedef struct Owner {
+    TraversalUpdate next;
+    u8 pad04[0x14];
+    TraversalUpdate resume;
+    u8 pad1C[6];
+    u16 index;
+    u8 pad24[0x1C];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 pad58[0xC8];
+    f64 savedX;
+    f64 savedY;
+    f64 savedZ;
+    u8 pad138[0x38];
+    u32 flags;
+} Owner;
+
+extern Owner *D_800DB5D0;
 extern s16 D_8015FC30;
-extern u8 D_80162758[];
-void func_8002A59C(void *arg0);
+extern Entry D_80162758[];
+
+void func_80026DEC(Entry *, s32);
+s32 func_800276E4(Entry *);
+void func_8002A59C(void *);
 s32 func_80031B54(void);
-void func_8003D84C(u8 arg0, f32 arg1);
-M2C_UNK func_80026DEC(void *, u16);                 /* extern */
-s32 func_800276E4(void *);                          /* extern */
-extern f64 D_800AB270;
-extern f64 D_800AB278;
-extern f64 D_800AB280;
-extern f32 D_800AB288;
-extern f64 D_800AB290;
-extern f32 D_800AB298;
+void func_8003D84C(u8, f32);
 
 void func_8002AF48(void) {
-    f64 temp_fv0;
-    f64 temp_fv0_2;
-    s32 temp_v1;
-    s32 var_a0;
-    u16 temp_v1_2;
-    void *temp_s0;
+    Entry *entry = &D_80162758[D_800DB5D0->index - 1];
+    f64 rate = (f64)entry->rate;
+    f64 minRate;
+    s32 random;
+    s32 delta;
+    s16 active;
+    u32 index;
 
-    temp_s0 = (M2C_FIELD(D_800DB5D0, u16 *, 0x22) * 0xA8) - 0xA8 + D_80162758;
-    temp_fv0 = (f64) M2C_FIELD(temp_s0, f32 *, 0x54);
-    if (temp_fv0 < D_800AB270) {
-        M2C_FIELD(temp_s0, f32 *, 0x54) = (f32) (temp_fv0 + D_800AB278);
+    if (rate < 34.6923076923076934) {
+        entry->rate = (f32)(rate + 0.4);
     } else {
-        temp_v1 = func_80031B54() & 0x13;
-        var_a0 = temp_v1;
-        if (temp_v1 & 0x10) {
-            var_a0 = -(temp_v1 & 3);
+        random = func_80031B54() & 0x13;
+        delta = random;
+        if (random & 0x10) {
+            delta = -(random & 3);
         }
-        M2C_FIELD(temp_s0, f32 *, 0x54) = (f32) ((f64) M2C_FIELD(temp_s0, f32 *, 0x54) + ((f64) (f32) var_a0 / 10.0));
-        temp_fv0_2 = (f64) M2C_FIELD(temp_s0, f32 *, 0x54);
-        if (temp_fv0_2 < D_800AB280) {
-            M2C_FIELD(temp_s0, f32 *, 0x54) = (f32) D_800AB288;
-        } else if (D_800AB290 < temp_fv0_2) {
-            M2C_FIELD(temp_s0, f32 *, 0x54) = (f32) D_800AB298;
+        minRate = 34.6923076923076934;
+        entry->rate = (f32)((f64)entry->rate + (f64)(f32)delta / 10.0);
+        rate = (f64)entry->rate;
+        if (rate < minRate) {
+            entry->rate = 34.69230652f;
+        } else if (36.6923076923076934 < rate) {
+            entry->rate = 36.69230652f;
         }
     }
-    func_80026DEC(temp_s0, M2C_FIELD(temp_s0, u16 *, 0xC));
-    if (func_800276E4(temp_s0) < 0) {
-        M2C_FIELD(D_800DB5D0, f64 *, 0x120) = (f64) M2C_FIELD(D_800DB5D0, f64 *, 0x40);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x128) = (f64) M2C_FIELD(D_800DB5D0, f64 *, 0x48);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x130) = (f64) M2C_FIELD(D_800DB5D0, f64 *, 0x50);
-        func_8003D84C(3U, M2C_FIELD(temp_s0, f32 *, 0x54));
-        if (!(D_8015FC30 & 0x4000)) {
-            D_8015FC30 |= 1 << (M2C_FIELD(D_800DB5D0, u16 *, 0x22) + 0x1F);
+
+    func_80026DEC(entry, entry->to);
+    if (func_800276E4(entry) < 0) {
+        D_800DB5D0->savedX = D_800DB5D0->x;
+        D_800DB5D0->savedY = D_800DB5D0->y;
+        D_800DB5D0->savedZ = D_800DB5D0->z;
+        func_8003D84C(3, entry->rate);
+        active = D_8015FC30;
+        if (!(active & 0x4000)) {
+            D_8015FC30 = (s16)(active | (1U << ((D_800DB5D0->index + 31U) & 31U)));
         }
-        temp_v1_2 = M2C_FIELD(D_800DB5D0, u16 *, 0x22);
-        if (temp_v1_2 == 1) {
-            M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) | 1);
-        } else if (temp_v1_2 == 2) {
-            M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) | 2);
+        index = D_800DB5D0->index;
+        if (index == 1) {
+            D_800DB5D0->flags |= 1U;
+        } else if (index == 2) {
+            D_800DB5D0->flags |= 2U;
         }
-        M2C_FIELD(D_800DB5D0, s32 *, 0) = (s32) M2C_FIELD(D_800DB5D0, s32 *, 0x18);
+        D_800DB5D0->next = D_800DB5D0->resume;
     }
-    func_8002A59C(temp_s0);
+    func_8002A59C(entry);
 }

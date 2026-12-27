@@ -16,7 +16,7 @@ M2C_UNK func_80001118();
 M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK func_800423F0();
 M2C_UNK func_80042A88();
-u64 osGetTime(M2C_UNK *);
+u64 osGetTime(void);
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);
 extern s8 D_800DB24D;
 extern M2C_UNK D_800DB250;
@@ -24,16 +24,16 @@ extern M2C_UNK D_800DB254;
 extern M2C_UNK D_800DB3C4;
 extern M2C_UNK D_800DB3C6;
 extern M2C_UNK *D_800E8810;
-extern s32 D_800E8830;
+extern u32 D_800E8830;
 extern M2C_UNK D_800F1310;
-extern s32 D_800F1318;
+extern u32 D_800F1318;
 extern u16 D_800F131C;
-extern M2C_UNK func_8000261C;
+extern void func_8000261C(void);
 extern M2C_UNK func_80007A3C;
 
 void func_800076A4(void) {
     s32 sp5C;
-    s32 temp_t9;
+    u32 temp_t9;
 
     sp5C = 0;
     M2C_FIELD(&D_800DB250, s16 *, 0x174) = 0x63;
@@ -66,6 +66,6 @@ loop_2:
             goto loop_2;
         }
     } while (M2C_FIELD(&D_800F1310, u32 *, 4) != 0);
-    *(u64 *) &D_800F1310 = __ull_div(__ll_mul(osGetTime(&D_800DB254), 0x40), 0xBB8);
+    *(u64 *) &D_800F1310 = __ull_div(__ll_mul(osGetTime(), 0x40), 0xBB8);
     goto loop_1;
 }

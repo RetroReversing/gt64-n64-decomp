@@ -1,70 +1,85 @@
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef void (*ReplayCallback)(void);
 
-typedef struct {
-    u8 pad[0x16A];
+typedef struct ReplayConfig {
+    u16 player;
+    u8 padding2[0x56];
+    s16 default_a;
+    s16 default_b;
+    s16 default_c;
+} ReplayConfig;
+
+typedef struct ReplayChild {
+    u8 padding0[0x16A];
     u16 mode;
-} Inner;
-typedef struct {
-    /* 0x000 */ u8 pad0[0xC];
-    /* 0x00C */ Inner *inner;
-    /* 0x010 */ u8 pad1[0x12];
-    /* 0x022 */ u16 index;
-    /* 0x024 */ u8 pad2[0x12C];
-    /* 0x150 */ s16 channel;
-    /* 0x152 */ s16 unk152;                         /* inferred */
-} State;                                            /* size = 0x154 */
-extern State *D_800DB5D0;
-extern Inner *D_800DB5D4;
+} ReplayChild;
 
+typedef struct ReplayState {
+    ReplayCallback update;
+    u8 padding4[8];
+    ReplayChild *child;
+    u8 padding10[0x12];
+    u16 index;
+    u8 padding24[2];
+    char title[12];
+    u8 padding32[0x32];
+    f32 reset_value;
+    u8 padding68[0x18];
+    s16 flags;
+    u8 padding82[0x9E];
+    ReplayConfig *config;
+    f32 scale;
+    f32 position_a;
+    f32 position_b;
+    u8 padding130[0x18];
+    u8 *setting_a;
+    u8 *setting_b;
+    s16 channel;
+    s16 next_channel;
+    s16 previous_channel;
+    u8 padding156[2];
+    u16 mode;
+} ReplayState;
 
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8008E950;
-extern M2C_UNK D_8015FDF8;
-extern M2C_UNK D_80160450;
-extern M2C_UNK func_80013DC4;
-extern M2C_UNK func_800247FC;
+extern ReplayState *D_800DB5D0;
+extern ReplayChild *D_800DB5D4;
+extern ReplayConfig D_8008E950;
+extern u8 D_8015FDF8[];
+extern u8 D_80160450[];
+extern const char D_800AA818[];
+
+void func_800247FC(void);
+void func_80013DC4(void);
+void *func_800015C0(ReplayCallback, u32, s32);
+s32 sprintf(char *, const char *, ...);
 
 void func_80013B54(void) {
-    u16 __repair_narrow_0;
-    Inner *temp_t4;
+    ReplayState *owner;
+    ReplayChild *child;
+    u16 index;
 
-    sprintf(&D_800DB5D0->pad2[2], "REP CONTROL");
-    func_800015C0(&func_800247FC, 0x1810, 1);
-    D_800DB5D0->index = 1;
-    M2C_FIELD(D_800DB5D0, f32 *, 0x64) = 0.0f;
-    M2C_FIELD(&D_8008E950, s16 *, 0) = 1;
-    M2C_FIELD(D_800DB5D0, f32 *, 0x12C) = 0.0f;
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x120) = &D_8008E950;
-    M2C_FIELD(D_800DB5D0, f32 *, 0x128) = 104.0f;
-    M2C_FIELD(D_800DB5D0, f32 *, 0x124) = 0.5f;
-    M2C_FIELD(D_800DB5D0, s16 *, 0x80) = 0x1000;
-    D_800DB5D4 = D_800DB5D0->inner;
-    __repair_narrow_0 = (u16) D_800DB5D4->mode;
-    M2C_FIELD(D_800DB5D0, u16 *, 0x158) = __repair_narrow_0;
+    sprintf(D_800DB5D0->title, "REP CONTROL");
+    func_800015C0(func_800247FC, 0x1810, 1);
+    index = 1;
+    D_800DB5D0->index = index;
+    D_800DB5D0->reset_value = 0.0f;
+    D_8008E950.player = index;
+    D_800DB5D0->config = &D_8008E950;
+    D_800DB5D0->position_a = 104.0f;
+    D_800DB5D0->position_b = 0.0f;
+    D_800DB5D0->scale = 0.5f;
+    D_800DB5D0->flags = 0x1000;
+
+    owner = D_800DB5D0;
+    child = D_800DB5D4 = owner->child;
+    owner->mode = child->mode;
     D_800DB5D0->channel = -1;
-    D_800DB5D0->unk152 = D_800DB5D0->channel + 1;
-    M2C_FIELD(D_800DB5D0, s16 *, 0x154) = -1;
-    M2C_FIELD(&D_8008E950, s16 *, 0x58) = 5;
-    M2C_FIELD(&D_8008E950, s16 *, 0x5A) = 4;
-    M2C_FIELD(&D_8008E950, s16 *, 0x5C) = 2;
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x148) = &D_8015FDF8;
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x14C) = &D_80160450;
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_80013DC4;
+    D_800DB5D0->next_channel = D_800DB5D0->channel + 1;
+    D_800DB5D0->previous_channel = -1;
+
+    D_8008E950.default_a = 5;
+    D_8008E950.default_b = 4;
+    D_8008E950.default_c = 2;
+    D_800DB5D0->setting_a = D_8015FDF8;
+    D_800DB5D0->setting_b = D_80160450;
+    D_800DB5D0->update = func_80013DC4;
 }

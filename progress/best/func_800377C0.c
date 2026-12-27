@@ -1,54 +1,66 @@
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef union Mtx {
+    s32 words[4][4];
+    s64 alignment;
+} Mtx;
 
-void func_8004CAE4(s32, f32, f32, f32, f32); /* matched callee */
-M2C_UNK func_8000BB70(s32);                         /* extern */
-M2C_UNK func_8000DEA8(M2C_UNK);                     /* extern */
-void *func_80031B90(s16);                           /* extern */
-M2C_UNK guMtxCatL(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-extern u8 *D_800DB5D0;
-extern void *D_800DB5D4;
+typedef struct ShadowState {
+    u8 pad00[0xC];
+    struct ShadowState *child;
+    u8 pad10[0x12];
+    u16 index;
+    u8 pad24[0x1C];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 pad58[0xC];
+    f32 angle;
+    u8 pad68[0x20];
+    Mtx matrix;
+    u8 padC8[0x51];
+    u8 flags;
+    u8 pad11A[0x56];
+    u32 renderFlags;
+} ShadowState;
+
+typedef struct ShadowGroup {
+    u8 pad00[0x2AC];
+    f32 rotationX;
+    f32 rotationZ;
+    f32 height;
+} ShadowGroup;
+
+extern ShadowState *D_800DB5D0;
+extern ShadowState *D_800DB5D4;
+
+void *func_80031B90(s16);
+void func_8004CAE4(Mtx *, f32, f32, f32, f32);
+void guMtxCatL(Mtx *, Mtx *, Mtx *);
+void func_8000DEA8(u8);
+void func_8000BB70(s16);
 
 void func_800377C0(void) {
-    void *sp174;
-    M2C_UNK sp130;
-    M2C_UNK spF0;
-    M2C_UNK spB0;
-    M2C_UNK sp70;
-    void *temp_t7;
-    void *temp_v0;
+    ShadowGroup *group;
+    ShadowState *state;
+    Mtx rotationX;
+    Mtx rotationY;
+    Mtx rotationZ;
+    Mtx yz;
 
-    temp_v0 = func_80031B90(M2C_FIELD(D_800DB5D0, s16 *, 0x22));
-    temp_t7 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
-    D_800DB5D4 = temp_t7;
-    if (!(M2C_FIELD(temp_t7, u8 *, 0x119) & 0x30)) {
-        M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) M2C_FIELD(temp_t7, f64 *, 0x40);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x48) = (f64) ((f64) M2C_FIELD(temp_v0, f32 *, 0x2B4) + 5.5);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x50) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x50);
-        sp174 = temp_v0;
-        func_8004CAE4((s32) &sp130, M2C_FIELD(temp_v0, f32 *, 0x2AC), 1.0f, 0.0f, 0.0f);
-        func_8004CAE4((s32) &spF0, M2C_FIELD(D_800DB5D4, f32 *, 0x64), 0.0f, 1.0f, 0.0f);
-        func_8004CAE4((s32) &spB0, M2C_FIELD(sp174, f32 *, 0x2B0), 0.0f, 0.0f, 1.0f);
-        guMtxCatL(&spB0, &spF0, &sp70);
-        guMtxCatL(&sp130, &sp70, D_800DB5D0 + 0x88);
-        if (M2C_FIELD(D_800DB5D4, s32 *, 0x170) & 0x40) {
+    group = func_80031B90((s16)D_800DB5D0->index);
+    state = D_800DB5D0;
+    D_800DB5D4 = state->child;
+    if ((D_800DB5D4->flags & 0x30) == 0) {
+        state->x = D_800DB5D4->x;
+        D_800DB5D0->y = (f64)group->height + 5.5;
+        D_800DB5D0->z = D_800DB5D4->z;
+        func_8004CAE4(&rotationX, group->rotationX, 1.0f, 0.0f, 0.0f);
+        func_8004CAE4(&rotationY, D_800DB5D4->angle, 0.0f, 1.0f, 0.0f);
+        func_8004CAE4(&rotationZ, group->rotationZ, 0.0f, 0.0f, 1.0f);
+        guMtxCatL(&rotationZ, &rotationY, &yz);
+        guMtxCatL(&rotationX, &yz, &D_800DB5D0->matrix);
+        if ((D_800DB5D4->renderFlags & 0x40) != 0) {
             func_8000DEA8(0);
-            func_8000BB70(~M2C_FIELD(D_800DB5D4, u16 *, 0x22) & 3);
+            func_8000BB70(~D_800DB5D4->index & 3);
             return;
         }
         func_8000DEA8(0);

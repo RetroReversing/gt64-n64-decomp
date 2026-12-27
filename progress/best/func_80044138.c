@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 extern void **D_800DB5D0;
 extern s16 D_800E884C;
 extern char D_8019A2E0[];
-void *func_80031B90(s16, M2C_UNK **, void **, void **); /* extern */
+void *func_80031B90(s16); /* extern */
 extern void *D_800DB5D4;
 extern M2C_UNK D_800F1396;
 extern M2C_UNK func_8000172C;
@@ -29,29 +29,25 @@ extern M2C_UNK func_80044240;
 void func_80044138(void) {
     void **sp1C;
     u16 temp_v1;
-    u8 *temp_v1_2;
-    void **temp_a2;
     void *temp_t6;
     void *temp_v0;
 
-    temp_t6 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
+    temp_t6 = (*(M2C_UNK **)((s8 *)D_800DB5D0 + 0xC));
     D_800DB5D4 = temp_t6;
-    temp_v1 = M2C_FIELD(temp_t6, u16 *, 0x22);
+    temp_v1 = (*(u16 *)((s8 *)temp_t6 + 0x22));
     if (((s32) temp_v1 >= 5) || (D_800E884C == 8) || (D_800E884C == 9) || (D_800E884C == 0xA)) {
-        M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8000172C;
+        (*(M2C_UNK **)((s8 *)D_800DB5D0 + 0)) = &func_8000172C;
         return;
     }
-    M2C_FIELD(D_800DB5D0, s16 *, 0x22) = (s16) *(M2C_UNK *)((s8 *)&D_800F1396 + (temp_v1 * 2));
-    temp_a2 = D_800DB5D0 + (72);
-    sp1C = temp_a2;
-    temp_v0 = func_80031B90(M2C_FIELD(D_800DB5D4, s16 *, 0x22), D_800DB5D0, temp_a2, &D_800DB5D4);
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x120) = temp_v0;
-    M2C_FIELD(temp_a2, s32 *, 4) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x3E8) + 0x18);
-    temp_v1_2 = ((u16) M2C_FIELD(D_800DB5D0, s16 *, 0x22) * 0x18) + D_8019A2E0;
-    *temp_v1_2 &= 0xFFF0;
-    if (M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x120) != NULL) {
-        M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_80044240;
+    (*(s16 *)((s8 *)D_800DB5D0 + 0x22)) = (s16) *(M2C_UNK *)((s8 *)&D_800F1396 + (temp_v1 * 2));
+    sp1C = D_800DB5D0 + (72);
+    temp_v0 = func_80031B90((*(s16 *)((s8 *)D_800DB5D4 + 0x22)));
+    *sp1C = temp_v0;
+    (*(s32 *)((s8 *)sp1C + 4)) = (s32) ((*(s32 *)((s8 *)temp_v0 + 0x3E8)) + 0x18);
+    *(((u16) (*(s16 *)((s8 *)D_800DB5D0 + 0x22)) * 0x18) + D_8019A2E0) &= 0xFFF0;
+    if (*sp1C != NULL) {
+        (*(M2C_UNK **)((s8 *)D_800DB5D0 + 0)) = &func_80044240;
         return;
     }
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8000172C;
+    (*(M2C_UNK **)((s8 *)D_800DB5D0 + 0)) = &func_8000172C;
 }

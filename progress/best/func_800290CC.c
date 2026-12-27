@@ -1,5 +1,5 @@
-s32 func_80028FEC(void);
-s32 guRandom(f32, s32, void *, void *);
+s32 func_80028FEC(s32);
+s32 guRandom(void);
 extern s32 D_800919D4;
 extern s32 D_80091A60;
 extern s32 D_80091B10;
@@ -54,10 +54,11 @@ void func_800290CC(s32 arg0, Obj *arg1) {
     f32 temp_fv1;
     f32 temp_fa0;
 
-    v = func_80028FEC();
+    v = func_80028FEC(arg0);
     if (v & 8) {
         if (D_801626FC <= arg1->f48) {
-            arg1->f48 = (f32) ((f64) arg1->f48 - ((f64) (f32) (v & 7) * D_800AB190));
+            v &= 7;
+            arg1->f48 = (f32) ((f64) arg1->f48 - ((f64) (f32) (v) * D_800AB190));
         }
     } else {
         if (arg1->f48 <= D_801626F8) {
@@ -84,7 +85,7 @@ void func_800290CC(s32 arg0, Obj *arg1) {
                 arg1->flags |= 0x20;
             } else {
                 var_v1 = 0;
-                temp_t0 = (guRandom(var_fa0, arg0, arg1, &sp38) + D_800E8830) & 2;
+                temp_t0 = (guRandom() + D_800E8830) & 2;
                 if (temp_t0 != 0) {
                     var_v1 = 1;
                     arg1->flags |= 0x20;
@@ -96,7 +97,7 @@ void func_800290CC(s32 arg0, Obj *arg1) {
         }
     }
     arg1->f4C = ((f32 *) &D_800919D4)[*(s16 *) ((u8 *) D_800DB5D4 + 0x74)] * var_fa0 * D_80162704;
-    temp_fa0 = ((f32 *) &D_80091A60)[arg1->kind * 8 + D_8015FD60];
+    temp_fa0 = ((f32 *) &D_80091A60)[(arg1->kind + (arg1->kind * 7)) + D_8015FD60];
     arg1->f50 = arg1->f4C * temp_fa0;
     arg1->f5C = arg1->f60 * temp_fa0;
 }

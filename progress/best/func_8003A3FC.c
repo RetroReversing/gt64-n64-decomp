@@ -1,54 +1,64 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-f64 func_8002FB58(f64);
-f64 func_8002FBE0(f64, f64);
-void func_8003AA6C(void *, f32, f32);
+typedef struct MotionReference {
+    u8 pad00[0x1C];
+    f32 angle;
+} MotionReference;
+
+typedef struct MotionActor {
+    u8 pad00[0x1E8];
+    f64 velocity;
+    u8 pad1F0[0x1AC];
+    f32 rotationX;
+    f32 rotationY;
+    u8 pad3A4[0x44];
+    MotionReference *reference;
+} MotionActor;
+
+typedef struct MotionOwner {
+    u8 pad00[0x64];
+    f32 angle;
+    u8 pad68[0xB1];
+    u8 flags;
+} MotionOwner;
+
+extern MotionOwner *D_800DB5D0;
 extern f64 D_800ABB10;
 extern f64 D_800ABB18;
 extern f64 D_800ABB20;
-extern void *D_800DB5D0;
 
-void func_8003A3FC(void *arg0) {
-    f64 var_fv1;
-    f64 temp_fv0;
-    f64 temp_fa1;
-    f32 var_fa0;
-    f32 var_fv0;
-    void *temp_v0;
+f64 func_8002FB58(f64);
+f64 func_8002FBE0(f64, f64);
+void func_8003AA6C(MotionActor *, f32, f32);
 
-    temp_fv0 = *(f64 *)((char *)arg0 + 0x1E8);
-    if (temp_fv0 < 0.0) {
-        var_fv1 = -temp_fv0;
-    }
- else {
-        var_fv1 = temp_fv0;
-    }
-    temp_v0 = *(void **)((char *)arg0 + 0x3E8);
-    if (*(f32 *)((char *)temp_v0 + 0x1C) >= 0.0f) {
-        *(f32 *)((char *)arg0 + 0x39C) = 0.0f;
-        *(f32 *)((char *)arg0 + 0x3A0) = 0.0f;
-        temp_fa1 = func_8002FB58(D_800ABB10 - (f64) *(f32 *)((char *)temp_v0 + 0x1C));
-        if (var_fv1 < 20.0) {
-            var_fv1 = 20.0;
+void func_8003A3FC(MotionActor *actor) {
+    f64 speed = actor->velocity;
+    f64 magnitude = speed < 0.0 ? -speed : speed;
+    MotionReference *reference = actor->reference;
+    f64 angle;
+    f32 response;
+    f32 adjustment;
+
+    if (reference->angle >= 0.0f) {
+        actor->rotationX = 0.0f;
+        actor->rotationY = 0.0f;
+        angle = func_8002FB58(D_800ABB10 - (f64)reference->angle);
+        if (magnitude < 20.0) {
+            magnitude = 20.0;
         }
-
-        func_8003AA6C(arg0, (f32) var_fv1, (f32) temp_fa1);
-        *(u8 *)((char *)D_800DB5D0 + 0x119) = (u8) (*(u8 *)((char *)D_800DB5D0 + 0x119) | 8);
-        var_fa0 = (f32) (func_8002FBE0((f64) (f32) func_8002FB58(temp_fa1 + D_800ABB18), (f64) *(f32 *)((char *)D_800DB5D0 + 0x64)) * D_800ABB20);
-        if (var_fa0 < 0.0f) {
-            var_fv0 = -var_fa0;
+        if (magnitude > 20.0) {
+            magnitude = 20.0;
         }
- else {
-            var_fv0 = var_fa0;
-        }
-        if (var_fv0 > 10.0f) {
-            if (var_fa0 >= 0.0f) {
-
-            }
- else {
-                var_fa0 = -10.0f;
+        func_8003AA6C(actor, (f32)magnitude, (f32)angle);
+        D_800DB5D0->flags |= 8;
+        response = (f32)(func_8002FBE0((f64)(f32)func_8002FB58(angle + D_800ABB18),
+                                     (f64)D_800DB5D0->angle) * D_800ABB20);
+        adjustment = response;
+        if ((response < 0.0f ? -response : response) > 10) {
+            if (response >= 0.0f) {
+                adjustment = 10.0f;
+            } else {
+                adjustment = -10.0f;
             }
         }
-        *(f32 *)((char *)D_800DB5D0 + 0x64) = (f32) (*(f32 *)((char *)D_800DB5D0 + 0x64) + var_fa0);
+        D_800DB5D0->angle += adjustment;
     }
 }

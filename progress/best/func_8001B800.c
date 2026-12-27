@@ -17,6 +17,8 @@ extern s16 D_8016090E;
 extern char D_800AA9D0[];
 typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char pad_24[264]; float field_12C; unsigned char pad_130[50]; short field_162; } __repair_record_D_800DB5D0;
 void func_8001B800(void) {
+char *__repair_addr;
+
     s32 y;
     s32 x;
     s32 yy;
@@ -34,7 +36,9 @@ void func_8001B800(void) {
             y = yy;
 
         }
-        func_8000CF80(M2C_FIELD((D_80093790 * 8) + D_80093850, s32 *, 0xA50),
+__repair_addr = (char *)((D_80093790 * 8) + D_80093850);
+
+        func_8000CF80(M2C_FIELD(__repair_addr, s32 *, 0xA50),
                       M2C_FIELD((D_80093790 * 8) + D_80093850, s16 *, 0xA54), yy + 0x4C, 8, 3);
         {
             s32 v = D_8016090E + 1;

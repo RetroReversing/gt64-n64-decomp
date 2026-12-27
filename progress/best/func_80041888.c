@@ -1,64 +1,82 @@
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef union SceneMatrix {
+    u64 alignment;
+    u8 bytes[0x40];
+} SceneMatrix;
 
-s32 func_8000BB70();
-s32 func_8000DEA8();
-s32 guMtxXFML(void *, f32, f32, f32, f32 *, f32 *, f32 *); /* extern */
+typedef struct ScenePayload {
+    u8 padding0[8];
+    f64 dx;
+    f64 dy;
+    f64 dz;
+    u8 padding20[0x10];
+    f64 base_x;
+    f64 base_y;
+    f64 base_z;
+    s16 counter_index;
+    u8 padding4A[0x12];
+    f32 time;
+    u8 counters[10];
+} ScenePayload;
+
+typedef struct SceneState {
+    void (*update)(void);
+    u8 padding4[8];
+    struct SceneState *child;
+    u8 padding10[0xC];
+    s32 ticks;
+    u8 padding20[2];
+    u16 index;
+    u8 padding24[0x1C];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 padding58[0x30];
+    SceneMatrix matrix;
+    u8 paddingC8[0x50];
+    u8 flags;
+    u8 padding119[7];
+    ScenePayload payload;
+} SceneState;
+
+extern SceneState *D_800DB5D0;
+extern SceneState *D_800DB5D4;
 extern f64 D_800AD500;
-extern u8 *D_800DB5D0;
-extern u8 *D_800DB5D4;
 extern s16 D_801653C0;
-extern s32 func_8000172C;
+
+void guMtxXFML(SceneMatrix *, f32, f32, f32, f32 *, f32 *, f32 *);
+void func_8000172C(void);
+void func_8000DEA8(u8);
+void func_8000BB70(s16);
 
 void func_80041888(void) {
-    u8 *sp3C;
-    void *sp38;
-    f32 sp34;
-    f32 sp30;
-    f32 sp2C;
-    void *temp_t1;
-    u8 *temp_t6;
-    void *temp_v0;
-    void *temp_v1;
+    SceneState *child;
+    ScenePayload *child_payload;
+    u8 *child_bytes;
+    ScenePayload *payload;
+    f32 dx;
+    f32 dy;
+    f32 dz;
 
-    temp_t6 = M2C_FIELD(D_800DB5D0, s32 **, 0xC);
-    D_800DB5D4 = temp_t6;
-    temp_v1 = D_800DB5D0 + 0x120;
-    M2C_FIELD(D_800DB5D0, s32 *, 0x1C) += 1;
-    temp_t1 = temp_t6 + 0x120;
-    D_800DB5D4 = M2C_FIELD(M2C_FIELD(D_800DB5D0, s32 **, 0xC), s32 **, 0xC);
-    M2C_FIELD(temp_v1, f64 *, 0x10) += (D_800AD500 * (f64) (f32) M2C_FIELD(D_800DB5D0, s32 *, 0x1C));
-    M2C_FIELD(temp_v1, f64 *, 0x18) += (((f64) M2C_FIELD(temp_t1, f32 *, 0x5C) / 4.5) - 10.0);
-    sp3C = temp_t1;
-    sp38 = temp_v1;
-    guMtxXFML(D_800DB5D4 + 0x88, (f32) M2C_FIELD(temp_v1, f64 *, 8), (f32) M2C_FIELD(temp_v1, f32 *, 0x14), (f32) M2C_FIELD(temp_v1, f64 *, 0x18), &sp34, &sp30, &sp2C);
-    M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) (M2C_FIELD(sp38, f64 *, 0x30) + (f64) sp34);
-    M2C_FIELD(D_800DB5D0, f64 *, 0x48) = (f64) (M2C_FIELD(sp38, f64 *, 0x38) + (f64) sp30);
-    M2C_FIELD(D_800DB5D0, f64 *, 0x50) = (f64) (M2C_FIELD(sp38, f64 *, 0x40) + (f64) sp2C);
-    if (M2C_FIELD(D_800DB5D0, u8 *, 0x118) & 0x40) {
-        M2C_FIELD(sp3C, u8 *, 0x69) -= 1;
-        temp_v0 = sp3C + M2C_FIELD(sp38, s16 *, 0x48);
-        M2C_FIELD(temp_v0, u8 *, 0x60) -= 1;
-        M2C_FIELD(D_800DB5D0, s32 **, 0) = &func_8000172C;
+    child = D_800DB5D4 = D_800DB5D0->child;
+    payload = &D_800DB5D0->payload;
+    D_800DB5D0->ticks = (s32)((u32)D_800DB5D0->ticks + 1U);
+    child_payload = &child->payload;
+    child_bytes = (u8 *)child + 0x120;
+    D_800DB5D4 = D_800DB5D0->child->child;
+    payload->dy += D_800AD500 * (f64)(f32)D_800DB5D0->ticks;
+    payload->dz += (f64)child_payload->time / 4.5 - 10.0;
+    guMtxXFML(&D_800DB5D4->matrix, (f32)payload->dx, (f32)payload->dy, (f32)payload->dz, &dx, &dy, &dz);
+    D_800DB5D0->x = payload->base_x + (f64)dx;
+    D_800DB5D0->y = payload->base_y + (f64)dy;
+    D_800DB5D0->z = payload->base_z + (f64)dz;
+    if (D_800DB5D0->flags & 0x40) {
+        child_payload->counters[9]--;
+        child_bytes[0x60 + payload->counter_index]--;
+        D_800DB5D0->update = func_8000172C;
     }
     if (D_801653C0 != 0) {
         func_8000DEA8(0);
-        func_8000BB70(~M2C_FIELD(D_800DB5D4, u16 *, 0x22) & 3);
+        func_8000BB70(~D_800DB5D4->index & 3);
         return;
     }
     func_8000DEA8(0);

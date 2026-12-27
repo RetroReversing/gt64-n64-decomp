@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-typedef struct { u32 w[4]; u16 h; } S12;
+typedef struct { u16 h[9]; } S12;
 typedef struct { u8 b[0x40]; } S64;
 typedef struct { s32 w[17]; } S44;
 typedef struct { u8 b[0x20]; } S32;
@@ -24,7 +24,7 @@ void func_80003DC8(void) {
     S32 spB4;
     S44 sp70;
     S64 sp30;
-    s32 t;
+    u32 t;
     s32 off;
     u16 var_v0;
     u8 *src;
@@ -36,12 +36,15 @@ void func_80003DC8(void) {
 
     if (D_800E884C == 1) {
         if (D_800E884E == 0) {
-            t = guRandom() + D_800E8830;
+            t = (u32)guRandom() + (u32)D_800E8830;
             if (D_8015FD82 == 3) {
                 src = (u8 *) &sp70.w[sp30.b[t & 0x3F]];
 
 
 
+                D_8015FD68[0] = src[0];
+                D_8015FD68[1] = src[1];
+                D_8015FD68[2] = src[2];
                 D_8015FD68[3] = src[3];
             }
  else {
@@ -59,7 +62,7 @@ void func_80003DC8(void) {
             var_v0 = D_8015FD94;
         }
         if (var_v0 == 2) {
-            off = sp30.b[(guRandom() + D_800E8830) & 0x3F] * 4;
+            off = sp30.b[((u32)guRandom() + (u32)D_800E8830) & 0x3F] * 4;
         }
  else {
             off = 0x34;

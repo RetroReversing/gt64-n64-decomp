@@ -1,5 +1,6 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 #define FLD(p, t, o) (*(t *)((u8 *)(p) + (o)))
 
 extern int (*D_800A8040[])();
@@ -67,6 +68,7 @@ loop_3:
             if (FLD(arg0, u8, 0xED) != 0) {
 
                 FLD(arg0, u8, 0x10C) = D_800A80E4[*temp_t1];
+*(int *) ((char *) arg0 + 0x58) = (char *) var_s0 + 2;
             }
  else {
                 FLD(arg0, u8, 0x10C) = D_800A80E4[FLD(arg0, u8, 0xEE)];
@@ -74,7 +76,7 @@ loop_3:
             temp_v1 = FLD(arg0, u16, 0xC0);
             if (temp_v1 != 0) {
                 temp_v0_2 = temp_v1 & 0xFFFF;
-                FLD(arg0, u16, 0xBC) = temp_v0_2;
+                FLD(arg0, u16, 0xBC) = (temp_v0_2) & 0xFFFF;
                 FLD(arg0, f32, 0x28) = (f32) temp_v0_2;
             }
             if ((FLD(arg0, u8, 0xE6) != 0) || (temp_v1 == 0)) {
@@ -98,6 +100,7 @@ loop_3:
                         var_ft3 += 4294967296.0f;
                     }
                     FLD(arg0, f32, 0x28) = var_ft3;
+*(int *) ((char *) arg0 + 0x58) = (char *) var_s0 + 1;
 
                 }
             }
