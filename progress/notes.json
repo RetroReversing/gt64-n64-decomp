@@ -16114,15 +16114,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a565274e333e0fa04475b3a6f95b8480b84c45f01630c7a596f795c201ea8680"
  },
  {
-  "function": "func_801AA134",
-  "text": "Best candidate revision edff37d7c401a5aa24af, score 2175 (raw-constant form, ido-7.1 flags). Tried: (1) raw constants for all addresses: 3045; (2) extern symbols for D_80162CE2/D_80162CA0/D_800DB5D0 and func targets: 4750-5160 (worse, relocation rendering shifts rows); (3) raw constants with flags pointer at 0x80162CA0: 2175 (best). ido-5.3 -O2 -mips1 with same source: 1975, not a match. try_local_repairs target_constant: no applicable untried repairs. Remaining diff is systemic: target uses addiu for address constants (0x80162CE2, 0x80162CA0, 0x801AA924 as lui 0x801B + addiu -0x56DC), while raw C constants emit ori/lui 0x801A. Also register allocation differs for the three D_800DB5D0 loads. Next step: find a C form that makes IDO emit addiu for address constants (e.g. symbol-based externs with the same final addresses, or a typed struct base), and check the lui 0x801B vs 0x801A split for 0x801AA924 (it equals 0x801B0000-0x56DC, so it is a symbol at 0x801AA924 with %hi rounding).",
-  "by": "claude-haiku-178",
-  "created_at": 1798098725.305144,
-  "score_before": 3045,
-  "score_after": 2175,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b1486f446204f41cfb364fa5d1e4804cfa1a29d4d36081412a49410ca94e11cb"
- },
- {
   "function": "func_801ABC6C",
   "text": "Best 2216 (from 2702). Target frame is 0x28 (saves ra@0x24, s0@0x20) and keeps temp_s0 in s0 across both calls; ours spills temp_s0_2/args to a 0x40 frame (sw a1,0x2c). Tried: removing var_v0_2 (neutral), splitting +0x30 into its own statement (improved 2702->2216), temp_t7 with GT ptr macro (3875, worse), ido-5.3 -mips1 and ido-7.1 -mips1 profiles (3217, worse). Next step: untested - write temp_s0 as a single variable updated in place (temp_s0 += 0x80 after the first call) with the second call using temp_s0 + 0x40, and keep the stack argument (5, var_v0) computed via a single shared local, to cut the spill.\nmerged var_v0/var_v0_2 and split +0x30 into a separate statement\nscore 2216, frame 0x40 (target 0x28), still spills to 0x2c",
   "by": "claude-haiku-179",
@@ -25338,15 +25329,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dfb071049f665603f7662863e6f40150ae2eccf8bebde7ad4dee1214bbc3c3d0"
  },
  {
-  "function": "func_801AA134",
-  "text": "Profile probe: this saved C scores 540 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (12 of its 12 nearest matched neighbours were built with it), 800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304650.226975,
-  "score_before": 800,
-  "score_after": 540,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b1486f446204f41cfb364fa5d1e4804cfa1a29d4d36081412a49410ca94e11cb"
- },
- {
   "function": "func_80020BFC",
   "text": "Profile probe: this saved C scores 345 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30264,15 +30246,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f2e8db1fcbce214d8a883770ea6ce335b2dc0be394e102ea4edb840444081677"
  },
  {
-  "function": "func_801AA134",
-  "text": "Saved 540\u2192410 via existing dead_local_stage on signed 0x80162CE2 load before storing +1. Named D_80162CA0/D_80162CE2 symbols regressed to 2010: compiler folds flags[12] into direct global addressing, unlike target base+offset. Saved draft retains absolute overlay addresses and pointer/integer warnings; standalone export requires resolving overlay symbols.",
-  "by": "manual-15dbddfee7c74a3e",
-  "created_at": 1798336236.370944,
-  "score_before": 540,
-  "score_after": 410,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b1486f446204f41cfb364fa5d1e4804cfa1a29d4d36081412a49410ca94e11cb"
- },
- {
   "function": "func_80037E30",
   "text": "App verified and saved score 0 under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Original saved alternate source 860 contained only one f32 word assignment of each target double pair. Three true f64 child-to-parent assignments and unchanged rotation/concat calls are exact. Typed Mtx variant and corrected SDK pointer prototypes also saved at 0. IDO 7.1 MIPS I also locally exact. Matched donor 800379B8 shows the same paired word convention with an additional Y transform. Cached child pointer local 125, address-of global slots above 1300. Rule-generated copy reconstruction independently scored 0.",
   "by": "manual-e28d2f63461b4e82",
@@ -30807,5 +30780,32 @@
   "score_before": 3183,
   "score_after": 1678,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:087c332946a62c24083b89f26adcd2e210e3770495cfb59913018793ab19cfc7"
+ },
+ {
+  "function": "func_801AA134",
+  "text": "Best candidate revision edff37d7c401a5aa24af, score 2175 (raw-constant form, ido-7.1 flags). Tried: (1) raw constants for all addresses: 3045; (2) extern symbols for D_80162CE2/D_80162CA0/D_800DB5D0 and func targets: 4750-5160 (worse, relocation rendering shifts rows); (3) raw constants with flags pointer at 0x80162CA0: 2175 (best). ido-5.3 -O2 -mips1 with same source: 1975, not a match. try_local_repairs target_constant: no applicable untried repairs. Remaining diff is systemic: target uses addiu for address constants (0x80162CE2, 0x80162CA0, 0x801AA924 as lui 0x801B + addiu -0x56DC), while raw C constants emit ori/lui 0x801A. Also register allocation differs for the three D_800DB5D0 loads. Next step: find a C form that makes IDO emit addiu for address constants (e.g. symbol-based externs with the same final addresses, or a typed struct base), and check the lui 0x801B vs 0x801A split for 0x801AA924 (it equals 0x801B0000-0x56DC, so it is a symbol at 0x801AA924 with %hi rounding).",
+  "by": "claude-haiku-178",
+  "created_at": 1798098725.305144,
+  "score_before": 3045,
+  "score_after": 2175,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b1486f446204f41cfb364fa5d1e4804cfa1a29d4d36081412a49410ca94e11cb"
+ },
+ {
+  "function": "func_801AA134",
+  "text": "Profile probe: this saved C scores 540 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (12 of its 12 nearest matched neighbours were built with it), 800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304650.226975,
+  "score_before": 800,
+  "score_after": 540,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b1486f446204f41cfb364fa5d1e4804cfa1a29d4d36081412a49410ca94e11cb"
+ },
+ {
+  "function": "func_801AA134",
+  "text": "Saved 540\u2192410 via existing dead_local_stage on signed 0x80162CE2 load before storing +1. Named D_80162CA0/D_80162CE2 symbols regressed to 2010: compiler folds flags[12] into direct global addressing, unlike target base+offset. Saved draft retains absolute overlay addresses and pointer/integer warnings; standalone export requires resolving overlay symbols.",
+  "by": "manual-15dbddfee7c74a3e",
+  "created_at": 1798336236.370944,
+  "score_before": 540,
+  "score_after": 410,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b1486f446204f41cfb364fa5d1e4804cfa1a29d4d36081412a49410ca94e11cb"
  }
 ]
