@@ -3515,15 +3515,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c71f6df0fad3f51adb6847a849a24215b0bf936645fac0116d75abc8b36cfc4"
  },
  {
-  "function": "func_8001EA58",
-  "text": "Profile probe: this saved C scores 778 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1753 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950019.996246,
-  "score_before": 1753,
-  "score_after": 778,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:deff06bb77fa0196ab0192b90f29845ae606212c0c29c1cf38e42d475f02ac3a"
- },
- {
   "function": "func_800102B4",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2130 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 2885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8038,15 +8029,6 @@
   "created_at": 1798047772.487366,
   "score_before": 2755,
   "score_after": 2755
- },
- {
-  "function": "func_8001EA58",
-  "text": "Best 1337 (saved as b1c8a0ee43e4b552636d): plain pointer stores through the global D_800DB5D0 (reloaded each use), func_80020140(obj+0x134, a1, *(s32*)(temp+8), *(s32*)(temp+0xC), f32 temp+0x18, f32 temp+0x1C). The target never sets $a1 before the call, so an uninitialized local adds a stack slot (frame 0x30 vs 0x28) and an extra lw $a1. A1 as a parameter scored 1535 (worse). Remaining: frame size and the load order around D_8015FD58 and D_800DB5D0->0xC.\nuninitialized local for the unset $a1 argument; a1 as a parameter\nuninit local 1337 (frame 0x30 vs 0x28); parameter 1535 (worse)",
-  "by": "claude-haiku-178",
-  "created_at": 1798047793.0232692,
-  "score_before": 1753,
-  "score_after": 1337,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:deff06bb77fa0196ab0192b90f29845ae606212c0c29c1cf38e42d475f02ac3a"
  },
  {
   "function": "func_800245E0",
@@ -15808,15 +15790,6 @@
   "score_before": 940,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a35b0aa3fc3da848c0dbddd89c00a47575262a4ca36fbd245f171eb011f8069"
- },
- {
-  "function": "func_8001EA58",
-  "text": "Profile probe: this saved C scores 652 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1337 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127434.5723479,
-  "score_before": 1337,
-  "score_after": 652,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:deff06bb77fa0196ab0192b90f29845ae606212c0c29c1cf38e42d475f02ac3a"
  },
  {
   "function": "func_80006864",
@@ -28400,5 +28373,32 @@
   "score_before": 575,
   "score_after": 555,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:af2bd140c900628689e60724760219cb2b233a5660ea0a93d770ca2bb4d74aac"
+ },
+ {
+  "function": "func_8001EA58",
+  "text": "Profile probe: this saved C scores 778 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1753 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950019.996246,
+  "score_before": 1753,
+  "score_after": 778,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:deff06bb77fa0196ab0192b90f29845ae606212c0c29c1cf38e42d475f02ac3a"
+ },
+ {
+  "function": "func_8001EA58",
+  "text": "Best 1337 (saved as b1c8a0ee43e4b552636d): plain pointer stores through the global D_800DB5D0 (reloaded each use), func_80020140(obj+0x134, a1, *(s32*)(temp+8), *(s32*)(temp+0xC), f32 temp+0x18, f32 temp+0x1C). The target never sets $a1 before the call, so an uninitialized local adds a stack slot (frame 0x30 vs 0x28) and an extra lw $a1. A1 as a parameter scored 1535 (worse). Remaining: frame size and the load order around D_8015FD58 and D_800DB5D0->0xC.\nuninitialized local for the unset $a1 argument; a1 as a parameter\nuninit local 1337 (frame 0x30 vs 0x28); parameter 1535 (worse)",
+  "by": "claude-haiku-178",
+  "created_at": 1798047793.0232692,
+  "score_before": 1753,
+  "score_after": 1337,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:deff06bb77fa0196ab0192b90f29845ae606212c0c29c1cf38e42d475f02ac3a"
+ },
+ {
+  "function": "func_8001EA58",
+  "text": "Profile probe: this saved C scores 652 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1337 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127434.5723479,
+  "score_before": 1337,
+  "score_after": 652,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:deff06bb77fa0196ab0192b90f29845ae606212c0c29c1cf38e42d475f02ac3a"
  }
 ]
