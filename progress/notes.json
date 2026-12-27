@@ -3416,15 +3416,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76ebc270ff22b0ead25fb099af5787120feab3f81171625eead05e3880eb82bd"
  },
  {
-  "function": "func_8002BED0",
-  "text": "Profile probe: this saved C scores 95 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950006.7772732,
-  "score_before": 945,
-  "score_after": 95,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:97764140c5b4e87eff7f14433b57993c18d14f9ecd0459c3344ddff1689141e3"
- },
- {
   "function": "func_8002A900",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 702 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 882 under its own settings (the saved C: 322); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8487,15 +8478,6 @@
   "score_before": 945,
   "score_after": 945,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8ec0c555e91f515c9c3cb4d8cb5417ef2e1b6e055575af0418a939539ca645b0"
- },
- {
-  "function": "func_8002BED0",
-  "text": "Best 945 saved (machine draft); typed rewrite gives 950 (not better). Remaining diffs: target reloads the global D_800DB5D0 (lw v1,0(a0)) after the first `-= 0x14D` store and before the `<= 0` test, then branches with `bgtz` + delay-slot lw ra; ours keeps v1 from the first read and emits `bgtzl`. Also target writes D_800DB5D4 = temp (lui a1 / sw) before the lhu of 0x122, and computes the guRandom args from &D_800DB5D0 / &D_800DB5D4 with the 0x9C40 add after the store. Tried: const-qualified reads, base-pointer alias, struct-typed record, guRandom(void) signature, and removing the D_800DB5D4 temp: all worse (1002 to 2025). Next step (untested): force a reload of D_800DB5D0 between the store and the compare, e.g. by re-reading it through a fresh expression after the subtract, and try the guard as `if (x - 0x14D <= 0)` with the store separate.",
-  "by": "claude-haiku-178",
-  "created_at": 1798046724.225764,
-  "score_before": 945,
-  "score_after": 945,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:97764140c5b4e87eff7f14433b57993c18d14f9ecd0459c3344ddff1689141e3"
  },
  {
   "function": "func_800326EC",
@@ -16873,15 +16855,6 @@
   "score_before": 985,
   "score_after": 495,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:16102244da0a833252c8a0f45db5a1c76ece8e80d402af6fbdfc19fa049083f9"
- },
- {
-  "function": "func_8002BED0",
-  "text": "Profile probe: this saved C scores 95 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127425.0393012,
-  "score_before": 945,
-  "score_after": 95,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:97764140c5b4e87eff7f14433b57993c18d14f9ecd0459c3344ddff1689141e3"
  },
  {
   "function": "func_8002C24C",
@@ -28355,5 +28328,32 @@
   "score_before": 985,
   "score_after": 45,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d36a86b55165a312fd2238483c2b6afcc888624c35ead4fcdb185ae2419a470"
+ },
+ {
+  "function": "func_8002BED0",
+  "text": "Profile probe: this saved C scores 95 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950006.7772732,
+  "score_before": 945,
+  "score_after": 95,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:97764140c5b4e87eff7f14433b57993c18d14f9ecd0459c3344ddff1689141e3"
+ },
+ {
+  "function": "func_8002BED0",
+  "text": "Best 945 saved (machine draft); typed rewrite gives 950 (not better). Remaining diffs: target reloads the global D_800DB5D0 (lw v1,0(a0)) after the first `-= 0x14D` store and before the `<= 0` test, then branches with `bgtz` + delay-slot lw ra; ours keeps v1 from the first read and emits `bgtzl`. Also target writes D_800DB5D4 = temp (lui a1 / sw) before the lhu of 0x122, and computes the guRandom args from &D_800DB5D0 / &D_800DB5D4 with the 0x9C40 add after the store. Tried: const-qualified reads, base-pointer alias, struct-typed record, guRandom(void) signature, and removing the D_800DB5D4 temp: all worse (1002 to 2025). Next step (untested): force a reload of D_800DB5D0 between the store and the compare, e.g. by re-reading it through a fresh expression after the subtract, and try the guard as `if (x - 0x14D <= 0)` with the store separate.",
+  "by": "claude-haiku-178",
+  "created_at": 1798046724.225764,
+  "score_before": 945,
+  "score_after": 945,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:97764140c5b4e87eff7f14433b57993c18d14f9ecd0459c3344ddff1689141e3"
+ },
+ {
+  "function": "func_8002BED0",
+  "text": "Profile probe: this saved C scores 95 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127425.0393012,
+  "score_before": 945,
+  "score_after": 95,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:97764140c5b4e87eff7f14433b57993c18d14f9ecd0459c3344ddff1689141e3"
  }
 ]
