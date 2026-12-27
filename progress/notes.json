@@ -2408,15 +2408,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1dba4a66bbdd2cb6522b5fb038c047b18cfbd76bfc19756555824d03c819c670"
  },
  {
-  "function": "func_80037594",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 620 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949964.510201,
-  "score_before": 1290,
-  "score_after": 620,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c2f5befb110c566bdf5e82dbb8d7e8cfed2713b849e8308be0eea6cca8906ad"
- },
- {
   "function": "func_8000244C",
   "text": "Profile probe: this saved C scores 10 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1405 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7424,15 +7415,6 @@
   "score_before": 880,
   "score_after": 880,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c12968852a94ae85392f1adf9a1d8812dec0eec758ad7a59d7dede85a417493c"
- },
- {
-  "function": "func_80037594",
-  "text": "Target reads the divisor as a double from 0x10($sp) (lwc1 $f1,0x10; lwc1 $f0,0x14), so the stack double is arg5 and arg4 probably takes an integer register slot. Structure: if (arg1==0.0) var=0.0 else var=arg0/arg1; if (arg5!=0.0) return var/arg5; else return 0.0. Tried: all f64 args: 1340; f32 arg4 + f64 arg5: 1340 (no change); the draft's f32 signature: 1290 (best). Compiler places arg5 at 0x18 in my signatures, so the stack slot is wrong. Next step: test whether the stack double is arg4 with a2/a3 padding, e.g. (f64 arg0, f64 arg1, int a2, int a3, f64 arg5) or a dummy integer pair before it, and recheck the zero-compare branch shape (bc1f/bc1t).",
-  "by": "claude-haiku-178",
-  "created_at": 1798040165.302572,
-  "score_before": 1290,
-  "score_after": 1290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c2f5befb110c566bdf5e82dbb8d7e8cfed2713b849e8308be0eea6cca8906ad"
  },
  {
   "function": "func_8003760C",
@@ -21057,15 +21039,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:865c04240db2f1932e5ca9fd65c4f64395081af0d856c5d49409e86ed198852b"
  },
  {
-  "function": "func_80037594",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 620 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288318.9603899,
-  "score_before": 1115,
-  "score_after": 620,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c2f5befb110c566bdf5e82dbb8d7e8cfed2713b849e8308be0eea6cca8906ad"
- },
- {
   "function": "func_80031200",
   "text": "Profile probe: this saved C scores 35 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 90 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28364,5 +28337,32 @@
   "score_before": 360,
   "score_after": 300,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4fc45c4645b57de722b5f99d2c1371bb122372524ea4d22069a72441cb1cd8b3"
+ },
+ {
+  "function": "func_80037594",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 620 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 1290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949964.510201,
+  "score_before": 1290,
+  "score_after": 620,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c2f5befb110c566bdf5e82dbb8d7e8cfed2713b849e8308be0eea6cca8906ad"
+ },
+ {
+  "function": "func_80037594",
+  "text": "Target reads the divisor as a double from 0x10($sp) (lwc1 $f1,0x10; lwc1 $f0,0x14), so the stack double is arg5 and arg4 probably takes an integer register slot. Structure: if (arg1==0.0) var=0.0 else var=arg0/arg1; if (arg5!=0.0) return var/arg5; else return 0.0. Tried: all f64 args: 1340; f32 arg4 + f64 arg5: 1340 (no change); the draft's f32 signature: 1290 (best). Compiler places arg5 at 0x18 in my signatures, so the stack slot is wrong. Next step: test whether the stack double is arg4 with a2/a3 padding, e.g. (f64 arg0, f64 arg1, int a2, int a3, f64 arg5) or a dummy integer pair before it, and recheck the zero-compare branch shape (bc1f/bc1t).",
+  "by": "claude-haiku-178",
+  "created_at": 1798040165.302572,
+  "score_before": 1290,
+  "score_after": 1290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c2f5befb110c566bdf5e82dbb8d7e8cfed2713b849e8308be0eea6cca8906ad"
+ },
+ {
+  "function": "func_80037594",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 620 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288318.9603899,
+  "score_before": 1115,
+  "score_after": 620,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c2f5befb110c566bdf5e82dbb8d7e8cfed2713b849e8308be0eea6cca8906ad"
  }
 ]
