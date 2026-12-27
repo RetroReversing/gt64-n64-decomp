@@ -1,10 +1,11 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 extern u8 *D_800DB5D0;
 extern u8 *D_800DB5D4;
 extern u8 D_80162CA0[];
 extern u16 D_80162CE8;
 extern u16 D_801C0A10[];
-extern u8 D_801BBA58[];
+extern u8 func_801ABA58[];
 extern u8 func_801ABA98[];
 void func_801AB720(s32 a, s32 b);
 s32 func_801A27B8(s32 a);
@@ -13,7 +14,7 @@ void func_8000BFFC(void);
 
 void func_801AB900(void) {
     s32 v0;
-    u16 v1;
+    s32 v1;
     u16 a0;
 
     D_800DB5D4 = *(u8 **)(D_800DB5D0 + 0xC);
@@ -24,7 +25,7 @@ void func_801AB900(void) {
             v1 = D_80162CE8;
             if (v1 == *(s16 *)(D_80162CA0 + 8)) {
                 *(s16 *)(D_800DB5D4 + 0x162) = -1;
-                *(u32 *)D_800DB5D0 = (u32)D_801BBA58;
+                *(u32 *)D_800DB5D0 = (u32)func_801ABA58;
             } else if (v0 > 0) {
                 *(s16 *)(D_800DB5D0 + 0x120) = 0;
                 *(s16 *)(D_800DB5D4 + 0x162) = 1;
