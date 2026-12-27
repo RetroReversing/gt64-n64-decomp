@@ -5,12 +5,12 @@ extern f32 D_80093598[];
 extern f32 D_800935A4[];
 extern f32 D_800935B0[];
 
-f32 func_8003BEB0(u16 arg0, s32 arg1) {
-    s32 temp_t6;
+f32 func_8003BEB0(u16 arg0, u16 arg1) {
+    u16 temp_t6;
     s32 temp_t7;
     f32 ret;
 
-    temp_t6 = arg0 & 0xFFFF;
+    temp_t6 = arg0;
     temp_t7 = arg1 & 0xFFFF;
 
     switch (temp_t6) {
