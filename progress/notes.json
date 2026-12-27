@@ -16078,15 +16078,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dbd4488ac6bbc430091e3403cdfb6f8a486397a48c0f03f5a3c1288d62287dbc"
  },
  {
-  "function": "func_801BDBE4",
-  "text": "Under the project profile (ido-7.1 -mips2) the best is 4228 (25.8%). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the same source scores 2578 (54.8%), which is the better profile for this function; -O1 gives 3732. Trial id 2806628e4999fc5b293b. Remaining diffs under ido-5.3: the target keeps `s0 = p+0x120` live across both calls (saved in frame 0x30 with `sw $s0,0x20($sp)`), so `s0` must stay a callee-saved local and `t` must be spilled to 0x2c($sp); mine reloads `D_800DB5D0+0x120` and has no $s0 save, and the float pair order for `add.d` differs (target loads 0x20 into $f17, 0x24 into $f16). Next step (untested): under ido-5.3 -O2 -mips1, make `s0` a value that is reused after the first call (e.g. read `*(s32*)(s0+0x18)` before the first call into a local) and check the frame.\n(The best attempt is now C that does what the game does, score 4228: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-179",
-  "created_at": 1798098290.73986,
-  "score_before": 4228,
-  "score_after": 4228,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:087c332946a62c24083b89f26adcd2e210e3770495cfb59913018793ab19cfc7"
- },
- {
   "function": "func_801AE568",
   "text": "Not matched. Target is ido-5.3 -O2 -mips1. Best revision e5c7affcf225443dbe16: plain do/while loop, s0 = 0xA8 start, s1 counter, s2 = *(s32**)(v0+0x124) advanced by 1 each step, func_8000D018 calls with (*s2, 0x48, s0, 4, 1 or 9, 0xFF or 0x60), compare D_801CB110[*(s16*)(D_800DB5D0+0x120)] == v1 - s1, s0 -= 0x14. Scores 930 under -mips1 (default mips2 2195). Remaining diffs: the target loads the base D_801CB110 into $s4 before the loop and keeps the s2 pointer in $a0 until the first iteration (move $s2,$a0), and branch layout at the loop head (bltz then move s1). Tried moving s1=0 into the if body (no change). Next step: hoist the base as a pointer local before the loop, and write the loop head as while(1) with an explicit break so the bltz guard is a forward branch.",
   "by": "claude-haiku-178",
@@ -17555,14 +17546,6 @@
   "score_before": 765,
   "score_after": 535,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:93a9f652a101260bab2d86666028fd61bdfe89ee84163f62620b3f2d47ca7eb4"
- },
- {
-  "function": "func_801BDBE4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2328 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 4228 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127445.1363142,
-  "score_before": 4228,
-  "score_after": 2328
  },
  {
   "function": "func_801A4134",
@@ -25202,15 +25185,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0aa6d7737b469d30cf64829c2ecfd67cad1e054a1df44644d5f948a7f27af608"
  },
  {
-  "function": "func_801BDBE4",
-  "text": "Profile probe: the attempt kept under another profile scores 1678 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 3183 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304621.050441,
-  "score_before": 3183,
-  "score_after": 1678,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:087c332946a62c24083b89f26adcd2e210e3770495cfb59913018793ab19cfc7"
- },
- {
   "function": "func_8002A4B8",
   "text": "Profile probe: the attempt kept under another profile scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 1300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30807,5 +30781,31 @@
   "score_before": 820,
   "score_after": 6545,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:61baa3e60774e56de896ad6ae921b075cca9dc3949c47925016d0bc1b4da9443"
+ },
+ {
+  "function": "func_801BDBE4",
+  "text": "Under the project profile (ido-7.1 -mips2) the best is 4228 (25.8%). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the same source scores 2578 (54.8%), which is the better profile for this function; -O1 gives 3732. Trial id 2806628e4999fc5b293b. Remaining diffs under ido-5.3: the target keeps `s0 = p+0x120` live across both calls (saved in frame 0x30 with `sw $s0,0x20($sp)`), so `s0` must stay a callee-saved local and `t` must be spilled to 0x2c($sp); mine reloads `D_800DB5D0+0x120` and has no $s0 save, and the float pair order for `add.d` differs (target loads 0x20 into $f17, 0x24 into $f16). Next step (untested): under ido-5.3 -O2 -mips1, make `s0` a value that is reused after the first call (e.g. read `*(s32*)(s0+0x18)` before the first call into a local) and check the frame.\n(The best attempt is now C that does what the game does, score 4228: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-179",
+  "created_at": 1798098290.73986,
+  "score_before": 4228,
+  "score_after": 4228,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:087c332946a62c24083b89f26adcd2e210e3770495cfb59913018793ab19cfc7"
+ },
+ {
+  "function": "func_801BDBE4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2328 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 4228 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127445.1363142,
+  "score_before": 4228,
+  "score_after": 2328
+ },
+ {
+  "function": "func_801BDBE4",
+  "text": "Profile probe: the attempt kept under another profile scores 1678 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 3183 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304621.050441,
+  "score_before": 3183,
+  "score_after": 1678,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:087c332946a62c24083b89f26adcd2e210e3770495cfb59913018793ab19cfc7"
  }
 ]
