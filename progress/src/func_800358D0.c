@@ -29,7 +29,8 @@ extern Rec_D_800DB5D0 *D_800DB5D0;
 s32 guRandom(void);
 void func_800355E4(void *p, f64 a, f64 b, f64 c);
 
-void func_800358D0(Rec_arg0 *arg0, s32 arg1) {
+void func_800358D0(void *group, u8 arg1) {
+    Rec_arg0 *arg0 = group;
     s32 v;
     s32 cnt;
     s32 t1;
@@ -39,7 +40,6 @@ void func_800358D0(Rec_arg0 *arg0, s32 arg1) {
 
     t1 = arg0->unk2D0;
     D_800DB5D0->unk170 &= ~0x40;
-    arg1 = arg1 & 0xFF;
     v = D_800DB5D0->unk170;
     if ((v & 0x1000) && !(v & 0x8000)) {
         func_800355E4((u8 *) &arg0->unk218, D_80092D84[arg1].x, D_80092D84[arg1].y, D_80092D84[arg1].z);

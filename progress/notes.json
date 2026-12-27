@@ -6665,15 +6665,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f635f8b90864a25f33edba71438a43aae11c3fd2504058ccf3b69ad962ffc100"
  },
  {
-  "function": "func_800358D0",
-  "text": "Profile probe: this saved C scores 8211 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 13948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950162.86221,
-  "score_before": 13948,
-  "score_after": 8211,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
- },
- {
   "function": "func_80035CD4",
   "text": "Profile probe: this saved C scores 11198 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 21879 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -12068,15 +12059,6 @@
   "score_before": 15090,
   "score_after": 12945,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f635f8b90864a25f33edba71438a43aae11c3fd2504058ccf3b69ad962ffc100"
- },
- {
-  "function": "func_800358D0",
-  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 670 (97.4%), via try_compiler (no candidate revision). The same C under the function's own ido-7.1 -mips2 profile is revision f411837adfb0f40879a5 at 6015 (saved best). Use the mips1 profile for further work. The jtbl_800AB870 link diff is profile-only.\n\nWhat got it there (from 13948): replace the draft's fake `__repair_home1` and guessed calls with plain C from the asm. `#define FLD(p,t,o) (*(t*)((u8*)(p)+(o)))`. `typedef struct {f32 x,y,z;} Vec3;` with D_80092D00[], D_80092D3C[], D_80092D84[] as Vec3 arrays. `func_800355E4(void *p, s32 idx, f64 a, f64 b, f64 c)` gets three table entries as doubles. `s32 guRandom(void)` takes no args. Mask in place: `arg1 = arg1 & 0xFF;`. The random path passes the masked random index `r = (guRandom() % 8) & 0xFF` as idx; passing arg1 there added an a1 spill reload and cost about 500. The switch is on arg1 (cases 0, 1 with D_80092D3C[t1], 2-5, default). Flow follows the asm.\n\nRemaining diff at 670 is prologue placement and register order only. The target puts `sw $ra` after `lw $v0,0(D_800DB5D0)`; ours puts it right after `addiu $sp`, shifting branch offsets by one instruction. No frame, call or data differences were seen at 670. Tried: moving `s0 = arg0` after the mask (still 670). Not tried: try_local_repairs on the 670 C under the mips1 profile (not available through the function-profile tools).\n\nNext step: under ido-5.3 -mips1 only, probe the prologue order (`sw $ra` placement) with a `s0`-first or single-return variant. If the prologue fixes, the rest should be register-only.",
-  "by": "claude-haiku-179",
-  "created_at": 1798055806.266417,
-  "score_before": 13948,
-  "score_after": 6015,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
  },
  {
   "function": "func_80009698",
@@ -20159,15 +20141,6 @@
   "score_before": 21198,
   "score_after": 10528,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:df36e0d9288b3988d274940f376aeef48d1e081b645892d329d5b8f824150269"
- },
- {
-  "function": "func_800358D0",
-  "text": "Profile probe: this saved C scores 670 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 6015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127583.775254,
-  "score_before": 6015,
-  "score_after": 670,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
  },
  {
   "function": "func_80013DC4",
@@ -29804,15 +29777,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:225ca7f33b49687d0bc0b85574a21819254173003ee88517919696c86158ef25"
  },
  {
-  "function": "func_800358D0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8562 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 9958 under its own settings (the saved C: 600); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798329307.513265,
-  "score_before": 600,
-  "score_after": 8562,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
- },
- {
   "function": "func_80033050",
   "text": "Profile probe: this saved C scores 1292 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 1636 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30691,15 +30655,6 @@
   "score_before": 605,
   "score_after": 200,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b29f8804112b483e88fd675d461445edd09cdf3765a2539ba93c9652b3ec285"
- },
- {
-  "function": "func_800358D0",
-  "text": "Saved 600\u2192380 by fixing calls to matched func_800355E4(void *, f64, f64, f64) (the apparent a1 hole is ABI alignment, not a parameter) and applying increment_old_value_copy to preserve old s16 counter test. Target branch 0x1000 set and 0x8000 clear stores ZERO to arg0+0x2b8 at 0x80035978; saved 380 stores 1, so wrong_store reported. Correcting only that store to zero scores 580 under IDO 5.3 -O2 -mips1. Preserve the zero despite score; starting from current saved C replace the first `FLD(arg0, s16, 0x2B8) = 1;` with `... = 0;`. No profile change.",
-  "by": "manual-9cff1f78d6e24b61",
-  "created_at": 1798338453.18373,
-  "score_before": 600,
-  "score_after": 380,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
  },
  {
   "function": "func_801B34B8",
@@ -32373,15 +32328,6 @@
   "score_before": 1794,
   "score_after": 500,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2e9d9aa5632958c44f8a8b9fef57fb3825a2a99c510126b8d1f827788ee30c74"
- },
- {
-  "function": "func_800358D0",
-  "text": "Saved and rechecked 380\u2192220 under IDO 5.3 -O2 -mips1. Restored target zero store to +0x2B8 in first 0x1000 branch, typed state and preserved real two-argument ABI. guRandom matched output <=0x3fffffff so its remainder index is nonnegative. Jump-table targets differ by 4 bytes because code is one instruction short; first missing row is ra store. Bounded continuation score 50 adds unsupported unused third f32 parameter, ABI scaffold and not saved.",
-  "by": "manual-e5f2e30af387435e",
-  "created_at": 1798350498.19448,
-  "score_before": 380,
-  "score_after": 220,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
  },
  {
   "function": "func_80034EBC",
@@ -36110,14 +36056,6 @@
   "score_after": 1150
  },
  {
-  "function": "func_800358D0",
-  "text": "R145 verified active IDO 5.3 -O2 -mips1 canonical 220. Explicit owner and flags snapshot before reading group+0x2D0, then same flags clear and fresh owner reload scores 645. Capture owner before index and retain compound clear 305; shared switch exit plus first capture 645. All retain missing prologue sw ra and four-byte jump-table displacement. No source/profile changes. Native linked pose tables D_80092D00 / D_80092D3C / D_80092D84 are 5/6/9 twelve-byte rows. 800360E0 bounds standard input at 0..4, alternate at 0..7 and passes zero to random route; 800349A0 passes 1 and 80036310 initializes selector 3. 8003DCA8 and 8003E1D4 populate group+0x2D0 through the linked selector map with entries 0..5. guRandom is nonnegative and random row is masked 0..7. Preserve two incoming parameters, native promoted f64 callees, and asymmetric store/reload order. No data payload copied or modified.",
-  "by": "manual-59b3e5d0a6714e66",
-  "created_at": 1798379599.451837,
-  "score_before": 220,
-  "score_after": 220
- },
- {
   "function": "func_80044CF8",
   "text": "R134 generic scalar-only matching: active IDO5.3 -O2 -mips1 reproduces 240. Splitting the existing masked integer into separate mask, shift and OR statements gives active 220 and an exact standalone 0 under IDO5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Exact C leaves both cursor advances, per-record shift/subtract stride, structural table-pointer load and helper call untouched. Active separate byte and high-lane staging variants scored 390/400/730. Native dispatcher 80045FD8 uses slot 16 of linked D_800A8040 and passes state plus cursor, consuming the returned cursor. Native 80044968 consumes two pointers and returns its advanced second pointer; its own open draft void type is stale. Preconditions: readable first byte and conditional second byte, live descriptor at state+0x54, table pointer at descriptor+0x10, addressed seven-byte table row valid for the encoded index, and valid state for the helper. Shift/merge bound is 0..32767 and cannot overflow index arithmetic. No data-derived row bound established from code or structural metadata. Opaque stream data and expressive content were not examined. Canonical 240 retained. If confirmed, normal exact route uses a single function compiler_experiments trial plus suggest without ranges; no adjacent profile changes needed.",
   "by": "manual-e0173455de0649c6",
@@ -38130,5 +38068,67 @@
   "created_at": 1798387785.092717,
   "score_before": 882,
   "score_after": 882
+ },
+ {
+  "function": "func_800358D0",
+  "text": "Profile probe: this saved C scores 8211 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 13948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950162.86221,
+  "score_before": 13948,
+  "score_after": 8211,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
+ },
+ {
+  "function": "func_800358D0",
+  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 670 (97.4%), via try_compiler (no candidate revision). The same C under the function's own ido-7.1 -mips2 profile is revision f411837adfb0f40879a5 at 6015 (saved best). Use the mips1 profile for further work. The jtbl_800AB870 link diff is profile-only.\n\nWhat got it there (from 13948): replace the draft's fake `__repair_home1` and guessed calls with plain C from the asm. `#define FLD(p,t,o) (*(t*)((u8*)(p)+(o)))`. `typedef struct {f32 x,y,z;} Vec3;` with D_80092D00[], D_80092D3C[], D_80092D84[] as Vec3 arrays. `func_800355E4(void *p, s32 idx, f64 a, f64 b, f64 c)` gets three table entries as doubles. `s32 guRandom(void)` takes no args. Mask in place: `arg1 = arg1 & 0xFF;`. The random path passes the masked random index `r = (guRandom() % 8) & 0xFF` as idx; passing arg1 there added an a1 spill reload and cost about 500. The switch is on arg1 (cases 0, 1 with D_80092D3C[t1], 2-5, default). Flow follows the asm.\n\nRemaining diff at 670 is prologue placement and register order only. The target puts `sw $ra` after `lw $v0,0(D_800DB5D0)`; ours puts it right after `addiu $sp`, shifting branch offsets by one instruction. No frame, call or data differences were seen at 670. Tried: moving `s0 = arg0` after the mask (still 670). Not tried: try_local_repairs on the 670 C under the mips1 profile (not available through the function-profile tools).\n\nNext step: under ido-5.3 -mips1 only, probe the prologue order (`sw $ra` placement) with a `s0`-first or single-return variant. If the prologue fixes, the rest should be register-only.",
+  "by": "claude-haiku-179",
+  "created_at": 1798055806.266417,
+  "score_before": 13948,
+  "score_after": 6015,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
+ },
+ {
+  "function": "func_800358D0",
+  "text": "Profile probe: this saved C scores 670 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 6015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127583.775254,
+  "score_before": 6015,
+  "score_after": 670,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
+ },
+ {
+  "function": "func_800358D0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8562 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 9958 under its own settings (the saved C: 600); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329307.513265,
+  "score_before": 600,
+  "score_after": 8562,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
+ },
+ {
+  "function": "func_800358D0",
+  "text": "Saved 600\u2192380 by fixing calls to matched func_800355E4(void *, f64, f64, f64) (the apparent a1 hole is ABI alignment, not a parameter) and applying increment_old_value_copy to preserve old s16 counter test. Target branch 0x1000 set and 0x8000 clear stores ZERO to arg0+0x2b8 at 0x80035978; saved 380 stores 1, so wrong_store reported. Correcting only that store to zero scores 580 under IDO 5.3 -O2 -mips1. Preserve the zero despite score; starting from current saved C replace the first `FLD(arg0, s16, 0x2B8) = 1;` with `... = 0;`. No profile change.",
+  "by": "manual-9cff1f78d6e24b61",
+  "created_at": 1798338453.18373,
+  "score_before": 600,
+  "score_after": 380,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
+ },
+ {
+  "function": "func_800358D0",
+  "text": "Saved and rechecked 380\u2192220 under IDO 5.3 -O2 -mips1. Restored target zero store to +0x2B8 in first 0x1000 branch, typed state and preserved real two-argument ABI. guRandom matched output <=0x3fffffff so its remainder index is nonnegative. Jump-table targets differ by 4 bytes because code is one instruction short; first missing row is ra store. Bounded continuation score 50 adds unsupported unused third f32 parameter, ABI scaffold and not saved.",
+  "by": "manual-e5f2e30af387435e",
+  "created_at": 1798350498.19448,
+  "score_before": 380,
+  "score_after": 220,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c60d25dae52df7a662a8777695eb3fff38929d92a73beab06dfac2845bce186"
+ },
+ {
+  "function": "func_800358D0",
+  "text": "R145 verified active IDO 5.3 -O2 -mips1 canonical 220. Explicit owner and flags snapshot before reading group+0x2D0, then same flags clear and fresh owner reload scores 645. Capture owner before index and retain compound clear 305; shared switch exit plus first capture 645. All retain missing prologue sw ra and four-byte jump-table displacement. No source/profile changes. Native linked pose tables D_80092D00 / D_80092D3C / D_80092D84 are 5/6/9 twelve-byte rows. 800360E0 bounds standard input at 0..4, alternate at 0..7 and passes zero to random route; 800349A0 passes 1 and 80036310 initializes selector 3. 8003DCA8 and 8003E1D4 populate group+0x2D0 through the linked selector map with entries 0..5. guRandom is nonnegative and random row is masked 0..7. Preserve two incoming parameters, native promoted f64 callees, and asymmetric store/reload order. No data payload copied or modified.",
+  "by": "manual-59b3e5d0a6714e66",
+  "created_at": 1798379599.451837,
+  "score_before": 220,
+  "score_after": 220
  }
 ]
