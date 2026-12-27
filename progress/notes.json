@@ -3362,15 +3362,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b690d6adc193737278963bc2cc1a0c01e727ee337ea94be2fcf24c5d80cb9a07"
  },
  {
-  "function": "func_800343F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1325 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3160 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950002.629594,
-  "score_before": 3160,
-  "score_after": 1325,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9d7765c9527c20c8d1d42636e70d57eb093056fd82f4f4e37792b25d1de47b41"
- },
- {
   "function": "func_80023C48",
   "text": "Profile probe: this saved C scores 850 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8437,14 +8428,6 @@
   "score_after": 1494
  },
  {
-  "function": "func_800343F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Correct arguments: f64 arg0 (f12), f64 arg1 (f14), f64 arg2 (a0:a1 spilled at 0x10), f64 arg3 (a2:a3 at 0x18). The draft's arg7/60 and '0.0' in the last branch are wrong: the final branch sets 30.0 (lui 0x403E). Under -mips1 (ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 via try_compiler) best 380 (91.2%): f64 func_800343F0(f64 arg0, f64 arg1, f64 arg2, f64 arg3) { f64 var_fv0; f64 var_fv1; if (arg0 == 0.0) var_fv0 = 0.0; else var_fv0 = (arg1 * arg3) / arg0; if (var_fv0 == 0.0) var_fv1 = 0.0; else var_fv1 = (arg2 * 60.0) / var_fv0; if ((arg3 == 0.0) && (arg0 != 0.0)) var_fv1 = 30.0; return var_fv1; }. Remaining: target re-materialises 0.0 into f0/f1 for the final compare (mtc1 $zero, $f0/$f1) and loads the lwc1 0x1c before the compare; ours uses f16 zero. Variants tried: swapped branch on arg0 != 0 (940), combined && ordering (995), nested if (380, same). Next step (untested): a 0.0 spelled as a separate local zero, or the final compare written against var_fv0 in its own scope.",
-  "by": "claude-haiku-178",
-  "created_at": 1798046403.3960588,
-  "score_before": 3160,
-  "score_after": 3160
- },
- {
   "function": "func_8003D600",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under -mips1 (ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 via try_compiler) the plain zeroing of 42 f32 fields at arg0 offsets {0,4,8,0xC,0x10,0x14,0x18,0x1C,0x20..0x48 step 8,0x50,0x54,0x58..0x88 step 8,0x98,0x9C,0xA0,0xA4} scores 305 (92.9%); the mips2 draft scores far worse. Source order that matters: 0,8,0x10,0x50,0x18,0xA0,0x98,0x20,0x28,...,0x88 then 4,0xC,0x14,0x54,0x1C,0xA4,0x9C,0x24,... Remaining diff: the target puts the zero into $f1 for the first 21 stores (mtc1 $zero,$f1 and mtc1 $zero,$f0 both emitted up front, then swc1 $f1 ... and swc1 $f0 4($a0)); ours uses $f0 throughout and emits the mtc1 $zero,$f0 with a nop. Tried with no gain: zero local (305), storing 4 first (415), 0.0 vs 0.0f (same). Next step (untested): look for a source form that makes the first stores use a double-zero pair (f0:f1), e.g. a union/f64 zero stored through two f32 fields, or the 0.0 literal assigned via a temporary struct.",
   "by": "claude-haiku-178",
@@ -12368,14 +12351,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b690d6adc193737278963bc2cc1a0c01e727ee337ea94be2fcf24c5d80cb9a07"
  },
  {
-  "function": "func_800343F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler, not recorded) the corrected four-f64 C scores 380 (91.2%). The project profile (ido-7.1 -mips2) gives 3160 for the saved C; not re-checked here.\nRemaining diff, identical for `0.0` and `0` spellings: the target materialises 0.0 at each compare with `mtc1 $zero,$f0` / `mtc1 $zero,$f1` (two `mtc1` before `c.eq.d $f4,$f0` and `c.eq.d $f12,$f0`), while ours keeps one zero in $f16 and compares against it. The target also loads `lwc1 $f4,0x1c($sp)` after the first branch (ours before it) and has `b .L68` where we have `b .L6c`.\nNext step: test whether the original wrote the two zero tests as `arg0 == 0.0` written against a fresh constant (e.g. `var_fv0 = 0.0` assigned inside each branch so ido re-materialises it), or whether the arg order of the 4 f64 arguments differs from the draft (arg2 and arg3 swapped).",
-  "by": "claude-haiku-179",
-  "created_at": 1798057084.746092,
-  "score_before": 3160,
-  "score_after": 3160
- },
- {
   "function": "func_80023C48",
   "text": "Ido-5.3 -O2 -mips1 saved C: 850 (16 regalloc, 4 reordered, 1 operand). Remaining structure: target materialises &D_800DB5D4 and &D_8015FC30 (lui/addiu) before the sw and the lhu of temp_t0+0x22; ours stores through the global and reads D_8015FC30 after. Target also computes D_80093850 base before the bgtz. Tried under ido-5.3, all no better: pointer locals p=&D_800DB5D4 / q=&D_8015FC30 (850); hoisting temp_v0 before the if (1575); casting &D_800DB5D4 inline (850). Project profile (ido-7.1): saved 1300; my variant 1430. Next step: check whether the target needs D_80093850 as a separate pointer declared before the if, and whether the sw must follow both address loads (compile with a local for &D_8015FC30 declared first).\nido-5.3 pointer-local and inline-cast variants of the store and D_8015FC30 access\n850 unchanged for all ido-5.3 variants; hoisting temp_v0 worsened to 1575",
   "by": "claude-haiku-178",
@@ -13722,15 +13697,6 @@
   "score_before": 9190,
   "score_after": 9190,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:af2e3f2b1afac467237bc86b259e5555ede864a82b06607ee6f862d2526e0c95"
- },
- {
-  "function": "func_800343F0",
-  "text": "Not matched. Best saved: 2305 (46%) with signature f64 arg0, arg1, arg2, arg3 and body: if (arg0==0) v0=0 else v0=(arg1*arg3)/arg0; if (v0==0) v1=0 else v1=(arg2*60)/v0; if (arg3==0 && arg0!=0) v1=30; return v1. Measured: changing arg3 to f32 scores 2985 (worse). The target reads the spilled arg3 at 0x18/0x1C as two single-word lwc1 loads (not ldc1), and its branch layout differs: ours uses bc1fl/b .L30 where the target uses bc1f .L24 and mov.d $f0,$f16 with a reload at 0x18 between blocks. Next step: keep f64 arg3 and try splitting the 0x18 double into two f32 reads through a union/pointer-cast of arg3 (e.g. *(f32*)&arg3 and the high word) to recreate the paired lwc1, then fix the branch shape.",
-  "by": "claude-haiku-179",
-  "created_at": 1798060047.033299,
-  "score_before": 3160,
-  "score_after": 2305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9d7765c9527c20c8d1d42636e70d57eb093056fd82f4f4e37792b25d1de47b41"
  },
  {
   "function": "func_8003D600",
@@ -16862,15 +16828,6 @@
   "score_before": 1280,
   "score_after": 262,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d099603c125a686ebab73a85eff28920d0ac66d138565d83ed4a7a4ecaa139a6"
- },
- {
-  "function": "func_800343F0",
-  "text": "Profile probe: this saved C scores 380 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127419.194637,
-  "score_before": 2305,
-  "score_after": 380,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9d7765c9527c20c8d1d42636e70d57eb093056fd82f4f4e37792b25d1de47b41"
  },
  {
   "function": "func_80042A88",
@@ -29342,14 +29299,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2e5adaeb2bc1831d209c7838dc1a22c02ea8c28120b30cc27833ca262efd843f"
  },
  {
-  "function": "func_800343F0",
-  "text": "Reconfirmed score 380 under current IDO 7.1 -O2 -mips1 with all guarded double arithmetic intact. All-family proof scored 153 children without improvement. Target rematerializes zero f0/f1 for final arg3/arg0 comparisons and delays second word of arg3 load; candidate reuses f16 zero and loads it earlier. -g3 -O2 trial scored 760, no profile change. Do not add floating arithmetic or weaken zero guards to force allocation.",
-  "by": "manual-671dc49d32a94594",
-  "created_at": 1798329722.131129,
-  "score_before": 380,
-  "score_after": 380
- },
- {
   "function": "func_800348FC",
   "text": "Saved 160 from 365 at revision f7a21d9be20ff23ca0da (own IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Parameter copy removal alone reaches 160 with faithful bounds and comparison order. Target ends jr $ra; mov.d $f0,$f12. Candidate puts mov.d before jr and nop in its slot, adding one instruction. Ugen shows the final move is a branch-target block at $33 and the jump begins the separate immediately following $34 block. All remaining compiled instructions align. Direct if, else-if, lexical scope, label/goto, same line, and one-shot-loop variants stayed 160; early alternative returns scored 425 or 475 and ternary 515. IDO 7.1 same flags and IDO 5.3 -g3 both 160. Look for an epilogue shape that lets as1 schedule the existing mov.d into the shared return slot, or compare assembler scheduling evidence before more source respellings.",
   "by": "manual-ea7921ba5c9045b6",
@@ -30354,5 +30303,56 @@
   "created_at": 1798325677.969946,
   "score_before": 867,
   "score_after": 867
+ },
+ {
+  "function": "func_800343F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1325 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3160 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950002.629594,
+  "score_before": 3160,
+  "score_after": 1325,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9d7765c9527c20c8d1d42636e70d57eb093056fd82f4f4e37792b25d1de47b41"
+ },
+ {
+  "function": "func_800343F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Correct arguments: f64 arg0 (f12), f64 arg1 (f14), f64 arg2 (a0:a1 spilled at 0x10), f64 arg3 (a2:a3 at 0x18). The draft's arg7/60 and '0.0' in the last branch are wrong: the final branch sets 30.0 (lui 0x403E). Under -mips1 (ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 via try_compiler) best 380 (91.2%): f64 func_800343F0(f64 arg0, f64 arg1, f64 arg2, f64 arg3) { f64 var_fv0; f64 var_fv1; if (arg0 == 0.0) var_fv0 = 0.0; else var_fv0 = (arg1 * arg3) / arg0; if (var_fv0 == 0.0) var_fv1 = 0.0; else var_fv1 = (arg2 * 60.0) / var_fv0; if ((arg3 == 0.0) && (arg0 != 0.0)) var_fv1 = 30.0; return var_fv1; }. Remaining: target re-materialises 0.0 into f0/f1 for the final compare (mtc1 $zero, $f0/$f1) and loads the lwc1 0x1c before the compare; ours uses f16 zero. Variants tried: swapped branch on arg0 != 0 (940), combined && ordering (995), nested if (380, same). Next step (untested): a 0.0 spelled as a separate local zero, or the final compare written against var_fv0 in its own scope.",
+  "by": "claude-haiku-178",
+  "created_at": 1798046403.3960588,
+  "score_before": 3160,
+  "score_after": 3160
+ },
+ {
+  "function": "func_800343F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler, not recorded) the corrected four-f64 C scores 380 (91.2%). The project profile (ido-7.1 -mips2) gives 3160 for the saved C; not re-checked here.\nRemaining diff, identical for `0.0` and `0` spellings: the target materialises 0.0 at each compare with `mtc1 $zero,$f0` / `mtc1 $zero,$f1` (two `mtc1` before `c.eq.d $f4,$f0` and `c.eq.d $f12,$f0`), while ours keeps one zero in $f16 and compares against it. The target also loads `lwc1 $f4,0x1c($sp)` after the first branch (ours before it) and has `b .L68` where we have `b .L6c`.\nNext step: test whether the original wrote the two zero tests as `arg0 == 0.0` written against a fresh constant (e.g. `var_fv0 = 0.0` assigned inside each branch so ido re-materialises it), or whether the arg order of the 4 f64 arguments differs from the draft (arg2 and arg3 swapped).",
+  "by": "claude-haiku-179",
+  "created_at": 1798057084.746092,
+  "score_before": 3160,
+  "score_after": 3160
+ },
+ {
+  "function": "func_800343F0",
+  "text": "Not matched. Best saved: 2305 (46%) with signature f64 arg0, arg1, arg2, arg3 and body: if (arg0==0) v0=0 else v0=(arg1*arg3)/arg0; if (v0==0) v1=0 else v1=(arg2*60)/v0; if (arg3==0 && arg0!=0) v1=30; return v1. Measured: changing arg3 to f32 scores 2985 (worse). The target reads the spilled arg3 at 0x18/0x1C as two single-word lwc1 loads (not ldc1), and its branch layout differs: ours uses bc1fl/b .L30 where the target uses bc1f .L24 and mov.d $f0,$f16 with a reload at 0x18 between blocks. Next step: keep f64 arg3 and try splitting the 0x18 double into two f32 reads through a union/pointer-cast of arg3 (e.g. *(f32*)&arg3 and the high word) to recreate the paired lwc1, then fix the branch shape.",
+  "by": "claude-haiku-179",
+  "created_at": 1798060047.033299,
+  "score_before": 3160,
+  "score_after": 2305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9d7765c9527c20c8d1d42636e70d57eb093056fd82f4f4e37792b25d1de47b41"
+ },
+ {
+  "function": "func_800343F0",
+  "text": "Profile probe: this saved C scores 380 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127419.194637,
+  "score_before": 2305,
+  "score_after": 380,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9d7765c9527c20c8d1d42636e70d57eb093056fd82f4f4e37792b25d1de47b41"
+ },
+ {
+  "function": "func_800343F0",
+  "text": "Reconfirmed score 380 under current IDO 7.1 -O2 -mips1 with all guarded double arithmetic intact. All-family proof scored 153 children without improvement. Target rematerializes zero f0/f1 for final arg3/arg0 comparisons and delays second word of arg3 load; candidate reuses f16 zero and loads it earlier. -g3 -O2 trial scored 760, no profile change. Do not add floating arithmetic or weaken zero guards to force allocation.",
+  "by": "manual-671dc49d32a94594",
+  "created_at": 1798329722.131129,
+  "score_before": 380,
+  "score_after": 380
  }
 ]

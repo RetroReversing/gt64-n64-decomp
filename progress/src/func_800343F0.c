@@ -12,7 +12,7 @@ f64 func_800343F0(f64 arg0, f64 arg1, f64 arg2, f64 arg3) {
     } else {
         var_fv1 = (arg2 * 60.0) / var_fv0;
     }
-    if ((arg3 == 0.0) && (arg0 != 0.0)) {
+    if ((arg3 == 0.0f) && (arg0 != 0.0f)) {
         var_fv1 = 30.0;
     }
     return var_fv1;
