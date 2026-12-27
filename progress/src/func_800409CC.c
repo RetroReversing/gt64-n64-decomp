@@ -26,12 +26,11 @@ void func_8000DEA8(u8);
 void func_8000BB70(u16);
 
 void func_800409CC(void) {
-    RenderTail *tail;
     u16 bits;
 
     D_800DB5D4 = D_800DB5D0->child;
-    tail = &D_800DB5D4->tail;
     if (D_800DB5D0->flags & 0x40) {
+        RenderTail *tail = &D_800DB5D4->tail;
         tail->count--;
         D_800DB5D0->update = func_8000172C;
     }

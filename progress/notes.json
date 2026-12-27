@@ -3614,15 +3614,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3c2578f457b7a55d128a092726bdba88c1f552f4b4342a771deb97219b351cf6"
  },
  {
-  "function": "func_800409CC",
-  "text": "Profile probe: this saved C scores 600 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950011.690478,
-  "score_before": 1185,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
- },
- {
   "function": "func_80044828",
   "text": "Profile probe: this saved C scores 495 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7416,15 +7407,6 @@
   "created_at": 1798034516.167771,
   "score_before": 1460,
   "score_after": 1460
- },
- {
-  "function": "func_800409CC",
-  "text": "Best in this claim: 1265 (revision 0707ee0a2db6d5a54183), vs saved 1185 for the m2c draft. Key finding: the target keeps &D_800DB5D0 in $a0 (lui/addiu, then lw $v0,0($a0)), so declaring D_800DB5D0 and D_800DB5D4 as arrays (`extern void *D_800DB5D0[];`) gets the address-in-register form, which pointer locals did not. Remaining diffs: p lands in $v1 instead of $v0; the store to D_800DB5D4 uses %lo($at) instead of addiu $v1; the second D_800DB5D4 read after the call is %lo(...)($t4) instead of addiu/lw via $v1. Moving q = p+0x120 into the if-branch scored worse (1470: offset 0x18c), so revert. try_local_repairs timed out with no variants.\narray-declared globals (D_800DB5D0[], D_800DB5D4[]) plus a pd local for the D_800DB5D4 store/read; move q into the branch\n1265 best; pd local no effect; q-in-branch 1470 (worse)",
-  "by": "claude-haiku-178",
-  "created_at": 1798034936.111341,
-  "score_before": 1185,
-  "score_after": 1185,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
  },
  {
   "function": "func_8003B360",
@@ -28995,15 +28977,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b18f4a45798f5b35c782c6a68d4d4d8be66837f3f3f6070b3127118070412c2"
  },
  {
-  "function": "func_800409CC",
-  "text": "Profile probe: this saved C scores 600 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 895 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328778.624704,
-  "score_before": 895,
-  "score_after": 600,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
- },
- {
   "function": "func_80035684",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3016 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 3482 under its own settings (the saved C: 2862); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30782,15 +30755,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:908aca23ae5be664e35625bb76dbc97e81d412713313334001f57c70425623ab"
  },
  {
-  "function": "func_800409CC",
-  "text": "Saved 895\u2192450 under IDO 5.3 -O2 -mips1 by matching best known callee definitions `void func_8000DEA8(u8)` and `void func_8000BB70(s16)` and applying existing ido_register_base_global_forward (store child to D_800DB5D4, immediately read it to form +0x120; no intervening side effects). Target and source agree on flag 0x40, child byte decrement, callback, and two call branches. Remaining source has extra sign-extension before func_8000BB70 for a masked value 0..3; target does not. Its existing definition takes s16, so do not weaken to s32 for score without ABI evidence; prior 80036AEC handoff observed the same tension. Other rows are register allocation. No profile change.",
-  "by": "manual-3f253b58e08043a6",
-  "created_at": 1798339163.976109,
-  "score_before": 450,
-  "score_after": 450,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
- },
- {
   "function": "func_80040FD0",
   "text": "Saved 1030\u2192305 with existing spill_slot_copy_collapse (write child global and read back, no intervening operation), then 305\u219215 by staging u16 read and complement in u32 local before masked call. Target remaining lhu a0; not t0,a0; andi a0,t0,3 vs candidate uses v0 for all. Callee func_8000BB70 overwrites a1 before reading, so one arg is correct.",
   "by": "manual-bf86610dab2b458e",
@@ -31284,15 +31248,6 @@
   "score_before": 2400,
   "score_after": 1760,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cf0ca4721a30e6d92d6c6738b851df757106fc8886398399f9a0aabce9d8827e"
- },
- {
-  "function": "func_800409CC",
-  "text": "IDO 5.3 -O2 -mips1 active profile. Official 450 to 315 with typed root/child/tail and staged u16 complement, preserving the matched s16 callee declaration. Target 46 instructions versus candidate 48. Remaining differences include caller sign extension, child-slot and tail-pointer allocation, and bit-mask scheduling. Narrow signed/unsigned post-mask temporaries and root/tail lifetime controls did not improve. Broad s32 and old-style prototype diagnostics reached 45 but were not saved because they differ from the matched callee type. The 45 diff isolates the nine linked-address and tail-register rows. Investigate the caller-local s16 ABI shape independently before revisiting declaration changes.",
-  "by": "manual-e5a52535e66c44f3",
-  "created_at": 1798343484.858448,
-  "score_before": 450,
-  "score_after": 315,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
  },
  {
   "function": "func_800303FC",
@@ -34807,14 +34762,6 @@
   "score_after": 300
  },
  {
-  "function": "func_800409CC",
-  "text": "Direct matched-sibling narrowed complement at mask/call scores 445 with the existing s16 declaration, 45 with old-style or s32 diagnostic declaration, 60 with a captured child pointer plus old-style form, all active IDO 5.3 -O2 -mips1. The 45 residual is the same nine address and tail register rows as the earlier staged diagnostic. Confirmed native callee stores the low halfword of a0 and both routes pass only 0..3, but the callee source contract remains unverified and currently uses s16. No save; retained 315.",
-  "by": "manual-ff6164ecc32f4455",
-  "created_at": 1798373062.002051,
-  "score_before": 315,
-  "score_after": 315
- },
- {
   "function": "func_80040A84",
   "text": "Freshly verified active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul 1355. Typed true f64 position row, separate pointer-return allocator capture, and combined with typed owner position all tie 1355. Two counters begin at 0 and stay equal through sentinel 4, which returns before row dereference. 80031B90 clamps owner selection to 0..7 at stride 0x3F0; 8003D6AC initializes eight 24-byte f64 rows at +0x2D8. Actual selected rows 0..3 fit D_80162E20 even at allocation slot 7. Native destination keeps three owner reads and separate f64 coordinate writes +0x40/+0x48/+0x50, with established helper ABIs and callback ordering. No source/profile save.",
   "by": "manual-41979e9fba534f83",
@@ -34953,15 +34900,6 @@
   "created_at": 1798373902.050971,
   "score_before": 1978,
   "score_after": 1978
- },
- {
-  "function": "func_800409CC",
-  "text": "R112 reviewed app save 315\u219245, attempt 395136999993. Active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. All 46 instructions present and remaining nine rows are register allocation for child global slot and derived render tail. The true unsigned 16-bit renderer mask ABI is supported by all 28 linked calls to 8000BB70: 12 low-two-bit ANDs, 12 literal 3, four zero-extending lhu, no other references. Native callee incoming a0 only goes into the entry's first halfword and an unread argument home. 80009370 passes queue bank+8 to 80009698; its 80009710/80009714 lhu operations read that first halfword and the viewer mask, then AND them at 8000971C. Three exact overlay callers (801AD550, 801AD7C0, 801ADA30) already declare u16. Explicit unsigned complement and low-two-bit mask narrowed once into a u16 local gives 45. Inline u16 gives 55, prototype-only with separate complement gives 355, local-captured published child 590. No callee or compiler-profile changes.",
-  "by": "manual-67ff8ae8dc2b4d66",
-  "created_at": 1798373919.620711,
-  "score_before": 315,
-  "score_after": 45,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
  },
  {
   "function": "func_80044734",
@@ -35970,14 +35908,6 @@
   "created_at": 1798378861.71772,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_800409CC",
-  "text": "R131 canonical 45 reproduced on IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Native 8003FD5C schedules 80040844 through 800015C0 with third argument 1; allocator links current pooled owner into +0xC of new record, and 80040844 publishes 800409CC on that new record. Both callbacks use linked child +0x18C, within 0x1A0 pool stride. Native initial child t6 is published before owner flags read and reused for +0x120 tail address. Native owner is freshly reloaded for callback publication after byte decrement; child is freshly reloaded after 8000DEA8 before +0x22 unsigned mask. Taking the tail from assignment result ties 45 with or without initial owner snapshot. Separate explicit child and owner global-slot address carriers score 600 and 700. Prior unsigned-halfword callee/mask proof retained. All 46 instructions present with nine register-only rows; no source/profile change.",
-  "by": "manual-95267fc1524f4676",
-  "created_at": 1798378882.465264,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "func_80012B78",
@@ -37084,5 +37014,75 @@
   "score_before": 5497,
   "score_after": 2315,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d718759ee44b53f4a75762c949bd9f0b11c4e4698882852ca257babb9ed8a59f"
+ },
+ {
+  "function": "func_800409CC",
+  "text": "Profile probe: this saved C scores 600 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950011.690478,
+  "score_before": 1185,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
+ },
+ {
+  "function": "func_800409CC",
+  "text": "Best in this claim: 1265 (revision 0707ee0a2db6d5a54183), vs saved 1185 for the m2c draft. Key finding: the target keeps &D_800DB5D0 in $a0 (lui/addiu, then lw $v0,0($a0)), so declaring D_800DB5D0 and D_800DB5D4 as arrays (`extern void *D_800DB5D0[];`) gets the address-in-register form, which pointer locals did not. Remaining diffs: p lands in $v1 instead of $v0; the store to D_800DB5D4 uses %lo($at) instead of addiu $v1; the second D_800DB5D4 read after the call is %lo(...)($t4) instead of addiu/lw via $v1. Moving q = p+0x120 into the if-branch scored worse (1470: offset 0x18c), so revert. try_local_repairs timed out with no variants.\narray-declared globals (D_800DB5D0[], D_800DB5D4[]) plus a pd local for the D_800DB5D4 store/read; move q into the branch\n1265 best; pd local no effect; q-in-branch 1470 (worse)",
+  "by": "claude-haiku-178",
+  "created_at": 1798034936.111341,
+  "score_before": 1185,
+  "score_after": 1185,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
+ },
+ {
+  "function": "func_800409CC",
+  "text": "Profile probe: this saved C scores 600 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 895 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328778.624704,
+  "score_before": 895,
+  "score_after": 600,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
+ },
+ {
+  "function": "func_800409CC",
+  "text": "Saved 895\u2192450 under IDO 5.3 -O2 -mips1 by matching best known callee definitions `void func_8000DEA8(u8)` and `void func_8000BB70(s16)` and applying existing ido_register_base_global_forward (store child to D_800DB5D4, immediately read it to form +0x120; no intervening side effects). Target and source agree on flag 0x40, child byte decrement, callback, and two call branches. Remaining source has extra sign-extension before func_8000BB70 for a masked value 0..3; target does not. Its existing definition takes s16, so do not weaken to s32 for score without ABI evidence; prior 80036AEC handoff observed the same tension. Other rows are register allocation. No profile change.",
+  "by": "manual-3f253b58e08043a6",
+  "created_at": 1798339163.976109,
+  "score_before": 450,
+  "score_after": 450,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
+ },
+ {
+  "function": "func_800409CC",
+  "text": "IDO 5.3 -O2 -mips1 active profile. Official 450 to 315 with typed root/child/tail and staged u16 complement, preserving the matched s16 callee declaration. Target 46 instructions versus candidate 48. Remaining differences include caller sign extension, child-slot and tail-pointer allocation, and bit-mask scheduling. Narrow signed/unsigned post-mask temporaries and root/tail lifetime controls did not improve. Broad s32 and old-style prototype diagnostics reached 45 but were not saved because they differ from the matched callee type. The 45 diff isolates the nine linked-address and tail-register rows. Investigate the caller-local s16 ABI shape independently before revisiting declaration changes.",
+  "by": "manual-e5a52535e66c44f3",
+  "created_at": 1798343484.858448,
+  "score_before": 450,
+  "score_after": 315,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
+ },
+ {
+  "function": "func_800409CC",
+  "text": "Direct matched-sibling narrowed complement at mask/call scores 445 with the existing s16 declaration, 45 with old-style or s32 diagnostic declaration, 60 with a captured child pointer plus old-style form, all active IDO 5.3 -O2 -mips1. The 45 residual is the same nine address and tail register rows as the earlier staged diagnostic. Confirmed native callee stores the low halfword of a0 and both routes pass only 0..3, but the callee source contract remains unverified and currently uses s16. No save; retained 315.",
+  "by": "manual-ff6164ecc32f4455",
+  "created_at": 1798373062.002051,
+  "score_before": 315,
+  "score_after": 315
+ },
+ {
+  "function": "func_800409CC",
+  "text": "R112 reviewed app save 315\u219245, attempt 395136999993. Active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. All 46 instructions present and remaining nine rows are register allocation for child global slot and derived render tail. The true unsigned 16-bit renderer mask ABI is supported by all 28 linked calls to 8000BB70: 12 low-two-bit ANDs, 12 literal 3, four zero-extending lhu, no other references. Native callee incoming a0 only goes into the entry's first halfword and an unread argument home. 80009370 passes queue bank+8 to 80009698; its 80009710/80009714 lhu operations read that first halfword and the viewer mask, then AND them at 8000971C. Three exact overlay callers (801AD550, 801AD7C0, 801ADA30) already declare u16. Explicit unsigned complement and low-two-bit mask narrowed once into a u16 local gives 45. Inline u16 gives 55, prototype-only with separate complement gives 355, local-captured published child 590. No callee or compiler-profile changes.",
+  "by": "manual-67ff8ae8dc2b4d66",
+  "created_at": 1798373919.620711,
+  "score_before": 315,
+  "score_after": 45,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
+ },
+ {
+  "function": "func_800409CC",
+  "text": "R131 canonical 45 reproduced on IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Native 8003FD5C schedules 80040844 through 800015C0 with third argument 1; allocator links current pooled owner into +0xC of new record, and 80040844 publishes 800409CC on that new record. Both callbacks use linked child +0x18C, within 0x1A0 pool stride. Native initial child t6 is published before owner flags read and reused for +0x120 tail address. Native owner is freshly reloaded for callback publication after byte decrement; child is freshly reloaded after 8000DEA8 before +0x22 unsigned mask. Taking the tail from assignment result ties 45 with or without initial owner snapshot. Separate explicit child and owner global-slot address carriers score 600 and 700. Prior unsigned-halfword callee/mask proof retained. All 46 instructions present with nine register-only rows; no source/profile change.",
+  "by": "manual-95267fc1524f4676",
+  "created_at": 1798378882.465264,
+  "score_before": 45,
+  "score_after": 45
  }
 ]
