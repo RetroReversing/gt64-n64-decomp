@@ -4226,15 +4226,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dd109f3cd6b74f2af303639787ee9392db6f19fd462aec058a508b65f6d84aa3"
  },
  {
-  "function": "func_80040FD0",
-  "text": "Profile probe: this saved C scores 2857 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3307 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950037.07662,
-  "score_before": 3307,
-  "score_after": 2857,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
- },
- {
   "function": "func_800190F0",
   "text": "Profile probe: this saved C scores 110 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7486,15 +7477,6 @@
   "score_before": 417,
   "score_after": 5,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:987d007cea7f472d428f0d64518dad3c4e25ce862ddba377021c9dfe28621148"
- },
- {
-  "function": "func_80040FD0",
-  "text": "Best saved: 1905 (69.7%): the 0x40-byte copy written as *(Block64 *)(D_800DB5D0 + 0x88) = *(Block64 *)temp_v1 (Block64 = s32 words[16]) gets unrolled, but the target runs a 5-iteration loop (3 words per iteration, src += 12, dst += 12) plus one final word, with the loop bound at temp_v1 + 0x3C. Loop versions tried: s32* pointers with end pointer (6735: ido divides the pointer difference with divu); u8* pointers with FLD stores (2460). Other fixes: the call func_8000BB70 takes only one argument (the draft's &D_800DB5D4 is wrong); D_800DB5D4 = temp_t6 is stored before the copy. Remaining diff: target keeps D_800DB5D0 in $t0 across the copy and reads D_800DB5D0->0xC once. Next step: write the copy loop so the destination base stays in one pointer (e.g. dst = base + 0x88 with base loaded once, and the final word after the loop via dst[0] = src[0]); untested.",
-  "by": "claude-haiku-179",
-  "created_at": 1798036227.758736,
-  "score_before": 3307,
-  "score_after": 1905,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
  },
  {
   "function": "func_800434D8",
@@ -17813,15 +17795,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f79e3bce5fcfece83ea61c39a11ca3bebb352c67150005f34337463220675b6"
  },
  {
-  "function": "func_80040FD0",
-  "text": "Profile probe: this saved C scores 1030 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 1905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127456.257482,
-  "score_before": 1905,
-  "score_after": 1030,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
- },
- {
   "function": "func_80018020",
   "text": "Profile probe: this saved C scores 286 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 676 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22591,15 +22564,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f79e3bce5fcfece83ea61c39a11ca3bebb352c67150005f34337463220675b6"
  },
  {
-  "function": "func_80040FD0",
-  "text": "Profile probe: this saved C scores 1030 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 1905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288437.050213,
-  "score_before": 1905,
-  "score_after": 1030,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
- },
- {
   "function": "func_800434D8",
   "text": "Profile probe: this saved C scores 1770 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 3125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25372,15 +25336,6 @@
   "score_before": 765,
   "score_after": 345,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c5188cce981fd185f74018c13672857379e74893727bc9268abad0423d8261f"
- },
- {
-  "function": "func_80040FD0",
-  "text": "Profile probe: this saved C scores 1030 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 1905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304651.1711009,
-  "score_before": 1905,
-  "score_after": 1030,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
  },
  {
   "function": "func_800434D8",
@@ -30622,15 +30577,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2f70de91e43b186133291623ac415fb4b7f17505ac6d520c28b13ab27eb6301"
  },
  {
-  "function": "func_80040FD0",
-  "text": "Saved 1030\u2192305 with existing spill_slot_copy_collapse (write child global and read back, no intervening operation), then 305\u219215 by staging u16 read and complement in u32 local before masked call. Target remaining lhu a0; not t0,a0; andi a0,t0,3 vs candidate uses v0 for all. Callee func_8000BB70 overwrites a1 before reading, so one arg is correct.",
-  "by": "manual-bf86610dab2b458e",
-  "created_at": 1798339231.408782,
-  "score_before": 305,
-  "score_after": 15,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
- },
- {
   "function": "func_800301D0",
   "text": "App saved 415\u2192300, attempt 395136999608. Both IDO 5.3 -O2 and -O3 MIPS I score 300 on the saved candidate. The zero arm now multiplies the existing double accumulator in place. Both cases share the source return, while IDO still emits the target's two return paths. The target and candidate each have 47 instructions. The main remaining difference is the raw incoming a3 home store at 0xc(sp) versus a redundant row andi in the same delay slot, plus register preferences for row and column byte offsets and mode.\n\nA separate left-arm return, either direct or compound, scored 665. Flat f32 table indexing and both-u16 interface scored 680 with both native argument homes but lost repeated row offset computation to CSE. Preserving the compound return shape and declaring column u16 with a full-width byte-offset local also recovered the home at score 350. Explicit row register and typed table addresses tied at 350 and a halfword row local scored 1165. Preserve 16-bit row and column selection and full-width offset arithmetic.",
   "by": "manual-d2269774fe154ca5",
@@ -31446,14 +31392,6 @@
   "score_before": 2132,
   "score_after": 322,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:914e529b687f738dab176d1c320b579a774f6ca6a7da429ab1c069f3e2df8305"
- },
- {
-  "function": "func_80040FD0",
-  "text": "Rechecked the residual three registers under active IDO 5.3 -O2 -mips1. Inline complement or splitting the final mask scored 305, keeping a u32 load then inlining complement or using separate u16 and signed/unsigned complement locals scored 310. Declaring the known direct callees with their narrower saved source signatures (u8 for func_8000DEA8, s16 for func_8000BB70), with or without the distinct complement local, scored 410. Saved score 15 remains. Source computes the same low-two-bit complement in each control. The native uses a0 as the halfword load destination and t0 as the complement, where the best C uses v0; do not introduce an extra argument for that allocation.",
-  "by": "manual-1f657f1a87c44ae1",
-  "created_at": 1798346337.248082,
-  "score_before": 15,
-  "score_after": 15
  },
  {
   "function": "func_8000152C",
@@ -33434,5 +33372,67 @@
   "score_before": 315,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0393a137eb62dc0a0f65dcdc8f0c8a091a4347452a9b4f9940b2e7c9ff35863e"
+ },
+ {
+  "function": "func_80040FD0",
+  "text": "Profile probe: this saved C scores 2857 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3307 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950037.07662,
+  "score_before": 3307,
+  "score_after": 2857,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
+ },
+ {
+  "function": "func_80040FD0",
+  "text": "Best saved: 1905 (69.7%): the 0x40-byte copy written as *(Block64 *)(D_800DB5D0 + 0x88) = *(Block64 *)temp_v1 (Block64 = s32 words[16]) gets unrolled, but the target runs a 5-iteration loop (3 words per iteration, src += 12, dst += 12) plus one final word, with the loop bound at temp_v1 + 0x3C. Loop versions tried: s32* pointers with end pointer (6735: ido divides the pointer difference with divu); u8* pointers with FLD stores (2460). Other fixes: the call func_8000BB70 takes only one argument (the draft's &D_800DB5D4 is wrong); D_800DB5D4 = temp_t6 is stored before the copy. Remaining diff: target keeps D_800DB5D0 in $t0 across the copy and reads D_800DB5D0->0xC once. Next step: write the copy loop so the destination base stays in one pointer (e.g. dst = base + 0x88 with base loaded once, and the final word after the loop via dst[0] = src[0]); untested.",
+  "by": "claude-haiku-179",
+  "created_at": 1798036227.758736,
+  "score_before": 3307,
+  "score_after": 1905,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
+ },
+ {
+  "function": "func_80040FD0",
+  "text": "Profile probe: this saved C scores 1030 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 1905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127456.257482,
+  "score_before": 1905,
+  "score_after": 1030,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
+ },
+ {
+  "function": "func_80040FD0",
+  "text": "Profile probe: this saved C scores 1030 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 1905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288437.050213,
+  "score_before": 1905,
+  "score_after": 1030,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
+ },
+ {
+  "function": "func_80040FD0",
+  "text": "Profile probe: this saved C scores 1030 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 1905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304651.1711009,
+  "score_before": 1905,
+  "score_after": 1030,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
+ },
+ {
+  "function": "func_80040FD0",
+  "text": "Saved 1030\u2192305 with existing spill_slot_copy_collapse (write child global and read back, no intervening operation), then 305\u219215 by staging u16 read and complement in u32 local before masked call. Target remaining lhu a0; not t0,a0; andi a0,t0,3 vs candidate uses v0 for all. Callee func_8000BB70 overwrites a1 before reading, so one arg is correct.",
+  "by": "manual-bf86610dab2b458e",
+  "created_at": 1798339231.408782,
+  "score_before": 305,
+  "score_after": 15,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
+ },
+ {
+  "function": "func_80040FD0",
+  "text": "Rechecked the residual three registers under active IDO 5.3 -O2 -mips1. Inline complement or splitting the final mask scored 305, keeping a u32 load then inlining complement or using separate u16 and signed/unsigned complement locals scored 310. Declaring the known direct callees with their narrower saved source signatures (u8 for func_8000DEA8, s16 for func_8000BB70), with or without the distinct complement local, scored 410. Saved score 15 remains. Source computes the same low-two-bit complement in each control. The native uses a0 as the halfword load destination and t0 as the complement, where the best C uses v0; do not introduce an extra argument for that allocation.",
+  "by": "manual-1f657f1a87c44ae1",
+  "created_at": 1798346337.248082,
+  "score_before": 15,
+  "score_after": 15
  }
 ]
