@@ -19,7 +19,7 @@ void func_800282A8(void *arg0) {
     f64 var_fv0;
     f64 var_fv0_2;
 
-    M2C_FIELD(D_800DB5D0, f32 *, 0x148) = (f32) (M2C_FIELD(arg0, f32 *, 0x28) / 8.0f);
+    M2C_FIELD(D_800DB5D0, f32 *, 0x148) = (f32) (M2C_FIELD(arg0, f32 *, 0x28) / 8);
     var_fv0 = (f64) M2C_FIELD(D_800DB5D0, f32 *, 0x148);
     if (var_fv0 > 4.0) {
         M2C_FIELD(D_800DB5D0, f32 *, 0x148) = 4.0f;

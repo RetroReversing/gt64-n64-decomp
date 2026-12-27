@@ -4991,15 +4991,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
  },
  {
-  "function": "func_800282A8",
-  "text": "Profile probe: this saved C scores 2000 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950073.838203,
-  "score_before": 3485,
-  "score_after": 2000,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41cec7a937ea1e66df9721ff685aaa813f062a9ecaede5571596ec4a60364ac2"
- },
- {
   "function": "func_80012B78",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2532 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 5881 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10265,14 +10256,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca2715d910408dafdbcb1f835ef3181dabaab44cb355121c4922a06da2dc9c8a"
  },
  {
-  "function": "func_800282A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the draft scores 2000 (77.5%). Structure matches: the clamps are double compares against +-4.0 and +-16.0 with float stores of +-4.0f / +-16.0f; the last two stores reuse arg0+0x54 times D_800AB170 (a double, read as two words with %lo and %lo+4). Remaining differences: (1) ido folds `x / 8.0f` into `mul.s` by 0.125. The target keeps `div.s` with `lui $at,0x4100` (8.0f). Routing the 8.0f through a local (f32 div = 8.0f) still folds, and the output is identical. (2) D_800AB170 is loaded with `lwc1 $f1,%lo(D_800AB170)` and `%lo+4` directly in the target. Ours goes through an addiu $a1 pointer. Next step: find a non-foldable form of the divisor (for example a global f32 holding 8.0f, if the original used one), or declare D_800AB170 as two f32 words and read them directly.\nido-5.3 draft as saved, and the divisor routed through a local f32\n2000 (77.5%) both times; div.s became mul.s by 0.125 in both",
-  "by": "claude-haiku-178",
-  "created_at": 1798051687.275318,
-  "score_before": 3485,
-  "score_after": 3485
- },
- {
   "function": "func_8001728C",
   "text": "early return with local d per path; worse: d hoisted (5070), if/else (6220), double d in zero path (5265)\nbest 4485; divisor in a2 not a3; mask built before branch",
   "by": "claude-haiku-179",
@@ -12921,15 +12904,6 @@
   "score_before": 10152,
   "score_after": 9482,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3b82fef85db53838d8caeeef76de4cda8ed36f418eb236d3fafe4d7d25dcc371"
- },
- {
-  "function": "func_800282A8",
-  "text": "Not a match. Under ido-5.3 -O2 -mips1 the handoff C scores 2000 (77.5%). Remaining diff there: target uses div.s by 8.0f (lui $at,0x4100); ours folds /8.0f to mul.s by 0.125 (lui $at,0x3e00). A divisor local (div8 = 8.0f) still folds to mul. Reading D_800AB170 through a f32 pointer leaves the lwc1 %lo pattern unchanged. Under the function's own profile the handoff C gives 3485 (saved best); the same source with the 0x28/0x54 reads as direct field access scored 3765. Clamp branch layout differs (bc1f vs bc1fl) in both.\ndivisor local (2000, folded to mul); D_800AB170 as f32 pointer (2000, unchanged); field-access rewrite under own profile (3765, worse)\nno change to div vs mul",
-  "by": "claude-haiku-179",
-  "created_at": 1798058012.984819,
-  "score_before": 3485,
-  "score_after": 3485,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41cec7a937ea1e66df9721ff685aaa813f062a9ecaede5571596ec4a60364ac2"
  },
  {
   "function": "func_800021C0",
@@ -18448,15 +18422,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca2715d910408dafdbcb1f835ef3181dabaab44cb355121c4922a06da2dc9c8a"
  },
  {
-  "function": "func_800282A8",
-  "text": "Profile probe: this saved C scores 2000 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127488.848165,
-  "score_before": 3485,
-  "score_after": 2000,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41cec7a937ea1e66df9721ff685aaa813f062a9ecaede5571596ec4a60364ac2"
- },
- {
   "function": "func_80001118",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16210 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 18680 under its own settings (the saved C: 11640); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22983,15 +22948,6 @@
   "score_before": 5881,
   "score_after": 2367,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c11443b6113ea64367040b5f0545eb61af36013581ed105ab9c34053f4a8ed60"
- },
- {
-  "function": "func_800282A8",
-  "text": "Profile probe: this saved C scores 2000 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288483.1528971,
-  "score_before": 3485,
-  "score_after": 2000,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41cec7a937ea1e66df9721ff685aaa813f062a9ecaede5571596ec4a60364ac2"
  },
  {
   "function": "func_801A4C80",
@@ -30761,15 +30717,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
  },
  {
-  "function": "func_800282A8",
-  "text": "Saved 2000\u2192990 with existing double_literal_global rule; D_800AB170 bytes 3ff199999999999a confirm 1.1 double. Remaining target div.s by 8.0f vs compiler strength-reduces identical source to mul.s 0.125f, plus FPU register/branch scheduling. No volatile/alias fence added.",
-  "by": "manual-94f9aa2dbfd6423d",
-  "created_at": 1798342552.369181,
-  "score_before": 990,
-  "score_after": 990,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41cec7a937ea1e66df9721ff685aaa813f062a9ecaede5571596ec4a60364ac2"
- },
- {
   "function": "func_800435D4",
   "text": "Saved 1275\u2192505 by restoring target D_8019A092=0, D_8019A090=D_8019A092, then both D_8019A08C/E stores, and masking `(u16)arg0 & 31` for the dynamic shift (target MIPS sllv masks count; arg0<2 includes negatives). Existing same_value_store_chain and single_use_inline produce 505. Target physically reloads both halfwords after stores; no independent volatile evidence. A meaningful s16 local used for both byte stores scored 645. Saved chained byte assignment causes compiler to reload a signed byte; remaining extra andi is needed for defined C shift behavior. No profile change.",
   "by": "manual-3ae7c41e11c44076",
@@ -31775,5 +31722,58 @@
   "score_before": 2012,
   "score_after": 472,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec04335fe11e85c5da340ed462e071a3c395ee784f674b5728f2adf19cc69b43"
+ },
+ {
+  "function": "func_800282A8",
+  "text": "Profile probe: this saved C scores 2000 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950073.838203,
+  "score_before": 3485,
+  "score_after": 2000,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41cec7a937ea1e66df9721ff685aaa813f062a9ecaede5571596ec4a60364ac2"
+ },
+ {
+  "function": "func_800282A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the draft scores 2000 (77.5%). Structure matches: the clamps are double compares against +-4.0 and +-16.0 with float stores of +-4.0f / +-16.0f; the last two stores reuse arg0+0x54 times D_800AB170 (a double, read as two words with %lo and %lo+4). Remaining differences: (1) ido folds `x / 8.0f` into `mul.s` by 0.125. The target keeps `div.s` with `lui $at,0x4100` (8.0f). Routing the 8.0f through a local (f32 div = 8.0f) still folds, and the output is identical. (2) D_800AB170 is loaded with `lwc1 $f1,%lo(D_800AB170)` and `%lo+4` directly in the target. Ours goes through an addiu $a1 pointer. Next step: find a non-foldable form of the divisor (for example a global f32 holding 8.0f, if the original used one), or declare D_800AB170 as two f32 words and read them directly.\nido-5.3 draft as saved, and the divisor routed through a local f32\n2000 (77.5%) both times; div.s became mul.s by 0.125 in both",
+  "by": "claude-haiku-178",
+  "created_at": 1798051687.275318,
+  "score_before": 3485,
+  "score_after": 3485
+ },
+ {
+  "function": "func_800282A8",
+  "text": "Not a match. Under ido-5.3 -O2 -mips1 the handoff C scores 2000 (77.5%). Remaining diff there: target uses div.s by 8.0f (lui $at,0x4100); ours folds /8.0f to mul.s by 0.125 (lui $at,0x3e00). A divisor local (div8 = 8.0f) still folds to mul. Reading D_800AB170 through a f32 pointer leaves the lwc1 %lo pattern unchanged. Under the function's own profile the handoff C gives 3485 (saved best); the same source with the 0x28/0x54 reads as direct field access scored 3765. Clamp branch layout differs (bc1f vs bc1fl) in both.\ndivisor local (2000, folded to mul); D_800AB170 as f32 pointer (2000, unchanged); field-access rewrite under own profile (3765, worse)\nno change to div vs mul",
+  "by": "claude-haiku-179",
+  "created_at": 1798058012.984819,
+  "score_before": 3485,
+  "score_after": 3485,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41cec7a937ea1e66df9721ff685aaa813f062a9ecaede5571596ec4a60364ac2"
+ },
+ {
+  "function": "func_800282A8",
+  "text": "Profile probe: this saved C scores 2000 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127488.848165,
+  "score_before": 3485,
+  "score_after": 2000,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41cec7a937ea1e66df9721ff685aaa813f062a9ecaede5571596ec4a60364ac2"
+ },
+ {
+  "function": "func_800282A8",
+  "text": "Profile probe: this saved C scores 2000 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288483.1528971,
+  "score_before": 3485,
+  "score_after": 2000,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41cec7a937ea1e66df9721ff685aaa813f062a9ecaede5571596ec4a60364ac2"
+ },
+ {
+  "function": "func_800282A8",
+  "text": "Saved 2000\u2192990 with existing double_literal_global rule; D_800AB170 bytes 3ff199999999999a confirm 1.1 double. Remaining target div.s by 8.0f vs compiler strength-reduces identical source to mul.s 0.125f, plus FPU register/branch scheduling. No volatile/alias fence added.",
+  "by": "manual-94f9aa2dbfd6423d",
+  "created_at": 1798342552.369181,
+  "score_before": 990,
+  "score_after": 990,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:41cec7a937ea1e66df9721ff685aaa813f062a9ecaede5571596ec4a60364ac2"
  }
 ]
