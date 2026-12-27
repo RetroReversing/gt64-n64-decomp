@@ -1643,15 +1643,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f090519b6cc36a17d6d787e7766f02d040f6c064b80147297f6ba5323b78b592"
  },
  {
-  "function": "func_80010614",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3116 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3835 under its own settings (the saved C: 835); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739939.302289,
-  "score_before": 835,
-  "score_after": 3116,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:547b9f7afb9c4d48348ed4beb1c3013a384e7d6e6a8afbc9b85cde265d756ff5"
- },
- {
   "function": "func_80005DF0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2379 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2679 under its own settings (the saved C: 2556); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -4638,15 +4629,6 @@
   "score_before": 2785,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b6d3eb530ce74047af0af38350c65783645340d0f9ed45498e90692a56242c2c"
- },
- {
-  "function": "func_80010614",
-  "text": "Profile probe: this saved C scores 580 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950054.840124,
-  "score_before": 835,
-  "score_after": 580,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:547b9f7afb9c4d48348ed4beb1c3013a384e7d6e6a8afbc9b85cde265d756ff5"
  },
  {
   "function": "func_80015C90",
@@ -10050,15 +10032,6 @@
   "created_at": 1798050984.424942,
   "score_before": 1605,
   "score_after": 1605
- },
- {
-  "function": "func_80010614",
-  "text": "Best 825 (88.8%): goto-loop form (`__repair_rows:` label, 4 stores per iteration, `if (var_v0 != &D_80160900) goto`), with D_800F1450 zeroed via `*(s16*)&D_800F1450` / `+2` before the loop. Using a do-while loop instead triggers ido's zeroing-loop idiom (subu/andi/beqz unrolling) and scores 3695. Moving the D_800F1450 stores after the loop scores 1455 (worse). Remaining diff: target holds &D_800F1450 in $a0 across the loop; mine uses $v1; loop base regs v0/v1 swapped; and `move $a0,$t8` before func_80011964 that mine lacks, plus D_8015FC3A/`addiu t7` order.\ngoto loop with D_800F1450 zeroed before the loop via *(s16*) casts\n825 (88.8%); do-while form 3695; stores moved after loop 1455",
-  "by": "claude-haiku-178",
-  "created_at": 1798050989.6312242,
-  "score_before": 835,
-  "score_after": 825,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:547b9f7afb9c4d48348ed4beb1c3013a384e7d6e6a8afbc9b85cde265d756ff5"
  },
  {
   "function": "func_8002428C",
@@ -18238,15 +18211,6 @@
   "score_before": 2440,
   "score_after": 1660,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2e9d9aa5632958c44f8a8b9fef57fb3825a2a99c510126b8d1f827788ee30c74"
- },
- {
-  "function": "func_80010614",
-  "text": "Profile probe: this saved C scores 430 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127471.356406,
-  "score_before": 825,
-  "score_after": 430,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:547b9f7afb9c4d48348ed4beb1c3013a384e7d6e6a8afbc9b85cde265d756ff5"
  },
  {
   "function": "func_800222B0",
@@ -29247,15 +29211,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9744993373faec3bc927d711ee1780b6a0ef46fe11a7ca173bd7980c94e3bb57"
  },
  {
-  "function": "func_80010614",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2896 under ido-5.3 -g3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3485 under its own settings (the saved C: 430); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328889.550257,
-  "score_before": 430,
-  "score_after": 2896,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:547b9f7afb9c4d48348ed4beb1c3013a384e7d6e6a8afbc9b85cde265d756ff5"
- },
- {
   "function": "func_80005F74",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4951 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 6674 under its own settings (the saved C: 2281); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31085,14 +31040,6 @@
   "score_before": 207,
   "score_after": 207,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8caa36d7f296c8e783ffbc1fe1675496e0a1c6298b97596173a831b9fcb40ef2"
- },
- {
-  "function": "func_80010614",
-  "text": "Current candidate declares D_801608E0 as a singleton s32 and advances that pointer four words before negative subscripts. This crosses the C object even before the second iteration; the target actually clears two consecutive 16-byte records. It also accesses the D_800F1450 word via two incompatible s16 lvalues. A bounded s32[8] or two-element four-word record array plus the s16[2] declaration reproduces the native writes and loop at score 430 in active IDO 5.3 -O2 -mips1, with a local end pointer computed as one past the array. Keep the four stores in second, third, fourth, first order. The saved singleton revision rejudges 960 at active -O2 and 430 under -O3. The typed direct end expression scores 825; an initialized end local scores 430 in both row forms. Staging the current/end pointers around the halfword writes, keeping a local halfword base, and a narrower scope tied at 430. All rows after the entry match. Residual: halfword address v1 versus a0; both halfword clears are before the candidate frame setup but after it in target; final two start/end relocations are reversed in order. No profile or scored draft changed.",
-  "by": "manual-4dfbb2a019744e5b",
-  "created_at": 1798341729.753724,
-  "score_before": 430,
-  "score_after": 430
  },
  {
   "function": "func_80041ACC",
@@ -32966,14 +32913,6 @@
   "score_after": 185
  },
  {
-  "function": "func_80010614",
-  "text": "Official bounds- and ABI-correct diagnostic at the same 430 score is 5a8d8a4d6a38702177e0 under IDO 5.3 -O2 -mips1. Uses a bounded eight-word array with one-past endpoint, declared indexed halfwords, and verified callback/callee contracts. Native loop uses 16-byte stride and clears slots 1,2,3,0. Reloads setup input after first callee and preserves all ordered writes and calls. Every post-entry instruction matches. Remaining: halfword address v1 versus a0, the two halfword writes schedule before rather than after the stack prologue, and the two row bounds low relocations reverse order. Grouped-row and pair objects tie 430, chain writes 575, early input local 460\u2013475, and IDO 7.1 controls 1185 or higher. No profile or scored draft change.",
-  "by": "manual-b1e6a9b7b52540ef",
-  "created_at": 1798353658.320317,
-  "score_before": 430,
-  "score_after": 430
- },
- {
   "function": "func_80032874",
   "text": "Verified active IDO 5.3 -O2 -mips1 score 2748\u21922628\u21921466\u21921061, canonical attempt 395136999916. Restore full f64 owner +0x50\u2192+0x130; baseline only wrote f32 zero at +0x134. Typed layout preserves the first two independent f64 copies and the state/global readbacks; descriptor pointer is actor+0x3E8, packed word +0x18 and f32 limit +0x20. Use unsigned ((packed << 7) >> 21) for bits 14\u201324, avoiding signed-overflow/negative left shift. Compute descriptor index before each bit-four conditional, and in the first path before writing limit 60, as target. Linked helper prototypes follow existing verified caller HUD state, transforms and track markers. Reusing local 0x10000000 secondaryMode in initial and later tests restored shared mask register and took 1466\u21921061. Scoping packed index to branch 1680, signed carrier 1466, equivalent right shift/mask 4753, debug best 1696. Remaining 0x28 target versus 0x48 candidate frame, packed index at +0x24 vs +0x44, flag at +0x20 vs +0x24, register/delay ordering, and 228 vs 229 instructions. Source retains original two entry arguments and all verified side effects.",
   "by": "manual-a30341735adb4a26",
@@ -33399,5 +33338,66 @@
   "created_at": 1798355345.692211,
   "score_before": 207,
   "score_after": 207
+ },
+ {
+  "function": "func_80010614",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3116 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 3835 under its own settings (the saved C: 835); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739939.302289,
+  "score_before": 835,
+  "score_after": 3116,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:547b9f7afb9c4d48348ed4beb1c3013a384e7d6e6a8afbc9b85cde265d756ff5"
+ },
+ {
+  "function": "func_80010614",
+  "text": "Profile probe: this saved C scores 580 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950054.840124,
+  "score_before": 835,
+  "score_after": 580,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:547b9f7afb9c4d48348ed4beb1c3013a384e7d6e6a8afbc9b85cde265d756ff5"
+ },
+ {
+  "function": "func_80010614",
+  "text": "Best 825 (88.8%): goto-loop form (`__repair_rows:` label, 4 stores per iteration, `if (var_v0 != &D_80160900) goto`), with D_800F1450 zeroed via `*(s16*)&D_800F1450` / `+2` before the loop. Using a do-while loop instead triggers ido's zeroing-loop idiom (subu/andi/beqz unrolling) and scores 3695. Moving the D_800F1450 stores after the loop scores 1455 (worse). Remaining diff: target holds &D_800F1450 in $a0 across the loop; mine uses $v1; loop base regs v0/v1 swapped; and `move $a0,$t8` before func_80011964 that mine lacks, plus D_8015FC3A/`addiu t7` order.\ngoto loop with D_800F1450 zeroed before the loop via *(s16*) casts\n825 (88.8%); do-while form 3695; stores moved after loop 1455",
+  "by": "claude-haiku-178",
+  "created_at": 1798050989.6312242,
+  "score_before": 835,
+  "score_after": 825,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:547b9f7afb9c4d48348ed4beb1c3013a384e7d6e6a8afbc9b85cde265d756ff5"
+ },
+ {
+  "function": "func_80010614",
+  "text": "Profile probe: this saved C scores 430 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127471.356406,
+  "score_before": 825,
+  "score_after": 430,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:547b9f7afb9c4d48348ed4beb1c3013a384e7d6e6a8afbc9b85cde265d756ff5"
+ },
+ {
+  "function": "func_80010614",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2896 under ido-5.3 -g3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 3485 under its own settings (the saved C: 430); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328889.550257,
+  "score_before": 430,
+  "score_after": 2896,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:547b9f7afb9c4d48348ed4beb1c3013a384e7d6e6a8afbc9b85cde265d756ff5"
+ },
+ {
+  "function": "func_80010614",
+  "text": "Current candidate declares D_801608E0 as a singleton s32 and advances that pointer four words before negative subscripts. This crosses the C object even before the second iteration; the target actually clears two consecutive 16-byte records. It also accesses the D_800F1450 word via two incompatible s16 lvalues. A bounded s32[8] or two-element four-word record array plus the s16[2] declaration reproduces the native writes and loop at score 430 in active IDO 5.3 -O2 -mips1, with a local end pointer computed as one past the array. Keep the four stores in second, third, fourth, first order. The saved singleton revision rejudges 960 at active -O2 and 430 under -O3. The typed direct end expression scores 825; an initialized end local scores 430 in both row forms. Staging the current/end pointers around the halfword writes, keeping a local halfword base, and a narrower scope tied at 430. All rows after the entry match. Residual: halfword address v1 versus a0; both halfword clears are before the candidate frame setup but after it in target; final two start/end relocations are reversed in order. No profile or scored draft changed.",
+  "by": "manual-4dfbb2a019744e5b",
+  "created_at": 1798341729.753724,
+  "score_before": 430,
+  "score_after": 430
+ },
+ {
+  "function": "func_80010614",
+  "text": "Official bounds- and ABI-correct diagnostic at the same 430 score is 5a8d8a4d6a38702177e0 under IDO 5.3 -O2 -mips1. Uses a bounded eight-word array with one-past endpoint, declared indexed halfwords, and verified callback/callee contracts. Native loop uses 16-byte stride and clears slots 1,2,3,0. Reloads setup input after first callee and preserves all ordered writes and calls. Every post-entry instruction matches. Remaining: halfword address v1 versus a0, the two halfword writes schedule before rather than after the stack prologue, and the two row bounds low relocations reverse order. Grouped-row and pair objects tie 430, chain writes 575, early input local 460\u2013475, and IDO 7.1 controls 1185 or higher. No profile or scored draft change.",
+  "by": "manual-b1e6a9b7b52540ef",
+  "created_at": 1798353658.320317,
+  "score_before": 430,
+  "score_after": 430
  }
 ]
