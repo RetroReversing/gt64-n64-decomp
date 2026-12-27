@@ -2489,15 +2489,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:29a439123e4d1613d01c22e21afcaf00a7d759cb5fe0d43e14efe52ffbb9a121"
  },
  {
-  "function": "func_8003FC1C",
-  "text": "Profile probe: this saved C scores 300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949969.021009,
-  "score_before": 360,
-  "score_after": 300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b6c15170f3319a42375cb3e53c074bc3ab2943489cf1f68f4ae45caab461b6d"
- },
- {
   "function": "func_80009174",
   "text": "Profile probe: this saved C scores 80 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 540 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -13248,15 +13239,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:08f0a94c3ef8adc50d03898d2e6b08a2ebc7f8e9b3277169dbc8a19cb943dffb"
  },
  {
-  "function": "func_8003FC1C",
-  "text": "Not matched. Saved best stays 360 (autopilot draft). My hand-written variants scored worse: 495 (direct globals), 740 (pointer locals p0/p4), 490 (local s = D_800DB5D0). Target: a1=&D_800DB5D0; v0=*a1; t6=v0->0xC; a0=&D_800DB5D4; *a0=t6; v1=t6->0x84 (lbu); bnez v1 skips; sb v1 -> v0->0x84 in delay slot; if zero, *(*a1) = &func_8000172C; then jal func_8000DEA8(1,a1); jal func_8000BFFC. Remaining mismatch: target materialises &D_800DB5D4 with lui+addiu then sw 0(a0); ours folds to sw %lo(D_800DB5D4). Same issue as func_80018258, func_800183A0, func_8003FA70. Also the target's func_8000172C store uses a reload through a1 (lw t9,(a1)).\nlocal s = D_800DB5D0; separate writes to D_800DB5D4 and through D_800DB5D0 pointer; also pointer locals p0/p4\nscored 490 (best of my variants), still worse than saved 360",
-  "by": "claude-haiku-179",
-  "created_at": 1798059973.186381,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b6c15170f3319a42375cb3e53c074bc3ab2943489cf1f68f4ae45caab461b6d"
- },
- {
   "function": "func_80013110",
   "text": "Best 3295 (candidate 56e77e4beb93b95063b6, field-by-field u32 copies). Target copies D_8015FD98 -> D_8015FDC8 with lwl/lwr/swl/swr pairs, i.e. an inlined unaligned block copy, not separate lw/sw words. A memcpy(\u2026, 0x16) call scored 3570 (worse) and emitted a jal memcpy instead. Other differences: the arg reg for func_800015C0 and the lui/addiu ordering around D_800DB5D0. Next step: find a source form that makes the compiler emit lwl/lwr (look at how other copies of this struct are written in matched functions via find_similar), rather than memcpy.\nfield-by-field u32/u16 copies; memcpy of 0x16 bytes\n3295 best; memcpy 3570 worse",
   "by": "claude-haiku-178",
@@ -15776,15 +15758,6 @@
   "score_before": 90,
   "score_after": 35,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90a3182179c081c5433d23a6cd0f1c4d0cccfd8229e62371b571bc51484da61a"
- },
- {
-  "function": "func_8003FC1C",
-  "text": "Profile probe: this saved C scores 300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127391.479041,
-  "score_before": 360,
-  "score_after": 300,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b6c15170f3319a42375cb3e53c074bc3ab2943489cf1f68f4ae45caab461b6d"
  },
  {
   "function": "func_8000565C",
@@ -28364,5 +28337,32 @@
   "score_before": 2688,
   "score_after": 163,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d1b2f7ccfdcedfa623be35cf921f6fa3cb62bc2950d4abcea0d9c8576fca9274"
+ },
+ {
+  "function": "func_8003FC1C",
+  "text": "Profile probe: this saved C scores 300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949969.021009,
+  "score_before": 360,
+  "score_after": 300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b6c15170f3319a42375cb3e53c074bc3ab2943489cf1f68f4ae45caab461b6d"
+ },
+ {
+  "function": "func_8003FC1C",
+  "text": "Not matched. Saved best stays 360 (autopilot draft). My hand-written variants scored worse: 495 (direct globals), 740 (pointer locals p0/p4), 490 (local s = D_800DB5D0). Target: a1=&D_800DB5D0; v0=*a1; t6=v0->0xC; a0=&D_800DB5D4; *a0=t6; v1=t6->0x84 (lbu); bnez v1 skips; sb v1 -> v0->0x84 in delay slot; if zero, *(*a1) = &func_8000172C; then jal func_8000DEA8(1,a1); jal func_8000BFFC. Remaining mismatch: target materialises &D_800DB5D4 with lui+addiu then sw 0(a0); ours folds to sw %lo(D_800DB5D4). Same issue as func_80018258, func_800183A0, func_8003FA70. Also the target's func_8000172C store uses a reload through a1 (lw t9,(a1)).\nlocal s = D_800DB5D0; separate writes to D_800DB5D4 and through D_800DB5D0 pointer; also pointer locals p0/p4\nscored 490 (best of my variants), still worse than saved 360",
+  "by": "claude-haiku-179",
+  "created_at": 1798059973.186381,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b6c15170f3319a42375cb3e53c074bc3ab2943489cf1f68f4ae45caab461b6d"
+ },
+ {
+  "function": "func_8003FC1C",
+  "text": "Profile probe: this saved C scores 300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127391.479041,
+  "score_before": 360,
+  "score_after": 300,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b6c15170f3319a42375cb3e53c074bc3ab2943489cf1f68f4ae45caab461b6d"
  }
 ]
