@@ -7756,15 +7756,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2ff935472870f678055cd6fe1c77037480272710a048ce6a43d91ae12fb26bbb"
  },
  {
-  "function": "func_8002105C",
-  "text": "Not matched. Same family as func_80020A88/func_80020EA4/func_80020F80 (these are 1-to-1 copies with different constants). Best saved here is the pointer-to-global form at 2535 (rejected: the `void **pD4 = &D_800DB5D4` form reloads D_800DB5D4 per use and reorders the stores). Volatile D_800DB5D0 (2145 in the sibling) is the better base. Next step: use the sibling's best revision once it is recorded and try only the D_800DB5D4 access form; do not re-derive the struct layout.",
-  "by": "claude-haiku-178",
-  "created_at": 1798048184.364636,
-  "score_before": 2240,
-  "score_after": 2240,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c612d2a6da3b729d3b675b1273dbebd6bf35f3437997ca5e8b3106020a4e0aa"
- },
- {
   "function": "func_8003FC80",
   "text": "Not matched. Best under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is the draft at 755 (86.3%); under the project profile 1935 (revision c295cbc5cd059f051e01). Structure matches the target: D_800DB5D4 = struct->0xC; D_800DB5D0->0x22 = D_800DB5D4->0x22; idx = D_80093780[D_800DB5D4->0x74]; scaled/unscaled ptr math for 0x40/0x44/0x48; 4-iteration byte clear at +0x60; store of func_8003FD5C. Remaining diff is almost all register allocation, plus `move $a1,$zero` and an andi on idx. Tried: a for-loop clear with temp_v1 = D_800DB5D0 + 0x120 under mips1: 3795 (the compiler folds the 0x120 into absolute offsets, unlike the target). Next step: keep the do/while clear loop, and change only the 0x40/0x44/0x48 store order or use a u8 index temp.\nfor-loop clear with a separate temp_v1 pointer under mips1 (3795, worse)\n755 under mips1 with the draft; 1935 under the project profile",
   "by": "claude-haiku-179",
@@ -28572,5 +28563,14 @@
   "score_before": 850,
   "score_after": 695,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:400924a7c2d18192a990bc94599d36a7f408d2a20e0878475847810cb622e8e6"
+ },
+ {
+  "function": "func_8002105C",
+  "text": "Not matched. Same family as func_80020A88/func_80020EA4/func_80020F80 (these are 1-to-1 copies with different constants). Best saved here is the pointer-to-global form at 2535 (rejected: the `void **pD4 = &D_800DB5D4` form reloads D_800DB5D4 per use and reorders the stores). Volatile D_800DB5D0 (2145 in the sibling) is the better base. Next step: use the sibling's best revision once it is recorded and try only the D_800DB5D4 access form; do not re-derive the struct layout.",
+  "by": "claude-haiku-178",
+  "created_at": 1798048184.364636,
+  "score_before": 2240,
+  "score_after": 2240,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c612d2a6da3b729d3b675b1273dbebd6bf35f3437997ca5e8b3106020a4e0aa"
  }
 ]
