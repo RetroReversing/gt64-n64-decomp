@@ -5828,15 +5828,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f3755cd84ac4b2d0389ac1f327b35f04cc7939361bac716f9b615b23798bdaf"
  },
  {
-  "function": "func_8002D110",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1785 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 2255 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950117.2196648,
-  "score_before": 2255,
-  "score_after": 1785,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e8bc700f916f4694a4797e202103cc90a5d8e1c2eaadc6652c9e44a2962404b2"
- },
- {
   "function": "func_8003C2F4",
   "text": "Profile probe: this saved C scores 3749 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5647 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11148,15 +11139,6 @@
   "created_at": 1798053696.290259,
   "score_before": 11801,
   "score_after": 11801
- },
- {
-  "function": "func_8002D110",
-  "text": "Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the m2c draft scores 1785 (handoff); my cleaned rewrite (same structure as func_8002D2FC, numerator as f64 at D_800AB2F0 and -200.0 denominator from D_800AB2EC) scores 1805 (85.3%). Under the default ido-7.1 -mips2 profile the same rewrite scores 2260 (81.6%), saved best 2255. Remaining diff under -mips1: the target loads the division numerator with lui %hi(D_800AB2F4) and lwc1 pairs (f4 from D_800AB2F4, f5 from D_800AB2F0), the 0x5C/0x60 and 0x6C/0x70 stores are reordered, and register assignment for the float constants differs. Next step: start from the m2c draft under -mips1 and reorder the 0x5C-0x70 float stores; or write the numerator as an f64 read from the pair so the lui uses %hi(D_800AB2F4).",
-  "by": "claude-haiku-178",
-  "created_at": 1798053706.9218109,
-  "score_before": 2255,
-  "score_after": 2255,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e8bc700f916f4694a4797e202103cc90a5d8e1c2eaadc6652c9e44a2962404b2"
  },
  {
   "function": "func_800186D8",
@@ -27046,15 +27028,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
  },
  {
-  "function": "func_8002D110",
-  "text": "Profile probe: this saved C scores 1530 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305035.3479528,
-  "score_before": 1905,
-  "score_after": 1530,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e8bc700f916f4694a4797e202103cc90a5d8e1c2eaadc6652c9e44a2962404b2"
- },
- {
   "function": "func_8001167C",
   "text": "Profile probe: this saved C scores 5080 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 6190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31266,5 +31239,32 @@
   "score_before": 1600,
   "score_after": 880,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
+ },
+ {
+  "function": "func_8002D110",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1785 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 2255 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950117.2196648,
+  "score_before": 2255,
+  "score_after": 1785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e8bc700f916f4694a4797e202103cc90a5d8e1c2eaadc6652c9e44a2962404b2"
+ },
+ {
+  "function": "func_8002D110",
+  "text": "Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the m2c draft scores 1785 (handoff); my cleaned rewrite (same structure as func_8002D2FC, numerator as f64 at D_800AB2F0 and -200.0 denominator from D_800AB2EC) scores 1805 (85.3%). Under the default ido-7.1 -mips2 profile the same rewrite scores 2260 (81.6%), saved best 2255. Remaining diff under -mips1: the target loads the division numerator with lui %hi(D_800AB2F4) and lwc1 pairs (f4 from D_800AB2F4, f5 from D_800AB2F0), the 0x5C/0x60 and 0x6C/0x70 stores are reordered, and register assignment for the float constants differs. Next step: start from the m2c draft under -mips1 and reorder the 0x5C-0x70 float stores; or write the numerator as an f64 read from the pair so the lui uses %hi(D_800AB2F4).",
+  "by": "claude-haiku-178",
+  "created_at": 1798053706.9218109,
+  "score_before": 2255,
+  "score_after": 2255,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e8bc700f916f4694a4797e202103cc90a5d8e1c2eaadc6652c9e44a2962404b2"
+ },
+ {
+  "function": "func_8002D110",
+  "text": "Profile probe: this saved C scores 1530 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305035.3479528,
+  "score_before": 1905,
+  "score_after": 1530,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e8bc700f916f4694a4797e202103cc90a5d8e1c2eaadc6652c9e44a2962404b2"
  }
 ]
