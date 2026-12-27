@@ -3767,15 +3767,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
  },
  {
-  "function": "func_80036AEC",
-  "text": "Profile probe: this saved C scores 117 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 712 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950017.513453,
-  "score_before": 712,
-  "score_after": 117,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fded7e6e10140512a193c1a393aa2665bf08299fb59aee18d3d7719b36306ae5"
- },
- {
   "function": "func_8003BF7C",
   "text": "Profile probe: this saved C scores 725 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8707,15 +8698,6 @@
   "score_before": 1730,
   "score_after": 1730,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3cee29075fe76deadc093a0c304b92b64596930921e340a273dc658aa13ce524"
- },
- {
-  "function": "func_80036AEC",
-  "text": "ido-7.1 default (-mips2): 712. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: 115 (97.7%), register-only after frame fix. Best source for that profile: drop the `sp1C = temp_v1;` line (it made the frame 0x28 vs target 0x20; without it the frame matches), keep temp_t6 = *(void **)((s8*)D_800DB5D0+0xC); D_800DB5D4 = temp_t6; temp_v1 = D_800DB5D0 + 0x120; the `if (!(*(u8*)((s8*)temp_t6+0x119) & 0x30))` guard; the func_800363B0 call storing into temp_v1+0x14 with temp_t6+0x158 and &D_800DB5D4; then func_80036404(); func_8003654C(); the 0x170 & 0x40 branch with func_8000DEA8(0) and func_8000BB70(~u16(D_800DB5D4+0x22) & 3) / func_8000BB70(3). Remaining: target keeps temp_t6 in t6 and temp_v1 in v1 (we swap them: ours has temp_t6 in v1, temp_v1 in a0), and spills temp_v1 to 0x1c. Declaring temp_t6 before temp_v1 scores 125 (worse). Next step: try `temp_v1` declared as u8* (char pointer arithmetic) so the 0x120 add is typed separately from the 0xC load, or try sharing one local for both D_800DB5D4 loads.",
-  "by": "claude-haiku-178",
-  "created_at": 1798047442.840874,
-  "score_before": 712,
-  "score_after": 712,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fded7e6e10140512a193c1a393aa2665bf08299fb59aee18d3d7719b36306ae5"
  },
  {
   "function": "func_8003112C",
@@ -17085,15 +17067,6 @@
   "score_before": 3088,
   "score_after": 272,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:055e3e6073878465750b528e6d1fd3b26726db704b2d7c534a48457584aae717"
- },
- {
-  "function": "func_80036AEC",
-  "text": "Profile probe: the attempt kept under another profile scores 115 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 712 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127432.877059,
-  "score_before": 712,
-  "score_after": 115,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fded7e6e10140512a193c1a393aa2665bf08299fb59aee18d3d7719b36306ae5"
  },
  {
   "function": "func_8003BEB0",
@@ -27835,14 +27808,6 @@
   "score_after": 0
  },
  {
-  "function": "func_80036AEC",
-  "text": "Faithful alternate IDO 7.1 -O2 -mips1: removed extra third argument to func_800363B0 per its matched two-argument signature, then ido_register_base_global_forward improved 355 -> 10. Stored trial 9aa710b97246a4a5d1bc. Remaining target not t3,a0; andi a0,t3,3 vs candidate not a0,a0; andi a0,a0,3. Explicit s32 inverted local scored 15. Current profile/source not changed.",
-  "by": "manual-08070b712cef4251",
-  "created_at": 1798324563.530005,
-  "score_before": 712,
-  "score_after": 712
- },
- {
   "function": "func_8000F22C",
   "text": "Matched retained 20-point alternate source by casting var_v0 to u16 before both shifts, same fix as F180/F2D8/F37C. IDO 5.3 -O2 -mips1 exact trial c0c8a76b8a7fc8a7f20b applied. Shared repair/learning already merged (#7457/#10178).",
   "by": "manual-316426299ee94edb",
@@ -28436,15 +28401,6 @@
   "score_before": 1600,
   "score_after": 240,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c129e9654c9bec2cc8970812bd2d0a3aa9fd21c6f3b9b7609439dba7456f3302"
- },
- {
-  "function": "func_80036AEC",
-  "text": "Profile probe: the attempt kept under another profile scores 10 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), the saved C scores 412 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328787.453999,
-  "score_before": 412,
-  "score_after": 10,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fded7e6e10140512a193c1a393aa2665bf08299fb59aee18d3d7719b36306ae5"
  },
  {
   "function": "func_8003BF7C",
@@ -29374,14 +29330,6 @@
   "score_before": 230,
   "score_after": 185,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:17b4f846d4071a37868fe5c8cefc4141e6e458e99a8063fa071945efebce459b"
- },
- {
-  "function": "func_80036AEC",
-  "text": "Reproduced durable trial 9aa710b97246a4a5d1bc at score 10 under IDO 7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Correcting the func_8000DEA8 parameter to u8 keeps 10. Declaring func_8000BB70 with its recovered s16 parameter gives 405, while s32 gives 10 on inputs 0\u20133. Tested 30 C89-valid bitwise and local-width variants under s32: casts to u8/u16 on the inversion, unsigned promotion, swapped mask operands, and 32-bit masked locals tie 10; loaded and inverted word locals 15; xor and arithmetic forms are worse. The remaining rows are target not t3,a0 and andi a0,t3,3 versus not a0,a0 and andi a0,a0,3. A future attempt could inspect the IDO ugen/as1 boundary or alter prior value lifetime using the exact two-row witness. Active 412 and the prior alternate 10 remain unchanged.",
-  "by": "manual-abaa33b32a91488b",
-  "created_at": 1798331288.370301,
-  "score_before": 412,
-  "score_after": 412
  },
  {
   "function": "func_8002FAB4",
@@ -30824,5 +30772,57 @@
   "created_at": 1798340978.553081,
   "score_before": 2600,
   "score_after": 2600
+ },
+ {
+  "function": "func_80036AEC",
+  "text": "Profile probe: this saved C scores 117 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 712 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950017.513453,
+  "score_before": 712,
+  "score_after": 117,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fded7e6e10140512a193c1a393aa2665bf08299fb59aee18d3d7719b36306ae5"
+ },
+ {
+  "function": "func_80036AEC",
+  "text": "ido-7.1 default (-mips2): 712. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: 115 (97.7%), register-only after frame fix. Best source for that profile: drop the `sp1C = temp_v1;` line (it made the frame 0x28 vs target 0x20; without it the frame matches), keep temp_t6 = *(void **)((s8*)D_800DB5D0+0xC); D_800DB5D4 = temp_t6; temp_v1 = D_800DB5D0 + 0x120; the `if (!(*(u8*)((s8*)temp_t6+0x119) & 0x30))` guard; the func_800363B0 call storing into temp_v1+0x14 with temp_t6+0x158 and &D_800DB5D4; then func_80036404(); func_8003654C(); the 0x170 & 0x40 branch with func_8000DEA8(0) and func_8000BB70(~u16(D_800DB5D4+0x22) & 3) / func_8000BB70(3). Remaining: target keeps temp_t6 in t6 and temp_v1 in v1 (we swap them: ours has temp_t6 in v1, temp_v1 in a0), and spills temp_v1 to 0x1c. Declaring temp_t6 before temp_v1 scores 125 (worse). Next step: try `temp_v1` declared as u8* (char pointer arithmetic) so the 0x120 add is typed separately from the 0xC load, or try sharing one local for both D_800DB5D4 loads.",
+  "by": "claude-haiku-178",
+  "created_at": 1798047442.840874,
+  "score_before": 712,
+  "score_after": 712,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fded7e6e10140512a193c1a393aa2665bf08299fb59aee18d3d7719b36306ae5"
+ },
+ {
+  "function": "func_80036AEC",
+  "text": "Profile probe: the attempt kept under another profile scores 115 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 712 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127432.877059,
+  "score_before": 712,
+  "score_after": 115,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fded7e6e10140512a193c1a393aa2665bf08299fb59aee18d3d7719b36306ae5"
+ },
+ {
+  "function": "func_80036AEC",
+  "text": "Faithful alternate IDO 7.1 -O2 -mips1: removed extra third argument to func_800363B0 per its matched two-argument signature, then ido_register_base_global_forward improved 355 -> 10. Stored trial 9aa710b97246a4a5d1bc. Remaining target not t3,a0; andi a0,t3,3 vs candidate not a0,a0; andi a0,a0,3. Explicit s32 inverted local scored 15. Current profile/source not changed.",
+  "by": "manual-08070b712cef4251",
+  "created_at": 1798324563.530005,
+  "score_before": 712,
+  "score_after": 712
+ },
+ {
+  "function": "func_80036AEC",
+  "text": "Profile probe: the attempt kept under another profile scores 10 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), the saved C scores 412 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328787.453999,
+  "score_before": 412,
+  "score_after": 10,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fded7e6e10140512a193c1a393aa2665bf08299fb59aee18d3d7719b36306ae5"
+ },
+ {
+  "function": "func_80036AEC",
+  "text": "Reproduced durable trial 9aa710b97246a4a5d1bc at score 10 under IDO 7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Correcting the func_8000DEA8 parameter to u8 keeps 10. Declaring func_8000BB70 with its recovered s16 parameter gives 405, while s32 gives 10 on inputs 0\u20133. Tested 30 C89-valid bitwise and local-width variants under s32: casts to u8/u16 on the inversion, unsigned promotion, swapped mask operands, and 32-bit masked locals tie 10; loaded and inverted word locals 15; xor and arithmetic forms are worse. The remaining rows are target not t3,a0 and andi a0,t3,3 versus not a0,a0 and andi a0,a0,3. A future attempt could inspect the IDO ugen/as1 boundary or alter prior value lifetime using the exact two-row witness. Active 412 and the prior alternate 10 remain unchanged.",
+  "by": "manual-abaa33b32a91488b",
+  "created_at": 1798331288.370301,
+  "score_before": 412,
+  "score_after": 412
  }
 ]

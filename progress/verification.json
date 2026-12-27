@@ -123901,6 +123901,92 @@
    "vram": 2147586076,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_80036AEC": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "185711aa025aa878dfaeed29c61053b1acc371d69eeaafe46d5812cad8df9ec2",
+   "recorded_at": 1798341285.742856,
+   "attempt_id": 395136999657,
+   "source_sha256": "61c00650637c63474cef380696530d2e7074ae935d48781d8802d3ee659b025f",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "e80c5d0142336d623f4a378caa47a21d55e9baa1027655e20790eca35af293fc",
+   "relocations_sha256": "3d6fe41f345abec7bf55eb5986cbe866d7afa6194b5dcf14d7f07bf59305017d",
+   "vram": 2147707628,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -125302,7 +125388,8 @@
   "cf8ae6922d572d3933cc96e1fce5771e1b1d46304f5b39151c3f0658270f9e75": "typedef struct {\n    u8 pad0[0x22];\n    u16 index;\n    u8 pad24[0xF5];\n    u8 update_flags;\n    u8 pad11A[0x56];\n    u32 display_flags;\n} RenderChild;\ntypedef struct {\n    u8 pad0[0xC];\n    RenderChild *child;\n} RenderParent;\nextern RenderParent *D_800DB5D0;\nextern RenderChild *D_800DB5D4;\nvoid func_8000BB70();\nvoid func_8000DEA8(u8);\nvoid func_80037E30(void);\n\nvoid func_800380A0(void) {\n    D_800DB5D4 = D_800DB5D0->child;\n    if (!(D_800DB5D4->update_flags & 0x30)) {\n        func_80037E30();\n        if (D_800DB5D4->display_flags & 0x40) {\n            func_8000DEA8(0);\n            func_8000BB70(((u16)(~D_800DB5D4->index)) & 3);\n        } else {\n            func_8000DEA8(0);\n            func_8000BB70(3);\n        }\n    }\n}\n",
   "339f1f33c114f0d174b1865dd64f55ac4a3af074f2fd5d935da9552c7c1fe017": "typedef struct RendererSetup {\n    s16 count;\n    u8 pad2[2];\n    void *records;\n    s32 *destination;\n} RendererSetup;\n\ntypedef struct RenderBody {\n    f32 q0;\n    f32 q4;\n    f32 q8;\n    f32 qC;\n    u16 form;\n    u16 unset;\n    u8 pad14[4];\n    s32 renderer;\n    u8 pad1C[0x1C];\n    f64 x;\n    f64 z;\n    u8 pad48[2];\n    s16 renderer_index;\n    u8 pad4C[0x14];\n    RendererSetup renderer_data;\n} RenderBody;\n\ntypedef struct RenderState {\n    u8 pad0[0xC];\n    struct RenderState *child;\n    u8 pad10[0x12];\n    u16 index;\n    u8 pad24[2];\n    char label[0x1A];\n    f64 x;\n    u8 pad48[8];\n    f64 z;\n    f32 scale;\n    u8 pad5C[0x18];\n    s16 kind;\n    s16 variant;\n    u8 pad78[8];\n    u8 flags;\n    u8 pad81[0x87];\n    s32 zero_state;\n    u8 pad10C[0xC];\n    u8 active;\n    u8 pad119[7];\n    RenderBody body;\n} RenderState;\n\ntypedef struct RenderGroup {\n    u8 pad0[0x3E8];\n    RenderBody *body;\n} RenderGroup;\n\nextern RenderState *D_800DB5D0;\nextern RenderState *D_800DB5D4;\nextern u8 D_800E8839;\nextern const char D_800AB9C0[];\n\nvoid *func_80031B90(s16);\nvoid func_800379B8(void);\nvoid func_8003F110(void *, s32 *, s16, s16);\ns32 sprintf(char *, const char *, ...);\n\nvoid func_80037AC0(u16 form) {\n    s16 extra;\n    RenderBody *body;\n\n    D_800DB5D4 = D_800DB5D0->child;\n    body = &D_800DB5D0->body;\n    body->q0 = 0.0f;\n    body->q4 = 0.0f;\n    body->q8 = 0.0f;\n    body->qC = 0.0f;\n    func_800379B8();\n    sprintf(D_800DB5D0->label, D_800AB9C0);\n    D_800DB5D0->flags = 0x20;\n    D_800DB5D0->flags |= 0x40;\n    D_800DB5D0->zero_state = 0;\n    D_800DB5D0->scale = 1.0f;\n    D_800DB5D0->kind = D_800DB5D4->kind;\n    D_800DB5D0->index = D_800DB5D4->index;\n    body->unset = 0xFFFF;\n    body->form = form;\n    if (D_800E8839 == 0x31) {\n        extra = 10;\n    } else {\n        extra = 0;\n    }\n    D_800DB5D0->variant = (s16)(extra + form);\n    D_800DB5D0->active |= 0x80;\n    ((RenderGroup *)func_80031B90((s16)D_800DB5D0->index))->body = body;\n    body->x = D_800DB5D0->x;\n    body->z = D_800DB5D0->z;\n    func_8003F110(&body->renderer_data, &body->renderer, 1, (s16)D_800DB5D4->index);\n    body->renderer |= 0x60000000;\n    D_800DB5D4->body.renderer_index = (s16)(body->renderer & 0x3FF);\n}\n",
   "ddd96a0fd45e760e88d4e9978f1c6ca4871f6abc7b28266c4338c3e449c98b98": "f32 func_800363FC(f32);\nvoid func_8000BB70();\nvoid func_8000DEA8(u8);\nf32 func_800363B0(f32, f32);\nvoid func_80036404(void);\nvoid func_8003654C(void);\nextern u8 *D_800DB5D0;\nextern void *D_800DB5D4;\n\nvoid func_80036A08(void) {\n    void *temp_v1;\n\n    D_800DB5D4 = *(void **)((u8 *)D_800DB5D0 + 0xC);\n    temp_v1 = D_800DB5D0 + 0x120;\n    if (!(*(u8 *)((u8 *)D_800DB5D4 + 0x119) & 0x30)) {\n        *(f32 *)((u8 *)temp_v1 + 0x18) = func_800363FC(*(f32 *)((u8 *)D_800DB5D4 + 0x150));\n        *(f32 *)((u8 *)temp_v1 + 0x14) = func_800363B0(*(f32 *)((u8 *)temp_v1 + 0x14), *(f32 *)((u8 *)D_800DB5D4 + 0x154));\n        func_80036404();\n        func_8003654C();\n        if (*(s32 *)((u8 *)D_800DB5D4 + 0x170) & 0x40) {\n            func_8000DEA8(0);\n            func_8000BB70(((u16)(~*(u16 *)((u8 *)D_800DB5D4 + 0x22))) & 3);\n        } else {\n            func_8000DEA8(0);\n            func_8000BB70(3);\n        }\n    }\n}\n\n",
-  "66f9d0a65985d458030c5a9ad2229ad7b84407919f37ee8d9aa40733defef2e5": "typedef struct { u16 prefix[9]; u16 selection; u16 tail; } MenuEntry;\n\nextern MenuEntry D_8015FD98[];\nextern MenuEntry D_8015FDC8[];\n\nvoid func_8001901C(void) {\n    u16 selection = D_8015FD98[0].selection;\n\n    D_8015FD98[0] = D_8015FDC8[0];\n    D_8015FD98[0].selection = selection;\n}\n"
+  "66f9d0a65985d458030c5a9ad2229ad7b84407919f37ee8d9aa40733defef2e5": "typedef struct { u16 prefix[9]; u16 selection; u16 tail; } MenuEntry;\n\nextern MenuEntry D_8015FD98[];\nextern MenuEntry D_8015FDC8[];\n\nvoid func_8001901C(void) {\n    u16 selection = D_8015FD98[0].selection;\n\n    D_8015FD98[0] = D_8015FDC8[0];\n    D_8015FD98[0].selection = selection;\n}\n",
+  "61c00650637c63474cef380696530d2e7074ae935d48781d8802d3ee659b025f": "typedef struct RenderChild {\n    u8 pad00[0x22];\n    u16 mode;\n    u8 pad24[0xF5];\n    u8 update_flags;\n    u8 pad11a[0x3E];\n    f32 vector_component;\n    u8 pad15c[0x14];\n    u32 display_flags;\n} RenderChild;\n\ntypedef struct Transform {\n    u8 pad00[0x14];\n    f32 value;\n} Transform;\n\ntypedef struct RenderParent {\n    u8 pad00[0xC];\n    RenderChild *child;\n    u8 pad10[0x110];\n    Transform transform;\n} RenderParent;\n\nextern RenderParent *D_800DB5D0;\nextern RenderChild *D_800DB5D4;\nvoid func_8000BB70();\nvoid func_8000DEA8(u8);\nf32 func_800363B0(f32, f32);\nvoid func_80036404(void);\nvoid func_8003654C(void);\n\nvoid func_80036AEC(void) {\n    Transform *transform;\n\n    D_800DB5D4 = D_800DB5D0->child;\n    transform = &D_800DB5D0->transform;\n    if (!(D_800DB5D4->update_flags & 0x30)) {\n        transform->value = func_800363B0(transform->value, D_800DB5D4->vector_component);\n        func_80036404();\n        func_8003654C();\n        if (D_800DB5D4->display_flags & 0x40) {\n            func_8000DEA8(0);\n            func_8000BB70(((u16)(~D_800DB5D4->mode)) & 3);\n        } else {\n            func_8000DEA8(0);\n            func_8000BB70(3);\n        }\n    }\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
