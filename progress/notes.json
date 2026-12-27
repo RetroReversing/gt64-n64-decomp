@@ -13919,15 +13919,6 @@
   "score_after": null
  },
  {
-  "function": "func_801A85E0",
-  "text": "Best under default flags: 2130 (revision 69506cab67fc6dca0282): plain C with extern u8 *D_800DB5D0, extern u8 *D_800DB5D4, extern s16 D_80162CB2; D_800DB5D4 = *(u8**)(D_800DB5D0+0xC); *(f64*)(D_800DB5D0+0x40) = (f64)*(f32*)(D_800DB5D0+0x124) - *(f64*)(D_800DB5D4+0x40); if (D_80162CB2 != *(u16*)(D_800DB5D0+0x12C)) { store D_80162CB2 to +0x12C; *(u16*)(+0x76) = table[+0x12C] via *(u8**)(+0x128); *(u8*)(+0x118) |= 0x80; } func_8000DEA8(1); func_8000BFFC(). Key finding: the target was built with -mips1 (nop after loads; ldc1 is absent so the double at +0x40 is read as two lwc1). compiler_experiments: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul gives 980 on the same source, and ido-7.1 with the same -mips1 flags also gives 980 (ido-7.1 -O1 -mips2 gives 3070). Not applied: the -mips1 profile is diagnostic only. Remaining diff under -mips1 is register allocation only: target keeps &D_800DB5D0 in $a1 and reuses it for every block, we reload into $a0. try_local_repairs address_temporary variants at 2130 all scored worse (2200-2350). Next step: apply the ido-5.3 -mips1 profile through the tool that records it and then try a single shared base/temporary for the D_800DB5D0 reads, e.g. a `u8 *a` local assigned once before the first store.",
-  "by": "claude-haiku-178",
-  "created_at": 1798096765.017143,
-  "score_before": 2130,
-  "score_after": 2130,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:089c45a869878ff191a54ef36c78037d7db7c541d1158f6f525c2dce5af892a0"
- },
- {
   "function": "func_801BFCE0",
   "text": "Best candidate scores 1510 (saved_best, revision 8fbf8dcd6212801b6b92). Not matched. Raw constant addresses (0x800DB5D0, 0x800E8835, 0x800F1410) match the target; function-symbol pointers match the lui/addiu pattern. Tried: ido-5.3 -mips1 profile (1705, worse); swapping sb/pointer store order in both arms (2345, worse); local repairs on 1510 (families narrow_widening, store_run_move, branch_polarity, signedness, address_temporary, assignment_at_use): none better. Remaining diff is scheduling: target loads *0x800DB5D0 + lui/lw before the prologue (addiu sp/sw ra), and hoists the 0x11 arg into the beqz delay slot. Next step: try a variant where the first call's argument is computed into a local before the if, or try compiler_experiments on -O2 scheduling options.\n(The best attempt is now C that does what the game does, score 1510: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-179",
@@ -14934,14 +14925,6 @@
   "score_before": 570,
   "score_after": 120,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f9c5a49c7bc58a4b73140198b13ac13095168c2e4450a6c9a019244448ecb15"
- },
- {
-  "function": "func_801A85E0",
-  "text": "Profile probe: this saved C scores 980 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127428.758281,
-  "score_before": 2130,
-  "score_after": 980
  },
  {
   "function": "func_80006974",
@@ -21519,15 +21502,6 @@
   "score_before": 1195,
   "score_after": 152,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f836506ea110e2a40d765209e11c0b6ca537de94e278597e2c39dfb55bf80ebf"
- },
- {
-  "function": "func_801A85E0",
-  "text": "Profile probe: the attempt kept under another profile scores 110 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 1660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304584.4368908,
-  "score_before": 1660,
-  "score_after": 110,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:089c45a869878ff191a54ef36c78037d7db7c541d1158f6f525c2dce5af892a0"
  },
  {
   "function": "func_801A7BDC",
@@ -28547,5 +28521,39 @@
   "score_before": 1565,
   "score_after": 1565,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:40fe31b88547bcfc151bedb39241b4ad5b1051c6a145c3f7617a3cc557f2a319"
+ },
+ {
+  "function": "func_801A85E0",
+  "text": "Best under default flags: 2130 (revision 69506cab67fc6dca0282): plain C with extern u8 *D_800DB5D0, extern u8 *D_800DB5D4, extern s16 D_80162CB2; D_800DB5D4 = *(u8**)(D_800DB5D0+0xC); *(f64*)(D_800DB5D0+0x40) = (f64)*(f32*)(D_800DB5D0+0x124) - *(f64*)(D_800DB5D4+0x40); if (D_80162CB2 != *(u16*)(D_800DB5D0+0x12C)) { store D_80162CB2 to +0x12C; *(u16*)(+0x76) = table[+0x12C] via *(u8**)(+0x128); *(u8*)(+0x118) |= 0x80; } func_8000DEA8(1); func_8000BFFC(). Key finding: the target was built with -mips1 (nop after loads; ldc1 is absent so the double at +0x40 is read as two lwc1). compiler_experiments: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul gives 980 on the same source, and ido-7.1 with the same -mips1 flags also gives 980 (ido-7.1 -O1 -mips2 gives 3070). Not applied: the -mips1 profile is diagnostic only. Remaining diff under -mips1 is register allocation only: target keeps &D_800DB5D0 in $a1 and reuses it for every block, we reload into $a0. try_local_repairs address_temporary variants at 2130 all scored worse (2200-2350). Next step: apply the ido-5.3 -mips1 profile through the tool that records it and then try a single shared base/temporary for the D_800DB5D0 reads, e.g. a `u8 *a` local assigned once before the first store.",
+  "by": "claude-haiku-178",
+  "created_at": 1798096765.017143,
+  "score_before": 2130,
+  "score_after": 2130,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:089c45a869878ff191a54ef36c78037d7db7c541d1158f6f525c2dce5af892a0"
+ },
+ {
+  "function": "func_801A85E0",
+  "text": "Profile probe: this saved C scores 980 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2130 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127428.758281,
+  "score_before": 2130,
+  "score_after": 980
+ },
+ {
+  "function": "func_801A85E0",
+  "text": "Profile probe: the attempt kept under another profile scores 110 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 1660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304584.4368908,
+  "score_before": 1660,
+  "score_after": 110,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:089c45a869878ff191a54ef36c78037d7db7c541d1158f6f525c2dce5af892a0"
+ },
+ {
+  "function": "func_801A85E0",
+  "text": "App exact trial 279952428e42a1b41453 applied under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Active historical 885. Recovered raw alternate freshly scores 110. Typed sibling-style record readback with direct indexed source also scored 110. A local built as address-of indexed element scored 45. Splitting the local table-pointer load from its compound unsigned halfword offset advance scored 0 in block and function scope. Existing address_of_index_step_compound from decomp-repair #7592 generates identical exact source from the 45-point form. Both helpers run unconditionally as in the target.",
+  "by": "manual-dacc227008b94027",
+  "created_at": 1798334324.083781,
+  "score_before": 885,
+  "score_after": 0
  }
 ]
