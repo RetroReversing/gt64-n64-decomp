@@ -3380,15 +3380,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8b067aa17c5c06d336598e59ad9cd0330efa9ab4996c8f5bc25b19f7212efe31"
  },
  {
-  "function": "func_80030024",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 605 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 3597 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950017.269494,
-  "score_before": 3597,
-  "score_after": 605,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e848b5365d56462edc5873ffaebe2453f87216357415a0182f03301f42cca3b7"
- },
- {
   "function": "func_8003112C",
   "text": "Profile probe: this saved C scores 1029 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3389 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7837,14 +7828,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5922d56848ae5b5ed61130bba5916a5602b689637543759ca64102d38c310a6c"
  },
  {
-  "function": "func_80030024",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the machine draft scores 605 (autopilot probe). My hand version (f32 D_80092470[] indexed directly, temp_v0 = &D_80092470[idx], args (f64)v[0], (f64)v[1], arg2, 10.0) scores 1045 (79.5%) \u2014 worse, not saved. Target: the 4th call argument is the double 10.0 (lui $at,0x4024 then mtc1 into the stack-arg pair), and the same 10.0 is the divisor of `arg2 / 10.0` (mtc1 $zero,$f6 + mtc1 $at,$f7). The target computes the 10.0 constant late (after cvt.w.d setup), we hoist it to the top. Also the draft's 2.5625f/0.0f arguments are what keeps it at 605, so do not replace them with 10.0 literals without checking. Next step: start from the draft under the mips1 profile (try_compiler with no source), then only change the division constant spelling (e.g. divide by a local `f64 ten = 10.0;` declared after the if) and look at the cvt.w.d scheduling.",
-  "by": "claude-haiku-178",
-  "created_at": 1798047535.579748,
-  "score_before": 3597,
-  "score_after": 3597
- },
- {
   "function": "func_8004BF30",
   "text": "Matched with func_800071E0 in RUSH 2's C under its own profile, ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
@@ -11306,15 +11289,6 @@
   "score_before": 1605,
   "score_after": 1605,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4bcf5018ec93b6a5c9b877a018e3da68a5931d819e7dc34904f877cff336828f"
- },
- {
-  "function": "func_80030024",
-  "text": "Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler), best is score 425 (91.7%) with a float divisor: temp_ft3 = (s32)(arg2 / 10.0f); call func_800313B0((f64)D_80092470[temp_ft3], (f64)D_80092470[temp_ft3+1], arg2, 10.0); else (f64)D_80092510; return arg0 * var_fv1. A double divisor 10.0 gives 1045. Under the function's own profile (mips2) the same C scores 4080, so use the mips1 profile with try_compiler/suggest. Remaining diff: target materialises the 10.0 argument (lui $at,0x4024; mtc1 $at,$f7; mtc1 $zero,$f6) after the two element loads and before the arg2 stores; mine emits it earlier. Local f64 ten=10.0 and 10.0f argument spelling did not change this.\nfloat divisor 10.0f with double 10.0 call argument under mips1 profile (try_compiler)\nscore 425 (91.7%) under mips1; 4080 under the own profile",
-  "by": "claude-haiku-179",
-  "created_at": 1798057370.262031,
-  "score_before": 3597,
-  "score_after": 3597,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e848b5365d56462edc5873ffaebe2453f87216357415a0182f03301f42cca3b7"
  },
  {
   "function": "func_8001CD00",
@@ -15522,15 +15496,6 @@
   "score_before": 712,
   "score_after": 115,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fded7e6e10140512a193c1a393aa2665bf08299fb59aee18d3d7719b36306ae5"
- },
- {
-  "function": "func_80030024",
-  "text": "Profile probe: the attempt kept under another profile scores 425 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 3597 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127433.559228,
-  "score_before": 3597,
-  "score_after": 425,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e848b5365d56462edc5873ffaebe2453f87216357415a0182f03301f42cca3b7"
  },
  {
   "function": "func_800259FC",
@@ -22360,15 +22325,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33a8923a2bced9f634f27b5b6f6ec1262e4846a826ae6151723cdbecebd8b260"
  },
  {
-  "function": "func_80030024",
-  "text": "Profile probe: the attempt kept under another profile scores 425 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 3577 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304585.22335,
-  "score_before": 3577,
-  "score_after": 425,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e848b5365d56462edc5873ffaebe2453f87216357415a0182f03301f42cca3b7"
- },
- {
   "function": "func_801B6924",
   "text": "Profile probe: the attempt kept under another profile scores 672 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 1997 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28418,5 +28374,49 @@
   "score_before": 1300,
   "score_after": 850,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5db8560b0ad3ba7be25bb655ee51b38a3d526cb77e2e69920751bfe95a40bb5b"
+ },
+ {
+  "function": "func_80030024",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 605 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 3597 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950017.269494,
+  "score_before": 3597,
+  "score_after": 605,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e848b5365d56462edc5873ffaebe2453f87216357415a0182f03301f42cca3b7"
+ },
+ {
+  "function": "func_80030024",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the machine draft scores 605 (autopilot probe). My hand version (f32 D_80092470[] indexed directly, temp_v0 = &D_80092470[idx], args (f64)v[0], (f64)v[1], arg2, 10.0) scores 1045 (79.5%) \u2014 worse, not saved. Target: the 4th call argument is the double 10.0 (lui $at,0x4024 then mtc1 into the stack-arg pair), and the same 10.0 is the divisor of `arg2 / 10.0` (mtc1 $zero,$f6 + mtc1 $at,$f7). The target computes the 10.0 constant late (after cvt.w.d setup), we hoist it to the top. Also the draft's 2.5625f/0.0f arguments are what keeps it at 605, so do not replace them with 10.0 literals without checking. Next step: start from the draft under the mips1 profile (try_compiler with no source), then only change the division constant spelling (e.g. divide by a local `f64 ten = 10.0;` declared after the if) and look at the cvt.w.d scheduling.",
+  "by": "claude-haiku-178",
+  "created_at": 1798047535.579748,
+  "score_before": 3597,
+  "score_after": 3597
+ },
+ {
+  "function": "func_80030024",
+  "text": "Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler), best is score 425 (91.7%) with a float divisor: temp_ft3 = (s32)(arg2 / 10.0f); call func_800313B0((f64)D_80092470[temp_ft3], (f64)D_80092470[temp_ft3+1], arg2, 10.0); else (f64)D_80092510; return arg0 * var_fv1. A double divisor 10.0 gives 1045. Under the function's own profile (mips2) the same C scores 4080, so use the mips1 profile with try_compiler/suggest. Remaining diff: target materialises the 10.0 argument (lui $at,0x4024; mtc1 $at,$f7; mtc1 $zero,$f6) after the two element loads and before the arg2 stores; mine emits it earlier. Local f64 ten=10.0 and 10.0f argument spelling did not change this.\nfloat divisor 10.0f with double 10.0 call argument under mips1 profile (try_compiler)\nscore 425 (91.7%) under mips1; 4080 under the own profile",
+  "by": "claude-haiku-179",
+  "created_at": 1798057370.262031,
+  "score_before": 3597,
+  "score_after": 3597,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e848b5365d56462edc5873ffaebe2453f87216357415a0182f03301f42cca3b7"
+ },
+ {
+  "function": "func_80030024",
+  "text": "Profile probe: the attempt kept under another profile scores 425 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 3597 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127433.559228,
+  "score_before": 3597,
+  "score_after": 425,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e848b5365d56462edc5873ffaebe2453f87216357415a0182f03301f42cca3b7"
+ },
+ {
+  "function": "func_80030024",
+  "text": "Profile probe: the attempt kept under another profile scores 425 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 3577 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304585.22335,
+  "score_before": 3577,
+  "score_after": 425,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e848b5365d56462edc5873ffaebe2453f87216357415a0182f03301f42cca3b7"
  }
 ]
