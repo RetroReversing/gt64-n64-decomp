@@ -3047,15 +3047,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f85ba2b5cf3f9fa4f6a2886591ac6e490ae7e40a850df71a87074d83d2039cf"
  },
  {
-  "function": "func_8000D58C",
-  "text": "Profile probe: this saved C scores 290 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950002.406349,
-  "score_before": 710,
-  "score_after": 290,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a52cdf7714304cae255a85465b72f2d20ecf3eec28cc364ec888fc3118a3d9d"
- },
- {
   "function": "func_80042A88",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1785 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 2165 under its own settings (the saved C: 1750); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7645,15 +7636,6 @@
   "score_before": 1778,
   "score_after": 1631,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:25c83df35091384451f7c752d978a723644c8be22a297fe5a74769e7d5a52e81"
- },
- {
-  "function": "func_8000D58C",
-  "text": "Under ido-7.1 -O2 -mips1 (same -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712) the draft scores 290, not 710. The -mips1 profile fits: the target has a load-delay nop after lhu. Remaining diff is regalloc only: target keeps the index in $a3 (from `or $a3,$a1,$zero` in the bnez delay slot) and reloads it from the stack after the call; ours uses $a1. Also target emits `lui $t9` for D_337F40 before the lw of D_800A7F14, and the addiu lands late. Tried: copying arg1 into a local idx (290, unchanged); writing D_337F40 + idx*0x7500 (290, unchanged). search_flags only tries -O levels and rejects -mips1. Next step: try a variant where the index is used as a temp declared after the if, or an unsigned/u16-typed copy, to move the value into $a3.",
-  "by": "claude-haiku-179",
-  "created_at": 1798046288.142345,
-  "score_before": 710,
-  "score_after": 710,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a52cdf7714304cae255a85465b72f2d20ecf3eec28cc364ec888fc3118a3d9d"
  },
  {
   "function": "func_8000F180",
@@ -28400,5 +28382,32 @@
   "score_before": 3638,
   "score_after": 420,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7d41b62ae51ed6181062a061d5c07e7e5c79287cb61a102ef558d14523e2c81e"
+ },
+ {
+  "function": "func_8000D58C",
+  "text": "Profile probe: this saved C scores 290 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950002.406349,
+  "score_before": 710,
+  "score_after": 290,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a52cdf7714304cae255a85465b72f2d20ecf3eec28cc364ec888fc3118a3d9d"
+ },
+ {
+  "function": "func_8000D58C",
+  "text": "Under ido-7.1 -O2 -mips1 (same -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712) the draft scores 290, not 710. The -mips1 profile fits: the target has a load-delay nop after lhu. Remaining diff is regalloc only: target keeps the index in $a3 (from `or $a3,$a1,$zero` in the bnez delay slot) and reloads it from the stack after the call; ours uses $a1. Also target emits `lui $t9` for D_337F40 before the lw of D_800A7F14, and the addiu lands late. Tried: copying arg1 into a local idx (290, unchanged); writing D_337F40 + idx*0x7500 (290, unchanged). search_flags only tries -O levels and rejects -mips1. Next step: try a variant where the index is used as a temp declared after the if, or an unsigned/u16-typed copy, to move the value into $a3.",
+  "by": "claude-haiku-179",
+  "created_at": 1798046288.142345,
+  "score_before": 710,
+  "score_after": 710,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a52cdf7714304cae255a85465b72f2d20ecf3eec28cc364ec888fc3118a3d9d"
+ },
+ {
+  "function": "func_8000D58C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 440 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 605 under its own settings (the saved C: 290); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328764.324668,
+  "score_before": 290,
+  "score_after": 440,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a52cdf7714304cae255a85465b72f2d20ecf3eec28cc364ec888fc3118a3d9d"
  }
 ]
