@@ -28,9 +28,8 @@ void func_80004940(void) {
     s32 temp_t8;
     u8 temp_v0;
 
-    temp_v0 = D_800DB24D | 0xC;
-    D_800DB24D = temp_v0;
-    temp_t8 = temp_v0 & 0xF0;
+    D_800DB24D = D_800DB24D | 0xC;
+    temp_t8 = D_800DB24D & 0xF0;
     if (temp_t8 == 0x10) {
         D_800DB24D = 0;
         *D_800DB5D0 = &func_800046C4;
