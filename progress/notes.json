@@ -3947,15 +3947,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a9db39aaa8985a19b11d3b617cd9c5e18236cbb8eb45cada916a72aa8ff6c574"
  },
  {
-  "function": "func_80034048",
-  "text": "Profile probe: this saved C scores 1315 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3070 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950027.203507,
-  "score_before": 3070,
-  "score_after": 1315,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b69c622fad717263c6e3e53b4398c78aff30b9e67dbf9185bda222b8bf22e9a2"
- },
- {
   "function": "func_800046C4",
   "text": "Profile probe: this saved C scores 595 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 790 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8950,15 +8941,6 @@
   "score_before": 1307,
   "score_after": 1305,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63214846d61915cdbb8f971ace356b906839b90619b25f0d3c342227fd0348c0"
- },
- {
-  "function": "func_80034048",
-  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 770 (try_compiler). Source change that helped: the halving at 0x180 is one f64 read-modify-write (`*(f64 *)(arg0+0x180) = *(f64 *)(arg0+0x180) * 0.5;`) and the `= 0.0` store is removed; the target has no zero store. Under the function's own profile (ido-7.1 -mips2) the same source scores 2865 (candidate revision a3b123be82986b402aa5). Remaining diffs: the target uses lwc1 pairs at 0x110/0x114 and 0x158, while -mips2 emits ldc1, so the profile is likely -mips1; the >=3 branch is one instruction longer than the target (bnez at 0x6c vs 0x70). Next step: under ido-5.3 -mips1, reorder the >=3 branch so the f32 conversion of 0x110 is computed before the call, then look at the mul.d register pair.",
-  "by": "claude-haiku-179",
-  "created_at": 1798048578.098784,
-  "score_before": 3070,
-  "score_after": 2865,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b69c622fad717263c6e3e53b4398c78aff30b9e67dbf9185bda222b8bf22e9a2"
  },
  {
   "function": "func_80036A08",
@@ -17069,15 +17051,6 @@
   "score_before": 1305,
   "score_after": 100,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63214846d61915cdbb8f971ace356b906839b90619b25f0d3c342227fd0348c0"
- },
- {
-  "function": "func_80034048",
-  "text": "Profile probe: this saved C scores 770 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127442.980331,
-  "score_before": 2865,
-  "score_after": 770,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b69c622fad717263c6e3e53b4398c78aff30b9e67dbf9185bda222b8bf22e9a2"
  },
  {
   "function": "func_800046C4",
@@ -29161,15 +29134,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:65a7309daa982d9fe202ee08e34033dd65cfeddc946f668dae4cc66815c066bb"
  },
  {
-  "function": "func_80034048",
-  "text": "Saved 770 -> 720 after correcting helper prototype to matched f64 func_8003741C(f64,s32,s32) and hoisting f64 field 0x180 load before distinct 0x178 write. Multiplication order unchanged. Remaining branch orientation/scheduling and FP register rows; prove_chain hit 400 cap, 77 children unjudged.",
-  "by": "manual-5be1f1a10ee14e59",
-  "created_at": 1798333301.557152,
-  "score_before": 720,
-  "score_after": 720,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b69c622fad717263c6e3e53b4398c78aff30b9e67dbf9185bda222b8bf22e9a2"
- },
- {
   "function": "func_80031948",
   "text": "App verified exact and applied trial b8c31a5d8c778202a86f. Active historical 1368, alternate 55 under IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Each of the three stored partial-sum updates becomes a compound addition with the row factor first. First alone 30, first two 5, all three 0. Changing only the assignment forms together scored 120. Named row/column fields and typed destinations stayed 55. The bounded existing-family proof stayed 55. Source retains four scalar products, three accumulations in order, and both full output copies.",
   "by": "manual-3fdd57c420f7437c",
@@ -30372,5 +30336,41 @@
   "created_at": 1798333834.59129,
   "score_before": 595,
   "score_after": 595
+ },
+ {
+  "function": "func_80034048",
+  "text": "Profile probe: this saved C scores 1315 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3070 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950027.203507,
+  "score_before": 3070,
+  "score_after": 1315,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b69c622fad717263c6e3e53b4398c78aff30b9e67dbf9185bda222b8bf22e9a2"
+ },
+ {
+  "function": "func_80034048",
+  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 770 (try_compiler). Source change that helped: the halving at 0x180 is one f64 read-modify-write (`*(f64 *)(arg0+0x180) = *(f64 *)(arg0+0x180) * 0.5;`) and the `= 0.0` store is removed; the target has no zero store. Under the function's own profile (ido-7.1 -mips2) the same source scores 2865 (candidate revision a3b123be82986b402aa5). Remaining diffs: the target uses lwc1 pairs at 0x110/0x114 and 0x158, while -mips2 emits ldc1, so the profile is likely -mips1; the >=3 branch is one instruction longer than the target (bnez at 0x6c vs 0x70). Next step: under ido-5.3 -mips1, reorder the >=3 branch so the f32 conversion of 0x110 is computed before the call, then look at the mul.d register pair.",
+  "by": "claude-haiku-179",
+  "created_at": 1798048578.098784,
+  "score_before": 3070,
+  "score_after": 2865,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b69c622fad717263c6e3e53b4398c78aff30b9e67dbf9185bda222b8bf22e9a2"
+ },
+ {
+  "function": "func_80034048",
+  "text": "Profile probe: this saved C scores 770 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127442.980331,
+  "score_before": 2865,
+  "score_after": 770,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b69c622fad717263c6e3e53b4398c78aff30b9e67dbf9185bda222b8bf22e9a2"
+ },
+ {
+  "function": "func_80034048",
+  "text": "Saved 770 -> 720 after correcting helper prototype to matched f64 func_8003741C(f64,s32,s32) and hoisting f64 field 0x180 load before distinct 0x178 write. Multiplication order unchanged. Remaining branch orientation/scheduling and FP register rows; prove_chain hit 400 cap, 77 children unjudged.",
+  "by": "manual-5be1f1a10ee14e59",
+  "created_at": 1798333301.557152,
+  "score_before": 720,
+  "score_after": 720,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b69c622fad717263c6e3e53b4398c78aff30b9e67dbf9185bda222b8bf22e9a2"
  }
 ]
