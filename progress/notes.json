@@ -6736,15 +6736,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6b97791cf99dc5ed09848458a2c852409a36f46a1a79e8fe6225c0af7043b427"
  },
  {
-  "function": "func_80044CB0",
-  "text": "Best 425 (76.3%), revision df275604a6aa418bf9d0: `void *func_80044CB0(void *arg0, u8 *arg1) { s32 v; v = *arg1; arg1 = arg1 + 1; if (v & 0x80) { v |= ~0xFF; } *(f32 *)((u8 *)arg0 + 0x2C) = (f32)((f64)(f32)v / 100.0); return arg1; }`.\n\nRemaining diff: the target's sign-extension is `addiu $at,$zero,-0x100` before the `addiu $a1` increment, and its branch is a plain `beqz $t6` with `or $t7,$v1,$at; move $v1,$t7` (no mtc1 in the branch). Ours uses `beql` and an extra mtc1 in the branch, so the if-body is being turned into a likely branch.\n\nNext step: write the sign extension as an else-free conditional on a u8 copy (for example `v = (s8)*arg1` in a branch-free form, or `v = *arg1 | (v & 0x80 ? ~0xFF : 0)`), and keep the arg1 increment after the constant load.",
-  "by": "claude-haiku-179",
-  "created_at": 1798032743.22192,
-  "score_before": 1360,
-  "score_after": 425,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d4c0e70151d9c049e74b7e41c6666fac1c0674d51bb8504ed6e256018357d16d"
- },
- {
   "function": "func_80045008",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started. The machine draft calls func_800470C8(u8, u8*, void*) and writes arg0+0xEF twice; the draft's types are guesses. Next step: check the target's first call order and the 0xEF store, then write the C from assembly.",
   "by": "claude-haiku-179",
@@ -28364,5 +28355,14 @@
   "score_before": 3030,
   "score_after": 610,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
+ },
+ {
+  "function": "func_80044CB0",
+  "text": "Best 425 (76.3%), revision df275604a6aa418bf9d0: `void *func_80044CB0(void *arg0, u8 *arg1) { s32 v; v = *arg1; arg1 = arg1 + 1; if (v & 0x80) { v |= ~0xFF; } *(f32 *)((u8 *)arg0 + 0x2C) = (f32)((f64)(f32)v / 100.0); return arg1; }`.\n\nRemaining diff: the target's sign-extension is `addiu $at,$zero,-0x100` before the `addiu $a1` increment, and its branch is a plain `beqz $t6` with `or $t7,$v1,$at; move $v1,$t7` (no mtc1 in the branch). Ours uses `beql` and an extra mtc1 in the branch, so the if-body is being turned into a likely branch.\n\nNext step: write the sign extension as an else-free conditional on a u8 copy (for example `v = (s8)*arg1` in a branch-free form, or `v = *arg1 | (v & 0x80 ? ~0xFF : 0)`), and keep the arg1 increment after the constant load.",
+  "by": "claude-haiku-179",
+  "created_at": 1798032743.22192,
+  "score_before": 1360,
+  "score_after": 425,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d4c0e70151d9c049e74b7e41c6666fac1c0674d51bb8504ed6e256018357d16d"
  }
 ]
