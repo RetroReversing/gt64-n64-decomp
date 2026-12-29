@@ -1715,15 +1715,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:73da9796b31b4bf828a99beadf033e835615f91fe1832a28564c8de1f897c76c"
  },
  {
-  "function": "func_80023584",
-  "text": "Profile probe: this saved C scores 5787 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 6601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739947.483404,
-  "score_before": 6601,
-  "score_after": 5787,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
- },
- {
   "function": "osMotorStart",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5803 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 9269 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -5151,15 +5142,6 @@
   "score_before": 4905,
   "score_after": 1800,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60a36d36bc5dd02d8baa0d094841dc232828da395fd2a1c4803a83679915f830"
- },
- {
-  "function": "func_80023584",
-  "text": "Profile probe: this saved C scores 3997 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 6601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950079.160697,
-  "score_before": 6601,
-  "score_after": 3997,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
  },
  {
   "function": "func_8002C7B4",
@@ -10496,15 +10478,6 @@
   "score_before": 2677,
   "score_after": 2662,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:89b50e4357e858b20dfb1ec8e6fc592332827da7e1facdbbed34b62446498402"
- },
- {
-  "function": "func_80023584",
-  "text": "Best 4738 (the saved source, f64 m48). Mismatch: target frame is 0x48 with ra at 0x14 and the scratch array at sp+0x20; ours is 0x60 with ra at 0x1c and extra arg spills (sw $a0/$a1) and an extra local. Target reads m48+m6C as lwc1 pairs (0x4c, 0x48) with one add.d of a cvt.d.s(m6C), and stores 0.0 to m48 as two swc1; ours uses ldc1/sdc1. Tried and worse: m48 split into two f32 fields (5148). Target's 0x24-byte copy is an unrolled lw/sw loop (bne back to .L80023608), not a single struct copy. M2C_MEMCPY_ALIGNED is not a symbol; keep the M2C_FIELD macro. Next step (untested): remove the candidate's arg spills by reading arg2/arg3 directly into the pointer and count locals so the frame is 0x48.\nsplit m48 into f32 pair (worse, 5148); struct copy and 9-word array (kept)\nscore 4738 best; frame 0x60 vs target 0x48",
-  "by": "claude-haiku-178",
-  "created_at": 1798052101.3098109,
-  "score_before": 6601,
-  "score_after": 4738,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
  },
  {
   "function": "func_80031BD4",
@@ -18771,15 +18744,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2af58999f504f9587bd164cc482df6820945d8101fc77d09424ee77b446c3b19"
  },
  {
-  "function": "func_80023584",
-  "text": "Profile probe: this saved C scores 1597 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4738 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127492.797397,
-  "score_before": 4738,
-  "score_after": 1597,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
- },
- {
   "function": "func_8002C7B4",
   "text": "Profile probe: this saved C scores 2095 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23270,15 +23234,6 @@
   "score_before": 2749,
   "score_after": 489,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33b04d03fed16433dfba0e5f31cb85ac4f317442aefad5f954bda65917b99385"
- },
- {
-  "function": "func_80023584",
-  "text": "Profile probe: this saved C scores 1577 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 4738 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288489.0615659,
-  "score_before": 4738,
-  "score_after": 1577,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
  },
  {
   "function": "func_801BEA8C",
@@ -31750,15 +31705,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c856ae3b135d03ba5124e90db04632f009ea0975472278ef40a19e524f8e7e89"
  },
  {
-  "function": "func_80023584",
-  "text": "Saved faithful 77 \u2192 2 on active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, attempt 395136999798. Negate the still-live signed setting difference into its existing local before the second player's table lookup. This fixes negu v1,v1 and all 15 propagated register rows. Use a real nine-word aggregate copy from the exact D_8008F2F4 table, direct duration subscript, typed next callback and parameterless draw calls. The remaining two rows are frame entry/exit 0x50 vs target 0x48. All 94 instruction positions align and the copied table correctly begins at sp+0x20. Removing mode local, inlining table pointer, or moving the aggregate before the scalar declarations shifts its base to sp+0x24 or sp+0x2C while leaving the frame 0x50 (score 3). Narrowing just the mode local or eliminating the player local ties 2; changing player to a newly scoped/narrow local or changing to the fully typed control increases register differences (242/247). Named table is safer than the aggregate literal control, which scored 1687 partly because IDO changed the copy sequence. Keep target's valid duration table indexing and do not add padding or use out-of-object access to force a frame.",
-  "by": "manual-12e08b0e6fe741d3",
-  "created_at": 1798347063.209151,
-  "score_before": 77,
-  "score_after": 2,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
- },
- {
   "function": "func_801AD44C",
   "text": "Matched 160 to 60 to 0 (65 instructions) under unchanged IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Stage the two-position selector as 3 * (flags & 1) words, then scale by sizeof(f32) through byte-address arithmetic. This preserves the 12-byte vector stride and leaves only a coefficient LUI schedule mismatch. Move scale = D_801C9D48 to first statement inside the positive-index guard; now exact. Equivalent read after the table-pointer load or after the word offset scored 60. Pre-guard load 300; -g3 240. App confirms installed far_statement_moves reproduces exact final change. Linked coefficient and all global rereads preserved.",
   "by": "manual-bffbc852ae7b4b82",
@@ -36237,14 +36183,6 @@
   "created_at": 1798380228.919168,
   "score_before": 1870,
   "score_after": 1870
- },
- {
-  "function": "func_80023584",
-  "text": "Lifecycle: overlay initializer 801A2CAC sets FD8C=9; editor 801A5A00 index 2 uses limit 18 and 801A2520 wraps 0..18. Other indirect writes not excluded. Native slot guard itself only indexes duration table for slot 1/2 and setting !=9; other slots skip. Moving the real nine-word local/cursor wholly inside mode-4 copy branch scores 2 on IDO 5.3 -O2 -mips1, frame 0x50 vs target 0x48, no source save. Candidate /tmp/gt64-80023584-scope.c.",
-  "by": "manual-41d2b24101bb4f9a",
-  "created_at": 1798380247.686904,
-  "score_before": 2,
-  "score_after": 2
  },
  {
   "function": "func_8002C7B4",
@@ -42198,5 +42136,67 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66fe91a4bd64bcb4a8e128c69e3c8ae4449f0238d13c4c147f44befba919eb7c"
+ },
+ {
+  "function": "func_80023584",
+  "text": "Profile probe: this saved C scores 5787 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 6601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739947.483404,
+  "score_before": 6601,
+  "score_after": 5787,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
+ },
+ {
+  "function": "func_80023584",
+  "text": "Profile probe: this saved C scores 3997 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 6601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950079.160697,
+  "score_before": 6601,
+  "score_after": 3997,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
+ },
+ {
+  "function": "func_80023584",
+  "text": "Best 4738 (the saved source, f64 m48). Mismatch: target frame is 0x48 with ra at 0x14 and the scratch array at sp+0x20; ours is 0x60 with ra at 0x1c and extra arg spills (sw $a0/$a1) and an extra local. Target reads m48+m6C as lwc1 pairs (0x4c, 0x48) with one add.d of a cvt.d.s(m6C), and stores 0.0 to m48 as two swc1; ours uses ldc1/sdc1. Tried and worse: m48 split into two f32 fields (5148). Target's 0x24-byte copy is an unrolled lw/sw loop (bne back to .L80023608), not a single struct copy. M2C_MEMCPY_ALIGNED is not a symbol; keep the M2C_FIELD macro. Next step (untested): remove the candidate's arg spills by reading arg2/arg3 directly into the pointer and count locals so the frame is 0x48.\nsplit m48 into f32 pair (worse, 5148); struct copy and 9-word array (kept)\nscore 4738 best; frame 0x60 vs target 0x48",
+  "by": "claude-haiku-178",
+  "created_at": 1798052101.3098109,
+  "score_before": 6601,
+  "score_after": 4738,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
+ },
+ {
+  "function": "func_80023584",
+  "text": "Profile probe: this saved C scores 1597 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4738 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127492.797397,
+  "score_before": 4738,
+  "score_after": 1597,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
+ },
+ {
+  "function": "func_80023584",
+  "text": "Profile probe: this saved C scores 1577 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 4738 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288489.0615659,
+  "score_before": 4738,
+  "score_after": 1577,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
+ },
+ {
+  "function": "func_80023584",
+  "text": "Saved faithful 77 \u2192 2 on active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, attempt 395136999798. Negate the still-live signed setting difference into its existing local before the second player's table lookup. This fixes negu v1,v1 and all 15 propagated register rows. Use a real nine-word aggregate copy from the exact D_8008F2F4 table, direct duration subscript, typed next callback and parameterless draw calls. The remaining two rows are frame entry/exit 0x50 vs target 0x48. All 94 instruction positions align and the copied table correctly begins at sp+0x20. Removing mode local, inlining table pointer, or moving the aggregate before the scalar declarations shifts its base to sp+0x24 or sp+0x2C while leaving the frame 0x50 (score 3). Narrowing just the mode local or eliminating the player local ties 2; changing player to a newly scoped/narrow local or changing to the fully typed control increases register differences (242/247). Named table is safer than the aggregate literal control, which scored 1687 partly because IDO changed the copy sequence. Keep target's valid duration table indexing and do not add padding or use out-of-object access to force a frame.",
+  "by": "manual-12e08b0e6fe741d3",
+  "created_at": 1798347063.209151,
+  "score_before": 77,
+  "score_after": 2,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:90d8ca2ceab7d9f6e0a1a778a6318001f1c979c853fdb334a9b092605c240503"
+ },
+ {
+  "function": "func_80023584",
+  "text": "Lifecycle: overlay initializer 801A2CAC sets FD8C=9; editor 801A5A00 index 2 uses limit 18 and 801A2520 wraps 0..18. Other indirect writes not excluded. Native slot guard itself only indexes duration table for slot 1/2 and setting !=9; other slots skip. Moving the real nine-word local/cursor wholly inside mode-4 copy branch scores 2 on IDO 5.3 -O2 -mips1, frame 0x50 vs target 0x48, no source save. Candidate /tmp/gt64-80023584-scope.c.",
+  "by": "manual-41d2b24101bb4f9a",
+  "created_at": 1798380247.686904,
+  "score_before": 2,
+  "score_after": 2
  }
 ]
