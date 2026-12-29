@@ -26,7 +26,7 @@ extern u8 D_800668DC[20];
 extern s16 D_800E8870;
 extern u8 D_800EADE8[16];
 extern s16 D_800EADFA;
-extern OSMesgQueue D_800F1368;
+extern OSMesgQueue eepromQueue;
 
 s32 func_80005DF0(void) {
     int pad[4];
@@ -43,13 +43,13 @@ s32 func_80005DF0(void) {
     u8 temp_t7;
 
     func_80043B90();
-    sp2C = osEepromProbe(&D_800F1368);
+    sp2C = osEepromProbe(&eepromQueue);
     func_80043BD0();
     if (sp2C != 2) {
         return 1;
     }
     func_80043B90();
-    sp1C = osEepromLongRead(&D_800F1368, 0xF0, D_800EADE8, 0x10);
+    sp1C = osEepromLongRead(&eepromQueue, 0xF0, D_800EADE8, 0x10);
     func_80043BD0();
     markerSize = 8;
     if (sp1C == markerSize) {

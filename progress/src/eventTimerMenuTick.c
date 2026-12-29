@@ -23,7 +23,7 @@ extern s32 D_800EABA8;
 extern s32 D_800F1318;
 extern char D_800F1330[];
 extern u16 D_800F1410[];
-void func_80006D34(s16);
+void eventTimerDrawResultList(s16);
 void queueDrawRecord(s32, s32, s32, u16, s16);
 M2C_UNK osSendMesg(s8 *, u8 *, M2C_UNK);            /* extern */
 extern M2C_UNK D_800941B0;
@@ -38,7 +38,7 @@ void func_80007304(void);
 
     menuState = gEventTimer;
     menuState += 0x120;
-    func_80006D34((s16)(-1 - M2C_FIELD(menuState, s16 *, 0x26)));
+    eventTimerDrawResultList((s16)(-1 - M2C_FIELD(menuState, s16 *, 0x26)));
     if (D_800F1318 & 2) {
         highlightFlag = 0;
     } else {

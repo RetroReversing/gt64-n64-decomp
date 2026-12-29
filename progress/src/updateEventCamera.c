@@ -1,5 +1,5 @@
 void *buildCameraOutput(void *);
-s32 func_80015504();
+s32 findTargetTrackEntry();
 s32 findNearestTrackPoint(void *);
 void updateTrackNeighbors(s32, s16);
 void updateTargetByKind(void *);
@@ -29,7 +29,7 @@ extern void *gTimerTarget;
     *(f64 *)((s8 *)gEventTimer + 0x48) = *(f64 *)((s8 *)target + 0x10);
     *(f64 *)((s8 *)gEventTimer + 0x50) = *(f64 *)((s8 *)target + 0x18);
     cameraOutSaved = cameraOut;
-    *(s32 *)((s8 *)gTimerTarget + 0x108) = func_80015504();
+    *(s32 *)((s8 *)gTimerTarget + 0x108) = findTargetTrackEntry();
     *(f32 *)((s8 *)gTimerTarget + 0x10C) = (f32) ((f64) *(f32 *)((s8 *)cameraOutSaved + 0xF0) + D_800AABF0);
     *(f32 *)((s8 *)gTimerTarget + 0x110) = (f32) (D_800AABF8 - (f64) *(f32 *)((s8 *)cameraOutSaved + 0xF4));
     return nearestPoint;

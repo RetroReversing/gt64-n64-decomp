@@ -30,7 +30,7 @@ extern u16 D_800E8850[];
 extern ConfigEntry D_8015FD98[];
 extern ConfigEntry D_801CB430;
 
-void func_801A2668(s16 *, u8, u8);
+void navigateMenuCursor(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
 s32 func_801B2C8C(void);
 void func_801B506C(void);
@@ -46,7 +46,7 @@ void updateEventRoundState(void) {
 
     gEventTimer->m74 = D_800E8850[sub->u.idx];
     D_801CB430 = D_8015FD98[sub->u.idx];
-    func_801A2668(&gEventTimer->m146, 2, sub->u.b.flag);
+    navigateMenuCursor(&gEventTimer->m146, 2, sub->u.b.flag);
     if (gEventTimer->m146 == 0) {
         gEventTimer->m148 = 8;
     } else if (gEventTimer->m146 == 1) {

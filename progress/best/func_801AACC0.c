@@ -48,8 +48,8 @@ extern u8 gEventLabelTable[];
 extern u16 gTextLanguage;
 extern NodeObj *gEventTimer;
 extern NodeObj *gTimerTarget;
-extern s16 D_80162CBC;
-extern u16 D_8015FD88;
+extern s16 eventOptionCursor;
+extern u16 eventOptionPos;
 extern u16 D_8015FD8A;
 extern u16 D_8015FD8C;
 extern u16 gRaceFlagEnabled;
@@ -79,7 +79,7 @@ void func_801AACC0(void) {
     baseX = gTimerTarget->baseX;
     y = 0x48;
     for (i = 0; i < 5; i++) {
-        alpha = ((i == D_80162CBC) ? 0xFF : 0x60) & 0xFFFF;
+        alpha = ((i == eventOptionCursor) ? 0xFF : 0x60) & 0xFFFF;
         queueGlyphDraw(TBL(sp80.b[i]), baseX + 0x20, y, 4, 9, alpha);
         if (i == 3) {
             y += 0x10;
@@ -91,24 +91,24 @@ void func_801AACC0(void) {
         y += 0x18;
     }
 
-    alpha = (D_80162CBC == 0) ? 0xFF : 0x80;
+    alpha = (eventOptionCursor == 0) ? 0xFF : 0x80;
     x = baseX + 0xA8;
     for (i = 0; i < 4; i++, x += 0x18) {
         p = sp68.s[i];
-        if (i == D_8015FD88) {
+        if (i == eventOptionPos) {
             queueTextEntry(p, x, 0x48, 3, 5, alpha);
         } else {
             queueTextEntry(p, x, 0x50, 0, 0, alpha);
         }
     }
 
-    alpha = (D_80162CBC == 1) ? 0xFF : 0x80;
+    alpha = (eventOptionCursor == 1) ? 0xFF : 0x80;
     y = 0x60;
     x = baseX + 0xB0;
     queueGlyphDraw(TBL(sp7C.b[D_8015FD8A]), x, y, 3, 5, alpha);
 
     y += 0x18;
-    alpha = (D_80162CBC == 2) ? 0xFF : 0x80;
+    alpha = (eventOptionCursor == 2) ? 0xFF : 0x80;
     val = D_8015FD8C;
     if (val == 9) {
         queueTextEntry(*(const char **)(gEventLabelTable + 0xED0 + gTextLanguage * 8), x, y, 3, 5, alpha);
@@ -145,7 +145,7 @@ void func_801AACC0(void) {
     }
 
     y += 0x28;
-    alpha = (D_80162CBC == 3) ? 0xFF : 0x80;
+    alpha = (eventOptionCursor == 3) ? 0xFF : 0x80;
     if (gRaceFlagEnabled == 0) {
         queueTextEntry(TBL(sp78.b[0]), x, y, 3, 5, alpha);
         queueTextEntry(TBL(sp78.b[1]), baseX + 0xD0, y + 8, 0, 0, alpha);

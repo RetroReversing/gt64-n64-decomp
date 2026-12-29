@@ -7,13 +7,13 @@ void func_8000BFFC(void);
 
 extern u16 D_800F1410;
 extern u8 D_800E8835;
-void func_801A2760(void *, s32);
+void moveMenuCursor(void *, s32);
 void func_800017B4(s32, s32);
 void func_801BFD9C(void);
 void func_801BFE50(void);
 void eventTimerFree(void);
 void func_801BFCE0(void) {
-    func_801A2760((u8 *)gEventTimer + 0x120, 2);
+    moveMenuCursor((u8 *)gEventTimer + 0x120, 2);
     if (D_800F1410 & 0x8000) {
         if (gEventTimer->unk120 == 0) {
             D_800E8835 = 9;

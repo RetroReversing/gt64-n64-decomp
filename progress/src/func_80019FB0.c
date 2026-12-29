@@ -1,5 +1,5 @@
 s32 queueTextDraw();
-s32 func_80015504();
+s32 findTargetTrackEntry();
 s32 updateEventCamera();
 s32 func_8001E7A4();
 extern u16 gTextLanguage;
@@ -13,7 +13,7 @@ void func_80019FB0(void) {
 
     if (*(u8 *)((u8 *)gEventTimer + 0x174) != 0) {
         func_8001E7A4(gTimerTarget);
-        *(s32 *)((u8 *)gTimerTarget + 0x108) = func_80015504();
+        *(s32 *)((u8 *)gTimerTarget + 0x108) = findTargetTrackEntry();
         *(f32 *)((u8 *)gTimerTarget + 0x10C) = (f32)*(f32 *)((u8 *)gEventTimer + 0x64);
         *(f32 *)((u8 *)gTimerTarget + 0x110) = (f32)*(f32 *)((u8 *)gEventTimer + 0x5C);
     } else {

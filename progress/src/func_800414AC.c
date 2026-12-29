@@ -63,10 +63,10 @@ struct SceneObject {
 
 extern SceneObject *gEventTimer;
 extern SceneObject *gTimerTarget;
-void func_80041524(s16, u32 *);
+void eventTimerSpawnChild(s16, u32 *);
 
 void func_800414AC(void) {
     SceneObject *child = gEventTimer->header.links.child;
     gTimerTarget = child;
-    func_80041524(6, &gTimerTarget->payload.child.firstMask);
+    eventTimerSpawnChild(6, &gTimerTarget->payload.child.firstMask);
 }

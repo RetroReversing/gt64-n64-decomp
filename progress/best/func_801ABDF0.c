@@ -45,7 +45,7 @@ extern MenuIconEntry gEventLabelTable[][3];
 extern u16 D_8015FD70[];
 extern u16 D_801CB102;
 
-void func_801A2760(s16 *, u8);
+void moveMenuCursor(s16 *, u8);
 void func_801A2610(u16 *, u8);
 s32 pollEventMenuInput(s32);
 void *eventTimerAdd(void (*)(void), u32, s32);
@@ -74,7 +74,7 @@ void func_801ABDF0(void) {
     gTimerTarget = gEventTimer->child;
     sel = gEventMenuSel.sel;
     if (!(D_800DB3D8 & 0x80)) {
-        func_801A2760(&gEventMenuSel.sel, 4);
+        moveMenuCursor(&gEventMenuSel.sel, 4);
         if (sp94.data[sel] != 0) {
             func_801A2610(&D_8015FD70[sp8C.data[sel]], sp94.data[sel]);
         }

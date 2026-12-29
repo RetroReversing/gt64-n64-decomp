@@ -24,7 +24,7 @@ extern SaveState *gEventTimer;
 extern u8 D_801CB320[];
 extern u8 D_800F1330[];
 s32 osSendMesg(void *, void *, s32);
-void func_80001854(s32, s32);
+void setEventTimerState(s32, s32);
 void func_801B4B90(void);
 void func_801B2F94(void);
 void func_801B506C(void);
@@ -46,7 +46,7 @@ void func_801B4A70(void);
         switch (message->command) {
         case -1:
             gEventTimer->error = 3;
-            func_80001854((s32)func_801B2F94, (s32)func_801B506C);
+            setEventTimerState((s32)func_801B2F94, (s32)func_801B506C);
             break;
         case -2:
             gEventTimer->callback = func_801B48D8;
@@ -54,7 +54,7 @@ void func_801B4A70(void);
         case -5:
             if (message->capacity < 0x300 || message->count >= 0x10) {
                 gEventTimer->error = 5;
-                func_80001854((s32)func_801B2F94, (s32)func_801B506C);
+                setEventTimerState((s32)func_801B2F94, (s32)func_801B506C);
             } else {
                 gEventTimer->callback = func_801B4C70;
             }
@@ -64,7 +64,7 @@ void func_801B4A70(void);
             break;
         default:
             gEventTimer->error = 7;
-            func_80001854((s32)func_801B2F94, (s32)func_801B506C);
+            setEventTimerState((s32)func_801B2F94, (s32)func_801B506C);
             break;
         }
     }

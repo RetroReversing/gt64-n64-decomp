@@ -3,7 +3,7 @@ extern u16 gEventSlotIds[];
 extern u16 D_800F1418;
 extern u8 gEventMenuSel[];
 extern s16 gEventSlotPool[];
-void func_801A2760(s32, u8);
+void moveMenuCursor(s32, u8);
 s32 pollEventMenuInput(s32);
 
 void dispatchEventMenuMode(void);
@@ -12,7 +12,7 @@ void func_801A4C80(s32 arg0) {
     s32 temp_a0;
     s32 temp_t6;
 
-    func_801A2760(arg0 + 0x134, 6);
+    moveMenuCursor(arg0 + 0x134, 6);
     *(s16 *)(gEventMenuSel + 0x14) = (s16)gEventSlotIds[*(s16 *)(gEventTimer + 0x134)];
     temp_a0 = D_800F1418;
     var_v0 = *(s16 *)(gEventMenuSel + 0x14);

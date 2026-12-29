@@ -52,7 +52,7 @@ void func_8001FFF0(void);
 void func_8001FE34(void);
 void func_8001E7A4(SceneState *);
 CameraView *buildCameraOutput(CameraConfig *);
-void *func_80015504(void);
+void *findTargetTrackEntry(void);
 
 void func_8001FC68(void) {
     SceneState *owner;
@@ -93,7 +93,7 @@ void func_8001FC68(void) {
     } else {
         func_8001E7A4(subject.child);
     }
-    gTimerTarget->render_info = func_80015504();
+    gTimerTarget->render_info = findTargetTrackEntry();
     gTimerTarget->published_heading = gEventTimer->heading;
     gTimerTarget->published_elevation = gEventTimer->elevation;
 }

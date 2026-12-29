@@ -11,7 +11,7 @@ extern B D_801C0F50[];
 extern A D_801C0F80[];
 extern B D_801C0FBC[];
 void eventTimerAdd(void (*)(void), s32, s32);
-void func_80001854(void (*)(void), void (*)(void));
+void setEventTimerState(void (*)(void), void (*)(void));
 void func_8000D0B8(s32, s32, s32, s32);
 void func_801ADBF8(void);
 void func_801ADC18(void);
@@ -45,19 +45,19 @@ void func_801B0B44(void);
     if (D_800E884E < 3 && gEventCountdown > 0) {
         gEventTimer->unk122 = 4;
         gEventTimer->unk124 = &D_801C0F14[gTextLanguage];
-        func_80001854(func_801AE654, func_801AE920);
+        setEventTimerState(func_801AE654, func_801AE920);
     } else if (D_800E884E < 3) {
         gEventTimer->unk122 = 3;
         gEventTimer->unk124 = &D_801C0F50[gTextLanguage];
-        func_80001854(func_801AE654, func_801AEB0C);
+        setEventTimerState(func_801AE654, func_801AEB0C);
     } else if (gEventCountdown > 0) {
         gEventTimer->unk122 = 4;
         gEventTimer->unk124 = &D_801C0F80[gTextLanguage];
-        func_80001854(func_801AE654, func_801AECC8);
+        setEventTimerState(func_801AE654, func_801AECC8);
     } else {
         gEventTimer->unk122 = 3;
         gEventTimer->unk124 = &D_801C0FBC[gTextLanguage];
-        func_80001854(func_801AE654, func_801AEEB4);
+        setEventTimerState(func_801AE654, func_801AEEB4);
     }
     gEventTimer->unk120 = 1;
     func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);

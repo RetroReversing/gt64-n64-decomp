@@ -4,9 +4,9 @@ void func_80043B90(void);
 void func_80043BD0(void);
 s32 eepromWriteBlocks(OSMesgQueue *, u8, u8 *, s32);
 
-extern s32 D_800EAB20[32];
+extern s32 eepromPackedBuf[32];
 extern u8 D_800668C0[20];
-extern OSMesgQueue D_800F1368;
+extern OSMesgQueue eepromQueue;
 
 s32 func_80005CEC(void) {
     s32 *word;
@@ -15,7 +15,7 @@ s32 func_80005CEC(void) {
     s32 count;
     s32 page;
 
-    word = D_800EAB20;
+    word = eepromPackedBuf;
     count = 0;
     do {
         count++;
@@ -26,7 +26,7 @@ s32 func_80005CEC(void) {
     page = 0;
     for (count = 0; count != 12; count++, page &= 0xFF) {
         func_80043B90();
-        status = eepromWriteBlocks(&D_800F1368, (u8)page, (u8 *)D_800EAB20, 0x78);
+        status = eepromWriteBlocks(&eepromQueue, (u8)page, (u8 *)eepromPackedBuf, 0x78);
         func_80043BD0();
         page += 0x10;
         if (status == 8) {
@@ -35,7 +35,7 @@ s32 func_80005CEC(void) {
     }
 
     func_80043B90();
-    finalStatus = eepromWriteBlocks(&D_800F1368, 0xF0, D_800668C0, 0x10);
+    finalStatus = eepromWriteBlocks(&eepromQueue, 0xF0, D_800668C0, 0x10);
     func_80043BD0();
     if (finalStatus == 8) {
         return 1;

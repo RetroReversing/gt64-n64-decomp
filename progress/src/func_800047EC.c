@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80001854(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8000BF00(M2C_UNK);                     /* extern */
 M2C_UNK func_8000BFE8();                            /* extern */
 M2C_UNK func_800423F0();                            /* extern */
@@ -36,7 +36,7 @@ void func_800047EC(void) {
         func_8000BFE8();
         func_8000BF00(0);
         func_800017B4(0x1000, 0x1FFF);
-        func_80001854(&func_800018A8, &func_80004FCC);
+        setEventTimerState(&func_800018A8, &func_80004FCC);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
     }
 }

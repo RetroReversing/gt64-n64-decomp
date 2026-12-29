@@ -1,4 +1,4 @@
-s32 *func_80015504(void);
+s32 *findTargetTrackEntry(void);
 s16 findNearestTrackPoint(void *);
 f32 sinRadians(f32);
 f32 cosRadians(f32);
@@ -93,7 +93,7 @@ void updateTimerCamera(void) {
     ((TimerCamera *) camera)->flags56 = (u16) (((TimerTarget *) gTimerTarget)->flags16A);
     groundSample = buildCameraOutput(camera);
     ((TimerState *) gEventTimer)->lookHeight = (f32) ((f64) *(f32 *) ((s8 *) groundSample + 0xF0) + D_800AAC10);
-    lookup = func_80015504();
+    lookup = findTargetTrackEntry();
     ((TimerTarget *) gTimerTarget)->lookup = lookup;
     ((TimerState *) gEventTimer)->phaseTimer = (s32) ((u32) (((TimerState *) gEventTimer)->phaseTimer) - 0x14DU);
     if (((TimerState *) gEventTimer)->phaseTimer < 0) {

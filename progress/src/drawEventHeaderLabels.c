@@ -25,7 +25,7 @@ void queueTextDraw(const char *, s32, s32, u16, s16);
 void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
-void drawEventHeaderLabels(void) {
+/* Queues the event header: the language label, the per-language title, the player name, and the marker sprite when one is set. */ void drawEventHeaderLabels(void) {
     queueTextDraw(gEventLabelTable.items[gTextLanguage].text, gEventLabelTable.items[gTextLanguage].x, gEventLabelTable.items[gTextLanguage].y, 6, 6);
     switch (gTextLanguage) {
     case 0:

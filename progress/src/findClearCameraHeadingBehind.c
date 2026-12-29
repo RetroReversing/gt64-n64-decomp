@@ -12,40 +12,45 @@ f64 angleDeltaDeg(f64, f64);
 void func_80038C00(f64, f64);
 void func_8003EE1C(void *);
 
-f32 findClearCameraHeadingBehind(f64 arg0, f64 arg1, s32 arg4, s32 arg5) {
-    f64 temp_fa1, spC8, spC0, temp_fs1;
-    f32 temp_fs4;
-    s16 var_s3;
-    f64 var_fa0;
-    temp_fs1 = wrapAngle360((f64)(D_80165370[arg4] + 0xB4));
-    temp_fa1 = (f64)atan2Degrees(F(D_801652E8[arg4], f64, 0x40) - F(D_801652E8[arg4], f64, 0x50), F(D_801652E8[arg4], f64, 0x48) - F(D_801652E8[arg4], f64, 0x60));
-    var_fa0 = 90.0 - (angleDeltaDeg(temp_fs1, temp_fa1) < 0.0 ? -angleDeltaDeg(temp_fs1, temp_fa1) : angleDeltaDeg(temp_fs1, temp_fa1));
-    if (var_fa0 >= 20.0) var_fa0 = 20.0;
-    var_fa0 = var_fa0 * 4.5;
-    arg0 = wrapAngle360(arg0 + D_800ABA38);
-    temp_fs4 = (f32)((var_fa0 / D_800ABA40) * D_800ABA48);
-    for (var_s3 = 0; var_s3 < 5; var_s3++) {
-        F(D_801652E4, f64, 0x60) *= (9.0 + (f64)cosRadians(temp_fs4)) * 0.1;
-        arg0 += arg1;
-        headingToVector(&spC8, &spC0, D_80165378, arg0);
-        F(D_801652E8[arg4], f64, 0x40) = D_801652F8[arg4] - (F(gEventTimer, f64, 0x40) - (F(D_801652E0, f64, 0x78) + spC8));
-        F(D_801652E8[arg4], f64, 0x48) = D_80165348[arg4] - (F(gEventTimer, f64, 0x50) - (F(D_801652E0, f64, 0x88) + spC0));
-        func_8003EE1C(D_801652E8[arg4] + 0x68);
-        if (F(D_801652E8[arg4], f32, 0x24) < 0.0f) break;
-        F(D_801652E8[arg5], f64, 0x40) = D_801652F8[arg5] - (F(gEventTimer, f64, 0x40) - (F(D_801652E0, f64, 0x78) + spC8));
-        F(D_801652E8[arg5], f64, 0x48) = D_80165348[arg5] - (F(gEventTimer, f64, 0x50) - (F(D_801652E0, f64, 0x88) + spC0));
-        func_8003EE1C(D_801652E8[arg5] + 0x68);
-        if (F(D_801652E8[arg5], f32, 0x24) >= 0.0f) {
-            headingToVector(&spC8, &spC0, D_80165388, arg0);
-            F(D_801652E4, f64, 0x78) = F(D_801652E0, f64, 0x78) + spC8;
-            F(D_801652E4, f64, 0x88) = F(D_801652E0, f64, 0x88) + spC0;
-            func_80038C00(wrapAngle360(arg0 + 180.0), 42.0);
+/* Sweeps the camera heading behind the player in steps until a view with no obstruction is found, then places the camera there and returns the heading it used. */
+f32 findClearCameraHeadingBehind(f64 startHeading, f64 headingStep, s32 ownIdx, s32 otherIdx) {
+    f64 targetHeading;
+    f64 offsetX;
+    f64 offsetZ;
+    f64 ownHeading;
+    f32 scanAngle;
+    s16 i;
+    f64 clearance;
+
+    ownHeading = wrapAngle360((f64)(D_80165370[ownIdx] + 0xB4));
+    targetHeading = (f64)atan2Degrees(F(D_801652E8[ownIdx], f64, 0x40) - F(D_801652E8[ownIdx], f64, 0x50), F(D_801652E8[ownIdx], f64, 0x48) - F(D_801652E8[ownIdx], f64, 0x60));
+    clearance = 90.0 - (angleDeltaDeg(ownHeading, targetHeading) < 0.0 ? -angleDeltaDeg(ownHeading, targetHeading) : angleDeltaDeg(ownHeading, targetHeading));
+    if (clearance >= 20.0) clearance = 20.0;
+    clearance = clearance * 4.5;
+    startHeading = wrapAngle360(startHeading + D_800ABA38);
+    scanAngle = (f32)((clearance / D_800ABA40) * D_800ABA48);
+    for (i = 0; i < 5; i++) {
+        F(D_801652E4, f64, 0x60) *= (9.0 + (f64)cosRadians(scanAngle)) * 0.1;
+        startHeading += headingStep;
+        headingToVector(&offsetX, &offsetZ, D_80165378, startHeading);
+        F(D_801652E8[ownIdx], f64, 0x40) = D_801652F8[ownIdx] - (F(gEventTimer, f64, 0x40) - (F(D_801652E0, f64, 0x78) + offsetX));
+        F(D_801652E8[ownIdx], f64, 0x48) = D_80165348[ownIdx] - (F(gEventTimer, f64, 0x50) - (F(D_801652E0, f64, 0x88) + offsetZ));
+        func_8003EE1C(D_801652E8[ownIdx] + 0x68);
+        if (F(D_801652E8[ownIdx], f32, 0x24) < 0.0f) break;
+        F(D_801652E8[otherIdx], f64, 0x40) = D_801652F8[otherIdx] - (F(gEventTimer, f64, 0x40) - (F(D_801652E0, f64, 0x78) + offsetX));
+        F(D_801652E8[otherIdx], f64, 0x48) = D_80165348[otherIdx] - (F(gEventTimer, f64, 0x50) - (F(D_801652E0, f64, 0x88) + offsetZ));
+        func_8003EE1C(D_801652E8[otherIdx] + 0x68);
+        if (F(D_801652E8[otherIdx], f32, 0x24) >= 0.0f) {
+            headingToVector(&offsetX, &offsetZ, D_80165388, startHeading);
+            F(D_801652E4, f64, 0x78) = F(D_801652E0, f64, 0x78) + offsetX;
+            F(D_801652E4, f64, 0x88) = F(D_801652E0, f64, 0x88) + offsetZ;
+            func_80038C00(wrapAngle360(startHeading + 180.0), 42.0);
             return 90.0f;
         }
     }
-    headingToVector(&spC8, &spC0, D_80165388, arg0);
-    F(D_801652E4, f64, 0x78) = F(D_801652E0, f64, 0x78) + spC8;
-    F(D_801652E4, f64, 0x88) = F(D_801652E0, f64, 0x88) + spC0;
-    F(D_80165390, f32, 0x3A8) = (f32)(angleDeltaDeg(F(D_80165390, f64, 0x3C0), wrapAngle360(arg0 + 180.0)) * 0.125);
-    return (f32)var_fa0;
+    headingToVector(&offsetX, &offsetZ, D_80165388, startHeading);
+    F(D_801652E4, f64, 0x78) = F(D_801652E0, f64, 0x78) + offsetX;
+    F(D_801652E4, f64, 0x88) = F(D_801652E0, f64, 0x88) + offsetZ;
+    F(D_80165390, f32, 0x3A8) = (f32)(angleDeltaDeg(F(D_80165390, f64, 0x3C0), wrapAngle360(startHeading + 180.0)) * 0.125);
+    return (f32)clearance;
 }

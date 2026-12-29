@@ -1,0 +1,46 @@
+typedef struct {
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+} Block16;
+
+extern Block16 D_801C0570;
+extern s16 gEventMenuCursor;
+extern s16 D_8015FD80[];
+extern s32 eventMenuDoneCallback;
+extern u8 *gEventTimer;
+extern void func_801A3354(void);
+extern void func_801A6118(void);
+extern void func_801A4ED0(void);
+s32 pollEventMenuInput(s32 arg0);
+void func_801A2610(void *arg0, u8 arg1);
+void moveMenuCursor(void *arg0, s32 arg1);
+
+void eventMenuTick(void) {
+    s32 buf[6];
+    s32 temp;
+    s32 ret;
+
+    *(Block16 *)&buf[0] = D_801C0570;
+    moveMenuCursor(&gEventMenuCursor, 3);
+    temp = gEventMenuCursor;
+    if (temp != 3) {
+        func_801A2610(&D_8015FD80[temp], ((u8 *)&buf[0])[0x23 - 0x20 + temp * 4]);
+    }
+    ret = pollEventMenuInput(0);
+    if (ret > 0) {
+        if (gEventMenuCursor == 3) {
+            eventMenuDoneCallback = (s32)func_801A3354;
+            *(s32 *)gEventTimer = (s32)func_801A6118;
+            return;
+        }
+        gEventMenuCursor = 3;
+        return;
+    }
+    if (ret < 0) {
+        *(s16 *)(gEventTimer + 0x158) = 0x4600;
+        *(s16 *)(gEventTimer + 0x15A) = 0x46FF;
+        *(s32 *)gEventTimer = (s32)func_801A4ED0;
+    }
+}

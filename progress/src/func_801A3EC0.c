@@ -4,7 +4,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern s16 gFadeMode;
-extern s32 D_80162D70;
+extern s32 eventMenuDoneCallback;
 extern s8 D_800E8835;
 extern s32 * gEventTimer;
 void func_801A3CA8(void);
@@ -15,7 +15,7 @@ M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
 
 void func_801A3EC0(void) {
     if (gFadeMode == -4) {
-        D_80162D70 = &func_801A3CA8;
+        eventMenuDoneCallback = &func_801A3CA8;
         D_800E8835 = 2;
         func_8000BFE8();
         func_800017B4(0x4000, 0x4FFF);

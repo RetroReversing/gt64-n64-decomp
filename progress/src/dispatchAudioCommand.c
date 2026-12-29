@@ -6,7 +6,7 @@ typedef s32 M2C_UNK;
 
 M2C_UNK func_80005CEC();
 M2C_UNK func_80005DF0();
-M2C_UNK func_80005F74(u16);
+M2C_UNK loadEventRecord(u16);
 M2C_UNK func_80006094(u16);
 M2C_UNK func_8000666C(u16);
 M2C_UNK func_8000677C();
@@ -32,7 +32,7 @@ s16 dispatchAudioCommand(s16 *arg0) {
         func_80005DF0();
         break;
     case 3:
-        func_80005F74(D_800E886C);
+        loadEventRecord(D_800E886C);
         break;
     case 4:
         func_80006094(D_800E886C);

@@ -10,7 +10,7 @@ typedef struct State {
 extern State *gEventTimer;
 extern void (*D_80162D0C)(void);
 extern s16 D_80162CA2;
-void func_801A2760(s16 *, u8);
+void moveMenuCursor(s16 *, u8);
 s32 pollEventMenuInput(s32);
 void *eventTimerAdd(void (*)(void), u32, s32);
 void func_801A34E8(void);
@@ -22,7 +22,7 @@ void func_801A31FC(void);
 void func_801A33E8(void) {
     s32 result;
 
-    func_801A2760(&D_80162CA2, 1);
+    moveMenuCursor(&D_80162CA2, 1);
     result = pollEventMenuInput(0);
     if (result > 0) {
         gEventTimer->first = 0x4200;

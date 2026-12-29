@@ -7,7 +7,7 @@ extern P *gTimerTarget;
 extern E D_8015FD98[];
 extern u16 D_800F1410[];
 extern u8 D_801C11A3[];
-void func_801A2668(void *, u8, u8);
+void navigateMenuCursor(void *, u8, u8);
 void func_801A2520(void *, u8, u8);
 void drawEventTimerStandings(s32, s32, s32);
 void sfxStart(s32, s32, s32);
@@ -20,7 +20,7 @@ void func_801B1708(void);
     s32 index;
 
     index = gEventTimer->unk22 - 1;
-    func_801A2668(&gEventTimer->unk140, gEventTimer->unk143, index);
+    navigateMenuCursor(&gEventTimer->unk140, gEventTimer->unk143, index);
     if (gEventTimer->unk140 - 2 >= 0) {
         func_801A2520(&(&gEventTimer->unk120)[gEventTimer->unk140 - 2], D_801C11A3[(gEventTimer->unk140 - 2) << 2], index);
     }

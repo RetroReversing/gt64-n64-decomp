@@ -1,4 +1,4 @@
-/* fitted from the matched look-alike func_8002C13C (99% similar) by autopilot */
+/* fitted from the matched look-alike eventTimerTickDelay (99% similar) by autopilot */
 s32 sfxStart();
 s32 guRandom();
 extern void *gEventTimer;

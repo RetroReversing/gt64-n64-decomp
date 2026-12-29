@@ -1,0 +1,33 @@
+s32 func_80026DEC(void *, u16);
+s32 func_800276E4(void *);
+s32 func_80027DE0(void *);
+s32 updateEventTimerMotion(void *);
+void *getActorSlot(s16);
+s32 setEventActorSpeed(void *, f32);
+s32 func_80032338(void *, f32);
+s32 setActorRenderMode(void *, s32);
+s32 applyEventTimerMode(void *, s32);
+s32 runActorControlStep(void *, f32, f32, s32);
+extern void *gEventTimer;
+extern u8 gTimerPathEntries[];
+
+/* Sets up the current track path entry, gives its actor the event mode and speed, then starts the actor's control step. */ void eventTimerStartPathActor(void) {
+    f32 speed;
+    void *pathEntry;
+    void *actor;
+
+    pathEntry = (*(u16 *)((u8 *)gEventTimer + 0x22) * 0xA8) - 0xA8 + gTimerPathEntries;
+    func_80027DE0(pathEntry);
+    func_80026DEC(pathEntry, *(u16 *)((u8 *)pathEntry + 0xC));
+    func_800276E4(pathEntry);
+    actor = getActorSlot((s16) *(u16 *)((u8 *)gEventTimer + 0x22));
+    *(u8 *)((u8 *)gEventTimer + 0x119) = (u8) (*(u8 *)((u8 *)gEventTimer + 0x119) | 0x40);
+    applyEventTimerMode(actor, 0x20000006);
+    setEventActorSpeed(actor, *(f32 *)((u8 *)pathEntry + 0x54));
+    func_80032338(actor, *(f32 *)((u8 *)pathEntry + 0x54));
+    setActorRenderMode(actor, 0x60000000);
+    updateEventTimerMotion(pathEntry);
+    *(f64 *)((u8 *)actor + 0x1E8) = (f64) *(f32 *)((u8 *)pathEntry + 0x54);
+    speed = *(f32 *)((u8 *)gEventTimer + 0x64);
+    runActorControlStep(actor, speed, speed, *(u16 *)((u8 *)gEventTimer + 0x22) - 1);
+}

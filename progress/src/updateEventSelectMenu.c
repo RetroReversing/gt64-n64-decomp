@@ -9,7 +9,7 @@ extern EventTimerObj *gEventTimer;
 extern u16 gEventMenuSel;
 extern void (*gEventMenuNext)(void);
 
-void func_801A2760(void *, u8);
+void moveMenuCursor(void *, u8);
 s32 pollEventMenuInput(s32);
 void func_801A32A4(void);
 void func_801A3354(void);
@@ -27,7 +27,7 @@ void func_801A6254(void);
 void updateEventSelectMenu(void) {
     s32 sel;
 
-    func_801A2760(&gEventMenuSel, 4);
+    moveMenuCursor(&gEventMenuSel, 4);
     sel = pollEventMenuInput(0);
     if (sel > 0) {
         gEventTimer->menuParam158 = 0x4100;

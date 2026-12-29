@@ -5,7 +5,7 @@ void initSystemThreads(s32, u8);
 void func_800086E0(void);
 void debugDumpTaskList(void);
 void osCreateMesgQueue(void *, s32, s32);
-s32 func_800009DC(void);
+s32 debugSpriteEditTick(void);
 s32 func_80000E18(void);
 s32 func_80001280(void);
 s32 func_8000152C(void);
@@ -144,7 +144,7 @@ extern u8 D_8011A595;
                     func_80000E18();
                     break;
                 case 2:
-                    func_800009DC();
+                    debugSpriteEditTick();
                     D_8011A595 |= 0x80;
                     break;
                 }

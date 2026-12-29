@@ -74,7 +74,7 @@ void *alHeapDBAlloc(u8 *, s32, ALHeap *, s32, s32);
 s32 alSynAllocVoice(void *, VoiceEntry *, ALVoiceConfig *);
 s32 relocateSampleBank(s32, s32);
 s32 func_800471C8(ChanEntry *);
-s32 func_800474F0(s32, ALSynConfig *, s32, OutConfig *, s32, s32, s32);
+s32 audioInitSystem(s32, ALSynConfig *, s32, OutConfig *, s32, s32, s32);
 void audioUpdate(void);
 
 extern s32 osTvType;
@@ -133,7 +133,7 @@ s32 audioInit(AudioInitConfig *cfg) {
     outCfg.b = cfg->m38;
     outCfg.c = cfg->m34;
 
-    func_800474F0(cfg->m04, &synCfg, cfg->outputRate, &outCfg, cfg->m3C, cfg->m40, gAudioFrameRate);
+    audioInitSystem(cfg->m04, &synCfg, cfg->outputRate, &outCfg, cfg->m3C, cfg->m40, gAudioFrameRate);
     relocateSampleBank(cfg->m14, cfg->m18);
     func_800454BC(3, 0x7FFF);
 

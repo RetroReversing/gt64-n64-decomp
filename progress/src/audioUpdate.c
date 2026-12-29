@@ -38,7 +38,7 @@ extern Rec *gAudioChannels;
 extern void alSynSetFXMix(s32 *, s32, s32);
 extern void alSynStopVoice(s32 *, s32);
 extern s32 func_800448F0(Rec *, s32);
-extern s32 func_80045FD8(Rec *, s32);
+extern s32 audioUpdateVoice(Rec *, s32);
 extern void updateVoiceVolumeAndPan(Rec *, s32, s16);
 extern void audioUpdateVoicePitch(Rec *, s32);
 extern void updateChannelEnvelope(Rec *);
@@ -62,7 +62,7 @@ extern void func_80046D28(Rec *);
             channel->m0 += channel->mB8;
             if (channel->mBC != 0x7FFF) {
                 while (channel->mC < channel->m0 && channel->m58 != 0) {
-                    func_80045FD8(channel, voiceIdx);
+                    audioUpdateVoice(channel, voiceIdx);
                 }
             }
             if (channel->m58 == 0) {

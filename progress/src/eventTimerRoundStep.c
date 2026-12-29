@@ -23,7 +23,7 @@ extern s16 gTimerCompletedMask;
 void *eventTimerAdd(Callback, u32, s32);
 s32 updateEventCamera(void);
 s32 func_800173EC(void);
-void func_80017D5C(void);
+void updateEventRaceState(void);
 void func_80018020(void);
 void func_8001817C(void);
 void func_800224CC(void);
@@ -62,7 +62,7 @@ void func_8002B1B4(void);
     {
         s32 completedBit = gTimerCompletedMask >> (gEventTimer->index - 1);
         if (completedBit & 1) {
-            gEventTimer->update = func_80017D5C;
+            gEventTimer->update = updateEventRaceState;
         }
     }
 }

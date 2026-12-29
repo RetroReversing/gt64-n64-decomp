@@ -49,7 +49,7 @@ void func_8002E0A0(f64, f64, f64, f64);
 f64 wrapAngle360(f64);
 f64 updateRumbleState(f64, u16);
 void func_8003837C(Car *, s16);
-void func_800383F0(Car *, s16, f32);
+void updateWobbleOutputs(Car *, s16, f32);
 void updateCameraOrbit(f64, f64);
 void func_80038C00(f64, f64);
 f32 findClearCameraHeading(f64, f64, s32, s32);
@@ -179,7 +179,7 @@ void func_80039AA4(Car *arg0) {
         default:
             break;
         }
-        func_800383F0(arg0, mask, sp3C);
+        updateWobbleOutputs(arg0, mask, sp3C);
         func_8003837C(arg0, mask);
         gEventTimer->f120 += gEventTimer->f40 - D_80165318;
         gEventTimer->f130 += gEventTimer->f50 - D_80165368;

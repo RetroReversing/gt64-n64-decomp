@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK updateLapCounter(M2C_UNK);                     /* extern */
-s32 func_80015504();                                /* extern */
+s32 findTargetTrackEntry();                                /* extern */
 M2C_UNK updateRacePosition(s32, u16);                    /* extern */
 extern void *gEventTimer;
 extern void *gTimerTarget;
@@ -22,5 +22,5 @@ void func_8001D47C(void) {
     gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
     updateLapCounter(0);
     updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(gTimerTarget, u16 *, 0x16A));
-    M2C_FIELD(gTimerTarget, s32 *, 0x108) = func_80015504();
+    M2C_FIELD(gTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
 }

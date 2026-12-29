@@ -1,5 +1,5 @@
 /* fitted from the matched look-alike func_80003A0C (93% similar) by autopilot */
-extern s32 func_80001854(void *, void *);
+extern s32 setEventTimerState(void *, void *);
 extern s32 dmaRomChunk(s32, void *, s32);
 extern s32 func_80001B00(s32);
 extern s32 func_800021C0(s32);
@@ -32,6 +32,6 @@ D_800E8834 = 2;
         func_80001B00(t);
     }
     D_80114538 = 0;
-    func_80001854(&func_800018A8, &func_800039CC);
+    setEventTimerState(&func_800018A8, &func_800039CC);
     *(s32 *)((u8 *)gEventTimer + 0x1C) = 2;
 }

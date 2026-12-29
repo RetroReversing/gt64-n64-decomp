@@ -35,11 +35,12 @@ int sprintf(char *, const char *, ...);
 
 void func_8001167C(void) {
     const LocalizedText *entry;
+    u16 locale;
+    u8 row;
 
     if (D_800E884E == 3) {
         LongLabelMap map = D_8008E744;
-        u16 locale = gTextLanguage;
-        u8 row;
+        locale = gTextLanguage;
 
         switch (locale) {
         case 0:
@@ -63,10 +64,9 @@ void func_8001167C(void) {
         queueTextDraw(entry->text, entry->x, entry->y, 19, 0);
     } else {
         ShortLabelMap map = D_8008E74C;
-        u16 locale = gTextLanguage;
         s32 selection = D_8015FD84;
-        u8 row;
 
+        locale = gTextLanguage;
         entry = &gEventLabelTable[35][locale];
         queueTextDraw(entry->text, entry->x, entry->y, 19, 0);
         row = map.rows[selection];

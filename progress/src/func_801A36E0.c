@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(e,t,o) (*(t)((s8 *)(e) + (o)))
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_801A2760(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK moveMenuCursor(M2C_UNK, M2C_UNK);            /* extern */
 s32 pollEventMenuInput(M2C_UNK);                         /* extern */
 
 void func_801A36E0(void) {
     s32 temp_v0;
 
-    func_801A2760(D_80162CA4, 1);
+    moveMenuCursor(D_80162CA4, 1);
     temp_v0 = pollEventMenuInput(0);
     if (temp_v0 > 0) {
         M2C_FIELD(gEventTimer, s16 *, 0x158) = 0x4300;

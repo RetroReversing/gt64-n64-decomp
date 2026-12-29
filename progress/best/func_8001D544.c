@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 extern s32 gTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
-M2C_UNK * func_80015504(void);
+M2C_UNK * findTargetTrackEntry(void);
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 s32 eventTimerFindSlot();                                /* extern */
 s16 updateLapCounter(M2C_UNK);                         /* extern */
@@ -89,7 +89,7 @@ void func_8001D544(void) {
     if (M2C_FIELD(M2C_FIELD(gTimerTarget, M2C_UNK **, 0xC), u8 *, 0x123) != 0) {
         M2C_FIELD(gEventTimer, void (**)(void), 0) = armEventTimer;
     }
-    M2C_FIELD(gTimerTarget, s32 **, 0x108) = func_80015504();
+    M2C_FIELD(gTimerTarget, s32 **, 0x108) = findTargetTrackEntry();
 }
 
 

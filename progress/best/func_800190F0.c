@@ -17,7 +17,7 @@ void func_8001901C(s16 *);
 void eventTimerTickRow(s16);
 void drawLapTimeRows(s16);
 void func_8002B1B4(void);
-void func_80018E98(void);
+void eventTimerFinishPlayer(void);
 void eventTimerUpdate(void);
 
 void func_800190F0(void) {
@@ -27,7 +27,7 @@ void func_800190F0(void) {
         gTimerCompletedMask |= 0x4000;
         func_8001901C(&gTimerCompletedMask);
         p = gEventTimer;
-        p->callback = func_80018E98;
+        p->callback = eventTimerFinishPlayer;
     } else if ((gTimerCompletedMask >> (gEventTimer->index - 1)) & 1) {
         func_8001901C(&gTimerCompletedMask);
         gEventTimer->callback = eventTimerUpdate;

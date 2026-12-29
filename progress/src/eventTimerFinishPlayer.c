@@ -1,0 +1,44 @@
+typedef void (*StateUpdate)(void);
+
+typedef struct State State;
+struct State {
+    StateUpdate update;
+    u8 pad04[8];
+    State *other;
+    u8 pad10[0xC];
+    s32 delay;
+    u8 pad20[2];
+    u16 player;
+    u8 pad24[0xFD];
+    u8 flags;
+    u8 pad122[0x42];
+    f32 heading;
+    f32 value;
+    s16 limit;
+};
+
+extern State *gEventTimer;
+extern State *gTimerTarget;
+extern s16 gTimerCompletedMask;
+extern void eventTimerResetRaceState(void);
+extern void func_80018FA8(void);
+extern s16 func_800434D8(s16);
+extern s32 func_80044734(s32, s16);
+
+void eventTimerFinishPlayer(void) {
+    s32 index;
+
+    gTimerTarget = gEventTimer->other;
+    gTimerTarget->other->flags |= gEventTimer->player;
+    gTimerCompletedMask &= ~gEventTimer->player;
+    gEventTimer->delay = 0xEA60;
+    gEventTimer->heading = 180.0f;
+    gEventTimer->limit = 0x40;
+    gEventTimer->value = 64.0f;
+    index = gEventTimer->player - 1;
+    func_800434D8(index);
+    func_80044734(1, (s16)index);
+    eventTimerResetRaceState();
+    func_80018FA8();
+    gEventTimer->update = func_80018FA8;
+}

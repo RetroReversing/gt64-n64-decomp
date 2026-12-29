@@ -19,7 +19,7 @@ extern void *gTimerTarget;
 extern s16 gRaceLapCount;
 extern s16 D_8015FD18;
 extern void startEventTimerDisplay(void);
-extern void func_80018E98(void);
+extern void eventTimerFinishPlayer(void);
 extern void func_80019014(void);
 extern void func_8001909C(void);
 extern void func_80028CD8(void);
@@ -30,7 +30,7 @@ extern void func_80028CD8(void);
     if (eventTimerCountdownDone() != 0) {
         M2C_FIELD(gTimerTarget, StateUpdate *, 0x14) = func_80028CD8;
         M2C_FIELD(gTimerTarget, u16 *, 0x20) |= 0x8000;
-        M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_80018E98;
+        M2C_FIELD(gEventTimer, StateUpdate *, 0) = eventTimerFinishPlayer;
     } else if (D_8015FD18 < 0) {
         if (eventTimerAdd(&startEventTimerDisplay, 0xFFF0, 1) != 0) {
             M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_80019014;

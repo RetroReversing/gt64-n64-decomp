@@ -26,9 +26,9 @@ typedef struct AmInfo_s { s16 *data; s16 frameSamples; s16 pad6; AmScTask task; 
 typedef struct { s32 w[6]; } AmQ;
 typedef struct { s32 w[0x6C]; } AmThread;
 typedef struct { AmCmd *ACMDList[2]; AmInfo *audioInfo[3]; s32 pad14; AmThread thread; AmQ audioFrameMsgQ; void *audioFrameMsgBuf[8]; AmQ audioReplyMsgQ; void *audioReplyMsgBuf[8]; s32 g[20]; } AMAudioMgr;
-extern AMAudioMgr D_8019C6D8;
+extern AMAudioMgr gAudioBufs;
 extern u32 D_8019E96C;
-extern u32 D_8019E970;
+extern u32 gAudioSamplesPerFrame;
 extern u32 D_800A8178;
 extern u8 func_8005C9D0[];
 extern u8 D_8005CAA0[];
@@ -40,7 +40,7 @@ s32 aiSetNextBuffer(void *, u32);
 u32 func_80050D60(void);
 AmCmd *alAudioFrame(AmCmd *, s32 *, s16 *, s32);
 AmQ *func_80007AB8(void);
-void func_80047EFC(void);
+void audioDmaReclaimBuffers(void);
 
 /* Renders one audio frame into the given buffer (sized to the DMA headroom), queues it as a ucode task for the audio thread, and flips the double-buffered command list. */
 u32 queueAudioFrameTask(AmInfo *frameInfo, AmInfo *prevInfo) {
@@ -50,24 +50,24 @@ u32 queueAudioFrameTask(AmInfo *frameInfo, AmInfo *prevInfo) {
     s32 samplesLeft = 0;
     AmScTask *task;
 
-    func_80047EFC();
+    audioDmaReclaimBuffers();
     outPhys = (s16 *) osVirtualToPhysical(frameInfo->data);
     if (prevInfo)
         aiSetNextBuffer(prevInfo->data, prevInfo->frameSamples << 2);
     samplesLeft = func_80050D60() >> 2;
-    frameInfo->frameSamples = (D_8019E970 - samplesLeft + 0x100) & ~0xF;
+    frameInfo->frameSamples = (gAudioSamplesPerFrame - samplesLeft + 0x100) & ~0xF;
     if (frameInfo->frameSamples < D_8019E96C)
         frameInfo->frameSamples = D_8019E96C;
-    cmdEnd = alAudioFrame(D_8019C6D8.ACMDList[D_800A8178], &cmdBytes, outPhys, frameInfo->frameSamples);
+    cmdEnd = alAudioFrame(gAudioBufs.ACMDList[D_800A8178], &cmdBytes, outPhys, frameInfo->frameSamples);
     if (cmdBytes == 0)
         return 0;
     task = &frameInfo->task;
     task->next = 0;
-    task->msgQ = &D_8019C6D8.audioReplyMsgQ;
+    task->msgQ = &gAudioBufs.audioReplyMsgQ;
     task->msg = (void *) &frameInfo->msg;
     task->flags = 2;
-    task->t.data_ptr = (u64 *) D_8019C6D8.ACMDList[D_800A8178];
-    task->t.data_size = (cmdEnd - D_8019C6D8.ACMDList[D_800A8178]) * sizeof(AmCmd);
+    task->t.data_ptr = (u64 *) gAudioBufs.ACMDList[D_800A8178];
+    task->t.data_size = (cmdEnd - gAudioBufs.ACMDList[D_800A8178]) * sizeof(AmCmd);
     task->t.type = 2;
     task->t.ucode_boot = (u64 *) func_8005C9D0;
     task->t.ucode_boot_size = ((s32) D_8005CAA0 - (s32) func_8005C9D0);

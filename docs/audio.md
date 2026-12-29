@@ -37,7 +37,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80047B20` | `func_80047B20` |  | Calls alAudioFrame | Not matched yet |
 | `0x80047D20` | `func_80047D20` |  | Calls alLink, alUnlink | Not matched yet |
 | `0x80047EC4` | [initAudioDmaList](../src/main/initAudioDmaList.c "[[initAudioDmaList]]") |  | Its name | Matched C |
-| `0x80047EFC` | [func\_80047EFC](../src/main/func_80047EFC.c "[[func_80047EFC]]") |  | Calls alLink, alUnlink | Matched C |
+| `0x80047EFC` | `func_80047EFC` |  | Calls alLink, alUnlink | Matched C |
 | `0x80050CB0` | [aiSetNextBuffer](../src/main/aiSetNextBuffer.c "[[aiSetNextBuffer]]") |  | Calls func_80057C50 | Matched C |
 
 ## Library functions

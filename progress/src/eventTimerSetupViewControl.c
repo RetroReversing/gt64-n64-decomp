@@ -40,14 +40,14 @@ M2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8015FDF8;
 extern M2C_UNK gEventTimerTexts;
 extern M2C_UNK func_80013DC4;
-extern M2C_UNK func_800206EC;
+extern M2C_UNK setupConPaneEventTimer;
 extern M2C_UNK eventTimerSetupCarNavi;
 extern M2C_UNK initEventBackground;
 
 /* Sets up the VIEW CONTROL event timer phase: writes its label, registers the three phase callbacks, and resets the camera state. */ void eventTimerSetupViewControl(void) {
     sprintf(&gEventTimer->pad2[2], "VIEW CONTROL");
     gTimerTarget = gEventTimer->inner;
-    eventTimerAdd(&func_800206EC, 0x1410, 1);
+    eventTimerAdd(&setupConPaneEventTimer, 0x1410, 1);
     eventTimerAdd(&eventTimerSetupCarNavi, 0x1420, 1);
     eventTimerAdd(&initEventBackground, 0x1810, 1);
     gEventTimer->index = 1;

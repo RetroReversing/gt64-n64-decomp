@@ -18,7 +18,7 @@ void func_801A2F2C(void);
 
 extern u16 D_800E8870, D_80162D78, D_80162CE8;
 extern s16 gEventMenuSel[16], D_80162CE0[2], D_80162CE4[2];
-extern s16 D_8015FD70[5], D_8015FD80[4], D_8015FD88[4], D_8015FD90[2];
+extern s16 D_8015FD70[5], D_8015FD80[4], eventOptionPos[4], D_8015FD90[2];
 extern s16 D_800DB3D8;
 extern u8 *D_801CB108;
 extern u8 D_801C03A0[];
@@ -61,9 +61,9 @@ void func_801A2B88(void) {
     D_8015FD80[1] = 0;
     D_8015FD80[2] = 0;
     D_8015FD80[3] = 1;
-    D_8015FD88[0] = 0;
-    D_8015FD88[2] = 9;
-    D_8015FD88[3] = 0;
+    eventOptionPos[0] = 0;
+    eventOptionPos[2] = 9;
+    eventOptionPos[3] = 0;
     D_8015FD90[0] = 1;
     D_8015FD90[1] = 0;
     D_8015FD70[0] = 0;

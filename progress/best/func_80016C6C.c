@@ -42,7 +42,7 @@ typedef struct {
     s16 mode;
 } EventState;
 
-s32 *func_80015504(void);
+s32 *findTargetTrackEntry(void);
 s32 updateEventCamera(void);
 s16 findNearestTrackPoint(void *);
 f32 sinRadians(f32);
@@ -147,7 +147,7 @@ void func_80016C6C(void) {
         gEventTimer->trackPoint = point;
         camera->field56 = gTimerTarget->field16A;
         gEventTimer->field64 = (f32)((f64)*(f32 *)((u8 *)buildCameraOutput(camera) + 0xF0) + D_800AACF0);
-        gTimerTarget->trackData = func_80015504();
+        gTimerTarget->trackData = findTargetTrackEntry();
         return;
     }
     updateEventCamera();

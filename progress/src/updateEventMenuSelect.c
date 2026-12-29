@@ -1,15 +1,15 @@
 extern u8 *gEventTimer;
 extern u8 D_801CB428[];
-void func_801A2668(s16 *, u8, u8);
+void navigateMenuCursor(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
 void updateEventConfirm(void);
-void func_801B437C(void);
+void updateEventMenuInput(void);
 
 void updateEventMenuSelect(void) {
     u8 *p = gEventTimer + 0x120;
     s32 res;
 
-    func_801A2668((s16 *)(gEventTimer + 0x14A), 3, p[3]);
+    navigateMenuCursor((s16 *)(gEventTimer + 0x14A), 3, p[3]);
     res = pollEventMenuInput(*(u16 *)(p + 2));
     if (res > 0) {
         if (D_801CB428[*(s16 *)(gEventTimer + 0x14A)] == 0) {
@@ -18,6 +18,6 @@ void updateEventMenuSelect(void) {
         }
     } else if (res < 0) {
         *(s16 *)(gEventTimer + 0x14A) = -1;
-        *(void **)gEventTimer = func_801B437C;
+        *(void **)gEventTimer = updateEventMenuInput;
     }
 }

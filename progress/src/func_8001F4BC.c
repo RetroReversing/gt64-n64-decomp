@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80015504();                                /* extern */
+s32 findTargetTrackEntry();                                /* extern */
 extern void *gEventTimer;
 extern void *gTimerTarget;
 
 void func_8001F4BC(void) {
     gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
-    M2C_FIELD(gTimerTarget, s32 *, 0x108) = func_80015504();
+    M2C_FIELD(gTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
 }

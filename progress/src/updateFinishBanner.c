@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK queueTextDraw(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32);
-s32 func_80015504();
+s32 findTargetTrackEntry();
 M2C_UNK func_8001E7A4(void *);
 
 typedef struct EventTimerNode {
@@ -48,7 +48,7 @@ void updateFinishBanner(void) {
     gTimerTarget = gEventTimer->child;
     queueTextDraw("FINISH!!", 0x60, 0x94, 6, 3);
     func_8001E7A4(gTimerTarget);
-    gTimerTarget->unk108 = func_80015504();
+    gTimerTarget->unk108 = findTargetTrackEntry();
     gTimerTarget->unk10C = gEventTimer->unk64;
     gTimerTarget->unk110 = gEventTimer->unk5C;
     gEventTimer->timer -= 0x14D;

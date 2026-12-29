@@ -5,7 +5,7 @@ extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void func_80001854(void (*)(void), void (*)(void));
+void setEventTimerState(void (*)(void), void (*)(void));
 void func_801A2B50(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
@@ -22,19 +22,19 @@ void func_801B4ACC(void) {
     if (*q == 0) {
         *(s16 *)((u8 *)gEventTimer + 0x14C) = 6;
         *(s16 *)((u8 *)gEventTimer + 0x14C) = 8;
-        func_80001854(func_801B2F94, func_801B506C);
+        setEventTimerState(func_801B2F94, func_801B506C);
     } else if (*q < 0) {
         switch (*q) {
         case -1:
             *(s16 *)((u8 *)gEventTimer + 0x14C) = 3;
-            func_80001854(func_801B2F94, func_801B506C);
+            setEventTimerState(func_801B2F94, func_801B506C);
             break;
         case -2:
             gEventTimer->unk0 = func_801B48D8;
             break;
         default:
             *(s16 *)((u8 *)gEventTimer + 0x14C) = 7;
-            func_80001854(func_801B2F94, func_801B506C);
+            setEventTimerState(func_801B2F94, func_801B506C);
             break;
         }
     }

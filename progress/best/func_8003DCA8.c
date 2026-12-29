@@ -33,7 +33,7 @@ void *getActorSlot(s16); /* matched callee */
 void func_80032E7C(void *); /* matched callee */
 M2C_UNK resetPositionState(s8 *, M2C_UNK, u16 *, s16 *); /* extern */
 M2C_UNK resetSceneGroup(s8 *, u16);                   /* extern */
-M2C_UNK func_80042BAC(s16, s16);                    /* extern */
+M2C_UNK startSlotMode(s16, s16);                    /* extern */
 M2C_UNK func_800435D4(s16);                         /* extern */
 M2C_UNK func_8004464C(s16);                         /* extern */
 extern M2C_UNK D_80093660;
@@ -135,7 +135,7 @@ void func_8003DCA8(void) {
     func_80032E7C(temp_v0);
     func_80036310((u8 *) temp_v0);
     sp28 = (u16 *) unksp2E;
-    func_80042BAC(unksp2E, M2C_FIELD(temp_v0, s16 *, 0x2D2));
+    startSlotMode(unksp2E, M2C_FIELD(temp_v0, s16 *, 0x2D2));
     func_800435D4((s16) sp28);
     func_8004464C((s16) sp28);
     temp_s0 = ((M2C_FIELD(gEventTimer, s32 *, 0x10) * 0x10) & 0xFFF) + 0x1000;

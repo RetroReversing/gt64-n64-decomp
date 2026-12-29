@@ -25,7 +25,7 @@ extern s32 D_800F1448;
 extern s16 gEventType;
 extern u32 D_800F1318;
 extern u16 D_800F1410[];
-void func_801A2668(s16 *, u8, u8);
+void navigateMenuCursor(s16 *, u8, u8);
 void func_801A2520(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
 void drawEventTimerMenu(s32, s32);
@@ -46,7 +46,7 @@ void updateOptionRow(void);
 
     gTimerTarget = gEventTimer->child;
     if (*(u16 *)(gTimerTarget + 0x120) != 0xff) {
-        func_801A2668(&gEventTimer->row, (u8)gEventTimer->maxrow, (u8)controller);
+        navigateMenuCursor(&gEventTimer->row, (u8)gEventTimer->maxrow, (u8)controller);
         if (gEventTimer->row == 0) {
             func_801A2520(&gEventTimer->values[0], 1, (u8)controller);
         }

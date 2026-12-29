@@ -51,7 +51,7 @@ extern f32 D_800919C0[];
 extern f32 D_80091A10[];
 extern f32 D_80091A60[];
 extern u16 gEventPhase;
-void func_80028EDC(void);
+void eventTimerStartPathActor(void);
 
 void func_8002B1B4(void) {
     RaceEntry2B1B4 *entry;
@@ -82,7 +82,7 @@ void func_8002B1B4(void) {
     quotient = 90.0 / (f64)(f32)((f64)entry->base58 - 200.0);
     entry->kind = 1;
     entry->value64 = (f32)quotient;
-    func_80028EDC();
+    eventTimerStartPathActor();
     gEventTimer->flags119 |= 0x80;
-    gEventTimer->update = func_80028EDC;
+    gEventTimer->update = eventTimerStartPathActor;
 }

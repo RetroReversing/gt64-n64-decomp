@@ -16,7 +16,7 @@ extern u8 D_801CB428[4];
 extern s16 D_801CB420;
 
 s32 func_801B3138(MenuRecord *);
-void func_801B35FC(void);
+void setupEventTimerHandlers(void);
 void func_801B3224(void);
 
 void func_801B34B8(void) {
@@ -37,7 +37,7 @@ void func_801B34B8(void) {
 
         D_801CB420 = 0;
         state = gEventTimer;
-        state->update = func_801B35FC;
+        state->update = setupEventTimerHandlers;
     } else if (mode < 0) {
         state = gEventTimer;
         state->update = func_801B3224;

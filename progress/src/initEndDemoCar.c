@@ -47,7 +47,7 @@ extern DemoRoot *gEventTimers;
 extern DemoCar gTimerPathEntries;
 void func_8001FAD4(void);
 void func_8002C964(void);
-void func_8002D698(void);
+void startDemoCarPath(void);
 void func_800367A8(void);
 void func_80036840(void);
 void func_800368D8(void);
@@ -93,5 +93,5 @@ void initTimerCarFromTarget(void);
     eventTimerAdd(initTimerCarFromTarget, taskBase + 6, 1);
     eventTimerAdd(initEventTimerShadow, taskBase + 7, 1);
     eventTimerAdd(func_8001FAD4, 0x1801, 1);
-    gEventTimer->update = func_8002D698;
+    gEventTimer->update = startDemoCarPath;
 }

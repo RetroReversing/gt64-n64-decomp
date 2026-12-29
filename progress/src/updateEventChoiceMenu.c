@@ -2,7 +2,7 @@ extern s16 D_8015FD98;
 extern s8 gEventMenuSel[];
 extern s8 D_80162CB0[];
 extern void *gEventTimer;
-void func_80001854(s32, s32);
+void setEventTimerState(s32, s32);
 void func_801A2610(s32, u8);
 s32 pollEventMenuInput(s32);
 s32 func_800017B4(u16, u16);
@@ -27,15 +27,15 @@ extern void (*D_80162D14)(void);
         *(s32 *)((s8 *)gEventTimer + 0x1C) = 0x3C;
         D_8015FD98 = *(s16 *)(gEventMenuSel + 0x10);
         if (*(s16 *)gEventMenuSel == 0) {
-            func_80001854((s32)func_801A4360, (s32)initEventSlotDeck);
+            setEventTimerState((s32)func_801A4360, (s32)initEventSlotDeck);
             return;
         }
         if (*(s16 *)gEventMenuSel == 2 && *(s16 *)(gEventMenuSel + 6) == 1) {
-            func_80001854((s32)func_801A4360, (s32)func_801A55AC);
+            setEventTimerState((s32)func_801A4360, (s32)func_801A55AC);
             return;
         }
         D_80162D14 = func_801A445C;
-        func_80001854((s32)func_801A4360, (s32)func_801A4520);
+        setEventTimerState((s32)func_801A4360, (s32)func_801A4520);
         return;
     }
     if (menuResult < 0) {

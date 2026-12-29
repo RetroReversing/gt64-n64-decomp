@@ -1,6 +1,6 @@
 /* identical to func_8001811C (matched), with its names changed by decompdecomp */
 void updateRacePosition(s32, u16);
-void func_80015DB8(void);
+void updateFinishCamera(void);
 void drawLapTimeRows(s16);
 
 typedef struct {
@@ -23,6 +23,6 @@ extern Inner *gTimerTarget;
 void func_800183A0(void) {
     gTimerTarget = gEventTimer->inner;
     updateRacePosition(gEventTimer->index - 1, gTimerTarget->mode);
-    func_80015DB8();
+    updateFinishCamera();
     drawLapTimeRows(gEventTimer->channel);
 }

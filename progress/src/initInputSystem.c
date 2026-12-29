@@ -1,6 +1,6 @@
 extern char D_800F1330[];
 extern char D_800F1348[];
-extern char D_800F1368[];
+extern char eepromQueue[];
 extern char D_800F1380[];
 extern s32 D_800F1384;
 typedef struct { u16 type; u8 status; u8 errnum; } ContStatus;
@@ -31,9 +31,9 @@ void osStartThread(void *);
     u8 connectedMask;
 
     osCreateMesgQueue(D_800F1330, D_800F1348, 8);
-    osCreateMesgQueue(D_800F1368, D_800F1380, 1);
-    osSetEventMesg(5, D_800F1368, D_800F1384);
-    osContInit(D_800F1368, &connectedMask, (ContStatus *) D_800F1388);
+    osCreateMesgQueue(eepromQueue, D_800F1380, 1);
+    osSetEventMesg(5, eepromQueue, D_800F1384);
+    osContInit(eepromQueue, &connectedMask, (ContStatus *) D_800F1388);
     D_800F1448 = 0;
     for (port = 0; port != 4; port++) {
         if ((connectedMask & (1 << port)) && !(D_800F1388[port].errnum & 8)) {
@@ -50,7 +50,7 @@ void osStartThread(void *);
         D_800F1410[port] = 0;
         D_800F1418[port] = 0;
     }
-    func_80043CB4(D_800F1368, connectedMask, (ContStatus *) D_800F1388, 0x75);
+    func_80043CB4(eepromQueue, connectedMask, (ContStatus *) D_800F1388, 0x75);
     osCreateThread(D_800F1458, 6, func_800083F8, 0, D_800F3608, 0x5A);
     osStartThread(D_800F1458);
 }

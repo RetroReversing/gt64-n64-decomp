@@ -23,7 +23,7 @@ extern u8 gTimerPathEntries[];
 
 s32 eventTimerFindSlot(void);
 s16 updateLapCounter(s32);
-s32 func_80015504(void);
+s32 findTargetTrackEntry(void);
 void updateRacePosition(s32, s32);
 void func_800290CC(s32, void *);
 void func_8001CE30(s32);
@@ -97,5 +97,5 @@ void func_8001CFC8(void) {
         D_8015FC66[FLD(GS, u16, 0x22)] = FLD(GS, s16, 0x162) - 1;
         FLD(GS, void *, 0) = func_8001D47C;
     }
-    FLD(PS, s32, 0x108) = func_80015504();
+    FLD(PS, s32, 0x108) = findTargetTrackEntry();
 }

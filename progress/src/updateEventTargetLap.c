@@ -7,7 +7,7 @@ extern s16 gRaceLapCount;
 extern s16 gLeaderLap;
 extern u8 gTimerPathEntries[];
 
-void *func_80015504(void);
+void *findTargetTrackEntry(void);
 s32 updateLapCounter(s32);
 void updateRacePosition(s32, s32);
 void func_800290CC(s32, void *);
@@ -39,5 +39,5 @@ void updateEventTargetLap(void) {
     if (FIELD(FIELD(gTimerTarget, void *, 0xC), u8, 0x123) != 0) {
         FIELD(gEventTimer, void *, 0) = func_8001DA78;
     }
-    FIELD(gTimerTarget, void *, 0x108) = func_80015504();
+    FIELD(gTimerTarget, void *, 0x108) = findTargetTrackEntry();
 }

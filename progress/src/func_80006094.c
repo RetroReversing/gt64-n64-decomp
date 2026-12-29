@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 void func_80043B90(void); /* matched callee */
 void func_80043BD0(void); /* matched callee */
-s32 func_80005F30(void *);                          /* extern */
-M2C_UNK func_80006160(void *, M2C_UNK *);           /* extern */
+s32 eventRecordChecksum(void *);                          /* extern */
+M2C_UNK packEventRecord(void *, M2C_UNK *);           /* extern */
 s32 eepromWriteBlocks(M2C_UNK *, u8, M2C_UNK *, M2C_UNK); /* extern */
 s32 osEepromProbe(M2C_UNK *);                       /* extern */
-extern M2C_UNK D_800EAB20;
-extern M2C_UNK D_800F1368;
+extern M2C_UNK eepromPackedBuf;
+extern M2C_UNK eepromQueue;
 extern void *gEventRecordBuf;
 
 s32 func_80006094(s32 arg0) {
@@ -32,17 +32,17 @@ s32 func_80006094(s32 arg0) {
     s32 sp1C;
 
     func_80043B90();
-    sp20 = osEepromProbe(&D_800F1368);
+    sp20 = osEepromProbe(&eepromQueue);
     func_80043BD0();
     if (sp20 != 2) {
         return 1;
     }
     sp24 = 0;
     arg0 *= 0x10;
-    M2C_FIELD(gEventRecordBuf, s32 *, 0x8C) = func_80005F30(gEventRecordBuf);
-    func_80006160(gEventRecordBuf, &D_800EAB20);
+    M2C_FIELD(gEventRecordBuf, s32 *, 0x8C) = eventRecordChecksum(gEventRecordBuf);
+    packEventRecord(gEventRecordBuf, &eepromPackedBuf);
     func_80043B90();
-    sp1C = eepromWriteBlocks(&D_800F1368, (u8) arg0, &D_800EAB20, 0x78);
+    sp1C = eepromWriteBlocks(&eepromQueue, (u8) arg0, &eepromPackedBuf, 0x78);
     func_80043BD0();
     if (sp1C == 8) {
         sp24 = 1;

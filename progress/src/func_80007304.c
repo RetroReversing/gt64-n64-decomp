@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-s32 func_80006D34();
+s32 eventTimerDrawResultList();
 s32 queueDrawRecord();
 s32 osSendMesg();
 extern u16 gTextLanguage;
@@ -24,7 +24,7 @@ void func_80007304(void) {
  else if (temp_v1 < 0) {
         *(s32 **)gEventTimer = &func_80006C84;
     }
-    func_80006D34((s16) (-1 - *(s16 *)(temp_a1 + 0x26)), temp_a1);
+    eventTimerDrawResultList((s16) (-1 - *(s16 *)(temp_a1 + 0x26)), temp_a1);
     temp_v0 = (u8 *)gEventLabelTable + (gTextLanguage * 8);
 
 queueDrawRecord(*(int *) ((char *) ((gTextLanguage * 8) + (char *) (&gEventLabelTable)) + 0x990), *(short *) ((char *) ((gTextLanguage * 8) + (char *) (&gEventLabelTable)) + 0x994), 204, 0, 0);

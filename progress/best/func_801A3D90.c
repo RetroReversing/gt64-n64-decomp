@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801A2760();
+void moveMenuCursor();
 extern char D_80162CA8[];
 extern char D_801A3E24[];
 extern char func_801A31FC[];
@@ -28,7 +28,7 @@ void func_801A3D90(s32 arg0, s32 arg1, void *arg2) {
     temp_v0 = M2C_FIELD(arg2, s16 *, 0x162);
     if (temp_v0 == 0) {
         M2C_FIELD(arg2, s16 *, 0x160) = 1;
-        func_801A2760(&D_80162CA8, *(u8 *)0x80162CE9);
+        moveMenuCursor(&D_80162CA8, *(u8 *)0x80162CE9);
         return;
     }
     if (temp_v0 > 0) {

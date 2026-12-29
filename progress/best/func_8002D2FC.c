@@ -51,7 +51,7 @@ extern DemoRoot *D_801608E4;
 extern DemoCar gTimerPathEntries[2];
 void func_8001F4BC(void);
 void func_8002C964(void);
-void func_8002D698(void);
+void startDemoCarPath(void);
 void func_800367A8(void);
 void func_80036840(void);
 void func_800368D8(void);
@@ -100,5 +100,5 @@ void func_8002D2FC(void) {
     eventTimerAdd(initTimerCarFromTarget, temp_s0 + 6, 1);
     eventTimerAdd(initEventTimerShadow, temp_s0 + 7, 1);
     eventTimerAdd(func_8001F4BC, temp_s0 + 0xF, 1);
-    gEventTimer->update = func_8002D698;
+    gEventTimer->update = startDemoCarPath;
 }

@@ -21,7 +21,7 @@ void func_80008FBC(void);
 s32 loadStageSegments(s32);
 void func_80031B48(s32);
 void func_80044734(s32, s32);
-void func_80001854(s32, s32);
+void setEventTimerState(s32, s32);
 
 /* Loads the event stage: DMAs the common chunk and the stage's segment table entries, loads stage segments, resets the mode flags, and registers the stage tasks. */ void loadEventStage(void) {
     s32 tableIndex;
@@ -52,7 +52,7 @@ D_800E883C = dmaResult;
     func_80031B48(0);
     func_80044734(0, 0);
     func_80044734(0, 1);
-    func_80001854((s32)func_800018A8, (s32)func_800045E8);
+    setEventTimerState((s32)func_800018A8, (s32)func_800045E8);
     *(s32 *)((u8 *)gEventTimer + 0x1C) = 8;
 }
 

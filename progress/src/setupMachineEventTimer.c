@@ -12,7 +12,7 @@ extern u8 func_800220C0[];
 extern u8 setupEventTimerDisplay[];
 extern u8 updateEventActor[];
 
-void setupMachineEventTimer(void) {
+/* Sets up the machine event timer: labels it MACHINE, registers its view control, display and actor tasks, copies the saved block, and installs updateEventActor as its per-frame update. */ void setupMachineEventTimer(void) {
     *(s16 *)(gEventTimer + 0x22) = 1;
     sprintf((char *)(gEventTimer + 0x26), "MACHINE");
     eventTimerAdd(eventTimerSetupViewControl, (*(s32 *)(gEventTimer + 0x10) & 0xF) + 0x10E0, 1);

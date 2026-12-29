@@ -21,8 +21,8 @@ typedef struct MenuTextEntry {
     u8 pad04[4];
 } MenuTextEntry;
 
-void func_801A2668(s16 *, u8, u8);
-void func_80006D34(s16);
+void navigateMenuCursor(s16 *, u8, u8);
+void eventTimerDrawResultList(s16);
 void queueDrawRecord(const char *, s32, s32, u16, s16);
 void eventTimerMenuTick(void);
 void func_80007400(void);
@@ -40,8 +40,8 @@ extern s32 D_800EADA8[];
     MenuSelection *selection;
 
     selection = &payload->selection;
-    func_801A2668(&selection->index, 15, D_800E8885);
-    func_80006D34(selection->index);
+    navigateMenuCursor(&selection->index, 15, D_800E8885);
+    eventTimerDrawResultList(selection->index);
     if (payload->display > 0) {
         queueDrawRecord(D_80094180[gTextLanguage].text, 0x38, 0xCC, 0, 0);
         queueDrawRecord(D_80094198[gTextLanguage].text, 0x58, 0xD6, 0, 0);

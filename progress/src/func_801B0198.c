@@ -11,14 +11,14 @@ void func_801B0260(void);
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8000D104(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_801A2668(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK navigateMenuCursor(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 s32 pollEventMenuInput(M2C_UNK);                         /* extern */
 M2C_UNK func_801AE568();                            /* extern */
 
 void func_801B0198(void) {
     s32 temp_v0;
 
-    func_801A2668(&func_801CB118, 4, 0);
+    navigateMenuCursor(&func_801CB118, 4, 0);
     func_801AE568();
     temp_v0 = pollEventMenuInput(0);
     if ((temp_v0 > 0) || ((temp_v0 < 0) && (D_801CB118 == 3))) {

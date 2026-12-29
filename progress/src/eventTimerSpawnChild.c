@@ -1,0 +1,141 @@
+typedef union Transform64 {
+    s32 words[16];
+    s64 align;
+} Transform64;
+
+typedef struct SceneState {
+    u8 pad00[0x40];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 pad58[0x30];
+    Transform64 transform;
+} SceneState;
+
+typedef struct { s32 words[16]; } Block64;
+
+typedef struct SceneObject SceneObject;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} Offset;
+
+typedef union {
+    struct {
+        u8 pad00[8];
+        f64 offsetX;
+        f64 offsetY;
+        f64 offsetZ;
+        u8 pad20[0x10];
+        f64 x;
+        f64 y;
+        f64 z;
+        s16 selected;
+    } owner;
+    struct {
+        Block64 block;
+        u8 pad40[8];
+        const u8 *selectors;
+        u8 pad4C[4];
+        u32 firstMask;
+        u32 secondMask;
+        u8 pad58[8];
+        u8 perSlot[4];
+        u8 pad64[5];
+        u8 total;
+    } child;
+} ScenePayload;
+
+struct SceneObject {
+    union {
+        SceneState state;
+        struct {
+            void (*step)(void);
+            u8 pad04[8];
+            SceneObject *child;
+        } links;
+    } header;
+    u8 padC8[0x58];
+    ScenePayload payload;
+};
+
+extern SceneObject *gEventTimer;
+extern SceneObject *gTimerTarget;
+extern const Offset D_80092DF0[6][2];
+extern f64 D_800AD4E8, D_800AD4F0, D_800AD4F8;
+
+void eventTimerFree(void);
+void func_80041888(void);
+s32 guRandom(void);
+void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
+void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
+
+/* Claims the lowest free child slot (bit in *requested) on the target, returns the timer to eventTimerFree if no slot or the target is full, otherwise places the child at a randomised offset from its slot template and sets its step to func_80041888. */ void eventTimerSpawnChild(s16 mode, u32 *requested) {
+    s32 remainder;
+    f32 x;
+    f32 y;
+    f32 z;
+    struct Selector {
+        unsigned char top : 1;
+        unsigned char flipX : 1;
+        unsigned char flipY : 1;
+        unsigned char flipZ : 1;
+        unsigned char index : 4;
+    } selector;
+    ScenePayload *parentPayload;
+    ScenePayload *ownerPayload;
+    s16 scanned;
+    u16 slot;
+
+    parentPayload = &gTimerTarget->payload;
+    scanned = 0;
+    slot = 3;
+    do {
+        u32 bit = 8 >> scanned;
+        if ((*requested) & bit) {
+            *requested = (*requested) & ~bit;
+            break;
+        }
+        scanned++;
+        slot--;
+    } while (scanned < 4);
+    if (scanned == 4 || parentPayload->child.total >= 6 ||
+        parentPayload->child.perSlot[slot] >= 3) {
+        gEventTimer->header.links.step = eventTimerFree;
+        return;
+    }
+
+    ownerPayload = &gEventTimer->payload;
+    ownerPayload->owner.selected = slot;
+    selector = *(const struct Selector *)&parentPayload->child.selectors[slot];
+    parentPayload->child.perSlot[slot]++;
+    parentPayload->child.total++;
+
+    x = D_80092DF0[selector.index][slot >> 1].x;
+    if (selector.flipX) {
+        x = 0.0f - x;
+    }
+    y = (f32)((f64)D_80092DF0[selector.index][slot >> 1].y - D_800AD4E8);
+    if (selector.flipY) {
+        y = 0.0f - y;
+    }
+    z = (f32)((f64)D_80092DF0[selector.index][slot >> 1].z - 2.0);
+    if (selector.flipZ) {
+        z = 0.0f - z;
+    }
+
+    remainder = guRandom() % 1800;
+    x = (f32)((f64)x + ((f64)(f32)remainder * D_800AD4F0 - 9.0));
+    remainder = guRandom() % 1000;
+    z = (f32)((f64)z + ((f64)(f32)remainder * D_800AD4F8 - 5.0));
+    gTimerTarget = gEventTimer->header.links.child->header.links.child;
+
+    ownerPayload->owner.x = gTimerTarget->header.state.x;
+    ownerPayload->owner.y = gTimerTarget->header.state.y;
+    ownerPayload->owner.z = gTimerTarget->header.state.z;
+    transformEventTimerPoint(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
+    func_80041B7C(ownerPayload, mode, (f64)x, (f64)y, (f64)z, &parentPayload->child.block);
+    gEventTimer->header.links.step = func_80041888;
+}

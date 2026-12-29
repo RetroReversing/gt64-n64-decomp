@@ -1,4 +1,4 @@
-extern s32 func_80001854(void *, void *);
+extern s32 setEventTimerState(void *, void *);
 extern s32 dmaRomChunk(s32, void *, s32);
 extern s32 func_80001B00(s32);
 extern s32 func_800021C0(s32);
@@ -27,6 +27,6 @@ void func_80003A0C(void) {
         func_80001B00(t);
     }
     D_80114538 = 0;
-    func_80001854(&func_800018A8, &func_80003AAC);
+    setEventTimerState(&func_800018A8, &func_80003AAC);
     *(s32 *)((u8 *)gEventTimer + 0x1C) = 2;
 }

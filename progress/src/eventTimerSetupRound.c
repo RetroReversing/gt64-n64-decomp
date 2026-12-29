@@ -10,9 +10,9 @@ void eventTimerAdd(void (*)(void), s32, s32);
 void func_8000C198(void *, void *, s32);
 void func_8000D0B8(s32, s32, s32, s32);
 void func_801AD07C(void);
-void func_801B8330(void);
-void func_801B8448(void);
-void func_801B8560(void);
+void eventTimerRefreshText(void);
+void formatEventTimerText(void);
+void eventTimerPrepareHud(void);
 void func_801BBB84(void);
 void func_801BC010(void);
 void func_801BC084(void);
@@ -33,13 +33,13 @@ void eventTimerSetupRound(void) {
     gEventTimer->unk40 = 32.0;
     gEventTimer->unk48 = 84.0;
     if (gEventTimerFlags & 4) {
-        eventTimerAdd(func_801B8330, 0x4401, 1);
+        eventTimerAdd(eventTimerRefreshText, 0x4401, 1);
     }
     if (gEventTimerFlags & 0x100) {
-        eventTimerAdd(func_801B8448, 0x4402, 1);
+        eventTimerAdd(formatEventTimerText, 0x4402, 1);
     }
     if (gEventTimerFlags & 0x400) {
-        eventTimerAdd(func_801B8560, 0x4403, 1);
+        eventTimerAdd(eventTimerPrepareHud, 0x4403, 1);
     }
     eventTimerAdd(func_801BC4E4, 0x4411, 1);
     eventTimerAdd(func_801BC010, 0x4420, 1);

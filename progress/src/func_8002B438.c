@@ -20,7 +20,7 @@ M2C_UNK sfxStart(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern s16 gEventType;
-extern M2C_UNK func_8002B524;
+extern M2C_UNK eventTimerTickCountdown;
 
 void func_8002B438(void) {
     gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
@@ -38,5 +38,5 @@ void func_8002B438(void) {
     sfxStart(4, 3, 0x80);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x4E20;
     M2C_FIELD(gEventTimer, s32 *, 0x130) = 0;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8002B524;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerTickCountdown;
 }

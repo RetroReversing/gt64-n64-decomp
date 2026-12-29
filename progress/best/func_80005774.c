@@ -8,7 +8,7 @@ u8 *func_8000239C(s32);
 u8 *dmaLevelSegments(u8 *, s32);
 s32 func_800021C0(s32);
 void func_80008FBC(void);
-void func_80001854(s32, s32);
+void setEventTimerState(s32, s32);
 void func_800018A8(void);
 void func_800058D4(void);
 
@@ -52,6 +52,6 @@ void func_80005774(void)
     D_80114538 = 0;
     D_800DB244 = 1;
     D_800E8837 = 1;
-    func_80001854((s32)func_800018A8, (s32)func_800058D4);
+    setEventTimerState((s32)func_800018A8, (s32)func_800058D4);
     gEventTimer->timer = 0x10;
 }

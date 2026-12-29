@@ -22,20 +22,20 @@ s32 eepromWriteBlocks(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 s32 osEepromProbe(M2C_UNK *);                       /* extern */
 extern M2C_UNK D_800668D4;
 extern s16 D_800E8870;
-extern M2C_UNK D_800F1368;
+extern M2C_UNK eepromQueue;
 
 s32 func_8000677C(void) {
     s32 sp1C;
     s32 sp18;
 
     func_80043B90();
-    sp1C = osEepromProbe(&D_800F1368);
+    sp1C = osEepromProbe(&eepromQueue);
     func_80043BD0();
     if (sp1C != 2) {
         return 2;
     }
     func_80043B90();
-    sp18 = eepromWriteBlocks(&D_800F1368, 0xF0, &D_800668D4, 0x10);
+    sp18 = eepromWriteBlocks(&eepromQueue, 0xF0, &D_800668D4, 0x10);
     func_80043BD0();
     if (sp18 == 8) {
         return 1;

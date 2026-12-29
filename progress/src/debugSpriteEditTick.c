@@ -1,0 +1,102 @@
+void eventTimerUpdateSprite(u8);
+void debugPrintf(void *, ...);
+
+extern u8 D_800AA0FC[];
+extern u8 D_800AA10C[];
+extern u8 D_800AA130[];
+extern u8 D_800AA144[];
+extern u8 D_800AA158[];
+extern u8 D_800AA16C[];
+
+typedef struct {
+    u8 pad0[0xC];
+    u16 buttons;
+    s8 stickX;
+    s8 stickY;
+} InputState;
+
+typedef struct {
+    u8 pad0[0x40];
+    f64 x;
+    f64 z;
+    u8 pad50[0x10];
+    f32 angle;
+    u8 pad64[0x12];
+    u16 sprite;
+    u8 pad78[0xA];
+    u8 mode;
+    u8 pad83;
+    u8 alpha;
+    u8 pad85[0x93];
+    u8 flags;
+} SpriteObj;
+
+extern InputState D_800F13F8;
+extern SpriteObj debugSpriteObj;
+extern SpriteObj *gEventTimer;
+extern u16 gPadPressed;
+extern u16 D_800F141C;
+
+/* Debug sprite editor tick: moves (x/z), rotates, scales the sprite and toggles its alpha mode from pad input, then prints the values and draws. */ void debugSpriteEditTick(void) {
+    debugPrintf(&D_800AA0FC, 0x1BU, 0x5B, 0x48, 0x1B, 0x5B, 0x4A);
+    debugPrintf(&D_800AA10C);
+    gEventTimer = &debugSpriteObj;
+    if (D_800F13F8.buttons & 0x800) {
+        gEventTimer->z += 1.0;
+    }
+    if (D_800F13F8.buttons & 0x400) {
+        gEventTimer->z -= 1.0;
+    }
+    if (D_800F13F8.buttons & 0x200) {
+        gEventTimer->x -= 1.0;
+    }
+    if (D_800F13F8.buttons & 0x100) {
+        gEventTimer->x += 1.0;
+    }
+    if (gPadPressed & 0x20) {
+        gEventTimer->mode ^= 0x80;
+        if (gEventTimer->mode & 0x80) {
+            gEventTimer->alpha = 0x80;
+        }
+    }
+    if (gEventTimer->mode & 0x80) {
+        gEventTimer->alpha += D_800F13F8.stickY / 10;
+        if ((s32)gEventTimer->alpha >= 0x100) {
+            gEventTimer->alpha = 0xFF;
+        }
+        if ((s32)gEventTimer->alpha < 0) {
+            gEventTimer->alpha = 0;
+        }
+    }
+    gEventTimer->angle += (f32)(D_800F13F8.stickX / 10);
+    if (360.0 < (f64)gEventTimer->angle) {
+        gEventTimer->angle = (f32)((f64)gEventTimer->angle - 360.0);
+    }
+    if ((f64)gEventTimer->angle < 0.0) {
+        gEventTimer->angle = (f32)((f64)gEventTimer->angle + 360.0);
+    }
+    if (D_800F141C & 0xF) {
+        if (D_800F141C & 8) {
+            gEventTimer->sprite++;
+        }
+        if (D_800F141C & 4) {
+            gEventTimer->sprite--;
+        }
+        if (D_800F141C & 2) {
+            gEventTimer->sprite += 0x10;
+        }
+        if (D_800F141C & 1) {
+            gEventTimer->sprite -= 0x10;
+        }
+        if ((s16)gEventTimer->sprite < 0) {
+            gEventTimer->sprite = 0;
+        }
+        gEventTimer->sprite = gEventTimer->sprite;
+        gEventTimer->flags |= 0x80;
+    }
+    debugPrintf(&D_800AA130, gEventTimer->x);
+    debugPrintf(&D_800AA144, gEventTimer->z);
+    debugPrintf(&D_800AA158, (f64)gEventTimer->angle);
+    debugPrintf(&D_800AA16C, gEventTimer->sprite);
+    eventTimerUpdateSprite(1);
+}

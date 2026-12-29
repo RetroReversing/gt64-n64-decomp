@@ -59,10 +59,10 @@ void guMtxCatL(Mtx *, Mtx *, Mtx *);
 void *eventTimerAdd(s32, u32, s32);
 void eventTimerFree(void);
 void eventTimerAimAtTarget(void);
-void func_80040560(void);
+void eventTimerStartFall(void);
 void func_80040844(void);
 void func_80040A84(void);
-void func_80040DBC(void);
+void eventTimerSpawnPoint(void);
 void startEventTimerSlot(void);
 void func_800414AC(void);
 void func_800414E8(void);
@@ -110,7 +110,7 @@ void func_8003FD5C(void) {
     }
 
     if ((flags & 0x08000000U) && scene->active6A < 2) {
-        eventTimerAdd((s32)(u32)func_80040560, 0x1803, 1);
+        eventTimerAdd((s32)(u32)eventTimerStartFall, 0x1803, 1);
     }
 
     if (flags & 0xF00U) {
@@ -163,7 +163,7 @@ void func_8003FD5C(void) {
 
         for (slot = 0; count > 0; slot++, count--) {
             if (scene->active6D + slot < 6) {
-                eventTimerAdd((s32)(u32)func_80040DBC, 0x1805, 1);
+                eventTimerAdd((s32)(u32)eventTimerSpawnPoint, 0x1805, 1);
             }
         }
     }

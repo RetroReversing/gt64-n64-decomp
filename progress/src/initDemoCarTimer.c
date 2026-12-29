@@ -34,7 +34,7 @@ extern M2C_UNK gTimerPathEntries;
 extern M2C_UNK func_8001E99C;
 extern M2C_UNK func_8001F4BC;
 extern M2C_UNK func_8002C964;
-extern M2C_UNK func_8002D698;
+extern M2C_UNK startDemoCarPath;
 extern M2C_UNK func_800367A8;
 extern M2C_UNK func_80036840;
 extern M2C_UNK func_800368D8;
@@ -79,5 +79,5 @@ M2C_FIELD(&gTimerPathEntries, f32 *, 0x6C) = 1.0f;
     eventTimerAdd(&initEventTimerShadow, baseId + 7, 1);
     eventTimerAdd(&func_8001F4BC, baseId + 0xF, 1);
     eventTimerAdd(&func_8001E99C, 0x1801, 1);
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8002D698;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &startDemoCarPath;
 }

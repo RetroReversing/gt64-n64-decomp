@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 s32 guRandom();                                /* extern */
 extern void *gEventTimer;
 extern s32 D_800E8830;
-extern M2C_UNK func_8002C13C;
+extern M2C_UNK eventTimerTickDelay;
 
 void func_8002C0B8(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - 0x14D);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) ((guRandom() + D_800E8830) & 7);
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8002C13C;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerTickDelay;
     }
 }

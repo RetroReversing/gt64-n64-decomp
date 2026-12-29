@@ -14,7 +14,7 @@ extern s32 D_800F1448;
 extern s16 D_80162CA6;
 extern Callback D_80162D20;
 extern Callback D_80162D0C;
-void func_801A2760(s32, u8);
+void moveMenuCursor(s32, u8);
 s32 pollEventMenuInput(s32);
 void *eventTimerAdd(Callback, u32, s32);
 void eventTimerStartEntrySlide(void);
@@ -27,7 +27,7 @@ void func_801A31FC(void);
     s32 choice;
 
     if (D_800F1448 >= 2) {
-        func_801A2760((s32)&D_80162CA6, 1);
+        moveMenuCursor((s32)&D_80162CA6, 1);
     } else {
         D_80162CA6 = 1;
     }

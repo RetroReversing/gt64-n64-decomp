@@ -6,7 +6,7 @@ typedef s32 M2C_UNK;
 #endif
 
 f32 func_80026324(s32, void *);
-s32 func_80026750(void *);
+s32 findNearbyEventTimer(void *);
 void func_80026870(void *, void *);
 extern f64 D_800AB0E0;
 extern void *gEventTimer;
@@ -29,7 +29,7 @@ extern void *gEventTimer;
             if (!(M2C_FIELD(gEventTimer, u8 *, 0x119) & 0x20)) {
                 M2C_FIELD(slot, s8 *, 4) = (s8) (M2C_FIELD(slot, s8 *, 4) - 1);
                 if (M2C_FIELD(slot, s8 *, 4) < 0) {
-                    nextValue = func_80026750(slot);
+                    nextValue = findNearbyEventTimer(slot);
                     if (nextValue != 0) {
                         func_80026870(slot, (void *) nextValue);
                         M2C_FIELD(slot, s8 *, 4) = 0;

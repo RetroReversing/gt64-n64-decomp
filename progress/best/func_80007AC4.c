@@ -26,11 +26,11 @@ s32 osWritebackDCacheAll(void);
 
 void func_80007AC4(void) {
     static GfxTask *D_80066910;
-    void *msg = NULL;
     u16 yielded;
+    void *msg = NULL;
     u8 *other;
 
-    while (1) {
+    do {
         yielded = 0;
         osRecvMesg(D_800DB334, &D_80066910, 1);
         osWritebackDCacheAll();
@@ -55,10 +55,9 @@ void func_80007AC4(void) {
         if (yielded == 1) {
             osSpTaskLoad((s32)(other + 0x28));
             osSpTaskStartGo((s32)(other + 0x28));
-        }
-        else if (yielded == 2) {
+        } else if (yielded == 2) {
             osSendMesg(D_800DB28C, &msg, 1);
         }
         osSendMesg(D_80066910->msgQ, D_80066910->msg, 1);
-    }
+    } while (1);
 }

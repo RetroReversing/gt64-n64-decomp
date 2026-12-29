@@ -27,8 +27,8 @@ extern AmQ gAudioDmaQueue;
 extern void *D_800879F0[72];
 extern AmIoMesg *gAudioDmaIoMesgs;
 extern s32 gAudioDmaBufSize;
-extern u32 D_800A8170;
-extern u32 D_800A8174;
+extern u32 gAudioFrameCount;
+extern u32 gAudioDmaPending;
 extern u32 D_80068688;
 extern s32 D_8006868C;
 extern AmInfo *D_80068690;
@@ -75,7 +75,7 @@ s32 osPiStartDma(AmIoMesg *, s32, s32, u32, void *, u32, AmQ *);
         if (dmaPtr->startAddr > addr)
             break;
         else if (addrEnd <= buffEnd) {
-            dmaPtr->lastFrame = D_800A8170;
+            dmaPtr->lastFrame = gAudioFrameCount;
             foundBuffer = dmaPtr->ptr + addr - dmaPtr->startAddr;
             return (s32) osVirtualToPhysical(foundBuffer);
         }
@@ -104,8 +104,8 @@ s32 osPiStartDma(AmIoMesg *, s32, s32, u32, void *, u32, AmQ *);
     delta = addr & 0x1;
     addr -= delta;
     dmaPtr->startAddr = addr;
-    dmaPtr->lastFrame = D_800A8170;
-    osPiStartDma(&gAudioDmaIoMesgs[D_800A8174++], 0, 0, (u32) addr, foundBuffer, gAudioDmaBufSize, &gAudioDmaQueue);
+    dmaPtr->lastFrame = gAudioFrameCount;
+    osPiStartDma(&gAudioDmaIoMesgs[gAudioDmaPending++], 0, 0, (u32) addr, foundBuffer, gAudioDmaBufSize, &gAudioDmaQueue);
     return (s32) osVirtualToPhysical(foundBuffer) + delta;
 }
 

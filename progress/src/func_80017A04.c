@@ -2,7 +2,7 @@ struct Obj { void *f0; void *f4; void *f8; void *fC; };
 extern struct Obj *gEventTimer;
 extern void *gTimerTarget;
 extern float D_801626F4;
-extern void func_80017A9C(void);
+extern void tickEventTimerRace(void);
 extern void func_80028A2C(void);
 void func_800166EC(void);
 void tickEventCameraOrbit(void);
@@ -15,6 +15,6 @@ void func_80017A04(void) {
     func_800166EC();
     D_801626F4 = 40.0f;
     *(s32 *)((char *)gEventTimer + 0x1C) = 0;
-    *(void (**)(void))gEventTimer = func_80017A9C;
+    *(void (**)(void))gEventTimer = tickEventTimerRace;
     tickEventCameraOrbit();
 }

@@ -5,7 +5,7 @@ extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void func_80001854(void (*)(void), void (*)(void));
+void setEventTimerState(void (*)(void), void (*)(void));
 void func_801A2B50(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
@@ -20,7 +20,7 @@ void func_8000D0B8(s32, s32, s32, s32);
 void func_801AD164(void);
 void func_801AD07C(void);
 void func_801BD464(void);
-extern void (*D_80162D70)(void);
+extern void (*eventMenuDoneCallback)(void);
 void func_801A2EFC(void);
 
 void func_801A2E20(void) {
@@ -34,6 +34,6 @@ void func_801A2E20(void) {
     gEventTimer->unk15E = 0;
     D_801CB108 = D_801C03A0;
     func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
-    D_80162D70();
-    func_80001854(func_801A2EFC, 0);
+    eventMenuDoneCallback();
+    setEventTimerState(func_801A2EFC, 0);
 }

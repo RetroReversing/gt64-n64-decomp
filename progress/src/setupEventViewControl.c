@@ -26,14 +26,14 @@ extern void *gTimerTarget;
 extern M2C_UNK D_8015FE78;
 extern M2C_UNK D_80160650;
 void func_80013DC4(void);
-void func_800206EC(void);
+void setupConPaneEventTimer(void);
 void eventTimerSetupCarNavi(void);
 void initEventBackground(void);
 
 /* Sets up the event timer's camera view control: writes the VIEW CONTROL label, registers its update tasks, and resets the view and replay state. */ void setupEventViewControl(void) {
     sprintf((char *)gEventTimer + 0x26, D_800AA7FC);
     gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
-    eventTimerAdd(func_800206EC, 0x1410, 1);
+    eventTimerAdd(setupConPaneEventTimer, 0x1410, 1);
     eventTimerAdd(eventTimerSetupCarNavi, 0x1420, 1);
     eventTimerAdd(initEventBackground, 0x1810, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 2;

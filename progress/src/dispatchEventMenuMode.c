@@ -24,7 +24,7 @@ extern MenuState1A4A98 *gEventTimer;
 extern MenuOptions1A4A98 gEventMenuSel;
 s16 gEventSlotPool[14];
 
-void func_801A2760(s16 *, u8);
+void moveMenuCursor(s16 *, u8);
 s32 pollEventMenuInput(s32);
 s32 func_800017B4(u16, u16);
 void func_801A4C74(void);
@@ -37,7 +37,7 @@ void dispatchEventMenuMode(void) {
     s32 result;
     s32 i;
 
-    func_801A2760(&gEventMenuSel.mode, 2);
+    moveMenuCursor(&gEventMenuSel.mode, 2);
     gEventTimer->fade = 255;
     result = pollEventMenuInput(0);
     if (result > 0) {

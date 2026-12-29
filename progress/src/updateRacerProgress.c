@@ -1,7 +1,7 @@
 /* its saved C fitted to the target by autopilot */
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-s32 func_80015504();
+s32 findTargetTrackEntry();
 M2C_UNK updateEventCamera(void);
 M2C_UNK func_8001E7A4(void *);
 s16 findNearestTrackPoint(u16 *);
@@ -47,7 +47,7 @@ typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char
             *racerState = 3;
             ((__repair_record_D_800DB5D0*)gEventTimer)->field_120 = racerState;
             func_8001E7A4(gTimerTarget);
-            M2C_FIELD(gTimerTarget, s32 *, 0x108) = func_80015504();
+            M2C_FIELD(gTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
             M2C_FIELD(gTimerTarget, f32 *, 0x10C) = (f32) ((__repair_record_D_800DB5D0*)gEventTimer)->field_64;
             M2C_FIELD(gTimerTarget, f32 *, 0x110) = (f32) ((__repair_record_D_800DB5D0*)gEventTimer)->field_5C;
         }
@@ -81,6 +81,6 @@ typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char
         ((__repair_record_D_800DB5D0*)gEventTimer)->field_160 = (s16) sp24;
         ((__repair_record_D_800DB5D0*)gEventTimer)->field_15C = (s16) sp24;
         M2C_FIELD(racerState, u16 *, 0x56) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
-        M2C_FIELD(gTimerTarget, s32 *, 0x108) = func_80015504();
+        M2C_FIELD(gTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
     }
 }

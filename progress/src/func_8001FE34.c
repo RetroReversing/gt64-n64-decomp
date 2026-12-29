@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_80015504(void); /* matched callee */
+void * findTargetTrackEntry(void); /* matched callee */
 void *buildCameraOutput(s32);                           /* extern */
 extern f64 D_800AAD88;
 extern f64 D_800AAD90;
@@ -29,5 +29,5 @@ void func_8001FE34(void) {
     temp_v0 = buildCameraOutput(M2C_FIELD(gEventTimer, s32 *, 0x120));
     M2C_FIELD(gEventTimer, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(temp_v0, f32 *, 0xF0) + D_800AAD88);
     M2C_FIELD(gEventTimer, f32 *, 0x5C) = (f32) (D_800AAD90 - (f64) M2C_FIELD(temp_v0, f32 *, 0xF4));
-    M2C_FIELD(gTimerTarget, M2C_UNK **, 0x108) = func_80015504();
+    M2C_FIELD(gTimerTarget, M2C_UNK **, 0x108) = findTargetTrackEntry();
 }

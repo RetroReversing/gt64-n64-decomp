@@ -5,7 +5,7 @@ extern Q gEventMenuSel;
 extern u8 D_80162CB2[];
 extern u16 D_800E8870;
 extern u16 D_80162D78;
-extern void (*D_80162D70)(void);
+extern void (*eventMenuDoneCallback)(void);
 extern void (*D_80162D14)(void);
 void func_801A2610(void *, u8);
 s32 pollEventMenuInput(s32);
@@ -34,7 +34,7 @@ void updateEventMenuChoice(void) {
         if (r > 0) {
             switch (gEventMenuSel.unk0) {
             case 1:
-                D_80162D70 = func_801A45C8;
+                eventMenuDoneCallback = func_801A45C8;
                 gEventTimer->unk0 = func_801A6118;
                 break;
             case 2:

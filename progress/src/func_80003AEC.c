@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80001854();
+s32 setEventTimerState();
 s32 dmaRomChunk(s32, char *, s32);
 s32 func_800021C0();
 extern void *gEventTimer;
@@ -32,6 +32,6 @@ void func_80003AEC(void) {
     dmaRomChunk((s32) D_C7920, D_801A2520, D_F0500 - D_C7920);
     D_800E883C = func_800021C0(0);
     D_80114538 = 0;
-    func_80001854(&func_800018A8, &func_80003B74);
+    setEventTimerState(&func_800018A8, &func_80003B74);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 2;
 }

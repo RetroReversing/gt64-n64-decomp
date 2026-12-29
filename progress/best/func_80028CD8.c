@@ -1,7 +1,7 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
 s32 func_80026DEC(void *, s32);
-void func_80028EDC(void);
+void eventTimerStartPathActor(void);
 extern u16 D_8008EC0E[];
 extern u8 D_800919C0[];
 extern u8 D_80091A10[];
@@ -53,6 +53,6 @@ void func_80028CD8(void) {
         *(f32 *)((u8 *)gEventTimer + 0x64) = *(f32 *)(rec + 0x1C);
     }
     *(u8 *)((u8 *)gEventTimer + 0x119) |= 0x80;
-    func_80028EDC();
-    *(void **)gEventTimer = (void *) func_80028EDC;
+    eventTimerStartPathActor();
+    *(void **)gEventTimer = (void *) eventTimerStartPathActor;
 }

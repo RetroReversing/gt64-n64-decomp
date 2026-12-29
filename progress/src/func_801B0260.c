@@ -10,7 +10,7 @@ extern void func_801AE3A8(void);
 extern void setupEventTimerTasks(void);
 extern void func_801AE498(void);
 extern void func_801AE4DC(void);
-extern void func_80001854(s32, s32);
+extern void setEventTimerState(s32, s32);
 
 void func_801B0260(void) {
     func_801AE568();
@@ -24,7 +24,7 @@ void func_801B0260(void) {
             *(s32 *)gEventTimer = (s32)func_801AE520;
             break;
         case 2:
-            func_80001854((s32)func_801AE3A8, (s32)setupEventTimerTasks);
+            setEventTimerState((s32)func_801AE3A8, (s32)setupEventTimerTasks);
             break;
         case 3:
             *(s32 *)gEventTimer = (s32)func_801AE498;

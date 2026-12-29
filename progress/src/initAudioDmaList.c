@@ -8,14 +8,14 @@ typedef struct {
 } Blk80205204;
 
 extern Blk80205204 gAudioDmaState;
-extern s32 D_8019E99C;
+extern s32 gAudioDmaBufs;
 extern s32 audioDmaGetBuffer;
 
 s32 *initAudioDmaList(s32 **arg0)
 {
     if (gAudioDmaState.flag == 0) {
         gAudioDmaState.a = 0;
-        gAudioDmaState.b = D_8019E99C;
+        gAudioDmaState.b = gAudioDmaBufs;
         gAudioDmaState.flag = 1;
     }
     *arg0 = (s32 *)&gAudioDmaState;

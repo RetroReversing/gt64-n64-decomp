@@ -1,9 +1,9 @@
 extern short D_800DB494;
-extern char D_800DB420[];
+extern char debugSpriteObj[];
 extern s32 *gEventTimer;
 
 void func_80000930(void) {
-    gEventTimer = (s32 *)D_800DB420;
+    gEventTimer = (s32 *)debugSpriteObj;
     *(s16 *)((s8 *)gEventTimer + 0x74) = 0;
     *(f64 *)((s8 *)gEventTimer + 0x40) = 144.0;
     *(f64 *)((s8 *)gEventTimer + 0x48) = 104.0;

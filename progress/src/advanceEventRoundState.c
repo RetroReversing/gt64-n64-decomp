@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_800017B4(u16, u16); /* matched callee */
-void func_80001854(s32, s32);
+void setEventTimerState(s32, s32);
 void func_8000BF00(s32); /* matched callee */
 void func_8000BFE8(void); /* matched callee */
 extern void *gEventTimer;
@@ -36,15 +36,15 @@ void func_80005554(void);
                     D_800E884E = 0;
                     gRankCount++;
                     if (gRankCount >= 7) {
-                        func_80001854((s32)func_800018A8, (s32)func_80005554);
+                        setEventTimerState((s32)func_800018A8, (s32)func_80005554);
                         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
                     }
                 } else {
-                    func_80001854((s32)func_800018A8, (s32)func_80003D18);
+                    setEventTimerState((s32)func_800018A8, (s32)func_80003D18);
                     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
                 }
             } else {
-                func_80001854((s32)func_800018A8, (s32)func_80003D18);
+                setEventTimerState((s32)func_800018A8, (s32)func_80003D18);
                 M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
             }
             func_8000BFE8();
@@ -61,7 +61,7 @@ void func_80005554(void);
         }
         func_8000BFE8();
         func_800017B4(0x4000, 0x4FFF);
-        func_80001854((s32)func_800018A8, (s32)loadEventStage);
+        setEventTimerState((s32)func_800018A8, (s32)loadEventStage);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
     }
 }
