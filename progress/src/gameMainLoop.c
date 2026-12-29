@@ -10,8 +10,8 @@ s32 func_80000E18(void);
 s32 func_80001280(void);
 s32 func_8000152C(void);
 s32 func_80007944(void *, void *, s32);
-s32 func_80007F60(void);
-s32 func_800081F0(void);
+s32 updatePadInput(void);
+s32 updatePadInputMode(void);
 s32 initInputSystem(void);
 s32 func_80008F10(void);
 s32 initAudioSystem(void);
@@ -38,7 +38,7 @@ extern u16 D_800DB246;
 extern u16 D_800DB248;
 extern u16 gEventTimerStep;
 extern u8 D_800DB24C;
-extern u8 D_800DB24D;
+extern u8 eventTimerPhase;
 extern u8 D_800DB24E;
 extern s16 D_800DB3D8;
 extern s32 D_800DB3E0;
@@ -78,7 +78,7 @@ extern u8 D_8011A595;
     osCreateMesgQueue(&D_800DB3E0, (s32)&D_800DB3F8, 1);
     func_800024A0();
     D_800DB24C = 0xF0;
-    D_800DB24D = 0;
+    eventTimerPhase = 0;
     D_800DB24E = 1;
     eventTimerBankIndex = 0;
 
@@ -88,15 +88,15 @@ extern u8 D_8011A595;
             D_800DB246 += 1;
             D_800DB248 -= 1;
             D_800DB240 += 1;
-            func_80007F60();
+            updatePadInput();
             gEventTimerStep = D_800F131C;
             D_800F131C = 0;
             if ((D_800DB24C == 0xF0) || ((D_800DB24C != 0xF0) && (D_800F141C & 0x2000))) {
                 D_800DB418 = 2;
                 gEventTimer = &D_800E8810;
                 (*gEventTimer)();
-                if ((D_800DB24D & 0xC) != 0xC) {
-                    func_800081F0();
+                if ((eventTimerPhase & 0xC) != 0xC) {
+                    updatePadInputMode();
                     if (!(D_8011A595 & 0x80)) {
                         eventTimerBankIndex ^= 1;
                     }

@@ -4,7 +4,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern void * gEventTimer;
-extern u16 D_800E8850;
+extern u16 gEventPlayerRecordId;
 void func_801B0C48(void);
 void func_801AD07C(void);
 void func_801AE014(void);
@@ -16,7 +16,7 @@ M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void func_801B0DB0(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 0;
-    M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) D_800E8850;
+    M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) gEventPlayerRecordId;
     eventTimerAdd(&func_801B0C48, 0x4802, 0);
     eventTimerAdd(&func_801AD07C, 0x4803, 0);
     eventTimerAdd(&func_801AE014, 0x4804, 1);

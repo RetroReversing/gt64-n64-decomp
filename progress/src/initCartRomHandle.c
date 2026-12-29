@@ -133,7 +133,7 @@ typedef struct {
     s32         (*dma)(s32, u32, void *, u32);
     s32         (*edma)(OSPiHandle *, s32, u32, void *, u32);
 } OSDevMgr;
-extern OSPiHandle      *D_800A81CC;     
+extern OSPiHandle      *gPiHandleList;     
 extern u32  osPiGetStatus(void);
 extern s32  osPiGetDeviceType(void);
 extern s32  osPiWriteIo(u32, u32);
@@ -522,8 +522,8 @@ OSPiHandle *D_801A1264;
 
     func_80048EE0(&gCartRomHandle.transferInfo, sizeof(__OSTranxInfo));
     savedIntMask = __osDisableInt();
-    gCartRomHandle.next = D_800A81CC;
-    D_800A81CC = &gCartRomHandle;
+    gCartRomHandle.next = gPiHandleList;
+    gPiHandleList = &gCartRomHandle;
     D_801A1264 = &gCartRomHandle;
     __osRestoreInt(savedIntMask);
     return &gCartRomHandle;

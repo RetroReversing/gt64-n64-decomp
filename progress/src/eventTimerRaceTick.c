@@ -22,7 +22,7 @@ M2C_UNK drawFuelRemainingHud(M2C_UNK);                     /* extern */
 s32 eventTimerCheckpointHit(void);                       /* extern */
 s32 hudTickRaceStatus();                                /* extern */
 M2C_UNK func_800434D8(s16);                    /* extern */
-M2C_UNK func_80044734(M2C_UNK, s32);                /* extern */
+M2C_UNK setRumbleMode(M2C_UNK, s32);                /* extern */
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern s16 gRaceLapCount;
@@ -53,7 +53,7 @@ extern M2C_UNK func_80028CD8;
         s32 index;
         index = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
         func_800434D8(index);
-        func_80044734(1, (s16)index);
+        setRumbleMode(1, (s16)index);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001B668;
     }
     if (gRaceLapCount == 0x18) {

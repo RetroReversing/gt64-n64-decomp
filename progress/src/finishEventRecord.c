@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x14]; s32 unk14; s32 unk18; void *unk1C; } Sub801B3A2C
 typedef struct { void *unk0; u8 pad4[0x18]; s32 unk1C; u8 pad20[0x100]; Sub801B3A2C sub; u8 pad140[0xA]; s16 unk14A; } S800DB5D0;
 extern S800DB5D0 *gEventTimer;
 extern Rec801B3A2C gEventRecordTable[];
-extern u16 D_800E8850, gRankCount, D_800E884E, D_800E886E, D_800E8882, D_801CB420;
+extern u16 gEventPlayerRecordId, gRankCount, D_800E884E, D_800E886E, D_800E8882, D_801CB420;
 s32 func_801B6CFC(void *, s32);
 void func_800017B4(s32, s32);
 void func_801B3BAC(void);
@@ -18,7 +18,7 @@ void func_801B3C64(void);
     if (gEventTimer->unk1C != -1) {
         sub = &gEventTimer->sub;
         rec = &gEventRecordTable[gEventTimer->unk14A];
-        rec->h0 = D_800E8850;
+        rec->h0 = gEventPlayerRecordId;
         rec->h2 = gRankCount;
         rec->h4 = D_800E884E | 0x80;
         rec->h6 = D_800E886E;

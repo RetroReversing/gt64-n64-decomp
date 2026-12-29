@@ -24,10 +24,10 @@ void queueTextEntry(s32, s32, s32, s32, s16, u16);
 
 void func_801AB3A4(void) {
     s32 i;
+    s32 k;
     s32 x;
     s32 y;
     s32 color;
-    s32 k;
     A801C0C54 a = D_801C0C54;
     B801C0C58 b = D_801C0C58;
     B801C0C58 c = D_801C0C5C;
@@ -44,8 +44,9 @@ void func_801AB3A4(void) {
         }
         y += 0x20;
     }
+    k = 0x90;
     color = eventMenuCursor == 0 ? 0xFF : 0x80;
-    for (i = 0, k = 0x90; i < 3; i++, k += 0x30) {
+    for (i = 0; i < 3; i++, k += 0x30) {
         if (i == D_8015FD90) {
             queueTextEntry(gEventLabelTable[b.v[i]][gTextLanguage].str, gEventLabelTable[b.v[i]][gTextLanguage].w + x + k - 8, 0x48, 3, 5, color);
         }
@@ -53,17 +54,19 @@ void func_801AB3A4(void) {
             queueTextEntry(gEventLabelTable[b.v[i]][gTextLanguage].str, gEventLabelTable[b.v[i]][gTextLanguage].w + x + k - 8, 0x4E, 0, 0, color);
         }
     }
-    y = 0x68;
     color = eventMenuCursor == 1 ? 0xFF : 0x80;
+    y = 0x68;
+    k = x + 0x80;
     for (i = 0; i < 4; i++) {
         if (i == D_8015FD92) {
-            queueTextEntry(d.v[i], x + 0x80 + i * 0x20, y, 3, 5, color);
+            queueTextEntry(d.v[i], k, y, 3, 5, color);
+        } else {
+            queueTextEntry(d.v[i], k, y + 6, 0, 0, color);
         }
- else {
-            queueTextEntry(d.v[i], x + 0x80 + i * 0x20, y + 6, 0, 0, color);
-        }
+        k += 0x20;
     }
     y += 0x20;
     color = eventMenuCursor == 2 ? 0xFF : 0x80;
     queueGlyphDraw(gEventLabelTable[c.v[D_8015FD94]][gTextLanguage].str, x + 0x88, y, 3, 5, color);
 }
+

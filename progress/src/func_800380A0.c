@@ -14,12 +14,12 @@ extern RenderParent *gEventTimer;
 extern RenderChild *gTimerTarget;
 void recordEventTimerEntry();
 void eventTimerUpdateSprite(u8);
-void func_80037E30(void);
+void syncTimerCarToTarget(void);
 
 void func_800380A0(void) {
     gTimerTarget = gEventTimer->child;
     if (!(gTimerTarget->update_flags & 0x30)) {
-        func_80037E30();
+        syncTimerCarToTarget();
         if (gTimerTarget->display_flags & 0x40) {
             eventTimerUpdateSprite(0);
             recordEventTimerEntry(((u16)(~gTimerTarget->index)) & 3);

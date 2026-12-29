@@ -11,7 +11,7 @@ s32 eventTimerCheckpointHit(void);
 void drawEventStatusHud(void);
 void func_8001C4A4(void);
 s16 func_800434D8(s16);
-s32 func_80044734(s32, s16);
+s32 setRumbleMode(s32, s16);
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern s16 gTimerCompletedMask;
@@ -46,7 +46,7 @@ void eventTimerUpdateLap(void) {
     } else if (eventTimerCheckpointHit() != 0) {
         index = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
         func_800434D8(index);
-        func_80044734(1, (s16)index);
+        setRumbleMode(1, (s16)index);
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8001CA6C;
     }
     func_8001C4A4();

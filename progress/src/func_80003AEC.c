@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 setEventTimerState();
 s32 dmaRomChunk(s32, char *, s32);
-s32 func_800021C0();
+s32 loadEventSegment();
 extern void *gEventTimer;
 extern s8 D_800E8834;
 extern s8 eventTimerSlideStep;
@@ -30,7 +30,7 @@ void func_80003AEC(void) {
     D_800E8834 = 2;
     eventTimerSlideStep = 0;
     dmaRomChunk((s32) D_C7920, D_801A2520, D_F0500 - D_C7920);
-    D_800E883C = func_800021C0(0);
+    D_800E883C = loadEventSegment(0);
     D_80114538 = 0;
     setEventTimerState(&func_800018A8, &func_80003B74);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 2;

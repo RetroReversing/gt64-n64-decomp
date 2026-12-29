@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x120]; u16 unk120; } P;
 typedef struct { s16 v[11]; } E;
 extern S0 *gEventTimer;
 extern P *gTimerTarget;
-extern E D_8015FD98[];
+extern E gEventTimerControllerRows[];
 extern u16 padButtonsPressed[];
 extern u8 D_801C11A3[];
 void navigateMenuCursor(void *, u8, u8);
@@ -29,7 +29,7 @@ void func_801B1708(void);
     if (gTimerTarget->unk120 != 0xFF) {
         if (padButtonsPressed[index] & 0xC000) {
             if (gEventTimer->unk140 == 0) {
-                E *record = &D_8015FD98[index];
+                E *record = &gEventTimerControllerRows[index];
 
                 record->v[0] = gEventTimer->unk122;
                 record->v[1] = gEventTimer->unk124;

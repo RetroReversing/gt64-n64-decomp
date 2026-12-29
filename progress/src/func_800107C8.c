@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern void *gEventTimer;
 extern s8 D_800E8836;
 extern s16 gTimerCompletedMask;
-extern M2C_UNK func_80010824;
+extern M2C_UNK updateEventCountdown;
 
 void func_800107C8(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - 0x14D);
@@ -23,6 +23,6 @@ void func_800107C8(void) {
         gTimerCompletedMask = 0xFF;
         D_800E8836 = 0;
         M2C_FIELD(gEventTimer, s32 *, 0x120) = 0;
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80010824;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventCountdown;
     }
 }

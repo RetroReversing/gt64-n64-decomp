@@ -1,6 +1,6 @@
 extern s16 D_80162CB8;
 extern void * gEventTimer;
-extern u8 D_800E8850[];
+extern u8 gEventPlayerRecordId[];
 extern u8 eventConfirmSelection[];
 void func_801A52E8(void);
 void func_801A3AEC(void);
@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 
 void func_801A522C(void) {
     if (D_80162CB8 == 3) {
-        M2C_FIELD((void *)D_800E8850, s16 *, 0) = (s16) (M2C_FIELD((void *)eventConfirmSelection, s16 *, 0) + 1);
-        M2C_FIELD((void *)D_800E8850, s16 *, 2) = (s16) (M2C_FIELD((void *)eventConfirmSelection, s16 *, 2) + 1);
+        M2C_FIELD((void *)gEventPlayerRecordId, s16 *, 0) = (s16) (M2C_FIELD((void *)eventConfirmSelection, s16 *, 0) + 1);
+        M2C_FIELD((void *)gEventPlayerRecordId, s16 *, 2) = (s16) (M2C_FIELD((void *)eventConfirmSelection, s16 *, 2) + 1);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x3C;
         M2C_FIELD(gEventTimer, s32 *, 0) = func_801A52E8;
     }

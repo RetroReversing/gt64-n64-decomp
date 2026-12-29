@@ -10,7 +10,7 @@ typedef struct {
 } OverlayState;
 
 extern OverlayState *gEventTimer;
-extern s32 D_800F1448;
+extern s32 gPadCount;
 extern s16 D_80162CA6;
 extern Callback D_80162D20;
 extern Callback gEventMenuCallback;
@@ -26,7 +26,7 @@ void func_801A31FC(void);
 /* Two-option event menu update: shows the cursor, polls input, and on confirm or cancel moves gEventTimer to the next state. */ void updateEventYesNoMenu(void) {
     s32 choice;
 
-    if (D_800F1448 >= 2) {
+    if (gPadCount >= 2) {
         moveMenuCursor((s32)&D_80162CA6, 1);
     } else {
         D_80162CA6 = 1;

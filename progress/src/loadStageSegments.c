@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 s32 dmaLevelSegments(s32, s32);
 extern s32 D_800E8840;
 extern s16 gEventType;
-extern u16 D_800E8850;
+extern u16 gEventPlayerRecordId;
 extern u16 gEventSlotIds;
 extern u16 D_800E886E;
 extern s16 D_80162668;
@@ -51,12 +51,12 @@ extern s16 D_8016266A;
     case 2:
     case 3:
         D_800E8840 = 1;
-        gEventSlotIds = (u16) D_800E8850;
+        gEventSlotIds = (u16) gEventPlayerRecordId;
         ramAddr = dmaLevelSegments(ramAddr, 1);
         break;
     case 8:
         D_800E8840 = 1;
-        gEventSlotIds = (u16) D_800E8850;
+        gEventSlotIds = (u16) gEventPlayerRecordId;
         nextAddr = dmaLevelSegments(ramAddr, 1);
         segTotal = 0x18;
         D_80162668 = 0x18;
@@ -65,8 +65,8 @@ extern s16 D_8016266A;
         break;
     case 4:
         D_800E8840 = 2;
-        gEventSlotIds = (u16) D_800E8850;
-        *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&D_800E8850 + 2);
+        gEventSlotIds = (u16) gEventPlayerRecordId;
+        *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&gEventPlayerRecordId + 2);
         nextAddr2 = dmaLevelSegments(ramAddr, 2);
         D_80162668 = 8;
         ramAddr = nextAddr2;
@@ -74,14 +74,14 @@ extern s16 D_8016266A;
         break;
     case 5:
         D_800E8840 = 1;
-        gEventSlotIds = (u16) D_800E8850;
-        *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&D_800E8850 + 2);
+        gEventSlotIds = (u16) gEventPlayerRecordId;
+        *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&gEventPlayerRecordId + 2);
         ramAddr = dmaLevelSegments(ramAddr, 2);
         break;
     case 9:
         D_800E8840 = 2;
-        gEventSlotIds = (u16) D_800E8850;
-        *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&D_800E8850 + 2);
+        gEventSlotIds = (u16) gEventPlayerRecordId;
+        *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&gEventPlayerRecordId + 2);
         nextAddr3 = dmaLevelSegments(ramAddr, 2);
         segTotal = 0xC;
         D_80162668 = 0xC;
@@ -90,8 +90,8 @@ extern s16 D_8016266A;
           break;
     case 10:
         D_800E8840 = 2;
-        gEventSlotIds = (u16) D_800E8850;
-        *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&D_800E8850 + 2);
+        gEventSlotIds = (u16) gEventPlayerRecordId;
+        *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&gEventPlayerRecordId + 2);
         nextAddr4 = dmaLevelSegments(ramAddr, 2);
         segTotal = 0xC;
         D_80162668 = segTotal;

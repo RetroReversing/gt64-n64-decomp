@@ -19,7 +19,7 @@ typedef struct VectorSelector {
 
 typedef char VerifySelectorSize[(sizeof(VectorSelector) == 1) ? 1 : -1];
 
-void loadSignedTableVector(VectorTable *table, VectorSelector selector, f32 *x, f32 *y, f32 *z) {
+/* Reads the vector at the selector's index from the table, then writes its x, y and z to the out-pointers, negating each axis whose flag is set in the selector. */ void loadSignedTableVector(VectorTable *table, VectorSelector selector, f32 *x, f32 *y, f32 *z) {
     *x = table->vectors[selector.index].x;
     if (selector.negate_x != 0) {
         *x = 0.0f - *x;

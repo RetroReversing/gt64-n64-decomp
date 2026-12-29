@@ -23,7 +23,7 @@ extern char gEventLabelTable[];
 extern u8 *gEventTimer;
 extern u16 gEventTimerFlags;
 extern s32 gSplitBestTime;
-extern s32 func_80021D9C;
+extern s32 updateEventTimerCountdown;
 
 void func_80021CD8(void) {
     void *temp_v0;
@@ -32,7 +32,7 @@ void func_80021CD8(void) {
         gEventTimerFlags &= 0xFF7F;
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x7530;
         formatRaceTime(gSplitBestTime, gEventTimer + 0x120, &gEventTimerFlags);
-        M2C_FIELD(gEventTimer, s32 **, 0) = &func_80021D9C;
+        M2C_FIELD(gEventTimer, s32 **, 0) = &updateEventTimerCountdown;
     }
     temp_v0 = (gTextLanguage * 8) + gEventLabelTable;
     queueDrawRecord(M2C_FIELD(temp_v0, s32 **, 0xBB8), M2C_FIELD(temp_v0, s16 *, 0xBBC), M2C_FIELD(temp_v0, s16 *, 0xBBE), 8, 3);

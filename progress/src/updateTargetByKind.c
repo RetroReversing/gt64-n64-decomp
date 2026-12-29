@@ -21,7 +21,7 @@ void updateObjectSegment(void *, u16);
 void updateObjectBox(void *, u16);
 void updateObjectTopPoints(void *, u16);
 
-void updateTargetByKind(void *context) {
+/* Makes the active timer target the current event record, then runs the object update that matches the record's kind: segment for kind 0, top points for kind 2, and box for kinds 1, 3 and 4. */ void updateTargetByKind(void *context) {
     s32 index;
 
     gTimerTarget = gEventTimer->active;

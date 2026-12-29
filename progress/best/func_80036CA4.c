@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-f64 func_80036BC0(s32, f64);
+f64 lookupCurveValue(s32, f64);
 extern f32 *D_80093128;
 extern f32 D_8009312C[];
 extern f64 D_800AB8E0;
@@ -29,14 +29,14 @@ f64 func_80036CA4(f64 arg0, f64 arg2, s32 arg3, s32 arg4, f64 arg5) {
     fs1 = D_8009312C[arg4];
     fs0 = D_80093128[arg3];
     if (arg0 > 0.0) {
-        fv0 = func_80036BC0(a0, arg2);
+        fv0 = lookupCurveValue(a0, arg2);
         if (D_800AB8F0 == 0.0) {
             ft4 = 0.0 * arg0;
         } else {
             ft4 = ((fv0 * fs0 * fs1 * ft5) / D_800AB8F0) * arg0;
         }
     } else if (arg0 <= 0.0) {
-        fv0 = func_80036BC0(a0, 0.0);
+        fv0 = lookupCurveValue(a0, 0.0);
         if (D_800AB8F8 == 0.0) {
             fa0 = 0.0;
         } else {

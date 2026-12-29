@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_800021C0(M2C_UNK);                     /* extern */
+M2C_UNK loadEventSegment(M2C_UNK);                     /* extern */
 extern M2C_UNK **gEventTimer;
 extern s8 D_800E8834;
 extern s8 eventTimerSlideStep;
@@ -21,7 +21,7 @@ extern M2C_UNK func_80002928;
 extern M2C_UNK func_80006C30;
 
 void func_800028CC(void) {
-    func_800021C0(2);
+    loadEventSegment(2);
     D_800E8834 = 9;
     eventTimerSlideStep = 0;
     eventTimerAdd(&func_80006C30, 0x10, 0);

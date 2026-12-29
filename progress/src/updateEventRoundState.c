@@ -26,8 +26,8 @@ typedef struct {
 } MenuState;
 
 extern MenuState *gEventTimer;
-extern u16 D_800E8850[];
-extern ConfigEntry D_8015FD98[];
+extern u16 gEventPlayerRecordId[];
+extern ConfigEntry gEventTimerControllerRows[];
 extern ConfigEntry D_801CB430;
 
 void navigateMenuCursor(s16 *, u8, u8);
@@ -35,7 +35,7 @@ s32 pollEventMenuInput(s32);
 s32 func_801B2C8C(void);
 void func_801B506C(void);
 void func_801B50F4(void);
-void func_801B55B0(void);
+void updateEventRecordMenu(void);
 void func_801B5748(void);
 
 /* Per-frame state step for the event round: loads the selected slot's data,
@@ -44,8 +44,8 @@ void updateEventRoundState(void) {
     SubState *sub = &gEventTimer->sub;
     s32 result;
 
-    gEventTimer->m74 = D_800E8850[sub->u.idx];
-    D_801CB430 = D_8015FD98[sub->u.idx];
+    gEventTimer->m74 = gEventPlayerRecordId[sub->u.idx];
+    D_801CB430 = gEventTimerControllerRows[sub->u.idx];
     navigateMenuCursor(&gEventTimer->m146, 2, sub->u.b.flag);
     if (gEventTimer->m146 == 0) {
         gEventTimer->m148 = 8;
@@ -62,7 +62,7 @@ void updateEventRoundState(void) {
         }
         if (gEventTimer->m148 == 9) {
             gEventTimer->m14A = 0;
-            gEventTimer->next = func_801B55B0;
+            gEventTimer->next = updateEventRecordMenu;
         }
         if (gEventTimer->m148 == 0xA) {
             gEventTimer->next = func_801B5748;

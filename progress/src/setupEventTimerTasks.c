@@ -1,5 +1,5 @@
 extern void * gEventTimer;
-extern u16 D_800E8850;
+extern u16 gEventPlayerRecordId;
 extern u16 gTextLanguage;
 void func_801ADBF8(void);
 void initEventTimerDisplay(void);
@@ -22,7 +22,7 @@ M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 /* Registers the event timer's task list (ids 0x4010-0x4080), points the timer at its language row, then installs the per-frame callback func_801B0158. */ void setupEventTimerTasks(void) {
-    M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) D_800E8850;
+    M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) gEventPlayerRecordId;
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 1;
     eventTimerAdd(func_801ADBF8, 0x4010, 0);
     eventTimerAdd(initEventTimerDisplay, 0x4013, 1);

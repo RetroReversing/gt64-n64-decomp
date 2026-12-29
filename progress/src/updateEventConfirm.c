@@ -38,7 +38,7 @@ extern EventLabelTable gEventLabelTable;
 extern EventTimer *gEventTimer;
 extern EventRecord gEventRecordTable[];
 extern RankPoints gRankPoints;
-extern u16 D_800E8850;
+extern u16 gEventPlayerRecordId;
 extern u16 gRankCount;
 extern u16 D_800E884E;
 extern u16 D_800E886E;
@@ -68,7 +68,7 @@ void updateEventConfirm(void) {
     result = pollEventConfirm(input, &gEventTimer->confirmChoice);
     if (result > 0) {
         rec = &gEventRecordTable[gEventTimer->recordIndex];
-        D_800E8850 = rec->unk0;
+        gEventPlayerRecordId = rec->unk0;
         gRankCount = rec->rankCount;
         D_800E884E = rec->unk4;
         D_800E886E = rec->unk6;

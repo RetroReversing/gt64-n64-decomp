@@ -30,10 +30,10 @@ extern const TextCodes D_8008EE2C;
 extern const TextCodes D_8008EE30;
 extern u16 gTextLanguage;
 extern const LocalizedText gEventLabelTable[][3];
-extern u8 D_800DB24D;
+extern u8 eventTimerPhase;
 extern s16 gEventType;
 extern u16 D_800E884E;
-extern u16 D_800F1450[4];
+extern u16 gPadInputMode[4];
 extern s32 gEventCountdown;
 extern s16 D_8015FD18[2];
 extern s16 D_80160910;
@@ -49,10 +49,10 @@ void tickEventCountdown(void);
     s32 y;
 
     gTimerTarget = gEventTimer->player;
-    D_800DB24D = 0xC;
+    eventTimerPhase = 0xC;
     D_80160910 = gTimerTarget->index ^ 3;
-    D_800F1450[0] = 0;
-    D_800F1450[1] = 0;
+    gPadInputMode[0] = 0;
+    gPadInputMode[1] = 0;
     playerIndex = gTimerTarget->index - 1;
     if (gEventType == 4) {
         if (playerIndex == 0) {

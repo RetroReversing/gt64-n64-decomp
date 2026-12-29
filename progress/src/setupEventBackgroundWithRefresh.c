@@ -60,7 +60,7 @@ typedef struct {
 } BackgroundOwner;
 
 extern BackgroundOwner *gEventTimer;
-s16 func_8000E150(f64);
+s16 eventBackgroundFrameY(f64);
 void guS2DInitBg(uObjBg *);
 void func_8000BF0C(void);
 
@@ -87,7 +87,7 @@ void func_8000BF0C(void);
     gEventTimer->background.b.imageY = (u16)((gEventTimer->image->height - (u16)gEventTimer->y - 208U) << 5);
     gEventTimer->background.b.imageH = (u16)(gEventTimer->image->height << 2);
 
-    frameY = func_8000E150(gEventTimer->anchor);
+    frameY = eventBackgroundFrameY(gEventTimer->anchor);
     gEventTimer->background.b.frameY = (u16)frameY;
     if (gEventTimer->image->height >= 208) {
         gEventTimer->background.b.frameH = 832;

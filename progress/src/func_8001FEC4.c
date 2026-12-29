@@ -16,12 +16,12 @@ s32 func_8000BFFC();
 s32 eventTimerUpdateSprite();
 s32 loadEventTimerLabel();
 extern char D_8008F16C[];
-extern s8 D_800DB24D;
+extern s8 eventTimerPhase;
 extern void *gEventTimer;
 extern s32 func_8001FF64;
 
 void func_8001FEC4(void) {
-    D_800DB24D = 0xC;
+    eventTimerPhase = 0xC;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0xC350;
     loadEventTimerLabel(D_8008F16C);
     M2C_FIELD(gEventTimer, s8 *, 0x85) = 0;

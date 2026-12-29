@@ -26,10 +26,10 @@ extern s16 gRaceLapCount;
 void *eventTimerAdd(HudCallback, u32, s32);
 s16 updateLapCounter(s32);
 void eventTimerResetRaceState(void);
-void func_80019EC0(s16);
+void drawEventMenuRows(s16);
 s16 sfxStart(s16, s16, s16);
 s16 func_800434D8(s16);
-s32 func_80044734(u16, s16);
+s32 setRumbleMode(u16, s16);
 void func_800227E4(void);
 void func_8001A408(void);
 
@@ -52,7 +52,7 @@ void func_8001A408(void);
             gEventTimer->distance = 64.0f;
             index = gEventTimer->index - 1;
             func_800434D8((s16)index);
-            func_80044734(1, (s16)index);
+            setRumbleMode(1, (s16)index);
             eventTimerResetRaceState();
             sfxStart(4, 0xB, 0x80);
             gEventTimer->update = func_8001A408;
@@ -62,5 +62,5 @@ void func_8001A408(void);
     if (progress < 0) {
         progress = 0;
     }
-    func_80019EC0((s16)progress);
+    drawEventMenuRows((s16)progress);
 }

@@ -1,4 +1,4 @@
-extern s32 D_800F1448;
+extern s32 gPadCount;
 extern s16 gEventType;
 extern s16 D_8015FC38;
 extern void * gEventTimer;
@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 
 void loadEventTimerLabel(void *); /* matched callee */
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_801B18F4(M2C_UNK);                     /* extern */
+M2C_UNK setEventTimerController(M2C_UNK);                     /* extern */
 
 void func_801B19DC(void) {
     loadEventTimerLabel((void *)D_801C1264);
     eventTimerAdd(func_801B2638, 0x4820, 1);
     eventTimerAdd(func_801B2780, 0x4821, 1);
-    if ((D_800F1448 >= 2) && (gEventType == 4)) {
+    if ((gPadCount >= 2) && (gEventType == 4)) {
         eventTimerAdd(func_801B2810, 0x4822, 1);
     }
     if (D_8015FC38 == 0x18) {
@@ -29,6 +29,6 @@ void func_801B19DC(void) {
     } else {
         M2C_FIELD(gEventTimer, s16 *, 0x142) = 9;
     }
-    func_801B18F4(0);
+    setEventTimerController(0);
     M2C_FIELD(gEventTimer, s32 *, 0) = updateEventTimerMenu;
 }

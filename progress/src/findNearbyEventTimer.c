@@ -13,7 +13,7 @@ typedef struct {
 extern Vehicle *gEventTimer;
 extern Vehicle *gEventTimers[8];
 extern Track *gTrackPath;
-s32 func_80025F14(void *, void *);
+s32 classifyNearbyCar(void *, void *);
 
 /* Finds another event timer (not this one) that is at most 2 track segments ahead of this timer and passes the query check; the check's result is written to query[1]. Returns the first such timer, or 0. */ Vehicle *findNearbyEventTimer(void *query) {
     Vehicle *otherTimer;
@@ -33,7 +33,7 @@ s32 func_80025F14(void *, void *);
                     distance = (s16)(distance + gTrackPath->segmentCount);
                 }
                 if (distance < 3 && distance >= 0) {
-                    hit = func_80025F14(otherTimer, query);
+                    hit = classifyNearbyCar(otherTimer, query);
                     ((u8 *)query)[1] = hit;
                     if (hit != 0) {
                         return otherTimer;

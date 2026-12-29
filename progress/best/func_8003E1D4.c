@@ -27,7 +27,7 @@ s32 resetSceneGroup();
 extern char D_80093660[];
 extern char D_80093780[];
 extern void *gEventTimer;
-extern char D_8015FD98[];
+extern char gEventTimerControllerRows[];
 void func_8003FC80(void);
 
 void func_8003E1D4(void) {
@@ -47,7 +47,7 @@ void func_8003E1D4(void) {
     temp_t9 = *(D_80093780 + M2C_FIELD(gEventTimer, s16 *, 0x74));
     __base_D_80093660 = D_80093660;
     M2C_FIELD(temp_v0, s32 **, 4) = (void *) ((temp_t9 * 0x30) + __base_D_80093660);
-    M2C_FIELD(temp_v0, s32 **, 0) = D_8015FD98;
+    M2C_FIELD(temp_v0, s32 **, 0) = gEventTimerControllerRows;
     M2C_FIELD(temp_v0, s32 *, 0x2D0) = (s32) temp_t9;
 
     M2C_FIELD(temp_v0, f64 *, 0x3B8) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);

@@ -26,7 +26,7 @@ extern SpriteState *gEventTimer;
 extern AnimationFrame **D_8008E650[];
 
 void func_8000DA40(void);
-void func_8000DDBC(AnimationFrame *, u8);
+void eventTimerSetTrackEntry(AnimationFrame *, u8);
 
 /* Advances the event timer's sprite one step: moves it when animate is set, switches to a new frame set when flagged, and steps the frame countdown. */
 void eventTimerUpdateSprite(u8 animate) {
@@ -40,7 +40,7 @@ void eventTimerUpdateSprite(u8 animate) {
         gEventTimer->frame_index = 0;
         sprite = gEventTimer;
         sprite->flags &= 0xFF3F;
-        func_8000DDBC(gEventTimer->frames, animate);
+        eventTimerSetTrackEntry(gEventTimer->frames, animate);
         return;
     }
 
@@ -66,7 +66,7 @@ void eventTimerUpdateSprite(u8 animate) {
                     sprite->frame_index++;
                 }
                 sprite = gEventTimer;
-                func_8000DDBC(sprite->frames + sprite->frame_index, animate);
+                eventTimerSetTrackEntry(sprite->frames + sprite->frame_index, animate);
             }
         }
     }

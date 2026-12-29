@@ -3,25 +3,25 @@ extern f32 D_80093188[];
 extern f32 D_80093228;
 extern f64 D_800AB920;
 
-f64 lookupSignedCurve(f64 arg0) {
-    f64 left;
-    f64 right;
-    f64 *home = &arg0;
-    s32 sample = (s32)(*home * D_800AB920);
-    s32 index = sample;
-    s32 sign = sample < 0 ? -1 : 1;
-    f64 value;
+/* Looks up an odd-symmetric curve value: linearly interpolates a 41-entry table at |input| / 10 and returns a constant past the end of the table. */ f64 lookupSignedCurve(f64 input) {
+    f64 lo;
+    f64 hi;
+    f64 *home = &input;
+    s32 tableStep = (s32)(*home * D_800AB920);
+    s32 tableIndex = tableStep;
+    s32 sign = tableStep < 0 ? -1 : 1;
+    f64 result;
 
-    if (sample < 0) {
-        index = (s32)(0U - (u32)sample);
+    if (tableStep < 0) {
+        tableIndex = (s32)(0U - (u32)tableStep);
     }
-    if (index < 0x29) {
-        left = D_80093188[index];
-        right = D_80093188[index + 1];
-        value = lerpPeriodic(left, right, *home, 10.0);
+    if (tableIndex < 0x29) {
+        lo = D_80093188[tableIndex];
+        hi = D_80093188[tableIndex + 1];
+        result = lerpPeriodic(lo, hi, *home, 10.0);
     } else {
-        value = D_80093228;
+        result = D_80093228;
     }
-    value *= (f64)sign;
-    return value;
+    result *= (f64)sign;
+    return result;
 }

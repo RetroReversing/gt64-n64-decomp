@@ -16,13 +16,13 @@ M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8000BF00(M2C_UNK);                     /* extern */
 M2C_UNK func_8000BFE8();                            /* extern */
 extern s16 D_800DB244;
-extern s8 D_800DB24D;
+extern s8 eventTimerPhase;
 extern M2C_UNK **gEventTimer;
 extern s16 D_800E87E2;
 extern M2C_UNK func_80004BCC;
 
 void func_80004B6C(void) {
-    D_800DB24D = 0;
+    eventTimerPhase = 0;
     D_800DB244 = 0;
     D_800E87E2 = 0xFFF;
     func_8000BFE8();

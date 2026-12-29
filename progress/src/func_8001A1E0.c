@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80019EC0(M2C_UNK);                     /* extern */
+M2C_UNK drawEventMenuRows(M2C_UNK);                     /* extern */
 M2C_UNK func_80019FB0();                            /* extern */
 M2C_UNK func_8001A084();                            /* extern */
 extern void *gEventTimer;
@@ -26,6 +26,6 @@ void func_8001A1E0(void) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001A3C8;
     }
     func_8001A084();
-    func_80019EC0(-1);
+    drawEventMenuRows(-1);
     func_80019FB0();
 }

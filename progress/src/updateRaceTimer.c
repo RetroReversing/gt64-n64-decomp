@@ -26,7 +26,7 @@ s32 eventTimerCheckpointHit(void);
 void drawRaceLapHud(void);
 void updateRacerProgress(void);
 s16 func_800434D8(s16);
-s32 func_80044734(u16, s16);
+s32 setRumbleMode(u16, s16);
 extern HudState *gEventTimer;
 extern HudState *gTimerTarget;
 extern s16 gTimerCompletedMask;
@@ -60,7 +60,7 @@ void updateRaceTimer(void) {
         s32 index = gEventTimer->index - 1;
 
         func_800434D8(index);
-        func_80044734(1, (s16)index);
+        setRumbleMode(1, (s16)index);
         gEventTimer->update = func_8001C048;
     }
     updateRacerProgress();

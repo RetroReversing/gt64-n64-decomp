@@ -7,13 +7,13 @@ void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void D_8000172C(void);
-extern u16 D_800E8850;
+extern u16 gEventPlayerRecordId;
 void eventTimerAdd(void (*)(void), s32, s32);
 void eventTimerSetupPhase(void);
 void func_801BC7D0(void);
 
 void func_801BC728(void) {
-    gEventTimer->unk74 = D_800E8850;
+    gEventTimer->unk74 = gEventPlayerRecordId;
     gEventTimer->unk40 = 0.0;
     gEventTimer->unk48 = 0.0;
     gEventTimer->unk50 = 0.0;

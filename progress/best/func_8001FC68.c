@@ -16,7 +16,7 @@ typedef struct CameraView {
 typedef struct SceneState {
     SceneCallback update;
     u8 padding4[8];
-    struct SceneState *child;
+    struct SceneState *gTimerTarget;
     u8 padding10[0x30];
     f64 x;
     f64 y;
@@ -56,30 +56,27 @@ void *findTargetTrackEntry(void);
 
 void func_8001FC68(void) {
     SceneState *owner;
-    union { SceneState *child; CameraConfig *config; } subject;
+    CameraConfig *config;
     CameraView *view;
     const s16 *mode_table;
     const s8 *event_table;
     s16 index;
     s8 event;
-    u16 mode;
 
     owner = gEventTimer;
-    gTimerTarget = owner->child;
-    subject.child = gTimerTarget;
+    gTimerTarget = owner->gTimerTarget;
     mode_table = D_8008F144[D_800E8872];
     event_table = D_8008F164[D_800E8872];
-    mode = subject.child->mode;
     index = owner->sequence;
-    if (mode == mode_table[index]) {
+    if (gTimerTarget->mode == mode_table[index]) {
         owner->sequence = index + 1;
         event = event_table[index];
-        subject.config = owner->config;
+        config = owner->config;
         if (event >= 0) {
             if (event > 0) {
-                subject.config->x = gTimerTarget->x;
-                subject.config->z = gTimerTarget->z;
-                subject.config->y = gTimerTarget->y;
+                config->x = gTimerTarget->x;
+                config->z = gTimerTarget->z;
+                config->y = gTimerTarget->y;
             }
             eventTimerAdd(func_8001FEC4, 0xF000, 1);
             eventTimerAdd(func_8001FFF0, 0xF001, 1);
@@ -87,14 +84,15 @@ void func_8001FC68(void) {
             D_800E8836 = -1;
             gEventTimer->update = func_8001FE34;
         }
-        view = buildCameraOutput(subject.config);
+        view = buildCameraOutput(config);
         gEventTimer->heading = (f32)((f64)view->heading + D_800AAD78);
         gEventTimer->elevation = (f32)(360.0 - (f64)view->elevation);
     } else {
-        func_8001E7A4(subject.child);
+        func_8001E7A4(gTimerTarget);
     }
     gTimerTarget->render_info = findTargetTrackEntry();
     gTimerTarget->published_heading = gEventTimer->heading;
     gTimerTarget->published_elevation = gEventTimer->elevation;
 }
+
 

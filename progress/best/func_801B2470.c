@@ -22,7 +22,7 @@ typedef struct {
 } MenuState;
 
 extern MenuTemplates D_801C136C;
-extern MenuEntry D_8015FD98[];
+extern MenuEntry gEventTimerControllerRows[];
 extern MenuState *gEventTimer;
 extern u16 D_800E8868;
 void updateEventTimerMenu(void);
@@ -37,7 +37,7 @@ void func_801B2470(void) {
 
     templates = D_801C136C;
     state = gEventTimer;
-    entry = &D_8015FD98[state->activeEntry];
+    entry = &gEventTimerControllerRows[state->activeEntry];
     entry->values[3] = 0;
     state->base = 0;
 

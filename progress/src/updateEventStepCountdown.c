@@ -44,23 +44,25 @@ void func_8000BFFC(void);
 void func_801BF59C(void);
 void eventTimerFree(void);
 
+/* Counts the event step down for the current child (kind 6 uses its limit instead). At
+ * zero it sets the timer and moves to the free or next state, then redraws the sprite. */
 void updateEventStepCountdown(void) {
     Details *details;
-    s32 value;
+    s32 stepValue;
     gTimerTarget = gEventTimer->child;
     details = &gTimerTarget->details;
-    if (details->kind == 6) value = details->limit;
-    else value = gEventTimer->step - 5;
-    if (value <= 0) {
+    if (details->kind == 6) stepValue = details->limit;
+    else stepValue = gEventTimer->step - 5;
+    if (stepValue <= 0) {
         gEventTimer->timer = 0x2ee0;
-        value = 0;
+        stepValue = 0;
         if (details->kind == 6) gEventTimer->next = eventTimerFree;
         else gEventTimer->next = func_801BF59C;
     }
-    gEventTimer->step = value;
-    if (details->meta->flags & 2) details->value = value;
-    value = details->value;
-    func_801BF638((u16)value, details->meta->data);
+    gEventTimer->step = stepValue;
+    if (details->meta->flags & 2) details->value = stepValue;
+    stepValue = details->value;
+    func_801BF638((u16)stepValue, details->meta->data);
     eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

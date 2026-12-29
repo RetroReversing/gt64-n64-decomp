@@ -20,17 +20,18 @@ void setupEventTimerPathEntry(void);
 void eventTimerFinishPlayer(void);
 void eventTimerUpdate(void);
 
+/* Per-frame event timer progress: when the countdown finishes, hands the timer to the finish callback; otherwise advances to the update callback once the current row's completion bit is set. Then ticks the row and redraws lap-time rows. */
 void eventTimerProgressStep(void) {
-    s32 v;
+    s32 rowBit;
     if (eventTimerCountdownDone() != 0) {
         gTimerTarget->unk18 = setupEventTimerPathEntry;
         gTimerCompletedMask |= 0x4000;
         func_8001901C();
         gEventTimer->callback = eventTimerFinishPlayer;
     } else {
-        v = gTimerCompletedMask >> (gEventTimer->index - 1);
-        if (v & 1) {
-        func_8001901C();
+        rowBit = gTimerCompletedMask >> (gEventTimer->index - 1);
+        if (rowBit & 1) {
+            func_8001901C();
             gEventTimer->callback = eventTimerUpdate;
         }
     }

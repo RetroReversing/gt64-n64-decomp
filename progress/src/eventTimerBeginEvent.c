@@ -17,7 +17,7 @@ void updateEventTimers(void);
 extern SceneObject *gEventTimer;
 extern s8 D_800E8837;
 extern u16 D_800E8868;
-extern s16 D_800F1450[4];
+extern s16 gPadInputMode[4];
 extern s16 gTimerCompletedMask, D_8015FC32, D_8015FC38, D_8015FC3A;
 extern s16 gRaceStage, D_8015FD62, gEventPhase;
 extern Vehicle *gEventTimers[8];
@@ -28,8 +28,8 @@ extern Vehicle *gEventTimers[8];
 
     D_8015FC38 = -1;
     D_8015FC3A = 1;
-    D_800F1450[0] = 0;
-    D_800F1450[1] = 0;
+    gPadInputMode[0] = 0;
+    gPadInputMode[1] = 0;
     for (slot = 0; slot < 8; slot++) {
         gEventTimers[slot] = 0;
     }

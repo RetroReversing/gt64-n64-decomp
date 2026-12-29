@@ -1,4 +1,4 @@
-extern s16 D_8015FD98;
+extern s16 gEventTimerControllerRows;
 extern s8 gEventMenuSel[];
 extern s8 D_80162CB0[];
 extern void *gEventTimer;
@@ -25,7 +25,7 @@ extern void (*D_80162D14)(void);
         *(s16 *)((s8 *)gEventTimer + 0x15E) = 0xE;
         *(s16 *)((s8 *)gEventTimer + 0x160) = 2;
         *(s32 *)((s8 *)gEventTimer + 0x1C) = 0x3C;
-        D_8015FD98 = *(s16 *)(gEventMenuSel + 0x10);
+        gEventTimerControllerRows = *(s16 *)(gEventMenuSel + 0x10);
         if (*(s16 *)gEventMenuSel == 0) {
             setEventTimerState((s32)func_801A4360, (s32)initEventSlotDeck);
             return;

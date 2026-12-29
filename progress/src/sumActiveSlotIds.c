@@ -1,5 +1,5 @@
 extern u16 padButtonsPressed[];
-extern s32 D_800F1448;
+extern s32 gPadCount;
 
 /* Adds up (slot index + 1) for each of the first two slots whose flag word has bit 0x1000 set; returns 0 when the slot count is zero. */ s32 sumActiveSlotIds(void) {
     s32 count;
@@ -7,8 +7,8 @@ extern s32 D_800F1448;
     s32 i;
 
     sum = 0;
-    if (D_800F1448 != 0) {
-        count = D_800F1448;
+    if (gPadCount != 0) {
+        count = gPadCount;
         if (count >= 3) {
             count = 2;
         }

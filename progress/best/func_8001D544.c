@@ -26,7 +26,7 @@ s32 eventTimerFindSlot();                                /* extern */
 s16 updateLapCounter(M2C_UNK);                         /* extern */
 void tickEventTimerLines(s16);                     /* extern */
 M2C_UNK updateRacePosition(s32, u16);                    /* extern */
-M2C_UNK func_800290CC(s32, void *);                 /* extern */
+M2C_UNK updateEventCarMotion(s32, void *);                 /* extern */
 extern void *gEventTimer;
 extern M2C_UNK gSplitHistory;
 extern M2C_UNK gTimerPathEntries;
@@ -63,7 +63,7 @@ void func_8001D544(void) {
         temp_v0_2 = updateLapCounter(1);
         if (temp_v0_2 >= 0) {
             if (temp_v0_2 >= 0) {
-                func_800290CC(temp_v0_2 + 1, (M2C_FIELD(gEventTimer, u16 *, 0x22) * 0xA8) - 0xA8 + (s8 *)&gTimerPathEntries);
+                updateEventCarMotion(temp_v0_2 + 1, (M2C_FIELD(gEventTimer, u16 *, 0x22) * 0xA8) - 0xA8 + (s8 *)&gTimerPathEntries);
             }
             temp_t0_2 = (temp_v0_2 * 3) + 2;
             temp_t1_2 = M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120);

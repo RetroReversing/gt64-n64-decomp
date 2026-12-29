@@ -1,6 +1,6 @@
 typedef struct { void (*unk0)(void); u8 pad4[0x1E]; u16 unk22; u8 pad24[0x1C]; f64 unk40; f64 unk48; u8 pad50[0x24]; u16 unk74; u8 pad76[0xAA]; s16 unk120; } EventTimer;
 extern EventTimer *gEventTimer;
-extern u16 D_800E8850;
+extern u16 gEventPlayerRecordId;
 extern u16 gEventTimerFlags;
 extern u8 D_8011A5A0[];
 extern u8 D_801C1580[];
@@ -25,7 +25,7 @@ void func_801BD464(void);
 void eventTimerSetupRound(void) {
     eventTimerLoadAssetSet(4);
     eventTimerStartMusic(1);
-    gEventTimer->unk74 = D_800E8850;
+    gEventTimer->unk74 = gEventPlayerRecordId;
     eventTimerAdd(func_801BD464, 0x4800, 1);
     eventTimerAdd(func_801AD07C, 0x4801, 1);
     eventTimerAdd(func_801BD290, 0x4802, 1);

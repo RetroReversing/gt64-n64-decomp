@@ -2,7 +2,7 @@ extern u8 *gEventTimer;
 extern u8 *gTimerTarget;
 extern u8 D_801C0BA8[];
 void loadEventTimerLabel(void *);
-void func_801AA628(void);
+void initEventTimerTargetSync(void);
 
 void func_801AA834(void) {
     u8 *p;
@@ -14,5 +14,5 @@ void func_801AA834(void) {
     p = gEventTimer;
     gTimerTarget = *(u8 **)(p + 0xC);
     p[0x83] = gTimerTarget[0x83];
-    func_801AA628();
+    initEventTimerTargetSync();
 }

@@ -1,5 +1,5 @@
 extern void * gEventTimer;
-extern u16 D_800E8850;
+extern u16 gEventPlayerRecordId;
 extern u16 gTextLanguage;
 void func_801ADBF8(void);
 void initEventTimerDisplay(void);
@@ -21,7 +21,7 @@ M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 /* Sets up the event timer's initial state and registers its per-stage handler callbacks, then installs the main update callback. */ void initEventTimerHandlers(void) {
-    M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) D_800E8850;
+    M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) gEventPlayerRecordId;
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 1;
     eventTimerAdd(func_801ADBF8, 0x4010, 0);
     eventTimerAdd(initEventTimerDisplay, 0x4013, 1);

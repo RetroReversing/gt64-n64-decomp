@@ -17,7 +17,7 @@ M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_801A2610(M2C_UNK, M2C_UNK);            /* extern */
 s32 pollEventMenuInput(M2C_UNK);                         /* extern */
 
-extern short D_800E8850;
+extern short gEventPlayerRecordId;
 void func_801A4134(void) {
     s32 temp_v0;
 
@@ -25,7 +25,7 @@ void func_801A4134(void) {
     temp_v0 = pollEventMenuInput(0);
     if (temp_v0 > 0) {
 
-D_800E8850 = (*(short *) ((char *) &D_80162CAE + 0x0)) + 1;
+gEventPlayerRecordId = (*(short *) ((char *) &D_80162CAE + 0x0)) + 1;
         M2C_FIELD(gEventTimer, s16 *, 0x160) = 0x1;
 
 eventTimerAdd(&func_801A8304, 0x48E0, 1);

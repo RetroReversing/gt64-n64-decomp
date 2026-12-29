@@ -11,7 +11,7 @@ typedef struct { u8 v[4]; } T;
 extern E gEventLabelTable[][3];
 extern u16 gTextLanguage;
 extern T D_801C1438;
-extern s32 D_800F1448;
+extern s32 gPadCount;
 extern s16 gEventType;
 extern u32 hudOptionFlags;
 extern u16 padButtonsPressed[];
@@ -19,7 +19,7 @@ void queueTextDraw(s32, s32, s32, s32, s32);
 void sfxStart(s32, s32, s32);
 
 s32 func_801B2C8C(void) {
-    if (D_800F1448 >= 2 && gEventType == 4) {
+    if (gPadCount >= 2 && gEventType == 4) {
         T t = D_801C1438;
         u32 f = hudOptionFlags;
 

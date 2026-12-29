@@ -1,7 +1,7 @@
 void func_8002C7B4(s32);
 int sprintf(char *, const char *, ...);
 extern char *gEventTimer;
-extern u16 D_800E8850[];
+extern u16 gEventPlayerRecordId[];
 
 /* Resets the event timer block for a new event: saves the slot's timers, clears the fields, and sets the default name and state for the track. */ void resetEventTimerState(char *player) {
     u16 trackId;
@@ -24,7 +24,7 @@ extern u16 D_800E8850[];
     *(f32 *)(gEventTimer + 0x64) = *(f32 *)(gEventTimer + 0x144);
     *(f32 *)(gEventTimer + 0x60) = *(f32 *)(gEventTimer + 0x148);
     *(f32 *)(gEventTimer + 0x58) = 1.0f;
-    *(u16 *)(gEventTimer + 0x74) = D_800E8850[trackIdSaved];
+    *(u16 *)(gEventTimer + 0x74) = gEventPlayerRecordId[trackIdSaved];
     *(s8 *)(gEventTimer + 0x80) = 0;
     *(s32 *)(gEventTimer + 0x108) = 0;
     *(f32 *)(gEventTimer + 0x150) = 0.0f;

@@ -17,14 +17,14 @@ typedef struct MotionState {
 
 f64 calcMotionSpeed(f64, s32, s32);
 
-void unwindMotionMode(MotionState *state) {
+/* Steps a motion state back down one mode per call: modes 3 and up apply a speed step and halve the scale, mode 2 drops to 1, and mode 1 returns to 0 once the value is within 1.0 of zero. */ void unwindMotionMode(MotionState *state) {
     s16 mode = state->mode;
-    f32 narrowed = (f32)state->input;
+    f32 inputF32 = (f32)state->input;
     f64 value;
-    f64 magnitude;
+    f64 absValue;
 
     if (mode >= 3) {
-        calcMotionSpeed((f64)narrowed, mode - 1, state->source->index);
+        calcMotionSpeed((f64)inputF32, mode - 1, state->source->index);
         state->mode--;
         state->scale *= 0.5;
     } else if (mode == 2) {
@@ -32,11 +32,11 @@ void unwindMotionMode(MotionState *state) {
     } else if (mode == 1) {
         value = state->value;
         if (value < 0.0) {
-            magnitude = -value;
+            absValue = -value;
         } else {
-            magnitude = value;
+            absValue = value;
         }
-        if (magnitude <= 1.0) {
+        if (absValue <= 1.0) {
             state->mode = 0;
         }
     }

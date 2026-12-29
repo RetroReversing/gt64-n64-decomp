@@ -14,7 +14,7 @@ void eventTimerSetupPhase(void);
 void func_800017B4(s32, s32);
 extern s16 gEventMenuSel[];
 extern s16 D_80162CAE;
-extern u16 D_800E8850[];
+extern u16 gEventPlayerRecordId[];
 extern void (*D_80162D14)(void);
 void func_801A2610(void *, s32);
 s32 pollEventMenuInput(s32);
@@ -30,10 +30,10 @@ void eventMenuSelectStep(void) {
 
     do {
         func_801A2610(&D_80162CAE, 0xD);
-    } while (gEventMenuSel[7] + 1 == D_800E8850[0]);
+    } while (gEventMenuSel[7] + 1 == gEventPlayerRecordId[0]);
     input = pollEventMenuInput(0);
     if (input > 0) {
-        D_800E8850[1] = gEventMenuSel[7] + 1;
+        gEventPlayerRecordId[1] = gEventMenuSel[7] + 1;
         gEventTimer->unk160 = 1;
         gEventTimer->unk1C = 0x3C;
         gEventTimer->unk15E = 0xE;

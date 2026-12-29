@@ -18,7 +18,7 @@ extern u16 D_800E87E4;
 extern u16 D_800E87E8[];
 extern u16 D_800E87F0[];
 extern s16 *D_800E87F8;
-extern u8 D_800F13F8[];
+extern u8 gPadSnapshot[];
 extern char D_800AA368[], D_800AA374[], D_800AA384[];
 extern void debugPrintf();
 extern u64 osGetTime();
@@ -41,14 +41,14 @@ void func_80001280(void) {
         tmp = gEventTimer->key & 0xF000;
         shift = (s32)tmp >> 12;
         if (!((D_800E87E2 >> shift) & 1)) {
-            if (*(u16 *)(D_800F13F8 + 0xC) & 0x20) {
+            if (*(u16 *)(gPadSnapshot + 0xC) & 0x20) {
                 debugPrintf(D_800AA368, gEventTimer->name, gEventTimer->key, (s32) gEventTimer->fn);
             }
             start = osGetTime();
             gEventTimer->fn();
             end = osGetTime();
             gEventTimer->time = __ull_div(__ll_mul(end - start, 0x40), 0xBB8);
-            if (*(u16 *)(D_800F13F8 + 0xC) & 0x20) {
+            if (*(u16 *)(gPadSnapshot + 0xC) & 0x20) {
                 if (D_800E87F8 != NULL) {
                     debugPrintf(D_800AA374, (s32) *D_800E87F8);
                 }

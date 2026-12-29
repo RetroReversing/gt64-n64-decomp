@@ -13,7 +13,7 @@ void *eventTimerAdd(void (*)(void), u32, s32);
 void eventTimerResetRaceState(void);
 s16 sfxStart(s16, s16, s16);
 s16 func_800434D8(s16);
-s32 func_80044734(u16, s16);
+s32 setRumbleMode(u16, s16);
 
 /* Picks the event timer's next state from its target flags: a finished or aborted run resets to the idle state, otherwise it starts the countdown state. */ void selectEventTimerState(void) {
     s32 slotIndex;
@@ -30,7 +30,7 @@ s32 func_80044734(u16, s16);
         slotIndex = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
         slot = (s16) slotIndex;
         func_800434D8((s16) slot);
-        func_80044734(1, slot);
+        setRumbleMode(1, slot);
         eventTimerResetRaceState();
         sfxStart(4, 0xB, 0x80);
         func_8001AEB8();
@@ -46,7 +46,7 @@ s32 func_80044734(u16, s16);
         slotIndex = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
         slot = (s16) slotIndex;
         func_800434D8((s16) slot);
-        func_80044734(1, slot);
+        setRumbleMode(1, slot);
         eventTimerResetRaceState();
         sfxStart(4, 0xB, 0x80);
         func_8001AEB8();

@@ -64,10 +64,10 @@ extern f64 D_800AAB90;
 typedef struct { s16 a; u8 pad[6]; f64 d; } Entry16;
 typedef struct { s32 a, b, c, d; } Quad;
 extern s8 D_800E8838;
-extern M2C_UNK *D_800E8844;
-extern s32 D_800E8848;
+extern M2C_UNK *gReplayCursor;
+extern s32 gReplayRemaining;
 extern u16 D_800E884E;
-extern M2C_UNK D_800F1450;
+extern M2C_UNK gPadInputMode;
 extern s16 gTimerCompletedMask;
 extern s16 D_8015FC32;
 extern s16 D_8015FC36;
@@ -125,8 +125,8 @@ void func_80012100(void) {
     gEventTimer->pad2[0xFE] = 0;
     gEventTimer->pad2[0xFF] = 0;
     M2C_FIELD(gEventTimer, s16 *, 0x124) = 0;
-    M2C_FIELD(&D_800F1450, s16 *, 0) = 0;
-    M2C_FIELD(&D_800F1450, s16 *, 2) = 0;
+    M2C_FIELD(&gPadInputMode, s16 *, 0) = 0;
+    M2C_FIELD(&gPadInputMode, s16 *, 2) = 0;
     D_8015FC36 = 0;
     D_8015FC3C = 0;
     D_8015FD1E = 0;
@@ -244,11 +244,11 @@ void func_80012100(void) {
         D_801608D8 = 2;
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         if ((u32) &D_8035F800 >= sp18) {
-            D_800E8844 = &D_8035F800;
-            D_800E8848 = 0xC000;
+            gReplayCursor = &D_8035F800;
+            gReplayRemaining = 0xC000;
         }
  else {
-            D_800E8848 = 0;
+            gReplayRemaining = 0;
         }
         break;
     case 5:
@@ -260,11 +260,11 @@ void func_80012100(void) {
         D_801608D8 = 2;
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         if ((u32) &D_8035F800 >= sp18) {
-            D_800E8844 = &D_8035F800;
-            D_800E8848 = 0xC000;
+            gReplayCursor = &D_8035F800;
+            gReplayRemaining = 0xC000;
         }
  else {
-            D_800E8848 = 0;
+            gReplayRemaining = 0;
         }
         break;
     case 2:
@@ -273,8 +273,8 @@ void func_80012100(void) {
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         D_800E8838 = 1;
         gEventTimer->pad2[0xFC] |= 1;
-        D_800E8844 = &D_8035F800;
-        D_800E8848 = 0xC000;
+        gReplayCursor = &D_8035F800;
+        gReplayRemaining = 0xC000;
         break;
     case 3:
         eventTimerAdd(&updateEventTimerPhase, 0x1001, 0);
@@ -291,8 +291,8 @@ void func_80012100(void) {
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         D_800E8838 = 1;
         gEventTimer->pad2[0xFC] |= 1;
-        D_800E8844 = &D_8035F800;
-        D_800E8848 = 0xC000;
+        gReplayCursor = &D_8035F800;
+        gReplayRemaining = 0xC000;
         break;
     case 9:
         D_800E8837 = 1;
@@ -305,8 +305,8 @@ void func_80012100(void) {
         gEventTimer->pad2[0xFC] |= 3;
         D_801608D8 = 2;
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
-        D_800E8844 = &D_8035F800;
-        D_800E8848 = 0xC000;
+        gReplayCursor = &D_8035F800;
+        gReplayRemaining = 0xC000;
         hudDisplayFlags = 0x80;
         D_80160851 = 0;
         M2C_FIELD(&D_8008E8F0, s16 *, 0x58) = 8;
@@ -324,8 +324,8 @@ void func_80012100(void) {
         D_800E8838 = 1;
         gEventTimer->pad2[0xFC] |= 1;
         D_801608D8 = 2;
-        D_800E8844 = &D_8035F800;
-        D_800E8848 = 0xC000;
+        gReplayCursor = &D_8035F800;
+        gReplayRemaining = 0xC000;
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         M2C_FIELD(&D_8008E8F0, s16 *, 0x58) = 8;
         M2C_FIELD(&D_8008E8F0, s16 *, 0x5A) = 8;

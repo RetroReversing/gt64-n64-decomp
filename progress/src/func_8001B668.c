@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK eventTimerUpdateRaceState();                            /* extern */
-M2C_UNK func_80044734(M2C_UNK, s16);                /* extern */
+M2C_UNK setRumbleMode(M2C_UNK, s16);                /* extern */
 extern void *gEventTimer;
 
 void func_8001B668(void) {
-    func_80044734(0, (s16) (M2C_FIELD(gEventTimer, u16 *, 0x22) - 1));
+    setRumbleMode(0, (s16) (M2C_FIELD(gEventTimer, u16 *, 0x22) - 1));
     eventTimerUpdateRaceState();
     M2C_FIELD(gEventTimer, M2C_UNK (**)(), 0) = eventTimerUpdateRaceState;
 }

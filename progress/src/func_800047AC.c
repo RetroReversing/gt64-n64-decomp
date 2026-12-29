@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
-extern M2C_UNK func_80004940;
+extern M2C_UNK eventTimerAdvancePhase;
 extern M2C_UNK setupEventLabels;
 
 void func_800047AC(void) {
     eventTimerAdd(&setupEventLabels, 0xFFF0, 1);
-    *gEventTimer = &func_80004940;
+    *gEventTimer = &eventTimerAdvancePhase;
 }

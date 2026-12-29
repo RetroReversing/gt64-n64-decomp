@@ -23,7 +23,7 @@ extern s16 gTimerCompletedMask;
 extern void eventTimerResetRaceState(void);
 extern void func_80018FA8(void);
 extern s16 func_800434D8(s16);
-extern s32 func_80044734(s32, s16);
+extern s32 setRumbleMode(s32, s16);
 
 /* Marks the player as finished: sets their bit on the other object, clears their completion bit, resets the delay (60000), heading, limit and value, resets the race state and installs func_80018FA8. */ void eventTimerFinishPlayer(void) {
     s32 index;
@@ -37,7 +37,7 @@ extern s32 func_80044734(s32, s16);
     gEventTimer->value = 64.0f;
     index = gEventTimer->player - 1;
     func_800434D8(index);
-    func_80044734(1, (s16)index);
+    setRumbleMode(1, (s16)index);
     eventTimerResetRaceState();
     func_80018FA8();
     gEventTimer->update = func_80018FA8;

@@ -1,6 +1,6 @@
 typedef struct { void (*unk0)(void); u8 pad4[0x1E]; u16 unk22; u8 pad24[0x1C]; f64 unk40; f64 unk48; u8 pad50[0x24]; u16 unk74; u8 pad76[0xAA]; s16 unk120; } S0;
 extern S0 *gEventTimer;
-extern u16 D_800E8850;
+extern u16 gEventPlayerRecordId;
 extern u16 gEventTimerFlags;
 extern u8 D_8011A5A0[];
 extern u8 D_801C1580[];
@@ -11,8 +11,8 @@ void func_8000C198(void *, void *, s32);
 void func_8000D0B8(s32, s32, s32, s32);
 void func_801AD07C(void);
 void func_801B7758(void);
-void func_801B7830(void);
-void func_801B7918(void);
+void eventTimerInitLabel(void);
+void setupEventTimerStartState(void);
 void func_801B7A00(void);
 void func_801BBE60(void);
 void func_801BC010(void);
@@ -27,7 +27,7 @@ void func_801BD464(void);
 void startEventTimer(void) {
     eventTimerLoadAssetSet(4);
     eventTimerStartMusic(1);
-    gEventTimer->unk74 = D_800E8850;
+    gEventTimer->unk74 = gEventPlayerRecordId;
     eventTimerAdd(func_801BD464, 0x4800, 1);
     eventTimerAdd(func_801AD07C, 0x4801, 1);
     eventTimerAdd(func_801BD234, 0x4802, 1);
@@ -35,8 +35,8 @@ void startEventTimer(void) {
     gEventTimer->unk40 = 176.0;
     gEventTimer->unk48 = 84.0;
     eventTimerAdd(func_801B7758, 0x4401, 1);
-    eventTimerAdd(func_801B7830, 0x4402, 1);
-    eventTimerAdd(func_801B7918, 0x4403, 1);
+    eventTimerAdd(eventTimerInitLabel, 0x4402, 1);
+    eventTimerAdd(setupEventTimerStartState, 0x4403, 1);
     eventTimerAdd(func_801B7A00, 0x4404, 1);
     eventTimerAdd(func_801BC4E4, 0x4411, 1);
     eventTimerAdd(func_801BC64C, 0x4411, 1);

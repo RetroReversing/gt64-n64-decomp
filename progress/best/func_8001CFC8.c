@@ -25,7 +25,7 @@ s32 eventTimerFindSlot(void);
 s16 updateLapCounter(s32);
 s32 findTargetTrackEntry(void);
 void updateRacePosition(s32, s32);
-void func_800290CC(s32, void *);
+void updateEventCarMotion(s32, void *);
 void func_8001CE30(s32);
 s32 guRandom();
 void func_8001D47C(void);
@@ -60,7 +60,7 @@ void func_8001CFC8(void) {
             if (D_8015FC36 != 0) {
                 sp28 = 1;
             }
-            func_800290CC(n, SLOT(FLD(GS, u16, 0x22)));
+            updateEventCarMotion(n, SLOT(FLD(GS, u16, 0x22)));
             D_8015FC44[FLD(GS, u16, 0x22)] = (FLD(GS, s32, 0x134) / 10) & 0xFFFFFF;
             PA1[-1] |= (gRaceLapCount - FLD(GS, s16, 0x150)) << 24;
             n = n * 3 + 2;

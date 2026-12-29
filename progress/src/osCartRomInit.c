@@ -133,7 +133,7 @@ typedef struct {
     s32         (*dma)(s32, u32, void *, u32);
     s32         (*edma)(OSPiHandle *, s32, u32, void *, u32);
 } OSDevMgr;
-extern OSPiHandle      *D_800A81CC;     
+extern OSPiHandle      *gPiHandleList;     
 extern u32  osPiGetStatus(void);
 extern s32  osPiGetDeviceType(void);
 extern s32  osPiWriteIo(u32, u32);
@@ -522,24 +522,24 @@ s32 osEPiRawReadIo (OSPiHandle *, u32 , u32 *);
 s32 osEPiRawStartDma (OSPiHandle *, s32 , u32 , void *, u32 );
 OSMesgQueue *osPiGetCmdQueue(void);
 OSPiHandle D_801A1170   ;
-OSPiHandle* osCartRomInit(void) {
-    u32 domain = 0;
-    u32 saveMask;
+/* Initializes the cartridge ROM PI handle once: reads the ROM timing word into the handle, then links the handle into the PI handle list with interrupts masked. Later calls return the same handle. */ OSPiHandle* osCartRomInit(void) {
+    u32 timingWord = 0;
+    u32 savedIntMask;
     if (D_801A1170.baseAddress == ((u32)(0x10000000)|0xA0000000) )
         return &D_801A1170;
     D_801A1170.type = 0 ;
     D_801A1170.baseAddress = ((u32)(0x10000000)|0xA0000000) ;
-    osPiRawReadIo(0 , &domain);
-    D_801A1170.latency = domain & 0xff;
-    D_801A1170.pulse = (domain >> 8) & 0xff;
-    D_801A1170.pageSize = (domain >> 0x10) & 0xf;
-    D_801A1170.relDuration = (domain >> 0x14) & 0xf;
+    osPiRawReadIo(0 , &timingWord);
+    D_801A1170.latency = timingWord & 0xff;
+    D_801A1170.pulse = (timingWord >> 8) & 0xff;
+    D_801A1170.pageSize = (timingWord >> 0x10) & 0xf;
+    D_801A1170.relDuration = (timingWord >> 0x14) & 0xf;
     D_801A1170.domain = 0 ;
     
     func_80048EE0(&D_801A1170.transferInfo, sizeof(__OSTranxInfo));
-    saveMask = __osDisableInt();
-    D_801A1170.next = D_800A81CC;
-    D_800A81CC = &D_801A1170;
-    __osRestoreInt(saveMask);
+    savedIntMask = __osDisableInt();
+    D_801A1170.next = gPiHandleList;
+    gPiHandleList = &D_801A1170;
+    __osRestoreInt(savedIntMask);
     return &D_801A1170;
 }

@@ -31,7 +31,7 @@ typedef struct {
     u8 flags;
 } SpriteObj;
 
-extern InputState D_800F13F8;
+extern InputState gPadSnapshot;
 extern SpriteObj debugSpriteObj;
 extern SpriteObj *gEventTimer;
 extern u16 gPadPressed;
@@ -41,16 +41,16 @@ extern u16 D_800F141C;
     debugPrintf(&D_800AA0FC, 0x1BU, 0x5B, 0x48, 0x1B, 0x5B, 0x4A);
     debugPrintf(&D_800AA10C);
     gEventTimer = &debugSpriteObj;
-    if (D_800F13F8.buttons & 0x800) {
+    if (gPadSnapshot.buttons & 0x800) {
         gEventTimer->z += 1.0;
     }
-    if (D_800F13F8.buttons & 0x400) {
+    if (gPadSnapshot.buttons & 0x400) {
         gEventTimer->z -= 1.0;
     }
-    if (D_800F13F8.buttons & 0x200) {
+    if (gPadSnapshot.buttons & 0x200) {
         gEventTimer->x -= 1.0;
     }
-    if (D_800F13F8.buttons & 0x100) {
+    if (gPadSnapshot.buttons & 0x100) {
         gEventTimer->x += 1.0;
     }
     if (gPadPressed & 0x20) {
@@ -60,7 +60,7 @@ extern u16 D_800F141C;
         }
     }
     if (gEventTimer->mode & 0x80) {
-        gEventTimer->alpha += D_800F13F8.stickY / 10;
+        gEventTimer->alpha += gPadSnapshot.stickY / 10;
         if ((s32)gEventTimer->alpha >= 0x100) {
             gEventTimer->alpha = 0xFF;
         }
@@ -68,7 +68,7 @@ extern u16 D_800F141C;
             gEventTimer->alpha = 0;
         }
     }
-    gEventTimer->angle += (f32)(D_800F13F8.stickX / 10);
+    gEventTimer->angle += (f32)(gPadSnapshot.stickX / 10);
     if (360.0 < (f64)gEventTimer->angle) {
         gEventTimer->angle = (f32)((f64)gEventTimer->angle - 360.0);
     }

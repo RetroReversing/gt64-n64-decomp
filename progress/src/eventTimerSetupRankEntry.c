@@ -1,0 +1,55 @@
+#define F(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+
+void loadEventTimerLabel(void *);
+void func_8000D58C(s32, s32);
+s32 guRandom(void);
+extern char D_8008E730[];
+extern void *gEventTimer;
+extern s32 D_800E8830;
+extern s16 gEventType;
+extern u16 D_800E884E;
+extern u16 gRankCount;
+extern u8 D_800E8877[];
+extern u8 D_800E8878[];
+void func_800114D0(void);
+extern s32 func_80011658;
+
+/* Sets up the next rank entry for the event timer: in mode 1 it picks an unused value at random, in mode 3 it offsets the stored entry by 8, then starts the entry's label and transition. */ void eventTimerSetupRankEntry(void) {
+    s32 j;
+    s32 rankValue;
+    s32 filledCount;
+
+    if ((gEventType == 1) && (D_800E884E == 1)) {
+        D_800E8877[gRankCount] = 0xFF;
+        rankValue = (s32)(((u32)guRandom() + (u32)D_800E8830) & 7);
+        rankValue %= 7;
+        filledCount = gRankCount;
+        do {
+            for (j = 0; j < filledCount; j++) {
+                if (rankValue == D_800E8878[j]) {
+                    rankValue++;
+                    rankValue %= 7;
+                    j = -1;
+                    break;
+                }
+            }
+        } while (j < 0);
+        D_800E8877[filledCount] = rankValue;
+        func_8000D58C(0x10, rankValue);
+        loadEventTimerLabel(D_8008E730);
+        F(gEventTimer, s16 *, 0x76) = 0;
+        F(gEventTimer, u8 *, 0x118) |= 0x80;
+        F(gEventTimer, void (**)(void), 0) = func_800114D0;
+        return;
+    }
+    if ((gEventType == 1) && (D_800E884E == 3)) {
+        rankValue = D_800E8877[gRankCount] + 8;
+        func_8000D58C(0x10, rankValue);
+        loadEventTimerLabel(D_8008E730);
+        F(gEventTimer, s16 *, 0x76) = 0;
+        F(gEventTimer, u8 *, 0x118) |= 0x80;
+        F(gEventTimer, void (**)(void), 0) = func_800114D0;
+        return;
+    }
+    F(gEventTimer, s32 **, 0) = &func_80011658;
+}

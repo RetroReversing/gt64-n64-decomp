@@ -1,5 +1,5 @@
 extern u16 gTextLanguage;
-extern s8 D_800DB24D;
+extern s8 eventTimerPhase;
 extern u8 *gEventTimer;
 extern u16 padButtonsPressed[];
 void func_8000D104(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -17,7 +17,7 @@ void func_80025240(void);
     u16 *padInput;
 
     colorBase = gTextLanguage * 0xA00;
-    padIndex = ((u8) D_800DB24D & 3) - 1;
+    padIndex = ((u8) eventTimerPhase & 3) - 1;
     padInput = &padButtonsPressed[padIndex];
     if (M2C_FIELD(gEventTimer, s16 *, 0x132) == 1) {
         if (*padInput & 0x800) {
@@ -66,7 +66,7 @@ void func_80025240(void);
     if (*padInput & 0x9000) {
         func_800431F4();
         if (M2C_FIELD(gEventTimer, s16 *, 0x130) == 0) {
-            D_800DB24D = (u8) D_800DB24D | 0x10;
+            eventTimerPhase = (u8) eventTimerPhase | 0x10;
             M2C_FIELD(gEventTimer, void (**)(void), 0) = eventTimerFree;
         } else {
             resetSfxState();

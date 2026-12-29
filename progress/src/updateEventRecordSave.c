@@ -37,7 +37,7 @@ typedef struct {
 extern MenuObj *gEventTimer;
 extern Table gEventLabelTable;
 extern u16 gTextLanguage;
-extern u16 D_800E8850[];
+extern u16 gEventPlayerRecordId[];
 extern u8 gEventRecordTable[];
 extern u8 D_801CB320[];
 extern u16 D_801CB420;
@@ -65,7 +65,7 @@ void updateEventRecordSave(void) {
         MenuSub *saveSub;
         saveSub = &gEventTimer->sub;
         saveRec = (SaveRec *)(gEventRecordTable + (gEventTimer->sub.slot << 4) + 0x200);
-        saveRec->id = D_800E8850[eventIdx];
+        saveRec->id = gEventPlayerRecordId[eventIdx];
         saveRec->sum = func_801B7044(saveRec->data, eventIdx);
         saveRec->sum += saveRec->id;
         func_800017B4(0x5000, 0x5FFF);

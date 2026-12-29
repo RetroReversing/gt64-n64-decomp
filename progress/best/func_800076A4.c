@@ -20,7 +20,7 @@ M2C_UNK func_800423F0();
 M2C_UNK resetSfxState();
 u64 osGetTime(void);
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);
-extern s8 D_800DB24D;
+extern s8 eventTimerPhase;
 extern M2C_UNK D_800DB250;
 extern M2C_UNK D_800DB254;
 extern M2C_UNK D_800DB3C4;
@@ -58,7 +58,7 @@ loop_2:
             func_800423F0();
             resetSfxState();
             func_8000BFE8();
-            D_800DB24D = 0;
+            eventTimerPhase = 0;
             D_800E8810 = &func_8000261C;
             initEventTimerList();
             eventTimerAdd(&func_80007A3C, 1, 0);

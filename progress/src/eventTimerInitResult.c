@@ -28,7 +28,7 @@ extern u8 D_8015FDF8[][128];
 extern char D_8015FE78[];
 extern char D_80160650[];
 
-void func_80013404(void);
+void buildEventLapLabels(void);
 void tickEventTimerLapProgress(void);
 void func_8001D4E8(void);
 void func_8001D8B0(void);
@@ -54,7 +54,7 @@ void func_8001D8B0(void);
     case 5:
         gEventTimer->result = D_8015FE78;
         gEventTimer->labels = D_80160650;
-        func_80013404();
+        buildEventLapLabels();
         gEventTimer->next = func_8001D4E8;
         break;
     case 10:

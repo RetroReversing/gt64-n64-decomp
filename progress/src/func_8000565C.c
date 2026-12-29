@@ -1,5 +1,5 @@
 u8 *dmaRomChunk(s32, u8 *, s32);
-s32 func_800021C0();
+s32 loadEventSegment();
 extern s16 D_800DB244;
 extern s32 **gEventTimer;
 extern s8 eventTimerSlideStep;
@@ -10,7 +10,7 @@ extern s32 func_800056C0;
 
 void func_8000565C(void) {
     dmaRomChunk((s32)D_C7920, D_801A2520, D_F0500 - D_C7920);
-    func_800021C0(3);
+    loadEventSegment(3);
     eventTimerSlideStep = 0;
     D_800DB244 = 0;
     *gEventTimer = &func_800056C0;

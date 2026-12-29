@@ -35,7 +35,7 @@ void buildGfxTask(void);
 void func_8000AA98(void *);
 void func_8000AEE8(void *);
 void func_8000C680(void);
-void func_8000CA9C(void *);
+void buildEventTextGfxTask(void *);
 s32 osRecvMesg(void *, s16 **, s32);
 void osViBlack(s32);
 void osViSetSpecialFeatures(u32);
@@ -204,7 +204,7 @@ void func_80008858(void) {
                     }
                 }
                 func_8000AEE8(&D_800F5DD8[D_8011A595]);
-                func_8000CA9C(&D_800F5C68[D_8011A595]);
+                buildEventTextGfxTask(&D_800F5C68[D_8011A595]);
                 D_8011A596 ^= 1;
             }
         } else {

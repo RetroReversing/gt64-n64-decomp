@@ -21,7 +21,7 @@ extern MenuOwner *gEventTimer;
 extern u8 *gTimerTarget;
 extern const RowMap D_801C12C8;
 extern const TextMap D_801C12DC;
-extern s32 D_800F1448;
+extern s32 gPadCount;
 extern s16 gEventType;
 extern u32 hudOptionFlags;
 extern u16 padButtonsPressed[];
@@ -30,7 +30,7 @@ void stepMenuCursorHorizontal(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
 void drawEventTimerMenu(s32, s32);
 void func_801B1850(s32);
-void func_801B18F4(s32);
+void setEventTimerController(s32);
 s16 sfxStart(s16, s16, s16);
 void *eventTimerAdd(void (*)(void), u32, s32);
 void queueTextDraw(const char *, s32, s32, u16, s16);
@@ -73,17 +73,17 @@ void updateOptionRow(void);
             gEventTimer->row = 0;
             gEventTimer->values[0] = 1;
         }
-    } else if (D_800F1448 >= 2 && gEventType == 4) {
+    } else if (gPadCount >= 2 && gEventType == 4) {
         TextMap text = D_801C12DC;
         s32 textIdx = (hudOptionFlags >> 6) & 3;
         queueTextDraw(text.text[textIdx], 0x18, 0xd4, 0, 0);
         if ((padButtonsPressed[0] | padButtonsPressed[1]) & 0x1000) {
             if (gEventTimer->controller != 0) {
                 func_801B1850(1);
-                func_801B18F4(0);
+                setEventTimerController(0);
             } else {
                 func_801B1850(0);
-                func_801B18F4(1);
+                setEventTimerController(1);
             }
             sfxStart(4, 1, 0x80);
         }

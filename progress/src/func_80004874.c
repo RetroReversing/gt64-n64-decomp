@@ -19,7 +19,7 @@ M2C_UNK func_800423F0();                            /* extern */
 M2C_UNK resetSfxState();                            /* extern */
 M2C_UNK resetEventTimerSlots();                            /* extern */
 extern s16 D_800DB244;
-extern s8 D_800DB24D;
+extern s8 eventTimerPhase;
 extern M2C_UNK **gEventTimer;
 extern s16 D_800E87E2;
 extern s8 D_800E8837;
@@ -27,7 +27,7 @@ extern s16 D_8015FD18;
 extern M2C_UNK func_800048FC;
 
 void func_80004874(void) {
-    D_800DB24D = 0;
+    eventTimerPhase = 0;
     D_800E87E2 = 0xFFF;
     D_800E8837 = 0;
     func_800423F0();

@@ -1,0 +1,31 @@
+void func_800047AC(void);
+s32 sumActiveSlotIds(void);
+void func_800047EC(void);
+void func_80004874(void);
+extern u8 eventTimerPhase;
+extern void (**gEventTimer)(void);
+extern s8 eventTimerSlideStep;
+extern u8 D_800E8838;
+extern s16 gTimerCompletedMask;
+
+/* Waits for the event timer's active slots to finish; when some have completed, moves the timer on to the next handler. */ void eventTimerWaitForSlots(void) {
+    s32 completedSlots;
+
+    if (eventTimerSlideStep == -5) {
+        eventTimerSlideStep = 0;
+        *gEventTimer = func_800047EC;
+    } else if (eventTimerSlideStep == -0x32) {
+        eventTimerSlideStep = 0;
+        *gEventTimer = func_80004874;
+    } else if ((eventTimerPhase & 0xC) != 0xC) {
+        eventTimerPhase = (u8)sumActiveSlotIds();
+        completedSlots = (eventTimerPhase &= (D_800E8838 & gTimerCompletedMask));
+        if (completedSlots != 0) {
+            if (completedSlots == 3) {
+                eventTimerPhase = 1;
+            }
+            *gEventTimer = func_800047AC;
+            func_800047AC();
+        }
+    }
+}

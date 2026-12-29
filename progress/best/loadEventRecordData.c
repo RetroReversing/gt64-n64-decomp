@@ -1,7 +1,7 @@
 extern s16 gEventSlotIds[8];
 extern s16 D_8015FD80[4];
 extern u8 rankHistory[8][8];
-extern s16 D_8015FD98[][11];
+extern s16 gEventTimerControllerRows[][11];
 extern s16 D_8015FC78[8];
 extern u8 D_8015FD68[4];
 extern u8 gEventCountdown[4];
@@ -30,7 +30,7 @@ loop_inner:
     }
     { s32 n = 11;
     for (i = 0; i < n; i++) {
-        D_8015FD98[idx][i] = *src++;
+        gEventTimerControllerRows[idx][i] = *src++;
     } }
     for (i = 0; i < 8; i++) {
         D_8015FC78[i] = *src++;

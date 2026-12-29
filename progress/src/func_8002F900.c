@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8002D800(s32);                         /* extern */
 M2C_UNK func_8002DAB0(s32);                         /* extern */
 M2C_UNK func_8002E574(s32);                         /* extern */
-M2C_UNK func_8002F81C();                            /* extern */
+M2C_UNK updateScaledOutputs();                            /* extern */
 M2C_UNK func_8003412C(s32);                         /* extern */
 M2C_UNK func_80034934(s32);                         /* extern */
 extern void *gEventTimer;
 
 void func_8002F900(s32 arg0) {
-    func_8002F81C();
+    updateScaledOutputs();
     if (M2C_FIELD(gEventTimer, s32 *, 0x170) & 0x400) {
         func_8003412C(arg0);
     }

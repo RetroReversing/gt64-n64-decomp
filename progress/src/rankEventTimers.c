@@ -17,7 +17,7 @@ extern RaceDisplayState *gEventTimer;
 extern RaceDisplayState *gEventTimers[8];
 extern s16 gEventType;
 extern u16 D_800E8868;
-extern u16 D_800F1450[4];
+extern u16 gPadInputMode[4];
 extern u8 hudDisplayFlags;
 extern u8 D_80160851;
 extern s16 D_80160910;
@@ -63,8 +63,8 @@ void rankEventTimers(void) {
         }
         timer = gEventTimer;
         D_80160910 = timer->ranking;
-        D_800F1450[0] = 0;
-        D_800F1450[1] = 0;
+        gPadInputMode[0] = 0;
+        gPadInputMode[1] = 0;
         timer->step = func_80012CD8;
     }
 }

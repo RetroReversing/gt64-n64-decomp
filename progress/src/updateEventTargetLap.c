@@ -10,7 +10,7 @@ extern u8 gTimerPathEntries[];
 void *findTargetTrackEntry(void);
 s32 updateLapCounter(s32);
 void updateRacePosition(s32, s32);
-void func_800290CC(s32, void *);
+void updateEventCarMotion(s32, void *);
 void func_8001DA78(void);
 
 /* Per-frame progress of the event timer's target: updates its race position and leader lap,
@@ -28,7 +28,7 @@ void updateEventTargetLap(void) {
     gTimerTarget = FIELD(gEventTimer, void *, 0xC);
     pathIndex = updateLapCounter(0);
     if (pathIndex >= 0) {
-        func_800290CC(pathIndex + 1, gTimerPathEntries + FIELD(gEventTimer, u16, 0x22) * 0xA8 - 0xA8);
+        updateEventCarMotion(pathIndex + 1, gTimerPathEntries + FIELD(gEventTimer, u16, 0x22) * 0xA8 - 0xA8);
     }
     if (FIELD(gEventTimer, s16, 0x150) >= gRaceLapCount) {
         target = FIELD(gTimerTarget, void *, 0xC);

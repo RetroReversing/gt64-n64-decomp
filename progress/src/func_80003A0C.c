@@ -1,7 +1,7 @@
 extern s32 setEventTimerState(void *, void *);
 extern s32 dmaRomChunk(s32, void *, s32);
 extern s32 dmaBootSegments(s32);
-extern s32 func_800021C0(s32);
+extern s32 loadEventSegment(s32);
 extern s32 func_80008FBC(void);
 extern void *gEventTimer;
 extern s8 D_800E8834;
@@ -19,7 +19,7 @@ void func_80003A0C(void) {
     D_800E8834 = 2;
     eventTimerSlideStep = 0;
     dmaRomChunk((s32)D_C7920, D_801A2520, D_F0500 - D_C7920);
-    D_800E883C = func_800021C0(0);
+    D_800E883C = loadEventSegment(0);
     func_80008FBC();
     {
         s32 t = D_800E883C;

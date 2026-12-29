@@ -23,14 +23,14 @@ M2C_UNK drawFuelRemainingHud(M2C_UNK);                     /* extern */
 s32 eventTimerCheckpointHit(void);                       /* extern */
 s32 func_800173EC();                                /* extern */
 M2C_UNK func_800434D8(s16);                    /* extern */
-M2C_UNK func_80044734(M2C_UNK, s32);                /* extern */
+M2C_UNK setRumbleMode(M2C_UNK, s32);                /* extern */
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern s16 gRaceLapCount;
 extern s16 D_8015FD18;
 extern M2C_UNK startEventTimerDisplay;
 extern M2C_UNK updateEventRankState;
-extern M2C_UNK func_800182B8;
+extern M2C_UNK initRaceFinishMachine;
 extern M2C_UNK func_80018408;
 
 /* Per-frame event race update: follows the camera, copies the target's value, and moves to the next state when the rank, timer, or checkpoint condition is met. */ void updateEventRaceState(void) {
@@ -43,14 +43,14 @@ extern M2C_UNK func_80018408;
     }
  else if (D_8015FD18 < 0) {
         if (eventTimerAdd(&startEventTimerDisplay, 0xFFF0, 1) != 0) {
-            M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_800182B8;
+            M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &initRaceFinishMachine;
         }
     }
  else if (eventTimerCheckpointHit() != 0) {
         s32 checkpointIndex;
         checkpointIndex = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
         func_800434D8(checkpointIndex);
-        func_80044734(1, (s16)checkpointIndex);
+        setRumbleMode(1, (s16)checkpointIndex);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80018408;
     }
     if (gRaceLapCount == 0x18) {

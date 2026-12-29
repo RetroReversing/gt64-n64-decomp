@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8000BF00(M2C_UNK);                     /* extern */
 M2C_UNK func_8000BFE8();                            /* extern */
-extern s8 D_800DB24D;
+extern s8 eventTimerPhase;
 extern M2C_UNK **gEventTimer;
 extern s16 D_800E87E2;
 extern s16 D_8015FD18;
 extern M2C_UNK func_80004F88;
 
 void func_80004F24(void) {
-    D_800DB24D = 0;
+    eventTimerPhase = 0;
     D_800E87E2 = 0xFFF;
     D_8015FD18 = 0x40;
     func_8000BFE8();

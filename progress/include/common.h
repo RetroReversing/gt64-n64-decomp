@@ -43,3 +43,11 @@ struct EventLabel {
     s16 x;
     s16 y;
 };
+
+/* One controller sample: buttons (N64 bit layout), analog stick X/Y, and a trailing word. */
+typedef struct PadInput {
+    u16 buttons;  /* 0x00: button mask; stick-to-D-pad bits are added to a copy */
+    s8 stickX;    /* 0x02: analog X, negative is left */
+    s8 stickY;    /* 0x03: analog Y, negative is down */
+    u16 extra;    /* 0x04 */
+} PadInput;

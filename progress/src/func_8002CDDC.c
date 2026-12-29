@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK eventTimerInitCar(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
-extern u16 D_800E8850;
+extern u16 gEventPlayerRecordId;
 extern u16 gEventSlotIds;
 extern void *gTrackPath;
 extern M2C_UNK gTimerPathEntries;
@@ -22,7 +22,7 @@ extern M2C_UNK func_8002840C;
 
 void func_8002CDDC(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 1;
-    gEventSlotIds = D_800E8850;
+    gEventSlotIds = gEventPlayerRecordId;
     eventTimerInitCar(0);
     M2C_FIELD(&gTimerPathEntries, s32 *, 0x10) = (s32) M2C_FIELD(gTrackPath, s32 *, 0);
     M2C_FIELD(&gTimerPathEntries, u16 *, 0xE) = (u16) M2C_FIELD(gTrackPath, u16 *, 0x14);

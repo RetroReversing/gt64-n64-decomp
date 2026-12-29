@@ -22,7 +22,7 @@ extern u8 D_80093780[];
 extern u8 *gEventTimer;
 extern s16 gEventType;
 extern u16 D_800E884E;
-extern char D_8015FD98[];
+extern char gEventTimerControllerRows[];
 void func_80032178(void *arg0, void *arg1);
 void buildEventTimerMatrix(void);
 void func_80036310(u8 *arg0);
@@ -97,7 +97,7 @@ void func_8003DCA8(void) {
         M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) | 0x100);
     }
     temp_t8_2 = D_80093780[M2C_FIELD(gEventTimer, s16 *, 0x74)];
-    temp_a2 = (sp3A * 0x16) + D_8015FD98;
+    temp_a2 = (sp3A * 0x16) + gEventTimerControllerRows;
     M2C_FIELD(temp_v0, M2C_UNK **, 4) = (void *) ((temp_t8_2 * 0x30) + (s8 *)&D_80093660);
     M2C_FIELD(temp_v0, u16 **, 0) = temp_a2;
     M2C_FIELD(temp_v0, s32 *, 0x2D0) = (s32) temp_t8_2;

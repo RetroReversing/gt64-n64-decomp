@@ -1,4 +1,4 @@
-extern u8 D_800DB24D;
+extern u8 eventTimerPhase;
 extern void *gEventTimer;
 extern s16 gEventType;
 extern u16 D_800E884E;
@@ -13,16 +13,16 @@ void func_8002526C(void) {
         if (gEventType == 1) {
             s32 value = D_800E884E;
             if ((value == 1) || (value == 3)) {
-                D_800DB24D |= 0x40;
+                eventTimerPhase |= 0x40;
             } else {
-                D_800DB24D |= 0x20;
+                eventTimerPhase |= 0x20;
             }
         } else {
-            D_800DB24D |= 0x20;
+            eventTimerPhase |= 0x20;
         }
         break;
     case 2:
-        D_800DB24D |= 0x80;
+        eventTimerPhase |= 0x80;
         break;
     }
     *(void (**)(void))((s8 *)gEventTimer + 0) = eventTimerFree;

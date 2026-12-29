@@ -20,7 +20,7 @@ typedef struct {
 } ScrollOwner;
 
 extern ScrollOwner *gEventTimer;
-s16 func_8000E150(f64);
+s16 eventBackgroundFrameY(f64);
 
 void func_8000EF54(void) {
     ScrollOwner *owner = gEventTimer;
@@ -45,7 +45,7 @@ void func_8000EF54(void) {
         owner = gEventTimer;
         owner->imageY = (u16)((u32)owner->y << 5);
         owner = gEventTimer;
-        frameY = func_8000E150(owner->anchor);
+        frameY = eventBackgroundFrameY(owner->anchor);
         owner = gEventTimer;
         owner->frameY = frameY;
     } else {
@@ -56,7 +56,7 @@ void func_8000EF54(void) {
         owner = gEventTimer;
         anchor = owner->anchor;
         y = owner->y;
-        frameY = func_8000E150(anchor + y);
+        frameY = eventBackgroundFrameY(anchor + y);
         owner = gEventTimer;
         owner->frameY = frameY;
         owner = gEventTimer;

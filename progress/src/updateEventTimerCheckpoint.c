@@ -34,7 +34,7 @@ M2C_UNK eventTimerLoadAssetSet(M2C_UNK);                     /* extern */
 s16 sfxStart(s16, s16, s16);   /* extern */
 M2C_UNK resetSfxState();                            /* extern */
 s16 func_800434D8(s16);       /* extern */
-s32 func_80044734(u16, s16);                /* extern */
+s32 setRumbleMode(u16, s16);                /* extern */
 extern u16 gTextLanguage;
 extern u8 D_80093850[];
 extern u8 *gEventTimer;
@@ -83,7 +83,7 @@ eventTimerRecordTimes[slot] = (s32) ((__repair_record_gEventTimer*)gEventTimer)-
         ((__repair_record_gEventTimer*)gEventTimer)->field_168 = 64.0f;
         finishSlot = ((__repair_record_gEventTimer*)gEventTimer)->field_22 - 1;
         func_800434D8(finishSlot);
-        func_80044734(1, finishSlot);
+        setRumbleMode(1, finishSlot);
         eventTimerResetRaceState();
         resetSfxState();
         resetEventTimerSlots();

@@ -2,7 +2,7 @@ typedef struct { void (*unk0)(void); u8 pad4[0x1E]; u16 unk22; u8 pad24[0x50]; u
 typedef struct { s32 v[5]; } A;
 typedef struct { s32 v[4]; } B;
 extern S0 *gEventTimer;
-extern u16 D_800E8850;
+extern u16 gEventPlayerRecordId;
 extern u16 D_800E884E;
 extern s32 gEventCountdown;
 extern u16 gTextLanguage;
@@ -30,7 +30,7 @@ void updateEventPromptMenu(void);
 void func_801B0B44(void);
 
 /* Sets up the event timer: registers its callbacks, picks the text and the next state from the language and the flags, and shows the timer. */ void eventTimerInit(void) {
-    gEventTimer->unk74 = D_800E8850;
+    gEventTimer->unk74 = gEventPlayerRecordId;
     gEventTimer->unk22 = 1;
     eventTimerAdd(func_801ADBF8, 0x4010, 0);
     eventTimerAdd(func_801ADC18, 0x4011, 1);

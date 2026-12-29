@@ -24,7 +24,7 @@ extern char gEventLabelTable[];
 extern u8 *gEventTimer;
 extern u16 gEventTimerFlags;
 extern s32 D_8015FD30;
-extern s32 func_80021BB0;
+extern s32 drawEventTimerCountdown;
 
 void func_80021ADC(void) {
     void *temp_v0;
@@ -34,7 +34,7 @@ void func_80021ADC(void) {
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x7530;
         formatRaceTime(D_8015FD30, gEventTimer + 0x120, &gEventTimerFlags);
         sfxStart(4, 0x23, 0x80);
-        M2C_FIELD(gEventTimer, s32 **, 0) = &func_80021BB0;
+        M2C_FIELD(gEventTimer, s32 **, 0) = &drawEventTimerCountdown;
     }
     temp_v0 = (gTextLanguage * 8) + gEventLabelTable;
     queueDrawRecord(M2C_FIELD(temp_v0, s32 **, 0xBA0), M2C_FIELD(temp_v0, s16 *, 0xBA4), M2C_FIELD(temp_v0, s16 *, 0xBA6), 8, 3);

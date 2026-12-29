@@ -1,0 +1,106 @@
+s32 func_80028FEC(s32);
+s32 guRandom(void);
+extern f32 D_800919D4[];
+extern f32 D_80091A60[];
+extern s32 D_80091B10;
+extern s32 D_80091B30;
+extern f64 D_800AB190;
+extern f64 D_800AB198;
+extern f64 D_800AB1A0;
+extern f64 D_800AB1A8;
+extern void *gTimerTarget;
+extern s32 D_800E8830;
+extern u16 D_800E8868;
+extern s16 D_8015FC38;
+extern s16 gRaceStage;
+extern f32 D_801626F8;
+extern f32 D_801626FC;
+extern f32 D_80162704;
+extern f32 D_80162708;
+
+typedef struct Obj {
+    u8 flags;
+    u8 pad_01[4];
+    u8 kind;
+    u16 idx;
+    s16 cnt;
+    u8 pad_0a[0x3E];
+    f32 f48;
+    f32 f4C;
+    f32 f50;
+    u8 pad_54[8];
+    f32 f5C;
+    f32 f60;
+} Obj;
+
+typedef union {
+    s32 w[8];
+    f32 f[8];
+} Spb;
+
+typedef struct {
+    f32 m[2][16];
+} Tbl;
+
+/* Updates one event car's motion: advances its position offset, applies the slot's speed and lap scale, and marks it when it is about to slow down. */ void updateEventCarMotion(s32 slot, Obj *car) {
+    f32 scale;
+    f32 factor;
+    Spb spB8;
+    Tbl sp38;
+    s32 tableIndex;
+    f32 temp_fa0;
+    s32 lookupIndex;
+    s16 cnt;
+    s32 motionBits;
+
+    motionBits = func_80028FEC(slot);
+    if (motionBits & 8) {
+        if (D_801626FC <= car->f48) {
+            motionBits &= 7;
+            car->f48 = (f32) ((f64) car->f48 - ((f64) (f32) (motionBits) * D_800AB190));
+        }
+    } else {
+        if (car->f48 <= D_801626F8) {
+            car->f48 = (f32) ((f64) car->f48 + ((f64) (f32) motionBits * D_800AB198));
+        }
+    }
+    scale = car->f48;
+    if (D_8015FC38 == 0x18) {
+        spB8 = *(Spb *) &D_80091B10;
+        sp38 = *(Tbl *) &D_80091B30;
+        cnt = car->cnt;
+        factor = spB8.f[D_800E8868 - 1] * (f32) cnt * D_80162708;
+        if (factor > 0.0f && (f64) factor < 1.0) {
+            factor = 1.0f;
+        }
+        lookupIndex = car->idx;
+        factor = sp38.m[lookupIndex][(s32) factor];
+        scale *= factor;
+        if (cnt < 0xF) {
+            car->cnt = cnt + 1;
+        }
+        if ((f64) factor <= D_800AB1A0 && slot < 0x15) {
+            lookupIndex = 0;
+            if ((f64) factor <= D_800AB1A8 || slot == 0x14) {
+                lookupIndex = 1;
+                car->flags |= 0x20;
+            } else if (((u32)guRandom() + (u32)D_800E8830) & 2U) {
+                lookupIndex = 1;
+                car->flags |= 0x20;
+            }
+            if (lookupIndex != 0) {
+                temp_fa0 = (f32) (0x17 - slot) * D_80162708;
+                if (temp_fa0 < 8.0f) {
+                    car->cnt = -1;
+                }
+            }
+        }
+    }
+    car->f4C = D_800919D4[*(s16 *) ((u8 *) gTimerTarget + 0x74)] * scale * D_80162704;
+    tableIndex = car->kind;
+    tableIndex = (tableIndex << 3) + gRaceStage;
+    scale = D_80091A60[tableIndex];
+    car->f50 = car->f4C * scale;
+    car->f5C = car->f60 * scale;
+}
+

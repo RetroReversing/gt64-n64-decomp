@@ -59,16 +59,16 @@ extern u16 gRaceFlagEnabled;
 void func_801AACC0(void) {
     s32 baseX;
     s32 alpha;
+    s32 i;
+    s32 y;
+    s32 x;
+    const char *p;
     RowIds sp80;
     Pair3 sp7C;
     Pair2 sp78;
     Str4 sp68;
     char sp58[16];
-    s32 i;
-    s32 y;
-    s32 x;
     u16 val;
-    const char *p;
 
     sp80 = D_801C0C34;
     sp7C = D_801C0C3C;

@@ -27,7 +27,7 @@ extern u32 carTimes[8];
 extern s16 carRanks[8];
 extern void eventTimerBeginRound(void);
 extern void func_8001817C(void);
-extern void func_800182B8(void);
+extern void initRaceFinishMachine(void);
 extern void func_800224CC(void);
 extern void func_80022548(void);
 extern void func_800225C4(void);
@@ -57,7 +57,7 @@ extern void func_80028CD8(void);
     } else if (carRanks[0] < 6) {
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8001817C;
     } else {
-        M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_800182B8;
+        M2C_FIELD(gEventTimer, StateUpdate *, 0) = initRaceFinishMachine;
     }
     updateEventCamera();
     M2C_FIELD(gTimerTarget, StateUpdate *, 0x14) = func_80028CD8;

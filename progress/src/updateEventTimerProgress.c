@@ -34,7 +34,7 @@ s32 updateEventCamera(void);
 void eventTimerResetRaceState(void);
 s16 sfxStart(s16, s16, s16);
 s16 func_800434D8(s16);
-s32 func_80044734(u16, s16);
+s32 setRumbleMode(u16, s16);
 void func_800227E4(void);
 void func_800188D4(void);
 
@@ -66,7 +66,7 @@ void func_800188D4(void);
         gEventTimer->distance = 64.0f;
         index = gEventTimer->index - 1;
         func_800434D8((s16)index);
-        func_80044734(1, (s16)index);
+        setRumbleMode(1, (s16)index);
         eventTimerResetRaceState();
         sfxStart(4, 0xB, 0x80);
         gEventTimer->update = func_800188D4;

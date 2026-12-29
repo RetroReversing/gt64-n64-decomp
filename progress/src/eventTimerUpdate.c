@@ -13,7 +13,7 @@ void drawFuelRemainingHud(s32);
 s32 eventTimerCheckpointHit(void);
 s32 eventTimerCountdownDone(void);
 s16 func_800434D8(s16);
-s32 func_80044734(s32, s16);
+s32 setRumbleMode(s32, s16);
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern s16 gRaceLapCount;
@@ -38,7 +38,7 @@ extern void func_80028CD8(void);
     } else if (eventTimerCheckpointHit() != 0) {
         splitIndex = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
         func_800434D8(splitIndex);
-        func_80044734(1, (s16)splitIndex);
+        setRumbleMode(1, (s16)splitIndex);
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8001909C;
     }
     if (gRaceLapCount == 0x18) {
