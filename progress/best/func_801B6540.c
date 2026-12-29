@@ -21,7 +21,7 @@ extern char D_801CAAF4[];
 extern char D_801CAAFC[];
 void func_8000CE80(void *, s32, s32, s32, s32, u16);
 void func_8000D018(s32, s32, s32, s32, s32, u16);
-void func_8000DEA8(s32);
+void func_8000DEA8(u8);
 void func_8000BFFC(void);
 s32 sprintf(char *, const char *, ...);
 

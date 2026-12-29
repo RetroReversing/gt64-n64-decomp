@@ -25,10 +25,7 @@ void func_801B4164(void) {
     s32 mode = *selection;
 
     if (mode == 0) {
-        u8 *status = D_801CB428;
-        MenuRecord *record = D_801CB120;
-
-        do {
+        u8 *status = D_801CB428; MenuRecord *record = D_801CB120; do {
             if (record->id != 0xFFFF) {
                 *status = func_801B3138(record);
             } else {

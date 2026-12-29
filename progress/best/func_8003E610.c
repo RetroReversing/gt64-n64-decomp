@@ -1,241 +1,167 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Vertex2D {
+    f32 x;
+    f32 z;
+} Vertex2D;
 
-f32 func_8000C25C(f64, f64, s32, s32);              /* extern */
-extern M2C_UNK D_80094990;
-extern f64 D_800AD4B0;
-extern f64 D_800AD4B4;
-extern f64 D_800AD4C0;
-extern f64 D_800AD4C4;
+typedef struct VertRef {
+    u16 xwrap : 2;
+    u16 zwrap : 2;
+    u16 index : 12;
+} VertRef;
 
-s32 func_8003E610(s32 arg0, u8 *arg1, void *arg2) {
-    s32 unksp64;
-    f64 sp100;
-    f64 spF8;
-    u16 sp9C;
-    u16 sp98;
-    f64 sp88;
-    f64 sp60;
-    f32 sp54;
-    f32 sp50;
-    f32 sp4C;
-    f32 sp48;
-    f32 temp_fa1_3;
-    f32 temp_fs5;
-    f32 temp_ft4;
-    f32 temp_fv1_2;
-    f64 temp_fa0;
-    f64 temp_fa0_2;
-    f64 temp_fa0_3;
-    f64 temp_fa0_4;
-    f64 temp_fa1;
-    f64 temp_fa1_2;
-    f64 temp_fs0;
-    f64 temp_fs0_2;
-    f64 temp_fs1;
-    f64 temp_fs1_2;
-    f64 temp_fs2;
-    f64 temp_fs2_2;
-    f64 temp_fs3;
-    f64 temp_fs3_2;
-    f64 temp_fs4;
-    f64 temp_fs5_2;
-    f64 temp_fs5_3;
-    f64 temp_ft0;
-    f64 temp_ft2;
-    f64 temp_ft3;
-    f64 temp_ft3_2;
-    f64 temp_ft4_2;
-    f64 temp_ft4_3;
-    f64 temp_ft5;
-    f64 temp_ft5_2;
-    f64 temp_ft5_3;
-    f64 temp_fv0;
-    f64 temp_fv0_2;
-    f64 temp_fv0_3;
-    f64 temp_fv0_4;
-    f64 temp_fv0_5;
-    f64 temp_fv0_6;
-    f64 temp_fv0_7;
-    f64 temp_fv1;
-    f64 temp_fv1_3;
-    f64 temp_fv1_4;
-    s32 temp_a0;
-    s32 temp_t5;
-    s32 temp_t6_2;
-    s32 temp_t6_3;
-    s32 temp_t7;
-    s32 temp_v0;
-    s32 var_a0;
-    s32 var_t1;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v1;
-    s32 var_v1_2;
-    u16 temp_t2;
-    u16 temp_t6;
-    void *temp_t3;
+typedef struct CollisionPoly {
+    u32 unk00 : 1;
+    u32 skipY : 1;
+    u32 skipEdge : 1;
+    u32 padFlags : 29;
+    u8 pad04[0x8];
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    f64 d;
+} CollisionPoly;
 
-    temp_t2 = M2C_FIELD(arg1, u16 *, 4);
-    temp_t3 = arg0 + ((temp_t2 & 0xFFF) * 8);
-    sp100 = *((M2C_UNK *)((s8 *)&D_80094990 + ((temp_t2 >> 0xE) * 8))) + (f64) M2C_FIELD(temp_t3, f32 *, 0);
-    spF8 = *((M2C_UNK *)((s8 *)&D_80094990 + (((u32) (temp_t2 << 0x12) >> 0x1E) * 8))) + (f64) M2C_FIELD(temp_t3, f32 *, 4);
-    var_t1 = 0;
-    temp_t5 = M2C_FIELD(arg1, s32 *, 0) & 0xF;
-    var_v1 = temp_t5;
+typedef struct CollisionPolyFull {
+    u16 count;
+    u16 edgeFlags;
+    VertRef verts[4];
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    f64 d;
+} CollisionPolyFull;
 
-    if (temp_t5 > 0) {
-loop_1:
-        temp_a0 = var_v0 + 1;
-        temp_fs2 = sp100;
-        temp_fs3 = spF8;
-        temp_t6 = M2C_FIELD((arg1 + ((temp_a0 % var_v1) * 2)), u16 *, 4);
-        sp98 = temp_t6;
-        temp_t6_2 = temp_t6 & 0xFFF;
-        temp_ft2 = *((M2C_UNK *)((s8 *)&D_80094990 + (((u32) sp98 >> 0x1E) * 8))) + *(f64 *)(s32 *)(arg0 + (temp_t6_2 * 8));
-        sp100 = temp_ft2;
-        temp_ft3 = *((M2C_UNK *)((s8 *)&D_80094990 + (((u32) ((u32) sp98 * 4) >> 0x1E) * 8))) + (f64) M2C_FIELD((arg0 + (temp_t6_2 * 8)), f32 *, 4);
-        spF8 = temp_ft3;
-        temp_fa1 = M2C_FIELD(arg2, f64 *, 0x28);
-        temp_fs0 = temp_ft2 - temp_fs2;
-        temp_ft4 = M2C_FIELD(arg2, f32 *, 0x24);
-        temp_fs1 = temp_ft3 - temp_fs3;
-        if ((((temp_fa1 - temp_fs3) * temp_fs0) - (temp_fs1 * (M2C_BITWISE(f64, temp_ft4) - temp_fs2))) < 0.0) {
-            var_t1 += 1;
-            if ((((u32) (M2C_FIELD(arg2, s32 *, 0) * 4) >> 0x1F) == 0) && (M2C_FIELD(arg1, u16 *, 2) & (0x10 << var_v0))) {
-                temp_fa0 = M2C_FIELD(arg2, f64 *, 0x30);
-                temp_fv1 = M2C_BITWISE(f64, temp_ft4) - temp_fa0;
-                temp_fs5 = M2C_FIELD(arg2, f32 *, 0x44);
-                temp_fs4 = temp_fs1 * temp_fv1;
-                temp_ft5 = temp_fa1 - M2C_BITWISE(f64, temp_fs5);
-                sp60 = temp_fa0;
-                sp50 = M2C_FIELD(arg2, f32 *, 0x40);
-                temp_fv0 = temp_fs0 * temp_ft5;
-                sp54 = temp_fs5;
-                if (temp_fs4 != temp_fv0) {
-                    temp_fa1_2 = temp_fs3 - M2C_BITWISE(f64, sp50);
-                    temp_fa0_2 = temp_fs2 - M2C_BITWISE(f64, unksp64);
-                    temp_ft4_2 = temp_fv0 - temp_fs4;
-                    temp_fs5_2 = ((temp_fa1_2 * temp_fv1) - (temp_fa0_2 * temp_ft5)) / temp_ft4_2;
-                    if ((temp_fs5_2 >= 0.0) && (temp_fs5_2 <= 1.0)) {
-                        temp_fv0_2 = ((temp_fa1_2 * temp_fs0) - (temp_fa0_2 * temp_fs1)) / temp_ft4_2;
-                        if ((temp_fv0_2 >= 0.0) && (temp_fv0_2 <= 1.0)) {
-                            M2C_FIELD(arg2, f64 *, 0x30) = (f64) ((temp_fv1 * temp_fv0_2) + M2C_BITWISE(f64, unksp64));
-                            M2C_FIELD(arg2, f32 *, 0x40) = (f64) ((temp_ft5 * temp_fv0_2) + M2C_BITWISE(f64, sp50));
-                            M2C_FIELD(arg2, f32 *, 4) = func_8000C25C(temp_fs1, temp_fs0, temp_a0, arg0);
-                            if (M2C_FIELD(arg2, s32 *, 0) & 0x40000000) {
+typedef struct CollisionQuery {
+    u32 unk00 : 1;
+    u32 skipY : 1;
+    u32 skipEdge : 1;
+    u32 padFlags : 29;
+    f32 angle;
+    f32 radius;
+    u8 pad0C[0x14];
+    f64 x;
+    f64 z;
+    f64 outX;
+    f64 outY;
+    f64 outZ;
+} CollisionQuery;
+
+f32 func_8000C25C(f64, f64);
+extern f64 D_80094990[];
+
+s32 func_8003E610(Vertex2D *verts, CollisionPolyFull *poly, CollisionQuery *query) {
+    f64 v1x;
+    f64 v1z;
+    f64 v0x;
+    f64 v0z;
+    f64 dx;
+    f64 dz;
+    f64 qdx;
+    f64 qdz;
+    f64 outX;
+    f64 outZ;
+    f64 denom;
+    f64 t;
+    f64 r2;
+    VertRef ref0;
+    VertRef ref1;
+    s32 i;
+    s32 outside;
+
+    v1x = (f64)verts[poly->verts[0].index].x + D_80094990[poly->verts[0].xwrap];
+    v1z = (f64)verts[poly->verts[0].index].z + D_80094990[poly->verts[0].zwrap];
+
+    outside = 0;
+    for (i = 0; i < (s32)(*(s32 *)poly & 0xF); i++) {
+        v0x = v1x;
+        v0z = v1z;
+        ref1 = poly->verts[(i + 1) % (s32)(*(s32 *)poly & 0xF)];
+        v1x = (f64)verts[ref1.index].x + D_80094990[ref1.xwrap];
+        v1z = (f64)verts[ref1.index].z + D_80094990[ref1.zwrap];
+
+        dx = v1x - v0x;
+        dz = v1z - v0z;
+        if (((query->z - v0z) * dx - dz * (query->x - v0x)) < 0.0) {
+            outside++;
+            if (!query->skipEdge && (poly->edgeFlags & (0x10 << i))) {
+                qdx = query->x - query->outX;
+                qdz = query->z - query->outZ;
+                outX = query->outX;
+                outZ = query->outZ;
+                denom = dx * qdz - dz * qdx;
+                if (dz * qdx != dx * qdz) {
+                    f64 rx = v0x - outX;
+                    f64 rz = v0z - outZ;
+                    t = (rz * qdx - rx * qdz) / denom;
+                    if (t >= 0.0 && t <= 1.0) {
+                        t = (rz * dx - rx * dz) / denom;
+                        if (t >= 0.0 && t <= 1.0) {
+                            query->outX = qdx * t + outX;
+                            query->outZ = qdz * t + outZ;
+                            query->angle = func_8000C25C(dz, dx);
+                            if (query->skipY) {
                                 return 2;
                             }
-                            temp_fv0_3 = (f64) M2C_FIELD(arg1, f32 *, 0x10);
-                            M2C_FIELD(arg2, f32 *, 0x3C) = M2C_BITWISE(f32, (D_800AD4B4 - (((((f64) M2C_FIELD(arg1, f32 *, 0x14) * M2C_BITWISE(f64, M2C_FIELD(arg2, f32 *, 0x40))) + (((f64) M2C_FIELD(arg1, f32 *, 0xC) * M2C_FIELD(arg2, f64 *, 0x30)) - (temp_fv0_3 * D_800AD4B0))) - M2C_BITWISE(f64, M2C_FIELD(arg1, f32 *, 0x1C))) / temp_fv0_3)));
-                            M2C_FIELD(arg2, f32 *, 0x38) = (f32) 0.0;
+                            query->outY = -1500.0 - ((poly->nz * query->outZ + (poly->nx * query->outX - (f64)poly->ny * 1500.0)) - poly->d) / (f64)poly->ny;
                             return 2;
                         }
                     }
                 }
             }
         }
-        var_v0 = temp_a0;
-        temp_t6_3 = M2C_FIELD(arg1, s32 *, 0) & 0xF;
-
-        if (temp_a0 >= temp_t6_3) {
-            goto block_13;
-        }
-        goto loop_1;
     }
-block_13:
-    temp_v0 = M2C_FIELD(arg2, s32 *, 0);
-    if (var_t1 != 0) {
-        if (temp_v0 & 0x20000000) {
-            M2C_FIELD(arg2, f32 *, 4) = -1.0f;
+
+    if (outside != 0) {
+        if (query->skipEdge) {
+            query->angle = -1.0f;
         }
         return 1;
     }
-    M2C_FIELD(arg2, f64 *, 0x30) = M2C_BITWISE(f64, M2C_FIELD(arg2, f32 *, 0x20));
-    M2C_FIELD(arg2, f32 *, 0x40) = (f64) M2C_FIELD(arg2, f64 *, 0x24);
-    M2C_FIELD(arg2, f32 *, 4) = -1.0f;
-    if (!(temp_v0 & 0x40000000)) {
-        temp_fv0_4 = (f64) M2C_FIELD(arg1, f32 *, 0x10);
-        M2C_FIELD(arg2, f32 *, 0x38) = (f64) (D_800AD4C4 - (((((f64) M2C_FIELD(arg1, f32 *, 0x14) * M2C_BITWISE(f64, M2C_FIELD(arg2, f32 *, 0x40))) + (((f64) M2C_FIELD(arg1, f32 *, 0xC) * M2C_FIELD(arg2, f64 *, 0x30)) - (temp_fv0_4 * D_800AD4C0))) - M2C_BITWISE(f64, M2C_FIELD(arg1, f32 *, 0x1C))) / temp_fv0_4));
+
+    query->outX = query->x;
+    query->outZ = query->z;
+    query->angle = -1.0f;
+    if (!query->skipY) {
+        query->outY = -1500.0 - ((poly->nz * query->outZ + (poly->nx * query->outX - (f64)poly->ny * 1500.0)) - poly->d) / (f64)poly->ny;
     }
-    temp_fv1_2 = M2C_FIELD(arg2, f32 *, 8);
-    if (temp_fv1_2 != 0.0f) {
-        temp_fv0_5 = (f64) temp_fv1_2;
-        var_v0_2 = 0;
-        sp88 = temp_fv0_5 * temp_fv0_5;
-        temp_t7 = M2C_FIELD(arg1, s32 *, 0) & 0xF;
-        var_v1_2 = temp_t7;
-        if (temp_t7 > 0) {
-loop_21:
-            var_a0 = var_v0_2 + 1;
-            if (M2C_FIELD(arg1, u16 *, 2) & (0x10 << var_v0_2)) {
-                var_a0 = var_v0_2 + 1;
-                sp9C = M2C_FIELD((arg1 + (var_v0_2 * 2)), u16 *, 4);
-                sp98 = M2C_FIELD((arg1 + ((var_a0 % (s32) (M2C_FIELD(arg1, s32 *, 0) & 0xF)) * 2)), u16 *, 4);
-                temp_fs2_2 = *((M2C_UNK *)((s8 *)&D_80094990 + (((u32) sp9C >> 0x1E) * 8))) + *(f64 *)(s32 *)(arg0 + ((sp9C >> 0xFFF) * 8));
-                temp_fs3_2 = *((M2C_UNK *)((s8 *)&D_80094990 + (((u32) ((u32) sp9C * 4) >> 0x1E) * 8))) + (f64) M2C_FIELD((arg0 + ((sp9C & 0xFFF) * 8)), f32 *, 4);
-                temp_ft0 = *((M2C_UNK *)((s8 *)&D_80094990 + (((u32) sp98 >> 0x1E) * 8))) + *(f64 *)(s32 *)(arg0 + ((sp98 & 0xFFF) * 8));
-                sp100 = temp_ft0;
-                temp_ft3_2 = *((M2C_UNK *)((s8 *)&D_80094990 + (((u32) ((u32) sp98 * 4) >> 0x1E) * 8))) + (f64) M2C_FIELD((arg0 + ((sp98 & 0xFFF) * 8)), f32 *, 4);
-                spF8 = temp_ft3_2;
-                temp_ft4_3 = M2C_BITWISE(f64, M2C_FIELD(arg2, f32 *, 0x20));
-                temp_fa1_3 = M2C_FIELD(arg2, f32 *, 0x2C);
-                temp_fs5_3 = temp_ft4_3 - temp_fs2_2;
-                temp_ft5_2 = M2C_BITWISE(f64, temp_fa1_3) - temp_fs3_2;
-                if (sp88 <= ((temp_fs5_3 * temp_fs5_3) + (temp_ft5_2 * temp_ft5_2))) {
-                    temp_fv0_6 = temp_ft4_3 - temp_ft0;
-                    sp48 = 0.0;
-                    temp_fv1_3 = M2C_BITWISE(f64, temp_fa1_3) - temp_ft3_2;
-                    sp4C = M2C_BITWISE(f32, sp88);
-                    if (M2C_BITWISE(f64, sp48) <= ((temp_fv0_6 * temp_fv0_6) + (temp_fv1_3 * temp_fv1_3))) {
-                        temp_fs0_2 = temp_ft0 - temp_fs2_2;
-                        temp_fs1_2 = temp_ft3_2 - temp_fs3_2;
-                        temp_fa0_3 = ((temp_fs5_3 * temp_fs0_2) + (temp_ft5_2 * temp_fs1_2)) / ((temp_fs0_2 * temp_fs0_2) + (temp_fs1_2 * temp_fs1_2));
-                        if ((temp_fa0_3 >= 0.0) && (temp_fa0_3 <= 1.0)) {
-                            temp_fv0_7 = ((temp_fs0_2 * temp_fa0_3) + temp_fs2_2) - temp_ft4_3;
-                            temp_fv1_4 = temp_fv0_7 * temp_fv0_7;
-                            temp_fa0_4 = ((temp_fs1_2 * temp_fa0_3) + temp_fs3_2) - M2C_BITWISE(f64, temp_fa1_3);
-                            temp_ft5_3 = temp_fa0_4 * temp_fa0_4;
-                            if (M2C_BITWISE(f64, sp48) < ((temp_fv1_4 * temp_fv1_4) + (temp_ft5_3 * temp_ft5_3))) {
-                                var_v1_2 = M2C_FIELD(arg1, s32 *, 0) & 0xF;
-                                goto block_30;
+
+    if (query->radius != 0.0f) {
+        r2 = (f64)query->radius * (f64)query->radius;
+        for (i = 0; i < (s32)(*(s32 *)poly & 0xF); i++) {
+            if (poly->edgeFlags & (0x10 << i)) {
+                ref0 = poly->verts[i];
+                ref1 = poly->verts[(i + 1) % (s32)(*(s32 *)poly & 0xF)];
+                v0x = (f64)verts[ref0.index].x + D_80094990[ref0.xwrap];
+                v0z = (f64)verts[ref0.index].z + D_80094990[ref0.zwrap];
+                v1x = (f64)verts[ref1.index].x + D_80094990[ref1.xwrap];
+                v1z = (f64)verts[ref1.index].z + D_80094990[ref1.zwrap];
+
+                qdx = query->x - v0x;
+                qdz = query->z - v0z;
+                if (r2 <= (qdx * qdx + qdz * qdz)) {
+                    f64 ex = query->x - v1x;
+                    f64 ez = query->z - v1z;
+                    if (r2 <= (ex * ex + ez * ez)) {
+                        dx = v1x - v0x;
+                        dz = v1z - v0z;
+                        t = (qdx * dx + qdz * dz) / (dx * dx + dz * dz);
+                        if (t >= 0.0 && t <= 1.0) {
+                            v0x = (dx * t + v0x) - query->x;
+                            v0x = v0x * v0x;
+                            v0z = (dz * t + v0z) - query->z;
+                            v0z = v0z * v0z;
+                            if (r2 < (v0x * v0x + v0z * v0z)) {
+                                continue;
                             }
-                            goto block_29;
+                        } else {
+                            continue;
                         }
-                        var_v1_2 = M2C_FIELD(arg1, s32 *, 0) & 0xF;
-                        goto block_30;
                     }
                 }
-block_29:
-                M2C_FIELD(arg2, f32 *, 4) = func_8000C25C(spF8 - temp_fs3_2, sp100 - temp_fs2_2, var_a0, arg0);
+                query->angle = func_8000C25C(v1z - v0z, v1x - v0x);
                 return 2;
             }
-block_30:
-            var_v0_2 = var_a0;
-            if (var_a0 >= var_v1_2) {
-                goto block_31;
-            }
-            goto loop_21;
         }
-block_31:
-        /* Duplicate return node #32. Try simplifying control flow for better match */
-        return 0;
     }
     return 0;
 }

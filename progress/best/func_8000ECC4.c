@@ -51,63 +51,46 @@ extern BackgroundOwner *D_800DB5D0;
 void guS2DInitBg(uObjBg *);
 
 void func_8000ECC4(void) {
-    BackgroundOwner *owner = D_800DB5D0;
-    f64 x = owner->x;
-    f32 scale = owner->scale;
+    f64 x = D_800DB5D0->x;
+    f32 scale = D_800DB5D0->scale;
+    s16 span;
 
     if (x >= 0.0) {
-        s16 wholeX;
-        s16 span;
-        s16 sourceWidth;
-
-        owner->background.b.imageX = (u16)((u32)(f32)x << 5);
-        owner = D_800DB5D0;
-        owner->background.b.frameX = 0x40;
-        owner = D_800DB5D0;
-        wholeX = (s16)(s32)owner->x;
-        sourceWidth = *owner->width;
-        span = (s16)(s32)((f32)(sourceWidth - wholeX) * scale);
+        D_800DB5D0->background.b.imageX = (u16)((u16)(u32)(f32)x << 5);
+        D_800DB5D0->background.b.frameX = 0x40;
+        span = (s16)(s32)((f32)((*D_800DB5D0->width) - ((s16)(s32)D_800DB5D0->x)) * scale);
         if (span > 0) {
             if (span >= 0x120) {
-                owner->background.b.frameW = 0x480;
+                D_800DB5D0->background.b.frameW = 0x480;
             } else {
-                owner->background.b.frameW = (u16)(span * 4);
+                D_800DB5D0->background.b.frameW = (s16)(span * 4);
             }
         } else {
-            owner->background.b.frameW = 0;
+            D_800DB5D0->background.b.frameW = 0;
         }
     } else {
         f64 scaledClip = -x * (f64)scale;
         s16 clip;
-        u16 clipOrigin;
 
-        owner->background.b.imageX = 0;
-        owner = D_800DB5D0;
+        D_800DB5D0->background.b.imageX = 0;
         clip = (s16)(s32)scaledClip;
-        clipOrigin = (u16)(clip + 0x10);
-        owner->background.b.frameX = (u16)(clipOrigin * 4);
+        D_800DB5D0->background.b.frameX = (s16)((u16)(clip + 0x10)) * 4;
         if (clip < 0x120) {
-            u32 sourceWidth;
-            s16 span;
-            u16 remaining;
+            s16 remaining;
 
-            owner = D_800DB5D0;
-            remaining = (u16)(0x120 - clip);
-            sourceWidth = (u16)*owner->width;
-            span = (s16)(s32)((f32)sourceWidth * scale);
+            remaining = (s16)(0x120 - clip);
+            span = (s16)(s32)((f32)((u16)*D_800DB5D0->width) * scale);
             if (clip + span >= 0x121) {
-                owner->background.b.frameW = (u16)(remaining * 4);
+                D_800DB5D0->background.b.frameW = (s16)(remaining * 4);
             } else {
-                owner->background.b.frameW = (u16)(span * 4);
+                D_800DB5D0->background.b.frameW = (s16)(span * 4);
             }
         } else {
-            owner = D_800DB5D0;
-            owner->background.b.frameW = 0;
+            D_800DB5D0->background.b.frameW = 0;
         }
     }
 
-    owner = D_800DB5D0;
-    if (!(owner->flags & 0x10)) {
-        guS2DInitBg(&owner->background);
+    if (!(D_800DB5D0->flags & 0x10)) {
+        guS2DInitBg(&D_800DB5D0->background);
     }
 }

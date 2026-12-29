@@ -17,8 +17,6 @@ typedef struct VectorSelector {
     unsigned char index : 4;
 } VectorSelector;
 
-typedef char VerifySelectorSize[(sizeof(VectorSelector) == 1) ? 1 : -1];
-
 typedef struct {
     s32 words[16];
 } Block64;
@@ -60,25 +58,21 @@ void func_8004067C(void);
 
 void func_80040560(void) {
     VectorSelector selector;
+    ScenePayload *source;
     ScenePayload *dest;
     f32 x;
     f32 y;
     f32 z;
-    ScenePayload *source;
-    SceneState *owner = D_800DB5D0;
 
-    D_800DB5D4 = owner->child;
+    D_800DB5D4 = D_800DB5D0->child;
+    dest = &D_800DB5D0->payload;
     source = &D_800DB5D4->payload;
     selector = *source->selector;
-    dest = &owner->payload;
     dest->table.vectors = D_80094DD0;
     source->steps++;
     D_800DB5D4 = D_800DB5D0->child->child;
     func_80041C74(&dest->table, selector, &x, &y, &z);
     func_80041ACC(D_800DB5D0, D_800DB5D4, x, y, z);
     func_80041B7C(dest, 1, (f64)x, (f64)y, (f64)z, &D_800DB5D4->transform.block);
-    owner = D_800DB5D0;
-    owner->step = func_8004067C;
+    D_800DB5D0->step = func_8004067C;
 }
-
-

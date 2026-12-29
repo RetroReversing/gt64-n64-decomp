@@ -21,6 +21,6 @@ void func_8001CE30(s32 arg0) {
         s32 ticks = *(s32 *)(D_800DB5D0 + 0x134);
         t = ticks / 10;
         *(s32 *)((u8 *)p + 0x120) = (t - (a0 & 0xFFFFFF)) & 0xFFFFFF;
-        *(s8 *)((u8 *)p + 0x120) = -v;
+        *(u8 *)((u8 *)p + 0x120) = (u8)(-v);
     }
 }

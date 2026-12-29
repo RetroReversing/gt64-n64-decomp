@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 extern s32 **D_800DB5D0;
 extern void **D_800E87DC;
 extern u16 D_800E87E0;
-M2C_UNK sprintf(void *, M2C_UNK *, M2C_UNK *, void *); /* extern */
+s32 sprintf(char *, const char *, ...);
 extern M2C_UNK D_800DB5D8;
 extern void *D_800E85D8;
 extern M2C_UNK D_800E87D4;
@@ -74,7 +74,7 @@ loop_5:
     M2C_FIELD(temp_a3, s8 *, 0x118) = 0;
     M2C_FIELD(temp_a3, s8 *, 0x119) = 0;
     sp1C = temp_a3;
-    sprintf(temp_a3 + 0x26, "----", var_a2, temp_a3);
+    sprintf((char *)temp_a3 + 0x26, "----");
     var_v0_2 = 0;
     if (arg2 != 0) {
         M2C_FIELD(temp_a3, s32 ***, 0xC) = (s32 **) D_800DB5D0;

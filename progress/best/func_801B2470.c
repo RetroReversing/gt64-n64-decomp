@@ -33,6 +33,7 @@ void func_801B2470(void) {
     MenuEntry *entry;
     u16 *end;
     u16 value;
+    u16 value_b1;
 
     templates = D_801C136C;
     state = D_800DB5D0;
@@ -43,24 +44,19 @@ void func_801B2470(void) {
     end = (u16 *)((u8 *)templates.values + D_800E8868 * 0xA);
     value = end[-5];
     state = D_800DB5D0;
-    entry->values[4] = value;
-    state->templateValues[0] = value;
-    value = end[-4];
+    state->templateValues[0] = entry->values[4] = value;
+    value_b1 = end[-4];
     state = D_800DB5D0;
-    entry->values[5] = value;
-    state->templateValues[1] = value;
+    state->templateValues[1] = entry->values[5] = value_b1;
     value = end[-3];
     state = D_800DB5D0;
-    entry->values[6] = value;
-    state->templateValues[2] = value;
+    state->templateValues[2] = entry->values[6] = value;
     value = end[-2];
     state = D_800DB5D0;
-    entry->values[7] = value;
-    state->templateValues[3] = value;
+    state->templateValues[3] = entry->values[7] = value;
     value = *--end;
     state = D_800DB5D0;
-    entry->values[8] = value;
-    state->templateValues[4] = value;
+    state->templateValues[4] = entry->values[8] = value;
     state = D_800DB5D0;
     entry->values[9] = 0;
     state->tail = 0;

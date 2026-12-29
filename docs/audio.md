@@ -33,7 +33,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80046F78` | `func_80046F78` |  | Calls alHeapDBAlloc | Not matched yet |
 | `0x800470C8` | [musRandomRange](../src/main/musRandomRange.c "[[musRandomRange]]") |  | Its name | Matched C |
 | `0x800474F0` | `func_800474F0` |  | Calls alHeapDBAlloc, alInit, alLink and 1 more | Not matched yet |
-| `0x800478CC` | `func_800478CC` |  | Calls alClose, alSynStopVoice | Not matched yet |
+| `0x800478CC` | [func\_800478CC](../progress/src/func_800478CC.c "[[func_800478CC]]") |  | Calls alClose, alSynStopVoice | Not matched yet |
 | `0x80047B20` | `func_80047B20` |  | Calls alAudioFrame | Not matched yet |
 | `0x80047D20` | `func_80047D20` |  | Calls alLink, alUnlink | Not matched yet |
 | `0x80047EC4` | [initAudioDmaList](../src/main/initAudioDmaList.c "[[initAudioDmaList]]") |  | Its name | Matched C |

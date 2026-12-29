@@ -1,8 +1,13 @@
 typedef struct {
-    u8 pad00[0x124];
+    u8 pad00[4];
     s16 finalIndex;
-    u8 pad126[2];
+    u8 pad06[2];
     u8 text[];
+} ChildSub;
+
+typedef struct {
+    u8 pad00[0x120];
+    ChildSub sub;
 } LinkedText;
 
 typedef struct {
@@ -23,23 +28,22 @@ void func_8000DEA8(u8);
 void func_8000BFFC(void);
 
 void func_801BEA8C(void) {
-    MenuText *owner = D_800DB5D0;
-    LinkedText *child;
-    s32 limit;
     u8 *out;
+    ChildSub *sub;
+    s32 limit;
     s32 count = 0;
 
-    child = D_800DB5D4 = owner->child;
-    limit = child->finalIndex;
-    out = owner->text;
+    out = D_800DB5D0->text;
+    D_800DB5D4 = D_800DB5D0->child;
+    sub = &D_800DB5D4->sub;
+    limit = sub->finalIndex;
     if (limit >= 0) {
-        const u8 *cursor = child->text;
+        const u8 *cursor = sub->text;
         u8 *destination = out;
 
         do {
-            s32 character = *cursor++;
-            *destination = character;
-            if ((character & 0xFF) == 0) {
+            *destination = *cursor++;
+            if (*destination == 0) {
                 switch (D_80093790) {
                 case 0:
                     *destination = 0x67;
@@ -59,11 +63,10 @@ void func_801BEA8C(void) {
         } while (count <= limit);
     }
     out[count] = 0;
-
     if (limit >= 4 && (D_800F1318 & 4)) {
-        func_8000CF80((s32)(u32)out, 0xD8, 0x3E, 6, 8);
+        func_8000CF80((s32)out, 0xD8, 0x3E, 6, 8);
     } else {
-        func_8000CF80((s32)(u32)out, 0xD8, 0x3E, 6, 5);
+        func_8000CF80((s32)out, 0xD8, 0x3E, 6, 5);
     }
     if (limit < 4) {
         D_800DB5D0->position = (f64)(limit * 16 + 0xD0);

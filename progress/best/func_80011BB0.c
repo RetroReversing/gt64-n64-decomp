@@ -71,7 +71,7 @@ sprintf(sp30, D_800AA6F0, D_8015FD64, &D_8015FD64);
             var_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
             break;
         }
-        M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32) (var_v1 - 1);
+        M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32)((u32)var_v1 - 1U);
     }
 }
 

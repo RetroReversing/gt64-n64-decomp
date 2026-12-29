@@ -19,10 +19,10 @@ typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char
 void func_8001B800(void) {
 char *__repair_addr;
 
+    s32 labelY;
     s32 y;
     s32 x;
     s32 yy;
-    s32 labelY;
     char buf[8];
 
     if (!(D_80160850 & ((__repair_record_D_800DB5D0*)D_800DB5D0)->field_22)) {

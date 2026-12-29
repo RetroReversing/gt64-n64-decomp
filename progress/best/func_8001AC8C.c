@@ -18,10 +18,7 @@ s32 func_80044734(u16, s16);
 void func_8001AC8C(void) {
     void *p800DB5D0;
     s32 sp24;
-    s32 temp_v0;
-    s32 temp_v0_2;
     s32 temp_a0;
-    void *temp_t6;
 
     p800DB5D0 = D_800DB5D0;
     D_800DB5D4 = M2C_FIELD(p800DB5D0, s32 **, 0xC);
