@@ -10665,15 +10665,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a87dbab6ad0a122fbc1c2426a6d517a94a972b030f6365a087366ac8df8100ba"
  },
  {
-  "function": "func_800468C4",
-  "text": "Candidate compiles at 10655 (38.4%): 211 instructions against the target's 173. The mFB countdown (lbu/addiu -1/andi/bnez) is the first divergence, with the target's register choice differing. Struct offsets look wrong: the target loads the m10-style field from 0x10 at line 62 (lw $t5, 0x10($a0)), where this struct puts m104 at 0x104. Four fields are used as f32 scale terms (m30, m34, m38) and their use may be reversed. Next step: recheck the offset table for the 0x104/0x108 fields against the target's loads before changing control flow. Do not retype the parentheses again; the division lines compile now.\nretyped machine draft with field-cast division expressions\n10655 (38.4%), 211 insns vs target 173; countdown and offset mismatches",
-  "by": "claude-haiku-179",
-  "created_at": 1798054106.340111,
-  "score_before": 10655,
-  "score_after": 10655,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02827c19a6912211989fae8dc83197ac2c79b396a9d9f605c85580cf3d2d440f"
- },
- {
   "function": "func_80028CD8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 (try_compiler, not recorded): the machine draft scores 5374 (58.3%). A version with the global D_800DB5D0 copied into a local p scores 6319, worse. Frame is 0x20 in the target and 0x28-0x30 in mine, and the target's ra slot is 0x14($sp). The target loads D_800DB5D0 once into $v0 and uses it for the 0x22 halfword, the 0x170 word and the 0x119 byte. Next step: the target's 0x170 access is an and/sll-based read-modify-write on $v0; try the draft under -mips1 with only the local reads changed, and check whether the (u16 *0x22)*0xA8 index is folded into the a0 address.",
   "by": "claude-haiku-179",
@@ -27632,15 +27623,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a87dbab6ad0a122fbc1c2426a6d517a94a972b030f6365a087366ac8df8100ba"
  },
  {
-  "function": "func_800468C4",
-  "text": "Profile probe: this saved C scores 1275 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 10320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798329193.514478,
-  "score_before": 10320,
-  "score_after": 1275,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02827c19a6912211989fae8dc83197ac2c79b396a9d9f605c85580cf3d2d440f"
- },
- {
   "function": "func_80034EBC",
   "text": "Profile probe: the attempt kept under another profile scores 618 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (49 functions of this project were built with it), the saved C scores 2730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -42914,5 +42896,32 @@
   "score_before": 567,
   "score_after": 282,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:882e65d2aec46808d8ebb23e431fadec8c51c241eeddbc9123c59a477e2cd224"
+ },
+ {
+  "function": "func_800468C4",
+  "text": "Candidate compiles at 10655 (38.4%): 211 instructions against the target's 173. The mFB countdown (lbu/addiu -1/andi/bnez) is the first divergence, with the target's register choice differing. Struct offsets look wrong: the target loads the m10-style field from 0x10 at line 62 (lw $t5, 0x10($a0)), where this struct puts m104 at 0x104. Four fields are used as f32 scale terms (m30, m34, m38) and their use may be reversed. Next step: recheck the offset table for the 0x104/0x108 fields against the target's loads before changing control flow. Do not retype the parentheses again; the division lines compile now.\nretyped machine draft with field-cast division expressions\n10655 (38.4%), 211 insns vs target 173; countdown and offset mismatches",
+  "by": "claude-haiku-179",
+  "created_at": 1798054106.340111,
+  "score_before": 10655,
+  "score_after": 10655,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02827c19a6912211989fae8dc83197ac2c79b396a9d9f605c85580cf3d2d440f"
+ },
+ {
+  "function": "func_800468C4",
+  "text": "Profile probe: this saved C scores 1275 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 10320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329193.514478,
+  "score_before": 10320,
+  "score_after": 1275,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02827c19a6912211989fae8dc83197ac2c79b396a9d9f605c85580cf3d2d440f"
+ },
+ {
+  "function": "func_800468C4",
+  "text": "Recorded score 200 (98.8% match, 173/173 exact insns, 0 extra/missing/order/stack/operand/int-regalloc diffs!) under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (down from 10320/-mips1 and 1265/-mips2). Decisive edits: clean typed Channel struct, (u8)(s32) casts for trunc.w.s (10930 -> 695), case 3: break, switch (ch->state) (695 -> 640), two-statement step = (u32)(pos - start) >> 8; step /= speed; in all 3 cases (640 -> 210), and prove_chain commuted_factor_sites (210 -> 200). Remaining: only FP temp register allocation in the 3 ch->vol assignments.",
+  "by": "manual-2afb88c3b3ec49e1",
+  "created_at": 1798559755.838398,
+  "score_before": 10320,
+  "score_after": 8425,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02827c19a6912211989fae8dc83197ac2c79b396a9d9f605c85580cf3d2d440f"
  }
 ]
