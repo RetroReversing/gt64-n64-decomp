@@ -30,7 +30,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80007470` | [func\_80007470](../src/main/func_80007470.c "[[func_80007470]]") |  | Calls osViBlack, osViSetEvent, osViSetMode and 1 more | Matched C |
 | `0x80007C80` | `func_80007C80` |  | Calls osViBlack, osViSwapBuffer | Not matched yet |
 | `0x80008858` | `func_80008858` |  | Calls osViBlack, osViSetSpecialFeatures, osViSetYScale | Not matched yet |
-| `0x80009AA0` | `func_80009AA0` |  | Calls guMtxCatL, guTranslate | Not matched yet |
+| `0x80009AA0` | [func\_80009AA0](../progress/src/func_80009AA0.c "[[func_80009AA0]]") |  | Calls guMtxCatL, guTranslate | Not matched yet |
 | `0x8000A570` | `func_8000A570` |  | Calls guMtxCatL, guTranslate | Not matched yet |
 | `0x8000B8F0` | `func_8000B8F0` |  | Calls guLookAt, guPerspective | Not matched yet |
 | `0x8000BB70` | `func_8000BB70` |  | Calls guMtxCatL, guMtxXFML | Not matched yet |
