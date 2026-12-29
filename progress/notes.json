@@ -41300,6 +41300,15 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c60ac7c192015e884f0d09464eb20d352df78b6f6a98f4e1598c88a0fc1db63"
  },
  {
+  "function": "func_801BCC60",
+  "text": "Matched publisher 801BC878 schedules this callback in mode 1. Full linked raw proof shows opaque resource address 0x801C1950, both allocator callback addresses and arguments, owner accesses and wrap behavior match native. Inherited C provenance assumptions remain: actual resource object extent, current-owner lifetime and shared struct type/alias identity have not been fully proved. The current allocator declaration uses target-specific callback pointer-to-s32 casts.",
+  "by": "manual-90c1d507567041c2",
+  "created_at": 1798529850.36306,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6dd9fb7b101ceadd2b45b10d0dfd747e00416a57cd14a5b8656a07497c666f1f"
+ },
+ {
   "function": "func_80007084",
   "text": "R293 IDO 5.3 -O2 -mips1 baseline and isolated character view each score 1435 with identical 83 linked rows and judge digest 940d7f17e56adfe1. Native 8000270C publishes the controller selector as a u16 at D_800E8884. Read the in-bounds low byte of that existing big-endian object through an unsigned character pointer, replacing the overlapping extern byte declaration. Physical lbu still targets 0x800E8885, and both subsequent lhu accesses and callback order are preserved. The isolated projection uses existing RAM only. Inherited frame, address rematerialization and helper signatures are unchanged.\n(The best attempt is now C that does what the game does, score 1435: the lower-scoring C before it doesn't.)",
   "by": "manual-f3b781614a1e4461",
@@ -41318,15 +41327,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dc50535ff85f725ed161f126bdc3e36b9ca61aa127d9fd8624f6db8a20aed267"
  },
  {
-  "function": "func_801BCC60",
-  "text": "Matched publisher 801BC878 schedules this callback in mode 1. Full linked raw proof shows opaque resource address 0x801C1950, both allocator callback addresses and arguments, owner accesses and wrap behavior match native. Inherited C provenance assumptions remain: actual resource object extent, current-owner lifetime and shared struct type/alias identity have not been fully proved. The current allocator declaration uses target-specific callback pointer-to-s32 casts.",
-  "by": "manual-90c1d507567041c2",
-  "created_at": 1798529850.36306,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6dd9fb7b101ceadd2b45b10d0dfd747e00416a57cd14a5b8656a07497c666f1f"
- },
- {
   "function": "func_801BCD28",
   "text": "Matched publisher 801BC878 schedules this callback in mode 2. Full linked raw proof shows opaque resource address 0x801C1950, both allocator callback addresses and arguments, owner accesses and wrap behavior match native. Inherited assumptions remain: resource object extent, current-owner lifetime and cross-translation-unit type/alias identity are unproved. Allocator declaration uses target-specific callback pointer-to-s32 casts. Native leaves &D_800DB5D0 in v0; observed scheduler paths ignore callback return, but other indirect callers are not excluded.",
   "by": "manual-e28b1c43c7b64f9b",
@@ -41334,5 +41334,23 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0bf95960e4b3cbb46e20ddc48063653ae33c484d2eb0ea66c53f81c4737241a0"
+ },
+ {
+  "function": "func_801B6924",
+  "text": "R295b correct source address formation on pinned O32. D_801CB120 is the first four 0x78-byte MenuRecords by linked CB300 boundary and matched 801B3990 declaration. Its address is used only as the original native relocation base. Verified four sole wrapper entries publish indices 0..3 in their JAL delay slots. Native offset 0x200+16*index gives exact aligned rows in separately owned D_801CB320[128] u16 transfer bank, backed by 0x100-byte queue extent and matched 801B4B90. Form the integer address before accessing the original u16 selector and publishing the original opaque +4 pointer. Do not form an out-of-array TableEntry pointer in the first bank. Direct actual owner variant 570 misses native +0x200 instruction. Anchored source reproduces current115 with all 52 raw rows/digest7c3b8d29e8c0fa10 identical at IDO5.3 O2 mips1. Unchanged late selector table provenance, owner type and register residuals remain open. No opaque payload bytes inspected.\n(The best attempt is now C that does what the game does, score 115: the lower-scoring C before it doesn't.)",
+  "by": "manual-1fefcbfcb3f14293",
+  "created_at": 1798530087.6041331,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:74f815e3138c2e04a07cd5350525ac75e114e5ee13691387cf40ec115ab551b0"
+ },
+ {
+  "function": "func_801B5F48",
+  "text": "R294 exact 755 to 0 under active IDO 5.3 -O2 -mips1. The matched sibling's flat E[] bank shape and five-argument renderer declaration were retained. This callback reads row 51 plus locale, with native +0x198, +0x19C and +0x19E accesses, and passes layer 7 and color 3. All 19 linked instructions including the jal delay argument match. The 2352-byte bank is cataloged as matched E[] and also used flat by exact siblings. Source relies on the original valid locale selector; mapped reset stores produce zero, and other routine paths use three locale cases. The project retains separate TUs declaring equivalent row groups as [][3]. Payloads remain opaque.",
+  "by": "manual-c0bfd967e19d4991",
+  "created_at": 1798530104.830639,
+  "score_before": 755,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4b558fb024fed4c0983577d87dc262109d2a5b09c8a1c6bb7f894c60ecc72ab5"
  }
 ]

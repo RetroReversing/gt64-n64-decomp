@@ -18,14 +18,20 @@ typedef struct DisplayState {
     Choice choice;
 } DisplayState;
 
-typedef struct TableEntry {
-    u16 selection;
-    u8 pad2[2];
-    u8 payload[12];
-} TableEntry;
+typedef struct {
+    u16 h0;
+    u16 h2;
+    u16 h4;
+    u16 h6;
+    u16 sum;
+    u16 ta;
+    u16 tb;
+    u8 pad0E[2];
+    u8 data[0x68];
+} MenuRecord;
 
 extern DisplayState *D_800DB5D0;
-extern TableEntry D_801CB120[];
+extern MenuRecord D_801CB120[4];
 extern u16 D_801C0796[];
 extern u8 D_801C1558[];
 
@@ -34,12 +40,12 @@ void func_801B6AA0(void);
 
 void func_801B6924(void) {
     Choice *choice = &D_800DB5D0->choice;
-    TableEntry *entry;
+    u32 entry;
     s32 selection;
 
-    entry = &D_801CB120[D_800DB5D0->index + 32];
-    selection = entry->selection;
-    choice->table = entry->payload;
+    entry = (u32)D_801CB120 + ((u32)D_800DB5D0->index + 32U) * 16U;
+    selection = *(u16 *)entry;
+    choice->table = (u8 *)(entry + 4U);
     choice->selection = (u16)selection;
     if ((u16)selection != 0xFFFF) {
         func_8000E04C(D_801C1558);
