@@ -26,9 +26,9 @@ void func_80011D94(void);
 void func_800118C0(void *);
 
 void func_80011ECC(void) {
-    Transition11ECC *transition;
     s16 phase;
     s32 next;
+    Transition11ECC *transition;
 
     transition = &D_800DB5D0->transition;
     phase = D_8016090E;

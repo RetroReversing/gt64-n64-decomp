@@ -5765,15 +5765,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c922db69cf251afff01930a13b28ef8972fa4d411e53aaee49aec26b65395c3e"
  },
  {
-  "function": "func_80011ECC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1292 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3477 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950112.7569659,
-  "score_before": 3477,
-  "score_after": 1292,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
- },
- {
   "function": "func_8003A6D8",
   "text": "Profile probe: this saved C scores 7758 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 14317 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11026,15 +11017,6 @@
   "score_before": 2735,
   "score_after": 2735,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff94dffef7f970f3202880e44a2061c6e832ae5a18ec27cad47f968dd62d26c1"
- },
- {
-  "function": "func_80011ECC",
-  "text": "Profile: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul is the right profile (the draft scores 1292 there). Best under that profile: 1357 (88.5%), the start_from source. Remaining diffs are mostly register allocation and a frame of 0x38 vs target 0x28. The target reads D_8016090E into v1 once and reuses it (bgez v1; andi t6,v1,7 in the first branch; andi a1,v1,7 in the else), so var_v1 should not be hoisted into temp_a1 before the branch. The target's compare of the sub-struct first halfword uses the sub-struct pointer register (lhu t7,(v0)), not D_800DB5D0+0x120 (tried: 1532, worse, and the rest of the register pattern changed). Also D_8015FD64 is a u16 read through lhu from a table of pointers (*(u16 *)(*(s32 *)(sub+4) + t0*2)). Next step: keep the 1357 source, rewrite the first branch to test `var_v1 & 7` inline in both branches (so it is reloaded from v1 each time), and drop sp1C (dead store, which may be adding frame). Test with try_compiler(ido-5.3, -mips1 flags), then compile_and_diff only for an exact result.\n(The best attempt is now C that does what the game does, score 3477: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-179",
-  "created_at": 1798053566.6850328,
-  "score_before": 3477,
-  "score_after": 3477,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
  },
  {
   "function": "func_80021880",
@@ -26776,15 +26758,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d151bff07098c66a3bde4ceaa6114853ed1dbd1a87aa9e0047c7a6463d07ad4"
  },
  {
-  "function": "func_80011ECC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1292 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 3067 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304976.113871,
-  "score_before": 3067,
-  "score_after": 1292,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
- },
- {
   "function": "func_80007C80",
   "text": "Profile probe: the attempt kept under another profile scores 3953 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 4649 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31669,15 +31642,6 @@
   "score_before": 355,
   "score_after": 20,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:59215fe70081450d67fa5c6a9ad450d7c7c3dfc5d7c2aecefa7cd33eb754ba1a"
- },
- {
-  "function": "func_80011ECC",
-  "text": "Saved faithful 97 \u2192 2 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, attempt 395136999789. The actual transition record starts at owner+0x120 and contains halfword action/frame, u16* settings IDs, signed 32-bit timer, and signed halfword direction. Matched 80011964 establishes RenderSettings** D_8015FD6C and a RenderSettings* settings call. Typed natural transition C removes the draft's explicit unused spill and redundant frame/direction reads; 82 with phase read first, 2 when transition is defined first. All 118 rows agree including spill/reload of transition at sp+0x1C. Remaining entry/exit frame adjustment 0x20 versus target 0x28. Direction value, level-address local, settings pointer local, word phase and reordered declaration all generate the same 2-point output. Explicit frame halfword changes a0 to a2 for three rows, score 17 without growing frame. Timer local and elapsed tick local 697/992; local owner 1511; reset address 897; separate timer-transition carrier 762. Stock allocation_lever improved old scalar draft to 17 only. A scope or type choice that changes live frame storage would need separate proof; avoid unused padding or changing the already correct settings ABI.",
-  "by": "manual-06aa013011ef4ab2",
-  "created_at": 1798346783.938496,
-  "score_before": 97,
-  "score_after": 2,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
  },
  {
   "function": "func_8001C4A4",
@@ -37442,14 +37406,6 @@
   "score_after": 80
  },
  {
-  "function": "func_80011ECC",
-  "text": "R171 active IDO 5.3 -O2 -mips1 baseline 2, 118 aligned instructions. Defining the s32 next only in its else branch, moving signed-halfword phase into a natural nested scope that ends before timer processing, or both, all score 2 with identical rows. Target stack frame remains 0x28 vs candidate 0x20, and transition pointer spill/reload at +0x1C agrees. Existing timer arithmetic, callback sequence, producer-table access and helper declaration unchanged. No source or profile change.",
-  "by": "manual-8e4e98fd92f54c6c",
-  "created_at": 1798385659.469266,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_800345AC",
   "text": "R181 active IDO 5.3 -O2 -mips1 canonical 590 verified. Typed config fields (+4 and +0x14 f32) isolate and tie 590. Typed aligned motion state replacing draft +0x30/+0xD8/+0x198/+0x1E0 f64 and +0x208 f32 casts scores 630, as does combined typed state/config. No changes to original floating-point expressions or operation order in source, same one state input and four-double/ two-double helper calls, same original readbacks after trig and clamp. Native sole direct caller 80034934 forwards a0. No source or profile change.",
   "by": "manual-04e61bc6dfce4ab1",
@@ -40337,22 +40293,6 @@
   "score_after": 3422
  },
  {
-  "function": "func_80011ECC",
-  "text": "R256 private unchanged-source provenance check: the saved IDO 5.3 -O2 -mips1 source replayed 2. Native uses frame 0x28 and compilation 0x20, with only the two stack adjustments different. Both retain the transition-pointer spill and reload at +0x1C. Adding -g3 to otherwise identical flags scored 511 and retained the 0x20 frame. No live source or compiler profile change. No additional native stack object has been established.",
-  "by": "manual-d76514302117444d",
-  "created_at": 1798515814.058522,
-  "score_before": 2,
-  "score_after": 2
- },
- {
-  "function": "func_80011ECC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-d76514302117444d",
-  "created_at": 1798515814.310534,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_801B6924",
   "text": "R241 active IDO 5.3 -O2 -mips1 canonical115. Transfer exact nearby 801BF4A8 scalar reuse: after the original 8000E04C call, take a fresh lhu-equivalent of choice selection into the now-dead existing s32 selection local before the original table index lookup. Same 115 and 23 register-only mismatches over 52 aligned rows. No linked payload read outside original source operations, new bounds or ABI changes. No save/profile change.",
   "by": "manual-17bcd81500d94d66",
@@ -41616,15 +41556,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fea66f137dbd76b379b74a61bc31f4d7ad0278e63b14e07dba78ab18981be5c5"
  },
  {
-  "function": "func_80011ECC",
-  "text": "R317 source-fidelity tie: use the existing verified matched 800118C0 void(void *) declaration. Preserve the original RenderSettings pointer table and object argument, converted implicitly to void *. Native loads that pointer into a0 and the call uses no return. Matched 80011964 source remains exactly unchanged. Existing settings index domain and owner lifetime are inherited. Active IDO 5.3 O2 MIPS1 score 2, all 118 linked rows and digest 4e9201ac9a1df82c identical.\n(The best attempt is now C that does what the game does, score 2: the lower-scoring C before it doesn't.)",
-  "by": "manual-184e0f430cbc4ae1",
-  "created_at": 1798536054.3055098,
-  "score_before": 2,
-  "score_after": 2,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
- },
- {
   "function": "func_80033050",
   "text": "Matched 800348FC is f64(f64,f64); native supplies exactly two FP arguments and narrows its f64 result once before output. Remove fabricated third pointer formal and actual. IDO5.3 O2 MIPS1 1636 to 1534; full raw baseline/candidate external memory, call and FP instruction sequences identical, with only the extra private outgoing stack-word store eliminated and stack/register scheduling changed. Existing controller-record stride, selector/config bounds and FP domain caveats remain inherited.",
   "by": "manual-4d0b1c55d5fb4804",
@@ -42198,5 +42129,74 @@
   "created_at": 1798380247.686904,
   "score_before": 2,
   "score_after": 2
+ },
+ {
+  "function": "func_80011ECC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1292 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3477 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950112.7569659,
+  "score_before": 3477,
+  "score_after": 1292,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
+ },
+ {
+  "function": "func_80011ECC",
+  "text": "Profile: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul is the right profile (the draft scores 1292 there). Best under that profile: 1357 (88.5%), the start_from source. Remaining diffs are mostly register allocation and a frame of 0x38 vs target 0x28. The target reads D_8016090E into v1 once and reuses it (bgez v1; andi t6,v1,7 in the first branch; andi a1,v1,7 in the else), so var_v1 should not be hoisted into temp_a1 before the branch. The target's compare of the sub-struct first halfword uses the sub-struct pointer register (lhu t7,(v0)), not D_800DB5D0+0x120 (tried: 1532, worse, and the rest of the register pattern changed). Also D_8015FD64 is a u16 read through lhu from a table of pointers (*(u16 *)(*(s32 *)(sub+4) + t0*2)). Next step: keep the 1357 source, rewrite the first branch to test `var_v1 & 7` inline in both branches (so it is reloaded from v1 each time), and drop sp1C (dead store, which may be adding frame). Test with try_compiler(ido-5.3, -mips1 flags), then compile_and_diff only for an exact result.\n(The best attempt is now C that does what the game does, score 3477: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-179",
+  "created_at": 1798053566.6850328,
+  "score_before": 3477,
+  "score_after": 3477,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
+ },
+ {
+  "function": "func_80011ECC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1292 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 3067 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304976.113871,
+  "score_before": 3067,
+  "score_after": 1292,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
+ },
+ {
+  "function": "func_80011ECC",
+  "text": "Saved faithful 97 \u2192 2 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, attempt 395136999789. The actual transition record starts at owner+0x120 and contains halfword action/frame, u16* settings IDs, signed 32-bit timer, and signed halfword direction. Matched 80011964 establishes RenderSettings** D_8015FD6C and a RenderSettings* settings call. Typed natural transition C removes the draft's explicit unused spill and redundant frame/direction reads; 82 with phase read first, 2 when transition is defined first. All 118 rows agree including spill/reload of transition at sp+0x1C. Remaining entry/exit frame adjustment 0x20 versus target 0x28. Direction value, level-address local, settings pointer local, word phase and reordered declaration all generate the same 2-point output. Explicit frame halfword changes a0 to a2 for three rows, score 17 without growing frame. Timer local and elapsed tick local 697/992; local owner 1511; reset address 897; separate timer-transition carrier 762. Stock allocation_lever improved old scalar draft to 17 only. A scope or type choice that changes live frame storage would need separate proof; avoid unused padding or changing the already correct settings ABI.",
+  "by": "manual-06aa013011ef4ab2",
+  "created_at": 1798346783.938496,
+  "score_before": 97,
+  "score_after": 2,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
+ },
+ {
+  "function": "func_80011ECC",
+  "text": "R171 active IDO 5.3 -O2 -mips1 baseline 2, 118 aligned instructions. Defining the s32 next only in its else branch, moving signed-halfword phase into a natural nested scope that ends before timer processing, or both, all score 2 with identical rows. Target stack frame remains 0x28 vs candidate 0x20, and transition pointer spill/reload at +0x1C agrees. Existing timer arithmetic, callback sequence, producer-table access and helper declaration unchanged. No source or profile change.",
+  "by": "manual-8e4e98fd92f54c6c",
+  "created_at": 1798385659.469266,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80011ECC",
+  "text": "R256 private unchanged-source provenance check: the saved IDO 5.3 -O2 -mips1 source replayed 2. Native uses frame 0x28 and compilation 0x20, with only the two stack adjustments different. Both retain the transition-pointer spill and reload at +0x1C. Adding -g3 to otherwise identical flags scored 511 and retained the 0x20 frame. No live source or compiler profile change. No additional native stack object has been established.",
+  "by": "manual-d76514302117444d",
+  "created_at": 1798515814.058522,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80011ECC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-d76514302117444d",
+  "created_at": 1798515814.310534,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80011ECC",
+  "text": "R317 source-fidelity tie: use the existing verified matched 800118C0 void(void *) declaration. Preserve the original RenderSettings pointer table and object argument, converted implicitly to void *. Native loads that pointer into a0 and the call uses no return. Matched 80011964 source remains exactly unchanged. Existing settings index domain and owner lifetime are inherited. Active IDO 5.3 O2 MIPS1 score 2, all 118 linked rows and digest 4e9201ac9a1df82c identical.\n(The best attempt is now C that does what the game does, score 2: the lower-scoring C before it doesn't.)",
+  "by": "manual-184e0f430cbc4ae1",
+  "created_at": 1798536054.3055098,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
  }
 ]
