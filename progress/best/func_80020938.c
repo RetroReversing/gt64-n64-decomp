@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000BFFC();                            /* extern */
+void func_8000BFFC(void);
 void func_8000DEA8(u8);           /* extern */
 extern f64 D_800AAD98;
 extern f64 D_800AADA0;

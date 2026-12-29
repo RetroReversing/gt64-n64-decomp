@@ -41075,5 +41075,67 @@
   "score_before": 1770,
   "score_after": 1425,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b554edac64dad2687ac4637ec32c5ef5314cfccb644ec53c172f8514fb70304"
+ },
+ {
+  "function": "func_801BC690",
+  "text": "Byte-identical under IDO 5.3 -O2 -mips1 after using the flat E locale-first row view from matched 801B06A4/801AF1A4 and tagged S0/S1 owner declarations from matched 801BC25C. Native reloads owner after draw. The predecessor 801BC64C prepares owner+0x120 via the 24-bit formatter and publishes this callback. Allocator supplies a physical 0x1A0-byte pool slot with a cleared 0x80-byte payload on its successful path. Inherited assumptions remain: other matched translation units declare the table/owner differently, indirect locale/owner writes and callback lifetime are not fully excluded, and the formatter and draw paths rely on a properly terminated bounded string and output queue. No text contents examined.",
+  "by": "manual-d5eb565587884dfe",
+  "created_at": 1798527127.721925,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ae1fdb4e3a8cd424a958d39c3981989543624377695baadf2d8254104e6a6d15"
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "R283 reviewed 35 to 20 under unchanged IDO 5.3 -O2 -mips1. Scope only the genuine binary64 response-plus-excess sum to a distinct local, then retain the existing excess carrier for the first product. Full raw diff has all 76 aligned instructions, 72 exact and four FP register operands. Native sub.s, cvt.d.s, add.d and both sequential mul.d, all original ordered comparisons, trig argument precision, paired original linked f64 inputs and stack accesses are preserved. First linked scale and add result now share the native registers. Remaining differences correspond to allocation of first product and second linked scale, with no behavior change. No profile or other function modified.",
+  "by": "manual-46dfad43081e45e1",
+  "created_at": 1798527183.016728,
+  "score_before": 35,
+  "score_after": 20,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
+  "function": "func_8000903C",
+  "text": "R287 type-only fidelity correction. Exact 80008FBC and linked BSS metadata establish D_8010FFD0 as 16 eight-byte Entry records with signed key/value words. Replace scalar pointer arithmetic with compatible Entry[16] and typed member accesses. The current goto control, count test, read, ordered hit stores and miss return are preserved. The cursor visits at most slots 0\u201315 and can form a valid one-past address after the last miss without dereferencing it. Live active IDO 5.3 O2 mips1 confirms baseline and candidate score 350 with all 17 raw rows and code digest identical. Register and delay-slot residuals remain. Prior candidate 395136999841 retained.\n(The best attempt is now C that does what the game does, score 350: the lower-scoring C before it doesn't.)",
+  "by": "manual-aafca0e2da184366",
+  "created_at": 1798527218.002663,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee663c0d227808a52ef83771c9cee86f84d0787bec9d4968c3682ad338bd3475"
+ },
+ {
+  "function": "func_801B0260",
+  "text": "Exact under IDO 5.3 -O2 -mips1. The signed selector declaration follows matched 801B0198; its corresponding unsigned-short view preserves native lhu and the unsigned 0..4 dispatch. Callback stores follow the immediate predecessor void-pointer/s32 convention and the pinned 32-bit O32 function-address representation. Matched translation units still use differing global owner declarations; the callback lifetime, indirect owner writes and renderer queue bounds remain inherited assumptions. The scoped target reader verified all five native jump-table pointers and its full extent.",
+  "by": "manual-8639abe6663c4b0d",
+  "created_at": 1798527322.789912,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:84d1c1a3718911bdb3a19d1efd4ffa904835c5bcf3fd68e4d6c4891833868558"
+ },
+ {
+  "function": "func_80020938",
+  "text": "R290 IDO 5.3 -O2 -mips1 judged baseline750 and isolated BFFC prototype correction750 with all 84 linked instruction rows identical. The live callee source and matched sibling 80020B60 both declare void func_8000BFFC(void), and the target never consumes a return. Only that declaration changed. Native field accesses, FP ordering and branch semantics remain as inherited. Remaining target rematerialization of the owner slot after the clamp and final value stores is unchanged.\n(The best attempt is now C that does what the game does, score 750: the lower-scoring C before it doesn't.)",
+  "by": "manual-58288d84af3d4f33",
+  "created_at": 1798527493.659379,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4d037b2e2e545e8f6c9b7b4549d28bd07118b36fddcd532ed5f86013f5b6c94b"
+ },
+ {
+  "function": "func_801BBBCC",
+  "text": "Exact under IDO 5.3 -O2 -mips1. Shared tagged S0/S1 owner declaration follows immediate matched predecessor 801BBB84. D_800F1410 first halfword read follows the u16 declaration of matched 801B2C8C and lies within its physical controller storage; other matched translation units declare that storage signed. BBB84 publishes BBBCC through BB9C0; the initial task ancestry and indirect owner lifetime are not fully established. 800015C0 callback address uses the saved s32 carrier under the pinned 32-bit O32 representation. No controller or text payload was inspected.",
+  "by": "manual-9c663e4d33134b68",
+  "created_at": 1798527637.626325,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b454abaf85f257e28641857d2b75a3d42bd19d2fe6e1aa510892f0466d51c091"
+ },
+ {
+  "function": "func_80028A78",
+  "text": "Active IDO 5.3 -O2 -mips1 score 505 to 290. Use the actual one-based owner slot minus one for the signed flag shift. Seven known registered routes publish slots 2..8 and the six ordinary 13DC4 constructors publish slots 1/2 before their alternate route. For these slots every signed halfword selects the same bit as native SRAV's low-five interpretation of slot+31; checked all 524288 combinations. The emitted addiu +31, srav, andi 1, branch and delay-slot move now follow the native sequence and remove one explicit count mask. All linked reads, stores, calls, constants and branch effects otherwise align with the preceding source; register renames and resulting code addresses account for the residual candidate-to-candidate differences. The 26DEC/276E4 stores resolve to the separate gameplay row; 35684 uses the fixed 31B90 group passed through 28604/34A10, not the owner task. Indirect writers and complete probe/SDK state aliases are not fully proved. Existing config-table null paths and helper declarations are unchanged inherited concerns. No profile, scope or layout changes.",
+  "by": "manual-b88807fec3ed49fe",
+  "created_at": 1798527645.545289,
+  "score_before": 290,
+  "score_after": 290
  }
 ]
