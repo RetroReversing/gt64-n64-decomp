@@ -2651,15 +2651,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:08f0a94c3ef8adc50d03898d2e6b08a2ebc7f8e9b3277169dbc8a19cb943dffb"
  },
  {
-  "function": "func_80018FA8",
-  "text": "Profile probe: this saved C scores 320 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949974.501413,
-  "score_before": 730,
-  "score_after": 320,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33f677daa0edfc592d740d510ad15b8367107dfeae8c37ac844accb2b68c7e11"
- },
- {
   "function": "func_800300F0",
   "text": "Profile probe: this saved C scores 680 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7657,15 +7648,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:110e341226c0e6a2e6dd7be6b922d20c98cf15e91df67f7ac963e48d23aeb2c5"
- },
- {
-  "function": "func_80018FA8",
-  "text": "Best candidate: revision 269914838118d396467a (machine draft, cleaned to plain C deref). Under ido-7.1 -g3 -O2 -mips1 (same flags minus -mips2) it scores 320, not exact. Remaining diff is the final `jr $ra; nop` plus a reorder. Boundary evidence: the real body returns at 0x80019014; the extra `jr $ra; nop` at 0x80019014-0x80019018 is unreachable from this body and is most likely an empty function. Filed split_end proposal (end=0x80019014) for review, not applied. Under the current 116-byte extent no C here can match.\nmachine-draft C under ido-7.1 -mips1 and -mips2; plain pointer derefs\nmips2: 730; mips1: 320; trailing jr $ra;nop unmatched in both",
-  "by": "claude-haiku-178",
-  "created_at": 1798042963.296983,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33f677daa0edfc592d740d510ad15b8367107dfeae8c37ac844accb2b68c7e11"
  },
  {
   "function": "func_8002456C",
@@ -27283,15 +27265,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0b3dc971cfc0e6b5d53ccb14cecb52b119527cddcc546ddee6284a222510c06a"
  },
  {
-  "function": "func_80018FA8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 515 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 660 under its own settings (the saved C: 200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328729.460772,
-  "score_before": 200,
-  "score_after": 515,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33f677daa0edfc592d740d510ad15b8367107dfeae8c37ac844accb2b68c7e11"
- },
- {
   "function": "func_80025340",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5345 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 9490 under its own settings (the saved C: 140); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -27857,14 +27830,6 @@
   "score_before": 820,
   "score_after": 6545,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:61baa3e60774e56de896ad6ae921b075cca9dc3949c47925016d0bc1b4da9443"
- },
- {
-  "function": "func_80018FA8",
-  "text": "prove_chain scored 206 children with no improvement from 200. Matched neighbor func_801ADF0C confirms MenuRecord {s32 image; s16 x,y;} D_80093850[][3]; this function uses row 116, and typed record variant scores 200 unchanged. Only differences are a redundant target trailing jr ra; nop after an earlier jr ra; nop. Could be separate function or padding; no entry/boundary proof yet, so no boundary changed.",
-  "by": "manual-85a2d0952cc34195",
-  "created_at": 1798328968.690163,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_80031D48",
@@ -38012,46 +37977,12 @@
   "score_after": 5
  },
  {
-  "function": "func_80018FA8",
-  "text": "R262 after approved split_end 18f3ee8a67bad578 at 0x80019014: head 108 bytes, independent void(void) no-op callback 80019014 matched 0, neighbor 8001901C and two matched references remain byte-exact. Retained legacy head C privately scored 0 but declares incompatible renderer/row-progress prototypes and crosses bank declarations. Reviewed head saved 270 under active IDO 5.3 -O2 -mips1, attempt 395137000250, revision c3e5cef8a7ad235ac75b, with exact matched 8000CD84(const char *,s32,s32,u16,s16), 80015960(void), and 80014D78(s16); unsigned target-width label-row address and fresh owner read preserved. The three locale rows at 80094330/38/40 are in the linked 1992-byte draw bank and their leading words point to cataloged opaque symbols. Locale initial 0 and both resolved direct writes are zero; no aligned absolute pointer to the locale address found. All loads/stores and calls match; only entry frame/return-address scheduling differs. Separate row assignment and duplicate pure row expression each tie 270. No profile change.",
-  "by": "manual-6b50d97e67814cd2",
-  "created_at": 1798517527.039142,
-  "score_before": 270,
-  "score_after": 270,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f03967cedfc6a7bc6efd0847935a3addcf535962023780a5aed4e841e7e1708"
- },
- {
-  "function": "func_80018FA8",
-  "text": "Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-6b50d97e67814cd2",
-  "created_at": 1798517527.211447,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f03967cedfc6a7bc6efd0847935a3addcf535962023780a5aed4e841e7e1708"
- },
- {
   "function": "func_8002DDF0",
   "text": "R250 reverified the current active IDO 5.3 -O2 -mips1 35-point source. Genuine independent f64 sum and first-product locals, in native sub.s \u2192 cvt.d.s \u2192 add.d \u2192 mul.d \u2192 mul.d order, score 85. All 76 instructions still align, same separate exact linked D_800AB3B0/B3B8 high and low word loads, emitted operands differ only by FP register assignment (17 rows, vs seven baseline). Earlier R171 reuse of dead argument and Terra2 first linked literal tests were different controls. No source/profile change.",
   "by": "manual-85ce1f82b30f4be5",
   "created_at": 1798517619.696897,
   "score_before": 35,
   "score_after": 35
- },
- {
-  "function": "func_80018FA8",
-  "text": "R263 active IDO 5.3 -O2 -mips1 reverified saved 270. Separate signed s32 locale displacement and signed O32 link anchor addition scores 320. Exact table offsets, matched renderer and row-progress ABI, fresh owner read, all 27 instructions and native call order remain. Prologue scheduling is still unchanged versus 270 and ten register rows are added. Target link anchor 0x80093850 converts to signed -2146879408 and even u16 maximum displacement plus 0xAE6 gives -2146352338, within s32; real locale rows remain bounded by original evidence. No source/profile change.",
-  "by": "manual-24fcc782dc2e4417",
-  "created_at": 1798517710.525017,
-  "score_before": 200,
-  "score_after": 200
- },
- {
-  "function": "func_80018FA8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-24fcc782dc2e4417",
-  "created_at": 1798517710.766309,
-  "score_before": 200,
-  "score_after": 200
  },
  {
   "function": "func_8001F5C8",
@@ -42914,5 +42845,74 @@
   "score_before": 895,
   "score_after": 895,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:228bf9f6dde3f41bec4e045f561c4fce1fed28f0a62f4d49b5bac496243abcd7"
+ },
+ {
+  "function": "func_80018FA8",
+  "text": "Profile probe: this saved C scores 320 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949974.501413,
+  "score_before": 730,
+  "score_after": 320,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33f677daa0edfc592d740d510ad15b8367107dfeae8c37ac844accb2b68c7e11"
+ },
+ {
+  "function": "func_80018FA8",
+  "text": "Best candidate: revision 269914838118d396467a (machine draft, cleaned to plain C deref). Under ido-7.1 -g3 -O2 -mips1 (same flags minus -mips2) it scores 320, not exact. Remaining diff is the final `jr $ra; nop` plus a reorder. Boundary evidence: the real body returns at 0x80019014; the extra `jr $ra; nop` at 0x80019014-0x80019018 is unreachable from this body and is most likely an empty function. Filed split_end proposal (end=0x80019014) for review, not applied. Under the current 116-byte extent no C here can match.\nmachine-draft C under ido-7.1 -mips1 and -mips2; plain pointer derefs\nmips2: 730; mips1: 320; trailing jr $ra;nop unmatched in both",
+  "by": "claude-haiku-178",
+  "created_at": 1798042963.296983,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33f677daa0edfc592d740d510ad15b8367107dfeae8c37ac844accb2b68c7e11"
+ },
+ {
+  "function": "func_80018FA8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 515 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 660 under its own settings (the saved C: 200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328729.460772,
+  "score_before": 200,
+  "score_after": 515,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33f677daa0edfc592d740d510ad15b8367107dfeae8c37ac844accb2b68c7e11"
+ },
+ {
+  "function": "func_80018FA8",
+  "text": "prove_chain scored 206 children with no improvement from 200. Matched neighbor func_801ADF0C confirms MenuRecord {s32 image; s16 x,y;} D_80093850[][3]; this function uses row 116, and typed record variant scores 200 unchanged. Only differences are a redundant target trailing jr ra; nop after an earlier jr ra; nop. Could be separate function or padding; no entry/boundary proof yet, so no boundary changed.",
+  "by": "manual-85a2d0952cc34195",
+  "created_at": 1798328968.690163,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80018FA8",
+  "text": "R262 after approved split_end 18f3ee8a67bad578 at 0x80019014: head 108 bytes, independent void(void) no-op callback 80019014 matched 0, neighbor 8001901C and two matched references remain byte-exact. Retained legacy head C privately scored 0 but declares incompatible renderer/row-progress prototypes and crosses bank declarations. Reviewed head saved 270 under active IDO 5.3 -O2 -mips1, attempt 395137000250, revision c3e5cef8a7ad235ac75b, with exact matched 8000CD84(const char *,s32,s32,u16,s16), 80015960(void), and 80014D78(s16); unsigned target-width label-row address and fresh owner read preserved. The three locale rows at 80094330/38/40 are in the linked 1992-byte draw bank and their leading words point to cataloged opaque symbols. Locale initial 0 and both resolved direct writes are zero; no aligned absolute pointer to the locale address found. All loads/stores and calls match; only entry frame/return-address scheduling differs. Separate row assignment and duplicate pure row expression each tie 270. No profile change.",
+  "by": "manual-6b50d97e67814cd2",
+  "created_at": 1798517527.039142,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f03967cedfc6a7bc6efd0847935a3addcf535962023780a5aed4e841e7e1708"
+ },
+ {
+  "function": "func_80018FA8",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-6b50d97e67814cd2",
+  "created_at": 1798517527.211447,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f03967cedfc6a7bc6efd0847935a3addcf535962023780a5aed4e841e7e1708"
+ },
+ {
+  "function": "func_80018FA8",
+  "text": "R263 active IDO 5.3 -O2 -mips1 reverified saved 270. Separate signed s32 locale displacement and signed O32 link anchor addition scores 320. Exact table offsets, matched renderer and row-progress ABI, fresh owner read, all 27 instructions and native call order remain. Prologue scheduling is still unchanged versus 270 and ten register rows are added. Target link anchor 0x80093850 converts to signed -2146879408 and even u16 maximum displacement plus 0xAE6 gives -2146352338, within s32; real locale rows remain bounded by original evidence. No source/profile change.",
+  "by": "manual-24fcc782dc2e4417",
+  "created_at": 1798517710.525017,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_80018FA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-24fcc782dc2e4417",
+  "created_at": 1798517710.766309,
+  "score_before": 200,
+  "score_after": 200
  }
 ]
