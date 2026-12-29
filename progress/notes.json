@@ -11224,15 +11224,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f5c634d2b1840c9cb4620d2f83b5d23ff9f1151c282160ce91cba4c1fe6f2121"
  },
  {
-  "function": "func_80001C10",
-  "text": "Not matched. The saved best (13943) is kept. My rewrite fixes the draft's compile error (pointer minus pointer; now plain s32 offsets over u8[] globals) but scores 15334: the target keeps the address constants as separate lui/addiu pairs for each loop (D_847AB0, D_855BF0, D_857470 etc.) and uses a 0x38 frame with s7 at 0x30, while my version has frame 0x40. The target's loop-1 also compares against D_80066604 indexed by a u16 from D_800E8858 in a do-while with the arg1 test at the bottom. Next step: match the three loop bodies one at a time (first loop only), using the target's own lui/addiu pairs for each global as the anchor, and check the first mismatch row in last_diff.\ncompile-clean rewrite with s32 offsets over u8[] globals\n15334 vs saved 13943; worse",
-  "by": "claude-haiku-178",
-  "created_at": 1798055335.244071,
-  "score_before": 13943,
-  "score_after": 13943,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2040b2c207043244fcfa0b2592c963aa41157c77b98d0baf5b4aff6a0ddeb0bb"
- },
- {
   "function": "func_8001B090",
   "text": "Not matched. Best under the claim's -mips2 profile is 4826 (revision a91263154c53cc997910), down from saved 5034. Under ido-7.1 -g3 -O2 -mips1 (the handoff's profile) the same logic scores 977 (95.3%), which is the best measured so far. Changes that helped: the rodata strings are now named externs (D_800AA990 \"%d\", D_800AA994 \"/2\", D_800AA998 \"o\", D_800AA99C \"^ %2d\", D_800AA9A4 \"/%-2d\", D_800AA9AC \"k %2d\", D_800AA9B4 \"/%-2d\", D_800AA9BC \"l %2d\", D_800AA9C4 \"/%-2d\") and sp50 is an s32 copy of the clamped D_800DB5D0->0x150. Remaining diff: the arm order of the D_80093790 switch (target tests ==0 first, then 1, 2; ours nests !=0/!=1/!=2 and gets the string labels laid out in a different order) and the frame: target 0x58 with the 8-byte buffer at 0x48, ours 0x60. A plain if/else-if chain scored worse (3952) together with a 16-byte sp38 buffer, so change one at a time. Next step: under mips1, keep the nested form, drop sp38 to 8 bytes, and try moving the `sp50 = ...` before the func_800157A8 call.",
   "by": "claude-haiku-178",
@@ -22604,15 +22595,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9ef50f220b5aded6539e511585f0d935c065deb644c97cda5919aa0154ab10ea"
  },
  {
-  "function": "func_80001C10",
-  "text": "Profile probe: this saved C scores 7789 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 8898 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288571.929711,
-  "score_before": 8898,
-  "score_after": 7789,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2040b2c207043244fcfa0b2592c963aa41157c77b98d0baf5b4aff6a0ddeb0bb"
- },
- {
   "function": "func_80009370",
   "text": "Profile probe: this saved C scores 4415 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 8105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25818,15 +25800,6 @@
   "score_before": 6816,
   "score_after": 806,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ce201d2fc7762079b64bf7aeeb167dc676141b8e28fb2ca3d163c4f29bfe8be"
- },
- {
-  "function": "func_80001C10",
-  "text": "Profile probe: this saved C scores 6084 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 7318 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305228.327662,
-  "score_before": 7318,
-  "score_after": 6084,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2040b2c207043244fcfa0b2592c963aa41157c77b98d0baf5b4aff6a0ddeb0bb"
  },
  {
   "function": "func_8003AC24",
@@ -33219,22 +33192,6 @@
   "score_before": 150,
   "score_after": 60,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f483adbd969adbb64ed4183196ce9de0ab95d67de9e90d5932b890f09726ad94"
- },
- {
-  "function": "func_80001C10",
-  "text": "Ordinary symbolic resource transfer scheduling. Active IDO 5.3 -O2 -mips1 canonical 6272 reverified. Native independently scans the same halfword list for first matching group 1, 2 and 3, skipping those scans when mode byte is 0x31; then traverses the list to register unseen nonzero IDs and transfer two exact intervals for each. Restored one native halfword group lookup per iteration, proper interval address subtraction, true 80001A24(s32,u8*,s32) ABI, and low-five shifts/low-half seen mask. For scans 11350, rotated scans 13350, target-width linked descriptors with rotated scans 8253. Native callers pass counts 1,2,8 within eight-halfword initialized list. Group table has 16 entries, both descriptor tables 15 full word pairs, 0313C IDs are 1..14. Matched overlay 801A48E8 clears eight slots to 0xFFFF then fills seven via 801A4864; later completion of last slot before the count-8 route and destination arena coverage not closed. No resource contents opened and no source/profile save.",
-  "by": "manual-7b7d94812bd74893",
-  "created_at": 1798378596.875468,
-  "score_before": 6272,
-  "score_after": 6272
- },
- {
-  "function": "func_80001C10",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-7b7d94812bd74893",
-  "created_at": 1798378596.984029,
-  "score_before": 6272,
-  "score_after": 6272
  },
  {
   "function": "func_801B3F60",
@@ -42216,5 +42173,48 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:34bed190b54d3d8dc710a7e3994ef45b356b2c290ee5030bcc6fca3e9ea7d952"
+ },
+ {
+  "function": "func_80001C10",
+  "text": "Not matched. The saved best (13943) is kept. My rewrite fixes the draft's compile error (pointer minus pointer; now plain s32 offsets over u8[] globals) but scores 15334: the target keeps the address constants as separate lui/addiu pairs for each loop (D_847AB0, D_855BF0, D_857470 etc.) and uses a 0x38 frame with s7 at 0x30, while my version has frame 0x40. The target's loop-1 also compares against D_80066604 indexed by a u16 from D_800E8858 in a do-while with the arg1 test at the bottom. Next step: match the three loop bodies one at a time (first loop only), using the target's own lui/addiu pairs for each global as the anchor, and check the first mismatch row in last_diff.\ncompile-clean rewrite with s32 offsets over u8[] globals\n15334 vs saved 13943; worse",
+  "by": "claude-haiku-178",
+  "created_at": 1798055335.244071,
+  "score_before": 13943,
+  "score_after": 13943,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2040b2c207043244fcfa0b2592c963aa41157c77b98d0baf5b4aff6a0ddeb0bb"
+ },
+ {
+  "function": "func_80001C10",
+  "text": "Profile probe: this saved C scores 7789 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 8898 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288571.929711,
+  "score_before": 8898,
+  "score_after": 7789,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2040b2c207043244fcfa0b2592c963aa41157c77b98d0baf5b4aff6a0ddeb0bb"
+ },
+ {
+  "function": "func_80001C10",
+  "text": "Profile probe: this saved C scores 6084 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 7318 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305228.327662,
+  "score_before": 7318,
+  "score_after": 6084,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2040b2c207043244fcfa0b2592c963aa41157c77b98d0baf5b4aff6a0ddeb0bb"
+ },
+ {
+  "function": "func_80001C10",
+  "text": "Ordinary symbolic resource transfer scheduling. Active IDO 5.3 -O2 -mips1 canonical 6272 reverified. Native independently scans the same halfword list for first matching group 1, 2 and 3, skipping those scans when mode byte is 0x31; then traverses the list to register unseen nonzero IDs and transfer two exact intervals for each. Restored one native halfword group lookup per iteration, proper interval address subtraction, true 80001A24(s32,u8*,s32) ABI, and low-five shifts/low-half seen mask. For scans 11350, rotated scans 13350, target-width linked descriptors with rotated scans 8253. Native callers pass counts 1,2,8 within eight-halfword initialized list. Group table has 16 entries, both descriptor tables 15 full word pairs, 0313C IDs are 1..14. Matched overlay 801A48E8 clears eight slots to 0xFFFF then fills seven via 801A4864; later completion of last slot before the count-8 route and destination arena coverage not closed. No resource contents opened and no source/profile save.",
+  "by": "manual-7b7d94812bd74893",
+  "created_at": 1798378596.875468,
+  "score_before": 6272,
+  "score_after": 6272
+ },
+ {
+  "function": "func_80001C10",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-7b7d94812bd74893",
+  "created_at": 1798378596.984029,
+  "score_before": 6272,
+  "score_after": 6272
  }
 ]
