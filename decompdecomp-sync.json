@@ -1480,7 +1480,8 @@
     "src/main/func_800004A8.c": "b4a5afdf32dc0cc2dc7d5de5eb9424ad4d6c303d2ba77921ae92abe1e4204650",
     "src/main/func_800348FC.c": "738d6da93eab41e98789ca458ad12f01609a846055373670e5288adfd4c42d13",
     "src/main/func_800301D0.c": "b83ec3c4fca29e207b4820defb356bdf0b02db7fd5c65f0b74abf9eb3f646441",
-    "src/main/func_8002DDF0.c": "7d4e6f3bf95b481978af822808536b3db67445e168ab90f0ca474d0bc30316e4"
+    "src/main/func_8002DDF0.c": "7d4e6f3bf95b481978af822808536b3db67445e168ab90f0ca474d0bc30316e4",
+    "src/main/func_8003112C.c": "0ab8b9373756e6c459ed682601ab1c9591249ce8feba9dadd43190f11c4867f7"
   },
   "accepted": [
     "_Putfld",
@@ -2087,6 +2088,7 @@
     "func_800301D0",
     "func_8003028C",
     "func_8003054C",
+    "func_8003112C",
     "func_80031200",
     "func_80031260",
     "func_800312C0",
@@ -3045,10 +3047,14 @@
     {
       "function": "gl_Genld",
       "reason": "Isolating extra bodies did not produce one compilable entry; preserve assembly."
+    },
+    {
+      "function": "func_80034A7C",
+      "reason": "func_80034A7C: not identical yet"
     }
   ],
   "verified_build": true,
-  "matched_app": 1498,
+  "matched_app": 1500,
   "build_tools": {
     "build.py": "113bc48c717b50803767b7143e9acbf4cfc1397d99bcad9f388220f96d98ba0b",
     "export_entry.py": "b9a1d2bd6f68acdcd02e39216b566da1254bc6c2b4eb8e859d464434e7e19649"
