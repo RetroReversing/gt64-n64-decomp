@@ -44,7 +44,7 @@ void func_80032C04(void) {
             temp_v0 = (void *)(u32)*(s32 *)var_s2;
             if (temp_v0 != NULL) {
                 D_800DB5D0 = temp_v0;
-                s0 = func_80031B90(*(s16 *)((char *)temp_v0 + 0x22));
+                s0 = func_80031B90(*(s16 *)((char *)D_800DB5D0 + 0x22));
                 v = *(s32 *)((char *)D_800DB5D0 + 0x170);
                 if ((v & 3) && (v & 0x10000000)) {
                     func_8003B930(s0);
