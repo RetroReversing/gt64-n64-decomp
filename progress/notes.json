@@ -3632,15 +3632,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9d1251aa7f0e43a89ee35c6f1f66060bbdf053ac2bf578f9f787e1ea33103218"
  },
  {
-  "function": "func_800301D0",
-  "text": "Profile probe: this saved C scores 2625 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2970 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950011.8873222,
-  "score_before": 2970,
-  "score_after": 2625,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
- },
- {
   "function": "func_800100CC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2115 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 2665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8781,15 +8772,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6537df1b4b208e2d5bbfbda88cfc0fe62908675a9b8afdc472af5ae530b53583"
- },
- {
-  "function": "func_800301D0",
-  "text": "Best saved score 1285 (the arg2 = temp_t6 variant; revision 1bc0f94b1478c95c4119). Remaining diffs: target spills raw a2 to 8(sp) and a3 to 0xc(sp) (home slots) which the candidate never emits; lhu of arg4 goes to $v1 in target vs $a1 in candidate; branch layout differs. Tried without gain: arg2 &= 0xFFFF at top (2055), separate temp_t7 for arg3 (2055). Profile note: a closer 1320 variant exists under -mips1 only.\narg2 = temp_t6 reassignment after the first load, with arg4 tests after it\nscore 1285, best so far; mismatch is the missing raw a2/a3 home-slot stores and branch register choice",
-  "by": "claude-haiku-178",
-  "created_at": 1798047089.4567502,
-  "score_before": 1575,
-  "score_after": 1285,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
  },
  {
   "function": "func_80006974",
@@ -17283,15 +17265,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3c2578f457b7a55d128a092726bdba88c1f552f4b4342a771deb97219b351cf6"
  },
  {
-  "function": "func_800301D0",
-  "text": "Profile probe: this saved C scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 1285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127427.8798919,
-  "score_before": 1285,
-  "score_after": 975,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
- },
- {
   "function": "func_801A7BDC",
   "text": "Profile probe: this saved C scores 660 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22420,15 +22393,6 @@
   "score_after": 1673
  },
  {
-  "function": "func_800301D0",
-  "text": "Profile probe: this saved C scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 1285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288389.4520488,
-  "score_before": 1285,
-  "score_after": 975,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
- },
- {
   "function": "func_80007304",
   "text": "Profile probe: this saved C scores 122 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 282 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25082,15 +25046,6 @@
   "score_before": 2470,
   "score_after": 625,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c8215e11cf7892d067b2b4cabf0fabf83334e945903d54067a4094d7bbd3e9d"
- },
- {
-  "function": "func_800301D0",
-  "text": "Profile probe: this saved C scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 1285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304566.6913762,
-  "score_before": 1285,
-  "score_after": 975,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
  },
  {
   "function": "func_80007304",
@@ -30622,15 +30577,6 @@
   "score_after": 2385
  },
  {
-  "function": "func_800301D0",
-  "text": "Saved 975\u2192530 via existing guard_shape (if/else, preserving float operations) and dead_param_inplace_reuse (reuse dead arg3 for masked scaled offset). Target masks both indices to u16; visible target callers 800302A4 and 800303FC load both with lhu. Declaring arg2 u16 and omitting its now-redundant mask saved 530\u2192415. Declaring both index parameters u16 but using a separate s32 scaled column offset scored 465. Remaining rows are mostly argument homes and registers, plus an extra mov.d; current IDO 5.3 -O2 -mips1 retained. No profile change.",
-  "by": "manual-480c3e462a354599",
-  "created_at": 1798337647.578219,
-  "score_before": 530,
-  "score_after": 415,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
- },
- {
   "function": "func_801AD44C",
   "text": "Saved 1070\u2192485 correcting target array selector arg&1 (draft used &255), u8 argument supported by callers, typed D_800DB5D0, D_801C0D98 and f64 constant D_801C9D48. Remaining 25 register differences, an extra move and one rearrangement; no artificial fences.",
   "by": "manual-5ca7b67d266f49ee",
@@ -30798,15 +30744,6 @@
   "score_before": 305,
   "score_after": 15,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f8261e29ba2872fb1b0cda4c430136781071cbdafc9c75912ae5726adb562be"
- },
- {
-  "function": "func_800301D0",
-  "text": "App saved 415\u2192300, attempt 395136999608. Both IDO 5.3 -O2 and -O3 MIPS I score 300 on the saved candidate. The zero arm now multiplies the existing double accumulator in place. Both cases share the source return, while IDO still emits the target's two return paths. The target and candidate each have 47 instructions. The main remaining difference is the raw incoming a3 home store at 0xc(sp) versus a redundant row andi in the same delay slot, plus register preferences for row and column byte offsets and mode.\n\nA separate left-arm return, either direct or compound, scored 665. Flat f32 table indexing and both-u16 interface scored 680 with both native argument homes but lost repeated row offset computation to CSE. Preserving the compound return shape and declaring column u16 with a full-width byte-offset local also recovered the home at score 350. Explicit row register and typed table addresses tied at 350 and a halfword row local scored 1165. Preserve 16-bit row and column selection and full-width offset arithmetic.",
-  "by": "manual-d2269774fe154ca5",
-  "created_at": 1798339262.489504,
-  "score_before": 415,
-  "score_after": 300,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
  },
  {
   "function": "func_801BD950",
@@ -34799,14 +34736,6 @@
   "score_after": 190
  },
  {
-  "function": "func_800301D0",
-  "text": "R109 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 300 reproduced. The two local-linked tables are each 60 bytes with 12-byte row stride and f32 column stride. Real f32[5][3] with a u16 local column projected from the incoming s32 argument preserves f64 operation order and gives 285. In-place column narrowing scores 300, named widened row 380, f32 load carriers 600, and flat f32[15] 1080. Caller 800302A4/800303FC pass the u16 pair from slot->configuration +0xC/+0xE; modes literal 0/1. Chain is 80031BD4 then 8002F900/8002F81C into these callers. 8000313C sets both fields to 2 on each 22-byte row D_8015FD98/D_8015FDAE. Six 80031BD4 constructors copy these to D_8015FDC8/D_8015FDDE; 8003DCA8/8003E1D4 bind the original rows. The two-row 8002AA00 rebind is reached from already verified 1/2 producer 8001653C via 8002A654\u21928002A7EC\u21928002A860\u21928002A900/8002A9B0. 8001901C copies row contents back with both fields preserved; 80021308 mutates other offsets. All direct symbol references and a 158-body callback closure audited for the relevant field writes. No compiler profile change.",
-  "by": "manual-e2625eeb106f4213",
-  "created_at": 1798373032.965523,
-  "score_before": 300,
-  "score_after": 300
- },
- {
   "function": "func_800409CC",
   "text": "Direct matched-sibling narrowed complement at mask/call scores 445 with the existing s16 declaration, 45 with old-style or s32 diagnostic declaration, 60 with a captured child pointer plus old-style form, all active IDO 5.3 -O2 -mips1. The 45 residual is the same nine address and tail register rows as the earlier staged diagnostic. Confirmed native callee stores the low halfword of a0 and both routes pass only 0..3, but the callee source contract remains unverified and currently uses s16. No save; retained 315.",
   "by": "manual-ff6164ecc32f4455",
@@ -34821,15 +34750,6 @@
   "created_at": 1798373106.546969,
   "score_before": 1355,
   "score_after": 1355
- },
- {
-  "function": "func_800301D0",
-  "text": "R109 reviewed app save 300\u2192285, attempt 395136999988. Both sides 47 instructions, active IDO 5.3 -O2 -mips1 unchanged. Actual local ROM confirms each linked 60-byte table has 15 finite f32 values. The default initializer writes both configuration indices to 2. All six constructors preserve both halfwords via target lwl/lwr at row+0xC/+0xF and swl/swr at the corresponding offsets of the copied row; the reverse 8001901C copy does the same. Checked 33 direct physics slot accessor callers for rebinds. No uncontrolled indirect case was found in the 158-body closure: it has no jalr, and nine non-return jumps are linked switch table branches. The typed [5][3] load and column narrowing keep the target FP operations and argument ABI. Remaining seven rendered positions are register/schedule and one raw a3 home store versus a register move.",
-  "by": "manual-e2625eeb106f4213",
-  "created_at": 1798373121.728527,
-  "score_before": 300,
-  "score_after": 285,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
  },
  {
   "function": "func_80043114",
@@ -34995,14 +34915,6 @@
   "created_at": 1798374110.202766,
   "score_before": 5075,
   "score_after": 5075
- },
- {
-  "function": "func_800301D0",
-  "text": "IDO 5.3 -O2 -mips1: stage two genuine typed f32 row-base pointers, keeping all f32 loads and f64 operations in their original branches and order. Scored 1420 versus canonical 285 because repeated native row offset computations were consolidated. Verified 5x3 table domains retained; no save or profile change.",
-  "by": "manual-dabdd248fed6452a",
-  "created_at": 1798374114.90215,
-  "score_before": 285,
-  "score_after": 285
  },
  {
   "function": "func_80042A88",
@@ -36044,22 +35956,6 @@
   "created_at": 1798379128.860091,
   "score_before": 115,
   "score_after": 115
- },
- {
-  "function": "func_800301D0",
-  "text": "Active IDO 5.3 -O2 -mips1 canonical 285 reverified. Separate branch-local binary64 factor and complement assignments score 325, equivalent switch dispatch 1050, target-width unsigned row-byte offset staging with a shared scaled column and each full f32[5][3] object as the character-pointer base 1290. Same two independent aligned 60-byte linked tables, verified row 0..4/column 0..2, actual mode 0/1 callers, all other modes retain base factor only; each f32 load widens to f64 and the subtract/multiply order is unchanged. Canonical residual raw a3 incoming home versus move, five register and two order differences. No source/profile save.",
-  "by": "manual-186f82486b254d32",
-  "created_at": 1798379211.466009,
-  "score_before": 285,
-  "score_after": 285
- },
- {
-  "function": "func_800301D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-186f82486b254d32",
-  "created_at": 1798379211.571013,
-  "score_before": 285,
-  "score_after": 285
  },
  {
   "function": "func_8001B6BC",
@@ -38290,14 +38186,6 @@
   "created_at": 1798388354.998783,
   "score_before": 347,
   "score_after": 347
- },
- {
-  "function": "func_800301D0",
-  "text": "R213 active IDO 5.3 -O2 -mips1 baseline 285. Naming the initial f32 D_80092554[row][column] sample immediately before the existing binary64 promotion/multiply scores 345, expanding five register mismatch rows to 17; raw incoming a3 home mismatch remains. Prior 5x3 table and mode bounds retained; FP operation and read order unchanged. No save or profile change.",
-  "by": "manual-5cb1510fc100444f",
-  "created_at": 1798388356.489879,
-  "score_before": 285,
-  "score_after": 285
  },
  {
   "function": "func_80033794",
@@ -40784,5 +40672,117 @@
   "created_at": 1798522379.330652,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "func_800301D0",
+  "text": "Profile probe: this saved C scores 2625 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2970 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950011.8873222,
+  "score_before": 2970,
+  "score_after": 2625,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
+ },
+ {
+  "function": "func_800301D0",
+  "text": "Best saved score 1285 (the arg2 = temp_t6 variant; revision 1bc0f94b1478c95c4119). Remaining diffs: target spills raw a2 to 8(sp) and a3 to 0xc(sp) (home slots) which the candidate never emits; lhu of arg4 goes to $v1 in target vs $a1 in candidate; branch layout differs. Tried without gain: arg2 &= 0xFFFF at top (2055), separate temp_t7 for arg3 (2055). Profile note: a closer 1320 variant exists under -mips1 only.\narg2 = temp_t6 reassignment after the first load, with arg4 tests after it\nscore 1285, best so far; mismatch is the missing raw a2/a3 home-slot stores and branch register choice",
+  "by": "claude-haiku-178",
+  "created_at": 1798047089.4567502,
+  "score_before": 1575,
+  "score_after": 1285,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
+ },
+ {
+  "function": "func_800301D0",
+  "text": "Profile probe: this saved C scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 1285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127427.8798919,
+  "score_before": 1285,
+  "score_after": 975,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
+ },
+ {
+  "function": "func_800301D0",
+  "text": "Profile probe: this saved C scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 1285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288389.4520488,
+  "score_before": 1285,
+  "score_after": 975,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
+ },
+ {
+  "function": "func_800301D0",
+  "text": "Profile probe: this saved C scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 1285 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304566.6913762,
+  "score_before": 1285,
+  "score_after": 975,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
+ },
+ {
+  "function": "func_800301D0",
+  "text": "Saved 975\u2192530 via existing guard_shape (if/else, preserving float operations) and dead_param_inplace_reuse (reuse dead arg3 for masked scaled offset). Target masks both indices to u16; visible target callers 800302A4 and 800303FC load both with lhu. Declaring arg2 u16 and omitting its now-redundant mask saved 530\u2192415. Declaring both index parameters u16 but using a separate s32 scaled column offset scored 465. Remaining rows are mostly argument homes and registers, plus an extra mov.d; current IDO 5.3 -O2 -mips1 retained. No profile change.",
+  "by": "manual-480c3e462a354599",
+  "created_at": 1798337647.578219,
+  "score_before": 530,
+  "score_after": 415,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
+ },
+ {
+  "function": "func_800301D0",
+  "text": "App saved 415\u2192300, attempt 395136999608. Both IDO 5.3 -O2 and -O3 MIPS I score 300 on the saved candidate. The zero arm now multiplies the existing double accumulator in place. Both cases share the source return, while IDO still emits the target's two return paths. The target and candidate each have 47 instructions. The main remaining difference is the raw incoming a3 home store at 0xc(sp) versus a redundant row andi in the same delay slot, plus register preferences for row and column byte offsets and mode.\n\nA separate left-arm return, either direct or compound, scored 665. Flat f32 table indexing and both-u16 interface scored 680 with both native argument homes but lost repeated row offset computation to CSE. Preserving the compound return shape and declaring column u16 with a full-width byte-offset local also recovered the home at score 350. Explicit row register and typed table addresses tied at 350 and a halfword row local scored 1165. Preserve 16-bit row and column selection and full-width offset arithmetic.",
+  "by": "manual-d2269774fe154ca5",
+  "created_at": 1798339262.489504,
+  "score_before": 415,
+  "score_after": 300,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
+ },
+ {
+  "function": "func_800301D0",
+  "text": "R109 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 300 reproduced. The two local-linked tables are each 60 bytes with 12-byte row stride and f32 column stride. Real f32[5][3] with a u16 local column projected from the incoming s32 argument preserves f64 operation order and gives 285. In-place column narrowing scores 300, named widened row 380, f32 load carriers 600, and flat f32[15] 1080. Caller 800302A4/800303FC pass the u16 pair from slot->configuration +0xC/+0xE; modes literal 0/1. Chain is 80031BD4 then 8002F900/8002F81C into these callers. 8000313C sets both fields to 2 on each 22-byte row D_8015FD98/D_8015FDAE. Six 80031BD4 constructors copy these to D_8015FDC8/D_8015FDDE; 8003DCA8/8003E1D4 bind the original rows. The two-row 8002AA00 rebind is reached from already verified 1/2 producer 8001653C via 8002A654\u21928002A7EC\u21928002A860\u21928002A900/8002A9B0. 8001901C copies row contents back with both fields preserved; 80021308 mutates other offsets. All direct symbol references and a 158-body callback closure audited for the relevant field writes. No compiler profile change.",
+  "by": "manual-e2625eeb106f4213",
+  "created_at": 1798373032.965523,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_800301D0",
+  "text": "R109 reviewed app save 300\u2192285, attempt 395136999988. Both sides 47 instructions, active IDO 5.3 -O2 -mips1 unchanged. Actual local ROM confirms each linked 60-byte table has 15 finite f32 values. The default initializer writes both configuration indices to 2. All six constructors preserve both halfwords via target lwl/lwr at row+0xC/+0xF and swl/swr at the corresponding offsets of the copied row; the reverse 8001901C copy does the same. Checked 33 direct physics slot accessor callers for rebinds. No uncontrolled indirect case was found in the 158-body closure: it has no jalr, and nine non-return jumps are linked switch table branches. The typed [5][3] load and column narrowing keep the target FP operations and argument ABI. Remaining seven rendered positions are register/schedule and one raw a3 home store versus a register move.",
+  "by": "manual-e2625eeb106f4213",
+  "created_at": 1798373121.728527,
+  "score_before": 300,
+  "score_after": 285,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a7bef7b9a52483c168bf2608f3fcabbc9c247f7260b2e7a8ade897cd2d544314"
+ },
+ {
+  "function": "func_800301D0",
+  "text": "IDO 5.3 -O2 -mips1: stage two genuine typed f32 row-base pointers, keeping all f32 loads and f64 operations in their original branches and order. Scored 1420 versus canonical 285 because repeated native row offset computations were consolidated. Verified 5x3 table domains retained; no save or profile change.",
+  "by": "manual-dabdd248fed6452a",
+  "created_at": 1798374114.90215,
+  "score_before": 285,
+  "score_after": 285
+ },
+ {
+  "function": "func_800301D0",
+  "text": "Active IDO 5.3 -O2 -mips1 canonical 285 reverified. Separate branch-local binary64 factor and complement assignments score 325, equivalent switch dispatch 1050, target-width unsigned row-byte offset staging with a shared scaled column and each full f32[5][3] object as the character-pointer base 1290. Same two independent aligned 60-byte linked tables, verified row 0..4/column 0..2, actual mode 0/1 callers, all other modes retain base factor only; each f32 load widens to f64 and the subtract/multiply order is unchanged. Canonical residual raw a3 incoming home versus move, five register and two order differences. No source/profile save.",
+  "by": "manual-186f82486b254d32",
+  "created_at": 1798379211.466009,
+  "score_before": 285,
+  "score_after": 285
+ },
+ {
+  "function": "func_800301D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-186f82486b254d32",
+  "created_at": 1798379211.571013,
+  "score_before": 285,
+  "score_after": 285
+ },
+ {
+  "function": "func_800301D0",
+  "text": "R213 active IDO 5.3 -O2 -mips1 baseline 285. Naming the initial f32 D_80092554[row][column] sample immediately before the existing binary64 promotion/multiply scores 345, expanding five register mismatch rows to 17; raw incoming a3 home mismatch remains. Prior 5x3 table and mode bounds retained; FP operation and read order unchanged. No save or profile change.",
+  "by": "manual-5cb1510fc100444f",
+  "created_at": 1798388356.489879,
+  "score_before": 285,
+  "score_after": 285
  }
 ]
