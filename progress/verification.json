@@ -135695,6 +135695,92 @@
    "vram": 2149271848,
    "unit": "code_801B4928",
    "mode": "rom"
+  },
+  "func_80009AA0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "04046db7509222d4da3dff6c4d00d6b8f58597afeb816b0e722bc474f9c40f19",
+   "recorded_at": 1798553468.172544,
+   "attempt_id": 395137000503,
+   "source_sha256": "558f361f71e0d6c26b6ad2544f18c477095889d5951643f24954884cc9f9338e",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "7237ae483bc6834ea2c2c1dbe4085624ecd71d7c83fc7433dea9b8a435b2f57c",
+   "relocations_sha256": "a8d29fe05449c583a04db5801349dd103209acbc1f1cf0602de77c306b562f74",
+   "vram": 2147523232,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -137233,7 +137319,8 @@
   "31b21760c01c4ee6da008089ef11b4008d2ba45403ed80b84373a9a25bbccac5": "typedef union {\n    struct {\n        unsigned int w0;\n        unsigned int w1;\n    } words;\n    long long force_structure_alignment;\n} Gfx;\n\ntypedef struct {\n    s32 mode;\n    s32 ulx;\n    s32 uly;\n    s32 lrx;\n    s32 lry;\n} Scissor;\n\ntypedef struct {\n    u8 pad0[0xC8];\n    u16 mC8;\n    u8 padCA[2];\n    s32 mCC;\n    Scissor *mD0;\n} State;\n\nextern Gfx *D_8010FFC8;\nextern State *D_8010FFCC;\nextern char D_8011A5A0[];\nextern char D_8011A5A8[];\n\n#define PKT(a, b) { Gfx *_g = D_8010FFC8++; _g->words.w0 = (a); _g->words.w1 = (b); }\n\nvoid func_8000A7DC(void) {\n    PKT(0xBC00000E, (u32)D_8010FFCC->mC8);\n    PKT(0x01030040, (u32)((u8 *)D_8010FFCC + 0x80000008));\n    PKT(0x01010040, (u32)((u8 *)D_8010FFCC + 0x80000088));\n    PKT(0x01010040, (u32)((u8 *)D_8010FFCC + 0x80000048));\n    PKT(0x03800010, (u32)(D_8010FFCC->mCC + 0x80000000));\n    PKT(0xED000000 | (((s32)((f32)D_8010FFCC->mD0->ulx * 4.0f) & 0xFFF) << 0xC) | ((s32)((f32)D_8010FFCC->mD0->uly * 4.0f) & 0xFFF),\n        ((D_8010FFCC->mD0->mode & 3) << 0x18) | (((s32)((f32)D_8010FFCC->mD0->lrx * 4.0f) & 0xFFF) << 0xC) | ((s32)((f32)D_8010FFCC->mD0->lry * 4.0f) & 0xFFF));\n    PKT(0xBC000002, 0x80000040);\n    PKT(0x03860010, (u32)&D_8011A5A8);\n    PKT(0x03880010, (u32)&D_8011A5A0);\n    PKT(0xE7000000, 0);\n}\n",
   "8c64d7035480c018e1b93da92a1891d56890d29bdf2a4ba7104f54a366feaa39": "/* its saved C fitted to the target by autopilot */\ntypedef struct MotionDescriptor {\n    u8 pad00[0x18];\n    u32 packed;\n    u8 pad1C[4];\n    f32 limit;\n} MotionDescriptor;\n\ntypedef struct MotionObject {\n    u8 pad00[0x158];\n    f64 position;\n    u8 pad160[0x88];\n    f64 speed;\n    u8 pad1F0[0x1C8];\n    f64 angleZ;\n    f64 angleX;\n    u8 pad3C8[0x20];\n    MotionDescriptor *descriptor;\n} MotionObject;\n\ntypedef struct MotionScene {\n    u8 pad00[0x40];\n    f64 x; f64 y; f64 z;\n    u8 pad58[0xC];\n    f32 angle;\n    u8 pad68[0xB8];\n    f64 savedX; f64 savedY; f64 savedZ;\n    u8 pad138[0x38];\n    u32 flags;\n    u32 pending;\n} MotionScene;\n\nvoid func_800326EC(void);\nvoid func_800327A0(void *, u32);\nvoid func_80032E94(void *);\nvoid func_80038508(s32, s32);\nvoid func_80039AA4(void *);\nvoid func_8003A3FC(void *);\nvoid func_8003BD2C(void *, u8);\nextern f64 D_800AB730;\nextern f64 D_800AB738;\nextern MotionScene *D_800DB5D0;\n\nvoid func_80032874(MotionObject *arg0, s32 arg1) {\n    u32 packedIndex;\n\n    if (!((u32)arg1 & 0x10000000U)) {\n        arg1 = (u32)arg1 | 0x20000000U;\n    }\n    if (arg1 & 0x20000000) {\n        arg0->position = arg0->speed * D_800AB730 * D_800AB738;\n        arg0->angleX = (f64) D_800DB5D0->angle;\n        arg1 |= 2;\n        D_800DB5D0->savedX = D_800DB5D0->x;\n        D_800DB5D0->savedY = D_800DB5D0->y;\n        D_800DB5D0->savedZ = D_800DB5D0->z;\n\n        if (arg1 & 2) {\n            func_800327A0(arg0, 0x40000000);\n            packedIndex = (u32) (arg0->descriptor->packed << 7) >> 0x15;\n            arg0->descriptor->limit = 60.0f;\n            func_800326EC();\n            func_80038508(0x20000000, packedIndex);\n            func_8003A3FC(arg0);\n        } else {\n            func_800327A0(arg0, 0x60000000);\n            packedIndex = (u32) (arg0->descriptor->packed << 7) >> 0x15;\n            if (arg1 & 4) {\n                func_800326EC();\n                func_80038508(0x20000000, packedIndex);\n            }\n        }\n        if (arg1 & 1) {\n            func_8003BD2C(arg0, 1);\n        } else {\n            func_8003BD2C(arg0, 0);\n        }\n        if (arg1 & 4) {\n            D_800DB5D0->flags |= 0x20000000;\n        } else {\n            D_800DB5D0->flags &= ~0x20000000;\n        }\n    } else if (arg1 & 0x10000000U) {\n        if (arg1 & 2) {\n            func_800327A0(arg0, 0x40000000);\n            packedIndex = (u32) (arg0->descriptor->packed << 7) >> 0x15;\n            func_800326EC();\n            func_80038508(0, packedIndex);\n            func_80039AA4(arg0);\n        } else {\n            func_800327A0(arg0, 0x60000000);\n            packedIndex = (u32) (arg0->descriptor->packed << 7) >> 0x15;\n            if (arg1 & 4) {\n                func_800326EC();\n                func_80038508(0x20000000, packedIndex);\n            }\n        }\n        if (arg1 & 1) {\n            D_800DB5D0->angle = (f32) arg0->angleZ;\n            func_8003BD2C(arg0, 1);\n            D_800DB5D0->flags |= 0x10000000;\n        } else {\n            func_8003BD2C(arg0, 0);\n            D_800DB5D0->flags &= ~0x10000000;\n        }\n        if (arg1 & 4) {\n            D_800DB5D0->flags |= 0x20000000;\n        } else {\n            D_800DB5D0->flags &= ~0x20000000;\n        }\n    }\n    if ((arg1 & 0x10) || (arg1 & 4)) {\n        func_80032E94(arg0);\n        if (D_800DB5D0->flags & 0x40) {\n            D_800DB5D0->pending |= 0x40000000;\n        }\n    }\n}\n",
   "f5e4210233f6595af443446116368cf511dcd0bdbf31f058f70e5bbd6e678ae0": "typedef struct MenuOwner {\n    void (*update)(void);\n    u8 pad04[8];\n    void *child;\n    u8 pad10[0x12];\n    u16 controller;\n    u8 pad24[0x52];\n    u16 selected;\n    u8 pad78[0xa0];\n    u8 flags;\n    u8 pad119[7];\n    s16 values[16];\n    s16 row;\n    u16 maxrow;\n    s16 saved;\n    s16 busy;\n} MenuOwner;\ntypedef struct { u16 values[10]; } RowMap;\ntypedef struct { const char *text[4]; } TextMap;\nextern MenuOwner *D_800DB5D0;\nextern u8 *D_800DB5D4;\nextern const RowMap D_801C12C8;\nextern const TextMap D_801C12DC;\nextern s32 D_800F1448;\nextern s16 D_800E884C;\nextern u32 D_800F1318;\nextern u16 D_800F1410[];\nvoid func_801A2668(s16 *, u8, u8);\nvoid func_801A2520(s16 *, u8, u8);\ns32 func_801A27B8(s32);\nvoid func_801B1AB0(s32, s32);\nvoid func_801B1850(s32);\nvoid func_801B18F4(s32);\ns16 func_80042480(s16, s16, s16);\nvoid *func_800015C0(void (*)(void), u32, s32);\nvoid func_8000CD84(const char *, s32, s32, u16, s16);\nvoid func_801B2594(void);\nvoid func_801B2470(void);\nvoid func_801B28E4(void);\nvoid func_801B20FC(void);\n\nvoid func_801B1E08(void) {\n    s32 unused;\n    s32 action = 0;\n    s32 controller = D_800DB5D0->controller;\n\n    D_800DB5D4 = D_800DB5D0->child;\n    if (*(u16 *)(D_800DB5D4 + 0x120) != 0xff) {\n        func_801A2668(&D_800DB5D0->row, (u8)D_800DB5D0->maxrow, (u8)controller);\n        if (D_800DB5D0->row == 0) {\n            func_801A2520(&D_800DB5D0->values[0], 1, (u8)controller);\n        }\n        action = func_801A27B8(controller);\n    }\n    func_801B1AB0(D_800DB5D0->row, controller);\n    if (action > 0) {\n        if (D_800DB5D0->row == 0) {\n            if (D_800DB5D0->values[0] != 0) D_800DB5D0->update = func_801B2594;\n            else D_800DB5D0->update = func_801B2470;\n        } else {\n            RowMap rows = D_801C12C8;\n            D_800DB5D0->selected = rows.values[D_800DB5D0->row - 1];\n            D_800DB5D0->flags |= 0x80;\n            func_800015C0(func_801B28E4, 0x483f, 1);\n            D_800DB5D0->busy = 0xff;\n            D_800DB5D0->saved = D_800DB5D0->values[D_800DB5D0->row];\n            D_800DB5D0->update = func_801B20FC;\n        }\n    } else if (action < 0) {\n        if (D_800DB5D0->row == 0 && D_800DB5D0->values[0] != 0) {\n            D_800DB5D0->update = func_801B2594;\n        } else {\n            D_800DB5D0->row = 0;\n            D_800DB5D0->values[0] = 1;\n        }\n    } else if (D_800F1448 >= 2 && D_800E884C == 4) {\n        TextMap text = D_801C12DC;\n        s32 idx = (D_800F1318 >> 6) & 3;\n        func_8000CD84(text.text[idx], 0x18, 0xd4, 0, 0);\n        if ((D_800F1410[0] | D_800F1410[1]) & 0x1000) {\n            if (D_800DB5D0->controller != 0) {\n                func_801B1850(1);\n                func_801B18F4(0);\n            } else {\n                func_801B1850(0);\n                func_801B18F4(1);\n            }\n            func_80042480(4, 1, 0x80);\n        }\n    }\n}\n",
-  "2f796a84a0f51b7da6b09045904cb5290078952a644fe1d475f8cb29309c6a23": "typedef void (*Callback)(void);\n\ntypedef struct {\n    s16 command;\n    u8 pad02[2];\n    s32 capacity;\n    u8 pad08[4];\n    s32 count;\n    u8 pad10[4];\n    s32 offset;\n    s32 length;\n    void *destination;\n} SaveMessage;\n\ntypedef struct {\n    Callback callback;\n    u8 pad04[0x11C];\n    SaveMessage request;\n    u8 pad140[0xC];\n    s16 error;\n} SaveState;\n\nextern SaveState *D_800DB5D0;\nextern u8 D_801CB320[];\nextern u8 D_800F1330[];\ns32 osSendMesg(void *, void *, s32);\nvoid func_80001854(s32, s32);\nvoid func_801B4B90(void);\nvoid func_801B2F94(void);\nvoid func_801B506C(void);\nvoid func_801B48D8(void);\nvoid func_801B4C70(void);\nvoid func_801B4A70(void);\n\nvoid func_801B4928(void) {\n    SaveMessage *message = &D_800DB5D0->request;\n\n    if (message->command == 0) {\n        message->destination = D_801CB320;\n        message->command = 0xF;\n        message->offset = 0x200;\n        message->length = 0x100;\n        osSendMesg(D_800F1330, message, 1);\n        D_800DB5D0->callback = func_801B4B90;\n    } else if (message->command < 0) {\n        switch (message->command) {\n        case -1:\n            D_800DB5D0->error = 3;\n            func_80001854((s32)func_801B2F94, (s32)func_801B506C);\n            break;\n        case -2:\n            D_800DB5D0->callback = func_801B48D8;\n            break;\n        case -5:\n            if (message->capacity < 0x300 || message->count >= 0x10) {\n                D_800DB5D0->error = 5;\n                func_80001854((s32)func_801B2F94, (s32)func_801B506C);\n            } else {\n                D_800DB5D0->callback = func_801B4C70;\n            }\n            break;\n        case -10:\n            D_800DB5D0->callback = func_801B4A70;\n            break;\n        default:\n            D_800DB5D0->error = 7;\n            func_80001854((s32)func_801B2F94, (s32)func_801B506C);\n            break;\n        }\n    }\n}\n"
+  "2f796a84a0f51b7da6b09045904cb5290078952a644fe1d475f8cb29309c6a23": "typedef void (*Callback)(void);\n\ntypedef struct {\n    s16 command;\n    u8 pad02[2];\n    s32 capacity;\n    u8 pad08[4];\n    s32 count;\n    u8 pad10[4];\n    s32 offset;\n    s32 length;\n    void *destination;\n} SaveMessage;\n\ntypedef struct {\n    Callback callback;\n    u8 pad04[0x11C];\n    SaveMessage request;\n    u8 pad140[0xC];\n    s16 error;\n} SaveState;\n\nextern SaveState *D_800DB5D0;\nextern u8 D_801CB320[];\nextern u8 D_800F1330[];\ns32 osSendMesg(void *, void *, s32);\nvoid func_80001854(s32, s32);\nvoid func_801B4B90(void);\nvoid func_801B2F94(void);\nvoid func_801B506C(void);\nvoid func_801B48D8(void);\nvoid func_801B4C70(void);\nvoid func_801B4A70(void);\n\nvoid func_801B4928(void) {\n    SaveMessage *message = &D_800DB5D0->request;\n\n    if (message->command == 0) {\n        message->destination = D_801CB320;\n        message->command = 0xF;\n        message->offset = 0x200;\n        message->length = 0x100;\n        osSendMesg(D_800F1330, message, 1);\n        D_800DB5D0->callback = func_801B4B90;\n    } else if (message->command < 0) {\n        switch (message->command) {\n        case -1:\n            D_800DB5D0->error = 3;\n            func_80001854((s32)func_801B2F94, (s32)func_801B506C);\n            break;\n        case -2:\n            D_800DB5D0->callback = func_801B48D8;\n            break;\n        case -5:\n            if (message->capacity < 0x300 || message->count >= 0x10) {\n                D_800DB5D0->error = 5;\n                func_80001854((s32)func_801B2F94, (s32)func_801B506C);\n            } else {\n                D_800DB5D0->callback = func_801B4C70;\n            }\n            break;\n        case -10:\n            D_800DB5D0->callback = func_801B4A70;\n            break;\n        default:\n            D_800DB5D0->error = 7;\n            func_80001854((s32)func_801B2F94, (s32)func_801B506C);\n            break;\n        }\n    }\n}\n",
+  "558f361f71e0d6c26b6ad2544f18c477095889d5951643f24954884cc9f9338e": "typedef union {\n    struct {\n        unsigned int w0;\n        unsigned int w1;\n    } words;\n    long long force_structure_alignment;\n} Gfx;\ntypedef long Mtx_t[4][4];\ntypedef union {\n    Mtx_t m;\n    long long int force_structure_alignment;\n} Mtx;\n\ntypedef struct {\n    u8 pad00[0x14];\n    u8 *part;\n    f32 x;\n    f32 y;\n    f32 z;\n} Actor;\n\ntypedef struct {\n    u8 pad00[2];\n    s16 idx;\n    u8 flags;\n    u8 pad05[0x2B];\n    f32 rx;\n    f32 ry;\n    f32 rz;\n    u8 pad3C[0x34];\n    u32 dl;\n    s32 *light;\n} Part;\n\n#define PKT(a, b) do { Gfx *_g = D_8010FFC8++; _g->words.w0 = (a); _g->words.w1 = (b); } while (0)\n\nextern Gfx *D_8010FFC8;\nvoid func_8004CAE4(Mtx *arg0, f32 a1, f32 a2, f32 a3, f32 a4);\nu32 osVirtualToPhysical(void *vaddr);\nvoid guMtxCatL(Mtx *, Mtx *, Mtx *);\nvoid guTranslate(Mtx *, f32, f32, f32);\nextern u32 D_8006695C[];\nextern f32 D_800AA620;\nextern void *D_80110050[];\nextern void *D_80110090[];\nextern Mtx *D_8011EA40;\n\nvoid func_80009AA0(Actor *arg0) {\n    Part *part;\n    s32 *light;\n    s32 count;\n    s32 reg;\n    u32 cur;\n    u32 addr;\n    Mtx sp90;\n    Mtx sp50;\n    Gfx *g1_1;\n    Gfx *g2;\n    Gfx *g1_2;\n    Gfx *g1_3;\n    s32 total;\n\n    part = (Part *)arg0->part;\n    if (part->idx > 0 && part->idx < 0xF) {\n        g1_1 = D_8010FFC8++;\n        g1_1->words.w0 = 0xBC001406;\n        g1_1->words.w1 = osVirtualToPhysical(D_80110050[part->idx]);\n        g2 = D_8010FFC8++;\n        g2->words.w0 = 0xBC002406;\n        g2->words.w1 = osVirtualToPhysical(D_80110090[part->idx]);\n    }\n    light = part->light;\n    if (light != NULL) {\n        addr = light[1];\n        count = light[0];\n        reg = 0x86;\n        cur = addr + 8;\n        total = count;\n\n        do {\n            Gfx *_g = D_8010FFC8++;\n            _g->words.w1 = cur;\n            _g->words.w0 = (((u32)(reg & 0xFF)) << 0x10) | 0x03000000 | 0x10;\n            count--;\n            cur += 0x10;\n            reg += 2;\n        } while (count > 0);\n        PKT((((u32)(reg & 0xFF)) << 0x10) | 0x03000000 | 0x10, addr);\n        PKT(0xBC000002, (D_8006695C[total] << 5) + 0x80000020U);\n    }\n    guTranslate(D_8011EA40, arg0->x, arg0->y, arg0->z);\n    if (!(part->flags & 0x20)) {\n        func_8004CAE4(&sp90, part->rz, 0.0f, 0.0f, D_800AA620);\n        func_8004CAE4(&sp50, part->rx, 1.0f, 0.0f, 0.0f);\n        guMtxCatL(&sp90, &sp50, &sp90);\n        func_8004CAE4(&sp50, part->ry, 0.0f, 1.0f, 0.0f);\n        guMtxCatL(&sp90, &sp50, &sp90);\n        guMtxCatL(&sp90, D_8011EA40, D_8011EA40);\n    } else {\n        guMtxCatL((Mtx *)&part->rx, D_8011EA40, D_8011EA40);\n    }\n    g1_2 = D_8010FFC8++;\n    g1_2->words.w0 = 0x01020040;\n    g1_2->words.w1 = (u32)D_8011EA40 + 0x80000000U;\n    g1_3 = D_8010FFC8++;\n    g1_3->words.w0 = 0x06000000;\n    g1_3->words.w1 = part->dl;\n    D_8011EA40 += 1;\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
