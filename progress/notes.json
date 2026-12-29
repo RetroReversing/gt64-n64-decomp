@@ -6152,15 +6152,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:732a2f09640d49a6b275031f858cf5ef85fe7c8244bb78b4110ab42b22de2bde"
  },
  {
-  "function": "func_8000A7DC",
-  "text": "Profile probe: this saved C scores 2690 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 12320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950147.64367,
-  "score_before": 12320,
-  "score_after": 2690,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e80e1de7b04f47dc84fc49c03e9b6a5522d22f2f671265bdebaa82119f6df982"
- },
- {
   "function": "func_80017A9C",
   "text": "Profile probe: this saved C scores 1422 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 6736 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11268,14 +11259,6 @@
   "score_after": 5948
  },
  {
-  "function": "func_8000A7DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Display-list builder: writes 8-byte Gfx commands through D_8010FFC8 (cursor, advanced by 8 each command), reading from the struct at D_8010FFCC. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the handoff's profile), the saved C scores 2690; my plain rewrite with s32 cmd pointers scores 8215, so the saved C stays the base. Differences in my rewrite: the 0xC8 read must be lhu (u16 field, not lw), and the cursor reload / register order differs (target keeps the cursor in v1 and loads through it, I keep it in a0). Next step (untested): start from the saved 2690 C and change only the field at 0xC8 to a u16 read, then fix the cursor register by writing the cursor as one pointer kept across all commands.",
-  "by": "claude-haiku-178",
-  "created_at": 1798054992.884334,
-  "score_before": 12320,
-  "score_after": 12320
- },
- {
   "function": "func_80017A9C",
   "text": "Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (handoff's profile), the saved C scores 1422 (91.9%, 42 regalloc, 2 stack). The first real mismatch is the frame. The target frame is 0x40 with sp3C a u16 at 0x3C, indexed as bytes: `*((u8 *)&sp3C + ((ticks >> 5) & 1))` gives lbu $t7, 0x3c($t7). The saved C has a u8 sp[256] buffer instead, which makes the frame 0x148. Replacing it with u16 sp3C gives the right layout, but under the function's own ido-7.1 profile the score is 6972 (worse than the saved 6736). Removing the unused `f64 temp_fv0` local did not change the frame (still 0x48). Next step (untested): under ido-5.3 -mips1, keep the u16 sp3C with the byte index, and find the 8 extra frame bytes (likely the f64 temporary in the `(f64) var_v1 / 10.0` path, or the struct pointer temp). Try declaring the randomizer path with an f32 temp and no f64.",
   "by": "claude-haiku-178",
@@ -12882,14 +12865,6 @@
   "score_after": 14083
  },
  {
-  "function": "func_8000A7DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 (the handoff profile), the plain C from the handoff scores 8215. Replacing `*(s32 *)(D_8010FFCC + 0xC8) & 0xFFFF` with `*(u16 *)(D_8010FFCC + 0xC8)` scores 7490 (57.2%). That matches the target's lhu, so the change is real. Accessing the cursor through a `void **cur = &D_8010FFC8` pointer scores 10155 (worse). Remaining differences are register allocation around the cursor (target keeps %hi(D_8010FFC8) in $v1 and reuses it; ours uses $a0) and the target's frame of 0x28 with a spill at 4($sp) that ours lacks. Next step: untested. Keep the u16 read and try a single `s32 *cur_ptr` local that holds &D_8010FFC8 across the whole function, so the address is computed once into a register.\nu16 cast for the lhu field; void **cur pointer variant\nu16 version 7490 (from 8215); cur-pointer variant 10155 (worse)",
-  "by": "claude-haiku-179",
-  "created_at": 1798058735.995787,
-  "score_before": 12320,
-  "score_after": 12320
- },
- {
   "function": "func_800141F0",
   "text": "Best 6134 (58.8%) at revision 528a59e9d82e2cecddb4 (4bc7d... same score). Not matched. Target is 149 insns; mine 141. Structure is right: arg0 test, D_80093790 switch in both blocks, the % 10 store, the second block gated by D_8015FC34 with a2 = arg0+1, and the string arrays as extern char[] (not literals, so their addresses match). Remaining: frame 0x58 vs target 0x48 (a 0x10 extra slot; my buf sits at 0x40, target's at 0x30 with sp44 at 0x44 and arg0 home at 0x48); the target keeps arg0 sign-extended in t6 via 'sll a2,a0,16; sra t6,a2,16' and uses it only for the first test, while mine keeps it in s0 and spills an extra s0 save. Tried: temp_a2 + n = (s16)(temp_a2>>16) variant (6403, s0 used for n, worse); swapping buf/sp44 declaration order (no change). Next step: keep arg0 as the plain s16 parameter, and cast the call argument as (s32)arg0 << 16 only at the call, so the sign-extend stays a temporary; then try dropping the separate s0_2 local so the second block reuses s0.\ntemp_a2 = arg0<<16 with n=(s16)(temp_a2>>16) used for the branch and string args; declaration-order swap of buf and sp44\n6134 baseline; n-variant 6403 (worse, s0 used for n); swap no change",
   "by": "claude-haiku-178",
@@ -13826,14 +13801,6 @@
   "score_before": 14083,
   "score_after": 12240,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
- },
- {
-  "function": "func_8000A7DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unworked at session end so the claim is not left held. Starting point: the handoff C with `*(u16 *)(D_8010FFCC + 0xC8)` (7490 under ido-7.1 -mips1, recorded). Next step as the handoff gave: keep the display-list cursor as a plain s32 pointer, not the void ** alias (that scored worse).",
-  "by": "claude-haiku-178",
-  "created_at": 1798060677.827487,
-  "score_before": 12320,
-  "score_after": 12320
  },
  {
   "function": "func_8001BA40",
@@ -20331,15 +20298,6 @@
   "score_after": 5948
  },
  {
-  "function": "func_8000A7DC",
-  "text": "Under ido-7.1 -O2 -mips1 (target build flags), full-body rewrite scores 7490, not a match. Body is a display-list writer: each store is g=(Gfx*)D_8010FFC8; D_8010FFC8=g+1. Remaining diff is regalloc/order and the missing 0x28 frame. Gfx** cursor alias scores 7832 (worse).\nGfx** cursor alias\n7832 worse than 7490",
-  "by": "claude-haiku-178",
-  "created_at": 1798153370.681756,
-  "score_before": 12320,
-  "score_after": 12320,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e80e1de7b04f47dc84fc49c03e9b6a5522d22f2f671265bdebaa82119f6df982"
- },
- {
   "function": "func_80041524",
   "text": "[Released without compiling it once; notes not checked by a compile.] Clean rewrite under ido-7.1 -g3 -O2 -mips1 scores 16895 (22.1%), worse than the recorded 14355 draft. Bit loop (srav 8>>i, idx decrements per miss, break sets *arg1) reads correctly. Gap is 70 missing instructions: the double constant/float sign flips, the two guRandom calls and the f32 pair copies into s0+0x30/0x38/0x40 are not yet matched. Not attempted further this session.\nsingle-function C from parsed asm\n16895, worse than draft 14355",
   "by": "claude-haiku-178",
@@ -23117,15 +23075,6 @@
   "score_before": 6736,
   "score_after": 1422,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78df673171101621cf58086e6f4adc49c9bed96fe49a32f4ee467e56cc53ea0f"
- },
- {
-  "function": "func_8000A7DC",
-  "text": "Profile probe: the attempt kept under another profile scores 767 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 12320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288564.187514,
-  "score_before": 12320,
-  "score_after": 767,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e80e1de7b04f47dc84fc49c03e9b6a5522d22f2f671265bdebaa82119f6df982"
  },
  {
   "function": "func_8003EE1C",
@@ -26396,15 +26345,6 @@
   "score_before": 3631,
   "score_after": 977,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f14f852d04f2cffd31b99566c49e3c72c134f8dcfaff2811e72b1f282c97aff7"
- },
- {
-  "function": "func_8000A7DC",
-  "text": "Profile probe: the attempt kept under another profile scores 767 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 9035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305188.6689038,
-  "score_before": 9035,
-  "score_after": 767,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e80e1de7b04f47dc84fc49c03e9b6a5522d22f2f671265bdebaa82119f6df982"
  },
  {
   "function": "func_80036CA4",
@@ -30282,14 +30222,6 @@
   "score_before": 2940,
   "score_after": 2835,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee58825f4a8e0ebdfe5fe014eebd3b4ea9d6155b6a9efa869c09205a6b83d317"
- },
- {
-  "function": "func_8000A7DC",
-  "text": "Fidelity warning: saved 1605 uses temp_v0 and temp_v0_3 before initialization and fails to advance display-list pointer before third command. Target loads D_8010FFC8 before first command and increments pointer before each. Correcting those statements scores 2690 under current IDO 5.3 mips1; not submitted. Float-to-int conversion behavior for out-of-range inputs also requires review. Proof 1445 retained the uninitialized pointers and was not saved.",
-  "by": "manual-3ab7b3ddd22b4340",
-  "created_at": 1798345846.736145,
-  "score_before": 1605,
-  "score_after": 1605
  },
  {
   "function": "func_80041888",
@@ -37140,14 +37072,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
  },
  {
-  "function": "func_8000A7DC",
-  "text": "R389 isolated first display cursor correction loads D_8010FFC8 before first command and advances it once, scores 1550 vs live 1605 under IDO 5.3 -O2 -mips1. Native third-command advance is still absent; prior full cursor correction 2690. Display-list capacity and floating conversion domains remain unproved. Diagnostic only; no save.",
-  "by": "manual-c7c56ccfc3604554",
-  "created_at": 1798393556.642344,
-  "score_before": 1605,
-  "score_after": 1605
- },
- {
   "function": "func_80033530",
   "text": "R228 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 1360, named f32 row 1380, raw f32 threshold before each f64 delta 1035, plus reusing the now-dead divisor as the branch quotient 965 (private). Frame 0x50 vs target 0x38, up from 0x58 canonical; remaining 39 register, 20 stack and control/scheduling rows. Both callers establish f64(f64,f64,f64,s32) and linked 320-byte storage establishes ten physical 32-byte rows. Historic profile 526 has false intervening f32 formals and is inapplicable. Normal publisher holds +8/+A in 0..4: initializer 8000313C supplies 3/1, six constructors copy both, 8001901C copies live row zero back, and 800211D0 publishes 80021308 after initializing the editor, whose modes 1/2 wrap the two selectors and publish on confirm. Still open: full child-slot selection domain and indirect config alias writes. Both sine paths, ordered FP semantics and separate linked pi loads audited. No save, profile change, or rule.",
   "by": "manual-023438fe79204c5c",
@@ -42216,5 +42140,81 @@
   "created_at": 1798385386.457073,
   "score_before": 6234,
   "score_after": 6234
+ },
+ {
+  "function": "func_8000A7DC",
+  "text": "Profile probe: this saved C scores 2690 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 12320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950147.64367,
+  "score_before": 12320,
+  "score_after": 2690,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e80e1de7b04f47dc84fc49c03e9b6a5522d22f2f671265bdebaa82119f6df982"
+ },
+ {
+  "function": "func_8000A7DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Display-list builder: writes 8-byte Gfx commands through D_8010FFC8 (cursor, advanced by 8 each command), reading from the struct at D_8010FFCC. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the handoff's profile), the saved C scores 2690; my plain rewrite with s32 cmd pointers scores 8215, so the saved C stays the base. Differences in my rewrite: the 0xC8 read must be lhu (u16 field, not lw), and the cursor reload / register order differs (target keeps the cursor in v1 and loads through it, I keep it in a0). Next step (untested): start from the saved 2690 C and change only the field at 0xC8 to a u16 read, then fix the cursor register by writing the cursor as one pointer kept across all commands.",
+  "by": "claude-haiku-178",
+  "created_at": 1798054992.884334,
+  "score_before": 12320,
+  "score_after": 12320
+ },
+ {
+  "function": "func_8000A7DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 (the handoff profile), the plain C from the handoff scores 8215. Replacing `*(s32 *)(D_8010FFCC + 0xC8) & 0xFFFF` with `*(u16 *)(D_8010FFCC + 0xC8)` scores 7490 (57.2%). That matches the target's lhu, so the change is real. Accessing the cursor through a `void **cur = &D_8010FFC8` pointer scores 10155 (worse). Remaining differences are register allocation around the cursor (target keeps %hi(D_8010FFC8) in $v1 and reuses it; ours uses $a0) and the target's frame of 0x28 with a spill at 4($sp) that ours lacks. Next step: untested. Keep the u16 read and try a single `s32 *cur_ptr` local that holds &D_8010FFC8 across the whole function, so the address is computed once into a register.\nu16 cast for the lhu field; void **cur pointer variant\nu16 version 7490 (from 8215); cur-pointer variant 10155 (worse)",
+  "by": "claude-haiku-179",
+  "created_at": 1798058735.995787,
+  "score_before": 12320,
+  "score_after": 12320
+ },
+ {
+  "function": "func_8000A7DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unworked at session end so the claim is not left held. Starting point: the handoff C with `*(u16 *)(D_8010FFCC + 0xC8)` (7490 under ido-7.1 -mips1, recorded). Next step as the handoff gave: keep the display-list cursor as a plain s32 pointer, not the void ** alias (that scored worse).",
+  "by": "claude-haiku-178",
+  "created_at": 1798060677.827487,
+  "score_before": 12320,
+  "score_after": 12320
+ },
+ {
+  "function": "func_8000A7DC",
+  "text": "Under ido-7.1 -O2 -mips1 (target build flags), full-body rewrite scores 7490, not a match. Body is a display-list writer: each store is g=(Gfx*)D_8010FFC8; D_8010FFC8=g+1. Remaining diff is regalloc/order and the missing 0x28 frame. Gfx** cursor alias scores 7832 (worse).\nGfx** cursor alias\n7832 worse than 7490",
+  "by": "claude-haiku-178",
+  "created_at": 1798153370.681756,
+  "score_before": 12320,
+  "score_after": 12320,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e80e1de7b04f47dc84fc49c03e9b6a5522d22f2f671265bdebaa82119f6df982"
+ },
+ {
+  "function": "func_8000A7DC",
+  "text": "Profile probe: the attempt kept under another profile scores 767 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 12320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288564.187514,
+  "score_before": 12320,
+  "score_after": 767,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e80e1de7b04f47dc84fc49c03e9b6a5522d22f2f671265bdebaa82119f6df982"
+ },
+ {
+  "function": "func_8000A7DC",
+  "text": "Profile probe: the attempt kept under another profile scores 767 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 9035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305188.6689038,
+  "score_before": 9035,
+  "score_after": 767,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e80e1de7b04f47dc84fc49c03e9b6a5522d22f2f671265bdebaa82119f6df982"
+ },
+ {
+  "function": "func_8000A7DC",
+  "text": "Fidelity warning: saved 1605 uses temp_v0 and temp_v0_3 before initialization and fails to advance display-list pointer before third command. Target loads D_8010FFC8 before first command and increments pointer before each. Correcting those statements scores 2690 under current IDO 5.3 mips1; not submitted. Float-to-int conversion behavior for out-of-range inputs also requires review. Proof 1445 retained the uninitialized pointers and was not saved.",
+  "by": "manual-3ab7b3ddd22b4340",
+  "created_at": 1798345846.736145,
+  "score_before": 1605,
+  "score_after": 1605
+ },
+ {
+  "function": "func_8000A7DC",
+  "text": "R389 isolated first display cursor correction loads D_8010FFC8 before first command and advances it once, scores 1550 vs live 1605 under IDO 5.3 -O2 -mips1. Native third-command advance is still absent; prior full cursor correction 2690. Display-list capacity and floating conversion domains remain unproved. Diagnostic only; no save.",
+  "by": "manual-c7c56ccfc3604554",
+  "created_at": 1798393556.642344,
+  "score_before": 1605,
+  "score_after": 1605
  }
 ]
