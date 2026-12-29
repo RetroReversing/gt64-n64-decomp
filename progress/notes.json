@@ -3658,15 +3658,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
  },
  {
-  "function": "func_8002E4B4",
-  "text": "Profile probe: this saved C scores 2550 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 3645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950013.8190668,
-  "score_before": 3645,
-  "score_after": 2550,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
- },
- {
   "function": "func_8002526C",
   "text": "Profile probe: this saved C scores 5 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8519,15 +8510,6 @@
   "created_at": 1798047164.425483,
   "score_before": 1085,
   "score_after": 1085
- },
- {
-  "function": "func_8002E4B4",
-  "text": "Not matched. Saved best (autopilot draft) is 3645 under project -mips2; handoff probe says 2550 under ido-5.3 -mips1. My rewrite (revision 76bd073227bf68b7a7e3, 4720) is worse and should not be used. What the target does (decoded from asm): a2 holds arg2 as bits (3rd float arg passed in an int register), f12=arg0 (spilled to 0(sp)), f14=arg1. Logic: cond = (arg2 < 0) picks fv=-arg1 or arg1 (the arg1<0 test only sets lui 2.5f in its delay slot and has no branch of its own); if (0.0 < (double)fv) return 2.5f; then fv2 = |arg2| (neg.s/mov.s on f12 after mtc1 a2) and if (0.0 < (double)fv2) return 0.0f; else return 0.5f. Constants: 0x40200000 (2.5f), 0x3F800000 (1.0f), 0x3F000000 (0.5f). Next step: write the prototype with arg2 as an int-bits union or as `f32 arg2` in a2 by using a wrapper that passes it; then rebuild from the decoded logic and compare the branch sense of the fp compares (bc1f/bc1fl) under -mips1.",
-  "by": "claude-haiku-179",
-  "created_at": 1798047176.124659,
-  "score_before": 3645,
-  "score_after": 3645,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
  },
  {
   "function": "func_8000C198",
@@ -16614,15 +16596,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c151e3ef517013c9bd712f0ab519ff554374f51257f8f193aedaa3117803dc21"
  },
  {
-  "function": "func_8002E4B4",
-  "text": "Profile probe: this saved C scores 2550 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127429.7071612,
-  "score_before": 3645,
-  "score_after": 2550,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
- },
- {
   "function": "func_801A9DB8",
   "text": "Profile probe: this saved C scores 2370 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 2765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23932,15 +23905,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:859ac0ab0ba9ad28db8488382d13f25b16bad10b32e1f36a62a5f64c2f6b3cb7"
  },
  {
-  "function": "func_8002E4B4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2550 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 3565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304576.8744378,
-  "score_before": 3565,
-  "score_after": 2550,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
- },
- {
   "function": "func_801A9DB8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2570 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2965 under its own settings (the saved C: 1845); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29372,14 +29336,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9744993373faec3bc927d711ee1780b6a0ef46fe11a7ca173bd7980c94e3bb57"
  },
  {
-  "function": "func_8002E4B4",
-  "text": "Saved draft reads uninitialized unset_f19 and returns 2.5f in first threshold branch; reported uninitialized. Target loads double 8.0 via high word 0x40200000, compares it to sign-selected absolute arg1/arg2 promoted to f64, returning respectively 1.0f, 0.0f or 0.5f. Replacing threshold and first return scores 1890 under IDO 5.3 -O2 -mips1; existing join_tail_carried_values reaches 1750. Target also makes repeated apparently redundant c.lt.s comparisons before abs tests; compiled C may omit them and alter floating exception flags for signaling NaNs. Neither candidate was submitted pending FP environment evidence; no profile change.",
-  "by": "manual-b88959340d6c4f44",
-  "created_at": 1798339546.694941,
-  "score_before": 2360,
-  "score_after": 2360
- },
- {
   "function": "func_800211D0",
   "text": "All-family proof 1020 to 960 via moving temp_v0 pointer computation before global D_800DB5D4 write, then 925 via do-while(0) store fence; not submitted due artificial scaffold. 1369 of 1535 children unjudged at cap. Profile unchanged. Reproduce by applying far_statement_moves and copy_use_fence to saved source.",
   "by": "manual-2c6509c5eac1400d",
@@ -30815,14 +30771,6 @@
   "score_before": 539,
   "score_after": 9,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:af2e3f2b1afac467237bc86b259e5555ede864a82b06607ee6f862d2526e0c95"
- },
- {
-  "function": "func_8002E4B4",
-  "text": "Distinct active IDO 5.3 -O2 -mips1 proof confirmed live 2360. Staging both f32 sign predicates before the first 8.0 double threshold and retaining native return constants 1.0f/0.0f/0.5f scored 3515, with result local 3735, u8 booleans 4035 and explicit sign branches 4115. Computing both magnitudes first reached 2525, but moves the second negation ahead of the first threshold and still misses both duplicate compare branches. The prior 1750 source remains diagnostic absent proof for the early third-argument comparison and FCSR behavior. No save or profile change. Native comparisons use sign-selected f32 magnitudes widened to f64; 0x40200000 is the high word of f64 8.0.",
-  "by": "manual-952f2465a4404426",
-  "created_at": 1798350097.385469,
-  "score_before": 2360,
-  "score_after": 2360
  },
  {
   "function": "eventTimerFindSlot",
@@ -41461,15 +41409,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d718759ee44b53f4a75762c949bd9f0b11c4e4698882852ca257babb9ed8a59f"
  },
  {
-  "function": "func_8002E4B4",
-  "text": "HUGE drop 1900 -> 50 (98.9% match, 48/48 exact insns, 0 stack/operand/order/missing/extra diffs, pure clean C saved as rev 04257cb4da2c4cb39a58). Fixed constants (0x40200000_00000000 = double 8.0, not 0.0078125; return 1.0f, not 2.5f) and added `if (a < b) {}` (which preserves the exact 4 c.lt.s checks at the top!). Only 10 FP regalloc rows left: 8.0 in $f18/$f19 vs $f2/$f3, abs1/abs2 in $f2 vs $f0. Ran prove_chain.py (87/87 judged, none <50), flag sweep (-g3/-O3/-signed/-Olimit/-float), and ido-7.1 (all >=50).",
-  "by": "manual-157774189f8b4b3a",
-  "created_at": 1798564472.170078,
-  "score_before": 1900,
-  "score_after": 50,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
- },
- {
   "function": "updateEventTimerCheckpoint",
   "text": "Saved 1414 -> 1166 (rev 6c9cad9d2b746a7c1c92, 96.0% match, 297 target vs 294 emitted insns). Fixed genuine bugs: (1) extern u8 D_80093850[] fixes sll 5 -> sll 3 (1414->1269); (2) s16 func_80014524(s32) matched return type; (3) reused temp_v0 + temp_v0 += ... * 3 + extern s32 D_80160438[] (1269->1166). Did NOT add fake extra args to func_800434D8 (verified its target only consumes $a0), which accounts for the 3 missing instructions (sll/sra/move $a0 + move $a3, $t2) and sw/lw $t2 vs sh/lh $t0 at 0x2c($sp). Remaining: frame 0x38 vs 0x40 (sp3C at 0x28 vs 0x3c) and +1 $t reg shift starting at sll $t1/$t0, $a3, 2 in D_80160438[temp_v0].",
   "by": "manual-42accc6f0d104350",
@@ -44446,5 +44385,66 @@
   "created_at": 1798584541.016951,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "func_8002E4B4",
+  "text": "Profile probe: this saved C scores 2550 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 3645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950013.8190668,
+  "score_before": 3645,
+  "score_after": 2550,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
+ },
+ {
+  "function": "func_8002E4B4",
+  "text": "Not matched. Saved best (autopilot draft) is 3645 under project -mips2; handoff probe says 2550 under ido-5.3 -mips1. My rewrite (revision 76bd073227bf68b7a7e3, 4720) is worse and should not be used. What the target does (decoded from asm): a2 holds arg2 as bits (3rd float arg passed in an int register), f12=arg0 (spilled to 0(sp)), f14=arg1. Logic: cond = (arg2 < 0) picks fv=-arg1 or arg1 (the arg1<0 test only sets lui 2.5f in its delay slot and has no branch of its own); if (0.0 < (double)fv) return 2.5f; then fv2 = |arg2| (neg.s/mov.s on f12 after mtc1 a2) and if (0.0 < (double)fv2) return 0.0f; else return 0.5f. Constants: 0x40200000 (2.5f), 0x3F800000 (1.0f), 0x3F000000 (0.5f). Next step: write the prototype with arg2 as an int-bits union or as `f32 arg2` in a2 by using a wrapper that passes it; then rebuild from the decoded logic and compare the branch sense of the fp compares (bc1f/bc1fl) under -mips1.",
+  "by": "claude-haiku-179",
+  "created_at": 1798047176.124659,
+  "score_before": 3645,
+  "score_after": 3645,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
+ },
+ {
+  "function": "func_8002E4B4",
+  "text": "Profile probe: this saved C scores 2550 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127429.7071612,
+  "score_before": 3645,
+  "score_after": 2550,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
+ },
+ {
+  "function": "func_8002E4B4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2550 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 3565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304576.8744378,
+  "score_before": 3565,
+  "score_after": 2550,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
+ },
+ {
+  "function": "func_8002E4B4",
+  "text": "Saved draft reads uninitialized unset_f19 and returns 2.5f in first threshold branch; reported uninitialized. Target loads double 8.0 via high word 0x40200000, compares it to sign-selected absolute arg1/arg2 promoted to f64, returning respectively 1.0f, 0.0f or 0.5f. Replacing threshold and first return scores 1890 under IDO 5.3 -O2 -mips1; existing join_tail_carried_values reaches 1750. Target also makes repeated apparently redundant c.lt.s comparisons before abs tests; compiled C may omit them and alter floating exception flags for signaling NaNs. Neither candidate was submitted pending FP environment evidence; no profile change.",
+  "by": "manual-b88959340d6c4f44",
+  "created_at": 1798339546.694941,
+  "score_before": 2360,
+  "score_after": 2360
+ },
+ {
+  "function": "func_8002E4B4",
+  "text": "Distinct active IDO 5.3 -O2 -mips1 proof confirmed live 2360. Staging both f32 sign predicates before the first 8.0 double threshold and retaining native return constants 1.0f/0.0f/0.5f scored 3515, with result local 3735, u8 booleans 4035 and explicit sign branches 4115. Computing both magnitudes first reached 2525, but moves the second negation ahead of the first threshold and still misses both duplicate compare branches. The prior 1750 source remains diagnostic absent proof for the early third-argument comparison and FCSR behavior. No save or profile change. Native comparisons use sign-selected f32 magnitudes widened to f64; 0x40200000 is the high word of f64 8.0.",
+  "by": "manual-952f2465a4404426",
+  "created_at": 1798350097.385469,
+  "score_before": 2360,
+  "score_after": 2360
+ },
+ {
+  "function": "func_8002E4B4",
+  "text": "HUGE drop 1900 -> 50 (98.9% match, 48/48 exact insns, 0 stack/operand/order/missing/extra diffs, pure clean C saved as rev 04257cb4da2c4cb39a58). Fixed constants (0x40200000_00000000 = double 8.0, not 0.0078125; return 1.0f, not 2.5f) and added `if (a < b) {}` (which preserves the exact 4 c.lt.s checks at the top!). Only 10 FP regalloc rows left: 8.0 in $f18/$f19 vs $f2/$f3, abs1/abs2 in $f2 vs $f0. Ran prove_chain.py (87/87 judged, none <50), flag sweep (-g3/-O3/-signed/-Olimit/-float), and ido-7.1 (all >=50).",
+  "by": "manual-157774189f8b4b3a",
+  "created_at": 1798564472.170078,
+  "score_before": 1900,
+  "score_after": 50,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
  }
 ]
