@@ -6305,15 +6305,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:392de4c8f0f00ca90775e33027f306ea764b87b817f33a69b779e9a7d11b0ab5"
  },
  {
-  "function": "func_80033CE8",
-  "text": "Profile probe: this saved C scores 7419 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 22892 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950156.671763,
-  "score_before": 22892,
-  "score_after": 7419,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1bc086252da30caaf5b6c794abb027f14678698f161f8edbf25f1f64e506ec4c"
- },
- {
   "function": "func_80024BD4",
   "text": "Profile probe: this saved C scores 4739 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 6498 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11465,15 +11456,6 @@
   "created_at": 1798055440.660223,
   "score_before": 15260,
   "score_after": 15260
- },
- {
-  "function": "func_80033CE8",
-  "text": "Draft under -O2 -mips1 scores 7419 (ido-5.3 and ido-7.1 agree), against 22892 under the claim's -mips2 profile. Best local repair (variant 4, a temporary for the 0x10 field address) gives 22697 under -mips2; it does not change the frame. The main mismatch is structural: the target frame is 0x20 with ra at 0x1c and s0 at 0x18, while the draft frame is 0x28 with ra at 0x24. That suggests the draft has too many live locals or double temporaries across the calls to func_800374E4/func_8003741C. Not yet tried: rewriting the 0x178 state switch as plain C with fewer simultaneous temporaries, then judging under -O2 -mips1 with compiler_experiments.\ncompiler_experiments of the draft under -O2 -mips1 with ido-5.3 and ido-7.1, and try_local_repairs families\n7419 under -O2 -mips1 for both compilers; best local repair 22697 under -mips2; frame still 0x28 against the target's 0x20",
-  "by": "claude-haiku-178",
-  "created_at": 1798055484.182964,
-  "score_before": 22892,
-  "score_after": 22697,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1bc086252da30caaf5b6c794abb027f14678698f161f8edbf25f1f64e506ec4c"
  },
  {
   "function": "func_80015DB8",
@@ -19244,15 +19226,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f14f852d04f2cffd31b99566c49e3c72c134f8dcfaff2811e72b1f282c97aff7"
  },
  {
-  "function": "func_80033CE8",
-  "text": "Profile probe: this saved C scores 7059 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 22697 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127577.3062289,
-  "score_before": 22697,
-  "score_after": 7059,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1bc086252da30caaf5b6c794abb027f14678698f161f8edbf25f1f64e506ec4c"
- },
- {
   "function": "func_80024BD4",
   "text": "Profile probe: this saved C scores 4739 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 6498 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23280,15 +23253,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:efe14c0c9886d136ead97daeb68afa9e6888229ce3ee4e89a551527e390d56c6"
  },
  {
-  "function": "func_80033CE8",
-  "text": "Profile probe: this saved C scores 7059 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 22697 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288575.612971,
-  "score_before": 22697,
-  "score_after": 7059,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1bc086252da30caaf5b6c794abb027f14678698f161f8edbf25f1f64e506ec4c"
- },
- {
   "function": "func_80041524",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 13237 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), the saved C scores 17480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -26620,15 +26584,6 @@
   "score_before": 19769,
   "score_after": 4384,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f95a753f56ae51afedfad8f72a4111e3adc772a2c5543ab352076bd88a2b52b"
- },
- {
-  "function": "func_80033CE8",
-  "text": "Profile probe: the attempt kept under another profile scores 7059 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 18776 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305250.270735,
-  "score_before": 18776,
-  "score_after": 7059,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1bc086252da30caaf5b6c794abb027f14678698f161f8edbf25f1f64e506ec4c"
  },
  {
   "function": "func_80041524",
@@ -32870,14 +32825,6 @@
   "score_after": 8670
  },
  {
-  "function": "func_80033CE8",
-  "text": "Ordinary object-motion diagnostic under active IDO 5.3 O2 MIPS I: saved rechecks 7062 (historical 6234 was O3); target-backed partial correction scores 3490. Uses matched 800374E4(f64,s32,s32), evaluates independent interval comparisons then ANDs, and copies full f64 +0x110 to +0x108 in first branch. Source /tmp/gt64-80033CE8-corrected.c. Not submitted: later source still has incorrect f32/f64 widths and incomplete branch dataflow; inherited helper input contracts unverified. Target frame 0x20; corrected seed needs full review before promotion. No profile change.",
-  "by": "manual-68758748536c48c8",
-  "created_at": 1798359300.580736,
-  "score_before": 6234,
-  "score_after": 6234
- },
- {
   "function": "func_80007084",
   "text": "Widening buttons local from u16 to s32 preserves both zero-extended controller halfword reads and their callback-relative order, but ties saved 1435 on IDO 5.3 O2 mips1. Same frame and selector reload residual; no save.",
   "by": "manual-201c64696276485c",
@@ -32918,14 +32865,6 @@
   "score_before": 195,
   "score_after": 45,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:475bd26b835d8a9ca10392889a63ab7a2ba87768093db92261f662cfbee34242"
- },
- {
-  "function": "func_80033CE8",
-  "text": "Full f64 diagnostic: active IDO 5.3 -O2 -mips1 saved historical 6234 at O3 and 7062 at O2; existing global_read_local_hoist proof 5504 (552 scored) retains draft errors. Complete typed state recovery scored 2365 at O2, improving Terra3 first-arm-only 3490 diagnostic; source /tmp/gt64-80033CE8-full-f64.c. All branches now use full f64 at +0x100/+0x108/+0x110/+0x180 and store whole 8003741C return; 800374E4 takes one f64 and two s32. Preserve ordered interval tests and unordered branch behavior, first-arm +0x108 readback, and separately reloaded config for each helper. Native callers 80033820 and 8003412C pass their incoming a0 even though their matched C uses old-style empty argument lists. State+0x178 initialized to 1 by 8003D6AC; mapped direct state writers use 0..7 transitions, but helper config+0x10 and track-index bounds remain unproved. No source/profile submission.",
-  "by": "manual-c14717597d054dac",
-  "created_at": 1798360003.742262,
-  "score_before": 6234,
-  "score_after": 6234
  },
  {
   "function": "func_801B57EC",
@@ -35645,22 +35584,6 @@
   "created_at": 1798385335.198825,
   "score_before": 12786,
   "score_after": 12786
- },
- {
-  "function": "func_80033CE8",
-  "text": "R180 active IDO 5.3 -O2 -mips1 canonical 6234 confirmed, prior full-f64 diagnostic 2365. Capturing immutable D_800AB7D8 upper bound before native state halfword publication and retaining it in both comparisons improves to 1650 (/tmp/gt64-80033CE8-r180.FCKFp3/native_interval_anchor.c), restores native upper-load-before-state order and all stack addresses. Independent fresh config and first-arm f64 mirror readback 2505; combined 1790. Native result still has three outgoing mov.d copies and a branch that candidate removes. The mapped pointer D_80093128 links to 32-byte D_80093108, enough for known progress states 0..7. Complete second config index +0x10 and caller C ABI closure remain open. No save/profile change.",
-  "by": "manual-3c5f6470f2214c89",
-  "created_at": 1798385386.300351,
-  "score_before": 6234,
-  "score_after": 6234
- },
- {
-  "function": "func_80033CE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-3c5f6470f2214c89",
-  "created_at": 1798385386.457073,
-  "score_before": 6234,
-  "score_after": 6234
  },
  {
   "function": "func_8002D2FC",
@@ -42216,5 +42139,82 @@
   "score_before": 2281,
   "score_after": 909,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c60ac7c192015e884f0d09464eb20d352df78b6f6a98f4e1598c88a0fc1db63"
+ },
+ {
+  "function": "func_80033CE8",
+  "text": "Profile probe: this saved C scores 7419 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 22892 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950156.671763,
+  "score_before": 22892,
+  "score_after": 7419,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1bc086252da30caaf5b6c794abb027f14678698f161f8edbf25f1f64e506ec4c"
+ },
+ {
+  "function": "func_80033CE8",
+  "text": "Draft under -O2 -mips1 scores 7419 (ido-5.3 and ido-7.1 agree), against 22892 under the claim's -mips2 profile. Best local repair (variant 4, a temporary for the 0x10 field address) gives 22697 under -mips2; it does not change the frame. The main mismatch is structural: the target frame is 0x20 with ra at 0x1c and s0 at 0x18, while the draft frame is 0x28 with ra at 0x24. That suggests the draft has too many live locals or double temporaries across the calls to func_800374E4/func_8003741C. Not yet tried: rewriting the 0x178 state switch as plain C with fewer simultaneous temporaries, then judging under -O2 -mips1 with compiler_experiments.\ncompiler_experiments of the draft under -O2 -mips1 with ido-5.3 and ido-7.1, and try_local_repairs families\n7419 under -O2 -mips1 for both compilers; best local repair 22697 under -mips2; frame still 0x28 against the target's 0x20",
+  "by": "claude-haiku-178",
+  "created_at": 1798055484.182964,
+  "score_before": 22892,
+  "score_after": 22697,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1bc086252da30caaf5b6c794abb027f14678698f161f8edbf25f1f64e506ec4c"
+ },
+ {
+  "function": "func_80033CE8",
+  "text": "Profile probe: this saved C scores 7059 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 22697 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127577.3062289,
+  "score_before": 22697,
+  "score_after": 7059,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1bc086252da30caaf5b6c794abb027f14678698f161f8edbf25f1f64e506ec4c"
+ },
+ {
+  "function": "func_80033CE8",
+  "text": "Profile probe: this saved C scores 7059 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 22697 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288575.612971,
+  "score_before": 22697,
+  "score_after": 7059,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1bc086252da30caaf5b6c794abb027f14678698f161f8edbf25f1f64e506ec4c"
+ },
+ {
+  "function": "func_80033CE8",
+  "text": "Profile probe: the attempt kept under another profile scores 7059 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 18776 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305250.270735,
+  "score_before": 18776,
+  "score_after": 7059,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1bc086252da30caaf5b6c794abb027f14678698f161f8edbf25f1f64e506ec4c"
+ },
+ {
+  "function": "func_80033CE8",
+  "text": "Ordinary object-motion diagnostic under active IDO 5.3 O2 MIPS I: saved rechecks 7062 (historical 6234 was O3); target-backed partial correction scores 3490. Uses matched 800374E4(f64,s32,s32), evaluates independent interval comparisons then ANDs, and copies full f64 +0x110 to +0x108 in first branch. Source /tmp/gt64-80033CE8-corrected.c. Not submitted: later source still has incorrect f32/f64 widths and incomplete branch dataflow; inherited helper input contracts unverified. Target frame 0x20; corrected seed needs full review before promotion. No profile change.",
+  "by": "manual-68758748536c48c8",
+  "created_at": 1798359300.580736,
+  "score_before": 6234,
+  "score_after": 6234
+ },
+ {
+  "function": "func_80033CE8",
+  "text": "Full f64 diagnostic: active IDO 5.3 -O2 -mips1 saved historical 6234 at O3 and 7062 at O2; existing global_read_local_hoist proof 5504 (552 scored) retains draft errors. Complete typed state recovery scored 2365 at O2, improving Terra3 first-arm-only 3490 diagnostic; source /tmp/gt64-80033CE8-full-f64.c. All branches now use full f64 at +0x100/+0x108/+0x110/+0x180 and store whole 8003741C return; 800374E4 takes one f64 and two s32. Preserve ordered interval tests and unordered branch behavior, first-arm +0x108 readback, and separately reloaded config for each helper. Native callers 80033820 and 8003412C pass their incoming a0 even though their matched C uses old-style empty argument lists. State+0x178 initialized to 1 by 8003D6AC; mapped direct state writers use 0..7 transitions, but helper config+0x10 and track-index bounds remain unproved. No source/profile submission.",
+  "by": "manual-c14717597d054dac",
+  "created_at": 1798360003.742262,
+  "score_before": 6234,
+  "score_after": 6234
+ },
+ {
+  "function": "func_80033CE8",
+  "text": "R180 active IDO 5.3 -O2 -mips1 canonical 6234 confirmed, prior full-f64 diagnostic 2365. Capturing immutable D_800AB7D8 upper bound before native state halfword publication and retaining it in both comparisons improves to 1650 (/tmp/gt64-80033CE8-r180.FCKFp3/native_interval_anchor.c), restores native upper-load-before-state order and all stack addresses. Independent fresh config and first-arm f64 mirror readback 2505; combined 1790. Native result still has three outgoing mov.d copies and a branch that candidate removes. The mapped pointer D_80093128 links to 32-byte D_80093108, enough for known progress states 0..7. Complete second config index +0x10 and caller C ABI closure remain open. No save/profile change.",
+  "by": "manual-3c5f6470f2214c89",
+  "created_at": 1798385386.300351,
+  "score_before": 6234,
+  "score_after": 6234
+ },
+ {
+  "function": "func_80033CE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-3c5f6470f2214c89",
+  "created_at": 1798385386.457073,
+  "score_before": 6234,
+  "score_after": 6234
  }
 ]
