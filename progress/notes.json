@@ -1499,15 +1499,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c06b69cad23839aa785a4a75187673a498be1e4aaf8422c07b888ffba6c44b88"
  },
  {
-  "function": "func_8000C198",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8120 under ido-7.1 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 13840 under its own settings (the saved C: 3800); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739917.5076962,
-  "score_before": 3800,
-  "score_after": 8120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
- },
- {
   "function": "func_8004C408",
   "text": "Profile probe: this saved C scores 1210 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -3711,15 +3702,6 @@
   "score_before": 2665,
   "score_after": 2115,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9e744a0730146ad15744b42a472a1865802fc5a62f9712f26b044129657f8a14"
- },
- {
-  "function": "func_8000C198",
-  "text": "Profile probe: this saved C scores 3060 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950013.798087,
-  "score_before": 3800,
-  "score_after": 3060,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
  },
  {
   "function": "func_8002E4B4",
@@ -8788,15 +8770,6 @@
   "score_before": 3645,
   "score_after": 3645,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
- },
- {
-  "function": "func_8000C198",
-  "text": "Semantics recovered (not matched): dst/src are u8*, n = arg2. Prologue: dst[0]=src[0], dst[1]=src[1], dst[3]=0, dst[2]=src[2], dst[4..7] = src[0], src[1], 0, src[2] (order in asm: [0],[1],[2],[3]=0,[2],then [4],[5],[7]=0,[6]). Then a do-while guarded by n>0 with 16-byte records: d=dst, s=src; per iteration: d[8]=s[8]; d+=16; d[-7]=s[9]; d[-5]=0; d[-6]=s[10]; t=s[8]; s+=16; d[-4]=t; d[-3]=s[-7]; d[-1]=0; d[-2]=s[-6]; d[0]=(s8)s[0]; d[1]=(s8)s[1]; d[3]=0; d[2]=(s8)s[2]. Loop counter starts at 0 and ends with bne. Score 10050 with this shape (both do-while and for), because ido unrolls the loop (remainder test andi $t0,$a2,1 and a doubled body, 94 insns vs target 49). Best kept: the machine draft (3800 under its own settings). Next step: make the loop body not unroll: for example, put the loop counter in a different type (s16/u16 or an unsigned compare) or use a pointer end bound (end = src + n*16) so the trip count is not n; ido -O2 unrolls counted loops of this shape.",
-  "by": "claude-haiku-178",
-  "created_at": 1798047234.31213,
-  "score_before": 3800,
-  "score_after": 3800,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
  },
  {
   "function": "func_8002526C",
@@ -25282,15 +25255,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:102149b37833e10a04166fbffb7baa9b6c946091562ba72daf3ed1b545ab6088"
  },
  {
-  "function": "func_8000C198",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8815 under ido-7.1 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 13840 under its own settings (the saved C: 2065); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304631.0940428,
-  "score_before": 2065,
-  "score_after": 8815,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
- },
- {
   "function": "func_801A8D00",
   "text": "Profile probe: the attempt kept under another profile scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2115 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29031,15 +28995,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a68aa8d326e1ea0b2a0817a36dcdee5f291d282069b4ff8cf6e41277f92b14d9"
  },
  {
-  "function": "func_8000C198",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8815 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 15775 under its own settings (the saved C: 1310); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328838.312887,
-  "score_before": 1310,
-  "score_after": 8815,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
- },
- {
   "function": "func_800083F8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 215 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 615 under its own settings (the saved C: 210); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30603,14 +30558,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a4632b54257ebe17da89afbfe232c1977a7e8c5c2e5615ffc97315a67824ba51"
  },
  {
-  "function": "func_8000C198",
-  "text": "Saved draft 1310 has wrong stores and loop bounds (reported). Target initial dst[0..7] is src[0],src[1],src[2],0,src[0],src[1],src[2],0, with target physical zero-store ordering. If count>0 each of count iterations advances source/dest by 16 and writes dst[8..19] from src[8..10],0,src[8..10],0,src[16..18],0, again preserving target physical access ordering. Clean ordered pointer reconstruction scored 15985. Existing typed_record_loops plus loop_params_entry_copy scored 1815 but used one-element arrays indexed to count and reordered zero stores relative to source reads; bounds and alias fidelity are not established. Preserve target order for possible overlap and avoid assuming array extents. No profile change or submission.",
-  "by": "manual-9e9c9dbcb4a14211",
-  "created_at": 1798339013.971404,
-  "score_before": 1310,
-  "score_after": 1310
- },
- {
   "function": "func_801B3588",
   "text": "Saved 1430\u2192200\u219210 under IDO 5.3 -O2 -mips1, with twin 801B4C70 independently reproducing 10. Target writes byte 1 to all four D_801CB428 entries, fills 192 u32 words starting at D_801CB120 (0x300 bytes total) with all bits set, then stores halfword 1 and callback. Initializing the one-past status limit before the byte cursor fixes the byte loop allocation. Using a named s32 enabled = 1 only for the byte stores, and literal 1 for the final halfword, keeps a0 live (200\u219260). Initializing counter and word cursor in one for head, counter first, fixes the word-loop v0/v1 roles (60\u219210). Remaining rows are only the first two LUI destinations: target v1 then v0, candidate v0 then v1; both have identical immediate 0x801D and correct lower relocations. Reversed comparison, extra start alias, top-tested status loop, explicit current/previous byte increment, and &array[4] end all tie 10. Reversed status initializer order 45, comma-for status initializers 30/35, goto or named comparison 45. Keep the faithful single-object status end and natural word loop, which IDO already unrolls into exactly the four target stores.",
   "by": "manual-ebe85c2ac5a04c7a",
@@ -31271,15 +31218,6 @@
   "created_at": 1798344426.803524,
   "score_before": 365,
   "score_after": 0
- },
- {
-  "function": "func_8000C198",
-  "text": "Saved 1310\u2192100, attempt 395136999755, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Reconstructed missing byte copies and zero stores, both 16-byte cursor advances, and one increment per iteration under a positive count guard. Keep all native byte access sequencing, including repeated loads and three staged zero stores, for overlapping source and destination. Guarded goto prevents counted-loop unrolling in the active profile and gives 375 with one shared unsigned byte temporary. Plain do/for give 11730, and the explicit -Wo,-loopunroll,0 produces 375 on those forms. Separate signed final-byte and unsigned earlier carriers with declaration order counter/dest/source give 100, all 49 native opcodes and ordering aligned with 20 register-only rows. Alternative declaration orders 135\u2013170, staged pointer copies 120, and only a signed final carrier 180. No array-size assumption, alias restriction or profile change.",
-  "by": "manual-d69acf92f2354a36",
-  "created_at": 1798344454.997503,
-  "score_before": 1310,
-  "score_after": 100,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
  },
  {
   "function": "func_8000666C",
@@ -34312,14 +34250,6 @@
   "score_after": 6061
  },
  {
-  "function": "func_8000C198",
-  "text": "Canonical 100 verified with 20 register rows on active IDO 5.3 O2 MIPS I. Staging the first unsigned loop byte across counter increment, both first and second across cursor increment, and a reused signed tail carrier each scored 120. Independent prefix cursor/counter initialization among first three load/store pairs scored 200, named signed-char tail projections 100, combined 200. Canonical retained. Native target uses t4/t5 versus reused a0/a1 mid-loop. All variants retain alias-sensitive access order and use symbolic data only.",
-  "by": "manual-c065ec733d8d4b9b",
-  "created_at": 1798370765.502685,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "func_800374E4",
   "text": "Verified canonical 57 on active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Explicitly staging all three f32 table reads then converting to f64 in observed native order, logical operand order, or native order with nested block each scored 1757. Same table lvalues, verified matched helper signatures, f64 call argument register order and both multiply operand orders retained. No profile or candidate change.",
   "by": "manual-c065ec733d8d4b9b",
@@ -35416,14 +35346,6 @@
   "created_at": 1798377605.453757,
   "score_before": 310,
   "score_after": 310
- },
- {
-  "function": "func_8000C198",
-  "text": "R125 score 100 reproduced under IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Access-order-preserving first/second byte carrier controls, combined prefix reuse and tail reuse scored 120, 120, 130. Equivalent counted do/while induced unrolling and scored 11525; retain goto for now. All four native callers write D_8011A5A0. Three immediate counts and all eight D_8008ECF8 table counts are 1, yielding max source offset +18 and destination +19. Observed source regions hold at least 19 bytes; contents kept opaque. Native 8000A7DC emits two fixed-size rendering commands with base D_8011A5A0 and base+8, independently verifying contiguous required destination range across the catalog's split label. Changing caller-visible storage declarations would still require owning aggregate confirmation. No canonical or profile change.",
-  "by": "manual-1bae06b389d848f9",
-  "created_at": 1798377644.310645,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "func_80042944",
@@ -38768,14 +38690,6 @@
   "created_at": 1798391467.488991,
   "score_before": 2023,
   "score_after": 2023
- },
- {
-  "function": "func_8000C198",
-  "text": "R220 active IDO 5.3 -O2 -mips1 baseline 100. On canonical guarded goto source, replacing only s32 counter with u32 and comparing against (u32)count scores 105 (21 vs 20 register rows). Positive s32 count guard guarantees the counter reaches count without overflow, and all alias-sensitive byte reads/writes and pointer advances stay in source order. Distinct from R125 byte carrier controls and R204 signed-counter exit controls. No save/profile change; opaque payload.",
-  "by": "manual-5e86536d398a4cef",
-  "created_at": 1798391526.142018,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "func_8001653C",
@@ -42914,5 +42828,91 @@
   "score_before": 777,
   "score_after": 777,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ae139d05d11507f034518e3ac8f40542d7b5060540315f2d8bbcca3c02ada90"
+ },
+ {
+  "function": "func_8000C198",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8120 under ido-7.1 -g -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 13840 under its own settings (the saved C: 3800); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739917.5076962,
+  "score_before": 3800,
+  "score_after": 8120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
+ },
+ {
+  "function": "func_8000C198",
+  "text": "Profile probe: this saved C scores 3060 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950013.798087,
+  "score_before": 3800,
+  "score_after": 3060,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
+ },
+ {
+  "function": "func_8000C198",
+  "text": "Semantics recovered (not matched): dst/src are u8*, n = arg2. Prologue: dst[0]=src[0], dst[1]=src[1], dst[3]=0, dst[2]=src[2], dst[4..7] = src[0], src[1], 0, src[2] (order in asm: [0],[1],[2],[3]=0,[2],then [4],[5],[7]=0,[6]). Then a do-while guarded by n>0 with 16-byte records: d=dst, s=src; per iteration: d[8]=s[8]; d+=16; d[-7]=s[9]; d[-5]=0; d[-6]=s[10]; t=s[8]; s+=16; d[-4]=t; d[-3]=s[-7]; d[-1]=0; d[-2]=s[-6]; d[0]=(s8)s[0]; d[1]=(s8)s[1]; d[3]=0; d[2]=(s8)s[2]. Loop counter starts at 0 and ends with bne. Score 10050 with this shape (both do-while and for), because ido unrolls the loop (remainder test andi $t0,$a2,1 and a doubled body, 94 insns vs target 49). Best kept: the machine draft (3800 under its own settings). Next step: make the loop body not unroll: for example, put the loop counter in a different type (s16/u16 or an unsigned compare) or use a pointer end bound (end = src + n*16) so the trip count is not n; ido -O2 unrolls counted loops of this shape.",
+  "by": "claude-haiku-178",
+  "created_at": 1798047234.31213,
+  "score_before": 3800,
+  "score_after": 3800,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
+ },
+ {
+  "function": "func_8000C198",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8815 under ido-7.1 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 13840 under its own settings (the saved C: 2065); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304631.0940428,
+  "score_before": 2065,
+  "score_after": 8815,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
+ },
+ {
+  "function": "func_8000C198",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8815 under ido-5.3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 15775 under its own settings (the saved C: 1310); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328838.312887,
+  "score_before": 1310,
+  "score_after": 8815,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
+ },
+ {
+  "function": "func_8000C198",
+  "text": "Saved draft 1310 has wrong stores and loop bounds (reported). Target initial dst[0..7] is src[0],src[1],src[2],0,src[0],src[1],src[2],0, with target physical zero-store ordering. If count>0 each of count iterations advances source/dest by 16 and writes dst[8..19] from src[8..10],0,src[8..10],0,src[16..18],0, again preserving target physical access ordering. Clean ordered pointer reconstruction scored 15985. Existing typed_record_loops plus loop_params_entry_copy scored 1815 but used one-element arrays indexed to count and reordered zero stores relative to source reads; bounds and alias fidelity are not established. Preserve target order for possible overlap and avoid assuming array extents. No profile change or submission.",
+  "by": "manual-9e9c9dbcb4a14211",
+  "created_at": 1798339013.971404,
+  "score_before": 1310,
+  "score_after": 1310
+ },
+ {
+  "function": "func_8000C198",
+  "text": "Saved 1310\u2192100, attempt 395136999755, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Reconstructed missing byte copies and zero stores, both 16-byte cursor advances, and one increment per iteration under a positive count guard. Keep all native byte access sequencing, including repeated loads and three staged zero stores, for overlapping source and destination. Guarded goto prevents counted-loop unrolling in the active profile and gives 375 with one shared unsigned byte temporary. Plain do/for give 11730, and the explicit -Wo,-loopunroll,0 produces 375 on those forms. Separate signed final-byte and unsigned earlier carriers with declaration order counter/dest/source give 100, all 49 native opcodes and ordering aligned with 20 register-only rows. Alternative declaration orders 135\u2013170, staged pointer copies 120, and only a signed final carrier 180. No array-size assumption, alias restriction or profile change.",
+  "by": "manual-d69acf92f2354a36",
+  "created_at": 1798344454.997503,
+  "score_before": 1310,
+  "score_after": 100,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3e3fccdcf30cc321bc13087b043b3c16dfbabf0bbee2242f1a5afcbb942ce195"
+ },
+ {
+  "function": "func_8000C198",
+  "text": "Canonical 100 verified with 20 register rows on active IDO 5.3 O2 MIPS I. Staging the first unsigned loop byte across counter increment, both first and second across cursor increment, and a reused signed tail carrier each scored 120. Independent prefix cursor/counter initialization among first three load/store pairs scored 200, named signed-char tail projections 100, combined 200. Canonical retained. Native target uses t4/t5 versus reused a0/a1 mid-loop. All variants retain alias-sensitive access order and use symbolic data only.",
+  "by": "manual-c065ec733d8d4b9b",
+  "created_at": 1798370765.502685,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8000C198",
+  "text": "R125 score 100 reproduced under IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Access-order-preserving first/second byte carrier controls, combined prefix reuse and tail reuse scored 120, 120, 130. Equivalent counted do/while induced unrolling and scored 11525; retain goto for now. All four native callers write D_8011A5A0. Three immediate counts and all eight D_8008ECF8 table counts are 1, yielding max source offset +18 and destination +19. Observed source regions hold at least 19 bytes; contents kept opaque. Native 8000A7DC emits two fixed-size rendering commands with base D_8011A5A0 and base+8, independently verifying contiguous required destination range across the catalog's split label. Changing caller-visible storage declarations would still require owning aggregate confirmation. No canonical or profile change.",
+  "by": "manual-1bae06b389d848f9",
+  "created_at": 1798377644.310645,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_8000C198",
+  "text": "R220 active IDO 5.3 -O2 -mips1 baseline 100. On canonical guarded goto source, replacing only s32 counter with u32 and comparing against (u32)count scores 105 (21 vs 20 register rows). Positive s32 count guard guarantees the counter reaches count without overflow, and all alias-sensitive byte reads/writes and pointer advances stay in source order. Distinct from R125 byte carrier controls and R204 signed-counter exit controls. No save/profile change; opaque payload.",
+  "by": "manual-5e86536d398a4cef",
+  "created_at": 1798391526.142018,
+  "score_before": 100,
+  "score_after": 100
  }
 ]
