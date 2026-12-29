@@ -38435,15 +38435,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78df673171101621cf58086e6f4adc49c9bed96fe49a32f4ee467e56cc53ea0f"
  },
  {
-  "function": "func_801BEFAC",
-  "text": "115 with 23 register-only differences. Native table index wraps to u16 and uses stride 0x20. Traced allocator and EEF4/EF3C/F020 lifecycle establishes selector 0..6 for the ordinary route; native table starts at 801C9950 and ends at separate descriptor 801C9A30, seven physical rows. BF288 child may consume row 6. Candidate matches saved BF078 owner layout exactly, but EF3C/F020/BF288 retain different cross-unit owner declarations; global pointer ownership, lifetime and alias assumptions are inherited and remain unproved for arbitrary routes.",
-  "by": "manual-bc52b529b83d4af9",
-  "created_at": 1798530353.615676,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:260829be89fc34ad0ba07810b8ec35f902a8493b4f5f0628e76ec0f8a5177466"
- },
- {
   "function": "func_801A3E24",
   "text": "R295 exact score 0 under active IDO 5.3 -O2 -mips1, with all 20 linked instructions confirmed. The signed +0x162 halfword controls positive and negative branches, each clearing that halfword before freshly loading the owner and publishing its callback. Zero has no writes. Positive uses 801A3E74, negative uses the existing linker symbol func_801A3D84 at native address 0x801A3D84, also referenced by matched 801A3BA0 and 801A3CA8. The separate 801A3D90 catalog record still starts later and its boundary was left as-is. Existing owner type projections and lifecycle assumptions remain local to their TUs.",
   "by": "manual-ae03cbad2c564cce",
@@ -42216,5 +42207,14 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
+ },
+ {
+  "function": "func_801BEFAC",
+  "text": "115 with 23 register-only differences. Native table index wraps to u16 and uses stride 0x20. Traced allocator and EEF4/EF3C/F020 lifecycle establishes selector 0..6 for the ordinary route; native table starts at 801C9950 and ends at separate descriptor 801C9A30, seven physical rows. BF288 child may consume row 6. Candidate matches saved BF078 owner layout exactly, but EF3C/F020/BF288 retain different cross-unit owner declarations; global pointer ownership, lifetime and alias assumptions are inherited and remain unproved for arbitrary routes.",
+  "by": "manual-bc52b529b83d4af9",
+  "created_at": 1798530353.615676,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:260829be89fc34ad0ba07810b8ec35f902a8493b4f5f0628e76ec0f8a5177466"
  }
 ]

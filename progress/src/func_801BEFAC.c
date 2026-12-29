@@ -20,12 +20,10 @@ extern void func_801BF078(void);
 
 void func_801BEFAC(void) {
     OverlaySelection *selection = &D_800DB5D0->selection;
-    u16 state = selection->state + 1;
-    OverlayEntry *selected = &selection->table[state];
-    selection->state = state;
+    selection->state++;
     selection->ready = 0;
-    selection->selected = selected;
-    if (state == 6) {
+    selection->selected = &selection->table[selection->state];
+    if (selection->state == 6) {
         D_800DB5D0->timer = 0x9F60;
         D_800DB5D0->callback = func_801BF078;
     } else {
