@@ -19079,15 +19079,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b26d9fcee1f111677e9eb191c2f1cea8e2c76d64d7718a64fa53cdf117d63975"
  },
  {
-  "function": "func_801B1E08",
-  "text": "Profile probe: this saved C scores 10585 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 13985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127568.71779,
-  "score_before": 13985,
-  "score_after": 10585,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
- },
- {
   "function": "func_80042480",
   "text": "Profile probe: this saved C scores 2150 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 6048 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -19862,15 +19853,6 @@
   "score_before": 11750,
   "score_after": 11750,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:552e39436ac4cef84203adeba8492db25a79d30be2ae9a8b3d7e9cf1ade962e2"
- },
- {
-  "function": "func_801B1E08",
-  "text": "Best stays the saved m2c-derived draft at 13985. My clean rewrite (struct-free, u8* p, same control flow: global pointer at 0x800DB5D0, obj at p+0xC stored to 0x800DB5D4, func_801A2668/2520/27B8, func_801B1AB0, the three-way var_a2 branch, 0x800F1448>=2 tail) scored 15633, worse. Main gap is the same address-encoding issue seen in other GT64 functions: literal pointers 0x800DB5D0 and 0x800F1410 compile to lui 0x800D/ori, while target uses lui 0x800E + addiu -0x4A30 (signed low half), and it reloads the global pointer into t0 once per use. Also the target copies the 0x801C12C8/12DC tables via lw/sw pairs in a block of 5 and 4 words, not per-element stores. Next step: find a way to get ido to emit the lui-0x800E + negative-addiu form for 0x800DB5D0 (e.g. a global declared as a pointer symbol, or pointer arithmetic from 0x800E0000), then compare the tail block (func_801B1850/18F4/80042480).\nclean rewrite with literal global addresses and u8* p\n15633, worse than saved 13985; lui 0x800d/ori emitted instead of lui 0x800e/addiu -0x4A30",
-  "by": "claude-haiku-179",
-  "created_at": 1798152473.588437,
-  "score_before": 13985,
-  "score_after": 13985,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
  },
  {
   "function": "func_801B7A88",
@@ -26299,15 +26281,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:89a5b8e5c0314e6f6bdd53a651c46b8e6f4f3ab833d80b3d4a52b76a7bd565d3"
  },
  {
-  "function": "func_801B1E08",
-  "text": "Profile probe: this saved C scores 10231 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 11806 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305202.614935,
-  "score_before": 11806,
-  "score_after": 10231,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
- },
- {
   "function": "func_8003EE1C",
   "text": "Profile probe: this saved C scores 5350 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 9475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -32564,14 +32537,6 @@
   "score_after": 267
  },
  {
-  "function": "func_801B1E08",
-  "text": "Scoped diagnostic, no submission: active IDO 5.3 -O2 -mips1 baseline 9786; all-family rule proof 8798 (571 children scored). Typed symbolic correction scores 1150, target frame 0x60 vs candidate 0x58 and 39 regalloc rows; source retained /tmp/gt64-801B1E08-diagnostic.c. Corrections: low byte of controller word rather than uninitialized sp57, one confirmation call, fresh owner and row=0 on negative path, exact 20-byte ten-halfword and 16-byte four-pointer aggregate copies and matched helper prototypes. Allocator 800015C0 zeroes +0x140; initializer 801B19DC calls matched 801B18F4(0), which sets controller=0 and row=0, then sets row maximum 9 or 10. 801A2668 wraps within that bound, and this function toggles controller only 0/1; later possible external writes and text helper queue/string capacity still need proof. No profile change.",
-  "by": "manual-f47e66c195ae4c81",
-  "created_at": 1798358906.383019,
-  "score_before": 9786,
-  "score_after": 9786
- },
- {
   "function": "func_80005CEC",
   "text": "Native-verified four-arg EEPROM ABI with opaque message queue, u8 block and byte buffers ties canonical 165 under current IDO 5.3 -O2 -mips1. Extents 128 and 20 cover the 120-byte and 16-byte transfers. Early block advance 350; reuse of dead page count for final result with either tail branching 355. No save. At 165 all 65 instructions present; remaining differ in four saved register roles and locations of the page/block increments around the retry branch. Only source compilation, no device I/O or payload access.",
   "by": "manual-621b88c91988464a",
@@ -33680,14 +33645,6 @@
   "score_after": 135
  },
  {
-  "function": "func_801B1E08",
-  "text": "Rechecked typed symbolic native correction with 80042480(s16,s16,s16) and allocator u32 tag under IDO 5.3 -O2 -mips1: score 1150 versus flawed saved 9786. Candidate /tmp/gt64-r183-menu.c keeps texts opaque and retains renderer call/queue preconditions. Matched initializer sets controller 0, row 0 and maximum 9 or 10; 801A2668 wraps row in 0..max so nonzero row indexes ten-entry map 0..9 and 16-entry values 1..10, absent external owner mutation. No save pending review of callback closure, owner mutation and shared text queue/string bounds.",
-  "by": "manual-6ae24f842db7447d",
-  "created_at": 1798377469.830924,
-  "score_before": 9786,
-  "score_after": 9786
- },
- {
   "function": "func_800348FC",
   "text": "Active IDO 5.3 -O2 -mips1: natural static inline lower-clamp helper with named negated bound and original upper early return scores 365 versus canonical 160. Both ordered comparisons and one lower negation are preserved, including unordered-result path. No source or profile change.",
   "by": "manual-530104c9136f4fc4",
@@ -33760,15 +33717,6 @@
   "score_after": 484
  },
  {
-  "function": "func_801B1E08",
-  "text": "Saved/rechecked 9786 to 1150 under IDO 5.3 -O2 -mips1, attempt 395137000012, restoring initialized controller/action, target callback flow, native row/text aggregate copies and verified helper arguments. Callback publishers and 0..10 row / 0..1 controller domains audited; four symbolic text pointers terminate within 18 bytes and the same single conditional renderer call preserves native queue requirements. Residual caveat: compiler emits controller halfword reads D_800F1410[0] then [1] whereas target reads [1] then [0]; no intervening ordinary C write, but asynchronous input update ordering is not yet ruled out. Existing source does not assert volatility; follow-up under review. Target 189 instructions, candidate 190; no compiler change or added scaffolding.",
-  "by": "manual-37dcc45f4cff43f8",
-  "created_at": 1798377773.412076,
-  "score_before": 9786,
-  "score_after": 1150,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
- },
- {
   "function": "func_80013404",
   "text": "R137 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Typed 16-byte label slots plus genuine variadic formatter 2555 vs saved 2545. Inline formatter+fresh signed count reload after each reached numbered call scores 2595, distinct true preloaded numbered format pointers 2555, combined 2595. All six formats remain symbolic. Native 80048D54 uses a0 destination/a1 format/a2 onward variadic and terminates at returned count. Locally verified only format metadata: numbered outputs max 15 bytes incl NUL, terminal 14. 80013DC4 path uses linked D_80160450; 8001CD00 explicitly sets second D_80160650 in the call delay slot. Both are independent 0x200-byte destination arrays of 32 slots; normal count table max 24. Existing target retains a0 as latest signed count across default language branch. Typed candidate keeps saved s2 as count address and 0x40 frame vs native 0x38 with fresh direct loads. No save or profile change.",
   "by": "manual-e8b98965056544e0",
@@ -33791,14 +33739,6 @@
   "created_at": 1798377881.997823,
   "score_before": 5873,
   "score_after": 5873
- },
- {
-  "function": "func_801B1E08",
-  "text": "IDO 5.3 -O2 -mips1: named u16 snapshots of controller 1 then 0 score 1152 versus canonical 1150; limited diff did not expose their actual emitted order. Native scheduling evidence: 80000540 calls input publisher 80007F60 before callback dispatcher 8000152C; 80008500 initializes before the controller thread starts, and 800083F8 updates raw pads rather than D_800F1410. These are the only direct source-level writers found; indirect alias mutation was not exhaustively disproved. No volatile or artificial dependency and no source/profile change.",
-  "by": "manual-a5f3b2ce3a7f4fa9",
-  "created_at": 1798377912.127017,
-  "score_before": 1150,
-  "score_after": 1150
  },
  {
   "function": "func_8001AC8C",
@@ -39081,15 +39021,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9515cec4eef762eeafd62196c515f6350fee5f1ec0250a17419139bf5daf2691"
  },
  {
-  "function": "func_801B1E08",
-  "text": "Active IDO 5.3 -O2 -mips1 ordinary menu snapshot fidelity correction, 1150 to 1140. Adopt exact matched sibling 801B2C8C source OR operand spelling. Raw linked comparison changes precisely two LHU instructions among 190 emitted words: at the native 801B2080/84 roles, same linked D_800F1410 base now reads offset 2 then offset 0, preserving both actual GPR destinations. OR, bit 0x1000 mask, condition, subsequent calls and all other linked rows unchanged. Existing ordinary frame publisher 80007F60 precedes callback dispatch in 80000540; raw controller worker updates independent pad storage. Full indirect alias and historical external signed/scalar declaration caveats are inherited. No controller operation, asset data or profile change.",
-  "by": "manual-41068639f4604237",
-  "created_at": 1798535513.454149,
-  "score_before": 1150,
-  "score_after": 1140,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
- },
- {
   "function": "func_801B8C88",
   "text": "Source fidelity: matched 8000D0B8 is void(s32,s32,s32,s32); native passes the same four words and ignores return. Pinned baseline and candidate both score740 and all 103 linked rows and code are identical. Existing rank-bank and selector-domain assumptions remain inherited.\n(The best attempt is now C that does what the game does, score 740: the lower-scoring C before it doesn't.)",
   "by": "manual-f831ac04ac5246ce",
@@ -42216,5 +42147,74 @@
   "score_before": 1051,
   "score_after": 1051,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8beb217e756209d0fbddab2177a13238ddc74b9a426ae6e9f5903f7b6b39b03a"
+ },
+ {
+  "function": "func_801B1E08",
+  "text": "Profile probe: this saved C scores 10585 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 13985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127568.71779,
+  "score_before": 13985,
+  "score_after": 10585,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
+ },
+ {
+  "function": "func_801B1E08",
+  "text": "Best stays the saved m2c-derived draft at 13985. My clean rewrite (struct-free, u8* p, same control flow: global pointer at 0x800DB5D0, obj at p+0xC stored to 0x800DB5D4, func_801A2668/2520/27B8, func_801B1AB0, the three-way var_a2 branch, 0x800F1448>=2 tail) scored 15633, worse. Main gap is the same address-encoding issue seen in other GT64 functions: literal pointers 0x800DB5D0 and 0x800F1410 compile to lui 0x800D/ori, while target uses lui 0x800E + addiu -0x4A30 (signed low half), and it reloads the global pointer into t0 once per use. Also the target copies the 0x801C12C8/12DC tables via lw/sw pairs in a block of 5 and 4 words, not per-element stores. Next step: find a way to get ido to emit the lui-0x800E + negative-addiu form for 0x800DB5D0 (e.g. a global declared as a pointer symbol, or pointer arithmetic from 0x800E0000), then compare the tail block (func_801B1850/18F4/80042480).\nclean rewrite with literal global addresses and u8* p\n15633, worse than saved 13985; lui 0x800d/ori emitted instead of lui 0x800e/addiu -0x4A30",
+  "by": "claude-haiku-179",
+  "created_at": 1798152473.588437,
+  "score_before": 13985,
+  "score_after": 13985,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
+ },
+ {
+  "function": "func_801B1E08",
+  "text": "Profile probe: this saved C scores 10231 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 11806 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305202.614935,
+  "score_before": 11806,
+  "score_after": 10231,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
+ },
+ {
+  "function": "func_801B1E08",
+  "text": "Scoped diagnostic, no submission: active IDO 5.3 -O2 -mips1 baseline 9786; all-family rule proof 8798 (571 children scored). Typed symbolic correction scores 1150, target frame 0x60 vs candidate 0x58 and 39 regalloc rows; source retained /tmp/gt64-801B1E08-diagnostic.c. Corrections: low byte of controller word rather than uninitialized sp57, one confirmation call, fresh owner and row=0 on negative path, exact 20-byte ten-halfword and 16-byte four-pointer aggregate copies and matched helper prototypes. Allocator 800015C0 zeroes +0x140; initializer 801B19DC calls matched 801B18F4(0), which sets controller=0 and row=0, then sets row maximum 9 or 10. 801A2668 wraps within that bound, and this function toggles controller only 0/1; later possible external writes and text helper queue/string capacity still need proof. No profile change.",
+  "by": "manual-f47e66c195ae4c81",
+  "created_at": 1798358906.383019,
+  "score_before": 9786,
+  "score_after": 9786
+ },
+ {
+  "function": "func_801B1E08",
+  "text": "Rechecked typed symbolic native correction with 80042480(s16,s16,s16) and allocator u32 tag under IDO 5.3 -O2 -mips1: score 1150 versus flawed saved 9786. Candidate /tmp/gt64-r183-menu.c keeps texts opaque and retains renderer call/queue preconditions. Matched initializer sets controller 0, row 0 and maximum 9 or 10; 801A2668 wraps row in 0..max so nonzero row indexes ten-entry map 0..9 and 16-entry values 1..10, absent external owner mutation. No save pending review of callback closure, owner mutation and shared text queue/string bounds.",
+  "by": "manual-6ae24f842db7447d",
+  "created_at": 1798377469.830924,
+  "score_before": 9786,
+  "score_after": 9786
+ },
+ {
+  "function": "func_801B1E08",
+  "text": "Saved/rechecked 9786 to 1150 under IDO 5.3 -O2 -mips1, attempt 395137000012, restoring initialized controller/action, target callback flow, native row/text aggregate copies and verified helper arguments. Callback publishers and 0..10 row / 0..1 controller domains audited; four symbolic text pointers terminate within 18 bytes and the same single conditional renderer call preserves native queue requirements. Residual caveat: compiler emits controller halfword reads D_800F1410[0] then [1] whereas target reads [1] then [0]; no intervening ordinary C write, but asynchronous input update ordering is not yet ruled out. Existing source does not assert volatility; follow-up under review. Target 189 instructions, candidate 190; no compiler change or added scaffolding.",
+  "by": "manual-37dcc45f4cff43f8",
+  "created_at": 1798377773.412076,
+  "score_before": 9786,
+  "score_after": 1150,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
+ },
+ {
+  "function": "func_801B1E08",
+  "text": "IDO 5.3 -O2 -mips1: named u16 snapshots of controller 1 then 0 score 1152 versus canonical 1150; limited diff did not expose their actual emitted order. Native scheduling evidence: 80000540 calls input publisher 80007F60 before callback dispatcher 8000152C; 80008500 initializes before the controller thread starts, and 800083F8 updates raw pads rather than D_800F1410. These are the only direct source-level writers found; indirect alias mutation was not exhaustively disproved. No volatile or artificial dependency and no source/profile change.",
+  "by": "manual-a5f3b2ce3a7f4fa9",
+  "created_at": 1798377912.127017,
+  "score_before": 1150,
+  "score_after": 1150
+ },
+ {
+  "function": "func_801B1E08",
+  "text": "Active IDO 5.3 -O2 -mips1 ordinary menu snapshot fidelity correction, 1150 to 1140. Adopt exact matched sibling 801B2C8C source OR operand spelling. Raw linked comparison changes precisely two LHU instructions among 190 emitted words: at the native 801B2080/84 roles, same linked D_800F1410 base now reads offset 2 then offset 0, preserving both actual GPR destinations. OR, bit 0x1000 mask, condition, subsequent calls and all other linked rows unchanged. Existing ordinary frame publisher 80007F60 precedes callback dispatch in 80000540; raw controller worker updates independent pad storage. Full indirect alias and historical external signed/scalar declaration caveats are inherited. No controller operation, asset data or profile change.",
+  "by": "manual-41068639f4604237",
+  "created_at": 1798535513.454149,
+  "score_before": 1150,
+  "score_after": 1140,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
  }
 ]
