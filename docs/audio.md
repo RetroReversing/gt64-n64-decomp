@@ -25,7 +25,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 
 | Address | Function | What it does | Why it's here | Based on |
 | --- | --- | --- | --- | --- |
-| `0x800451AC` | `func_800451AC` |  | Calls alHeapDBAlloc, alHeapInit, alSynAddPlayer and 1 more | Not matched yet |
+| `0x800451AC` | [func\_800451AC](../progress/src/func_800451AC.c "[[func_800451AC]]") |  | Calls alHeapDBAlloc, alHeapInit, alSynAddPlayer and 1 more | Not matched yet |
 | `0x80045D2C` | `func_80045D2C` |  | Calls alSynSetFXMix, alSynStopVoice | Not matched yet |
 | `0x80045FD8` | `func_80045FD8` |  | Calls alSynSetFXMix, alSynStartVoice, alSynStopVoice | Not matched yet |
 | `0x80046424` | [func\_80046424](../src/main/func_80046424.c "[[func_80046424]]") |  | Calls alSynSetPan, alSynSetVol | Matched C |
@@ -34,7 +34,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x800470C8` | [musRandomRange](../src/main/musRandomRange.c "[[musRandomRange]]") |  | Its name | Matched C |
 | `0x800474F0` | `func_800474F0` |  | Calls alHeapDBAlloc, alInit, alLink and 1 more | Not matched yet |
 | `0x800478CC` | [func\_800478CC](../src/main/func_800478CC.c "[[func_800478CC]]") |  | Calls alClose, alSynStopVoice | Not matched yet |
-| `0x80047B20` | `func_80047B20` |  | Calls alAudioFrame | Not matched yet |
+| `0x80047B20` | [func\_80047B20](../progress/src/func_80047B20.c "[[func_80047B20]]") |  | Calls alAudioFrame | Not matched yet |
 | `0x80047D20` | `func_80047D20` |  | Calls alLink, alUnlink | Not matched yet |
 | `0x80047EC4` | [initAudioDmaList](../src/main/initAudioDmaList.c "[[initAudioDmaList]]") |  | Its name | Matched C |
 | `0x80047EFC` | [func\_80047EFC](../src/main/func_80047EFC.c "[[func_80047EFC]]") |  | Calls alLink, alUnlink | Matched C |
