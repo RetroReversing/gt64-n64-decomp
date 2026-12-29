@@ -51,11 +51,13 @@ void func_8000ECC4(void) {
     } else {
         f64 scaledClip = -x * (f64)scale;
         s16 clip;
+        u16 clipOrigin;
 
         owner->background.imageX = 0;
         owner = D_800DB5D0;
         clip = (s16)(s32)scaledClip;
-        owner->background.frameX = (u16)((clip + 0x10) * 4);
+        clipOrigin = (u16)(clip + 0x10);
+        owner->background.frameX = (u16)(clipOrigin * 4);
         if (clip < 0x120) {
             u32 sourceWidth;
             s16 span;
