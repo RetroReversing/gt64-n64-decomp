@@ -7166,15 +7166,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5691a3994fd2cfe51283b6ffdbf619d8d99532016fc41bfb166f8c3c060fe83e"
  },
  {
-  "function": "func_80044A74",
-  "text": "Best 455 (91%). Structure now matches: scaled = (FLD(arg0,s16,0xB4)*lo)>>7 is computed before the flag test (target does multu/mflo/sra up front); arg1 = arg1+1 is in place and both returns return arg1; the flag path stores lo to 0xB8; the loop stores lo to 0xBA and scaled to 0xB8. Remaining diff is register assignment: target has lo in $v0 and scaled in $v1 (then move $v1,$t2 on the flag path), ours is swapped; the 0xBE flag load is lhu $t3 in target, $t2 in ours. Tried with no change: declaration-order swap, operand swap in the multiply, try_local_repairs (6 families, none better). Next step: the 0xBE flag load should come before the division in the target; try a flag temp read at the top of the function, or move the flag test before the lo computation with the early-return store kept.",
-  "by": "claude-haiku-178",
-  "created_at": 1798035379.6688142,
-  "score_before": 2150,
-  "score_after": 455,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c129e9654c9bec2cc8970812bd2d0a3aa9fd21c6f3b9b7609439dba7456f3302"
- },
- {
   "function": "func_80046C60",
   "text": "Best saved: 560 (88.8%), pointer-chain version: p1 = ptr+1 stored to 0x60 before the branch; b1 = *p1; p2 = p1+1; tail reads *p2. Remaining diff is register allocation only: target keeps const 1 in $a2 across the loop (sh $a2 in else arm), count in $t8/$t9, ptr in $v1, p1 in $t1. Tried: declaration reordering (no change), swapped if arms to b0<0x80 first (2190, worse), count via temp (no change), try_local_repairs timed out with no submission. Next step: force the const 1 into a long-lived local declared before the loop to reproduce the $a2 hoist; untested.",
   "by": "claude-haiku-179",
@@ -27579,15 +27570,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7a5a7c95d520e5df9d4ede56f79165ad8f656779e2ef297aa48c6cb65e3b3e1c"
  },
  {
-  "function": "func_80044A74",
-  "text": "Profile probe: this saved C scores 240 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 1600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328786.7399502,
-  "score_before": 1600,
-  "score_after": 240,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c129e9654c9bec2cc8970812bd2d0a3aa9fd21c6f3b9b7609439dba7456f3302"
- },
- {
   "function": "func_80036AEC",
   "text": "Profile probe: the attempt kept under another profile scores 10 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), the saved C scores 412 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30249,14 +30231,6 @@
   "created_at": 1798348445.267643,
   "score_before": 806,
   "score_after": 806
- },
- {
-  "function": "func_80044A74",
-  "text": "Reverified saved ratio and cursor source at 240 under IDO 5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, official diagnostic bf2230c50333916191bf. Target keeps quotient in v0 and scaled value in v1; candidate reverses these. Target uses a3 entry pointer/a2 iteration count; candidate reverses these. Last return move also occupies a different location. Inline input-byte increment, signed compound shift, unsigned cursor type and -g3 all tie. Separate flag local 260; moving count ahead of cursor base 320; narrowed scale 370/470; typed full rewrite duplicated the checked division and gave 3495. No source/profile change.",
-  "by": "manual-3c0d546180cb4d6f",
-  "created_at": 1798348452.94107,
-  "score_before": 455,
-  "score_after": 455
  },
  {
   "function": "func_8003CCCC",
@@ -36034,14 +36008,6 @@
   "created_at": 1798388058.35415,
   "score_before": 310,
   "score_after": 310
- },
- {
-  "function": "func_80044A74",
-  "text": "R212 generic opaque record bookkeeping only. Active IDO 5.3 -O2 -mips1 baseline 1600, a conventional for-loop replacing the guarded do/while while preserving count checks, field reads, conditional paired writes and cursor advance also scores 1600 with identical mismatch categories. Counter exits at s32 max without overflow. Target bnel indicates MIPS II diagnostic already recorded separately (240); no profile change. Divisor and live record extent assumptions remain inherited. No save.",
-  "by": "manual-1a86fd7eafae45a7",
-  "created_at": 1798388062.700122,
-  "score_before": 455,
-  "score_after": 455
  },
  {
   "function": "func_801B4928",
@@ -42914,5 +42880,39 @@
   "score_before": 3305,
   "score_after": 380,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19c003bafb99fd1aed8fd83991884de5c1f718918041737a1f97112f56eb71de"
+ },
+ {
+  "function": "func_80044A74",
+  "text": "Best 455 (91%). Structure now matches: scaled = (FLD(arg0,s16,0xB4)*lo)>>7 is computed before the flag test (target does multu/mflo/sra up front); arg1 = arg1+1 is in place and both returns return arg1; the flag path stores lo to 0xB8; the loop stores lo to 0xBA and scaled to 0xB8. Remaining diff is register assignment: target has lo in $v0 and scaled in $v1 (then move $v1,$t2 on the flag path), ours is swapped; the 0xBE flag load is lhu $t3 in target, $t2 in ours. Tried with no change: declaration-order swap, operand swap in the multiply, try_local_repairs (6 families, none better). Next step: the 0xBE flag load should come before the division in the target; try a flag temp read at the top of the function, or move the flag test before the lo computation with the early-return store kept.",
+  "by": "claude-haiku-178",
+  "created_at": 1798035379.6688142,
+  "score_before": 2150,
+  "score_after": 455,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c129e9654c9bec2cc8970812bd2d0a3aa9fd21c6f3b9b7609439dba7456f3302"
+ },
+ {
+  "function": "func_80044A74",
+  "text": "Profile probe: this saved C scores 240 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 1600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328786.7399502,
+  "score_before": 1600,
+  "score_after": 240,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c129e9654c9bec2cc8970812bd2d0a3aa9fd21c6f3b9b7609439dba7456f3302"
+ },
+ {
+  "function": "func_80044A74",
+  "text": "Reverified saved ratio and cursor source at 240 under IDO 5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, official diagnostic bf2230c50333916191bf. Target keeps quotient in v0 and scaled value in v1; candidate reverses these. Target uses a3 entry pointer/a2 iteration count; candidate reverses these. Last return move also occupies a different location. Inline input-byte increment, signed compound shift, unsigned cursor type and -g3 all tie. Separate flag local 260; moving count ahead of cursor base 320; narrowed scale 370/470; typed full rewrite duplicated the checked division and gave 3495. No source/profile change.",
+  "by": "manual-3c0d546180cb4d6f",
+  "created_at": 1798348452.94107,
+  "score_before": 455,
+  "score_after": 455
+ },
+ {
+  "function": "func_80044A74",
+  "text": "R212 generic opaque record bookkeeping only. Active IDO 5.3 -O2 -mips1 baseline 1600, a conventional for-loop replacing the guarded do/while while preserving count checks, field reads, conditional paired writes and cursor advance also scores 1600 with identical mismatch categories. Counter exits at s32 max without overflow. Target bnel indicates MIPS II diagnostic already recorded separately (240); no profile change. Divisor and live record extent assumptions remain inherited. No save.",
+  "by": "manual-1a86fd7eafae45a7",
+  "created_at": 1798388062.700122,
+  "score_before": 455,
+  "score_after": 455
  }
 ]
