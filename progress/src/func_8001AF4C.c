@@ -44,9 +44,9 @@ void func_8001AF4C(void) {
         D_8015FC30 &= ~D_800DB5D0->index;
     }
     {
-        s32 flags = D_8015FC30;
+        s32 bit = D_8015FC30 >> (D_800DB5D0->index - 1);
 
-        if ((flags >> (D_800DB5D0->index - 1)) & 1U) {
+        if (bit & 1) {
             D_800DB5D0->update = func_8001AA90;
         }
     }

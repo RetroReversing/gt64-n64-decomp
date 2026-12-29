@@ -4757,15 +4757,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66fe91a4bd64bcb4a8e128c69e3c8ae4449f0238d13c4c147f44befba919eb7c"
  },
  {
-  "function": "func_8001AF4C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2450 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 2805 under its own settings (the saved C: 2545); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950062.3748631,
-  "score_before": 2545,
-  "score_after": 2450,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
- },
- {
   "function": "spResetRenderState",
   "text": "Profile probe: this saved C scores 120 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9985,14 +9976,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66fe91a4bd64bcb4a8e128c69e3c8ae4449f0238d13c4c147f44befba919eb7c"
  },
  {
-  "function": "func_8001AF4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 1435 (82.3%); all instructions are present, only registers and order differ (47 regalloc, 7 reordered). Plain C: D_800DB5D4 = *(u8**)(D_800DB5D0+0xC); func_80015548(); *(u16*)(D_800DB5D0+0x15A) = *(u16*)(D_800DB5D4+0x16A); sub = *(u8**)(D_800DB5D4+0xC); if (*(u8*)(sub+0x123)) { idx = *(u16*)(D_800DB5D0+0x22); D_8015FD50[idx-1] |= 0x8000; *(void**)(D_800DB5D4+0x18) = func_8002B1B4; D_8015FC30 |= 0x4000; *(void**)D_800DB5D0 = func_8001AC8C; } else if (func_8001A568(...)) { obj = *(u8**)(D_800DB5D4+0xC); *(u8*)(obj+0x121) |= idx; D_8015FC30 &= ~idx; } tail: if (((s16)D_8015FC30 >> (idx+0x1F)) & 1) *(void**)D_800DB5D0 = func_8001AA90. Not tried: the target computes the D_8015FD50 lui before the lw of sub. Next step: use a local for the D_800DB5D0 base (target reloads it through $v1 each time) and write the first if-branch with the idx read before the D_8015FD50 access.",
-  "by": "claude-haiku-178",
-  "created_at": 1798051288.819711,
-  "score_before": 2545,
-  "score_after": 2545
- },
- {
   "function": "func_8001B6BC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched, close. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 40 (99.5%); only 8 register differences remain, all in the tail. The first branch does func_8001B090() != 0 then sets *(obj+0x18)=func_8002B1B4, D_8015FC30 |= 0x4000, *D_800DB5D0 = func_8001AC8C; the else-if checks *(u8*)(D_800DB5D4->0xC + 0x123) and does D_8015FD50[idx-1] |= 0x8000 with the same tail. The final block is if (((s16)D_8015FC30 >> (idx + 0x1F)) & 1) *D_800DB5D0 = func_8001B510. Target keeps D_800DB5D0 in $a0 (lw $a0,($v1); lhu 0x22($a0)) and the temp in $v0; mine swaps them. A local obj = D_800DB5D0 in the tail gave the same score. Next step: try_local_repairs on this source for the register swap, or split the first-branch stores so the base is reloaded once from D_800DB5D0 into $a0 before the lhu.",
   "by": "claude-haiku-178",
@@ -12668,14 +12651,6 @@
   "score_after": 5881
  },
  {
-  "function": "func_8001AF4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler, not recorded) the handoff C scores 1435 (82.3%). All instructions present; 47 register rows, 7 reordered. The target reloads the global D_800DB5D0 (lui/addiu v1 + lw) before each access, including after the branch. Our compile hoists it once into $a3 and reuses it, which is the source of most register rows. Also the target loads the D_8015FD50 base (lui t6) before the sub-object pointer. Next step: make each D_800DB5D0 access a fresh read after a store to D_800DB5D4 (or split the body into the two branches with their own reads of D_800DB5D0), then check the register rows again.",
-  "by": "claude-haiku-179",
-  "created_at": 1798057826.826303,
-  "score_before": 2545,
-  "score_after": 2545
- },
- {
   "function": "func_8000BFFC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the FIELD-macro rewrite scores 5850 (try_compiler). Remaining diff is register allocation, not logic: the target computes &D_800DB5D0 into $t4 and reloads through it per field with no spill; ours keeps the address in $s0 and spills it (addiu sp,-8; sw s0). Also the target computes &D_8012AF50 into $t5 before the mflo; ours computes it into $t6 after. Tried: this FIELD rewrite (5850, best). Next step: write the global-field copy loop with the D_800DB5D0 address expression inline (no local base pointer), so ido has fewer live values and no s0 spill.",
   "by": "claude-haiku-178",
@@ -13739,14 +13714,6 @@
   "created_at": 1798060229.658424,
   "score_before": 2735,
   "score_after": 2735
- },
- {
-  "function": "func_8001AF4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the handoff C reproduces at 1435 (82.3%), not matched. Structure is all present; the target's remaining differences are 47 register rows and 7 reorders. Tried: volatile-qualified access to D_800DB5D0 (to force a reload per access, like the target's lui/addiu/lw before each use): 1890, worse (the extra loads land in the wrong places and the target's reload pattern is not reproduced). The target reloads D_800DB5D0 after func_80015548 and before each store block; ours hoists it into $a3. Next step: untested. Try leaving the global unhoisted by reading it only once per branch (separate statements in each arm, no shared local), and check whether the D_8015FC30 address materialization order (target: lui after the sh of 0x15a) can be matched by moving the D_8015FC30 use into the else arm.",
-  "by": "claude-haiku-178",
-  "created_at": 1798060241.616509,
-  "score_before": 2545,
-  "score_after": 2545
  },
  {
   "function": "func_80007084",
@@ -17989,15 +17956,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
  },
  {
-  "function": "func_8001AF4C",
-  "text": "Profile probe: the attempt kept under another profile scores 1435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 2545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127478.405719,
-  "score_before": 2545,
-  "score_after": 1435,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
- },
- {
   "function": "func_8003E1D4",
   "text": "Profile probe: the attempt kept under another profile scores 400 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 2657 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20565,14 +20523,6 @@
   "score_after": 4330
  },
  {
-  "function": "func_8001AF4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the handoff C scores 1435 (82.3%). Frame and branch structure match; the 47 remaining rows are register assignment (for example the D_800DB5D0 address goes to a3 where the target uses v1, and the sub/obj pointer load uses v0 where the target uses t1). Reordering the locals (idx/sub/obj) gives the same 1435, so declaration order alone does not change the allocation. Also off: the target places `lui a1,%hi(D_8015FC30)` before the func_8001A568 call's arguments and branches to .L104 where mine goes to .L110 (the else-if join). Next step: try the else-if as a nested if (not else-if) so the join block moves, and write the D_800DB5D0 reads through one local pointer taken at the top, then compare the register rows again.",
-  "by": "claude-haiku-178",
-  "created_at": 1798153171.090455,
-  "score_before": 2545,
-  "score_after": 2545
- },
- {
   "function": "func_80037680",
   "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 745 (90.7%), the saved C. Structure matches; the remaining rows are register allocation: the target keeps the pointer for each pair in $v0/$v1 and loads offset 0x40 into $f5 and 0x44 into $f4, while mine uses $f0/$f2 and $a3 for the destination base. Tried: swapped a/b declaration order (805, worse, under -mips1); explicit `f32 zero = 0.0f` local for the three zero stores (own profile 2925, no change). Own profile (ido-7.1 -O2 -mips2): saved best 2735. Next step: under -mips1, load the pair through the `dst` pointer first (`dst = D_800DB5D0; src = D_800DB5D4;` order swapped) to test whether the $v0/$v1 base assignment follows.\nexplicit zero local for the three 0.0f stores\nown profile 2925 unchanged",
   "by": "claude-haiku-179",
@@ -20871,15 +20821,6 @@
   "score_before": 9475,
   "score_after": 9475,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7e2df764de84956f472bd923cded1c2f8e5cf7d03f88a5cb091eb79d718ed9"
- },
- {
-  "function": "func_8001AF4C",
-  "text": "Not matched. try_compiler ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the handoff C: 1435 (82.3%), 47 regalloc, 7 reordered, 2 operand, 2 extra, 1 missing. Frame and branch shape match the target; the diff is register choice. Target takes the address of D_800DB5D0 with lui $v1 + addiu $v1 and reloads through ($v1), and loads D_8015FD50 with lui $t6. Mine uses $a3/$t4 for those. try_local_repairs (run under the function's own profile, baseline 2805) found no gain worth taking: best variant 3 (extern u8 D_8015FD50[]) scored 2655 there, which is not under ido-5.3, so it was not checked under ido-5.3. Next step: under ido-5.3 try the handoff C with `extern u8 D_8015FD50[]` and the `D_800DB5D0` address taken through a local `void **base = (void **)&D_800DB5D0;` so the lui/addiu pair lands in $v1, then compare regalloc rows.",
-  "by": "claude-haiku-179",
-  "created_at": 1798153782.735188,
-  "score_before": 2545,
-  "score_after": 2545,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
  },
  {
   "function": "func_801B7A88",
@@ -22554,15 +22495,6 @@
   "score_before": 4576,
   "score_after": 3528,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:429d56f2c6b03f2dc555d3e3ac7c25d3a5fcd37e948d769f5524065c572b13c9"
- },
- {
-  "function": "func_8001AF4C",
-  "text": "Profile probe: the attempt kept under another profile scores 1435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 2545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288465.8467462,
-  "score_before": 2545,
-  "score_after": 1435,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
  },
  {
   "function": "func_80042944",
@@ -25364,15 +25296,6 @@
   "score_before": 1905,
   "score_after": 1165,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
- },
- {
-  "function": "func_8001AF4C",
-  "text": "Profile probe: the attempt kept under another profile scores 1435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 1965 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304736.729331,
-  "score_before": 1965,
-  "score_after": 1435,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
  },
  {
   "function": "func_80005DF0",
@@ -28569,15 +28492,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c60ac7c192015e884f0d09464eb20d352df78b6f6a98f4e1598c88a0fc1db63"
  },
  {
-  "function": "func_8001AF4C",
-  "text": "Profile probe: this saved C scores 560 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328904.275249,
-  "score_before": 925,
-  "score_after": 560,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
- },
- {
   "function": "func_80025D00",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7546 under ido-5.3 -g3 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 9946 under its own settings (the saved C: 3167); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30285,15 +30199,6 @@
   "score_before": 87,
   "score_after": 87,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
- },
- {
-  "function": "func_8001AF4C",
-  "text": "App saved 925\u2192685 (attempt 395136999660) under IDO 5.3 -O2 -mips1. The new typed state and actual helper signatures preserve the two callback paths. The final valid C shift count is (index + 31U) & 31U, matching the five low bits consumed by target srav for all u16 values. The selected low bit also agrees with unsigned right shift of a sign-extended flags word, checked across every signed halfword and legal shift. The table address is formed in 32-bit integer arithmetic from mapped base D_8015FD50 plus twice the index minus two, preserving native address without a potentially negative array subscript. No one-based range invariant assumed.\n\nThe typed C with the old signed one-based subscript scored 340 but does not handle index 0 in the C array model. Explicit mapped start D_8015FD4E scored 740 with the implicit event OR, while the full-address integer form scored 685. The saved code preserves native lhu for the event flag index by letting conversion occur at the byte store. Remaining differences are an extra addiu for the table offset instead of folded -2 memory offsets, the extra valid shift-count andi, and 37 register allocations. No change to the compiler profile.",
-  "by": "manual-c263096455ba4149",
-  "created_at": 1798341402.456155,
-  "score_before": 925,
-  "score_after": 685,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
  },
  {
   "function": "func_80040560",
@@ -33425,15 +33330,6 @@
   "created_at": 1798359300.580736,
   "score_before": 6234,
   "score_after": 6234
- },
- {
-  "function": "func_8001AF4C",
-  "text": "R100 verified active IDO 5.3 -O2 -mips1 save 685\u219225 (attempt 395136999972). Proved owner index is 1 or 2: producers 800135AC/80013730/80013A00/80013B54 set 1 and 80013898/80013C8C set 2, all install 80013DC4. Named route 13DC4\u21921A438\u21921A484\u21921A514\u21921AA90\u21921AEF8\u21921AF4C and return to 1AA90 preserve index. Audited 84 native direct call bodies for overlapping stores; potential +0x20 writes belong to auxiliary render/transform workspaces, including 16C6C via the owner+0x120 pointer. D_8015FD50 linked size is four bytes with next object D_8015FD54. Use genuine s16[2] and index-1, so target signed-halfword load/store behavior no longer needs integer address projection. Shift by idx-1 is C-defined with these bounds; IDO still emits native addiu +0x1F\u2192srav. Table-only 140, safe count alone 585, both 40, then name signed flag in last block for 25. Direct child plus named flag and s16 flag tie 25; named index (either order), shifted result, or masked result 205. Unsigned table 240, separate table pointer 585. All 81 instructions in both; only five register choices in final flag test remain. Helper prototypes, reads, writes and callback order unchanged.",
-  "by": "manual-d9e1b0025ebb429f",
-  "created_at": 1798359324.114527,
-  "score_before": 685,
-  "score_after": 25,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
  },
  {
   "function": "func_80007084",
@@ -36585,22 +36481,6 @@
   "score_after": 10
  },
  {
-  "function": "func_8001AF4C",
-  "text": "R188 IDO 5.3 -O2 -mips1 canonical 25 verified. Four token-identical physical layouts around final flags test each compile to the same instructions and score 25: combine flags initializer with guard, combine guard with callback store, break before right shift and mask, or break before index subtraction. Retained proven slots 1/2 and original reads/writes/callback selection. No save or profile change.",
-  "by": "manual-e2a736b78ed440cb",
-  "created_at": 1798386644.749231,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "func_8001AF4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-e2a736b78ed440cb",
-  "created_at": 1798386644.877764,
-  "score_before": 25,
-  "score_after": 25
- },
- {
   "function": "func_80021F84",
   "text": "R358 active IDO 5.3 -O2 -mips1 baseline 120; joining the existing table aggregate assignment and immediately following formatter call onto one physical source line, preserving preprocessing tokens and native copy-before-call effects, also scores 120 (24 register rows). No save; inherited selector range remains unproved.",
   "by": "manual-2232cc44d79b4d74",
@@ -37202,14 +37082,6 @@
   "created_at": 1798388898.830134,
   "score_before": 415,
   "score_after": 415
- },
- {
-  "function": "func_8001AF4C",
-  "text": "R177 active IDO 5.3 -O2 -mips1 canonical 25. At final join native 8001B050 captures owner, 8001B058 reads index, 8001B060 reads flags, and 8001B07C conditionally publishes callback through same owner. Scoped owner snapshot ties 25; reuse of dead same-type current local 110; explicit captured owner with native index-before-flags 205. All capture owner afresh after branch callbacks and preserve one-based index domain 1/2, exact flags test and all stores/calls. No source/profile change.",
-  "by": "manual-923cc8038d0b40b1",
-  "created_at": 1798388936.029363,
-  "score_before": 25,
-  "score_after": 25
  },
  {
   "function": "func_80025D00",
@@ -42205,6 +42077,134 @@
   "text": "Active IDO 5.3 -O2 -mips1 rechecked 25 for canonical. Stage the native owner index load before the signed flag load with index as its own u16 local: 45. Use a single owner snapshot for index and callback on that no-call path: 50, also 50 if shift count is assigned separately after flags. Same branch semantics and defined count 0/1 from immutable owner index 1/2. These forms increase register rows from five to nine or ten; no save or profile change.",
   "by": "manual-fa41298492044913",
   "created_at": 1798376809.325569,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2450 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 2805 under its own settings (the saved C: 2545); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950062.3748631,
+  "score_before": 2545,
+  "score_after": 2450,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: score 1435 (82.3%); all instructions are present, only registers and order differ (47 regalloc, 7 reordered). Plain C: D_800DB5D4 = *(u8**)(D_800DB5D0+0xC); func_80015548(); *(u16*)(D_800DB5D0+0x15A) = *(u16*)(D_800DB5D4+0x16A); sub = *(u8**)(D_800DB5D4+0xC); if (*(u8*)(sub+0x123)) { idx = *(u16*)(D_800DB5D0+0x22); D_8015FD50[idx-1] |= 0x8000; *(void**)(D_800DB5D4+0x18) = func_8002B1B4; D_8015FC30 |= 0x4000; *(void**)D_800DB5D0 = func_8001AC8C; } else if (func_8001A568(...)) { obj = *(u8**)(D_800DB5D4+0xC); *(u8*)(obj+0x121) |= idx; D_8015FC30 &= ~idx; } tail: if (((s16)D_8015FC30 >> (idx+0x1F)) & 1) *(void**)D_800DB5D0 = func_8001AA90. Not tried: the target computes the D_8015FD50 lui before the lw of sub. Next step: use a local for the D_800DB5D0 base (target reloads it through $v1 each time) and write the first if-branch with the idx read before the D_8015FD50 access.",
+  "by": "claude-haiku-178",
+  "created_at": 1798051288.819711,
+  "score_before": 2545,
+  "score_after": 2545
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler, not recorded) the handoff C scores 1435 (82.3%). All instructions present; 47 register rows, 7 reordered. The target reloads the global D_800DB5D0 (lui/addiu v1 + lw) before each access, including after the branch. Our compile hoists it once into $a3 and reuses it, which is the source of most register rows. Also the target loads the D_8015FD50 base (lui t6) before the sub-object pointer. Next step: make each D_800DB5D0 access a fresh read after a store to D_800DB5D4 (or split the body into the two branches with their own reads of D_800DB5D0), then check the register rows again.",
+  "by": "claude-haiku-179",
+  "created_at": 1798057826.826303,
+  "score_before": 2545,
+  "score_after": 2545
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the handoff C reproduces at 1435 (82.3%), not matched. Structure is all present; the target's remaining differences are 47 register rows and 7 reorders. Tried: volatile-qualified access to D_800DB5D0 (to force a reload per access, like the target's lui/addiu/lw before each use): 1890, worse (the extra loads land in the wrong places and the target's reload pattern is not reproduced). The target reloads D_800DB5D0 after func_80015548 and before each store block; ours hoists it into $a3. Next step: untested. Try leaving the global unhoisted by reading it only once per branch (separate statements in each arm, no shared local), and check whether the D_8015FC30 address materialization order (target: lui after the sh of 0x15a) can be matched by moving the D_8015FC30 use into the else arm.",
+  "by": "claude-haiku-178",
+  "created_at": 1798060241.616509,
+  "score_before": 2545,
+  "score_after": 2545
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "Profile probe: the attempt kept under another profile scores 1435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 2545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127478.405719,
+  "score_before": 2545,
+  "score_after": 1435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the handoff C scores 1435 (82.3%). Frame and branch structure match; the 47 remaining rows are register assignment (for example the D_800DB5D0 address goes to a3 where the target uses v1, and the sub/obj pointer load uses v0 where the target uses t1). Reordering the locals (idx/sub/obj) gives the same 1435, so declaration order alone does not change the allocation. Also off: the target places `lui a1,%hi(D_8015FC30)` before the func_8001A568 call's arguments and branches to .L104 where mine goes to .L110 (the else-if join). Next step: try the else-if as a nested if (not else-if) so the join block moves, and write the D_800DB5D0 reads through one local pointer taken at the top, then compare the register rows again.",
+  "by": "claude-haiku-178",
+  "created_at": 1798153171.090455,
+  "score_before": 2545,
+  "score_after": 2545
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "Not matched. try_compiler ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul on the handoff C: 1435 (82.3%), 47 regalloc, 7 reordered, 2 operand, 2 extra, 1 missing. Frame and branch shape match the target; the diff is register choice. Target takes the address of D_800DB5D0 with lui $v1 + addiu $v1 and reloads through ($v1), and loads D_8015FD50 with lui $t6. Mine uses $a3/$t4 for those. try_local_repairs (run under the function's own profile, baseline 2805) found no gain worth taking: best variant 3 (extern u8 D_8015FD50[]) scored 2655 there, which is not under ido-5.3, so it was not checked under ido-5.3. Next step: under ido-5.3 try the handoff C with `extern u8 D_8015FD50[]` and the `D_800DB5D0` address taken through a local `void **base = (void **)&D_800DB5D0;` so the lui/addiu pair lands in $v1, then compare regalloc rows.",
+  "by": "claude-haiku-179",
+  "created_at": 1798153782.735188,
+  "score_before": 2545,
+  "score_after": 2545,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "Profile probe: the attempt kept under another profile scores 1435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 2545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288465.8467462,
+  "score_before": 2545,
+  "score_after": 1435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "Profile probe: the attempt kept under another profile scores 1435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 1965 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304736.729331,
+  "score_before": 1965,
+  "score_after": 1435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "Profile probe: this saved C scores 560 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328904.275249,
+  "score_before": 925,
+  "score_after": 560,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "App saved 925\u2192685 (attempt 395136999660) under IDO 5.3 -O2 -mips1. The new typed state and actual helper signatures preserve the two callback paths. The final valid C shift count is (index + 31U) & 31U, matching the five low bits consumed by target srav for all u16 values. The selected low bit also agrees with unsigned right shift of a sign-extended flags word, checked across every signed halfword and legal shift. The table address is formed in 32-bit integer arithmetic from mapped base D_8015FD50 plus twice the index minus two, preserving native address without a potentially negative array subscript. No one-based range invariant assumed.\n\nThe typed C with the old signed one-based subscript scored 340 but does not handle index 0 in the C array model. Explicit mapped start D_8015FD4E scored 740 with the implicit event OR, while the full-address integer form scored 685. The saved code preserves native lhu for the event flag index by letting conversion occur at the byte store. Remaining differences are an extra addiu for the table offset instead of folded -2 memory offsets, the extra valid shift-count andi, and 37 register allocations. No change to the compiler profile.",
+  "by": "manual-c263096455ba4149",
+  "created_at": 1798341402.456155,
+  "score_before": 925,
+  "score_after": 685,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "R100 verified active IDO 5.3 -O2 -mips1 save 685\u219225 (attempt 395136999972). Proved owner index is 1 or 2: producers 800135AC/80013730/80013A00/80013B54 set 1 and 80013898/80013C8C set 2, all install 80013DC4. Named route 13DC4\u21921A438\u21921A484\u21921A514\u21921AA90\u21921AEF8\u21921AF4C and return to 1AA90 preserve index. Audited 84 native direct call bodies for overlapping stores; potential +0x20 writes belong to auxiliary render/transform workspaces, including 16C6C via the owner+0x120 pointer. D_8015FD50 linked size is four bytes with next object D_8015FD54. Use genuine s16[2] and index-1, so target signed-halfword load/store behavior no longer needs integer address projection. Shift by idx-1 is C-defined with these bounds; IDO still emits native addiu +0x1F\u2192srav. Table-only 140, safe count alone 585, both 40, then name signed flag in last block for 25. Direct child plus named flag and s16 flag tie 25; named index (either order), shifted result, or masked result 205. Unsigned table 240, separate table pointer 585. All 81 instructions in both; only five register choices in final flag test remain. Helper prototypes, reads, writes and callback order unchanged.",
+  "by": "manual-d9e1b0025ebb429f",
+  "created_at": 1798359324.114527,
+  "score_before": 685,
+  "score_after": 25,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9060803322ed3449895cfdafa118caca4377d0f053972b711b96b31c3efc844"
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "R188 IDO 5.3 -O2 -mips1 canonical 25 verified. Four token-identical physical layouts around final flags test each compile to the same instructions and score 25: combine flags initializer with guard, combine guard with callback store, break before right shift and mask, or break before index subtraction. Retained proven slots 1/2 and original reads/writes/callback selection. No save or profile change.",
+  "by": "manual-e2a736b78ed440cb",
+  "created_at": 1798386644.749231,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-e2a736b78ed440cb",
+  "created_at": 1798386644.877764,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_8001AF4C",
+  "text": "R177 active IDO 5.3 -O2 -mips1 canonical 25. At final join native 8001B050 captures owner, 8001B058 reads index, 8001B060 reads flags, and 8001B07C conditionally publishes callback through same owner. Scoped owner snapshot ties 25; reuse of dead same-type current local 110; explicit captured owner with native index-before-flags 205. All capture owner afresh after branch callbacks and preserve one-based index domain 1/2, exact flags test and all stores/calls. No source/profile change.",
+  "by": "manual-923cc8038d0b40b1",
+  "created_at": 1798388936.029363,
   "score_before": 25,
   "score_after": 25
  }
