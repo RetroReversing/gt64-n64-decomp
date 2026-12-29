@@ -22,7 +22,7 @@ void func_80034EBC(void *, u16);
 void func_80035174(void *, u16);
 
 void func_80034A7C(void *context) {
-    u16 index;
+    s32 index;
 
     D_800DB5D4 = D_800DB5D0->active;
     index = D_800DB5D4->index;
