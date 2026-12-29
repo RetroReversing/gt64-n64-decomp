@@ -41137,5 +41137,23 @@
   "created_at": 1798527645.545289,
   "score_before": 290,
   "score_after": 290
+ },
+ {
+  "function": "func_801B957C",
+  "text": "R289 ordinary simulated race timing ABI fidelity correction. The SDK guRandom at 80048F80 is signed int(void). Preserve the O32 modulo-32-bit clock addition at 801B96F8 using unsigned operands, followed by the same signed word interpretation and signed remainder at 801B9830\u201338. Active baseline and isolated candidate both score 806 with all 229 raw rows and code digest 9a82a79cc28e0cd8 identical. Inherited float-to-u32 input range and table selector/record domains remain open. No compiler setting or other source changes.\n(The best attempt is now C that does what the game does, score 806: the lower-scoring C before it doesn't.)",
+  "by": "manual-d4b98eab638b41bb",
+  "created_at": 1798527742.612611,
+  "score_before": 806,
+  "score_after": 806,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ce201d2fc7762079b64bf7aeeb167dc676141b8e28fb2ca3d163c4f29bfe8be"
+ },
+ {
+  "function": "func_801BFD9C",
+  "text": "Exact under IDO 5.3 -O2 -mips1; shared S0/S1 owner declaration follows matched immediate publisher 801BFCE0. Native stores sequence 0x100 and sets the refresh flag before matched 8000DEA8, then invokes 8000BFFC. The helper selects D_8008E650[group][sequence]: metadata shows only group rows 16 through 18 are physically large enough for sequence 0x100, while upstream descriptor/locale production and owner lifetime remain inherited assumptions. No descriptor or payload content was inspected.",
+  "by": "manual-e619a9c28b4142df",
+  "created_at": 1798527993.423169,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4276a62c77123ef954534713203e11f432436aa0aed6b5e58e0599cb25307145"
  }
 ]

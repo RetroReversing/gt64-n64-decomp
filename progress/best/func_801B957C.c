@@ -15,7 +15,7 @@ extern u32 D_8015FD24;
 extern s16 D_8015FD20;
 extern s16 D_8015FD1E;
 extern f64 D_801CB098;
-u32 guRandom(void);
+s32 guRandom(void);
 
 void func_801B957C(void) {
     s32 i;
@@ -42,7 +42,7 @@ void func_801B957C(void) {
         if (j < D_8015FC38) {
         dbase = (f32) base;
         do {
-            t = guRandom() + D_800E8830;
+            t = (s32)((u32)guRandom() + (u32)D_800E8830);
             if (!(t & 4)) {
                 r = rate + (f32) (t & 3) / 100.0;
             } else {
