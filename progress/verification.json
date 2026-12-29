@@ -138530,6 +138530,92 @@
    "vram": 2147691524,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_8002A370": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "04046db7509222d4da3dff6c4d00d6b8f58597afeb816b0e722bc474f9c40f19",
+   "recorded_at": 1798556876.220215,
+   "attempt_id": 395137000594,
+   "source_sha256": "8a9f696c8f792f390739e08e0661294fab005edaa5710435a5be3a5fcdeb8620",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "4820581b104a6befb7931e6cc55b3764cba93c6094d5abb49999cd5292e5bbd9",
+   "relocations_sha256": "448d3e68632f9103dd93b030aded02669bfa7cfa9ae7cc84f6c50daab0bf898b",
+   "vram": 2147656560,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -140101,7 +140187,8 @@
   "131393ce5e564f14db4e0bbbb1d6b03bbfe6bb0f17389a424bbf0c2e8858a1af": "#define FLD(p, t, o) (*(t *)((u8 *)(p) + (o)))\nf64 func_800301D0(f64, u16, u16, u16);\nf64 func_80033530(f64, f64, f64, s32);\n\nvoid func_800302A4(u8 *arg0) {\n    f64 final_prod;\n    f64 numerator;\n    f64 divisor;\n    f64 base;\n    f64 sp70;\n    f64 term_a;\n    f64 term_b;\n    f64 term_c;\n    f64 scale;\n    f64 result;\n    u8 *params;\n    u8 *indices;\n    u8 *output;\n    f64 interp_in;\n\n    output = arg0 + 0x08;\n    params = FLD(arg0, u8 *, 4);\n    numerator = (f64)FLD(params, f32, 8);\n    divisor = (f64)FLD(params, f32, 4);\n    base = (f64)FLD(params, f32, 0x0C);\n    interp_in = FLD(arg0, f64, 0x1F0);\n    term_a = FLD(arg0, f64, 0x1F8);\n    term_b = FLD(arg0, f64, 0x170);\n    term_c = FLD(arg0, f64, 0x1C0);\n    indices = FLD(arg0, u8 *, 0);\n    scale = FLD(arg0, f64, 0xA8);\n    sp70 = func_800301D0(interp_in, FLD(indices, u16, 0xC), FLD(indices, u16, 0xE), 0);\n    result = base;\n    result += ((term_a + sp70) * term_c);\n    result += (-(term_b * numerator)) / divisor;\n    result = func_80033530(result, FLD(output, f64, 0x18), base, FLD(FLD(arg0, u8 *, 0), u16, 0x08));\n    FLD(output, f64, 0x18) = result;\n    FLD(output, f64, 0xA0) = scale;\n    final_prod = result * scale;\n    FLD(output, f64, 0x20) = final_prod;\n}\n",
   "b3b0b1a3a01607c16365f177c962eff242e4898d6f6cd829b92bad7e96a014b8": "#define FLD(p, t, o) (*(t *)((u8 *)(p) + (o)))\nf64 func_800301D0(f64, u16, u16, u16);\nf64 func_80033530(f64, f64, f64, s32);\nvoid func_800303FC(u8 *arg0) {\n    f64 final_prod;\n    f64 numerator;\n    f64 divisor;\n    f64 base;\n    f64 sp70;\n    f64 term_a;\n    f64 term_b;\n    f64 term_c;\n    f64 scale;\n    f64 result;\n    u8 *params;\n    u8 *indices;\n    u8 *output;\n    f64 interp_in;\n\n    output = arg0 + 0xB0;\n    params = FLD(arg0, u8 *, 4);\n    numerator = (f64)FLD(params, f32, 8);\n    divisor = (f64)FLD(params, f32, 4);\n    base = (f64)FLD(params, f32, 0x10);\n    interp_in = FLD(arg0, f64, 0x1F0);\n    term_a = FLD(arg0, f64, 0x1F8);\n    term_b = FLD(arg0, f64, 0x170);\n    term_c = FLD(arg0, f64, 0x1C8);\n    indices = FLD(arg0, u8 *, 0);\n    scale = FLD(arg0, f64, 0x150);\n    sp70 = func_800301D0(interp_in, FLD(indices, u16, 0xC), FLD(indices, u16, 0xE), 1);\n    result = base;\n    result += ((term_a + sp70) * term_c);\n    result += (term_b * numerator) / divisor;\n    result = func_80033530(result, FLD(output, f64, 0x18), base, FLD(FLD(arg0, u8 *, 0), u16, 0xA));\n    FLD(output, f64, 0x18) = result;\n    FLD(output, f64, 0xA0) = scale;\n    final_prod = result * scale;\n    FLD(output, f64, 0x20) = final_prod;\n}\n",
   "0def868f98d789027aa8c5a76eff5b408491d6d34b24c62027464b97479325b5": "#define ABS(x) ((x) < 0.0f ? -(x) : (x))\n\ntypedef struct {\n    u16 buttons;\n    s8 stickX;\n    s8 stickY;\n    u16 pad4;\n} CtrlPad;\n\ntypedef struct {\n    s16 btnA;\n    s16 btnB;\n    s16 btnC;\n    u16 pad6;\n    f32 steer;\n    f32 steerDiff;\n    u16 pad10;\n    s16 state;\n} InputState;\n\nf32 func_8004FD40(f32);\nf64 func_800348FC(f64, f64);\n\nextern f32 D_80092BA0[];\nextern f64 D_800AB750;\nextern f64 D_800AB758;\nextern f64 D_800AB760;\nextern f64 D_800AB768;\nextern u8 *D_800DB5D0;\nextern s16 D_800E884C;\nextern u8 D_800F1420[];\nextern s16 D_8015FC30;\nextern u8 D_801626F2;\n\nvoid func_80033050(InputState *arg0, s32 arg1, s32 arg2) {\n    CtrlPad *pad = (CtrlPad *)(D_800F1420 + arg1 * 6);\n    f32 steer;\n    f32 t;\n\n    if (pad->buttons & 0x8000) {\n        arg0->btnA = 0x100;\n    } else {\n        arg0->btnA = 0;\n    }\n    if (pad->buttons & 0x4000) {\n        arg0->btnC = 0x100;\n    } else {\n        arg0->btnC = 0;\n    }\n    if (pad->buttons & 0x10) {\n        arg0->btnB = 0x100;\n    } else if (pad->buttons & 0x2020) {\n        arg0->btnB = -0x100;\n    } else {\n        arg0->btnB = 0;\n    }\n\n    steer = pad->stickX;\n    if (pad->buttons & 0x100) {\n        steer = 100.0f;\n    } else if (pad->buttons & 0x200) {\n        steer = -100.0f;\n    }\n\n    t = ABS(steer);\n    if ((f64)t < 4.0) {\n        steer = 0.0f;\n    } else {\n        steer -= (steer >= 0.0f) ? 4 : -4;\n    }\n\n    t = ABS(steer);\n    if (D_800AB750 < (f64)t) {\n        steer = (steer >= 0.0f) ? D_800AB750 : D_800AB758;\n    }\n\n    steer = (f32)((f64)steer * D_800AB760);\n    steer = func_8004FD40((f32)((f64)(steer / 180.0f) * D_800AB768));\n    if (steer >= 0.0f) { t = ABS(steer); steer = -t; } else { t = ABS(steer); steer = t; }\n\n    arg0->steerDiff = steer - arg0->steer;\n    arg0->steer += arg0->steerDiff * D_80092BA0[arg2];\n    arg0->steer = func_800348FC(arg0->steer, ABS(steer));\n\n    if (!(D_801626F2 & 1)) {\n        if (pad->buttons & 8) {\n            if (arg0->state & 0x8000) {\n                arg0->state = 1;\n            } else {\n                arg0->state = 0;\n            }\n        } else if (pad->buttons & 4) {\n            if (arg0->state & 0x8000) {\n                arg0->state = 2;\n            } else {\n                arg0->state = 0;\n            }\n        } else if (pad->buttons & 1) {\n            if (D_800E884C < 8 && !(D_8015FC30 & 0x2000)) {\n                *(s32 *)(D_800DB5D0 + 0x170) |= 0x4000;\n            }\n            if (arg0->state & 0x8000) {\n                if (D_800E884C >= 8) {\n                    arg0->state = 3;\n                }\n            } else {\n                arg0->state = 0;\n            }\n        } else if (pad->buttons & 2) {\n            if (D_800E884C < 8 && !(D_8015FC30 & 0x2000)) {\n                *(s32 *)(D_800DB5D0 + 0x170) |= 0x4000;\n            }\n        } else {\n            arg0->state = -0x8000;\n            *(s32 *)(D_800DB5D0 + 0x170) &= ~0x4000;\n        }\n    }\n}\n",
-  "7f094150ef91d39ca3bb8f1aae9f2b6fef1f34697184e8bf75ffd77d0e3fc573": "f64 func_8002FBE0(f64, f64);\nvoid *func_80031B90(s16);\nvoid func_80032598(u8 *);\nvoid func_800326EC(void);\nvoid func_80034A10(void **, f32, f32, s32);\nvoid func_8003AC24(void *);\nvoid func_8003B930(u8 *);\ntypedef struct SceneGroup SceneGroup;\nvoid func_8003CCCC(SceneGroup *, u16);\nvoid func_8003CF70(void *);\nf32 func_8004FD40(f32);\nextern void *D_800DB5D0;\ntypedef struct {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n} D_801608E0_rec;\nextern D_801608E0_rec D_801608E0[2];\n\nvoid func_80032C04(void) {\n    void *saved;\n    void *s0;\n    u8 *var_s2;\n    u8 *end;\n    void *temp_v0;\n    s32 v;\n    s32 v_b1;\n    f32 one;\n    f32 fifty;\n    f32 deg;\n    f64 pi;\n    f64 k;\n\n    one = 1.0f;\n    fifty = 50.0f;\n    deg = 180.0f;\n    pi = 3.141592653589793;\n    k = 5.5;\n    saved = D_800DB5D0;\n    end = (u8 *)&D_801608E0 + sizeof(D_801608E0); var_s2 = (u8 *)&D_801608E0;\n    do {\n        {\n            temp_v0 = (void *)(u32)*(s32 *)var_s2;\n            if (temp_v0 != NULL) {\n                D_800DB5D0 = temp_v0;\n                s0 = func_80031B90(*(s16 *)((char *)D_800DB5D0 + 0x22));\n                v = *(s32 *)((char *)D_800DB5D0 + 0x170);\n                if ((v & 3) && (v & 0x10000000)) {\n                    func_8003B930(s0);\n                }\n                func_8003AC24(s0);\n                func_800326EC();\n                v_b1 = *(s32 *)((char *)D_800DB5D0 + 0x170);\n                if (v_b1 & 0x20000000) {\n                    func_8003CF70(s0);\n                    if (*(s32 *)((char *)D_800DB5D0 + 0x170) & 4) {\n                        func_8003CCCC((SceneGroup *)s0, 1);\n                    }\n                } else if (v_b1 & 4) {\n                    func_8003CCCC((SceneGroup *)s0, 0);\n                }\n                *(f64 *)((char *)D_800DB5D0 + 0x48) = *(f64 *)((char *)D_800DB5D0 + 0x138) + k;\n                if (*(s32 *)((char *)D_800DB5D0 + 0x170) & 3) {\n                    f32 weight;\n\n                    func_80032598(s0);\n                    weight = func_8004FD40((f32)((f64)((f32)func_8002FBE0(\n                            *(f64 *)((char *)s0 + 0x3C0), *(f64 *)((char *)s0 + 0x3B8)) / deg) * pi))\n                        * fifty * one;\n                    func_80034A10((void **)s0, (f32)*(f64 *)((char *)s0 + 0x3B8),\n                            (f32)(*(f64 *)((char *)s0 + 0x3C0) + (f64)weight), -1);\n                }\n            }\n            var_s2 += sizeof(s32);\n        }\n    } while (var_s2 != end);\n    D_800DB5D0 = saved;\n}\n"
+  "7f094150ef91d39ca3bb8f1aae9f2b6fef1f34697184e8bf75ffd77d0e3fc573": "f64 func_8002FBE0(f64, f64);\nvoid *func_80031B90(s16);\nvoid func_80032598(u8 *);\nvoid func_800326EC(void);\nvoid func_80034A10(void **, f32, f32, s32);\nvoid func_8003AC24(void *);\nvoid func_8003B930(u8 *);\ntypedef struct SceneGroup SceneGroup;\nvoid func_8003CCCC(SceneGroup *, u16);\nvoid func_8003CF70(void *);\nf32 func_8004FD40(f32);\nextern void *D_800DB5D0;\ntypedef struct {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n    s32 unkC;\n} D_801608E0_rec;\nextern D_801608E0_rec D_801608E0[2];\n\nvoid func_80032C04(void) {\n    void *saved;\n    void *s0;\n    u8 *var_s2;\n    u8 *end;\n    void *temp_v0;\n    s32 v;\n    s32 v_b1;\n    f32 one;\n    f32 fifty;\n    f32 deg;\n    f64 pi;\n    f64 k;\n\n    one = 1.0f;\n    fifty = 50.0f;\n    deg = 180.0f;\n    pi = 3.141592653589793;\n    k = 5.5;\n    saved = D_800DB5D0;\n    end = (u8 *)&D_801608E0 + sizeof(D_801608E0); var_s2 = (u8 *)&D_801608E0;\n    do {\n        {\n            temp_v0 = (void *)(u32)*(s32 *)var_s2;\n            if (temp_v0 != NULL) {\n                D_800DB5D0 = temp_v0;\n                s0 = func_80031B90(*(s16 *)((char *)D_800DB5D0 + 0x22));\n                v = *(s32 *)((char *)D_800DB5D0 + 0x170);\n                if ((v & 3) && (v & 0x10000000)) {\n                    func_8003B930(s0);\n                }\n                func_8003AC24(s0);\n                func_800326EC();\n                v_b1 = *(s32 *)((char *)D_800DB5D0 + 0x170);\n                if (v_b1 & 0x20000000) {\n                    func_8003CF70(s0);\n                    if (*(s32 *)((char *)D_800DB5D0 + 0x170) & 4) {\n                        func_8003CCCC((SceneGroup *)s0, 1);\n                    }\n                } else if (v_b1 & 4) {\n                    func_8003CCCC((SceneGroup *)s0, 0);\n                }\n                *(f64 *)((char *)D_800DB5D0 + 0x48) = *(f64 *)((char *)D_800DB5D0 + 0x138) + k;\n                if (*(s32 *)((char *)D_800DB5D0 + 0x170) & 3) {\n                    f32 weight;\n\n                    func_80032598(s0);\n                    weight = func_8004FD40((f32)((f64)((f32)func_8002FBE0(\n                            *(f64 *)((char *)s0 + 0x3C0), *(f64 *)((char *)s0 + 0x3B8)) / deg) * pi))\n                        * fifty * one;\n                    func_80034A10((void **)s0, (f32)*(f64 *)((char *)s0 + 0x3B8),\n                            (f32)(*(f64 *)((char *)s0 + 0x3C0) + (f64)weight), -1);\n                }\n            }\n            var_s2 += sizeof(s32);\n        }\n    } while (var_s2 != end);\n    D_800DB5D0 = saved;\n}\n",
+  "8a9f696c8f792f390739e08e0661294fab005edaa5710435a5be3a5fcdeb8620": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n/* its saved C fitted to the target by autopilot */\n/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */\n\ns32 func_80026DEC(void *, u16);\ns32 func_800276E4();\ns32 func_80028604();\ns32 func_80031B90();\nextern f64 D_800AB200;\nextern f64 D_800AB208;\nextern void *D_800DB5D0;\nextern u8 D_801626B0[];\nextern char D_80162758[];\nextern s32 func_8002A4B8;\n\nvoid func_8002A370(void) {\n    void *temp_s0;\n    s32 temp_a2;\n\n    temp_s0 = M2C_FIELD(D_800DB5D0, u16 *, 0x22) * 0xA8 - 0xA8 + D_80162758;\n    temp_a2 = 1U << (M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1);\n    if ((f64) M2C_FIELD(temp_s0, f32 *, 0x54) < D_800AB200) {\n        M2C_FIELD(temp_s0, f32 *, 0x54) = (f32) ((f64) M2C_FIELD(temp_s0, f32 *, 0x54) + D_800AB208);\n    }\n    func_80026DEC(temp_s0, M2C_FIELD(temp_s0, u16 *, 0xC));\n    if (func_800276E4(temp_s0) < 0) {\n        D_801626B0[M2C_FIELD(temp_s0, u16 *, 0xA)] &= ~temp_a2;\n        M2C_FIELD(D_800DB5D0, s32 **, 0) = &func_8002A4B8;\n    } else {\n        D_801626B0[M2C_FIELD(temp_s0, u16 *, 0xA)] &= ~temp_a2;\n        D_801626B0[M2C_FIELD(temp_s0, u16 *, 0xC)] |= temp_a2;\n    }\n    func_80028604(temp_s0, func_80031B90(M2C_FIELD(D_800DB5D0, s16 *, 0x22)));\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

@@ -4793,15 +4793,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ea869b1842554451d24d23c1e1d4a6ce8d1176c10ee95a7e901e9de8cc28b73f"
  },
  {
-  "function": "func_8002A370",
-  "text": "Profile probe: this saved C scores 1152 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950065.591647,
-  "score_before": 3482,
-  "score_after": 1152,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
- },
- {
   "function": "func_800247FC",
   "text": "Profile probe: this saved C scores 2080 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2970 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10076,15 +10067,6 @@
   "score_before": 4090,
   "score_after": 3075,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ea869b1842554451d24d23c1e1d4a6ce8d1176c10ee95a7e901e9de8cc28b73f"
- },
- {
-  "function": "func_8002A370",
-  "text": "Not matched. Target frame is 0x28 (saves ra, s0); ido-7.1 candidates gave 5795 (frame 0x40, extra temps) and the saved m2c draft scores 3482. try_compiler with ido-5.3 -O2 -mips1 on the saved draft gives 1152 (closest); a cleaned Slot/Ctl-struct version gives 1242 under the same flags. Pointer forms (idx*0xA8-0xA8 + base, (idx-1)*0xA8 + base) make no difference: the compiler folds them. Remaining diffs: target computes bit = 1 << (idx+31) before the float compare branch (sllv before bc1f), loads the double constants as two lwc1 each, and keeps idx in $v0 rather than $a3.",
-  "by": "claude-haiku-178",
-  "created_at": 1798051403.187572,
-  "score_before": 3482,
-  "score_after": 3482,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
  },
  {
   "function": "func_80036404",
@@ -18105,15 +18087,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b4739446f65a25bca665bba48a67fc6ef9486eeaa63d73f2d9da2ca4fa7c52f2"
  },
  {
-  "function": "func_8002A370",
-  "text": "Profile probe: this saved C scores 1152 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 3482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127480.94543,
-  "score_before": 3482,
-  "score_after": 1152,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
- },
- {
   "function": "func_80042944",
   "text": "Profile probe: this saved C scores 1644 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 2979 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22602,15 +22575,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2a56011c63a476c6abff325801047e5b7b217d177691c56debaf759a194072cd"
  },
  {
-  "function": "func_8002A370",
-  "text": "Profile probe: this saved C scores 1152 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 3482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288469.699615,
-  "score_before": 3482,
-  "score_after": 1152,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
- },
- {
   "function": "func_801A4218",
   "text": "Profile probe: this saved C scores 3585 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 4520 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25446,15 +25410,6 @@
   "score_before": 2685,
   "score_after": 1041,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2a56011c63a476c6abff325801047e5b7b217d177691c56debaf759a194072cd"
- },
- {
-  "function": "func_8002A370",
-  "text": "Profile probe: this saved C scores 1152 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 3482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304749.846623,
-  "score_before": 3482,
-  "score_after": 1152,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
  },
  {
   "function": "func_80020938",
@@ -29962,14 +29917,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1efc3f0baa4bf6fbb1847b0b079bb491b62f14a9d150f3da712d6d4451d60619"
  },
  {
-  "function": "func_8002A370",
-  "text": "Saved 644 contains undefined signed 1 << (u16 index + 31); target MIPS variable shift masks count. All-family proof 644 to 502 retains undefined shift and changes load repetition/prototypes; not submitted. Defined unsigned masked shift on proof scored 687 under same IDO 5.3 O2 mips1; no safe improvement. Verify callee signatures and read order in any follow-up.",
-  "by": "manual-0794b7ea21054c9e",
-  "created_at": 1798338304.147313,
-  "score_before": 644,
-  "score_after": 644
- },
- {
   "function": "func_801A9CC0",
   "text": "Saved 1345\u2192785\u2192140 replacing absolute 0x80162CA0 reads with linked symbol in both branches; staged signed 0x80162CE0 load in temp_v0 gave 10. Two remaining register rows: target lh/addiu use t6, candidate v0. Distinct local for value also scored 10. Existing draft has pointer/integer warnings and one numeric overlay read; standalone export requires symbol cleanup.",
   "by": "manual-a280b94df4de4c67",
@@ -32341,14 +32288,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fe9d3c0fe93d8608981c8cd3b769669076b1124ca4d637781133fdd16e3925b6"
  },
  {
-  "function": "func_8002A370",
-  "text": "Retrieve official typed diagnostic 1b8183ec45022fdf0a5a (1717, current IDO 5.3 -O2 -mips1). Preserves 0xA8 motion record stride, ordinary caller contract of valid one-based record index, exact native masked shift for all counts, u8 table updates, f64 add with f32 publication, and verified two-arg 80026DEC and pointer-return 80031B90. Native 80026DEC overwrites a2 immediately, so the wanted mask lives across the two calls via spill and is not an argument. The candidate instead spills the selector and recomputes mask, grows frame 0x28 to 0x48 and folds record byte bias differently. Pointer/mask aggregates and named call operands tie 1717, register qualifiers and signed bias tie 1719; alternate 7.1 MIPS I also 1719. Saved 644 retains reported undefined shift and wrong ABI. No profile/source change.",
-  "by": "manual-f57ca4e1a6464166",
-  "created_at": 1798354396.648992,
-  "score_before": 644,
-  "score_after": 644
- },
- {
   "function": "func_800157A8",
   "text": "Targeted ido_spill_home_order declaration-only pass on saved 375 produced zero children. Inherited index and progress table domains remain unproved; caller 80015940 passes owner u16\u22121 and child u16 directly. No source/profile change.",
   "by": "manual-0c6ad578946d43ee",
@@ -33815,14 +33754,6 @@
   "score_before": 505,
   "score_after": 385,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:05a04918688c868c4373018813997823ef3db950b6435d19ae7f94d89647cdd9"
- },
- {
-  "function": "func_8002A370",
-  "text": "R108 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Baseline 644. Full publisher routes via 8002A26C, 8002A158, 8002A0CC, 80029F8C, 80029ED8, 80029DFC, 80028520: 8002CDDC/8002CE50 write owner index 1/2 via 8002840C/800284C0, 8002CEC4 through 8002D0BC write 2..8, and 8002D110/8002D2FC/8002D4D0 write 1/2/1 via 8002D698/8002D7B4. 8002A4B8 returns to 80028520. Direct-call closure for callback bodies visits 87 functions; inspected nearby writes and no associated owner index overwrite was found. Thus unsigned 1U << (idx-1) preserves native count low five, and typed D_80162758[idx-1] uses actual 0xA8 slot stride. Full prototypes use 80026DEC(record,s32) with no third arg, 800276E4(record) with s32 result, 80031B90(s16) pointer result, and 80028604(record,context). This scored 1487 with s32 local index, 1489 for u16 index or later mask assignment, 1519 for u8 mask, and 1795 for native integer byte bias, vs prior typed masked diagnostic 1717. None saved. Remaining fidelity issue is D_801626B0 table index bounds: metadata identifies 32 bytes, and 80029C84 initializes slot+0xA to 0xFFFF on its negative path before 8002A26C publishes this callback. 800276E4 only refreshes it on the progression branch. Confirm track node extents and first-use condition before a save.",
-  "by": "manual-4be5b2a952aa4b5c",
-  "created_at": 1798372485.234407,
-  "score_before": 644,
-  "score_after": 644
  },
  {
   "function": "func_80041360",
@@ -37477,14 +37408,6 @@
   "created_at": 1798389162.22053,
   "score_before": 1870,
   "score_after": 1870
- },
- {
-  "function": "func_8002A370",
-  "text": "R369 active IDO5.3 -O2 -mips1 canonical 644; isolated unsigned low-five count shift on canonical source scores 1139, with added andi/register differences. Observed publisher range index1..8 makes result 1..128 and signed carrier representable. Existing table and ABI gaps remain; no save/profile change.",
-  "by": "manual-f7a71763e221410b",
-  "created_at": 1798389167.176206,
-  "score_before": 644,
-  "score_after": 644
  },
  {
   "function": "func_80042A88",
@@ -42914,5 +42837,82 @@
   "created_at": 1798393147.467995,
   "score_before": 95,
   "score_after": 95
+ },
+ {
+  "function": "func_8002A370",
+  "text": "Profile probe: this saved C scores 1152 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950065.591647,
+  "score_before": 3482,
+  "score_after": 1152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
+ },
+ {
+  "function": "func_8002A370",
+  "text": "Not matched. Target frame is 0x28 (saves ra, s0); ido-7.1 candidates gave 5795 (frame 0x40, extra temps) and the saved m2c draft scores 3482. try_compiler with ido-5.3 -O2 -mips1 on the saved draft gives 1152 (closest); a cleaned Slot/Ctl-struct version gives 1242 under the same flags. Pointer forms (idx*0xA8-0xA8 + base, (idx-1)*0xA8 + base) make no difference: the compiler folds them. Remaining diffs: target computes bit = 1 << (idx+31) before the float compare branch (sllv before bc1f), loads the double constants as two lwc1 each, and keeps idx in $v0 rather than $a3.",
+  "by": "claude-haiku-178",
+  "created_at": 1798051403.187572,
+  "score_before": 3482,
+  "score_after": 3482,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
+ },
+ {
+  "function": "func_8002A370",
+  "text": "Profile probe: this saved C scores 1152 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 3482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127480.94543,
+  "score_before": 3482,
+  "score_after": 1152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
+ },
+ {
+  "function": "func_8002A370",
+  "text": "Profile probe: this saved C scores 1152 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 3482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288469.699615,
+  "score_before": 3482,
+  "score_after": 1152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
+ },
+ {
+  "function": "func_8002A370",
+  "text": "Profile probe: this saved C scores 1152 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 3482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304749.846623,
+  "score_before": 3482,
+  "score_after": 1152,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eed742afde5110b3064a0961ea2a2d6eb47e9d972d1f97fc5b5ed183672c6c77"
+ },
+ {
+  "function": "func_8002A370",
+  "text": "Saved 644 contains undefined signed 1 << (u16 index + 31); target MIPS variable shift masks count. All-family proof 644 to 502 retains undefined shift and changes load repetition/prototypes; not submitted. Defined unsigned masked shift on proof scored 687 under same IDO 5.3 O2 mips1; no safe improvement. Verify callee signatures and read order in any follow-up.",
+  "by": "manual-0794b7ea21054c9e",
+  "created_at": 1798338304.147313,
+  "score_before": 644,
+  "score_after": 644
+ },
+ {
+  "function": "func_8002A370",
+  "text": "Retrieve official typed diagnostic 1b8183ec45022fdf0a5a (1717, current IDO 5.3 -O2 -mips1). Preserves 0xA8 motion record stride, ordinary caller contract of valid one-based record index, exact native masked shift for all counts, u8 table updates, f64 add with f32 publication, and verified two-arg 80026DEC and pointer-return 80031B90. Native 80026DEC overwrites a2 immediately, so the wanted mask lives across the two calls via spill and is not an argument. The candidate instead spills the selector and recomputes mask, grows frame 0x28 to 0x48 and folds record byte bias differently. Pointer/mask aggregates and named call operands tie 1717, register qualifiers and signed bias tie 1719; alternate 7.1 MIPS I also 1719. Saved 644 retains reported undefined shift and wrong ABI. No profile/source change.",
+  "by": "manual-f57ca4e1a6464166",
+  "created_at": 1798354396.648992,
+  "score_before": 644,
+  "score_after": 644
+ },
+ {
+  "function": "func_8002A370",
+  "text": "R108 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Baseline 644. Full publisher routes via 8002A26C, 8002A158, 8002A0CC, 80029F8C, 80029ED8, 80029DFC, 80028520: 8002CDDC/8002CE50 write owner index 1/2 via 8002840C/800284C0, 8002CEC4 through 8002D0BC write 2..8, and 8002D110/8002D2FC/8002D4D0 write 1/2/1 via 8002D698/8002D7B4. 8002A4B8 returns to 80028520. Direct-call closure for callback bodies visits 87 functions; inspected nearby writes and no associated owner index overwrite was found. Thus unsigned 1U << (idx-1) preserves native count low five, and typed D_80162758[idx-1] uses actual 0xA8 slot stride. Full prototypes use 80026DEC(record,s32) with no third arg, 800276E4(record) with s32 result, 80031B90(s16) pointer result, and 80028604(record,context). This scored 1487 with s32 local index, 1489 for u16 index or later mask assignment, 1519 for u8 mask, and 1795 for native integer byte bias, vs prior typed masked diagnostic 1717. None saved. Remaining fidelity issue is D_801626B0 table index bounds: metadata identifies 32 bytes, and 80029C84 initializes slot+0xA to 0xFFFF on its negative path before 8002A26C publishes this callback. 800276E4 only refreshes it on the progression branch. Confirm track node extents and first-use condition before a save.",
+  "by": "manual-4be5b2a952aa4b5c",
+  "created_at": 1798372485.234407,
+  "score_before": 644,
+  "score_after": 644
+ },
+ {
+  "function": "func_8002A370",
+  "text": "R369 active IDO5.3 -O2 -mips1 canonical 644; isolated unsigned low-five count shift on canonical source scores 1139, with added andi/register differences. Observed publisher range index1..8 makes result 1..128 and signed carrier representable. Existing table and ABI gaps remain; no save/profile change.",
+  "by": "manual-f7a71763e221410b",
+  "created_at": 1798389167.176206,
+  "score_before": 644,
+  "score_after": 644
  }
 ]
