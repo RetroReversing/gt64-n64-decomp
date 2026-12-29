@@ -31,7 +31,6 @@ extern u16 D_80093790;
 extern MenuTextEntry D_80094180[];
 extern MenuTextEntry D_80094198[];
 extern u16 D_800E8884;
-extern u8 D_800E8885;
 extern u16 D_800F1410[];
 extern s32 D_800EADA8[];
 
@@ -42,7 +41,7 @@ void func_80007084(void) {
     s32 back;
 
     selection = &payload->selection;
-    func_801A2668(&selection->index, 15, D_800E8885);
+    func_801A2668(&selection->index, 15, ((const u8 *)&D_800E8884)[1]);
     func_80006D34(selection->index);
     if (payload->display > 0) {
         func_8000CF80(D_80094180[D_80093790].text, 0x38, 0xCC, 0, 0);

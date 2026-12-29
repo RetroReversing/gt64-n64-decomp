@@ -41289,5 +41289,41 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:584113bd4b8d1acdbd48d343155313737125244dce74c96055944abc4b1a76da"
+ },
+ {
+  "function": "func_80005F74",
+  "text": "Reviewed R287 pinned IDO 5.3 -O2 -mips1 2281\u2192909 compile-only partial. Restores the two acquire/release pairs, native EEPROM low-byte page and read status flow, exact 0640C native decoder ABI, status-8 skip, ordinary additive comparison and single fresh post-helper failure destination snapshot for all 30 ordered word clears. Physical page, queue, scratch, length, both fresh output loads around the helpers and the ordered clear footprint verified. Sole native 05B80 caller loads u16 D_800E886C; the retained s32 formal differs from its matched u16 declaration, with identical O32 word lane and low-byte page for every incoming u16. Inherited shared-object views and matched additive helper's signed-overflow concern remain. No device operation or payload access, no profile or shared-header change.",
+  "by": "manual-fd0b09e1371b44b2",
+  "created_at": 1798529715.007229,
+  "score_before": 2281,
+  "score_after": 909,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c60ac7c192015e884f0d09464eb20d352df78b6f6a98f4e1598c88a0fc1db63"
+ },
+ {
+  "function": "func_801BCC60",
+  "text": "Matched publisher 801BC878 schedules this callback in mode 1. Full linked raw proof shows opaque resource address 0x801C1950, both allocator callback addresses and arguments, owner accesses and wrap behavior match native. Inherited C provenance assumptions remain: actual resource object extent, current-owner lifetime and shared struct type/alias identity have not been fully proved. The current allocator declaration uses target-specific callback pointer-to-s32 casts.",
+  "by": "manual-90c1d507567041c2",
+  "created_at": 1798529850.36306,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6dd9fb7b101ceadd2b45b10d0dfd747e00416a57cd14a5b8656a07497c666f1f"
+ },
+ {
+  "function": "func_80007084",
+  "text": "R293 IDO 5.3 -O2 -mips1 baseline and isolated character view each score 1435 with identical 83 linked rows and judge digest 940d7f17e56adfe1. Native 8000270C publishes the controller selector as a u16 at D_800E8884. Read the in-bounds low byte of that existing big-endian object through an unsigned character pointer, replacing the overlapping extern byte declaration. Physical lbu still targets 0x800E8885, and both subsequent lhu accesses and callback order are preserved. The isolated projection uses existing RAM only. Inherited frame, address rematerialization and helper signatures are unchanged.\n(The best attempt is now C that does what the game does, score 1435: the lower-scoring C before it doesn't.)",
+  "by": "manual-f3b781614a1e4461",
+  "created_at": 1798529851.075586,
+  "score_before": 1435,
+  "score_after": 1435,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:429d56f2c6b03f2dc555d3e3ac7c25d3a5fcd37e948d769f5524065c572b13c9"
+ },
+ {
+  "function": "func_801AE3E0",
+  "text": "Initial reviewed source scores 245 under IDO 5.3 -O2 -mips1. Native sets signed D_80162D7C to zero, reads signed D_800E884C once, sets signed D_80162D7A to five, then passes the native mode-selected callback address, 0x4001 and 1 to the existing void *(s32,u32,s32) allocator before freshly loading the owner and publishing 801AE460. Linked callback addresses and all memory accesses match; remaining rows are register allocation and non-memory address materialization order. 801B48A4's pointer-return declaration follows its native return and independently staged definition; its result is not consumed here. The callback-address conversion to s32 is target-specific O32, matching the existing allocator convention. Existing cross-translation-unit owner declarations and owner lifetime remain inherited caveats.",
+  "by": "manual-873f220054264de6",
+  "created_at": 1798529924.787905,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dc50535ff85f725ed161f126bdc3e36b9ca61aa127d9fd8624f6db8a20aed267"
  }
 ]

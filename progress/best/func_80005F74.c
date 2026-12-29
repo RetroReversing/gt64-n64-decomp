@@ -21,59 +21,61 @@ extern f32 m2c_fbits;
 s32 func_80005F30(s32 *); /* matched callee */
 void func_80043B90(void); /* matched callee */
 void func_80043BD0(void); /* matched callee */
-M2C_UNK func_8000640C(s32 *, void *);               /* extern */
-s32 osEepromLongRead(M2C_UNK *, u8, s32 *, M2C_UNK); /* extern */
-s32 osEepromProbe(M2C_UNK *);                       /* extern */
-extern s32 D_800EAB20;
-extern M2C_UNK D_800F1368;
+typedef struct {
+    u8 byte0, byte1, byte2, zero;
+    u32 word;
+} SaveRow;
+typedef struct {
+    SaveRow first[6];
+    SaveRow second[6];
+    u32 wide[10];
+    u16 narrow[2];
+    u32 trailing;
+} SaveRecord;
+typedef union {
+    u32 word[30];
+    u8 byte[0x78];
+} PackedRecord;
+void func_8000640C(const PackedRecord *, SaveRecord *);
+typedef struct OSMesgQueue_s OSMesgQueue;
+s32 osEepromLongRead(OSMesgQueue *, u8, u8 *, int);
+s32 osEepromProbe(OSMesgQueue *);
+extern s32 D_800EAB20[32];
+extern OSMesgQueue D_800F1368;
 extern u8 *D_80162D80;
 
 s32 func_80005F74(s32 arg0) {
-    int pad[4];
-    s32 sp24;
-    s32 temp_s0;
-    s32 var_s0;
-    s32 var_v1;
-    u8 *var_v0;
+    s32 result = 0;
+    s32 status;
+    s32 i;
+    u8 *cursor;
 
     func_80043B90();
-    temp_s0 = osEepromProbe(&D_800F1368);
+    status = osEepromProbe(&D_800F1368);
     func_80043BD0();
-    if (temp_s0 != 2) {
-        return 1;
-    }
-
-
-
-    sp24 = osEepromLongRead(&D_800F1368, (u8) arg0, &D_800EAB20, 0x78);
+    if (status != 2) return 1;
+    arg0 = (u8)((u32)arg0 * 16U);
+    func_80043B90();
+    status = osEepromLongRead(&D_800F1368, (u8)arg0, (u8 *)D_800EAB20, 0x78);
     func_80043BD0();
-func_8000640C(&D_800EAB20, *(int *) ((char *) &D_80162D80 + 0x0));
-    if (sp24 != 8) {
-
-        if (func_80005F30(&D_800EAB20) == M2C_FIELD(D_80162D80, s32 *, 0x8C)) {
-            goto block_6;
-        }
+    if (status != 8) {
+        func_8000640C((const PackedRecord *)(const void *)D_800EAB20, (SaveRecord *)(void *)D_80162D80);
+        if (func_80005F30(D_800EAB20) != M2C_FIELD(D_80162D80, s32 *, 0x8C)) result = 1;
+    } else result = 1;
+    if (result != 0 && (result & 1)) {
+        i = 2;
+        cursor = D_80162D80;
+        *(s32 *)cursor = 0;
+        *(s32 *)(cursor + 4) = 0;
+        cursor += 8;
+loop_clear:
+        i += 4;
+        *(s32 *)(cursor + 4) = 0;
+        *(s32 *)(cursor + 8) = 0;
+        *(s32 *)(cursor + 12) = 0;
+        cursor += 16;
+        *(s32 *)(cursor - 16) = 0;
+        if (i != 30) goto loop_clear;
     }
- else {
-block_6:
-        var_s0 = 1;
-    }
-    if ((var_s0 != 0) && (var_s0 & 1)) {
-        var_v1 = 2;
-
-
-        var_v0 = D_80162D80 + 8;
-*(s32 *) ((u8 *) var_v0 + 0x0) = 0;
-        __repair_rows: {
-            var_v1 += 4;
-
-            M2C_FIELD(var_v0, s32 *, 4) = 0;
-            M2C_FIELD(var_v0, s32 *, 8) = 0;
-            M2C_FIELD(var_v0, s32 *, 0xC) = 0;
-            var_v0 += 0x10;
-            M2C_FIELD(var_v0, s32 *, -0x10) = 0;
-        }
-if (var_v1 != 0x1E) goto __repair_rows;
-    }
-    return var_s0;
+    return result;
 }

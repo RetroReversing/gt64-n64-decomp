@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798529669.673719,
- "revision": 3314,
+ "saved_at": 1798529935.948636,
+ "revision": 3321,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -12987,21 +12987,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "925588:2149305236": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O2",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "func_801BCB94",
-   "vram": 2149305236
   }
  },
  "instructions": "",
@@ -13553,8 +13538,7 @@
   "local_source_395136993183": "common_local_source_395136993183.h",
   "local_source_395136993184": "common_local_source_395136993184.h",
   "local_source_395136993186": "common_local_source_395136993186.h",
-  "local_source_395136993187": "common_local_source_395136993187.h",
-  "code_801BCB3C": "common_code_801BCB3C.h"
+  "local_source_395136993187": "common_local_source_395136993187.h"
  },
  "functions": {
   "main": {
@@ -14391,8 +14375,8 @@
   },
   "func_80005F74": {
    "vram": 2147508084,
-   "best_score": 2281,
-   "best_by": "autopilot"
+   "best_score": 909,
+   "best_by": "manual-fd0b09e1371b44b2"
   },
   "func_80006094": {
    "vram": 2147508372,
@@ -14513,7 +14497,7 @@
   "func_80007084": {
    "vram": 2147512452,
    "best_score": 1435,
-   "best_by": "manual-fb8e1574e9594fc3"
+   "best_by": "manual-f3b781614a1e4461"
   },
   "func_800071C8": {
    "vram": 2147512776,
@@ -22402,6 +22386,11 @@
    "readable": false,
    "build": "src/code_801AE3A8/func_801AE3A8.c"
   },
+  "func_801AE3E0": {
+   "vram": 2149245920,
+   "best_score": 245,
+   "best_by": "manual-873f220054264de6"
+  },
   "func_801AE460": {
    "vram": 2149246048,
    "matched_by": "manual-32223e5930fa41c0",
@@ -23372,6 +23361,11 @@
    "readable": false,
    "build": "src/code_801B5E10/func_801B5E10.c"
   },
+  "func_801B5F48": {
+   "vram": 2149277512,
+   "best_score": 755,
+   "best_by": "autopilot"
+  },
   "func_801B5F94": {
    "vram": 2149277588,
    "matched_by": "manual-f31219d1b9684682",
@@ -23960,6 +23954,11 @@
    "matched_by": "claude-haiku-179",
    "readable": false,
    "build": "src/code_801BCC38/func_801BCC38.c"
+  },
+  "func_801BCC60": {
+   "vram": 2149305440,
+   "matched_by": "manual-90c1d507567041c2",
+   "readable": false
   },
   "func_801BCDF0": {
    "vram": 2149305840,
@@ -36426,6 +36425,18 @@
    "status": "open"
   },
   {
+   "name": "func_801BCC60",
+   "vram": 2149305440,
+   "size": 200,
+   "status": "open"
+  },
+  {
+   "name": "func_801BCD28",
+   "vram": 2149305640,
+   "size": 200,
+   "status": "open"
+  },
+  {
    "name": "func_801BCDF0",
    "vram": 2149305840,
    "size": 464,
@@ -39881,7 +39892,7 @@
   },
   {
    "address": 2148382160,
-   "type": "OverlayState *",
+   "type": "BCC60Owner *",
    "source": "match"
   },
   {
@@ -39996,7 +40007,7 @@
   },
   {
    "address": 2148436048,
-   "type": "u16[2]",
+   "type": "u16",
    "source": "match"
   },
   {
