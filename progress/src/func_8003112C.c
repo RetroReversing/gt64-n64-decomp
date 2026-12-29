@@ -24,11 +24,14 @@ extern f64 D_800AB630;
 
 void func_8003112C(u8 *arg0) {
     void *temp_a1;
+    register f64 motion;
 
     temp_a1 = arg0 + 0xB0;
     if (D_800AB630 <= M2C_FIELD(arg0, f64 *, 0x100)) {
         M2C_FIELD(arg0, f64 *, 0x180) = 0.0;
     }
-    func_8003054C(arg0, arg0 + 8, func_800305D4(arg0, temp_a1, func_80036CA4(M2C_FIELD(arg0, f64 *, 0x180), M2C_FIELD(temp_a1, f64 *, 0x50), (s32) M2C_FIELD(arg0, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u16 *, 0x10), M2C_FIELD(temp_a1, f64 *, 0x60))));
+    motion = func_80036CA4(M2C_FIELD(arg0, f64 *, 0x180), M2C_FIELD(temp_a1, f64 *, 0x50), (s32) M2C_FIELD(arg0, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u16 *, 0x10), M2C_FIELD(temp_a1, f64 *, 0x60));
+    motion = func_800305D4(arg0, temp_a1, motion);
+    func_8003054C(arg0, arg0 + 8, motion);
     func_8002FC80((struct MotionState *)arg0);
 }
