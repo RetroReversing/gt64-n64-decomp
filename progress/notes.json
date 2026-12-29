@@ -15366,14 +15366,6 @@
   "score_after": null
  },
  {
-  "function": "func_801B3138",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session ended before this claim was started. No attempts recorded.",
-  "by": "claude-haiku-179",
-  "created_at": 1798097476.950538,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_801B7758",
   "text": "Best 3235 (40.0%), the source above. Target frame is 0x28 with the 12-byte table copied to sp+0x1C; the target loads D_800DB5D0 once into $v0 and keeps D_800DB5D4 in $t0, while mine reloads both globals each time. Tried: local pointers a/b for both globals (3332; frame grew to 0x30 from the extra locals, worse). Next step (untested): keep the 0x28 frame with no extra locals and try to get the single-load pattern, e.g. reorder the D_800DB5D4 store relative to the 0x22 field update.\n(The best attempt is now C that does what the game does, score 3235: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-179",
@@ -16788,15 +16780,6 @@
   "score_before": 4662,
   "score_after": 2472,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fd4b41f78b00dddc8f5ccec7dcd66a35ecef1320c6b9801cf0f97005fb9e46c"
- },
- {
-  "function": "func_801B3138",
-  "text": "Profile probe: this saved C scores 2555 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 4050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127438.9111722,
-  "score_before": 4050,
-  "score_after": 2555,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
  },
  {
   "function": "func_801A8D00",
@@ -19871,14 +19854,6 @@
   "score_after": 3395
  },
  {
-  "function": "func_801B3138",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: this session stopped before any compile on this function. The saved C is the m2c draft with a goto-based loop (__repair_rows) that is not valid C style; start from the 2555 profile result under ido-5.3 -O2 -mips1 and rewrite the 0x67-count loop as a plain for.",
-  "by": "claude-haiku-178",
-  "created_at": 1798152681.083049,
-  "score_before": 4050,
-  "score_after": 4050
- },
- {
   "function": "initEventTimerForType",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (checked with try_compiler). Best so far: score 1650 (75.4%), with these changes to the saved C: extern symbols D_801C0E88 (for the 0x801C0E88 arg), D_800DB5D0 (extern u8 *, loaded through the symbol) and L_801ADF0C (for the 0x801ADF0C store). The saved C scored 2490 there, and extern D_800DB5D0 alone scored 1700.\n\nStill differs (30 register rows, 10 operand rows):\n- Register choice: target uses $v0 for the lh of 0x800E884C and $t6 for the lhu of 0x800E884E; the candidate uses $t6 and $t7/$t8. The register rows follow from temp_v0/var_v1 lifetimes.\n- Target loads 0x800E884E with lhu, then compares < 3, using the same $t6 register; this order matches.\n- Operand rows: `lui $a0,0x801c; addiu $a0,0xe88` for the callee argument is in the right order but the candidate's first load differs.\n\nTried and judged (ido-5.3, same flags):\n- saved C: 2490\n- extern D_801C0E88 and D_800DB5D0: 1700\n- + extern L_801ADF0C: 1650 (best)\n- temp_v0 as s32 instead of s16 (with no (s32) casts on the >>2 terms): 1650 (no change)\n\nNext step: try moving the 0x800E884E < 3 test into its own temporary (`u16 mode = *(u16 *)0x800E884E;`) and see whether the lhu/lh register order changes; then try reversing the order of the two else-if branches.",
   "by": "claude-haiku-179",
@@ -20319,15 +20294,6 @@
   "score_before": 4435,
   "score_after": 2935,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:895c04de3940d0191c54fec2681a8956c38760562fe8cc1864c3bff02037603b"
- },
- {
-  "function": "func_801B3138",
-  "text": "Not matched. Best under the project profile (ido-7.1 -O2 -mips2): 1885 (try_local_repairs variant 3: for (i=0; i<0x67; p++, i++) with no body p++). Best overall under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 640 (87.9%), using u32 sum, u32 i, unsigned loop bound, and u16 fill constant. Remaining rows: (1) target loads halfword 0xc last, after the adds, and ours loads it first, so the sum order needs changing; (2) the fill constant sits in $v1 in the target and in $a3 for ours (the 'move $v0,$t5' and 'ori $v1' rows). Sequential += for the sum scored worse under ido-7.1 (1920). Next step: under ido-5.3, try writing the fill constant as a separate s16 variable (not a u16 local) and try the sum as ((u16*)arg0)[0] + ((u16*)arg0)[1] + ... with [6] grouped before [5].",
-  "by": "claude-haiku-178",
-  "created_at": 1798153676.6567008,
-  "score_before": 4050,
-  "score_after": 1885,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
  },
  {
   "function": "func_800276E4",
@@ -21454,15 +21420,6 @@
   "score_before": 4662,
   "score_after": 2423,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fd4b41f78b00dddc8f5ccec7dcd66a35ecef1320c6b9801cf0f97005fb9e46c"
- },
- {
-  "function": "func_801B3138",
-  "text": "Profile probe: the attempt kept under another profile scores 510 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), the saved C scores 1885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288409.699765,
-  "score_before": 1885,
-  "score_after": 510,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
  },
  {
   "function": "func_8001817C",
@@ -23993,15 +23950,6 @@
   "score_before": 3790,
   "score_after": 2125,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fd4b41f78b00dddc8f5ccec7dcd66a35ecef1320c6b9801cf0f97005fb9e46c"
- },
- {
-  "function": "func_801B3138",
-  "text": "Profile probe: the attempt kept under another profile scores 510 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), the saved C scores 1740 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304598.519197,
-  "score_before": 1740,
-  "score_after": 510,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
  },
  {
   "function": "func_801B4164",
@@ -27653,15 +27601,6 @@
   "score_before": 1415,
   "score_after": 155,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:396232887844dfd22b51e04cfb2947b1fa1c0a2b7d7fe7cf24fe2e807c8aa1c2"
- },
- {
-  "function": "func_801B3138",
-  "text": "Profile probe: this saved C scores 830 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328801.20473,
-  "score_before": 930,
-  "score_after": 830,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
  },
  {
   "function": "func_8003FC80",
@@ -31722,14 +31661,6 @@
   "score_after": 247
  },
  {
-  "function": "func_801B3138",
-  "text": "Saved 930 unconditionally clears and returns 1, but target compares additive halfword/byte checksum with header+8 and returns 0 without writes on match; mismatch clears and returns 1. Ordinary four-slot save menu corruption handling, callers 801B34B8/801B4164 confirm 0x78-byte records. Corrected bounded header[8]/payload[52] seed /tmp/gt64-801B3138-corrected.c scores 1660 under IDO 5.3 current profile, not saved because worse. Proof 1385 introduced dead record_in=0 allocation scaffold and was rejected. Untested clean control /tmp/gt64-801B3138-sum.c groups header[6] before header[5] per target load-order lead.",
-  "by": "manual-9987349d295d44f2",
-  "created_at": 1798355132.282527,
-  "score_before": 930,
-  "score_after": 930
- },
- {
   "function": "findClearCameraHeadingBehind",
   "text": "Recorded 16686\u21923780 under own IDO 5.3 -O2 -mips1, attempt 395136999936. Reconstructed mirror of 80038FC0: correct owner/particle offsets, both double coordinate updates, per-iteration 8002FAB4(f64*,f64*,f64,f64), normalized initial angle, distinct ABA48 and ABA50 constants, 80038C00(...,42.0) fallback and final 0.125 scale. Preserved target NaN-sensitive branches and five-iteration limit. The four direct calls in 80039AA4 pass index pairs (3,2)/(2,3), within the verified 4-element BSS arrays. Rule-only 13448 retained incorrect semantics. Target 357 vs candidate 355 instructions; frame 0xD8 vs 0xF8, f64 local homes and register ordering dominate remaining diff. No profile change.",
   "by": "manual-61bb88f2a3e44982",
@@ -31952,14 +31883,6 @@
   "created_at": 1798356056.531043,
   "score_before": 9,
   "score_after": 9
- },
- {
-  "function": "func_801B3138",
-  "text": "Plain noncryptographic corruption detection for ordinary save-menu records. Matched callers 801B34B8 and 801B4164 corroborate four aligned 120-byte records and status use. Current failed-state source reproduces historical 930 at O3 and 830 at active IDO 5.3 O2 MIPS I. Terra3 grouped-header control 1655 (earlier 1660); manual native 51-halfword clear schedule 3250/3255, staged header chain 3230, end pointer 5065. The 1655 target differences include one missing retained payload-base copy (native a1 base through checksum and v1 cursor), a pre-loop move, and shifted register assignments. Preserve selected six header reads, exactly 103 payload bytes with modulo-u16 sum, no writes and return 0 on equal, and 51 halfword clears plus designated header writes on mismatch. No save or profile change.",
-  "by": "manual-cec38c3704934d4f",
-  "created_at": 1798356071.877369,
-  "score_before": 930,
-  "score_after": 930
  },
  {
   "function": "initEventRound",
@@ -32257,15 +32180,6 @@
   "score_before": 777,
   "score_after": 760,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d15d5f14eac710ab9237e811330c212378025e40553a740a72fe844ee7c8ee0f"
- },
- {
-  "function": "func_801B3138",
-  "text": "Saved and rechecked 930 to 605 (attempt 395136999957), IDO 5.3 O2 mips1. Restored native equal-checksum return 0 without writes; mismatch clears six header halfwords, 51 payload halfwords and checksum then returns 1. Typed 120-byte record (8 u16 header, 52 u16 payload) matches aligned 0x78-stride callers; checksum reads 103 bytes through valid unsigned-char alias and u16 accumulation preserves per-byte modulo. Target 53 vs candidate 52 instructions; header load scheduling, payload cursor carrier and fill-loop allocation remain.",
-  "by": "manual-c00708276bd84f3c",
-  "created_at": 1798357166.430502,
-  "score_before": 930,
-  "score_after": 605,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
  },
  {
   "function": "segmentsIntersectXZ",
@@ -37105,14 +37019,6 @@
   "score_after": 20
  },
  {
-  "function": "func_801B3138",
-  "text": "R221 ordinary save-record corruption check, noncryptographic additive sum. Active IDO 5.3 -O2 -mips1 baseline 525; changing existing loop counter u32 to u8 scores 2915 with extra masks and changed loop allocation. Checksum loop reaches 103 and clear loop reaches 51, so u8 does not wrap; record accesses and effects unchanged. No save or profile change, payload opaque.",
-  "by": "manual-5f3baa788c384490",
-  "created_at": 1798391749.413989,
-  "score_before": 525,
-  "score_after": 525
- },
- {
   "function": "func_8003112C",
   "text": "R195 active IDO 5.3 -O2 -mips1 canonical 2. Linked D_800AB630 maps to owned main ROM AC230 and exact binary64 40C3880000000000 = 10000.0, sole paired mapped reads 8003113C/40, no aligned pointer to either word or mapped stores. Replacing only original ordered <= threshold operand with 10000.0 ties 2, preserving exact calls, FP instruction order and linked constant addresses. Sole residual remains native frame adjust 0x48 versus candidate 0x50. No source/profile or shared ABI changes.",
   "by": "manual-4693974e91834e90",
@@ -37789,22 +37695,6 @@
   "created_at": 1798396253.260763,
   "score_before": 1240,
   "score_after": 1240
- },
- {
-  "function": "func_801B3138",
-  "text": "R238 ordinary noncryptographic save-record comparison, opaque payload. Active IDO 5.3 -O2 -mips1 baseline525; separate named u16 initial checksum then u16 or explicitly masked u32 accumulator each 720; move the payload halfword pointer through the existing clear loop after original first three stores 530. All retain six header reads, 103 unsigned bytes with 16-bit sum, equal read-only return, physical 51-halfword mismatch clear and header writes. Baseline full diff shows native a1 retained as payload base across byte compare then moved into v0 before second/third halfword clears, while candidate uses one base then creates v0 only for the unrolled tail. No source or profile change.",
-  "by": "manual-7bb25f6a4a5640ea",
-  "created_at": 1798396299.840218,
-  "score_before": 525,
-  "score_after": 525
- },
- {
-  "function": "func_801B3138",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-7bb25f6a4a5640ea",
-  "created_at": 1798396300.008075,
-  "score_before": 525,
-  "score_after": 525
  },
  {
   "function": "updateCameraOrbit",
@@ -44446,5 +44336,115 @@
   "score_before": 1900,
   "score_after": 50,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a075a3b0e114c7e63558bfbb7a43c501aca020a033189e33efe4f2c9840d1606"
+ },
+ {
+  "function": "func_801B3138",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session ended before this claim was started. No attempts recorded.",
+  "by": "claude-haiku-179",
+  "created_at": 1798097476.950538,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_801B3138",
+  "text": "Profile probe: this saved C scores 2555 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 4050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127438.9111722,
+  "score_before": 4050,
+  "score_after": 2555,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
+ },
+ {
+  "function": "func_801B3138",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: this session stopped before any compile on this function. The saved C is the m2c draft with a goto-based loop (__repair_rows) that is not valid C style; start from the 2555 profile result under ido-5.3 -O2 -mips1 and rewrite the 0x67-count loop as a plain for.",
+  "by": "claude-haiku-178",
+  "created_at": 1798152681.083049,
+  "score_before": 4050,
+  "score_after": 4050
+ },
+ {
+  "function": "func_801B3138",
+  "text": "Not matched. Best under the project profile (ido-7.1 -O2 -mips2): 1885 (try_local_repairs variant 3: for (i=0; i<0x67; p++, i++) with no body p++). Best overall under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 640 (87.9%), using u32 sum, u32 i, unsigned loop bound, and u16 fill constant. Remaining rows: (1) target loads halfword 0xc last, after the adds, and ours loads it first, so the sum order needs changing; (2) the fill constant sits in $v1 in the target and in $a3 for ours (the 'move $v0,$t5' and 'ori $v1' rows). Sequential += for the sum scored worse under ido-7.1 (1920). Next step: under ido-5.3, try writing the fill constant as a separate s16 variable (not a u16 local) and try the sum as ((u16*)arg0)[0] + ((u16*)arg0)[1] + ... with [6] grouped before [5].",
+  "by": "claude-haiku-178",
+  "created_at": 1798153676.6567008,
+  "score_before": 4050,
+  "score_after": 1885,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
+ },
+ {
+  "function": "func_801B3138",
+  "text": "Profile probe: the attempt kept under another profile scores 510 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), the saved C scores 1885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288409.699765,
+  "score_before": 1885,
+  "score_after": 510,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
+ },
+ {
+  "function": "func_801B3138",
+  "text": "Profile probe: the attempt kept under another profile scores 510 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), the saved C scores 1740 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304598.519197,
+  "score_before": 1740,
+  "score_after": 510,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
+ },
+ {
+  "function": "func_801B3138",
+  "text": "Profile probe: this saved C scores 830 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328801.20473,
+  "score_before": 930,
+  "score_after": 830,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
+ },
+ {
+  "function": "func_801B3138",
+  "text": "Saved 930 unconditionally clears and returns 1, but target compares additive halfword/byte checksum with header+8 and returns 0 without writes on match; mismatch clears and returns 1. Ordinary four-slot save menu corruption handling, callers 801B34B8/801B4164 confirm 0x78-byte records. Corrected bounded header[8]/payload[52] seed /tmp/gt64-801B3138-corrected.c scores 1660 under IDO 5.3 current profile, not saved because worse. Proof 1385 introduced dead record_in=0 allocation scaffold and was rejected. Untested clean control /tmp/gt64-801B3138-sum.c groups header[6] before header[5] per target load-order lead.",
+  "by": "manual-9987349d295d44f2",
+  "created_at": 1798355132.282527,
+  "score_before": 930,
+  "score_after": 930
+ },
+ {
+  "function": "func_801B3138",
+  "text": "Plain noncryptographic corruption detection for ordinary save-menu records. Matched callers 801B34B8 and 801B4164 corroborate four aligned 120-byte records and status use. Current failed-state source reproduces historical 930 at O3 and 830 at active IDO 5.3 O2 MIPS I. Terra3 grouped-header control 1655 (earlier 1660); manual native 51-halfword clear schedule 3250/3255, staged header chain 3230, end pointer 5065. The 1655 target differences include one missing retained payload-base copy (native a1 base through checksum and v1 cursor), a pre-loop move, and shifted register assignments. Preserve selected six header reads, exactly 103 payload bytes with modulo-u16 sum, no writes and return 0 on equal, and 51 halfword clears plus designated header writes on mismatch. No save or profile change.",
+  "by": "manual-cec38c3704934d4f",
+  "created_at": 1798356071.877369,
+  "score_before": 930,
+  "score_after": 930
+ },
+ {
+  "function": "func_801B3138",
+  "text": "Saved and rechecked 930 to 605 (attempt 395136999957), IDO 5.3 O2 mips1. Restored native equal-checksum return 0 without writes; mismatch clears six header halfwords, 51 payload halfwords and checksum then returns 1. Typed 120-byte record (8 u16 header, 52 u16 payload) matches aligned 0x78-stride callers; checksum reads 103 bytes through valid unsigned-char alias and u16 accumulation preserves per-byte modulo. Target 53 vs candidate 52 instructions; header load scheduling, payload cursor carrier and fill-loop allocation remain.",
+  "by": "manual-c00708276bd84f3c",
+  "created_at": 1798357166.430502,
+  "score_before": 930,
+  "score_after": 605,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
+ },
+ {
+  "function": "func_801B3138",
+  "text": "R221 ordinary save-record corruption check, noncryptographic additive sum. Active IDO 5.3 -O2 -mips1 baseline 525; changing existing loop counter u32 to u8 scores 2915 with extra masks and changed loop allocation. Checksum loop reaches 103 and clear loop reaches 51, so u8 does not wrap; record accesses and effects unchanged. No save or profile change, payload opaque.",
+  "by": "manual-5f3baa788c384490",
+  "created_at": 1798391749.413989,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "func_801B3138",
+  "text": "R238 ordinary noncryptographic save-record comparison, opaque payload. Active IDO 5.3 -O2 -mips1 baseline525; separate named u16 initial checksum then u16 or explicitly masked u32 accumulator each 720; move the payload halfword pointer through the existing clear loop after original first three stores 530. All retain six header reads, 103 unsigned bytes with 16-bit sum, equal read-only return, physical 51-halfword mismatch clear and header writes. Baseline full diff shows native a1 retained as payload base across byte compare then moved into v0 before second/third halfword clears, while candidate uses one base then creates v0 only for the unrolled tail. No source or profile change.",
+  "by": "manual-7bb25f6a4a5640ea",
+  "created_at": 1798396299.840218,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "func_801B3138",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-7bb25f6a4a5640ea",
+  "created_at": 1798396300.008075,
+  "score_before": 525,
+  "score_after": 525
  }
 ]
