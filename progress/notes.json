@@ -5360,15 +5360,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca64c7eab2c62d1961062d9ca000c2be87e570ddf063a71d7257f09545fcf910"
  },
  {
-  "function": "func_8003A8B8",
-  "text": "Profile probe: this saved C scores 4863 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 6191 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950100.8839848,
-  "score_before": 6191,
-  "score_after": 4863,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:21da0b0b0934b1f6e4b4962ecfc740bd70921f1ecf3a0592f0dde6d690ca0c3e"
- },
- {
   "function": "func_80019990",
   "text": "Profile probe: this saved C scores 430 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10254,15 +10245,6 @@
   "score_before": 4005,
   "score_after": 2595,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca64c7eab2c62d1961062d9ca000c2be87e570ddf063a71d7257f09545fcf910"
- },
- {
-  "function": "func_8003A8B8",
-  "text": "Best saved C: revision 915e9f85939f70f14c38, score 3861 (was 6191 from machine draft). Element struct is 0x18 bytes of 6 f32 fields (a0,a1 at 0/4, c0,c1 at 0x10/0x14); locals are a union {f64 d; f32 f[8]} so 8-byte alignment gives the target's 0x50/0x70/0x90/0xB0 frame layout; sp4C is declared first. Stack layout now matches. Remaining 64.5% diff is instruction order and FP registers: target copies each 8-byte half via lwc1 pairs (word0 -> $f5, word1 -> $f4) and does all of sB0 before s90, while ours interleaves loads/stores and uses different FP regs. Also the target reloads arg0 from 0xD8($sp) after the outer copies, which we do not. Tried and ruled out: f64 element fields (gives ldc1), 4-field element structs (wrong stride 0x20), reordered declarations, *&arg0 deref, register keyword, goto loop, arg_in copies, unsigned short cast. Local-repair variant 4 (drops return) scored 3771 but is invalid C, ignore. Next step (untested): write the outer copies as explicit f32 temporaries in target order (a0,a1 then c0,c1 per struct, with the store of each pair immediately after its loads) and check whether the compiler reuses $f4/$f5 for the first pair.",
-  "by": "claude-haiku-179",
-  "created_at": 1798053018.616602,
-  "score_before": 6191,
-  "score_after": 3771,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:21da0b0b0934b1f6e4b4962ecfc740bd70921f1ecf3a0592f0dde6d690ca0c3e"
  },
  {
   "function": "func_8003542C",
@@ -18005,15 +17987,6 @@
   "score_before": 8399,
   "score_after": 4507,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c523067dc2a662f19fd78a421a5b0711229303c2253d58a943549dc485794c8"
- },
- {
-  "function": "func_8003A8B8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4863 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 6191 under its own settings (the saved C: 3771); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127520.294875,
-  "score_before": 3771,
-  "score_after": 4863,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:21da0b0b0934b1f6e4b4962ecfc740bd70921f1ecf3a0592f0dde6d690ca0c3e"
  },
  {
   "function": "func_80019D04",
@@ -29810,15 +29783,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
  },
  {
-  "function": "func_8003A8B8",
-  "text": "Saved 4521 to 224 by reconstructing bounded four-edge iteration and full f64 x/z vertices. Callee 8003A6D8 assembly reads only +0 and +0x10 in each local. Target/candidate both 109 instructions; residual 19 stack offsets, one register, fp initialization, frame 0xD8 vs 0xB0. Four Point3 locals are 24 bytes; target homes are 32 bytes apart, but no independently established fourth field, so no padding added. IDO 5.3 -O2 -mips1 profile unchanged.",
-  "by": "manual-013647fa430146ba",
-  "created_at": 1798349884.118362,
-  "score_before": 4521,
-  "score_after": 224,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:21da0b0b0934b1f6e4b4962ecfc740bd70921f1ecf3a0592f0dde6d690ca0c3e"
- },
- {
   "function": "func_80007F60",
   "text": "Saved 1978 has incorrect loop i>=n: target skips if count<=0 and iterates count records otherwise. Also target copies entry first 4 bytes then ORs flags into copied first halfword, writes input value to record+4, writes merged flags to D_800F13B8, and clears D_800F1404[0..1], not [7..8]. Corrected typed candidate with rec readback scores 3801, versus 3946 without readback; both are worse and not saved. Matched osContInit loop establishes controller count is bounded by 4. Check exact pointer-carrier scheduling and overlapping globals before followup; issue reported.",
   "by": "manual-0b692c1cef54439a",
@@ -30769,14 +30733,6 @@
   "score_before": 16686,
   "score_after": 3780,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66d607513765d47d6eea6ebdc2fc127dcd772f63d25e542c3d298d7dd42e3f5e"
- },
- {
-  "function": "func_8003A8B8",
-  "text": "Reversing the four genuine Point3 local declarations a,b,c,d to d,c,b,a while preserving all named assignments and calls scores 229 on IDO 5.3 O2 mips1 versus saved 224. Frame remains 0xB0 vs target 0xD8; no padding and no save.",
-  "by": "manual-f90c4db326ca4e09",
-  "created_at": 1798355222.623673,
-  "score_before": 224,
-  "score_after": 224
  },
  {
   "function": "func_80007AC4",
@@ -33461,22 +33417,6 @@
   "score_after": 29545
  },
  {
-  "function": "func_8003A8B8",
-  "text": "R157 active IDO 5.3 O2 MIPS I baseline 224; real edge-pair aggregate grouping 229, incrementing inner index before the hit test 641, combined 646. Native 8003A6D8 is a leaf, reads binary64 pairs only at each endpoint +0/+0x10, touches only its own stack, and never escapes pointers. This caller defines each x/z before passing and retains exact load/store/call order; skipped y is never read. 8003B930 passes two +0x2D8 vertex arrays, native 8003D6AC initializes eight 24-byte points inside 0x3F0 records, and scan uses first four cyclically. No synthetic padding, no save or profile change.",
-  "by": "manual-88fe24c7b1b14d80",
-  "created_at": 1798381207.678232,
-  "score_before": 224,
-  "score_after": 224
- },
- {
-  "function": "func_8003A8B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-88fe24c7b1b14d80",
-  "created_at": 1798381207.831513,
-  "score_before": 224,
-  "score_after": 224
- },
- {
   "function": "func_80001B00",
   "text": "R140 active IDO 5.3 -O2 -mips1: canonical 20; typed generic transfer 455; distinct optional-stage cursor locals 475; native ordered range read staging 1105; combined 1125. Native matched helper is u8 *func_80001A24(s32,u8 *,s32), registry func_80009000 returns s32 with two s32 arguments, and direct callers 8000391C/80003A0C/80004080/80004CA0 ignore this loader return. D_8006662C is exactly 14 start/end records of 8 bytes up to the next symbol, and D_80110054 is 15 words, only entries 0..13 written here. All 14 transfer lengths are positive/in-ROM and sum 0x9EDD0, optional sum 0x19B20. All four callers obtain the initial cursor through 800021C0(0), with normal input cursor addresses 0x80287EA0 or 0x802AAF80 and maximum physical exclusive end 0x80363870. Ownership of the complete destination arena remains unaudited; no new destination array assumption introduced. Existing profile and source retained. Generic transfer logic only; range metadata inspected and payload kept opaque.",
   "by": "manual-70cede83542045f2",
@@ -34428,14 +34368,6 @@
   "score_after": 52
  },
  {
-  "function": "func_8003A8B8",
-  "text": "R172 active IDO 5.3 -O2 -mips1 baseline 224 reproduced. Scope the outer and inner real Point3 pairs to their respective loop bodies: 233. Name the const current and next vertex addresses before each observed x/z snapshot: 248 with or without the scoped pairs. All preserve four-by-four bounded indices, x/z load and store order, early break, and nonescaping helper inputs. Linked caller passes 24-byte vertex arrays, and native leaf reads only x/z. Remaining baseline 19 stack rows, one register row and one extra/missing row. No source or profile change.",
-  "by": "manual-a41b4d21df194fdc",
-  "created_at": 1798385811.060191,
-  "score_before": 224,
-  "score_after": 224
- },
- {
   "function": "func_800229D4",
   "text": "R182 active IDO 5.3 -O2 -mips1 canonical 532 verified. Explicit initial owner for child publication/style stores scores 553, one fresh owner per opaque format destination/text argument pair scores 553, combined scores 530 with two fewer stack mismatch rows. Candidate /tmp/gt64-800229D4-r182.MAVehj/combined.c. Native reloads owner for each formatter and its source/destination pair. Logical first bank has 32+256 contiguous BSS bytes, second bank D_80160318 has 288 bytes. Inherited entry domain and fused first-bank C array representation still open. No source/profile change.",
   "by": "manual-e2ed5b9794f44d33",
@@ -34700,14 +34632,6 @@
   "created_at": 1798386838.636002,
   "score_before": 40,
   "score_after": 40
- },
- {
-  "function": "func_8003A8B8",
-  "text": "R359 active IDO 5.3 -O2 -mips1 baseline 224; naming a u16 next_index=(j+1)&3 for the two ordered inner second-endpoint x/z loads scores 1016. j and resulting index are bounded 0..3, and source calls and access order unchanged. Candidate frame 0xB8 vs baseline 0xB0 and target 0xD8, with added register/stack differences. No save or profile change.",
-  "by": "manual-b223139d59504782",
-  "created_at": 1798386846.126332,
-  "score_before": 224,
-  "score_after": 224
  },
  {
   "function": "func_8001BE28",
@@ -35280,14 +35204,6 @@
   "created_at": 1798389049.978607,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_8003A8B8",
-  "text": "R205 active IDO 5.3 -O2 -mips1 canonical 224 verified. Shared f64 scratch component retains each observed x/z load and immediately following endpoint-field write; inner second endpoint only 284, both inner endpoints 324, both outer endpoints 436. Preserved 24-byte vertex stride, four original inputs to nonescaping leaf, all loop bounds, early exit and no y reads. Separate from prior address-local and endpoint-index controls. No source/profile save.",
-  "by": "manual-989ac36abcdc413a",
-  "created_at": 1798389103.71033,
-  "score_before": 224,
-  "score_after": 224
  },
  {
   "function": "func_80044240",
@@ -42923,5 +42839,89 @@
   "score_before": 697,
   "score_after": 317,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
+ },
+ {
+  "function": "func_8003A8B8",
+  "text": "Profile probe: this saved C scores 4863 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 6191 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950100.8839848,
+  "score_before": 6191,
+  "score_after": 4863,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:21da0b0b0934b1f6e4b4962ecfc740bd70921f1ecf3a0592f0dde6d690ca0c3e"
+ },
+ {
+  "function": "func_8003A8B8",
+  "text": "Best saved C: revision 915e9f85939f70f14c38, score 3861 (was 6191 from machine draft). Element struct is 0x18 bytes of 6 f32 fields (a0,a1 at 0/4, c0,c1 at 0x10/0x14); locals are a union {f64 d; f32 f[8]} so 8-byte alignment gives the target's 0x50/0x70/0x90/0xB0 frame layout; sp4C is declared first. Stack layout now matches. Remaining 64.5% diff is instruction order and FP registers: target copies each 8-byte half via lwc1 pairs (word0 -> $f5, word1 -> $f4) and does all of sB0 before s90, while ours interleaves loads/stores and uses different FP regs. Also the target reloads arg0 from 0xD8($sp) after the outer copies, which we do not. Tried and ruled out: f64 element fields (gives ldc1), 4-field element structs (wrong stride 0x20), reordered declarations, *&arg0 deref, register keyword, goto loop, arg_in copies, unsigned short cast. Local-repair variant 4 (drops return) scored 3771 but is invalid C, ignore. Next step (untested): write the outer copies as explicit f32 temporaries in target order (a0,a1 then c0,c1 per struct, with the store of each pair immediately after its loads) and check whether the compiler reuses $f4/$f5 for the first pair.",
+  "by": "claude-haiku-179",
+  "created_at": 1798053018.616602,
+  "score_before": 6191,
+  "score_after": 3771,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:21da0b0b0934b1f6e4b4962ecfc740bd70921f1ecf3a0592f0dde6d690ca0c3e"
+ },
+ {
+  "function": "func_8003A8B8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4863 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 6191 under its own settings (the saved C: 3771); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127520.294875,
+  "score_before": 3771,
+  "score_after": 4863,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:21da0b0b0934b1f6e4b4962ecfc740bd70921f1ecf3a0592f0dde6d690ca0c3e"
+ },
+ {
+  "function": "func_8003A8B8",
+  "text": "Saved 4521 to 224 by reconstructing bounded four-edge iteration and full f64 x/z vertices. Callee 8003A6D8 assembly reads only +0 and +0x10 in each local. Target/candidate both 109 instructions; residual 19 stack offsets, one register, fp initialization, frame 0xD8 vs 0xB0. Four Point3 locals are 24 bytes; target homes are 32 bytes apart, but no independently established fourth field, so no padding added. IDO 5.3 -O2 -mips1 profile unchanged.",
+  "by": "manual-013647fa430146ba",
+  "created_at": 1798349884.118362,
+  "score_before": 4521,
+  "score_after": 224,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:21da0b0b0934b1f6e4b4962ecfc740bd70921f1ecf3a0592f0dde6d690ca0c3e"
+ },
+ {
+  "function": "func_8003A8B8",
+  "text": "Reversing the four genuine Point3 local declarations a,b,c,d to d,c,b,a while preserving all named assignments and calls scores 229 on IDO 5.3 O2 mips1 versus saved 224. Frame remains 0xB0 vs target 0xD8; no padding and no save.",
+  "by": "manual-f90c4db326ca4e09",
+  "created_at": 1798355222.623673,
+  "score_before": 224,
+  "score_after": 224
+ },
+ {
+  "function": "func_8003A8B8",
+  "text": "R157 active IDO 5.3 O2 MIPS I baseline 224; real edge-pair aggregate grouping 229, incrementing inner index before the hit test 641, combined 646. Native 8003A6D8 is a leaf, reads binary64 pairs only at each endpoint +0/+0x10, touches only its own stack, and never escapes pointers. This caller defines each x/z before passing and retains exact load/store/call order; skipped y is never read. 8003B930 passes two +0x2D8 vertex arrays, native 8003D6AC initializes eight 24-byte points inside 0x3F0 records, and scan uses first four cyclically. No synthetic padding, no save or profile change.",
+  "by": "manual-88fe24c7b1b14d80",
+  "created_at": 1798381207.678232,
+  "score_before": 224,
+  "score_after": 224
+ },
+ {
+  "function": "func_8003A8B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-88fe24c7b1b14d80",
+  "created_at": 1798381207.831513,
+  "score_before": 224,
+  "score_after": 224
+ },
+ {
+  "function": "func_8003A8B8",
+  "text": "R172 active IDO 5.3 -O2 -mips1 baseline 224 reproduced. Scope the outer and inner real Point3 pairs to their respective loop bodies: 233. Name the const current and next vertex addresses before each observed x/z snapshot: 248 with or without the scoped pairs. All preserve four-by-four bounded indices, x/z load and store order, early break, and nonescaping helper inputs. Linked caller passes 24-byte vertex arrays, and native leaf reads only x/z. Remaining baseline 19 stack rows, one register row and one extra/missing row. No source or profile change.",
+  "by": "manual-a41b4d21df194fdc",
+  "created_at": 1798385811.060191,
+  "score_before": 224,
+  "score_after": 224
+ },
+ {
+  "function": "func_8003A8B8",
+  "text": "R359 active IDO 5.3 -O2 -mips1 baseline 224; naming a u16 next_index=(j+1)&3 for the two ordered inner second-endpoint x/z loads scores 1016. j and resulting index are bounded 0..3, and source calls and access order unchanged. Candidate frame 0xB8 vs baseline 0xB0 and target 0xD8, with added register/stack differences. No save or profile change.",
+  "by": "manual-b223139d59504782",
+  "created_at": 1798386846.126332,
+  "score_before": 224,
+  "score_after": 224
+ },
+ {
+  "function": "func_8003A8B8",
+  "text": "R205 active IDO 5.3 -O2 -mips1 canonical 224 verified. Shared f64 scratch component retains each observed x/z load and immediately following endpoint-field write; inner second endpoint only 284, both inner endpoints 324, both outer endpoints 436. Preserved 24-byte vertex stride, four original inputs to nonescaping leaf, all loop bounds, early exit and no y reads. Separate from prior address-local and endpoint-index controls. No source/profile save.",
+  "by": "manual-989ac36abcdc413a",
+  "created_at": 1798389103.71033,
+  "score_before": 224,
+  "score_after": 224
  }
 ]

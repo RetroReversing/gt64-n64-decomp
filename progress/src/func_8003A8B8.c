@@ -1,18 +1,20 @@
 typedef struct { f64 x, y, z; } Point3;
-s32 func_8003A6D8(void *, void *, void *, void *);
+typedef struct { f64 x, y, z, w; } Point4;
+s32 func_8003A6D8(Point4 *, Point4 *, Point4 *, Point4 *);
 
 s32 func_8003A8B8(Point3 *arg0, Point3 *arg1) {
-    Point3 a, b, c, d;
-    s32 mask = 0;
-    u16 i = 0;
+    u16 i;
     u16 j;
-    do {
+    Point4 a, b, c, d;
+    s32 mask;
+
+    mask = 0;
+    for (i = 0; i < 4; i++) {
         a.x = arg0[i & 3].x;
         a.z = arg0[i & 3].z;
         b.x = arg0[(i + 1) & 3].x;
         b.z = arg0[(i + 1) & 3].z;
-        j = 0;
-        do {
+        for (j = 0; j < 4; j++) {
             c.x = arg1[j & 3].x;
             c.z = arg1[j & 3].z;
             d.x = arg1[(j + 1) & 3].x;
@@ -21,9 +23,7 @@ s32 func_8003A8B8(Point3 *arg0, Point3 *arg1) {
                 mask |= 1 << i;
                 break;
             }
-            j++;
-        } while (j < 4);
-        i++;
-    } while (i < 4);
+        }
+    }
     return mask;
 }
