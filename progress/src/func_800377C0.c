@@ -43,10 +43,11 @@ void func_8000BB70(u16);
 void func_800377C0(void) {
     ShadowGroup *group;
     ShadowState *state;
-    Mtx yz;
-    Mtx rotationZ;
-    Mtx rotationY;
     Mtx rotationX;
+    Mtx rotationY;
+    Mtx rotationZ;
+    Mtx yz;
+    Mtx unused;
 
     group = func_80031B90((s16)D_800DB5D0->index);
     state = D_800DB5D0;
