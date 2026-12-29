@@ -29,7 +29,7 @@ extern char D_8015FE78[];
 extern char D_80160650[];
 
 void func_80013404(void);
-void func_8001CED0(void);
+void tickEventTimerLapProgress(void);
 void func_8001D4E8(void);
 void func_8001D8B0(void);
 
@@ -48,7 +48,7 @@ void func_8001D8B0(void);
         index = gTimerTarget->index - 1;
         gEventTimer->result = (s8 *) &D_8015FDF8[index];
         if (D_800E884E == 3) {
-            gEventTimer->next = func_8001CED0;
+            gEventTimer->next = tickEventTimerLapProgress;
         }
         break;
     case 5:

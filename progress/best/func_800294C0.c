@@ -2,7 +2,7 @@
 f32 sinRadians(f32);
 f32 cosRadians(f32);
 f32 func_800298B8(f64, f64, f64, f64, f32);
-void func_80029930(void *, void *, f32);
+void separateObjectPair(void *, void *, f32);
 extern u16 D_8008EC10[];
 extern u8 D_80091BB0[];
 extern s32 D_800DB240;
@@ -79,12 +79,12 @@ void func_800294C0(void) {
                             temp_fs4_2 = M2C_FIELD(temp_s0, f64 *, 0x50) - (f64) (cosRadians(temp_fs0_2) * temp_fs4);
                             temp_fv0 = func_800298B8(sp90, sp88, temp_fs3_2, temp_fs4_2, temp_fs0_3);
                             if (temp_fv0 != 0.0f) {
-                                func_80029930(temp_s1, temp_s0, temp_fv0);
+                                separateObjectPair(temp_s1, temp_s0, temp_fv0);
                                 var_s3 = 1;
                             } else {
                                 temp_fv0_2 = func_800298B8(sp90, sp88, temp_fs5, temp_fs2, temp_fs0_3);
                                 if (temp_fv0_2 != 0.0f) {
-                                    func_80029930(temp_s1, temp_s0, temp_fv0_2);
+                                    separateObjectPair(temp_s1, temp_s0, temp_fv0_2);
                                     var_s3 = 1;
                                 }
                             }

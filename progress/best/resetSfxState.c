@@ -1,5 +1,5 @@
 s32 func_80045A1C(s32, s32);
-extern u8 D_80199FF0[];
+extern u8 gSfxVoices[];
 extern s16 D_8019A08A;
 
 s16 resetSfxState(void) {
@@ -8,8 +8,8 @@ s16 resetSfxState(void) {
     s32 a0;
 
     do {
-        u32 wordAddress = (u32)D_80199FF0 + (u32)i * 4U;
-        u32 halfAddress = (u32)D_80199FF0 + (u32)i * 2U;
+        u32 wordAddress = (u32)gSfxVoices + (u32)i * 4U;
+        u32 halfAddress = (u32)gSfxVoices + (u32)i * 2U;
 
         *(s32 *)(wordAddress + 0x10) = 0;
         *(s16 *)(halfAddress + 0x30) = 0;

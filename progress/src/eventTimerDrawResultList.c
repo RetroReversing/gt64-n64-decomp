@@ -6,7 +6,7 @@ extern u8 gEventLabelTable[];
 extern u8 *gEventTimer;
 extern u8 D_800EABA8[16][32];
 extern s32 D_800EADA8[];
-extern s32 D_800F1318;
+extern s32 hudOptionFlags;
 
 /* Draws the event result header and the 16-row results table (highlighting highlightRow or a flagged row), then the remaining-pages line in the current language. */ void eventTimerDrawResultList(s16 highlightRow) {
     s32 row;
@@ -30,7 +30,7 @@ extern s32 D_800F1318;
             } else {
                 rowStyle = 0;
             }
-        } else if (D_800F1318 & 2) {
+        } else if (hudOptionFlags & 2) {
             if ((row + 1) == -highlightRow) {
                 rowStyle = 1;
             } else {

@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8000D104(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern void *gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern M2C_UNK gPadInput;
 extern M2C_UNK D_800F1438;
 extern M2C_UNK D_800F1440;
-extern s8 D_80160850;
+extern s8 hudDisplayFlags;
 extern M2C_UNK func_80012D84;
 
 void func_80012CD8(void) {
-    D_80160850 = 0;
+    hudDisplayFlags = 0;
     M2C_FIELD(&gPadInput, s16 *, 0) = 0x4000;
     M2C_FIELD(&gPadInput, s8 *, 2) = 0;
     M2C_FIELD(&gPadInput, s8 *, 3) = 0;
@@ -34,7 +34,7 @@ void func_80012CD8(void) {
     M2C_FIELD(&D_800F1438, s16 *, 2) = 0;
     M2C_FIELD(&D_800F1440, s16 *, 2) = 0;
     if (M2C_FIELD(gEventTimer, u8 *, 0x122) & 3) {
-        D_800E8835 = -5;
+        eventTimerSlideStep = -5;
         func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80012D84;
     }

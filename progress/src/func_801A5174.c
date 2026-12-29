@@ -8,7 +8,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(e,t,o) (*(t)((s8 *)(e) + (o)))
 
-void func_801A2B50(void); /* matched callee */
+void startEventTimerEntryWait(void); /* matched callee */
 void func_801A9A2C(void); /* matched callee */
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
@@ -25,5 +25,5 @@ void func_801A5174(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x15E) = -0xE;
     D_80162CB8 = 0;
     M2C_FIELD(gEventTimer, s32 *, 0) = func_801A522C;
-    func_801A2B50();
+    startEventTimerEntryWait();
 }

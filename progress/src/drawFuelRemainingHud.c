@@ -1,7 +1,7 @@
 extern u8 *gTimerTarget;
 extern u16 gTextLanguage;
 extern u8 gEventLabelTable[];
-extern s32 D_800F1318;
+extern s32 hudOptionFlags;
 extern char D_800AA8E4[];
 extern char D_800AA8F8[];
 extern char D_800AA908[];
@@ -14,7 +14,7 @@ int sprintf(char *, const char *, ...);
     s32 fuelAmount;
 
     if ((s32) gTimerTarget[0x165] < 3) {
-        if (D_800F1318 & 0x20) {
+        if (hudOptionFlags & 0x20) {
             fuelAmount = gTimerTarget[0x165] * 10;
             queueDrawRecord(*(s32 *) (gEventLabelTable + gTextLanguage * 8 + 0xA98), *(s16 *) (gEventLabelTable + gTextLanguage * 8 + 0xA9C), y, 0, 1);
             switch (gTextLanguage) {

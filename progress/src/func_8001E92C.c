@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 extern void *gEventTimer;
 extern u16 D_8015FD54;
-extern u8 D_80160850;
+extern u8 hudDisplayFlags;
 extern s16 D_80160852;
 extern M2C_UNK gEventTimers;
 
 void func_8001E92C(void) {
     void *temp_v0;
 
-    if (D_80160850 & 3) {
+    if (hudDisplayFlags & 3) {
         temp_v0 = *(&gEventTimers + D_8015FD54);
         M2C_FIELD(temp_v0, f32 *, 0x10C) = (f32) M2C_FIELD(gEventTimer, f32 *, 0x64);
         M2C_FIELD(temp_v0, f32 *, 0x110) = (f32) M2C_FIELD(gEventTimer, f32 *, 0x5C);

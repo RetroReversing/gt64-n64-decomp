@@ -1,0 +1,72 @@
+typedef struct LocalizedText {
+    const char *text;
+    s16 x;
+    s16 y;
+} LocalizedText;
+
+typedef struct LongLabelMap {
+    u32 words[2];
+} LongLabelMap;
+
+typedef struct ShortLabelMap {
+    u8 rows[3];
+} ShortLabelMap;
+
+typedef struct LabelOwner {
+    u8 pad00[0x120];
+    char label[128];
+} LabelOwner;
+
+extern const LongLabelMap D_8008E744;
+extern const ShortLabelMap D_8008E74C;
+extern const LocalizedText gEventLabelTable[][3];
+extern LabelOwner *gEventTimer;
+extern u16 D_800E884E;
+extern u16 D_800E8868;
+extern u16 gRankCount;
+extern u16 gTextLanguage;
+extern u16 D_8015FD84;
+extern const char gRoundFormatEnglish[];
+extern const char gRoundFormatFrench[];
+extern const char gRoundFormatGerman[];
+
+void queueTextDraw(const char *, s32, s32, u16, s16);
+int sprintf(char *, const char *, ...);
+
+/* Draws the event HUD text: in round mode it writes the localized round number into the timer label and draws it with the matching row, otherwise it draws the fixed header and the row for the current selection. */
+void drawEventRoundAndLabel(void) {
+    LongLabelMap longMap;
+    s32 rowIndex;
+    ShortLabelMap shortMap;
+
+    if (D_800E884E == 3) {
+        longMap = D_8008E744;
+
+        switch (gTextLanguage) {
+        case 0:
+            sprintf(gEventTimer->label, gRoundFormatEnglish, (int)gRankCount);
+            queueTextDraw(gEventTimer->label, 64, 80, 19, 0);
+            break;
+        case 1:
+            sprintf(gEventTimer->label, gRoundFormatFrench, (int)gRankCount);
+            queueTextDraw(gEventTimer->label, 64, 80, 19, 0);
+            break;
+        case 2:
+            sprintf(gEventTimer->label, gRoundFormatGerman, (int)gRankCount);
+            queueTextDraw(gEventTimer->label, 64, 80, 19, 0);
+            break;
+        }
+        queueTextDraw(
+            gEventLabelTable[((const u8 *)&longMap)[D_800E8868 - 1]][gTextLanguage].text,
+            gEventLabelTable[((const u8 *)&longMap)[D_800E8868 - 1]][gTextLanguage].x,
+            gEventLabelTable[((const u8 *)&longMap)[D_800E8868 - 1]][gTextLanguage].y,
+            19, 0
+        );
+    } else {
+        shortMap = D_8008E74C;
+        rowIndex = D_8015FD84;
+
+        queueTextDraw(gEventLabelTable[35][gTextLanguage].text, gEventLabelTable[35][gTextLanguage].x, gEventLabelTable[35][gTextLanguage].y, 19, 0);
+        queueTextDraw(gEventLabelTable[shortMap.rows[rowIndex]][gTextLanguage].text, gEventLabelTable[shortMap.rows[rowIndex]][gTextLanguage].x, gEventLabelTable[shortMap.rows[rowIndex]][gTextLanguage].y, 19, 0);
+    }
+}

@@ -22,7 +22,7 @@ typedef struct {
 extern MenuText *gEventTimer;
 extern LinkedText *gTimerTarget;
 extern u16 gTextLanguage;
-extern u32 D_800F1318;
+extern u32 hudOptionFlags;
 void queueDrawRecord(s32, s32, s32, u16, s16);
 void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
@@ -63,7 +63,7 @@ void func_801BEA8C(void) {
         } while (count <= limit);
     }
     out[count] = 0;
-    if (limit >= 4 && (D_800F1318 & 4)) {
+    if (limit >= 4 && (hudOptionFlags & 4)) {
         queueDrawRecord((s32)out, 0xD8, 0x3E, 6, 8);
     } else {
         queueDrawRecord((s32)out, 0xD8, 0x3E, 6, 5);

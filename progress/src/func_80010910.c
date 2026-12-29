@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80043260(s32);                         /* extern */
 extern void *gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern s16 gFadeMode;
 extern M2C_UNK eventTimerFree;
 
@@ -32,7 +32,7 @@ void func_80010910(void) {
         func_80043260(temp_v1 & 0xFF);
     }
     if (gFadeMode == -4) {
-        D_800E8835 = -8;
+        eventTimerSlideStep = -8;
         func_800017B4(0x1000, 0x1FFF);
         func_800017B4(0x4000, 0x4FFF);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerFree;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
-extern s16 D_8008E7D0;
+extern s16 eventTimerCameraConfig;
 extern u8 *gEventTimer;
 extern s32 D_8015FD58;
 extern M2C_UNK func_8001EA58;
@@ -28,7 +28,7 @@ void func_8001E99C(void) {
     sprintf(gEventTimer + 0x26, "DEMO VIEW CONTROL");
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 0;
     M2C_FIELD(gEventTimer, s32 *, 0x120) = (s32) D_8015FD58;
-    D_8008E7D0 = 3;
+    eventTimerCameraConfig = 3;
     eventTimerAdd(&setupEventDemoBackground, 0x4810, 1);
     M2C_FIELD(gEventTimer, f32 *, 0x128) = 0.0f;
     M2C_FIELD(gEventTimer, f32 *, 0x138) = 0.0f;

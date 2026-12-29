@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80002518();                                /* extern */
+s32 sumActiveSlotIds();                                /* extern */
 extern M2C_UNK **gEventTimer;
 extern u8 D_800EAB18;
 extern M2C_UNK func_80003458;
@@ -22,7 +22,7 @@ void func_80003400(void) {
     if (D_800EAB18 != 0) {
         *gEventTimer = &func_80003458;
     }
-    if (func_80002518() != 0) {
+    if (sumActiveSlotIds() != 0) {
         *gEventTimer = &func_80003640;
     }
 }

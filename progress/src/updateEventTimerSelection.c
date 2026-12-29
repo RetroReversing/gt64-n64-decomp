@@ -24,7 +24,7 @@ extern SceneState *gEventTimer;
 extern SceneState *gTimerTarget;
 extern u8 D_800E8839;
 
-void func_800379B8(void);
+void updateEventTimerTransform(void);
 void eventTimerUpdateSprite(u8);
 void recordEventTimerEntry(u16);
 void updateRumbleSlot(s16);
@@ -38,7 +38,7 @@ void updateRumbleSlot(s16);
     selection = &gEventTimer->selection;
     if (!(gTimerTarget->flags_at_119 & 0x20)) {
 
-        func_800379B8();
+        updateEventTimerTransform();
         first_index = (u16)((D_800E8839 == 0x31 ? 10 : 0) + selection->base_index);
         second_index = (u16)((D_800E8839 == 0x31 ? 11 : 1) + selection->base_index);
         if (gTimerTarget->flags_at_170 & 0x10) {

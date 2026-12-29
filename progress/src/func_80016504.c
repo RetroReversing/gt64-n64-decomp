@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK **gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern s16 gFadeMode;
 extern M2C_UNK eventTimerFree;
 
 void func_80016504(void) {
     if (gFadeMode == -4) {
-        D_800E8835 = -0x32;
+        eventTimerSlideStep = -0x32;
         *gEventTimer = &eventTimerFree;
     }
 }

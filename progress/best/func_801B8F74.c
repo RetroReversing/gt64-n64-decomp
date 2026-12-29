@@ -36,7 +36,7 @@ extern s32 D_801C1594[3][8];
 extern Table gEventLabelTable;
 extern u16 D_800F1410;
 extern MenuObj *gEventTimer;
-extern s32 D_800F1318;
+extern s32 hudOptionFlags;
 extern s16 carRanks[8];
 extern u16 gEventSlotIds[8];
 extern s32 carTimes[8];
@@ -91,7 +91,7 @@ void func_801B8F74(void) {
     if ((D_800F1410 & 0x800) && (gEventTimer->scroll > 0)) {
         gEventTimer->scroll--;
     }
-    if (D_800F1318 & 8) {
+    if (hudOptionFlags & 8) {
         alpha = 0xFF;
     } else {
         alpha = 0x80;
@@ -119,7 +119,7 @@ void func_801B8F74(void) {
                 }
         alpha = 0xFF;
     }
-    if (!(D_800F1318 & 8)) {
+    if (!(hudOptionFlags & 8)) {
         alpha = 0x80;
     }
     if (gEventTimer->scroll > 0) {

@@ -21,13 +21,13 @@ M2C_UNK resetSfxState();                            /* extern */
 M2C_UNK resetEventTimerSlots();                            /* extern */
 extern s16 D_800DB244;
 extern void *gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern s8 D_800E8837;
 extern M2C_UNK func_800018A8;
 extern M2C_UNK func_80004FCC;
 
 void func_800047EC(void) {
-    if (D_800E8835 == -5) {
+    if (eventTimerSlideStep == -5) {
         D_800E8837 = 0;
         func_800423F0();
         resetEventTimerSlots();

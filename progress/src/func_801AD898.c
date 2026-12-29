@@ -9,7 +9,7 @@ void func_8000BFFC(void);
 void D_8000172C(void);
 extern u8 D_801C9CCC[];
 void func_80048D54(void *, void *);
-void func_801AD44C(u8);
+void resetEventTimerToTrackPoint(u8);
 void func_801AD7C0(void);
 
 void func_801AD898(void) {
@@ -19,7 +19,7 @@ void func_801AD898(void) {
     gEventTimer->unk80 = 0xC0;
     gTimerTarget = gEventTimer->unkC;
     gEventTimer->unk22 = gTimerTarget->unk22;
-    func_801AD44C(((u8 *)gEventTimer)[0x1F]);
+    resetEventTimerToTrackPoint(((u8 *)gEventTimer)[0x1F]);
     gEventTimer->unk76 = 6;
     gEventTimer->unk118 |= 0x80;
     gEventTimer->unk0 = func_801AD7C0;

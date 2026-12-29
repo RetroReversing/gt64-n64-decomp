@@ -22,7 +22,7 @@ extern MenuState *gEventTimer;
 void func_801A2610(s32, u8);
 s32 pollEventMenuInput(s32);
 s32 func_800017B4(u16, u16);
-void func_801A9CC0(void);
+void updateEventConfirmMenu(void);
 void func_801A9E78(void);
 void func_801A9A84(void);
 
@@ -40,7 +40,7 @@ void func_801A9DB8(void) {
     if (result < 0) {
         gEventTimer->graphics = &D_801C0520;
         func_800017B4(0x4B80, 0x4B8F);
-        gEventTimer->update = func_801A9CC0;
+        gEventTimer->update = updateEventConfirmMenu;
     }
     func_801A9A84();
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8008E7D0;
+extern M2C_UNK eventTimerCameraConfig;
 extern void *gEventTimer;
 extern u16 D_8016090C;
 extern M2C_UNK func_8001C780;
@@ -21,9 +21,9 @@ void func_8001C6F8(void) {
     M2C_FIELD(gEventTimer, s8 *, 0x174) = 1;
     M2C_FIELD(gEventTimer, s32 *, 0x19C) = (s32) M2C_FIELD(gEventTimer, s32 *, 0xC);
     M2C_FIELD(gEventTimer, s16 *, 0x19A) = 0;
-    M2C_FIELD(&D_8008E7D0, s16 *, 0x58) = 0xA;
-    M2C_FIELD(&D_8008E7D0, s16 *, 0x5A) = 8;
-    M2C_FIELD(&D_8008E7D0, s16 *, 0x5C) = 2;
+    M2C_FIELD(&eventTimerCameraConfig, s16 *, 0x58) = 0xA;
+    M2C_FIELD(&eventTimerCameraConfig, s16 *, 0x5A) = 8;
+    M2C_FIELD(&eventTimerCameraConfig, s16 *, 0x5C) = 2;
     M2C_FIELD(gEventTimer, s16 *, 0x15E) = (s16) M2C_FIELD(gEventTimer, s16 *, 0x15C);
     M2C_FIELD(gEventTimer, s16 *, 0x160) = (s16) M2C_FIELD(gEventTimer, s16 *, 0x15C);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) D_8016090C;

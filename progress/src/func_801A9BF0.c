@@ -12,7 +12,7 @@ void func_801AA7BC(void);
 void func_801AA7F8(void);
 void func_801AA834(void);
 void func_801AA8A4(void);
-void func_801A9CC0(void);
+void updateEventConfirmMenu(void);
 
 void func_801A9BF0(void) {
     gEventTimer->unk40 = 0.0;
@@ -23,5 +23,5 @@ void func_801A9BF0(void) {
     eventTimerAdd(func_801AA7F8, 0x4B33, 1);
     eventTimerAdd(func_801AA834, 0x4B34, 1);
     eventTimerAdd(func_801AA8A4, 0x4B35, 1);
-    gEventTimer->unk0 = func_801A9CC0;
+    gEventTimer->unk0 = updateEventConfirmMenu;
 }

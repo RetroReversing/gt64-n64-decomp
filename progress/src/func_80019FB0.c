@@ -6,7 +6,7 @@ extern u16 gTextLanguage;
 extern char gEventLabelTable[];
 extern void *gEventTimer;
 extern void *gTimerTarget;
-extern s32 D_800F1318;
+extern s32 hudOptionFlags;
 
 void func_80019FB0(void) {
     void *temp_v0;
@@ -19,7 +19,7 @@ void func_80019FB0(void) {
     } else {
         updateEventCamera();
     }
-    if (D_800F1318 & 0x20) {
+    if (hudOptionFlags & 0x20) {
         temp_v0 = (gTextLanguage * 8) + gEventLabelTable;
         queueTextDraw(*(s32 *)((u8 *)temp_v0 + 0xAF8), *(s16 *)((u8 *)temp_v0 + 0xAFC), *(s16 *)((u8 *)temp_v0 + 0xAFE) - 2, 5, 9);
     }

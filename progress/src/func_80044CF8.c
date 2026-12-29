@@ -1,4 +1,4 @@
-u8 *func_80044968(void *, u8 *);
+u8 *audioLoadVoiceEnvelope(void *, u8 *);
 
 u8 *func_80044CF8(void *arg0, u8 *arg1) {
     s32 v;
@@ -9,6 +9,6 @@ u8 *func_80044CF8(void *arg0, u8 *arg1) {
         v = (v & 0x7F) << 8;
         v |= *arg1++;
     }
-    func_80044968(arg0, (u8 *)*(void **)((char *)*(void **)((char *)arg0 + 0x54) + 0x10) + v * 7);
+    audioLoadVoiceEnvelope(arg0, (u8 *)*(void **)((char *)*(void **)((char *)arg0 + 0x54) + 0x10) + v * 7);
     return arg1;
 }

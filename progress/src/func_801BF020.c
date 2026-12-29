@@ -1,12 +1,12 @@
 extern u8 *gEventTimer;
-s32 func_80002518(void);
+s32 sumActiveSlotIds(void);
 void func_801BEFAC(void);
 
 void func_801BF020(void) {
     u8 *p;
 
     p = gEventTimer + 0x120;
-    if (func_80002518() != 0) {
+    if (sumActiveSlotIds() != 0) {
         *(s16 *)p = 5;
     }
     if (*(u16 *)(p + 2) != 0) {

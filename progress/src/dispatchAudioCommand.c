@@ -4,11 +4,11 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-M2C_UNK func_80005CEC();
+M2C_UNK eepromWriteSaveImage();
 M2C_UNK func_80005DF0();
 M2C_UNK loadEventRecord(u16);
 M2C_UNK func_80006094(u16);
-M2C_UNK func_8000666C(u16);
+M2C_UNK eepromSaveSlot(u16);
 M2C_UNK func_8000677C();
 s16 func_80006818();
 s16 func_80006864();
@@ -38,13 +38,13 @@ s16 dispatchAudioCommand(s16 *arg0) {
         func_80006094(D_800E886C);
         break;
     case 2:
-        func_8000666C(D_800E886C);
+        eepromSaveSlot(D_800E886C);
         break;
     case 5:
         func_8000677C();
         break;
     case 6:
-        func_80005CEC();
+        eepromWriteSaveImage();
         break;
     case 10:
         var_v1 = func_80006818();

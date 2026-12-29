@@ -6,20 +6,20 @@ extern s16 D_8015FD50[];
 extern s32 func_8002C24C;
 extern s32 func_8002C300;
 
-void eventTimerTickDelay(void) {
-    s32 sp1C;
-    s32 var_a0;
+/* Counts down the event timer's delay; when it expires, picks a new random delay and switches to the next state based on a flag bit. */ void eventTimerTickDelay(void) {
+    s32 flagMask;
+    s32 delay;
 
-    var_a0 = *(s32 *)((s8 *)gEventTimer + 0x1C);
-    if (!(var_a0 & 0xF)) {
+    delay = *(s32 *)((s8 *)gEventTimer + 0x1C);
+    if (!(delay & 0xF)) {
         sfxStart(4, 0x1D, 0x80, &gEventTimer);
-        var_a0 = *(s32 *)((s8 *)gEventTimer + 0x1C);
+        delay = *(s32 *)((s8 *)gEventTimer + 0x1C);
     }
-    *(s32 *)((s8 *)gEventTimer + 0x1C) = var_a0 - 1;
+    *(s32 *)((s8 *)gEventTimer + 0x1C) = delay - 1;
     if (*(s32 *)((s8 *)gEventTimer + 0x1C) < 0) {
-        sp1C = D_8015FD50[*(u16 *)((s8 *)gEventTimer + 0x22)] & 0xC00;
-        *(s32 *)((s8 *)gEventTimer + 0x1C) = (guRandom(var_a0) + D_800E8830) & 0x27FF;
-        if (*(u16 *)((s8 *)gEventTimer + 0x122) & sp1C) {
+        flagMask = D_8015FD50[*(u16 *)((s8 *)gEventTimer + 0x22)] & 0xC00;
+        *(s32 *)((s8 *)gEventTimer + 0x1C) = (guRandom(delay) + D_800E8830) & 0x27FF;
+        if (*(u16 *)((s8 *)gEventTimer + 0x122) & flagMask) {
             *(s32 *)((s8 *)gEventTimer + 0x1C) += 0x4E20;
             *(s32 **)((s8 *)gEventTimer) = &func_8002C24C;
         } else {

@@ -12,7 +12,7 @@ extern void *gEventTimer;
 extern void *gTimerTarget;
 extern u16 D_800F1410[];
 extern s16 D_8015FD54;
-extern u8 D_80160850;
+extern u8 hudDisplayFlags;
 extern u8 D_80160851;
 
 typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char pad_24[56]; float field_5C; unsigned char pad_60[4]; float field_64; unsigned char pad_68[184]; void * field_120; unsigned char pad_124[56]; short field_15C; unsigned char pad_15E[2]; short field_160; unsigned char pad_162[18]; unsigned char field_174; unsigned char pad_175[39]; void * field_19C; } __repair_record_D_800DB5D0;
@@ -28,7 +28,7 @@ typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char
 
     racerIndex = ((__repair_record_D_800DB5D0*)gEventTimer)->field_22 - 1;
     racerState = ((__repair_record_D_800DB5D0*)gEventTimer)->field_19C;
-    if (!(D_80160850 & ((__repair_record_D_800DB5D0*)gEventTimer)->field_22)) {
+    if (!(hudDisplayFlags & ((__repair_record_D_800DB5D0*)gEventTimer)->field_22)) {
         if (!((__repair_record_D_800DB5D0*)gEventTimer)->field_174) {
             M2C_FIELD(racerState, s16 *, 0x54) = (s16) ((__repair_record_D_800DB5D0*)gEventTimer)->field_160;
             ((__repair_record_D_800DB5D0*)gEventTimer)->field_120 = racerState;
@@ -52,7 +52,7 @@ typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char
             M2C_FIELD(gTimerTarget, f32 *, 0x110) = (f32) ((__repair_record_D_800DB5D0*)gEventTimer)->field_5C;
         }
         if (!(D_80160851 & ((__repair_record_D_800DB5D0*)gEventTimer)->field_22)) {
-            if (!(D_80160850 & 0x80)) {
+            if (!(hudDisplayFlags & 0x80)) {
                 padBits = D_800F1410[racerIndex];
                 if (padBits & 0xD) {
                     ((__repair_record_D_800DB5D0*)gEventTimer)->field_174 = 0U;

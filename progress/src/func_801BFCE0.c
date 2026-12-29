@@ -6,7 +6,7 @@ void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 
 extern u16 D_800F1410;
-extern u8 D_800E8835;
+extern u8 eventTimerSlideStep;
 void moveMenuCursor(void *, s32);
 void func_800017B4(s32, s32);
 void func_801BFD9C(void);
@@ -16,12 +16,12 @@ void func_801BFCE0(void) {
     moveMenuCursor((u8 *)gEventTimer + 0x120, 2);
     if (D_800F1410 & 0x8000) {
         if (gEventTimer->unk120 == 0) {
-            D_800E8835 = 9;
+            eventTimerSlideStep = 9;
             gEventTimer->unk0 = func_801BFD9C;
         } else if (gEventTimer->unk120 == 1) {
             gEventTimer->unk0 = func_801BFE50;
         } else if (gEventTimer->unk120 == 2) {
-            D_800E8835 = 0xA;
+            eventTimerSlideStep = 0xA;
             gEventTimer->unk0 = eventTimerFree;
         }
         func_800017B4(0x11, 0x1F);

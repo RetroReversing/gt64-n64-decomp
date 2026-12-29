@@ -4,7 +4,7 @@ s32 func_800021C0();
 extern s16 D_800DB244;
 extern s32 **gEventTimer;
 extern s8 D_800E8834;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern char D_801A2520[];
 extern char D_C7920[];
 extern char D_F0500[];
@@ -12,7 +12,7 @@ extern s32 func_800059EC;
 
 void func_8000597C(void) {
     D_800E8834 = 8;
-    D_800E8835 = 0;
+    eventTimerSlideStep = 0;
     dmaRomChunk((s32)D_C7920, D_801A2520, D_F0500 - D_C7920);
     func_800021C0(3);
     D_800DB244 = 0;

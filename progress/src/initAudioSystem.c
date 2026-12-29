@@ -42,7 +42,7 @@ extern s32 D_801675B8;
 extern s32 D_801675D0;
 extern s32 D_801675D8;
 extern s32 D_80196850;
-extern AudioState D_80199FF0;
+extern AudioState gSfxVoices;
 extern s16 D_8019A088;
 extern s16 D_8019A08A;
 extern s32 D_92B700;
@@ -78,24 +78,24 @@ extern s32 func_80041FA4;
     D_8019A088 = 0;
     D_8019A08A = 0;
 
-    D_80199FF0.unk2 = 0;
-    D_80199FF0.unk4 = 1;
-    D_80199FF0.unk6 = 8;
-    D_80199FF0.unk8 = 2;
+    gSfxVoices.unk2 = 0;
+    gSfxVoices.unk4 = 1;
+    gSfxVoices.unk6 = 8;
+    gSfxVoices.unk8 = 2;
 
     for (i = 0; i < 1; i++) {
-        D_80199FF0.unkA[i] = 0;
-        D_80199FF0.unkC[i] = 0;
+        gSfxVoices.unkA[i] = 0;
+        gSfxVoices.unkC[i] = 0;
     }
 
     for (i = 0; i < 8; i++) {
-        D_80199FF0.unk10[i] = 0;
-        D_80199FF0.unk40[i] = 0;
+        gSfxVoices.unk10[i] = 0;
+        gSfxVoices.unk40[i] = 0;
     }
 
     for (i = 0; i < 2; i++) {
-        *(s16 *)((u8 *)&D_80199FF0 + 0x60 + i * 0x1C) = 0;
-        *(s32 *)((u8 *)&D_80199FF0 + 0x70 + i * 0x1C) = 0;
+        *(s16 *)((u8 *)&gSfxVoices + 0x60 + i * 0x1C) = 0;
+        *(s32 *)((u8 *)&gSfxVoices + 0x70 + i * 0x1C) = 0;
     }
 
     func_800454BC(2, 0x7FFF);

@@ -1,6 +1,6 @@
 s32 updateLapCounter();
 void updateRacePosition(s32, s32);
-s32 func_8001B800();
+s32 drawRaceLapHud();
 void updateRacerProgress(void);
 extern void *gEventTimer;
 extern void *gTimerTarget;
@@ -10,7 +10,7 @@ extern u16 gRaceFlagEnabled;
 extern s16 gLeaderLap;
 extern s32 updateRaceTimer;
 void func_8001C01C(void);
-extern s32 func_8002B1B4;
+extern s32 setupEventTimerPathEntry;
 
 /* Updates the race timer's lap state for the current leader or racer: records the lap position, moves the race flag bit, sets the completion mask when the last lap is done, and advances the racer progress and timer state. */ void updateRaceLapState(void) {
     void *lapRacer;
@@ -30,7 +30,7 @@ extern s32 func_8002B1B4;
     lapRacer = (*(s32 **)((s8 *)gTimerTarget + 0xC));
     if ((*(u8 *)((s8 *)lapRacer + 0x123)) != 0) {
         gTimerCompletedMask |= 0x4000;
-        (*(s32 **)((s8 *)gTimerTarget + 0x18)) = &func_8002B1B4;
+        (*(s32 **)((s8 *)gTimerTarget + 0x18)) = &setupEventTimerPathEntry;
         (*(void (**)(void))((s8 *)gEventTimer + 0)) = func_8001C01C;
     } else if ((*(s16 *)((s8 *)gEventTimer + 0x150)) >= gRaceLapCount) {
         (*(u8 *)((s8 *)lapRacer + 0x121)) |= (*(u16 *)((s8 *)gEventTimer + 0x22));
@@ -43,5 +43,5 @@ extern s32 func_8002B1B4;
         }
     }
     updateRacerProgress();
-    func_8001B800();
+    drawRaceLapHud();
 }

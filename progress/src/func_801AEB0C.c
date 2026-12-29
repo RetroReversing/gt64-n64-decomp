@@ -6,13 +6,13 @@ void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
-void func_801A2B50(void);
+void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
 void func_800017B4(s32, s32);
-extern s16 D_801CB110[];
+extern s16 eventMenuCursors[];
 void navigateMenuCursor(void *, s32, s32);
 s32 pollEventMenuInput(s32);
 void func_8000D104(s32, s32, s32, s32);
@@ -24,21 +24,21 @@ void func_801AEC00(void);
 void func_801AEB0C(void) {
     s32 v;
 
-    navigateMenuCursor(&D_801CB110[1], 3, 0);
+    navigateMenuCursor(&eventMenuCursors[1], 3, 0);
     func_801AE568();
     v = pollEventMenuInput(0);
-    if (v != 0 && D_801CB110[1] != 3) {
+    if (v != 0 && eventMenuCursors[1] != 3) {
         if (v > 0) {
-            if (D_801CB110[1] == 1) {
+            if (eventMenuCursors[1] == 1) {
                 gEventTimer->unk1C = 0x10;
                 eventTimerAdd(func_801A2824, 0x4FFF, 1);
             }
             func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
             gEventTimer->unk0 = func_801AEC00;
         } else {
-            D_801CB110[1] = 3;
+            eventMenuCursors[1] = 3;
         }
-    } else if (v != 0 && D_801CB110[1] == 3) {
+    } else if (v != 0 && eventMenuCursors[1] == 3) {
         *(s16 *)((u8 *)gEventTimer + 0x128) = 1;
         setEventTimerState(func_801AF138, 0);
     }

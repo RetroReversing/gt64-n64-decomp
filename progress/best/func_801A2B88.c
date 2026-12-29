@@ -17,7 +17,7 @@ void func_801BD464(void);
 void func_801A2F2C(void);
 
 extern u16 D_800E8870, D_80162D78, D_80162CE8;
-extern s16 gEventMenuSel[16], D_80162CE0[2], D_80162CE4[2];
+extern s16 gEventMenuSel[16], eventConfirmSelection[2], D_80162CE4[2];
 extern s16 D_8015FD70[5], D_8015FD80[4], eventOptionPos[4], D_8015FD90[2];
 extern s16 D_800DB3D8;
 extern u8 *D_801CB108;
@@ -51,8 +51,8 @@ void func_801A2B88(void) {
     gEventMenuSel[12] = 0;
     gEventMenuSel[14] = 0;
     gEventMenuSel[15] = 0;
-    D_80162CE0[0] = 0;
-    D_80162CE0[1] = 0;
+    eventConfirmSelection[0] = 0;
+    eventConfirmSelection[1] = 0;
     D_80162CE4[0] = 0;
     D_80162CE4[1] = 0;
     gEventMenuSel[4] = D_80162CE8;

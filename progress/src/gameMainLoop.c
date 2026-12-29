@@ -46,7 +46,7 @@ extern s32 D_800DB3F8;
 extern u8 D_800DB418;
 extern s32 (**gEventTimer)(void);
 extern s32 (*D_800E8810)(void);
-extern s32 D_800F1318;
+extern s32 hudOptionFlags;
 extern u16 D_800F131C;
 extern u16 gPadPressed;
 extern u16 D_800F141C;
@@ -62,7 +62,7 @@ extern u8 D_8011A595;
     s32 msgBuf[8];
 
     static s32 D_800664F0;
-    D_800F1318 = 0;
+    hudOptionFlags = 0;
     msg = NULL;
     D_800DB240 = 0;
     initSystemThreads(2, 1U);

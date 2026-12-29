@@ -53,7 +53,7 @@ extern const FloatVector D_80094DD0[];
 
 void func_80041C74(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
 void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
-void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
+void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
 void updateEventTimerFall(void);
 
 /* Starts the fall: copies the child's vector selector into this object, computes the fall point, transforms the child to it and installs updateEventTimerFall as the step. */ void eventTimerStartFall(void) {
@@ -73,6 +73,6 @@ void updateEventTimerFall(void);
     gTimerTarget = gEventTimer->child->child;
     func_80041C74(&dest->table, selector, &x, &y, &z);
     transformEventTimerPoint(gEventTimer, gTimerTarget, x, y, z);
-    func_80041B7C(dest, 1, (f64)x, (f64)y, (f64)z, &gTimerTarget->transform.block);
+    initEventTimerSpawn(dest, 1, (f64)x, (f64)y, (f64)z, &gTimerTarget->transform.block);
     gEventTimer->step = updateEventTimerFall;
 }

@@ -12,7 +12,7 @@ typedef struct {
     s32 handles[8];
 } Ctl;
 
-extern Ctl D_80199FF0;
+extern Ctl gSfxVoices;
 s32 func_80045A1C(s32, s32);
 
 s16 func_800434D8(s16 shift) {
@@ -20,21 +20,21 @@ s16 func_800434D8(s16 shift) {
     u16 index;
 
     for (index = 0; ; ) {
-        if (D_80199FF0.status[index] == 0xFF) {
+        if (gSfxVoices.status[index] == 0xFF) {
             u8 old_value;
             u8 new_value;
             count++;
-            old_value = D_80199FF0.f[index].byte[0];
-            new_value = (old_value & ~(1 << shift) & 0x7F) | (old_value & 0xFF80);
+            old_value = gSfxVoices.f[index].byte[0];
+            new_value = (old_value & 0xFF80) | (old_value & ~(1 << shift) & 0x7F);
             {
-                D_80199FF0.f[index].byte[0] = new_value;
+                gSfxVoices.f[index].byte[0] = new_value;
             }
             if ((new_value & 0x7F) == 0) {
-                D_80199FF0.f[index].word = 0;
-                D_80199FF0.status[index] = 0;
-                if (D_80199FF0.handles[index] != 0) {
-                    func_80045A1C(D_80199FF0.handles[index], 0);
-                    D_80199FF0.handles[index] = 0;
+                gSfxVoices.f[index].word = 0;
+                gSfxVoices.status[index] = 0;
+                if (gSfxVoices.handles[index] != 0) {
+                    func_80045A1C(gSfxVoices.handles[index], 0);
+                    gSfxVoices.handles[index] = 0;
                 }
             }
         }

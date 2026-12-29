@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80016C6C();                            /* extern */
+M2C_UNK updateEventTimerOrbitCamera();                            /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 gTimerCompletedMask;
 extern u8 D_801626F2;
@@ -23,5 +23,5 @@ void func_8001B4BC(void) {
         D_801626F2 &= 0xFFFE;
         *gEventTimer = &eventTimerRaceTick;
     }
-    func_80016C6C();
+    updateEventTimerOrbitCamera();
 }

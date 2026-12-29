@@ -1,5 +1,5 @@
 s16 func_80042780(s32, s16, s16, s16);
-s16 func_80042834(s16, s16, s16, s16);
+s16 startSfxVoice(s16, s16, s16, s16);
 s32 func_80045AE4(s32, s32);
 s32 func_80045A1C(s32, s32);
 
@@ -21,7 +21,7 @@ typedef struct {
 
 extern u8 D_800958D1[];
 extern u8 D_800E8837;
-extern SfxState D_80199FF0;
+extern SfxState gSfxVoices;
 
 /* Starts sound effect sfxId on voice, reusing a slot that already plays it or taking the lowest-priority free slot; returns a status code (negative on failure, 2 if already playing). */ s16 sfxStart(s16 voice, s16 sfxId, s16 priority) {
     s16 result;
@@ -59,22 +59,22 @@ extern SfxState D_80199FF0;
         slotCount = 3;
     }
     for (slot = 0; slot < slotCount; slot++) {
-        if (D_80199FF0.slots[slot].id == 0) {
+        if (gSfxVoices.slots[slot].id == 0) {
             result = 0;
-            D_80199FF0.slots[slot].mask = 0;
+            gSfxVoices.slots[slot].mask = 0;
             break;
         }
-        if (D_80199FF0.slots[slot].id == sfxId) {
+        if (gSfxVoices.slots[slot].id == sfxId) {
             s32 mask = 1 << voice;
-            D_80199FF0.slots[slot].mask |= mask;
-            if (D_80199FF0.unk30[slot] != 0) {
+            gSfxVoices.slots[slot].mask |= mask;
+            if (gSfxVoices.unk30[slot] != 0) {
                 return 2;
             }
             result = 1;
             break;
         }
-        if (D_80199FF0.slots[slot].prio < best_prio) {
-            best_prio = D_80199FF0.slots[slot].prio;
+        if (gSfxVoices.slots[slot].prio < best_prio) {
+            best_prio = gSfxVoices.slots[slot].prio;
             best_idx = slot;
         }
     }
@@ -83,14 +83,14 @@ extern SfxState D_80199FF0;
             return -1;
         }
         slot = best_idx;
-        if (D_80199FF0.unk40[slot] != 0) {
-            func_80045AE4(D_80199FF0.unk40[slot], 0);
-            func_80045A1C(D_80199FF0.unk40[slot], 1);
+        if (gSfxVoices.unk40[slot] != 0) {
+            func_80045AE4(gSfxVoices.unk40[slot], 0);
+            func_80045A1C(gSfxVoices.unk40[slot], 1);
         }
-        D_80199FF0.slots[slot].mask = 0;
+        gSfxVoices.slots[slot].mask = 0;
         result = 3;
     }
-    best_prio = func_80042834(slot, voice, sfxId, priority);
+    best_prio = startSfxVoice(slot, voice, sfxId, priority);
     if (best_prio != 0) {
         return best_prio;
     }

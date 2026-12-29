@@ -9,8 +9,8 @@ void D_8000172C(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void beginEventTimerSlide(void);
 void func_801A6D0C(void);
-void func_801A33E8(void);
-void func_801A2B50(void);
+void handleEventMenuInput(void);
+void startEventTimerEntryWait(void);
 
 void func_801A34E8(void) {
     eventTimerAdd(beginEventTimerSlide, 0x4080, 1);
@@ -20,6 +20,6 @@ void func_801A34E8(void) {
     *(f64 *)((u8 *)gEventTimer + 0x140) -= 288.0;
     *(f64 *)((u8 *)gEventTimer + 0x148) = -16.0;
     func_801A6D0C();
-    gEventTimer->unk0 = func_801A33E8;
-    func_801A2B50();
+    gEventTimer->unk0 = handleEventMenuInput;
+    startEventTimerEntryWait();
 }

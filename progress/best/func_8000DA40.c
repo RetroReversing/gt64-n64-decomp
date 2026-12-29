@@ -32,7 +32,7 @@ s16 sins(u16);
 void func_8000DA40(void) {
     s32 cosine;
     s32 sine;
-    u32 scale;
+    u16 scale;
 
     { s32 x = (s32)gEventTimer->x + 16; gEventTimer->matrix.x = (u16)(x << 2); }
     gEventTimer->matrix.y = (u16)((224U - (u32)(s32)(gEventTimer->y + gEventTimer->height)) << 2);
@@ -65,6 +65,7 @@ void func_8000DA40(void) {
     gEventTimer->matrix.c = sine;
     gEventTimer->matrix.b = (s32)(0U - (u32)gEventTimer->matrix.c);
     scale = (u32)((1.0f / gEventTimer->scale) * 1024.0f);
-    gEventTimer->matrix.scaleX = (u16)scale;
-    gEventTimer->matrix.scaleY = (u16)scale;
+    gEventTimer->matrix.scaleX = scale;
+    gEventTimer->matrix.scaleY = scale;
 }
+

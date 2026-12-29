@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80005CEC(void);             /* extern */
+s32 eepromWriteSaveImage(void);             /* extern */
 void func_80043B90(void);                         /* extern */
 void func_80043BD0(void);                            /* extern */
 typedef struct OSMesgQueue_s OSMesgQueue;
@@ -88,7 +88,7 @@ loop_11:
     var_v0 = 0;
     if (var_a0 != markerSize) {
         D_800EADFA = var_a0 + 1;
-        return func_80005CEC();
+        return eepromWriteSaveImage();
 
     }
     return var_v0;

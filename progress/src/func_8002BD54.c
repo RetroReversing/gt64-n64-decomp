@@ -16,7 +16,7 @@ s32 guRandom(void);                                /* extern */
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern s32 D_800E8830;
-extern M2C_UNK func_8002BDC0;
+extern M2C_UNK tickEventTimerCountdown;
 
 void func_8002BD54(void) {
     void *temp_t6;
@@ -24,5 +24,5 @@ void func_8002BD54(void) {
     gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
     M2C_FIELD(gEventTimer, u16 *, 0x22) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x22);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (((u32)guRandom() + (u32)D_800E8830) & 7);
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8002BDC0;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &tickEventTimerCountdown;
 }

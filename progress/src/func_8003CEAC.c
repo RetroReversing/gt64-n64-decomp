@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800433C8(s16, M2C_UNK);                /* extern */
+M2C_UNK audioVoiceRamp(s16, M2C_UNK);                /* extern */
 extern void *gEventTimer;
 
 void func_8003CEAC(void *arg0) {
@@ -25,9 +25,9 @@ void func_8003CEAC(void *arg0) {
     temp_t8 = (u32) (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x3E8), s32 *, 0x18) << 0x12) >> 0x1C;
     if ((temp_t8 == 5) || (temp_t8 == 7)) {
         M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) | 0x40000);
-        func_800433C8((s16) (M2C_FIELD(gEventTimer, u16 *, 0x22) - 1), 0x7F);
+        audioVoiceRamp((s16) (M2C_FIELD(gEventTimer, u16 *, 0x22) - 1), 0x7F);
         return;
     }
     M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) & 0xFFFBFFFF);
-    func_800433C8((s16) (M2C_FIELD(gEventTimer, u16 *, 0x22) - 1), 1);
+    audioVoiceRamp((s16) (M2C_FIELD(gEventTimer, u16 *, 0x22) - 1), 1);
 }

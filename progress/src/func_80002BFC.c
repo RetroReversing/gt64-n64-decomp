@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK **gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern M2C_UNK func_800029C8;
 
 void func_80002BFC(void) {
-    if (D_800E8835 == -9) {
-        D_800E8835 = 0;
+    if (eventTimerSlideStep == -9) {
+        eventTimerSlideStep = 0;
         *gEventTimer = &func_800029C8;
     }
 }

@@ -65,7 +65,7 @@ extern f64 D_800AD4E0;
 void eventTimerFree(void);
 void eventTimerUpdatePoint(void);
 void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
-void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
+void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
 
 /* Claims the first pending slot of the timer's child, marks it running, and
  * moves the timer owner to that slot's offset position. */
@@ -129,6 +129,6 @@ void startEventTimerSlot(void) {
     ownerPayload->owner.y = gTimerTarget->header.state.y;
     ownerPayload->owner.z = gTimerTarget->header.state.z;
     transformEventTimerPoint(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
-    func_80041B7C(ownerPayload, 7, (f64)x, (f64)y, (f64)z, &childPayload->child.block);
+    initEventTimerSpawn(ownerPayload, 7, (f64)x, (f64)y, (f64)z, &childPayload->child.block);
     gEventTimer->header.links.step = eventTimerUpdatePoint;
 }

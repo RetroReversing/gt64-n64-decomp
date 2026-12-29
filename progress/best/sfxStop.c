@@ -2,7 +2,7 @@
 /* its saved C fitted to the target by autopilot */
 s32 func_80045A1C(s32, s32, void *, s32);
 extern u8 D_800958D3[];
-extern u8 D_80199FF0[];
+extern u8 gSfxVoices[];
 extern s16 D_8019A08A;
 
 s32 sfxStop(s16 arg0, s16 arg1) {
@@ -12,7 +12,7 @@ s32 sfxStop(s16 arg0, s16 arg1) {
 
     i = 0;
     do {
-        if (arg1 == (((u32)(*(u32 *)(D_80199FF0 + i * 4 + 0x10)) << 21) >> 22)) {
+        if (arg1 == (((u32)(*(u32 *)(gSfxVoices + i * 4 + 0x10)) << 21) >> 22)) {
             break;
         }
         i = (i + 1) & 0xFFFF;
@@ -28,7 +28,7 @@ s32 sfxStop(s16 arg0, s16 arg1) {
             return 1;
         }
     }
-    a2 = D_80199FF0 + t5;
+    a2 = gSfxVoices + t5;
     if ((D_800958D3[((((u32)(*(u32 *)(a2 + 0x10))) << 21) >> 22) * 4] == 0xFF)
         && ((a2[0x10] = (a2[0x10] & ~(1 << arg0) & 0x7F) | (a2[0x10] & 0xFF80)) & 0x7F) != 0) {
         return 0;

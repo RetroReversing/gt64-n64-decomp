@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK drawLapTimeRows(s16);                         /* extern */
-M2C_UNK func_80016C6C();                            /* extern */
+M2C_UNK updateEventTimerOrbitCamera();                            /* extern */
 extern void *gEventTimer;
 extern s32 gTimerTarget;
 extern s16 gTimerCompletedMask;
@@ -28,5 +28,5 @@ void func_8001947C(void) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerCheckpoint;
     }
     drawLapTimeRows(gRaceLapCount);
-    func_80016C6C();
+    updateEventTimerOrbitCamera();
 }

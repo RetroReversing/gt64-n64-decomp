@@ -1,6 +1,6 @@
 extern void *gEventTimer;
 void eventTimerAdd(void *, s32, s32);
-void func_801AA134(void);
+void eventSpriteMenuTick(void);
 void func_801AA76C(void);
 void func_801AA7BC(void);
 void func_801AA7F8(void);
@@ -16,5 +16,5 @@ void func_801AA064(void) {
     eventTimerAdd((void *)func_801AA7F8, 0x4B43, 1);
     eventTimerAdd((void *)func_801AA834, 0x4B44, 1);
     eventTimerAdd((void *)func_801AA8A4, 0x4B45, 1);
-    *(s32 *)gEventTimer = (s32)func_801AA134;
+    *(s32 *)gEventTimer = (s32)eventSpriteMenuTick;
 }

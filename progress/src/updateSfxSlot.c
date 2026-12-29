@@ -11,7 +11,7 @@ typedef struct {
     unsigned int bits : 7;
 } Flags;
 extern s16 gEventType;
-extern Ctl D_80199FF0;
+extern Ctl gSfxVoices;
 s16 func_80042780(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 s32 func_80045A1C(s32 arg0, s32 arg1);
 s32 func_80045AE4(s32 arg0, s32 arg1);
@@ -39,17 +39,17 @@ void updateSfxSlot(f32 distance, s16 sfxGroup, s16 otherGroup) {
         if (D_80095A64[sfxGroup] == D_80095A64[otherGroup]) {
             sfxGroup = 6;
         }
-        if (sfxGroup != *(s16 *)&D_80199FF0) {
-            if (*(s32 *)((u8 *)&D_80199FF0 + 0x5C) != 0) {
-                func_80045A1C(*(s32 *)((u8 *)&D_80199FF0 + 0x5C), 0);
+        if (sfxGroup != *(s16 *)&gSfxVoices) {
+            if (*(s32 *)((u8 *)&gSfxVoices + 0x5C) != 0) {
+                func_80045A1C(*(s32 *)((u8 *)&gSfxVoices + 0x5C), 0);
             }
-            *(s16 *)((u8 *)&D_80199FF0 + 0x3E) = 0;
-            ((Flags *)((u8 *)&D_80199FF0 + 0x2C))->bits = 0;
-            *(s32 *)((u8 *)&D_80199FF0 + 0x2C) = 0;
-            *(s32 *)((u8 *)&D_80199FF0 + 0x5C) = 0;
-            *(s16 *)&D_80199FF0 = sfxGroup;
+            *(s16 *)((u8 *)&gSfxVoices + 0x3E) = 0;
+            ((Flags *)((u8 *)&gSfxVoices + 0x2C))->bits = 0;
+            *(s32 *)((u8 *)&gSfxVoices + 0x2C) = 0;
+            *(s32 *)((u8 *)&gSfxVoices + 0x5C) = 0;
+            *(s16 *)&gSfxVoices = sfxGroup;
         }
-        handle = *(s32 *)((u8 *)&D_80199FF0 + 0x5C);
+        handle = *(s32 *)((u8 *)&gSfxVoices + 0x5C);
         if (handle == 0) {
             func_80042780(7, 4, D_80095A54[sfxGroup], 0x80);
             handle = D_8019A04C;

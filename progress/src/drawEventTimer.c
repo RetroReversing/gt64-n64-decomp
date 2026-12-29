@@ -17,7 +17,7 @@ typedef struct LabelOwner {
 } LabelOwner;
 
 extern LabelOwner *gEventTimer;
-extern u32 D_800F1318;
+extern u32 hudOptionFlags;
 extern u16 gEventTimerFlags;
 extern u16 gTextLanguage;
 extern const LocalizedText gEventLabelTable[][3];
@@ -32,7 +32,7 @@ void drawEventTimer(void) {
     s32 pad24;
     s32 textColor = 4;
 
-    if (D_800F1318 & 4) {
+    if (hudOptionFlags & 4) {
         textColor = 3;
     }
     queueDrawRecord((s32)gEventLabelTable[64][gTextLanguage].text,

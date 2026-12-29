@@ -65,12 +65,12 @@ void func_8001FC68(void) {
     u16 mode;
 
     owner = gEventTimer;
-    subject.child = owner->child;
-    gTimerTarget = subject.child;
+    gTimerTarget = owner->child;
+    subject.child = gTimerTarget;
     mode_table = D_8008F144[D_800E8872];
     event_table = D_8008F164[D_800E8872];
-    index = owner->sequence;
     mode = subject.child->mode;
+    index = owner->sequence;
     if (mode == mode_table[index]) {
         owner->sequence = index + 1;
         event = event_table[index];
@@ -97,3 +97,4 @@ void func_8001FC68(void) {
     gTimerTarget->published_heading = gEventTimer->heading;
     gTimerTarget->published_elevation = gEventTimer->elevation;
 }
+

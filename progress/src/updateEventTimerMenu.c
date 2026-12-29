@@ -23,7 +23,7 @@ extern const RowMap D_801C12C8;
 extern const TextMap D_801C12DC;
 extern s32 D_800F1448;
 extern s16 gEventType;
-extern u32 D_800F1318;
+extern u32 hudOptionFlags;
 extern u16 D_800F1410[];
 void navigateMenuCursor(s16 *, u8, u8);
 void func_801A2520(s16 *, u8, u8);
@@ -75,7 +75,7 @@ void updateOptionRow(void);
         }
     } else if (D_800F1448 >= 2 && gEventType == 4) {
         TextMap text = D_801C12DC;
-        s32 textIdx = (D_800F1318 >> 6) & 3;
+        s32 textIdx = (hudOptionFlags >> 6) & 3;
         queueTextDraw(text.text[textIdx], 0x18, 0xd4, 0, 0);
         if ((D_800F1410[0] | D_800F1410[1]) & 0x1000) {
             if (gEventTimer->controller != 0) {

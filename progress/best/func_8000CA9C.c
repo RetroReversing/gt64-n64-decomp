@@ -25,8 +25,8 @@ typedef struct {
 } TextEntry;
 
 extern u8 D_8011A595;
-extern u16 D_8013F624[];
-extern TextEntry D_8013F628[][256];
+extern u16 eventTextQueueCount[];
+extern TextEntry eventTextQueue[][256];
 extern TextSprite D_8008E180[];
 extern TextSprite *D_8013F620;
 extern RenderCommand *gfxCursor;
@@ -49,7 +49,7 @@ void emitScreenFade(void);
 void submitGfxTask(void *, s32, s32, s32, s32);
 
 void func_8000CA9C(VideoTask *task) {
-    s32 count = D_8013F624[D_8011A595];
+    s32 count = eventTextQueueCount[D_8011A595];
     RenderCommand *packet;
 
     if (count != 0 || gFadeMode != 0 || fadeState != 0) {
@@ -76,7 +76,7 @@ void func_8000CA9C(VideoTask *task) {
             TextEntry *entry;
 
             sprite = D_8013F620 = &D_8008E180[bank];
-            entry = D_8013F628[bank];
+            entry = eventTextQueue[bank];
             sprite->cursor = sprite->displayList;
             spResetRenderState(&gfxCursor);
             func_8004FA60(D_8013F620, 1);

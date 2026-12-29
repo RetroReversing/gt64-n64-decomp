@@ -4,7 +4,7 @@ extern s32 func_800079C4(void *);
 extern s32 func_80044828(void);
 extern s32 func_80045A90(s32);
 extern s32 osRecvMesg(void *, s16 **, s32);
-extern u8 D_80199FF0[];
+extern u8 gSfxVoices[];
 extern u8 D_80167580[];
 
 void func_80041FA4(void) {
@@ -16,8 +16,8 @@ void func_80041FA4(void) {
 
     while (1) {
         do {
-            func_80007944(&sp48, D_80199FF0, 0);
-            osRecvMesg(D_80199FF0, &sp60, 1);
+            func_80007944(&sp48, gSfxVoices, 0);
+            osRecvMesg(gSfxVoices, &sp60, 1);
             func_800079C4(&sp48);
         } while (*sp60 != 0x63);
         for (i = 0; i < 8; i = (i + 1) & 0xFFFF) {

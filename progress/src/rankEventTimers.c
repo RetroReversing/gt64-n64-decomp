@@ -18,7 +18,7 @@ extern RaceDisplayState *gEventTimers[8];
 extern s16 gEventType;
 extern u16 D_800E8868;
 extern u16 D_800F1450[4];
-extern u8 D_80160850;
+extern u8 hudDisplayFlags;
 extern u8 D_80160851;
 extern s16 D_80160910;
 void func_80012CD8(void);
@@ -30,7 +30,7 @@ void rankEventTimers(void) {
     u8 active;
 
     if (gEventType == 9) {
-        D_80160850 = D_80160851;
+        hudDisplayFlags = D_80160851;
     }
     timer = gEventTimer;
     active = timer->active;

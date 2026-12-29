@@ -12,7 +12,7 @@ void beginEventTimerSlide(void);
 void func_801A66B0(void);
 void func_801A6790(void);
 void updateEventSelectMenu(void);
-void func_801A2B50(void);
+void startEventTimerEntryWait(void);
 
 void func_801A2F2C(void) {
     eventTimerAdd(beginEventTimerSlide, 0x4080, 1);
@@ -25,5 +25,5 @@ void func_801A2F2C(void) {
     func_801A66B0();
     func_801A6790();
     gEventTimer->unk0 = updateEventSelectMenu;
-    func_801A2B50();
+    startEventTimerEntryWait();
 }

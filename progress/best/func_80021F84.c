@@ -5,7 +5,7 @@ extern u8 *gEventTimer;
 extern u8 *gTimerTarget;
 extern u16 D_8015FD74;
 void eventTimerFree(void);
-void func_80021E80(void);
+void placeEventTimerSprite(void);
 void loadEventTimerLabel(void *);
 int sprintf(char *, const char *, ...);
 void func_80021F84(void) {
@@ -17,7 +17,7 @@ void func_80021F84(void) {
         loadEventTimerLabel(D_8008F224);
         *(u16 *)(gEventTimer + 0x76) = local.values[*(s16 *)(gTimerTarget + 0x74)];
         gEventTimer[0x118] |= 0x80;
-        *(void (**)(void))gEventTimer = func_80021E80;
+        *(void (**)(void))gEventTimer = placeEventTimerSprite;
         return;
     }
     *(void (**)(void))gEventTimer = eventTimerFree;

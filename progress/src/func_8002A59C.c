@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateEventTimerMotion(void *);                      /* extern */
 void *getActorSlot(s16);                           /* extern */
 M2C_UNK setEventActorSpeed(void *, f32);                 /* extern */
-M2C_UNK func_80032338(void *, f32);                 /* extern */
+M2C_UNK applyEventActorJitter(void *, f32);                 /* extern */
 M2C_UNK applyEventTimerMode(void *, M2C_UNK);             /* extern */
 M2C_UNK func_800349A0(void *, s32);                 /* extern */
 extern void *gEventTimer;
@@ -27,7 +27,7 @@ void func_8002A59C(void *arg0) {
     temp_v0 = getActorSlot(M2C_FIELD(gEventTimer, s16 *, 0x22));
     applyEventTimerMode(temp_v0, 0x10000004);
     setEventActorSpeed(temp_v0, M2C_FIELD(arg0, f32 *, 0x54));
-    func_80032338(temp_v0, M2C_FIELD(arg0, f32 *, 0x54));
+    applyEventActorJitter(temp_v0, M2C_FIELD(arg0, f32 *, 0x54));
     D_801626F0 = 1;
     func_800349A0(temp_v0, M2C_FIELD(gEventTimer, s32 *, 0x64));
     updateEventTimerMotion(arg0);

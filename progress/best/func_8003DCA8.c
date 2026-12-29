@@ -45,7 +45,7 @@ extern M2C_UNK initEventTimerShadow;
 extern M2C_UNK func_80037950;
 extern M2C_UNK initTimerCarFromTarget;
 extern M2C_UNK func_8003FC80;
-extern M2C_UNK func_80044138;
+extern M2C_UNK bindEventTimerActor;
 
 void func_8003DCA8(void) {
     s32 unksp2E;
@@ -147,5 +147,5 @@ void func_8003DCA8(void) {
     eventTimerAdd(&initTimerCarFromTarget, temp_s0 + 6, 1);
     eventTimerAdd(&initEventTimerShadow, temp_s0 + 7, 1);
     eventTimerAdd(&func_8003FC80, temp_s0 + 8, 1);
-    eventTimerAdd(&func_80044138, temp_s0 + 9, 1);
+    eventTimerAdd(&bindEventTimerActor, temp_s0 + 9, 1);
 }

@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8002E0A0(f64, f64, f64, f32, f32);     /* extern */
-M2C_UNK func_8002E14C(void *, void *, void *, f64, f32, f32, f64); /* extern */
+M2C_UNK advanceArcSegment(void *, void *, void *, f64, f32, f32, f64); /* extern */
 M2C_UNK updateSteeringState(void *);                      /* extern */
 M2C_UNK headingToVector(); /* extern */
 f64 wrapAngle360();                        /* extern */
@@ -268,7 +268,7 @@ void func_8002E574(u8 *arg0) {
         }
     }
     M2C_FIELD(arg0, f32 *, 0x3D0) = (f32) M2C_FIELD(arg0, f64 *, 0x3C0);
-    func_8002E14C(gEventTimer + 0x120, gEventTimer + 0x130, arg0 + 0x3C0, var_fa1_3, 0.0, (f32) sp168, sp198 * D_800AB420);
+    advanceArcSegment(gEventTimer + 0x120, gEventTimer + 0x130, arg0 + 0x3C0, var_fa1_3, 0.0, (f32) sp168, sp198 * D_800AB420);
     M2C_FIELD(arg0, f32 *, 0x3D0) = (f32) angleDeltaDeg((f64) M2C_FIELD(arg0, f32 *, 0x3D0), M2C_FIELD(arg0, f64 *, 0x3C0));
     temp_fv1_3 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 4), f32 *, 0xC);
     if (temp_fv1_3 == 0.0f) {

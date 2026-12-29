@@ -6,7 +6,7 @@ void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
-void func_801A2B50(void);
+void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
@@ -29,5 +29,5 @@ void func_801A57B4(void) {
     gEventTimer->unk15E = -0xE;
     D_80162CAE = D_800E8852 - 1;
     gEventTimer->unk0 = func_801A5654;
-    func_801A2B50();
+    startEventTimerEntryWait();
 }

@@ -17,7 +17,7 @@ s32 dmaRomChunk(s32, char *, s32);
 s32 func_800021C0();
 extern void *gEventTimer;
 extern s8 D_800E8834;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern s32 D_800E883C;
 extern s16 D_80114538;
 extern char D_801A2520[];
@@ -28,7 +28,7 @@ extern s32 func_80003B74;
 
 void func_80003AEC(void) {
     D_800E8834 = 2;
-    D_800E8835 = 0;
+    eventTimerSlideStep = 0;
     dmaRomChunk((s32) D_C7920, D_801A2520, D_F0500 - D_C7920);
     D_800E883C = func_800021C0(0);
     D_80114538 = 0;

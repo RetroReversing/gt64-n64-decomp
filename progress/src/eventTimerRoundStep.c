@@ -24,12 +24,12 @@ void *eventTimerAdd(Callback, u32, s32);
 s32 updateEventCamera(void);
 s32 func_800173EC(void);
 void updateEventRaceState(void);
-void func_80018020(void);
+void eventTimerBeginRound(void);
 void func_8001817C(void);
 void func_800224CC(void);
 void func_80022548(void);
 void func_800225C4(void);
-void func_8002B1B4(void);
+void setupEventTimerPathEntry(void);
 
 /* Per-frame round step: updates the camera and display; while the round runs it selects the next update callback from the race mode, and once this car is flagged completed it switches to the finished callback. */ /* Per-frame round step: updates the camera and display, and when the round is still running selects the next update callback from the race mode; otherwise marks the car completed. */ void eventTimerRoundStep(void) {
     s16 mode;
@@ -38,7 +38,7 @@ void func_8002B1B4(void);
     updateEventCamera();
     gEventTimer->display = gTimerTarget->linkId;
     if (func_800173EC() != 0) {
-        gTimerTarget->alternate = func_8002B1B4;
+        gTimerTarget->alternate = setupEventTimerPathEntry;
         gTimerCompletedMask |= 0x4000;
         mode = gEventTimer->mode;
         if (mode < 4) {
@@ -53,7 +53,7 @@ void func_8002B1B4(void);
                 eventTimerAdd(func_800225C4, 0x1A03, 1);
                 break;
             }
-            gEventTimer->update = func_80018020;
+            gEventTimer->update = eventTimerBeginRound;
             return;
         }
         gEventTimer->update = func_8001817C;

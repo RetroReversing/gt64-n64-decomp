@@ -1,5 +1,5 @@
 extern void * gEventTimer;
-extern s32 D_80162D0C;
+extern s32 gEventMenuCallback;
 extern u8 D_80162CA4[];
 void func_801A37C0(void);
 void eventTimerStartEntrySlide(void);
@@ -23,7 +23,7 @@ void func_801A36E0(void) {
     if (temp_v0 > 0) {
         M2C_FIELD(gEventTimer, s16 *, 0x158) = 0x4300;
         M2C_FIELD(gEventTimer, s16 *, 0x15A) = 0x43FF;
-        D_80162D0C = func_801A37C0;
+        gEventMenuCallback = func_801A37C0;
         eventTimerAdd(eventTimerStartEntrySlide, 0x4080, 1);
         M2C_FIELD(gEventTimer, s16 *, 0x154) = 1;
         M2C_FIELD(gEventTimer, s16 *, 0x156) = 0x12E;

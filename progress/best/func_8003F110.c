@@ -1,8 +1,8 @@
 typedef struct {
-    u16 f3 : 4;
-    u16 f2 : 2;
+    u16 f2 : 6;
     u16 f0 : 10;
-    u8 f1;
+    u8 f3 : 4;
+    u8 f1 : 4;
     u8 pad03[9];
     f32 unk0C;
     f32 unk10;
@@ -75,8 +75,9 @@ void func_8003F110(ObjArg0 *arg0, Item48 *arg1, s16 arg2, s16 arg3) {
             item->b2 = 0;
             item->unk30 = item->unk20;
             item->unk40 = item->unk28;
+            j = 0;
             if (arg0->sub->count > 0) {
-                for (j = 0; j < arg0->sub->count; j++) {
+                for (; j < arg0->sub->count; j++) {
                     if (func_8003E610(arg0->sub->unk04, &arg0->sub->items[j], (u8 *)arg1 + offset) == 0) {
                         item->b0 = 0;
                         item->idx = j;

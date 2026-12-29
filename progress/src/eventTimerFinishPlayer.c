@@ -25,7 +25,7 @@ extern void func_80018FA8(void);
 extern s16 func_800434D8(s16);
 extern s32 func_80044734(s32, s16);
 
-void eventTimerFinishPlayer(void) {
+/* Marks the player as finished: sets their bit on the other object, clears their completion bit, resets the delay (60000), heading, limit and value, resets the race state and installs func_80018FA8. */ void eventTimerFinishPlayer(void) {
     s32 index;
 
     gTimerTarget = gEventTimer->other;

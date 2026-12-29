@@ -1,4 +1,4 @@
-extern u16 D_800F1418[];
+extern u16 menuPadPressed[];
 void sfxStart(s32, s32, s32);
 
 void func_801A2520(s16 *a0, u8 n, u8 c) {
@@ -18,8 +18,8 @@ void func_801A2520(s16 *a0, u8 n, u8 c) {
         wrap = 1;
     }
     hit = 0;
-    if ((D_800F1418[c] & 0x200) || (D_800F1418[c] & 0x100)) {
-        if (D_800F1418[c] & 0x100) {
+    if ((menuPadPressed[c] & 0x200) || (menuPadPressed[c] & 0x100)) {
+        if (menuPadPressed[c] & 0x100) {
             hit = 1;
             (*a0)++;
             if (max < *a0) {

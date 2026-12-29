@@ -1,4 +1,3 @@
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,68 +15,66 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-struct Obj { void *f0; void *f4; void *f8; void *fC; };
 extern s32 func_800239A4;
 extern u16 gTextLanguage;
 extern char gEventLabelTable[];
-extern struct Obj *gEventTimer;
+extern struct RaceEventTimer *gEventTimer;
 extern s32 gTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern u8 D_801626F2;
 extern float D_801626F4;
-M2C_UNK eventTimerAdd(s32 *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK eventTimerAdd(s32 *, M2C_UNK, M2C_UNK);
 void queueTextDraw(const char *, s32, s32, u16, s16);
-M2C_UNK updateLapCounter(M2C_UNK);                     /* extern */
-void tickEventTimerLines(s16);                         /* extern */
-void updateRacePosition(s32, s32);                    /* extern */
-M2C_UNK tickEventCameraOrbit();                            /* extern */
-s32 guRandom();                                     /* extern */
+M2C_UNK updateLapCounter(M2C_UNK);
+void tickEventTimerLines(s16);
+void updateRacePosition(s32, s32);
+M2C_UNK tickEventCameraOrbit();
+s32 guRandom();
 extern u16 D_8008EE34;
 extern s32 D_800E8830;
 extern u32 carTimes[];
-void func_80017D5C(void);
+void updateEventRaceState(void);
 
+/* Per-frame update for a race event timer: blinks the start label until the
+ * race ends, then records each racer's time and lap count. */
 void tickEventTimerRace(void) {
-    u8 sp3C[2];
-    s32 var_v1;
+    u8 labelIds[2];
+    s32 randomStep;
+    struct EventLabel *label;
 
-    *(u16 *)sp3C = D_8008EE34;
-    gTimerTarget = (s32) gEventTimer->fC;
+    *(u16 *)labelIds = D_8008EE34;
+    gTimerTarget = (s32) gEventTimer->target;
     updateLapCounter(0);
-    if (M2C_FIELD(gEventTimer, s16 *, 0x150) < 0) {
-        M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) ((u32) M2C_FIELD(gEventTimer, s32 *, 0x1C) + 1U);
-        { u32 temp_v0 = (u32)gEventLabelTable +
-                  (u32)sp3C[((s32)M2C_FIELD(gEventTimer, s32 *, 0x1C) >> 5) & 1] * 0x18U +
-                  (u32)gTextLanguage * 8U;
-        queueTextDraw((const char *)(u32)*(s32 *)temp_v0, *(s16 *)(temp_v0 + 4U), *(s16 *)(temp_v0 + 6U), 6, 1); }
+    if (gEventTimer->linesState < 0) {
+        gEventTimer->tickCount = gEventTimer->tickCount + 1;
+        label = (struct EventLabel *)((u8 *)gEventLabelTable + labelIds[(gEventTimer->tickCount >> 5) & 1] * 0x18 + gTextLanguage * 8);
+        queueTextDraw(label->text, label->x, label->y, 6, 1);
     } else {
         gTimerCompletedMask &= 0xDFFF;
         D_801626F2 &= 0xFFFE;
         gTimerCompletedMask |= 1;
-        carTimes[M2C_FIELD(gEventTimer, u16 *, 0x22) - 1] = (s32) (((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10) & 0xFFFFFF);
-        carTimes[M2C_FIELD(gEventTimer, u16 *, 0x22) - 1] = (s32) ((u32) gRaceLapCount << 0x18);
+        carTimes[gEventTimer->racerNum - 1] = (s32) ((gEventTimer->raceTime / 10) & 0xFFFFFF);
+        carTimes[gEventTimer->racerNum - 1] = (s32) ((u32) gRaceLapCount << 0x18);
         eventTimerAdd(&func_800239A4, 0x1801, 1);
-        *(void (**)(void))gEventTimer = func_80017D5C;
+        gEventTimer->update = updateEventRaceState;
     }
     if (gTimerCompletedMask & 0xFFF) {
-        tickEventTimerLines(M2C_FIELD(gEventTimer, s16 *, 0x150));
+        tickEventTimerLines(gEventTimer->linesState);
     }
-    updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(gTimerTarget, u16 *, 0x16A));
+    updateRacePosition(gEventTimer->racerNum - 1, *(u16 *)((u8 *)gTimerTarget + 0x16A));
     tickEventCameraOrbit();
-    if (M2C_FIELD(gEventTimer, s32 *, 0x1C) % 8) {
+    if (gEventTimer->tickCount % 8) {
         return;
     }
-    var_v1 = (guRandom() + D_800E8830) & 0x13;
-    if (var_v1 & 0x10) {
-        var_v1 = -(var_v1 & 3);
+    randomStep = (guRandom() + D_800E8830) & 0x13;
+    if (randomStep & 0x10) {
+        randomStep = -(randomStep & 3);
     }
-    D_801626F4 = (f32) ((f64) D_801626F4 + ((f64) (f32) var_v1 / 10.0));
+    D_801626F4 = (f32) ((f64) D_801626F4 + ((f64) (f32) randomStep / 10.0));
     if ((f64) D_801626F4 >= 42.0) {
         D_801626F4 = 42.0f;
     } else if ((f64) D_801626F4 <= 38.0) {
         D_801626F4 = 38.0f;
     }
 }
-
-

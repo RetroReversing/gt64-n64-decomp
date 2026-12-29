@@ -12,15 +12,15 @@
 /* identical to func_8007E640 in LAMBORGHINI (matched), with its names changed by decompdecomp */
 /* identical to func_8005C870 in HEXEN (matched), with its names changed by decompdecomp */
 typedef struct { u16 state; u16 retraceCount; void *framep; } __OSViContext;
-u32 func_80051F70(void);
-void func_80051F90(u32);
+u32 __osDisableInt(void);
+void __osRestoreInt(u32);
 extern __OSViContext *viCurrContext;
 
 void *func_8004BF70(void) {
     register u32 saveMask;
     void *framep;
-    saveMask = func_80051F70();
+    saveMask = __osDisableInt();
     framep = viCurrContext->framep;
-    func_80051F90(saveMask);
+    __osRestoreInt(saveMask);
     return framep;
 }

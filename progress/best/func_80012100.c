@@ -39,7 +39,7 @@ typedef struct {
     u8 id;
     s32 ptr;
 } Ctl;
-extern s16 D_8008E7D0[];
+extern s16 eventTimerCameraConfig[];
 extern State *gEventTimer;
 extern s8 D_800E8837;
 extern s16 gEventType;
@@ -48,7 +48,7 @@ extern u16 D_800E886E;
 extern s16 carRanks[8];
 extern s16 D_8015FD18;
 extern u16 gEventTimerFlags;
-extern u8 D_80160850;
+extern u8 hudDisplayFlags;
 extern s16 D_80160852;
 void func_80025E44(s32 arg0);
 s32 eventTimerStartMusic(s16 arg0);
@@ -96,11 +96,11 @@ extern M2C_UNK D_8035F800;
 extern M2C_UNK updateEventTimerPhase;
 extern M2C_UNK func_80012A40;
 extern M2C_UNK setupMachineEventTimer;
-extern M2C_UNK func_80012F18;
-extern M2C_UNK func_80013014;
-extern M2C_UNK func_80013110;
-extern M2C_UNK func_8001320C;
-extern M2C_UNK func_80013308;
+extern M2C_UNK eventTimerInitView;
+extern M2C_UNK initEventViewMachine;
+extern M2C_UNK initReplayMachine1;
+extern M2C_UNK initReplayMachineTimer;
+extern M2C_UNK initReplayMachine2;
 extern M2C_UNK func_8001E864;
 extern M2C_UNK func_800230AC;
 extern M2C_UNK func_800244E8;
@@ -207,7 +207,7 @@ void func_80012100(void) {
         gLapModeForward = 1;
         gLapModeReverse = 2;
     }
-    *D_8008E7D0 = 1;
+    *eventTimerCameraConfig = 1;
     D_800E8838 = 0;
     switch (gEventType) {
     case 1:
@@ -236,8 +236,8 @@ void func_80012100(void) {
         break;
     case 4:
         eventTimerAdd(&updateEventTimerPhase, 0x1001, 0);
-        eventTimerAdd(&func_80012F18, 0x1010, 1);
-        eventTimerAdd(&func_80013014, 0x1011, 1);
+        eventTimerAdd(&eventTimerInitView, 0x1010, 1);
+        eventTimerAdd(&initEventViewMachine, 0x1011, 1);
         eventTimerAdd(&func_800244E8, 0x1FFF, 1);
         D_800E8838 = 3;
         gEventTimer->pad2[0xFC] |= 3;
@@ -287,7 +287,7 @@ void func_80012100(void) {
         D_800E8837 = 1;
         eventTimerLoadAssetSet(6);
         eventTimerStartMusic(1);
-        eventTimerAdd(&func_80013110, 0x1010, 1);
+        eventTimerAdd(&initReplayMachine1, 0x1010, 1);
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         D_800E8838 = 1;
         gEventTimer->pad2[0xFC] |= 1;
@@ -299,15 +299,15 @@ void func_80012100(void) {
         eventTimerLoadAssetSet(6);
         eventTimerStartMusic(1);
         eventTimerAdd(&updateEventTimerPhase, 0x1001, 0);
-        eventTimerAdd(&func_8001320C, 0x1010, 1);
-        eventTimerAdd(&func_80013308, 0x1011, 1);
+        eventTimerAdd(&initReplayMachineTimer, 0x1010, 1);
+        eventTimerAdd(&initReplayMachine2, 0x1011, 1);
         D_800E8838 = 3;
         gEventTimer->pad2[0xFC] |= 3;
         D_801608D8 = 2;
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         D_800E8844 = &D_8035F800;
         D_800E8848 = 0xC000;
-        D_80160850 = 0x80;
+        hudDisplayFlags = 0x80;
         D_80160851 = 0;
         M2C_FIELD(&D_8008E8F0, s16 *, 0x58) = 8;
         M2C_FIELD(&D_8008E8F0, s16 *, 0x5A) = 8;
@@ -319,7 +319,7 @@ void func_80012100(void) {
         eventTimerLoadAssetSet(6);
         eventTimerStartMusic(1);
         eventTimerAdd(&updateEventTimerPhase, 0x1001, 0);
-        eventTimerAdd(&func_80013110, 0x1010, 1);
+        eventTimerAdd(&initReplayMachine1, 0x1010, 1);
         eventTimerAdd(&func_8002CE50, 0x1011, 1);
         D_800E8838 = 1;
         gEventTimer->pad2[0xFC] |= 1;

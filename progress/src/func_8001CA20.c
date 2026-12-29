@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK selectEventTimerState(void **, M2C_UNK *);          /* extern */
-extern M2C_UNK D_8008E7D0;
+extern M2C_UNK eventTimerCameraConfig;
 extern void *gEventTimer;
 
 void func_8001CA20(void) {
     s16 temp_v1;
 
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0x120) = &D_8008E7D0;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0x120) = &eventTimerCameraConfig;
     temp_v1 = M2C_FIELD(gEventTimer, s16 *, 0x160);
     M2C_FIELD(gEventTimer, s16 *, 0x15C) = temp_v1;
-    M2C_FIELD(&D_8008E7D0, s16 *, 0x54) = temp_v1;
-    selectEventTimerState(&gEventTimer, &D_8008E7D0);
+    M2C_FIELD(&eventTimerCameraConfig, s16 *, 0x54) = temp_v1;
+    selectEventTimerState(&gEventTimer, &eventTimerCameraConfig);
 }

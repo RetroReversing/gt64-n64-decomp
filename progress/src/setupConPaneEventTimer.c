@@ -19,23 +19,23 @@ extern f32 m2c_fbits;
 s32 eventTimerAdd();
 s32 loadEventTimerLabel();
 s32 sprintf();
-extern char D_8008F194[];
+extern char revMeterLabel[];
 extern u8 *gEventTimer;
 extern void *gTimerTarget;
 extern s32 func_80020808;
-extern s32 func_80020830;
+extern s32 initRevMeterTimer;
 extern s32 func_80020A88;
-extern s32 func_80020BFC;
+extern s32 setupSpeedPanelEventTimer;
 
 /* Sets up the "ConPane" event timer view: writes its label, adds three sub-timers, and copies the target's display values into the timer. */ void setupConPaneEventTimer(void) {
 char *__repair_addr;
 
     sprintf(gEventTimer + 0x26, "ConPane");
     gTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
-    eventTimerAdd(&func_80020830, 0x1421, 1);
+    eventTimerAdd(&initRevMeterTimer, 0x1421, 1);
     eventTimerAdd(&func_80020A88, 0x1422, 1);
-    eventTimerAdd(&func_80020BFC, 0x1423, 1);
-    loadEventTimerLabel(D_8008F194);
+    eventTimerAdd(&setupSpeedPanelEventTimer, 0x1423, 1);
+    loadEventTimerLabel(revMeterLabel);
     M2C_FIELD(gEventTimer, f64 *, 0x50) = (f64) M2C_FIELD(gTimerTarget, f32 *, 0x128);
     M2C_FIELD(gEventTimer, u16 *, 0x80) += M2C_FIELD(gTimerTarget, u16 *, 0x80);
 __repair_addr = (char *)(M2C_FIELD(gTimerTarget, s32 **, 0x120));

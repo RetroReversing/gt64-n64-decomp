@@ -14,7 +14,7 @@ typedef struct {
 extern MenuRecord gEventLabelTable[][3];
 extern void *gEventTimer;
 extern void *gTimerTarget;
-extern s32 D_800F1318;
+extern s32 hudOptionFlags;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern s16 gLeaderLap;
@@ -32,7 +32,7 @@ extern s16 gLeaderLap;
     queueTextDraw((s8 *)text, 0x20, 0xCC, 7, 3);
     sprintf(text, D_800AA9DC, gRaceLapCount);
     queueTextDraw((s8 *)text, 0x30, 0xCC, 7, 6);
-    if (D_800F1318 & 0x20) {
+    if (hudOptionFlags & 0x20) {
         queueTextDraw((s8 *)gEventLabelTable[117][gTextLanguage].image, gEventLabelTable[117][gTextLanguage].x, gEventLabelTable[117][gTextLanguage].y - 2, 5, 9);
     }
     if (gTimerCompletedMask & 3) {

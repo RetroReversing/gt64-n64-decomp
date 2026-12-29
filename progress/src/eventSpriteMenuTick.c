@@ -1,0 +1,50 @@
+typedef struct MenuGraphics MenuGraphics;
+typedef struct MenuTask MenuTask;
+
+typedef struct MenuState {
+    void (*update)(void);
+    u8 pad04[0x70];
+    u16 selection;
+    u8 pad76[0x92];
+    MenuGraphics *graphics;
+    u8 pad10c[0x54];
+    s16 active;
+} MenuState;
+
+typedef struct Options {
+    u8 pad00[0x18];
+    s16 flags;
+} Options;
+
+extern Options gEventMenuSel;
+extern s16 eventSpriteMenuCursor;
+extern MenuGraphics D_801C0528;
+extern MenuState *gEventTimer;
+
+void func_801A263C(s32, u8);
+s32 pollEventMenuInput(s32);
+MenuTask *eventTimerAdd(void (*)(void), s32, s32);
+void startEventSpritePhase2(void);
+void startEventSpritePhase(void);
+void func_801AA22C(void);
+void func_801A9EF0(void);
+
+void eventSpriteMenuTick(void) {
+    s32 result;
+
+    func_801A263C((s32)&eventSpriteMenuCursor, 0xD);
+    gEventTimer->selection = eventSpriteMenuCursor + 1;
+    result = pollEventMenuInput(1);
+    if (result > 0) {
+        gEventTimer->graphics = &D_801C0528;
+        gEventMenuSel.flags &= 0xFFDF;
+        eventTimerAdd(startEventSpritePhase2, 0x4B91, 1);
+        eventTimerAdd(startEventSpritePhase, 0x4B92, 1);
+        gEventTimer->active = 1;
+        gEventTimer->update = func_801AA22C;
+    } else if (result < 0) {
+        gEventMenuSel.flags |= 0x20;
+        gEventMenuSel.flags &= 0xFFFD;
+    }
+    func_801A9EF0();
+}

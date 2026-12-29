@@ -10,7 +10,7 @@ void D_8000172C(void);
 extern u8 D_801C0528[];
 extern u8 D_801C0520[];
 extern s16 D_80162CAE;
-extern u8 D_8008E7D0[];
+extern u8 eventTimerCameraConfig[];
 void buildCameraOutput(void *);
 
 void func_801A8268(void) {
@@ -22,5 +22,5 @@ void func_801A8268(void) {
     }
     gEventTimer->unk74 = D_80162CAE + 1;
     gEventTimer->unk64 += 0.5;
-    buildCameraOutput(D_8008E7D0);
+    buildCameraOutput(eventTimerCameraConfig);
 }

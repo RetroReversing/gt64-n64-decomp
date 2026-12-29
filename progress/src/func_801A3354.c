@@ -3,7 +3,7 @@ extern u8 *gTimerTarget;
 void eventTimerAdd(void (*)(void), s32, s32);
 void beginEventTimerSlideVariant(void);
 void func_801A6D0C(void);
-void func_801A33E8(void);
+void handleEventMenuInput(void);
 
 void func_801A3354(void) {
     eventTimerAdd(beginEventTimerSlideVariant, 0x4080, 1);
@@ -12,5 +12,5 @@ void func_801A3354(void) {
     *(f64 *)(gEventTimer + 0x40) = 576.0;
     *(f64 *)(gEventTimer + 0x148) = 0.0;
     func_801A6D0C();
-    *(void (**)(void))gEventTimer = func_801A33E8;
+    *(void (**)(void))gEventTimer = handleEventMenuInput;
 }

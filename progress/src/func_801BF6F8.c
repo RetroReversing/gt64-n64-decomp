@@ -2,7 +2,7 @@ extern void * gEventTimer;
 extern u8 D_801C9A50[];
 void func_801BF958(void);
 void func_801BFA10(void);
-void func_801BF788(void);
+void eventTimerChoiceTick(void);
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
@@ -22,5 +22,5 @@ void func_801BF6F8(void) {
     eventTimerAdd(func_801BF958, 0x11, 1);
     eventTimerAdd(func_801BFA10, 0x12, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 0;
-    M2C_FIELD(gEventTimer, s32 *, 0) = func_801BF788;
+    M2C_FIELD(gEventTimer, s32 *, 0) = eventTimerChoiceTick;
 }

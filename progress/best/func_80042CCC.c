@@ -35,7 +35,7 @@ extern f64 D_800AD510;
 extern f32 D_800AD518;
 extern f64 D_800AD520;
 extern f64 D_800AD528;
-extern u8 D_80199FF0[];
+extern u8 gSfxVoices[];
 extern s16 D_8019A088;
 
 s32 audioAllocChannel(s32, s32, s32, s32, s32, f32, u8);
@@ -52,7 +52,7 @@ s32 func_80042CCC(s16 slot, f32 value) {
     SubEntry *entry;
     f64 scaled;
 
-    state = (State *)(D_80199FF0 + (0x60 + slot * (s32)sizeof(State)));
+    state = (State *)(gSfxVoices + (0x60 + slot * (s32)sizeof(State)));
     if (!state->b0) {
         return -1;
     }

@@ -1,7 +1,7 @@
 /* its saved C fitted to the target by autopilot */
 void *getActorSlot(s16);
 typedef struct { s32 words[0x10]; } Block64;
-void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
+void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
 extern u8 *gEventTimer;
 extern u8 *gTimerTarget;
 extern void eventTimerFree(void);
@@ -49,7 +49,7 @@ loop_1:
     *(f64 *)(gEventTimer + 0x40) = *(f64 *)(temp_t0 + 0x2D8);
     *(f64 *)(gEventTimer + 0x48) = *(f64 *)(temp_t0 + 0x2E0);
     *(f64 *)(gEventTimer + 0x50) = *(f64 *)(temp_t0 + 0x2E8);
-    func_80041B7C(sp34, 3, 0.0, 0.0, 0.0, (Block64 *)(gTimerTarget + 0x88));
+    initEventTimerSpawn(sp34, 3, 0.0, 0.0, 0.0, (Block64 *)(gTimerTarget + 0x88));
     *(void (**)(void))gEventTimer = func_800409CC;
 }
 

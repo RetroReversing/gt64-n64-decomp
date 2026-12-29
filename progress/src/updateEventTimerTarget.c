@@ -23,7 +23,7 @@ extern s16 D_8015FD50[2];
 
 s32 updateEventCamera(void);
 s32 hudDrawRaceStatus(void);
-void func_8002B1B4(void);
+void setupEventTimerPathEntry(void);
 void selectEventTimerState(void);
 void updateEventTimerRun(void);
 
@@ -37,7 +37,7 @@ void updateEventTimerTarget(void) {
     target = gTimerTarget;
     if (target->child->state_ready != 0) {
         D_8015FD50[gEventTimer->index - 1] |= 0x8000;
-        target->alternate = func_8002B1B4;
+        target->alternate = setupEventTimerPathEntry;
         gTimerCompletedMask |= 0x4000;
         gEventTimer->update = selectEventTimerState;
     } else if (hudDrawRaceStatus() != 0) {

@@ -16,7 +16,7 @@ M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK eventTimerSetPhaseList(s32);                         /* extern */
 M2C_UNK func_80025530();                            /* extern */
 M2C_UNK eventTimerSelectTrack(s32);                         /* extern */
-extern M2C_UNK D_8008E7D0;
+extern M2C_UNK eventTimerCameraConfig;
 extern M2C_UNK D_8008EA58;
 extern M2C_UNK D_8008EAB8;
 extern void *gEventTimer;
@@ -41,7 +41,7 @@ extern D_801608E0_rec gEventTimers[2];
 extern M2C_UNK func_8000FBC0;
 extern M2C_UNK func_8001F4FC;
 extern M2C_UNK initDemoCarTimer;
-extern M2C_UNK func_8002D2FC;
+extern M2C_UNK initDemoCarTimerSlot2;
 extern M2C_UNK updateEventTimers;
 
 /* Resets the event timer state and registers the per-frame event timer callbacks for a new race. */ void resetEventTimers(void) {
@@ -65,15 +65,15 @@ extern M2C_UNK updateEventTimers;
     func_80025530();
     gTimerCompletedMask = 0;
     eventTimerAdd(&initDemoCarTimer, 0x1010, 1);
-    eventTimerAdd(&func_8002D2FC, 0x1011, 1);
+    eventTimerAdd(&initDemoCarTimerSlot2, 0x1011, 1);
     eventTimerAdd(&updateEventTimers, 0x101F, 1);
     eventTimerAdd(&func_8001F4FC, 0x1200, 1);
     D_8015FD54 = 0;
-    M2C_FIELD(&D_8015FD58, M2C_UNK **, 0) = &D_8008E7D0;
-    M2C_FIELD(&D_8015FD58, M2C_UNK **, 4) = &D_8008E7D0;
-    M2C_FIELD(&D_8008E7D0, s16 *, 0x58) = 0xA;
-    M2C_FIELD(&D_8008E7D0, s16 *, 0x5A) = 0xA;
-    M2C_FIELD(&D_8008E7D0, s16 *, 0x5C) = 2;
+    M2C_FIELD(&D_8015FD58, M2C_UNK **, 0) = &eventTimerCameraConfig;
+    M2C_FIELD(&D_8015FD58, M2C_UNK **, 4) = &eventTimerCameraConfig;
+    M2C_FIELD(&eventTimerCameraConfig, s16 *, 0x58) = 0xA;
+    M2C_FIELD(&eventTimerCameraConfig, s16 *, 0x5A) = 0xA;
+    M2C_FIELD(&eventTimerCameraConfig, s16 *, 0x5C) = 2;
     M2C_FIELD(&D_8008EA58, s16 *, 0x58) = 8;
     M2C_FIELD(&D_8008EA58, s16 *, 0x5A) = 8;
     M2C_FIELD(&D_8008EA58, s16 *, 0x5C) = 2;

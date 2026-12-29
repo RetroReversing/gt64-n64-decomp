@@ -16,7 +16,7 @@ extern u8 gAudioSynth[];
 void alSynSetFXMix(void *, void *, u8);
 void alSynStartVoice(void *, void *, s32);
 void alSynStopVoice(void *, void *);
-u8 *func_80044968(void *, void *);
+u8 *audioLoadVoiceEnvelope(void *, void *);
 void updateVoiceVolumeAndPan(void *, s32, s32);
 void audioUpdateVoicePitch(void *, s32);
 void func_80046858(void *);
@@ -94,7 +94,7 @@ void func_80046858(void *);
                 u8 *entry = (FLD(arg0, u8, 0xFF) * 4) + FLD(arg0, u8 *, 0x70);
                 FLD(arg0, u16, 0xCC) = entry[-0x30];
                 FLD(arg0, s8, 0xF2) = entry[-0x2E] / 2;
-                func_80044968(arg0, FLD(FLD(arg0, void *, 0x54), u8 *, 0x10) + (entry[-0x2F] * 7));
+                audioLoadVoiceEnvelope(arg0, FLD(FLD(arg0, void *, 0x54), u8 *, 0x10) + (entry[-0x2F] * 7));
                 FLD(arg0, u8, 0xFF) = ((FLD(arg0, u8, 0xFF) * 4) + FLD(arg0, u8 *, 0x70))[-0x2D];
             }
             if ((s32)FLD(arg0, u16, 0xCC) >= sampleCount) {

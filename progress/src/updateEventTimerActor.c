@@ -30,7 +30,7 @@ void func_80026DEC(void *, u16);                 /* extern */
 void func_800276E4(void *);                      /* extern */
 void func_80028604(void *, void **);             /* extern */
 void *getActorSlot(s16); /* matched callee */
-void func_80032338(void *, f32);
+void applyEventActorJitter(void *, f32);
 void initEventTimerActor(u8, f32);
 extern void *gTrackPath;
 
@@ -65,7 +65,7 @@ actor = getActorSlot(*(short *) ((char *) gEventTimer + 0x22));
         M2C_FIELD(actor, f64 *, 0x3B8) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
         M2C_FIELD(actor, f64 *, 0x3C0) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
         sp28 = isCompleted;
-        func_80032338(actor, M2C_FIELD(pathEntry, f32 *, 0x54));
+        applyEventActorJitter(actor, M2C_FIELD(pathEntry, f32 *, 0x54));
         if (!(D_801626F2 & 1)) {
             sp28 = isCompleted;
             runActorControlStep(actor, (f32) M2C_FIELD(actor, f64 *, 0x3B8), (f32) M2C_FIELD(actor, f64 *, 0x3C0), (u16) M2C_FIELD(gEventTimer, s16 *, 0x22) - 1);

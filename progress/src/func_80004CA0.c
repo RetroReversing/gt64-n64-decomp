@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_80001B00(s32);                         /* extern */
+M2C_UNK dmaBootSegments(s32);                         /* extern */
 s32 func_800021C0(M2C_UNK);                         /* extern */
 M2C_UNK func_80008FBC();                            /* extern */
 extern s8 D_800DB24D;
@@ -28,7 +28,7 @@ void func_80004CA0(void) {
     D_800E883C = func_800021C0(0);
     func_80008FBC();
     D_800E8839 = 0;
-    func_80001B00(D_800E883C);
+    dmaBootSegments(D_800E883C);
     D_80114538 = 0;
     D_800DB24D = 0;
     setEventTimerState(&func_800018A8, &func_80004D14);

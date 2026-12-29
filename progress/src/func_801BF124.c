@@ -7,13 +7,13 @@ typedef struct State {
 } State;
 
 extern State *gEventTimer;
-s32 func_80002518(void);
+s32 sumActiveSlotIds(void);
 void func_801BF180(void);
 
 void func_801BF124(void) {
     s16 *details = gEventTimer->details;
 
-    if (func_80002518() == 0) {
+    if (sumActiveSlotIds() == 0) {
         return;
     }
 

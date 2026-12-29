@@ -39,15 +39,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80051F70();                               /* extern */
-M2C_UNK func_80051F90(s32);                        /* extern */
+s32 __osDisableInt();                               /* extern */
+M2C_UNK __osRestoreInt(s32);                        /* extern */
 extern void *viCurrContext;
 
 void osViSwapBuffer(s32 arg0) {
     s32 sp1C;
 
-    sp1C = func_80051F70();
+    sp1C = __osDisableInt();
     M2C_FIELD(viCurrContext, s32 *, 4) = arg0;
     M2C_FIELD(viCurrContext, u16 *, 0) = (u16) (M2C_FIELD(viCurrContext, u16 *, 0) | 0x10);
-    func_80051F90(sp1C);
+    __osRestoreInt(sp1C);
 }

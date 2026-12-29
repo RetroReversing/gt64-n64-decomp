@@ -77,9 +77,9 @@ extern SceneObject *gTimerTarget;
 extern const Offset D_80092DF0[6][2];
 
 void eventTimerFree(void);
-void func_80040FD0(void);
+void recordEventTimerResult(void);
 void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
-void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
+void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
 
 /* Claims the next free point slot for the event timer, places the point from the offset table with its flips, and queues the next step; frees the timer when no slot is left or six points are active. */ void eventTimerSpawnPoint(void) {
     s16 scanned;
@@ -126,6 +126,6 @@ void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
     }
 
     transformEventTimerPoint(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
-    func_80041B7C(ownerPayload, 4, 0.0, 0.0, 0.0, &parentPayload->child.block);
-    gEventTimer->header.links.step = func_80040FD0;
+    initEventTimerSpawn(ownerPayload, 4, 0.0, 0.0, 0.0, &parentPayload->child.block);
+    gEventTimer->header.links.step = recordEventTimerResult;
 }

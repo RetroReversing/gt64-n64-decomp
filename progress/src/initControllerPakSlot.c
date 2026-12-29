@@ -22,10 +22,10 @@ typedef struct {
     u8 pad1[0x17];
 } Rec_D_8019A2E0;
 extern s16 D_800F1398[];
-extern s32 D_8019A0A0[];
+extern s32 rumblePakResult[];
 extern Rec_D_8019A2E0 gRumbleStatus[];
 extern OSPfs gRumblePaks[4];
-extern OSMesgQueue *D_8019C58C;
+extern OSMesgQueue *rumblePfsQueue;
 
 /* Maps a player slot to its controller channel, retries osPfsInitPak until it stops reporting busy, sets up rumble if a Pak is present, and returns the Pak status. */ s32 initControllerPakSlot(s16 slot, OSPfs **pakOut) {
     s32 result;
@@ -36,22 +36,22 @@ extern OSMesgQueue *D_8019C58C;
         return 0;
     }
     for (attempt = 0; attempt < 4; attempt = (attempt + 1) & 0xFFFF) {
-        result = osPfsInitPak(D_8019C58C, &gRumblePaks[slot], slot);
+        result = osPfsInitPak(rumblePfsQueue, &gRumblePaks[slot], slot);
         if (result != 2) {
             break;
         }
     }
     if (result == 0xA || result == 0xB) {
-        D_8019A0A0[slot] = 1;
+        rumblePakResult[slot] = 1;
         gRumbleStatus[slot].unk0 &= 0xFFF0;
-        if (osMotorInit((s32)D_8019C58C, &gRumblePaks[slot], slot) == 0) {
+        if (osMotorInit((s32)rumblePfsQueue, &gRumblePaks[slot], slot) == 0) {
             gRumbleStatus[slot].unk0 = (gRumbleStatus[slot].unk0 & 0xFF0F) | 0x10;
             setRumbleMotor(0, slot);
         } else {
             gRumbleStatus[slot].unk0 &= 0xFF0F;
         }
     } else {
-        D_8019A0A0[slot] = result;
+        rumblePakResult[slot] = result;
         gRumbleStatus[slot].unk0 &= 0xFF0F;
     }
     *pakOut = &gRumblePaks[slot];

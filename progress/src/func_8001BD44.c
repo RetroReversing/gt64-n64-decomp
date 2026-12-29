@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8001B800();                            /* extern */
+M2C_UNK drawRaceLapHud();                            /* extern */
 M2C_UNK updateRacerProgress();                            /* extern */
 extern void *gEventTimer;
 extern s32 gTimerTarget;
@@ -29,5 +29,5 @@ void func_8001BD44(void) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001BDD4;
     }
     updateRacerProgress();
-    func_8001B800();
+    drawRaceLapHud();
 }

@@ -11,7 +11,7 @@ extern s16 D_800F13B8[];
 extern s16 D_800F13C0[];
 extern s16 D_800F13C8[];
 extern s16 D_800F1410[];
-extern s16 D_800F1418[];
+extern s16 menuPadPressed[];
 extern s8 *D_800F13E8[];
 extern u8 D_800F13A0[][6];
 extern Output D_800F13F8[];
@@ -22,7 +22,7 @@ extern void func_800083F8(void);
 void osCreateMesgQueue(void *, void *, s32);
 void osSetEventMesg(s32, void *, s32);
 void osContInit(void *, u8 *, void *);
-void func_80043CB4(void *, u8, void *, s32);
+void initRumbleSystem(void *, u8, void *, s32);
 void osCreateThread(void *, s32, void *, void *, void *, s32);
 void osStartThread(void *);
 
@@ -48,9 +48,9 @@ void osStartThread(void *);
         D_800F13F8[port].flag0 = 0;
         D_800F13F8[port].flag1 = 0;
         D_800F1410[port] = 0;
-        D_800F1418[port] = 0;
+        menuPadPressed[port] = 0;
     }
-    func_80043CB4(eepromQueue, connectedMask, (ContStatus *) D_800F1388, 0x75);
+    initRumbleSystem(eepromQueue, connectedMask, (ContStatus *) D_800F1388, 0x75);
     osCreateThread(D_800F1458, 6, func_800083F8, 0, D_800F3608, 0x5A);
     osStartThread(D_800F1458);
 }

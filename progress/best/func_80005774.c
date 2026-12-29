@@ -18,7 +18,7 @@ extern u8 *D_800665D4[4];
 extern SceneObject *gEventTimer;
 extern u8 *D_800E883C;
 extern s32 D_800E8840;
-extern s8 D_800E8835, D_800E8837, D_800E8839;
+extern s8 eventTimerSlideStep, D_800E8837, D_800E8839;
 extern s16 gEventType, D_80114538, D_800DB244, D_80162668, D_8016266A;
 extern u16 D_800E8868, D_800E8872;
 
@@ -27,7 +27,7 @@ void func_80005774(void)
     s32 mode;
     s32 begin, end;
 
-    D_800E8835 = 0;
+    eventTimerSlideStep = 0;
     gEventType = 3;
     if (D_800E8872 == 0) {
         mode = 2;

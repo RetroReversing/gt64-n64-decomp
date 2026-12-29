@@ -17,7 +17,7 @@ void func_801A359C(void);
 void func_801A364C(void);
 void func_801A3874(void);
 void func_801A3924(void);
-void func_801A3BA0(void);
+void setupEventTimerEntry(void);
 void func_801A3F28(void);
 void func_801A6254(void);
 
@@ -46,7 +46,7 @@ void updateEventSelectMenu(void) {
             gEventTimer->callback = func_801A3874;
             break;
         case 3:
-            gEventTimer->callback = func_801A3BA0;
+            gEventTimer->callback = setupEventTimerEntry;
             break;
         case 4:
             gEventTimer->callback = func_801A3F28;

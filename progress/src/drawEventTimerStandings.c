@@ -13,7 +13,7 @@ extern u16 D_801C11D4;
 extern S20 D_801C11D8;
 extern s32 D_801C11A0[];
 extern S800DB5D0 *gEventTimer;
-void func_801B0CA4(s32 x, s32 n, s32 sel, s32 y, s32 z, u16 c);
+void drawEventMenuItems(s32 x, s32 n, s32 sel, s32 y, s32 z, u16 c);
 void queueTextEntry(void *, s32, s32, s32, s32, u16);
 
 /* Draws the event timer's standings panel: header labels, then one row per entry, highlighting the rows that match the current state. */ void drawEventTimerStandings(s32 fontSet, s32 highlightColor, s32 normalColor) {
@@ -58,9 +58,9 @@ void queueTextEntry(void *, s32, s32, s32, s32, u16);
     y += 0x10;
     for (i = 1; i < 9; i++) {
         if (i + 2 == gEventTimer->unk140) {
-            func_801B0CA4(fontSet, D_801C11A0[i], gEventTimer->unk120[i], x, y, highlightColor);
+            drawEventMenuItems(fontSet, D_801C11A0[i], gEventTimer->unk120[i], x, y, highlightColor);
         } else {
-            func_801B0CA4(fontSet, D_801C11A0[i], gEventTimer->unk120[i], x, y, normalColor);
+            drawEventMenuItems(fontSet, D_801C11A0[i], gEventTimer->unk120[i], x, y, normalColor);
         }
         y += 0x10;
     }

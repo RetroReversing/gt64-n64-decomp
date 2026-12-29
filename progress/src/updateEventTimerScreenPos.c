@@ -6,9 +6,9 @@ typedef struct MotionDisplay {
 } MotionDisplay;
 extern MotionDisplay *gEventTimer;
 extern MotionDisplay *gTimerTarget;
-extern s16 D_80160900;
-extern s16 D_80160902;
-extern f32 D_80160904;
+extern s16 eventTimerBaseX;
+extern s16 eventTimerBaseY;
+extern f32 eventTimerBaseZ;
 void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
@@ -20,9 +20,9 @@ void func_8000BFFC(void);
     gEventTimer->angle = (f32)((f64)gTimerTarget->baseAngle + 180.0);
     x = gEventTimer->originX + (s16)(s32)(gTimerTarget->x / 500.0);
     y = gEventTimer->originY + (s16)(s32)(gTimerTarget->z / 500.0);
-    D_80160904 = gEventTimer->angle;
-    D_80160900 = x - gEventTimer->originX;
-    D_80160902 = y - gEventTimer->originY;
+    eventTimerBaseZ = gEventTimer->angle;
+    eventTimerBaseX = x - gEventTimer->originX;
+    eventTimerBaseY = y - gEventTimer->originY;
     eventTimerUpdateSprite(1);
     output = gEventTimer->output;
     output->x = x;

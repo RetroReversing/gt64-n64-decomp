@@ -1,5 +1,5 @@
 extern void *gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 void func_8000BFFC(void);
 void eventTimerUpdateSprite(s32);
 void func_800423F0(void);
@@ -16,7 +16,7 @@ void func_8003F6C4(void) {
         var_s0 = 0;
         func_800423F0();
         resetSfxState();
-        D_800E8835 = -8;
+        eventTimerSlideStep = -8;
         *(void **)gEventTimer = func_8003F764;
     } else {
         func_80043260((var_s0 & 0xFF) & 0xFF);

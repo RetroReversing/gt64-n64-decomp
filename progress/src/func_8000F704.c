@@ -22,7 +22,7 @@ extern u16 gTextLanguage;
 extern u8 gEventLabelTable[];
 extern u16 gEventTimerStep;
 extern void *gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern M2C_UNK eventTimerFree;
 
 void func_8000F704(void) {
@@ -31,7 +31,7 @@ void func_8000F704(void) {
 
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - gEventTimerStep);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) < 0) {
-        D_800E8835 = -1;
+        eventTimerSlideStep = -1;
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerFree;
     }
     temp_v0 = (gTextLanguage * 8) + gEventLabelTable;

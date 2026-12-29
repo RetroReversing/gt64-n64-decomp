@@ -9,7 +9,7 @@ extern u16 D_800F13C0[];
 extern s16 D_800F13C8[];
 extern s16 D_800F1410[];
 extern s16 D_800F141C[];
-extern u16 D_800F1418[];
+extern u16 menuPadPressed[];
 extern u16 gPadPressed[];
 extern s32 D_800F1448;
 extern Rec D_800F1404[];
@@ -41,14 +41,14 @@ void func_80007F60(void) {
         flags = flags | ent->id;
         D_800F1410[i] = ~D_800F13B8[i] & flags;
         D_800F13B8[i] = flags;
-        D_800F1418[i] = 0;
+        menuPadPressed[i] = 0;
         if (flags) {
             if (flags != D_800F13C0[i]) {
-                D_800F1418[i] = (D_800F13C0[i] & flags) ^ flags;
+                menuPadPressed[i] = (D_800F13C0[i] & flags) ^ flags;
                 D_800F13C0[i] = flags;
                 D_800F13C8[i] = 0x20;
             } else if (D_800F13C8[i]-- < 0) {
-                D_800F1418[i] = D_800F13C0[i];
+                menuPadPressed[i] = D_800F13C0[i];
                 D_800F13C8[i] = 8;
             }
         } else {

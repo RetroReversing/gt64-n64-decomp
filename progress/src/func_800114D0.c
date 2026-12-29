@@ -21,7 +21,7 @@ extern u16 D_800E884E;
 extern s16 gFadeMode;
 extern s16 fadeState;
 extern M2C_UNK func_80011590;
-extern M2C_UNK func_8001167C;
+extern M2C_UNK drawEventRoundAndLabel;
 
 void func_800114D0(void) {
     if (fadeState == -4) {
@@ -33,7 +33,7 @@ void func_800114D0(void) {
         } else {
             sfxStart(4, 0xC, 0x80);
         }
-        eventTimerAdd(&func_8001167C, 0x4010, 1);
+        eventTimerAdd(&drawEventRoundAndLabel, 0x4010, 1);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80011590;
         eventTimerUpdateSprite(1);
         func_8000BFFC();

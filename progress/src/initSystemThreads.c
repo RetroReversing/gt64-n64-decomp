@@ -1,5 +1,5 @@
 void osCreateMesgQueue(void *, s32, s32);
-s32 func_8004B4A0(s32);
+s32 startDevMgrThread(s32);
 s32 osCreateThread(void *, s32, void *, s32, void *, s32);
 s32 osSetEventMesg(s32, void *, s32);
 s32 osStartThread(void *);
@@ -44,7 +44,7 @@ extern void func_80007C80(void);
     osCreateMesgQueue(D_800DB334, (s32) D_800DB34C, 8);
     osCreateMesgQueue(D_800DB36C, (s32) D_800DB384, 0x10);
     osCreateMesgQueue(D_800DB2FC, (s32) D_800DB314, 8);
-    func_8004B4A0(0xFE);
+    startDevMgrThread(0xFE);
     osViSetYScale(1.0f);
     switch (osTvType) {
     case 1:

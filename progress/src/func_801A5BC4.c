@@ -6,7 +6,7 @@ void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
-void func_801A2B50(void);
+void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
@@ -15,7 +15,7 @@ void func_800017B4(s32, s32);
 extern f64 D_801C9D18;
 extern u16 D_801CB100;
 void func_801AB378(void);
-void func_801A5C94(void);
+void eventMenuCursorTick(void);
 
 void func_801A5BC4(void) {
     f64 x;
@@ -31,5 +31,5 @@ void func_801A5BC4(void) {
     gEventTimer->unk40 = x;
     gEventTimer->unk148 = 0.0;
     D_801CB100 = 0xFFF3;
-    gEventTimer->unk0 = func_801A5C94;
+    gEventTimer->unk0 = eventMenuCursorTick;
 }

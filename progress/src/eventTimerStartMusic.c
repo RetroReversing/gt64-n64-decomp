@@ -8,8 +8,8 @@ typedef struct {
     s32 ptr;
 } Ctl;
 
-extern Ctl D_80199FF0;
-extern s16 D_800958BE[];
+extern Ctl gSfxVoices;
+extern s16 musicSeqOffsets[];
 extern u8 gAssetRamBuf[];
 extern u8 D_800953A8[];
 extern u8 D_800953F8[];
@@ -22,8 +22,8 @@ void func_80045D18(s32, s32);
 s32 eventTimerStartMusic(s16 arg0) {
     s32 temp_v0;
 
-    if (D_80199FF0.id != 0) {
-        if (arg0 == D_80199FF0.id) {
+    if (gSfxVoices.id != 0) {
+        if (arg0 == gSfxVoices.id) {
             return 1;
         }
         return 2;
@@ -31,15 +31,15 @@ s32 eventTimerStartMusic(s16 arg0) {
     if (arg0 != 1) {
         return -1;
     }
-    temp_v0 = audioSeqLoad(gAssetRamBuf + D_800958BE[D_80199FF0.index] * 4);
-    D_80199FF0.ptr = temp_v0;
+    temp_v0 = audioSeqLoad(gAssetRamBuf + musicSeqOffsets[gSfxVoices.index] * 4);
+    gSfxVoices.ptr = temp_v0;
     if (temp_v0 != 0) {
-        D_80199FF0.id = (s16)(u16)arg0;
-        D_80199FF0.flags = D_80199FF0.flags | 0x80;
+        gSfxVoices.id = (s16)(u16)arg0;
+        gSfxVoices.flags = gSfxVoices.flags | 0x80;
         func_80045D18((s32)gAssetMetadata0, (s32)gAssetMetadata1);
     } else {
-        D_80199FF0.id = 0;
-        D_80199FF0.flags = D_80199FF0.flags & 0xFF7F;
+        gSfxVoices.id = 0;
+        gSfxVoices.flags = gSfxVoices.flags & 0xFF7F;
         func_80045D18((s32)D_800953A8, (s32)D_800953F8);
     }
     return 0;

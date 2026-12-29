@@ -6,24 +6,24 @@ void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
-void func_801A2B50(void);
+void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
 void func_800017B4(s32, s32);
-extern f64 D_8008E7D0[];
+extern f64 eventTimerCameraConfig[];
 void func_801A8268(void);
 
 void func_801A81A0(void) {
     gTimerTarget = gEventTimer->unkC;
     gEventTimer->unk124 = gTimerTarget->unk140;
     gEventTimer->unk40 = gEventTimer->unk124 - gTimerTarget->unk40;
-    D_8008E7D0[1] = 64.0;
-    D_8008E7D0[2] = 96.0;
-    D_8008E7D0[3] = 320.0;
-    D_8008E7D0[4] = 64.0;
-    D_8008E7D0[5] = 64.0;
-    D_8008E7D0[6] = 0.0;
+    eventTimerCameraConfig[1] = 64.0;
+    eventTimerCameraConfig[2] = 96.0;
+    eventTimerCameraConfig[3] = 320.0;
+    eventTimerCameraConfig[4] = 64.0;
+    eventTimerCameraConfig[5] = 64.0;
+    eventTimerCameraConfig[6] = 0.0;
     gEventTimer->unk0 = func_801A8268;
 }

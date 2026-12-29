@@ -18,7 +18,7 @@ void setEventTimerState(s32, s32);
 void func_8000BF00(s32); /* matched callee */
 void func_8000BFE8(void); /* matched callee */
 extern void *gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern s8 D_800E8836;
 extern s16 gEventType;
 extern u16 D_800E884E;
@@ -29,7 +29,7 @@ void loadEventStage(void);
 void func_80005554(void);
 
 /* When the event state is -6, moves to the next round or stage: counts ranked finishes in race events, or remaps the event type and loads the next stage. */ void advanceEventRoundState(void) {
-    if (D_800E8835 == -6) {
+    if (eventTimerSlideStep == -6) {
         if (D_800E8836 != -3) {
             if (gEventType == 1) {
                 if (D_800E884E == 3) {

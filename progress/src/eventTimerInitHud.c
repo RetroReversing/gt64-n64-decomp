@@ -2,7 +2,7 @@ extern void * gEventTimer;
 extern u16 D_800E8850;
 extern u16 gTextLanguage;
 void func_801ADBF8(void);
-void func_801ADCD8(void);
+void initEventTimerDisplay(void);
 void func_801ADDD0(void);
 void func_801ADDE8(void);
 void func_801AE014(void);
@@ -24,7 +24,7 @@ M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
     M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) D_800E8850;
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 1;
     eventTimerAdd(func_801ADBF8, 0x4010, 0);
-    eventTimerAdd(func_801ADCD8, 0x4013, 1);
+    eventTimerAdd(initEventTimerDisplay, 0x4013, 1);
     eventTimerAdd(func_801ADDD0, 0x4014, 1);
     eventTimerAdd(func_801ADDE8, 0x4015, 1);
     eventTimerAdd(func_801AE014, 0x4016, 1);

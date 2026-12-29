@@ -26,8 +26,8 @@ typedef struct MenuMode1ABA98 {
 extern MenuState1ABA98 *gEventTimer;
 extern MenuState1ABA98 *gTimerTarget;
 extern u16 gTextLanguage;
-extern MenuHeading1ABA98 D_80094738[];
-extern MenuHeading1ABA98 D_80094750[];
+extern MenuHeading1ABA98 eventTimerNoLabels[];
+extern MenuHeading1ABA98 eventTimerYesLabels[];
 extern MenuMode1ABA98 gEventMenuSel;
 extern u16 D_801C09F8[];
 extern s16 D_800E886C;
@@ -38,7 +38,7 @@ void queueTextEntry(s8 *, s32, s32, s16, s16, u16);
 s32 pollEventMenuInput(s32);
 void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
-void func_801ABC6C(void);
+void drawEventTimerChoice(void);
 void eventTimerPollMenu(void);
 
 // Per-frame event menu update: draws the two options, previews the selected
@@ -54,9 +54,9 @@ void updateEventMenu(void) {
     drawEventLabels(x, 0x40);
     x += 0x80;
     func_801A2610((s32)&gEventTimer->selection, 1);
-    queueTextEntry(D_80094738[gTextLanguage].text, x, 0x60, 3, 5,
+    queueTextEntry(eventTimerNoLabels[gTextLanguage].text, x, 0x60, 3, 5,
         gEventTimer->selection == 0 ? 0xFF : 0x40);
-    queueTextEntry(D_80094750[gTextLanguage].text, x + 0x40, 0x60, 3, 5,
+    queueTextEntry(eventTimerYesLabels[gTextLanguage].text, x + 0x40, 0x60, 3, 5,
         gEventTimer->selection != 0 ? 0xFF : 0x40);
 
     timer = gEventTimer;
@@ -72,7 +72,7 @@ void updateEventMenu(void) {
         gTimerTarget->response = 1;
         timer = gEventTimer;
         D_800E886C = timer->selection + gEventMenuSel.index * 2;
-        timer->update = func_801ABC6C;
+        timer->update = drawEventTimerChoice;
     } else if (input < 0) {
         gTimerTarget->response = -1;
         gEventTimer->update = eventTimerPollMenu;

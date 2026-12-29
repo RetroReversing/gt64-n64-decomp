@@ -17,7 +17,7 @@ typedef struct HudState {
 } HudState;
 
 extern const SampleTable D_801C0F08;
-extern const s16 D_801CB110[];
+extern const s16 eventMenuCursors[];
 extern HudState *gEventTimer;
 extern HudSelection *gTimerTarget;
 
@@ -30,7 +30,7 @@ void func_801AE16C(void) {
 
     table = D_801C0F08;
     gTimerTarget = gEventTimer->selection;
-    index = gTimerTarget->selection - D_801CB110[gTimerTarget->group];
+    index = gTimerTarget->selection - eventMenuCursors[gTimerTarget->group];
     gEventTimer->result = (f64)(u32)table.entries[index];
     eventTimerUpdateSprite(1);
     func_8000BFFC();

@@ -13,28 +13,24 @@ extern OSMesgQueue D_800DB2FC;
 
 void *func_8004BF30(void);
 void *func_8004BF70(void);
-void func_80007944(WaitNode *, s32, s16);
+void func_80007944(WaitNode *, OSMesgQueue *, s16);
 void func_800079C4(WaitNode *);
 s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 
 void func_80007E60(void *framebuffer, void *notification) {
-    WaitNode node;
     OSMesg message = 0;
+    WaitNode node;
 
     while (func_8004BF30() == framebuffer || func_8004BF70() == framebuffer) {
-        WaitNode *wait = &node;
-        OSMesg *received = &message;
-        OSMesgQueue *queue = &D_800DB2FC;
-
         if (func_8004BF30() == framebuffer) {
-            func_80007944(wait, (s32)queue, 0);
-            osRecvMesg(queue, received, 1);
-            func_800079C4(wait);
+            func_80007944(&node, &D_800DB2FC, 0);
+            osRecvMesg(&D_800DB2FC, &message, 1);
+            func_800079C4(&node);
         } else {
-            func_80007944(wait, (s32)queue, 0);
-            osRecvMesg(queue, received, 1);
-            func_800079C4(wait);
+            func_80007944(&node, &D_800DB2FC, 0);
+            osRecvMesg(&D_800DB2FC, &message, 1);
+            func_800079C4(&node);
         }
-        D_80066914 = (s32)((u32)D_80066914 + 1U);
+        D_80066914++;
     }
 }

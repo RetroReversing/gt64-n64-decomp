@@ -21,3 +21,25 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+/* Race event timer object (gEventTimer). Offsets are from the race and timer code. */
+struct RaceEventTimer {
+    void (*update)(void);  /* 0x00: per-frame state callback */
+    u8 pad04[0x08];
+    void *target;          /* 0x0C: race target object */
+    u8 pad10[0x0C];
+    s32 tickCount;         /* 0x1C */
+    u8 pad20[0x02];
+    u16 racerNum;          /* 0x22: 1-based racer index */
+    u8 pad24[0x110];
+    s32 raceTime;          /* 0x134 */
+    u8 pad138[0x18];
+    s16 linesState;        /* 0x150 */
+};
+
+/* One entry of the event label table, indexed [label][language]. */
+struct EventLabel {
+    const char *text;
+    s16 x;
+    s16 y;
+};

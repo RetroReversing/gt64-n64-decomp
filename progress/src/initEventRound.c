@@ -29,7 +29,7 @@ extern SceneObject *gEventTimer;
 extern u32 D_800E8830;
 extern u8 *D_800E883C;
 extern s32 D_800E8840;
-extern s8 D_800E8834, D_800E8835, D_800E8837, D_800E8839;
+extern s8 D_800E8834, eventTimerSlideStep, D_800E8837, D_800E8839;
 extern u16 gEventType;
 extern s16 D_80114538, D_800DB244, D_80162668, D_8016266A;
 extern s16 D_800E8868;
@@ -45,7 +45,7 @@ void initEventRound(void)
     s32 i;
 
     D_800E8834 = 1;
-    D_800E8835 = 0;
+    eventTimerSlideStep = 0;
     gEventType = 4;
     D_800E8868 = 1;
     dmaRomChunk((s32)D_F0500, D_801A2520, (s32)((u32)D_129700 - (u32)D_F0500));

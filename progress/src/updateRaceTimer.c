@@ -23,7 +23,7 @@ typedef struct HudState {
 s16 updateLapCounter(s32);
 void updateRacePosition(s32, s32);
 s32 eventTimerCheckpointHit(void);
-void func_8001B800(void);
+void drawRaceLapHud(void);
 void updateRacerProgress(void);
 s16 func_800434D8(s16);
 s32 func_80044734(u16, s16);
@@ -64,5 +64,5 @@ void updateRaceTimer(void) {
         gEventTimer->update = func_8001C048;
     }
     updateRacerProgress();
-    func_8001B800();
+    drawRaceLapHud();
 }

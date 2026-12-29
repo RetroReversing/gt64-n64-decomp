@@ -16,7 +16,7 @@ typedef struct {
     u8 pad74[0x8];
 } Entry;
 
-extern s32 D_80199FF0;
+extern s32 gSfxVoices;
 extern s16 D_8019A088;
 extern s16 D_8019A08A;
 
@@ -26,7 +26,7 @@ void func_80043114(void) {
     s32 p;
 
     D_8019A088 = 1;
-    if (*(s32 *)((u8 *)&D_80199FF0 + 0x50) != 0) {
+    if (*(s32 *)((u8 *)&gSfxVoices + 0x50) != 0) {
         flag = 1;
     } else {
         flag = 0;
@@ -37,7 +37,7 @@ void func_80043114(void) {
     }
     flag = 0;
     do {
-        entry = (Entry *)((u8 *)&D_80199FF0 + flag * 0x1C);
+        entry = (Entry *)((u8 *)&gSfxVoices + flag * 0x1C);
         if (entry->flags.b0) {
             p = entry->unk70;
             if (p != 0) {

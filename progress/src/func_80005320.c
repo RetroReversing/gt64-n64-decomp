@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern s8 D_800E8836;
 extern s16 gEventType;
 extern M2C_UNK D_801B7148;
@@ -36,6 +36,6 @@ void func_80005320(void) {
     }
     D_800E8836 = 0;
     eventTimerAdd(&D_801B7148, 0x4000, 0);
-    D_800E8835 = 0;
+    eventTimerSlideStep = 0;
     *gEventTimer = &advanceEventRoundState;
 }

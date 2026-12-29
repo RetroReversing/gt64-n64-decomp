@@ -1,45 +1,45 @@
-extern u16 D_800F1418[];
+extern u16 menuPadPressed[];
 void sfxStart(s32, s32, s32);
 
-void navigateMenuCursor(s16 *a0, u8 n, u8 c) {
-    u8 up;
-    u8 down;
-    s32 wrap;
-    s32 hit;
-    s32 max = n;
+/* Moves a menu cursor up or down on D-pad press (0x800 up, 0x400 down), wrapping at the ends when there are at least two items, and plays a tick sfx when it moves. */ void navigateMenuCursor(s16 *cursor, u8 itemCount, u8 padIndex) {
+    u8 wrapAfterEnd;
+    u8 wrapBeforeStart;
+    s32 canWrap;
+    s32 moved;
+    s32 lastIndex = itemCount;
 
-    if (n <= 0) {
-        *a0 = 0;
+    if (itemCount <= 0) {
+        *cursor = 0;
         return;
     }
-    if (n < 2) {
-        up = n;
-        down = 0;
-        wrap = 0;
+    if (itemCount < 2) {
+        wrapAfterEnd = itemCount;
+        wrapBeforeStart = 0;
+        canWrap = 0;
     } else {
-        down = n;
-        up = 0;
-        wrap = 1;
+        wrapBeforeStart = itemCount;
+        wrapAfterEnd = 0;
+        canWrap = 1;
     }
-    hit = 0;
-    if ((D_800F1418[c] & 0x800) || (D_800F1418[c] & 0x400)) {
-        if (D_800F1418[c] & 0x400) {
-            hit = 1;
-            (*a0)++;
-            if (max < *a0) {
-                *a0 = up;
-                hit = wrap;
+    moved = 0;
+    if ((menuPadPressed[padIndex] & 0x800) || (menuPadPressed[padIndex] & 0x400)) {
+        if (menuPadPressed[padIndex] & 0x400) {
+            moved = 1;
+            (*cursor)++;
+            if (lastIndex < *cursor) {
+                *cursor = wrapAfterEnd;
+                moved = canWrap;
             }
         } else {
-            hit = 1;
-            (*a0)--;
-            if (*a0 < 0) {
-                *a0 = down;
-                hit = wrap;
+            moved = 1;
+            (*cursor)--;
+            if (*cursor < 0) {
+                *cursor = wrapBeforeStart;
+                moved = canWrap;
             }
         }
     }
-    if (hit) {
+    if (moved) {
         sfxStart(4, 2, 0x80);
     }
 }

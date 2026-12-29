@@ -5,7 +5,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern u16 D_800F1410;
 extern void * gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern u8 D_8000172C[];
 
 M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
@@ -15,9 +15,9 @@ M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 void func_801BFBB8(void) {
     if (D_800F1410 & 0xD000) {
         if (M2C_FIELD(gEventTimer, s16 *, 0x120) == 0) {
-            D_800E8835 = 9;
+            eventTimerSlideStep = 9;
         } else {
-            D_800E8835 = -9;
+            eventTimerSlideStep = -9;
         }
         func_800017B4(0x10, 0x1F);
         M2C_FIELD(gEventTimer, s32 *, 0) = &D_8000172C;

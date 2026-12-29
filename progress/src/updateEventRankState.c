@@ -25,7 +25,7 @@ extern void *gEventTimer;
 extern void *gTimerTarget;
 extern u32 carTimes[8];
 extern s16 carRanks[8];
-extern void func_80018020(void);
+extern void eventTimerBeginRound(void);
 extern void func_8001817C(void);
 extern void func_800182B8(void);
 extern void func_800224CC(void);
@@ -53,7 +53,7 @@ extern void func_80028CD8(void);
         } else if (carRanks[0] == 2) {
             eventTimerAdd(func_800225C4, 0x1A03, 1);
         }
-        M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_80018020;
+        M2C_FIELD(gEventTimer, StateUpdate *, 0) = eventTimerBeginRound;
     } else if (carRanks[0] < 6) {
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8001817C;
     } else {

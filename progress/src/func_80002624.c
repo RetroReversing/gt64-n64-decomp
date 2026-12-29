@@ -6,7 +6,7 @@ void initEventTimerList(void);
 void func_80008FBC(void);
 void func_80025340(void);
 void func_8000BF00(s32);
-void func_8000270C(void);
+void eventTimerBoot(void);
 
 extern MenuObject *gEventTimer;
 extern u8 D_800E8834;
@@ -42,5 +42,5 @@ void func_80002624(void)
     gScreenMode = 0;
     gEventPhase = 0;
     func_8000BF00(0);
-    gEventTimer->update = func_8000270C;
+    gEventTimer->update = eventTimerBoot;
 }

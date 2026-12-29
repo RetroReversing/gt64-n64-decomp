@@ -18,7 +18,7 @@ extern u8 D_801626B0[];
 
 void *getActorSlot(s16 arg0);
 void func_80028604(void *, void *);
-void func_8002A26C(void);
+void updateEventPathRaceFlag(void);
 
 /* Attaches the event actor to its path entry; when no blocking flags are set for the path segment, moves gEventTimer to the next state. */ void attachEventPathActor(void) {
     f64 pad;
@@ -33,7 +33,7 @@ void func_8002A26C(void);
         maskB |= D_801626B0[i];
     }
     if (!(maskA & (0xFFU << pathIndex)) && !(maskB & ((1U << (pathIndex - 1)) - 1U))) {
-        gEventTimer->step = func_8002A26C;
+        gEventTimer->step = updateEventPathRaceFlag;
     }
     func_80028604((pathIndex - 1) * 0xA8 + gTimerPathEntries, getActorSlot(pathIndex));
 }

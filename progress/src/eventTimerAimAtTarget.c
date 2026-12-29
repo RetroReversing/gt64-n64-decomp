@@ -51,7 +51,7 @@ extern const FloatVector gEventTimerPointVectors[];
 
 void func_80041C74(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
 void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
-void func_80041B7C(void *, s16, f64, f64, f64, Transform64 *);
+void initEventTimerSpawn(void *, s16, f64, f64, f64, Transform64 *);
 void guRotate(Transform64 *, f32, f32, f32, f32);
 void guMtxCatL(Transform64 *, Transform64 *, Transform64 *);
 void updateEventTimerFromTarget(void);
@@ -80,6 +80,6 @@ void eventTimerAimAtTarget(void) {
     guRotate(&y_matrix, (f32)(0.0 - (f64)gTimerTarget->y_rotation), 0.0f, 1.0f, 0.0f);
     guRotate(&x_matrix, gTimerTarget->x_rotation, 1.0f, 0.0f, 0.0f);
     guMtxCatL(&x_matrix, &y_matrix, &combined);
-    func_80041B7C(dest, 0, (f64)x, (f64)y, (f64)z, &combined);
+    initEventTimerSpawn(dest, 0, (f64)x, (f64)y, (f64)z, &combined);
     gEventTimer->step = updateEventTimerFromTarget;
 }

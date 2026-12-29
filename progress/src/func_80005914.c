@@ -18,11 +18,11 @@ M2C_UNK func_8000BFE8();                            /* extern */
 M2C_UNK func_80025340();                            /* extern */
 M2C_UNK func_800423F0();                            /* extern */
 extern M2C_UNK **gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern M2C_UNK func_8000597C;
 
 void func_80005914(void) {
-    if (D_800E8835 == -8) {
+    if (eventTimerSlideStep == -8) {
         func_800423F0();
         func_80025340();
         func_8000BFE8();

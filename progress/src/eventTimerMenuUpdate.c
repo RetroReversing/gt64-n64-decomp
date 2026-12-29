@@ -12,7 +12,7 @@ typedef struct {
 
 extern MenuState *gEventTimer;
 extern s16 gEventType;
-extern u16 D_800F1418[];
+extern u16 menuPadPressed[];
 extern s16 D_8015FC38;
 extern s16 gRaceLapCount;
 extern u16 gTextLanguage;
@@ -41,9 +41,9 @@ s32 sprintf(char *, const char *, ...);
     s32 slot;
     slot = gEventTimer->slot & 0x7F;
     if (gEventType == 5) {
-        buttons = D_800F1418[0];
+        buttons = menuPadPressed[0];
     } else {
-        buttons = D_800F1418[gEventTimer->slot];
+        buttons = menuPadPressed[gEventTimer->slot];
     }
     if (D_8015FC38 >= 4) {
         if ((buttons & 0x400) && (gEventTimer->idx < gEventTimer->max)) {

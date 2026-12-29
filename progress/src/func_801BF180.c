@@ -6,7 +6,7 @@ void func_800423F0(void);
 void resetSfxState(void);
 
 void func_801BF214(void);
-extern signed char D_800E8835;
+extern signed char eventTimerSlideStep;
 void func_801BF180(void) {
     s32 var_s0;
     s16 *sp20;
@@ -18,7 +18,7 @@ void func_801BF180(void) {
         resetSfxState();
         func_800423F0();
 
-        D_800E8835 = -8;
+        eventTimerSlideStep = -8;
         gEventTimer->unk0 = func_801BF214;
     } else {
         func_80043260(var_s0 & 0xFF);

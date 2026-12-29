@@ -8,7 +8,7 @@ extern s16 D_80162CB6;
 void drawEventSlot(s32);
 void eventTimerAdd(void (*)(void), s32, s32);
 void registerEventSlotTasks(void);
-void func_801A2B50(void);
+void startEventTimerEntryWait(void);
 void beginEventTimerSlideVariant(void);
 void func_801A4A54(void);
 
@@ -42,5 +42,5 @@ void func_801A4A54(void);
     gEventTimer->unk160 = 0;
     D_80162CB6 = 2;
     gEventTimer->unk0 = func_801A4A54;
-    func_801A2B50();
+    startEventTimerEntryWait();
 }

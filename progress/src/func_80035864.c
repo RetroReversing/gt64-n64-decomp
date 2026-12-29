@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80034B70(f32, f32);                        /* extern */
+f32 steerHeadingToward(f32, f32);                        /* extern */
 extern void *gEventTimer;
 
 void func_80035864(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x298) = func_80034B70(M2C_FIELD(arg0, f32 *, 0x298), arg1);
-    M2C_FIELD(arg0, f32 *, 0x2A0) = func_80034B70(M2C_FIELD(arg0, f32 *, 0x2A0), M2C_FIELD(gEventTimer, f32 *, 0x5C));
+    M2C_FIELD(arg0, f32 *, 0x298) = steerHeadingToward(M2C_FIELD(arg0, f32 *, 0x298), arg1);
+    M2C_FIELD(arg0, f32 *, 0x2A0) = steerHeadingToward(M2C_FIELD(arg0, f32 *, 0x2A0), M2C_FIELD(gEventTimer, f32 *, 0x5C));
 }

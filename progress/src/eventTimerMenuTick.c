@@ -20,7 +20,7 @@ extern u16 gTextLanguage;
 extern u8 *gEventTimer;
 extern u16 D_800E8884;
 extern s32 D_800EABA8;
-extern s32 D_800F1318;
+extern s32 hudOptionFlags;
 extern char D_800F1330[];
 extern u16 D_800F1410[];
 void eventTimerDrawResultList(s16);
@@ -39,7 +39,7 @@ void func_80007304(void);
     menuState = gEventTimer;
     menuState += 0x120;
     eventTimerDrawResultList((s16)(-1 - M2C_FIELD(menuState, s16 *, 0x26)));
-    if (D_800F1318 & 2) {
+    if (hudOptionFlags & 2) {
         highlightFlag = 0;
     } else {
         highlightFlag = 1;

@@ -58,7 +58,7 @@ extern u8 D_800E8839;
 extern const char D_800AB9C0[];
 
 void *getActorSlot(s16);
-void func_800379B8(void);
+void updateEventTimerTransform(void);
 void func_8003F110(void *, s32 *, s16, s16);
 s32 sprintf(char *, const char *, ...);
 
@@ -72,7 +72,7 @@ s32 sprintf(char *, const char *, ...);
     body->q4 = 0.0f;
     body->q8 = 0.0f;
     body->qC = 0.0f;
-    func_800379B8();
+    updateEventTimerTransform();
     sprintf(gEventTimer->label, D_800AB9C0);
     gEventTimer->flags = 0x20;
     gEventTimer->flags |= 0x40;

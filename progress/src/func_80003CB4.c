@@ -16,13 +16,13 @@ M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8000BFE8();                            /* extern */
 extern void *gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern M2C_UNK func_800018A8;
 extern M2C_UNK func_80003AEC;
 
 void func_80003CB4(void) {
-    if (D_800E8835 == -7) {
-        D_800E8835 = 0;
+    if (eventTimerSlideStep == -7) {
+        eventTimerSlideStep = 0;
         func_8000BFE8();
         func_800017B4(0x4000, 0x4FFF);
         setEventTimerState(&func_800018A8, &func_80003AEC);

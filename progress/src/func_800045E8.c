@@ -16,12 +16,12 @@ M2C_UNK func_800423F0();                            /* extern */
 extern s16 D_800DB244;
 extern M2C_UNK **gEventTimer;
 extern s8 D_800E8834;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern M2C_UNK func_80004638;
 
 void func_800045E8(void) {
     D_800E8834 = 5;
-    D_800E8835 = 0;
+    eventTimerSlideStep = 0;
     func_800423F0();
     D_800DB244 = 1;
     *gEventTimer = &func_80004638;

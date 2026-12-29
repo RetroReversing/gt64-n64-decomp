@@ -28,7 +28,7 @@ extern M2C_UNK func_80007A3C;
 extern M2C_UNK *D_800E8810;
 extern u32 D_800E8830;
 extern M2C_UNK D_800F1310;
-extern u32 D_800F1318;
+extern u32 hudOptionFlags;
 extern u16 D_800F131C;
 extern void func_8000261C(void);
 extern M2C_UNK func_80007A3C;
@@ -46,8 +46,8 @@ loop_1:
     do {
 loop_2:
         osRecvMesg(&D_800DB254, &sp5C, 1);
-        temp_t9 = D_800F1318 + 1;
-        D_800F1318 = temp_t9;
+        temp_t9 = hudOptionFlags + 1;
+        hudOptionFlags = temp_t9;
         D_800E8830 += temp_t9;
         D_800F131C += 0xA6;
         if (sp5C != 0x60) {

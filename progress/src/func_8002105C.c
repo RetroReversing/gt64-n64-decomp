@@ -2,7 +2,7 @@
 /* its saved C fitted to the target by autopilot */
 s32 loadEventTimerLabel(s32 *);
 s32 sprintf(void *, char *);
-extern s32 D_8008F1BC;
+extern s32 gSpeedPanelLabelInfo;
 extern f64 D_800AADB0;
 typedef struct {
     s32 *unk0;
@@ -31,7 +31,7 @@ extern s32 func_80021138;
 void func_8002105C(void) {
     sprintf((u8 *) ((u8 *) gEventTimer + 0x26), "Speed Cnt3");
     gTimerTarget = gEventTimer->unkC;
-    loadEventTimerLabel(&D_8008F1BC);
+    loadEventTimerLabel(&gSpeedPanelLabelInfo);
     gEventTimer->unk50 = gTimerTarget->unk50;
     gEventTimer->unk80 = (u16) (gEventTimer->unk80 + gTimerTarget->unk80 + 0x10);
     gEventTimer->unk40 = 266.0;

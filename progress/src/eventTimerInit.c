@@ -16,16 +16,16 @@ void func_8000D0B8(s32, s32, s32, s32);
 void func_801ADBF8(void);
 void func_801ADC18(void);
 void func_801ADC74(void);
-void func_801ADCD8(void);
+void initEventTimerDisplay(void);
 void func_801ADDD0(void);
 void func_801ADDE8(void);
-void func_801ADE00(void);
+void initEventTimerForType(void);
 void func_801AE014(void);
 void func_801AE0F0(void);
 void func_801AE654(void);
-void func_801AE920(void);
+void eventMenuCursorStep(void);
 void func_801AEB0C(void);
-void func_801AECC8(void);
+void updateEventActionMenu(void);
 void func_801AEEB4(void);
 void func_801B0B44(void);
 
@@ -35,17 +35,17 @@ void func_801B0B44(void);
     eventTimerAdd(func_801ADBF8, 0x4010, 0);
     eventTimerAdd(func_801ADC18, 0x4011, 1);
     eventTimerAdd(func_801ADC74, 0x4012, 1);
-    eventTimerAdd(func_801ADCD8, 0x4013, 1);
+    eventTimerAdd(initEventTimerDisplay, 0x4013, 1);
     eventTimerAdd(func_801ADDD0, 0x4014, 1);
     eventTimerAdd(func_801ADDE8, 0x4015, 1);
     eventTimerAdd(func_801AE014, 0x4016, 1);
-    eventTimerAdd(func_801ADE00, 0x4017, 1);
+    eventTimerAdd(initEventTimerForType, 0x4017, 1);
     eventTimerAdd(func_801AE0F0, 0x4020, 1);
     eventTimerAdd(func_801B0B44, 0x4080, 1);
     if (D_800E884E < 3 && gEventCountdown > 0) {
         gEventTimer->unk122 = 4;
         gEventTimer->unk124 = &D_801C0F14[gTextLanguage];
-        setEventTimerState(func_801AE654, func_801AE920);
+        setEventTimerState(func_801AE654, eventMenuCursorStep);
     } else if (D_800E884E < 3) {
         gEventTimer->unk122 = 3;
         gEventTimer->unk124 = &D_801C0F50[gTextLanguage];
@@ -53,7 +53,7 @@ void func_801B0B44(void);
     } else if (gEventCountdown > 0) {
         gEventTimer->unk122 = 4;
         gEventTimer->unk124 = &D_801C0F80[gTextLanguage];
-        setEventTimerState(func_801AE654, func_801AECC8);
+        setEventTimerState(func_801AE654, updateEventActionMenu);
     } else {
         gEventTimer->unk122 = 3;
         gEventTimer->unk124 = &D_801C0FBC[gTextLanguage];

@@ -13,16 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK **gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern M2C_UNK func_800030A0;
 extern M2C_UNK func_8000311C;
 
 void func_80003054(void) {
-    if (D_800E8835 == 9) {
+    if (eventTimerSlideStep == 9) {
         *gEventTimer = &func_800030A0;
         return;
     }
-    if (D_800E8835 == -9) {
+    if (eventTimerSlideStep == -9) {
         *gEventTimer = &func_8000311C;
     }
 }

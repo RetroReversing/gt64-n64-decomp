@@ -1,0 +1,32 @@
+/* fitted from the matched look-alike eventTimerTickDelay (99% similar) by autopilot */
+s32 sfxStart();
+s32 guRandom();
+extern void *gEventTimer;
+extern s32 D_800E8830;
+extern s16 D_8015FD50[];
+extern s32 func_8002BED0;
+extern s32 func_8002BF84;
+
+/* Per-frame countdown for the event timer: plays a tick sound every 8 frames, and when the countdown runs out picks a new random delay and switches to the next state, depending on the track flags for this timer. */ void tickEventTimerCountdown(void) {
+    s32 lockFlags;
+    s32 counter;
+
+    counter = *(s32 *)((s8 *)gEventTimer + 0x1C);
+    if (!(counter & 0x7)) {
+        sfxStart(4, 0x1D, 0x80, &gEventTimer);
+        counter = *(s32 *)((s8 *)gEventTimer + 0x1C);
+    }
+    *(s32 *)((s8 *)gEventTimer + 0x1C) = counter - 1;
+    if (*(s32 *)((s8 *)gEventTimer + 0x1C) <= 0) {
+        lockFlags = D_8015FD50[*(u16 *)((s8 *)gEventTimer + 0x22)] & 0x300;
+        *(s32 *)((s8 *)gEventTimer + 0x1C) = (guRandom(counter) + D_800E8830) & 0x27FF;
+        if (*(u16 *)((s8 *)gEventTimer + 0x122) & lockFlags) {
+            *(s32 *)((s8 *)gEventTimer + 0x1C) += 0x4E20;
+            *(s32 **)((s8 *)gEventTimer) = &func_8002BED0;
+        }
+ else {
+            *(s32 *)((s8 *)gEventTimer + 0x1C) += 0x9C40;
+            *(s32 **)((s8 *)gEventTimer) = &func_8002BF84;
+        }
+    }
+}

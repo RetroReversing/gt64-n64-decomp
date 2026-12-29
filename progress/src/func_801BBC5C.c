@@ -7,7 +7,7 @@ void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 extern s16 gFadeMode;
 extern s8 D_800E8836;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 void func_800423F0(void);
 void func_800017B4(s32, s32);
 void D_8000172C(void);
@@ -16,7 +16,7 @@ void func_801BBC5C(void) {
     gEventTimer->unk48 = 84.0;
     if (gFadeMode == -4) {
         D_800E8836 = 0;
-        D_800E8835 = -6;
+        eventTimerSlideStep = -6;
         func_800423F0();
         func_800017B4(0x4000, 0x4FFF);
         gEventTimer->unk0 = D_8000172C;

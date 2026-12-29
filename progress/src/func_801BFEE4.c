@@ -6,14 +6,14 @@ void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
-void func_801A2B50(void);
+void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
 void func_800017B4(s32, s32);
 extern u16 D_800F1410[];
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 void sfxStart(s32, s32, s32);
 void D_8000172C(void);
 void func_801BFC3C(void);
@@ -28,7 +28,7 @@ void func_801BFEE4(void) {
     }
     if (D_800F1410[0] & 0x8000) {
         if (gEventTimer->unk120 == 0) {
-            D_800E8835 = -9;
+            eventTimerSlideStep = -9;
             gEventTimer->unk0 = D_8000172C;
         } else {
             gEventTimer->unk0 = func_801BFC3C;

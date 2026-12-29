@@ -24,7 +24,7 @@ s32 func_80042CCC(s16, f32);
 extern Setting D_80095A0C[];
 extern u8 D_800E8837;
 extern s16 gEventType;
-extern u8 D_80199FF0[];
+extern u8 gSfxVoices[];
 
 /* Claims a sound slot (0 or 1) in the given mode and starts its level ramp; returns -1 if it is busy, -2 if slots are locked or the slot is invalid. */
 s32 startSlotMode(s16 slot, s16 mode) {
@@ -36,7 +36,7 @@ s32 startSlotMode(s16 slot, s16 mode) {
     if (slot >= 2) {
         return -2;
     }
-    state = (SlotState *)(D_80199FF0 + (0x60 + slot * (s32)sizeof(SlotState)));
+    state = (SlotState *)(gSfxVoices + (0x60 + slot * (s32)sizeof(SlotState)));
     if (state->active) {
         return -1;
     }

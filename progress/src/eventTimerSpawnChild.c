@@ -70,7 +70,7 @@ void eventTimerFree(void);
 void func_80041888(void);
 s32 guRandom(void);
 void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
-void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
+void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
 
 /* Claims the lowest free child slot (bit in *requested) on the target, returns the timer to eventTimerFree if no slot or the target is full, otherwise places the child at a randomised offset from its slot template and sets its step to func_80041888. */ void eventTimerSpawnChild(s16 mode, u32 *requested) {
     s32 remainder;
@@ -136,6 +136,6 @@ void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
     ownerPayload->owner.y = gTimerTarget->header.state.y;
     ownerPayload->owner.z = gTimerTarget->header.state.z;
     transformEventTimerPoint(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
-    func_80041B7C(ownerPayload, mode, (f64)x, (f64)y, (f64)z, &parentPayload->child.block);
+    initEventTimerSpawn(ownerPayload, mode, (f64)x, (f64)y, (f64)z, &parentPayload->child.block);
     gEventTimer->header.links.step = func_80041888;
 }

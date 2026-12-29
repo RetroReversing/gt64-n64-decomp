@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80016C6C();                            /* extern */
+M2C_UNK updateEventTimerOrbitCamera();                            /* extern */
 extern void *gEventTimer;
 extern M2C_UNK func_80018684;
 extern M2C_UNK eventTimerSetupLayout;
@@ -24,5 +24,5 @@ void func_80018610(void) {
         eventTimerAdd(&eventTimerSetupLayout, 0x1801, 1);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80018684;
     }
-    func_80016C6C();
+    updateEventTimerOrbitCamera();
 }

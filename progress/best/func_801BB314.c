@@ -8,7 +8,7 @@ extern B801C1840 D_801C1860;
 extern S800DB5D0 *gEventTimer;
 extern E80093850 gEventLabelTable[][3];
 extern u16 gTextLanguage;
-extern s32 D_800F1318;
+extern s32 hudOptionFlags;
 extern s16 carRanks[];
 extern u16 gEventSlotIds[];
 extern u16 gRankScores[];
@@ -49,7 +49,7 @@ void func_801BB314(void) {
         x += 0xC;
     }
     queueDrawRecord(gEventLabelTable[78][gTextLanguage].str, x, 0x50, 8, 3);
-    color = D_800F1318 & 8 ? 0xFF : 0x80;
+    color = hudOptionFlags & 8 ? 0xFF : 0x80;
     for (i = 0; i < 8; i++) {
         idx = gEventTimer->unk120[i];
         car = carRanks[i];

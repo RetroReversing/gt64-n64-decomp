@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8000244C();                            /* extern */
 extern M2C_UNK **gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern M2C_UNK func_800046C4;
 
 void func_80004678(void) {
-    if (D_800E8835 == 5) {
+    if (eventTimerSlideStep == 5) {
         func_8000244C();
-        D_800E8835 = 0;
+        eventTimerSlideStep = 0;
         *gEventTimer = &func_800046C4;
     }
 }

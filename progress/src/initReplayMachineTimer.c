@@ -1,0 +1,28 @@
+/* fitted from the matched look-alike initReplayMachine2 (98% similar) by autopilot */
+/* adapted from similar verified C in initEventViewMachine (matched), with its names changed by decompdecomp */
+typedef struct { char b[20]; s16 h; } Blk;
+void sprintf(char *, const char *);
+s32 eventTimerAdd(void *, s32, s32);
+void func_8002C998(s32);
+void func_8003DCA8(void);
+void initReplayControl(void);
+void updateEventActor(void);
+extern u8 *gEventTimer;
+extern char D_8015FD98[];
+extern char D_8015FDC8[];
+extern void *gEventTimers;
+extern char D_800AA750[];
+
+/* Sets up a replay machine timer: names the slot from the replay table, schedules the
+ * replay control, then hands the timer to updateEventActor. */
+void initReplayMachineTimer(void)
+{
+    *(s16 *)(gEventTimer + 0x22) = 1;
+    sprintf(gEventTimer + 0x26, D_800AA750);
+    eventTimerAdd(&initReplayControl, (*(s32 *)(gEventTimer + 0x10) & 0xF) + 0x10E0, 1);
+    *(Blk *)D_8015FDC8 = *(Blk *)D_8015FD98;
+    gEventTimers = gEventTimer;
+    func_8003DCA8();
+    func_8002C998(0);
+    *(void **)gEventTimer = (void *)updateEventActor;
+}

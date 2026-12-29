@@ -12,12 +12,12 @@ typedef struct {
     s32 ptr[8];
 } Table;
 
-extern Table D_80199FF0;
+extern Table gSfxVoices;
 s32 func_80042B34(s16 arg0) {
     u16 i;
     for (i = 0; i < 8; i++) {
-        if (D_80199FF0.bits[i].id == arg0 && D_80199FF0.ptr[i] != 0) {
-            if (D_80199FF0.bits[i].flag) {
+        if (gSfxVoices.bits[i].id == arg0 && gSfxVoices.ptr[i] != 0) {
+            if (gSfxVoices.bits[i].flag) {
                 return 0;
             }
             return 2;

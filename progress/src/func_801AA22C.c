@@ -1,11 +1,11 @@
 /* fitted from the matched look-alike func_801A36E0 (71% similar) by autopilot; 10 with the settings that one is built with: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul */
 extern void * gEventTimer;
-extern s32 D_80162D0C;
+extern s32 gEventMenuCallback;
 extern u8 D_80162CE6[];
 void gEventMenuSel(void);
 void eventTimerStartEntrySlide(void);
 void func_801AA2EC(void);
-void func_801AA134(void);
+void eventSpriteMenuTick(void);
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
@@ -38,7 +38,7 @@ D_8015FDAE = *(short *) ((char *) &D_80162CE6 + 0x0);
 
 *(int *) ((char *) (*(int *) ((char *) &gEventTimer + 0x0)) + 0x108) = &D_801C0520;
 func_800017B4(0x4B90, 0x4B9F);
-        M2C_FIELD(gEventTimer, s32 *, 0) = func_801AA134;
+        M2C_FIELD(gEventTimer, s32 *, 0) = eventSpriteMenuTick;
 
 
     }

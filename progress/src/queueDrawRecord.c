@@ -9,11 +9,11 @@ typedef struct {
 } DrawRecord;
 
 extern u8 eventTimerBankIndex;
-extern u16 D_8013F624[];
-extern DrawRecord D_8013F628[][0x100];
+extern u16 eventTextQueueCount[];
+extern DrawRecord eventTextQueue[][0x100];
 
 void queueDrawRecord(s32 glyph, s32 x, s32 y, u16 layer, s16 color) {
-    DrawRecord *entry = &D_8013F628[eventTimerBankIndex][D_8013F624[eventTimerBankIndex]];
+    DrawRecord *entry = &eventTextQueue[eventTimerBankIndex][eventTextQueueCount[eventTimerBankIndex]];
 
     entry->glyph = glyph;
     entry->x = x;
@@ -21,5 +21,5 @@ void queueDrawRecord(s32 glyph, s32 x, s32 y, u16 layer, s16 color) {
     entry->layer = layer;
     entry->color = color;
     entry->alpha = 0xFF;
-    D_8013F624[eventTimerBankIndex] += 1;
+    eventTextQueueCount[eventTimerBankIndex] += 1;
 }

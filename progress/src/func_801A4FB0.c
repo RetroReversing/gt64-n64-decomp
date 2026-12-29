@@ -7,7 +7,7 @@ extern void * gEventTimer;
 void beginEventTimerSlideVariant(void);
 void eventMenuTick(void);
 
-void func_801A2B50(void); /* matched callee */
+void startEventTimerEntryWait(void); /* matched callee */
 void func_801A9570(void); /* matched callee */
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
@@ -23,5 +23,5 @@ void func_801A4FB0(void) {
     M2C_FIELD(temp_v0, f64 *, 0x140) = (f64) (M2C_FIELD(temp_v0, f64 *, 0x140) + 288.0);
     M2C_FIELD(gEventTimer, f64 *, 0x148) = 16.0;
     M2C_FIELD(gEventTimer, s32 *, 0) = &eventMenuTick;
-    func_801A2B50();
+    startEventTimerEntryWait();
 }

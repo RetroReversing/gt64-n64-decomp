@@ -7,7 +7,7 @@ void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void D_8000172C(void);
-void func_801AD44C(u8);
+void resetEventTimerToTrackPoint(u8);
 void recordEventTimerEntry(u16);
 
 void func_801AD550(void) {
@@ -16,7 +16,7 @@ void func_801AD550(void) {
         gEventTimer->unk76 = gEventTimer->unk76;
         gEventTimer->unk118 |= 0x80;
         gEventTimer->unk74 = gTimerTarget->unk74;
-        func_801AD44C(((u8 *)gEventTimer)[0x1F]);
+        resetEventTimerToTrackPoint(((u8 *)gEventTimer)[0x1F]);
     }
     if (gEventTimer->unk74 > 0) {
         eventTimerUpdateSprite(0);

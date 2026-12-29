@@ -1,7 +1,7 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
 extern s8 D_800E8834;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern s16 gEventType;
 extern s16 D_80114538;
 extern u16 D_800E8868;
@@ -28,7 +28,7 @@ void setEventTimerState(s32, s32);
     s32 dmaResult;
 
     D_800E8834 = 5;
-    D_800E8835 = 0;
+    eventTimerSlideStep = 0;
     D_80114538 = 2;
     dmaRomChunk((void *)(s32)D_F0500, D_801A2520, (s32)(D_129700 - D_F0500));
     func_8000239C(D_800E8868 - 1);

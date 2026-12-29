@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
-s32 func_80002518();                                /* extern */
+s32 sumActiveSlotIds();                                /* extern */
 M2C_UNK func_8000BFE8();                            /* extern */
 M2C_UNK func_80025340();                            /* extern */
 M2C_UNK func_800423F0();                            /* extern */
 extern void *gEventTimer;
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 extern u8 D_800EAB18;
 extern M2C_UNK func_800018A8;
 extern M2C_UNK func_8000360C;
@@ -27,16 +27,16 @@ extern M2C_UNK func_80003640;
 extern M2C_UNK func_80003810;
 
 void func_80003540(void) {
-    if (func_80002518() != 0) {
+    if (sumActiveSlotIds() != 0) {
         if (D_800EAB18 != 0) {
             M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80003810;
         } else {
             M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80003640;
         }
-    } else if (D_800E8835 == -1) {
+    } else if (eventTimerSlideStep == -1) {
         func_800423F0();
         func_80025340();
-        D_800E8835 = 0;
+        eventTimerSlideStep = 0;
         func_8000BFE8();
         func_800017B4(0x1000, 0x1FFF);
         func_800017B4(0x4000, 0x4FFF);

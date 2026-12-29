@@ -13,7 +13,7 @@ extern s16 gEventType;
 extern s16 D_8015FC38;
 extern s16 D_8015FC3A;
 extern u16 D_8015FD80[];
-extern s8 D_800E8835;
+extern s8 eventTimerSlideStep;
 void func_8000BFE8(void);
 void func_800017B4(s32, s32);
 
@@ -23,7 +23,7 @@ void func_801A61B8(void) {
     gEventType = 1;
     D_8015FC38 = v.a[D_8015FD80[1]];
     D_8015FC3A = D_8015FD80[0];
-    D_800E8835 = 2;
+    eventTimerSlideStep = 2;
     func_8000BFE8();
     func_800017B4(0x4000, 0x4FFF);
     gEventTimer->unk0 = D_8000172C;

@@ -1,6 +1,6 @@
 extern u8 *gEventTimer;
 extern u16 gEventSlotIds[];
-extern u16 D_800F1418;
+extern u16 menuPadPressed;
 extern u8 gEventMenuSel[];
 extern s16 gEventSlotPool[];
 void moveMenuCursor(s32, u8);
@@ -14,7 +14,7 @@ void func_801A4C80(s32 arg0) {
 
     moveMenuCursor(arg0 + 0x134, 6);
     *(s16 *)(gEventMenuSel + 0x14) = (s16)gEventSlotIds[*(s16 *)(gEventTimer + 0x134)];
-    temp_a0 = D_800F1418;
+    temp_a0 = menuPadPressed;
     var_v0 = *(s16 *)(gEventMenuSel + 0x14);
     if (temp_a0 & 0x300) {
         do {

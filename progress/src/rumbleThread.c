@@ -7,7 +7,7 @@ s32 osRecvMesg();
 extern char gRumblePaks[];
 extern char gRumbleStatus[];
 extern char gRumbleMsgQueue[];
-extern s32 D_8019C58C;
+extern s32 rumblePfsQueue;
 /* Rumble pak thread: waits on gRumbleMsgQueue for requests. Type 0 initializes and stops the pak on a channel; type 1 starts it. Status bits 0x10 (stopped) and 0x20 (running) are set in gRumbleStatus, inferred from the code. */
 void rumbleThread(void) {
     s16 msgType;
@@ -27,7 +27,7 @@ void rumbleThread(void) {
                 }
             }
         } else {
-            if (osMotorInit(D_8019C58C, gRumblePaks + (channel * 0x68), channel) == 0) {
+            if (osMotorInit(rumblePfsQueue, gRumblePaks + (channel * 0x68), channel) == 0) {
                 if (osMotorStop(gRumblePaks + (channel * 0x68)) == 0) {
                     *(gRumbleStatus + (channel * 0x18)) = (*(gRumbleStatus + (channel * 0x18)) & 0xFF0F) | 0x10;
                 }

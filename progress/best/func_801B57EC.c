@@ -15,7 +15,7 @@ extern u16 D_801CB430[11];
 extern s32 D_801C11A4[6];
 
 void queueTextDraw(const char *, s32, s32, u16, s16);
-void func_801B0CA4(s32, s32, s32, s32, s32, u16);
+void drawEventMenuItems(s32, s32, s32, s32, s32, u16);
 void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
@@ -46,7 +46,7 @@ void func_801B57EC(void) {
         y = 0x48;
         end = D_801C11A4 + 6;
         for (row = D_801C11A4; ; ) {
-            func_801B0CA4(0, *row, *selection++, 0xD0, y, 0xFF);
+            drawEventMenuItems(0, *row, *selection++, 0xD0, y, 0xFF);
             row++;
             y += 0x10;
             if (row == end) break;

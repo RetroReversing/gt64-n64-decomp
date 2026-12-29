@@ -6,20 +6,20 @@ void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
-void func_801A2B50(void);
+void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
 void func_800017B4(s32, s32);
-extern s32 D_800F1318;
+extern s32 hudOptionFlags;
 void queueDrawRecord(void *, s32, s32, s32, s32);
 
 /* Queues the event timer HUD draw records (three sprites at the target's vertical position) and moves the target's draw position down by 32 units for the next row. */ void eventTimerDrawHud(void) {
     s32 sprite;
 
     gTimerTarget = gEventTimer->unkC;
-    if (D_800F1318 & 4) {
+    if (hudOptionFlags & 4) {
         sprite = 3;
     } else {
         sprite = 4;

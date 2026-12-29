@@ -88,7 +88,7 @@ extern s32 D_8019C6A8;
 extern s32 gAudioKeyRanks;
 extern s32 gAudioFrameRate;
 extern s32 D_8019C6BC;
-extern s32 D_8019C6C0;
+extern s32 musRandomSeed;
 extern s32 gAudioTickCount;
 extern s16 gForceCenterPan;
 extern s16 D_8019C6D2;
@@ -139,7 +139,7 @@ s32 audioInit(AudioInitConfig *cfg) {
 
     gAudioTickCount = 0;
     D_8019C6BC = 1;
-    D_8019C6C0 = 0x12345678;
+    musRandomSeed = 0x12345678;
     gAudioPlayer.next = 0;
     gAudioPlayer.handler = audioUpdate;
     gAudioPlayer.self = &gAudioPlayer;
