@@ -37,26 +37,22 @@ extern s32 D_8011A648;
 extern s32 D_8011BA38;
 
 void func_80009D58(void) {
-    Gfx *p8010FFC8;
     Task *task;
     Desc *d;
 
     D_80114584 = D_80114580;
-    if (D_80114580 != 0) {
+    if (D_80114584 != 0) {
         task = &D_800F5830[D_800F5D58];
         D_800F5D58 = (D_800F5D58 + 1);
         D_800F5D58 = D_800F5D58 % 8;
-        p8010FFC8 = D_8010FFC8;
-        task->dl = p8010FFC8;
+        task->dl = D_8010FFC8;
         func_80009110();
-        d = D_8010FFD0;
-        if (d->len > 0) {
-            s32 len = d->len;
-            do {
-                do { PKT((((u16)(len * 4)) << 8) | 0xBC000000 | 6, osVirtualToPhysical(d->addr)); } while (0);
-                d++;
-                len = d->len;
-            } while (len > 0);
+        {
+            s32 i = 0;
+            while (D_8010FFD0[i].len > 0) {
+                PKT((((u16)(D_8010FFD0[i].len * 4)) << 8) | 0xBC000000 | 6, osVirtualToPhysical(D_8010FFD0[i].addr));
+                i++;
+            }
         }
         func_8000A7DC();
         PKT(0xBA000C02, 0x2000);
@@ -89,9 +85,12 @@ void func_80009D58(void) {
         func_8000A570(D_8011BA38);
         PKT(0xE9000000, 0);
         PKT(0xB8000000, 0);
-        D_8010FFC8 = (Gfx *)(((u32)D_8010FFC8 + 0xF) & ~0xF);
-        p8010FFC8 = D_8010FFC8;
-        task->dl_len = (p8010FFC8 - task->dl) * 8;
-        { func_80008734(task, (s32)task->dl, task->dl_len, 0, 0); }
+        {
+            u32 v = (u32)D_8010FFC8;
+            v = (v + 0xF) & ~0xF;
+            D_8010FFC8 = (Gfx *)v;
+            task->dl_len = (D_8010FFC8 - task->dl) * 8;
+        }
+        func_80008734(task, (s32)task->dl, task->dl_len, 0, 0);
     }
 }

@@ -6494,15 +6494,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
  },
  {
-  "function": "func_80009D58",
-  "text": "Profile probe: this saved C scores 8785 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 30695 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950170.6176052,
-  "score_before": 30695,
-  "score_after": 8785,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
- },
- {
   "function": "func_80027DE0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5454 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 18304 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11609,14 +11600,6 @@
   "score_after": 25535
  },
  {
-  "function": "func_80009D58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started by the previous agent; no edits made. Handoff probe: saved C scores 8785 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. The machine draft has cfe errors (temp_a1 pointer-type warning; unary '-' on a pointer difference at temp_a2 = ((s32)(temp_t6_2 - temp_a1) >> 3) * 8). Start from the saved C under the -mips1 profile, fix those two expressions first (cast both pointers to s32 or use s8 *), then work the display-list stores.",
-  "by": "claude-haiku-178",
-  "created_at": 1798056349.826257,
-  "score_before": 30695,
-  "score_after": 30695
- },
- {
   "function": "func_8001A568",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 1716 (94.8%), not exact. Remaining: frame 0x58 in target versus 0x48 in the draft (sp54 stored at 0x54 in target, 0x44 here; sp50 is stored as a word at 0x50 in target, as a halfword at 0x34 here, so sp50 should be declared s32 and assigned from the s16 var_t0_2 through a s32 temp). String literals: the target loads \"%d\"/\"/%-2d\"/\"k %2d\"/\"l %2d\" from D_800AA960-style .rodata addresses, the draft uses ?.rodata; the literals themselves are fine. Also one extra 'b .Lac' in the target (the if/else-if on D_8015FD8E reads D_8015FD8E as lhu through a separate lui). Next step: declare sp50 as s32 and the sp54 result as s32 local set before the call, then compile under ido-5.3 -mips1.",
   "by": "claude-haiku-178",
@@ -12931,15 +12914,6 @@
   "score_before": 25535,
   "score_after": 21103,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2896277d6678ad56a1b3553baff07cc3a9644b6bc83505655e5df6a85900930c"
- },
- {
-  "function": "func_80009D58",
-  "text": "Move-on reason: the claim's own profile (-O2 -mips2) gives 29480 for this source, but the target bytes match the -O2 -mips1 profile (try_compiler 10800, 67.3%, which is the real signal). The remaining 190 regalloc rows and the reordered D_800F5D58 block need several structural passes, which I did not finish. Fixed the cfe errors: temp_a1 is s32, temp_a2 = ((temp_t6_2 - temp_a1) >> 3) * 8, var_s0 += 2. Next step (untested): under -mips1, rewrite the D_800F5D58 update as `temp_t6 = D_800F5D58 + 1; D_800F5D58 = temp_t6 & 7` (target's % 8 is a bgez/andi path, so a plain & 7 on the positive value may match), then compare the display-list block order.",
-  "by": "claude-haiku-179",
-  "created_at": 1798059498.713647,
-  "score_before": 30695,
-  "score_after": 29480,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
  },
  {
   "function": "func_8003AC24",
@@ -19329,15 +19303,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0d6b23e2da36a7c5ba0e8076629b038d781a8b7e5e63f80d426af086271af0a8"
  },
  {
-  "function": "func_80009D58",
-  "text": "Profile probe: this saved C scores 10640 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 29480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127607.071316,
-  "score_before": 29480,
-  "score_after": 10640,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
- },
- {
   "function": "func_80038FC0",
   "text": "Profile probe: this saved C scores 13317 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 28517 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23131,15 +23096,6 @@
   "score_after": 7781
  },
  {
-  "function": "func_80009D58",
-  "text": "Profile probe: the attempt kept under another profile scores 10500 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 29480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288596.910311,
-  "score_before": 29480,
-  "score_after": 10500,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
- },
- {
   "function": "func_800194EC",
   "text": "Profile probe: the attempt kept under another profile scores 1610 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 13843 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -26412,15 +26368,6 @@
   "score_before": 12922,
   "score_after": 2092,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
- },
- {
-  "function": "func_80009D58",
-  "text": "Profile probe: the attempt kept under another profile scores 10500 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 21745 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305418.938528,
-  "score_before": 21745,
-  "score_after": 10500,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
  },
  {
   "function": "func_8001F5C8",
@@ -34659,14 +34606,6 @@
   "score_after": 350
  },
  {
-  "function": "func_80009D58",
-  "text": "Native descriptor loop correction /tmp/gt64-80009D58-list.c scored 8615 under active IDO5.3 O2 vs recorded 9070 (historical profile unverified). At 09DF8 skip when signed first length <=0; 09E10\u201328 emit ((u32(length)<<2 & 0xffff)<<8)|0xBC000006; 09E44 advances descriptor eight bytes. Saved C reverses initial guard, uses shift 2 instead of 8, and advances eight s32 elements. Native 80008FBC initializes 16 descriptor pairs at 8010FFD0..8011004F, 80009000 may fill all and 8000903C removes; terminator and command output capacity remain unproved. Diagnostic only, no save; inherited cursor arithmetic/effective type and helper ABIs also require review.",
-  "by": "manual-c3f88ac88bd5406e",
-  "created_at": 1798383649.120605,
-  "score_before": 9070,
-  "score_after": 9070
- },
- {
   "function": "func_80029930",
   "text": "R170 active IDO 5.3 -O2 -mips1 canonical 97 reverified. Staging the angle helper division by 180.0f in a named f32 local before its f64 pi scaling ties 97. Separating displacement /2 before f64 angle multiplication, or retaining a separate f64 radian product narrowed after displacement /2, each scored 1270. Native 29984/299A4/299A8/299AC carries two independent div.s operations, mul.d and cvt.s.d. The only mapped caller 800294C0 has two sites passing the same racer pointer roles and f32 overlap magnitude. Coordinate loads after trig and second object's loads after first object's stores remain intact. No save or profile change.",
   "by": "manual-70ad475fb0664c5e",
@@ -39171,15 +39110,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b37e86cecbfc4d86424b3de256fe1835280452849df5c5d3f2d7942889c4addd"
  },
  {
-  "function": "func_80009D58",
-  "text": "Adopt the exact matched void func_80008734(void *, s32, s32, s32, s32) signature and pass the existing second operand as its O32 address word. Native A238 loads task+0x68 into a1, A240-4C computes and stores the existing byte span, and A250/A258 provide zero in both remaining lanes. The result is unused. Score 9070 with all 315 linked and normalized rows identical. The inherited descriptor guard, stride and terminal proof, cursor arithmetic and cumulative graphics capacity remain unresolved.\n(The best attempt is now C that does what the game does, score 9070: the lower-scoring C before it doesn't.)",
-  "by": "manual-b08a5838f0d84cc1",
-  "created_at": 1798544257.6735868,
-  "score_before": 9070,
-  "score_after": 9070,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
- },
- {
   "function": "func_80038508",
   "text": "Active IDO 5.3 O2 MIPS I verified 7 to 5. Order the existing scene pointer, X/Y/Z floats and loop index declarations in the same block. No initializers or operations move. The only linked word changes are the Z address at 38584 and Z readback at 38708, both now exactly use native sp+0x78. X/Y and all other operations are unchanged. The remaining linked difference is a commuted XOR at 38780, preserving exact bits. Placement and other storage assumptions remain inherited.",
   "by": "manual-6ca3dec1c77c4984",
@@ -39534,24 +39464,6 @@
   "score_before": 240,
   "score_after": 5,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:596d975969d5fc915291a850977cb32b185d5da4ce8b18d072c40a3ff50dd4c8"
- },
- {
-  "function": "func_80009D58",
-  "text": "gt64-he-51 improved 9070 -> 895 (97.2% match, 330 vs 327 insns, revision 124a1711911d68b04c20, attempt 395137000480, ido-5.3 -O2 -mips1).\nDecisive edits:\n1. Rewrote from m2c draft with Gfx/Desc/Task structs and PKT(a,b) one-line macro (matching func_80009110), fixed descriptor guard (>0), shift (<<8), stride (d++ 8 bytes) (9070 -> 6095).\n2. Staged s32 len = d->len in descriptor do/while loop (6095 -> 4085).\n3. Fixed unsigned 0xFFFE0C00/denom -> signed (-0x1F400)/denom (restores div + break 7) and inlined denom = D_8011A628 - 0x3E8 (4085 -> 3290 -> 2685).\n4. d = D_8010FFD0; before if (d->len > 0) (2685 -> 2535).\n5. prove_chain.py (gbi_packet_macro_words + gbi_texture_and_fog_words + copy_variable_call_argument + global_pointer_site_local + call_weight_ladder + one_shot_scope): p8010FFC8 local, &0xFFFF/&0xFF masks, func_8000A570(D_8011BA38), do-while(0) on loop PKT (2535 -> 925).\n6. Fixed FogColor byte order to big-endian R<<24|G<<16|B<<8|A (0,1,2,3) (925 -> 895).\nRemaining diff (60 rows, 97.2% match): only 1 missing saved reg ($s5 vs $s0..$s4) shifting all 10 sw/lw $sN stack rows by +4; target keeps descriptor len in $s2, g in $s3, 0xBC000000 in $s4, task in $s5; candidate puts len in $v1, g in $s0, 0xBC000000 in $s3, task in $s4. Also missing addiu $a0,%lo(D_80114584) at entry.",
-  "by": "manual-fb40cd81dd2947ac",
-  "created_at": 1798552187.961793,
-  "score_before": 9070,
-  "score_after": 895,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
- },
- {
-  "function": "func_80009D58",
-  "text": "Improved 9070 -> 895 (97.2%, 330 vs 327 insns, attempt 395137000480). Only $s5 missing (len in $v1 vs $s2 shifts $s0..$s4) + addiu %lo(D_80114584). Full evidence in add_note.",
-  "by": "manual-fb40cd81dd2947ac",
-  "created_at": 1798552188.101737,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
  },
  {
   "function": "func_80019EC0",
@@ -42914,5 +42826,93 @@
   "created_at": 1798388841.918599,
   "score_before": 3432,
   "score_after": 3432
+ },
+ {
+  "function": "func_80009D58",
+  "text": "Profile probe: this saved C scores 8785 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 30695 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950170.6176052,
+  "score_before": 30695,
+  "score_after": 8785,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
+ },
+ {
+  "function": "func_80009D58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started by the previous agent; no edits made. Handoff probe: saved C scores 8785 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. The machine draft has cfe errors (temp_a1 pointer-type warning; unary '-' on a pointer difference at temp_a2 = ((s32)(temp_t6_2 - temp_a1) >> 3) * 8). Start from the saved C under the -mips1 profile, fix those two expressions first (cast both pointers to s32 or use s8 *), then work the display-list stores.",
+  "by": "claude-haiku-178",
+  "created_at": 1798056349.826257,
+  "score_before": 30695,
+  "score_after": 30695
+ },
+ {
+  "function": "func_80009D58",
+  "text": "Move-on reason: the claim's own profile (-O2 -mips2) gives 29480 for this source, but the target bytes match the -O2 -mips1 profile (try_compiler 10800, 67.3%, which is the real signal). The remaining 190 regalloc rows and the reordered D_800F5D58 block need several structural passes, which I did not finish. Fixed the cfe errors: temp_a1 is s32, temp_a2 = ((temp_t6_2 - temp_a1) >> 3) * 8, var_s0 += 2. Next step (untested): under -mips1, rewrite the D_800F5D58 update as `temp_t6 = D_800F5D58 + 1; D_800F5D58 = temp_t6 & 7` (target's % 8 is a bgez/andi path, so a plain & 7 on the positive value may match), then compare the display-list block order.",
+  "by": "claude-haiku-179",
+  "created_at": 1798059498.713647,
+  "score_before": 30695,
+  "score_after": 29480,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
+ },
+ {
+  "function": "func_80009D58",
+  "text": "Profile probe: this saved C scores 10640 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 29480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127607.071316,
+  "score_before": 29480,
+  "score_after": 10640,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
+ },
+ {
+  "function": "func_80009D58",
+  "text": "Profile probe: the attempt kept under another profile scores 10500 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 29480 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288596.910311,
+  "score_before": 29480,
+  "score_after": 10500,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
+ },
+ {
+  "function": "func_80009D58",
+  "text": "Profile probe: the attempt kept under another profile scores 10500 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 21745 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305418.938528,
+  "score_before": 21745,
+  "score_after": 10500,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
+ },
+ {
+  "function": "func_80009D58",
+  "text": "Native descriptor loop correction /tmp/gt64-80009D58-list.c scored 8615 under active IDO5.3 O2 vs recorded 9070 (historical profile unverified). At 09DF8 skip when signed first length <=0; 09E10\u201328 emit ((u32(length)<<2 & 0xffff)<<8)|0xBC000006; 09E44 advances descriptor eight bytes. Saved C reverses initial guard, uses shift 2 instead of 8, and advances eight s32 elements. Native 80008FBC initializes 16 descriptor pairs at 8010FFD0..8011004F, 80009000 may fill all and 8000903C removes; terminator and command output capacity remain unproved. Diagnostic only, no save; inherited cursor arithmetic/effective type and helper ABIs also require review.",
+  "by": "manual-c3f88ac88bd5406e",
+  "created_at": 1798383649.120605,
+  "score_before": 9070,
+  "score_after": 9070
+ },
+ {
+  "function": "func_80009D58",
+  "text": "Adopt the exact matched void func_80008734(void *, s32, s32, s32, s32) signature and pass the existing second operand as its O32 address word. Native A238 loads task+0x68 into a1, A240-4C computes and stores the existing byte span, and A250/A258 provide zero in both remaining lanes. The result is unused. Score 9070 with all 315 linked and normalized rows identical. The inherited descriptor guard, stride and terminal proof, cursor arithmetic and cumulative graphics capacity remain unresolved.\n(The best attempt is now C that does what the game does, score 9070: the lower-scoring C before it doesn't.)",
+  "by": "manual-b08a5838f0d84cc1",
+  "created_at": 1798544257.6735868,
+  "score_before": 9070,
+  "score_after": 9070,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
+ },
+ {
+  "function": "func_80009D58",
+  "text": "gt64-he-51 improved 9070 -> 895 (97.2% match, 330 vs 327 insns, revision 124a1711911d68b04c20, attempt 395137000480, ido-5.3 -O2 -mips1).\nDecisive edits:\n1. Rewrote from m2c draft with Gfx/Desc/Task structs and PKT(a,b) one-line macro (matching func_80009110), fixed descriptor guard (>0), shift (<<8), stride (d++ 8 bytes) (9070 -> 6095).\n2. Staged s32 len = d->len in descriptor do/while loop (6095 -> 4085).\n3. Fixed unsigned 0xFFFE0C00/denom -> signed (-0x1F400)/denom (restores div + break 7) and inlined denom = D_8011A628 - 0x3E8 (4085 -> 3290 -> 2685).\n4. d = D_8010FFD0; before if (d->len > 0) (2685 -> 2535).\n5. prove_chain.py (gbi_packet_macro_words + gbi_texture_and_fog_words + copy_variable_call_argument + global_pointer_site_local + call_weight_ladder + one_shot_scope): p8010FFC8 local, &0xFFFF/&0xFF masks, func_8000A570(D_8011BA38), do-while(0) on loop PKT (2535 -> 925).\n6. Fixed FogColor byte order to big-endian R<<24|G<<16|B<<8|A (0,1,2,3) (925 -> 895).\nRemaining diff (60 rows, 97.2% match): only 1 missing saved reg ($s5 vs $s0..$s4) shifting all 10 sw/lw $sN stack rows by +4; target keeps descriptor len in $s2, g in $s3, 0xBC000000 in $s4, task in $s5; candidate puts len in $v1, g in $s0, 0xBC000000 in $s3, task in $s4. Also missing addiu $a0,%lo(D_80114584) at entry.",
+  "by": "manual-fb40cd81dd2947ac",
+  "created_at": 1798552187.961793,
+  "score_before": 9070,
+  "score_after": 895,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
+ },
+ {
+  "function": "func_80009D58",
+  "text": "Improved 9070 -> 895 (97.2%, 330 vs 327 insns, attempt 395137000480). Only $s5 missing (len in $v1 vs $s2 shifts $s0..$s4) + addiu %lo(D_80114584). Full evidence in add_note.",
+  "by": "manual-fb40cd81dd2947ac",
+  "created_at": 1798552188.101737,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60c478c2426fdc70acde1039c84022d031043b93e3249d803533e98e2ae6fbda"
  }
 ]
