@@ -28,7 +28,7 @@ void func_8000CD84(const char *, s32, s32, u16, s16);
 int sprintf(char *, const char *, ...);
 
 void func_8002C594(void) {
-    char buffer[24];
+    char buffer[16];
     FuelState *state;
     s32 timer;
     s32 level;
