@@ -5270,15 +5270,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4fe79cf28faacbd06e342d65d1f166644caaa25ae839a83deae9d71265057d51"
  },
  {
-  "function": "func_800437F0",
-  "text": "Profile probe: this saved C scores 2837 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 7354 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950093.795365,
-  "score_before": 7354,
-  "score_after": 2837,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
- },
- {
   "function": "func_8000DEA8",
   "text": "Profile probe: this saved C scores 2888 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5918 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9318,15 +9309,6 @@
   "score_before": 3129,
   "score_after": 2990,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:378dd4c7ff51f3cc25b52fd6ce4b7b2896f009767504e07fb243cba7c1bd11d6"
- },
- {
-  "function": "func_800437F0",
-  "text": "Cannot get closer under the claim profile: the target uses lwc1 pairs for the f64 constants (mips1 style), but this claim compiles with -mips2, where the best is 7054 (rev 1cc47cce4d1747490e69). Under ido-7.1 -O2 -mips1 the same C scores 1412 (86.3%). Variants tried under mips1, all 1412 or worse: separate temp_s0 copy; inline (f64)arg0 without temp_fv0 (frame 0x20); s32 var_s0 (1775); (u32)arg1 check instead of var_s0 (1412). Remaining diffs: target frame 0x28 with s0 saved at 0x18 and ra at 0x1c, sp26 at 0x26, arg spills at 0x2c/0x30; ours lacks the s0 save and uses a 0x20 or 0x30 frame. Next step for a profile-aware agent: confirm the mips1 profile for this unit, then aim for the 0x28 frame (a 4-byte temp local) with var_s0 living in $s0 across func_80045A1C.",
-  "by": "claude-haiku-178",
-  "created_at": 1798049893.536617,
-  "score_before": 7354,
-  "score_after": 7054,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
  },
  {
   "function": "func_80040C10",
@@ -18273,15 +18255,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4fe79cf28faacbd06e342d65d1f166644caaa25ae839a83deae9d71265057d51"
  },
  {
-  "function": "func_800437F0",
-  "text": "Profile probe: this saved C scores 1412 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 7054 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127515.3840902,
-  "score_before": 7054,
-  "score_after": 1412,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
- },
- {
   "function": "func_80013404",
   "text": "Profile probe: this saved C scores 2855 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22350,15 +22323,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66cd2515d0bed56bad5a9060d33510c850814fc50477430d17da6f39ae194300"
  },
  {
-  "function": "func_800437F0",
-  "text": "Profile probe: the attempt kept under another profile scores 575 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 7054 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288505.42216,
-  "score_before": 7054,
-  "score_after": 575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
- },
- {
   "function": "func_80043650",
   "text": "Profile probe: this saved C scores 1460 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 2990 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25224,15 +25188,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b85b4b0b165375bece9e3d29d1374cf1175d161c611fb6fd2bd11ab13745b02"
  },
  {
-  "function": "func_800437F0",
-  "text": "Profile probe: the attempt kept under another profile scores 575 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 6648 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304889.9301991,
-  "score_before": 6648,
-  "score_after": 575,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
- },
- {
   "function": "func_80040A84",
   "text": "Profile probe: this saved C scores 3465 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28002,15 +27957,6 @@
   "score_before": 3166,
   "score_after": 3765,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:86cf1a7e7183a27d2ed8e69509f147493d5657bd61e868f0e03fe47f0ced143a"
- },
- {
-  "function": "func_800437F0",
-  "text": "Profile probe: the attempt kept under another profile scores 575 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), the saved C scores 2030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798329033.0435688,
-  "score_before": 2030,
-  "score_after": 575,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
  },
  {
   "function": "func_80032E94",
@@ -33206,24 +33152,6 @@
   "created_at": 1798375770.174625,
   "score_before": 345,
   "score_after": 345
- },
- {
-  "function": "func_800437F0",
-  "text": "Saved and freshly rechecked 2030\u21921426, attempt 395137000005, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Native first comparison index clamps outside 0..6; second comes from low half of group+0x2D0 produced by 0..5 mapping. First signed-halfword table index 6 reaches neighboring readonly label D_80095A70; other lookup fits its 16-byte label. All table symbol references are read-only. Use target u32 address formation, actual s16 argument carrier, and stage old byte read before halfword clear then byte mask, word clear, handle clear, selector write. Negative/zero or out-of-threshold values skip float conversion and positive bounded product is at most 100; native precision and helper ABI unchanged. Table-only ties 2030, ordered state without argument reuse 2754, combined 1426. Native 103 vs candidate 105 with frame and address scheduling residual. Generic handle controls only, symbolic tables retained and no sequence data accessed.",
-  "by": "manual-2c6c3f14746a4f54",
-  "created_at": 1798375937.679926,
-  "score_before": 2030,
-  "score_after": 1426,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
- },
- {
-  "function": "func_800437F0",
-  "text": "Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-2c6c3f14746a4f54",
-  "created_at": 1798375937.808393,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
  },
  {
   "function": "func_800365E0",
@@ -42216,5 +42144,77 @@
   "created_at": 1798388058.35415,
   "score_before": 310,
   "score_after": 310
+ },
+ {
+  "function": "func_800437F0",
+  "text": "Profile probe: this saved C scores 2837 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 7354 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950093.795365,
+  "score_before": 7354,
+  "score_after": 2837,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
+ },
+ {
+  "function": "func_800437F0",
+  "text": "Cannot get closer under the claim profile: the target uses lwc1 pairs for the f64 constants (mips1 style), but this claim compiles with -mips2, where the best is 7054 (rev 1cc47cce4d1747490e69). Under ido-7.1 -O2 -mips1 the same C scores 1412 (86.3%). Variants tried under mips1, all 1412 or worse: separate temp_s0 copy; inline (f64)arg0 without temp_fv0 (frame 0x20); s32 var_s0 (1775); (u32)arg1 check instead of var_s0 (1412). Remaining diffs: target frame 0x28 with s0 saved at 0x18 and ra at 0x1c, sp26 at 0x26, arg spills at 0x2c/0x30; ours lacks the s0 save and uses a 0x20 or 0x30 frame. Next step for a profile-aware agent: confirm the mips1 profile for this unit, then aim for the 0x28 frame (a 4-byte temp local) with var_s0 living in $s0 across func_80045A1C.",
+  "by": "claude-haiku-178",
+  "created_at": 1798049893.536617,
+  "score_before": 7354,
+  "score_after": 7054,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
+ },
+ {
+  "function": "func_800437F0",
+  "text": "Profile probe: this saved C scores 1412 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 7054 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127515.3840902,
+  "score_before": 7054,
+  "score_after": 1412,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
+ },
+ {
+  "function": "func_800437F0",
+  "text": "Profile probe: the attempt kept under another profile scores 575 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 7054 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288505.42216,
+  "score_before": 7054,
+  "score_after": 575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
+ },
+ {
+  "function": "func_800437F0",
+  "text": "Profile probe: the attempt kept under another profile scores 575 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 6648 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304889.9301991,
+  "score_before": 6648,
+  "score_after": 575,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
+ },
+ {
+  "function": "func_800437F0",
+  "text": "Profile probe: the attempt kept under another profile scores 575 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), the saved C scores 2030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329033.0435688,
+  "score_before": 2030,
+  "score_after": 575,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
+ },
+ {
+  "function": "func_800437F0",
+  "text": "Saved and freshly rechecked 2030\u21921426, attempt 395137000005, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Native first comparison index clamps outside 0..6; second comes from low half of group+0x2D0 produced by 0..5 mapping. First signed-halfword table index 6 reaches neighboring readonly label D_80095A70; other lookup fits its 16-byte label. All table symbol references are read-only. Use target u32 address formation, actual s16 argument carrier, and stage old byte read before halfword clear then byte mask, word clear, handle clear, selector write. Negative/zero or out-of-threshold values skip float conversion and positive bounded product is at most 100; native precision and helper ABI unchanged. Table-only ties 2030, ordered state without argument reuse 2754, combined 1426. Native 103 vs candidate 105 with frame and address scheduling residual. Generic handle controls only, symbolic tables retained and no sequence data accessed.",
+  "by": "manual-2c6c3f14746a4f54",
+  "created_at": 1798375937.679926,
+  "score_before": 2030,
+  "score_after": 1426,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
+ },
+ {
+  "function": "func_800437F0",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-2c6c3f14746a4f54",
+  "created_at": 1798375937.808393,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:998d6e6a0d9dfca3999242a06556b142f5a5dcc42d16805b4097f1e67b71b9d9"
  }
 ]
