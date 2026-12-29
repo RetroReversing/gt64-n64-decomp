@@ -9701,15 +9701,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d299b854db79c4f5b652c722800c5b6fe7bf55fefd14980a5dfd8b3ada3c6529"
  },
  {
-  "function": "func_80001B00",
-  "text": "Not matched. Best C: score 305 (95.5%). Source: no var_s2 (arg0 is reused as the carried value), 'd = (s32)&D_855BF0 - (s32)&D_847AB0' precomputed before the first call, loop uses var_s0/var_s1 with var_s0 += 2 and temp_v0_3 = *var_s0; the 0x31 branch is unchanged. Current revision 7ea7e91a106a7bf4e0a0.\n\nRemaining diffs: (1) target computes D_855BF0 via 'addiu $t7' before D_847AB0 'addiu $a0' (the lui order is right; the addiu order is swapped); the same swap happens for D_85DAE0 / D_857470 vs D_864090 / D_85ED20. (2) bne offset differs by one instruction ('1613fff6' target vs 'fff7'), so the loop body has one extra or missing word: target has 'move $s2, $v0' (the carried value) at the end of the loop body, mine has it earlier.\n\nTried: precomputing the subtraction (no change, still 305). try_local_repairs on the 795 revision: variant with arg0 reuse gave 305 (kept); variants that renamed temp_v0_3/temp_v0 gave 2527 (worse).\n\nNext step: try writing the loop body so the carried value is assigned last (arg0 = func_80001A24(...) directly as the loop tail with no temp_v0_4), and try swapping the order of the two address expressions in the first call's args ((s32)&D_855BF0 - (s32)&D_847AB0 vs the reverse sign form).",
-  "by": "claude-haiku-178",
-  "created_at": 1798050457.652198,
-  "score_before": 1560,
-  "score_after": 305,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6aae772d4759bb47aae5da3baa43cfaa73d39e8aa56754c80c2302a1ea199c98"
- },
- {
   "function": "func_8000666C",
   "text": "Not matched. The saved best (3477, from the earlier draft) is still the best; my rewrites are worse: a 'for' loop version scored 5118 and a do-while version 4967 (the do-while has a frame of 0x40 against the target's 0x30 and the loop counter steps by 0x10, not 4).\n\nTarget facts: frame 0x30, ra at 0x1c, s0 saved at 0x18; the osEepromProbe result is stored at 0x2c and reloaded (lw $v1, 0x2c($sp)) for the '!= 2' test; the return-1 path branches to .L100. The loop: 8 iterations (var_v1 += 4 against 0x20), each clearing four words at base+4, +8, +0xC and then base+0x10 (after base += 0x10) then base-0x10 = 0, i.e. four stores per iteration with the pointer advanced by 0x10. The target keeps the pointer in $v0 across the loop (addiu $v0,$v0,0x10).\n\nNext step: keep the 'func_80043B90(); sp2C = osEepromProbe(...)' prologue and the stored sp2C reload from the saved draft; write the loop as an explicit 'var_v0 += 0x10' pointer loop with 'var_v1 += 4' (a u8* pointer, not s32*) so the stride is bytes, and keep the m2c-style control flow.",
   "by": "claude-haiku-178",
@@ -27857,15 +27848,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
  },
  {
-  "function": "func_80001B00",
-  "text": "Saved 305 to 80 typed_draft to 60 parameter_read_scope to 20 ido_same_line_block_collapse; source has generated do-while(0) and same-line block layout. Remaining four rows use s0 where target uses s2. 466 further children did not improve; IDO -g3 scored 420.",
-  "by": "manual-a994b03ae10f4846",
-  "created_at": 1798322217.928721,
-  "score_before": 305,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6aae772d4759bb47aae5da3baa43cfaa73d39e8aa56754c80c2302a1ea199c98"
- },
- {
   "function": "func_800447CC",
   "text": "Blocked at score 60 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Compiler trial bdfea517df222a8ca165 retains the exact candidate text and flags. The current saved score is 110 historically but rechecks to 670 under ido-7.1. The all-family repair chain reduced the fresh score to 185, with an unwanted unsigned-index andi. Correct candidate uses s16 lookup data, a 24-byte record, reuses signed arg0 for the loaded row index, and calls the callee with its matched s32 signature. On 5.3 every instruction is correct apart from one scheduling swap: target sll $t8,$a1,2 before lui $t9,%hi(D_8019A2E0), candidate flips them. The usual -g3 makes it 495, separate pointer local or separate *24 scaling and source-line compaction keep 60, split *3 then *8 gives 215, and no prior C matches. Next likely probe is a source-level schedule dependency or different as1 scheduling profile which preserves the existing prologue and delay slots. No project compiler settings were changed.",
   "by": "manual-9208787ecd7642e5",
@@ -35835,14 +35817,6 @@
   "score_after": 224
  },
  {
-  "function": "func_80001B00",
-  "text": "R140 active IDO 5.3 -O2 -mips1: canonical 20; typed generic transfer 455; distinct optional-stage cursor locals 475; native ordered range read staging 1105; combined 1125. Native matched helper is u8 *func_80001A24(s32,u8 *,s32), registry func_80009000 returns s32 with two s32 arguments, and direct callers 8000391C/80003A0C/80004080/80004CA0 ignore this loader return. D_8006662C is exactly 14 start/end records of 8 bytes up to the next symbol, and D_80110054 is 15 words, only entries 0..13 written here. All 14 transfer lengths are positive/in-ROM and sum 0x9EDD0, optional sum 0x19B20. All four callers obtain the initial cursor through 800021C0(0), with normal input cursor addresses 0x80287EA0 or 0x802AAF80 and maximum physical exclusive end 0x80363870. Ownership of the complete destination arena remains unaudited; no new destination array assumption introduced. Existing profile and source retained. Generic transfer logic only; range metadata inspected and payload kept opaque.",
-  "by": "manual-70cede83542045f2",
-  "created_at": 1798381214.80364,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_800173EC",
   "text": "Native sprintf buffer starts at sp+0x48 in 0x50 frame; saved draft declares a 4-byte s32. Native signed-half formatting needs at most 7 bytes incl NUL for %d/%2d, 8 for /%-2d. Buffer declaration char[8] plus true variadic sprintf signature and equivalent pointer uses at /tmp/gt64-800173EC-buffer.c scores 6444 on IDO 5.3 -O2 -mips1, ties recorded 6444. Candidate still frame 0x78 vs target 0x50; inherited locale/index/FP/object domains unproved. No save.",
   "by": "manual-3e808946fca74b74",
@@ -42207,5 +42181,31 @@
   "score_before": 6,
   "score_after": 6,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:af2e3f2b1afac467237bc86b259e5555ede864a82b06607ee6f862d2526e0c95"
+ },
+ {
+  "function": "func_80001B00",
+  "text": "Not matched. Best C: score 305 (95.5%). Source: no var_s2 (arg0 is reused as the carried value), 'd = (s32)&D_855BF0 - (s32)&D_847AB0' precomputed before the first call, loop uses var_s0/var_s1 with var_s0 += 2 and temp_v0_3 = *var_s0; the 0x31 branch is unchanged. Current revision 7ea7e91a106a7bf4e0a0.\n\nRemaining diffs: (1) target computes D_855BF0 via 'addiu $t7' before D_847AB0 'addiu $a0' (the lui order is right; the addiu order is swapped); the same swap happens for D_85DAE0 / D_857470 vs D_864090 / D_85ED20. (2) bne offset differs by one instruction ('1613fff6' target vs 'fff7'), so the loop body has one extra or missing word: target has 'move $s2, $v0' (the carried value) at the end of the loop body, mine has it earlier.\n\nTried: precomputing the subtraction (no change, still 305). try_local_repairs on the 795 revision: variant with arg0 reuse gave 305 (kept); variants that renamed temp_v0_3/temp_v0 gave 2527 (worse).\n\nNext step: try writing the loop body so the carried value is assigned last (arg0 = func_80001A24(...) directly as the loop tail with no temp_v0_4), and try swapping the order of the two address expressions in the first call's args ((s32)&D_855BF0 - (s32)&D_847AB0 vs the reverse sign form).",
+  "by": "claude-haiku-178",
+  "created_at": 1798050457.652198,
+  "score_before": 1560,
+  "score_after": 305,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6aae772d4759bb47aae5da3baa43cfaa73d39e8aa56754c80c2302a1ea199c98"
+ },
+ {
+  "function": "func_80001B00",
+  "text": "Saved 305 to 80 typed_draft to 60 parameter_read_scope to 20 ido_same_line_block_collapse; source has generated do-while(0) and same-line block layout. Remaining four rows use s0 where target uses s2. 466 further children did not improve; IDO -g3 scored 420.",
+  "by": "manual-a994b03ae10f4846",
+  "created_at": 1798322217.928721,
+  "score_before": 305,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6aae772d4759bb47aae5da3baa43cfaa73d39e8aa56754c80c2302a1ea199c98"
+ },
+ {
+  "function": "func_80001B00",
+  "text": "R140 active IDO 5.3 -O2 -mips1: canonical 20; typed generic transfer 455; distinct optional-stage cursor locals 475; native ordered range read staging 1105; combined 1125. Native matched helper is u8 *func_80001A24(s32,u8 *,s32), registry func_80009000 returns s32 with two s32 arguments, and direct callers 8000391C/80003A0C/80004080/80004CA0 ignore this loader return. D_8006662C is exactly 14 start/end records of 8 bytes up to the next symbol, and D_80110054 is 15 words, only entries 0..13 written here. All 14 transfer lengths are positive/in-ROM and sum 0x9EDD0, optional sum 0x19B20. All four callers obtain the initial cursor through 800021C0(0), with normal input cursor addresses 0x80287EA0 or 0x802AAF80 and maximum physical exclusive end 0x80363870. Ownership of the complete destination arena remains unaudited; no new destination array assumption introduced. Existing profile and source retained. Generic transfer logic only; range metadata inspected and payload kept opaque.",
+  "by": "manual-70cede83542045f2",
+  "created_at": 1798381214.80364,
+  "score_before": 20,
+  "score_after": 20
  }
 ]
