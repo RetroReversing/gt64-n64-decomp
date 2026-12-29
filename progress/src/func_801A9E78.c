@@ -1,4 +1,4 @@
-extern u16 D_800F1410;
+extern u16 padButtonsPressed;
 extern void * gEventTimer;
 extern u8 gEventMenuSel[];
 void func_801A9DB8(void);
@@ -12,7 +12,7 @@ M2C_UNK sfxStart(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_801A9A84();                            /* extern */
 
 void func_801A9E78(void) {
-    if (D_800F1410 & 0x4000) {
+    if (padButtonsPressed & 0x4000) {
         M2C_FIELD((void *)gEventMenuSel, s16 *, 0x18) = (s16) (M2C_FIELD((void *)gEventMenuSel, s16 *, 0x18) & 0xFFFE);
         M2C_FIELD(gEventTimer, s16 *, 0x160) = 1;
         M2C_FIELD(gEventTimer, s32 *, 0) = func_801A9DB8;

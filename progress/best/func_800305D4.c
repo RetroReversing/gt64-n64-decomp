@@ -26,7 +26,7 @@ f64 cosineRampValue(f64);                             /* extern */
 M2C_UNK func_8002FE10(f32 *, f32 *, s16, u16, s32); /* extern */
 f64 func_80031ACC(f64, f64);                        /* extern */
 f64 func_80036FF8(f64, f32, f32);                   /* extern */
-f64 func_80037088(f64);                             /* extern */
+f64 lookupSignedCurve(f64);                             /* extern */
 f64 func_8003717C(f32, f64);                        /* extern */
 f32 func_800372E8(f64, f64);                        /* extern */
 f64 calcMotionSpeed(f64, f64, s16, u16);              /* extern */
@@ -204,7 +204,7 @@ f64 func_800305D4(void *arg0, void *arg1, int arg4, f64 arg2, M2C_UNK arg3) {
     }
     spE0 = var_ft5f;
     spE4 = M2C_BITWISE(f32, var_ft5_2);
-    temp_fv0_5 = func_80037088(temp_fa0);
+    temp_fv0_5 = lookupSignedCurve(temp_fa0);
     temp_ft5 = M2C_BITWISE(f64, spE0);
     var_ft4 = temp_fv0_5;
     if (!(M2C_FIELD(arg1, f64 *, 0x60) >= 0.0)) {

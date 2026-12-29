@@ -5,7 +5,7 @@ extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 
-extern u16 D_800F1410;
+extern u16 padButtonsPressed;
 extern u8 eventTimerSlideStep;
 void moveMenuCursor(void *, s32);
 void func_800017B4(s32, s32);
@@ -14,7 +14,7 @@ void func_801BFE50(void);
 void eventTimerFree(void);
 void func_801BFCE0(void) {
     moveMenuCursor((u8 *)gEventTimer + 0x120, 2);
-    if (D_800F1410 & 0x8000) {
+    if (padButtonsPressed & 0x8000) {
         if (gEventTimer->unk120 == 0) {
             eventTimerSlideStep = 9;
             gEventTimer->unk0 = func_801BFD9C;

@@ -15,7 +15,7 @@ void func_800017B4(s32, s32);
 extern s16 gFadeMode;
 extern s16 D_801CB112;
 extern u16 D_800E884E;
-void func_801AE568(void);
+void drawEventMenu(void);
 void func_801AF070(void);
 void func_801AE520(void);
 void func_801AE3A8(void);
@@ -23,7 +23,7 @@ void eventTimerInit(void);
 void func_801AE4DC(void);
 
 void func_801AEFA8(void) {
-    func_801AE568();
+    drawEventMenu();
     if (gFadeMode == -4) {
         switch (D_801CB112) {
         case 0:

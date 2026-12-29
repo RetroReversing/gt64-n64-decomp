@@ -9,7 +9,7 @@ void func_8000BFFC(void);
 void D_8000172C(void);
 extern u16 gEventTimerStep;
 void func_801BF638(u16, s32);
-void func_801BF4A8(void);
+void updateEventStepCountdown(void);
 
 void func_801BF3EC(void) {
     Sub *p;
@@ -20,10 +20,10 @@ void func_801BF3EC(void) {
     func_801BF638(p->unk4, ((s32 *)p->unkC)[1]);
     if (p->unk0 == 6) {
         if (p->unk6 != 0) {
-            gEventTimer->unk0 = func_801BF4A8;
+            gEventTimer->unk0 = updateEventStepCountdown;
         }
     } else if (gEventTimer->unk1C <= 0) {
-        gEventTimer->unk0 = func_801BF4A8;
+        gEventTimer->unk0 = updateEventStepCountdown;
     }
     eventTimerUpdateSprite(1);
     func_8000BFFC();

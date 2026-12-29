@@ -51,7 +51,7 @@ extern SceneState *gEventTimer;
 extern SceneState *gTimerTarget;
 extern const FloatVector D_80094DD0[];
 
-void func_80041C74(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
+void loadSignedTableVector(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
 void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
 void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
 void updateEventTimerFall(void);
@@ -71,7 +71,7 @@ void updateEventTimerFall(void);
     dest->table.vectors = D_80094DD0;
     source->steps++;
     gTimerTarget = gEventTimer->child->child;
-    func_80041C74(&dest->table, selector, &x, &y, &z);
+    loadSignedTableVector(&dest->table, selector, &x, &y, &z);
     transformEventTimerPoint(gEventTimer, gTimerTarget, x, y, z);
     initEventTimerSpawn(dest, 1, (f64)x, (f64)y, (f64)z, &gTimerTarget->transform.block);
     gEventTimer->step = updateEventTimerFall;

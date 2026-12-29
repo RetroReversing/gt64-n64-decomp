@@ -7,10 +7,10 @@ extern s16 gFadeMode;
 extern s32 * gEventTimer;
 void func_801AE4DC(void);
 
-M2C_UNK func_801AE568();                            /* extern */
+M2C_UNK drawEventMenu();                            /* extern */
 
 void func_801AF3F4(void) {
-    func_801AE568();
+    drawEventMenu();
     if (gFadeMode == -4) {
         *gEventTimer = &func_801AE4DC;
     }

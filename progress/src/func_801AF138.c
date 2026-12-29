@@ -9,10 +9,10 @@ void func_801AF3F4(void);
 void eventTimerResultUpdate(void);
 
 M2C_UNK func_8000D104(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_801AE568();                            /* extern */
+M2C_UNK drawEventMenu();                            /* extern */
 
 void func_801AF138(void) {
-    func_801AE568();
+    drawEventMenu();
     if (D_800E8882 != 0) {
         func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
         *gEventTimer = &func_801AF3F4;

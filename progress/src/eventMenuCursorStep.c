@@ -16,7 +16,7 @@ extern s16 eventMenuCursors[];
 void navigateMenuCursor(void *, s32, s32);
 s32 pollEventMenuInput(s32);
 void func_8000D104(s32, s32, s32, s32);
-void func_801AE568(void);
+void drawEventMenu(void);
 void func_801A2824(void);
 void func_801AF138(void);
 void func_801AEA1C(void);
@@ -28,7 +28,7 @@ void eventMenuCursorStep(void) {
     s32 input;
 
     navigateMenuCursor(&eventMenuCursors[1], 4, 0);
-    func_801AE568();
+    drawEventMenu();
     input = pollEventMenuInput(0);
     if (input != 0 && eventMenuCursors[1] != 4) {
         if (input > 0) {

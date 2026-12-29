@@ -5,7 +5,7 @@ extern s32 D_8008F1D0[];
 extern s32 D_8008F1F8[];
 extern s32 D_8008F20C;
 void queueGlyphDraw(s32, s32, s32, u16, s16, u16);
-extern u16 D_800F1410[];
+extern u16 padButtonsPressed[];
 extern u16 gTextLanguage;
 extern u8 gEventLabelTable[];
 extern u8 *gEventTimer;
@@ -28,7 +28,7 @@ void func_80021308(void) {
     *(s32 *)sp90 = D_8008F20C;
 
     i = *(u16 *)(gEventTimer + 0x22) - 1;
-    fl = &D_800F1410[i];
+    fl = &padButtonsPressed[i];
     menu = (s16 *)(gEventTimer + 0x120);
     if (*fl & 0x800) {
         menu[0] -= 1;

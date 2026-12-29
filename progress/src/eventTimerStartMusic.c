@@ -1,4 +1,3 @@
-/* its saved C fitted to the target by autopilot */
 typedef struct {
     u8 pad0[2];
     u16 index;
@@ -19,22 +18,23 @@ extern u8 *gAssetMetadata1;
 s32 audioSeqLoad(u8 *);
 void func_80045D18(s32, s32);
 
-s32 eventTimerStartMusic(s16 arg0) {
-    s32 temp_v0;
+/* Starts the event music sequence with the given id. Returns 0 if it started, 1 if that id is already playing, 2 if another sequence is playing, and -1 for an unknown id. */
+s32 eventTimerStartMusic(s16 musicId) {
+    s32 seqPtr;
 
     if (gSfxVoices.id != 0) {
-        if (arg0 == gSfxVoices.id) {
+        if (musicId == gSfxVoices.id) {
             return 1;
         }
         return 2;
     }
-    if (arg0 != 1) {
+    if (musicId != 1) {
         return -1;
     }
-    temp_v0 = audioSeqLoad(gAssetRamBuf + musicSeqOffsets[gSfxVoices.index] * 4);
-    gSfxVoices.ptr = temp_v0;
-    if (temp_v0 != 0) {
-        gSfxVoices.id = (s16)(u16)arg0;
+    seqPtr = audioSeqLoad(gAssetRamBuf + musicSeqOffsets[gSfxVoices.index] * 4);
+    gSfxVoices.ptr = seqPtr;
+    if (seqPtr != 0) {
+        gSfxVoices.id = (s16)(u16)musicId;
         gSfxVoices.flags = gSfxVoices.flags | 0x80;
         func_80045D18((s32)gAssetMetadata0, (s32)gAssetMetadata1);
     } else {

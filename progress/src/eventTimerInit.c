@@ -24,9 +24,9 @@ void func_801AE014(void);
 void func_801AE0F0(void);
 void func_801AE654(void);
 void eventMenuCursorStep(void);
-void func_801AEB0C(void);
+void eventMenuInputUpdate(void);
 void updateEventActionMenu(void);
-void func_801AEEB4(void);
+void updateEventPromptMenu(void);
 void func_801B0B44(void);
 
 /* Sets up the event timer: registers its callbacks, picks the text and the next state from the language and the flags, and shows the timer. */ void eventTimerInit(void) {
@@ -49,7 +49,7 @@ void func_801B0B44(void);
     } else if (D_800E884E < 3) {
         gEventTimer->unk122 = 3;
         gEventTimer->unk124 = &D_801C0F50[gTextLanguage];
-        setEventTimerState(func_801AE654, func_801AEB0C);
+        setEventTimerState(func_801AE654, eventMenuInputUpdate);
     } else if (gEventCountdown > 0) {
         gEventTimer->unk122 = 4;
         gEventTimer->unk124 = &D_801C0F80[gTextLanguage];
@@ -57,7 +57,7 @@ void func_801B0B44(void);
     } else {
         gEventTimer->unk122 = 3;
         gEventTimer->unk124 = &D_801C0FBC[gTextLanguage];
-        setEventTimerState(func_801AE654, func_801AEEB4);
+        setEventTimerState(func_801AE654, updateEventPromptMenu);
     }
     gEventTimer->unk120 = 1;
     func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);

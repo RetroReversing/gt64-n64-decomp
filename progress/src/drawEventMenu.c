@@ -4,7 +4,7 @@ extern S800DB5D0 *gEventTimer;
 extern s16 eventMenuCursors[];
 void queueGlyphDraw(void *, s32, s32, s32, s32, s32);
 
-void func_801AE568(void) {
+void drawEventMenu(void) {
     s32 i;
     s32 y = 0xA8;
     void **names = gEventTimer->names;

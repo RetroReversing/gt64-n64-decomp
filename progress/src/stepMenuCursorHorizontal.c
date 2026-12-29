@@ -1,7 +1,7 @@
 extern u16 menuPadPressed[];
 void sfxStart(s32, s32, s32);
 
-void func_801A2520(s16 *a0, u8 n, u8 c) {
+void stepMenuCursorHorizontal(s16 *a0, u8 n, u8 c) {
     u8 up;
     u8 down;
     s32 wrap;

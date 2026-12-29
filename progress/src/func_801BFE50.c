@@ -7,7 +7,7 @@ extern void eventTimerUpdateSprite(u8);
 extern void func_8000BFFC(void);
 extern void func_801BF958(void);
 extern void func_801BFA10(void);
-extern void func_801BFEE4(void);
+extern void updateEventSlideChoice(void);
 
 void func_801BFE50(void) {
     gEventTimer->unk76 = 0x101;
@@ -15,7 +15,7 @@ void func_801BFE50(void) {
     eventTimerAdd((s32)func_801BF958, 0x11, 1);
     eventTimerAdd((s32)func_801BFA10, 0x12, 1);
     gEventTimer->unk120 = 0;
-    gEventTimer->unk0 = (void *)func_801BFEE4;
+    gEventTimer->unk0 = (void *)updateEventSlideChoice;
     eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

@@ -23,37 +23,37 @@ M2C_UNK __osDispatchThread();                            /* extern */
 extern void *__osActiveQueue;
 extern void *__osRunningThread;
 
-void osDestroyThread(void *arg0) {
-    register s32 temp_s0;
-    register void *var_s1;
-    register void *var_s2;
+/* Removes a thread from the run and active queues, dispatching the next thread if it was the running one. NULL means the current thread. */ void osDestroyThread(void *thread) {
+    register s32 savedInt;
+    register void *prevThread;
+    register void *curThread;
 
-    temp_s0 = __osDisableInt();
-    if (arg0 == NULL) {
-        arg0 = __osRunningThread;
-    } else if (M2C_FIELD(arg0, u16 *, 0x10) != 1) {
-        __osDequeueThread(M2C_FIELD(arg0, s32 *, 8), arg0);
+    savedInt = __osDisableInt();
+    if (thread == NULL) {
+        thread = __osRunningThread;
+    } else if (M2C_FIELD(thread, u16 *, 0x10) != 1) {
+        __osDequeueThread(M2C_FIELD(thread, s32 *, 8), thread);
     }
-    if (__osActiveQueue == arg0) {
+    if (__osActiveQueue == thread) {
         __osActiveQueue = M2C_FIELD(__osActiveQueue, void **, 0xC);
     } else {
-        var_s1 = __osActiveQueue;
-        var_s2 = M2C_FIELD(var_s1, void **, 0xC);
-        if (var_s2 != NULL) {
+        prevThread = __osActiveQueue;
+        curThread = M2C_FIELD(prevThread, void **, 0xC);
+        if (curThread != NULL) {
 loop_7:
-            if (var_s2 == arg0) {
-                M2C_FIELD(var_s1, s32 *, 0xC) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
+            if (curThread == thread) {
+                M2C_FIELD(prevThread, s32 *, 0xC) = (s32) M2C_FIELD(thread, s32 *, 0xC);
             } else {
-                var_s1 = var_s2;
-                var_s2 = M2C_FIELD(var_s1, void **, 0xC);
-                if (var_s2 != NULL) {
+                prevThread = curThread;
+                curThread = M2C_FIELD(prevThread, void **, 0xC);
+                if (curThread != NULL) {
                     goto loop_7;
                 }
             }
         }
     }
-    if (arg0 == __osRunningThread) {
+    if (thread == __osRunningThread) {
         __osDispatchThread();
     }
-    __osRestoreInt(temp_s0);
+    __osRestoreInt(savedInt);
 }

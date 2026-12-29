@@ -3,7 +3,7 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-extern u16 D_800F1410;
+extern u16 padButtonsPressed;
 extern void * gEventTimer;
 extern s8 eventTimerSlideStep;
 extern u8 D_8000172C[];
@@ -13,7 +13,7 @@ M2C_UNK func_8000BFFC();                            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 
 void func_801BFBB8(void) {
-    if (D_800F1410 & 0xD000) {
+    if (padButtonsPressed & 0xD000) {
         if (M2C_FIELD(gEventTimer, s16 *, 0x120) == 0) {
             eventTimerSlideStep = 9;
         } else {

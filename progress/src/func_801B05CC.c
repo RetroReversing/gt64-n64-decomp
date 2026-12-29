@@ -10,10 +10,10 @@ extern s32 * gEventTimer;
 void func_801B0830(void);
 void func_801B0640(void);
 
-M2C_UNK func_801AE568();                            /* extern */
+M2C_UNK drawEventMenu();                            /* extern */
 
 void func_801B05CC(void) {
-    func_801AE568();
+    drawEventMenu();
     if (gFadeMode == 0) {
         if (gEventCountdown <= 0) {
             D_801CB11A = 2;

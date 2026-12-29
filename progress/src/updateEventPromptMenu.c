@@ -16,29 +16,29 @@ extern s16 eventMenuCursors[];
 void navigateMenuCursor(void *, s32, s32);
 s32 pollEventMenuInput(s32);
 void func_8000D104(s32, s32, s32, s32);
-void func_801AE568(void);
+void drawEventMenu(void);
 void func_801A2824(void);
 void func_801AF138(void);
-void func_801AEC00(void);
+void func_801AEFA8(void);
 
-void func_801AEB0C(void) {
-    s32 v;
+/* Per-frame update for the event prompt menu: moves the cursor, then on a confirm press either starts the chosen option (cursor 1 queues a timer and a fade) or, on the back option, sets the state flag and switches to the exit state; a back press moves the cursor to the back option. */ void updateEventPromptMenu(void) {
+    s32 input;
 
     navigateMenuCursor(&eventMenuCursors[1], 3, 0);
-    func_801AE568();
-    v = pollEventMenuInput(0);
-    if (v != 0 && eventMenuCursors[1] != 3) {
-        if (v > 0) {
+    drawEventMenu();
+    input = pollEventMenuInput(0);
+    if (input != 0 && eventMenuCursors[1] != 3) {
+        if (input > 0) {
             if (eventMenuCursors[1] == 1) {
                 gEventTimer->unk1C = 0x10;
                 eventTimerAdd(func_801A2824, 0x4FFF, 1);
             }
             func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
-            gEventTimer->unk0 = func_801AEC00;
+            gEventTimer->unk0 = func_801AEFA8;
         } else {
             eventMenuCursors[1] = 3;
         }
-    } else if (v != 0 && eventMenuCursors[1] == 3) {
+    } else if (input != 0 && eventMenuCursors[1] == 3) {
         *(s16 *)((u8 *)gEventTimer + 0x128) = 1;
         setEventTimerState(func_801AF138, 0);
     }

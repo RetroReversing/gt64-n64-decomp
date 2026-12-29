@@ -29,20 +29,20 @@ void startEventSpritePhase(void);
 void func_801AA22C(void);
 void func_801A9EF0(void);
 
-void eventSpriteMenuTick(void) {
-    s32 result;
+/* Per-frame sprite-phase event menu: runs the cursor, and on A starts the sprite phase, on B clears the option flag. */ void eventSpriteMenuTick(void) {
+    s32 input;
 
     func_801A263C((s32)&eventSpriteMenuCursor, 0xD);
     gEventTimer->selection = eventSpriteMenuCursor + 1;
-    result = pollEventMenuInput(1);
-    if (result > 0) {
+    input = pollEventMenuInput(1);
+    if (input > 0) {
         gEventTimer->graphics = &D_801C0528;
         gEventMenuSel.flags &= 0xFFDF;
         eventTimerAdd(startEventSpritePhase2, 0x4B91, 1);
         eventTimerAdd(startEventSpritePhase, 0x4B92, 1);
         gEventTimer->active = 1;
         gEventTimer->update = func_801AA22C;
-    } else if (result < 0) {
+    } else if (input < 0) {
         gEventMenuSel.flags |= 0x20;
         gEventMenuSel.flags &= 0xFFFD;
     }

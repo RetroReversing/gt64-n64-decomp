@@ -12,29 +12,16 @@ void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
 void func_800017B4(s32, s32);
-extern u16 D_800F1410[];
-extern s8 eventTimerSlideStep;
-void sfxStart(s32, s32, s32);
-void D_8000172C(void);
-void func_801BFC3C(void);
+typedef struct { s32 a[8]; } T;
+extern T D_801C17D4;
+void queueDrawRecord(s32, s32, s32, s32, s32);
 
-void func_801BFEE4(void) {
-    if ((D_800F1410[0] & 0x200) && gEventTimer->unk120 != 0) {
-        gEventTimer->unk120 = 0;
-        sfxStart(4, 2, 0x80);
-    } else if ((D_800F1410[0] & 0x100) && gEventTimer->unk120 == 0) {
-        gEventTimer->unk120 = 1;
-        sfxStart(4, 2, 0x80);
-    }
-    if (D_800F1410[0] & 0x8000) {
-        if (gEventTimer->unk120 == 0) {
-            eventTimerSlideStep = -9;
-            gEventTimer->unk0 = D_8000172C;
-        } else {
-            gEventTimer->unk0 = func_801BFC3C;
-        }
-        func_800017B4(0x11, 0x1F);
-    }
+/* Draws the event timer's sprite at x 256, at a height set by its scroll value, using the sprite index from its table entry, then refreshes the sprite. */ void drawEventTimerSprite(void) {
+    T spriteTable = D_801C17D4;
+    s32 drawY;
+
+    drawY = 208.0 - gEventTimer->unk48 + 16.0 - 8.0;
+    queueDrawRecord(spriteTable.a[*(u16 *)&gEventTimer->unk122], 0x100, drawY, 7, 3);
     eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

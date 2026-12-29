@@ -20,7 +20,7 @@ void setupEventTimerPathEntry(void);
 void eventTimerFinishPlayer(void);
 void eventTimerUpdate(void);
 
-void func_800190F0(void) {
+void eventTimerProgressStep(void) {
     s32 v;
     if (eventTimerCountdownDone() != 0) {
         gTimerTarget->unk18 = setupEventTimerPathEntry;

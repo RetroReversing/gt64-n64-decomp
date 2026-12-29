@@ -20,7 +20,7 @@ f64 computeTurnAngle(f64, f64, f64);
 f64 wrapAngle360(f64);
 void headingToVector(f64 *, f64 *, f64, f64);
 
-void func_8002DFA8(Object *object, f64 initial_speed, f64 distance) {
+/* Moves the event timer along a curve: turns the object's heading by an angle set by its speed factor, then steps the timer forward along the heading at the middle of that turn. */ void moveEventTimerAlongArc(Object *object, f64 initial_speed, f64 distance) {
     f64 speed;
     f64 delta;
     f64 half;

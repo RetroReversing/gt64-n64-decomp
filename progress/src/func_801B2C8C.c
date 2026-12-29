@@ -14,7 +14,7 @@ extern T D_801C1438;
 extern s32 D_800F1448;
 extern s16 gEventType;
 extern u32 hudOptionFlags;
-extern u16 D_800F1410[];
+extern u16 padButtonsPressed[];
 void queueTextDraw(s32, s32, s32, s32, s32);
 void sfxStart(s32, s32, s32);
 
@@ -24,7 +24,7 @@ s32 func_801B2C8C(void) {
         u32 f = hudOptionFlags;
 
         queueTextDraw(gEventLabelTable[t.v[(f >> 6) & 3]][gTextLanguage].a, gEventLabelTable[t.v[(f >> 6) & 3]][gTextLanguage].b, gEventLabelTable[t.v[(f >> 6) & 3]][gTextLanguage].c, 0, 0);
-        if ((D_800F1410[0] | D_800F1410[1]) & 0x1000) {
+        if ((padButtonsPressed[0] | padButtonsPressed[1]) & 0x1000) {
             sfxStart(4, 1, 0x80);
             return 1;
         }

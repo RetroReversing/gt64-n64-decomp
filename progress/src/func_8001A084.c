@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 extern s16 eventTimerCameraConfig;
 extern void *gEventTimer;
-extern u16 D_800F1410;
+extern u16 padButtonsPressed;
 
 void func_8001A084(void) {
     void *temp_v0;
 
     temp_v0 = M2C_FIELD(gEventTimer, void **, 0x120);
-    if (D_800F1410 & 0xD) {
+    if (padButtonsPressed & 0xD) {
         M2C_FIELD(temp_v0, s16 *, 0x58) = 0xA;
         M2C_FIELD(temp_v0, s16 *, 0x5A) = 8;
         M2C_FIELD(temp_v0, s16 *, 0x5C) = 2;
@@ -28,7 +28,7 @@ void func_8001A084(void) {
         eventTimerCameraConfig = 1;
         return;
     }
-    if (D_800F1410 & 2) {
+    if (padButtonsPressed & 2) {
         M2C_FIELD(temp_v0, s16 *, 0x58) = 0xA;
         M2C_FIELD(temp_v0, s16 *, 0x5A) = 0xA;
         M2C_FIELD(temp_v0, s16 *, 0x5C) = 6;

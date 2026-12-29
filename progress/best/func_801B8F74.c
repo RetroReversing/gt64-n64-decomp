@@ -34,7 +34,7 @@ extern u16 D_800E8868;
 extern u16 gRankCount;
 extern s32 D_801C1594[3][8];
 extern Table gEventLabelTable;
-extern u16 D_800F1410;
+extern u16 padButtonsPressed;
 extern MenuObj *gEventTimer;
 extern s32 hudOptionFlags;
 extern s16 carRanks[8];
@@ -85,10 +85,10 @@ void func_801B8F74(void) {
     queueDrawRecord(gEventLabelTable.h2[gTextLanguage].str, gEventLabelTable.h2[gTextLanguage].x, gEventLabelTable.h2[gTextLanguage].y, 8, 3);
     queueDrawRecord(gEventLabelTable.h3[gTextLanguage].str, gEventLabelTable.h3[gTextLanguage].x, gEventLabelTable.h3[gTextLanguage].y, 8, 3);
 
-    if ((D_800F1410 & 0x400) && (gEventTimer->scroll < 3)) {
+    if ((padButtonsPressed & 0x400) && (gEventTimer->scroll < 3)) {
         gEventTimer->scroll++;
     }
-    if ((D_800F1410 & 0x800) && (gEventTimer->scroll > 0)) {
+    if ((padButtonsPressed & 0x800) && (gEventTimer->scroll > 0)) {
         gEventTimer->scroll--;
     }
     if (hudOptionFlags & 8) {

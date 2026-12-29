@@ -22,7 +22,7 @@ extern u16 D_800E8884;
 extern s32 D_800EABA8;
 extern s32 hudOptionFlags;
 extern char D_800F1330[];
-extern u16 D_800F1410[];
+extern u16 padButtonsPressed[];
 void eventTimerDrawResultList(s16);
 void queueDrawRecord(s32, s32, s32, u16, s16);
 M2C_UNK osSendMesg(s8 *, u8 *, M2C_UNK);            /* extern */
@@ -46,7 +46,7 @@ void func_80007304(void);
     }
     queueDrawRecord(*(M2C_UNK *)((s8 *)&D_800941B0 + (gTextLanguage * 8)), 0x58, 0xCC, 0, highlightFlag);
     queueDrawRecord(*(M2C_UNK *)((s8 *)&D_800941C8 + (gTextLanguage * 8)), 0x58, 0xD6, 0, 0);
-    buttons = D_800F1410[D_800E8884];
+    buttons = padButtonsPressed[D_800E8884];
     if (buttons & 0x8000) {
         *(void (**)(void))gEventTimer = updateEventMenuSelection;
         return;

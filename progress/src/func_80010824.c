@@ -20,13 +20,13 @@ M2C_UNK func_8000D104(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK resetSfxState();                            /* extern */
 extern void *gEventTimer;
 extern s8 D_800E8836;
-extern u16 D_800F1410;
+extern u16 padButtonsPressed;
 extern M2C_UNK func_80010910;
 
 void func_80010824(void) {
     s32 temp_v1;
 
-    if (D_800F1410 & 0x1000) {
+    if (padButtonsPressed & 0x1000) {
         if (M2C_FIELD(gEventTimer, s32 *, 0x120) == 0) {
             M2C_FIELD(gEventTimer, s32 *, 0x120) = 0x1388;
         } else {

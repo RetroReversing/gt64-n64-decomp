@@ -5,8 +5,8 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern s32 gEventCountdown;
 extern s32 * gEventTimer;
-void func_801B04D8(void);
+void eventTimerSetupMenu(void);
 void func_801B04A4(void) {
     gEventCountdown += 0xFFF6D840;
-    *gEventTimer = &func_801B04D8;
+    *gEventTimer = &eventTimerSetupMenu;
 }

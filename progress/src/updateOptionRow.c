@@ -22,7 +22,7 @@ extern char D_801CA4E8[];
 extern char D_801CA4EC[];
 extern char D_801CA4F0[];
 extern char D_801CA4F4[];
-void func_801A2520(s16 *a0, u8 n, u8 c);
+void stepMenuCursorHorizontal(s16 *a0, u8 n, u8 c);
 s32 pollEventMenuInput(s32 arg0);
 void drawEventTimerMenu(s32 arg0, s32 arg1);
 void updateEventTimerMenu(void);
@@ -48,7 +48,7 @@ void updateOptionRow(void) {
     b = D_801C1300;
     c = D_801C1318;
     hiColor = level == 0 ? 3 : 4;
-    func_801A2520(&gEventTimer->rowValues[row], b.v[row], level);
+    stepMenuCursorHorizontal(&gEventTimer->rowValues[row], b.v[row], level);
     if (row == 1) {
         if (gEventTimer->rowValues[1] == 0) {
             queueDrawRecord((s32) D_801CA4E8, 0x3A, 0xC6, 0xE, hiColor);

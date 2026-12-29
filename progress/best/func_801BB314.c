@@ -45,8 +45,9 @@ void func_801BB314(void) {
     name = &b.v[gEventTimer->unk140];
     x = 0xC0;
     for (i = 0; i < 6; i++) {
-        queueDrawRecord(*name++, x, 0x50, 8, 3);
+        queueDrawRecord(*name, x, 0x50, 8, 3);
         x += 0xC;
+        name++;
     }
     queueDrawRecord(gEventLabelTable[78][gTextLanguage].str, x, 0x50, 8, 3);
     color = hudOptionFlags & 8 ? 0xFF : 0x80;
@@ -65,13 +66,14 @@ void func_801BB314(void) {
             n = 6;
         }
         for (j = 0; j < n; j++) {
-            value = *scores++;
+            value = *scores;
             if (value == 0) {
                 queueGlyphDraw(c.v[value], x - 2, *py, 8, 3, color);
             } else {
                 queueGlyphDraw(c.v[value], x, *py, 8, 3, color);
             }
             x += 0xC;
+            scores++;
         }
         value = gRankScores[i];
         sprintf(buf, D_801CB028, value);
@@ -83,3 +85,4 @@ void func_801BB314(void) {
         color = 0xFF;
     }
 }
+

@@ -12,16 +12,29 @@ void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
 void func_800017B4(s32, s32);
-typedef struct { s32 a[8]; } T;
-extern T D_801C17D4;
-void queueDrawRecord(s32, s32, s32, s32, s32);
+extern u16 padButtonsPressed[];
+extern s8 eventTimerSlideStep;
+void sfxStart(s32, s32, s32);
+void D_8000172C(void);
+void func_801BFC3C(void);
 
-void func_801BAE10(void) {
-    T t = D_801C17D4;
-    s32 y;
-
-    y = 208.0 - gEventTimer->unk48 + 16.0 - 8.0;
-    queueDrawRecord(t.a[*(u16 *)&gEventTimer->unk122], 0x100, y, 7, 3);
+/* Per-frame slide choice: pad 0 left/right toggles the option with a sound, A starts the slide out (or the alternate exit), then refreshes the sprite. */ void updateEventSlideChoice(void) {
+    if ((padButtonsPressed[0] & 0x200) && gEventTimer->unk120 != 0) {
+        gEventTimer->unk120 = 0;
+        sfxStart(4, 2, 0x80);
+    } else if ((padButtonsPressed[0] & 0x100) && gEventTimer->unk120 == 0) {
+        gEventTimer->unk120 = 1;
+        sfxStart(4, 2, 0x80);
+    }
+    if (padButtonsPressed[0] & 0x8000) {
+        if (gEventTimer->unk120 == 0) {
+            eventTimerSlideStep = -9;
+            gEventTimer->unk0 = D_8000172C;
+        } else {
+            gEventTimer->unk0 = func_801BFC3C;
+        }
+        func_800017B4(0x11, 0x1F);
+    }
     eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

@@ -10,7 +10,7 @@ M2C_UNK updateTargetByKind(u16 *);
 extern u16 D_8008E8F0;
 extern void *gEventTimer;
 extern void *gTimerTarget;
-extern u16 D_800F1410[];
+extern u16 padButtonsPressed[];
 extern s16 D_8015FD54;
 extern u8 hudDisplayFlags;
 extern u8 D_80160851;
@@ -53,7 +53,7 @@ typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char
         }
         if (!(D_80160851 & ((__repair_record_D_800DB5D0*)gEventTimer)->field_22)) {
             if (!(hudDisplayFlags & 0x80)) {
-                padBits = D_800F1410[racerIndex];
+                padBits = padButtonsPressed[racerIndex];
                 if (padBits & 0xD) {
                     ((__repair_record_D_800DB5D0*)gEventTimer)->field_174 = 0U;
                     D_80160851 &= ((__repair_record_D_800DB5D0*)gEventTimer)->field_22;

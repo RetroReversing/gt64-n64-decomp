@@ -29,6 +29,8 @@ void startEventSpritePhase(void);
 void func_801A9DB8(void);
 void func_801A9A84(void);
 
+/* Per-frame confirm step for the event menu: the cursor moves over the choice; confirm
+ * starts the event sprite phases and switches to func_801A9DB8, cancel clears the flag. */
 void updateEventConfirmMenu(void) {
     s32 result;
 

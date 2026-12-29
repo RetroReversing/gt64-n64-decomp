@@ -1,7 +1,7 @@
 extern u16 gTextLanguage;
 extern s8 D_800DB24D;
 extern u8 *gEventTimer;
-extern u16 D_800F1410[];
+extern u16 padButtonsPressed[];
 void func_8000D104(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_800431F4(void);
 s16 sfxStart(s16, s16, s16);
@@ -18,7 +18,7 @@ void func_80025240(void);
 
     colorBase = gTextLanguage * 0xA00;
     padIndex = ((u8) D_800DB24D & 3) - 1;
-    padInput = &D_800F1410[padIndex];
+    padInput = &padButtonsPressed[padIndex];
     if (M2C_FIELD(gEventTimer, s16 *, 0x132) == 1) {
         if (*padInput & 0x800) {
             if (M2C_FIELD(gEventTimer, s16 *, 0x130) != 0) {

@@ -4,37 +4,37 @@ extern u8 *gAudioChannels;
 
 s32 func_8004744C(void *, s32, s32, s32, s32, f32, s32);
 
-s32 findAudioVoiceForKey(s32 arg0) {
+/* Starts a voice for the given key: uses the first idle voice, otherwise steals the active voice with the lowest rank below the key's rank. */ s32 findAudioVoiceForKey(s32 keyIndex) {
     s32 pad34[1];
-    u8 *sp30;
-    s32 temp_t0;
-    s32 temp_v0;
-    s32 var_a1;
-    s32 var_v1;
-    u8 *var_s0;
+    u8 *stealVoice;
+    s32 keyRank;
+    s32 voiceRank;
+    s32 bestRank;
+    s32 voiceCount;
+    u8 *voice;
 
-    temp_t0 = gAudioKeyRanks[arg0];
-    var_s0 = gAudioChannels;
-    var_v1 = 0;
-    var_a1 = temp_t0 + 1;
+    keyRank = gAudioKeyRanks[keyIndex];
+    voice = gAudioChannels;
+    voiceCount = 0;
+    bestRank = keyRank + 1;
     if (gAudioNumVoices > 0) {
         do {
-            var_v1 += 1;
-            if (*(s32 *)(var_s0 + 0x58) == 0) {
-                return func_8004744C(var_s0, arg0, 0x80, 0x80, temp_t0, 0.0f, 0);
+            voiceCount += 1;
+            if (*(s32 *)(voice + 0x58) == 0) {
+                return func_8004744C(voice, keyIndex, 0x80, 0x80, keyRank, 0.0f, 0);
             }
-            if (*(u16 *)(var_s0 + 0xBE) != 0) {
-                temp_v0 = *(s32 *)(var_s0 + 0x20);
-                if (temp_v0 < var_a1) {
-                    var_a1 = temp_v0;
-                    sp30 = var_s0;
+            if (*(u16 *)(voice + 0xBE) != 0) {
+                voiceRank = *(s32 *)(voice + 0x20);
+                if (voiceRank < bestRank) {
+                    bestRank = voiceRank;
+                    stealVoice = voice;
                 }
             }
-            var_s0 += 0x120;
-        } while (var_v1 < gAudioNumVoices);
+            voice += 0x120;
+        } while (voiceCount < gAudioNumVoices);
     }
-    if (var_a1 < temp_t0) {
-        return func_8004744C(sp30, arg0, 0x80, 0x80, temp_t0, 0.0f, 0);
+    if (bestRank < keyRank) {
+        return func_8004744C(stealVoice, keyIndex, 0x80, 0x80, keyRank, 0.0f, 0);
     }
     return 0;
 }

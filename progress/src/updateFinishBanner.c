@@ -40,7 +40,7 @@ typedef struct EventTimerNode {
 
 extern EventTimerNode *gEventTimer;
 extern EventTimerNode *gTimerTarget;
-extern u16 D_800F1410;
+extern u16 padButtonsPressed;
 
 /* Runs the finish sequence: draws the "FINISH!!" banner, copies the timing values into the
  * target, counts the finish timer down, and marks the grandchild target once it expires. */
@@ -52,7 +52,7 @@ void updateFinishBanner(void) {
     gTimerTarget->unk10C = gEventTimer->unk64;
     gTimerTarget->unk110 = gEventTimer->unk5C;
     gEventTimer->timer -= 0x14D;
-    if (gEventTimer->timer < 0x249F0 && (gEventTimer->timer < 0 || (D_800F1410 & 0xC000))) {
+    if (gEventTimer->timer < 0x249F0 && (gEventTimer->timer < 0 || (padButtonsPressed & 0xC000))) {
         gTimerTarget = gEventTimer->child->child;
         gTimerTarget->unk122 |= gEventTimer->finishBit;
         gEventTimer->timer = -1;

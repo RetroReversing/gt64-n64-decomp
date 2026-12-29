@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-void func_801B04D8(void) {
+/* Sets up the event timer's menu: starts the four menu tasks, the countdown numbers, and the per-language text, then points the state at the menu tick. */ void eventTimerSetupMenu(void) {
     M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) D_800E8850;
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 1;
     eventTimerAdd(func_801BD464, 0x4001, 0);

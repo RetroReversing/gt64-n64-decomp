@@ -44,7 +44,7 @@ void func_8000BFFC(void);
 void func_801BF59C(void);
 void eventTimerFree(void);
 
-void func_801BF4A8(void) {
+void updateEventStepCountdown(void) {
     Details *details;
     s32 value;
     gTimerTarget = gEventTimer->child;

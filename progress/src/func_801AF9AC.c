@@ -13,13 +13,13 @@ M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8000D104(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK navigateMenuCursor(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 s32 pollEventMenuInput(M2C_UNK);                         /* extern */
-M2C_UNK func_801AE568();                            /* extern */
+M2C_UNK drawEventMenu();                            /* extern */
 
 void func_801AF9AC(void) {
     s32 temp_v0;
 
     navigateMenuCursor(&func_801CB116, 4, 0);
-    func_801AE568();
+    drawEventMenu();
     temp_v0 = pollEventMenuInput(0);
     if ((temp_v0 > 0) || ((temp_v0 < 0) && (D_801CB116 == 3))) {
         if (D_801CB116 == 1) {

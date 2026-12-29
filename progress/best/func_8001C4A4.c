@@ -34,7 +34,7 @@ extern s16 D_8008E944;
 extern s16 D_8008E946;
 extern void *gEventTimer;
 extern void *gTimerTarget;
-extern u16 D_800F1410;
+extern u16 padButtonsPressed;
 extern void *D_801608E4;
 
 void func_8001C4A4(void) {
@@ -43,9 +43,9 @@ void func_8001C4A4(void) {
     s32 temp_v0_2;
     s32 temp_v0_3;
 
-    if (D_800F1410 & 0xD) {
+    if (padButtonsPressed & 0xD) {
         M2C_FIELD(gEventTimer, s8 *, 0x174) = 0;
-    } else if (D_800F1410 & 2) {
+    } else if (padButtonsPressed & 2) {
         M2C_FIELD(gEventTimer, s8 *, 0x174) = 1;
     }
     temp_v0 = M2C_FIELD(gEventTimer, s16 *, 0x19A);

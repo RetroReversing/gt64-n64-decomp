@@ -7,7 +7,7 @@ void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void D_8000172C(void);
-extern u16 D_800F1410[];
+extern u16 padButtonsPressed[];
 void drawEventTimerStandings(s32, s32, s32);
 void updateEventStandings(void);
 
@@ -16,7 +16,7 @@ void func_801B1658(void) {
 
     drawEventTimerStandings(i, 0x40, 0x20);
     gTimerTarget = gEventTimer->unkC;
-    if (gTimerTarget->unk120 != 0 && (D_800F1410[i] & 0xC000)) {
+    if (gTimerTarget->unk120 != 0 && (padButtonsPressed[i] & 0xC000)) {
         gTimerTarget->unk120 &= ~gEventTimer->unk22;
         gEventTimer->unk0 = updateEventStandings;
     }

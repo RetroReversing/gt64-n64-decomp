@@ -5,10 +5,10 @@ typedef struct { s16 v[11]; } E;
 extern S0 *gEventTimer;
 extern P *gTimerTarget;
 extern E D_8015FD98[];
-extern u16 D_800F1410[];
+extern u16 padButtonsPressed[];
 extern u8 D_801C11A3[];
 void navigateMenuCursor(void *, u8, u8);
-void func_801A2520(void *, u8, u8);
+void stepMenuCursorHorizontal(void *, u8, u8);
 void drawEventTimerStandings(s32, s32, s32);
 void sfxStart(s32, s32, s32);
 void eventTimerUpdateSprite(s32);
@@ -22,12 +22,12 @@ void func_801B1708(void);
     index = gEventTimer->unk22 - 1;
     navigateMenuCursor(&gEventTimer->unk140, gEventTimer->unk143, index);
     if (gEventTimer->unk140 - 2 >= 0) {
-        func_801A2520(&(&gEventTimer->unk120)[gEventTimer->unk140 - 2], D_801C11A3[(gEventTimer->unk140 - 2) << 2], index);
+        stepMenuCursorHorizontal(&(&gEventTimer->unk120)[gEventTimer->unk140 - 2], D_801C11A3[(gEventTimer->unk140 - 2) << 2], index);
     }
     drawEventTimerStandings(index, 0xFF, 0x80);
     gTimerTarget = (P *)gEventTimer->unkC;
     if (gTimerTarget->unk120 != 0xFF) {
-        if (D_800F1410[index] & 0xC000) {
+        if (padButtonsPressed[index] & 0xC000) {
             if (gEventTimer->unk140 == 0) {
                 E *record = &D_8015FD98[index];
 
@@ -44,7 +44,7 @@ void func_801B1708(void);
                 gTimerTarget->unk120 |= gEventTimer->unk22;
                 gEventTimer->unk0 = func_801B1658;
             }
-            if ((D_800F1410[index] & 0x8000) && gEventTimer->unk140 == 1) {
+            if ((padButtonsPressed[index] & 0x8000) && gEventTimer->unk140 == 1) {
                 gEventTimer->unk0 = func_801B1708;
             } else {
                 gEventTimer->unk140 = 0;

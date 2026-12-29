@@ -49,7 +49,7 @@ extern SceneState *gEventTimer;
 extern SceneState *gTimerTarget;
 extern const FloatVector gEventTimerPointVectors[];
 
-void func_80041C74(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
+void loadSignedTableVector(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
 void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
 void initEventTimerSpawn(void *, s16, f64, f64, f64, Transform64 *);
 void guRotate(Transform64 *, f32, f32, f32, f32);
@@ -75,7 +75,7 @@ void eventTimerAimAtTarget(void) {
     dest->table.vectors = gEventTimerPointVectors;
     source->steps++;
     gTimerTarget = gEventTimer->child->child;
-    func_80041C74(&dest->table, selector, &x, &y, &z);
+    loadSignedTableVector(&dest->table, selector, &x, &y, &z);
     transformEventTimerPoint(gEventTimer, gTimerTarget, x, y, z);
     guRotate(&y_matrix, (f32)(0.0 - (f64)gTimerTarget->y_rotation), 0.0f, 1.0f, 0.0f);
     guRotate(&x_matrix, gTimerTarget->x_rotation, 1.0f, 0.0f, 0.0f);

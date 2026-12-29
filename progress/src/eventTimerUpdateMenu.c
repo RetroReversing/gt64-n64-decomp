@@ -3,8 +3,8 @@ typedef struct EventTimerState { void (*next)(void); u8 pad4[0x124]; s16 selecte
 extern EventTimerState *gEventTimer;
 extern LabelEntry gEventLabelTable[];
 extern u16 gTextLanguage;
-extern u16 D_800F1410;
-void func_801AE568(void);
+extern u16 padButtonsPressed;
+void drawEventMenu(void);
 void queueTextDraw(void *, s32, s32, s32, s32);
 void queueTextEntry(void *, s32, s32, s32, s32, s32);
 void func_8000D104(s32, s32, s32, s32);
@@ -16,13 +16,13 @@ void eventTimerUpdateMenu(void) {
     s32 firstAlpha;
     s32 secondAlpha;
 
-    if (D_800F1410 & 0x200) {
+    if (padButtonsPressed & 0x200) {
         gEventTimer->selected = 0;
     }
-    if (D_800F1410 & 0x100) {
+    if (padButtonsPressed & 0x100) {
         gEventTimer->selected = 1;
     }
-    func_801AE568();
+    drawEventMenu();
     queueTextDraw(gEventLabelTable[gTextLanguage + 0x8A].text, gEventLabelTable[gTextLanguage + 0x8A].x, gEventLabelTable[gTextLanguage + 0x8A].y, 7, 8);
     if (gEventTimer->selected == 0) {
         firstAlpha = 0xFF;
@@ -33,7 +33,7 @@ void eventTimerUpdateMenu(void) {
     }
     queueTextEntry(gEventLabelTable[gTextLanguage + 0x8D].text, gEventLabelTable[gTextLanguage + 0x8D].x, gEventLabelTable[gTextLanguage + 0x8D].y, 4, 8, firstAlpha);
     queueTextEntry(gEventLabelTable[gTextLanguage + 0x90].text, gEventLabelTable[gTextLanguage + 0x90].x, gEventLabelTable[gTextLanguage + 0x90].y, 4, 8, secondAlpha);
-    if (D_800F1410 & 0x8000) {
+    if (padButtonsPressed & 0x8000) {
         if (gEventTimer->selected != 0) {
             func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
             gEventTimer->next = func_801B0888;

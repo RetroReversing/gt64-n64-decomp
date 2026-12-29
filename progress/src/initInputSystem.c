@@ -10,7 +10,7 @@ extern s16 D_800F1398[];
 extern s16 D_800F13B8[];
 extern s16 D_800F13C0[];
 extern s16 D_800F13C8[];
-extern s16 D_800F1410[];
+extern s16 padButtonsPressed[];
 extern s16 menuPadPressed[];
 extern s8 *D_800F13E8[];
 extern u8 D_800F13A0[][6];
@@ -47,7 +47,7 @@ void osStartThread(void *);
         D_800F13F8[port].value = 0;
         D_800F13F8[port].flag0 = 0;
         D_800F13F8[port].flag1 = 0;
-        D_800F1410[port] = 0;
+        padButtonsPressed[port] = 0;
         menuPadPressed[port] = 0;
     }
     initRumbleSystem(eepromQueue, connectedMask, (ContStatus *) D_800F1388, 0x75);

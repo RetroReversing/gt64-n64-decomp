@@ -12,21 +12,21 @@ void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
 void func_800017B4(s32, s32);
-extern u16 D_800F1410[];
+extern u16 padButtonsPressed[];
 extern s8 eventTimerSlideStep;
 void sfxStart(s32, s32, s32);
 void D_8000172C(void);
 void func_801BF888(void);
 
 /* Per-frame yes/no choice: L/R toggles the option and sfx plays; A sets the slide step and picks the exit or confirm path, then updates the sprite. */ void eventTimerChoiceTick(void) {
-    if ((D_800F1410[0] & 0x200) && gEventTimer->unk120 != 0) {
+    if ((padButtonsPressed[0] & 0x200) && gEventTimer->unk120 != 0) {
         gEventTimer->unk120 = 0;
         sfxStart(4, 2, 0x80);
-    } else if ((D_800F1410[0] & 0x100) && gEventTimer->unk120 == 0) {
+    } else if ((padButtonsPressed[0] & 0x100) && gEventTimer->unk120 == 0) {
         gEventTimer->unk120 = 1;
         sfxStart(4, 2, 0x80);
     }
-    if (D_800F1410[0] & 0x8000) {
+    if (padButtonsPressed[0] & 0x8000) {
         if (gEventTimer->unk120 == 0) {
             eventTimerSlideStep = -9;
             gEventTimer->unk0 = D_8000172C;

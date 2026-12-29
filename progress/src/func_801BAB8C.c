@@ -5,7 +5,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern s32 * gEventTimer;
 void func_801BAD40(void);
-void func_801BAE10(void);
+void drawEventTimerSprite(void);
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK setupEventCarSlot(M2C_UNK);                     /* extern */
@@ -13,5 +13,5 @@ M2C_UNK setupEventCarSlot(M2C_UNK);                     /* extern */
 void func_801BAB8C(void) {
     eventTimerAdd(&func_801BAD40, 0x481F, 1);
     setupEventCarSlot(0);
-    *gEventTimer = &func_801BAE10;
+    *gEventTimer = &drawEventTimerSprite;
 }
