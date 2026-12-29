@@ -3128,15 +3128,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3be87ce6480441ca9cedc67167ca0fe2ab48b0e33e2d84ee137c018f44e5351c"
  },
  {
-  "function": "func_800004A8",
-  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949991.392061,
-  "score_before": 320,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
- },
- {
   "function": "func_80038160",
   "text": "Profile probe: this saved C scores 1190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8300,29 +8291,12 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:86313a20792ec063f00b816a7291e1fab4ca8686d34bf2df51cf412b60e68ff7"
  },
  {
-  "function": "func_800004A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Near match, not exact: under ido-7.1 -O2 -mips1 (the neighbours' profile) the saved C scores 200 (94.7%). Only difference: the target has 8 nop words after the `b .L8000050C` infinite loop, our output has 6 (two 'missing' nops). Tried: goto loop (200), while(1){} (200), do{;}while(1) (200). Next step (untested): check whether the function's trailing 2 nops belong to it (the brief says 152 bytes, 38 words) or are padding before the next function; if they are padding, report_boundary at the return/loop end. Otherwise try an extra empty statement or a call-free dead store after the loop.",
-  "by": "claude-haiku-178",
-  "created_at": 1798045558.110155,
-  "score_before": 320,
-  "score_after": 320
- },
- {
   "function": "func_8000CF80",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best source scores 870 (77.1%), not a match. The draft (char-typed table) scores 1070 under the same profile. The key finding: D_8013F624 is a u16 array (the target loads its entry with lhu), so declare extern u16 D_8013F624[] and index it as D_8013F624[D_8011A594], with the increment as D_8013F624[D_8011A594] += 1. Source: u8 D_8011A594; u16 D_8013F624[]; char D_8013F628[]; void *temp_v0 = D_8011A594*0x1400 + D_8013F624[D_8011A594]*0x14 + D_8013F628; then six stores in the order s32 a0 (+0), a1 (+4), a2 (+8), s16 a3 (+0xC), 0xFF (+0x10), arg4 (+0xE). Remaining diff: register assignment only, plus the target copies arg3 through $t6 and spills it at 0xc($sp), which ours does not. Tried: arg4 copied to a local at the top (870, no change). Under the project default -mips2 the saved draft scores 1580. Next step: write the arg3 copy as a separate local (s16 temp = arg3) so the spill to 0xc($sp) appears, then check the order of the two index computations.",
   "by": "claude-haiku-179",
   "created_at": 1798045558.336981,
   "score_before": 1580,
   "score_after": 1580
- },
- {
-  "function": "func_800004A8",
-  "text": "Best source scores 320 (91.5%) under the claim profile: void func_800004A8(s32 arg0) { osCreatePiManager(0x96, D_8019C658, D_8019C590, 0x32); osCreateThread(D_800C6ED0, 3, func_80000540, arg0, D_800CD230, 5); osStartThread(D_800C6ED0); for (;;) {} } with u8-array externs. Remaining diff: argument-setup order. The target loads arg0 into $a3 (lw $a3, 0x20($sp)) before setting $a1 = 3 right before the jal, and the infinite loop tail is a `b` self-loop followed by padding nops and then the epilogue. Tried: goto loop form (320, same output), local_repairs (call_arity, argument_home_slot, goto_backward_loop, byte_table_signedness, call_one_shot_scope: none better; arity-reduced variants 1270 to 1280). Next step: try the call with the constant 3 spelled through a local (s32 pri = 3) so the a1 load is scheduled after the a3 load, and check whether the epilogue padding needs a trailing statement after the loop.",
-  "by": "claude-haiku-179",
-  "created_at": 1798045597.445382,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
  },
  {
   "function": "func_80021138",
@@ -16916,15 +16890,6 @@
   "score_before": 1625,
   "score_after": 865,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3be87ce6480441ca9cedc67167ca0fe2ab48b0e33e2d84ee137c018f44e5351c"
- },
- {
-  "function": "func_800004A8",
-  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127409.425882,
-  "score_before": 320,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
  },
  {
   "function": "func_80036310",
@@ -28438,14 +28403,6 @@
   "score_before": 185,
   "score_after": 185,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
- },
- {
-  "function": "func_800004A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 200; current IDO5.3 mips1 matches all instructions except two missing NOPs between infinite-loop branch and unreachable epilogue. All-family proof scored 119 children with no gain; -g3 scored 700. Target NOPs are internal to the function before the epilogue, not trailing boundary padding. Setup reported unavailable pinned Rust families and fmt.rs invalid-digit panics occurred during generation.",
-  "by": "manual-9392b8b111354327",
-  "created_at": 1798325459.913223,
-  "score_before": 320,
-  "score_after": 320
  },
  {
   "function": "func_800258A0",
@@ -40541,5 +40498,56 @@
   "created_at": 1798517464.655784,
   "score_before": 5,
   "score_after": 5
+ },
+ {
+  "function": "func_800004A8",
+  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949991.392061,
+  "score_before": 320,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
+ },
+ {
+  "function": "func_800004A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Near match, not exact: under ido-7.1 -O2 -mips1 (the neighbours' profile) the saved C scores 200 (94.7%). Only difference: the target has 8 nop words after the `b .L8000050C` infinite loop, our output has 6 (two 'missing' nops). Tried: goto loop (200), while(1){} (200), do{;}while(1) (200). Next step (untested): check whether the function's trailing 2 nops belong to it (the brief says 152 bytes, 38 words) or are padding before the next function; if they are padding, report_boundary at the return/loop end. Otherwise try an extra empty statement or a call-free dead store after the loop.",
+  "by": "claude-haiku-178",
+  "created_at": 1798045558.110155,
+  "score_before": 320,
+  "score_after": 320
+ },
+ {
+  "function": "func_800004A8",
+  "text": "Best source scores 320 (91.5%) under the claim profile: void func_800004A8(s32 arg0) { osCreatePiManager(0x96, D_8019C658, D_8019C590, 0x32); osCreateThread(D_800C6ED0, 3, func_80000540, arg0, D_800CD230, 5); osStartThread(D_800C6ED0); for (;;) {} } with u8-array externs. Remaining diff: argument-setup order. The target loads arg0 into $a3 (lw $a3, 0x20($sp)) before setting $a1 = 3 right before the jal, and the infinite loop tail is a `b` self-loop followed by padding nops and then the epilogue. Tried: goto loop form (320, same output), local_repairs (call_arity, argument_home_slot, goto_backward_loop, byte_table_signedness, call_one_shot_scope: none better; arity-reduced variants 1270 to 1280). Next step: try the call with the constant 3 spelled through a local (s32 pri = 3) so the a1 load is scheduled after the a3 load, and check whether the epilogue padding needs a trailing statement after the loop.",
+  "by": "claude-haiku-179",
+  "created_at": 1798045597.445382,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
+ },
+ {
+  "function": "func_800004A8",
+  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127409.425882,
+  "score_before": 320,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
+ },
+ {
+  "function": "func_800004A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 200; current IDO5.3 mips1 matches all instructions except two missing NOPs between infinite-loop branch and unreachable epilogue. All-family proof scored 119 children with no gain; -g3 scored 700. Target NOPs are internal to the function before the epilogue, not trailing boundary padding. Setup reported unavailable pinned Rust families and fmt.rs invalid-digit panics occurred during generation.",
+  "by": "manual-9392b8b111354327",
+  "created_at": 1798325459.913223,
+  "score_before": 320,
+  "score_after": 320
+ },
+ {
+  "function": "func_800004A8",
+  "text": "R253 ordinary generic boot PI queue/thread startup, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Fresh baseline200 and true SDK declaration/one-past stack candidate200 with identical full raw rows. Only two native unreachable padding nops between self-loop and common epilogue differ. The 24-byte D_8019C658 OSMesgQueue and D_8019C590 50-slot/corresponding 200-byte OSMesg buffer map to original addresses, priority150 and count50 in native lanes. Actual osCreateThread SDK interface uses void(*)(void*), main creates 004A8 with null context and this function homes then forwards context into a3 unchanged to 00540. Native 00540 stores the argument to its own home but does not read it. Native O32 stack fifth argument points to D_800CB230 + 0x2000, one-past its distinct 0x2000 stack object; full emitted relocation resolves to target D_800CD230 in both rows exactly. Sixth argument5, ID3, and D_800C6ED0 thread pointer all match. StartThread receives same thread, followed by original infinite wait. Current local headers establish opaque OSThread_s and OSMesgQueue_s tags and exact interface, but existing main and open worker sources retain provisional incompatible anonymous SDK or integer declarations. No source, profile, boundary, or payload changes. No further padding-only controls.",
+  "by": "manual-eaa7ce790a604e30",
+  "created_at": 1798518766.813078,
+  "score_before": 200,
+  "score_after": 200
  }
 ]
