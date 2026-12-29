@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK sprintf();               /* extern */
+int sprintf(char *, const char *, ...);
 extern u16 D_80093790;
 extern M2C_UNK D_800AA770;
 extern M2C_UNK D_800AA784;
@@ -44,17 +44,17 @@ void func_80013404(void) {
                 var_s0 = var_v0 + 1;
                 break;
             case 0:                                 /* switch 1 */
-                sprintf(var_s1, &D_800AA770, var_s0);
+                sprintf((char *)var_s1, (const char *)&D_800AA770, var_s0);
                 phi_a0 = D_8015FC34;
                 break;
             case 1:                                 /* switch 1 */
                 var_s0 = var_v0 + 1;
-                sprintf(var_s1, &D_800AA784, var_s0);
+                sprintf((char *)var_s1, (const char *)&D_800AA784, var_s0);
                 phi_a0 = D_8015FC34;
                 break;
             case 2:                                 /* switch 1 */
                 var_s0 = var_v0 + 1;
-                sprintf(var_s1, &D_800AA798, var_s0);
+                sprintf((char *)var_s1, (const char *)&D_800AA798, var_s0);
                 phi_a0 = D_8015FC34;
                 break;
             }
@@ -65,13 +65,13 @@ void func_80013404(void) {
     if (phi_a0 > 0) {
         switch (D_80093790) {                       /* switch 2; irregular */
         case 0:                                     /* switch 2 */
-            sprintf(var_s1, &D_800AA7AC);
+            sprintf((char *)var_s1, (const char *)&D_800AA7AC);
             return;
         case 1:                                     /* switch 2 */
-            sprintf(var_s1, &D_800AA7BC);
+            sprintf((char *)var_s1, (const char *)&D_800AA7BC);
             return;
         case 2:                                     /* switch 2 */
-            sprintf(var_s1, &D_800AA7CC);
+            sprintf((char *)var_s1, (const char *)&D_800AA7CC);
             break;
         }
     }

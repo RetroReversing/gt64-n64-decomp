@@ -33,7 +33,7 @@ void func_8002840C(void) {
     Entry *volatile saved_entry;
     void *group;
 
-    saved_entry = (Entry *)((u8 *)D_80162758 + ((s32)index * 0xA8 - 0xA8));
+    saved_entry = (Entry *)((u32)D_80162758 + (u32)index * sizeof(*entry) - sizeof(*entry));
     group = func_80031B90((s16)index);
     entry = saved_entry;
     {

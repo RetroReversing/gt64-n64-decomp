@@ -2,7 +2,7 @@
 
 void func_80042A88(void);
 void func_800446B0(void);
-void func_80045A1C(s32, s32);
+s32 func_80045A1C(s32, s32);
 extern s32 D_80199FF0;
 extern s16 D_8019A088;
 extern s16 D_8019A08A;

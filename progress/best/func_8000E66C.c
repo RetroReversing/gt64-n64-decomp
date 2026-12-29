@@ -9,15 +9,40 @@ typedef struct {
 } ImageDescriptor;
 
 typedef struct {
-    u16 imageX, imageWidth, frameX, frameWidth;
-    u16 imageY, imageHeight, frameY, frameHeight;
-    u32 sourceWord;
-    u16 attributes;
-    u8 pixelSize, mode;
-    u16 palette, flip, scaleX, scaleY;
-    u32 originY;
-    u8 extra[4];
-} Background;
+    u16 imageX, imageW;
+    s16 frameX;
+    u16 frameW;
+    u16 imageY, imageH;
+    s16 frameY;
+    u16 frameH;
+    u64 *imagePtr;
+    u16 imageLoad;
+    u8 imageFmt, imageSiz;
+    u16 imagePal, imageFlip;
+    u16 tmemW, tmemH, tmemLoadSH, tmemLoadTH, tmemSizeW, tmemSize;
+} uObjBg_t;
+
+typedef struct {
+    u16 imageX, imageW;
+    s16 frameX;
+    u16 frameW;
+    u16 imageY, imageH;
+    s16 frameY;
+    u16 frameH;
+    u64 *imagePtr;
+    u16 imageLoad;
+    u8 imageFmt, imageSiz;
+    u16 imagePal, imageFlip;
+    u16 scaleW, scaleH;
+    s32 imageYorig;
+    u8 padding[4];
+} uObjScaleBg_t;
+
+typedef union {
+    uObjBg_t b;
+    uObjScaleBg_t s;
+    long long int force_structure_alignment;
+} uObjBg;
 
 typedef struct {
     u8 pad00[0x40];
@@ -31,12 +56,12 @@ typedef struct {
     u32 setup90, setup94;
     u16 setup98, setup9A, setup9C, setup9E;
     u32 setupA0, setupA4;
-    Background background;
+    uObjBg background;
 } BackgroundOwner;
 
 extern BackgroundOwner *D_800DB5D0;
 s16 func_8000E150(f64);
-void guS2DInitBg(Background *);
+void guS2DInitBg(uObjBg *);
 
 void func_8000E66C(void) {
     BackgroundOwner *owner;
@@ -56,48 +81,48 @@ void func_8000E66C(void) {
     owner->setupA0 = owner->image->formatWord;
     D_800DB5D0->setupA4 = (u32)-1;
     owner = D_800DB5D0;
-    owner->background.imageWidth = (u16)(owner->image->width << 2);
+    owner->background.b.imageW = (u16)(owner->image->width << 2);
 
     owner = D_800DB5D0;
-    owner->background.frameX = (u16)(((u32)owner->x + 16U) << 2);
+    owner->background.b.frameX = (u16)(((u32)owner->x + 16U) << 2);
     owner = D_800DB5D0;
     if (owner->image->width >= 289) {
-        owner->background.frameWidth = 1152;
+        owner->background.b.frameW = 1152;
     } else {
-        owner->background.frameWidth = owner->background.imageWidth;
+        owner->background.b.frameW = owner->background.b.imageW;
     }
 
     owner = D_800DB5D0;
-    owner->background.imageY = (u16)((owner->image->height - (u32)owner->y - 208U) << 5);
+    owner->background.b.imageY = (u16)((owner->image->height - (u32)owner->y - 208U) << 5);
     owner = D_800DB5D0;
-    owner->background.imageHeight = (u16)(owner->image->height << 2);
+    owner->background.b.imageH = (u16)(owner->image->height << 2);
 
     owner = D_800DB5D0;
     frameY = func_8000E150(owner->anchor);
-    D_800DB5D0->background.frameY = (u16)frameY;
+    D_800DB5D0->background.b.frameY = (u16)frameY;
     owner = D_800DB5D0;
     if (owner->image->height >= 208) {
-        owner->background.frameHeight = 832;
+        owner->background.b.frameH = 832;
     } else {
-        owner->background.frameHeight = owner->background.imageHeight;
+        owner->background.b.frameH = owner->background.b.imageH;
     }
 
     owner = D_800DB5D0;
-    owner->background.sourceWord = owner->image->sourceWord;
-    D_800DB5D0->background.attributes = 0xFFF4;
-    D_800DB5D0->background.pixelSize = 2;
+    owner->background.b.imagePtr = (u64 *)owner->image->sourceWord;
+    D_800DB5D0->background.b.imageLoad = 0xFFF4;
+    D_800DB5D0->background.b.imageFmt = 2;
     owner = D_800DB5D0;
-    owner->background.mode = owner->image->mode;
+    owner->background.b.imageSiz = owner->image->mode;
     owner = D_800DB5D0;
     image = owner->image;
     palette = owner->palette;
-    owner->background.palette = (u16)(image->paletteOffset + palette);
+    owner->background.b.imagePal = (u16)(image->paletteOffset + palette);
 
     owner = D_800DB5D0;
     if (owner->flags & 0x20) {
-        owner->background.flip = 1;
+        owner->background.b.imageFlip = 1;
     } else {
-        owner->background.flip = 0;
+        owner->background.b.imageFlip = 0;
     }
 
     owner = D_800DB5D0;
@@ -105,10 +130,10 @@ void func_8000E66C(void) {
         f32 reciprocal = 1.0f / owner->scale;
         u16 scale = (u16)((u32)reciprocal << 10);
 
-        owner->background.scaleX = scale;
-        D_800DB5D0->background.scaleY = scale;
+        owner->background.s.scaleW = scale;
+        D_800DB5D0->background.s.scaleH = scale;
         owner = D_800DB5D0;
-        owner->background.originY = owner->background.imageY;
+        owner->background.s.imageYorig = owner->background.b.imageY;
     } else {
         guS2DInitBg(&owner->background);
     }

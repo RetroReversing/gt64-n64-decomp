@@ -13,7 +13,7 @@ u64 __ll_mul(u64, u64);
 void func_80007860(s32);
 void func_800078F0(s32);
 void func_8000BFE8(void);
-M2C_UNK func_80001118();
+void func_80001118(void);
 M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK func_800423F0();
 M2C_UNK func_80042A88();

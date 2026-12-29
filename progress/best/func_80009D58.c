@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 void func_80009110(void); /* matched callee */
 u32 osVirtualToPhysical(void *); /* matched callee */
-M2C_UNK func_80008734(void *, void *, s32, M2C_UNK, s32); /* extern */
+void func_80008734(void *, s32, s32, s32, s32);
 M2C_UNK func_8000A350(s32);                         /* extern */
 M2C_UNK func_8000A570(s32);                         /* extern */
 M2C_UNK func_8000A7DC();                            /* extern */
@@ -200,6 +200,6 @@ void func_80009D58(void) {
         temp_a1 = M2C_FIELD(temp_s5, M2C_UNK **, 0x68);
         temp_a2 = ((s32) ((s32)temp_t6_2 - (s32)temp_a1) >> 3) * 8;
         M2C_FIELD(temp_s5, s32 *, 0x6C) = temp_a2;
-        func_80008734(temp_s5, temp_a1, temp_a2, 0, 0);
+        func_80008734(temp_s5, (s32)temp_a1, temp_a2, 0, 0);
     }
 }

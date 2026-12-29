@@ -78,7 +78,7 @@ void func_8000D638(void) {
     u8 *temp_v0_9;
 
     if (D_8015FC24 == -1) {
-        temp_t9 = D_8015FC2C - D_8015FC28;
+        temp_t9 = (s32)((u32)D_8015FC2C - (u32)D_8015FC28);
         D_8015FC2C = temp_t9;
         if (temp_t9 <= 0) {
             D_8015FC2C = 0;
@@ -86,7 +86,7 @@ void func_8000D638(void) {
         }
     }
  else {
-        temp_t9_2 = D_8015FC2C + D_8015FC28;
+        temp_t9_2 = (s32)((u32)D_8015FC2C + (u32)D_8015FC28);
         D_8015FC2C = temp_t9_2;
         if (temp_t9_2 >= 0xFF) {
             D_8015FC2C = 0xFF;

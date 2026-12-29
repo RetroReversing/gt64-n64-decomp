@@ -130,11 +130,11 @@ typedef struct {
 } Rec_func_80038508_temp_v0_7;
 
 void func_80038508(s32 arg0, s32 arg1) {
-    f32 sp78;
+    Rec_temp_s7 *temp_s7;
     f32 sp80;
     f32 sp7C;
+    f32 sp78;
     s16 var_s1;
-    Rec_temp_s7 *temp_s7;
 
     temp_s7 = (Rec_temp_s7 *) func_80031B90(((Rec_func_80038508_D_800DB5D0 *) D_800DB5D0)->m22);
     for (var_s1 = 0; var_s1 < 4; var_s1++) {

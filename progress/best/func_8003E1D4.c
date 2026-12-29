@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void func_800326EC(void);
 void func_8003DA84(char *);
-s32 func_800015C0();
+void *func_800015C0(s32, u32, s32);
 void *func_80031B90(s16);
 void func_80032E7C(void *);
 s32 func_8003D6AC();
@@ -28,7 +28,7 @@ extern char D_80093660[];
 extern char D_80093780[];
 extern void *D_800DB5D0;
 extern char D_8015FD98[];
-extern s32 func_8003FC80;
+void func_8003FC80(void);
 
 void func_8003E1D4(void) {
     char *__base_D_80093660;
@@ -56,5 +56,5 @@ M2C_FIELD(temp_v0, f32 *, 0x3C8) = 0.0f;
     M2C_FIELD(temp_v0, f32 *, 0x3CC) = 0.0f;
     func_800326EC();
     func_80032E7C(temp_v0);
-    func_800015C0(&func_8003FC80, ((M2C_FIELD(D_800DB5D0, s32 *, 0x10) * 0x10) & 0xFFF) + 0x1008, 1);
+    func_800015C0((s32)func_8003FC80, ((M2C_FIELD(D_800DB5D0, s32 *, 0x10) * 0x10) & 0xFFF) + 0x1008, 1);
 }
