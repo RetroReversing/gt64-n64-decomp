@@ -7399,15 +7399,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:51dc0a200d4152d29e62b69897a448f0f6a1cf73cfee38b85fd3404aecac8262"
  },
  {
-  "function": "func_80009000",
-  "text": "Best 645 (57%). Loop over 16 entries of 8 bytes at D_8010FFD0 (s32 key at +0, s32 value at +4): count++ at top, if key>=0 goto skip, else store arg0/arg1 and return 0; skip: ptr+=8; loop while count<16; else return count. Working shape is goto-based with `at = var_v1 < 0x10` computed before the bnez. Mismatches: ido puts the counter in $v1 and the pointer in $v0 in the target, but candidate gives the pointer $v1 and counter $a2; declaration order did not change it. Target also computes slti into $at in the bgez delay slot, which the candidate does not reproduce. Next step: try `s32 *var_v0` declared as a u8-based struct pointer, or set var_v1 via `var_v1 = var_v1 + 1` so the counter takes $v1.",
-  "by": "claude-haiku-178",
-  "created_at": 1798037673.8376021,
-  "score_before": 840,
-  "score_after": 645,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:27627286de5c55cabf68b66e6a94acf151ae3b7dbc66311067dce43bb669d954"
- },
- {
   "function": "func_800073C0",
   "text": "Best saved 140 (m2c draft form with temp_a0 and &func stores through D_800DB5D0). Target: lui/lw v1=*D (cached), lui t6=&func_80007084 before the branch, addiu v0=v1+0x120, lh a0,(v0), bnez a0 -> at 0x28 skip, sw t6,0(v1), return; bgez a0 skip, lui t7=&func_80006C84, addiu, sw t7,0(v1). Tried plain C with cached p and q=(s16*)(p+0x120): 410-430; the lh offset gets folded into the load (lh v0,0x120(v1)) and the function address is computed in the store block. Not matched. Next step: keep the lh address in a separate pointer variable and hoist the &func_80007084 load above the lh, as the target does.",
   "by": "claude-haiku-178",
@@ -15861,15 +15852,6 @@
   "score_before": 545,
   "score_after": 290,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02ac085dd918886ba7e1765c31d426c8eab91ec335a573fe345e697a8ff6e2ab"
- },
- {
-  "function": "func_80009000",
-  "text": "Profile probe: this saved C scores 350 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127367.73228,
-  "score_before": 645,
-  "score_after": 350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:27627286de5c55cabf68b66e6a94acf151ae3b7dbc66311067dce43bb669d954"
  },
  {
   "function": "func_80047414",
@@ -27639,14 +27621,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:055e3e6073878465750b528e6d1fd3b26726db704b2d7c534a48457584aae717"
  },
  {
-  "function": "func_80009000",
-  "text": "prove_chain scored 350 -> 170 only with an empty do-while fence after stores, not submitted; 171 second-step children showed no improvement. Typed 8-byte {s32 key,value;} entry pointer scored 350 unchanged. Target pointer v0/count v1 and slti at in bgez slot; candidate pointer v1/count a2 and slti t7.",
-  "by": "manual-9853305928a3403c",
-  "created_at": 1798328546.681041,
-  "score_before": 645,
-  "score_after": 645
- },
- {
   "function": "func_80032E7C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 60 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 160 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -34774,14 +34748,6 @@
   "score_after": 8893
  },
  {
-  "function": "func_80009000",
-  "text": "R138 verified active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 350 and defined typed Entry cursor 350; exactly matched initializer 80008FBC and target linked 0x80-byte memset-like fill to D_80110050 prove extern Entry D_8010FFD0[16] with signed s32 key and value. Pointer reads only slots 0..15; terminal advancing miss forms one-past and returns 16, successful stores return 0. Explicit key first and combined comparison before key branch each 355, advance only on continuing miss 750, miss-first block 865. Typed tie already emits bgez with slti in delay slot, and bnez with cursor increment in delay slot. Residual cursor v1 vs target v0, count a2 vs target v1, predicate t7 vs target at, and count return move before jr rather than in delay slot. No save or profile change.",
-  "by": "manual-a87f6f06a51d4d40",
-  "created_at": 1798380786.296791,
-  "score_before": 645,
-  "score_after": 645
- },
- {
   "function": "func_800434D8",
   "text": "R155 active IDO 5.3 O2 MIPS I baseline 635. Replacing the split keep-high/clear-low operation with old byte & ~(bit & 0x7F) scores 1755; keeping the split and testing the direct low-seven result scores 1605, with or without full-byte local. Verified equivalence for all 256 old bytes \u00d7 32 effective shifts, retaining modulo-32 for the full signed input domain. All candidates emit the unconditional physical byte store followed by conditional flag-word/status-halfword clears, matched 80045A1C(handle,0), then handle-slot clear. Existing linked target-width address projection unchanged. No save/profile change.",
   "by": "manual-b97afe698e1e4da0",
@@ -36570,14 +36536,6 @@
   "created_at": 1798388727.46339,
   "score_before": 225,
   "score_after": 225
- },
- {
-  "function": "func_80009000",
-  "text": "R192 active IDO 5.3 -O2 -mips1 canonical 350 reverified. Exact 80008FBC declaration of 16 two-word records fixes the inherited scalar-pointer bounds and ties 350. Using literal 16 for the only all-miss return also ties; comparison against count !=16 instead of <16 scores 840, combined with literal return 985. The cursor starts at first row, increments only on miss and forms one-past after the last miss with no dereference. Native key test and two ordered stores on success preserved. No source/profile change.",
-  "by": "manual-ac3ef433be754167",
-  "created_at": 1798388796.851222,
-  "score_before": 645,
-  "score_after": 645
  },
  {
   "function": "func_8003BD2C",
@@ -38395,14 +38353,6 @@
   "score_after": 1360
  },
  {
-  "function": "func_80009000",
-  "text": "R243 active IDO 5.3 -O2 -mips1 canonical and bounded typed reference both 350, byte-identical raw results. Matched 80008FBC proves 16 signed two-word entries across linked 0x80 bytes. Count-first comma for initializer and post-miss cursor advance scores 3340 because compiler expands the loop (26 inserted rows). The source reads one signed key per attempt, stores key then value only on hit and returns 0, and all misses form only a one-past pointer and return 16. No source/profile change.",
-  "by": "manual-605a97985c854d56",
-  "created_at": 1798516167.200412,
-  "score_before": 645,
-  "score_after": 645
- },
- {
   "function": "func_80015960",
   "text": "R258 current active IDO 5.3 -O2 -mips1 baseline 343 reproduced. Replacing both remaining linked doubles with exact literals (pi 3.141592653589793 and 90.0) together on the saved 360.0 literal source scored 345; 66 register differences and one operand difference stay, two stack-adjustment rows added, emitted frame 0x68 vs native 0x38. Verified owned ROM AB808/AB810 binary64 400921fb54442d18/4056800000000000, only native symbolic/HA-LO paired reads, no aligned absolute pointers to bank scalars. Prior independent literal checks used the pre-360.0 source. No correction saved or profile changed.",
   "by": "manual-37879699921445f0",
@@ -39376,15 +39326,6 @@
   "score_before": 1060,
   "score_after": 1025,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ba192e989987ed4a00ebed439d69aebeac0bf5b9fbee72f9abef74326cd97a31"
- },
- {
-  "function": "func_80009000",
-  "text": "R303 type-only source fidelity correction. Use the 16-entry signed key/value record type from exact initializer 80008FBC and saved lookup 8000903C. Native reads a signed key and tests bgez, stores both words in order on success, keeps the same count and can form a one-past pointer only on the final miss. All 11 mapped direct callers pass fixed small positive keys, and the unchanged signed key formal accepts every s32 value. Active IDO 5.3 -O2 -mips1 score350 and all 16 linked rows and digest 48ee2e437294dc3c identical. No change to compiler profile or residual register allocation.\n(The best attempt is now C that does what the game does, score 350: the lower-scoring C before it doesn't.)",
-  "by": "manual-75311980a76e4c4f",
-  "created_at": 1798532866.811211,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:27627286de5c55cabf68b66e6a94acf151ae3b7dbc66311067dce43bb669d954"
  },
  {
   "function": "func_80011BB0",
@@ -42216,5 +42157,64 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
+ },
+ {
+  "function": "func_80009000",
+  "text": "Best 645 (57%). Loop over 16 entries of 8 bytes at D_8010FFD0 (s32 key at +0, s32 value at +4): count++ at top, if key>=0 goto skip, else store arg0/arg1 and return 0; skip: ptr+=8; loop while count<16; else return count. Working shape is goto-based with `at = var_v1 < 0x10` computed before the bnez. Mismatches: ido puts the counter in $v1 and the pointer in $v0 in the target, but candidate gives the pointer $v1 and counter $a2; declaration order did not change it. Target also computes slti into $at in the bgez delay slot, which the candidate does not reproduce. Next step: try `s32 *var_v0` declared as a u8-based struct pointer, or set var_v1 via `var_v1 = var_v1 + 1` so the counter takes $v1.",
+  "by": "claude-haiku-178",
+  "created_at": 1798037673.8376021,
+  "score_before": 840,
+  "score_after": 645,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:27627286de5c55cabf68b66e6a94acf151ae3b7dbc66311067dce43bb669d954"
+ },
+ {
+  "function": "func_80009000",
+  "text": "Profile probe: this saved C scores 350 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127367.73228,
+  "score_before": 645,
+  "score_after": 350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:27627286de5c55cabf68b66e6a94acf151ae3b7dbc66311067dce43bb669d954"
+ },
+ {
+  "function": "func_80009000",
+  "text": "prove_chain scored 350 -> 170 only with an empty do-while fence after stores, not submitted; 171 second-step children showed no improvement. Typed 8-byte {s32 key,value;} entry pointer scored 350 unchanged. Target pointer v0/count v1 and slti at in bgez slot; candidate pointer v1/count a2 and slti t7.",
+  "by": "manual-9853305928a3403c",
+  "created_at": 1798328546.681041,
+  "score_before": 645,
+  "score_after": 645
+ },
+ {
+  "function": "func_80009000",
+  "text": "R138 verified active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 350 and defined typed Entry cursor 350; exactly matched initializer 80008FBC and target linked 0x80-byte memset-like fill to D_80110050 prove extern Entry D_8010FFD0[16] with signed s32 key and value. Pointer reads only slots 0..15; terminal advancing miss forms one-past and returns 16, successful stores return 0. Explicit key first and combined comparison before key branch each 355, advance only on continuing miss 750, miss-first block 865. Typed tie already emits bgez with slti in delay slot, and bnez with cursor increment in delay slot. Residual cursor v1 vs target v0, count a2 vs target v1, predicate t7 vs target at, and count return move before jr rather than in delay slot. No save or profile change.",
+  "by": "manual-a87f6f06a51d4d40",
+  "created_at": 1798380786.296791,
+  "score_before": 645,
+  "score_after": 645
+ },
+ {
+  "function": "func_80009000",
+  "text": "R192 active IDO 5.3 -O2 -mips1 canonical 350 reverified. Exact 80008FBC declaration of 16 two-word records fixes the inherited scalar-pointer bounds and ties 350. Using literal 16 for the only all-miss return also ties; comparison against count !=16 instead of <16 scores 840, combined with literal return 985. The cursor starts at first row, increments only on miss and forms one-past after the last miss with no dereference. Native key test and two ordered stores on success preserved. No source/profile change.",
+  "by": "manual-ac3ef433be754167",
+  "created_at": 1798388796.851222,
+  "score_before": 645,
+  "score_after": 645
+ },
+ {
+  "function": "func_80009000",
+  "text": "R243 active IDO 5.3 -O2 -mips1 canonical and bounded typed reference both 350, byte-identical raw results. Matched 80008FBC proves 16 signed two-word entries across linked 0x80 bytes. Count-first comma for initializer and post-miss cursor advance scores 3340 because compiler expands the loop (26 inserted rows). The source reads one signed key per attempt, stores key then value only on hit and returns 0, and all misses form only a one-past pointer and return 16. No source/profile change.",
+  "by": "manual-605a97985c854d56",
+  "created_at": 1798516167.200412,
+  "score_before": 645,
+  "score_after": 645
+ },
+ {
+  "function": "func_80009000",
+  "text": "R303 type-only source fidelity correction. Use the 16-entry signed key/value record type from exact initializer 80008FBC and saved lookup 8000903C. Native reads a signed key and tests bgez, stores both words in order on success, keeps the same count and can form a one-past pointer only on the final miss. All 11 mapped direct callers pass fixed small positive keys, and the unchanged signed key formal accepts every s32 value. Active IDO 5.3 -O2 -mips1 score350 and all 16 linked rows and digest 48ee2e437294dc3c identical. No change to compiler profile or residual register allocation.\n(The best attempt is now C that does what the game does, score 350: the lower-scoring C before it doesn't.)",
+  "by": "manual-75311980a76e4c4f",
+  "created_at": 1798532866.811211,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:27627286de5c55cabf68b66e6a94acf151ae3b7dbc66311067dce43bb669d954"
  }
 ]
