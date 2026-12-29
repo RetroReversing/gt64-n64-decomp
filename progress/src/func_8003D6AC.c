@@ -40,7 +40,7 @@ typedef struct {
     s16 field212;
     u8 pad214[0xAC];
     f64 field2C0;
-    union { f64 value; struct { f32 high, low; } half; } field2C8;
+    f64 field2C8;
     u8 pad2D0[0x8];
     Position positions[8];
     u8 pad398[0x4];
@@ -62,8 +62,6 @@ void func_8003D600(void *);
 
 void func_8003D6AC(SceneGroup *group) {
     s16 index;
-    Position *point;
-    s32 offset;
 
     func_8003D600(&group->first);
     func_8003D600(&group->second);
@@ -99,26 +97,18 @@ void func_8003D6AC(SceneGroup *group) {
     group->field3D4 = 0.0f;
     group->field1AC = 0.0f;
     group->field208 = 0.0f;
-    group->field2C8.half.high = 0.0f;
-    group->field2C8.half.low = 0.0f;
-    index = 0;
-    do {
-        offset = index * sizeof(*point);
-        index++;
-        point = (Position *)((u8 *)&group->positions + offset);
-        point->x = 0.0;
-        point->y = 0.0;
-        point->z = 0.0;
-    } while (index < 8);
+    group->field2C8 = 0;
+    for (index = 0; index < 8; index++) {
+        group->positions[index].x = 0.0;
+        group->positions[index].y = 0.0;
+        group->positions[index].z = 0.0;
+    }
     group->field39C = 0.0f;
     group->field3A0 = 0.0f;
     group->field3A4 = 0.0f;
     group->field3A8 = 0.0f;
-    index = 0;
-    do {
-        offset = index * sizeof(s32);
-        index++;
-        *(s32 *)((u8 *)&group->counters + offset) = 0;
-    } while (index < 4);
+    for (index = 0; index < 4; index++) {
+        group->counters[index] = 0;
+    }
     group->renderBody = 0;
 }
