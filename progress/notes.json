@@ -11452,15 +11452,6 @@
   "score_after": 14947
  },
  {
-  "function": "func_800201F8",
-  "text": "Draft rewrite (clean do/while loop, f64 fields at 0x8 and 0x18 with stride 0x28, initial best 4294967296.0 = 0x41F00000, arg3 in a2/a3, arg4 on stack) scores 23496 under ido-7.1 -O2 -mips2, worse than saved best 17820. Under ido-5.3 -O2 -mips1 the same source scores 28821 (0%): the frame is 0x18 with f20/f22 pairs saved as swc1 in the target (0x10/0x14/0x8/0xC), and the draft's frame is 0x10 with sdc1. The target reloads arg4 from 0x28/0x2C(sp), the draft from 0x20/0x24. Loop: the target's loop is a7-iteration do-while with a3 wrap (if (s16)D_80114588 < a3 then a3 = 0) and a3 += 1 in the branch delay slot. The tail is 7 unrolled neighbour checks over v1-1 with wrap to (s16)D_80114588. Next step: get the prologue frame and argument spills right (f20/f22 as double locals, arg4 stack offset), then the loop wrap, before the register lifetimes.\nclean do/while source under ido-7.1 (23496) and ido-5.3 -mips1 (28821)\nno better than the saved best 17820; the frame and the arg4 stack offset differ",
-  "by": "claude-haiku-178",
-  "created_at": 1798056229.498143,
-  "score_before": 17820,
-  "score_after": 17820,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9e67a924ed1b302b424468d8381feb004b1765f0e805b299f7f31e03eb3ea853"
- },
- {
   "function": "func_8002B634",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. The saved m2c draft scores 3446 under that compiler (handoff). My plain-C rewrite (temp_s0 = D_800DB5D0, the five 0x1100/0x2200/0x4400/0x8800/0x2+1 blocks, each choosing a table entry at D_80093850 + D_80093790*8 and calling func_8000CF80 with (s32)(f64 field + k)) does NOT compile under ido-5.3: cfe reports \"Syntax Error\" on the calls in the 0x8800 block and the final block (func.c lines 53, 57, 64). The error persists with hex offsets, decimal offsets, and with the double precomputed into a local, so the cause is in that block shape, not the offsets. The earlier blocks in the same source parse. Next step: build the rewrite from the m2c draft's exact shape instead (a separate temp per block, with the call arguments written as the draft has them), and check which line the cfe error is for by removing blocks one at a time.\nido-5.3 -O2 -mips1 plain-C rewrite of the five table-call blocks\nno score: the source does not compile (cfe Syntax Error on the 0x8800 block and final block)",
   "by": "claude-haiku-179",
@@ -26020,15 +26011,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b627bb5345cd101b21446b761371b8717419ef4811da8aacc65f2cae890a2f7d"
  },
  {
-  "function": "func_800201F8",
-  "text": "Profile probe: this saved C scores 11867 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 16381 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305380.351936,
-  "score_before": 16381,
-  "score_after": 11867,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9e67a924ed1b302b424468d8381feb004b1765f0e805b299f7f31e03eb3ea853"
- },
- {
   "function": "func_801BB314",
   "text": "Profile probe: the attempt kept under another profile scores 3671 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 10276 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -33558,14 +33540,6 @@
   "score_after": 617
  },
  {
-  "function": "func_800201F8",
-  "text": "Generic nearest-track diagnostic /tmp/gt64-800201F8-native-diagnostic.c scores 2945 vs same-profile saved 15420 under IDO 5.3 O2 MIPS I (historical 14685). Uses matched caller ABI s16(s16*, f64, f64), native f64 coordinates at record +8/+0x18 with stride 0x28, 2^32 initial neighbor threshold, seven forward and seven backward checks, and a one-step wrapped index update only if a neighbor improves on current distance. 121 register, 6 extra, 4 missing and 5 opcode differences. Native 80020140 scans first-word sentinel to set inclusive last; 80025530 passes runtime track pointer through 8000BF00. No save: track extent and termination, initial index validity, and exceptional FP behavior not yet proved. No profile change; payload opaque.",
-  "by": "manual-f61dc5cb0cdb4d7d",
-  "created_at": 1798380595.788807,
-  "score_before": 14685,
-  "score_after": 14685
- },
- {
   "function": "func_80017A9C",
   "text": "R154 active IDO 5.3 O2 MIPS I baseline 573. Signed-remainder gate written as unsigned low-three bits then subtract 8 only for negative/nonzero frame, plus explicit RNG-call-before-tick-read and binary64 delta staging, scores 528. RNG/FP staging alone 603. The 528 disassembly aligns the RNG unsigned add/masks, signed delta conversion, binary64 divide/add, f32 publication and fresh widened ordered clamps. Frame grows 0x40 to 0x68. Lower-score source retains invalid D_80093850 cross-unit indexing and was withheld. Corrected C89 combined variant uses the distinct 249\u00d78-byte D_800941C8 table (actual selected base rows 30/33 plus locale), scores 1468. The initial typed variant failed because its declaration followed a statement; moving it to function scope fixed compilation. Complete indirect locale and score slot domains remain unproved. Generic gameplay only; renderer payloads opaque. No save/profile change.",
   "by": "manual-6f0cb80b11254b5e",
@@ -36985,22 +36959,6 @@
   "created_at": 1798401697.394642,
   "score_before": 7819,
   "score_after": 7819
- },
- {
-  "function": "func_800201F8",
-  "text": "R251 active IDO 5.3 -O2 -mips1 baseline 14685, prior native typed reference 2945 reverified. Forward do/while with explicit native count advancement, backward six advance-before-FP samples and final seventh without decrement, with staged x-square before z subtraction scores 3475. Preserves binary64 arithmetic, strict comparison, 2^32 initial threshold, wrapped one-step publication and 14 neighbors at source. Diagnostic only. 80020140 initializes best index -1 and retains it if no record qualifies, and lifetimes/initial index for both native 800206B0 and 8001EB28 routes remain unproved. No source/profile change.",
-  "by": "manual-d6e06424eefa4cd7",
-  "created_at": 1798401700.56986,
-  "score_before": 14685,
-  "score_after": 14685
- },
- {
-  "function": "func_800201F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-d6e06424eefa4cd7",
-  "created_at": 1798401700.727737,
-  "score_before": 14685,
-  "score_after": 14685
  },
  {
   "function": "func_8000ECC4",
@@ -42914,5 +42872,47 @@
   "created_at": 1798515622.332788,
   "score_before": 2725,
   "score_after": 2725
+ },
+ {
+  "function": "func_800201F8",
+  "text": "Draft rewrite (clean do/while loop, f64 fields at 0x8 and 0x18 with stride 0x28, initial best 4294967296.0 = 0x41F00000, arg3 in a2/a3, arg4 on stack) scores 23496 under ido-7.1 -O2 -mips2, worse than saved best 17820. Under ido-5.3 -O2 -mips1 the same source scores 28821 (0%): the frame is 0x18 with f20/f22 pairs saved as swc1 in the target (0x10/0x14/0x8/0xC), and the draft's frame is 0x10 with sdc1. The target reloads arg4 from 0x28/0x2C(sp), the draft from 0x20/0x24. Loop: the target's loop is a7-iteration do-while with a3 wrap (if (s16)D_80114588 < a3 then a3 = 0) and a3 += 1 in the branch delay slot. The tail is 7 unrolled neighbour checks over v1-1 with wrap to (s16)D_80114588. Next step: get the prologue frame and argument spills right (f20/f22 as double locals, arg4 stack offset), then the loop wrap, before the register lifetimes.\nclean do/while source under ido-7.1 (23496) and ido-5.3 -mips1 (28821)\nno better than the saved best 17820; the frame and the arg4 stack offset differ",
+  "by": "claude-haiku-178",
+  "created_at": 1798056229.498143,
+  "score_before": 17820,
+  "score_after": 17820,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9e67a924ed1b302b424468d8381feb004b1765f0e805b299f7f31e03eb3ea853"
+ },
+ {
+  "function": "func_800201F8",
+  "text": "Profile probe: this saved C scores 11867 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 16381 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305380.351936,
+  "score_before": 16381,
+  "score_after": 11867,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9e67a924ed1b302b424468d8381feb004b1765f0e805b299f7f31e03eb3ea853"
+ },
+ {
+  "function": "func_800201F8",
+  "text": "Generic nearest-track diagnostic /tmp/gt64-800201F8-native-diagnostic.c scores 2945 vs same-profile saved 15420 under IDO 5.3 O2 MIPS I (historical 14685). Uses matched caller ABI s16(s16*, f64, f64), native f64 coordinates at record +8/+0x18 with stride 0x28, 2^32 initial neighbor threshold, seven forward and seven backward checks, and a one-step wrapped index update only if a neighbor improves on current distance. 121 register, 6 extra, 4 missing and 5 opcode differences. Native 80020140 scans first-word sentinel to set inclusive last; 80025530 passes runtime track pointer through 8000BF00. No save: track extent and termination, initial index validity, and exceptional FP behavior not yet proved. No profile change; payload opaque.",
+  "by": "manual-f61dc5cb0cdb4d7d",
+  "created_at": 1798380595.788807,
+  "score_before": 14685,
+  "score_after": 14685
+ },
+ {
+  "function": "func_800201F8",
+  "text": "R251 active IDO 5.3 -O2 -mips1 baseline 14685, prior native typed reference 2945 reverified. Forward do/while with explicit native count advancement, backward six advance-before-FP samples and final seventh without decrement, with staged x-square before z subtraction scores 3475. Preserves binary64 arithmetic, strict comparison, 2^32 initial threshold, wrapped one-step publication and 14 neighbors at source. Diagnostic only. 80020140 initializes best index -1 and retains it if no record qualifies, and lifetimes/initial index for both native 800206B0 and 8001EB28 routes remain unproved. No source/profile change.",
+  "by": "manual-d6e06424eefa4cd7",
+  "created_at": 1798401700.56986,
+  "score_before": 14685,
+  "score_after": 14685
+ },
+ {
+  "function": "func_800201F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-d6e06424eefa4cd7",
+  "created_at": 1798401700.727737,
+  "score_before": 14685,
+  "score_after": 14685
  }
 ]
