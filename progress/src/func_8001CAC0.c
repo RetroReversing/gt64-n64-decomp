@@ -55,9 +55,9 @@ void func_8001CAC0(void) {
         D_800DB5D0->update = func_8001CA20;
     }
     {
-        s32 flags = D_8015FC30;
+        s32 bit = D_8015FC30 >> (D_800DB5D0->index - 1);
 
-        if ((flags >> (D_800DB5D0->index - 1)) & 1) {
+        if (bit & 1) {
             D_800DB5D0->update = func_8001C864;
         }
     }
