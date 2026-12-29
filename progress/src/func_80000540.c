@@ -1,0 +1,157 @@
+void func_80000930(void);
+void func_800019B8(void);
+void func_800024A0(void);
+void func_80007470(s32, u8);
+void func_800086E0(void);
+void func_8000C480(void);
+void osCreateMesgQueue(void *, s32, s32);
+s32 func_800009DC(void);
+s32 func_80000E18(void);
+s32 func_80001280(void);
+s32 func_8000152C(void);
+s32 func_80007944(void *, void *, s32);
+s32 func_80007F60(void);
+s32 func_800081F0(void);
+s32 func_80008500(void);
+s32 func_80008F10(void);
+s32 func_80041D70(void);
+s32 osRecvMesg(void *, s16 **, s32);
+s32 osSendMesg(void *, s16 *, s32);
+
+typedef struct {
+    char s[9];
+} Name9;
+
+typedef struct {
+    u8 pad00[0xE];
+    Name9 name;
+} ThreadInfo;
+
+typedef struct {
+    u32 w[6];
+} MesgQueue;
+
+extern s32 D_800664F0;
+extern s32 D_800DB240;
+extern s16 D_800DB244;
+extern u16 D_800DB246;
+extern u16 D_800DB248;
+extern u16 D_800DB24A;
+extern u8 D_800DB24C;
+extern u8 D_800DB24D;
+extern u8 D_800DB24E;
+extern s16 D_800DB3D8;
+extern s32 D_800DB3E0;
+extern s32 D_800DB3F8;
+extern u8 D_800DB418;
+extern s32 (**D_800DB5D0)(void);
+extern s32 (*D_800E8810)(void);
+extern s32 D_800F1318;
+extern u16 D_800F131C;
+extern u16 D_800F1414;
+extern u16 D_800F141C;
+extern s32 D_800F57D8;
+extern u8 D_8011A594;
+extern u8 D_8011A595;
+
+void func_80000540(s32 arg0) {
+    s16 spA6;
+    s16 *spA0;
+    ThreadInfo sp88;
+    MesgQueue sp70;
+    s32 sp50[8];
+
+    static s32 D_800664F0;
+    D_800F1318 = 0;
+    spA0 = NULL;
+    D_800DB240 = 0;
+    func_80007470(2, 1U);
+    D_800DB244 = 0;
+    sp88.name = *(Name9 *)"Mainloop";
+    func_80007944(&sp88, &sp70, 1);
+    func_800019B8();
+    D_800DB3D8 = 0;
+    func_80041D70();
+    func_800086E0();
+    func_80008500();
+    osCreateMesgQueue(&sp70, (s32)sp50, 8);
+    osCreateMesgQueue(&D_800DB3E0, (s32)&D_800DB3F8, 1);
+    func_800024A0();
+    D_800DB24C = 0xF0;
+    D_800DB24D = 0;
+    D_800DB24E = 1;
+    D_8011A594 = 0;
+
+    if (D_800DB24E != 0) {
+        do {
+            osRecvMesg(&sp70, &spA0, 1);
+            D_800DB246 += 1;
+            D_800DB248 -= 1;
+            D_800DB240 += 1;
+            func_80007F60();
+            D_800DB24A = D_800F131C;
+            D_800F131C = 0;
+            if ((D_800DB24C == 0xF0) || ((D_800DB24C != 0xF0) && (D_800F141C & 0x2000))) {
+                D_800DB418 = 2;
+                D_800DB5D0 = &D_800E8810;
+                (*D_800DB5D0)();
+                if ((D_800DB24D & 0xC) != 0xC) {
+                    func_800081F0();
+                    if (!(D_8011A595 & 0x80)) {
+                        D_8011A594 ^= 1;
+                    }
+                    func_80008F10();
+                    func_80001280();
+                    if (D_800F1414 & 0x1000) {
+                        D_800DB24C = 4;
+                        D_800DB418 = 0;
+                        func_80000930();
+                    }
+                    D_8011A595 = D_8011A594 | 0x80;
+                } else {
+                    func_8000152C();
+                    D_8011A595 |= 0x80;
+                }
+            } else {
+                if (D_800F1414 & 0x1000) {
+                    D_800DB24C = 0xF0;
+                        }
+                if (D_800F1414 & 0x8000) {
+                    switch (D_800DB24C) {
+                    case 1:
+                        D_800DB24C = 2;
+                                    break;
+                    case 2:
+                        D_800DB24C = 3;
+                        func_8000C480();
+                                    break;
+                    case 3:
+                        D_800DB24C = 1;
+                                    break;
+                    case 4:
+                        D_800DB24C = 1;
+                                    break;
+                    }
+                }
+                switch (D_800DB24C) {
+                case 3:
+                case 4:
+                    break;
+                default:
+                    D_800DB24C = 0xF0;
+                    break;
+                case 1:
+                    func_80000E18();
+                    break;
+                case 2:
+                    func_800009DC();
+                    D_8011A595 |= 0x80;
+                    break;
+                }
+            }
+            D_800664F0/* static */ += 1;
+            spA6 = *spA0;
+            osSendMesg(&D_800F57D8, &spA6, 1);
+        } while (D_800DB24E != 0);
+    }
+}
