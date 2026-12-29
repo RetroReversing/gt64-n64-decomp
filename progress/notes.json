@@ -3155,15 +3155,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:924e6bb3e238a2c807eddad4d4cb0a521bd359017c0c56c43ddec5d531ceb8fa"
  },
  {
-  "function": "func_8000152C",
-  "text": "Profile probe: this saved C scores 595 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949991.5107179,
-  "score_before": 1250,
-  "score_after": 595,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0e428e345e9c767f9e3c33e63117a06c1b2d9538df152450feee05a61c0043ed"
- },
- {
   "function": "func_800423F0",
   "text": "Profile probe: this saved C scores 980 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8226,15 +8217,6 @@
   "score_before": 1350,
   "score_after": 1350,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ad951bd1db068d521d3c93497d528301368c7ba6ac798082cda8ddfea2556801"
- },
- {
-  "function": "func_8000152C",
-  "text": "Not matched. Best saved draft (m2c, 1250; 595 under ido-7.1 or ido-5.3 -mips1) differs in loop shape. Best C so far (score 1385, rev 0e4089dbc7c3af843c0a): p=D_800DB5D8; D_800DB5D0=p; if(p!=0xFFFF) do{ if(*(u32*)(p+0x10)>=0xF000U){(*(void(**)(void))p)(); p=D_800DB5D0;} next=*(char**)(p+4); D_800DB5D0=next; p=next;} while(next!=0xFFFF). Remaining diff: ido emits bnel with the call inline; target uses bnez skip-over-call with the function pointer loaded (lw t9,0(s0)) before jalr; target keeps temp in $t8 and sentinel 0xFFFF in $s3 across the loop (ours puts temp in $v0). Tried: do-while with m2c temps (1675), while-loop (1385), do-while with next (1385). Next step (untested): load the function pointer into a local void(*fn)(void) before the if, and hold the sentinel in a local s32 end = 0xFFFF.\ndo-while with next temp and if-guard outside the loop\nscore 1385, no improvement over the while-loop version",
-  "by": "claude-haiku-178",
-  "created_at": 1798045443.396724,
-  "score_before": 1250,
-  "score_after": 1250,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0e428e345e9c767f9e3c33e63117a06c1b2d9538df152450feee05a61c0043ed"
  },
  {
   "function": "func_8003654C",
@@ -28416,15 +28398,6 @@
   "score_after": 700
  },
  {
-  "function": "func_8000152C",
-  "text": "Saved 595\u2192445 via line-layout family, then 235 by comparing D_800DB5D0 after writing it, preserving the target initial sentinel branch. Target differs in one prologue address order and five pointer/register rows. All-family pass scored 172 children with no gain at 445; no additional search from 235.",
-  "by": "manual-7305eef546464f8d",
-  "created_at": 1798327028.603206,
-  "score_before": 445,
-  "score_after": 235,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0e428e345e9c767f9e3c33e63117a06c1b2d9538df152450feee05a61c0043ed"
- },
- {
   "function": "func_8002C480",
   "text": "Saved 250 -> 85 by stored_global_readback plus a meaningful pointer local, and corrected func_80042480 to three arguments: target callee uses incoming a0-a2, does not read incoming a3, and caller forms a3 only after call. Proof chain reached 55 with four nested do-while fences, not submitted. Remaining 85: 11 register and 3 scheduling differences, notably global address v1 vs a0 and call constants scheduled differently.",
   "by": "manual-f3da2f9053da4237",
@@ -31455,15 +31428,6 @@
   "score_after": 1605
  },
  {
-  "function": "func_8000152C",
-  "text": "Saved 235 to 20 to 5, attempts 395136999776 and 395136999778, active IDO 5.3 -O2 -mips1. Publish root first, then read the global to initialize local traversal pointer. Chaining the next-link publication and local advancement retains the target t8 next register and s0 delay-slot move. All 37 instructions align except reversed operands on one commutative back-edge bne, target s3,t8 versus candidate t8,s3. Sentinel-left source spelling is preserved in saved candidate. Typed global-slot variants, declaration controls, explicit break, and -g3 controls regressed.",
-  "by": "manual-9382d9c6d5a941c0",
-  "created_at": 1798345876.22848,
-  "score_before": 235,
-  "score_after": 5,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0e428e345e9c767f9e3c33e63117a06c1b2d9538df152450feee05a61c0043ed"
- },
- {
   "function": "func_80041888",
   "text": "Saved 2085\u21921023, attempt 395136999780. Active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Middle transform input is native f64 payload+0x10 narrowed to f32, previously a load of only f32 payload+0x14. Captured original published child before grandchild replaces global, typed the fixed matrix and x/y/z output addresses, preserved signed count conversion via f32 before multiplication, exact f64 4.5 division and two child byte decrements. The byte view for signed offset starts in the complete child object before advancing to +0x120. Raw operand/ABI correction 1582, typed direct global child capture 1095, absolute child-byte anchor 1312, chained child and payload-relative offset 1022 diagnostic (candidate instead uses the complete-child view). Tail preserves verified 0DEA8(u8) and BB70(s16). Residual compiled 147 versus target 145, frame 0x48 versus 0x40, native early child payload address vs compiler consuming parent+0x17C, and the final s16 argument conversion. No profile change.",
   "by": "manual-3bd7e96e3faf4cf6",
@@ -31506,14 +31470,6 @@
   "created_at": 1798346337.248082,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_8000152C",
-  "text": "Final active-profile control reverified 5. Eight full-width unsigned sentinel comparisons and equivalent subtraction/XOR zero-test forms scored 385 to 855. Keep pointer comparison and chained publication; integer forms disturb otherwise exact code. One swapped commutative back-edge bne operand pair remains.",
-  "by": "manual-99484e7137ef489c",
-  "created_at": 1798346352.804082,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_80036CA4",
@@ -38635,14 +38591,6 @@
   "score_after": 267
  },
  {
-  "function": "func_8000152C",
-  "text": "R188 active IDO 5.3 -O2 -mips1 canonical 5 and one token-identical backedge layout also 5. Introduce newline after sentinel-left != operator only, keeping chained publication and closing-loop brace on their original lines. Distinct from R177 same-line chain/backedge and assignment inside comparison controls. No changed M2C_FIELD expansion, sentinel predicate or state updates. Still only operand order on the final branch. No save/profile change.",
-  "by": "manual-f981ea59fe6544ec",
-  "created_at": 1798390663.626178,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "func_8002DDF0",
   "text": "R214 active IDO 5.3 -O2 -mips1 baseline 80, 16 FP register rows. Narrow the genuine f64 signZero only to its three comparisons and cosine argument: 82, two additional frame adjustments. Combining the f32 cosine call and 1.0f complement into one assignment ties 80 with the same rows, and paired with narrow zero scope scores 82. All 76 instructions, order and precision of comparisons, argument division/scaling/narrowing, cosine, f32 complement, widened sum and sequential products preserved. No source or profile change.",
   "by": "manual-fd4fbbea1e13457c",
@@ -40325,14 +40273,6 @@
   "created_at": 1798517141.923998,
   "score_before": 25352,
   "score_after": 25352
- },
- {
-  "function": "func_8000152C",
-  "text": "R249 active IDO 5.3 -O2 -mips1 canonical5, same pointer-type negated equality at the do-while backedge scores5 with byte-identical raw result. Predicate preserves pointer conversion, chained next publication and evaluation count. No historical official attempt or profile trial used that pointer negated equality. Remaining one row is native bne sentinel s3 then next t8 versus emitted t8 then s3; no source/profile save.",
-  "by": "manual-5684ee1f585f4561",
-  "created_at": 1798517464.655784,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_80018FA8",
@@ -42198,5 +42138,65 @@
   "created_at": 1798392158.095015,
   "score_before": 2,
   "score_after": 2
+ },
+ {
+  "function": "func_8000152C",
+  "text": "Profile probe: this saved C scores 595 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949991.5107179,
+  "score_before": 1250,
+  "score_after": 595,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0e428e345e9c767f9e3c33e63117a06c1b2d9538df152450feee05a61c0043ed"
+ },
+ {
+  "function": "func_8000152C",
+  "text": "Not matched. Best saved draft (m2c, 1250; 595 under ido-7.1 or ido-5.3 -mips1) differs in loop shape. Best C so far (score 1385, rev 0e4089dbc7c3af843c0a): p=D_800DB5D8; D_800DB5D0=p; if(p!=0xFFFF) do{ if(*(u32*)(p+0x10)>=0xF000U){(*(void(**)(void))p)(); p=D_800DB5D0;} next=*(char**)(p+4); D_800DB5D0=next; p=next;} while(next!=0xFFFF). Remaining diff: ido emits bnel with the call inline; target uses bnez skip-over-call with the function pointer loaded (lw t9,0(s0)) before jalr; target keeps temp in $t8 and sentinel 0xFFFF in $s3 across the loop (ours puts temp in $v0). Tried: do-while with m2c temps (1675), while-loop (1385), do-while with next (1385). Next step (untested): load the function pointer into a local void(*fn)(void) before the if, and hold the sentinel in a local s32 end = 0xFFFF.\ndo-while with next temp and if-guard outside the loop\nscore 1385, no improvement over the while-loop version",
+  "by": "claude-haiku-178",
+  "created_at": 1798045443.396724,
+  "score_before": 1250,
+  "score_after": 1250,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0e428e345e9c767f9e3c33e63117a06c1b2d9538df152450feee05a61c0043ed"
+ },
+ {
+  "function": "func_8000152C",
+  "text": "Saved 595\u2192445 via line-layout family, then 235 by comparing D_800DB5D0 after writing it, preserving the target initial sentinel branch. Target differs in one prologue address order and five pointer/register rows. All-family pass scored 172 children with no gain at 445; no additional search from 235.",
+  "by": "manual-7305eef546464f8d",
+  "created_at": 1798327028.603206,
+  "score_before": 445,
+  "score_after": 235,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0e428e345e9c767f9e3c33e63117a06c1b2d9538df152450feee05a61c0043ed"
+ },
+ {
+  "function": "func_8000152C",
+  "text": "Saved 235 to 20 to 5, attempts 395136999776 and 395136999778, active IDO 5.3 -O2 -mips1. Publish root first, then read the global to initialize local traversal pointer. Chaining the next-link publication and local advancement retains the target t8 next register and s0 delay-slot move. All 37 instructions align except reversed operands on one commutative back-edge bne, target s3,t8 versus candidate t8,s3. Sentinel-left source spelling is preserved in saved candidate. Typed global-slot variants, declaration controls, explicit break, and -g3 controls regressed.",
+  "by": "manual-9382d9c6d5a941c0",
+  "created_at": 1798345876.22848,
+  "score_before": 235,
+  "score_after": 5,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0e428e345e9c767f9e3c33e63117a06c1b2d9538df152450feee05a61c0043ed"
+ },
+ {
+  "function": "func_8000152C",
+  "text": "Final active-profile control reverified 5. Eight full-width unsigned sentinel comparisons and equivalent subtraction/XOR zero-test forms scored 385 to 855. Keep pointer comparison and chained publication; integer forms disturb otherwise exact code. One swapped commutative back-edge bne operand pair remains.",
+  "by": "manual-99484e7137ef489c",
+  "created_at": 1798346352.804082,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8000152C",
+  "text": "R188 active IDO 5.3 -O2 -mips1 canonical 5 and one token-identical backedge layout also 5. Introduce newline after sentinel-left != operator only, keeping chained publication and closing-loop brace on their original lines. Distinct from R177 same-line chain/backedge and assignment inside comparison controls. No changed M2C_FIELD expansion, sentinel predicate or state updates. Still only operand order on the final branch. No save/profile change.",
+  "by": "manual-f981ea59fe6544ec",
+  "created_at": 1798390663.626178,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8000152C",
+  "text": "R249 active IDO 5.3 -O2 -mips1 canonical5, same pointer-type negated equality at the do-while backedge scores5 with byte-identical raw result. Predicate preserves pointer conversion, chained next publication and evaluation count. No historical official attempt or profile trial used that pointer negated equality. Remaining one row is native bne sentinel s3 then next t8 versus emitted t8 then s3; no source/profile save.",
+  "by": "manual-5684ee1f585f4561",
+  "created_at": 1798517464.655784,
+  "score_before": 5,
+  "score_after": 5
  }
 ]
