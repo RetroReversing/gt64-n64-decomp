@@ -9,8 +9,6 @@ extern void func_8001B510(void);
 extern void func_8002B1B4(void);
 
 void func_8001B6BC(void) {
-    u16 idx;
-
     D_800DB5D4 = *(u8 **)(D_800DB5D0 + 0xC);
     func_80015548();
     *(u16 *)(D_800DB5D0 + 0x15A) = *(u16 *)(D_800DB5D4 + 0x16A);
@@ -24,8 +22,11 @@ void func_8001B6BC(void) {
         D_8015FC30 |= 0x4000;
         *(void (**)(void))D_800DB5D0 = func_8001AC8C;
     }
-    idx = *(u16 *)(D_800DB5D0 + 0x22);
-    if (((s32)D_8015FC30 >> (idx - 1)) & 1) {
-        *(void (**)(void))D_800DB5D0 = func_8001B510;
+    {
+        s32 bit = D_8015FC30 >> (*(u16 *)(D_800DB5D0 + 0x22) - 1);
+
+        if (bit & 1) {
+            *(void (**)(void))D_800DB5D0 = func_8001B510;
+        }
     }
 }
