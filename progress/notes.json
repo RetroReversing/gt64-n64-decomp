@@ -6557,15 +6557,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d9b8f0edd84b54e0693e4a3b2175e1e9c8c7b406ce9d28b4c0a3c69e52e7150d"
  },
  {
-  "function": "func_80023E88",
-  "text": "Profile probe: this saved C scores 6435 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 15090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950162.376283,
-  "score_before": 15090,
-  "score_after": 6435,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f635f8b90864a25f33edba71438a43aae11c3fd2504058ccf3b69ad962ffc100"
- },
- {
   "function": "func_800358D0",
   "text": "Profile probe: this saved C scores 8211 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 13948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11880,15 +11871,6 @@
   "score_before": 15270,
   "score_after": 9313,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7cd7bbd4716e6425126d64f2a602245a195f2eff87a3b79dbf714db72204d3e3"
- },
- {
-  "function": "func_80023E88",
-  "text": "Not matched. Compiler profile matters: under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the profile this function's neighbours use), score went 6455 -> 6275 -> 5200 -> 4610 -> 3980 (84.5%) with these changes to the m2c draft: (1) D_80162268 is an f32 array, not f64 (target does one lwc1 then cvt.d.s); (2) stage D_80162268[temp_a3] in a local f32 before the D_800AADE8 use; (3) array entries read as u16 (`*(u16 *)(temp_a2 + off)`, target uses lhu), not s32; (4) loop indices var_v0/var_v0_2 are s32 (target uses addiu -1, not ori 0xffff). The best source is the ido-5.3 version above; the candidate saved here (revision 0341f19da8041121c575) is that source judged under mips2, scoring 12945, so it is not the best under the function's own judge. Remaining diff under ido-5.3: regalloc ($t1/$t6/$t7 and $f2 vs ours $t2/$v1 and $f0/$f12), frame (target 0x20, ours 0x28), loop shape (target has bne $a3,$t5 where ours has beq/b .L130), and the call area (target mfc1 $a2,$f10; ours loads $a1 from D_800AAE00).",
-  "by": "claude-haiku-178",
-  "created_at": 1798055800.147106,
-  "score_before": 15090,
-  "score_after": 12945,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f635f8b90864a25f33edba71438a43aae11c3fd2504058ccf3b69ad962ffc100"
  },
  {
   "function": "func_800358D0",
@@ -19929,15 +19911,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8f40da089a4c609d1d6fb03418c8809f90d1b2ea544bbe5dec015479572ef683"
  },
  {
-  "function": "func_80023E88",
-  "text": "Profile probe: this saved C scores 3980 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 12945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127584.045835,
-  "score_before": 12945,
-  "score_after": 3980,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f635f8b90864a25f33edba71438a43aae11c3fd2504058ccf3b69ad962ffc100"
- },
- {
   "function": "func_80025F14",
   "text": "Profile probe: this saved C scores 11251 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 18699 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -27407,15 +27380,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a30a0c1cdd45c0df7f1a9f2a3491fd066a0a3ec664c00e438ccbd92a284f76ed"
  },
  {
-  "function": "func_80023E88",
-  "text": "Profile probe: the attempt kept under another profile scores 3980 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 12315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305324.50618,
-  "score_before": 12315,
-  "score_after": 3980,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f635f8b90864a25f33edba71438a43aae11c3fd2504058ccf3b69ad962ffc100"
- },
- {
   "function": "func_8000E238",
   "text": "Profile probe: this saved C scores 2445 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 8490 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -33450,14 +33414,6 @@
   "score_after": 1835
  },
  {
-  "function": "func_80023E88",
-  "text": "Ordinary UI motion diagnostic only, IDO 5.3 O2 MIPS I: saved source currently scores 5134 (historical 4190 was O3); target-backed correction scores 1785. Corrected first search loop repeats until two iterations, removes extra OR from native 0<=angle<=D_800AAE08 predicate, fixes 8000CF80 to native five-argument s32,s32,s32,u16,s16 ABI and 80042480 to matched three-s16 ABI. Source /tmp/gt64-80023E88-corrected.c. No save: table index extents and float-to-s32 conversion domain unproved; inherited source also retains signed arithmetic assumptions. Remaining 145 register rows, 2 opcode, 5 extra. Opaque text data not inspected, no profile change.",
-  "by": "manual-235d8e968898442e",
-  "created_at": 1798357549.641716,
-  "score_before": 4190,
-  "score_after": 4190
- },
- {
   "function": "func_8000D184",
   "text": "No save: pointer_byte_step_all rule scored 2670 vs inherited 3255; independently staged N64 u32 byte-address loop and wrapping state/color arithmetic also scored 2670. Target advances four command-address cursors by 0x60 bytes over eight iterations, ending last cursor at D_8015F5C0; inherited M2C_UNK* increments scale by four and never reach target endpoint. D_8015F22C is initialized from 8000CA9C task+0x68, but actual task buffer allocation/capacity remains unproved; keeping diagnostic pending it. Target/candidate output instructions otherwise differ chiefly in register allocation. No profile change.",
   "by": "manual-0ac4b0e439ca4dec",
@@ -36955,14 +36911,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80023E88",
-  "text": "R199 diagnostic only: native 80024254 subu stores timer minus unsigned frame delta, then lw and signed bgtz at 8002426C. Replacing signed C subtraction in prior corrected 1785 source with u32 subtraction followed by target s32 conversion ties 1785 under active IDO 5.3 O2 MIPS I. /tmp/gt64-terra2-80023E88-wrap.c. No save; table index and float conversion domains remain open.",
-  "by": "manual-14f1034c73294dc1",
-  "created_at": 1798386073.750106,
-  "score_before": 4190,
-  "score_after": 4190
- },
- {
   "function": "func_8001653C",
   "text": "R184 active IDO 5.3 -O2 -mips1 canonical 45 verified. Shared double difference local reused across the two axes with separate squares scores 1170. Shared local with in-place sum scores 435. Local for the first difference while keeping the second squared in place scores 1210. All preserve operand polarity, separate double squares, f32 radius product and ordered comparison, along with unmodified callback and store order. R134 separately tested independent deltas, inline squared differences and assignment spellings; these are different shared-carrier controls. No source or profile change.",
   "by": "manual-05c738a291044cdc",
@@ -38512,14 +38460,6 @@
   "score_after": 505
  },
  {
-  "function": "func_80023E88",
-  "text": "R385 isolated matched func_80042480 s16(s16,s16,s16) declaration ties live 4190 under IDO 5.3 -O2 -mips1; all three existing literal arguments fit and return is unused. Same mismatch categories. Previously recorded 1785 diagnostic combined this with loop, FP and other helper corrections. Inherited table/FP domains remain unproved. No save.",
-  "by": "manual-50697fd5931d472a",
-  "created_at": 1798392844.943366,
-  "score_before": 4190,
-  "score_after": 4190
- },
- {
   "function": "func_80032E94",
   "text": "R224 IDO5.3 -O2 -mips1 official 322 to 310, attempt 395137000070. Reordered uninitialized local declarations only; all C expressions and access ordering unchanged. Full diff confirms the two reordered rows are one register shift moving across table-base addiu; emitted memory and guRandom-call order agrees with native. Frame now matches 0x20; remaining 50 register rows. Direct track writers and 8-row table metadata were audited in R143, but first-use dominance and indirect writes to track/entry remain inherited unproved bounds assumptions. No scaffolding or profile change.",
   "by": "manual-ea9c59e88e7e4748",
@@ -39038,14 +38978,6 @@
   "score_before": 1405,
   "score_after": 1260,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f95a753f56ae51afedfad8f72a4111e3adc772a2c5543ab352076bd88a2b52b"
- },
- {
-  "function": "func_80023E88",
-  "text": "R398 isolated native first search-loop backedge counter != 2 (saved == 2) scores 4380 vs live 4190 under IDO 5.3 -O2 -mips1. Prior full control-flow and ABI reconstruction scores 1785. Inherited table/FP/helper defects remain; no save.",
-  "by": "manual-e66a3895188248a1",
-  "created_at": 1798395789.295289,
-  "score_before": 4190,
-  "score_after": 4190
  },
  {
   "function": "func_801B1708",
@@ -42914,5 +42846,73 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd821e1ccca2f5ee6bcf73de60d341ae3ec8f822bf5c42e7ef1aba66ab625b4e"
+ },
+ {
+  "function": "func_80023E88",
+  "text": "Profile probe: this saved C scores 6435 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 15090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950162.376283,
+  "score_before": 15090,
+  "score_after": 6435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f635f8b90864a25f33edba71438a43aae11c3fd2504058ccf3b69ad962ffc100"
+ },
+ {
+  "function": "func_80023E88",
+  "text": "Not matched. Compiler profile matters: under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the profile this function's neighbours use), score went 6455 -> 6275 -> 5200 -> 4610 -> 3980 (84.5%) with these changes to the m2c draft: (1) D_80162268 is an f32 array, not f64 (target does one lwc1 then cvt.d.s); (2) stage D_80162268[temp_a3] in a local f32 before the D_800AADE8 use; (3) array entries read as u16 (`*(u16 *)(temp_a2 + off)`, target uses lhu), not s32; (4) loop indices var_v0/var_v0_2 are s32 (target uses addiu -1, not ori 0xffff). The best source is the ido-5.3 version above; the candidate saved here (revision 0341f19da8041121c575) is that source judged under mips2, scoring 12945, so it is not the best under the function's own judge. Remaining diff under ido-5.3: regalloc ($t1/$t6/$t7 and $f2 vs ours $t2/$v1 and $f0/$f12), frame (target 0x20, ours 0x28), loop shape (target has bne $a3,$t5 where ours has beq/b .L130), and the call area (target mfc1 $a2,$f10; ours loads $a1 from D_800AAE00).",
+  "by": "claude-haiku-178",
+  "created_at": 1798055800.147106,
+  "score_before": 15090,
+  "score_after": 12945,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f635f8b90864a25f33edba71438a43aae11c3fd2504058ccf3b69ad962ffc100"
+ },
+ {
+  "function": "func_80023E88",
+  "text": "Profile probe: this saved C scores 3980 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 12945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127584.045835,
+  "score_before": 12945,
+  "score_after": 3980,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f635f8b90864a25f33edba71438a43aae11c3fd2504058ccf3b69ad962ffc100"
+ },
+ {
+  "function": "func_80023E88",
+  "text": "Profile probe: the attempt kept under another profile scores 3980 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 12315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305324.50618,
+  "score_before": 12315,
+  "score_after": 3980,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f635f8b90864a25f33edba71438a43aae11c3fd2504058ccf3b69ad962ffc100"
+ },
+ {
+  "function": "func_80023E88",
+  "text": "Ordinary UI motion diagnostic only, IDO 5.3 O2 MIPS I: saved source currently scores 5134 (historical 4190 was O3); target-backed correction scores 1785. Corrected first search loop repeats until two iterations, removes extra OR from native 0<=angle<=D_800AAE08 predicate, fixes 8000CF80 to native five-argument s32,s32,s32,u16,s16 ABI and 80042480 to matched three-s16 ABI. Source /tmp/gt64-80023E88-corrected.c. No save: table index extents and float-to-s32 conversion domain unproved; inherited source also retains signed arithmetic assumptions. Remaining 145 register rows, 2 opcode, 5 extra. Opaque text data not inspected, no profile change.",
+  "by": "manual-235d8e968898442e",
+  "created_at": 1798357549.641716,
+  "score_before": 4190,
+  "score_after": 4190
+ },
+ {
+  "function": "func_80023E88",
+  "text": "R199 diagnostic only: native 80024254 subu stores timer minus unsigned frame delta, then lw and signed bgtz at 8002426C. Replacing signed C subtraction in prior corrected 1785 source with u32 subtraction followed by target s32 conversion ties 1785 under active IDO 5.3 O2 MIPS I. /tmp/gt64-terra2-80023E88-wrap.c. No save; table index and float conversion domains remain open.",
+  "by": "manual-14f1034c73294dc1",
+  "created_at": 1798386073.750106,
+  "score_before": 4190,
+  "score_after": 4190
+ },
+ {
+  "function": "func_80023E88",
+  "text": "R385 isolated matched func_80042480 s16(s16,s16,s16) declaration ties live 4190 under IDO 5.3 -O2 -mips1; all three existing literal arguments fit and return is unused. Same mismatch categories. Previously recorded 1785 diagnostic combined this with loop, FP and other helper corrections. Inherited table/FP domains remain unproved. No save.",
+  "by": "manual-50697fd5931d472a",
+  "created_at": 1798392844.943366,
+  "score_before": 4190,
+  "score_after": 4190
+ },
+ {
+  "function": "func_80023E88",
+  "text": "R398 isolated native first search-loop backedge counter != 2 (saved == 2) scores 4380 vs live 4190 under IDO 5.3 -O2 -mips1. Prior full control-flow and ABI reconstruction scores 1785. Inherited table/FP/helper defects remain; no save.",
+  "by": "manual-e66a3895188248a1",
+  "created_at": 1798395789.295289,
+  "score_before": 4190,
+  "score_after": 4190
  }
 ]
