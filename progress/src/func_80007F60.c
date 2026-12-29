@@ -57,11 +57,9 @@ void func_80007F60(void) {
         }
     }
 
-    { s32 j;
-      for (j = 0; j < 2; j++) {
-          D_800F1404[j].w0 = 0;
-          gPadPressed[j] = 0;
-          D_800F141C[j] = 0;
-      }
+    for (i = 2; i < 4; i++) {
+        D_800F13F8[i].w0 = 0;
+        menuPadPressed[i] = 0;
+        padButtonsPressed[i] = 0;
     }
 }

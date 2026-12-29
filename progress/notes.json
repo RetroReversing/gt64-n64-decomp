@@ -5548,15 +5548,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c70903dd6ecc36e36b2ca9cef13cbc763d8d68fced50cb445350b03831e16bd"
  },
  {
-  "function": "func_80007F60",
-  "text": "Profile probe: this saved C scores 7593 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 8993 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950106.871109,
-  "score_before": 8993,
-  "score_after": 7593,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b3f4d80975304b59342ff11317665c7c101773da89b3e72f2003dfa2894d089"
- },
- {
   "function": "initEndDemoCar",
   "text": "Profile probe: this saved C scores 1210 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 1735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10624,15 +10615,6 @@
   "created_at": 1798053342.425644,
   "score_before": 5996,
   "score_after": 5996
- },
- {
-  "function": "func_80007F60",
-  "text": "Best saved C scores 4957 (56.5%). Flags as three independent ifs (lo>=0x11 -> 0x100, lo<-0x10 -> |0x200, hi>=0x11 -> |0x800, hi<-0x10 -> |0x400) matches the target's branch shape; the 4-byte struct copy emits lwl/lwr as in the target; tail loop of 2 zeroing iterations is right. Remaining diff: register allocation and stack. Candidate saves s2/s3 (frame 0x18); target saves only s0/s1 (frame 0x10), keeping the 0x20/8 constants there. Tried and worse: pointer-iterator do/while (5632, 7062), old as s32 (5052), local repairs on 34a48c (best 5687), removing old local (no change). Next step: rewrite the loop bound as `for (i = 0; i < D_800F1448; i++)` without the n local, so the count is reloaded and fewer values stay live.\n(The best attempt is now C that does what the game does, score 4957: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-179",
-  "created_at": 1798053404.078364,
-  "score_before": 8993,
-  "score_after": 4957,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b3f4d80975304b59342ff11317665c7c101773da89b3e72f2003dfa2894d089"
  },
  {
   "function": "updateEventResultScreen",
@@ -18411,15 +18393,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d2067f2dd23f8d46912265d99cd4d592db44a79fbeccb49f3b6d4e38ca87ad74"
  },
  {
-  "function": "func_80007F60",
-  "text": "Profile probe: this saved C scores 3671 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4957 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127525.716352,
-  "score_before": 4957,
-  "score_after": 3671,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b3f4d80975304b59342ff11317665c7c101773da89b3e72f2003dfa2894d089"
- },
- {
   "function": "initDemoCarTimerSlot2",
   "text": "Profile probe: this saved C scores 2125 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 3030 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25446,15 +25419,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:882e65d2aec46808d8ebb23e431fadec8c51c241eeddbc9123c59a477e2cd224"
  },
  {
-  "function": "func_80007F60",
-  "text": "Profile probe: this saved C scores 3071 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4212 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304954.7454011,
-  "score_before": 4212,
-  "score_after": 3071,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b3f4d80975304b59342ff11317665c7c101773da89b3e72f2003dfa2894d089"
- },
- {
   "function": "initControllerPakSlot",
   "text": "Profile probe: this saved C scores 1994 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 3048 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30677,14 +30641,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:21da0b0b0934b1f6e4b4962ecfc740bd70921f1ecf3a0592f0dde6d690ca0c3e"
  },
  {
-  "function": "func_80007F60",
-  "text": "Saved 1978 has incorrect loop i>=n: target skips if count<=0 and iterates count records otherwise. Also target copies entry first 4 bytes then ORs flags into copied first halfword, writes input value to record+4, writes merged flags to D_800F13B8, and clears D_800F1404[0..1], not [7..8]. Corrected typed candidate with rec readback scores 3801, versus 3946 without readback; both are worse and not saved. Matched osContInit loop establishes controller count is bounded by 4. Check exact pointer-carrier scheduling and overlapping globals before followup; issue reported.",
-  "by": "manual-0b692c1cef54439a",
-  "created_at": 1798349898.853379,
-  "score_before": 1978,
-  "score_after": 1978
- },
- {
   "function": "resolveCarCollision",
   "text": "Saved and rechecked 556\u21929 under IDO 7.1 -O2 -mips1 using existing far_statement_moves and m2c_copy_chain_fold: reordered two read-only f64 inputs and reused same local, retaining all helper calls and FP operations. Nine remaining rows are the same sine input spill at target sp+0x2C versus candidate sp+0x50. Bounded spill_normalization, stack_padding, frame_copy_local_fold produced zero children; needs genuine local frame placement, avoid padding or volatile scaffold.",
   "by": "manual-4827c40c54454c74",
@@ -33165,14 +33121,6 @@
   "created_at": 1798373840.541204,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_80007F60",
-  "text": "Scoped aligned-controller diagnostic rechecked 3801 on IDO 5.3 O2 MIPS1, tying previous corrected typed candidate. Correct loop direction, four-byte copy into a shared naturally 2-byte-aligned u16/s8/s8 subobject, flags merged from copied head, final source halfword store, global flag update and two tail clears. Matched osContInit bounds count by four. Live saved 1978 is O3; active O2 saved is 2832 and earlier notes report semantic errors. Split 13F8/1404 destination and 1410/1414 halfword symbols plus source pointer validity remain unproved as aggregate allocations; keep diagnostic /tmp/gt64-80007F60-aligned-controller-diagnostic.c, no save or profile change.",
-  "by": "manual-83675cb8058548ea",
-  "created_at": 1798373902.050971,
-  "score_before": 1978,
-  "score_after": 1978
  },
  {
   "function": "func_800409CC",
@@ -41033,15 +40981,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4143866c474ed052a2193cb3c436321bdb5a8023f589747c983f97e3d253e941"
  },
  {
-  "function": "func_80007F60",
-  "text": "Cut 1978 -> 1697 -> 1255 (-723 pts, 88.9% match, saved in app, rev f9c180281d275d3886f3, exact 0x10 frame, 0 stack diffs, pure clean M2C-free C). Decisive fixes: (1) fixed broken i>=n loop to pointer-stepped do-while (p3c8 < end) with if (D_800F1448 > 0); (2) restored missing rec->w0 |= flags; before rec->w2 = ent->val; (swapped); (3) prove_chain (source_variable_reuse+stored_narrow_const_readback+typed_member_slide+truth_test_zero_compare_drop): reused flags, *p418=*p3b8 / *p3c8=*p3c0, if (flags), p3b8++; p410++;. Remaining: 113 vs 114 insns, pointer/register rotation across the 7 array bases (D_800F13E8..D_800F13C8), 81 regalloc rows, 10 operand rows.",
-  "by": "manual-0ccba3b55b8c492d",
-  "created_at": 1798561759.115263,
-  "score_before": 1978,
-  "score_after": 1255,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b3f4d80975304b59342ff11317665c7c101773da89b3e72f2003dfa2894d089"
- },
- {
   "function": "func_800345AC",
   "text": "Dropped 430 -> 415 (98.0% match, rev 5a729a41c0872c3903c6, 212/212 exact insns). Replaced block-2 var_t7 bool setup with direct if ((temp_fa1 > 0.0f) & !(var_v0)), fixing beqz $v1 and addiu $v1 regalloc in both blocks. Only 15 rows remain (7 register, 6 reordered, 1 inserted, 1 deleted): identical sltiu $v0,$v0,1; bc1f; move $v1,$zero vs move; bc1f; sltiu scheduling in both guard blocks. Tested else_zero (690), else_both (1030), tern_10 (690), one_v1 (590), both_zero_first (640), not_first (1090), ternary_bool (1155), logical_and (1420), direct_bool (1850), le_0 (2060).",
   "by": "manual-8697b9f2fb224475",
@@ -44446,5 +44385,66 @@
   "created_at": 1798396300.008075,
   "score_before": 525,
   "score_after": 525
+ },
+ {
+  "function": "func_80007F60",
+  "text": "Profile probe: this saved C scores 7593 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 8993 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950106.871109,
+  "score_before": 8993,
+  "score_after": 7593,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b3f4d80975304b59342ff11317665c7c101773da89b3e72f2003dfa2894d089"
+ },
+ {
+  "function": "func_80007F60",
+  "text": "Best saved C scores 4957 (56.5%). Flags as three independent ifs (lo>=0x11 -> 0x100, lo<-0x10 -> |0x200, hi>=0x11 -> |0x800, hi<-0x10 -> |0x400) matches the target's branch shape; the 4-byte struct copy emits lwl/lwr as in the target; tail loop of 2 zeroing iterations is right. Remaining diff: register allocation and stack. Candidate saves s2/s3 (frame 0x18); target saves only s0/s1 (frame 0x10), keeping the 0x20/8 constants there. Tried and worse: pointer-iterator do/while (5632, 7062), old as s32 (5052), local repairs on 34a48c (best 5687), removing old local (no change). Next step: rewrite the loop bound as `for (i = 0; i < D_800F1448; i++)` without the n local, so the count is reloaded and fewer values stay live.\n(The best attempt is now C that does what the game does, score 4957: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-179",
+  "created_at": 1798053404.078364,
+  "score_before": 8993,
+  "score_after": 4957,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b3f4d80975304b59342ff11317665c7c101773da89b3e72f2003dfa2894d089"
+ },
+ {
+  "function": "func_80007F60",
+  "text": "Profile probe: this saved C scores 3671 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4957 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127525.716352,
+  "score_before": 4957,
+  "score_after": 3671,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b3f4d80975304b59342ff11317665c7c101773da89b3e72f2003dfa2894d089"
+ },
+ {
+  "function": "func_80007F60",
+  "text": "Profile probe: this saved C scores 3071 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4212 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304954.7454011,
+  "score_before": 4212,
+  "score_after": 3071,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b3f4d80975304b59342ff11317665c7c101773da89b3e72f2003dfa2894d089"
+ },
+ {
+  "function": "func_80007F60",
+  "text": "Saved 1978 has incorrect loop i>=n: target skips if count<=0 and iterates count records otherwise. Also target copies entry first 4 bytes then ORs flags into copied first halfword, writes input value to record+4, writes merged flags to D_800F13B8, and clears D_800F1404[0..1], not [7..8]. Corrected typed candidate with rec readback scores 3801, versus 3946 without readback; both are worse and not saved. Matched osContInit loop establishes controller count is bounded by 4. Check exact pointer-carrier scheduling and overlapping globals before followup; issue reported.",
+  "by": "manual-0b692c1cef54439a",
+  "created_at": 1798349898.853379,
+  "score_before": 1978,
+  "score_after": 1978
+ },
+ {
+  "function": "func_80007F60",
+  "text": "Scoped aligned-controller diagnostic rechecked 3801 on IDO 5.3 O2 MIPS1, tying previous corrected typed candidate. Correct loop direction, four-byte copy into a shared naturally 2-byte-aligned u16/s8/s8 subobject, flags merged from copied head, final source halfword store, global flag update and two tail clears. Matched osContInit bounds count by four. Live saved 1978 is O3; active O2 saved is 2832 and earlier notes report semantic errors. Split 13F8/1404 destination and 1410/1414 halfword symbols plus source pointer validity remain unproved as aggregate allocations; keep diagnostic /tmp/gt64-80007F60-aligned-controller-diagnostic.c, no save or profile change.",
+  "by": "manual-83675cb8058548ea",
+  "created_at": 1798373902.050971,
+  "score_before": 1978,
+  "score_after": 1978
+ },
+ {
+  "function": "func_80007F60",
+  "text": "Cut 1978 -> 1697 -> 1255 (-723 pts, 88.9% match, saved in app, rev f9c180281d275d3886f3, exact 0x10 frame, 0 stack diffs, pure clean M2C-free C). Decisive fixes: (1) fixed broken i>=n loop to pointer-stepped do-while (p3c8 < end) with if (D_800F1448 > 0); (2) restored missing rec->w0 |= flags; before rec->w2 = ent->val; (swapped); (3) prove_chain (source_variable_reuse+stored_narrow_const_readback+typed_member_slide+truth_test_zero_compare_drop): reused flags, *p418=*p3b8 / *p3c8=*p3c0, if (flags), p3b8++; p410++;. Remaining: 113 vs 114 insns, pointer/register rotation across the 7 array bases (D_800F13E8..D_800F13C8), 81 regalloc rows, 10 operand rows.",
+  "by": "manual-0ccba3b55b8c492d",
+  "created_at": 1798561759.115263,
+  "score_before": 1978,
+  "score_after": 1255,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b3f4d80975304b59342ff11317665c7c101773da89b3e72f2003dfa2894d089"
  }
 ]
