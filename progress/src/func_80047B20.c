@@ -1,25 +1,23 @@
-/* its saved C fitted to the target by autopilot */
-/* fitted from the matched look-alike sendAudioFrame in HEXEN (98% similar) by autopilot */
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink;
 typedef struct { ALLink node; u32 startAddr; u32 lastFrame; char *ptr; } AMDMABuffer;
 typedef struct { u32 w0; u32 w1; } AmCmd;
 typedef struct {
   u32 type;
   u32 flags;
+  u64 *ucode_boot;
   u32 ucode_boot_size;
   u64 *ucode;
+  u32 ucode_size;
   u64 *ucode_data;
-  char pad_14[0x4];
   u32 ucode_data_size;
   u64 *dram_stack;
   u32 dram_stack_size;
   u64 *output_buff;
   u64 *output_buff_size;
-  u64 *yield_data_ptr;
   u64 *data_ptr;
   u32 data_size;
+  u64 *yield_data_ptr;
   u32 yield_data_size;
-  char pad_3C[0x4];
 } AmTask_t;
 typedef struct AmScTask_s { struct AmScTask_s *next; u32 state; u32 flags; void *framebuffer; AmTask_t t; void *msgQ; void *msg; u32 pad[4]; } AmScTask;
 struct AmInfo_s;
@@ -34,16 +32,16 @@ extern u32 D_8019E970;
 extern u32 D_800A8178;
 extern u8 func_8005C9D0[];
 extern u8 D_8005CAA0[];
-extern u8 D_8005CAA0[];
+extern s32 func_8005CAA0(void);
 extern u8 D_800C3070[];
-extern s32 retraceSched;
 s32 osSendMesg(AmQ *, void *, s32);
 u32 osVirtualToPhysical(void *);
 s32 aiSetNextBuffer(void *, u32);
 u32 func_80050D60(void);
 AmCmd *alAudioFrame(AmCmd *, s32 *, s16 *, s32);
-AmQ *func_80007AB8(void *);
+AmQ *func_80007AB8(void);
 void func_80047EFC(void);
+
 u32 func_80047B20(AmInfo *info, AmInfo *lastInfo) {
     s16 *outBuf;
     AmCmd *cmdList;
@@ -56,7 +54,7 @@ u32 func_80047B20(AmInfo *info, AmInfo *lastInfo) {
     if (lastInfo)
         aiSetNextBuffer(lastInfo->data, lastInfo->frameSamples << 2);
     samplesLeft = func_80050D60() >> 2;
-    info->frameSamples = 16 + (D_8019E970 - samplesLeft + 160) & ~0xF;
+    info->frameSamples = (D_8019E970 - samplesLeft + 0x100) & ~0xF;
     if (info->frameSamples < D_8019E96C)
         info->frameSamples = D_8019E96C;
     cmdList = alAudioFrame(D_8019C6D8.ACMDList[D_800A8178], &cmdLen, outBuf, info->frameSamples);
@@ -70,10 +68,10 @@ u32 func_80047B20(AmInfo *info, AmInfo *lastInfo) {
     t->t.data_ptr = (u64 *) D_8019C6D8.ACMDList[D_800A8178];
     t->t.data_size = (cmdList - D_8019C6D8.ACMDList[D_800A8178]) * sizeof(AmCmd);
     t->t.type = 2;
-
+    t->t.ucode_boot = (u64 *) func_8005C9D0;
     t->t.ucode_boot_size = ((s32) D_8005CAA0 - (s32) func_8005C9D0);
     t->t.flags = 0;
-    t->t.ucode = 0;
+    t->t.ucode = (u64 *) func_8005CAA0;
     t->t.ucode_data = (u64 *) D_800C3070;
     t->t.ucode_data_size = 0x800;
     t->t.dram_stack = 0;
@@ -82,8 +80,7 @@ u32 func_80047B20(AmInfo *info, AmInfo *lastInfo) {
     t->t.output_buff_size = 0;
     t->t.yield_data_ptr = 0;
     t->t.yield_data_size = 0;
-    osSendMesg(func_80007AB8(&retraceSched), (void *) t, 1);
-*(s32 *) ((u8 *) info + 0x54) = 0;
+    osSendMesg(func_80007AB8(), (void *) t, 1);
     D_800A8178 ^= 1;
     return 1;
 }

@@ -9526,15 +9526,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:de3dbf3c878502f5c973174279cb77e2daf2679f01c81c0c3f1e2cfb7ef80da1"
  },
  {
-  "function": "func_80047B20",
-  "text": "Best in this claim: 2972 (saved 2577 is from an older draft and not reverified). Target 112 insns, frame 0x40; ours 0x38. Target slots: sp34 at 0x34, sp3C at 0x3C, arg1 spilled at 0x44 (ours: sp34 at 0x30, sp3C at 0x34, arg1 at 0x3C). So the target has one 8-byte local/temp below 0x34, or a double temp, that we lack. Also the target sets `sll $t6,$a1,2` then `move $a1,$t6` before aiSetNextBuffer, and computes D_8019E970 into $t7 with `srl` (not `sra`): the `>> 2` on func_80050D60() result is an unsigned shift in the target, so make the return type u32 for that call (ours uses signed s32). Next step (untested): change func_80050D60 to return u32 and add an 8-byte local (for example a `f64` or `u8 pad[8]` used once), then recheck frame and the first sra/srl row.\n(The best attempt is now C that does what the game does, score 2972: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-179",
-  "created_at": 1798050012.559531,
-  "score_before": 2577,
-  "score_after": 2577,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c92331776724f21a9b3eec26e09054e6636592048cb506acad7fa69e853e4a2"
- },
- {
   "function": "func_80047D20",
   "text": "Stalled, no exact match. Best this claim: 6077 (C with s1/s0 walk of D_8019E960.used, free-list pop, alUnlink(free, (void*)arg1, var_a2), alLink(free, var_a2, var_a2, arg0), osPiStartDma with temp_t4 = D_800A8174*0x18 then D_800A8174 += 1, and sp44 = ptr). Target frame is 0x48 with s0/s1/ra saved and a2 homed at 0x50; ours is 0x58 and recomputes &D_8019E960 each use. Using a local `heap = &D_8019E960` made it worse (7677), so the address is not the lever. Current candidate revision d83025648fb6348ad38c scores 7677. Next step: restore the 6077 variant (no heap pointer) and try to shrink its locals (drop temp_s1/temp_a3 and reuse arg0) to reach the 0x48 frame.\nheap pointer local; locals reduction not yet tested\n6077 best (369577...); heap-pointer variant 7677 (d83025...)",
   "by": "claude-haiku-178",
@@ -28900,15 +28891,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:016c20ac8d77526ada4e972263984bb63b7eab55d6608605e64b0a7d7f8419cf"
  },
  {
-  "function": "func_80047B20",
-  "text": "Profile probe: this saved C scores 1580 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 1760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798329139.387645,
-  "score_before": 1760,
-  "score_after": 1580,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c92331776724f21a9b3eec26e09054e6636592048cb506acad7fa69e853e4a2"
- },
- {
   "function": "func_800478CC",
   "text": "Profile probe: this saved C scores 789 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 4219 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -42914,5 +42896,23 @@
   "score_before": 4003,
   "score_after": 1945,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:81b2435bb6b0715b5b8ea837f243fc81b27c006491b11575c928c2024e3c26ac"
+ },
+ {
+  "function": "func_80047B20",
+  "text": "Best in this claim: 2972 (saved 2577 is from an older draft and not reverified). Target 112 insns, frame 0x40; ours 0x38. Target slots: sp34 at 0x34, sp3C at 0x3C, arg1 spilled at 0x44 (ours: sp34 at 0x30, sp3C at 0x34, arg1 at 0x3C). So the target has one 8-byte local/temp below 0x34, or a double temp, that we lack. Also the target sets `sll $t6,$a1,2` then `move $a1,$t6` before aiSetNextBuffer, and computes D_8019E970 into $t7 with `srl` (not `sra`): the `>> 2` on func_80050D60() result is an unsigned shift in the target, so make the return type u32 for that call (ours uses signed s32). Next step (untested): change func_80050D60 to return u32 and add an 8-byte local (for example a `f64` or `u8 pad[8]` used once), then recheck frame and the first sra/srl row.\n(The best attempt is now C that does what the game does, score 2972: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-179",
+  "created_at": 1798050012.559531,
+  "score_before": 2577,
+  "score_after": 2577,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c92331776724f21a9b3eec26e09054e6636592048cb506acad7fa69e853e4a2"
+ },
+ {
+  "function": "func_80047B20",
+  "text": "Profile probe: this saved C scores 1580 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 1760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329139.387645,
+  "score_before": 1760,
+  "score_after": 1580,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c92331776724f21a9b3eec26e09054e6636592048cb506acad7fa69e853e4a2"
  }
 ]
