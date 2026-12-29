@@ -1859,15 +1859,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:05493ab0b9f3f05337c63514b6e856079307994e79d7094fee171b7c82b1c78f"
  },
  {
-  "function": "func_80016750",
-  "text": "Profile probe: this saved C scores 27557 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 34386 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739980.5699031,
-  "score_before": 34386,
-  "score_after": 27557,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
- },
- {
   "function": "osCartRomInit",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2215 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 4290 under its own settings (the saved C: 2307); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6636,15 +6627,6 @@
   "score_before": 14043,
   "score_after": 2044,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ddf21186b0bf7dbeb3feada20782586090aaa25b97152c1a244e07922f82e50b"
- },
- {
-  "function": "func_80016750",
-  "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 10205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 21302 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950171.653353,
-  "score_before": 21302,
-  "score_after": 10205,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
  },
  {
   "function": "func_8001F5C8",
@@ -11841,14 +11823,6 @@
   "score_after": 16661
  },
  {
-  "function": "func_80016750",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted: ending this session. Start from the saved C: the handoff says the scaffolding-stripped version scores 10205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the saved C scores 21302 under its own settings). Next step: try_compiler with that C under ido-5.3 first, then rewrite the float-compare branches in plain C.",
-  "by": "claude-haiku-179",
-  "created_at": 1798056257.5232031,
-  "score_before": 21302,
-  "score_after": 21302
- },
- {
   "function": "func_800194EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 is 1844 (93.8%), from the saved C with D_80160438 declared as s32[] (the target stores word, not byte). Switching the sp2C/sp3C declaration order: still 1844. Remaining: 98 regalloc rows (target $a3/$t4/$t5/$t6 lifetimes around the temp_v0 index and the /10 divisions), target stack slot 0x3c versus draft 0x2c (frame is 0x10 larger), and temp_a2 spilled to 0x36 in the draft. Not tried: a different frame local (the extra 0x10 of frame), and whether the temp_v0 index should be a single s32 used for both the array index and the /10 operand. Next step: find the extra 0x10 frame local (sw $a3,0x3c) before tuning registers.",
   "by": "claude-haiku-178",
@@ -13353,14 +13327,6 @@
   "created_at": 1798059732.982648,
   "score_before": 16661,
   "score_after": 16661
- },
- {
-  "function": "func_80016750",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler), the m2c draft in plain C scores 10555 (64.7%), not matched; the handoff's stripped version (10205) was not reproduced here. Diffs: target frame 0x30 (sw $s0,0x18), ours 0x58. Target branches on v1 = lh 0x170 with the else-if chain reordered (beqz $a0 -> move $v1,$a0); 34 missing, 41 extra, 39 reordered. Next step (untested): rewrite the state dispatch as a switch on *(s16*)(D_800DB5D0+0x170) with the 0x16E countdown in its own block, and keep sp28 only as a local struct pointer to shrink the frame.\n\n[Released without compiling it once; notes not checked by a compile.] Re-released with no new compile this claim. See the previous note: the m2c draft under ido-5.3 -O2 -mips1 scores 10555; the frame (0x58 vs 0x30) and the statement order are the main gaps. Next step is the switch-dispatch rewrite described in that note.",
-  "by": "claude-haiku-178",
-  "created_at": 1798059748.222545,
-  "score_before": 21302,
-  "score_after": 21302
  },
  {
   "function": "func_80038FC0",
@@ -19804,15 +19770,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd47dae6b02a75ddebbeaf47e84584a8a42b09b9eb5af60815159392221d2a23"
  },
  {
-  "function": "func_80016750",
-  "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 10205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 21302 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127612.2867572,
-  "score_before": 21302,
-  "score_after": 10205,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
- },
- {
   "function": "func_801A959C",
   "text": "Profile probe: this saved C scores 15999 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 23378 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20654,15 +20611,6 @@
   "created_at": 1798153547.797694,
   "score_before": 24642,
   "score_after": 24642
- },
- {
-  "function": "func_80016750",
-  "text": "Not matched. Best now 19075 (rev caa77bb5a77869506c85), compiled under the recorded ido-7.1 -O2 -mips2 profile, down from 21302. That C is a hand rewrite using FLD(p,t,o) macros, a hoisted state local, and separate a/b pointers. Under ido-5.3 -O2 -mips1 the older saved candidate scored 10350, but the rewrite was not compiled under mips1. Remaining diffs: frame 0x30 vs 0x50 (target keeps fewer spills), target loads D_800DB5D4 field 0xC before the switch, and the target's float block uses lwc1 from D_800AAC3C x18 where the candidate uses ldc1 from D_800AAC38/40. Rebuilding the float constant loads from the target's address sequence is the main structural gap; the stack/regalloc diffs follow from that.",
-  "by": "claude-haiku-179",
-  "created_at": 1798153577.510282,
-  "score_before": 21302,
-  "score_after": 19075,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
  },
  {
   "function": "func_8003FD5C",
@@ -23654,15 +23602,6 @@
   "created_at": 1798288595.048513,
   "score_before": 14741,
   "score_after": 7781
- },
- {
-  "function": "func_80016750",
-  "text": "Profile probe: this saved C scores 2650 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 15832 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288596.3260531,
-  "score_before": 15832,
-  "score_after": 2650,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
  },
  {
   "function": "func_80009D58",
@@ -27000,15 +26939,6 @@
   "score_before": 23127,
   "score_after": 11758,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a9ce8c5b087fe866cb06084a96eef18177ec471cb1e75ed74bf039013ca1dfba"
- },
- {
-  "function": "func_80016750",
-  "text": "Profile probe: this saved C scores 4329 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 14917 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305399.924476,
-  "score_before": 14917,
-  "score_after": 4329,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
  },
  {
   "function": "func_80027DE0",
@@ -33800,14 +33730,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0ce382836eecbd95e70133756367d2013fac0dd81686ddd5cada5c786fb1853"
  },
  {
-  "function": "func_80016750",
-  "text": "Target-backed ordinary scene diagnostic 1087 under active IDO 5.3 O2 MIPS1, versus saved 2500 O2 (2340 O3). Restored full f64 computed view+0x08, full child f64 copy to view+0x20, f32 sum promoted then full f64 store to view+0x28; corrected 80025B38 declaration void(s32,s32). Matched 800206B0 consumes view as NearestTrackPoint and target word pairs verify writes. Diagnostic /tmp/gt64-80016750-f64-diagnostic.c. Native frame 0x30 vs candidate 0x58, with 115 register, 12 stack, 2 operand and 1 opcode differences; no missing/additional instruction categories. View/child allocation extent and exact FP exception behavior remain unproved, no save or profile change.",
-  "by": "manual-0c7a68dea5254bfb",
-  "created_at": 1798374682.216303,
-  "score_before": 2340,
-  "score_after": 2340
- },
- {
   "function": "func_80041888",
   "text": "R115 official 1022\u2192617 in attempt 395136999998, same-source fresh recheck 617 under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Both sides have 145 instructions. Minimal caller declaration changes BB70 from s16 to the linked unsigned u16 queue mask contract confirmed on exact 80041360 and matched-mask control 800409CC. All native BB70 calls zero-extend a halfword or form 0..3. Producer stores low halfword, and 80009698 reads it with lhu as a mask for AND. Preserve the child read after DEA8, both actual child publications, transform values and output matrix ABI, and both byte decrements. Installer 80041524 is the sole callback publisher and stores descending count 3..0 at owner+0x168 only after checking successful scan; the callback reads that exact field for its second decrement. Postmask u16 local ties 617, direct narrowed/extra index carrier 627 and pre-mask local 927. Remaining differences include frame 0x48 vs target 0x40 and child/payload register scheduling. No callee or compiler profile changes.",
   "by": "manual-6efff92afc674eb6",
@@ -38208,14 +38130,6 @@
   "score_after": 207
  },
  {
-  "function": "func_80016750",
-  "text": "R211 scoped ordinary view geometry, active IDO 5.3 O2 MIPS I. Fresh canonical 2340, prior width/25B38 ABI reference 1087, exact pool replacements 787, and explicit trig results plus natural commuting of finite-length/trig products 787. Both low-first word pairs now use native hi(D_800AAC3C) and hi(D_800AAC74); exact binary64 0.8 (3fe999999999999a) and 112.231802 (405c0ed5d80e496f) each had only its two mapped target reads. Final raw rows match length-left mul.s for both trig returns and keep trig call before fresh owner +0x16C and child f64 +0x40/+0x50 reads, source full f64 stores, FCSR conversion controls and branch destinations. Residual 115 register, 12 stack, one phase-branch delay copy vs nop, frame 0x58 vs 0x30. Constructors 135AC/13730/13898/13A00/13B54/13C8C publish owner+0x120 through fixed 0x60-spaced view storage, and 13DC4 mode1/submode3 publishes 17A04 then 17A9C, the two direct callers. 206B0 consumes f64 +8/+0x18 and s16 +0x54; caller writes +0x56. D_8008E7D0+0x56 carries split label D_8008E826. Full indirect mutation/lifecycle and shared containing type remain open. No save or profile change. Private witness /tmp/gt64-80016750-r211-787.c and raw rows /tmp/gt64-80016750-r211-raw.txt.",
-  "by": "manual-7473484b77024a77",
-  "created_at": 1798396099.517917,
-  "score_before": 2340,
-  "score_after": 2340
- },
- {
   "function": "func_80016C6C",
   "text": "R237 diagnostic only, unchanged IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Fresh baseline3984, prior f64 correction2925, call-order/typed/direct view2900 each. Full diff exposed inherited stale entry-owner +0x22 after phases 2/3 in the 2900 sources, so these are incomplete. Capturing the same truly fresh owner for post-phase +0x164 and +0x22 in branches 1/2/3 removes both spill pairs and yields 3438, tied by widened mode carrier. Target/candidate frame 0x30/0x58, 392/391 instructions. Preserved precise trig-call order and f32 product before f64 subtraction, six ordered paired f64 stores, s16 prior lane, exact +0x56 store, result+0xF0, parent+0x64 and post-allocation child+0x108. CameraConfig/CameraOutput tags match 8000B8F0. Eight mapped callers originate in four 13DC4 callbacks initialized by 16BFC. Prior constructor trace shows fixed six 0x60 view slots; 19240 +0x120 store applies to fixed scoreboard, not the owner. Full callback/mutation and child/owner effective-type provenance remain unproved. No save/profile change. Private fresh-parent source and diff at /tmp/gt64-80016C6C-r237-diagnostic.{c,txt}.",
   "by": "manual-3788683c707e45e4",
@@ -40142,15 +40056,6 @@
   "score_before": 257,
   "score_after": 257,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a9dbdc1385cc9a78f7a5e5044089b1d321ae16369d70ed2d243824f16b5b90d"
- },
- {
-  "function": "func_80016750",
-  "text": "Use the exact matched 80015504 s32 *(void) return declaration. Its only caller use stores the same v0 pointer into the freshly loaded child+0x108 s32 pointee field. Native 16BCC JAL, preceding f32 publication in its delay slot, child reload and +0x108 store retain the same dataflow. All 302 linked words and active score 2340 are identical. Unresolved camera view widths and inherited owner/type assumptions are separate.\n(The best attempt is now C that does what the game does, score 2340: the lower-scoring C before it doesn't.)",
-  "by": "manual-17585b80532f4742",
-  "created_at": 1798537411.92163,
-  "score_before": 2340,
-  "score_after": 2340,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
  },
  {
   "function": "func_8003B360",
@@ -42914,5 +42819,100 @@
   "score_before": 7595,
   "score_after": 7595,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
+ },
+ {
+  "function": "func_80016750",
+  "text": "Profile probe: this saved C scores 27557 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 34386 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739980.5699031,
+  "score_before": 34386,
+  "score_after": 27557,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
+ },
+ {
+  "function": "func_80016750",
+  "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 10205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 21302 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950171.653353,
+  "score_before": 21302,
+  "score_after": 10205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
+ },
+ {
+  "function": "func_80016750",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unattempted: ending this session. Start from the saved C: the handoff says the scaffolding-stripped version scores 10205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the saved C scores 21302 under its own settings). Next step: try_compiler with that C under ido-5.3 first, then rewrite the float-compare branches in plain C.",
+  "by": "claude-haiku-179",
+  "created_at": 1798056257.5232031,
+  "score_before": 21302,
+  "score_after": 21302
+ },
+ {
+  "function": "func_80016750",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler), the m2c draft in plain C scores 10555 (64.7%), not matched; the handoff's stripped version (10205) was not reproduced here. Diffs: target frame 0x30 (sw $s0,0x18), ours 0x58. Target branches on v1 = lh 0x170 with the else-if chain reordered (beqz $a0 -> move $v1,$a0); 34 missing, 41 extra, 39 reordered. Next step (untested): rewrite the state dispatch as a switch on *(s16*)(D_800DB5D0+0x170) with the 0x16E countdown in its own block, and keep sp28 only as a local struct pointer to shrink the frame.\n\n[Released without compiling it once; notes not checked by a compile.] Re-released with no new compile this claim. See the previous note: the m2c draft under ido-5.3 -O2 -mips1 scores 10555; the frame (0x58 vs 0x30) and the statement order are the main gaps. Next step is the switch-dispatch rewrite described in that note.",
+  "by": "claude-haiku-178",
+  "created_at": 1798059748.222545,
+  "score_before": 21302,
+  "score_after": 21302
+ },
+ {
+  "function": "func_80016750",
+  "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 10205 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 21302 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127612.2867572,
+  "score_before": 21302,
+  "score_after": 10205,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
+ },
+ {
+  "function": "func_80016750",
+  "text": "Not matched. Best now 19075 (rev caa77bb5a77869506c85), compiled under the recorded ido-7.1 -O2 -mips2 profile, down from 21302. That C is a hand rewrite using FLD(p,t,o) macros, a hoisted state local, and separate a/b pointers. Under ido-5.3 -O2 -mips1 the older saved candidate scored 10350, but the rewrite was not compiled under mips1. Remaining diffs: frame 0x30 vs 0x50 (target keeps fewer spills), target loads D_800DB5D4 field 0xC before the switch, and the target's float block uses lwc1 from D_800AAC3C x18 where the candidate uses ldc1 from D_800AAC38/40. Rebuilding the float constant loads from the target's address sequence is the main structural gap; the stack/regalloc diffs follow from that.",
+  "by": "claude-haiku-179",
+  "created_at": 1798153577.510282,
+  "score_before": 21302,
+  "score_after": 19075,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
+ },
+ {
+  "function": "func_80016750",
+  "text": "Profile probe: this saved C scores 2650 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 15832 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288596.3260531,
+  "score_before": 15832,
+  "score_after": 2650,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
+ },
+ {
+  "function": "func_80016750",
+  "text": "Profile probe: this saved C scores 4329 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 14917 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305399.924476,
+  "score_before": 14917,
+  "score_after": 4329,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
+ },
+ {
+  "function": "func_80016750",
+  "text": "Target-backed ordinary scene diagnostic 1087 under active IDO 5.3 O2 MIPS1, versus saved 2500 O2 (2340 O3). Restored full f64 computed view+0x08, full child f64 copy to view+0x20, f32 sum promoted then full f64 store to view+0x28; corrected 80025B38 declaration void(s32,s32). Matched 800206B0 consumes view as NearestTrackPoint and target word pairs verify writes. Diagnostic /tmp/gt64-80016750-f64-diagnostic.c. Native frame 0x30 vs candidate 0x58, with 115 register, 12 stack, 2 operand and 1 opcode differences; no missing/additional instruction categories. View/child allocation extent and exact FP exception behavior remain unproved, no save or profile change.",
+  "by": "manual-0c7a68dea5254bfb",
+  "created_at": 1798374682.216303,
+  "score_before": 2340,
+  "score_after": 2340
+ },
+ {
+  "function": "func_80016750",
+  "text": "R211 scoped ordinary view geometry, active IDO 5.3 O2 MIPS I. Fresh canonical 2340, prior width/25B38 ABI reference 1087, exact pool replacements 787, and explicit trig results plus natural commuting of finite-length/trig products 787. Both low-first word pairs now use native hi(D_800AAC3C) and hi(D_800AAC74); exact binary64 0.8 (3fe999999999999a) and 112.231802 (405c0ed5d80e496f) each had only its two mapped target reads. Final raw rows match length-left mul.s for both trig returns and keep trig call before fresh owner +0x16C and child f64 +0x40/+0x50 reads, source full f64 stores, FCSR conversion controls and branch destinations. Residual 115 register, 12 stack, one phase-branch delay copy vs nop, frame 0x58 vs 0x30. Constructors 135AC/13730/13898/13A00/13B54/13C8C publish owner+0x120 through fixed 0x60-spaced view storage, and 13DC4 mode1/submode3 publishes 17A04 then 17A9C, the two direct callers. 206B0 consumes f64 +8/+0x18 and s16 +0x54; caller writes +0x56. D_8008E7D0+0x56 carries split label D_8008E826. Full indirect mutation/lifecycle and shared containing type remain open. No save or profile change. Private witness /tmp/gt64-80016750-r211-787.c and raw rows /tmp/gt64-80016750-r211-raw.txt.",
+  "by": "manual-7473484b77024a77",
+  "created_at": 1798396099.517917,
+  "score_before": 2340,
+  "score_after": 2340
+ },
+ {
+  "function": "func_80016750",
+  "text": "Use the exact matched 80015504 s32 *(void) return declaration. Its only caller use stores the same v0 pointer into the freshly loaded child+0x108 s32 pointee field. Native 16BCC JAL, preceding f32 publication in its delay slot, child reload and +0x108 store retain the same dataflow. All 302 linked words and active score 2340 are identical. Unresolved camera view widths and inherited owner/type assumptions are separate.\n(The best attempt is now C that does what the game does, score 2340: the lower-scoring C before it doesn't.)",
+  "by": "manual-17585b80532f4742",
+  "created_at": 1798537411.92163,
+  "score_before": 2340,
+  "score_after": 2340,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
  }
 ]
