@@ -6682,15 +6682,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c25b3fb336569c65fa83bbd23bdf85d3157e8290415f6fa127d57e8655f41371"
  },
  {
-  "function": "func_8003CF70",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 28828 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 41827 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950183.114791,
-  "score_before": 41827,
-  "score_after": 28828,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:718d471e7cf66856006009a3fece4d03ca3bfac34a5adb50162b10f6309c5bf3"
- },
- {
   "function": "func_800276E4",
   "text": "Profile probe: this saved C scores 14211 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 34990 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11805,14 +11796,6 @@
   "score_after": 16139
  },
  {
-  "function": "func_8003CF70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The function is 1680 bytes, and its saved draft is unverified m2c output. It has heavy f64 stack traffic and the sp18 array is misused. The draft also declares the unksp* stack slots with no types. Start by rebuilding the stack layout from the prologue and the sp78/sp58 block copies from D_80093618 and D_80093638. Then fix the f32/f64 mix.",
-  "by": "claude-haiku-178",
-  "created_at": 1798056519.611701,
-  "score_before": 41827,
-  "score_after": 41827
- },
- {
   "function": "updateEventTimerOrbitCamera",
   "text": "Cleaned the m2c draft (replaced invalid `*(s32 *)(s16) &D_801626F2` and `(s16)&D_801626F2` with byte ops on D_801626F2) and compiled once under the game profile: score 33802 (13.7%), target 392 insns vs mine 363. Frame is 0x30 in target vs 0x70 here. The target's float compares use lwc1 from D_800AAC8C and bc1f chains, while mine use ldc1 and trunc.w.d, so the f32/f64 mix in the if-ladder is wrong. Tried: one cleaned draft, no other variants. Next step: rewrite the three var_a0 branches (1, 2, 3) as separate float expressions with the constants typed as f32 where the target loads them with lwc1, then re-measure the frame size.",
   "by": "claude-haiku-179",
@@ -13167,14 +13150,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:49cff28cbfb9fbb658bb871fc9e3e1d6fc6d613f40354dc0d649fd64c42e0207"
  },
  {
-  "function": "func_8003CF70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session ended before work began. Saved draft is unverified m2c output with unknown stack slots. The draft scores 28828 under -O3 -mips1 per the autopilot probe. Start there: rebuild the stack layout from the prologue and the block copies from D_80093618 and D_80093638.",
-  "by": "claude-haiku-179",
-  "created_at": 1798059797.354584,
-  "score_before": 41827,
-  "score_after": 41827
- },
- {
   "function": "func_80012100",
   "text": "Local repair variant 3 (hoisted &func_80032C04 into a local) improved 18110 -> 15845, revision 856ee745517f25ef165b. Still far off. Remaining diff is in the opening block: target reloads D_800DB5D0 (lw from $a1) before each byte store at 0x120-0x123 and the sh at 0x124, while the candidate's loads and stores interleave differently. Also target frame/sp18 handling differs. Next step: try writing the opening stores through D_800DB5D0 with explicit per-statement reloads, and check whether the local hoist is needed or costs registers.",
   "by": "claude-haiku-178",
@@ -13923,15 +13898,6 @@
   "created_at": 1798061078.212427,
   "score_before": 22878,
   "score_after": 22878
- },
- {
-  "function": "func_8003CF70",
-  "text": "Stalled. Saved draft (41827) remains the best. My rewrite (eac57bec84c8d301e421, 42768) is a stub: 122 of 420 target instructions, frame 0xf8 vs 0x98. Structure from the asm: (1) two 32-byte local blocks, A at sp+0x58 from D_80093638 and B at sp+0x78 from D_80093618, copied with lw/sw pairs. B[i] = arg0->ptr(0x3D8/0x3DC/0x3E0/0x3E4)->f64 at +0x58. (2) Cubic Bezier de Casteljau midpoints at t=0.5, using the (b-a)*0.5+a form: m01, m12, m23, then m012, m123, mid. (3) Angles via func_8000C25C(X, ...) - 90 stored as f32 at 0x2AC/0x2B0, with X and Y read from hdr=arg0->4 at 0x28/0x2C. (4) 0x2B4 = (sum of points)*0.25. (5) Tail: for each of 4 pointers, the f32 at +0x1C is scaled by D_800ABCB8 and zeroed when |v| < D_800ABCC0. (6) Clamp branch on |f32 - f32| > 2.0 with flag bits 0x20000 at D_800DB5D0+0x170, 0x08000000 set at +0x174, and a call to func_80042480 when flag 4 is clear. Also an f64 store at D_800DB5D0+0x138. Those parts are missing from the stub. Next step: write the whole control flow, including the abs/clamp branches, the tail and the func_80042480 call, and compile once to read the real first mismatch. Keep the frame small: avoid extra locals so the 32-byte blocks sit at 0x58/0x78.",
-  "by": "claude-haiku-179",
-  "created_at": 1798061104.563124,
-  "score_before": 41827,
-  "score_after": 41827,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:718d471e7cf66856006009a3fece4d03ca3bfac34a5adb50162b10f6309c5bf3"
  },
  {
   "function": "func_8003AF70",
@@ -26694,15 +26660,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c25b3fb336569c65fa83bbd23bdf85d3157e8290415f6fa127d57e8655f41371"
  },
  {
-  "function": "func_8003CF70",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 28828 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 39958 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305479.036549,
-  "score_before": 39958,
-  "score_after": 28828,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:718d471e7cf66856006009a3fece4d03ca3bfac34a5adb50162b10f6309c5bf3"
- },
- {
   "function": "func_800276E4",
   "text": "Profile probe: this saved C scores 13417 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 33391 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -34731,14 +34688,6 @@
   "score_after": 363
  },
  {
-  "function": "func_8003CF70",
-  "text": "Native 8003D3C8\u2013D404 calls matched 80042480 with a0=(s16)(owner->index-1), a1=5, a2=0x80; fa0 and a3 writes immediately nearby are spills, not outgoing parameters. Existing draft uses leading f64/five-argument prototype and wrong ABI. Declaration-and-call-only /tmp/gt64-8003CF70-abi.c scores 28976 on IDO 5.3 -O2 -mips1 vs recorded 29545 (profile unverified). No save: extensive inherited uninitialized FP stack and object/lookup domains remain. Target frame 0x98, candidate 0x180.",
-  "by": "manual-0120fb68d7b0483b",
-  "created_at": 1798381160.434348,
-  "score_before": 29545,
-  "score_after": 29545
- },
- {
   "function": "getCrossingEdgeMask",
   "text": "R157 active IDO 5.3 O2 MIPS I baseline 224; real edge-pair aggregate grouping 229, incrementing inner index before the hit test 641, combined 646. Native 8003A6D8 is a leaf, reads binary64 pairs only at each endpoint +0/+0x10, touches only its own stack, and never escapes pointers. This caller defines each x/z before passing and retains exact load/store/call order; skipped y is never read. 8003B930 passes two +0x2D8 vertex arrays, native 8003D6AC initializes eight 24-byte points inside 0x3F0 records, and scan uses first four cyclically. No synthetic padding, no save or profile change.",
   "by": "manual-88fe24c7b1b14d80",
@@ -38053,22 +38002,6 @@
   "score_after": 358
  },
  {
-  "function": "func_8003CF70",
-  "text": "R245 IDO5.3 active score 29545 reproduced. Full typed diagnostic 10658 preserved two symbolic 32-byte copies, four angle f32(f64,f64) calls, three output stores, and ordered owner flag/low-halfword helper/reloads, all four damping stores and all four fresh cutoff checks. Recovered native config f32 offsets 0x28/0x2C and the two f64 cyclic midpoint phases; canonical C contains uninitialized scalar halves and wrong helper ABI. Diagnostic only. Emitted average uses reversed second/third addition operand order and first forced probe reread floats before native angleZ store. 80031B90 proves eight aligned 0x3F0 records, 8003E1D4 initializes config and clears the gate; 800365E0 receives exact slots 0\u20133 through four registered callbacks and 80032874 guards 80032C04's call, but registration exhaustion and cross-route dominance remain open. Native load-staged and raw field-projection controls were prepared but not judged. No submit/profile changes.",
-  "by": "manual-38c5319653e648b6",
-  "created_at": 1798398430.511214,
-  "score_before": 29545,
-  "score_after": 29545
- },
- {
-  "function": "func_8003CF70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-38c5319653e648b6",
-  "created_at": 1798398430.656941,
-  "score_before": 29545,
-  "score_after": 29545
- },
- {
   "function": "func_8002E574",
   "text": "R238 active IDO5.3 -O2 -mips1 baseline27598; isolated matched 8004FD40(f32) prototype and removal of seven pure extra f64 call arguments scores27788. All native sites set f12 in call delay slot; exact callee reads one f32. No save: worsens and major inherited draft gaps remain. Separate matched 8004FF00(f32) declaration/one extra arg control retained unjudged at /tmp/gt64-terra3-8002e574-r238/cosine-abi.c.",
   "by": "manual-5e250f19c0a048fe",
@@ -41061,15 +40994,6 @@
   "score_before": 2757,
   "score_after": 2736,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0423bf4a13be1c175a8bf1e71b8087539957a889365dbce8f382eba70ab4deec"
- },
- {
-  "function": "func_8003CF70",
-  "text": "Dropped 29545 -> 405 (-29,140 pts, 99.0% match, rev 82c6b6f07b6d00c8c28a). 420/420 exact insns, exact -0x98 frame, 0 opcode/stack/operand/branch/order/missing/extra diffs. Only 81 pure FP register coloring rows ($f4/$f6/$f8/$f10) remain starting at row 45 (lwc1 $f8 vs $f4, 0x28($v0)). Decisive fixes: (1) literal ROM doubles D_800ABCB8=0.9 and D_800ABCC0=0.1 (eliminated 4x reload aliasing and matched rodata bytes exactly); (2) typed Vec4d/Node/Hdr/Owner/Obj structs; (3) exact 3-arg func_80042480(s16,s16,s16); (4) (D_800DB5D0->pitch < pitch) ? -(diff) : (diff) ternary; (5) f64 avg; declared before x,y fixed last 14 stack diffs; (6) p1=(a.v[3]+(a.v[2]+(a.v[1]+a.v[0]))), p2=(a.v[0]+a.v[1]+a.v[2]+a.v[3]) dropped 940->465->449->405. Needs CPU ido-5.3 FP regalloc sweep over sum trees / midpoint operand order / b-copy statement order / local decl order to flip $f4/$f8 at row 45.",
-  "by": "manual-b5668ab19f2f4bff",
-  "created_at": 1798559935.063569,
-  "score_before": 29545,
-  "score_after": 405,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:718d471e7cf66856006009a3fece4d03ca3bfac34a5adb50162b10f6309c5bf3"
  },
  {
   "function": "updateRacePosition",
@@ -44500,5 +44424,81 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:ee58825f4a8e0ebdfe5fe014eebd3b4ea9d6155b6a9efa869c09205a6b83d317"
+ },
+ {
+  "function": "func_8003CF70",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 28828 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 41827 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950183.114791,
+  "score_before": 41827,
+  "score_after": 28828,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:718d471e7cf66856006009a3fece4d03ca3bfac34a5adb50162b10f6309c5bf3"
+ },
+ {
+  "function": "func_8003CF70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The function is 1680 bytes, and its saved draft is unverified m2c output. It has heavy f64 stack traffic and the sp18 array is misused. The draft also declares the unksp* stack slots with no types. Start by rebuilding the stack layout from the prologue and the sp78/sp58 block copies from D_80093618 and D_80093638. Then fix the f32/f64 mix.",
+  "by": "claude-haiku-178",
+  "created_at": 1798056519.611701,
+  "score_before": 41827,
+  "score_after": 41827
+ },
+ {
+  "function": "func_8003CF70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session ended before work began. Saved draft is unverified m2c output with unknown stack slots. The draft scores 28828 under -O3 -mips1 per the autopilot probe. Start there: rebuild the stack layout from the prologue and the block copies from D_80093618 and D_80093638.",
+  "by": "claude-haiku-179",
+  "created_at": 1798059797.354584,
+  "score_before": 41827,
+  "score_after": 41827
+ },
+ {
+  "function": "func_8003CF70",
+  "text": "Stalled. Saved draft (41827) remains the best. My rewrite (eac57bec84c8d301e421, 42768) is a stub: 122 of 420 target instructions, frame 0xf8 vs 0x98. Structure from the asm: (1) two 32-byte local blocks, A at sp+0x58 from D_80093638 and B at sp+0x78 from D_80093618, copied with lw/sw pairs. B[i] = arg0->ptr(0x3D8/0x3DC/0x3E0/0x3E4)->f64 at +0x58. (2) Cubic Bezier de Casteljau midpoints at t=0.5, using the (b-a)*0.5+a form: m01, m12, m23, then m012, m123, mid. (3) Angles via func_8000C25C(X, ...) - 90 stored as f32 at 0x2AC/0x2B0, with X and Y read from hdr=arg0->4 at 0x28/0x2C. (4) 0x2B4 = (sum of points)*0.25. (5) Tail: for each of 4 pointers, the f32 at +0x1C is scaled by D_800ABCB8 and zeroed when |v| < D_800ABCC0. (6) Clamp branch on |f32 - f32| > 2.0 with flag bits 0x20000 at D_800DB5D0+0x170, 0x08000000 set at +0x174, and a call to func_80042480 when flag 4 is clear. Also an f64 store at D_800DB5D0+0x138. Those parts are missing from the stub. Next step: write the whole control flow, including the abs/clamp branches, the tail and the func_80042480 call, and compile once to read the real first mismatch. Keep the frame small: avoid extra locals so the 32-byte blocks sit at 0x58/0x78.",
+  "by": "claude-haiku-179",
+  "created_at": 1798061104.563124,
+  "score_before": 41827,
+  "score_after": 41827,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:718d471e7cf66856006009a3fece4d03ca3bfac34a5adb50162b10f6309c5bf3"
+ },
+ {
+  "function": "func_8003CF70",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 28828 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 39958 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305479.036549,
+  "score_before": 39958,
+  "score_after": 28828,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:718d471e7cf66856006009a3fece4d03ca3bfac34a5adb50162b10f6309c5bf3"
+ },
+ {
+  "function": "func_8003CF70",
+  "text": "Native 8003D3C8\u2013D404 calls matched 80042480 with a0=(s16)(owner->index-1), a1=5, a2=0x80; fa0 and a3 writes immediately nearby are spills, not outgoing parameters. Existing draft uses leading f64/five-argument prototype and wrong ABI. Declaration-and-call-only /tmp/gt64-8003CF70-abi.c scores 28976 on IDO 5.3 -O2 -mips1 vs recorded 29545 (profile unverified). No save: extensive inherited uninitialized FP stack and object/lookup domains remain. Target frame 0x98, candidate 0x180.",
+  "by": "manual-0120fb68d7b0483b",
+  "created_at": 1798381160.434348,
+  "score_before": 29545,
+  "score_after": 29545
+ },
+ {
+  "function": "func_8003CF70",
+  "text": "R245 IDO5.3 active score 29545 reproduced. Full typed diagnostic 10658 preserved two symbolic 32-byte copies, four angle f32(f64,f64) calls, three output stores, and ordered owner flag/low-halfword helper/reloads, all four damping stores and all four fresh cutoff checks. Recovered native config f32 offsets 0x28/0x2C and the two f64 cyclic midpoint phases; canonical C contains uninitialized scalar halves and wrong helper ABI. Diagnostic only. Emitted average uses reversed second/third addition operand order and first forced probe reread floats before native angleZ store. 80031B90 proves eight aligned 0x3F0 records, 8003E1D4 initializes config and clears the gate; 800365E0 receives exact slots 0\u20133 through four registered callbacks and 80032874 guards 80032C04's call, but registration exhaustion and cross-route dominance remain open. Native load-staged and raw field-projection controls were prepared but not judged. No submit/profile changes.",
+  "by": "manual-38c5319653e648b6",
+  "created_at": 1798398430.511214,
+  "score_before": 29545,
+  "score_after": 29545
+ },
+ {
+  "function": "func_8003CF70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-38c5319653e648b6",
+  "created_at": 1798398430.656941,
+  "score_before": 29545,
+  "score_after": 29545
+ },
+ {
+  "function": "func_8003CF70",
+  "text": "Dropped 29545 -> 405 (-29,140 pts, 99.0% match, rev 82c6b6f07b6d00c8c28a). 420/420 exact insns, exact -0x98 frame, 0 opcode/stack/operand/branch/order/missing/extra diffs. Only 81 pure FP register coloring rows ($f4/$f6/$f8/$f10) remain starting at row 45 (lwc1 $f8 vs $f4, 0x28($v0)). Decisive fixes: (1) literal ROM doubles D_800ABCB8=0.9 and D_800ABCC0=0.1 (eliminated 4x reload aliasing and matched rodata bytes exactly); (2) typed Vec4d/Node/Hdr/Owner/Obj structs; (3) exact 3-arg func_80042480(s16,s16,s16); (4) (D_800DB5D0->pitch < pitch) ? -(diff) : (diff) ternary; (5) f64 avg; declared before x,y fixed last 14 stack diffs; (6) p1=(a.v[3]+(a.v[2]+(a.v[1]+a.v[0]))), p2=(a.v[0]+a.v[1]+a.v[2]+a.v[3]) dropped 940->465->449->405. Needs CPU ido-5.3 FP regalloc sweep over sum trees / midpoint operand order / b-copy statement order / local decl order to flip $f4/$f8 at row 45.",
+  "by": "manual-b5668ab19f2f4bff",
+  "created_at": 1798559935.063569,
+  "score_before": 29545,
+  "score_after": 405,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:718d471e7cf66856006009a3fece4d03ca3bfac34a5adb50162b10f6309c5bf3"
  }
 ]
