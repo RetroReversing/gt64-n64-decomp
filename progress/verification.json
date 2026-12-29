@@ -138014,6 +138014,92 @@
    "vram": 2149309640,
    "unit": "code_801BDCC8",
    "mode": "rom"
+  },
+  "func_80044138": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "04046db7509222d4da3dff6c4d00d6b8f58597afeb816b0e722bc474f9c40f19",
+   "recorded_at": 1798556440.55598,
+   "attempt_id": 395137000577,
+   "source_sha256": "026af26cff9dc98b219e27c962ff09e9dddab2b5a638d34f4a2d01502e0ecf5d",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "99a66887fb448f71d09579ae988174cb3e0a79dda0277a05e3b3cfdc844d933a",
+   "relocations_sha256": "266bee8190e4fb95fba44afa8c0067fa18c8a3895f911c0a30b484602b039037",
+   "vram": 2147762488,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -139579,7 +139665,8 @@
   "225a81e2ac4e7eb8e8591d1eca0d8d4702fe033ae797edde1489089617be1bcc": "extern s32 func_80015548(void);\nextern s32 func_8001B090(void);\nextern u8 *D_800DB5D0;\nextern u8 *D_800DB5D4;\nextern s16 D_8015FC30;\nextern s16 D_8015FD50[2];\nextern void func_8001AC8C(void);\nextern void func_8001B510(void);\nextern void func_8002B1B4(void);\n\nvoid func_8001B6BC(void) {\n    D_800DB5D4 = *(u8 **)(D_800DB5D0 + 0xC);\n    func_80015548();\n    *(u16 *)(D_800DB5D0 + 0x15A) = *(u16 *)(D_800DB5D4 + 0x16A);\n    if (func_8001B090() != 0) {\n        *(void (**)(void))(D_800DB5D4 + 0x18) = func_8002B1B4;\n        D_8015FC30 |= 0x4000;\n        *(void (**)(void))D_800DB5D0 = func_8001AC8C;\n    } else if (*(u8 *)(*(u8 **)(D_800DB5D4 + 0xC) + 0x123) != 0) {\n        D_8015FD50[*(u16 *)(D_800DB5D0 + 0x22) - 1] |= 0x8000;\n        *(void (**)(void))(D_800DB5D4 + 0x18) = func_8002B1B4;\n        D_8015FC30 |= 0x4000;\n        *(void (**)(void))D_800DB5D0 = func_8001AC8C;\n    }\n    {\n        s32 bit = D_8015FC30 >> (*(u16 *)(D_800DB5D0 + 0x22) - 1);\n\n        if (bit & 1) {\n            *(void (**)(void))D_800DB5D0 = func_8001B510;\n        }\n    }\n}\n",
   "d1631142511692ec8e3f1605f53c22831fb776501c9a6f7596552e3d28edadf3": "typedef struct {\n    u8 flags;\n    u8 pad01[9];\n    u16 from;\n    u16 to;\n    u16 length;\n    void *data;\n    u8 pad14[0x24];\n    f64 x;\n    f64 z;\n    u8 pad48[0xC];\n    f32 rate;\n    u8 pad58[0x50];\n} MotionEntry;\n\ntypedef struct {\n    void *evenData;\n    void *oddData;\n    u8 *choices;\n} TrackConfig;\n\ntypedef struct {\n    void (*next)(void);\n    u8 pad04[0x1E];\n    u16 player;\n    u8 pad24[0x1C];\n    f64 x;\n    u8 pad48[8];\n    f64 z;\n    u8 pad58[0x118];\n    u32 flags;\n} MotionOwner;\n\nextern MotionOwner *D_800DB5D0;\nextern s16 D_8015FC30;\nextern s16 D_8015FC78[];\nextern TrackConfig *D_80162750;\nextern MotionEntry D_80162758[];\nextern f32 D_801626F4;\n\nvoid func_80026DEC(MotionEntry *, u16);\nvoid func_8003D84C(u8, f32);\nvoid func_80028A78(void);\n\nvoid func_80028894(void) {\n    MotionEntry *entry;\n    s32 selection;\n    if ((D_8015FC30 & 0x8000) == 0) {\n    \n        entry = &D_80162758[D_800DB5D0->player - 1];\n        selection = (D_8015FC78[0] & 1) + 6;\n        selection = (D_8015FC78[D_800DB5D0->player - 1] - D_8015FC78[0]) + selection;\n\n        if ((selection & 1) == 0) {\n            entry->data = D_80162750->evenData;\n        } else {\n            entry->data = D_80162750->oddData;\n        }\n        entry->length = 0x80;\n        entry->from = 0xFFFF;\n\n        entry->to = D_80162750->choices[selection];\n        entry->x = D_800DB5D0->x;\n        entry->z = D_800DB5D0->z;\n        entry->flags |= 0x40;\n        entry->rate = D_801626F4;\n        func_80026DEC(entry, entry->to);\n\n        if (D_800DB5D0->player == 1) {\n            func_8003D84C(3, entry->rate);\n        }\n        D_800DB5D0->flags &= ~0x10u;\n        D_800DB5D0->next = func_80028A78;\n    }\n}\n",
   "8a40ef2750938bec9da9de60547fbab5b6c99372fc815361399aa6f5a6c2aa5b": "u8 *func_80044968(u8 *arg0, u8 *arg1) {\n    u32 v;\n\n    v = *arg1++;\n    if (v == 0) {\n        v = 1;\n    }\n    arg0[0xF5] = v;\n\n    arg0[0xF6] = *arg1++;\n    v = *arg1++;\n    if (v == 0) {\n        v = 1;\n    }\n    arg0[0xFC] = v;\n    *(f32 *)(arg0 + 0x30) = (f32)(1.0 / (f64)(f32)v);\n\n    arg0[0xF7] = *arg1++;\n    v = *arg1++;\n    if (v == 0) {\n        v = 1;\n    }\n    arg0[0xFD] = v;\n    *(f32 *)(arg0 + 0x34) = (f32)(1.0 / (f64)(f32)v);\n\n    arg0[0xF8] = *arg1++;\n    v = *arg1++;\n    if (v == 0) {\n        v = 1;\n    }\n    arg0[0xFE] = v;\n    *(f32 *)(arg0 + 0x38) = (f32)(1.0 / (f64)(f32)v);\n    return arg1;\n}\n",
-  "537f938bc1a67700fb387070027fbe3086d38dda25f4764f2020b521eeacdbfd": "typedef struct { f32 values[3]; } FloatTable;\ntypedef struct { s32 values[3]; } WordTable;\n\ntypedef struct {\n    u8 pad00[0xA];\n    u16 flags;\n} MenuMetadata;\n\ntypedef struct {\n    u8 pad00[0x120];\n    MenuMetadata metadata;\n} ReferenceState;\n\ntypedef struct {\n    u8 pad00[0xC];\n    ReferenceState *reference;\n} MenuLink;\n\ntypedef struct {\n    char time[0x10];\n    char label[4];\n    u16 flags;\n    u16 group;\n    s32 position;\n    u8 pad1C[4];\n    f64 angle;\n} TimeDisplay;\n\ntypedef struct {\n    u8 pad00[0xC];\n    MenuLink *link;\n    u8 pad10[0x30];\n    f64 angle;\n    f64 distance;\n    u8 pad50[8];\n    f32 scale;\n    u8 pad5C[0xC4];\n    TimeDisplay display;\n} MenuState;\n\ntypedef struct {\n    char label[4];\n    u32 packedTime;\n} TimingEntry;\n\nextern FloatTable D_801C8FC4;\nextern WordTable D_801C8FD0;\nextern MenuState *D_800DB5D0;\ntypedef struct {\n    u8 prefix[0x30];\n    TimingEntry rows[3];\n} TimingPreset;\n\nextern TimingPreset *D_80162D80;\nextern u8 D_801C8FB0[];\nextern f32 D_801CB0E4;\nextern char D_801CB0B4[];\n\nvoid func_8000E04C(void *);\nvoid func_801BD950(u32, char *);\ns32 sprintf(char *, const char *, ...);\n\nvoid func_801BDCC8(s32 index) {\n    TimeDisplay *display;\n    s32 pad4C[2];\n    FloatTable distances;\n    WordTable positions;\n    MenuMetadata *metadata;\n    distances = D_801C8FC4;\n    positions = D_801C8FD0;\n    metadata = &D_800DB5D0->link->reference->metadata;\n    display = &D_800DB5D0->display;\n    func_8000E04C(D_801C8FB0);\n    {\n        f32 next = 0.9f;\n        D_800DB5D0->scale = next;\n    }\n    D_800DB5D0->distance = distances.values[index];\n    display->position = positions.values[index];\n    display->angle = D_800DB5D0->angle;\n    func_801BD950(D_80162D80->rows[index].packedTime, display->time);\n    display->group = (D_80162D80->rows[index].packedTime >> 24) & 0xFF;\n    sprintf(display->label, D_801CB0B4, D_80162D80->rows[index].label);\n    display->flags = metadata->flags & 0xF;\n}\n"
+  "537f938bc1a67700fb387070027fbe3086d38dda25f4764f2020b521eeacdbfd": "typedef struct { f32 values[3]; } FloatTable;\ntypedef struct { s32 values[3]; } WordTable;\n\ntypedef struct {\n    u8 pad00[0xA];\n    u16 flags;\n} MenuMetadata;\n\ntypedef struct {\n    u8 pad00[0x120];\n    MenuMetadata metadata;\n} ReferenceState;\n\ntypedef struct {\n    u8 pad00[0xC];\n    ReferenceState *reference;\n} MenuLink;\n\ntypedef struct {\n    char time[0x10];\n    char label[4];\n    u16 flags;\n    u16 group;\n    s32 position;\n    u8 pad1C[4];\n    f64 angle;\n} TimeDisplay;\n\ntypedef struct {\n    u8 pad00[0xC];\n    MenuLink *link;\n    u8 pad10[0x30];\n    f64 angle;\n    f64 distance;\n    u8 pad50[8];\n    f32 scale;\n    u8 pad5C[0xC4];\n    TimeDisplay display;\n} MenuState;\n\ntypedef struct {\n    char label[4];\n    u32 packedTime;\n} TimingEntry;\n\nextern FloatTable D_801C8FC4;\nextern WordTable D_801C8FD0;\nextern MenuState *D_800DB5D0;\ntypedef struct {\n    u8 prefix[0x30];\n    TimingEntry rows[3];\n} TimingPreset;\n\nextern TimingPreset *D_80162D80;\nextern u8 D_801C8FB0[];\nextern f32 D_801CB0E4;\nextern char D_801CB0B4[];\n\nvoid func_8000E04C(void *);\nvoid func_801BD950(u32, char *);\ns32 sprintf(char *, const char *, ...);\n\nvoid func_801BDCC8(s32 index) {\n    TimeDisplay *display;\n    s32 pad4C[2];\n    FloatTable distances;\n    WordTable positions;\n    MenuMetadata *metadata;\n    distances = D_801C8FC4;\n    positions = D_801C8FD0;\n    metadata = &D_800DB5D0->link->reference->metadata;\n    display = &D_800DB5D0->display;\n    func_8000E04C(D_801C8FB0);\n    {\n        f32 next = 0.9f;\n        D_800DB5D0->scale = next;\n    }\n    D_800DB5D0->distance = distances.values[index];\n    display->position = positions.values[index];\n    display->angle = D_800DB5D0->angle;\n    func_801BD950(D_80162D80->rows[index].packedTime, display->time);\n    display->group = (D_80162D80->rows[index].packedTime >> 24) & 0xFF;\n    sprintf(display->label, D_801CB0B4, D_80162D80->rows[index].label);\n    display->flags = metadata->flags & 0xF;\n}\n",
+  "026af26cff9dc98b219e27c962ff09e9dddab2b5a638d34f4a2d01502e0ecf5d": "typedef void (*StateFunc)(void);\n\nextern u8 *D_800DB5D0;\nextern u8 *D_800DB5D4;\nextern s16 D_800E884C;\nextern char D_8019A2E0[];\nextern s16 D_800F1396[];\nvoid *func_80031B90(s16);\nvoid func_8000172C(void);\nvoid func_80044240(void);\n\nvoid func_80044138(void) {\n    void **sp1C;\n    u16 temp_v1;\n    void *temp_v0;\n\n    D_800DB5D4 = *(u8 **)(D_800DB5D0 + 0xC);\n    temp_v1 = *(u16 *)(D_800DB5D4 + 0x22);\n    if ((s32)temp_v1 >= 5 || D_800E884C == 8 || D_800E884C == 9 || D_800E884C == 0xA) {\n        *(StateFunc *)D_800DB5D0 = func_8000172C;\n        return;\n    }\n    *(s16 *)(D_800DB5D0 + 0x22) = D_800F1396[temp_v1];\n    sp1C = (void **)(D_800DB5D0 + 0x120);\n    temp_v0 = func_80031B90(*(s16 *)(D_800DB5D4 + 0x22));\n    *sp1C = temp_v0;\n    *(s32 *)((u8 *)sp1C + 4) = *(s32 *)((u8 *)temp_v0 + 0x3E8) + 0x18;\n    D_8019A2E0[(u16)*(s16 *)(D_800DB5D0 + 0x22) * 0x18] &= 0xFFF0;\n    if (*sp1C != NULL) {\n        *(StateFunc *)D_800DB5D0 = func_80044240;\n        return;\n    }\n    *(StateFunc *)D_800DB5D0 = func_8000172C;\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
