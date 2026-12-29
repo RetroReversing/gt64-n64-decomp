@@ -19721,15 +19721,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8caa36d7f296c8e783ffbc1fe1675496e0a1c6298b97596173a831b9fcb40ef2"
  },
  {
-  "function": "func_801B4928",
-  "text": "Not matched. Best saved 4745 (revision aab94057b04f110c3980, `extern s32 D_800DB5D0` read with the struct pointer via `(u8*)D_800DB5D0 + 0x120`; the pointer load itself matches the target's lui 0x800e / lw -0x4a30). Findings: (1) reading the global as a value (`extern s32 D_800DB5D0`, `(u8 *)D_800DB5D0`) gives the target's direct lui+lw(%lo) form; address-of (`&D_800DB5D0`, or `D_800DB5D0 + ...` on a u8 pointer) gives lui+addiu+lw. (2) Code addresses used as values (0x801CB320, 0x801B4B90, 0x801B2F94, 0x801B506C, 0x800F1330) match the target's lui/addiu pattern when declared as extern arrays (`extern u8 D_801CB320[]`, `extern u8 L_801B4B90[]`) rather than integer literals. Scores with those extern arrays were worse (6110 to 7040) because the duplicate lh read and the temp_a2 reload differed; the rendering of %hi/%lo for D_801CB320 also shows lui 0x801c where the target has 0x801d (the linker split for a negative low half). Next step: keep the numeric-constant form of the 4745 candidate but read the 0x120 field via the global form (`extern s32 D_800DB5D0;` plus `(u8 *)D_800DB5D0` once), then check whether the target's lui 0x801d / addiu -0x4ce0 pair is produced by a numeric `(void *)0x801CB320` cast under ido-7.1 -mips2.",
-  "by": "claude-haiku-178",
-  "created_at": 1798152197.796703,
-  "score_before": 5165,
-  "score_after": 4745,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:204bda4fb0197dc02af7e08a55b1083034ea28f4fb0b56e3e6a3889fe9b3875f"
- },
- {
   "function": "func_801BD9E8",
   "text": "Not matched. Best 6963 (revision f59a0b1b782c0e9a6eda or the no-array version b5ba6927d99531ad96f4 at 6963 too). Working source: Vec12 locals sp3C = D_801C8F98 and sp30 = D_801C8FA4 with D_800DB5D0 read via *(u8 **)&D_800DB5D0 (address-of form matches target's lui 0x800e/addiu -0x4a30). Removing the unused u8 sp[256] took the frame from 0x158 to 0x58. Remaining: the frame is still 8 bytes too big (0x58 vs target 0x50) because arg0 is spilled to a new slot at 0x58 instead of its home at 0x50. Target keeps arg0 in a3 and reloads from 0x50($sp). Also the target's sp3C is at 0x3C and sp30 at 0x30; the copies are word loads in the order 0,8,4. Next step: remove the extra spill by making arg0 the only value carried across func_8000E04C (e.g. recompute arg0*4 and arg0*8 after the call rather than keeping temp_v0_2 / temp_v1 live), then check whether the frame drops to 0x50, and only then tune the lui/addiu operands for D_801C8F84 and D_801CB0B0.",
   "by": "claude-haiku-178",
@@ -24995,15 +24986,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:893814e1d1ef781a0bdd10ce1cf7f899438daf506ee1878712646270eca0699d"
  },
  {
-  "function": "func_801B4928",
-  "text": "Profile probe: this saved C scores 1095 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304782.561842,
-  "score_before": 2150,
-  "score_after": 1095,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:204bda4fb0197dc02af7e08a55b1083034ea28f4fb0b56e3e6a3889fe9b3875f"
- },
- {
   "function": "func_800303FC",
   "text": "Profile probe: the attempt kept under another profile scores 1407 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 7534 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29473,15 +29455,6 @@
   "score_after": 1255
  },
  {
-  "function": "func_801B4928",
-  "text": "Verified active IDO 5.3 O2 MIPS I 895 to 520 to 10, attempt 395136999622. Correct owner request begins at +0x120, signed command at +0. Zero command sets destination D_801CB320 and command 0xF, offset 0x200 and length 0x100, sends queue message, then replaces callback. Negative switch cases in linked body order -1, -2, -5, -10 followed by default. -10 updates callback only, while unlisted negative commands set error 7 and call the shared transition. -5 checks capacity and count from the same request before choosing error or callback. Typed switch scored 520. Deriving the nested request directly from D_800DB5D0 alongside the saved owner local makes IDO materialize the +0x120 address before the selector read and retain it across both uses, scoring 10. Target and candidate both load owner to a2, but the two initial address instructions use v0 as the base in the candidate vs a2 in the target. All 82 instructions present. Declaration reorder, register and explicit cast controls still score 10, and IDO 7.1 gives 10. Raw casts, local selector readbacks, and reversed case order regress. Bounded 75-child proof on the 520 form found no benefit.",
-  "by": "manual-8ccbd4845fd1477a",
-  "created_at": 1798339967.760395,
-  "score_before": 895,
-  "score_after": 10,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:204bda4fb0197dc02af7e08a55b1083034ea28f4fb0b56e3e6a3889fe9b3875f"
- },
- {
   "function": "func_80014444",
   "text": "Saved 1680\u21921615 via existing mask_to_narrow_cast ((u8)temp_v1 versus &0xff), 529 generated children scored. Remaining pointer/loop carriers and register allocation. Target selection lookup uses two iterations, u16 table values and sentinel 0x1234; callers use result for menu/race record indexing.",
   "by": "manual-ea757212abe14d2d",
@@ -31913,14 +31886,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4bb330441657e37977cd7515d227802de2ba3ecaa9fd81b21af0ad7e15a051ef"
  },
  {
-  "function": "func_801B4928",
-  "text": "Chained owner assignment into request address initialization scored 520 on IDO 5.3 O2 mips1 versus saved 10; compiler loses pre-read request materialization. No save.",
-  "by": "manual-ee105596663b4671",
-  "created_at": 1798356160.828191,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "func_8003B930",
   "text": "No save: target-backed correction diagnostic 1757 vs inherited 3248, rule m2c_unknown_frame_bytes 2959 retains wrong/uninitialized semantics. Target scans 8 scene pointers, reads owner z as f64 +0x50 and lookup byte D_80093780[object signed +0x74], calls matched 8003A610 with four doubles, initializes both angle branch tests, and passes low signed halfword of initialized sp74. Target frame 0xA8 vs candidate 0x78. Lookup table is 16 bytes and signed object index domain remains unverified; initializer 8003E1D4 also uses that field as an index but does not establish its range. Keep diagnostic until established or target integer addressing modeled faithfully. No profile change.",
   "by": "manual-bc1544834dfb4b50",
@@ -32741,14 +32706,6 @@
   "created_at": 1798371162.501341,
   "score_before": 190,
   "score_after": 190
- },
- {
-  "function": "func_801B4928",
-  "text": "Separate ordinary assignments to the saved owner and projected request from that global, in both statement orders, and a const owner with separately assigned global projection each tie 10 in IDO 5.3 -O2 -mips1. Assigning request directly from the saved owner after assignment scores 520. Native owner+0x120 request, queue and callback semantics confirmed with matched 801B48D8. Existing two initial address-register differences remain; no saved change.",
-  "by": "manual-5eaf15b3d6a1436a",
-  "created_at": 1798371177.189984,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_8001CFC8",
@@ -33627,14 +33584,6 @@
   "created_at": 1798377287.710885,
   "score_before": 160,
   "score_after": 160
- },
- {
-  "function": "func_801B4928",
-  "text": "R124 score 10 reproduced under IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Verified linked 0x100-byte D_801CB320 (next symbol D_801CB420, target request length 0x100, independently repeated by 801B518C), and shared exact caller 801B4B90 now uses extern u16 D_801CB320[128]. This declaration alone, with sizeof buffer length, and with signed s32 command each tie 10. Preserve the opaque SDK queue message pointer and its 3 parameters (linked osSendMesg at 80048850), two callback inputs to 80001854 and existing publish/read order. Early positive exit 210, deriving request from saved owner with wider command 520. Residual is just two initial register operands: native root high/base uses a2, candidate uses v0 before loading root into a2. Tied declaration correction recorded here for future work; no app source or profile change.",
-  "by": "manual-23c852520e4944ba",
-  "created_at": 1798377383.813839,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_800211D0",
@@ -35976,14 +35925,6 @@
   "score_after": 455
  },
  {
-  "function": "func_801B4928",
-  "text": "R188 active IDO 5.3 -O2 -mips1 canonical 10 reverified. Use the actual opaque SDK OSMesgQueue object and three-argument osSendMesg declaration (s32 result, queue pointer, unchanged pointer-valued message, s32 mode). Direct queue address, explicit queue/message local phase, and that phase with matched consumer halfword buffer[128] and sizeof all tie 10, 82 instructions with the same two root-address register rows. Linker sizes the queue to 0x18, initialized with 8 messages by matched 80008500, and the transfer buffer to 0x100. Preserves request store order and fresh callback owner load after send, with opaque contents. No source/profile change or device operation.",
-  "by": "manual-68f9f1f43f4041bf",
-  "created_at": 1798388126.944337,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "func_80008128",
   "text": "R199 IDO 5.3 -O2 -mips1 canonical 135 verified. Isolated previous button cell D_800F13D0 rather than R157's repeat output/countdown/remembered cells. Native loads old halfword before current and keeps initial cell until publishing current. Explicit old-first halfword capture scores 1400, also with a retained previous-cell pointer. Current-first source with retained previous-cell pointer and old scalar scores 195. All preserve initial ordered stores and remaining repeat logic. Source declarations/profile unchanged.",
   "by": "manual-a5f0122c62e74e84",
@@ -36502,22 +36443,6 @@
   "created_at": 1798391130.277453,
   "score_before": 410,
   "score_after": 410
- },
- {
-  "function": "func_801B4928",
-  "text": "R217 active IDO 5.3 -O2 -mips1 baseline 10 reverified. Reference with actual opaque queue pointer ABI, matched u16[128] transfer buffer, and matched s32 callback argument encoding ties 10. Capturing the real SaveState** address of the owner global solely for initial owner/request projections, or using register storage class for genuine owner pointer, both also tie 10 with the same two v0-vs-a2 initial address register rows and all 82 instructions. The fresh post-send owner load, request store order and opaque payload are unchanged. No source or profile change.",
-  "by": "manual-eb72ba373a7e4d92",
-  "created_at": 1798391200.142555,
-  "score_before": 10,
-  "score_after": 10
- },
- {
-  "function": "func_801B4928",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-eb72ba373a7e4d92",
-  "created_at": 1798391200.268141,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_80013404",
@@ -38350,14 +38275,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99d1fb5575805663e7b88f0f668ff70e0b3f3710b92381b36e0de4cbc7727abb"
  },
  {
-  "function": "func_801B4928",
-  "text": "R280 IDO 5.3 active profile: verified linked halfword buffer [128], opaque SDK queue send ABI and two s32 callback address words reference ties canonical 10. Exact emitted residual remains initial `lui v0,0x800e; lw a2,-0x4a30(v0)` vs native a2/a2. One genuine target-width owner-address snapshot plus nonwrapping +0x120 request projection scores 520; emits direct lh at 0x120(v1) and delays materializing request address, adding one net instruction. Later global reload and symbolic payload unchanged. No save. Avoid replaying this integer carrier or direct typed owner projection for the same target.",
-  "by": "manual-95f8fd30d7b1481a",
-  "created_at": 1798524251.272662,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "func_8003CCCC",
   "text": "R281 current 415 reproduced under IDO 5.3 -O2 -mips1. Full linked diff confirms native category comparisons 1,2,4,5 and early lhu stack count[2]/increment already emit in baseline. Explicit ordered dispatch staged but not judged because this mechanism is already present. First material discrepancy is aggregate base s2 in place of native s7; initial highest load still lacks native addiu t1,sp,0x48, while owner LUI is hoisted before the reduction. No source or profile change.",
   "by": "manual-2bffe63af1874b90",
@@ -39253,15 +39170,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b439f36698f5042bf937f4a3de18693491e7858e640f50a8abd69bda56b86ecf"
- },
- {
-  "function": "func_801B4928",
-  "text": "Reviewed active IDO 5.3 O2 MIPS I source-fidelity tie at score 10. Use the exact matched 80001854 void(s32,s32) declaration and convert the existing matched void(void) callbacks to the original pinned O32 address words 801B2F94 and 801B506C at all three installer calls. Native and candidate transport both exact address words at the same calls. All 82 linked words and SHA256 4f7f447177ce398e are identical before and after. Queue, request, transfer declarations, memory operations and all other paths retain their previous source assumptions. Preserve prior attempt in history.\n(The best attempt is now C that does what the game does, score 10: the lower-scoring C before it doesn't.)",
-  "by": "manual-95c07abd4fa5435a",
-  "created_at": 1798538762.3129401,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:204bda4fb0197dc02af7e08a55b1083034ea28f4fb0b56e3e6a3889fe9b3875f"
  },
  {
   "function": "func_8000313C",
@@ -42216,5 +42124,97 @@
   "score_before": 1150,
   "score_after": 1140,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
+ },
+ {
+  "function": "func_801B4928",
+  "text": "Not matched. Best saved 4745 (revision aab94057b04f110c3980, `extern s32 D_800DB5D0` read with the struct pointer via `(u8*)D_800DB5D0 + 0x120`; the pointer load itself matches the target's lui 0x800e / lw -0x4a30). Findings: (1) reading the global as a value (`extern s32 D_800DB5D0`, `(u8 *)D_800DB5D0`) gives the target's direct lui+lw(%lo) form; address-of (`&D_800DB5D0`, or `D_800DB5D0 + ...` on a u8 pointer) gives lui+addiu+lw. (2) Code addresses used as values (0x801CB320, 0x801B4B90, 0x801B2F94, 0x801B506C, 0x800F1330) match the target's lui/addiu pattern when declared as extern arrays (`extern u8 D_801CB320[]`, `extern u8 L_801B4B90[]`) rather than integer literals. Scores with those extern arrays were worse (6110 to 7040) because the duplicate lh read and the temp_a2 reload differed; the rendering of %hi/%lo for D_801CB320 also shows lui 0x801c where the target has 0x801d (the linker split for a negative low half). Next step: keep the numeric-constant form of the 4745 candidate but read the 0x120 field via the global form (`extern s32 D_800DB5D0;` plus `(u8 *)D_800DB5D0` once), then check whether the target's lui 0x801d / addiu -0x4ce0 pair is produced by a numeric `(void *)0x801CB320` cast under ido-7.1 -mips2.",
+  "by": "claude-haiku-178",
+  "created_at": 1798152197.796703,
+  "score_before": 5165,
+  "score_after": 4745,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:204bda4fb0197dc02af7e08a55b1083034ea28f4fb0b56e3e6a3889fe9b3875f"
+ },
+ {
+  "function": "func_801B4928",
+  "text": "Profile probe: this saved C scores 1095 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 2150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304782.561842,
+  "score_before": 2150,
+  "score_after": 1095,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:204bda4fb0197dc02af7e08a55b1083034ea28f4fb0b56e3e6a3889fe9b3875f"
+ },
+ {
+  "function": "func_801B4928",
+  "text": "Verified active IDO 5.3 O2 MIPS I 895 to 520 to 10, attempt 395136999622. Correct owner request begins at +0x120, signed command at +0. Zero command sets destination D_801CB320 and command 0xF, offset 0x200 and length 0x100, sends queue message, then replaces callback. Negative switch cases in linked body order -1, -2, -5, -10 followed by default. -10 updates callback only, while unlisted negative commands set error 7 and call the shared transition. -5 checks capacity and count from the same request before choosing error or callback. Typed switch scored 520. Deriving the nested request directly from D_800DB5D0 alongside the saved owner local makes IDO materialize the +0x120 address before the selector read and retain it across both uses, scoring 10. Target and candidate both load owner to a2, but the two initial address instructions use v0 as the base in the candidate vs a2 in the target. All 82 instructions present. Declaration reorder, register and explicit cast controls still score 10, and IDO 7.1 gives 10. Raw casts, local selector readbacks, and reversed case order regress. Bounded 75-child proof on the 520 form found no benefit.",
+  "by": "manual-8ccbd4845fd1477a",
+  "created_at": 1798339967.760395,
+  "score_before": 895,
+  "score_after": 10,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:204bda4fb0197dc02af7e08a55b1083034ea28f4fb0b56e3e6a3889fe9b3875f"
+ },
+ {
+  "function": "func_801B4928",
+  "text": "Chained owner assignment into request address initialization scored 520 on IDO 5.3 O2 mips1 versus saved 10; compiler loses pre-read request materialization. No save.",
+  "by": "manual-ee105596663b4671",
+  "created_at": 1798356160.828191,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_801B4928",
+  "text": "Separate ordinary assignments to the saved owner and projected request from that global, in both statement orders, and a const owner with separately assigned global projection each tie 10 in IDO 5.3 -O2 -mips1. Assigning request directly from the saved owner after assignment scores 520. Native owner+0x120 request, queue and callback semantics confirmed with matched 801B48D8. Existing two initial address-register differences remain; no saved change.",
+  "by": "manual-5eaf15b3d6a1436a",
+  "created_at": 1798371177.189984,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_801B4928",
+  "text": "R124 score 10 reproduced under IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Verified linked 0x100-byte D_801CB320 (next symbol D_801CB420, target request length 0x100, independently repeated by 801B518C), and shared exact caller 801B4B90 now uses extern u16 D_801CB320[128]. This declaration alone, with sizeof buffer length, and with signed s32 command each tie 10. Preserve the opaque SDK queue message pointer and its 3 parameters (linked osSendMesg at 80048850), two callback inputs to 80001854 and existing publish/read order. Early positive exit 210, deriving request from saved owner with wider command 520. Residual is just two initial register operands: native root high/base uses a2, candidate uses v0 before loading root into a2. Tied declaration correction recorded here for future work; no app source or profile change.",
+  "by": "manual-23c852520e4944ba",
+  "created_at": 1798377383.813839,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_801B4928",
+  "text": "R188 active IDO 5.3 -O2 -mips1 canonical 10 reverified. Use the actual opaque SDK OSMesgQueue object and three-argument osSendMesg declaration (s32 result, queue pointer, unchanged pointer-valued message, s32 mode). Direct queue address, explicit queue/message local phase, and that phase with matched consumer halfword buffer[128] and sizeof all tie 10, 82 instructions with the same two root-address register rows. Linker sizes the queue to 0x18, initialized with 8 messages by matched 80008500, and the transfer buffer to 0x100. Preserves request store order and fresh callback owner load after send, with opaque contents. No source/profile change or device operation.",
+  "by": "manual-68f9f1f43f4041bf",
+  "created_at": 1798388126.944337,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_801B4928",
+  "text": "R217 active IDO 5.3 -O2 -mips1 baseline 10 reverified. Reference with actual opaque queue pointer ABI, matched u16[128] transfer buffer, and matched s32 callback argument encoding ties 10. Capturing the real SaveState** address of the owner global solely for initial owner/request projections, or using register storage class for genuine owner pointer, both also tie 10 with the same two v0-vs-a2 initial address register rows and all 82 instructions. The fresh post-send owner load, request store order and opaque payload are unchanged. No source or profile change.",
+  "by": "manual-eb72ba373a7e4d92",
+  "created_at": 1798391200.142555,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_801B4928",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-eb72ba373a7e4d92",
+  "created_at": 1798391200.268141,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_801B4928",
+  "text": "R280 IDO 5.3 active profile: verified linked halfword buffer [128], opaque SDK queue send ABI and two s32 callback address words reference ties canonical 10. Exact emitted residual remains initial `lui v0,0x800e; lw a2,-0x4a30(v0)` vs native a2/a2. One genuine target-width owner-address snapshot plus nonwrapping +0x120 request projection scores 520; emits direct lh at 0x120(v1) and delays materializing request address, adding one net instruction. Later global reload and symbolic payload unchanged. No save. Avoid replaying this integer carrier or direct typed owner projection for the same target.",
+  "by": "manual-95f8fd30d7b1481a",
+  "created_at": 1798524251.272662,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_801B4928",
+  "text": "Reviewed active IDO 5.3 O2 MIPS I source-fidelity tie at score 10. Use the exact matched 80001854 void(s32,s32) declaration and convert the existing matched void(void) callbacks to the original pinned O32 address words 801B2F94 and 801B506C at all three installer calls. Native and candidate transport both exact address words at the same calls. All 82 linked words and SHA256 4f7f447177ce398e are identical before and after. Queue, request, transfer declarations, memory operations and all other paths retain their previous source assumptions. Preserve prior attempt in history.\n(The best attempt is now C that does what the game does, score 10: the lower-scoring C before it doesn't.)",
+  "by": "manual-95c07abd4fa5435a",
+  "created_at": 1798538762.3129401,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:204bda4fb0197dc02af7e08a55b1083034ea28f4fb0b56e3e6a3889fe9b3875f"
  }
 ]
