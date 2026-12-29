@@ -53,7 +53,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80038508` | [func\_80038508](../src/main/func_80038508.c "[[func_80038508]]") |  | Calls guMtxXFML | Not matched yet |
 | `0x8003BD2C` | `func_8003BD2C` |  | Calls guMtxXFML | Not matched yet |
 | `0x8003FD5C` | `func_8003FD5C` |  | Calls guMtxCatL | Not matched yet |
-| `0x80040288` | `func_80040288` |  | Calls guMtxCatL | Not matched yet |
+| `0x80040288` | [func\_80040288](../progress/src/func_80040288.c "[[func_80040288]]") |  | Calls guMtxCatL | Not matched yet |
 | `0x80041888` | `func_80041888` |  | Calls guMtxXFML | Not matched yet |
 | `0x80041ACC` | [func\_80041ACC](../src/main/func_80041ACC.c "[[func_80041ACC]]") |  | Calls guMtxXFML | Matched C |
 | `0x8004B4A0` | `func_8004B4A0` |  | Calls __osViInit | Not matched yet |
