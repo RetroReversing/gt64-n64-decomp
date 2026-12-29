@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798524567.780255,
- "revision": 3237,
+ "saved_at": 1798526637.029988,
+ "revision": 3263,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -12987,21 +12987,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "218984:2147699560": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O2",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "func_80034B68",
-   "vram": 2147699560
   }
  },
  "instructions": "",
@@ -13553,8 +13538,7 @@
   "local_source_395136993183": "common_local_source_395136993183.h",
   "local_source_395136993184": "common_local_source_395136993184.h",
   "local_source_395136993186": "common_local_source_395136993186.h",
-  "local_source_395136993187": "common_local_source_395136993187.h",
-  "main": "common_main.h"
+  "local_source_395136993187": "common_local_source_395136993187.h"
  },
  "functions": {
   "main": {
@@ -16246,7 +16230,7 @@
   "func_8001B800": {
    "vram": 2147596288,
    "best_score": 14,
-   "best_by": "manual-92fc8a3dc24b4f82"
+   "best_by": "manual-6f0ac5272fe44b5c"
   },
   "func_8001BA40": {
    "vram": 2147596864,
@@ -16292,7 +16276,7 @@
   "func_8001C09C": {
    "vram": 2147598492,
    "best_score": 25,
-   "best_by": "manual-d7a7b0f86c804631"
+   "best_by": "manual-1bf17a368f9d495f"
   },
   "func_8001C25C": {
    "vram": 2147598940,
@@ -16847,7 +16831,7 @@
   "func_800230E0": {
    "vram": 2147627232,
    "best_score": 882,
-   "best_by": "manual-e2bac5ca8fc34c5d"
+   "best_by": "manual-e6c32bf06b6042ba"
   },
   "func_80023334": {
    "vram": 2147627828,
@@ -17772,7 +17756,8 @@
   "func_800301D0": {
    "vram": 2147680720,
    "matched_by": "manual-a992ccf951a7432c",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_800301D0.c"
   },
   "func_8003028C": {
    "vram": 2147680908,
@@ -17804,7 +17789,7 @@
   "func_8003112C": {
    "vram": 2147684652,
    "best_score": 2,
-   "best_by": "manual-1e09ad42624c435d"
+   "best_by": "manual-2ba190273dc74b0f"
   },
   "func_80031200": {
    "vram": 2147684864,
@@ -17963,8 +17948,8 @@
   },
   "func_80032874": {
    "vram": 2147690612,
-   "best_score": 1051,
-   "best_by": "autopilot"
+   "best_score": 1061,
+   "best_by": "manual-7c681df6df2641d1"
   },
   "func_80032C04": {
    "vram": 2147691524,
@@ -18896,8 +18881,8 @@
   },
   "func_800410CC": {
    "vram": 2147750092,
-   "best_score": 3988,
-   "best_by": "manual-7cff2d508fe94482"
+   "best_score": 3213,
+   "best_by": "manual-67c4540daa084043"
   },
   "func_80041360": {
    "vram": 2147750752,
@@ -33155,6 +33140,12 @@
    "status": "open"
   },
   {
+   "name": "func_801A3078",
+   "vram": 2149199992,
+   "size": 308,
+   "status": "open"
+  },
+  {
    "name": "func_801A31B4",
    "vram": 2149200308,
    "size": 72,
@@ -34901,6 +34892,12 @@
    "status": "open"
   },
   {
+   "name": "func_801B0260",
+   "vram": 2149253728,
+   "size": 228,
+   "status": "open"
+  },
+  {
    "name": "func_801B0344",
    "vram": 2149253956,
    "size": 56,
@@ -35525,6 +35522,12 @@
    "status": "open"
   },
   {
+   "name": "func_801B4E48",
+   "vram": 2149273160,
+   "size": 548,
+   "status": "open"
+  },
+  {
    "name": "func_801B506C",
    "vram": 2149273708,
    "size": 64,
@@ -35534,6 +35537,12 @@
    "name": "func_801B50AC",
    "vram": 2149273772,
    "size": 72,
+   "status": "open"
+  },
+  {
+   "name": "func_801B50F4",
+   "vram": 2149273844,
+   "size": 152,
    "status": "open"
   },
   {
@@ -35582,6 +35591,18 @@
    "name": "func_801B5500",
    "vram": 2149274880,
    "size": 176,
+   "status": "open"
+  },
+  {
+   "name": "func_801B55B0",
+   "vram": 2149275056,
+   "size": 176,
+   "status": "open"
+  },
+  {
+   "name": "func_801B5660",
+   "vram": 2149275232,
+   "size": 232,
    "status": "open"
   },
   {
@@ -35762,6 +35783,12 @@
    "name": "func_801B7044",
    "vram": 2149281860,
    "size": 96,
+   "status": "open"
+  },
+  {
+   "name": "func_801B70A4",
+   "vram": 2149281956,
+   "size": 76,
    "status": "open"
   },
   {
@@ -36191,9 +36218,21 @@
    "status": "open"
   },
   {
+   "name": "func_801BC528",
+   "vram": 2149303592,
+   "size": 292,
+   "status": "open"
+  },
+  {
    "name": "func_801BC64C",
    "vram": 2149303884,
    "size": 68,
+   "status": "open"
+  },
+  {
+   "name": "func_801BC690",
+   "vram": 2149303952,
+   "size": 152,
    "status": "open"
   },
   {

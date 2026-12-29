@@ -49666,10 +49666,10 @@
     "platform": "n64",
     "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
    },
-   "symbols_sha256": "185711aa025aa878dfaeed29c61053b1acc371d69eeaafe46d5812cad8df9ec2",
-   "recorded_at": 1798328887.0233731,
-   "attempt_id": 395136999141,
-   "source_sha256": "cf6f4ccd9d9caf4b347863319904a2d2e1f64b86cd3f0fafa5d28019d99316ef",
+   "symbols_sha256": "ec3fde0641e4c8999db3613fb7e8f299af3189297368b54e5e196bcafc1526f0",
+   "recorded_at": 1798525006.39217,
+   "attempt_id": 395137000271,
+   "source_sha256": "0550b5bbe1a3e7eecbe058c152cf8e06a757dc61c71691ef3255f4c03bb5d392",
    "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
    "context_version": 1,
    "compiler": {
@@ -131532,7 +131532,7 @@
   "993e58469e2264572aad83991ca07da3466ad64697fd42703ac099837cbb6bdd": "/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */\nf64 func_800301C4(f64 arg0, f64 arg1) {\n    return arg0 * arg1;\n}\n",
   "43e188ccb75317cc5e4ad6d55ec0f7c481b4282fd6025d21a5bcedf95ca244dc": "extern f32 D_80092518[5][3];\nextern f32 D_80092554[5][3];\n\nf64 func_800301D0(f64 scale, u16 row, u16 column, u16 side) {\n    f64 result = (f64)D_80092554[row][column] * scale;\n\n    if (side == 0) {\n        result *= (f64)D_80092518[row][column];\n    } else if (side == 1) {\n        result *= 1.0 - (f64)D_80092518[row][column];\n    }\n    return result;\n}\n",
   "b6b2fd3ed2479f1b3c8f59ed3882e4be3adc902636e3171cf6ea5a14767fb0cd": "/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */\nf64 func_8003028C(f64 arg0, f64 arg1, f64 arg4) {\n    return (arg0 * arg4) / arg1;\n}\n",
-  "cf6f4ccd9d9caf4b347863319904a2d2e1f64b86cd3f0fafa5d28019d99316ef": "f64 func_80031ACC(f64);\nextern f64 D_800AB5E0;\n\nf64 func_8003054C(s32 arg0, void *arg1, f64 arg2) {\n    f64 temp_fv1;\n    f64 temp_fv0;\n    f64 temp_fa0;\n\n    temp_fv1 = *(f64 *)((s8 *)arg1 + 0x20);\n    temp_fv0 = func_80031ACC((temp_fv1 * temp_fv1) - (arg2 * arg2));\n    *(f64 *)((s8 *)arg1 + 0x28) = temp_fv0;\n    temp_fa0 = temp_fv1 * D_800AB5E0;\n    if (temp_fv0 <= temp_fa0) {\n        *(f64 *)((s8 *)arg1 + 0x28) = temp_fa0;\n    }\n    return 0.0;\n}\n",
+  "0550b5bbe1a3e7eecbe058c152cf8e06a757dc61c71691ef3255f4c03bb5d392": "f64 func_80031ACC(f64);\nextern f64 D_800AB5E0;\n\nf64 func_8003054C(void *arg0, void *arg1, f64 arg2) {\n    f64 temp_fv1;\n    f64 temp_fv0;\n    f64 temp_fa0;\n\n    temp_fv1 = *(f64 *)((s8 *)arg1 + 0x20);\n    temp_fv0 = func_80031ACC((temp_fv1 * temp_fv1) - (arg2 * arg2));\n    *(f64 *)((s8 *)arg1 + 0x28) = temp_fv0;\n    temp_fa0 = temp_fv1 * D_800AB5E0;\n    if (temp_fv0 <= temp_fa0) {\n        *(f64 *)((s8 *)arg1 + 0x28) = temp_fa0;\n    }\n    return 0.0;\n}\n",
   "51f3da78b16c9214366f1778eccd831d582f39197322e5b835548f00ebf6080a": "/* its saved C fitted to the target by autopilot */\ns32 func_80031200(s32 arg0, s32 arg1) {\n    s32 masked_a;\n    s32 masked_b;\n    s32 hi_a;\n    s32 hi_b;\n    s32 lo_a;\n    s32 lo_b;\n    s32 part1;\n    s32 part2;\n\n    masked_a = arg0 & 0xFFFF0000;\n    masked_b = arg1 & 0xFFFF0000;\n    hi_a = (s32)masked_a >> 16;\n    lo_a = arg0 & 0xFFFF;\n    hi_b = (s32)masked_b >> 16;\n    lo_b = arg1 & 0xFFFF;\n    part1 = ((hi_a * hi_b) << 16) + (lo_a * hi_b);\n    part2 = ((s32)(lo_a * lo_b) >> 16) + (hi_a * lo_b);\n    return part1 + part2;\n}\n",
   "5be70705055476aafbb8befc4780341b98754e75d8687ff292d67f4d5519af62": "/* its saved C fitted to the target by autopilot */\ns32 func_80031260(s32 arg0, s32 arg1) {\n    s32 masked_a;\n    s32 masked_b;\n    s32 hi_a;\n    s32 hi_b;\n    s32 lo_a;\n    s32 lo_b;\n    u32 part1;\n    s32 part2;\n\n    masked_a = arg0 & 0xFFFFF01E;\n    masked_b = arg1 & 0xFFFFF01E;\n    hi_a = (s32)masked_a >> 12;\n    lo_a = arg0 & 0xFFF;\n    hi_b = (s32)masked_b >> 12;\n    lo_b = arg1 & 0xFFF;\n    part1 = (((u32) hi_a * (u32) hi_b) << 12) + (lo_a * hi_b);\n    part2 = ((s32)(lo_a * lo_b) >> 12) + (hi_a * lo_b);\n    return (s32) ((u32) part1 + (u32) part2);\n}\n",
   "bf22526c4dc3ff10128a817e91bcad5253df4fb3db237e372b02bfbc5d4b8a7f": "s32 func_800312C0(s32 arg0, s32 arg1) {\n    s32 masked_a;\n    s32 masked_b;\n    s32 hi_a;\n    s32 hi_b;\n    s32 lo_a;\n    s32 lo_b;\n    u32 part1;\n    s32 part2;\n\n    masked_a = arg0 & 0xFFFFFF00;\n    masked_b = arg1 & 0xFFFFFF00;\n    hi_a = (s32)masked_a >> 8;\n    lo_a = arg0 & 0xFF;\n    hi_b = (s32)masked_b >> 8;\n    lo_b = arg1 & 0xFF;\n    part1 = (((u32) hi_a * (u32) hi_b) << 8) + (lo_a * hi_b);\n    part2 = ((s32)(lo_a * lo_b) >> 8) + (hi_a * lo_b);\n    return (s32) ((u32) part1 + (u32) part2);\n}\n",

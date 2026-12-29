@@ -2,7 +2,7 @@
 /* its saved C fitted to the target by autopilot */
 extern u8 *D_800DB5D0;
 extern u8 D_801601F8[];
-void func_8000CD84(void *, s32, s32, s32, s32);
+void func_8000CD84(const char *, s32, s32, u16, s16);
 void func_80021A58(s32, s32);
 void func_80042480(s32, s32, s32);
 int sprintf();
@@ -62,13 +62,13 @@ void func_800230E0(void) {
     }
     if (*(s32 *)(temp_s0 + 4) > 0) {
         sp2C = temp_s0 + 8;
-        func_8000CD84(temp_s0 + 0x18, 0x20, 0x48, 0, 4);
+        func_8000CD84((const char *)(temp_s0 + 0x18), 0x20, 0x48, 0, 4);
         func_8000CD84(sp2C, 64, 0x48, 0, 4);
         *(s32 *)(temp_s0 + 4) = (*(s32 *)(temp_s0 + 4)) - 0x14D;
     }
     if (*(s32 *)(temp_s0 + 0x24) > 0) {
         sp2C = temp_s0 + 0x28;
-        func_8000CD84(temp_s0 + 0x38, 0x20, 0x50, 0, 6);
+        func_8000CD84((const char *)(temp_s0 + 0x38), 0x20, 0x50, 0, 6);
         func_8000CD84(sp2C, 64, 0x50, 0, 6);
         *(s32 *)(temp_s0 + 0x24) = (*(s32 *)(temp_s0 + 0x24)) - 0x14D;
     }

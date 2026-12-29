@@ -124,10 +124,10 @@ void func_800410CC(void) {
     if (selector.flipZ) {
         z = 0.0f - z;
     }
-    if (slot < 2) {
-        lift = 20.0;
-    } else {
+    if (slot >= 2) {
         lift = D_800AD4E0;
+    } else {
+        lift = 20.0;
     }
 
     owner = D_800DB5D0;

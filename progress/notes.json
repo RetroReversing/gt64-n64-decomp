@@ -40922,5 +40922,132 @@
   "created_at": 1798524562.180863,
   "score_before": 415,
   "score_after": 415
+ },
+ {
+  "function": "func_800230E0",
+  "text": "R280 makes the local renderer declaration match exact func_8000CD84(const char *,s32,s32,u16,s16). The four original calls pass the same native pointers, literal layer zero, and colors 4/4/6/6. Active IDO 5.3 O2 reproduces 882 with every linked row identical and code fingerprint e521a638df715f27. Packed stream ranges/lifetime, inherited second timer-gate and stack differences, formatting and open helper declarations are untouched by this prototype correction.\n(The best attempt is now C that does what the game does, score 882: the lower-scoring C before it doesn't.)",
+  "by": "manual-e6c32bf06b6042ba",
+  "created_at": 1798524747.158956,
+  "score_before": 882,
+  "score_after": 882,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e5aad26ca33131ecb370bd70e4741f6dc6f116d3fbd193305aea40023b22b31f"
+ },
+ {
+  "function": "func_8003F110",
+  "text": "R282 baseline2865 active IDO 5.3 O2 MIPS I. Native placement transform f64 fields at +20/+28 are initialized by both direct callers from owner binary64 +40/+50 and both pass count1 with aligned 0x48 transform record inside 0x1A0 owner. Isolated paired-copy diagnostic3200 emits real odd/even FPR pairs with same four word loads and four word stores, but IDO merges the first flag store into a single andi 0x9F and sb. Baseline already retains both native flag stores using independent f32 lanes. No save. Mode8 publication selects in-bounds word+0x38 of D_80094C80 because sole mapped D_801653B0 consumer 8003F408 reads only row +0. Mode6 descriptor validity unresolved: native 05774 nonzero D_800E8872 branch publishes mode6 then 058D4\u219210614\u21922D4D0\u21922C964\u219237AC0\u21923F110, count1; slot6 is initially null and 3F110 lacks null guard. No runtime execution or profile change.",
+  "by": "manual-ce33c48fd7fe4f6e",
+  "created_at": 1798524931.455549,
+  "score_before": 2865,
+  "score_after": 2865
+ },
+ {
+  "function": "func_8003054C",
+  "text": "R281 exact-only source replacement corrects the first formal from s32 to void *. The sole mapped caller 8003112C passes its original scene pointer in a0, another pointer at scene+8 in a1 and the binary64 scale in a2/a3. Callee homes a0 and never consumes it. Active IDO 5.3 O2 preserves linked zero, including the native binary64 zero result, and retains prior matching source in history.",
+  "by": "manual-2ba190273dc74b0f",
+  "created_at": 1798525037.172684,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66a63550d44dbde3946629f5a3c2b502fb62a8ae20bc2b0a4fc9232897025ed0"
+ },
+ {
+  "function": "func_8003112C",
+  "text": "R281 makes the local func_8003054C prototype agree with its verified exact f64(void *,void *,f64) definition. Native still passes the original scene pointer, the scene+8 record pointer and binary64 scale, then ignores the returned binary64 zero. Active IDO 5.3 O2 retains score 2 and every linked instruction row (fingerprint f6ff2310a1dd0725); only the inherited frame 0x50 vs native0x48 remains. No other call or expression changed.\n(The best attempt is now C that does what the game does, score 2: the lower-scoring C before it doesn't.)",
+  "by": "manual-2ba190273dc74b0f",
+  "created_at": 1798525048.445545,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:055e3e6073878465750b528e6d1fd3b26726db704b2d7c534a48457584aae717"
+ },
+ {
+  "function": "func_8000C25C",
+  "text": "R283 active IDO 5.3 O2 MIPS I baseline1150. An isolated final angle load via the actual 464-row whole-array byte representation ties 1150. Physical diff changes only commutative `addu t8,a0,t7` to `addu t8,t7,a0`; final `lwc1 f2,0(t8)` and full-base sharing unchanged. No change to any FP operation, calls, table reads, or 0..463 sentinel bound; no save/profile change.",
+  "by": "manual-ef2f3f59d0654b66",
+  "created_at": 1798525221.28831,
+  "score_before": 1150,
+  "score_after": 1150
+ },
+ {
+  "function": "func_80032874",
+  "text": "Reviewed deliberate source fidelity correction, active IDO 5.3 -O2 -mips1. Original native cold call func_800327A0 at 800329A8 takes 0x60000000, specifically LUI a1,0x6000 in 800329AC delay slot. Previous saved source and linked bytes carried 0x40000000 instead. Target first ORs bit 1 at 800328DC and immediately tests that bit at 800328E0, so the primary cold arm is unreachable for all input. Actual source edits only this one immediate. Linked baseline 1051 and corrected 1061 both contain 229 instructions. Sole emitted word change at 800328E8 is 3C054000 to 3C056000: compiler stages a1 before the cold branch, preserving native cold value. Hot arm separately loads original 0x40000000 in its call delay, and other mode still uses its existing 0x40000000/0x60000000 pair. No reachable behavior changes, no ABI/profile or shared declarations changed. Keep prior 1051 attempt 395137000227 as history. Existing register/stack/scheduling residuals remain.\n(The best attempt is now C that does what the game does, score 1061: the lower-scoring C before it doesn't.)",
+  "by": "manual-7c681df6df2641d1",
+  "created_at": 1798525352.508,
+  "score_before": 1051,
+  "score_after": 1051,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8beb217e756209d0fbddab2177a13238ddc74b9a426ae6e9f5903f7b6b39b03a"
+ },
+ {
+  "function": "func_8003B930",
+  "text": "R284 active IDO5.3 -O2 -mips1 canonical3248. Isolated first ranking-distance owner Z projection as f64 +0x50, without downstream helper or selector changes, scores2958. Native high/low lwc1 +0x50/+0x54, as supported by matched 8003DA84, are now both emitted and obsolete cvt.d.s is gone; compare/sub/neg/add dataflow matches. Earlier 1757 diagnostic bundled whole reconstruction. New observed 3DCA8\u21923DA84 publisher families use D_800E8850[0/1], while other scene bank routes through 2CC1C retain unproved eighth-slot/0x4 dominance and selector-table extent for all inputs. No save with comparison-loop index, angle locals and downstream ABI gaps. Compile only, no profile change.",
+  "by": "manual-e62bc740c6b743e8",
+  "created_at": 1798525447.149643,
+  "score_before": 3248,
+  "score_after": 3248
+ },
+ {
+  "function": "func_8003FD5C",
+  "text": "R285 baseline-only active IDO5.3 -O2 -mips1 rechecks735. Native 80040154/80040204 slot addiu already occupies both conditional count-test branch delay slots in incumbent, before each conditional count addiu. The staged C old-slot bit/advance shape is redundant for this mechanism and was not judged. Remaining differences are 134 register choices, 5 stack rows and 2 reorders. No source/profile change.",
+  "by": "manual-13f88c64f7f24523",
+  "created_at": 1798525675.445253,
+  "score_before": 735,
+  "score_after": 735
+ },
+ {
+  "function": "func_8001B800",
+  "text": "R282 makes the local renderer declaration match exact func_8000CD84(const char *,s32,s32,u16,s16) and converts the three existing opaque linked pointers to const char *. All five original calls retain the same native pointer, coordinate, layer and color arguments. Active IDO 5.3 O2 reproduces score14 with all144 linked rows identical, fingerprint8498610755c54de1. Remaining frame and coordinate home differences, linked-bank/locale provenance, queue occupancy and other old-style declarations are inherited.\n(The best attempt is now C that does what the game does, score 14: the lower-scoring C before it doesn't.)",
+  "by": "manual-6f0ac5272fe44b5c",
+  "created_at": 1798525783.378548,
+  "score_before": 14,
+  "score_after": 14,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:59215fe70081450d67fa5c6a9ad450d7c7c3dfc5d7c2aecefa7cd33eb754ba1a"
+ },
+ {
+  "function": "func_800410CC",
+  "text": "R286 baseline-only current IDO5.3 O2 MIPS I rechecks3988. Full linked rows 0x188..0x1C4 confirm incumbent uses one fresh owner-slot load on each f64 lift arm. Opposite branch direction/layout remains: literal20 arm falls through and external double arm is taken, whereas native external arm falls through and literal arm is taken. Joined pointer descent and f64 convert/subtract plus f32 narrowing agree. Arm-local owner rewrites were not judged; no source/profile change.",
+  "by": "manual-b0ef80b7422c4345",
+  "created_at": 1798525941.710682,
+  "score_before": 3988,
+  "score_after": 3988
+ },
+ {
+  "function": "func_8001C09C",
+  "text": "R283 fixes the out-of-range shift count and one matched helper declaration. The six native owner publishers and direct callback closure in R97/R269 establish owner index 1 or 2. Use index minus one instead of index plus 31 so C shifts by 0 or 1. Exhaustive 131072 signed-halfword by owner-slot comparisons match the masked native SRAV bit. Also declare exact func_8001BA40 as void(void). Active IDO 5.3 O2 keeps all 112 linked rows identical to baseline score25 (fingerprint 9250f515fc5f5a36). Other old-style helper declarations and existing object views remain inherited.\n(The best attempt is now C that does what the game does, score 25: the lower-scoring C before it doesn't.)",
+  "by": "manual-1bf17a368f9d495f",
+  "created_at": 1798525983.9320672,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:65a7309daa982d9fe202ee08e34033dd65cfeddc946f668dae4cc66815c066bb"
+ },
+ {
+  "function": "func_800410CC",
+  "text": "R286 follow-up active IDO5.3 O2 MIPS I 3988\u21923213 private. Swap only equivalent slot>=2 source arm polarity/order. Full linked-row comparison of 170 emitted instructions shows every change confined to lift branch sequence; external f64 pair falls through, bnez correctly takes literal20 arm, both paths retain one live owner load. Identical common pointer reads, FP widen/subtract/narrow, mask/store effects and matched ABI calls. Verified all 256 pending bytes either exit at4 or select the same lift on 0..3. Candidate held for review; no source/profile change yet.",
+  "by": "manual-914032dd80014d43",
+  "created_at": 1798526074.391549,
+  "score_before": 3988,
+  "score_after": 3988
+ },
+ {
+  "function": "func_800410CC",
+  "text": "R286 officially saved 3988\u21923213, attempt 395137000276, unchanged IDO 5.3 -O2 -mips1. Exact source change only swaps equivalent slot>=2 lift arm order. Native bnez targets literal20 and external pair falls through; both arms retain exactly one owner load before unchanged joined convert/subtract/narrow and original pointer nesting. All 256 pending bytes keep the same lift or slot4 exit. Compiled physical code is identical to prior attempt outside this local branch region and verified helpers/published state are unaffected. Prior target big-endian bitfield and established allocator lifetime model remain.",
+  "by": "manual-67c4540daa084043",
+  "created_at": 1798526171.861389,
+  "score_before": 3988,
+  "score_after": 3213,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:654c8bed5a4624e4ccb1c1fac54e968fbdc9e21f254fa641014dc8a8bc81ea67"
+ },
+ {
+  "function": "func_80041524",
+  "text": "R287 baseline-only IDO 5.3 O2 MIPS I rechecks5621. Full linked rows verify native reads both D_800AD4F8 f64 words high-first between first child link and second descendant read, before publication. Incumbent loads coefficient words low-first after publication and uses +4 high relocation. This confirms concrete native read-placement delta. Previously staged post-second-RNG parent/immutable-coefficient projection not yet judged. No live source or profile change.",
+  "by": "manual-2655b641fd724434",
+  "created_at": 1798526385.706341,
+  "score_before": 5621,
+  "score_after": 5621
+ },
+ {
+  "function": "func_80041524",
+  "text": "R287 follow-up selected native post-RNG intermediate parent and immutable f64 coefficient explicitly. Scores6881 vs canonical5621 in active IDO5.3 O2 mips1. Candidate restores high-word then low-word loads and natural base for D_800AD4F8, but IDO hoists both ahead of remainder computation and owner-link reads, before the native read point. Position copies are also moved earlier in the emitted block. No save/profile change. This staged coefficient carrier should not be repeated without distinct physical sequencing evidence.",
+  "by": "manual-c8c251f99a394650",
+  "created_at": 1798526453.678772,
+  "score_before": 5621,
+  "score_after": 5621
  }
 ]

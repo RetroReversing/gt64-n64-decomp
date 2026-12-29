@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8002FC80(void *);
-void func_8003054C(void *, void *, f64);
+f64 func_8003054C(void *, void *, f64);
 f64 func_800305D4(void *, void *, f64);
 f64 func_80036CA4(f64, f64, s32, s32, f64);
 extern f64 D_800AB630;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_80014524();
 s32 func_800157A8();
 s32 func_8001B800();
-s32 func_8001BA40();
+void func_8001BA40(void);
 extern void *D_800DB5D0;
 extern void *D_800DB5D4;
 extern s16 D_8015FC30;
@@ -56,7 +56,7 @@ void func_8001C09C(void) {
         (*(u8 *)((s8 *)temp_a0 + 0x121)) |= (*(u16 *)((s8 *)D_800DB5D0 + 0x22));
     }
     cond_D_8015FC30 = (s16) D_8015FC30;
-    if (1 & (cond_D_8015FC30 >> ((*(u16 *)((s8 *)D_800DB5D0 + 0x22)) + 0x1F))) {
+    if (1 & (cond_D_8015FC30 >> ((*(u16 *)((s8 *)D_800DB5D0 + 0x22)) - 1))) {
         (*(s32 **)((s8 *)D_800DB5D0 + 0)) = &func_8001BE28;
     }
     func_8001BA40();

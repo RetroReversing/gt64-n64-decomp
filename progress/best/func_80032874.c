@@ -76,7 +76,7 @@ void func_80032874(MotionObject *arg0, s32 arg1) {
             func_8003A3FC(arg0);
             sp20 = var_s1 & 4;
         } else {
-            func_800327A0(arg0, 0x40000000);
+            func_800327A0(arg0, 0x60000000);
             temp_t8 = var_s1 & 4;
             sp20 = temp_t8;
             sp24 = (u32) (arg0->descriptor->packed << 7) >> 0x15;
