@@ -9222,15 +9222,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2a56011c63a476c6abff325801047e5b7b217d177691c56debaf759a194072cd"
  },
  {
-  "function": "func_80046F78",
-  "text": "Best verified C: score 705 (91.6%), all remaining rows are register allocation and loop-register order; structure matches (alHeapDBAlloc(0,0,&D_8019C688,1,count*4), loop with a0 byte offset, flag at +9, pointer fix at +0xC, +0x10 with arg0, osWritebackDCacheAll). Source: temp_t7 = *(s32*)(arg0+0x10); D_8019C6C4 = temp_t7; loop uses var_a0 byte offset and var_a2 counter, temp_v0 / var_v0 locals, `*(s32*)(D_8019C6B0+var_a0)` reloaded each use. The m2c draft does not compile (M2C_FIELD on non-pointer). The saved_best (230) is the m2c draft and was not compiled here. Tried: declaration reorder (no change), temp_t7 vs direct D_8019C6C4 (725/745, worse than 705). Next step: try_local_repairs on the 705 revision families counter_derived_offset / pointer_local_reuse, or use the target's count register t7 directly by writing `D_8019C6C4` loads in the same statement as the alHeapDBAlloc call.",
-  "by": "claude-haiku-179",
-  "created_at": 1798049390.925914,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19c003bafb99fd1aed8fd83991884de5c1f718918041737a1f97112f56eb71de"
- },
- {
   "function": "func_80041360",
   "text": "Cannot get closer from here with the current evidence: best candidate 3180 (revision eba305039e297249cf82). The first mismatch is the struct field type at c+0x10/c+0x18/c+8: the target loads these doubles as lwc1 pairs and the candidate uses ldc1, so the field type or struct layout is unresolved; source-level rewrites of the pointer locals (a/b/c variants, 3180-3340) only moved register allocation. Needs a struct guess for the D_800DB5D0 object (guess_struct on the call site) before more compiles.",
   "by": "claude-haiku-178",
@@ -27867,15 +27858,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:331a178e706de37d9d08f215a287e7bdc6fe590885c4c69f9cc73a0ccf04b4df"
  },
  {
-  "function": "func_80046F78",
-  "text": "Profile probe: this saved C scores 380 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 3305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328926.733291,
-  "score_before": 3305,
-  "score_after": 380,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19c003bafb99fd1aed8fd83991884de5c1f718918041737a1f97112f56eb71de"
- },
- {
   "function": "func_8004040C",
   "text": "Profile probe: this saved C scores 720 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 1035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -42914,5 +42896,23 @@
   "score_before": 770,
   "score_after": 675,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:99d1fb5575805663e7b88f0f668ff70e0b3f3710b92381b36e0de4cbc7727abb"
+ },
+ {
+  "function": "func_80046F78",
+  "text": "Best verified C: score 705 (91.6%), all remaining rows are register allocation and loop-register order; structure matches (alHeapDBAlloc(0,0,&D_8019C688,1,count*4), loop with a0 byte offset, flag at +9, pointer fix at +0xC, +0x10 with arg0, osWritebackDCacheAll). Source: temp_t7 = *(s32*)(arg0+0x10); D_8019C6C4 = temp_t7; loop uses var_a0 byte offset and var_a2 counter, temp_v0 / var_v0 locals, `*(s32*)(D_8019C6B0+var_a0)` reloaded each use. The m2c draft does not compile (M2C_FIELD on non-pointer). The saved_best (230) is the m2c draft and was not compiled here. Tried: declaration reorder (no change), temp_t7 vs direct D_8019C6C4 (725/745, worse than 705). Next step: try_local_repairs on the 705 revision families counter_derived_offset / pointer_local_reuse, or use the target's count register t7 directly by writing `D_8019C6C4` loads in the same statement as the alHeapDBAlloc call.",
+  "by": "claude-haiku-179",
+  "created_at": 1798049390.925914,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19c003bafb99fd1aed8fd83991884de5c1f718918041737a1f97112f56eb71de"
+ },
+ {
+  "function": "func_80046F78",
+  "text": "Profile probe: this saved C scores 380 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 3305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328926.733291,
+  "score_before": 3305,
+  "score_after": 380,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19c003bafb99fd1aed8fd83991884de5c1f718918041737a1f97112f56eb71de"
  }
 ]
