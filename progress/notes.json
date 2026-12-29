@@ -4676,15 +4676,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9744993373faec3bc927d711ee1780b6a0ef46fe11a7ca173bd7980c94e3bb57"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Profile probe: this saved C scores 4592 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 5531 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950058.5147781,
-  "score_before": 5531,
-  "score_after": 4592,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
- },
- {
   "function": "func_800222B0",
   "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 3815 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5916 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10100,15 +10091,6 @@
   "created_at": 1798051021.2535942,
   "score_before": 3035,
   "score_after": 3035
- },
- {
-  "function": "func_8002DDF0",
-  "text": "Best 5336 (29.7%): hand-written f64 version with if/else abs branches, sp18 f64 local spilled across the jal (target frame 0x28, fv1 stored at 0x18). Target loads the D_800AB390 compare constant with lwc1 pairs (ido), mine uses ldc1; target keeps arg0 in $f12 and the multiply writes $f0-ish, mine moves into $f2 (extra mov.d). Tried: ternary abs (5341), arg copy before *1.5 (no change). Remaining big diffs are register allocation and the branch form (target bc1f, mine bc1fl).\nif/else abs, f64 locals, sp18 spill\n5336 (from 5531 draft)",
-  "by": "claude-haiku-178",
-  "created_at": 1798051036.0853262,
-  "score_before": 5531,
-  "score_after": 5336,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
  },
  {
   "function": "func_80013B54",
@@ -18303,15 +18285,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Profile probe: this saved C scores 877 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 5336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127474.8644621,
-  "score_before": 5336,
-  "score_after": 877,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
- },
- {
   "function": "func_80022174",
   "text": "Profile probe: this saved C scores 1827 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2977 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23003,15 +22976,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Profile probe: this saved C scores 877 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 5336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288459.078411,
-  "score_before": 5336,
-  "score_after": 877,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
- },
- {
   "function": "func_800243B4",
   "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25820,15 +25784,6 @@
   "score_before": 2019,
   "score_after": 1775,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2e9d9aa5632958c44f8a8b9fef57fb3825a2a99c510126b8d1f827788ee30c74"
- },
- {
-  "function": "func_8002DDF0",
-  "text": "Profile probe: this saved C scores 1172 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4871 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304712.915998,
-  "score_before": 4871,
-  "score_after": 1172,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
  },
  {
   "function": "func_80011D94",
@@ -31034,15 +30989,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Saved faithful 1172\u219287 (attempt 395136999656) under active IDO 5.3 -O2 -mips1. Target excess starts at +0.0 and clamp replaces scaled input with D_800AB390 after calculating excess. Original draft omitted both. Plain double zeros score 572; spelling excess zero as 0.0f (or integer zero), or instead changing comparison literals, yields the same 87 code with two materialized double zero pairs. All 76 instructions present. Only 17 floating register rows (rotation f2/f14/f16) and frame prologue/epilogue 0x20 vs target 0x28 remain. Cached threshold initialized before scaling scores 1032; corrected inherited explicit locals and spill copy score 527. Untested focused controls include assigning the threshold inside the comparison instead of at declaration, a named sign zero, explicitly staging excess over the call, and a standard register hint. Preserve ordered sign comparisons including negative zero and NaN behavior.",
-  "by": "manual-92362054ca1d4fe1",
-  "created_at": 1798341280.920124,
-  "score_before": 87,
-  "score_after": 87,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
- },
- {
   "function": "func_8001AF4C",
   "text": "App saved 925\u2192685 (attempt 395136999660) under IDO 5.3 -O2 -mips1. The new typed state and actual helper signatures preserve the two callback paths. The final valid C shift count is (index + 31U) & 31U, matching the five low bits consumed by target srav for all u16 values. The selected low bit also agrees with unsigned right shift of a sign-extended flags word, checked across every signed halfword and legal shift. The table address is formed in 32-bit integer arithmetic from mapped base D_8015FD50 plus twice the index minus two, preserving native address without a potentially negative array subscript. No one-based range invariant assumed.\n\nThe typed C with the old signed one-based subscript scored 340 but does not handle index 0 in the C array model. Explicit mapped start D_8015FD4E scored 740 with the implicit event OR, while the full-address integer form scored 685. The saved code preserves native lhu for the event flag index by letting conversion occur at the byte store. Remaining differences are an extra addiu for the table offset instead of folded -2 memory offsets, the extra valid shift-count andi, and 37 register allocations. No change to the compiler profile.",
   "by": "manual-c263096455ba4149",
@@ -32925,14 +32871,6 @@
   "score_after": 5497
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Threshold lifetime control: assigning threshold = D_800AB390 inside the first ordered comparison and reusing it for the clamp scores 1227 under the active IDO 5.3 O2 mips1 profile, versus saved 87. Not saved. This kept the three ordered sign tests and changed no FP comparison condition; target frame still 0x28 vs candidate 0x20.",
-  "by": "manual-dbc9904ec74d48a7",
-  "created_at": 1798353464.083363,
-  "score_before": 87,
-  "score_after": 87
- },
- {
   "function": "func_8003A3FC",
   "text": "Diagnostic 308\u21920 under IDO 5.3 -O2 -mips1 via existing ido_spill_home_order, changing declaration placement only. Not submitted: inherited f64\u2192f32 angle conversion and 8002FB58 f64\u2192s32 conversion lack proven finite/range domain for reference->angle; preserve existing comparison and conversion timing. Source /tmp/gt64-8003A3FC-diagnostic.c.",
   "by": "manual-671eb38bc2dd444a",
@@ -33780,15 +33718,6 @@
   "score_after": 1298
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Official active IDO 5.3 -O2 -mips1 87\u219280 (attempt 395136999952, revision d5670408c300b36f53c2). Naming the sign comparison's f64 zero fixes frame 0x20\u21920x28 (85 independently). Staging the f32 complement of the cosine return, promotion and sequential f64 accumulation (82 independently) composes to 80. Staging the trig argument scored 142; reusing excess in the pre-call subtraction/product scored 187. The three ordered sign comparisons, separate excess zero, single f32 division, argument narrowing, and match-backed cosine ABI are preserved. All 76 instructions and stack homes align. Residual is the sign-zero/threshold f14/f16 swap and post-call allocation involving the two global scales and sum/multiply carriers. No profile change or artificial padding.",
-  "by": "manual-18c93ac68ac64fef",
-  "created_at": 1798356731.631161,
-  "score_before": 87,
-  "score_after": 80,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
- },
- {
   "function": "func_8000BF0C",
   "text": "Moving priority declaration to the outer scope while retaining its assignment inside the nonempty-list branch ties saved 60 on IDO 5.3 O2 mips1; same two reordered rows. Diagnostic only: six-entry enqueue bound remains unproved.",
   "by": "manual-6cbf8180b2324938",
@@ -34338,14 +34267,6 @@
   "created_at": 1798359076.948276,
   "score_before": 3647,
   "score_after": 3647
- },
- {
-  "function": "func_8002DDF0",
-  "text": "Distinct post-cosine scalar-capture check under active IDO 5.3 -O2 -mips1. Linked 8-byte scale symbols have only native load relocations. Staging the widened response and first scale as independent assignments, in both orders, while loading the final scale after the first multiply scored 715. Capturing both scales before summing, in both orders, scored 1225. Arithmetic operand order, f32 complement, f64 conversions, and three ordered sign comparisons were preserved. Live 80 stays. No profile change.",
-  "by": "manual-8379293f4de0418a",
-  "created_at": 1798359120.039013,
-  "score_before": 80,
-  "score_after": 80
  },
  {
   "function": "func_8000666C",
@@ -36070,14 +35991,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8002DDF0",
-  "text": "R133 canonical 80 verified under IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Explicitly naming each of the three native f64 magnitude outputs individually or all together ties 80, with frame and stack homes still exact. Computing just first magnitude with standalone ordered comparison and assignment instead of ternary scores 310. These are distinct from the Sol2 inline magnitude/scale control, and preserve all three ordered sign tests, plus the separate threshold compare and the native f32 division before f64 product and f32 cosine input. Both calls from sole caller 800305D4 use f32 promoted to f64. The two linked 90.0 thresholds and finite scalar weights are verified; FIFO scope unchanged. Remaining register rotations in sign zero/threshold and post-cosine carriers remain. No source/profile change.",
-  "by": "manual-78ac89ad107e4330",
-  "created_at": 1798379276.768394,
-  "score_before": 80,
-  "score_after": 80
- },
- {
   "function": "func_8000E66C",
   "text": "Generic background setup diagnostic only: corrected native 0xAE width threshold and 0xB6 height threshold (width >= 0x121 stores 0x480 else copies +0xAA; height >= 0xD0 stores 0x340 else copies +0xB2), use unsigned u32 temporaries for native f64/f32 conversions and matched s16 func_8000E150(f64) prototype. /tmp/gt64-8000E66C-corrected.c scores 1505 under IDO 5.3 O2 MIPS I vs same-profile saved 10630; 93 register rows, 8 reordered, one extra and one opcode. Do not save: actual f64/f32 ranges and invalid/negative conversion behavior are unproved, and opaque descriptor pointer extent is unproved. Direct caller 80024944 overrides +0x40/+0x50/+0x58 from child f32; 8000E04C initially takes descriptor pointer from input+0x10. No profile change.",
   "by": "manual-ddd3e9a9585140c9",
@@ -37496,14 +37409,6 @@
   "score_after": 847
  },
  {
-  "function": "func_8002DDF0",
-  "text": "R159 binary64 literal-pool controls under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 80 reverified. Exact first late scale 0.4083333333333334, last late scale 0.9, both, and the post-threshold difference value 90.0 substituted independently all score 80. Scanned 122072 mapped instructions: only 12 paired target lwc1 reads of the six aligned constants, no constant-region stores or escaping address materialization, and zero aligned absolute pointer references in the owned ROM. All 76 instructions and native stack home choices stay aligned. Three ordered sign tests, f32 division/argument rounding/cosine/complement and f64 output product sequence retained. Remaining register-only differences coincide with baseline; no candidate or compiler profile saved.",
-  "by": "manual-26bd52c60dea4f2d",
-  "created_at": 1798385650.267491,
-  "score_before": 80,
-  "score_after": 80
- },
- {
   "function": "func_80011ECC",
   "text": "R171 active IDO 5.3 -O2 -mips1 baseline 2, 118 aligned instructions. Defining the s32 next only in its else branch, moving signed-halfword phase into a natural nested scope that ends before timer processing, or both, all score 2 with identical rows. Target stack frame remains 0x28 vs candidate 0x20, and transition pointer spill/reload at +0x1C agrees. Existing timer arithmetic, callback sequence, producer-table access and helper declaration unchanged. No source or profile change.",
   "by": "manual-8e4e98fd92f54c6c",
@@ -38188,14 +38093,6 @@
   "score_after": 380
  },
  {
-  "function": "func_8002DDF0",
-  "text": "R171 active IDO 5.3 -O2 -mips1 baseline 80. Reusing the dead f64 angle formal after the trig call for the true mixed-result f64 sum gives 105, for the first f64 scale product 115, or for the final result 80. Original formal is last consumed by the ordered magnitude and trig argument computation before native call delay-slot narrowing at 8002DED0. All three signs, f32 complement, f64 promotion, ordered sum and two products, and linked scale reads retained. No save/profile change.",
-  "by": "manual-aed6ba7dfbf04af6",
-  "created_at": 1798388015.581251,
-  "score_before": 80,
-  "score_after": 80
- },
- {
   "function": "func_801A4A98",
   "text": "R209 token-identical physical-line control joins 14-entry for header/body (/tmp/gt64-terra2-801A4A98-lines.c). Direct IDO5.3 O2 MIPS1 750 vs verified direct canonical 310; extra LUI/branch arrangement remains. Prior R177 structural prefix controls distinct. No save/profile change.",
   "by": "manual-f0ccf81993614e80",
@@ -38825,22 +38722,6 @@
   "created_at": 1798390663.626178,
   "score_before": 5,
   "score_after": 5
- },
- {
-  "function": "func_8002DDF0",
-  "text": "R214 active IDO 5.3 -O2 -mips1 baseline 80, 16 FP register rows. Narrow the genuine f64 signZero only to its three comparisons and cosine argument: 82, two additional frame adjustments. Combining the f32 cosine call and 1.0f complement into one assignment ties 80 with the same rows, and paired with narrow zero scope scores 82. All 76 instructions, order and precision of comparisons, argument division/scaling/narrowing, cosine, f32 complement, widened sum and sequential products preserved. No source or profile change.",
-  "by": "manual-fd4fbbea1e13457c",
-  "created_at": 1798390675.186202,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "func_8002DDF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-fd4fbbea1e13457c",
-  "created_at": 1798390675.334773,
-  "score_before": 80,
-  "score_after": 80
  },
  {
   "function": "func_800081F0",
@@ -40561,14 +40442,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f03967cedfc6a7bc6efd0847935a3addcf535962023780a5aed4e841e7e1708"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "R250 reverified the current active IDO 5.3 -O2 -mips1 35-point source. Genuine independent f64 sum and first-product locals, in native sub.s \u2192 cvt.d.s \u2192 add.d \u2192 mul.d \u2192 mul.d order, score 85. All 76 instructions still align, same separate exact linked D_800AB3B0/B3B8 high and low word loads, emitted operands differ only by FP register assignment (17 rows, vs seven baseline). Earlier R171 reuse of dead argument and Terra2 first linked literal tests were different controls. No source/profile change.",
-  "by": "manual-85ce1f82b30f4be5",
-  "created_at": 1798517619.696897,
-  "score_before": 35,
-  "score_after": 35
- },
- {
   "function": "func_80018FA8",
   "text": "R263 active IDO 5.3 -O2 -mips1 reverified saved 270. Separate signed s32 locale displacement and signed O32 link anchor addition scores 320. Exact table offsets, matched renderer and row-progress ABI, fresh owner read, all 27 instructions and native call order remain. Prologue scheduling is still unchanged versus 270 and ten register rows are added. Target link anchor 0x80093850 converts to signed -2146879408 and even u16 maximum displacement plus 0xAE6 gives -2146352338, within s32; real locale rows remain bounded by original evidence. No source/profile change.",
   "by": "manual-24fcc782dc2e4417",
@@ -41086,15 +40959,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ae1fdb4e3a8cd424a958d39c3981989543624377695baadf2d8254104e6a6d15"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "R283 reviewed 35 to 20 under unchanged IDO 5.3 -O2 -mips1. Scope only the genuine binary64 response-plus-excess sum to a distinct local, then retain the existing excess carrier for the first product. Full raw diff has all 76 aligned instructions, 72 exact and four FP register operands. Native sub.s, cvt.d.s, add.d and both sequential mul.d, all original ordered comparisons, trig argument precision, paired original linked f64 inputs and stack accesses are preserved. First linked scale and add result now share the native registers. Remaining differences correspond to allocation of first product and second linked scale, with no behavior change. No profile or other function modified.",
-  "by": "manual-46dfad43081e45e1",
-  "created_at": 1798527183.016728,
-  "score_before": 35,
-  "score_after": 20,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
- },
- {
   "function": "func_8000903C",
   "text": "R287 type-only fidelity correction. Exact 80008FBC and linked BSS metadata establish D_8010FFD0 as 16 eight-byte Entry records with signed key/value words. Replace scalar pointer arithmetic with compatible Entry[16] and typed member accesses. The current goto control, count test, read, ordered hit stores and miss return are preserved. The cursor visits at most slots 0\u201315 and can form a valid one-past address after the last miss without dereferencing it. Live active IDO 5.3 O2 mips1 confirms baseline and candidate score 350 with all 17 raw rows and code digest identical. Register and delay-slot residuals remain. Prior candidate 395136999841 retained.\n(The best attempt is now C that does what the game does, score 350: the lower-scoring C before it doesn't.)",
   "by": "manual-aafca0e2da184366",
@@ -41361,5 +41225,141 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:387bc15f04289114b9228d3bfdd2aeace5ed456f0a051c39434eb3eaf7f8643e"
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Profile probe: this saved C scores 4592 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 5531 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950058.5147781,
+  "score_before": 5531,
+  "score_after": 4592,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Best 5336 (29.7%): hand-written f64 version with if/else abs branches, sp18 f64 local spilled across the jal (target frame 0x28, fv1 stored at 0x18). Target loads the D_800AB390 compare constant with lwc1 pairs (ido), mine uses ldc1; target keeps arg0 in $f12 and the multiply writes $f0-ish, mine moves into $f2 (extra mov.d). Tried: ternary abs (5341), arg copy before *1.5 (no change). Remaining big diffs are register allocation and the branch form (target bc1f, mine bc1fl).\nif/else abs, f64 locals, sp18 spill\n5336 (from 5531 draft)",
+  "by": "claude-haiku-178",
+  "created_at": 1798051036.0853262,
+  "score_before": 5531,
+  "score_after": 5336,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Profile probe: this saved C scores 877 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 5336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127474.8644621,
+  "score_before": 5336,
+  "score_after": 877,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Profile probe: this saved C scores 877 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 5336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288459.078411,
+  "score_before": 5336,
+  "score_after": 877,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Profile probe: this saved C scores 1172 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4871 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304712.915998,
+  "score_before": 4871,
+  "score_after": 1172,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Saved faithful 1172\u219287 (attempt 395136999656) under active IDO 5.3 -O2 -mips1. Target excess starts at +0.0 and clamp replaces scaled input with D_800AB390 after calculating excess. Original draft omitted both. Plain double zeros score 572; spelling excess zero as 0.0f (or integer zero), or instead changing comparison literals, yields the same 87 code with two materialized double zero pairs. All 76 instructions present. Only 17 floating register rows (rotation f2/f14/f16) and frame prologue/epilogue 0x20 vs target 0x28 remain. Cached threshold initialized before scaling scores 1032; corrected inherited explicit locals and spill copy score 527. Untested focused controls include assigning the threshold inside the comparison instead of at declaration, a named sign zero, explicitly staging excess over the call, and a standard register hint. Preserve ordered sign comparisons including negative zero and NaN behavior.",
+  "by": "manual-92362054ca1d4fe1",
+  "created_at": 1798341280.920124,
+  "score_before": 87,
+  "score_after": 87,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Threshold lifetime control: assigning threshold = D_800AB390 inside the first ordered comparison and reusing it for the clamp scores 1227 under the active IDO 5.3 O2 mips1 profile, versus saved 87. Not saved. This kept the three ordered sign tests and changed no FP comparison condition; target frame still 0x28 vs candidate 0x20.",
+  "by": "manual-dbc9904ec74d48a7",
+  "created_at": 1798353464.083363,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Official active IDO 5.3 -O2 -mips1 87\u219280 (attempt 395136999952, revision d5670408c300b36f53c2). Naming the sign comparison's f64 zero fixes frame 0x20\u21920x28 (85 independently). Staging the f32 complement of the cosine return, promotion and sequential f64 accumulation (82 independently) composes to 80. Staging the trig argument scored 142; reusing excess in the pre-call subtraction/product scored 187. The three ordered sign comparisons, separate excess zero, single f32 division, argument narrowing, and match-backed cosine ABI are preserved. All 76 instructions and stack homes align. Residual is the sign-zero/threshold f14/f16 swap and post-call allocation involving the two global scales and sum/multiply carriers. No profile change or artificial padding.",
+  "by": "manual-18c93ac68ac64fef",
+  "created_at": 1798356731.631161,
+  "score_before": 87,
+  "score_after": 80,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Distinct post-cosine scalar-capture check under active IDO 5.3 -O2 -mips1. Linked 8-byte scale symbols have only native load relocations. Staging the widened response and first scale as independent assignments, in both orders, while loading the final scale after the first multiply scored 715. Capturing both scales before summing, in both orders, scored 1225. Arithmetic operand order, f32 complement, f64 conversions, and three ordered sign comparisons were preserved. Live 80 stays. No profile change.",
+  "by": "manual-8379293f4de0418a",
+  "created_at": 1798359120.039013,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "R133 canonical 80 verified under IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Explicitly naming each of the three native f64 magnitude outputs individually or all together ties 80, with frame and stack homes still exact. Computing just first magnitude with standalone ordered comparison and assignment instead of ternary scores 310. These are distinct from the Sol2 inline magnitude/scale control, and preserve all three ordered sign tests, plus the separate threshold compare and the native f32 division before f64 product and f32 cosine input. Both calls from sole caller 800305D4 use f32 promoted to f64. The two linked 90.0 thresholds and finite scalar weights are verified; FIFO scope unchanged. Remaining register rotations in sign zero/threshold and post-cosine carriers remain. No source/profile change.",
+  "by": "manual-78ac89ad107e4330",
+  "created_at": 1798379276.768394,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "R159 binary64 literal-pool controls under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 80 reverified. Exact first late scale 0.4083333333333334, last late scale 0.9, both, and the post-threshold difference value 90.0 substituted independently all score 80. Scanned 122072 mapped instructions: only 12 paired target lwc1 reads of the six aligned constants, no constant-region stores or escaping address materialization, and zero aligned absolute pointer references in the owned ROM. All 76 instructions and native stack home choices stay aligned. Three ordered sign tests, f32 division/argument rounding/cosine/complement and f64 output product sequence retained. Remaining register-only differences coincide with baseline; no candidate or compiler profile saved.",
+  "by": "manual-26bd52c60dea4f2d",
+  "created_at": 1798385650.267491,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "R171 active IDO 5.3 -O2 -mips1 baseline 80. Reusing the dead f64 angle formal after the trig call for the true mixed-result f64 sum gives 105, for the first f64 scale product 115, or for the final result 80. Original formal is last consumed by the ordered magnitude and trig argument computation before native call delay-slot narrowing at 8002DED0. All three signs, f32 complement, f64 promotion, ordered sum and two products, and linked scale reads retained. No save/profile change.",
+  "by": "manual-aed6ba7dfbf04af6",
+  "created_at": 1798388015.581251,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "R214 active IDO 5.3 -O2 -mips1 baseline 80, 16 FP register rows. Narrow the genuine f64 signZero only to its three comparisons and cosine argument: 82, two additional frame adjustments. Combining the f32 cosine call and 1.0f complement into one assignment ties 80 with the same rows, and paired with narrow zero scope scores 82. All 76 instructions, order and precision of comparisons, argument division/scaling/narrowing, cosine, f32 complement, widened sum and sequential products preserved. No source or profile change.",
+  "by": "manual-fd4fbbea1e13457c",
+  "created_at": 1798390675.186202,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-fd4fbbea1e13457c",
+  "created_at": 1798390675.334773,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "R250 reverified the current active IDO 5.3 -O2 -mips1 35-point source. Genuine independent f64 sum and first-product locals, in native sub.s \u2192 cvt.d.s \u2192 add.d \u2192 mul.d \u2192 mul.d order, score 85. All 76 instructions still align, same separate exact linked D_800AB3B0/B3B8 high and low word loads, emitted operands differ only by FP register assignment (17 rows, vs seven baseline). Earlier R171 reuse of dead argument and Terra2 first linked literal tests were different controls. No source/profile change.",
+  "by": "manual-85ce1f82b30f4be5",
+  "created_at": 1798517619.696897,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "R283 reviewed 35 to 20 under unchanged IDO 5.3 -O2 -mips1. Scope only the genuine binary64 response-plus-excess sum to a distinct local, then retain the existing excess carrier for the first product. Full raw diff has all 76 aligned instructions, 72 exact and four FP register operands. Native sub.s, cvt.d.s, add.d and both sequential mul.d, all original ordered comparisons, trig argument precision, paired original linked f64 inputs and stack accesses are preserved. First linked scale and add result now share the native registers. Remaining differences correspond to allocation of first product and second linked scale, with no behavior change. No profile or other function modified.",
+  "by": "manual-46dfad43081e45e1",
+  "created_at": 1798527183.016728,
+  "score_before": 35,
+  "score_after": 20,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
  }
 ]

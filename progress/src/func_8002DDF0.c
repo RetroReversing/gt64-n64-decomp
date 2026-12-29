@@ -22,7 +22,6 @@ f64 func_8002DDF0(f64 angle) {
     response = 1.0f - response;
     {
         f64 combined = (f64)response + excess;
-        excess = combined * D_800AB3B0;
+        return (combined * D_800AB3B0) * D_800AB3B8;
     }
-    return excess * D_800AB3B8;
 }
