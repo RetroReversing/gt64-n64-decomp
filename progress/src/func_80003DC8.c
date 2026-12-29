@@ -24,9 +24,8 @@ void func_80003DC8(void) {
     S32 spB4;
     S44 sp70;
     S64 sp30;
-    u32 t;
     s32 off;
-    u16 var_v0;
+    s32 var_v0;
     u8 *src;
 
     spD4 = D_800667DC;
@@ -36,9 +35,9 @@ void func_80003DC8(void) {
 
     if (D_800E884C == 1) {
         if (D_800E884E == 0) {
-            t = (u32)guRandom() + (u32)D_800E8830;
+            off = (u32)guRandom() + (u32)D_800E8830;
             if (D_8015FD82 == 3) {
-                off = (s32)sp30.b[t & 0x3F] * 4;
+                off = (s32)sp30.b[off & 0x3F]; off *= 4;
                 src = (u8 *)&sp70 + off;
 
 
@@ -49,7 +48,7 @@ void func_80003DC8(void) {
                 D_8015FD68[3] = src[3];
             }
  else {
-                off = (s32)spB4.b[t & 0x1F] * 2;
+                off = (s32)spB4.b[off & 0x1F]; off *= 2;
                 src = (u8 *)&spD4 + off;
                 D_8015FD68[0] = src[0];
                 D_8015FD68[3] = src[1];
@@ -64,13 +63,11 @@ void func_80003DC8(void) {
             var_v0 = D_8015FD94;
         }
         if (var_v0 == 2) {
-            off = sp30.b[((u32)guRandom() + (u32)D_800E8830) & 0x3F] * 4;
-        }
- else {
+            off = sp30.b[((u32)guRandom() + (u32)D_800E8830) & 0x3F]; off *= 4;
+        } else if (var_v0 == 0) {
+            off = 0;
+        } else {
             off = 0x34;
-            if (var_v0 == 0) {
-                off = 0;
-            }
         }
         src = (u8 *) &sp70 + off;
         D_8015FD68[0] = src[0];
