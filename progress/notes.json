@@ -4451,15 +4451,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8e91b8f73a4efb9f66efe83c27709de9459549a2d6916d7a0bf582988f571801"
  },
  {
-  "function": "func_800433C8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1085 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), the saved C scores 2276 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950049.159471,
-  "score_before": 2276,
-  "score_after": 1085,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
- },
- {
   "function": "func_800383F0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 625 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 2080 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9094,15 +9085,6 @@
   "score_before": 4762,
   "score_after": 4472,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ac484c54340774e9befc3e2c691c47c54fa390297115fdac88cf4e2b7d38cbe8"
- },
- {
-  "function": "func_800433C8",
-  "text": "Best saved: 2276 at project -mips2 (the autopilot draft with sp1C). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the same draft scores 1433 (78.9%, trial 4e8403f93017400fed2c). Its structural gaps: (1) the target frame is 0x28 (saves ra, a0 at 0x28, a1 at 0x2C), mine is 0x40 because of the unused sp1C spill and extra locals; drop sp1C and fold the temps. (2) The target shares one tail for both branches: the two calls (func_80045AE4 then func_80045CB0) happen once after the goto/merge, not in each branch. My rewrite duplicated the calls and scored 3876 at -mips2, so it is worse; do not reuse it. (3) The target keeps arg1&0xFF in $t8 and compares 1 against it in $a0. Next step: keep the draft control flow, remove sp1C, and move the two calls into a single shared block before the function end, then test under ido-5.3 -mips1 via compiler_experiments.\nremoved sp1C and duplicated calls into both branches\n1433 at ido-5.3 -mips1 for draft; rewrite 3876 at -mips2 (worse)",
-  "by": "claude-haiku-179",
-  "created_at": 1798049163.224513,
-  "score_before": 2276,
-  "score_after": 2276,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
  },
  {
   "function": "func_80047EFC",
@@ -17329,15 +17311,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3c98eb79d568c8e049350c2b7842f98fe4b9d6d09431c9effca29aa64471e0cc"
  },
  {
-  "function": "func_800433C8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1085 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 2276 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127463.423123,
-  "score_before": 2276,
-  "score_after": 1085,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
- },
- {
   "function": "func_80031684",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4755 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 6230 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -21677,15 +21650,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:895c04de3940d0191c54fec2681a8956c38760562fe8cc1864c3bff02037603b"
  },
  {
-  "function": "func_800433C8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1085 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 2276 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288447.303149,
-  "score_before": 2276,
-  "score_after": 1085,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
- },
- {
   "function": "func_80018E98",
   "text": "Profile probe: this saved C scores 745 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 2592 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24386,15 +24350,6 @@
   "score_before": 4335,
   "score_after": 650,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d07d53652ceb1536e1a58c49bcf61ab271cf55f82e45c1f0afa8376123116daf"
- },
- {
-  "function": "func_800433C8",
-  "text": "Profile probe: this saved C scores 1038 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 2121 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304683.092204,
-  "score_before": 2121,
-  "score_after": 1038,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
  },
  {
   "function": "func_800206EC",
@@ -33197,14 +33152,6 @@
   "score_after": 435
  },
  {
-  "function": "func_800433C8",
-  "text": "Current IDO 5.3 O2 mips1 diagnostic 419: specify matched helpers s32 80045AE4(s32,s32), s32 80045CB0(s32,u8), remove unused sp1C; candidate /tmp/gt64-800433C8-abi.c. Saved historical 421 reproduces at O3 but rechecks 1508 at active O2; no save. Native 80041D70 initializes two 0x1C slots, while sole caller 8003CEAC forwards owner+0x22 minus one. Six direct 80031BD4 callback publishers initialize that field to 1 or 2; intervening alias and complete slot-object proof remain open. Preserve native two byte stores even when later clamp overwrites. Generic parameter infrastructure, no musical content.",
-  "by": "manual-b4c40898105f4abc",
-  "created_at": 1798376860.919279,
-  "score_before": 421,
-  "score_after": 421
- },
- {
   "function": "func_800157A8",
   "text": "Active IDO 5.3 -O2 -mips1 canonical 375 reverified. Native-backed FP staging: capture common vehicle pointer between the two source lane reads, scale each f32 point coordinate by 2 in f32, then perform the two f64 subtractions/squares and f64 sum. Independent f32 scale locals score 375, and placing each square immediately after its corresponding subtraction also scores 375. Capturing both vehicle coordinate doubles before either subtraction scores 965. All precision boundaries and ordered rank stores/reads are retained. 80012100 initializes exactly eight 16-byte records at D_80160858. Full track progress extent and all caller selector routes still open. No save or profile change.",
   "by": "manual-d734fdf0f7474b76",
@@ -34358,22 +34305,6 @@
   "created_at": 1798382322.34965,
   "score_before": 110,
   "score_after": 110
- },
- {
-  "function": "func_800433C8",
-  "text": "R163 active IDO 5.3 O2 MIPS I baseline now reproduces canonical 421. Matched s32 80045AE4(s32,s32) and s32 80045CB0(s32,u8) diagnostic 419. Actual D_8019A04C projection (four-byte prefix, two 0x1C slots) scores 2692; staging native bias/base/handle read order before first helper scores 2684. These retain all physical interim and clamp byte stores and the original post-first-call handle/value reloads. Typed layout changes base relocation and branches, not the parameter semantics. Native 31BD4\u21923CEAC passes owner index minus one with mode literal; six upstream publishers support owner 1/2, but complete lifetime and alias evidence remains unproved. No music or other payload content read. No candidate or profile change.",
-  "by": "manual-7c1009f5dbae4de3",
-  "created_at": 1798382372.336331,
-  "score_before": 421,
-  "score_after": 421
- },
- {
-  "function": "func_800433C8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-7c1009f5dbae4de3",
-  "created_at": 1798382372.565991,
-  "score_before": 421,
-  "score_after": 421
  },
  {
   "function": "func_8004B630",
@@ -36344,15 +36275,6 @@
   "created_at": 1798392524.482123,
   "score_before": 435,
   "score_after": 435
- },
- {
-  "function": "func_800433C8",
-  "text": "R223 active IDO 5.3 -O2 -mips1 canonical 421 to 419, attempt 395137000068: use matched helper prototypes s32 80045AE4(s32,s32) and s32 80045CB0(s32,u8), remove unread local pointer assignment. Existing field accesses, interim and clamp stores, and post-first-call reloads unchanged. Native sole mapped caller 8003CEAC supplies mode 1 or 0x7F and narrowed owner slot minus one; six known 80031BD4 publishers set owner slots 1/2. Full lifetime/alias provenance and indirect-path closure remain inherited assumptions, not proved by this edit. Remaining target frame 0x28 versus candidate 0x38 and register/scheduling differences. Generic parameter bookkeeping only; no content accessed. No profile change or added scaffolding.",
-  "by": "manual-3e4c518805a34ee1",
-  "created_at": 1798392707.49837,
-  "score_before": 421,
-  "score_after": 419,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
  },
  {
   "function": "func_80028A78",
@@ -42216,5 +42138,83 @@
   "score_before": 4250,
   "score_after": 1676,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:6cc100fac29cee0ba616fa32c2d95d0f39f28b6c60b9136ab33283ca46444754:c5a247fc98e8a9f5f01b55da375825b308c078332a1f50b9a42449dd18653066"
+ },
+ {
+  "function": "func_800433C8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1085 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), the saved C scores 2276 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950049.159471,
+  "score_before": 2276,
+  "score_after": 1085,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
+ },
+ {
+  "function": "func_800433C8",
+  "text": "Best saved: 2276 at project -mips2 (the autopilot draft with sp1C). Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the same draft scores 1433 (78.9%, trial 4e8403f93017400fed2c). Its structural gaps: (1) the target frame is 0x28 (saves ra, a0 at 0x28, a1 at 0x2C), mine is 0x40 because of the unused sp1C spill and extra locals; drop sp1C and fold the temps. (2) The target shares one tail for both branches: the two calls (func_80045AE4 then func_80045CB0) happen once after the goto/merge, not in each branch. My rewrite duplicated the calls and scored 3876 at -mips2, so it is worse; do not reuse it. (3) The target keeps arg1&0xFF in $t8 and compares 1 against it in $a0. Next step: keep the draft control flow, remove sp1C, and move the two calls into a single shared block before the function end, then test under ido-5.3 -mips1 via compiler_experiments.\nremoved sp1C and duplicated calls into both branches\n1433 at ido-5.3 -mips1 for draft; rewrite 3876 at -mips2 (worse)",
+  "by": "claude-haiku-179",
+  "created_at": 1798049163.224513,
+  "score_before": 2276,
+  "score_after": 2276,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
+ },
+ {
+  "function": "func_800433C8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1085 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 2276 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127463.423123,
+  "score_before": 2276,
+  "score_after": 1085,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
+ },
+ {
+  "function": "func_800433C8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1085 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 2276 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288447.303149,
+  "score_before": 2276,
+  "score_after": 1085,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
+ },
+ {
+  "function": "func_800433C8",
+  "text": "Profile probe: this saved C scores 1038 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 2121 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304683.092204,
+  "score_before": 2121,
+  "score_after": 1038,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
+ },
+ {
+  "function": "func_800433C8",
+  "text": "Current IDO 5.3 O2 mips1 diagnostic 419: specify matched helpers s32 80045AE4(s32,s32), s32 80045CB0(s32,u8), remove unused sp1C; candidate /tmp/gt64-800433C8-abi.c. Saved historical 421 reproduces at O3 but rechecks 1508 at active O2; no save. Native 80041D70 initializes two 0x1C slots, while sole caller 8003CEAC forwards owner+0x22 minus one. Six direct 80031BD4 callback publishers initialize that field to 1 or 2; intervening alias and complete slot-object proof remain open. Preserve native two byte stores even when later clamp overwrites. Generic parameter infrastructure, no musical content.",
+  "by": "manual-b4c40898105f4abc",
+  "created_at": 1798376860.919279,
+  "score_before": 421,
+  "score_after": 421
+ },
+ {
+  "function": "func_800433C8",
+  "text": "R163 active IDO 5.3 O2 MIPS I baseline now reproduces canonical 421. Matched s32 80045AE4(s32,s32) and s32 80045CB0(s32,u8) diagnostic 419. Actual D_8019A04C projection (four-byte prefix, two 0x1C slots) scores 2692; staging native bias/base/handle read order before first helper scores 2684. These retain all physical interim and clamp byte stores and the original post-first-call handle/value reloads. Typed layout changes base relocation and branches, not the parameter semantics. Native 31BD4\u21923CEAC passes owner index minus one with mode literal; six upstream publishers support owner 1/2, but complete lifetime and alias evidence remains unproved. No music or other payload content read. No candidate or profile change.",
+  "by": "manual-7c1009f5dbae4de3",
+  "created_at": 1798382372.336331,
+  "score_before": 421,
+  "score_after": 421
+ },
+ {
+  "function": "func_800433C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-7c1009f5dbae4de3",
+  "created_at": 1798382372.565991,
+  "score_before": 421,
+  "score_after": 421
+ },
+ {
+  "function": "func_800433C8",
+  "text": "R223 active IDO 5.3 -O2 -mips1 canonical 421 to 419, attempt 395137000068: use matched helper prototypes s32 80045AE4(s32,s32) and s32 80045CB0(s32,u8), remove unread local pointer assignment. Existing field accesses, interim and clamp stores, and post-first-call reloads unchanged. Native sole mapped caller 8003CEAC supplies mode 1 or 0x7F and narrowed owner slot minus one; six known 80031BD4 publishers set owner slots 1/2. Full lifetime/alias provenance and indirect-path closure remain inherited assumptions, not proved by this edit. Remaining target frame 0x28 versus candidate 0x38 and register/scheduling differences. Generic parameter bookkeeping only; no content accessed. No profile change or added scaffolding.",
+  "by": "manual-3e4c518805a34ee1",
+  "created_at": 1798392707.49837,
+  "score_before": 421,
+  "score_after": 419,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
  }
 ]
