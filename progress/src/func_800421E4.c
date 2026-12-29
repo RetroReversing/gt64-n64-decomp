@@ -26,12 +26,7 @@ s32 func_800421E4(s16 arg0) {
     if ((D_80199FF2 != 4) || (mode != 2)) {
         range = (TransferRange *)((u32)D_80095840 + (u32)(mode - 1) * sizeof(TransferRange));
         func_80042118(range->romStart, (u8 *)((u32)D_80191490 + (u32)(s32)*(s16 *)((u32)D_800958BE + (u32)mode * sizeof(s16)) * 4U), (u32)range->romEnd - (u32)range->romStart);
-        if (mode == 4) {
-            u8 *start = D_00B3B3F0;
-            u8 *destination = &D_80191490[D_800958C2 * 4];
-
-            func_80042118(start, destination, (u32)D_00B3CFC0 - (u32)start);
-        }
+        if (mode == 4) { func_80042118(D_00B3B3F0, &D_80191490[D_800958C2 * 4], (u32)D_00B3CFC0 - (u32)D_00B3B3F0); }
     }
     D_80199FF2 = mode;
     range = (TransferRange *)((u32)D_80095840 + (u32)(mode - 1) * sizeof(TransferRange));
