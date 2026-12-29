@@ -3002,15 +3002,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1d8e84006c29d7aeb55c9e3e3af72f55f74612aed2e25569ee872a822318b547"
  },
  {
-  "function": "func_8000192C",
-  "text": "Profile probe: this saved C scores 220 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949987.9664361,
-  "score_before": 910,
-  "score_after": 220,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2ffec34697b74e3a4b3da051d11a1ff3db3114801340e73bd46f4452a11af9e0"
- },
- {
   "function": "func_8000907C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 805 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), the saved C scores 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8011,15 +8002,6 @@
   "created_at": 1798045323.8593972,
   "score_before": 1475,
   "score_after": 1475
- },
- {
-  "function": "func_8000192C",
-  "text": "Best C scores 910 (74.0%) under the claim profile (ido-7.1 -O2 -mips2): void func_8000192C(void) { void *sp2C; sp2C = NULL; for (;;) { do { osRecvMesg(&D_800EAAE0, &sp2C, 1); } while (D_8011A598 > 0); func_80042118(((s32 *)sp2C)[1], ((s32 *)sp2C)[0], ((s32 *)sp2C)[2]); } }. Matches the stack zero store and call args. Remaining diff: the target has the do-body start at a label after an `or $a0,$s0` (the outer-loop a0 setup sits before the label and fills the bgtz delay slot), so the target is `bgtz` with the arg setup in its delay slot; ours is `bgtzl` with nop, plus the post-call `b` delay-slot shape. Tried without gain: a second copy of the loop body (2280), a for-loop without the NULL init (940), and local_repairs families call_arity, symbol_address_local, explicit_loop_backedge, stack_argument_record, loop_goto_form, global_address_table (none below 910). Next step: write the loop as a while(1) whose body first calls osRecvMesg with a hoisted &D_800EAAE0 local, so the a0 setup is shared with the backedge delay slot.",
-  "by": "claude-haiku-179",
-  "created_at": 1798045329.644647,
-  "score_before": 910,
-  "score_after": 910,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2ffec34697b74e3a4b3da051d11a1ff3db3114801340e73bd46f4452a11af9e0"
  },
  {
   "function": "func_8002A0CC",
@@ -27478,14 +27460,6 @@
   "score_after": 140
  },
  {
-  "function": "func_8000192C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 300, current IDO5.3 MIPS I agrees except three extra NOPs before unreachable epilogue. All-family proof 149 children no gain. IDO7.1 -g3 -O2 MIPS I alternate recorded trial 614bb153112f591e9546 at 220, one missing NOP plus save-order differences; profile not applied.",
-  "by": "manual-ff831afad8e1418b",
-  "created_at": 1798326614.604918,
-  "score_before": 910,
-  "score_after": 910
- },
- {
   "function": "func_80042B34",
   "text": "Durable compiler experiment aae41ebb46ade5b84434 stores score 140 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, replacing earlier 210. Active saved profile remains 435. A u16 do-while counter homes arg0 and scores 155, then the existing single_use_inline proposal that rereads the unchanged packed word for the comparison scores 140. Remaining differences are allocation/prologue schedule: target narrows the signed ID into v1 before/around homing a0, uses a2 as table base, v0 as counter, a1 for packed load, t3 for masked next index; candidate homes a0 first and uses a3, t0, a1, a2, v0. Entry address a0 and status-load/branch tail match. Explicit signed carrier widths, comparison swaps, continue forms, increment placement, and register qualification did not improve 140. Same profile with IDO 5.3 gave best 150 after changing increment placement, while IDO 7.1 -g3/O1/O3 did not improve. Typed parallel arrays/bitfields made address generation worse. Next lead is allocation dumps around prologue and loop header, preserving the explicit low-16-bit counter behavior.",
   "by": "manual-79edc8072d4944d1",
@@ -27767,15 +27741,6 @@
   "score_before": 874,
   "score_after": 350,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66a63550d44dbde3946629f5a3c2b502fb62a8ae20bc2b0a4fc9232897025ed0"
- },
- {
-  "function": "func_8000192C",
-  "text": "Profile probe: this saved C scores 220 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328745.8064718,
-  "score_before": 300,
-  "score_after": 220,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2ffec34697b74e3a4b3da051d11a1ff3db3114801340e73bd46f4452a11af9e0"
  },
  {
   "function": "func_80043340",
@@ -29177,14 +29142,6 @@
   "score_before": 475,
   "score_after": 50,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
- },
- {
-  "function": "func_8000192C",
-  "text": "IDO 5.3 -O2 saved source scores 300: only three extra unreachable nops between infinite loop and epilogue. Setup profile scan found IDO 7.1 -O2 score 220. No boundary change without evidence; generic message-queue DMA worker.",
-  "by": "manual-67e3afa0fc06411f",
-  "created_at": 1798335123.49836,
-  "score_before": 300,
-  "score_after": 300
  },
  {
   "function": "func_8003FC80",
@@ -31275,14 +31232,6 @@
   "score_after": 110
  },
  {
-  "function": "func_8000192C",
-  "text": "Generic blocking DMA message thread: target reads message RAM +0, ROM +4, length +8 and calls matched func_80042118(u8*,u8*,u32) returning void; typed DmaMessage correction scores 300 unchanged under own IDO 5.3 -O2 -mips1, with only three extra nops in unreachable epilogue. Typed -g3 diagnostic scores 220, nonexact and different prologue allocation. No save or profile change; initial all-family proof scored 60/152 with no improvement.",
-  "by": "manual-a6ffd645cd9e48a1",
-  "created_at": 1798351352.854067,
-  "score_before": 300,
-  "score_after": 300
- },
- {
   "function": "func_80008FBC",
   "text": "Defined-object path: retrieve diagnostic 73f174cddf6728253ee1 (80, IDO 5.3 -O2 -mips1). Declares one 16-slot array of two s32 fields at D_8010FFD0 and compares the cursor against its valid one-past end. Adjacent 80009000 and 8000903C walk sixteen 8-byte records. The target fill visits slots 1,2,3,0 per 32-byte step. Remaining 12 register rows exchange cursor and -1 carrier, and two rows swap the low address materializations. Backstep/forward slot views, const end, end-first, predeclared scalar -1, comma expressions, and 4-slot group typing all emit that same 80. IDO 7.1 MIPS I gives the same 80. Whole-Slot assignment spills, flat s32[32] bound changes scheduling, and do/while triggers unrolling. Active 65 uses out-of-bounds scalar pointer arithmetic and was separately reported.",
   "by": "manual-7e3df2389f4a4790",
@@ -32573,14 +32522,6 @@
   "created_at": 1798357202.714119,
   "score_before": 3570,
   "score_after": 3570
- },
- {
-  "function": "func_8000192C",
-  "text": "R91 fresh baseline 300 at IDO 5.3 -O2 -mips1, with three extra unreachable nops just before the register reloads. 800019B8 passes exact entry as osCreateThread callback with NULL argument; correct entry declaration is void func_8000192C(void *), despite incoming register unused. Receive is SDK osRecvMesg with opaque message and blocking mode; matched 80042118 takes three message fields in ROM +4, RAM +0, u32 length +8 order. Preserve positive signed wait guard. Typed goto, for (;;), while (1), do/while (1), and a single loop with continue all score 310. All leave the unreachable nops and add the unused incoming a0 home at sp+0x30 with the proper callback formal. No source/profile changes and did not examine message payloads.",
-  "by": "manual-e782fe9f4a1546a7",
-  "created_at": 1798357216.066754,
-  "score_before": 300,
-  "score_after": 300
  },
  {
   "function": "func_80022DCC",
@@ -42914,5 +42855,64 @@
   "created_at": 1798400053.523591,
   "score_before": 390,
   "score_after": 390
+ },
+ {
+  "function": "func_8000192C",
+  "text": "Profile probe: this saved C scores 220 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949987.9664361,
+  "score_before": 910,
+  "score_after": 220,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2ffec34697b74e3a4b3da051d11a1ff3db3114801340e73bd46f4452a11af9e0"
+ },
+ {
+  "function": "func_8000192C",
+  "text": "Best C scores 910 (74.0%) under the claim profile (ido-7.1 -O2 -mips2): void func_8000192C(void) { void *sp2C; sp2C = NULL; for (;;) { do { osRecvMesg(&D_800EAAE0, &sp2C, 1); } while (D_8011A598 > 0); func_80042118(((s32 *)sp2C)[1], ((s32 *)sp2C)[0], ((s32 *)sp2C)[2]); } }. Matches the stack zero store and call args. Remaining diff: the target has the do-body start at a label after an `or $a0,$s0` (the outer-loop a0 setup sits before the label and fills the bgtz delay slot), so the target is `bgtz` with the arg setup in its delay slot; ours is `bgtzl` with nop, plus the post-call `b` delay-slot shape. Tried without gain: a second copy of the loop body (2280), a for-loop without the NULL init (940), and local_repairs families call_arity, symbol_address_local, explicit_loop_backedge, stack_argument_record, loop_goto_form, global_address_table (none below 910). Next step: write the loop as a while(1) whose body first calls osRecvMesg with a hoisted &D_800EAAE0 local, so the a0 setup is shared with the backedge delay slot.",
+  "by": "claude-haiku-179",
+  "created_at": 1798045329.644647,
+  "score_before": 910,
+  "score_after": 910,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2ffec34697b74e3a4b3da051d11a1ff3db3114801340e73bd46f4452a11af9e0"
+ },
+ {
+  "function": "func_8000192C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 300, current IDO5.3 MIPS I agrees except three extra NOPs before unreachable epilogue. All-family proof 149 children no gain. IDO7.1 -g3 -O2 MIPS I alternate recorded trial 614bb153112f591e9546 at 220, one missing NOP plus save-order differences; profile not applied.",
+  "by": "manual-ff831afad8e1418b",
+  "created_at": 1798326614.604918,
+  "score_before": 910,
+  "score_after": 910
+ },
+ {
+  "function": "func_8000192C",
+  "text": "Profile probe: this saved C scores 220 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328745.8064718,
+  "score_before": 300,
+  "score_after": 220,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2ffec34697b74e3a4b3da051d11a1ff3db3114801340e73bd46f4452a11af9e0"
+ },
+ {
+  "function": "func_8000192C",
+  "text": "IDO 5.3 -O2 saved source scores 300: only three extra unreachable nops between infinite loop and epilogue. Setup profile scan found IDO 7.1 -O2 score 220. No boundary change without evidence; generic message-queue DMA worker.",
+  "by": "manual-67e3afa0fc06411f",
+  "created_at": 1798335123.49836,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_8000192C",
+  "text": "Generic blocking DMA message thread: target reads message RAM +0, ROM +4, length +8 and calls matched func_80042118(u8*,u8*,u32) returning void; typed DmaMessage correction scores 300 unchanged under own IDO 5.3 -O2 -mips1, with only three extra nops in unreachable epilogue. Typed -g3 diagnostic scores 220, nonexact and different prologue allocation. No save or profile change; initial all-family proof scored 60/152 with no improvement.",
+  "by": "manual-a6ffd645cd9e48a1",
+  "created_at": 1798351352.854067,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "func_8000192C",
+  "text": "R91 fresh baseline 300 at IDO 5.3 -O2 -mips1, with three extra unreachable nops just before the register reloads. 800019B8 passes exact entry as osCreateThread callback with NULL argument; correct entry declaration is void func_8000192C(void *), despite incoming register unused. Receive is SDK osRecvMesg with opaque message and blocking mode; matched 80042118 takes three message fields in ROM +4, RAM +0, u32 length +8 order. Preserve positive signed wait guard. Typed goto, for (;;), while (1), do/while (1), and a single loop with continue all score 310. All leave the unreachable nops and add the unused incoming a0 home at sp+0x30 with the proper callback formal. No source/profile changes and did not examine message payloads.",
+  "by": "manual-e782fe9f4a1546a7",
+  "created_at": 1798357216.066754,
+  "score_before": 300,
+  "score_after": 300
  }
 ]
