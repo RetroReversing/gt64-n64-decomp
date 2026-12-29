@@ -5837,15 +5837,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ef1cc0987b3752d010ff3f57fa4ca9160e6a3132a6c5eb651e455ccca4ddc1c3"
  },
  {
-  "function": "func_8001519C",
-  "text": "Profile probe: this saved C scores 11486 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 14865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950123.7279959,
-  "score_before": 14865,
-  "score_after": 11486,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
- },
- {
   "function": "func_800341D0",
   "text": "Profile probe: this saved C scores 5240 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 11690 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11079,14 +11070,6 @@
   "score_after": 11690
  },
  {
-  "function": "func_8001519C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Clean C under ido-5.3 -O2 -mips1 (try_compiler, not recorded) scores 11486 (16.2%), the same as the saved draft under this profile. Frame is 0x20 in the target and 0x38 in mine. The target copies D_801601F8 -> D_80162D80+0x68 with one pointer and one index (v1), with the stores at fixed offsets. Mine derives the index from (&D_80162D80 - &D_801601F8) and runs extra address arithmetic, which is why the loop is 84 rows longer. The sprintf calls take &D_80162D80 as a stray vararg in every draft; check the real call shape against the target's jal and argument setup before the next compile. Next step: write the copy loop as one index over D_801601F8 with fixed store offsets (0x68/0x6C/0x70/0x74), no pointer subtraction, then compare the frame.",
-  "by": "claude-haiku-179",
-  "created_at": 1798054187.137474,
-  "score_before": 14865,
-  "score_after": 14865
- },
- {
   "function": "func_8001626C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 (try_compiler, not recorded): the cleaned version scores 2422 (82.3%) with a fake u8 sp[256] array (frame 0x150); replacing it with u16 sp3C/sp38 and byte indexing (((u8*)&sp38)[temp_t2]) scores 2527 (81.6%), frame 0x50 vs target 0x40. Target copies D_8008EE2C into sp+0x3c through $at and D_8008EE30 into sp+0x38 (sh at 0x38 / 0x3c), with no extra stack slots. The sp34 = temp_t2 store is probably not in the original (remove it). Target also loads D_800DB5D4 = *(D_800DB5D0+0xC) into $a0 with a single store, then reads the 0x22 halfword. Next step: drop sp34 and sp[] entirely, copy sp3C/sp38 with a temporary (sh via $t0 = sp+0x3c), and recompile for the frame size.",
   "by": "claude-haiku-179",
@@ -12868,14 +12851,6 @@
   "score_after": 11690
  },
  {
-  "function": "func_8001519C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 the cleaner C scores 11486 (16.2%); the saved draft under its own profile is 14865. Frame 0x38 vs target 0x20: the sprintf calls with the extra &D_80162D80 and temp_t7 arguments add outgoing/spill space that the target does not have. The target copies D_801601F8 -> D_80162D80+0x68 with one index register (v1) and fixed store offsets, and does its shifts of the 16-bit D_800DB5D0+0x74 value before the loop. Not tried: removing the sprintf calls from the draft to check the frame size without them (a diagnostic only), then re-adding them. Next step: confirm whether the target has the sprintf call at all (check the call count in get_assembly), since the frame size suggests it may take 4 args in a different shape.",
-  "by": "claude-haiku-178",
-  "created_at": 1798058356.773244,
-  "score_before": 14865,
-  "score_after": 14865
- },
- {
   "function": "func_800478CC",
   "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 8998 (39.6%). The nested-if version of the 0x63 guard with a 0x20-byte pad local scores the same as the earlier 9001; the pad did not change the frame (still 0x58; target 0x78, sp70 at 0x70 vs ours 0x54). Under the function's own profile the plain loop is 5517 (saved best 771), so keep the saved C for that profile. Remaining diff: target tests cmd == 0xA with beq straight to the tail, the 0x63 guard uses lb/blezl then lh/bnel with the flag store in the delay slot, and D_8019C698 is read with lw before the blez. Next step: find what makes the frame 0x78 (probably a larger record in the sp58 slot, e.g. a 0x20-byte struct passed to func_80007944 instead of a plain s32), then reorder the 0x63 guard so the D_8011A598 byte load comes first.",
   "by": "claude-haiku-179",
@@ -13825,15 +13800,6 @@
   "score_before": 11690,
   "score_after": 11690,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77b21b66cfb87e994fc4ae6aa4458cd427316dc15019b33773112658dbb60579"
- },
- {
-  "function": "func_8001519C",
-  "text": "Next agent: keep the sprintf call with the extra &D_80162D80 argument (it matches the arg count the saved draft uses). The frame 0x20 vs 0x38 is the primary gap: the target keeps only s0 live across the copy, so remove the temp_t1/temp_t9 locals and let the copy loop write directly through one pointer. Next step: try the copy loop as a pointer walk ending on &D_80160218 without the var_v1 index.",
-  "by": "claude-haiku-178",
-  "created_at": 1798060501.098046,
-  "score_before": 14865,
-  "score_after": 14865,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
  },
  {
   "function": "func_8001626C",
@@ -18857,15 +18823,6 @@
   "score_before": 6395,
   "score_after": 1546,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ef1cc0987b3752d010ff3f57fa4ca9160e6a3132a6c5eb651e455ccca4ddc1c3"
- },
- {
-  "function": "func_8001519C",
-  "text": "Profile probe: this saved C scores 11486 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 14865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127539.333926,
-  "score_before": 14865,
-  "score_after": 11486,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
  },
  {
   "function": "func_80040DBC",
@@ -26105,15 +26062,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4594f712096ac8431febc1849edc9524f16d5ca1bd7d2c86cb1b553d2aca3640"
  },
  {
-  "function": "func_8001519C",
-  "text": "Profile probe: this saved C scores 5099 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 8037 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305033.390462,
-  "score_before": 8037,
-  "score_after": 5099,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
- },
- {
   "function": "func_8002D110",
   "text": "Profile probe: this saved C scores 1530 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 1905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31205,15 +31153,6 @@
   "score_before": 2730,
   "score_after": 24,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d390be3b0975ab28429fdd6988ca7e363e5c1ce3ff99e223babb35c2bffb3fd3"
- },
- {
-  "function": "func_8001519C",
-  "text": "Saved 4954 to 1660: target copies 32 scoreboard bytes from D_801601F8 to D_80162D80+0x68, first ranking shift loads +0x3C into +0x44, uses three target format symbols, and shifts object field as u32. Used bounded eight-word array loop rather than cross-symbol pointer arithmetic. Remaining 137 vs 138 instructions mainly global-address staging and counter vs symbol-end loop. IDO 5.3 -O2 -mips1 unchanged.",
-  "by": "manual-e7983f847268472d",
-  "created_at": 1798350533.448538,
-  "score_before": 4954,
-  "score_after": 1660,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
  },
  {
   "function": "func_800457A8",
@@ -36490,14 +36429,6 @@
   "score_after": 22
  },
  {
-  "function": "func_8001519C",
-  "text": "R204 diagnostic: replace copy counter !=0x20 with same-array u32 cursor < D_801601F8+8. Two four-word iterations, same stores/reloads. IDO5.3 O2 MIPS1 1325 vs setup best O2 2270 (recorded O3 1660). Endpoint compiles to target %hi/%lo(D_80160218), linked one-past D_801601F8+0x20; sltu/bnez remains versus native bne. Source /tmp/gt64-terra2-8001519C-end.c. No save pending inherited formatting/object bounds and target sprintf argument review.",
-  "by": "manual-99e02724fc9c4675",
-  "created_at": 1798387337.505932,
-  "score_before": 1660,
-  "score_after": 1660
- },
- {
   "function": "func_800447CC",
   "text": "R168 exact match saved and rechecked 10 to 0 in app attempt 395137000055 on unchanged IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Reuse the original signed s16 formal to carry the s16 lookup result. The lookup RHS, type, scaling, pointer expression, ordered byte stores and s32 helper operands are otherwise identical. This removes the paired sign-extraction register differences. s16 and s32 local carriers tie 10. Matched 80008500 writes physical slots 0..3 into linked 8-byte map; D_8019A2E0 is 96 bytes, four slots. No mapped direct caller or aligned absolute reference determines the logical index; unchanged precondition is a valid initialized map entry. Target and variant use identical operations for that domain. Existing signed_halfword_lookup_reuses_parameter leaf rule emits no child for this nonleaf. Privately staged related scratch rule prebuilt-tool check emits exact-source child and six negative controls emit none. No live rule install or publication; same-source fresh app verification recorded zero.",
   "by": "manual-d89ca3badfe146cf",
@@ -36521,14 +36452,6 @@
   "created_at": 1798387415.409864,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_8001519C",
-  "text": "R205 bounded same-array cursor != one-past control (/tmp/gt64-terra2-8001519C-end-ne.c): cursor advances 4 words twice, so != is equivalent to R204 < and native loop count. IDO5.3 O2 MIPS1 score 1480 vs R204 1325 and setup O2 2270; compiler derives endpoint with addiu +0x20 rather than native independent label. Native third formatter call retains a2 as D_80162D80 slot address, not an explicit new argument; format consumption unproved. No save/profile change.",
-  "by": "manual-aa7ee14787db4a90",
-  "created_at": 1798387421.159722,
-  "score_before": 1660,
-  "score_after": 1660
  },
  {
   "function": "func_80025D00",
@@ -37759,15 +37682,6 @@
   "score_after": 330
  },
  {
-  "function": "func_8001519C",
-  "text": "R227 IDO5.3 -O2 -mips1 official 1660 to 390, attempt 395137000073. Use same-array endpoint D_801601F8+8 for the actual eight-word 0x20-byte source (two four-word transfers), and store pre-copy temp_s0 to D_8015FD3C as native does, instead of rereading D_80160218 after the copy. The cached value preserves native behavior even under alias. Full diff confirms copy load/store and formatter-call order; three linked format labels have no conversions and each emits four bytes including NUL. `!=` endpoint with cached value scored 1120; `<` scores 390 with remaining sltu/bnez vs bne and independent address setup. Direct destination publisher/0x98 physical span documented, but complete D_80162D80 lifetime and alias provenance remain inherited assumptions. No profile change or scaffolding.",
-  "by": "manual-ae895912573d4c6d",
-  "created_at": 1798393691.584636,
-  "score_before": 1660,
-  "score_after": 390,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
- },
- {
   "function": "func_8000D638",
   "text": "R390 isolated removal of spurious midstream D_8015F22C reset scores 5531 vs live 4516 under IDO 5.3 -O2 -mips1. Prior combined cursor and row/endpoint correction scores 4411. Row object bounds and other inherited arithmetic remain unproved; no save.",
   "by": "manual-12370877abb24c5f",
@@ -38509,14 +38423,6 @@
   "created_at": 1798399923.699018,
   "score_before": 2290,
   "score_after": 2290
- },
- {
-  "function": "func_8001519C",
-  "text": "R227 IDO 5.3 -O2 -mips1 canonical 390. One explicit linked numeric sentinel (u32)var_v0 != (u32)&D_80160218 scores 11164. Native and linked layout prove D_801601F8 extent 0x20 with cursor step 0x10, therefore the independently named D_80160218 address is reached after two copy groups. IDO emits runtime span/remainder calculation and loop unrolling, 218 candidate instructions versus native 137. Source keeps original pre-copy scalar cached and repeated destination loads. Mapped direct destination publishers 800043AC/801BD7D8 both bind D_80162D88, cataloged 0x98 bytes; native copy reaches byte 0x87 at most. Format symbols stay opaque. No source/profile change.",
-  "by": "manual-f14e8dc8d7974b3b",
-  "created_at": 1798400053.523591,
-  "score_before": 390,
-  "score_after": 390
  },
  {
   "function": "func_800360E0",
@@ -42914,5 +42820,99 @@
   "score_before": 2340,
   "score_after": 2340,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
+ },
+ {
+  "function": "func_8001519C",
+  "text": "Profile probe: this saved C scores 11486 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 14865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950123.7279959,
+  "score_before": 14865,
+  "score_after": 11486,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
+ },
+ {
+  "function": "func_8001519C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clean C under ido-5.3 -O2 -mips1 (try_compiler, not recorded) scores 11486 (16.2%), the same as the saved draft under this profile. Frame is 0x20 in the target and 0x38 in mine. The target copies D_801601F8 -> D_80162D80+0x68 with one pointer and one index (v1), with the stores at fixed offsets. Mine derives the index from (&D_80162D80 - &D_801601F8) and runs extra address arithmetic, which is why the loop is 84 rows longer. The sprintf calls take &D_80162D80 as a stray vararg in every draft; check the real call shape against the target's jal and argument setup before the next compile. Next step: write the copy loop as one index over D_801601F8 with fixed store offsets (0x68/0x6C/0x70/0x74), no pointer subtraction, then compare the frame.",
+  "by": "claude-haiku-179",
+  "created_at": 1798054187.137474,
+  "score_before": 14865,
+  "score_after": 14865
+ },
+ {
+  "function": "func_8001519C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 the cleaner C scores 11486 (16.2%); the saved draft under its own profile is 14865. Frame 0x38 vs target 0x20: the sprintf calls with the extra &D_80162D80 and temp_t7 arguments add outgoing/spill space that the target does not have. The target copies D_801601F8 -> D_80162D80+0x68 with one index register (v1) and fixed store offsets, and does its shifts of the 16-bit D_800DB5D0+0x74 value before the loop. Not tried: removing the sprintf calls from the draft to check the frame size without them (a diagnostic only), then re-adding them. Next step: confirm whether the target has the sprintf call at all (check the call count in get_assembly), since the frame size suggests it may take 4 args in a different shape.",
+  "by": "claude-haiku-178",
+  "created_at": 1798058356.773244,
+  "score_before": 14865,
+  "score_after": 14865
+ },
+ {
+  "function": "func_8001519C",
+  "text": "Next agent: keep the sprintf call with the extra &D_80162D80 argument (it matches the arg count the saved draft uses). The frame 0x20 vs 0x38 is the primary gap: the target keeps only s0 live across the copy, so remove the temp_t1/temp_t9 locals and let the copy loop write directly through one pointer. Next step: try the copy loop as a pointer walk ending on &D_80160218 without the var_v1 index.",
+  "by": "claude-haiku-178",
+  "created_at": 1798060501.098046,
+  "score_before": 14865,
+  "score_after": 14865,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
+ },
+ {
+  "function": "func_8001519C",
+  "text": "Profile probe: this saved C scores 11486 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 14865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127539.333926,
+  "score_before": 14865,
+  "score_after": 11486,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
+ },
+ {
+  "function": "func_8001519C",
+  "text": "Profile probe: this saved C scores 5099 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 8037 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305033.390462,
+  "score_before": 8037,
+  "score_after": 5099,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
+ },
+ {
+  "function": "func_8001519C",
+  "text": "Saved 4954 to 1660: target copies 32 scoreboard bytes from D_801601F8 to D_80162D80+0x68, first ranking shift loads +0x3C into +0x44, uses three target format symbols, and shifts object field as u32. Used bounded eight-word array loop rather than cross-symbol pointer arithmetic. Remaining 137 vs 138 instructions mainly global-address staging and counter vs symbol-end loop. IDO 5.3 -O2 -mips1 unchanged.",
+  "by": "manual-e7983f847268472d",
+  "created_at": 1798350533.448538,
+  "score_before": 4954,
+  "score_after": 1660,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
+ },
+ {
+  "function": "func_8001519C",
+  "text": "R204 diagnostic: replace copy counter !=0x20 with same-array u32 cursor < D_801601F8+8. Two four-word iterations, same stores/reloads. IDO5.3 O2 MIPS1 1325 vs setup best O2 2270 (recorded O3 1660). Endpoint compiles to target %hi/%lo(D_80160218), linked one-past D_801601F8+0x20; sltu/bnez remains versus native bne. Source /tmp/gt64-terra2-8001519C-end.c. No save pending inherited formatting/object bounds and target sprintf argument review.",
+  "by": "manual-99e02724fc9c4675",
+  "created_at": 1798387337.505932,
+  "score_before": 1660,
+  "score_after": 1660
+ },
+ {
+  "function": "func_8001519C",
+  "text": "R205 bounded same-array cursor != one-past control (/tmp/gt64-terra2-8001519C-end-ne.c): cursor advances 4 words twice, so != is equivalent to R204 < and native loop count. IDO5.3 O2 MIPS1 score 1480 vs R204 1325 and setup O2 2270; compiler derives endpoint with addiu +0x20 rather than native independent label. Native third formatter call retains a2 as D_80162D80 slot address, not an explicit new argument; format consumption unproved. No save/profile change.",
+  "by": "manual-aa7ee14787db4a90",
+  "created_at": 1798387421.159722,
+  "score_before": 1660,
+  "score_after": 1660
+ },
+ {
+  "function": "func_8001519C",
+  "text": "R227 IDO5.3 -O2 -mips1 official 1660 to 390, attempt 395137000073. Use same-array endpoint D_801601F8+8 for the actual eight-word 0x20-byte source (two four-word transfers), and store pre-copy temp_s0 to D_8015FD3C as native does, instead of rereading D_80160218 after the copy. The cached value preserves native behavior even under alias. Full diff confirms copy load/store and formatter-call order; three linked format labels have no conversions and each emits four bytes including NUL. `!=` endpoint with cached value scored 1120; `<` scores 390 with remaining sltu/bnez vs bne and independent address setup. Direct destination publisher/0x98 physical span documented, but complete D_80162D80 lifetime and alias provenance remain inherited assumptions. No profile change or scaffolding.",
+  "by": "manual-ae895912573d4c6d",
+  "created_at": 1798393691.584636,
+  "score_before": 1660,
+  "score_after": 390,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
+ },
+ {
+  "function": "func_8001519C",
+  "text": "R227 IDO 5.3 -O2 -mips1 canonical 390. One explicit linked numeric sentinel (u32)var_v0 != (u32)&D_80160218 scores 11164. Native and linked layout prove D_801601F8 extent 0x20 with cursor step 0x10, therefore the independently named D_80160218 address is reached after two copy groups. IDO emits runtime span/remainder calculation and loop unrolling, 218 candidate instructions versus native 137. Source keeps original pre-copy scalar cached and repeated destination loads. Mapped direct destination publishers 800043AC/801BD7D8 both bind D_80162D88, cataloged 0x98 bytes; native copy reaches byte 0x87 at most. Format symbols stay opaque. No source/profile change.",
+  "by": "manual-f14e8dc8d7974b3b",
+  "created_at": 1798400053.523591,
+  "score_before": 390,
+  "score_after": 390
  }
 ]
