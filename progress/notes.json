@@ -41271,5 +41271,23 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5295d07a8404590e3d0d0cb03e456b1e2cde3e2660e6d9590cbb9e1be4ec9147"
+ },
+ {
+  "function": "func_800239F0",
+  "text": "R294 preserve native address projection using pinned O32 integer addresses. The D_80093850 relocation is a 2352-byte first-bank anchor. Numeric selectors 131 and 132, locale lanes 0..2, and native displacement 24*selector+8*locale produce aligned actual row addresses 0x80094498..0x800944C0 within the separately owned 1992-byte D_800941C8 bank. Compute that byte address before the native pointer-word and signed coordinate-halfword projections, avoiding out-of-object C pointer indexing. The six pointer words resolve to linked symbolic label entries; contents untouched. Full 87 linked diff rows and code digest 76ece04d02c0eb0f are identical at active IDO 5.3 O2 mips1 score 3. Inherited renderer declaration, shared bank C effective type, and original stack frame/selector home residuals remain open.\n(The best attempt is now C that does what the game does, score 3: the lower-scoring C before it doesn't.)",
+  "by": "manual-ef05aff4406140e7",
+  "created_at": 1798529550.39188,
+  "score_before": 3,
+  "score_after": 3,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec6174c63c53626b2850fec409d6584d41ff6403fd655f921f8fb9366faa0e0c"
+ },
+ {
+  "function": "func_801BCB94",
+  "text": "Exact under IDO 5.3 -O2 -mips1. Matched 801BC878 schedules this callback for mode 3. The locale-first flat E declaration follows matched 801B06A4 and the native draw uses word, signed-halfword, signed-halfword and two zero argument lanes. The current open 8000CF80 declaration uses an s32 first carrier and u16/s16 final lanes; the pointer cast follows the pinned O32 representation. Other matched translation units use different table and locale declarations; locale initialization and indirect mutation and renderer capacity remain inherited assumptions. No symbolic draw payload was inspected.",
+  "by": "manual-10e90f5c8de84d37",
+  "created_at": 1798529633.975488,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:584113bd4b8d1acdbd48d343155313737125244dce74c96055944abc4b1a76da"
  }
 ]

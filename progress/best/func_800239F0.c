@@ -34,7 +34,7 @@ void func_800239F0(void) {
     SelectPair selection = D_8008F320;
     s32 y;
     s32 timer;
-    DrawEntry *entry;
+    u32 entry;
 
     D_800DB5D4 = D_800DB5D0->child;
     if ((f64)D_800DB5D4->scale == 1.0) {
@@ -49,6 +49,6 @@ void func_800239F0(void) {
         D_800DB5D0->update = func_8000172C;
         return;
     }
-    entry = &D_80093850[selection.bytes[(timer >> 5) & 1]][D_80093790];
-    func_8000CD84(entry->label, entry->x, y, 6, 6);
+    entry = (u32)D_80093850 + selection.bytes[(timer >> 5) & 1] * 24U + D_80093790 * 8U;
+    func_8000CD84(*(char **)entry, *(s16 *)(entry + 4U), y, 6, 6);
 }
