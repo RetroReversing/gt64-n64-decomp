@@ -9,21 +9,15 @@ extern OverlayState *D_800DB5D0;
 extern u16 D_801C07EA[];
 void func_80021A58(s32, s32);
 
-void func_801BD950(u32 packedTime_in, char *output) {
-    u32 packedTime;
+void func_801BD950(u32 packedTime, char *output) {
     s32 selector;
-    OverlayState *state;
-    packedTime = packedTime_in;
 
     selector = (packedTime >> 24) & 0x7F;
-    packedTime &= 0xFFFFFF;
-    func_80021A58(packedTime, (s32)output);
+    func_80021A58(packedTime & 0xFFFFFF, (s32)output);
     if (selector != 0) {
-        selector &= 0xF;
-        selector--;
+        selector = (selector & 0xF) - 1;
         D_800DB5D0->record = D_801C07EA[selector + 1];
-        state = D_800DB5D0;
-        state->flags |= 0x80;
+        D_800DB5D0->flags |= 0x80;
         return;
     }
     D_800DB5D0->record = 0xFFFF;
