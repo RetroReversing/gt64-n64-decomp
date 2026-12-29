@@ -1,0 +1,60 @@
+#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#line 1 "func.c"
+typedef struct {
+    u32 words[3];
+} Setting;
+
+typedef struct {
+    u32 b0 : 1;
+    u32 b1 : 1;
+    u32 b2 : 1;
+    u32 b3 : 9;
+    u32 mode : 4;
+    u32 b5 : 8;
+    u32 b6 : 8;
+    u8 pad04[4];
+    f32 current;
+    u8 pad0C[4];
+    u32 count;
+    Setting *setting;
+    u8 phase;
+    u8 lastPhase;
+    u8 pad1A[2];
+} State;
+
+s32 func_80042CCC(s16, f32);
+extern Setting D_80095A0C[];
+extern u8 D_800E8837;
+extern s16 D_800E884C;
+extern u8 D_80199FF0[];
+
+s32 func_80042BAC(s16 slot, s16 mode) {
+    State *state;
+
+    if (D_800E8837 & 1) {
+        return -2;
+    }
+    if (slot >= 2) {
+        return -2;
+    }
+    state = (State *)(D_80199FF0 + (0x60 + slot * (s32)sizeof(State)));
+    if (state->b0) {
+        return -1;
+    }
+    if (D_800E884C == 4) {
+        mode = slot == 0 ? 0 : 2;
+    }
+    state->b0 = 1;
+    state->b2 = 0;
+    state->b3 = 0x1FF;
+    state->mode = mode;
+    state->setting = &D_80095A0C[mode];
+    state->count = 0;
+    state->phase = 0;
+    state->b5 = 0;
+    state->lastPhase = 0;
+    state->current = 0.0f;
+    func_80042CCC(slot, 200.0f);
+    return 0;
+}
+
