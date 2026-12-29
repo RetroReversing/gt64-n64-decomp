@@ -52,22 +52,24 @@ void func_8000DEA8(u8);
 void func_8000BFFC(void);
 
 void func_801B6AA0(void) {
-    MenuPositions positions = D_801C156C;
-    MenuOwner *owner = D_800DB5D0;
-    MenuChoice *choice = &owner->choice;
-    s32 y = positions.value[owner->index];
-    MenuChild *child;
-    u16 opacity = 0x60;
-    s32 x;
     char output[8];
+    MenuPositions positions;
+    u16 opacity;
+    MenuChoice *choice;
+    s32 y;
+    s32 x;
 
-    owner->y = (f64)(0xD6 - y);
-    owner = D_800DB5D0;
-    child = D_800DB5D4 = owner->child;
-    if ((s32)owner->index == child->ownerIndex) {
-        child->display = choice->selector;
+    positions = D_801C156C;
+    choice = &D_800DB5D0->choice;
+    y = positions.value[D_800DB5D0->index];
+    D_800DB5D0->y = (f64)(0xD6 - y);
+    D_800DB5D4 = D_800DB5D0->child;
+    if (D_800DB5D4->ownerIndex == (s32)D_800DB5D0->index) {
+        D_800DB5D4->display = choice->selector;
         func_801B70F0(choice->payload);
         opacity = 0xFF;
+    } else {
+        opacity = 0x60;
     }
 
     switch (D_80093790) {
@@ -86,16 +88,14 @@ void func_801B6AA0(void) {
             func_8000CE80(output, 0x30, y, 7, 3, opacity);
             x = 0x68;
             break;
-        default:
-            return;
     }
 
     if (choice->selector == 0xFFFF) {
         func_8000D018(D_80093850[20][D_80093790].glyph, x, y, 7, 3, opacity);
-        return;
+    } else {
+        D_800DB5D0->x = (f64)(x + 0x36);
+        D_800DB5D0->opacity = (u8)opacity;
+        func_8000DEA8(1);
+        func_8000BFFC();
     }
-    D_800DB5D0->x = (f64)(x + 0x36);
-    D_800DB5D0->opacity = (u8)opacity;
-    func_8000DEA8(1);
-    func_8000BFFC();
 }

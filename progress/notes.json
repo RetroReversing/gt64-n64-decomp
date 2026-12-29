@@ -18911,15 +18911,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:48a7d5de90cd1231a53b6bf0e17983910a7b69eaeb733a4f408ca5a9d9a57869"
  },
  {
-  "function": "func_801B6AA0",
-  "text": "Profile probe: this saved C scores 7303 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 9753 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127547.300596,
-  "score_before": 9753,
-  "score_after": 7303,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
- },
- {
   "function": "func_8000313C",
   "text": "Profile probe: this saved C scores 6534 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 9474 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20008,15 +19999,6 @@
   "score_before": 5417,
   "score_after": 5417,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78e08ac7d61b766e1f33db7dcf7bec40af15ac08912ec4d986f8429e0ff95db6"
- },
- {
-  "function": "func_801B6AA0",
-  "text": "Profile: the saved C scores 9753 under the claim profile (-mips2), 7303 under ido-7.1 -g3 -O2 -mips1 (try_compiler). Neither matches. Target frame is 0x58 and it copies an 8-byte pair from 0x801C156C into a local at sp+0x48 (lw at/sw at, lw t9/sw t9, two words), then indexes that local as u16 with lhu 0x22(ptr)<<1. Our draft instead writes sp48[16] element by element and has frame 0xA0. A rewrite with a two-word local tbl[2] and ((u16*)tbl)[idx] scored 11529 (worse); the store order and register use (s0 for the 0xB5D0 pointer, a3 for the 0x800E global pointer) still differ. Next step (untested): under -mips1, make the copy a single s32 pair assignment and check whether the frame drops to 0x58 before touching the rest.",
-  "by": "claude-haiku-178",
-  "created_at": 1798152451.358921,
-  "score_before": 9753,
-  "score_after": 9753,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
  },
  {
   "function": "func_801B6CFC",
@@ -26262,15 +26244,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fd9c2f306b1d80072f1db0366966a7290950dc4cbb6bd6a3f455ad8752a8e19d"
  },
  {
-  "function": "func_801B6AA0",
-  "text": "Profile probe: the attempt kept under another profile scores 7303 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 8416 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305088.212832,
-  "score_before": 8416,
-  "score_after": 7303,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
- },
- {
   "function": "func_80032C04",
   "text": "Profile probe: this saved C scores 4581 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 8815 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -32514,14 +32487,6 @@
   "score_after": 60
  },
  {
-  "function": "func_801B6AA0",
-  "text": "No save: typed target reconstruction scored 7335 vs inherited 6635; target_call_arity rule-only 5987 retains missing table initialization and child errors. Target copies four u16 positions from D_801C156C, indexes by owner+0x22, publishes owner child before read, conditionally calls 801B70F0 once with choice+4, and dispatches three locale format symbols with 8-byte stack buffer. Matched producer wrappers 801B69F4/6A1C/6A48/6A74 set index 0/1/2/3 then call 801B6924 which installs this callback, proving table index. Target default locale path uses uninitialized stack-carried x; locale producer 0..2 and formatted buffer bounds unproved. Diagnostic frame 0x60 vs target 0x58; no profile change.",
-  "by": "manual-187f72c3130e452a",
-  "created_at": 1798357103.155684,
-  "score_before": 6635,
-  "score_after": 6635
- },
- {
   "function": "func_800302A4",
   "text": "Ordinary scalar scene interpolation. Verified app save 2557\u21922343 (395136999955) under active IDO 5.3 -O2 -mips1. The typed snapshot carries the seven genuine live pre-call f64 inputs, with exact original arithmetic (base + ((bias + interpolation) * coefficient)) + (-(weight * numerator) / divisor). Preserve binary64 negation before division, both u16 interpolation inputs plus zero mode, and reload curve from the group's pointer after the first helper. Locals stage current output and curve separately for the second call and the three output fields receive result, pre-call scale and result*scale. Typed and scalar compact snapshots 2417, direct nested calculation 2562, prior-to-helper staged conversion input 3086. No dead parameter clobber/padding and no profile change. Remaining target frame 0x98 vs candidate 0x60, with outgoing current load address folded, output pointer formed after second call and differing spill homes/order. Target 86 instructions versus candidate 85.",
   "by": "manual-78a34f469cc3481a",
@@ -37213,14 +37178,6 @@
   "score_after": 25
  },
  {
-  "function": "func_801B6AA0",
-  "text": "R384 isolated load of owner+0xC before existing child publication scores 7020 vs live 6635 under IDO 5.3 -O2 -mips1. Current saved source publishes an uninitialized temporary; this control retains later owner and child rereads. Broader table initialization, locale and buffer gaps remain. No save.",
-  "by": "manual-5e1485156fb54ba8",
-  "created_at": 1798392472.514443,
-  "score_before": 6635,
-  "score_after": 6635
- },
- {
   "function": "func_80011D94",
   "text": "R198 active IDO 5.3 -O2 -mips1 baseline 40. Separate block-scoped u16 nextIndex = (u16)(n+1) for the +0x120 store ties 40, with identical eight register rows across all 78 instructions. Original t7 arithmetic/store remains correct; candidate retains v1 as old unsigned index and a0 as cursor where target uses a0/a2, respectively. Native old-index read, flag write, incremented index write, fresh owner callback store, opaque payload reads and case-4 reread retained. Diagnostic only under inherited split-symbol lookahead precondition. No source or profile change.",
   "by": "manual-3cf0566705fd484c",
@@ -37662,24 +37619,6 @@
   "created_at": 1798395009.438733,
   "score_before": 415,
   "score_after": 415
- },
- {
-  "function": "func_801B6AA0",
-  "text": "R234 reviewed save 6635\u21922242, attempt 395137000080, same-source recheck2242 under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Preserves physical two-word position-map copy, +0x120 choice capture, indexed lhu snapshot and actual integer-to-f64 y; child publication and unsigned owner versus signed child comparison; one payload pointer load at choice+4 and one 801B70F0; all three exact linked format/renderer calls; post-format selector and locale rereads; and distinct x/opacity owner reads before DEA8/BFFC. 801B4CE4 registers four menu wrappers with parent links, and matched wrappers set indexes 0..3. Native 801B6924 publishes the 12-byte payload of a 16-byte row; 70F0 consumes exactly eleven bytes. Local format metadata confirms all three single decimal outputs at indexes1..4 fit 8 bytes (max7 incl NUL). Locale is initially zero and two direct observed reset writers set zero. Outside observed 0..2 locale domain, source returns early where target would use uninitialized x; arbitrary indirect locale writers remain unproved. Render queue has two 256-record banks, formatter copies into a 0xEA00-byte text bank, and C8A0 resets the active bank. These four callbacks add at most eight records and 28 formatted bytes per dispatch, as native; absolute unrelated same-frame occupancy not proved. Typed Choice from R225 2242, real word-aligned map tie2242, s32 opacity2976, staged second word4945. 151 target vs 143 candidate, frame0x58 both. Remaining owner-base register lifetime, locals and unreachable-locale control dominate. No profile change.",
-  "by": "manual-b3b58648a5764e38",
-  "created_at": 1798395124.693086,
-  "score_before": 6635,
-  "score_after": 2242,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
- },
- {
-  "function": "func_801B6AA0",
-  "text": "Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-b3b58648a5764e38",
-  "created_at": 1798395124.791888,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
  },
  {
   "function": "func_801BE484",
@@ -42216,5 +42155,66 @@
   "score_before": 350,
   "score_after": 350,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee663c0d227808a52ef83771c9cee86f84d0787bec9d4968c3682ad338bd3475"
+ },
+ {
+  "function": "func_801B6AA0",
+  "text": "Profile probe: this saved C scores 7303 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 9753 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127547.300596,
+  "score_before": 9753,
+  "score_after": 7303,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
+ },
+ {
+  "function": "func_801B6AA0",
+  "text": "Profile: the saved C scores 9753 under the claim profile (-mips2), 7303 under ido-7.1 -g3 -O2 -mips1 (try_compiler). Neither matches. Target frame is 0x58 and it copies an 8-byte pair from 0x801C156C into a local at sp+0x48 (lw at/sw at, lw t9/sw t9, two words), then indexes that local as u16 with lhu 0x22(ptr)<<1. Our draft instead writes sp48[16] element by element and has frame 0xA0. A rewrite with a two-word local tbl[2] and ((u16*)tbl)[idx] scored 11529 (worse); the store order and register use (s0 for the 0xB5D0 pointer, a3 for the 0x800E global pointer) still differ. Next step (untested): under -mips1, make the copy a single s32 pair assignment and check whether the frame drops to 0x58 before touching the rest.",
+  "by": "claude-haiku-178",
+  "created_at": 1798152451.358921,
+  "score_before": 9753,
+  "score_after": 9753,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
+ },
+ {
+  "function": "func_801B6AA0",
+  "text": "Profile probe: the attempt kept under another profile scores 7303 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 8416 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305088.212832,
+  "score_before": 8416,
+  "score_after": 7303,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
+ },
+ {
+  "function": "func_801B6AA0",
+  "text": "No save: typed target reconstruction scored 7335 vs inherited 6635; target_call_arity rule-only 5987 retains missing table initialization and child errors. Target copies four u16 positions from D_801C156C, indexes by owner+0x22, publishes owner child before read, conditionally calls 801B70F0 once with choice+4, and dispatches three locale format symbols with 8-byte stack buffer. Matched producer wrappers 801B69F4/6A1C/6A48/6A74 set index 0/1/2/3 then call 801B6924 which installs this callback, proving table index. Target default locale path uses uninitialized stack-carried x; locale producer 0..2 and formatted buffer bounds unproved. Diagnostic frame 0x60 vs target 0x58; no profile change.",
+  "by": "manual-187f72c3130e452a",
+  "created_at": 1798357103.155684,
+  "score_before": 6635,
+  "score_after": 6635
+ },
+ {
+  "function": "func_801B6AA0",
+  "text": "R384 isolated load of owner+0xC before existing child publication scores 7020 vs live 6635 under IDO 5.3 -O2 -mips1. Current saved source publishes an uninitialized temporary; this control retains later owner and child rereads. Broader table initialization, locale and buffer gaps remain. No save.",
+  "by": "manual-5e1485156fb54ba8",
+  "created_at": 1798392472.514443,
+  "score_before": 6635,
+  "score_after": 6635
+ },
+ {
+  "function": "func_801B6AA0",
+  "text": "R234 reviewed save 6635\u21922242, attempt 395137000080, same-source recheck2242 under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Preserves physical two-word position-map copy, +0x120 choice capture, indexed lhu snapshot and actual integer-to-f64 y; child publication and unsigned owner versus signed child comparison; one payload pointer load at choice+4 and one 801B70F0; all three exact linked format/renderer calls; post-format selector and locale rereads; and distinct x/opacity owner reads before DEA8/BFFC. 801B4CE4 registers four menu wrappers with parent links, and matched wrappers set indexes 0..3. Native 801B6924 publishes the 12-byte payload of a 16-byte row; 70F0 consumes exactly eleven bytes. Local format metadata confirms all three single decimal outputs at indexes1..4 fit 8 bytes (max7 incl NUL). Locale is initially zero and two direct observed reset writers set zero. Outside observed 0..2 locale domain, source returns early where target would use uninitialized x; arbitrary indirect locale writers remain unproved. Render queue has two 256-record banks, formatter copies into a 0xEA00-byte text bank, and C8A0 resets the active bank. These four callbacks add at most eight records and 28 formatted bytes per dispatch, as native; absolute unrelated same-frame occupancy not proved. Typed Choice from R225 2242, real word-aligned map tie2242, s32 opacity2976, staged second word4945. 151 target vs 143 candidate, frame0x58 both. Remaining owner-base register lifetime, locals and unreachable-locale control dominate. No profile change.",
+  "by": "manual-b3b58648a5764e38",
+  "created_at": 1798395124.693086,
+  "score_before": 6635,
+  "score_after": 2242,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
+ },
+ {
+  "function": "func_801B6AA0",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-b3b58648a5764e38",
+  "created_at": 1798395124.791888,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
  }
 ]

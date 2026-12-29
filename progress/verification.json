@@ -135007,6 +135007,92 @@
    "vram": 2147520572,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_801B6AA0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "04046db7509222d4da3dff6c4d00d6b8f58597afeb816b0e722bc474f9c40f19",
+   "recorded_at": 1798551474.492647,
+   "attempt_id": 395137000463,
+   "source_sha256": "24536fae45698fb25ab4b29c20c57b1513a0e00c2070313b53380d248eb5c22c",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "d4ad37a40253e9b61253d076fb86224fbd39f298308f2f9c5557acbdfaba9f4c",
+   "relocations_sha256": "559e6f8d71c7d4f71b73fb2b8b9dc5fdc38450ad25a10d14abbbceae99c24265",
+   "vram": 2149280416,
+   "unit": "code_801B6AA0",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -136537,7 +136623,8 @@
   "674bfc95546f40d2e62de9b7add50b57eec9c731015571fd6edb7dcd5f5a828f": "typedef struct {\n    u8 pad00[0xA];\n    u16 b0 : 1;\n    u16 b1 : 7;\n    u16 b2 : 8;\n    s32 handle;\n} ResetState;\n\ns32 func_80045AE4(s32, s32);\ns32 func_80045A1C(s32, s32);\nvoid func_80045D18(s32, s32);\nextern u8 D_800953A8[];\nextern u8 D_800953F8[];\nextern ResetState D_80199FF0;\n\ns32 func_800423F0(void) {\n    if (!D_80199FF0.b0) {\n        return 1;\n    }\n    if (D_80199FF0.handle != 0) {\n        func_80045AE4(D_80199FF0.handle, 0);\n        func_80045A1C(D_80199FF0.handle, 1);\n        D_80199FF0.handle = 0;\n    }\n    D_80199FF0.b2 = 0;\n    D_80199FF0.b0 = 0;\n    func_80045D18((s32)D_800953A8, (s32)D_800953F8);\n    return 0;\n}\n",
   "f9f0e27989915e5de2a33e756f6e5d67933aded4b43209fb09dcb39cc8479b7c": "typedef struct DrawCoordinates { u8 pad00[0xC]; s16 x; s16 y; } DrawCoordinates;\ntypedef struct MotionDisplay {\n    u8 pad00[0xC]; struct MotionDisplay *child; u8 pad10[0x30]; f64 x;\n    u8 pad48[8]; f64 z; u8 pad58[8]; f32 angle; f32 baseAngle;\n    u8 pad68[0x24]; DrawCoordinates *output; u8 pad90[0x90]; s16 originX; s16 originY;\n} MotionDisplay;\nextern MotionDisplay *D_800DB5D0;\nextern MotionDisplay *D_800DB5D4;\nextern s16 D_80160900;\nextern s16 D_80160902;\nextern f32 D_80160904;\nvoid func_8000DEA8(u8);\nvoid func_8000BFFC(void);\n\nvoid func_800222B0(void) {\n    s16 x;\n    s16 y;\n    DrawCoordinates *output;\n    D_800DB5D4 = D_800DB5D0->child;\n    D_800DB5D0->angle = (f32)((f64)D_800DB5D4->baseAngle + 180.0);\n    x = D_800DB5D0->originX + (s16)(s32)(D_800DB5D4->x / 500.0);\n    y = D_800DB5D0->originY + (s16)(s32)(D_800DB5D4->z / 500.0);\n    D_80160904 = D_800DB5D0->angle;\n    D_80160900 = x - D_800DB5D0->originX;\n    D_80160902 = y - D_800DB5D0->originY;\n    func_8000DEA8(1);\n    output = D_800DB5D0->output;\n    output->x = x;\n    output->y = y;\n    func_8000BFFC();\n}\n",
   "e9d16d3b8c42ff672ac80af73b8903e71d8626ba68af2d0dc2259d0930aece2a": "extern u8 *D_800DB5D0;\nvoid func_801A2668(s16 *, u8, u8);\ns32 func_801A27B8(s32);\nvoid func_801B518C(void);\nvoid func_801B4E48(void);\n\nvoid func_801B50F4(void) {\n    u8 *p = D_800DB5D0 + 0x120;\n    s32 res;\n\n    func_801A2668((s16 *)(D_800DB5D0 + 0x14A), 3, p[3]);\n    res = func_801A27B8(*(u16 *)(p + 2));\n    if (res > 0) {\n        *(s16 *)(D_800DB5D0 + 0x14E) = 0;\n        *(void **)D_800DB5D0 = func_801B518C;\n    } else if (res < 0) {\n        *(s16 *)(D_800DB5D0 + 0x14A) = -1;\n        *(void **)D_800DB5D0 = func_801B4E48;\n    }\n}\n",
-  "4a5de7643ddacb447d62967a575a5a8b32aa2a8a565977c2a088c25c145e97d9": "typedef struct { s32 key; s32 value; } Entry;\nextern Entry D_8010FFD0[16];\n\ns32 func_8000903C(s32 arg0) {\n    s32 var_v1; Entry *var_v0;\n    var_v1 = 0; var_v0 = D_8010FFD0;\nloop_1:\n    var_v1 += 1;\n    if (arg0 != var_v0->key) {\n        goto skip;\n    }\n    var_v0->key = -1;\n    var_v0->value = 0;\n    var_v1 = 0;\n    goto done;\nskip:\n    var_v0++;\n    if (var_v1 < 16) {\n        goto loop_1;\n    }\ndone:\n    return var_v1;\n}\n"
+  "4a5de7643ddacb447d62967a575a5a8b32aa2a8a565977c2a088c25c145e97d9": "typedef struct { s32 key; s32 value; } Entry;\nextern Entry D_8010FFD0[16];\n\ns32 func_8000903C(s32 arg0) {\n    s32 var_v1; Entry *var_v0;\n    var_v1 = 0; var_v0 = D_8010FFD0;\nloop_1:\n    var_v1 += 1;\n    if (arg0 != var_v0->key) {\n        goto skip;\n    }\n    var_v0->key = -1;\n    var_v0->value = 0;\n    var_v1 = 0;\n    goto done;\nskip:\n    var_v0++;\n    if (var_v1 < 16) {\n        goto loop_1;\n    }\ndone:\n    return var_v1;\n}\n",
+  "24536fae45698fb25ab4b29c20c57b1513a0e00c2070313b53380d248eb5c22c": "typedef struct {\n    u16 selector;\n    u8 pad02[2];\n    const u8 *payload;\n} MenuChoice;\n\ntypedef struct {\n    u8 pad00[0x74];\n    u16 display;\n    u8 pad76[0xD4];\n    s16 ownerIndex;\n} MenuChild;\n\ntypedef struct {\n    u8 pad00[0xC];\n    MenuChild *child;\n    u8 pad10[0x12];\n    u16 index;\n    u8 pad24[0x1C];\n    f64 x;\n    f64 y;\n    u8 pad50[0x35];\n    u8 opacity;\n    u8 pad86[0x9A];\n    MenuChoice choice;\n} MenuOwner;\n\ntypedef struct {\n    u16 value[4];\n} MenuPositions;\n\ntypedef struct {\n    s32 glyph;\n    s16 x;\n    s16 y;\n} MenuLabel;\n\nextern const MenuPositions D_801C156C;\nextern const MenuLabel D_80093850[98][3];\nextern MenuOwner *D_800DB5D0;\nextern MenuChild *D_800DB5D4;\nextern u16 D_80093790;\nextern const char D_801CAB04[];\nextern const char D_801CAB0C[];\nextern const char D_801CAB14[];\n\nint sprintf(char *, const char *, ...);\nvoid func_801B70F0(const u8 *);\nvoid func_8000CE80(const char *, s32, s32, u16, s16, u16);\nvoid func_8000D018(s32, s32, s32, u16, s16, u16);\nvoid func_8000DEA8(u8);\nvoid func_8000BFFC(void);\n\nvoid func_801B6AA0(void) {\n    char output[8];\n    MenuPositions positions;\n    u16 opacity;\n    MenuChoice *choice;\n    s32 y;\n    s32 x;\n\n    positions = D_801C156C;\n    choice = &D_800DB5D0->choice;\n    y = positions.value[D_800DB5D0->index];\n    D_800DB5D0->y = (f64)(0xD6 - y);\n    D_800DB5D4 = D_800DB5D0->child;\n    if (D_800DB5D4->ownerIndex == (s32)D_800DB5D0->index) {\n        D_800DB5D4->display = choice->selector;\n        func_801B70F0(choice->payload);\n        opacity = 0xFF;\n    } else {\n        opacity = 0x60;\n    }\n\n    switch (D_80093790) {\n        case 0:\n            sprintf(output, D_801CAB04, (s32)D_800DB5D0->index + 1);\n            func_8000CE80(output, 0x30, y, 7, 3, opacity);\n            x = 0x60;\n            break;\n        case 1:\n            sprintf(output, D_801CAB0C, (s32)D_800DB5D0->index + 1);\n            func_8000CE80(output, 0x30, y, 7, 3, opacity);\n            x = 0x60;\n            break;\n        case 2:\n            sprintf(output, D_801CAB14, (s32)D_800DB5D0->index + 1);\n            func_8000CE80(output, 0x30, y, 7, 3, opacity);\n            x = 0x68;\n            break;\n    }\n\n    if (choice->selector == 0xFFFF) {\n        func_8000D018(D_80093850[20][D_80093790].glyph, x, y, 7, 3, opacity);\n    } else {\n        D_800DB5D0->x = (f64)(x + 0x36);\n        D_800DB5D0->opacity = (u8)opacity;\n        func_8000DEA8(1);\n        func_8000BFFC();\n    }\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"
