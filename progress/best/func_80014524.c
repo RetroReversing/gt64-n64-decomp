@@ -49,8 +49,8 @@ s16 func_80014524(s32 notify) {
             }
             mode = D_800DB5D4->mode;
         } else if (first_mode == prior_mode && D_80160914 == mode) {
-            owner->counter--;
             child = D_800DB5D4;
+            owner->counter--;
             owner = D_800DB5D0;
             mode = child->mode;
         }

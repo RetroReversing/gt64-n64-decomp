@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800326EC();
-void func_8003DA84();
+void func_800326EC(void);
+void func_8003DA84(char *);
 s32 func_800015C0();
-s8 *func_80031B90();
-s32 func_80032E7C();
+void *func_80031B90(s16);
+void func_80032E7C(void *);
 s32 func_8003D6AC();
 extern char D_80093660[];
 extern char D_80093780[];
@@ -40,7 +40,7 @@ void func_8003E1D4(void) {
     M2C_FIELD(temp_v0, s16 *, 0x2D4) = (s16) ((u16) M2C_FIELD(D_800DB5D0, s16 *, 0x22) - 1);
     func_8003D6AC(temp_v0);
     sp20 = (s32) M2C_FIELD(D_800DB5D0, s16 *, 0x74);
-    func_8003DA84(temp_v0);
+    func_8003DA84((char *)temp_v0);
     M2C_FIELD(D_800DB5D0, s16 *, 0x74) = (s16) sp20;
     M2C_FIELD(D_800DB5D0, s32 *, 0x170) = 0;
     M2C_FIELD(D_800DB5D0, s32 *, 0x170) |= 4;

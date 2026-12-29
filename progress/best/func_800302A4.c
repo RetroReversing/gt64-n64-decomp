@@ -44,7 +44,7 @@ typedef struct MotionInputs {
     f64 numerator;
 } MotionInputs;
 
-f64 func_800301D0(f64, u16, s32, u16);
+f64 func_800301D0(f64, u16, u16, u16);
 f64 func_80033530(f64, f64, f64, s32);
 
 void func_800302A4(MotionGroup *group) {

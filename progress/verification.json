@@ -49484,6 +49484,92 @@
    "unit": "main",
    "mode": "rom"
   },
+  "func_800301D0": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "6ed86d8eb9d7cc8d4836708eec8c503dff925a255306741762dce98a372b944e",
+   "recorded_at": 1798522671.961308,
+   "attempt_id": 395137000260,
+   "source_sha256": "43e188ccb75317cc5e4ad6d55ec0f7c481b4282fd6025d21a5bcedf95ca244dc",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "08a71e8d9472f5d5d8eb5ffd2431eb2c703b2212e5930132706af6485e6c4aa3",
+   "relocations_sha256": "2d18a9e6b20713de5038db82bb55431bdf18e5e5bd3625634302551877f62d05",
+   "vram": 2147680720,
+   "unit": "main",
+   "mode": "rom"
+  },
   "func_8003028C": {
    "format": 1,
    "verdict": "exact",
@@ -130794,7 +130880,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_800301D0": {
+  "func_80034B68": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -130804,10 +130890,10 @@
     "platform": "n64",
     "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
    },
-   "symbols_sha256": "6ed86d8eb9d7cc8d4836708eec8c503dff925a255306741762dce98a372b944e",
-   "recorded_at": 1798522671.961308,
-   "attempt_id": 395137000260,
-   "source_sha256": "43e188ccb75317cc5e4ad6d55ec0f7c481b4282fd6025d21a5bcedf95ca244dc",
+   "symbols_sha256": "ec84594e56c59d17f7070176191973bf1ec8dfa73bffb7263fc108c4ce444281",
+   "recorded_at": 1798524004.0328162,
+   "attempt_id": 395137000269,
+   "source_sha256": "16fd02bb22f6e787772d49fbd6e6326bb7c14d52399e48f18c7de861ade45b50",
    "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
    "context_version": 1,
    "compiler": {
@@ -130874,9 +130960,9 @@
     "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
     "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
    },
-   "target_sha256": "08a71e8d9472f5d5d8eb5ffd2431eb2c703b2212e5930132706af6485e6c4aa3",
-   "relocations_sha256": "2d18a9e6b20713de5038db82bb55431bdf18e5e5bd3625634302551877f62d05",
-   "vram": 2147680720,
+   "target_sha256": "78aa5094d5ec7291c79f799c009d04f06c2f20187988e3dcc8d35ee5efdbb378",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147699560,
    "unit": "main",
    "mode": "rom"
   }
@@ -131444,6 +131530,7 @@
   "3d900812aa8cf7ed20e80b973f8a59dd76bf8835aa184cd987afd901a8bb7b73": "f32 func_8004FD40(f32);\nextern f64 D_800AB5C8;\nextern f64 D_800AB5D0;\n\nf64 func_800300F0(f64 arg0, f64 arg1) {\n    f64 temp;\n    if (arg1 < 0.0) {\n        arg1 = -arg1;\n    }\n    temp = (f64) func_8004FD40((f32) ((arg1 / D_800AB5C8) * D_800AB5D0));\n    return arg0 * temp;\n}\n",
   "db0f326fbcdb066e8c80c94cf171c30d568a146e0307387de82100695667d882": "/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */\nf64 func_80031ACC(f64);                             /* extern */\nextern f64 D_800AB5D8;\n\nf64 func_8003015C(f64 arg0, f64 arg1) {\n    f64 temp_fv0;\n    f64 var_fv1;\n\n    temp_fv0 = func_80031ACC((arg0 * arg0) - (arg1 * arg1));\n    var_fv1 = temp_fv0;\n    if (temp_fv0 == 0.0) {\n        var_fv1 = arg0 * D_800AB5D8;\n    }\n    return var_fv1;\n}\n",
   "993e58469e2264572aad83991ca07da3466ad64697fd42703ac099837cbb6bdd": "/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */\nf64 func_800301C4(f64 arg0, f64 arg1) {\n    return arg0 * arg1;\n}\n",
+  "43e188ccb75317cc5e4ad6d55ec0f7c481b4282fd6025d21a5bcedf95ca244dc": "extern f32 D_80092518[5][3];\nextern f32 D_80092554[5][3];\n\nf64 func_800301D0(f64 scale, u16 row, u16 column, u16 side) {\n    f64 result = (f64)D_80092554[row][column] * scale;\n\n    if (side == 0) {\n        result *= (f64)D_80092518[row][column];\n    } else if (side == 1) {\n        result *= 1.0 - (f64)D_80092518[row][column];\n    }\n    return result;\n}\n",
   "b6b2fd3ed2479f1b3c8f59ed3882e4be3adc902636e3171cf6ea5a14767fb0cd": "/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */\nf64 func_8003028C(f64 arg0, f64 arg1, f64 arg4) {\n    return (arg0 * arg4) / arg1;\n}\n",
   "cf6f4ccd9d9caf4b347863319904a2d2e1f64b86cd3f0fafa5d28019d99316ef": "f64 func_80031ACC(f64);\nextern f64 D_800AB5E0;\n\nf64 func_8003054C(s32 arg0, void *arg1, f64 arg2) {\n    f64 temp_fv1;\n    f64 temp_fv0;\n    f64 temp_fa0;\n\n    temp_fv1 = *(f64 *)((s8 *)arg1 + 0x20);\n    temp_fv0 = func_80031ACC((temp_fv1 * temp_fv1) - (arg2 * arg2));\n    *(f64 *)((s8 *)arg1 + 0x28) = temp_fv0;\n    temp_fa0 = temp_fv1 * D_800AB5E0;\n    if (temp_fv0 <= temp_fa0) {\n        *(f64 *)((s8 *)arg1 + 0x28) = temp_fa0;\n    }\n    return 0.0;\n}\n",
   "51f3da78b16c9214366f1778eccd831d582f39197322e5b835548f00ebf6080a": "/* its saved C fitted to the target by autopilot */\ns32 func_80031200(s32 arg0, s32 arg1) {\n    s32 masked_a;\n    s32 masked_b;\n    s32 hi_a;\n    s32 hi_b;\n    s32 lo_a;\n    s32 lo_b;\n    s32 part1;\n    s32 part2;\n\n    masked_a = arg0 & 0xFFFF0000;\n    masked_b = arg1 & 0xFFFF0000;\n    hi_a = (s32)masked_a >> 16;\n    lo_a = arg0 & 0xFFFF;\n    hi_b = (s32)masked_b >> 16;\n    lo_b = arg1 & 0xFFFF;\n    part1 = ((hi_a * hi_b) << 16) + (lo_a * hi_b);\n    part2 = ((s32)(lo_a * lo_b) >> 16) + (hi_a * lo_b);\n    return part1 + part2;\n}\n",
@@ -132361,7 +132448,7 @@
   "c907f6e404b480fa573c1ad8296f7b0da5f91d529015371574ceebbd1ab1f630": "typedef struct { void (*unk0)(void); u8 pad4[0x18]; s32 unk1C; u16 unk20; } S;\nextern S *D_800DB5D0;\nvoid D_8000172C(void);\nvoid func_8000DEA8(s32);\nvoid func_8000BFFC(void);\n\nvoid func_801ACBC0(void) {\n    D_800DB5D0->unk1C -= 16.0;\n    if (D_800DB5D0->unk1C <= 0) {\n        D_800DB5D0->unk0 = D_8000172C;\n        D_800DB5D0->unk20 |= 1;\n    } else {\n        func_8000DEA8(1);\n        func_8000BFFC();\n    }\n}\n",
   "9945ad17fb95d940bd7470c0fe18e810e3dc1c11ecddc882ca8a36eace3f6e8a": "typedef struct { void (*unk0)(void); u8 pad4[0x18]; s32 unk1C; u16 unk20; } S;\nextern S *D_800DB5D0;\nvoid D_8000172C(void);\nvoid func_8000DEA8(s32);\nvoid func_8000BFFC(void);\n\nvoid func_801ACF1C(void) {\n    D_800DB5D0->unk1C -= 16.0;\n    if (D_800DB5D0->unk1C <= 0) {\n        D_800DB5D0->unk0 = D_8000172C;\n        D_800DB5D0->unk20 |= 1;\n    } else {\n        func_8000DEA8(1);\n        func_8000BFFC();\n    }\n}\n",
   "91a421e676b1aef5aaedf499d8545a169d31f1eb9da800d872089de3498ccd91": "void func_80019014(void) {\n}\n",
-  "43e188ccb75317cc5e4ad6d55ec0f7c481b4282fd6025d21a5bcedf95ca244dc": "extern f32 D_80092518[5][3];\nextern f32 D_80092554[5][3];\n\nf64 func_800301D0(f64 scale, u16 row, u16 column, u16 side) {\n    f64 result = (f64)D_80092554[row][column] * scale;\n\n    if (side == 0) {\n        result *= (f64)D_80092518[row][column];\n    } else if (side == 1) {\n        result *= 1.0 - (f64)D_80092518[row][column];\n    }\n    return result;\n}\n"
+  "16fd02bb22f6e787772d49fbd6e6326bb7c14d52399e48f18c7de861ade45b50": "/* identical to func_80001110 (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */\nvoid func_80034B68(void) {\n\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"

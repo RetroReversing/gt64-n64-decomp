@@ -1,5 +1,5 @@
 #define FLD(p, t, o) (*(t *)((u8 *)(p) + (o)))
-f64 func_800301D0(f64, u16, s32, u16);
+f64 func_800301D0(f64, u16, u16, u16);
 f64 func_80033530(f64, f64, f64, s32);
 void func_800303FC(u8 *arg0) {
     u8 *params = FLD(arg0, u8 *, 4);

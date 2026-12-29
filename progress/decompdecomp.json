@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798522676.571629,
- "revision": 3213,
+ "saved_at": 1798524567.780255,
+ "revision": 3237,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -12987,21 +12987,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "200144:2147680720": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O2",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "func_800301D0",
-   "vram": 2147680720
   }
  },
  "instructions": "",
@@ -13553,8 +13538,7 @@
   "local_source_395136993183": "common_local_source_395136993183.h",
   "local_source_395136993184": "common_local_source_395136993184.h",
   "local_source_395136993186": "common_local_source_395136993186.h",
-  "local_source_395136993187": "common_local_source_395136993187.h",
-  "main": "common_main.h"
+  "local_source_395136993187": "common_local_source_395136993187.h"
  },
  "functions": {
   "main": {
@@ -15661,8 +15645,8 @@
   },
   "func_80014524": {
    "vram": 2147566884,
-   "best_score": 1855,
-   "best_by": "manual-9c6e9dc294c04654"
+   "best_score": 675,
+   "best_by": "manual-7e80d0c2bc2c4669"
   },
   "func_80014660": {
    "vram": 2147567200,
@@ -15735,8 +15719,8 @@
   },
   "func_800157A8": {
    "vram": 2147571624,
-   "best_score": 335,
-   "best_by": "autopilot"
+   "best_score": 375,
+   "best_by": "manual-7788600c85434749"
   },
   "func_80015940": {
    "vram": 2147572032,
@@ -16096,7 +16080,7 @@
   "func_80019EC0": {
    "vram": 2147589824,
    "best_score": 240,
-   "best_by": "manual-3a1d4fd783924b52"
+   "best_by": "manual-6ab7aef56f2041a8"
   },
   "func_80019FB0": {
    "vram": 2147590064,
@@ -16241,7 +16225,7 @@
   "func_8001B6BC": {
    "vram": 2147595964,
    "best_score": 20,
-   "best_by": "claude-haiku-179"
+   "best_by": "manual-5024125962ed4b3c"
   },
   "func_8001B800": {
    "vram": 2147596288,
@@ -17783,12 +17767,12 @@
   "func_800302A4": {
    "vram": 2147680932,
    "best_score": 2343,
-   "best_by": "manual-78a34f469cc3481a"
+   "best_by": "manual-fecdb825208a4fe9"
   },
   "func_800303FC": {
    "vram": 2147681276,
    "best_score": 2023,
-   "best_by": "manual-3b41a54567404eaa"
+   "best_by": "manual-4d4bcdc5e8624336"
   },
   "func_8003054C": {
    "vram": 2147681612,
@@ -18087,6 +18071,11 @@
    "vram": 2147699324,
    "best_score": 15,
    "best_by": "manual-461f89a32cfb473f"
+  },
+  "func_80034B68": {
+   "vram": 2147699560,
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_80034B70": {
    "vram": 2147699568,
@@ -18610,7 +18599,7 @@
   "func_8003E1D4": {
    "vram": 2147738068,
    "best_score": 115,
-   "best_by": "manual-45e84037e890422c"
+   "best_by": "manual-1091cf90e4b44a32"
   },
   "func_8003E320": {
    "vram": 2147738400,
@@ -35304,6 +35293,24 @@
    "status": "open"
   },
   {
+   "name": "func_801B3740",
+   "vram": 2149267264,
+   "size": 272,
+   "status": "open"
+  },
+  {
+   "name": "func_801B3850",
+   "vram": 2149267536,
+   "size": 152,
+   "status": "open"
+  },
+  {
+   "name": "func_801B38E8",
+   "vram": 2149267688,
+   "size": 168,
+   "status": "open"
+  },
+  {
    "name": "func_801B3990",
    "vram": 2149267856,
    "size": 156,
@@ -35403,6 +35410,24 @@
    "name": "func_801B4354",
    "vram": 2149270356,
    "size": 40,
+   "status": "open"
+  },
+  {
+   "name": "func_801B437C",
+   "vram": 2149270396,
+   "size": 272,
+   "status": "open"
+  },
+  {
+   "name": "func_801B448C",
+   "vram": 2149270668,
+   "size": 176,
+   "status": "open"
+  },
+  {
+   "name": "func_801B453C",
+   "vram": 2149270844,
+   "size": 420,
    "status": "open"
   },
   {
@@ -35709,6 +35734,12 @@
    "name": "func_801B6CFC",
    "vram": 2149281020,
    "size": 496,
+   "status": "open"
+  },
+  {
+   "name": "func_801B6EEC",
+   "vram": 2149281516,
+   "size": 344,
    "status": "open"
   },
   {
@@ -38305,6 +38336,16 @@
   {
    "address": 2148082960,
    "type": "f32",
+   "source": "match"
+  },
+  {
+   "address": 2148082968,
+   "type": "f32[5][3]",
+   "source": "match"
+  },
+  {
+   "address": 2148083028,
+   "type": "f32[5][3]",
    "source": "match"
   },
   {

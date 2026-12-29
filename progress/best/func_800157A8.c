@@ -30,15 +30,15 @@ typedef struct {
     u16 wrapIndex;
 } Track;
 
-extern ProgressEntry D_800DB5D0[];
-extern RankOwner *D_80160858;
+extern ProgressEntry D_80160858[8];
+extern RankOwner *D_800DB5D0;
 extern VehiclePosition *D_800DB5D4;
 extern Track *D_80162754;
 extern u8 D_801608D8;
 
 void func_800157A8(s32 index, s32 progress) {
-    ProgressEntry *entry = &D_800DB5D0[index];
-    RankOwner *owner = D_80160858;
+    ProgressEntry *entry = &D_80160858[index];
+    RankOwner *owner = D_800DB5D0;
     Track *track;
     TrackPoint *point;
     s32 channel;
@@ -69,15 +69,15 @@ void func_800157A8(s32 index, s32 progress) {
     if (D_801608D8 > 0) {
         do {
             if (otherIndex != index) {
-                ProgressEntry *other = &D_800DB5D0[otherIndex];
+                ProgressEntry *other = &D_80160858[otherIndex];
                 s16 otherKey = other->key;
                 s16 key = entry->key;
 
                 if (key >= otherKey) {
                     if (key > otherKey) {
-                        D_80160858->rank--;
+                        D_800DB5D0->rank--;
                     } else if (entry->distance <= other->distance) {
-                        D_80160858->rank--;
+                        D_800DB5D0->rank--;
                     }
                 }
             }

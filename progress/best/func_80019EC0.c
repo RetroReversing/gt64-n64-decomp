@@ -10,7 +10,7 @@ typedef struct MenuStatusOwner {
 } MenuStatusOwner;
 
 extern MenuStatusOwner *D_800DB5D0;
-void func_8000CD84(const char *, s32, s32, s16, s16);
+void func_8000CD84(const char *, s32, s32, u16, s16);
 
 void func_80019EC0(s16 row) {
     s32 y = 0x28;
