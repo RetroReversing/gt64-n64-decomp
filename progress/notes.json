@@ -1670,15 +1670,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2f20e0bd621478b158a4d73acf6e00fead7965e5256fefdf0cc8aa107af89cc0"
  },
  {
-  "function": "func_800153C0",
-  "text": "Profile probe: this saved C scores 2515 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739941.391176,
-  "score_before": 2865,
-  "score_after": 2515,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
- },
- {
   "function": "func_80042944",
   "text": "Profile probe: this saved C scores 3453 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 5289 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -4782,15 +4773,6 @@
   "score_before": 4576,
   "score_after": 4548,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:429d56f2c6b03f2dc555d3e3ac7c25d3a5fcd37e948d769f5524065c572b13c9"
- },
- {
-  "function": "func_800153C0",
-  "text": "Profile probe: this saved C scores 1801 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950061.976279,
-  "score_before": 2865,
-  "score_after": 1801,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
  },
  {
   "function": "func_8003E1D4",
@@ -10221,15 +10203,6 @@
   "created_at": 1798051316.288859,
   "score_before": 7823,
   "score_after": 7823
- },
- {
-  "function": "func_800153C0",
-  "text": "Best 2215 (current candidate; saved was 2655 before the buffer-size and v1 type changes). Frame now matches (0x40, arg0 spill at 0x40, sp30 at 0x30 via char sp30[12]). Remaining: sp2C = v1*10 is not spilled as a computed value; ours spills v1 and recomputes per case (target stores t9 = v1*10 at 0x2C before the call). Branch layout: target uses beqz for the if (v1 < 3) and beq for the switch, ours uses beql and different targets. Tried: declaration order swap (no change), sp30[16] (2655, worse).\n(The best attempt is now C that does what the game does, score 2215: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-179",
-  "created_at": 1798051318.84093,
-  "score_before": 2865,
-  "score_after": 2215,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
  },
  {
   "function": "func_80025D00",
@@ -18357,15 +18330,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:55a5663cfadaaece2f84d8fda4fcbab9ff4254fde7c3030f1b61fc4706e630b5"
  },
  {
-  "function": "func_800153C0",
-  "text": "Profile probe: this saved C scores 1660 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127477.6338801,
-  "score_before": 2215,
-  "score_after": 1660,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
- },
- {
   "function": "func_8001AF4C",
   "text": "Profile probe: the attempt kept under another profile scores 1435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 2545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23030,15 +22994,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2505e2495ad695b4dfa6a1ab9568bbaa1cd380d4716b7f44d1b377bb7d96eff1"
  },
  {
-  "function": "func_800153C0",
-  "text": "Profile probe: this saved C scores 1660 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288465.831247,
-  "score_before": 2215,
-  "score_after": 1660,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
- },
- {
   "function": "func_80007084",
   "text": "Profile probe: the attempt kept under another profile scores 3528 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 4576 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25892,15 +25847,6 @@
   "score_before": 2730,
   "score_after": 745,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:18af09d06cd9aef00e2a69d325b048406bf902a5f86e5664f6596a433ef56f9c"
- },
- {
-  "function": "func_800153C0",
-  "text": "Profile probe: this saved C scores 930 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304732.3948338,
-  "score_before": 1485,
-  "score_after": 930,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
  },
  {
   "function": "func_80029F8C",
@@ -30971,15 +30917,6 @@
   "score_after": 1520
  },
  {
-  "function": "func_800153C0",
-  "text": "Saved 930\u2192321 via existing typed_draft: inlined field/index reads with no intervening writes/calls. Target spills computed integer at sp+0x2c and buffer begins sp+0x30; candidate reverses placement. Swapping local declarations scored 466. Candidate inherits warnings from format extern declarations.",
-  "by": "manual-a89feb0802e44021",
-  "created_at": 1798341221.792153,
-  "score_before": 321,
-  "score_after": 321,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
- },
- {
   "function": "func_8002DDF0",
   "text": "Saved faithful 1172\u219287 (attempt 395136999656) under active IDO 5.3 -O2 -mips1. Target excess starts at +0.0 and clamp replaces scaled input with D_800AB390 after calculating excess. Original draft omitted both. Plain double zeros score 572; spelling excess zero as 0.0f (or integer zero), or instead changing comparison literals, yields the same 87 code with two materialized double zero pairs. All 76 instructions present. Only 17 floating register rows (rotation f2/f14/f16) and frame prologue/epilogue 0x20 vs target 0x28 remain. Cached threshold initialized before scaling scores 1032; corrected inherited explicit locals and spill copy score 527. Untested focused controls include assigning the threshold inside the comparison instead of at declaration, a named sign zero, explicitly staging excess over the call, and a standard register hint. Preserve ordered sign comparisons including negative zero and NaN behavior.",
   "by": "manual-92362054ca1d4fe1",
@@ -33102,14 +33039,6 @@
   "created_at": 1798354400.268454,
   "score_before": 375,
   "score_after": 375
- },
- {
-  "function": "func_800153C0",
-  "text": "Safe source diagnostics under active IDO 5.3 -O2 -mips1: 18/20-byte buffers both 2357, 20-byte aggregate 1732, canonical 321 retained. All three linked formats consume the native a2 argument (0, 10, or 20); saved source omits it for two arms. The longest formatted result needs 18 bytes including NUL, beyond its 12-byte buffer. Typed menu rows verify the three 8-byte entries. The native buffer placement overlaps a saved incoming coordinate word; the renderer ultimately stores only the low halfword. Diagnostics preserve safe storage and the rendered result. No profile change.",
-  "by": "manual-4ec7ec8ce0f842c5",
-  "created_at": 1798354507.93446,
-  "score_before": 321,
-  "score_after": 321
  },
  {
   "function": "func_80038C00",
@@ -42914,5 +42843,76 @@
   "created_at": 1798515463.445381,
   "score_before": 4799,
   "score_after": 4799
+ },
+ {
+  "function": "func_800153C0",
+  "text": "Profile probe: this saved C scores 2515 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 2865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739941.391176,
+  "score_before": 2865,
+  "score_after": 2515,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
+ },
+ {
+  "function": "func_800153C0",
+  "text": "Profile probe: this saved C scores 1801 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950061.976279,
+  "score_before": 2865,
+  "score_after": 1801,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
+ },
+ {
+  "function": "func_800153C0",
+  "text": "Best 2215 (current candidate; saved was 2655 before the buffer-size and v1 type changes). Frame now matches (0x40, arg0 spill at 0x40, sp30 at 0x30 via char sp30[12]). Remaining: sp2C = v1*10 is not spilled as a computed value; ours spills v1 and recomputes per case (target stores t9 = v1*10 at 0x2C before the call). Branch layout: target uses beqz for the if (v1 < 3) and beq for the switch, ours uses beql and different targets. Tried: declaration order swap (no change), sp30[16] (2655, worse).\n(The best attempt is now C that does what the game does, score 2215: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-179",
+  "created_at": 1798051318.84093,
+  "score_before": 2865,
+  "score_after": 2215,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
+ },
+ {
+  "function": "func_800153C0",
+  "text": "Profile probe: this saved C scores 1660 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127477.6338801,
+  "score_before": 2215,
+  "score_after": 1660,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
+ },
+ {
+  "function": "func_800153C0",
+  "text": "Profile probe: this saved C scores 1660 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288465.831247,
+  "score_before": 2215,
+  "score_after": 1660,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
+ },
+ {
+  "function": "func_800153C0",
+  "text": "Profile probe: this saved C scores 930 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304732.3948338,
+  "score_before": 1485,
+  "score_after": 930,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
+ },
+ {
+  "function": "func_800153C0",
+  "text": "Saved 930\u2192321 via existing typed_draft: inlined field/index reads with no intervening writes/calls. Target spills computed integer at sp+0x2c and buffer begins sp+0x30; candidate reverses placement. Swapping local declarations scored 466. Candidate inherits warnings from format extern declarations.",
+  "by": "manual-a89feb0802e44021",
+  "created_at": 1798341221.792153,
+  "score_before": 321,
+  "score_after": 321,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
+ },
+ {
+  "function": "func_800153C0",
+  "text": "Safe source diagnostics under active IDO 5.3 -O2 -mips1: 18/20-byte buffers both 2357, 20-byte aggregate 1732, canonical 321 retained. All three linked formats consume the native a2 argument (0, 10, or 20); saved source omits it for two arms. The longest formatted result needs 18 bytes including NUL, beyond its 12-byte buffer. Typed menu rows verify the three 8-byte entries. The native buffer placement overlaps a saved incoming coordinate word; the renderer ultimately stores only the low halfword. Diagnostics preserve safe storage and the rendered result. No profile change.",
+  "by": "manual-4ec7ec8ce0f842c5",
+  "created_at": 1798354507.93446,
+  "score_before": 321,
+  "score_after": 321
  }
 ]
