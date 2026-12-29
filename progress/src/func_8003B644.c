@@ -15,12 +15,11 @@ typedef struct SceneState SceneState;
 void func_8003AA6C(SceneState *, f32, f32);
 
 void func_8003B644(void *arg0, void *arg1, f32 arg2) {
-    f32 sp48;
-    f32 sp44;
-    f32 var_fa1;
     f32 var_fs0;
     f32 var_fv1;
     f32 ab;
+    f32 sp48;
+    f32 var_fa1;
     f64 sp20;
     f64 c;
     f32 sp2C;
@@ -39,7 +38,6 @@ void func_8003B644(void *arg0, void *arg1, f32 arg2) {
     if ((f64) var_fa1 <= D_800ABC00) {
         var_fa1 = -90.0f;
     }
-    sp44 = var_fa1;
     sp2C = (f32) ((f64) (var_fa1 / 180.0f) * D_800ABC08);
     if (func_8004FD40(sp2C) < 0.0f) {
         ab = -func_8004FD40(sp2C);
@@ -67,7 +65,7 @@ void func_8003B644(void *arg0, void *arg1, f32 arg2) {
     func_8003AA6C(arg0, -var_fs0, arg2);
     sp20 = (f64) var_fs0;
     func_8003AA6C(arg1, (f32) (sp20 * 0.5), arg2);
-    if (sp44 >= 0.0f) {
+    if (var_fa1 >= 0.0f) {
         c = D_800ABC10;
     } else {
         c = D_800ABC18;
