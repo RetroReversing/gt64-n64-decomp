@@ -4802,15 +4802,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2f20e0bd621478b158a4d73acf6e00fead7965e5256fefdf0cc8aa107af89cc0"
  },
  {
-  "function": "func_800246B4",
-  "text": "Profile probe: this saved C scores 1605 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950064.814902,
-  "score_before": 4090,
-  "score_after": 1605,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ea869b1842554451d24d23c1e1d4a6ce8d1176c10ee95a7e901e9de8cc28b73f"
- },
- {
   "function": "func_8002A370",
   "text": "Profile probe: this saved C scores 1152 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3482 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10006,15 +9997,6 @@
   "created_at": 1798051334.95892,
   "score_before": 2970,
   "score_after": 2970
- },
- {
-  "function": "func_800246B4",
-  "text": "Under the project compiler (ido-7.1 -mips2) the best is 3900. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the source above scores 325 (96%, not exact, via try_compiler; not recorded as an attempt). The target stores doubles as two swc1 halves (no sdc1), so -mips1 is the right profile. Remaining: the call argument goes through $t0 with a move in the jal delay slot (target: lbu a0; sll t0,a0,1; jal; or a0,t0,0), and register choice for the float constants. Note: func_800245E0 takes a single s32 (only $a0 is set) and returns f64 in $f0/$f1; D->0x48 is stored as that f64 via swc1 pairs.\n(The best attempt is now C that does what the game does, score 3075: the lower-scoring C before it doesn't.)\nido-7.1 -mips1 via try_compiler: split t1/t2 float temporaries, andi mask 0xFFFE, reloading D->0x83 after the store\n325 (96%); remaining is the call-argument move in the delay slot and float register numbering",
-  "by": "claude-haiku-179",
-  "created_at": 1798051366.8601348,
-  "score_before": 4090,
-  "score_after": 3075,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ea869b1842554451d24d23c1e1d4a6ce8d1176c10ee95a7e901e9de8cc28b73f"
  },
  {
   "function": "func_8002A370",
@@ -17963,15 +17945,6 @@
   "score_before": 5050,
   "score_after": 4140,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:45cf7ba0c0cab8b1ddbf1791867d6496c96d9d75c540df89854201abdeb17f10"
- },
- {
-  "function": "func_800246B4",
-  "text": "Profile probe: this saved C scores 60 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127480.853611,
-  "score_before": 3075,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ea869b1842554451d24d23c1e1d4a6ce8d1176c10ee95a7e901e9de8cc28b73f"
  },
  {
   "function": "func_8002F96C",
@@ -27647,15 +27620,6 @@
   "score_after": 867
  },
  {
-  "function": "func_800246B4",
-  "text": "Manual IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul proof: start 60 \u2192 float_hold_reuse 50 \u2192 assignment_at_use 45 \u2192 unsized_extern_array 40. The same 40 is available with the original scalar u16 declaration through (&D_8015FD64)[0] in the comparison only. Array extern was a diagnostic. The fixes preserve single-precision operations up to final conversion to f64.\nRemaining eight differences follow one FP allocation cycle: target holds 1.0f in f4, divisor load in f0, and previous product in f18. Candidate holds these in f18, f4, and f0. Final cvt.d.s and swc1 pair inherit that difference. The scalar index-zero comparison fixes the beq operand order (t8,a1 target vs a1,t8 before).\nTests from score 45: remove dead t2/swap declarations (45), flip multiply operands (50), stage divisor or assign inline (55), stage reciprocal inline (590), replace assignment with f32 cast (895), stage result as f32/f64 (60), reuse result local (50), stage second product alone (1285), directly store later f64 call (45), use named 144.0f (45). Scalar tail equality reversal, explicit widen casts and u16/u32 staging locals stayed at 45, and an old-byte local gave 165. -g3 on 40-point array variant gave 850. A next experiment could compare the same sources at ugen/as1 to locate the FP home choice before changing the C.\nApp saved this score 40 in attempt 395136998706, candidate revision 3363f8804aa37d7cbbe3.",
-  "by": "manual-ade1a0845e04494e",
-  "created_at": 1798325722.545563,
-  "score_before": 45,
-  "score_after": 40,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ea869b1842554451d24d23c1e1d4a6ce8d1176c10ee95a7e901e9de8cc28b73f"
- },
- {
   "function": "func_8001FAD4",
   "text": "IDO 5.3 -O2 -mips1 alternate profile: single_use_inline changed global assignment to duplicate preceding ordinary pointer read (no intervening side effects), 135 -> 80, diagnostic trial 116f89023f9b18ca2f9c. Remaining 16 rows are register allocation; first target lw t6 vs trial t0. Adding local_read_fence scaffolding scored 70, trial 8d39302c055be3099546. prove_chain hit 400 cap, 144 children unjudged; formatter panicked for some children. No profile/source applied.",
   "by": "manual-91e37e74775845fa",
@@ -29493,14 +29457,6 @@
   "score_before": 3976,
   "score_after": 165,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:050975c9a6a9d12261f4a7a516138c9c58112357f8080292d9915728482db364"
- },
- {
-  "function": "func_800246B4",
-  "text": "Reproduced and retained saved score 40 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Linked callee func_800245E0 reads through a0: declare its lone input a pointer and load pointer from nested +0x120 (ABI-only control 40). Typing owner and nested fields from actual loads/stores also scores 40 with identical rows. Remaining FP cycle: target mtc1 1.0f to f4, divisor lwc1 to f0, right product mul.s to f18, final cvt.d.s and double store f4/f5. Candidate uses f18, f4, f0 and f18/f19 for those in order. Both div.s/mul.s/sub.s operation orders, widths and all other instructions already align. Moving the inline assignment to reciprocal / left product / right division gives 575 / 1275 / 965. Right division then staged compound times 288 gives 60 (same result from separate compound before final expression). Splitting both divisions first gives 970, applying compound to the subsequent product 575, staging only the raw divisor between the divisions 970, and separately staging both products 1115. Avoid repeating these. Compare IDO frontend and ugen register lifetimes before trying more spellings; the common lowering through typed member/global access already produces the same cycle.",
-  "by": "manual-ac94f3282aad4f9f",
-  "created_at": 1798335489.761281,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "func_80014D78",
@@ -32982,14 +32938,6 @@
   "score_after": 1037
  },
  {
-  "function": "func_800246B4",
-  "text": "Active IDO 5.3 -O2 -mips1 40 unchanged. Pointer ABI correction for 800245E0 with named f32 one still yields 40, exactly eight FPR allocation rows. Reusing the numerator local as the final single-precision accumulator, whether assigned before the double store or inside its conversion, yields identical 55 (11 FPR rows). The first constant, raw divisor and right product remain assigned f18/f4/f0, and additional register movement affects the 144.0 constant and finish. Staging the left subtraction separately is 1140. Preserved native arithmetic in the 40/55 candidates, no source/profile change. Current ABI type issue reported on 3363f8804aa37d7cbbe3. Existing latent lead is examining the compiler allocation stage rather than repeating local expression variants.",
-  "by": "manual-a4494bd893014dc8",
-  "created_at": 1798358004.647998,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "func_80033050",
   "text": "Ordinary controller motion diagnostic: saved source rechecks 2398 on active IDO 5.3 O2 MIPS I (historical 1636 was O3); byte-scaled six-byte controller stride scores 1142, /tmp/gt64-80033050-stride.c. Target explicitly multiplies arg1 by 6 before adding D_800F1420; previous typed s32 pointer arithmetic multiplied by 24. Matched 80012CD8 initializes offsets 0,2,3 and 6,8,9; BSS symbol extent 24 bytes, consistent with four records. No save because dynamic arg1/arg2 index bounds and inherited FP branch uninitialized var_fv0_3 remain unverified. Target frame 0x30 vs diagnostic 0x60. No compiler/profile change.",
   "by": "manual-f31314a9310a43e6",
@@ -33159,14 +33107,6 @@
   "created_at": 1798358947.837514,
   "score_before": 165,
   "score_after": 165
- },
- {
-  "function": "func_800246B4",
-  "text": "Distinct transfer from the IDO 5.3 double assignment-order proof does not improve this single-precision case. Pointer-only BackgroundSettings * ABI is confirmed by matched callback installer 800247FC and callee loads of paired words through a0 +0x34, scoring 40 with the same eight FPR rows. Preassigning 1.0f and raw f32 scale separately, in both orders, scored 50 with byte-identical instruction output between orders. The divisor moved to target f0 but the right product and later FP homes moved farther away. Taking the right quotient first, then the same two assignments in either order, scored 970. All native f32 arithmetic and final f64 conversion were preserved. Baseline remains 40. No profile change.",
-  "by": "manual-1dbc3f85b74c433d",
-  "created_at": 1798358959.966639,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "func_80014524",
@@ -36376,14 +36316,6 @@
   "score_after": 120
  },
  {
-  "function": "func_800246B4",
-  "text": "R200 whitespace diagnostic: current best.c differs from /tmp/gt64-terra2-800246B4-layout.c only by two line breaks within the original 144.0f expression. Setup plain_best baseline IDO5.3 O2 MIPS1 850 (O3 40); line-split control fast_judge O2 40, eight FPR register rows. No source save; existing 800245E0 pointer formal issue remains. No profile change.",
-  "by": "manual-90ed44930e394435",
-  "created_at": 1798386698.425587,
-  "score_before": 40,
-  "score_after": 40
- },
- {
   "function": "emitSpriteRenderState",
   "text": "R166 native second packet lifetime controls under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 200 reproduced. Capture second packet with cursor postincrement between the two actual first-packet stores, preserving overlap of both packet locals, scores 200 with separate or common source lines. Separating second capture from real cursor advance until after both second packet stores scores 1555 whether captured before or between first stores. Only local pointer movement changed; all command writes, two conditional flag reads, maximum five eight-byte entries and final cursor publication remain. Sole mapped caller 8000CA9C passes address of actual global cursor D_8015F22C, seeded from state+0x68, and reloads and backs up one command after return. Existing caller capacity is inherited by all variants. No asset content, source save or compiler profile change.",
   "by": "manual-edd8df1c037342c9",
@@ -36406,14 +36338,6 @@
   "created_at": 1798386799.012928,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_800246B4",
-  "text": "R201 pointer ABI diagnostic on R200 line layout: target loads child+0x120 as a0; 800245E0 reads doubles through it. Declaring helper f64(void*) and passing *(void**)(child+0x120) ties R200 O2 40 (eight FPR rows). 800247FC independently dereferences the child slot; exact C effective type and publisher/lifetime not closed. No save. Source /tmp/gt64-terra2-800246B4-layout-abi.c, IDO5.3 O2 MIPS1.",
-  "by": "manual-f4824ad9e2c74948",
-  "created_at": 1798386838.636002,
-  "score_before": 40,
-  "score_after": 40
  },
  {
   "function": "func_8003A8B8",
@@ -42216,5 +42140,81 @@
   "created_at": 1798386718.313524,
   "score_before": 37,
   "score_after": 37
+ },
+ {
+  "function": "func_800246B4",
+  "text": "Profile probe: this saved C scores 1605 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 4090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950064.814902,
+  "score_before": 4090,
+  "score_after": 1605,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ea869b1842554451d24d23c1e1d4a6ce8d1176c10ee95a7e901e9de8cc28b73f"
+ },
+ {
+  "function": "func_800246B4",
+  "text": "Under the project compiler (ido-7.1 -mips2) the best is 3900. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the source above scores 325 (96%, not exact, via try_compiler; not recorded as an attempt). The target stores doubles as two swc1 halves (no sdc1), so -mips1 is the right profile. Remaining: the call argument goes through $t0 with a move in the jal delay slot (target: lbu a0; sll t0,a0,1; jal; or a0,t0,0), and register choice for the float constants. Note: func_800245E0 takes a single s32 (only $a0 is set) and returns f64 in $f0/$f1; D->0x48 is stored as that f64 via swc1 pairs.\n(The best attempt is now C that does what the game does, score 3075: the lower-scoring C before it doesn't.)\nido-7.1 -mips1 via try_compiler: split t1/t2 float temporaries, andi mask 0xFFFE, reloading D->0x83 after the store\n325 (96%); remaining is the call-argument move in the delay slot and float register numbering",
+  "by": "claude-haiku-179",
+  "created_at": 1798051366.8601348,
+  "score_before": 4090,
+  "score_after": 3075,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ea869b1842554451d24d23c1e1d4a6ce8d1176c10ee95a7e901e9de8cc28b73f"
+ },
+ {
+  "function": "func_800246B4",
+  "text": "Profile probe: this saved C scores 60 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3075 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127480.853611,
+  "score_before": 3075,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ea869b1842554451d24d23c1e1d4a6ce8d1176c10ee95a7e901e9de8cc28b73f"
+ },
+ {
+  "function": "func_800246B4",
+  "text": "Manual IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul proof: start 60 \u2192 float_hold_reuse 50 \u2192 assignment_at_use 45 \u2192 unsized_extern_array 40. The same 40 is available with the original scalar u16 declaration through (&D_8015FD64)[0] in the comparison only. Array extern was a diagnostic. The fixes preserve single-precision operations up to final conversion to f64.\nRemaining eight differences follow one FP allocation cycle: target holds 1.0f in f4, divisor load in f0, and previous product in f18. Candidate holds these in f18, f4, and f0. Final cvt.d.s and swc1 pair inherit that difference. The scalar index-zero comparison fixes the beq operand order (t8,a1 target vs a1,t8 before).\nTests from score 45: remove dead t2/swap declarations (45), flip multiply operands (50), stage divisor or assign inline (55), stage reciprocal inline (590), replace assignment with f32 cast (895), stage result as f32/f64 (60), reuse result local (50), stage second product alone (1285), directly store later f64 call (45), use named 144.0f (45). Scalar tail equality reversal, explicit widen casts and u16/u32 staging locals stayed at 45, and an old-byte local gave 165. -g3 on 40-point array variant gave 850. A next experiment could compare the same sources at ugen/as1 to locate the FP home choice before changing the C.\nApp saved this score 40 in attempt 395136998706, candidate revision 3363f8804aa37d7cbbe3.",
+  "by": "manual-ade1a0845e04494e",
+  "created_at": 1798325722.545563,
+  "score_before": 45,
+  "score_after": 40,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ea869b1842554451d24d23c1e1d4a6ce8d1176c10ee95a7e901e9de8cc28b73f"
+ },
+ {
+  "function": "func_800246B4",
+  "text": "Reproduced and retained saved score 40 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Linked callee func_800245E0 reads through a0: declare its lone input a pointer and load pointer from nested +0x120 (ABI-only control 40). Typing owner and nested fields from actual loads/stores also scores 40 with identical rows. Remaining FP cycle: target mtc1 1.0f to f4, divisor lwc1 to f0, right product mul.s to f18, final cvt.d.s and double store f4/f5. Candidate uses f18, f4, f0 and f18/f19 for those in order. Both div.s/mul.s/sub.s operation orders, widths and all other instructions already align. Moving the inline assignment to reciprocal / left product / right division gives 575 / 1275 / 965. Right division then staged compound times 288 gives 60 (same result from separate compound before final expression). Splitting both divisions first gives 970, applying compound to the subsequent product 575, staging only the raw divisor between the divisions 970, and separately staging both products 1115. Avoid repeating these. Compare IDO frontend and ugen register lifetimes before trying more spellings; the common lowering through typed member/global access already produces the same cycle.",
+  "by": "manual-ac94f3282aad4f9f",
+  "created_at": 1798335489.761281,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_800246B4",
+  "text": "Active IDO 5.3 -O2 -mips1 40 unchanged. Pointer ABI correction for 800245E0 with named f32 one still yields 40, exactly eight FPR allocation rows. Reusing the numerator local as the final single-precision accumulator, whether assigned before the double store or inside its conversion, yields identical 55 (11 FPR rows). The first constant, raw divisor and right product remain assigned f18/f4/f0, and additional register movement affects the 144.0 constant and finish. Staging the left subtraction separately is 1140. Preserved native arithmetic in the 40/55 candidates, no source/profile change. Current ABI type issue reported on 3363f8804aa37d7cbbe3. Existing latent lead is examining the compiler allocation stage rather than repeating local expression variants.",
+  "by": "manual-a4494bd893014dc8",
+  "created_at": 1798358004.647998,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_800246B4",
+  "text": "Distinct transfer from the IDO 5.3 double assignment-order proof does not improve this single-precision case. Pointer-only BackgroundSettings * ABI is confirmed by matched callback installer 800247FC and callee loads of paired words through a0 +0x34, scoring 40 with the same eight FPR rows. Preassigning 1.0f and raw f32 scale separately, in both orders, scored 50 with byte-identical instruction output between orders. The divisor moved to target f0 but the right product and later FP homes moved farther away. Taking the right quotient first, then the same two assignments in either order, scored 970. All native f32 arithmetic and final f64 conversion were preserved. Baseline remains 40. No profile change.",
+  "by": "manual-1dbc3f85b74c433d",
+  "created_at": 1798358959.966639,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_800246B4",
+  "text": "R200 whitespace diagnostic: current best.c differs from /tmp/gt64-terra2-800246B4-layout.c only by two line breaks within the original 144.0f expression. Setup plain_best baseline IDO5.3 O2 MIPS1 850 (O3 40); line-split control fast_judge O2 40, eight FPR register rows. No source save; existing 800245E0 pointer formal issue remains. No profile change.",
+  "by": "manual-90ed44930e394435",
+  "created_at": 1798386698.425587,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_800246B4",
+  "text": "R201 pointer ABI diagnostic on R200 line layout: target loads child+0x120 as a0; 800245E0 reads doubles through it. Declaring helper f64(void*) and passing *(void**)(child+0x120) ties R200 O2 40 (eight FPR rows). 800247FC independently dereferences the child slot; exact C effective type and publisher/lifetime not closed. No save. Source /tmp/gt64-terra2-800246B4-layout-abi.c, IDO5.3 O2 MIPS1.",
+  "by": "manual-f4824ad9e2c74948",
+  "created_at": 1798386838.636002,
+  "score_before": 40,
+  "score_after": 40
  }
 ]
