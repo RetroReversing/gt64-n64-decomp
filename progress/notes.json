@@ -3425,15 +3425,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:01ea3f676121669dbdb457d5fc8aa4cb7ba95d42ca1e22bf8cd612a94a931416"
  },
  {
-  "function": "func_8002FAB4",
-  "text": "Profile probe: this saved C scores 14 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950002.726325,
-  "score_before": 1778,
-  "score_after": 14,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:25c83df35091384451f7c752d978a723644c8be22a297fe5a74769e7d5a52e81"
- },
- {
   "function": "func_80003D18",
   "text": "Profile probe: this saved C scores 1617 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 2036 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8466,15 +8457,6 @@
   "created_at": 1798046214.364368,
   "score_before": 2285,
   "score_after": 2285
- },
- {
-  "function": "func_8002FAB4",
-  "text": "Key finding: the target is built with ido-7.1 -O2 -mips1 (no ldc1/sdc1; doubles go through lwc1/swc1 pairs). Under the -mips1 profile the C below scores 2 (stack-only diff: target spills temp at 0x18 and fv1 at 0x1C; ours at 0x20/0x24). Under the function's -mips2 profile it scores 1631. Source (fb65194bbaa458c14610 under -mips2): f32 func_8004FD40(f32); f32 func_8004FF00(f32); extern f64 D_800AB550; void func_8002FAB4(f64 *arg0, f64 *arg1, f64 arg2, f64 arg4) { f32 sp18; f32 sp1C; sp18 = (f32)((f64)((f32)arg4/180.0f)*D_800AB550); sp1C = (f32)arg2; *arg0 = (f64)(func_8004FD40(sp18)*sp1C); *arg1 = (f64)(func_8004FF00(sp18)*sp1C); }. Signature fix: arg3 s32 removed (arg2 and arg4 are f64; arg2 arrives in a2/a3). Tried with -mips1: declaration order swap (still 2). Next step (untested): find source shape that puts the spill slots at 0x18/0x1C under -mips1 (e.g. a temp for the first call's argument, or the (f32)arg2 conversion as a separate local), then check the remaining stack diff.",
-  "by": "claude-haiku-178",
-  "created_at": 1798046226.954637,
-  "score_before": 1778,
-  "score_after": 1631,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:25c83df35091384451f7c752d978a723644c8be22a297fe5a74769e7d5a52e81"
  },
  {
   "function": "func_8000D58C",
@@ -17006,15 +16988,6 @@
   "score_before": 985,
   "score_after": 775,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5cb97dbfa9f4e1a05b243993081f8918e60d2bc1f67bac8a0f265408c3943480"
- },
- {
-  "function": "func_8002FAB4",
-  "text": "Profile probe: this saved C scores 2 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 1631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127417.205667,
-  "score_before": 1631,
-  "score_after": 2,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:25c83df35091384451f7c752d978a723644c8be22a297fe5a74769e7d5a52e81"
  },
  {
   "function": "func_8002C384",
@@ -28102,14 +28075,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6aae772d4759bb47aae5da3baa43cfaa73d39e8aa56754c80c2302a1ea199c98"
  },
  {
-  "function": "func_8002FAB4",
-  "text": "Reconfirmed saved C under IDO 7.1 -O2 -mips1 score 2, only swc1/lwc1 spill offset 0x24 instead of target 0x18. 86 all-family children did not improve. Inlining sp1C conversion scored 16: frame shrinks 0x28 to 0x20, spills move to 0x1c and 0x18. Adding unused f32 pad restores frame and scores 2 with first spill at 0x20; diagnostic only. register f32 sp18 scores 2 unchanged. Alternate-profile score/source already recorded; no profile applied.",
-  "by": "manual-a20c727658d347b4",
-  "created_at": 1798322335.282291,
-  "score_before": 1631,
-  "score_after": 1631
- },
- {
   "function": "func_800447CC",
   "text": "Blocked at score 60 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Compiler trial bdfea517df222a8ca165 retains the exact candidate text and flags. The current saved score is 110 historically but rechecks to 670 under ido-7.1. The all-family repair chain reduced the fresh score to 185, with an unwanted unsigned-index andi. Correct candidate uses s16 lookup data, a 24-byte record, reuses signed arg0 for the loaded row index, and calls the callee with its matched s32 signature. On 5.3 every instruction is correct apart from one scheduling swap: target sll $t8,$a1,2 before lui $t9,%hi(D_8019A2E0), candidate flips them. The usual -g3 makes it 495, separate pointer local or separate *24 scaling and source-line compaction keep 60, split *3 then *8 gives 215, and no prior C matches. Next likely probe is a source-level schedule dependency or different as1 scheduling profile which preserves the existing prologue and delay slots. No project compiler settings were changed.",
   "by": "manual-9208787ecd7642e5",
@@ -29853,14 +29818,6 @@
   "score_after": 412
  },
  {
-  "function": "func_8002FAB4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 2 under IDO7.1 MIPS I, target spill sp18 vs candidate sp24 only. 86 all-family children no gain, same as recent prior run; previous inline/register/declaration and pad trials did not resolve. Four-argument signature aligns target load slots (two pointers and two doubles); do not add a fifth solely from caller arity without ABI evidence.",
-  "by": "manual-641ec46140ee44bf",
-  "created_at": 1798331341.149002,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_80001F44",
   "text": "Saved 2057\u2192415\u2192120 via existing param_copy_local_elim and goto_shared_tail; duplicated target case10 tail preserves 12 then 24 stores. Remaining case-local register rows and jump-table target addresses; 400 continuation children did not improve with 1932 unjudged at cap.",
   "by": "manual-d101867dc8b042c1",
@@ -31495,14 +31452,6 @@
   "created_at": 1798346451.831643,
   "score_before": 14887,
   "score_after": 14887
- },
- {
-  "function": "func_8002FAB4",
-  "text": "Reconfirmed 2 in active IDO 5.3 -O2 -mips1 and diagnostic IDO 7.1 -O2 -mips1. 41 instructions align with only angle storage 0x24 vs native 0x18 across the first trigonometry call. Verified both trigonometry helpers take and return f32, preserved caller two pointer/two double ABI and native conversion widths. A local aggregate with angle/scale in either field order and the source initialization order swap all tie 2. Lexical scope converting scale after the first call scores 4; staging both call results grows frame to 0x30 and scores 14. Staging the quotient or either single call/product scores 4 in both profiles, separate f64 product 89, f64 angle 284, angle through incoming parameter 252, f32 array 1341. No source/profile change and no artificial storage.",
-  "by": "manual-d02ba97c5b99446b",
-  "created_at": 1798346604.838438,
-  "score_before": 2,
-  "score_after": 2
  },
  {
   "function": "func_8002AF48",
@@ -33295,14 +33244,6 @@
   "created_at": 1798355732.069135,
   "score_before": 85,
   "score_after": 85
- },
- {
-  "function": "func_8002FAB4",
-  "text": "Distinct standalone f32 local declaration reversal (sp1C before sp18, assignment/FP/calls unchanged) remains score 2 under IDO 5.3 -O2 -mips1, but angle spill shifts from saved sp+0x24 to sp+0x20; target is sp+0x18. No save. Source /tmp/gt64-8002FAB4-decl.c.",
-  "by": "manual-8c8f7a61297949dc",
-  "created_at": 1798355776.201603,
-  "score_before": 2,
-  "score_after": 2
  },
  {
   "function": "func_80001118",
@@ -35613,14 +35554,6 @@
   "score_after": 160
  },
  {
-  "function": "func_8002FAB4",
-  "text": "R140 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul canonical 2 reconfirmed. Three variants pair actual f32 angle assignment in first f32 trig argument with scoped first response, native post-call f64-to-f32 scale conversion, and second trig using same angle. Angle-first declaration, scale-first declaration, and explicitly sequenced comma expression all score 4. Normal/sequenced put angle at sp+0x24 and scale at sp+0x18; reversed locals place angle +0x20 and scale +0x18. Target angle +0x18 and scale +0x1C, canonical keeps scale correct. Preserve four-argument two-pointer/two-double ABI confirmed by 8002E14C, 8002DFA8 and 8003AA6C; trig functions actual f32(f32). Same arithmetic formats, no added storage, no save or profile change.",
-  "by": "manual-6715a123fc9d4c42",
-  "created_at": 1798378358.462869,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_800189C4",
   "text": "Grouped ABI diagnostic /tmp/gt64-800189C4-grouped-abi.c scores 282 vs canonical 567 on IDO 5.3 -O2 -mips1. Native 434D8 takes s16 and 015C0 takes a void(void) callback rather than an integer address; matched 227E4 is void(void). No access or call order changed. Six constructors set owner+0x148 to D_8015FDF8 or D_8015FE78; linked BSS units have 128 and 896 bytes respectively, so every result&31 word fits physically. Effective C type remains unproved: matched 1CD00 declares these as byte arrays while saved code reads u32*. No save/profile change pending that review.",
   "by": "manual-dca0b54175904b49",
@@ -37622,14 +37555,6 @@
   "score_after": 224
  },
  {
-  "function": "func_8002FAB4",
-  "text": "R180 active IDO 5.3 -O2 -mips1 canonical 2 reverified. Token-identical same-line declarations, angle/scale assignments, scale assignment with first output, both output statements, or all together, each score 2 with 41 aligned instruction rows and unchanged two angle slot differences, native +0x18 versus compiled +0x24. All precise float/double operations, argument widths and output stores retained. No source/profile change.",
-  "by": "manual-1457101d4a3b44ca",
-  "created_at": 1798386895.919099,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_8001728C",
   "text": "R190 active IDO 5.3 -O2 -mips1 reverified canonical and two-bank [2][72] reference at 20. Four token-identical physical layouts on bank-typed source (join low mask with tag load, join tag with signed divide, join divide with word store, or split final mask from subtraction) all emit instructions identical to both references. Native two divisions, four ordered word/byte stores on nonzero path and low-mask effects preserved. Caller upper bound remains open. No source or profile save.",
   "by": "manual-2fbc9595d23d49f1",
@@ -38170,14 +38095,6 @@
   "score_after": 225
  },
  {
-  "function": "func_8002FAB4",
-  "text": "R176 active IDO 5.3 -O2 -mips1 canonical 2 remains only angle spill/reload target +0x18 vs candidate +0x24. True static __inline helper for f32 response product and f64 widening scores 49 (same instruction classes, frame 0x40 instead of 0x28); inline existing degree-to-f32 angle calculation alone or combined with the former scores 874, frames 0x30 or 0x48. Both original trig calls present and no additional calls observed in emitted target bodies. Object-wide local helper symbol absence was not established. No source/profile change.",
-  "by": "manual-4484bbec54234b03",
-  "created_at": 1798388752.788417,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_80009000",
   "text": "R192 active IDO 5.3 -O2 -mips1 canonical 350 reverified. Exact 80008FBC declaration of 16 two-word records fixes the inherited scalar-pointer bounds and ties 350. Using literal 16 for the only all-miss return also ties; comparison against count !=16 instead of <16 scores 840, combined with literal return 985. The cursor starts at first row, increments only on miss and forms one-past after the last miss with no dereference. Native key test and two ordered stores on success preserved. No source/profile change.",
   "by": "manual-ac3ef433be754167",
@@ -38469,14 +38386,6 @@
   "created_at": 1798389930.511753,
   "score_before": 155,
   "score_after": 155
- },
- {
-  "function": "func_8002FAB4",
-  "text": "R184 active IDO 5.3 -O2 -mips1 baseline 2. Main ROM AC150 carries exact binary64 400921FB54442D18; sole mapped D_800AB550 xrefs are paired target lwc1 8002FAD4/D8, no aligned absolute pointers. Replacing with 3.141592653589793 alone or with two local declaration order reversed scores 4. Both preserve 41 instructions, exact linked FP ops and 0x28 frame, but exchange target adjacent angle +0x18 and scale +0x1C homes. Naming literal const f64 scores 16 with frame 0x30. Did not reverse FP assignment order because trap observability not proved. No source/profile change.",
-  "by": "manual-811fdf45ef874b2d",
-  "created_at": 1798390016.968988,
-  "score_before": 2,
-  "score_after": 2
  },
  {
   "function": "func_8003D6AC",
@@ -40382,22 +40291,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d974af499f24c88cb96d4ed09d601948932fafa9d21f83f514b2fb5531302b12"
  },
  {
-  "function": "func_8002FAB4",
-  "text": "R267 active IDO 5.3 -O2 -mips1 baseline 2 verified. Scope the real f32 angle and first response through the second trig call, then use the second f32 response outside the angle block for the final f32 product and f64 store. It scores 14, all 41 instructions align with stack-only differences, frame 0x30 vs native/current 0x28. Confirmed exact two-pointer/two-double ABI, matched f32 trig signatures, scale narrowing after first trig, first output committed before second trig and native f32 multiply/f64 store widths. No source/profile change or added dummy storage.",
-  "by": "manual-eb9684f3555d46d8",
-  "created_at": 1798518619.656641,
-  "score_before": 2,
-  "score_after": 2
- },
- {
-  "function": "func_8002FAB4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-eb9684f3555d46d8",
-  "created_at": 1798518619.848249,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_800004A8",
   "text": "R253 ordinary generic boot PI queue/thread startup, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Fresh baseline200 and true SDK declaration/one-past stack candidate200 with identical full raw rows. Only two native unreachable padding nops between self-loop and common epilogue differ. The 24-byte D_8019C658 OSMesgQueue and D_8019C590 50-slot/corresponding 200-byte OSMesg buffer map to original addresses, priority150 and count50 in native lanes. Actual osCreateThread SDK interface uses void(*)(void*), main creates 004A8 with null context and this function homes then forwards context into a3 unchanged to 00540. Native 00540 stores the argument to its own home but does not read it. Native O32 stack fifth argument points to D_800CB230 + 0x2000, one-past its distinct 0x2000 stack object; full emitted relocation resolves to target D_800CD230 in both rows exactly. Sixth argument5, ID3, and D_800C6ED0 thread pointer all match. StartThread receives same thread, followed by original infinite wait. Current local headers establish opaque OSThread_s and OSMesgQueue_s tags and exact interface, but existing main and open worker sources retain provisional incompatible anonymous SDK or integer declarations. No source, profile, boundary, or payload changes. No further padding-only controls.",
   "by": "manual-eaa7ce790a604e30",
@@ -42198,5 +42091,112 @@
   "created_at": 1798517464.655784,
   "score_before": 5,
   "score_after": 5
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "Profile probe: this saved C scores 14 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950002.726325,
+  "score_before": 1778,
+  "score_after": 14,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:25c83df35091384451f7c752d978a723644c8be22a297fe5a74769e7d5a52e81"
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "Key finding: the target is built with ido-7.1 -O2 -mips1 (no ldc1/sdc1; doubles go through lwc1/swc1 pairs). Under the -mips1 profile the C below scores 2 (stack-only diff: target spills temp at 0x18 and fv1 at 0x1C; ours at 0x20/0x24). Under the function's -mips2 profile it scores 1631. Source (fb65194bbaa458c14610 under -mips2): f32 func_8004FD40(f32); f32 func_8004FF00(f32); extern f64 D_800AB550; void func_8002FAB4(f64 *arg0, f64 *arg1, f64 arg2, f64 arg4) { f32 sp18; f32 sp1C; sp18 = (f32)((f64)((f32)arg4/180.0f)*D_800AB550); sp1C = (f32)arg2; *arg0 = (f64)(func_8004FD40(sp18)*sp1C); *arg1 = (f64)(func_8004FF00(sp18)*sp1C); }. Signature fix: arg3 s32 removed (arg2 and arg4 are f64; arg2 arrives in a2/a3). Tried with -mips1: declaration order swap (still 2). Next step (untested): find source shape that puts the spill slots at 0x18/0x1C under -mips1 (e.g. a temp for the first call's argument, or the (f32)arg2 conversion as a separate local), then check the remaining stack diff.",
+  "by": "claude-haiku-178",
+  "created_at": 1798046226.954637,
+  "score_before": 1778,
+  "score_after": 1631,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:25c83df35091384451f7c752d978a723644c8be22a297fe5a74769e7d5a52e81"
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "Profile probe: this saved C scores 2 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 1631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127417.205667,
+  "score_before": 1631,
+  "score_after": 2,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:25c83df35091384451f7c752d978a723644c8be22a297fe5a74769e7d5a52e81"
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "Reconfirmed saved C under IDO 7.1 -O2 -mips1 score 2, only swc1/lwc1 spill offset 0x24 instead of target 0x18. 86 all-family children did not improve. Inlining sp1C conversion scored 16: frame shrinks 0x28 to 0x20, spills move to 0x1c and 0x18. Adding unused f32 pad restores frame and scores 2 with first spill at 0x20; diagnostic only. register f32 sp18 scores 2 unchanged. Alternate-profile score/source already recorded; no profile applied.",
+  "by": "manual-a20c727658d347b4",
+  "created_at": 1798322335.282291,
+  "score_before": 1631,
+  "score_after": 1631
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 2 under IDO7.1 MIPS I, target spill sp18 vs candidate sp24 only. 86 all-family children no gain, same as recent prior run; previous inline/register/declaration and pad trials did not resolve. Four-argument signature aligns target load slots (two pointers and two doubles); do not add a fifth solely from caller arity without ABI evidence.",
+  "by": "manual-641ec46140ee44bf",
+  "created_at": 1798331341.149002,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "Reconfirmed 2 in active IDO 5.3 -O2 -mips1 and diagnostic IDO 7.1 -O2 -mips1. 41 instructions align with only angle storage 0x24 vs native 0x18 across the first trigonometry call. Verified both trigonometry helpers take and return f32, preserved caller two pointer/two double ABI and native conversion widths. A local aggregate with angle/scale in either field order and the source initialization order swap all tie 2. Lexical scope converting scale after the first call scores 4; staging both call results grows frame to 0x30 and scores 14. Staging the quotient or either single call/product scores 4 in both profiles, separate f64 product 89, f64 angle 284, angle through incoming parameter 252, f32 array 1341. No source/profile change and no artificial storage.",
+  "by": "manual-d02ba97c5b99446b",
+  "created_at": 1798346604.838438,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "Distinct standalone f32 local declaration reversal (sp1C before sp18, assignment/FP/calls unchanged) remains score 2 under IDO 5.3 -O2 -mips1, but angle spill shifts from saved sp+0x24 to sp+0x20; target is sp+0x18. No save. Source /tmp/gt64-8002FAB4-decl.c.",
+  "by": "manual-8c8f7a61297949dc",
+  "created_at": 1798355776.201603,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "R140 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul canonical 2 reconfirmed. Three variants pair actual f32 angle assignment in first f32 trig argument with scoped first response, native post-call f64-to-f32 scale conversion, and second trig using same angle. Angle-first declaration, scale-first declaration, and explicitly sequenced comma expression all score 4. Normal/sequenced put angle at sp+0x24 and scale at sp+0x18; reversed locals place angle +0x20 and scale +0x18. Target angle +0x18 and scale +0x1C, canonical keeps scale correct. Preserve four-argument two-pointer/two-double ABI confirmed by 8002E14C, 8002DFA8 and 8003AA6C; trig functions actual f32(f32). Same arithmetic formats, no added storage, no save or profile change.",
+  "by": "manual-6715a123fc9d4c42",
+  "created_at": 1798378358.462869,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "R180 active IDO 5.3 -O2 -mips1 canonical 2 reverified. Token-identical same-line declarations, angle/scale assignments, scale assignment with first output, both output statements, or all together, each score 2 with 41 aligned instruction rows and unchanged two angle slot differences, native +0x18 versus compiled +0x24. All precise float/double operations, argument widths and output stores retained. No source/profile change.",
+  "by": "manual-1457101d4a3b44ca",
+  "created_at": 1798386895.919099,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "R176 active IDO 5.3 -O2 -mips1 canonical 2 remains only angle spill/reload target +0x18 vs candidate +0x24. True static __inline helper for f32 response product and f64 widening scores 49 (same instruction classes, frame 0x40 instead of 0x28); inline existing degree-to-f32 angle calculation alone or combined with the former scores 874, frames 0x30 or 0x48. Both original trig calls present and no additional calls observed in emitted target bodies. Object-wide local helper symbol absence was not established. No source/profile change.",
+  "by": "manual-4484bbec54234b03",
+  "created_at": 1798388752.788417,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "R184 active IDO 5.3 -O2 -mips1 baseline 2. Main ROM AC150 carries exact binary64 400921FB54442D18; sole mapped D_800AB550 xrefs are paired target lwc1 8002FAD4/D8, no aligned absolute pointers. Replacing with 3.141592653589793 alone or with two local declaration order reversed scores 4. Both preserve 41 instructions, exact linked FP ops and 0x28 frame, but exchange target adjacent angle +0x18 and scale +0x1C homes. Naming literal const f64 scores 16 with frame 0x30. Did not reverse FP assignment order because trap observability not proved. No source/profile change.",
+  "by": "manual-811fdf45ef874b2d",
+  "created_at": 1798390016.968988,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "R267 active IDO 5.3 -O2 -mips1 baseline 2 verified. Scope the real f32 angle and first response through the second trig call, then use the second f32 response outside the angle block for the final f32 product and f64 store. It scores 14, all 41 instructions align with stack-only differences, frame 0x30 vs native/current 0x28. Confirmed exact two-pointer/two-double ABI, matched f32 trig signatures, scale narrowing after first trig, first output committed before second trig and native f32 multiply/f64 store widths. No source/profile change or added dummy storage.",
+  "by": "manual-eb9684f3555d46d8",
+  "created_at": 1798518619.656641,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-eb9684f3555d46d8",
+  "created_at": 1798518619.848249,
+  "score_before": 2,
+  "score_after": 2
  }
 ]

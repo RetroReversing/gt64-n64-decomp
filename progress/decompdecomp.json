@@ -13047,6 +13047,21 @@
    "timeout": 20,
    "function": "func_8000152C",
    "vram": 2147489068
+  },
+  "198324:2147678900": {
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips1",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "function": "func_8002FAB4",
+   "vram": 2147678900
   }
  },
  "instructions": "",
@@ -17735,8 +17750,8 @@
   },
   "func_8002FAB4": {
    "vram": 2147678900,
-   "best_score": 2,
-   "best_by": "claude-haiku-178"
+   "matched_by": "manual-6d39d065c1a84c7a",
+   "readable": false
   },
   "func_8002FB58": {
    "vram": 2147679064,
