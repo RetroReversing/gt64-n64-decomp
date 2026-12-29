@@ -61,31 +61,23 @@ void func_801BD950(u32, char *);
 s32 sprintf(char *, const char *, ...);
 
 void func_801BDCC8(s32 index) {
-    MenuState *p800DB5D0;
-    MenuState *state;
     TimeDisplay *display;
+    s32 pad4C[2];
     FloatTable distances;
     WordTable positions;
     MenuMetadata *metadata;
-
     distances = D_801C8FC4;
     positions = D_801C8FD0;
-    p800DB5D0 = D_800DB5D0;
-    state = p800DB5D0;
-    metadata = &state->link->reference->metadata;
-    display = &state->display;
+    metadata = &D_800DB5D0->link->reference->metadata;
+    display = &D_800DB5D0->display;
     func_8000E04C(D_801C8FB0);
-
     {
-        f32 next = D_801CB0E4;
-        p800DB5D0 = D_800DB5D0;
-        p800DB5D0->scale = next;
+        f32 next = 0.9f;
+        D_800DB5D0->scale = next;
     }
     D_800DB5D0->distance = distances.values[index];
     display->position = positions.values[index];
-    p800DB5D0 = D_800DB5D0;
-    display->angle = p800DB5D0->angle;
-
+    display->angle = D_800DB5D0->angle;
     func_801BD950(D_80162D80->rows[index].packedTime, display->time);
     display->group = (D_80162D80->rows[index].packedTime >> 24) & 0xFF;
     sprintf(display->label, D_801CB0B4, D_80162D80->rows[index].label);
