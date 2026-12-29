@@ -6701,15 +6701,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2e5adaeb2bc1831d209c7838dc1a22c02ea8c28120b30cc27833ca262efd843f"
  },
  {
-  "function": "func_8003C4E0",
-  "text": "Profile probe: this saved C scores 11566 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 18665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950176.368875,
-  "score_before": 18665,
-  "score_after": 11566,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
- },
- {
   "function": "func_80026870",
   "text": "Profile probe: this saved C scores 30819 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 36003 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -12000,14 +11991,6 @@
   "score_before": 33038,
   "score_after": 33038,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66d607513765d47d6eea6ebdc2fc127dcd772f63d25e542c3d298d7dd42e3f5e"
- },
- {
-  "function": "func_8003C4E0",
-  "text": "Reproduced the ido-5.3 -O2 -mips1 lead: score 11566 (69.2%), not a match. Mismatch is mostly register allocation and frame layout. Target frame is 0x40 with sp2C at 0x30..; mine is 0x90 with sp2C at 0x7c..0x90. The target keeps the address of D_800DB5D0 in $a3 and reloads ctx fields through it after calls, while my C reloads the global each time. The target also has no spill of sp2C/temps across the first func_80042480 call. Tried: the ido-5.3 compile only, no source edits. Next step: rewrite the block that uses D_800DB5D0 with a single local pointer (void *ctx = D_800DB5D0 taken as an address, fields accessed through it) and check whether the frame drops to 0x40 before touching the f32 math.\nido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul with the saved C\nscore 11566 (69.2%), frame 0x90 vs target 0x40, not a match",
-  "by": "claude-haiku-179",
-  "created_at": 1798056513.719593,
-  "score_before": 18665,
-  "score_after": 18665
  },
  {
   "function": "func_800173EC",
@@ -19871,15 +19854,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0423bf4a13be1c175a8bf1e71b8087539957a889365dbce8f382eba70ab4deec"
  },
  {
-  "function": "func_8003C4E0",
-  "text": "Profile probe: this saved C scores 11566 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 18665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127612.2235909,
-  "score_before": 18665,
-  "score_after": 11566,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
- },
- {
   "function": "func_8001A568",
   "text": "Profile probe: this saved C scores 1716 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 13649 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23955,15 +23929,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b8525f79dc0319320c08a72cc6746eb281e0118cb6caaa7b9912c79cd04b7bd"
  },
  {
-  "function": "func_8003C4E0",
-  "text": "Profile probe: this saved C scores 11566 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 18665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288604.009082,
-  "score_before": 18665,
-  "score_after": 11566,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
- },
- {
   "function": "func_801B8F74",
   "text": "Profile probe: the attempt kept under another profile scores 16226 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 20153 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -27317,15 +27282,6 @@
   "score_before": 28203,
   "score_after": 16565,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66d607513765d47d6eea6ebdc2fc127dcd772f63d25e542c3d298d7dd42e3f5e"
- },
- {
-  "function": "func_8003C4E0",
-  "text": "Profile probe: the attempt kept under another profile scores 11566 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 17590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305461.7265038,
-  "score_before": 17590,
-  "score_after": 11566,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
  },
  {
   "function": "func_801B8F74",
@@ -35185,14 +35141,6 @@
   "score_after": 1560
  },
  {
-  "function": "func_8003C4E0",
-  "text": "Generic scene diagnostic /tmp/gt64-8003C4E0-native-diagnostic.c scores 6432 vs current-profile saved 9162, IDO 5.3 O2 MIPS I (historical 8637 O3). Restores native guarded bit-16 start/stop transition, third entry +0x3E0 rather than uninitialized local, f32 scale-table row widened to f64, full group f64 +0x98/+0xA0, correct two-argument helper ABIs and target-width table offsets; preserves slot reload after helper. Sole caller 80031BD4 passes group; 8003CCCC audit established four placement pointers for group 0..7. Target frame 0x40 vs candidate 0x78; 144 register, 18 inserted, 15 deleted, 20 operand. No save: selectors at descriptor+6/+0x14, signed mode range, divisor semantics, descriptor type/extent and all alias timing remain unproved. No profile change.",
-  "by": "manual-2514b13ccdbc4b3f",
-  "created_at": 1798380347.76406,
-  "score_before": 8637,
-  "score_after": 8637
- },
- {
   "function": "func_80043CB4",
   "text": "R148 direct native osCreateMesgQueue at 80043D14 uses a0=&D_8019A378 and a1=D_8019A390, six messages; current source reverses queue and message store. Matched constructor writes six words through a0 and installs a1 at +0x14. Linked 0x18 queue and six-pointer buffer spans align. Correct queue alone scores 798 vs 778. Typed real PFS/port/status records, SDK arguments and s32 pattern 1003, true u8 pattern 659 under active IDO 5.3 -O2 -mips1. Matched caller 80008500 passes an initialized SI queue, byte osContInit mask, four status entries and priority 0x75. Target 0x68 frame vs typed 0x70; remaining 45 register, 4 stack, 4 reorder, one each extra/mismatching instruction and operand. Diagnostic 659 pending paired ABI review: native SDK requires void(void*) worker but matched 80043990 declares void(void), and matched caller uses generic queue/status declarations. No source/profile change. Additional unjudged 659 control assigns pattern directly to existing s32 local, avoiding redundant low-byte mask.",
   "by": "manual-bcae680292504337",
@@ -38962,14 +38910,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:552e39436ac4cef84203adeba8492db25a79d30be2ae9a8b3d7e9cf1ade962e2"
  },
  {
-  "function": "func_8003C4E0",
-  "text": "R231 active IDO 5.3 -O2 -mips1 prior corrected diagnostic reproduced 6432. Independent exact binary64 250000.0 substitution for D_800ABC90 ties with fully identical raw emitted instructions and code digest. ROM AC890 410e848000000000, only linked paired lwc1 8003C848/4C and no mapped direct writers/aligned absolute pointers. f32 scale sample widening, binary64 product and both ordered div.d unchanged. Inherited selector/descriptor/alias proof remains open. No source/profile change.",
-  "by": "manual-7a86b09f77244560",
-  "created_at": 1798401118.31691,
-  "score_before": 8637,
-  "score_after": 8637
- },
- {
   "function": "func_80027DE0",
   "text": "R232 IDO 5.3 -O2 -mips1 corrected private reference reproduced 5479. Independent aligned binary64 D_800AB148 -> 0.024200000000000003 also 5479, with unresolved .rodata+0x0. Owned ROM ABD48 bytes 3f98c7e28240b781; sole mapped references native low-first 80028188/8C, no direct stores or aligned absolute pointer words. Physical source operation retains constant-left binary64 multiplication, f32 round and subtraction. Recorded 5214 was historical O3; this private comparison is under active O2. Selector/float semantics unresolved, no source/profile change.",
   "by": "manual-0e81c3bb160b4d91",
@@ -40665,15 +40605,6 @@
   "score_before": 7595,
   "score_after": 7595,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
- },
- {
-  "function": "func_8003C4E0",
-  "text": "Use exact matched void 8003BF7C(u16,u16). Convert each of the four original placement+0x20 s32 word reads to u32 before shifting left 18 and right 28, so original native nibble extraction has defined unsigned word semantics for every bit pattern. Both sources emit identical 390 linked words at score 8637, preserving original reads, order and arguments. Larger scene selector domains and other provisional calls remain inherited.\n(The best attempt is now C that does what the game does, score 8637: the lower-scoring C before it doesn't.)",
-  "by": "manual-55c986e6450b4c15",
-  "created_at": 1798540296.025729,
-  "score_before": 8637,
-  "score_after": 8637,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
  },
  {
   "function": "func_8003DCA8",
@@ -42914,5 +42845,74 @@
   "score_before": 1760,
   "score_after": 1580,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c92331776724f21a9b3eec26e09054e6636592048cb506acad7fa69e853e4a2"
+ },
+ {
+  "function": "func_8003C4E0",
+  "text": "Profile probe: this saved C scores 11566 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 18665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950176.368875,
+  "score_before": 18665,
+  "score_after": 11566,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
+ },
+ {
+  "function": "func_8003C4E0",
+  "text": "Reproduced the ido-5.3 -O2 -mips1 lead: score 11566 (69.2%), not a match. Mismatch is mostly register allocation and frame layout. Target frame is 0x40 with sp2C at 0x30..; mine is 0x90 with sp2C at 0x7c..0x90. The target keeps the address of D_800DB5D0 in $a3 and reloads ctx fields through it after calls, while my C reloads the global each time. The target also has no spill of sp2C/temps across the first func_80042480 call. Tried: the ido-5.3 compile only, no source edits. Next step: rewrite the block that uses D_800DB5D0 with a single local pointer (void *ctx = D_800DB5D0 taken as an address, fields accessed through it) and check whether the frame drops to 0x40 before touching the f32 math.\nido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul with the saved C\nscore 11566 (69.2%), frame 0x90 vs target 0x40, not a match",
+  "by": "claude-haiku-179",
+  "created_at": 1798056513.719593,
+  "score_before": 18665,
+  "score_after": 18665
+ },
+ {
+  "function": "func_8003C4E0",
+  "text": "Profile probe: this saved C scores 11566 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 18665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127612.2235909,
+  "score_before": 18665,
+  "score_after": 11566,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
+ },
+ {
+  "function": "func_8003C4E0",
+  "text": "Profile probe: this saved C scores 11566 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 18665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288604.009082,
+  "score_before": 18665,
+  "score_after": 11566,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
+ },
+ {
+  "function": "func_8003C4E0",
+  "text": "Profile probe: the attempt kept under another profile scores 11566 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 17590 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305461.7265038,
+  "score_before": 17590,
+  "score_after": 11566,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
+ },
+ {
+  "function": "func_8003C4E0",
+  "text": "Generic scene diagnostic /tmp/gt64-8003C4E0-native-diagnostic.c scores 6432 vs current-profile saved 9162, IDO 5.3 O2 MIPS I (historical 8637 O3). Restores native guarded bit-16 start/stop transition, third entry +0x3E0 rather than uninitialized local, f32 scale-table row widened to f64, full group f64 +0x98/+0xA0, correct two-argument helper ABIs and target-width table offsets; preserves slot reload after helper. Sole caller 80031BD4 passes group; 8003CCCC audit established four placement pointers for group 0..7. Target frame 0x40 vs candidate 0x78; 144 register, 18 inserted, 15 deleted, 20 operand. No save: selectors at descriptor+6/+0x14, signed mode range, divisor semantics, descriptor type/extent and all alias timing remain unproved. No profile change.",
+  "by": "manual-2514b13ccdbc4b3f",
+  "created_at": 1798380347.76406,
+  "score_before": 8637,
+  "score_after": 8637
+ },
+ {
+  "function": "func_8003C4E0",
+  "text": "R231 active IDO 5.3 -O2 -mips1 prior corrected diagnostic reproduced 6432. Independent exact binary64 250000.0 substitution for D_800ABC90 ties with fully identical raw emitted instructions and code digest. ROM AC890 410e848000000000, only linked paired lwc1 8003C848/4C and no mapped direct writers/aligned absolute pointers. f32 scale sample widening, binary64 product and both ordered div.d unchanged. Inherited selector/descriptor/alias proof remains open. No source/profile change.",
+  "by": "manual-7a86b09f77244560",
+  "created_at": 1798401118.31691,
+  "score_before": 8637,
+  "score_after": 8637
+ },
+ {
+  "function": "func_8003C4E0",
+  "text": "Use exact matched void 8003BF7C(u16,u16). Convert each of the four original placement+0x20 s32 word reads to u32 before shifting left 18 and right 28, so original native nibble extraction has defined unsigned word semantics for every bit pattern. Both sources emit identical 390 linked words at score 8637, preserving original reads, order and arguments. Larger scene selector domains and other provisional calls remain inherited.\n(The best attempt is now C that does what the game does, score 8637: the lower-scoring C before it doesn't.)",
+  "by": "manual-55c986e6450b4c15",
+  "created_at": 1798540296.025729,
+  "score_before": 8637,
+  "score_after": 8637,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
  }
 ]
