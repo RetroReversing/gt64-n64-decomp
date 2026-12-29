@@ -5189,15 +5189,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ebb12323e6b1ba9d6bc46596eed6c84e9c9e121a016a5114b7b98b7532f0c282"
  },
  {
-  "function": "func_800091D8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3302 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), the saved C scores 4737 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950091.106959,
-  "score_before": 4737,
-  "score_after": 3302,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
- },
- {
   "function": "func_800157A8",
   "text": "Profile probe: this saved C scores 2775 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 8225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10182,15 +10173,6 @@
   "score_before": 1310,
   "score_after": 1310,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ebb12323e6b1ba9d6bc46596eed6c84e9c9e121a016a5114b7b98b7532f0c282"
- },
- {
-  "function": "func_800091D8",
-  "text": "Saved best 4737 stays. Compiled the named next step (s32 tmp[6] as the osVirtualToPhysical result holder): 5055, worse. The frame is still short of the target's 0x38 and the target's first store pair uses $ra for 0xE7000000, which ours does not. Its D_8010FFC8 update is a single read at the top, then addiu/sw pairs without re-reading the pointer, while ours re-reads it per pair. Next step: hoist the first D_8010FFC8 read to one local and write all pairs through it, keeping the osVirtualToPhysical call's address argument to &D_8010FFC8.",
-  "by": "claude-haiku-178",
-  "created_at": 1798052493.765682,
-  "score_before": 4737,
-  "score_after": 4737,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
  },
  {
   "function": "func_800157A8",
@@ -18006,15 +17988,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bb3efcec3b602900769edcbae78da2afebdd9734d8a7812aca5a097670235df5"
  },
  {
-  "function": "func_800091D8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3302 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 4737 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127503.5375419,
-  "score_before": 4737,
-  "score_after": 3302,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
- },
- {
   "function": "func_8004B4A0",
   "text": "Profile probe: the attempt kept under another profile scores 3300 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 4157 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22103,15 +22076,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:882a7bc85f26935ffbced39cc8b52905219b60c8c8b019604003665b26fa7e39"
  },
  {
-  "function": "func_800091D8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3302 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 4737 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288502.743519,
-  "score_before": 4737,
-  "score_after": 3302,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
- },
- {
   "function": "func_801B8C88",
   "text": "Profile probe: this saved C scores 4745 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 5865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25038,15 +25002,6 @@
   "score_before": 8620,
   "score_after": 425,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ddef3cf4fb55d07bc2022d6ecfe49f747062100243e2058d663b262e4001bce5"
- },
- {
-  "function": "func_800091D8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3302 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 6462 under its own settings (the saved C: 2202); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304917.948122,
-  "score_before": 2202,
-  "score_after": 3302,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
  },
  {
   "function": "func_8004B4A0",
@@ -30608,15 +30563,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ddef3cf4fb55d07bc2022d6ecfe49f747062100243e2058d663b262e4001bce5"
  },
  {
-  "function": "func_800091D8",
-  "text": "Saved 1657 to 1037: target framebuffer address is base plus index*0x25800 bytes (320x240x2), not s32-pointer-scaled offset; uses u32 target-width arithmetic then pointer cast, relying on N64 32-bit address representation. Matched 80008734 independently declares char D_803B5000[] and uses same byte stride, but allocation extent/index range unproven. Reused real repeated 0xFF10013F command literal. Remaining target/candidate 102 instructions, register and 0x38/0x48 frame differences; inherited pointer type warnings. IDO 5.3 -O2 -mips1 unchanged.",
-  "by": "manual-4ccdcce3073d4c60",
-  "created_at": 1798352345.714929,
-  "score_before": 1657,
-  "score_after": 1037,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
- },
- {
   "function": "func_8002A158",
   "text": "Fresh saved 257 under IDO 5.3 -O2 -mips1. Baseline matches hardware variable shifts by compiling a C expression whose second count is player+31 (>=32 for ordinary one-based players). A portable expression uses unsigned literals and masks both counts to 31. This alone scored 787, reaching 562 with typed track fields (+0xC/+0x10 are const byte pointers) and a typed callback at owner+0. Keep original span validity: the selected track supplies start[player-1]-4 and end[player-1], and when nonempty both scan cursors must stay in their original tables. Track initializer 80025D00 supports D_80162670 and D_801626B0 as byte arrays, and 8002A0CC stores this function in the action callback. 8002A26C is verified void(void). 80031B90 is verified void*(s16). 562 uses u16 player, u32 flag accumulators, pointer cursor increments, and inline comparison against D_801626B0+end. Its loop is close, but the compiler inserts two required andi instructions and retains a 0x48-byte frame (target 0x28), plus register and delay scheduling differences. Separate call or staging the start-from-byte subtract ties 562; -O3 ties 562. Mask rearrangements and byte accumulators scored 707\u20131239. None improved the canonical score; no source was saved.",
   "by": "manual-56dc16bfdcde4130",
@@ -31875,14 +31821,6 @@
   "score_before": 884,
   "score_after": 844,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2505e2495ad695b4dfa6a1ab9568bbaa1cd380d4716b7f44d1b377bb7d96eff1"
- },
- {
-  "function": "func_800091D8",
-  "text": "Generic framebuffer clear and command emission only. At active IDO 5.3 -O2 -mips1, use an aligned 8-byte typed packet captured across osVirtualToPhysical and native address arithmetic for 1862; physically separated cursor update 1923, ordinary shared packet local 2027, explicit root slot pointer 4282. Historical 1037 reproduces O3; active O2 saved-source recheck 3301. Native sole direct selector writer 80008858 stores zero before first use then XOR 1 after its other clear/frame work (80008B98 and 80008EA0/8EA8); matched 80008734 independently corroborates unsigned 0x25800 framebuffer stride. Physical base addresses 0x38F800, 0x3B5000 and 0x3DA800 are spaced by 0x25800 and the last frame closes at 0x400000. These are target memory geometry, not a declared backing C array extent. The packet source uses only generic command constants and original symbols. No submit or profile change.",
-  "by": "manual-37b2246eaae04c77",
-  "created_at": 1798357973.968765,
-  "score_before": 1037,
-  "score_after": 1037
  },
  {
   "function": "func_800246B4",
@@ -42914,5 +42852,67 @@
   "created_at": 1798382609.259618,
   "score_before": 6056,
   "score_after": 6056
+ },
+ {
+  "function": "func_800091D8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3302 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), the saved C scores 4737 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950091.106959,
+  "score_before": 4737,
+  "score_after": 3302,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
+ },
+ {
+  "function": "func_800091D8",
+  "text": "Saved best 4737 stays. Compiled the named next step (s32 tmp[6] as the osVirtualToPhysical result holder): 5055, worse. The frame is still short of the target's 0x38 and the target's first store pair uses $ra for 0xE7000000, which ours does not. Its D_8010FFC8 update is a single read at the top, then addiu/sw pairs without re-reading the pointer, while ours re-reads it per pair. Next step: hoist the first D_8010FFC8 read to one local and write all pairs through it, keeping the osVirtualToPhysical call's address argument to &D_8010FFC8.",
+  "by": "claude-haiku-178",
+  "created_at": 1798052493.765682,
+  "score_before": 4737,
+  "score_after": 4737,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
+ },
+ {
+  "function": "func_800091D8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3302 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 4737 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127503.5375419,
+  "score_before": 4737,
+  "score_after": 3302,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
+ },
+ {
+  "function": "func_800091D8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3302 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 4737 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288502.743519,
+  "score_before": 4737,
+  "score_after": 3302,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
+ },
+ {
+  "function": "func_800091D8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3302 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 6462 under its own settings (the saved C: 2202); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304917.948122,
+  "score_before": 2202,
+  "score_after": 3302,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
+ },
+ {
+  "function": "func_800091D8",
+  "text": "Saved 1657 to 1037: target framebuffer address is base plus index*0x25800 bytes (320x240x2), not s32-pointer-scaled offset; uses u32 target-width arithmetic then pointer cast, relying on N64 32-bit address representation. Matched 80008734 independently declares char D_803B5000[] and uses same byte stride, but allocation extent/index range unproven. Reused real repeated 0xFF10013F command literal. Remaining target/candidate 102 instructions, register and 0x38/0x48 frame differences; inherited pointer type warnings. IDO 5.3 -O2 -mips1 unchanged.",
+  "by": "manual-4ccdcce3073d4c60",
+  "created_at": 1798352345.714929,
+  "score_before": 1657,
+  "score_after": 1037,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b147c58280eb8bf6be053bac10d2708772591cddeb3772641e467b8a4af3970"
+ },
+ {
+  "function": "func_800091D8",
+  "text": "Generic framebuffer clear and command emission only. At active IDO 5.3 -O2 -mips1, use an aligned 8-byte typed packet captured across osVirtualToPhysical and native address arithmetic for 1862; physically separated cursor update 1923, ordinary shared packet local 2027, explicit root slot pointer 4282. Historical 1037 reproduces O3; active O2 saved-source recheck 3301. Native sole direct selector writer 80008858 stores zero before first use then XOR 1 after its other clear/frame work (80008B98 and 80008EA0/8EA8); matched 80008734 independently corroborates unsigned 0x25800 framebuffer stride. Physical base addresses 0x38F800, 0x3B5000 and 0x3DA800 are spaced by 0x25800 and the last frame closes at 0x400000. These are target memory geometry, not a declared backing C array extent. The packet source uses only generic command constants and original symbols. No submit or profile change.",
+  "by": "manual-37b2246eaae04c77",
+  "created_at": 1798357973.968765,
+  "score_before": 1037,
+  "score_after": 1037
  }
 ]
