@@ -41155,5 +41155,23 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4276a62c77123ef954534713203e11f432436aa0aed6b5e58e0599cb25307145"
+ },
+ {
+  "function": "func_80011BB0",
+  "text": "R290 renderer-only ABI fidelity correction. The exact 8000CD84 definition is void(const char *, s32, s32, u16, s16). Native calls 80011CE0/11D20/11D60 each forward the existing stack label, x48, y208, layer0 and color0 with unused result. Replace the mismatched declaration and remove the wrong first-argument casts. Baseline and isolated candidate both score 133 with all 121 raw diff rows and code digest f7ae7c064c9f5930 identical under active IDO 5.3 O2 mips1. Existing formatter declaration, table model and register/frame residuals remain open. Existing formats and their calls are untouched.\n(The best attempt is now C that does what the game does, score 133: the lower-scoring C before it doesn't.)",
+  "by": "manual-efb2f9d974464e24",
+  "created_at": 1798528098.8277152,
+  "score_before": 133,
+  "score_after": 133,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7c4b17b13389bc467d1508c37463f9c7ceeebc9271573139eec61fd361e28a48"
+ },
+ {
+  "function": "func_801BFE50",
+  "text": "Exact under IDO 5.3 -O2 -mips1. Owner S0/S1 declarations follow matched BFCE0; callback addresses use the saved 800015C0 integer carrier on the pinned 32-bit O32 target. The native sequence sets animation index 0x101 and refresh flag before 8000DEA8; upstream group/sequence validity, object lifetime, and renderer storage remain inherited assumptions. Detached recovery preserved scoped overlay bytes and neighboring matches; this recovered function has an empty source unit in its catalog metadata, so export ownership warrants separate review. No descriptor or payload content was inspected.",
+  "by": "manual-64856dee52b4435a",
+  "created_at": 1798528272.434904,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77a1c41f797005488818c0142454613867877a44f153497b98612f5af1449b28"
  }
 ]

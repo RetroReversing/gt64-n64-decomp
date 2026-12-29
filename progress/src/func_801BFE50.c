@@ -1,0 +1,21 @@
+typedef struct S1 { u8 pad0[0x1C]; u16 *unk1C; u8 pad20[0x20]; f64 unk40; } S1;
+typedef struct { void *unk0; u8 pad4[8]; S1 *unkC; u8 pad10[0x30]; f64 unk40; u8 pad48[0x2E]; u16 unk76; u8 pad78[0xA0]; u8 unk118; u8 pad119[7]; s16 unk120; s16 unk122; f32 unk124; u16 *unk128; u16 unk12C; } S0;
+
+extern S0 *D_800DB5D0;
+extern void *func_800015C0(s32, u32, s32);
+extern void func_8000DEA8(u8);
+extern void func_8000BFFC(void);
+extern void func_801BF958(void);
+extern void func_801BFA10(void);
+extern void func_801BFEE4(void);
+
+void func_801BFE50(void) {
+    D_800DB5D0->unk76 = 0x101;
+    D_800DB5D0->unk118 |= 0x80;
+    func_800015C0((s32)func_801BF958, 0x11, 1);
+    func_800015C0((s32)func_801BFA10, 0x12, 1);
+    D_800DB5D0->unk120 = 0;
+    D_800DB5D0->unk0 = (void *)func_801BFEE4;
+    func_8000DEA8(1);
+    func_8000BFFC();
+}
