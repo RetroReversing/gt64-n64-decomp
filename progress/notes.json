@@ -6206,15 +6206,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3d5c0e2527fe4b30839bb8bc1125ab6bd38952061b1af35daef2338e5e2f5f08"
  },
  {
-  "function": "func_8000A570",
-  "text": "Profile probe: this saved C scores 4073 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 7454 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950139.298133,
-  "score_before": 7454,
-  "score_after": 4073,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1cb1d3482f1e036c8c8272510dba589994f3152d7ad984d3d163fd58ab3ff17a"
- },
- {
   "function": "func_8002C998",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 10175 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 18820 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11550,15 +11541,6 @@
   "score_before": 8340,
   "score_after": 7550,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d12b8ae6cb370b085de07ccc20983c4759530fa914fafc0c7946561c25a5c6d8"
- },
- {
-  "function": "func_8000A570",
-  "text": "Best: 7454 (revision 3cde25417809f57650a8, the m2c draft with M2C_UNK locals). Target frame is 0xE8 with locals sp50 (Mtx, 0x50), sp94 (ptr, 0x94), sp98 (Mtx, 0x98), spE0 (s32, 0xE0), arg0 home at 0xE8; ours is always a frame of 0xF8-0x100 with the locals 0x20 higher. Tried, none better: Mtx-sized arrays of M2C_UNK[16] for sp50/sp98 (frame 0xF8), reversing their declaration order, spE0 first in declaration order (this order matches the target's address ordering), long long[8] arrays (frame 0x100). Mismatch besides frame: the target's loads of the D_80114540 and D_8011A630 pointers and the sequence around the do-while. Next step: find what takes the extra 0x20 below the locals (try declaring sp50/sp98 as a union with a long long for 8-byte alignment and a one-element pad, or check whether the target has a 16-byte outgoing area that m2c dropped).",
-  "by": "claude-haiku-179",
-  "created_at": 1798054623.837356,
-  "score_before": 7454,
-  "score_after": 7454,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1cb1d3482f1e036c8c8272510dba589994f3152d7ad984d3d163fd58ab3ff17a"
  },
  {
   "function": "func_80014B08",
@@ -23893,15 +23875,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:023c9077712545bca800c67c27d0f9c64563ad8f709c82d0d8f1f1880ec7e1f8"
  },
  {
-  "function": "func_8000A570",
-  "text": "Profile probe: this saved C scores 3508 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 6912 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288551.5029068,
-  "score_before": 6912,
-  "score_after": 3508,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1cb1d3482f1e036c8c8272510dba589994f3152d7ad984d3d163fd58ab3ff17a"
- },
- {
   "function": "func_80014B08",
   "text": "Profile probe: this saved C scores 170 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 3325 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -27278,15 +27251,6 @@
   "score_before": 8130,
   "score_after": 785,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3d5c0e2527fe4b30839bb8bc1125ab6bd38952061b1af35daef2338e5e2f5f08"
- },
- {
-  "function": "func_8000A570",
-  "text": "Profile probe: this saved C scores 2629 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4799 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305128.3742871,
-  "score_before": 4799,
-  "score_after": 2629,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1cb1d3482f1e036c8c8272510dba589994f3152d7ad984d3d163fd58ab3ff17a"
  },
  {
   "function": "func_8001D544",
@@ -31502,14 +31466,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd821e1ccca2f5ee6bcf73de60d341ae3ec8f822bf5c42e7ef1aba66ab625b4e"
  },
  {
-  "function": "func_8000A570",
-  "text": "Correctness warning: saved draft omits target first graphics command 0xBC002C06, writes matrix pointer via stale temp_v0 instead of current display pointer, and writes next entry rather than current entry after pointer advance. Target loads s4 from uninitialized stack slot but uses it on D_8011A630==0xff path after assignment; global mode can change across calls, so model this control flow carefully. Bounded narrow_widening yielded 2529 vs saved 2629 but retained these issues; not submitted.",
-  "by": "manual-a774b1689c934271",
-  "created_at": 1798345286.953237,
-  "score_before": 4799,
-  "score_after": 4799
- },
- {
   "function": "func_8001626C",
   "text": "Fidelity warning: saved source reads uninitialized sp[256] at sp+0x38+temp_t2; target indexes the initialized stack value corresponding to sp38. Corrected `*((u8 *)&sp38 + temp_t2)` with no volatile scored 1742 vs saved 1637 and was not submitted; index bounds remain unproven, so use a verified aggregate before trusting this. Proof score 1372 additionally inserts unsubstantiated volatile and is not saved.",
   "by": "manual-2c41cac5677f4bd0",
@@ -33389,14 +33345,6 @@
   "created_at": 1798355411.052177,
   "score_before": 904,
   "score_after": 904
- },
- {
-  "function": "func_8000A570",
-  "text": "Generic display-list command routing and fixed-matrix scheduling only. Typed real 64-byte aligned matrices, 8-byte command rows, 20-byte segment table and 28-byte transform rows restored all three native command-pair writes and exact SDK arithmetic types. Active IDO 5.3 -O2 -mips1 verified 3907 with address projection at batch entry, 4497 with node mode snapshot, 6672 with guarded cached-matrix fallback; explicit shared global pointer variables/post-increment produce 9207/8961. Historical saved 2629 reproduces at -O3 and scores 2774 under active -O2. Direct relocations find selector writes only in initialization 80008858 and 80025530 setup, not the matrix helper chain; aliased or asynchronous writes are unverified. Preserve per-entry mode rereads and avoid inheriting the draft uninitialized cached matrix pointer. All variants diagnostic only, no profile or source change.",
-  "by": "manual-347b6e8fcc0b4de2",
-  "created_at": 1798355418.815893,
-  "score_before": 4799,
-  "score_after": 4799
  },
  {
   "function": "func_8003BD2C",
@@ -40349,14 +40297,6 @@
   "score_after": 1389
  },
  {
-  "function": "func_8000A570",
-  "text": "R239 isolated native display command effect under active IDO 5.3 -O2 -mips1. Canonical 2629 rechecked. Immediately after preserving the old cursor and advancing the shared cursor by eight, restore unsigned command word 0xBC002C06 at old cursor +0, before the existing address-conversion call and old cursor +4 write. Native store is 8000A618. This isolated fix scores 3337, with fewer register differences (35 vs 55) but more schedule differences. The remaining matrix and cursor defects, capacity, and ABI assumptions are inherited. No source/profile change.",
-  "by": "manual-d52998201b924bb3",
-  "created_at": 1798515463.445381,
-  "score_before": 4799,
-  "score_after": 4799
- },
- {
   "function": "func_80025B38",
   "text": "R255 active IDO 5.3 -O2 -mips1 baseline 2725. Full diff confirms initial and both post-callback count loads read D_80162668 then D_8016266A, opposite native. Separate scoped u16 loads restore 6266A then 62668 at all three sites and preserve callback and all membership effects. Scores 3075; compiler still retains both global addresses in saved registers, grows frame by 0x10 and shifts membership stack home. Native second-pass source IDs already read first and second before either update in baseline; that control was not repeated. No source/profile change.",
   "by": "manual-0d8c0420f6cf4dcf",
@@ -42914,5 +42854,65 @@
   "score_before": 4327,
   "score_after": 3347,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6f8566137895da2de5d6f57f5de8fd8ec102ffc87145a282d0fffebec67f5094"
+ },
+ {
+  "function": "func_8000A570",
+  "text": "Profile probe: this saved C scores 4073 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 7454 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950139.298133,
+  "score_before": 7454,
+  "score_after": 4073,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1cb1d3482f1e036c8c8272510dba589994f3152d7ad984d3d163fd58ab3ff17a"
+ },
+ {
+  "function": "func_8000A570",
+  "text": "Best: 7454 (revision 3cde25417809f57650a8, the m2c draft with M2C_UNK locals). Target frame is 0xE8 with locals sp50 (Mtx, 0x50), sp94 (ptr, 0x94), sp98 (Mtx, 0x98), spE0 (s32, 0xE0), arg0 home at 0xE8; ours is always a frame of 0xF8-0x100 with the locals 0x20 higher. Tried, none better: Mtx-sized arrays of M2C_UNK[16] for sp50/sp98 (frame 0xF8), reversing their declaration order, spE0 first in declaration order (this order matches the target's address ordering), long long[8] arrays (frame 0x100). Mismatch besides frame: the target's loads of the D_80114540 and D_8011A630 pointers and the sequence around the do-while. Next step: find what takes the extra 0x20 below the locals (try declaring sp50/sp98 as a union with a long long for 8-byte alignment and a one-element pad, or check whether the target has a 16-byte outgoing area that m2c dropped).",
+  "by": "claude-haiku-179",
+  "created_at": 1798054623.837356,
+  "score_before": 7454,
+  "score_after": 7454,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1cb1d3482f1e036c8c8272510dba589994f3152d7ad984d3d163fd58ab3ff17a"
+ },
+ {
+  "function": "func_8000A570",
+  "text": "Profile probe: this saved C scores 3508 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 6912 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288551.5029068,
+  "score_before": 6912,
+  "score_after": 3508,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1cb1d3482f1e036c8c8272510dba589994f3152d7ad984d3d163fd58ab3ff17a"
+ },
+ {
+  "function": "func_8000A570",
+  "text": "Profile probe: this saved C scores 2629 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4799 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305128.3742871,
+  "score_before": 4799,
+  "score_after": 2629,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1cb1d3482f1e036c8c8272510dba589994f3152d7ad984d3d163fd58ab3ff17a"
+ },
+ {
+  "function": "func_8000A570",
+  "text": "Correctness warning: saved draft omits target first graphics command 0xBC002C06, writes matrix pointer via stale temp_v0 instead of current display pointer, and writes next entry rather than current entry after pointer advance. Target loads s4 from uninitialized stack slot but uses it on D_8011A630==0xff path after assignment; global mode can change across calls, so model this control flow carefully. Bounded narrow_widening yielded 2529 vs saved 2629 but retained these issues; not submitted.",
+  "by": "manual-a774b1689c934271",
+  "created_at": 1798345286.953237,
+  "score_before": 4799,
+  "score_after": 4799
+ },
+ {
+  "function": "func_8000A570",
+  "text": "Generic display-list command routing and fixed-matrix scheduling only. Typed real 64-byte aligned matrices, 8-byte command rows, 20-byte segment table and 28-byte transform rows restored all three native command-pair writes and exact SDK arithmetic types. Active IDO 5.3 -O2 -mips1 verified 3907 with address projection at batch entry, 4497 with node mode snapshot, 6672 with guarded cached-matrix fallback; explicit shared global pointer variables/post-increment produce 9207/8961. Historical saved 2629 reproduces at -O3 and scores 2774 under active -O2. Direct relocations find selector writes only in initialization 80008858 and 80025530 setup, not the matrix helper chain; aliased or asynchronous writes are unverified. Preserve per-entry mode rereads and avoid inheriting the draft uninitialized cached matrix pointer. All variants diagnostic only, no profile or source change.",
+  "by": "manual-347b6e8fcc0b4de2",
+  "created_at": 1798355418.815893,
+  "score_before": 4799,
+  "score_after": 4799
+ },
+ {
+  "function": "func_8000A570",
+  "text": "R239 isolated native display command effect under active IDO 5.3 -O2 -mips1. Canonical 2629 rechecked. Immediately after preserving the old cursor and advancing the shared cursor by eight, restore unsigned command word 0xBC002C06 at old cursor +0, before the existing address-conversion call and old cursor +4 write. Native store is 8000A618. This isolated fix scores 3337, with fewer register differences (35 vs 55) but more schedule differences. The remaining matrix and cursor defects, capacity, and ABI assumptions are inherited. No source/profile change.",
+  "by": "manual-d52998201b924bb3",
+  "created_at": 1798515463.445381,
+  "score_before": 4799,
+  "score_after": 4799
  }
 ]
