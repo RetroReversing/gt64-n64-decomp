@@ -6422,15 +6422,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b627bb5345cd101b21446b761371b8717419ef4811da8aacc65f2cae890a2f7d"
  },
  {
-  "function": "func_8001A568",
-  "text": "Profile probe: this saved C scores 1116 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 13649 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950170.4728708,
-  "score_before": 13649,
-  "score_after": 1116,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
- },
- {
   "function": "func_80027DE0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5454 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 18304 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11457,14 +11448,6 @@
   "score_after": 25535
  },
  {
-  "function": "func_8001A568",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 1716 (94.8%), not exact. Remaining: frame 0x58 in target versus 0x48 in the draft (sp54 stored at 0x54 in target, 0x44 here; sp50 is stored as a word at 0x50 in target, as a halfword at 0x34 here, so sp50 should be declared s32 and assigned from the s16 var_t0_2 through a s32 temp). String literals: the target loads \"%d\"/\"/%-2d\"/\"k %2d\"/\"l %2d\" from D_800AA960-style .rodata addresses, the draft uses ?.rodata; the literals themselves are fine. Also one extra 'b .Lac' in the target (the if/else-if on D_8015FD8E reads D_8015FD8E as lhu through a separate lui). Next step: declare sp50 as s32 and the sp54 result as s32 local set before the call, then compile under ido-5.3 -mips1.",
-  "by": "claude-haiku-178",
-  "created_at": 1798056363.939744,
-  "score_before": 13649,
-  "score_after": 13649
- },
- {
   "function": "func_8003DCA8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started: no edits made. Handoff probe: saved C scores 9987 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. The saved C is m2c output with type errors that need fixing before it is meaningful: unksp2E is used as a pointer and an index (sp28 = (u16 *) unksp2E; func_80042BAC(unksp2E, ...)), the -M2C_FIELD(...) unary minus on an f64 field, and the temp_a2 = (sp3A*0x16) + &D_8015FD98 pointer arithmetic on a u16 pointer. Start by making those types consistent, then compile under the -mips1 profile.",
   "by": "claude-haiku-178",
@@ -12788,15 +12771,6 @@
   "score_before": 17367,
   "score_after": 17367,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:82561e4b766f56778315b7a4212185ddbf7bf2af27e5f0095bf6db75af2540b9"
- },
- {
-  "function": "func_8001A568",
-  "text": "Move-on reason: the target matches the -O2 -mips1 profile (ido-5.3). Under it, try_compiler scores 1472 (95.5%) for: the handoff's s16 var_t0_2 changed to s32, sp50 = var_t0_2, and sp38 as s32[4] passed as sp38 to func_80021A58/func_8000CD84 (the nested `if (D_80093790 != 0/1/2)` form, not the reordered `== 0` chain, which scored 7547). Frame now matches 0x58 with that variant. Still differing: sp50 is stored at 0x34 (target 0x50) and sp48 at 0x4c (target 0x48), plus a register swap around the D_8015FD8E test (target keeps the lui $v1, ours uses $a0) and a missing `b .Lac` jump. Adding s32 sp48[2] moves the frame to 0x60, so do not use that. Own profile (ido-7.1 -O2 -mips2) gives 14130 for the same source, not better than the saved 13649. Next step: under -mips1, change the sp50 declaration order (declare sp50 before sp48 or after sp38) so it lands at 0x50, then judge the D_8015FD8E branch as `if (D_8015FD8E != 0) { if (temp_a2 == 1) ... }` to get the b .Lac jump.",
-  "by": "claude-haiku-179",
-  "created_at": 1798059566.444136,
-  "score_before": 13649,
-  "score_after": 13649,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
  },
  {
   "function": "func_80032874",
@@ -19115,15 +19089,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0423bf4a13be1c175a8bf1e71b8087539957a889365dbce8f382eba70ab4deec"
  },
  {
-  "function": "func_8001A568",
-  "text": "Profile probe: this saved C scores 1716 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 13649 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127612.23859,
-  "score_before": 13649,
-  "score_after": 1716,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
- },
- {
   "function": "func_80021308",
   "text": "Profile probe: this saved C scores 10021 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 21739 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22845,15 +22810,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a9ce8c5b087fe866cb06084a96eef18177ec471cb1e75ed74bf039013ca1dfba"
  },
  {
-  "function": "func_8001A568",
-  "text": "Profile probe: this saved C scores 1715 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 13649 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288597.370085,
-  "score_before": 13649,
-  "score_after": 1715,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
- },
- {
   "function": "func_801B7288",
   "text": "Profile probe: this saved C scores 15160 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 27985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -26018,15 +25974,6 @@
   "score_before": 25731,
   "score_after": 17865,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d1ed124812caf0b48dae2e71d295f82708291749fdc18288d1ba5705d6a9daa7"
- },
- {
-  "function": "func_8001A568",
-  "text": "Profile probe: this saved C scores 2092 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 12922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305417.134589,
-  "score_before": 12922,
-  "score_after": 2092,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
  },
  {
   "function": "func_8001F5C8",
@@ -30865,14 +30812,6 @@
   "score_after": 207
  },
  {
-  "function": "func_8001A568",
-  "text": "Corrected target state dispatch 0\u2192^, 1\u2192k, 2\u2192l, default skip, plus genuine 8-byte sprintf and 16-byte time buffers and removal of unused pad, yields diagnostic 697 vs saved 904 under IDO 5.3 -O2 -mips1; source /tmp/gt64-8001A568-corrected.c. Not saved: inherited f32 coordinate + constants converted to s32 has no proven finite/range domain. Saved 904 also uses reversed dispatch and undersized s32 buffers. 8001B090 sibling establishes format bounds (<=8 and <=13 including NUL).",
-  "by": "manual-10b0656f80044196",
-  "created_at": 1798355411.052177,
-  "score_before": 904,
-  "score_after": 904
- },
- {
   "function": "func_8003BD2C",
   "text": "Fresh active IDO 5.3 -O2 -mips1 247\u2192140, app attempt 395136999940, 97/97 instructions. A real object alias with mesh index initialized through it scored 200. Putting offset and both typed cursor initializations in the for initializer and all three advances in its increment scored 187. Combined form restores exact frame and all stack offsets and registers, leaving only the scheduling of move a0 and three outgoing f32* stack stores around guMtxXFML. Target moves a0 first and stores z output pointer in call delay slot; candidate stages z/y/x stores first and moves a0 in delay slot. Layout evidence: input table D_80093380 spans 0x120 bytes (six 0x30 rows); the two known mesh-index writers both use the 16-element D_80093780 mapping whose values are 0..5. Loop copies four 12-byte input rows into four 24-byte f64 output rows. Keep naturally aligned full 64-byte SDK matrix and all three outputs. Output record ties 247 in original and 140 with combination, nested output scopes 253 moving the matrix off +0x60, destination-first 647, matrix pointer aliases tie 140, explicit output address locals 150, and staged input floats 1050. No profile or operation changes.",
   "by": "manual-8027f19b46ea4425",
@@ -33892,14 +33831,6 @@
   "score_after": 6452
  },
  {
-  "function": "func_8001A568",
-  "text": "R147 active IDO 5.3 -O2 -mips1 canonical 904. Prior corrected switch and 8/16-byte buffers, with actual CD84/CF80/21A58/14660/15728/157A8 declarations and D_800DB5D4 pointer, score 697 if all text operands use native linked symbols. Native order: D_800AA954 first format, D_800AA958/D_800AA95C graphics inputs, then format pairs at D_800AA960/D_800AA968, D_800AA970/D_800AA978, D_800AA980/D_800AA988 for dispatch 0/1/2. Use pointer-to-target-word conversion where the recorded 8000CF80 or 80021A58 interfaces have s32 address lanes. Keep ordinal signed/float reads and renderer calls. Real combined text buffer pair also 697; a block-local 16-byte time buffer immediately around the final formatter/draw improves corrected diagnostic to 696. Verified maximum output sizes including NUL are 8 for marker buffer, 13 for full u32 formatted time, 10 for fixed zero time. Both direct callers are reached through same sole 80013DC4\u21928001A438\u21928001A484\u21928001A514\u21928001AA90 chain; 8001AEF8/8001AF4C preserve return to this family. Six constructor writes at owner+0x12C are four 0.0f and two 104.0f. No nonstack direct +0x12C write in 66 reachable direct callees. Indirect alias closure before f32-to-s32 conversion remains unresolved, so diagnostic only. All candidate text symbols opaque, no source or profile saved.",
-  "by": "manual-3082c42bb458406b",
-  "created_at": 1798383045.477969,
-  "score_before": 904,
-  "score_after": 904
- },
- {
   "function": "func_80028A78",
   "text": "R166 active IDO 5.3 -O2 -mips1 canonical 505 reproduced. Prior 725\u2192505 source change restored +0xA before +0xC stores. Verified ABI-only 435, saved privately at /tmp/gt64-80028A78-r166.tLfsJB/abi.c, retains exact field expressions and native memory/call order. Uses 80031B90 void*(s16), 80026DEC void(void**,s32), 800276E4 s32(void*), canonical MotionInput*/MotionPhysics* formals for 80028604, and matched 80032338 void(void*,f32) and 8003D84C void(u8,f32). Native speed load, node-halfword load and speed store stated explicitly 540. Captured owner slot with all reloads 4630. The 435 reduces register rows 77\u219263 with frame 0x30 and the same two operand rows and extra andi for a defined low-five count. 80028894 is the mapped zero-argument callback publisher and 31B90 clamps its own 8\u00d70x3F0 bank index. The separate D_80162758 owner index and callback lifetime were not fully audited. Diagnostic only. No source/profile change.",
   "by": "manual-7cbf30ae87784780",
@@ -36094,15 +36025,6 @@
   "created_at": 1798393812.068318,
   "score_before": 4332,
   "score_after": 4332
- },
- {
-  "function": "func_8001A568",
-  "text": "R228 official 904 to 697, attempt 395137000074, IDO5.3 -O2 -mips1. Restore native 0/1/2 dispatch and default skip, symbolic linked format/text addresses, actual 8-byte marker and 16-byte time buffers, and matched helper declarations. Full emitted diff preserves branch case values, format/call and FP operation order; native signed-half progress clamps to 0..32767 before +1, making formatted marker at most 8 bytes including NUL; time output at most 13 bytes in 16. Native six constructors write owner+0x12C as 0 or104 and 66 reachable direct callees have no nonstack write, but indirect alias/lifetime closure for inherited f32-to-s32 conversions remains unproved. Remaining frame 0x60 vs target 0x58, two missing branches and register/stack allocation. No profile change or synthetic scaffolding.",
-  "by": "manual-24b2d52d14e54ca9",
-  "created_at": 1798393889.437765,
-  "score_before": 904,
-  "score_after": 697,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
  },
  {
   "function": "func_8001728C",
@@ -38514,15 +38436,6 @@
   "score_before": 10,
   "score_after": 6,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0ce382836eecbd95e70133756367d2013fac0dd81686ddd5cada5c786fb1853"
- },
- {
-  "function": "func_8001A568",
-  "text": "Use the actual word-sized clamped progress local for the three existing locale formatter integer arguments. The native signed +0x150 load and zero clamp feed a word spill across 80014660. Active IDO 5.3 O2 MIPS1 improves 697 to 317. Only two of 328 linked words change, from the local SH/LH at sp+0x3C to SW/LW at sp+0x58. The target uses SW/LW at sp+0x50. All calls, addresses and other linked words are unchanged. All signed halfword inputs produce the same clamped count plus one, in 1..32768. Existing owner and floating conversion domains and frame residual are inherited.",
-  "by": "manual-0bde5e6e278542e4",
-  "created_at": 1798548065.690978,
-  "score_before": 697,
-  "score_after": 317,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
  },
  {
   "function": "func_801B6540",
@@ -42923,5 +42836,92 @@
   "score_before": 10320,
   "score_after": 8425,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02827c19a6912211989fae8dc83197ac2c79b396a9d9f605c85580cf3d2d440f"
+ },
+ {
+  "function": "func_8001A568",
+  "text": "Profile probe: this saved C scores 1116 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 13649 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950170.4728708,
+  "score_before": 13649,
+  "score_after": 1116,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
+ },
+ {
+  "function": "func_8001A568",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C scores 1716 (94.8%), not exact. Remaining: frame 0x58 in target versus 0x48 in the draft (sp54 stored at 0x54 in target, 0x44 here; sp50 is stored as a word at 0x50 in target, as a halfword at 0x34 here, so sp50 should be declared s32 and assigned from the s16 var_t0_2 through a s32 temp). String literals: the target loads \"%d\"/\"/%-2d\"/\"k %2d\"/\"l %2d\" from D_800AA960-style .rodata addresses, the draft uses ?.rodata; the literals themselves are fine. Also one extra 'b .Lac' in the target (the if/else-if on D_8015FD8E reads D_8015FD8E as lhu through a separate lui). Next step: declare sp50 as s32 and the sp54 result as s32 local set before the call, then compile under ido-5.3 -mips1.",
+  "by": "claude-haiku-178",
+  "created_at": 1798056363.939744,
+  "score_before": 13649,
+  "score_after": 13649
+ },
+ {
+  "function": "func_8001A568",
+  "text": "Move-on reason: the target matches the -O2 -mips1 profile (ido-5.3). Under it, try_compiler scores 1472 (95.5%) for: the handoff's s16 var_t0_2 changed to s32, sp50 = var_t0_2, and sp38 as s32[4] passed as sp38 to func_80021A58/func_8000CD84 (the nested `if (D_80093790 != 0/1/2)` form, not the reordered `== 0` chain, which scored 7547). Frame now matches 0x58 with that variant. Still differing: sp50 is stored at 0x34 (target 0x50) and sp48 at 0x4c (target 0x48), plus a register swap around the D_8015FD8E test (target keeps the lui $v1, ours uses $a0) and a missing `b .Lac` jump. Adding s32 sp48[2] moves the frame to 0x60, so do not use that. Own profile (ido-7.1 -O2 -mips2) gives 14130 for the same source, not better than the saved 13649. Next step: under -mips1, change the sp50 declaration order (declare sp50 before sp48 or after sp38) so it lands at 0x50, then judge the D_8015FD8E branch as `if (D_8015FD8E != 0) { if (temp_a2 == 1) ... }` to get the b .Lac jump.",
+  "by": "claude-haiku-179",
+  "created_at": 1798059566.444136,
+  "score_before": 13649,
+  "score_after": 13649,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
+ },
+ {
+  "function": "func_8001A568",
+  "text": "Profile probe: this saved C scores 1716 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 13649 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127612.23859,
+  "score_before": 13649,
+  "score_after": 1716,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
+ },
+ {
+  "function": "func_8001A568",
+  "text": "Profile probe: this saved C scores 1715 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 13649 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288597.370085,
+  "score_before": 13649,
+  "score_after": 1715,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
+ },
+ {
+  "function": "func_8001A568",
+  "text": "Profile probe: this saved C scores 2092 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 12922 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305417.134589,
+  "score_before": 12922,
+  "score_after": 2092,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
+ },
+ {
+  "function": "func_8001A568",
+  "text": "Corrected target state dispatch 0\u2192^, 1\u2192k, 2\u2192l, default skip, plus genuine 8-byte sprintf and 16-byte time buffers and removal of unused pad, yields diagnostic 697 vs saved 904 under IDO 5.3 -O2 -mips1; source /tmp/gt64-8001A568-corrected.c. Not saved: inherited f32 coordinate + constants converted to s32 has no proven finite/range domain. Saved 904 also uses reversed dispatch and undersized s32 buffers. 8001B090 sibling establishes format bounds (<=8 and <=13 including NUL).",
+  "by": "manual-10b0656f80044196",
+  "created_at": 1798355411.052177,
+  "score_before": 904,
+  "score_after": 904
+ },
+ {
+  "function": "func_8001A568",
+  "text": "R147 active IDO 5.3 -O2 -mips1 canonical 904. Prior corrected switch and 8/16-byte buffers, with actual CD84/CF80/21A58/14660/15728/157A8 declarations and D_800DB5D4 pointer, score 697 if all text operands use native linked symbols. Native order: D_800AA954 first format, D_800AA958/D_800AA95C graphics inputs, then format pairs at D_800AA960/D_800AA968, D_800AA970/D_800AA978, D_800AA980/D_800AA988 for dispatch 0/1/2. Use pointer-to-target-word conversion where the recorded 8000CF80 or 80021A58 interfaces have s32 address lanes. Keep ordinal signed/float reads and renderer calls. Real combined text buffer pair also 697; a block-local 16-byte time buffer immediately around the final formatter/draw improves corrected diagnostic to 696. Verified maximum output sizes including NUL are 8 for marker buffer, 13 for full u32 formatted time, 10 for fixed zero time. Both direct callers are reached through same sole 80013DC4\u21928001A438\u21928001A484\u21928001A514\u21928001AA90 chain; 8001AEF8/8001AF4C preserve return to this family. Six constructor writes at owner+0x12C are four 0.0f and two 104.0f. No nonstack direct +0x12C write in 66 reachable direct callees. Indirect alias closure before f32-to-s32 conversion remains unresolved, so diagnostic only. All candidate text symbols opaque, no source or profile saved.",
+  "by": "manual-3082c42bb458406b",
+  "created_at": 1798383045.477969,
+  "score_before": 904,
+  "score_after": 904
+ },
+ {
+  "function": "func_8001A568",
+  "text": "R228 official 904 to 697, attempt 395137000074, IDO5.3 -O2 -mips1. Restore native 0/1/2 dispatch and default skip, symbolic linked format/text addresses, actual 8-byte marker and 16-byte time buffers, and matched helper declarations. Full emitted diff preserves branch case values, format/call and FP operation order; native signed-half progress clamps to 0..32767 before +1, making formatted marker at most 8 bytes including NUL; time output at most 13 bytes in 16. Native six constructors write owner+0x12C as 0 or104 and 66 reachable direct callees have no nonstack write, but indirect alias/lifetime closure for inherited f32-to-s32 conversions remains unproved. Remaining frame 0x60 vs target 0x58, two missing branches and register/stack allocation. No profile change or synthetic scaffolding.",
+  "by": "manual-24b2d52d14e54ca9",
+  "created_at": 1798393889.437765,
+  "score_before": 904,
+  "score_after": 697,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
+ },
+ {
+  "function": "func_8001A568",
+  "text": "Use the actual word-sized clamped progress local for the three existing locale formatter integer arguments. The native signed +0x150 load and zero clamp feed a word spill across 80014660. Active IDO 5.3 O2 MIPS1 improves 697 to 317. Only two of 328 linked words change, from the local SH/LH at sp+0x3C to SW/LW at sp+0x58. The target uses SW/LW at sp+0x50. All calls, addresses and other linked words are unchanged. All signed halfword inputs produce the same clamped count plus one, in 1..32768. Existing owner and floating conversion domains and frame residual are inherited.",
+  "by": "manual-0bde5e6e278542e4",
+  "created_at": 1798548065.690978,
+  "score_before": 697,
+  "score_after": 317,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
  }
 ]

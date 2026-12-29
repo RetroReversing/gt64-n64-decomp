@@ -142142,6 +142142,92 @@
    "vram": 2147772612,
    "unit": "local_source_395136992276",
    "mode": "rom"
+  },
+  "func_8001A568": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "04046db7509222d4da3dff6c4d00d6b8f58597afeb816b0e722bc474f9c40f19",
+   "recorded_at": 1798562904.990904,
+   "attempt_id": 395137000727,
+   "source_sha256": "8d9a91aec3844ec227b147bcc41bb23d3e258ccf111cc8822c7a7be60f4447f0",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "f99d14556dd1c1a4379907ff09cd3d3679510d9d4948fb674bebbcf5de47b263",
+   "relocations_sha256": "24f12813569ee6213ac51185eced8789c88f448c21f09626dfaa87ed6ffa9357",
+   "vram": 2147591528,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -143755,7 +143841,8 @@
   "4efdad9660d956d63a2d1c85e40387cac7e19abd81cca6477d3fd19f694f6a30": "void func_800259FC(s32);\nvoid func_80025AC8(s32);\nextern u16 D_80161F68[384];\nextern u16 D_80162668;\nextern u16 D_8016266A;\n\nvoid func_80025B38(s32 arg0, s32 arg1) {\n    s32 i;\n    s32 id1;\n    s32 id2;\n    u8 flags[0x100];\n    u16 *p1;\n    u16 *p2;\n\n    if (arg0 != arg1) {\n        p1 = &D_80161F68[arg1];\n        p2 = &D_80161F68[arg0];\n        for (i = 0; i < D_80162668 + D_8016266A + 1; i++) {\n            id1 = *p1++;\n            id2 = *p2++;\n            flags[id1] = 0;\n            flags[id2] = 0;\n        }\n        p1 = &D_80161F68[arg1];\n        p2 = &D_80161F68[arg0];\n        for (i = 0; i < D_80162668 + D_8016266A + 1; i++) {\n            id1 = *p1++;\n            id2 = *p2++;\n            flags[id1] += 2;\n            flags[id2] += 1;\n        }\n        p1 = &D_80161F68[arg1];\n        for (i = 0; i < D_80162668 + D_8016266A + 1; i++) {\n            id1 = *p1++;\n            if (flags[id1] == 2) {\n                func_80025AC8(id1);\n            }\n        }\n        p2 = &D_80161F68[arg0];\n        for (i = 0; i < D_80162668 + D_8016266A + 1; i++) {\n            id2 = *p2++;\n            if (flags[id2] == 1) {\n                func_800259FC(id2);\n            }\n        }\n    }\n}\n",
   "f2b3739e3ef2837dba8dcd8f271500153d9f6fb65b640cc41ffb0cfad1d930de": "typedef struct {\n    u8 pad00[0x8];\n    f64 x;\n    u8 pad10[0x8];\n    f64 z;\n    u8 pad20[0x8];\n} TrackNode;\n\nextern TrackNode *D_80114580;\nextern u16 D_80114588;\n\ns16 func_800201F8(s16 *arg0, f64 arg2, f64 arg3) {\n    s16 best;\n    s16 idx;\n    s32 dir;\n    s32 i;\n    f64 bestd;\n    f64 cur_d;\n    f64 dx;\n    f64 dz;\n\n    best = -1;\n    if (D_80114580 != NULL) {\n        best = *arg0;\n        dx = D_80114580[best].x - arg2;\n        dir = 0;\n        dz = D_80114580[best].z - arg3;\n        cur_d = dx * dx + dz * dz;\n\n        idx = best;\n        bestd = 4294967296.0;\n        for (i = 0; i < 7; i++) {\n            idx++;\n            if (idx > D_80114588) {\n                idx = 0;\n            }\n            dx = D_80114580[idx].x - arg2;\n            dz = D_80114580[idx].z - arg3;\n            if (dx * dx + dz * dz < bestd) {\n                bestd = dx * dx + dz * dz;\n                dir = 1;\n            }\n        }\n\n        idx = best;\n        for (i = 0; i < 7; i++) {\n            idx--;\n            if (idx < 0) {\n                idx = D_80114588;\n            }\n            dx = D_80114580[idx].x - arg2;\n            dz = D_80114580[idx].z - arg3;\n            if (dx * dx + dz * dz < bestd) {\n                bestd = dx * dx + dz * dz;\n                dir = -1;\n            }\n        }\n\n        if (bestd < cur_d) {\n            best += dir;\n            if (best < 0) {\n                best = D_80114588;\n            } else if (best > D_80114588) {\n                best = 0;\n            }\n            *arg0 = best;\n        }\n    }\n    return best;\n}\n",
   "181a74ca3b9d50612c19b7c63722bc821b7ff9140ea8aca419ddf67d1fba98ed": "typedef struct ScoreScene {\n    void (*callback)(void);\n    u8 pad04[8];\n    struct ScoreScene *child;\n    u8 pad10[0xC];\n    s32 timer;\n    u8 pad20[2];\n    u16 index;\n    u8 pad24[0xFD];\n    u8 flags121;\n    u8 pad122[0xE];\n    s32 score;\n    u8 pad134[0x14];\n    u32 *score_table;\n    u8 pad14C[4];\n    s16 pending;\n    u8 pad152[0x12];\n    f32 angle;\n    f32 scale;\n    s16 size;\n} ScoreScene;\n\nextern ScoreScene *D_800DB5D0;\nextern ScoreScene *D_800DB5D4;\nextern s16 D_8015FC30;\nextern u32 D_8015FC48;\n\ns16 func_80014524(s32);\nvoid *func_800015C0(s32, u32, s32);\nvoid func_800147FC(s16);\ns32 func_80015548(void);\nvoid func_80015940(void);\nvoid func_80021A58(s32, s32);\nvoid func_8000CD84(const char *, s32, s32, u16, s16);\ns16 func_80042480(s16, s16, s16);\ns16 func_800434D8(s16);\ns32 func_80044734(u16, s16);\nvoid func_800227E4(void);\nvoid func_80018B90(void);\n\nvoid func_800189C4(void) {\n    s32 result;\n    u32 *times;\n\n    D_800DB5D4 = D_800DB5D0->child;\n    result = func_80014524(1);\n    if (result >= 0) {\n        times = &D_800DB5D0->score_table[result & 0x1F];\n        D_8015FC48 = *times / 10U;\n        func_800015C0((s32)func_800227E4, 0x1801, 1);\n    }\n    if (D_800DB5D0->pending > 0) {\n        s32 index;\n\n        (D_800DB5D4->child)->flags121 |= D_800DB5D0->index;\n        D_8015FC30 &= ~D_800DB5D0->index;\n        D_800DB5D0->timer = 0xEA60;\n        D_800DB5D0->angle = 180.0f;\n        D_800DB5D0->size = 0x40;\n        D_800DB5D0->scale = 64.0f;\n        index = D_800DB5D0->index - 1;\n        func_800434D8((s16)index);\n        func_80044734(1, (s16)index);\n        func_80015940();\n        func_80042480(4, 0xB, 0x80);\n        D_800DB5D0->callback = func_80018B90;\n    } else {\n        char text[16];\n\n        func_800147FC(-1);\n        func_80021A58(D_800DB5D0->score / 10, (s32)text);\n        func_8000CD84(text, 0x20, 0xC0, 7, 3);\n    }\n    func_80015548();\n}\n",
-  "95f5d4513f921be86613bae25780e90275b24b7c8d115958f4b8e651cdda0ca8": "typedef struct Channel {\n    u32 pos;\n    u8 pad4[0xC];\n    u32 start;\n    u8 pad14[0x1C];\n    f32 attackRate;\n    f32 decayRate;\n    f32 releaseRate;\n    u8 pad3C[0xB9];\n    u8 speed;\n    u8 attackStart;\n    u8 attackEnd;\n    u8 sustainLevel;\n    u8 state;\n    u8 vol;\n    u8 count;\n    u8 attackLen;\n    u8 decayLen;\n    u8 releaseLen;\n    u8 padFF[5];\n    u32 endPos;\n    u8 releaseStart;\n} Channel;\n\n\nvoid func_800468C4(Channel *ch) {\n    u32 step;\n    f32 f;\n\n    if (ch->state == 0) {\n        return;\n    }\n    if ((ch->pos >= ch->endPos) && (ch->state < 4)) {\n        ch->state = 4;\n        ch->count = 1;\n        ch->releaseStart = ch->vol;\n    }\n    if (--ch->count == 0) {\n        ch->count = ch->speed;\n        switch (ch->state) {\n        case 1:\n            step = (u32)(ch->pos - ch->start) >> 8; step /= ch->speed;\n            if (step < ch->attackLen) {\n                f = (f32)(ch->attackEnd - ch->attackStart);\n                f *= ch->attackRate;\n                f *= (f32)step;\n                ch->vol = (u8)(s32)((f32)ch->attackStart + f);\n                return;\n            }\n            ch->state = ch->state + 1;\n            ch->vol = ch->attackEnd;\n            return;\n        case 2:\n            step = ((u32)(ch->pos - ch->start) >> 8) - ch->attackLen; step /= ch->speed;\n            if (step < ch->decayLen) {\n                f = (f32)(ch->sustainLevel - ch->attackEnd);\n                f *= ch->decayRate;\n                f *= (f32)step;\n                ch->vol = (u8)(s32)((f32)ch->attackEnd + f);\n                return;\n            }\n            ch->state = ch->state + 1;\n            ch->vol = ch->sustainLevel;\n            return;\n        case 3:\n            break;\n        case 4:\n            step = (u32)(ch->pos - ch->endPos) >> 8; step /= ch->speed;\n            if (step < ch->releaseLen) {\n                f = (f32)ch->releaseStart;\n                f *= ch->releaseRate;\n                f *= (f32)step;\n                ch->vol = (u8)(s32)((f32)ch->releaseStart - f);\n                return;\n            }\n            ch->state = ch->state + 1;\n            ch->vol = 0;\n            break;\n        }\n    }\n}\n"
+  "95f5d4513f921be86613bae25780e90275b24b7c8d115958f4b8e651cdda0ca8": "typedef struct Channel {\n    u32 pos;\n    u8 pad4[0xC];\n    u32 start;\n    u8 pad14[0x1C];\n    f32 attackRate;\n    f32 decayRate;\n    f32 releaseRate;\n    u8 pad3C[0xB9];\n    u8 speed;\n    u8 attackStart;\n    u8 attackEnd;\n    u8 sustainLevel;\n    u8 state;\n    u8 vol;\n    u8 count;\n    u8 attackLen;\n    u8 decayLen;\n    u8 releaseLen;\n    u8 padFF[5];\n    u32 endPos;\n    u8 releaseStart;\n} Channel;\n\n\nvoid func_800468C4(Channel *ch) {\n    u32 step;\n    f32 f;\n\n    if (ch->state == 0) {\n        return;\n    }\n    if ((ch->pos >= ch->endPos) && (ch->state < 4)) {\n        ch->state = 4;\n        ch->count = 1;\n        ch->releaseStart = ch->vol;\n    }\n    if (--ch->count == 0) {\n        ch->count = ch->speed;\n        switch (ch->state) {\n        case 1:\n            step = (u32)(ch->pos - ch->start) >> 8; step /= ch->speed;\n            if (step < ch->attackLen) {\n                f = (f32)(ch->attackEnd - ch->attackStart);\n                f *= ch->attackRate;\n                f *= (f32)step;\n                ch->vol = (u8)(s32)((f32)ch->attackStart + f);\n                return;\n            }\n            ch->state = ch->state + 1;\n            ch->vol = ch->attackEnd;\n            return;\n        case 2:\n            step = ((u32)(ch->pos - ch->start) >> 8) - ch->attackLen; step /= ch->speed;\n            if (step < ch->decayLen) {\n                f = (f32)(ch->sustainLevel - ch->attackEnd);\n                f *= ch->decayRate;\n                f *= (f32)step;\n                ch->vol = (u8)(s32)((f32)ch->attackEnd + f);\n                return;\n            }\n            ch->state = ch->state + 1;\n            ch->vol = ch->sustainLevel;\n            return;\n        case 3:\n            break;\n        case 4:\n            step = (u32)(ch->pos - ch->endPos) >> 8; step /= ch->speed;\n            if (step < ch->releaseLen) {\n                f = (f32)ch->releaseStart;\n                f *= ch->releaseRate;\n                f *= (f32)step;\n                ch->vol = (u8)(s32)((f32)ch->releaseStart - f);\n                return;\n            }\n            ch->state = ch->state + 1;\n            ch->vol = 0;\n            break;\n        }\n    }\n}\n",
+  "8d9a91aec3844ec227b147bcc41bb23d3e258ccf111cc8822c7a7be60f4447f0": "extern u16 D_80093790;\nextern u8 *D_800DB5D0;\nextern u8 *D_800DB5D4;\nextern s16 D_8015FC34;\nvoid func_80015728(void);\nvoid func_80021A58(s32, s32);\nvoid func_8000CD84(const char *, s32, s32, u16, s16);\nvoid func_8000CF80(s32, s32, s32, u16, s16);\nvoid func_80014660(s16);\nvoid func_800157A8(s32, s32);\nint sprintf(char *, const char *, ...);\nextern char D_800AA954[], D_800AA958[], D_800AA95C[], D_800AA960[], D_800AA968[], D_800AA970[], D_800AA978[], D_800AA980[], D_800AA988[];\nextern u16 D_8015FD8E;\nextern s16 D_8016090E;\n\ntypedef struct {\n    char pad0[0x22];\n    u16 m22;\n    char pad24[0x108];\n    f32 m12C;\n    s32 m130;\n    char pad134[0x1C];\n    s16 m150;\n    char pad152[0x10];\n    s16 m162;\n} Rec_func_8001A568_D_800DB5D0;\ntypedef struct {\n    char pad0[0x16A];\n    u16 m16A;\n    char pad16C[0x4];\n    s32 m170;\n} Rec_func_8001A568_D_800DB5D4;\n\ns32 func_8001A568(void) {\n    s32 sp54;\n    s32 sp50;\n    char sp48[8];\n    char sp38[16];\n\n    sp54 = 0;\n    func_80015728();\n    if ((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m150) < D_8015FC34) {\n        func_800157A8((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m22) - 1, (((Rec_func_8001A568_D_800DB5D4 *) D_800DB5D4)->m16A));\n        if ((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m162) == 1) {\n            D_8016090E = (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m150);\n        }\n        sprintf(sp48, D_800AA954, (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m162));\n        if (1 == (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m162)) {\n            sp50 = 8;\n        } else {\n            sp50 = 9;\n        }\n        if ((D_8015FD8E != 0) && (1 == (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m162))) {\n            (((Rec_func_8001A568_D_800DB5D4 *) D_800DB5D4)->m170) &= ~0x200;\n        } else if (D_8015FD8E != 0) {\n            (((Rec_func_8001A568_D_800DB5D4 *) D_800DB5D4)->m170) |= 0x200;\n        }\n        func_8000CD84(sp48, 0x110, (s32) ((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C) + 18.0f), 3, sp50);\n        func_8000CF80((s32) D_800AA958, 0x118, (s32) ((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C) + 18.0f), 3, 9);\n        func_8000CF80((s32) D_800AA95C, 0x102, (s32) ((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C) + 24.0f), 0, 0);\n        sp50 = (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m150);\n        if (sp50 < 0) {\n            sp50 = 0;\n        }\n        func_80014660(-1);\n        switch (D_80093790) {\n        case 0:\n            sprintf(sp48, D_800AA960, sp50 + 1);\n            func_8000CD84(sp48, 0x18, (s32) (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C + 96.0f), 0, 3);\n            sprintf(sp48, D_800AA968, D_8015FC34);\n            func_8000CD84(sp48, 0x40, (s32) (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C + 96.0f), 0, 6);\n            break;\n        case 1:\n            sprintf(sp48, D_800AA970, sp50 + 1);\n            func_8000CD84(sp48, 0x18, (s32) (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C + 96.0f), 0, 3);\n            sprintf(sp48, D_800AA978, D_8015FC34);\n            func_8000CD84(sp48, 0x46, (s32) (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C + 96.0f), 0, 6);\n            break;\n        case 2:\n            sprintf(sp48, D_800AA980, sp50 + 1);\n            func_8000CD84(sp48, 0x18, (s32) (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C + 96.0f), 0, 3);\n            sprintf(sp48, D_800AA988, D_8015FC34);\n            func_8000CD84(sp48, 0x4C, (s32) (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C + 96.0f), 0, 6);\n            break;\n        }\n        func_80021A58((s32) (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m130) / 10, (s32) sp38);\n        func_8000CD84(sp38, 0x20, (s32) ((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C) + 104.0f), 0, 0);\n    } else {\n        sp54 = 1;\n    }\n    return sp54;\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

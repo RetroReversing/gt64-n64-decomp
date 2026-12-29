@@ -1,5 +1,3 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 extern u16 D_80093790;
 extern u8 *D_800DB5D0;
 extern u8 *D_800DB5D4;
@@ -38,8 +36,6 @@ s32 func_8001A568(void) {
     s32 sp50;
     char sp48[8];
     char sp38[16];
-    s16 temp_a2;
-    s32 var_t0;
 
     sp54 = 0;
     func_80015728();
@@ -49,18 +45,17 @@ s32 func_8001A568(void) {
             D_8016090E = (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m150);
         }
         sprintf(sp48, D_800AA954, (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m162));
-        temp_a2 = (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m162);
-        var_t0 = 9;
-        if (temp_a2 == 1) {
-            var_t0 = 8;
+        if (1 == (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m162)) {
+            sp50 = 8;
+        } else {
+            sp50 = 9;
         }
-        if ((D_8015FD8E != 0) && (temp_a2 == 1)) {
+        if ((D_8015FD8E != 0) && (1 == (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m162))) {
             (((Rec_func_8001A568_D_800DB5D4 *) D_800DB5D4)->m170) &= ~0x200;
-        }
- else if (D_8015FD8E != 0) {
+        } else if (D_8015FD8E != 0) {
             (((Rec_func_8001A568_D_800DB5D4 *) D_800DB5D4)->m170) |= 0x200;
         }
-        func_8000CD84(sp48, 0x110, (s32) ((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C) + 18.0f), 3, var_t0);
+        func_8000CD84(sp48, 0x110, (s32) ((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C) + 18.0f), 3, sp50);
         func_8000CF80((s32) D_800AA958, 0x118, (s32) ((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C) + 18.0f), 3, 9);
         func_8000CF80((s32) D_800AA95C, 0x102, (s32) ((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C) + 24.0f), 0, 0);
         sp50 = (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m150);
@@ -90,8 +85,7 @@ s32 func_8001A568(void) {
         }
         func_80021A58((s32) (((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m130) / 10, (s32) sp38);
         func_8000CD84(sp38, 0x20, (s32) ((((Rec_func_8001A568_D_800DB5D0 *) D_800DB5D0)->m12C) + 104.0f), 0, 0);
-    }
- else {
+    } else {
         sp54 = 1;
     }
     return sp54;
