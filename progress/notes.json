@@ -1697,15 +1697,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:73da9796b31b4bf828a99beadf033e835615f91fe1832a28564c8de1f897c76c"
  },
  {
-  "function": "osMotorStart",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5803 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 9269 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739947.501865,
-  "score_before": 9269,
-  "score_after": 5803,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60a36d36bc5dd02d8baa0d094841dc232828da395fd2a1c4803a83679915f830"
- },
- {
   "function": "func_8003CABC",
   "text": "Profile probe: this saved C scores 8965 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 11710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -1893,15 +1884,6 @@
   "score_before": 2002,
   "score_after": 4920,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e9263b5af006c1da4f31e2b09c927d5536f59d895ff1678ab7f286fb96946714"
- },
- {
-  "function": "osMotorStart",
-  "text": "Profile probe: this saved C scores 2076 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 4906 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797793339.169198,
-  "score_before": 4906,
-  "score_after": 2076,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60a36d36bc5dd02d8baa0d094841dc232828da395fd2a1c4803a83679915f830"
  },
  {
   "function": "__osPackRamReadData",
@@ -5007,15 +4989,6 @@
   "score_before": 2828,
   "score_after": 163,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d1b2f7ccfdcedfa623be35cf921f6fa3cb62bc2950d4abcea0d9c8576fca9274"
- },
- {
-  "function": "osMotorStart",
-  "text": "Profile probe: this saved C scores 1800 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm (it is library code, and libultra's IDO builds used their own flags), 4905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950078.788904,
-  "score_before": 4905,
-  "score_after": 1800,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60a36d36bc5dd02d8baa0d094841dc232828da395fd2a1c4803a83679915f830"
  },
  {
   "function": "func_8002C7B4",
@@ -9222,14 +9195,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:098e6aef0282065b523f3badaa42b659e6a8df9adc3fba0a146bfd2e5e5795a3"
  },
  {
-  "function": "osMotorStart",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Draft at ido-7.1 -O1 -mips2 (try_compiler, diagnostic): 861 (90.5%). Under the project's -O2 profile it was not compiled here. Remaining differences at -O1 are register choice and spill slots: target spills p at 0x44($sp), i at 0x4c($sp), ret at 0x48($sp); its buf copy uses lwl/lwr 12-byte chunks with base $t6 and loads buf.b[2] at 0x1e($sp). The -O1 profile is not an exact match yet, so suggest() was refused. Next step: at -O1, swap the order of p and i updates in the do-while (i = i + 1 first, then p = p + 1) and re-try_compiler, looking at the spill-slot rows first. Only suggest the -O1 profile once a -O1 compile is exact.\n\n[Released without compiling it once; notes not checked by a compile.] At ido-7.1 -O1 -mips2 (compiler_experiments, diagnostic): current C 861; with the do-while body reordered to `p = p + 1; i = i + 1;` 850. Both still mismatch in register and spill-slot order (target spills p at 0x44, i at 0x4c, ret at 0x48, buf at 0x1c with lwl/lwr 12-byte chunk copy). The project's default -O2 profile was not compiled for this revision. suggest() was refused because no -O1 compile is exact. Next step: at -O1, keep the reorder (850) and try moving `ret = __osSiRawStartDma(0, ...)` below the second osRecvMesg (compile via compiler_experiments), then check the spill rows.",
-  "by": "claude-haiku-179",
-  "created_at": 1798049513.357727,
-  "score_before": 3440,
-  "score_after": 3440
- },
- {
   "function": "func_80041FA4",
   "text": "Best verified: score 3785 (59.3%), revision b10cc1d4\u2026 (sp48 scalar, sp60 s16*, two do-while loops over D_80199FF0 with +4 and +2 indexing, func_80044828 then goto loop_1). Structure is right. Differences: (1) frame: target 0x68 with sp48 at 0x48, sp60 at 0x60, saves s2..s6; mine is 0x60 (scalar sp48) or 0x70 (sp48[6]); the array form keeps the same score. (2) Global load order: target loads D_80199FF0 into $s2 first and D_80167580 into $s4; mine reverses them. Next step: keep sp48 as a 6-word array and drop 8 bytes of padding (check which saved regs are unused); then reorder the first uses of D_80167580 and D_80199FF0 so the lui order matches.",
   "by": "claude-haiku-179",
@@ -12109,15 +12074,6 @@
   "created_at": 1798057154.8080251,
   "score_before": 1105,
   "score_after": 1105
- },
- {
-  "function": "osMotorStart",
-  "text": "Under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best C scores 850 (90.7%): loop shape right (do { p=p+1; i=i+1; } while (i < arg0[2])), 28 register rows, plus extra sw of i and the buf copy. Target keeps i at 0x4c($sp), p at 0x44($sp), arg0 at 0x50($sp), and copies the 40-byte PifBuf with lwl/lwr chunks at 0x1c($sp), then reads buf.b[2] as lbu 0x1e($sp). Tried: loop body order (861 -> 850); u8 buf[40] with a word copy (2320, worse: struct copy must stay a PifBuf). Under the project's -O2 profile the saved C is 3440 and the function does not match that profile's shape, so -O1 is the profile to keep. Next step: keep PifBuf struct copy, then try declaring i and p in the order the stack slots need (p first, then i) under -O1 to move the 0x44/0x4c slots.\nido-7.1 -O1 -mips2 PifBuf version compiled under project -O2 profile\n3440 under -O2 (profile mismatch); -O1 variant measured at 850 earlier",
-  "by": "claude-haiku-178",
-  "created_at": 1798057161.485502,
-  "score_before": 3440,
-  "score_after": 3440,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:6cc100fac29cee0ba616fa32c2d95d0f39f28b6c60b9136ab33283ca46444754:c5a247fc98e8a9f5f01b55da375825b308c078332a1f50b9a42449dd18653066"
  },
  {
   "function": "func_800379B8",
@@ -18064,15 +18020,6 @@
   "score_before": 4477,
   "score_after": 1688,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
- },
- {
-  "function": "osMotorStart",
-  "text": "Profile probe: the attempt kept under another profile scores 850 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 3440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127498.67277,
-  "score_before": 3440,
-  "score_after": 850,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:6cc100fac29cee0ba616fa32c2d95d0f39f28b6c60b9136ab33283ca46444754:c5a247fc98e8a9f5f01b55da375825b308c078332a1f50b9a42449dd18653066"
  },
  {
   "function": "osMotorStop",
@@ -24954,15 +24901,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cee6daf05a8d58a63476e629c72f0687d6a1e7ccb141f7fbf1fc34b72ff111f3"
  },
  {
-  "function": "osMotorStart",
-  "text": "Profile probe: the attempt kept under another profile scores 850 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 3380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304818.244475,
-  "score_before": 3380,
-  "score_after": 850,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:6cc100fac29cee0ba616fa32c2d95d0f39f28b6c60b9136ab33283ca46444754:c5a247fc98e8a9f5f01b55da375825b308c078332a1f50b9a42449dd18653066"
- },
- {
   "function": "osMotorStop",
   "text": "Profile probe: the attempt kept under another profile scores 738 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 2965 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -27876,15 +27814,6 @@
   "score_before": 7100,
   "score_after": 4165,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:653816f1bff659d615f6f51962515a3956c45a5721dcfaff4e293d9d0c662e0b"
- },
- {
-  "function": "osMotorStart",
-  "text": "Profile probe: this saved C scores 1676 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 4250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328981.476974,
-  "score_before": 4250,
-  "score_after": 1676,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:6cc100fac29cee0ba616fa32c2d95d0f39f28b6c60b9136ab33283ca46444754:c5a247fc98e8a9f5f01b55da375825b308c078332a1f50b9a42449dd18653066"
  },
  {
   "function": "func_80031948",
@@ -42216,5 +42145,76 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:260829be89fc34ad0ba07810b8ec35f902a8493b4f5f0628e76ec0f8a5177466"
+ },
+ {
+  "function": "osMotorStart",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5803 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 9269 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739947.501865,
+  "score_before": 9269,
+  "score_after": 5803,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60a36d36bc5dd02d8baa0d094841dc232828da395fd2a1c4803a83679915f830"
+ },
+ {
+  "function": "osMotorStart",
+  "text": "Profile probe: this saved C scores 2076 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 4906 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797793339.169198,
+  "score_before": 4906,
+  "score_after": 2076,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60a36d36bc5dd02d8baa0d094841dc232828da395fd2a1c4803a83679915f830"
+ },
+ {
+  "function": "osMotorStart",
+  "text": "Profile probe: this saved C scores 1800 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm (it is library code, and libultra's IDO builds used their own flags), 4905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950078.788904,
+  "score_before": 4905,
+  "score_after": 1800,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:60a36d36bc5dd02d8baa0d094841dc232828da395fd2a1c4803a83679915f830"
+ },
+ {
+  "function": "osMotorStart",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Draft at ido-7.1 -O1 -mips2 (try_compiler, diagnostic): 861 (90.5%). Under the project's -O2 profile it was not compiled here. Remaining differences at -O1 are register choice and spill slots: target spills p at 0x44($sp), i at 0x4c($sp), ret at 0x48($sp); its buf copy uses lwl/lwr 12-byte chunks with base $t6 and loads buf.b[2] at 0x1e($sp). The -O1 profile is not an exact match yet, so suggest() was refused. Next step: at -O1, swap the order of p and i updates in the do-while (i = i + 1 first, then p = p + 1) and re-try_compiler, looking at the spill-slot rows first. Only suggest the -O1 profile once a -O1 compile is exact.\n\n[Released without compiling it once; notes not checked by a compile.] At ido-7.1 -O1 -mips2 (compiler_experiments, diagnostic): current C 861; with the do-while body reordered to `p = p + 1; i = i + 1;` 850. Both still mismatch in register and spill-slot order (target spills p at 0x44, i at 0x4c, ret at 0x48, buf at 0x1c with lwl/lwr 12-byte chunk copy). The project's default -O2 profile was not compiled for this revision. suggest() was refused because no -O1 compile is exact. Next step: at -O1, keep the reorder (850) and try moving `ret = __osSiRawStartDma(0, ...)` below the second osRecvMesg (compile via compiler_experiments), then check the spill rows.",
+  "by": "claude-haiku-179",
+  "created_at": 1798049513.357727,
+  "score_before": 3440,
+  "score_after": 3440
+ },
+ {
+  "function": "osMotorStart",
+  "text": "Under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best C scores 850 (90.7%): loop shape right (do { p=p+1; i=i+1; } while (i < arg0[2])), 28 register rows, plus extra sw of i and the buf copy. Target keeps i at 0x4c($sp), p at 0x44($sp), arg0 at 0x50($sp), and copies the 40-byte PifBuf with lwl/lwr chunks at 0x1c($sp), then reads buf.b[2] as lbu 0x1e($sp). Tried: loop body order (861 -> 850); u8 buf[40] with a word copy (2320, worse: struct copy must stay a PifBuf). Under the project's -O2 profile the saved C is 3440 and the function does not match that profile's shape, so -O1 is the profile to keep. Next step: keep PifBuf struct copy, then try declaring i and p in the order the stack slots need (p first, then i) under -O1 to move the 0x44/0x4c slots.\nido-7.1 -O1 -mips2 PifBuf version compiled under project -O2 profile\n3440 under -O2 (profile mismatch); -O1 variant measured at 850 earlier",
+  "by": "claude-haiku-178",
+  "created_at": 1798057161.485502,
+  "score_before": 3440,
+  "score_after": 3440,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:6cc100fac29cee0ba616fa32c2d95d0f39f28b6c60b9136ab33283ca46444754:c5a247fc98e8a9f5f01b55da375825b308c078332a1f50b9a42449dd18653066"
+ },
+ {
+  "function": "osMotorStart",
+  "text": "Profile probe: the attempt kept under another profile scores 850 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 3440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127498.67277,
+  "score_before": 3440,
+  "score_after": 850,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:6cc100fac29cee0ba616fa32c2d95d0f39f28b6c60b9136ab33283ca46444754:c5a247fc98e8a9f5f01b55da375825b308c078332a1f50b9a42449dd18653066"
+ },
+ {
+  "function": "osMotorStart",
+  "text": "Profile probe: the attempt kept under another profile scores 850 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 3380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304818.244475,
+  "score_before": 3380,
+  "score_after": 850,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:6cc100fac29cee0ba616fa32c2d95d0f39f28b6c60b9136ab33283ca46444754:c5a247fc98e8a9f5f01b55da375825b308c078332a1f50b9a42449dd18653066"
+ },
+ {
+  "function": "osMotorStart",
+  "text": "Profile probe: this saved C scores 1676 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 4250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328981.476974,
+  "score_before": 4250,
+  "score_after": 1676,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:6cc100fac29cee0ba616fa32c2d95d0f39f28b6c60b9136ab33283ca46444754:c5a247fc98e8a9f5f01b55da375825b308c078332a1f50b9a42449dd18653066"
  }
 ]
