@@ -10950,15 +10950,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a87dbab6ad0a122fbc1c2426a6d517a94a972b030f6365a087366ac8df8100ba"
  },
  {
-  "function": "func_80045D2C",
-  "text": "Saved best is the m2c draft (2050). Two hand rewrites were worse: a fresh rewrite of the loop scored 2485, and hoisting D_8019C69C and &D_8019C910 into locals scored 3080. The target saves six s-registers (s0-s5) plus ra; the draft saves fewer. The target keeps the address of D_8019C69C in a register and loads the value inside the loop (lui/addiu, then lw), not up front. The stack layout (sw $ra at 0x2c, s-regs from 0x28 down) is the first mismatch. Next step: keep the draft's loop, make only the three address constants (&D_8019C69C, &D_8019C910, the 0x1c stride) live across the loop, and load D_8019C69C inside the loop body.\nhoist D_8019C69C value and &D_8019C910 into locals; fresh loop rewrite\n3080 and 2485, both worse than saved draft 2050",
-  "by": "claude-haiku-179",
-  "created_at": 1798054081.3125708,
-  "score_before": 2050,
-  "score_after": 2050,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3171f5aa03ae51880863995c9235a2b53b3faadbbbc5bc3f85eb03d5ccc63aff"
- },
- {
   "function": "func_800468C4",
   "text": "Candidate compiles at 10655 (38.4%): 211 instructions against the target's 173. The mFB countdown (lbu/addiu -1/andi/bnez) is the first divergence, with the target's register choice differing. Struct offsets look wrong: the target loads the m10-style field from 0x10 at line 62 (lw $t5, 0x10($a0)), where this struct puts m104 at 0x104. Four fields are used as f32 scale terms (m30, m34, m38) and their use may be reversed. Next step: recheck the offset table for the 0x104/0x108 fields against the target's loads before changing control flow. Do not retype the parentheses again; the division lines compile now.\nretyped machine draft with field-cast division expressions\n10655 (38.4%), 211 insns vs target 173; countdown and offset mismatches",
   "by": "claude-haiku-179",
@@ -28544,15 +28535,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02827c19a6912211989fae8dc83197ac2c79b396a9d9f605c85580cf3d2d440f"
  },
  {
-  "function": "func_80045D2C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2255 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 7335 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798329209.816836,
-  "score_before": 7335,
-  "score_after": 2255,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3171f5aa03ae51880863995c9235a2b53b3faadbbbc5bc3f85eb03d5ccc63aff"
- },
- {
   "function": "func_80034EBC",
   "text": "Profile probe: the attempt kept under another profile scores 618 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (49 functions of this project were built with it), the saved C scores 2730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -42914,5 +42896,23 @@
   "created_at": 1798382762.557488,
   "score_before": 110,
   "score_after": 110
+ },
+ {
+  "function": "func_80045D2C",
+  "text": "Saved best is the m2c draft (2050). Two hand rewrites were worse: a fresh rewrite of the loop scored 2485, and hoisting D_8019C69C and &D_8019C910 into locals scored 3080. The target saves six s-registers (s0-s5) plus ra; the draft saves fewer. The target keeps the address of D_8019C69C in a register and loads the value inside the loop (lui/addiu, then lw), not up front. The stack layout (sw $ra at 0x2c, s-regs from 0x28 down) is the first mismatch. Next step: keep the draft's loop, make only the three address constants (&D_8019C69C, &D_8019C910, the 0x1c stride) live across the loop, and load D_8019C69C inside the loop body.\nhoist D_8019C69C value and &D_8019C910 into locals; fresh loop rewrite\n3080 and 2485, both worse than saved draft 2050",
+  "by": "claude-haiku-179",
+  "created_at": 1798054081.3125708,
+  "score_before": 2050,
+  "score_after": 2050,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3171f5aa03ae51880863995c9235a2b53b3faadbbbc5bc3f85eb03d5ccc63aff"
+ },
+ {
+  "function": "func_80045D2C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2255 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 7335 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329209.816836,
+  "score_before": 7335,
+  "score_after": 2255,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3171f5aa03ae51880863995c9235a2b53b3faadbbbc5bc3f85eb03d5ccc63aff"
  }
 ]
