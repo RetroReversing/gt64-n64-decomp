@@ -4631,15 +4631,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
  },
  {
-  "function": "func_800222B0",
-  "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 3815 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5916 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950058.516426,
-  "score_before": 5916,
-  "score_after": 3815,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:def44306679d3fe0da4be716f26c73157f38c3d77dd03aacdbb9328b539a3868"
- },
- {
   "function": "func_800243B4",
   "text": "Profile probe: this saved C scores 860 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 3035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9800,14 +9791,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
  },
  {
-  "function": "func_800222B0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the macro-free rewrite scores 3961 (47.9%), not a match, and it is worse than the saved C's 3815 under this profile. Diffs: the target does an f64 -> int conversion (the (s32) of D_800DB5D4+0x40 / D_800AADD0 and of the f32 at 0x54) through a cfc1/ori/xori sequence that our cast does not produce, and the target loads D_800AADD0 into $f0/$f1 before the pointer loads. Several ops reordered. Next step: start from the saved C under this profile (3815), keep its structure, and try the two (s16) divisions as explicit (s32) casts of f64 divided by D_800AADD0 to reproduce the cfc1 truncation before any register work.\nmacro-free rewrite under ido-5.3 -mips1\n3961 (47.9%), worse than saved 3815 under this profile",
-  "by": "claude-haiku-179",
-  "created_at": 1798051012.005366,
-  "score_before": 5916,
-  "score_after": 5916
- },
- {
   "function": "func_800243B4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the macro-free draft scores 860 (88.8%), the same as the saved C under this profile, not a match. Diffs: 36 register-only, plus one extra move/andi pair. The target loads 0x12C into $a1 directly as the lhu for the temp_a1 value (lhu $a1,0x12c($t6)) and compares it with $t7 (lhu 0x76); ours loads 0x12C into $a3 and copies it to $a1 via move, and applies andi $a1,$a3,0xffff. The target has no extra andi: the u16 temp is used without a cast on the andi. Next step: drop the (u16) cast on temp_a1 & 0x7FFF so no andi $ffff is emitted, and use the 0x12C value directly for the compare.\nmacro-free draft under ido-5.3 -mips1\n860 (88.8%), register-only plus one move/andi, not a match",
   "by": "claude-haiku-179",
@@ -12374,15 +12357,6 @@
   "score_before": 1975,
   "score_after": 1975,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6565f233c0c97c26368ef9a4f761450f16fd030cbca4e73db4e54e71429d5540"
- },
- {
-  "function": "func_800222B0",
-  "text": "Best C now scores 5301 under the function's own profile (ido-7.1 -mips2), down from 5916, and 3861 (49.2%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Under ido-5.3 the fix was the second divide's operand: it is an f64 at D_800DB5D4+0x50 (the target loads lwc1 0x50 and 0x54), not an f32 at 0x54. Tried and worse under ido-5.3: s32 temp_a2/temp_t3 (5370); s32 sums with s16 stack copies (5367); s32 temp_t3 only (4098); a separate f64 divisor local (3961, no change). Still differing under ido-5.3: the target does the f64-to-int conversion via cfc1/ori/xori/ctc1 (cvt.w.d), and ours emits sll/sra around the s16 temps; the target's lh of 0x122 comes before the cfc1 sequence. Under ido-7.1 the mismatch is trunc.w.d vs the cfc1 sequence, so the profile differs. Next step: under ido-5.3, try computing the (s32) conversion on the quotient in its own statement before the s16 add, to see if the cfc1 pattern follows; then check with try_compiler before suggest.",
-  "by": "claude-haiku-178",
-  "created_at": 1798057462.953735,
-  "score_before": 5916,
-  "score_after": 5301,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:def44306679d3fe0da4be716f26c73157f38c3d77dd03aacdbb9328b539a3868"
  },
  {
   "function": "func_80014D78",
@@ -17711,15 +17685,6 @@
   "score_before": 825,
   "score_after": 430,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:547b9f7afb9c4d48348ed4beb1c3013a384e7d6e6a8afbc9b85cde265d756ff5"
- },
- {
-  "function": "func_800222B0",
-  "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 3715 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 5301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127473.055687,
-  "score_before": 5301,
-  "score_after": 3715,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:def44306679d3fe0da4be716f26c73157f38c3d77dd03aacdbb9328b539a3868"
  },
  {
   "function": "func_801A39B8",
@@ -25289,15 +25254,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a918507ff30a07b30ba222bd4a0bb6da8417d175d086867ae7462683c4cefecc"
  },
  {
-  "function": "func_800222B0",
-  "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 2870 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4831 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304764.863274,
-  "score_before": 4831,
-  "score_after": 2870,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:def44306679d3fe0da4be716f26c73157f38c3d77dd03aacdbb9328b539a3868"
- },
- {
   "function": "func_8001B510",
   "text": "Profile probe: this saved C scores 45 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30361,15 +30317,6 @@
   "score_after": 2532
  },
  {
-  "function": "func_800222B0",
-  "text": "Saved 2396\u2192347 under active IDO 5.3 -O2 -mips1, attempt 395136999753. Verified complete f64 divides by shared linked D_800AADD0, target f32 angle store and copy, both u16-width global delta stores (draft omitted D_80160902), signed halfword coordinate spills around real one-arg func_8000DEA8(u8), and x-before-y output writes. Source uses u32 modular addition before narrowing the coordinate. Plain typed 887 and early explicit divisor local 347. Qualifying divisor const/register or scoping it all tie 347; cached child 355, moving angle copy earlier 1487, wider sum locals 1757. Both x/y homes are exact sp+0x1E/0x1C. Remaining frame adjusts 0x28 vs target 0x20, FPU rounding restore scheduling and temporary registers; all 76 instructions present. No profile change.",
-  "by": "manual-1ba8aaf0ba154ff8",
-  "created_at": 1798344357.740867,
-  "score_before": 2396,
-  "score_after": 347,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:def44306679d3fe0da4be716f26c73157f38c3d77dd03aacdbb9328b539a3868"
- },
- {
   "function": "func_80044D8C",
   "text": "Matched 860 to 0, 27 instructions, under IDO 5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Typed indexed record preserves shared slot index, scale four for words, scale two for halfwords, and the advanced returned cursor. Use state->tagSlots[index] = *cursor++; directly. Local temporary with postincrement, or separate read and increment before the store, scored 370 under identical flags. Raw pointer views scored 415. Active MIPS I prior to match gave 460 for the exact source. Exact compiler trial 35e6a5336f1df27a8be7 applied per function.",
   "by": "manual-ac7bedaf21ce42a7",
@@ -32104,14 +32051,6 @@
   "score_before": 765,
   "score_after": 305,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7cc58d61eb012a3d7598db9bf11e15de3f088cf8d00f23e4282825b72f4355c6"
- },
- {
-  "function": "func_800222B0",
-  "text": "Reconfirmed 347 under active IDO 5.3 O2 MIPS I. Genuine nonescaping paired s16 projection with native y-before-x member order and scoped output reads ties 347, opposite member order and swapped scalar declarations 355, explicit origin locals 567, named f64 quotient locals 1177. Baseline target frame is 0x20 vs generated 0x28, despite both actual halfword coordinate homes matching +0x1C/+0x1E. Other differences include position-origin load scheduling, target restoring FPU rounding mode before the second integer-result move, and scratch registers. Verified source scalar divisor 500.0 and angle offset 180.0 from local ROM; selected callback and external helper ABI verified. Keep this an in-domain diagnostic: independent evidence has not bounded arbitrary source x/z before the retained f64-to-s32 casts. Source and compiler unchanged.",
-  "by": "manual-36088010d52e406d",
-  "created_at": 1798355017.671695,
-  "score_before": 347,
-  "score_after": 347
  },
  {
   "function": "func_80028CD8",
@@ -36628,14 +36567,6 @@
   "score_after": 358
  },
  {
-  "function": "func_800222B0",
-  "text": "R173 active IDO 5.3 -O2 -mips1 canonical 347. Earlier native f32 angle capture without moving its global write scores 357. Full modular u32 coordinate sums used before their low-16 delta stores, with separate s16 output carriers reserved for the true post-call outputs, 1217. Combined 1227. Both original f64 divisions and f64-to-s32 truncations keep operand order; all stores and calls remain ordered. Subtracting origin before vs after an intermediate s16 narrow produces the same native low 16 bits. Tested 393216 combinations, all 65536 origins and six s32 inputs each. The inherited f64 input conversion domain remains open. No save or profile change.",
-  "by": "manual-90705f9374e8438e",
-  "created_at": 1798388354.998783,
-  "score_before": 347,
-  "score_after": 347
- },
- {
   "function": "func_800301D0",
   "text": "R213 active IDO 5.3 -O2 -mips1 baseline 285. Naming the initial f32 D_80092554[row][column] sample immediately before the existing binary64 promotion/multiply scores 345, expanding five register mismatch rows to 17; raw incoming a3 home mismatch remains. Prior 5x3 table and mode bounds retained; FP operation and read order unchanged. No save or profile change.",
   "by": "manual-5cb1510fc100444f",
@@ -38248,14 +38179,6 @@
   "created_at": 1798399287.407059,
   "score_before": 400,
   "score_after": 400
- },
- {
-  "function": "func_800222B0",
-  "text": "R223 IDO 5.3 -O2 -mips1 canonical 347. Isolated exact 180.0 heading literal for D_800AADD8 produces the identical raw emitted result (including pool loads and all FP operations). ROM AB9D8 binary64 4066800000000000, only mapped paired lwc1 800222E8/EC and no aligned absolute pointers or direct writes. Unchanged inherited position conversions and selector handling. No divisor trial (distinct site has an unresolved aligned absolute reference); no source/profile change.",
-  "by": "manual-a00ffd75cc0d4650",
-  "created_at": 1798399344.623243,
-  "score_before": 347,
-  "score_after": 347
  },
  {
   "function": "func_8002D2FC",
@@ -42216,5 +42139,82 @@
   "created_at": 1798390524.250322,
   "score_before": 75,
   "score_after": 75
+ },
+ {
+  "function": "func_800222B0",
+  "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 3815 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5916 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950058.516426,
+  "score_before": 5916,
+  "score_after": 3815,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:def44306679d3fe0da4be716f26c73157f38c3d77dd03aacdbb9328b539a3868"
+ },
+ {
+  "function": "func_800222B0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the macro-free rewrite scores 3961 (47.9%), not a match, and it is worse than the saved C's 3815 under this profile. Diffs: the target does an f64 -> int conversion (the (s32) of D_800DB5D4+0x40 / D_800AADD0 and of the f32 at 0x54) through a cfc1/ori/xori sequence that our cast does not produce, and the target loads D_800AADD0 into $f0/$f1 before the pointer loads. Several ops reordered. Next step: start from the saved C under this profile (3815), keep its structure, and try the two (s16) divisions as explicit (s32) casts of f64 divided by D_800AADD0 to reproduce the cfc1 truncation before any register work.\nmacro-free rewrite under ido-5.3 -mips1\n3961 (47.9%), worse than saved 3815 under this profile",
+  "by": "claude-haiku-179",
+  "created_at": 1798051012.005366,
+  "score_before": 5916,
+  "score_after": 5916
+ },
+ {
+  "function": "func_800222B0",
+  "text": "Best C now scores 5301 under the function's own profile (ido-7.1 -mips2), down from 5916, and 3861 (49.2%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Under ido-5.3 the fix was the second divide's operand: it is an f64 at D_800DB5D4+0x50 (the target loads lwc1 0x50 and 0x54), not an f32 at 0x54. Tried and worse under ido-5.3: s32 temp_a2/temp_t3 (5370); s32 sums with s16 stack copies (5367); s32 temp_t3 only (4098); a separate f64 divisor local (3961, no change). Still differing under ido-5.3: the target does the f64-to-int conversion via cfc1/ori/xori/ctc1 (cvt.w.d), and ours emits sll/sra around the s16 temps; the target's lh of 0x122 comes before the cfc1 sequence. Under ido-7.1 the mismatch is trunc.w.d vs the cfc1 sequence, so the profile differs. Next step: under ido-5.3, try computing the (s32) conversion on the quotient in its own statement before the s16 add, to see if the cfc1 pattern follows; then check with try_compiler before suggest.",
+  "by": "claude-haiku-178",
+  "created_at": 1798057462.953735,
+  "score_before": 5916,
+  "score_after": 5301,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:def44306679d3fe0da4be716f26c73157f38c3d77dd03aacdbb9328b539a3868"
+ },
+ {
+  "function": "func_800222B0",
+  "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 3715 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 5301 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127473.055687,
+  "score_before": 5301,
+  "score_after": 3715,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:def44306679d3fe0da4be716f26c73157f38c3d77dd03aacdbb9328b539a3868"
+ },
+ {
+  "function": "func_800222B0",
+  "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 2870 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4831 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304764.863274,
+  "score_before": 4831,
+  "score_after": 2870,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:def44306679d3fe0da4be716f26c73157f38c3d77dd03aacdbb9328b539a3868"
+ },
+ {
+  "function": "func_800222B0",
+  "text": "Saved 2396\u2192347 under active IDO 5.3 -O2 -mips1, attempt 395136999753. Verified complete f64 divides by shared linked D_800AADD0, target f32 angle store and copy, both u16-width global delta stores (draft omitted D_80160902), signed halfword coordinate spills around real one-arg func_8000DEA8(u8), and x-before-y output writes. Source uses u32 modular addition before narrowing the coordinate. Plain typed 887 and early explicit divisor local 347. Qualifying divisor const/register or scoping it all tie 347; cached child 355, moving angle copy earlier 1487, wider sum locals 1757. Both x/y homes are exact sp+0x1E/0x1C. Remaining frame adjusts 0x28 vs target 0x20, FPU rounding restore scheduling and temporary registers; all 76 instructions present. No profile change.",
+  "by": "manual-1ba8aaf0ba154ff8",
+  "created_at": 1798344357.740867,
+  "score_before": 2396,
+  "score_after": 347,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:def44306679d3fe0da4be716f26c73157f38c3d77dd03aacdbb9328b539a3868"
+ },
+ {
+  "function": "func_800222B0",
+  "text": "Reconfirmed 347 under active IDO 5.3 O2 MIPS I. Genuine nonescaping paired s16 projection with native y-before-x member order and scoped output reads ties 347, opposite member order and swapped scalar declarations 355, explicit origin locals 567, named f64 quotient locals 1177. Baseline target frame is 0x20 vs generated 0x28, despite both actual halfword coordinate homes matching +0x1C/+0x1E. Other differences include position-origin load scheduling, target restoring FPU rounding mode before the second integer-result move, and scratch registers. Verified source scalar divisor 500.0 and angle offset 180.0 from local ROM; selected callback and external helper ABI verified. Keep this an in-domain diagnostic: independent evidence has not bounded arbitrary source x/z before the retained f64-to-s32 casts. Source and compiler unchanged.",
+  "by": "manual-36088010d52e406d",
+  "created_at": 1798355017.671695,
+  "score_before": 347,
+  "score_after": 347
+ },
+ {
+  "function": "func_800222B0",
+  "text": "R173 active IDO 5.3 -O2 -mips1 canonical 347. Earlier native f32 angle capture without moving its global write scores 357. Full modular u32 coordinate sums used before their low-16 delta stores, with separate s16 output carriers reserved for the true post-call outputs, 1217. Combined 1227. Both original f64 divisions and f64-to-s32 truncations keep operand order; all stores and calls remain ordered. Subtracting origin before vs after an intermediate s16 narrow produces the same native low 16 bits. Tested 393216 combinations, all 65536 origins and six s32 inputs each. The inherited f64 input conversion domain remains open. No save or profile change.",
+  "by": "manual-90705f9374e8438e",
+  "created_at": 1798388354.998783,
+  "score_before": 347,
+  "score_after": 347
+ },
+ {
+  "function": "func_800222B0",
+  "text": "R223 IDO 5.3 -O2 -mips1 canonical 347. Isolated exact 180.0 heading literal for D_800AADD8 produces the identical raw emitted result (including pool loads and all FP operations). ROM AB9D8 binary64 4066800000000000, only mapped paired lwc1 800222E8/EC and no aligned absolute pointers or direct writes. Unchanged inherited position conversions and selector handling. No divisor trial (distinct site has an unresolved aligned absolute reference); no source/profile change.",
+  "by": "manual-a00ffd75cc0d4650",
+  "created_at": 1798399344.623243,
+  "score_before": 347,
+  "score_after": 347
  }
 ]
