@@ -6134,15 +6134,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:af2e3f2b1afac467237bc86b259e5555ede864a82b06607ee6f862d2526e0c95"
  },
  {
-  "function": "func_8002AAC4",
-  "text": "Profile probe: this saved C scores 5306 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 11830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950150.528084,
-  "score_before": 11830,
-  "score_after": 5306,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:89a5b8e5c0314e6f6bdd53a651c46b8e6f4f3ab833d80b3d4a52b76a7bd565d3"
- },
- {
   "function": "func_80000E18",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6477 under ido-7.1 -O1 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 13563 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11236,15 +11227,6 @@
   "created_at": 1798055204.952385,
   "score_before": 14970,
   "score_after": 14970
- },
- {
-  "function": "func_8002AAC4",
-  "text": "Not matched. Saved best under the claim's -mips2 profile remains 11830 (machine draft); under ido-7.1 -O2 -mips1 the draft scores 5306. Two rewrites under mips1 scored 8017 and 7579 (worse). The rewrite with inline D_800DB5D0 reads (13629 under mips2) is also worse. The gap is a frame of 0x48-0x50 against the target's 0x28 (only ra and s0 saved), and the target computes p as (idx*0xA8)-0xA8 then addu, so the -0xA8 is not folded into the lwc1 offset. The profile question (mips1 vs mips2) needs settling before more source edits. Next step: under mips1, keep only p live, reload D_800DB5D0 for each field read, and try applying the -0xA8 through a separate addiu before the base add.\nmips1 rewrites with inline D_800DB5D0 reads (7579), locals with off (8017); mips2 inline rewrite (13629)\nall worse than saved 11830 (mips2) or 5306 (mips1)",
-  "by": "claude-haiku-178",
-  "created_at": 1798055253.6341271,
-  "score_before": 11830,
-  "score_after": 11830,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:89a5b8e5c0314e6f6bdd53a651c46b8e6f4f3ab833d80b3d4a52b76a7bd565d3"
  },
  {
   "function": "func_800474F0",
@@ -26009,15 +25991,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b26d9fcee1f111677e9eb191c2f1cea8e2c76d64d7718a64fa53cdf117d63975"
  },
  {
-  "function": "func_8002AAC4",
-  "text": "Profile probe: the attempt kept under another profile scores 5306 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 9915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305201.648818,
-  "score_before": 9915,
-  "score_after": 5306,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:89a5b8e5c0314e6f6bdd53a651c46b8e6f4f3ab833d80b3d4a52b76a7bd565d3"
- },
- {
   "function": "func_801B1E08",
   "text": "Profile probe: this saved C scores 10231 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 11806 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30870,14 +30843,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c11443b6113ea64367040b5f0545eb61af36013581ed105ab9c34053f4a8ed60"
  },
  {
-  "function": "func_8002AAC4",
-  "text": "Target initial mask uses 1 << ((index+31)&31) (sllv masks count); saved uses index+1 and undefined shift, reported wrong_value. Target guRandom takes no args; 80026DEC takes two live args. Corrected mask, helper ABIs, unsigned RNG add and typed byte-array base scored 4277 vs saved 3432; no save. Matched 8002A654/8002ADB8 show same 0xA8 object records and index-1 convention; valid index and byte-table subindices assumed. Target frame 0x28 vs candidate 0x60. No profile change.",
-  "by": "manual-26c8aaa5c7eb4f71",
-  "created_at": 1798353020.181942,
-  "score_before": 3432,
-  "score_after": 3432
- },
- {
   "function": "func_80031D48",
   "text": "Exact 7100\u21920 at active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Caller 80032178 loads the selector with lhu. Target table maps all ten case values and the bounds-failure branch reaches a distinct binary64 0.1 pool entry instead of the draft's 0.9. Keep the f64 arithmetic and assign each arm's rounded f32 value to one shared result local with a final return. The f64 result local scored 2105, direct returns 7000, and -g direct returns 2385. Both literal and external-pool f32 result variants scored 0. Case 395136992338, merged rule decomp-repair#7721 generated a linked-exact child, and evidence is recorded in decompdecomp#10347.",
   "by": "manual-08db040cfb6a4d0d",
@@ -34404,14 +34369,6 @@
   "score_after": 1355
  },
  {
-  "function": "func_8002AAC4",
-  "text": "R195 IDO 5.3 O2 MIPS1: isolated first mask 1U << ((u32 index + 31U) & 31U), matching native addiu 31/sllv at 2AB1C\u201324, scores 3430 versus saved 3432. Source /tmp/gt64-r195-mask.c. No save: inherited second undefined shift, guRandom/26DEC ABI and table index domains remain. Prior combined corrected control scored 4277. No profile change.",
-  "by": "manual-06b3d9620766463d",
-  "created_at": 1798382206.945684,
-  "score_before": 3432,
-  "score_after": 3432
- },
- {
   "function": "func_8003BD2C",
   "text": "R162 active IDO 5.3 O2 MIPS I baseline 140. Genuine static inline vertex projection helper with matrix-first and vertex-first parameter orders both produce 150 and identical code to each other. Both inline fully, leave guMtxXFML outgoing argument order unchanged (z/y/x pointer stores before call, matrix move in delay slot), and shift the real matrix/output homes by +0x10 with frame +0x10. Native six mesh rows and four three-float vertices per row remained bounded, input content opaque and all three f64 output arithmetic/stores preserved. No save/profile change.",
   "by": "manual-e2b0d9b6be5a4575",
@@ -35175,14 +35132,6 @@
   "created_at": 1798385766.860129,
   "score_before": 52,
   "score_after": 52
- },
- {
-  "function": "func_8002AAC4",
-  "text": "Two-mask bookkeeping control /tmp/gt64-8002AAC4-two-masks.c scored 3530 IDO5.3 -O2 -mips1 vs first-mask-only 3430 and saved 3432. Both native variable shifts now use defined unsigned low-five counts; second retains branch-local fresh owner read. Existing RNG call unchanged. Inherited helper ABI and table bounds remain unresolved; no save.",
-  "by": "manual-37431d3a29dc405a",
-  "created_at": 1798385770.853036,
-  "score_before": 3432,
-  "score_after": 3432
  },
  {
   "function": "func_8003A8B8",
@@ -35989,14 +35938,6 @@
   "created_at": 1798388838.743015,
   "score_before": 140,
   "score_after": 140
- },
- {
-  "function": "func_8002AAC4",
-  "text": "R212 diagnostic on defined two-mask source: use real no-arg s32 guRandom, void 80026DEC(void*,s32) and u32 wrapped RNG addition before mask, without earlier typed table base change (/tmp/gt64-terra2-8002AAC4-abi.c). IDO5.3 O2 MIPS1 4277 vs two-mask 3530 and saved 3432, tying earlier broader correction 4277. Generic gameplay RNG bookkeeping only. No save pending table/owner bounds.",
-  "by": "manual-687440450f554127",
-  "created_at": 1798388841.918599,
-  "score_before": 3432,
-  "score_after": 3432
  },
  {
   "function": "func_80029A4C",
@@ -42914,5 +42855,64 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a5b61e6dda82f27e84ceeafe846107a6cac512d6ac1c105e2d9bdfa7bf5ec5a"
+ },
+ {
+  "function": "func_8002AAC4",
+  "text": "Profile probe: this saved C scores 5306 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 11830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950150.528084,
+  "score_before": 11830,
+  "score_after": 5306,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:89a5b8e5c0314e6f6bdd53a651c46b8e6f4f3ab833d80b3d4a52b76a7bd565d3"
+ },
+ {
+  "function": "func_8002AAC4",
+  "text": "Not matched. Saved best under the claim's -mips2 profile remains 11830 (machine draft); under ido-7.1 -O2 -mips1 the draft scores 5306. Two rewrites under mips1 scored 8017 and 7579 (worse). The rewrite with inline D_800DB5D0 reads (13629 under mips2) is also worse. The gap is a frame of 0x48-0x50 against the target's 0x28 (only ra and s0 saved), and the target computes p as (idx*0xA8)-0xA8 then addu, so the -0xA8 is not folded into the lwc1 offset. The profile question (mips1 vs mips2) needs settling before more source edits. Next step: under mips1, keep only p live, reload D_800DB5D0 for each field read, and try applying the -0xA8 through a separate addiu before the base add.\nmips1 rewrites with inline D_800DB5D0 reads (7579), locals with off (8017); mips2 inline rewrite (13629)\nall worse than saved 11830 (mips2) or 5306 (mips1)",
+  "by": "claude-haiku-178",
+  "created_at": 1798055253.6341271,
+  "score_before": 11830,
+  "score_after": 11830,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:89a5b8e5c0314e6f6bdd53a651c46b8e6f4f3ab833d80b3d4a52b76a7bd565d3"
+ },
+ {
+  "function": "func_8002AAC4",
+  "text": "Profile probe: the attempt kept under another profile scores 5306 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 9915 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305201.648818,
+  "score_before": 9915,
+  "score_after": 5306,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:89a5b8e5c0314e6f6bdd53a651c46b8e6f4f3ab833d80b3d4a52b76a7bd565d3"
+ },
+ {
+  "function": "func_8002AAC4",
+  "text": "Target initial mask uses 1 << ((index+31)&31) (sllv masks count); saved uses index+1 and undefined shift, reported wrong_value. Target guRandom takes no args; 80026DEC takes two live args. Corrected mask, helper ABIs, unsigned RNG add and typed byte-array base scored 4277 vs saved 3432; no save. Matched 8002A654/8002ADB8 show same 0xA8 object records and index-1 convention; valid index and byte-table subindices assumed. Target frame 0x28 vs candidate 0x60. No profile change.",
+  "by": "manual-26c8aaa5c7eb4f71",
+  "created_at": 1798353020.181942,
+  "score_before": 3432,
+  "score_after": 3432
+ },
+ {
+  "function": "func_8002AAC4",
+  "text": "R195 IDO 5.3 O2 MIPS1: isolated first mask 1U << ((u32 index + 31U) & 31U), matching native addiu 31/sllv at 2AB1C\u201324, scores 3430 versus saved 3432. Source /tmp/gt64-r195-mask.c. No save: inherited second undefined shift, guRandom/26DEC ABI and table index domains remain. Prior combined corrected control scored 4277. No profile change.",
+  "by": "manual-06b3d9620766463d",
+  "created_at": 1798382206.945684,
+  "score_before": 3432,
+  "score_after": 3432
+ },
+ {
+  "function": "func_8002AAC4",
+  "text": "Two-mask bookkeeping control /tmp/gt64-8002AAC4-two-masks.c scored 3530 IDO5.3 -O2 -mips1 vs first-mask-only 3430 and saved 3432. Both native variable shifts now use defined unsigned low-five counts; second retains branch-local fresh owner read. Existing RNG call unchanged. Inherited helper ABI and table bounds remain unresolved; no save.",
+  "by": "manual-37431d3a29dc405a",
+  "created_at": 1798385770.853036,
+  "score_before": 3432,
+  "score_after": 3432
+ },
+ {
+  "function": "func_8002AAC4",
+  "text": "R212 diagnostic on defined two-mask source: use real no-arg s32 guRandom, void 80026DEC(void*,s32) and u32 wrapped RNG addition before mask, without earlier typed table base change (/tmp/gt64-terra2-8002AAC4-abi.c). IDO5.3 O2 MIPS1 4277 vs two-mask 3530 and saved 3432, tying earlier broader correction 4277. Generic gameplay RNG bookkeeping only. No save pending table/owner bounds.",
+  "by": "manual-687440450f554127",
+  "created_at": 1798388841.918599,
+  "score_before": 3432,
+  "score_after": 3432
  }
 ]
