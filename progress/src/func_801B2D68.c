@@ -22,11 +22,12 @@ void func_8000E04C(void *);
 void func_801B2DF0(void);
 
 void func_801B2D68(void) {
-    u8 *input = (u8 *)D_800DB5D0->child + 0x120;
+    MenuInput2D68 *input;
 
-    D_800DB5D4 = (MenuTask2D68 *)(input - 0x120);
+    D_800DB5D4 = D_800DB5D0->child;
+    input = &D_800DB5D4->input;
     func_8000E04C(D_801C143C);
-    D_800DB5D0->label = ((MenuInput2D68 *)input)->input + 0x15D;
+    D_800DB5D0->label = input->input + 0x15D;
     D_800DB5D0->flags |= 0x80;
     D_800DB5D0->callback = func_801B2DF0;
 }

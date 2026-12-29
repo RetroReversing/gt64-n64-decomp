@@ -38789,15 +38789,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca64c7eab2c62d1961062d9ca000c2be87e570ddf063a71d7257f09545fcf910"
  },
  {
-  "function": "func_801B2D68",
-  "text": "Initial reviewed candidate scores 895 under IDO 5.3 -O2 -mips1. Native and emitted code capture the child, publish it to D_800DB5D4, call matched void 8000E04C(void *) with linked address 801C143C, read captured child+0x122 as an unsigned halfword, add 0x15D and store low 16 bits to freshly loaded owner+0x76, then independently reload owner for the byte flag update and callback publication to matched 801B2DF0. The candidate saves the child base and reads +0x122, while native saves child+0x120 and reads +2; physical read and call order agree. The aligned descriptor's 0x14-byte physical span lies within the overlay before the next independently used region. Its declared object/effective type, shared owner declarations and child lifetime across the helper remain inherited caveats; no descriptor contents were inspected.",
-  "by": "manual-23edd824cea64ae7",
-  "created_at": 1798531419.650077,
-  "score_before": 895,
-  "score_after": 895,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:228bf9f6dde3f41bec4e045f561c4fce1fed28f0a62f4d49b5bac496243abcd7"
- },
- {
   "function": "func_8002C998",
   "text": "R300 isolated signed SDK return declaration correction under IDO 5.3 -O2 -mips1. Both sources score 2494 with all 168 linked rows and digest e962e95daf9372a9 identical. The verified SDK guRandom declaration returns int. The existing addition explicitly casts its other operand to u32, preserving conversion modulo 2^32, the original low-bit mask and the linked gameplay call sequence. The 0x18 option-table selector domain and identity of the adjacent speed tables remain inherited fidelity gaps. The correction touches only the local prototype and makes no algorithm or data change.\n(The best attempt is now C that does what the game does, score 2494: the lower-scoring C before it doesn't.)",
   "by": "manual-e92625ac16824881",
@@ -42914,5 +42905,14 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2def287e178ad8d4c9bf237078a869883ddc5ac40d3c9efd63a6f9201964a38"
+ },
+ {
+  "function": "func_801B2D68",
+  "text": "Initial reviewed candidate scores 895 under IDO 5.3 -O2 -mips1. Native and emitted code capture the child, publish it to D_800DB5D4, call matched void 8000E04C(void *) with linked address 801C143C, read captured child+0x122 as an unsigned halfword, add 0x15D and store low 16 bits to freshly loaded owner+0x76, then independently reload owner for the byte flag update and callback publication to matched 801B2DF0. The candidate saves the child base and reads +0x122, while native saves child+0x120 and reads +2; physical read and call order agree. The aligned descriptor's 0x14-byte physical span lies within the overlay before the next independently used region. Its declared object/effective type, shared owner declarations and child lifetime across the helper remain inherited caveats; no descriptor contents were inspected.",
+  "by": "manual-23edd824cea64ae7",
+  "created_at": 1798531419.650077,
+  "score_before": 895,
+  "score_after": 895,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:228bf9f6dde3f41bec4e045f561c4fce1fed28f0a62f4d49b5bac496243abcd7"
  }
 ]
