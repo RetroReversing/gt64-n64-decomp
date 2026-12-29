@@ -34,8 +34,6 @@ void func_800227E4(void);
 void func_8001A408(void);
 
 void func_8001A23C(void) {
-    HudState *owner;
-    HudState *child;
     s32 progress;
 
     D_800DB5D4 = D_800DB5D0->child;
@@ -43,15 +41,12 @@ void func_8001A23C(void) {
         func_800015C0(func_800227E4, 0x1801, 1);
     }
     if (D_8015FC34 >= 0) {
-        owner = D_800DB5D0;
-        if (owner->progress >= D_8015FC34) {
+        if (D_800DB5D0->progress >= D_8015FC34) {
             s32 index;
 
-            child = D_800DB5D4->child;
-            child->finished |= owner->index;
-            owner = D_800DB5D0;
-            D_8015FC30 &= ~owner->index;
-            owner->timer = 60000;
+            (D_800DB5D4->child)->finished |= D_800DB5D0->index;
+            D_8015FC30 &= ~D_800DB5D0->index;
+            D_800DB5D0->timer = 60000;
             D_800DB5D0->heading = 180.0f;
             D_800DB5D0->limit = 0x40;
             D_800DB5D0->distance = 64.0f;
