@@ -29,7 +29,7 @@ typedef struct TrackOwner {
 extern TrackOwner *D_800DB5D0;
 extern TrackTable D_80092B60[];
 
-u32 guRandom(void);
+int guRandom(void);
 
 void func_80032E94(TrackProgress *progress) {
     TrackRecord *record;
@@ -38,14 +38,16 @@ void func_80032E94(TrackProgress *progress) {
     TrackTable *table;
     u16 current_marker;
     u16 entry;
+    u16 track;
     u16 record_marker;
     u16 threshold;
     u16 entry_count;
 
     f64 position_threshold;
 
+    track = progress->track;
     entry = progress->entry;
-    table = &D_80092B60[progress->track];
+    table = &D_80092B60[track];
     record = &table->records[entry];
     record_marker = record->marker;
     current_marker = D_800DB5D0->marker;
@@ -56,7 +58,7 @@ void func_80032E94(TrackProgress *progress) {
         position_threshold = (f64) threshold;
 
         if (position_threshold <= progress->position) {
-            if (((s32)probability >= (s32)guRandom() % 100) && !(D_800DB5D0->flags & 0x20000U)) {
+            if (((s32)probability >= guRandom() % 100) && !(D_800DB5D0->flags & 0x20000U)) {
                 D_800DB5D0->pending |= 0x08000000U;
             }
         }

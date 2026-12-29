@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798519148.941148,
- "revision": 3191,
+ "saved_at": 1798521638.119032,
+ "revision": 3204,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -12987,36 +12987,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "105492:2147586068": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O2",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "func_80019014",
-   "vram": 2147586068
-  },
-  "4264:2147484840": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O2",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "func_800004A8",
-   "vram": 2147484840
   }
  },
  "instructions": "",
@@ -13568,8 +13538,7 @@
   "local_source_395136993183": "common_local_source_395136993183.h",
   "local_source_395136993184": "common_local_source_395136993184.h",
   "local_source_395136993186": "common_local_source_395136993186.h",
-  "local_source_395136993187": "common_local_source_395136993187.h",
-  "main": "common_main.h"
+  "local_source_395136993187": "common_local_source_395136993187.h"
  },
  "functions": {
   "main": {
@@ -16016,6 +15985,11 @@
    "readable": false,
    "build": "src/main/func_80018E98.c"
   },
+  "func_80018FA8": {
+   "vram": 2147585960,
+   "best_score": 270,
+   "best_by": "manual-6b50d97e67814cd2"
+  },
   "func_80019014": {
    "vram": 2147586068,
    "matched_by": "manual-f8c3494158a046dc",
@@ -16254,8 +16228,8 @@
   },
   "func_8001B800": {
    "vram": 2147596288,
-   "best_score": 20,
-   "best_by": "manual-514fec4f34094252"
+   "best_score": 14,
+   "best_by": "manual-92fc8a3dc24b4f82"
   },
   "func_8001BA40": {
    "vram": 2147596864,
@@ -17181,8 +17155,8 @@
   },
   "func_80028CD8": {
    "vram": 2147650776,
-   "best_score": 1405,
-   "best_by": "manual-c5b3300ab1694b2f"
+   "best_score": 1120,
+   "best_by": "manual-dd04ed34356a4e85"
   },
   "func_80028EDC": {
    "vram": 2147651292,
@@ -17346,8 +17320,8 @@
   },
   "func_8002B1B4": {
    "vram": 2147660212,
-   "best_score": 1240,
-   "best_by": "manual-c71e3ae7a39c4911"
+   "best_score": 425,
+   "best_by": "manual-ba983b5668c4464d"
   },
   "func_8002B358": {
    "vram": 2147660632,
@@ -17988,8 +17962,8 @@
   },
   "func_80032E94": {
    "vram": 2147692180,
-   "best_score": 310,
-   "best_by": "manual-ea9c59e88e7e4748"
+   "best_score": 240,
+   "best_by": "manual-7ac3cdfdd4dd47f9"
   },
   "func_80033050": {
    "vram": 2147692624,
@@ -18010,8 +17984,8 @@
   },
   "func_80033530": {
    "vram": 2147693872,
-   "best_score": 1360,
-   "best_by": "manual-96abffb45e554a44"
+   "best_score": 962,
+   "best_by": "manual-65028780568145a9"
   },
   "func_80033794": {
    "vram": 2147694484,
@@ -18070,8 +18044,8 @@
   },
   "func_800348FC": {
    "vram": 2147698940,
-   "best_score": 160,
-   "best_by": "manual-ea7921ba5c9045b6"
+   "matched_by": "manual-127929a4c4924fc6",
+   "readable": false
   },
   "func_80034934": {
    "vram": 2147698996,
@@ -18090,11 +18064,6 @@
    "matched_by": "autopilot",
    "readable": false,
    "build": "src/main/func_80034A10.c"
-  },
-  "func_80034A7C": {
-   "vram": 2147699324,
-   "best_score": 200,
-   "best_by": "manual-4efa2a4ce3b74448"
   },
   "func_80034B70": {
    "vram": 2147699568,
@@ -18551,8 +18520,8 @@
   },
   "func_8003C2F4": {
    "vram": 2147730164,
-   "best_score": 3564,
-   "best_by": "autopilot"
+   "best_score": 1230,
+   "best_by": "manual-3a52d117acd242fe"
   },
   "func_8003C4E0": {
    "vram": 2147730656,
@@ -29740,7 +29709,13 @@
   {
    "name": "func_80034A7C",
    "vram": 2147699324,
-   "size": 244,
+   "size": 236,
+   "status": "open"
+  },
+  {
+   "name": "func_80034B68",
+   "vram": 2147699560,
+   "size": 8,
    "status": "open"
   },
   {
@@ -39484,6 +39459,26 @@
    "source": "match"
   },
   {
+   "address": 2148298016,
+   "type": "struct OSThread_s",
+   "source": "match"
+  },
+  {
+   "address": 2148298448,
+   "type": "struct OSThread_s",
+   "source": "match"
+  },
+  {
+   "address": 2148307504,
+   "type": "u64[1024]",
+   "source": "match"
+  },
+  {
+   "address": 2148315696,
+   "type": "u64[1024]",
+   "source": "match"
+  },
+  {
    "address": 2148332080,
    "type": "char[]",
    "source": "match"
@@ -40546,6 +40541,11 @@
   {
    "address": 2149172620,
    "type": "OSMesgQueue *",
+   "source": "match"
+  },
+  {
+   "address": 2149172824,
+   "type": "struct OSMesgQueue_s",
    "source": "match"
   },
   {

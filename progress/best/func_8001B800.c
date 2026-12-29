@@ -22,6 +22,7 @@ char *__repair_addr;
     s32 y;
     s32 x;
     s32 yy;
+    s32 labelY;
     char buf[8];
 
     if (!(D_80160850 & ((__repair_record_D_800DB5D0*)D_800DB5D0)->field_22)) {
@@ -47,10 +48,11 @@ __repair_addr = (char *)((D_80093790 * 8) + D_80093850);
             }
             sprintf(buf, "%2d", v);
         }
-        func_8000CD84(buf, 0x20, yy + 0x54, 7, 3);
+        labelY = yy + 0x54;
+        func_8000CD84(buf, 0x20, labelY, 7, 3);
 sprintf(buf, &D_800AA9D0, D_8015FC34);
 
-        func_8000CD84(buf, 0x30, yy + 0x54, 7, 6);
+        func_8000CD84(buf, 0x30, labelY, 7, 6);
         if (D_800F1318 & 0x20) {
             func_8000CD84(M2C_FIELD((D_80093790 * 8) + D_80093850, s32 **, 0xAF8),
                           M2C_FIELD((D_80093790 * 8) + D_80093850, s16 *, 0xAFC), y + x, 5, 9);

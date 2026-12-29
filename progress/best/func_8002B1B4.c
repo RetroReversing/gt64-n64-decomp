@@ -58,6 +58,8 @@ void func_8002B1B4(void) {
     RaceEntry2B1B4 *entry;
     u16 tableIndex;
     f32 scale;
+    f32 unity;
+    f64 quotient;
     u16 initialTo;
 
     entry = &D_80162758[D_800DB5D0->index - 1];
@@ -74,13 +76,15 @@ void func_8002B1B4(void) {
     tableIndex = D_8008EC0E[D_800DB5D0->tableKey];
     entry->base58 = D_800919C0[tableIndex];
     entry->base60 = D_80091A10[tableIndex];
-    entry->first48 = 1.0f;
-    entry->first4C = 1.0f;
+    unity = (f32)1.0;
+    entry->first48 = unity;
+    entry->first4C = unity;
     scale = D_80091A60[D_8015FD64];
     entry->value5C = entry->base60 * scale;
-    entry->factor50 = (f32)1.0 * scale;
+    entry->factor50 = unity * scale;
+    quotient = D_800AB2A0 / (f64)(f32)((f64)entry->base58 - 200.0);
     entry->kind = 1;
-    entry->value64 = (f32)(D_800AB2A0 / (f64)(f32)((f64)entry->base58 - 200.0));
+    entry->value64 = (f32)quotient;
     func_80028EDC();
     D_800DB5D0->flags119 |= 0x80;
     D_800DB5D0->update = func_80028EDC;

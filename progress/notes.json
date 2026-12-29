@@ -3128,6 +3128,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3be87ce6480441ca9cedc67167ca0fe2ab48b0e33e2d84ee137c018f44e5351c"
  },
  {
+  "function": "func_800004A8",
+  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949991.392061,
+  "score_before": 320,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
+ },
+ {
   "function": "func_80038160",
   "text": "Profile probe: this saved C scores 1190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8291,12 +8300,29 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:86313a20792ec063f00b816a7291e1fab4ca8686d34bf2df51cf412b60e68ff7"
  },
  {
+  "function": "func_800004A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Near match, not exact: under ido-7.1 -O2 -mips1 (the neighbours' profile) the saved C scores 200 (94.7%). Only difference: the target has 8 nop words after the `b .L8000050C` infinite loop, our output has 6 (two 'missing' nops). Tried: goto loop (200), while(1){} (200), do{;}while(1) (200). Next step (untested): check whether the function's trailing 2 nops belong to it (the brief says 152 bytes, 38 words) or are padding before the next function; if they are padding, report_boundary at the return/loop end. Otherwise try an extra empty statement or a call-free dead store after the loop.",
+  "by": "claude-haiku-178",
+  "created_at": 1798045558.110155,
+  "score_before": 320,
+  "score_after": 320
+ },
+ {
   "function": "func_8000CF80",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best source scores 870 (77.1%), not a match. The draft (char-typed table) scores 1070 under the same profile. The key finding: D_8013F624 is a u16 array (the target loads its entry with lhu), so declare extern u16 D_8013F624[] and index it as D_8013F624[D_8011A594], with the increment as D_8013F624[D_8011A594] += 1. Source: u8 D_8011A594; u16 D_8013F624[]; char D_8013F628[]; void *temp_v0 = D_8011A594*0x1400 + D_8013F624[D_8011A594]*0x14 + D_8013F628; then six stores in the order s32 a0 (+0), a1 (+4), a2 (+8), s16 a3 (+0xC), 0xFF (+0x10), arg4 (+0xE). Remaining diff: register assignment only, plus the target copies arg3 through $t6 and spills it at 0xc($sp), which ours does not. Tried: arg4 copied to a local at the top (870, no change). Under the project default -mips2 the saved draft scores 1580. Next step: write the arg3 copy as a separate local (s16 temp = arg3) so the spill to 0xc($sp) appears, then check the order of the two index computations.",
   "by": "claude-haiku-179",
   "created_at": 1798045558.336981,
   "score_before": 1580,
   "score_after": 1580
+ },
+ {
+  "function": "func_800004A8",
+  "text": "Best source scores 320 (91.5%) under the claim profile: void func_800004A8(s32 arg0) { osCreatePiManager(0x96, D_8019C658, D_8019C590, 0x32); osCreateThread(D_800C6ED0, 3, func_80000540, arg0, D_800CD230, 5); osStartThread(D_800C6ED0); for (;;) {} } with u8-array externs. Remaining diff: argument-setup order. The target loads arg0 into $a3 (lw $a3, 0x20($sp)) before setting $a1 = 3 right before the jal, and the infinite loop tail is a `b` self-loop followed by padding nops and then the epilogue. Tried: goto loop form (320, same output), local_repairs (call_arity, argument_home_slot, goto_backward_loop, byte_table_signedness, call_one_shot_scope: none better; arity-reduced variants 1270 to 1280). Next step: try the call with the constant 3 spelled through a local (s32 pri = 3) so the a1 load is scheduled after the a3 load, and check whether the epilogue padding needs a trailing statement after the loop.",
+  "by": "claude-haiku-179",
+  "created_at": 1798045597.445382,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
  },
  {
   "function": "func_80021138",
@@ -16890,6 +16916,15 @@
   "score_before": 1625,
   "score_after": 865,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3be87ce6480441ca9cedc67167ca0fe2ab48b0e33e2d84ee137c018f44e5351c"
+ },
+ {
+  "function": "func_800004A8",
+  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127409.425882,
+  "score_before": 320,
+  "score_after": 200,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
  },
  {
   "function": "func_80036310",
@@ -28403,6 +28438,14 @@
   "score_before": 185,
   "score_after": 185,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:570696f4ebd5751d250adfa1c48c54bdca12362cf0659079029d96cf6e20ac4f"
+ },
+ {
+  "function": "func_800004A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 200; current IDO5.3 mips1 matches all instructions except two missing NOPs between infinite-loop branch and unreachable epilogue. All-family proof scored 119 children with no gain; -g3 scored 700. Target NOPs are internal to the function before the epilogue, not trailing boundary padding. Setup reported unavailable pinned Rust families and fmt.rs invalid-digit panics occurred during generation.",
+  "by": "manual-9392b8b111354327",
+  "created_at": 1798325459.913223,
+  "score_before": 320,
+  "score_after": 320
  },
  {
   "function": "func_800258A0",
@@ -40500,47 +40543,127 @@
   "score_after": 5
  },
  {
-  "function": "func_800004A8",
-  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949991.392061,
-  "score_before": 320,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
+  "function": "func_80018FA8",
+  "text": "R262 after approved split_end 18f3ee8a67bad578 at 0x80019014: head 108 bytes, independent void(void) no-op callback 80019014 matched 0, neighbor 8001901C and two matched references remain byte-exact. Retained legacy head C privately scored 0 but declares incompatible renderer/row-progress prototypes and crosses bank declarations. Reviewed head saved 270 under active IDO 5.3 -O2 -mips1, attempt 395137000250, revision c3e5cef8a7ad235ac75b, with exact matched 8000CD84(const char *,s32,s32,u16,s16), 80015960(void), and 80014D78(s16); unsigned target-width label-row address and fresh owner read preserved. The three locale rows at 80094330/38/40 are in the linked 1992-byte draw bank and their leading words point to cataloged opaque symbols. Locale initial 0 and both resolved direct writes are zero; no aligned absolute pointer to the locale address found. All loads/stores and calls match; only entry frame/return-address scheduling differs. Separate row assignment and duplicate pure row expression each tie 270. No profile change.",
+  "by": "manual-6b50d97e67814cd2",
+  "created_at": 1798517527.039142,
+  "score_before": 270,
+  "score_after": 270,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f03967cedfc6a7bc6efd0847935a3addcf535962023780a5aed4e841e7e1708"
  },
  {
-  "function": "func_800004A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Near match, not exact: under ido-7.1 -O2 -mips1 (the neighbours' profile) the saved C scores 200 (94.7%). Only difference: the target has 8 nop words after the `b .L8000050C` infinite loop, our output has 6 (two 'missing' nops). Tried: goto loop (200), while(1){} (200), do{;}while(1) (200). Next step (untested): check whether the function's trailing 2 nops belong to it (the brief says 152 bytes, 38 words) or are padding before the next function; if they are padding, report_boundary at the return/loop end. Otherwise try an extra empty statement or a call-free dead store after the loop.",
-  "by": "claude-haiku-178",
-  "created_at": 1798045558.110155,
-  "score_before": 320,
-  "score_after": 320
+  "function": "func_80018FA8",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-6b50d97e67814cd2",
+  "created_at": 1798517527.211447,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f03967cedfc6a7bc6efd0847935a3addcf535962023780a5aed4e841e7e1708"
  },
  {
-  "function": "func_800004A8",
-  "text": "Best source scores 320 (91.5%) under the claim profile: void func_800004A8(s32 arg0) { osCreatePiManager(0x96, D_8019C658, D_8019C590, 0x32); osCreateThread(D_800C6ED0, 3, func_80000540, arg0, D_800CD230, 5); osStartThread(D_800C6ED0); for (;;) {} } with u8-array externs. Remaining diff: argument-setup order. The target loads arg0 into $a3 (lw $a3, 0x20($sp)) before setting $a1 = 3 right before the jal, and the infinite loop tail is a `b` self-loop followed by padding nops and then the epilogue. Tried: goto loop form (320, same output), local_repairs (call_arity, argument_home_slot, goto_backward_loop, byte_table_signedness, call_one_shot_scope: none better; arity-reduced variants 1270 to 1280). Next step: try the call with the constant 3 spelled through a local (s32 pri = 3) so the a1 load is scheduled after the a3 load, and check whether the epilogue padding needs a trailing statement after the loop.",
-  "by": "claude-haiku-179",
-  "created_at": 1798045597.445382,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
+  "function": "func_8002DDF0",
+  "text": "R250 reverified the current active IDO 5.3 -O2 -mips1 35-point source. Genuine independent f64 sum and first-product locals, in native sub.s \u2192 cvt.d.s \u2192 add.d \u2192 mul.d \u2192 mul.d order, score 85. All 76 instructions still align, same separate exact linked D_800AB3B0/B3B8 high and low word loads, emitted operands differ only by FP register assignment (17 rows, vs seven baseline). Earlier R171 reuse of dead argument and Terra2 first linked literal tests were different controls. No source/profile change.",
+  "by": "manual-85ce1f82b30f4be5",
+  "created_at": 1798517619.696897,
+  "score_before": 35,
+  "score_after": 35
  },
  {
-  "function": "func_800004A8",
-  "text": "Profile probe: this saved C scores 200 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127409.425882,
-  "score_before": 320,
-  "score_after": 200,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
+  "function": "func_80018FA8",
+  "text": "R263 active IDO 5.3 -O2 -mips1 reverified saved 270. Separate signed s32 locale displacement and signed O32 link anchor addition scores 320. Exact table offsets, matched renderer and row-progress ABI, fresh owner read, all 27 instructions and native call order remain. Prologue scheduling is still unchanged versus 270 and ten register rows are added. Target link anchor 0x80093850 converts to signed -2146879408 and even u16 maximum displacement plus 0xAE6 gives -2146352338, within s32; real locale rows remain bounded by original evidence. No source/profile change.",
+  "by": "manual-24fcc782dc2e4417",
+  "created_at": 1798517710.525017,
+  "score_before": 200,
+  "score_after": 200
  },
  {
-  "function": "func_800004A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 200; current IDO5.3 mips1 matches all instructions except two missing NOPs between infinite-loop branch and unreachable epilogue. All-family proof scored 119 children with no gain; -g3 scored 700. Target NOPs are internal to the function before the epilogue, not trailing boundary padding. Setup reported unavailable pinned Rust families and fmt.rs invalid-digit panics occurred during generation.",
-  "by": "manual-9392b8b111354327",
-  "created_at": 1798325459.913223,
-  "score_before": 320,
-  "score_after": 320
+  "function": "func_80018FA8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-24fcc782dc2e4417",
+  "created_at": 1798517710.766309,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "func_8001F5C8",
+  "text": "R251 private IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul diagnostics, ordinary camera/position scalars. Canonical remains open 6325. Sol3's original 2707 private reference reproduced. Isolated scale multiply operand source swap tied 2707 with identical rows. The native multiply uses magnitude then scale, candidate still uses scale then magnitude. Isolated rotated X sum source operand swap scored 2554 and restores native physical add.s product as first input and matrix X as second, after exact same two loads and binary32 multiplication. Native and both emitters each have 323 instructions. Relative to reference, every address displacement, memory/call order, branch and rounding point is identical. All other emitted differences are FPR renamings that preserve def-use. Rotated Z sum retains existing correct operand semantics but gains native register names. No save: nonzero scale multiply physical operand order, original nullable bank root/37-row correlated track key, and common type/lifetime evidence remain open. Keep private candidate and raw witnesses. No profile, structural, or shared declaration changes.",
+  "by": "manual-6ea8b39111a24cf8",
+  "created_at": 1798518054.332874,
+  "score_before": 6325,
+  "score_after": 6325
+ },
+ {
+  "function": "func_8001B6BC",
+  "text": "R264 active IDO 5.3 -O2 -mips1 baseline 20 reverified. A genuine s16 shifted result after native index then flag reads, with defined idx-1, matched s32 80015548(void), typed void(void) callback stores and linked D_8015FD50[2], scores 185. All 81 instruction positions align, 37 register rows versus four. All 131072 s16-flags by proven slot 1/2 combinations yield same native selected low bit and the narrowed shift result fits s16. Prior defined score-20 source remains the tighter fidelity diagnostic. No source/profile change.",
+  "by": "manual-a41737759be04350",
+  "created_at": 1798518102.113904,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80028CD8",
+  "text": "R265 active IDO 5.3 -O2 -mips1 baseline 1405 reverified. Changing only coefficient spelling from 1.0f to (f32)1.0 before multiplying scale scores 2020. It recovers the genuine second mul.s and independent +0x50 result store, with both original helper calls and field addresses, but creates an added LUI/MTC1 unity load pair instead of reusing the existing native f12 unity carrier. Emitted scheduling of the two products and result stores differs. Prior named f32 unity and record-local readbacks folded this operation. Full calibration effective type and selector domains remain unresolved; no source/profile change.",
+  "by": "manual-7b4a3a6280e94f3a",
+  "created_at": 1798518295.923475,
+  "score_before": 1405,
+  "score_after": 1405
+ },
+ {
+  "function": "func_80028CD8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-7b4a3a6280e94f3a",
+  "created_at": 1798518296.083199,
+  "score_before": 1405,
+  "score_after": 1405
+ },
+ {
+  "function": "func_800112D0",
+  "text": "R252 ordinary course-selection bookkeeping, IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Baseline990 matches canonical, 129 emitted against 128 native instructions. Bounded split-object and post-guRandom retained-count diagnostic scores3775, 145 emitted. Genuine separate BSS extents D_800E8877 size1, D_800E8878 size8, confirmed in symbol metadata and original BSS split. For each count 0..8 the three raw pieces select singleton on zero or history+count-1 on positive exactly as native D_800E8877+count, with the initial FF store still in the original RNG delay slot, one final selection sb, and the one phase-3 lbu before adding 8 and calling the same helper. The bounded scan starts at D_800E8878 and reads only that object's elements; count0 bypasses it and final count8 increment is one-past. The diagnostic samples u16 count once before the scan and retains it through each read and final publication. Compiler schedules that load ahead of always-unreached division trap checks whose divisor is literal 7; all externally relevant memory effects and calls keep order. A lightweight direct address/overlap scan over 122072 mapped main/overlay words found startup 800026B4 writes1 and 80005438 increments while simultaneously leaving phase3, with threshold>=7 choosing 80005554 result callback. No aligned stored original/physical/KSEG1 pointer words or other direct count address materialization found. Unmapped indirect phase reentry/alias is still unproved. Legitimate object boundary adds three internal selection diamonds, so regression rejected. No source/profile change.",
+  "by": "manual-0327d2f5134d43ef",
+  "created_at": 1798518379.469655,
+  "score_before": 990,
+  "score_after": 990
+ },
+ {
+  "function": "func_8003449C",
+  "text": "R266 IDO 5.3 -O2 -mips1 baseline 435 and ordinary same-address u32-to-const-f64-pointer projected clamp inputs 435, full rendered diffs identical. IDO recognizes the +0x198 address and forwards the stored value, so the two native high/low reload pairs remain absent. No source or profile change. Actual mapped route 80031BD4\u21928002F900\u219280034934 passes the unchanged state from matched 80031B90. Its clamped slots 0\u20137 use aligned D_80162E20 base and 0x3F0 stride; both +0x198 f64 and +0x208 f32 fit within the linked 0x1F78 bytes even at last slot. The ordinary O32 projection preserves actual f64 object address, initial FP guards and all effects. No volatile claim or added barrier.",
+  "by": "manual-dc27ca95f7c64983",
+  "created_at": 1798518447.239692,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_8003449C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-dc27ca95f7c64983",
+  "created_at": 1798518447.444952,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_80033530",
+  "text": "R257 active IDO 5.3 -O2 -mips1 recorded ARRAY 1360\u2192962 (attempt 395137000251), 152 emitted vs 153 target. Preserve f32[10][8] effective type at the linked 320-byte table, seven same 32-byte-stride f32 reads, and named raw threshold and shared f64 divisor/quotient. Both exact linked binary64 pi references now emit the native high-then-low physical word order around div.s. Same f32/f64 operations, both sine call sites, predicate direction, selected address and zero clamp. Commuted finite-scale products already emitted the same way in baseline. No persistent stores, profile change or new selector precondition. Checked configure/publisher paths use rows 0/1 and row selector values 0..4, including staging wrapper parent chain and native menu wrap, with inherited unproved terminal reentry in the separate 03BB4 path. Frame 0x50 vs target 0x38 and slot/register differences remain.",
+  "by": "manual-65028780568145a9",
+  "created_at": 1798518464.614548,
+  "score_before": 1360,
+  "score_after": 962,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d974af499f24c88cb96d4ed09d601948932fafa9d21f83f514b2fb5531302b12"
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "R267 active IDO 5.3 -O2 -mips1 baseline 2 verified. Scope the real f32 angle and first response through the second trig call, then use the second f32 response outside the angle block for the final f32 product and f64 store. It scores 14, all 41 instructions align with stack-only differences, frame 0x30 vs native/current 0x28. Confirmed exact two-pointer/two-double ABI, matched f32 trig signatures, scale narrowing after first trig, first output committed before second trig and native f32 multiply/f64 store widths. No source/profile change or added dummy storage.",
+  "by": "manual-eb9684f3555d46d8",
+  "created_at": 1798518619.656641,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_8002FAB4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-eb9684f3555d46d8",
+  "created_at": 1798518619.848249,
+  "score_before": 2,
+  "score_after": 2
  },
  {
   "function": "func_800004A8",
@@ -40549,5 +40672,91 @@
   "created_at": 1798518766.813078,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "func_8003C2F4",
+  "text": "R258 active IDO 5.3 -O2 -mips1 app saved and rechecked 3564\u21921230, attempt 395137000252. Original coefficient symbols D_80093510/D_8009354C are linked f32[14]/f32[13]; native 0..4 index selects at stride 3, config mode uses native 0/1 setter. Four calls use matched f32(u16,u16), native nibble/2 inputs, and unchanged pointer call sequence. Restores complete ordered f64 accumulator pairs +9C/+98 and +144/+140 and native 0x30 frame. Compiler keeps both ordered f64 sign comparisons before the original first store, but sinks one second add.s past it. Exactly five immutable helper values exhaust 0..15 nibble inputs at constant arg2=2, and all 25 pair sums are exactly normal binary32, so the moved add cannot round or raise FP exceptions. Both signs execute it once before the second accumulator use; no FCSR observation or call between. Inherited broader alias/lifetime bounds remain; no profile change.",
+  "by": "manual-3a52d117acd242fe",
+  "created_at": 1798518907.792467,
+  "score_before": 3564,
+  "score_after": 1230,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3ba9b4eea4c3267bd2aa8fd46f73d8cae2d176d24305a68a39aace8b33637218"
+ },
+ {
+  "function": "func_80032E94",
+  "text": "R268 active IDO 5.3 O2 MIPS I: canonical 310\u2192240, official attempt 395137000253. Captured u16 track before entry, recovering native +0x3B0 then +0x3B2 loads, and put guRandom's observed int(void) ABI back while preserving signed modulo. The callee ends with srl by two and thus returns 0..0x3FFFFFFF. Both track-first variants emit identical full rendered rows. All 48 remaining rows are register allocation, with 108 instructions and identical physical access order, signs, widths, stack slots, delay-slot stores, calls and branches. Normal native routes: seven 32874 caller families pass matched 31B90's clamped eight-slot progress bank, including 28604's forwarded second argument. Initial BSS zero is in range, 32E7C sets zero entry and track from legal track selectors, and every 32E94 boundary wraps entry within the nonzero record count. All eight linked six-byte record ranges fit. 053BC advances ordinal from 1..6, sends terminal 7 through 05554 to end-state callbacks, and 05B38 next installs 02624, which resets ordinal and track before menu reentry. The 05774 end-state detour uses mode 3 and legal track 2/6. No claims about unobserved indirect publishers beyond that native route audit.",
+  "by": "manual-7ac3cdfdd4dd47f9",
+  "created_at": 1798519177.090673,
+  "score_before": 310,
+  "score_after": 240,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:914e529b687f738dab176d1c320b579a774f6ca6a7da429ab1c069f3e2df8305"
+ },
+ {
+  "function": "func_800004A8",
+  "text": "R253 guarded same-unit exact save, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Standalone SDK-spelled source tied canonical200 because two unreachable internal NOPs at 80000528/52C were absent before intact epilogue. The ordinary actual matched predecessor main and SDK-correct idle function compile in one 240-byte text unit; independent local judges and official guard verify main88 and idle152 byte-for-byte. No added helper/scaffold or boundary change. Real SDK callback/context lanes and both exact 0x2000 stack one-past endpoints are preserved. Official attempt 395137000254 revision 38b525e84e4693d5846e; predecessor_context accepted exact unit and requires verified entry-only export extraction, which drops the duplicate main definition from this object. Saved main remains exact and unchanged. Open 80000540 source still has provisional integer syntax for its unused context; its real SDK interface uses void*. No new rule: existing predecessor-context verification/extraction already handles this case.",
+  "by": "manual-2c3a46be8c154d36",
+  "created_at": 1798519188.027317,
+  "score_before": 200,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2fe04147bf592a9a463d329f250b7db6b3b4b60c2543b72b43c0dbcc39ebf74e"
+ },
+ {
+  "function": "func_8001C09C",
+  "text": "R269 IDO 5.3 -O2 -mips1 defined -1 shift count and compatible helper/callback prototypes reverify 25. Token-identical physical line break immediately after >> puts the real owner-index expression on its own line but emits the same five final register rows at 25. Native 1C048 publishes and directly calls this callback; prior six-constructor and transitive direct writer proof supports slot 1/2. Exhaustive 131072 signed flag/slot combinations verified native low-bit equivalence. No new behavior or profile change; retained canonical at 25.",
+  "by": "manual-6ba1e91407444962",
+  "created_at": 1798519389.21649,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_80028CD8",
+  "text": "R254 ordinary vehicle numeric initializer, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Verified open1405 to 1120, attempt 395137000255 revision cc528fef285ff34cb528, app same-source recheck1120. One real f32 unity local initialized with exact (f32)1.0 is used to store +0x48/+0x4C and multiply the existing scale for +0x50. Candidate emits native mul.s $f16,$f12,$f0 with the same single entry mtc1 $f12 carrier and no duplicated immediate. Both binary32 multiplies and the +0x5C store, denominator sub.d, and +0x50 store now follow the native sequence and physical registers locally. 129/129 emitted rows and no changed call/address/reachability. Earlier still-inherited store ordering, swapped record+60 versus calibration read, and early +2 flag store remain; candidate does not add dependencies or new control. Existing calibration bank's 15 values are positive normal 0.7..1.0. Read-only 122072-word tracked-address scan: direct zero writers 02624/0FA24/10614; 119B4 publishes prior configuration byte or zero; 11ECC publishes prior static transition setting; 11BB0 increments/decrements under endpoint guards 7/0. Overlay 801B87E4 materializes the address in fp only for one lhu. 11BB0 also holds the address as a scratch around formatted UI calls, with previously observed single numeric conversions; indirect alias and separate map/selector/type closure remain inherited and unproved. No profile or structural change.",
+  "by": "manual-dd04ed34356a4e85",
+  "created_at": 1798519617.642697,
+  "score_before": 1405,
+  "score_after": 1120,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:829364375b616ddd22b0288923e46429cef07f8e174e4d80037af204a0a917c9"
+ },
+ {
+  "function": "func_80033794",
+  "text": "R270 IDO 5.3 -O2 -mips1 baseline 575 still omits native f64 right-weight store at +0x1C8. Single native-order C diagnostic 820 reuses old first/second operands for quotients then their complements, recycles scaled product after the first stores, and stages the only f32 rate load separately from the f64 promotion. All complement and product f64 store halves and the two native binary64 1.0 operand pairs now emit. However the compiler schedules transient cvt.s.d and shuffles the corresponding f32 +0x1AC store before right div and before any f64 outputs. The right-weight +0x1CC/+0x1C8 pair is present despite alignment labels. Last rates+0 f32 read and final +0x1AC store remain. Native 31BD4\u21922F900\u21922F81C passes the matched 31B90 bounded 0x3F0 slot. 3DCA8/3E1D4 source the +4 rate pointer from aligned six-row 0x30 settings. Matched 2F81C has a stale s32 extern return for the void helper, which native caller does not consume. Private candidate and raw rows retained as diagnostic only. No save/profile change.",
+  "by": "manual-dce9cdf486074a23",
+  "created_at": 1798519742.6991,
+  "score_before": 2385,
+  "score_after": 2385
+ },
+ {
+  "function": "func_8002B1B4",
+  "text": "R255 reviewed ordinary vehicle initializer update, IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 1240\u2192425 (attempt 395137000256), same-source fresh official 425, 105 aligned instructions. Shared exact (f32)1.0 local eliminates extra unity materialization while retaining two native binary32 multiplies and both +48/+4C unity stores. Shared-only diagnostic scored685 but advanced kind +2 too early and was not submitted. On the saved form, a real f64 quotient local computes the original f64 subtraction, f32 rounding and f64 divisor conversion, division, then kind byte, final cvt.s.d, and the +64 float store in original 28EDC delay slot. All physical native reads, writes, calls and FP order match modulo consistent register assignments. Sole remaining symbolic HI annotation D_800AB2A0 vs its upper-address half label D_800AB2A4 encodes the same 0x800B and both low-first addresses are correct. Two independent raw reviews agreed. The linked 20-entry map D_8008EC10 corresponds to one-based keys 1..20 at the existing D_8008EC0E anchor and produces 0..5. Key0 physically reaches neighboring pointer low word; no new key assumption/guard was introduced. Linked selected base58 values 109.1538467..114.2307663 and base60 0.3973200..0.4349400 are finite, shared FD64 calibration values positive normal on original valid indices. Signed +74 map-key producer domain and existing descriptor/object lifetime and effective-type contracts remain inherited. No profile or structural change.",
+  "by": "manual-ba983b5668c4464d",
+  "created_at": 1798519998.199918,
+  "score_before": 1240,
+  "score_after": 425,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c6b8554e4e0bdea7d50453b7d0a4051aeec7efedb1aa160115fed9866e077bda"
+ },
+ {
+  "function": "func_8000C680",
+  "text": "R271 active IDO 5.3 -O2 -mips1 current 2795, complete typed R189 ref 4712, single genuine u16 dimension carrier reused at four native reads 4509. Restores physical FC18=FF word, second geometry height<<5 halfword +0xC and width>>4 halfword +0x10, both separate opaque input word loads and render packet stores. Early native height and width read through t3 reproduced, late independent width/height reads retained at same addresses through t3 rather than t8. Remaining physical drift: candidate emits second geometry zero at +0x17 before +0x15 flag store and +0x12 config halfword read, late row widths use current record vs native pre-advanced cursor, and frame grows to 0x10 with s1 save. Three output arrays have 35\u00d724 bytes and input has 35\u00d78 bytes. No selector or opaque payload assumptions were added. Above both live 2795 and prior corrected 3064, no save or profile change.",
+  "by": "manual-daded7072a294154",
+  "created_at": 1798520060.16219,
+  "score_before": 2795,
+  "score_after": 2795
+ },
+ {
+  "function": "func_800239F0",
+  "text": "R272 active IDO 5.3 -O2 -mips1 canonical3 (three stack rows). Unsigned O32 address projection rooted at actual D_800941C8 with -(101*24), preserving matched 800071C8's s32 address-anchor declaration and final typed word/pointer and signed halfword reads, scores998. All six numeric selector/locale combinations (selector132/131, locale0..2) give precisely the native original addresses 0x80094498..0x800944C0 within the linked 1992-byte bank, with no numeric wrap. Compiler does not fold the relocation bias: emits late D_800941C8 LUI/addiu then separate addiu -0x978 and add, giving effective same addresses but changed layout/delay slots. Original halfword copy, timer read/write, callback publication, same word and halfword loads and native matched renderer const char*,s32,s32,u16,s16 lanes preserved. Original known incomplete stack and cross-linked-bank model unchanged in canonical. No source/profile save.",
+  "by": "manual-84dbf2e343054e13",
+  "created_at": 1798520675.270855,
+  "score_before": 3,
+  "score_after": 3
+ },
+ {
+  "function": "func_800348FC",
+  "text": "800348FC official match, 160 to byte-identical 0, IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Attempt 395137000257, canonical revision 472b5ee367ace97ab787. Canonical source matches shared-return.c.\nUse the existing first f64 formal as the result carrier for the upper clamp and the lower clamp, then return it once. Native emits the same early upper return and the lower path's final return now has mov.d f0,f12 in its delay slot. All 14 linked instructions match. Source still performs the ordered upper comparison first, and only when it is false compares value to -bound. It returns the same exact selected operand for finite, unordered, and signed-zero cases. Four mapped caller families use f64 arguments in fa0/fa1 and the f64 result in f0/f1. No declaration, profile, boundary or data change. Single-function match and canonical recheck, no whole-project rebuild.",
+  "by": "manual-127929a4c4924fc6",
+  "created_at": 1798521620.628344,
+  "score_before": 160,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0f23bd91ca737b9877b27c58e50b7ea555898f88f2ae18e975ead390bc606c3"
  }
 ]
