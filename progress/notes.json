@@ -10680,14 +10680,6 @@
   "score_after": 10485
  },
  {
-  "function": "func_800478CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips1 territory (nops, lb/blezl pattern). A plain-C rewrite under that profile (do-while over the receive loop, shared stop-all-voices loop duplicated in the 0x60 and 0x63 branches, the D_8011A598/D_8019C6D2 guard, and the func_80047B20 path) scores 9567 (35.8%). Structure differs: the target tests cmd==0xA with a beq straight to the s6=1 tail, then tests 0x60 with the stop path out of line at 0x1a4, and the 0x63 guard is compiled as blezl/bnel on lb D_8011A598 and lh D_8019C6D2 with the flag store in the delay slot. Frame is 0x78 (target), mine 0x60: the sp58 / sp70 locals need to be larger or arranged differently. Not exact.",
-  "by": "claude-haiku-178",
-  "created_at": 1798053925.5607119,
-  "score_before": 771,
-  "score_after": 771
- },
- {
   "function": "func_80054300",
   "text": "Read-side sibling of func_80053C10; same skeleton and same 0x48 frame (arg0 spilled at 0x48, status at 0x34, byte 0x36 checked in the busy loop, 12-byte copy at 0x28 via lwl/lwr, result (0x29 & 0xC0)>>4, then copies 8 bytes from 0x2C to arg2 when the result is 0). Plain C under ido-5.3 -O2 -mips1 scored 12976 (12.9%). The blocker is the frame and register layout: my build uses a 0x60 frame with s1/s2 saved and arg0 kept in s2, not spilled at 0x48. Fix the func_80053C10 frame first and this one should follow. Next step: get arg0 as s32 and the status/copy locals into a 0x28..0x37 block so the stack offsets match, then judge again.",
   "by": "claude-haiku-178",
@@ -12594,15 +12586,6 @@
   "created_at": 1798058356.773244,
   "score_before": 14865,
   "score_after": 14865
- },
- {
-  "function": "func_800478CC",
-  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 8998 (39.6%). The nested-if version of the 0x63 guard with a 0x20-byte pad local scores the same as the earlier 9001; the pad did not change the frame (still 0x58; target 0x78, sp70 at 0x70 vs ours 0x54). Under the function's own profile the plain loop is 5517 (saved best 771), so keep the saved C for that profile. Remaining diff: target tests cmd == 0xA with beq straight to the tail, the 0x63 guard uses lb/blezl then lh/bnel with the flag store in the delay slot, and D_8019C698 is read with lw before the blez. Next step: find what makes the frame 0x78 (probably a larger record in the sp58 slot, e.g. a 0x20-byte struct passed to func_80007944 instead of a plain s32), then reorder the 0x63 guard so the D_8011A598 byte load comes first.",
-  "by": "claude-haiku-179",
-  "created_at": 1798058364.337969,
-  "score_before": 771,
-  "score_after": 771,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bd655bb9c274e44ddef196c2e68d71db314f2a7ecdc0213ebde43fe2edd1ba6c"
  },
  {
   "function": "func_8001626C",
@@ -27907,15 +27890,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5c92331776724f21a9b3eec26e09054e6636592048cb506acad7fa69e853e4a2"
  },
  {
-  "function": "func_800478CC",
-  "text": "Profile probe: this saved C scores 789 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 4219 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798329143.818326,
-  "score_before": 4219,
-  "score_after": 789,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bd655bb9c274e44ddef196c2e68d71db314f2a7ecdc0213ebde43fe2edd1ba6c"
- },
- {
   "function": "func_80033530",
   "text": "Profile probe: the attempt kept under another profile scores 975 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (49 functions of this project were built with it), the saved C scores 3041 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -42216,5 +42190,31 @@
   "created_at": 1798384879.428886,
   "score_before": 465,
   "score_after": 465
+ },
+ {
+  "function": "func_800478CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips1 territory (nops, lb/blezl pattern). A plain-C rewrite under that profile (do-while over the receive loop, shared stop-all-voices loop duplicated in the 0x60 and 0x63 branches, the D_8011A598/D_8019C6D2 guard, and the func_80047B20 path) scores 9567 (35.8%). Structure differs: the target tests cmd==0xA with a beq straight to the s6=1 tail, then tests 0x60 with the stop path out of line at 0x1a4, and the 0x63 guard is compiled as blezl/bnel on lb D_8011A598 and lh D_8019C6D2 with the flag store in the delay slot. Frame is 0x78 (target), mine 0x60: the sp58 / sp70 locals need to be larger or arranged differently. Not exact.",
+  "by": "claude-haiku-178",
+  "created_at": 1798053925.5607119,
+  "score_before": 771,
+  "score_after": 771
+ },
+ {
+  "function": "func_800478CC",
+  "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 8998 (39.6%). The nested-if version of the 0x63 guard with a 0x20-byte pad local scores the same as the earlier 9001; the pad did not change the frame (still 0x58; target 0x78, sp70 at 0x70 vs ours 0x54). Under the function's own profile the plain loop is 5517 (saved best 771), so keep the saved C for that profile. Remaining diff: target tests cmd == 0xA with beq straight to the tail, the 0x63 guard uses lb/blezl then lh/bnel with the flag store in the delay slot, and D_8019C698 is read with lw before the blez. Next step: find what makes the frame 0x78 (probably a larger record in the sp58 slot, e.g. a 0x20-byte struct passed to func_80007944 instead of a plain s32), then reorder the 0x63 guard so the D_8011A598 byte load comes first.",
+  "by": "claude-haiku-179",
+  "created_at": 1798058364.337969,
+  "score_before": 771,
+  "score_after": 771,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bd655bb9c274e44ddef196c2e68d71db314f2a7ecdc0213ebde43fe2edd1ba6c"
+ },
+ {
+  "function": "func_800478CC",
+  "text": "Profile probe: this saved C scores 789 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), 4219 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329143.818326,
+  "score_before": 4219,
+  "score_after": 789,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bd655bb9c274e44ddef196c2e68d71db314f2a7ecdc0213ebde43fe2edd1ba6c"
  }
 ]

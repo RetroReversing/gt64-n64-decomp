@@ -16,10 +16,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alClose(void); /* matched callee */
+void alClose(M2C_UNK *);
 void func_800079C4(void **); /* matched callee */
 void func_80047CE0(s32); /* matched callee */
-M2C_UNK alSynStopVoice(M2C_UNK *, s32);             /* extern */
+void alSynStopVoice(M2C_UNK *, s32);             /* extern */
 M2C_UNK func_80007944(void **, M2C_UNK *, M2C_UNK); /* extern */
 s32 func_80047B20(s32, s32);                        /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK **, M2C_UNK);    /* extern */
@@ -29,31 +29,27 @@ extern s8 D_8011A598;
 extern s32 D_8019C698;
 extern s32 D_8019C69C;
 extern s16 D_8019C6D2;
-extern M2C_UNK D_8019C6E0;
+extern s32 D_8019C6E0[];
 extern M2C_UNK D_8019C8A0;
 extern M2C_UNK D_8019C8D8;
 extern M2C_UNK D_8019C910;
 extern void *D_8019E9AC;
 
 void func_800478CC(s32 arg0) {
-    void *sp70;
-    void *sp58;
-    s16 temp_v0;
-    s32 temp_at;
-    s32 temp_at_2;
-    s32 temp_t3;
-    s32 temp_t5;
-    s32 var_s0;
-    s32 var_s0_2;
     s32 var_s6;
+    void *sp70;
+    u8 sp58[0x18];
+    s16 temp_v0;
+    u16 var_s0;
+    u16 var_s0_2;
     u8 *var_s1;
     u8 *var_s1_2;
 
     var_s6 = 0;
     __repair_rows: {
-        func_80007944(&sp58, &D_8019C8A0, 0);
+        func_80007944(sp58, &D_8019C8A0, 0);
         osRecvMesg(&D_8019C8A0, &sp70, 1);
-        func_800079C4(&sp58);
+        func_800079C4(sp58);
         temp_v0 = M2C_FIELD(sp70, s16 *, 0);
         if (temp_v0 != 0xA) {
             if (temp_v0 != 0x60) {
@@ -67,13 +63,11 @@ void func_800478CC(s32 arg0) {
                                 if (M2C_FIELD(var_s1, s32 *, 0x58) != 0) {
                                     alSynStopVoice(&D_8019C910, (var_s0 * 0x1C) + D_8019C69C);
                                 }
-                                temp_t3 = (var_s0 + 1) & 0xFFFF;
-                                temp_at = temp_t3 < D_8019C698;
-                                var_s0 = temp_t3;
+                                var_s0++;
                                 var_s1 += 0x120;
-                            } while (temp_at != 0);
+                            } while (var_s0 < D_8019C698);
                         }
-                    } else if ((D_8019C6D2 == 0) && (func_80047B20(*(&D_8019C6E0 + (((u32) D_800A8170 % 3U) * 4)), D_800A8180) != 0)) {
+                    } else if ((D_8019C6D2 == 0) && (func_80047B20(D_8019C6E0[D_800A8170 % 3U], D_800A8180) != 0)) {
                         osRecvMesg(&D_8019C8D8, &sp70, 1);
                         func_80047CE0(M2C_FIELD(sp70, s32 *, 4));
                         D_800A8180 = M2C_FIELD(sp70, s32 *, 4);
@@ -88,11 +82,9 @@ void func_800478CC(s32 arg0) {
                         if (M2C_FIELD(var_s1_2, s32 *, 0x58) != 0) {
                             alSynStopVoice(&D_8019C910, (var_s0_2 * 0x1C) + D_8019C69C);
                         }
-                        temp_t5 = (var_s0_2 + 1) & 0xFFFF;
-                        temp_at_2 = temp_t5 < D_8019C698;
-                        var_s0_2 = temp_t5;
+                        var_s0_2++;
                         var_s1_2 += 0x120;
-                    } while (temp_at_2 != 0);
+                    } while (var_s0_2 < D_8019C698);
                 }
             }
         } else {
@@ -100,5 +92,5 @@ void func_800478CC(s32 arg0) {
         }
     }
 if (var_s6 == 0) goto __repair_rows;
-    alClose();
+    alClose(&D_8019C910);
 }
