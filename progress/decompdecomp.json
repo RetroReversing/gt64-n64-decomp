@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798526637.029988,
- "revision": 3263,
+ "saved_at": 1798527011.085862,
+ "revision": 3270,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -14391,8 +14391,8 @@
   },
   "func_8000640C": {
    "vram": 2147509260,
-   "best_score": 1770,
-   "best_by": "manual-e8e0346c29ef4535"
+   "best_score": 1425,
+   "best_by": "manual-af0a384aa15e48bf"
   },
   "func_8000666C": {
    "vram": 2147509868,
@@ -15925,7 +15925,7 @@
   "func_800186D8": {
    "vram": 2147583704,
    "best_score": 777,
-   "best_by": "manual-59e9e75e6d2148bb"
+   "best_by": "manual-1546312830bb416c"
   },
   "func_800188D4": {
    "vram": 2147584212,
@@ -22945,6 +22945,11 @@
    "matched_by": "claude-haiku-179",
    "readable": false,
    "build": "src/code_801B2DF0/func_801B2DF0.c"
+  },
+  "func_801B2E28": {
+   "vram": 2149264936,
+   "matched_by": "manual-8a658ab85dea4af4",
+   "readable": false
   },
   "func_801B2F94": {
    "vram": 2149265300,
@@ -35216,9 +35221,21 @@
    "status": "open"
   },
   {
+   "name": "func_801B2D68",
+   "vram": 2149264744,
+   "size": 136,
+   "status": "open"
+  },
+  {
    "name": "func_801B2DF0",
    "vram": 2149264880,
    "size": 56,
+   "status": "open"
+  },
+  {
+   "name": "func_801B2E28",
+   "vram": 2149264936,
+   "size": 364,
    "status": "open"
   },
   {
@@ -35669,6 +35686,12 @@
    "name": "func_801B5E10",
    "vram": 2149277200,
    "size": 312,
+   "status": "open"
+  },
+  {
+   "name": "func_801B5F48",
+   "vram": 2149277512,
+   "size": 76,
    "status": "open"
   },
   {
@@ -39715,7 +39738,7 @@
   },
   {
    "address": 2148382160,
-   "type": "State *",
+   "type": "TaskOwner2E28 *",
    "source": "match"
   },
   {

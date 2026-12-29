@@ -41049,5 +41049,31 @@
   "created_at": 1798526453.678772,
   "score_before": 5621,
   "score_after": 5621
+ },
+ {
+  "function": "func_800186D8",
+  "text": "R286 isolated ABI correction. Three declarations now match the verified exact definitions 800147FC(void result, s16), 80014D78(void result, s16), and 80015940(void). Native calls pass the same signed halfwords at 800188A4 and 800188B4, and no arguments at 80018860. All three original return values were discarded. Active IDO 5.3 O2 mips1 baseline and candidate score 777 with identical full raw rows and linked code digest. Prior attempt retained. Existing callback/helper declaration issues, owner score word effective type and indirect writer closure, and original frame and argument-home residuals remain open.\n(The best attempt is now C that does what the game does, score 777: the lower-scoring C before it doesn't.)",
+  "by": "manual-1546312830bb416c",
+  "created_at": 1798526715.0065632,
+  "score_before": 777,
+  "score_after": 777,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ae139d05d11507f034518e3ac8f40542d7b5060540315f2d8bbcca3c02ada90"
+ },
+ {
+  "function": "func_800365E0",
+  "text": "R288 active IDO5.3 O2 MIPS I canonical115, exact current source identical to prior retained baseline. Isolated real u8 flags >>=1 after three position copies with &1 reflection scores1190. Input behavior agrees over all256 u8 values. Emitted IDO moves original flags register from a1 to a2 (native t4), leaves selector table in t3 (native a2), adds actual srl and additional scheduling/register differences. No source/profile save, no replay of this flag carrier recommended.",
+  "by": "manual-d04789273e164f54",
+  "created_at": 1798526808.075672,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_8000640C",
+  "text": "R282 verified 1770 to 1425 under the existing IDO 5.3 -O2 -mips1 profile. After the two six-word copies, the advanced input cursor plus 0x20 gives the native aligned triplet start at original offset 0x50 under O32. All emitted instruction classes after the spare entry move, memory widths, effective addresses, store order and trailing word match the native sequence. The sole mapped caller supplies fixed aligned 0x80-byte buffer D_800EAB20 with 0x78-byte record span. The written 0x90-byte destination prefix fits the linked 0x98-byte backing under observed publishers. Open 80005F74 still declares an incompatible returning unpacker prototype and scalar input buffer, and exact 80006094 also declares the shared input symbol as scalar. Common caller and storage declarations remain inherited separate work. No payload inspection, device operation, profile update or caller mutation.",
+  "by": "manual-af0a384aa15e48bf",
+  "created_at": 1798526940.858581,
+  "score_before": 1770,
+  "score_after": 1425,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b554edac64dad2687ac4637ec32c5ef5314cfccb644ec53c172f8514fb70304"
  }
 ]

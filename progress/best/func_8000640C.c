@@ -60,7 +60,7 @@ void func_8000640C(const PackedRecord *packed, SaveRecord *output) {
     output->wide[2] = b;
     output->wide[3] = a & mask24;
     a = words[3];
-    bytes = &packed->byte[0x50];
+    bytes = (const u8 *)((u32)words + 0x20U);
     output->wide[4] = (a >> 8) & mask24;
     b = words[4];
     a = (a << 16) & upper_byte;

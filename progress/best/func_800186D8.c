@@ -20,10 +20,10 @@ extern f32 m2c_fbits;
 
 s32 func_800015C0(void *, s32, s32);
 s32 func_80014524();
-s32 func_800147FC();
-s32 func_80014D78();
+void func_800147FC(s16);
+void func_80014D78(s16);
 s32 func_80015548();
-s32 func_80015940();
+void func_80015940(void);
 s32 func_80042480();
 void func_800434D8(s16);
 s32 func_80044734(u16, s16);
