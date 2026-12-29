@@ -6557,15 +6557,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:342b2c9719bc7150847d5893103189d7d96f5984311e1591465b4c2872248052"
  },
  {
-  "function": "func_800338B4",
-  "text": "Profile probe: this saved C scores 8750 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 25795 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950166.9196851,
-  "score_before": 25795,
-  "score_after": 8750,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
- },
- {
   "function": "func_80026324",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 10769 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 24379 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11809,14 +11800,6 @@
   "score_after": 16753
  },
  {
-  "function": "func_800338B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Best via try_compiler: 8455 (68.6%), not matched, from a plain-C rewrite of the m2c draft (state machine on *(s16*)(arg0+0x178), f64 fields at 0x100/0x108/0x110/0x160, flag tests on D_800DB5D0+0x170 with 0x02000000/0x04000000/0x01000000 bits, and the D_80093158 table lookup at arg0+0x2D0*8). Variants: dropping the unused arg1 gives 8555; a self = arg0 local also gives 8555 (copy folded). Still wrong: the target keeps arg0 in $s0 across the calls (move $s0,$a0; sw $s0,0x18($sp)), which my build never does, and the target loads the D_800AB7B0 constants before the sh of 0x178, while mine loads them late. Also the target reloads D_800DB5D0 with lui/lw at each use. Next step: restructure the first branch so the D_800AB7B0 constant loads come first, and check whether the function needs a 0x20 frame with s0 saved by writing arg0 into a second parameter-like local before the first call.\nido-5.3 -O2 -mips1 plain-C rewrite; arg1 dropped; self = arg0 local\nbest 8455; arg1 dropped 8555; self local 8555 (no $s0 save)",
-  "by": "claude-haiku-179",
-  "created_at": 1798056134.632722,
-  "score_before": 25795,
-  "score_after": 25795
- },
- {
   "function": "func_800009DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Best via try_compiler: 6135 (77.4%), not matched: plain-C rewrite with byte offsets from D_800DB5D0 (which is set to D_800DB420), u16 reads from D_800F13F8+0xC, f64 field adds at +0x40 and +0x48, f32 at +0x60, u16 at +0x76, u8 at +0x82/+0x84/+0x118, and the 7-argument func_800489BC call with stack args 0x1B/0x5B/0x4A. Remaining diff is mostly register allocation: the target keeps the address of D_800F13F8 in $a0 and folds it into lhu 0xc($a0) for every test, and it reloads D_800DB5D0 with lw each time. Tried: a local `char *src = D_800F13F8` base: 8825, worse, because the compiler stopped folding the lui into the load and reads D_800F1404 instead; reverted. Next step: write the D_800F13F8 reads as direct global-struct-style expressions (no pointer local) and try moving the D_800DB5D0 assignment after the first call's delay slot.\nido-5.3 -O2 -mips1 plain-C byte-offset rewrite; a local src pointer for D_800F13F8\nbest 6135 (77.4%); the src pointer variant 8825 (worse)",
   "by": "claude-haiku-179",
@@ -13348,14 +13331,6 @@
   "score_after": 15028
  },
  {
-  "function": "func_800338B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Reproduced the saved plain-C rewrite under ido-5.3 -O2 -mips1 via try_compiler: 8455 (68.6%), not a match. Changing arg0 from char* to void* with (char*) field access gives the same 8455. Mismatch: target keeps arg0 in callee-saved $s0 (move $s0,$a0; sw $s0,0x18($sp)); ours spills arg1 and reloads arg0 from the stack (lw $a0,0x20($sp) x5), 127 regalloc diffs. Target reloads D_800DB5D0 via lui/lw each use. Next step (untested): make arg0 live across the calls by copying it to a local at entry (s32-typed or char* local named self), and check whether the 0x2D0 table read is hoisted.",
-  "by": "claude-haiku-178",
-  "created_at": 1798059671.535447,
-  "score_before": 25795,
-  "score_after": 25795
- },
- {
   "function": "func_800009DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Reproduced the saved plain-C rewrite under ido-5.3 -O2 -mips1 via try_compiler: 6135 (77.4%), not a match. Diff is 107 regalloc plus 19 reordered: target keeps the D_800F13F8 base in $a0 after the first 6-arg call (lui $a0,%hi(D_800F13F8)), ours uses $a1; target reloads D_800DB5D0 from its global on each store (lw $v0,($t0)). Structural diffs are minor; the rest is register choice. Next step (untested): rewrite the first call with fewer args or split the leading status-string calls so $a0 is free for the D_800F13F8 base.",
   "by": "claude-haiku-178",
@@ -14133,14 +14108,6 @@
   "score_after": 14947
  },
  {
-  "function": "func_800338B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under try_compiler ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the handoff's plain C reproduces at 8455 (68.6%). Dropping the unused s32 arg1 gave 8555. Copying arg0 into a local `self` (used everywhere) also gave 8555; IDO ignores the copy. The target does `move $s0,$a0` with `sw $s0,0x18($sp)` and frame 0x20; ours spills $a1 and reloads arg0 from the stack. The target's float compares also use different operand pairs (lwc1 0x164/0x160 from $s0 directly). Next step: write the first branch as `if (*(s16*)(arg0+0x178) == 1)` with the D_800AB7B8/B0 compares on the stored values, so IDO keeps arg0 live in $s0 across the func_800374E4 calls.",
-  "by": "claude-haiku-179",
-  "created_at": 1798060967.651155,
-  "score_before": 25795,
-  "score_after": 25795
- },
- {
   "function": "func_800194EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-verified the saved C under try_compiler ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: 1844 (93.8%), same as the handoff, with `s32 D_80160438[]` and the `temp_v0`/`temp_v0_2` locals written out as plain pointer arithmetic. Remaining diffs are almost all register allocation (98 regalloc rows): the target keeps the first call's result in $a3 (`move $a3,$v0`, `sll $t1,$a3,2`) and spills it to 0x3c with frame 0x40; ours keeps it in $a2 and spills at 0x2c with frame 0x38. Earlier attempts (sp2C removed: 2176; declaration-order swaps: 1844) did not change it. Next step (untested): make the first call's result live across the func_800191EC call by reading it back through sp3C (`sp3C = temp_v0;` before the division) so IDO places it in $a3 and spills it at 0x3c.",
   "by": "claude-haiku-179",
@@ -14212,14 +14179,6 @@
   "created_at": 1798061130.444596,
   "score_before": 18780,
   "score_after": 18780
- },
- {
-  "function": "func_800338B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the handoff. Confirmed prior finding is the only lead: the target keeps arg0 in callee-saved $s0 (move $s0,$a0; sw $s0,0x18($sp)); the saved C spills and reloads arg0 from the stack. Notes say a local copy of arg0 and dropping arg1 do not change the score. Next step (untested): write the C with arg0 used only after the first call site, so IDO keeps it live in a saved register, then compare the frame size first.",
-  "by": "claude-haiku-178",
-  "created_at": 1798061139.032366,
-  "score_before": 25795,
-  "score_after": 25795
  },
  {
   "function": "func_801A4434",
@@ -19720,15 +19679,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a30a0c1cdd45c0df7f1a9f2a3491fd066a0a3ec664c00e438ccbd92a284f76ed"
  },
  {
-  "function": "func_800338B4",
-  "text": "Profile probe: the attempt kept under another profile scores 8455 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 25795 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127588.906545,
-  "score_before": 25795,
-  "score_after": 8455,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
- },
- {
   "function": "func_8003FD5C",
   "text": "Profile probe: this saved C scores 6636 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 15028 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20665,14 +20615,6 @@
   "score_after": 24379
  },
  {
-  "function": "func_800338B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session turn budget reached after six claims with no match. Starting point: the recorded 8455 closer attempt under ido-5.3 -O2 -mips1 (try_compiler, not yet re-measured). Next step: compile that C under ido-5.3 -O2 -mips1 first, then check that the target keeps arg0 in $s0 (move $s0,$a0; sw $s0,0x18($sp)) rather than spilling and reloading it.",
-  "by": "claude-haiku-179",
-  "created_at": 1798153487.476445,
-  "score_before": 25795,
-  "score_after": 25795
- },
- {
   "function": "func_8000D638",
   "text": "Two hand-written rewrites were worse than the saved draft (12766, revision 9916bfcb64adbcf9d3c6). (1) Fog counter as globals + DL_ADD macro writing Dl{w0,w1} through D_8015F22C, pointer loop over 8 entries with stride 0x60: 25502. Frame came out 8 bytes with no saved s-regs (target: 0x10, saves s0-s2) and fog accesses use $v1 instead of $a1. (2) Same with s32* locals for fog and loop pointers: 27612, worse. The target keeps the fog address in $a1 and reloads D_8015FC2C/D_8015FC28 per branch. Next step: start from the saved draft and fix the structure of the first fog block (address of D_8015FC2C computed once per branch), then force the loop's live pointers into s0-s2 with a0/a1/a3/t1-t5 holding the rest.\nhand-written fog + DL_ADD loop rewrites, globals and s32* locals\nboth worse (25502, 27612) than saved draft 12766; frame 8 bytes instead of 0x10, no s0-s2 saves",
   "by": "claude-haiku-178",
@@ -20998,14 +20940,6 @@
   "score_after": 9283
  },
  {
-  "function": "func_800338B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C reproduces 8455 (68.6%): 127 regalloc, 28 extra, 19 reordered. The target keeps the arg0 pointer in $s0 (move $s0,$a0; sw $s0,0x18($sp)) and reloads D_800DB5D0 once per block via lui/lw $v0; the draft spills arg1 at 0x24 and reloads arg0 from 0x20. Copying arg0 into a local `self` gives the identical 8455 (copy-propagated away), so spelling alone is not the cause. The f64 compares also use different registers ($f14/$f15 for the 0x160 load vs $f8/$f9 for the constant).",
-  "by": "claude-haiku-178",
-  "created_at": 1798154258.4479418,
-  "score_before": 25795,
-  "score_after": 25795
- },
- {
   "function": "func_800009DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the non-wide_sum candidate scores 5975 (78.0%): 103 regalloc, 19 missing, 18 reordered. The target re-reads D_800F13F8.mC (lhu 0xc) before each flag test and loads the D_800DB5D0 pointer from its global before each store (lui/lw pairs), while the draft keeps them in registers. The earlier wide_sum candidate scores 5725 under the same profile. The base-register order is also reversed (target uses $a0 for D_800F13F8 and $t0/$t9 for D_800DB5D0/D_800DB420, draft uses $a1/$a2/$v0).",
   "by": "claude-haiku-178",
@@ -21158,15 +21092,6 @@
   "created_at": 1798154527.49382,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_800338B4",
-  "text": "Best candidate is revision 4ad136575d1ed4b6d04a (score 21060, 21.7%), derived from the saved draft (25795) by making the 0x100/0x104/0x108/0x10C fields f32 and keeping 0x160/0x164 as f64. Dropping the unused arg1 from the signature made it worse (21150, revision aee653f2e7813fb831ff), so keep arg1 for now. Remaining diff: the target saves $s0 (move $s0,$a0; sw $s0,0x18($sp)) and never stores $a1; the candidate uses $a0 directly and loads 0x108 with cvt.d.s, while the target loads 0x10C then 0x108 as two lwc1 halves and compares against a zero from mtc1 $zero into $f12/$f13. Next step: from 4ad136575d1ed4b6d04a, copy arg0 into a local that stays in $s0 before the first field load and re-check the first 10 instructions.\nf32 fields at 0x100-0x10C, f64 at 0x160; signature with arg1 dropped\nscore 25795 -> 21060 with f32 fields; dropping arg1 gave 21150 (worse)",
-  "by": "claude-haiku-179",
-  "created_at": 1798154581.578974,
-  "score_before": 25795,
-  "score_after": 21060,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
  },
  {
   "function": "func_800009DC",
@@ -23685,15 +23610,6 @@
   "score_before": 24379,
   "score_after": 10716,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b1fa2327b2c73b198425d38b17c6650224aedea4cf2668558c51847750f54d6"
- },
- {
-  "function": "func_800338B4",
-  "text": "Profile probe: the attempt kept under another profile scores 8455 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 21060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288590.3447711,
-  "score_before": 21060,
-  "score_after": 8455,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
  },
  {
   "function": "func_800009DC",
@@ -27021,15 +26937,6 @@
   "score_before": 19746,
   "score_after": 10716,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b1fa2327b2c73b198425d38b17c6650224aedea4cf2668558c51847750f54d6"
- },
- {
-  "function": "func_800338B4",
-  "text": "Profile probe: the attempt kept under another profile scores 8455 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 18425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305367.862436,
-  "score_before": 18425,
-  "score_after": 8455,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
  },
  {
   "function": "func_8000AA98",
@@ -33669,14 +33576,6 @@
   "score_after": 190
  },
  {
-  "function": "func_800338B4",
-  "text": "Offline semantic correction diagnostic: IDO 5.3 -O2 -mips1 score 6278; live saved 7595 is O3 and not a like-for-like comparison. Corrected all three func_800374E4 calls to matched (f64,s32,s32), preserved full f64 copy +0x110 to +0x108, and corrected interval to AND of both comparisons. Target forms D_80093158 plus (word at +0x2D0)*8; corrected source uses N64 32-bit modular address arithmetic pending selector/table extent proof. Candidate /tmp/gt64-800338B4-corrected.c; diagnostic only, no save. Residual target saves a0 in s0 and frame 0x20; candidate frame 0x18 and spills input; flags branch compared against target.",
-  "by": "manual-14175cf2a7914bd5",
-  "created_at": 1798373274.942353,
-  "score_before": 7595,
-  "score_after": 7595
- },
- {
   "function": "func_80044C3C",
   "text": "Canonical 15 verified on active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Early returns with the second cursor advanced in the return (as in exact neighbor 8004494C/80044C90) scored 220; independent high mask or second-byte staging scored 230 each. Keeps long-path intermediate halfword store before the alias-sensitive second byte read, then the complete halfword store. Short path stores once. Inputs are opaque bytes only. Saved residue remains three register positions; no source/profile save.",
   "by": "manual-9b6cf5df92204951",
@@ -36111,22 +36010,6 @@
   "created_at": 1798385211.487335,
   "score_before": 2494,
   "score_after": 2494
- },
- {
-  "function": "func_800338B4",
-  "text": "R179 active IDO 5.3 -O2 -mips1 canonical 7595 reverified on active profile; prior corrected diagnostic 6278. Capturing native interval upper bound before phase/flags writes improves corrected source to 5473 (/tmp/gt64-800338B4-r179.5lAfOM/native_interval_anchor.c), restores first bound load before phase store. Explicit fresh post-374E4 config and first post-3741C f64 readback 6348; combined 5543. Removing unsupported own a1 formal on 5473/5543 controls scores 5572/5642. Sole matched native 8003412C forwards incoming a0, 800338B4 never reads a1, but 3412C's saved C still has old implicit-argument call. The two seen +0x2D0 native publishers are 8003DCA8/8003E1D4, using linked mode mapping 0..5; metadata confirms D_80093158 has six 8-byte rows. Full config +0x10 and other helper array domains remain unaudited. Preserve true 374E4(f64,s32,s32), f64 read/store and comparisons. No source/profile save.",
-  "by": "manual-07ce0577c1fc4159",
-  "created_at": 1798385222.236153,
-  "score_before": 7595,
-  "score_after": 7595
- },
- {
-  "function": "func_800338B4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-07ce0577c1fc4159",
-  "created_at": 1798385222.392831,
-  "score_before": 7595,
-  "score_after": 7595
  },
  {
   "function": "func_80008128",
@@ -40450,15 +40333,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78df673171101621cf58086e6f4adc49c9bed96fe49a32f4ee467e56cc53ea0f"
  },
  {
-  "function": "func_800338B4",
-  "text": "Use the exact matched 80034048 declaration void(MotionState *) with the actual struct MotionState tag. The same caller pointer already goes to a0 at native 33CD0/33CD4, and the caller immediately restores its frame without consuming a result. No new access or object projection is introduced. All 285 linked words and score 7595 stay identical under the current profile. Existing interval, frame, and other provisional helper assumptions remain inherited.\n(The best attempt is now C that does what the game does, score 7595: the lower-scoring C before it doesn't.)",
-  "by": "manual-9cb8fb4fa50c4c0d",
-  "created_at": 1798540182.707687,
-  "score_before": 7595,
-  "score_after": 7595,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
- },
- {
   "function": "func_8003DCA8",
   "text": "Use exact matched void *80031B90(s16) and void 80032E7C(void *) declarations for existing scene-group calls. Native 3DCC4/3DCC8 passes signed owner+0x22, and 3E0B0/3E0B4 passes the same retained group pointer to 32E7C with no result consumed. No added access or group projection. All 329 linked words and score 7819 are identical under the active profile. Existing scene placement, descriptor-domain and other helper assumptions are inherited.\n(The best attempt is now C that does what the game does, score 7819: the lower-scoring C before it doesn't.)",
   "by": "manual-de3dcb227f7c4c86",
@@ -42914,5 +42788,131 @@
   "created_at": 1798389353.23505,
   "score_before": 860,
   "score_after": 860
+ },
+ {
+  "function": "func_800338B4",
+  "text": "Profile probe: this saved C scores 8750 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 25795 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950166.9196851,
+  "score_before": 25795,
+  "score_after": 8750,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
+ },
+ {
+  "function": "func_800338B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Best via try_compiler: 8455 (68.6%), not matched, from a plain-C rewrite of the m2c draft (state machine on *(s16*)(arg0+0x178), f64 fields at 0x100/0x108/0x110/0x160, flag tests on D_800DB5D0+0x170 with 0x02000000/0x04000000/0x01000000 bits, and the D_80093158 table lookup at arg0+0x2D0*8). Variants: dropping the unused arg1 gives 8555; a self = arg0 local also gives 8555 (copy folded). Still wrong: the target keeps arg0 in $s0 across the calls (move $s0,$a0; sw $s0,0x18($sp)), which my build never does, and the target loads the D_800AB7B0 constants before the sh of 0x178, while mine loads them late. Also the target reloads D_800DB5D0 with lui/lw at each use. Next step: restructure the first branch so the D_800AB7B0 constant loads come first, and check whether the function needs a 0x20 frame with s0 saved by writing arg0 into a second parameter-like local before the first call.\nido-5.3 -O2 -mips1 plain-C rewrite; arg1 dropped; self = arg0 local\nbest 8455; arg1 dropped 8555; self local 8555 (no $s0 save)",
+  "by": "claude-haiku-179",
+  "created_at": 1798056134.632722,
+  "score_before": 25795,
+  "score_after": 25795
+ },
+ {
+  "function": "func_800338B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reproduced the saved plain-C rewrite under ido-5.3 -O2 -mips1 via try_compiler: 8455 (68.6%), not a match. Changing arg0 from char* to void* with (char*) field access gives the same 8455. Mismatch: target keeps arg0 in callee-saved $s0 (move $s0,$a0; sw $s0,0x18($sp)); ours spills arg1 and reloads arg0 from the stack (lw $a0,0x20($sp) x5), 127 regalloc diffs. Target reloads D_800DB5D0 via lui/lw each use. Next step (untested): make arg0 live across the calls by copying it to a local at entry (s32-typed or char* local named self), and check whether the 0x2D0 table read is hoisted.",
+  "by": "claude-haiku-178",
+  "created_at": 1798059671.535447,
+  "score_before": 25795,
+  "score_after": 25795
+ },
+ {
+  "function": "func_800338B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under try_compiler ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: the handoff's plain C reproduces at 8455 (68.6%). Dropping the unused s32 arg1 gave 8555. Copying arg0 into a local `self` (used everywhere) also gave 8555; IDO ignores the copy. The target does `move $s0,$a0` with `sw $s0,0x18($sp)` and frame 0x20; ours spills $a1 and reloads arg0 from the stack. The target's float compares also use different operand pairs (lwc1 0x164/0x160 from $s0 directly). Next step: write the first branch as `if (*(s16*)(arg0+0x178) == 1)` with the D_800AB7B8/B0 compares on the stored values, so IDO keeps arg0 live in $s0 across the func_800374E4 calls.",
+  "by": "claude-haiku-179",
+  "created_at": 1798060967.651155,
+  "score_before": 25795,
+  "score_after": 25795
+ },
+ {
+  "function": "func_800338B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond reading the handoff. Confirmed prior finding is the only lead: the target keeps arg0 in callee-saved $s0 (move $s0,$a0; sw $s0,0x18($sp)); the saved C spills and reloads arg0 from the stack. Notes say a local copy of arg0 and dropping arg1 do not change the score. Next step (untested): write the C with arg0 used only after the first call site, so IDO keeps it live in a saved register, then compare the frame size first.",
+  "by": "claude-haiku-178",
+  "created_at": 1798061139.032366,
+  "score_before": 25795,
+  "score_after": 25795
+ },
+ {
+  "function": "func_800338B4",
+  "text": "Profile probe: the attempt kept under another profile scores 8455 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), the saved C scores 25795 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127588.906545,
+  "score_before": 25795,
+  "score_after": 8455,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
+ },
+ {
+  "function": "func_800338B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked: session turn budget reached after six claims with no match. Starting point: the recorded 8455 closer attempt under ido-5.3 -O2 -mips1 (try_compiler, not yet re-measured). Next step: compile that C under ido-5.3 -O2 -mips1 first, then check that the target keeps arg0 in $s0 (move $s0,$a0; sw $s0,0x18($sp)) rather than spilling and reloading it.",
+  "by": "claude-haiku-179",
+  "created_at": 1798153487.476445,
+  "score_before": 25795,
+  "score_after": 25795
+ },
+ {
+  "function": "func_800338B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched. Under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul the saved C reproduces 8455 (68.6%): 127 regalloc, 28 extra, 19 reordered. The target keeps the arg0 pointer in $s0 (move $s0,$a0; sw $s0,0x18($sp)) and reloads D_800DB5D0 once per block via lui/lw $v0; the draft spills arg1 at 0x24 and reloads arg0 from 0x20. Copying arg0 into a local `self` gives the identical 8455 (copy-propagated away), so spelling alone is not the cause. The f64 compares also use different registers ($f14/$f15 for the 0x160 load vs $f8/$f9 for the constant).",
+  "by": "claude-haiku-178",
+  "created_at": 1798154258.4479418,
+  "score_before": 25795,
+  "score_after": 25795
+ },
+ {
+  "function": "func_800338B4",
+  "text": "Best candidate is revision 4ad136575d1ed4b6d04a (score 21060, 21.7%), derived from the saved draft (25795) by making the 0x100/0x104/0x108/0x10C fields f32 and keeping 0x160/0x164 as f64. Dropping the unused arg1 from the signature made it worse (21150, revision aee653f2e7813fb831ff), so keep arg1 for now. Remaining diff: the target saves $s0 (move $s0,$a0; sw $s0,0x18($sp)) and never stores $a1; the candidate uses $a0 directly and loads 0x108 with cvt.d.s, while the target loads 0x10C then 0x108 as two lwc1 halves and compares against a zero from mtc1 $zero into $f12/$f13. Next step: from 4ad136575d1ed4b6d04a, copy arg0 into a local that stays in $s0 before the first field load and re-check the first 10 instructions.\nf32 fields at 0x100-0x10C, f64 at 0x160; signature with arg1 dropped\nscore 25795 -> 21060 with f32 fields; dropping arg1 gave 21150 (worse)",
+  "by": "claude-haiku-179",
+  "created_at": 1798154581.578974,
+  "score_before": 25795,
+  "score_after": 21060,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
+ },
+ {
+  "function": "func_800338B4",
+  "text": "Profile probe: the attempt kept under another profile scores 8455 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 21060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288590.3447711,
+  "score_before": 21060,
+  "score_after": 8455,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
+ },
+ {
+  "function": "func_800338B4",
+  "text": "Profile probe: the attempt kept under another profile scores 8455 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), the saved C scores 18425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305367.862436,
+  "score_before": 18425,
+  "score_after": 8455,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
+ },
+ {
+  "function": "func_800338B4",
+  "text": "Offline semantic correction diagnostic: IDO 5.3 -O2 -mips1 score 6278; live saved 7595 is O3 and not a like-for-like comparison. Corrected all three func_800374E4 calls to matched (f64,s32,s32), preserved full f64 copy +0x110 to +0x108, and corrected interval to AND of both comparisons. Target forms D_80093158 plus (word at +0x2D0)*8; corrected source uses N64 32-bit modular address arithmetic pending selector/table extent proof. Candidate /tmp/gt64-800338B4-corrected.c; diagnostic only, no save. Residual target saves a0 in s0 and frame 0x20; candidate frame 0x18 and spills input; flags branch compared against target.",
+  "by": "manual-14175cf2a7914bd5",
+  "created_at": 1798373274.942353,
+  "score_before": 7595,
+  "score_after": 7595
+ },
+ {
+  "function": "func_800338B4",
+  "text": "R179 active IDO 5.3 -O2 -mips1 canonical 7595 reverified on active profile; prior corrected diagnostic 6278. Capturing native interval upper bound before phase/flags writes improves corrected source to 5473 (/tmp/gt64-800338B4-r179.5lAfOM/native_interval_anchor.c), restores first bound load before phase store. Explicit fresh post-374E4 config and first post-3741C f64 readback 6348; combined 5543. Removing unsupported own a1 formal on 5473/5543 controls scores 5572/5642. Sole matched native 8003412C forwards incoming a0, 800338B4 never reads a1, but 3412C's saved C still has old implicit-argument call. The two seen +0x2D0 native publishers are 8003DCA8/8003E1D4, using linked mode mapping 0..5; metadata confirms D_80093158 has six 8-byte rows. Full config +0x10 and other helper array domains remain unaudited. Preserve true 374E4(f64,s32,s32), f64 read/store and comparisons. No source/profile save.",
+  "by": "manual-07ce0577c1fc4159",
+  "created_at": 1798385222.236153,
+  "score_before": 7595,
+  "score_after": 7595
+ },
+ {
+  "function": "func_800338B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-07ce0577c1fc4159",
+  "created_at": 1798385222.392831,
+  "score_before": 7595,
+  "score_after": 7595
+ },
+ {
+  "function": "func_800338B4",
+  "text": "Use the exact matched 80034048 declaration void(MotionState *) with the actual struct MotionState tag. The same caller pointer already goes to a0 at native 33CD0/33CD4, and the caller immediately restores its frame without consuming a result. No new access or object projection is introduced. All 285 linked words and score 7595 stay identical under the current profile. Existing interval, frame, and other provisional helper assumptions remain inherited.\n(The best attempt is now C that does what the game does, score 7595: the lower-scoring C before it doesn't.)",
+  "by": "manual-9cb8fb4fa50c4c0d",
+  "created_at": 1798540182.707687,
+  "score_before": 7595,
+  "score_after": 7595,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
  }
 ]
