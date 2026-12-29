@@ -1,11 +1,8 @@
-typedef union {
-    s16 word;
-    u8 bytes[2];
-} ResetFlags;
-
 typedef struct {
     u8 pad00[0xA];
-    ResetFlags flags;
+    u16 b0 : 1;
+    u16 b1 : 7;
+    u16 b2 : 8;
     s32 handle;
 } ResetState;
 
@@ -17,8 +14,7 @@ extern u8 D_800953F8[];
 extern ResetState D_80199FF0;
 
 s32 func_800423F0(void) {
-    s32 flags;
-    if (D_80199FF0.flags.word >= 0) {
+    if (!D_80199FF0.b0) {
         return 1;
     }
     if (D_80199FF0.handle != 0) {
@@ -26,9 +22,8 @@ s32 func_800423F0(void) {
         func_80045A1C(D_80199FF0.handle, 1);
         D_80199FF0.handle = 0;
     }
-    flags = D_80199FF0.flags.bytes[0] & 0xFF7F;
-    D_80199FF0.flags.bytes[1] = 0;
-    D_80199FF0.flags.bytes[0] = flags;
+    D_80199FF0.b2 = 0;
+    D_80199FF0.b0 = 0;
     func_80045D18((s32)D_800953A8, (s32)D_800953F8);
     return 0;
 }

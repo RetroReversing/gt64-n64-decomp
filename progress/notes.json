@@ -3146,15 +3146,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:924e6bb3e238a2c807eddad4d4cb0a521bd359017c0c56c43ddec5d531ceb8fa"
  },
  {
-  "function": "func_800423F0",
-  "text": "Profile probe: this saved C scores 980 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949991.563332,
-  "score_before": 1565,
-  "score_after": 980,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
- },
- {
   "function": "func_8003654C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1296 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 2206 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7157,15 +7148,6 @@
   "score_before": 65,
   "score_after": 55,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fca0f3d27f853e6cb2be4cc3ee0107edb617f03f0f9c2a819a69e3d557b79792"
- },
- {
-  "function": "func_800423F0",
-  "text": "Under project flags (-mips2) best is 970. Under ido-7.1 -O2 -mips1 (same other flags) the source with `if (lh < 0) { if (c != 0) {...} t = D[0xA] & 0xFF7F; D[0xB]=0; D[0xA]=t; func_80045D18(...); return 0; } return 1;` scores 390 (89.2%): target uses `bltz t7` to the body, `b .L80` with `addiu v0,1` in the delay slot, and the shared epilogue; mine emits bgez to the return-1 block at the end. Tried a ret-variable form under mips1 (735, worse). The mips1 result is not exact, and the project flags are mips2, so an mips1 match would need the flag change to be justified by the rest of the game. Next step: check whether neighbouring matched functions use -mips1 (find_similar) before deciding the profile; then try the early-return with the return-1 block placed before the body (goto-style) under mips1.",
-  "by": "claude-haiku-179",
-  "created_at": 1798034323.308397,
-  "score_before": 1565,
-  "score_after": 970,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
  },
  {
   "function": "func_800432AC",
@@ -16407,15 +16389,6 @@
   "created_at": 1798127407.7842932,
   "score_before": 1365,
   "score_after": 1170
- },
- {
-  "function": "func_800423F0",
-  "text": "Profile probe: this saved C scores 390 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 970 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127407.800262,
-  "score_before": 970,
-  "score_after": 390,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
  },
  {
   "function": "func_8000907C",
@@ -29003,15 +28976,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:068f8e8443652602969685ac792a005897b6b82a81c54438d51d302ebaecf2b6"
  },
  {
-  "function": "func_800423F0",
-  "text": "Saved 200\u2192150 via fence_store_before_call, but saved source has reversed semantics: target bltz flag jumps to cleanup; nonnegative returns 1. Changing C condition to <0 restores target behavior but scores 340 due block layout, so not submitted. Remaining target branch/return layout and 4 register rows. Next worker must preserve target polarity over score.",
-  "by": "manual-1ee3dd09129740e0",
-  "created_at": 1798330205.462084,
-  "score_before": 200,
-  "score_after": 150,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
- },
- {
   "function": "func_8000CF80",
   "text": "Manual IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul pass. App saved 360 to 110, revision 8b1d02033ab0d2793b07, attempt 395136999390. Fourth param and first narrow store are unsigned halfword; target sends a3 straight to sh after the home and register copies, and no computation uses its sign. This produces the same low halfword for all inputs. Fifth arg remains signed because target reads it with lh. The 125 intermediate used an explicit u16/s16 roundtrip and restored source statement order; direct unsigned store further scored 110. Existing narrow_store_roundtrip_cast and statement_slide found the intermediate. No scaffolding.\nAll 22 residual rows are registers. Bank byte global base wants t1 (candidate t2), current count base t2 (candidate t1). Scratches for the head count, the shifts, and the final length increment are rotated as well. All actual loads, stores, sizes and scheduling positions match. Retyping back to a signed fourth argument gives 360.\nInitial controls: bank staging 865, target store order alone 870, typed 256-entry bank structure 755, unsigned fourth plus target source order 590. From the proof: 125 for arithmetic reassociation and global-address locals; staged full separate offsets 1835/1845. From final 110: 21 early/late pointer aliases/declaration order/signed count controls compiled identically, index pointer staging scored 115, precomputing count slot as a local 200, early bank/count scalar loads 1720. Neighbor using these globals only clears the count. Next evidence would be a per-pass register allocation comparison for the address bases and scratch temporaries, rather than more mutually equivalent aliases.",
   "by": "manual-dc0d839ecdb1458c",
@@ -31154,15 +31118,6 @@
   "score_before": 2485,
   "score_after": 375,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7da2abe3e61a48589f432a939ab4c70817af9c3da61449c9f62e5604e5a0a7"
- },
- {
-  "function": "func_800423F0",
-  "text": "Saved faithful 150 to 75 at unchanged IDO 5.3 -O2 -mips1, attempt 395136999861. Target bltz enters cleanup; return 1 immediately for a nonnegative signed halfword, then perform handle cleanup on the negative path and return 0. Typed halfword/two-byte overlay and ordinary low-byte clear then masked high-byte store reproduce all memory effects. Raw early-return form ties. Earlier inherited condition reversed polarity and used an empty loop fence; corrected negative enclosing if alone scores 390. Final local snapshots and setter address locals tie 75; -g3 395. Remaining 15 pure register rows across 36 instructions start with v1 vs v0 for root address. No compiler or call contract change.",
-  "by": "manual-136c96f2f045456a",
-  "created_at": 1798349880.055993,
-  "score_before": 150,
-  "score_after": 75,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
  },
  {
   "function": "func_8003A8B8",
@@ -33645,14 +33600,6 @@
   "created_at": 1798373640.798697,
   "score_before": 410,
   "score_after": 410
- },
- {
-  "function": "func_800423F0",
-  "text": "IDO 5.3 -O2 -mips1: use a single local pointer to the static ResetState object, preserving all individual post-call field reads and stores. Scored 2275 versus canonical 75; compiler folds field references into separate global relocations. No save or profile change.",
-  "by": "manual-20f10cf794c84ee0",
-  "created_at": 1798373774.744607,
-  "score_before": 75,
-  "score_after": 75
  },
  {
   "function": "func_8003DCA8",
@@ -36529,14 +36476,6 @@
   "score_after": 70
  },
  {
-  "function": "func_800423F0",
-  "text": "R186 active IDO 5.3 -O2 -mips1 canonical 75 reverified. Use the same named first handle word for nonzero gate and first call, capture it in the nonzero condition, or reuse the actual local for a separate post-first-call handle load. All tie 75, 36 instructions with unchanged 15 register rows. Native sign gate, first load then call, post-call second load, clear after second call, high-byte capture then low/high writes, and opaque address-word setter preserved. All three helper declarations match exact underlying leaves. No source/profile change.",
-  "by": "manual-57b07d8c7a1c4ad9",
-  "created_at": 1798387755.705823,
-  "score_before": 75,
-  "score_after": 75
- },
- {
   "function": "func_800230E0",
   "text": "R363 active IDO 5.3 -O2 -mips1 baseline 882. Correcting only 8000CD84(const char*,s32,s32,u16,s16) and 80042480(s16,s16,s16)->s16 declarations ties 882 with identical mismatch categories; calls and opaque formatter content unchanged. Table/owner range remains inherited, no save/profile change.",
   "by": "manual-99fb062d2f224683",
@@ -37078,22 +37017,6 @@
   "created_at": 1798390454.845899,
   "score_before": 95,
   "score_after": 95
- },
- {
-  "function": "func_800423F0",
-  "text": "R213 active IDO 5.3 -O2 -mips1 baseline 75 reverified. Reuse the actual s32 status local for the initial signed halfword gate and the fresh post-cleanup unsigned byte, split the real byte load and mask under that reuse, or scope the final byte to its three accesses. All tie 75 with the same 15 register rows and 36 instructions. Native sign, post-helper readbacks, low/high byte stores and final opaque setter unchanged. No source or profile change.",
-  "by": "manual-b4dc1e1eae234c84",
-  "created_at": 1798390524.08688,
-  "score_before": 75,
-  "score_after": 75
- },
- {
-  "function": "func_800423F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-b4dc1e1eae234c84",
-  "created_at": 1798390524.250322,
-  "score_before": 75,
-  "score_after": 75
  },
  {
   "function": "func_80025D00",
@@ -42216,5 +42139,82 @@
   "created_at": 1798388263.467172,
   "score_before": 500,
   "score_after": 500
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Profile probe: this saved C scores 980 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 1565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949991.563332,
+  "score_before": 1565,
+  "score_after": 980,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Under project flags (-mips2) best is 970. Under ido-7.1 -O2 -mips1 (same other flags) the source with `if (lh < 0) { if (c != 0) {...} t = D[0xA] & 0xFF7F; D[0xB]=0; D[0xA]=t; func_80045D18(...); return 0; } return 1;` scores 390 (89.2%): target uses `bltz t7` to the body, `b .L80` with `addiu v0,1` in the delay slot, and the shared epilogue; mine emits bgez to the return-1 block at the end. Tried a ret-variable form under mips1 (735, worse). The mips1 result is not exact, and the project flags are mips2, so an mips1 match would need the flag change to be justified by the rest of the game. Next step: check whether neighbouring matched functions use -mips1 (find_similar) before deciding the profile; then try the early-return with the return-1 block placed before the body (goto-style) under mips1.",
+  "by": "claude-haiku-179",
+  "created_at": 1798034323.308397,
+  "score_before": 1565,
+  "score_after": 970,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Profile probe: this saved C scores 390 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 970 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127407.800262,
+  "score_before": 970,
+  "score_after": 390,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Saved 200\u2192150 via fence_store_before_call, but saved source has reversed semantics: target bltz flag jumps to cleanup; nonnegative returns 1. Changing C condition to <0 restores target behavior but scores 340 due block layout, so not submitted. Remaining target branch/return layout and 4 register rows. Next worker must preserve target polarity over score.",
+  "by": "manual-1ee3dd09129740e0",
+  "created_at": 1798330205.462084,
+  "score_before": 200,
+  "score_after": 150,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "Saved faithful 150 to 75 at unchanged IDO 5.3 -O2 -mips1, attempt 395136999861. Target bltz enters cleanup; return 1 immediately for a nonnegative signed halfword, then perform handle cleanup on the negative path and return 0. Typed halfword/two-byte overlay and ordinary low-byte clear then masked high-byte store reproduce all memory effects. Raw early-return form ties. Earlier inherited condition reversed polarity and used an empty loop fence; corrected negative enclosing if alone scores 390. Final local snapshots and setter address locals tie 75; -g3 395. Remaining 15 pure register rows across 36 instructions start with v1 vs v0 for root address. No compiler or call contract change.",
+  "by": "manual-136c96f2f045456a",
+  "created_at": 1798349880.055993,
+  "score_before": 150,
+  "score_after": 75,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:19835f270c70c499f4197724f2c661a28a984e5e5a5d5a06c96a468ac50fceb8"
+ },
+ {
+  "function": "func_800423F0",
+  "text": "IDO 5.3 -O2 -mips1: use a single local pointer to the static ResetState object, preserving all individual post-call field reads and stores. Scored 2275 versus canonical 75; compiler folds field references into separate global relocations. No save or profile change.",
+  "by": "manual-20f10cf794c84ee0",
+  "created_at": 1798373774.744607,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "func_800423F0",
+  "text": "R186 active IDO 5.3 -O2 -mips1 canonical 75 reverified. Use the same named first handle word for nonzero gate and first call, capture it in the nonzero condition, or reuse the actual local for a separate post-first-call handle load. All tie 75, 36 instructions with unchanged 15 register rows. Native sign gate, first load then call, post-call second load, clear after second call, high-byte capture then low/high writes, and opaque address-word setter preserved. All three helper declarations match exact underlying leaves. No source/profile change.",
+  "by": "manual-57b07d8c7a1c4ad9",
+  "created_at": 1798387755.705823,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "func_800423F0",
+  "text": "R213 active IDO 5.3 -O2 -mips1 baseline 75 reverified. Reuse the actual s32 status local for the initial signed halfword gate and the fresh post-cleanup unsigned byte, split the real byte load and mask under that reuse, or scope the final byte to its three accesses. All tie 75 with the same 15 register rows and 36 instructions. Native sign, post-helper readbacks, low/high byte stores and final opaque setter unchanged. No source or profile change.",
+  "by": "manual-b4dc1e1eae234c84",
+  "created_at": 1798390524.08688,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "func_800423F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-b4dc1e1eae234c84",
+  "created_at": 1798390524.250322,
+  "score_before": 75,
+  "score_after": 75
  }
 ]
