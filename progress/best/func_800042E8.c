@@ -14,7 +14,7 @@ extern void *D_800DB5D0;
 s32 func_80001854(s32 *, s32 *);
 s32 osSendMesg(s32 *, s16 *, s32);
 extern s32 func_800018A8;
-extern s32 func_80004408;
+extern void func_80004408(void);
 extern s32 func_80004430;
 
 void func_800042E8(void) {
@@ -31,9 +31,10 @@ void func_800042E8(void) {
         D_80162D80 = &D_80162D88;
         D_800E892C = 3;
         osSendMesg(&D_800F1330, &D_800E892C, 1);
-        *(s32 **)D_800DB5D0 = &func_80004408;
+        *(void (**)(void))D_800DB5D0 = func_80004408;
         return;
     }
     func_80001854(&func_800018A8, &func_80004430);
     ((s32 *)D_800DB5D0)[7] = 8;
 }
+

@@ -33,7 +33,7 @@ void func_80015940(void);
 void func_80021A58(s32, s32);
 void func_8000CD84(const char *, s32, s32, u16, s16);
 s16 func_80042480(s16, s16, s16);
-s16 func_800434D8(s32);
+s16 func_800434D8(s16);
 s32 func_80044734(u16, s16);
 void func_800227E4(void);
 void func_80018B90(void);

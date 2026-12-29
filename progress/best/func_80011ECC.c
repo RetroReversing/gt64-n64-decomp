@@ -23,7 +23,7 @@ extern u16 D_8015FD64;
 extern u16 D_800DB24A;
 void func_8000172C(void);
 void func_80011D94(void);
-void func_800118C0(RenderSettings *);
+void func_800118C0(void *);
 
 void func_80011ECC(void) {
     Transition11ECC *transition;

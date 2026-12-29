@@ -13,9 +13,7 @@ void func_801AE3E0(void) {
     s16 mode;
 
     D_80162D7C = 0;
-    mode = D_800E884C;
-    D_80162D7A = 5;
-    if (mode == 1) {
+    if ((mode = D_800E884C, D_80162D7A = 5, mode == 1)) {
         func_800015C0((s32)func_801B320C, 0x4001, 1);
     } else {
         func_800015C0((s32)func_801B48A4, 0x4001, 1);

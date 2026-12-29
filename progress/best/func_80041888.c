@@ -1,7 +1,8 @@
-typedef union SceneMatrix {
-    u64 alignment;
-    u8 bytes[0x40];
-} SceneMatrix;
+typedef long Mtx_t[4][4];
+typedef union {
+    Mtx_t m;
+    long long int force_structure_alignment;
+} Mtx;
 
 typedef struct ScenePayload {
     u8 padding0[8];
@@ -31,7 +32,7 @@ typedef struct SceneState {
     f64 y;
     f64 z;
     u8 padding58[0x30];
-    SceneMatrix matrix;
+    Mtx matrix;
     u8 paddingC8[0x50];
     u8 flags;
     u8 padding119[7];
@@ -42,7 +43,7 @@ extern SceneState *D_800DB5D0;
 extern SceneState *D_800DB5D4;
 extern s16 D_801653C0;
 
-void guMtxXFML(SceneMatrix *, f32, f32, f32, f32 *, f32 *, f32 *);
+void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_8000172C(void);
 void func_8000DEA8(u8);
 void func_8000BB70(u16);

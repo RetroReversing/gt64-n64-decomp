@@ -50,7 +50,7 @@ extern M2C_UNK D_80160218;
 extern M2C_UNK D_80160438;
 extern s32 D_8016044C;
 extern void *D_80162D80;
-extern M2C_UNK func_800193C8;
+void func_800193C8(void);
 extern M2C_UNK func_80021A98;
 extern M2C_UNK func_80021C94;
 
@@ -85,5 +85,5 @@ void *__repair_cached_pointer = D_80162D80;
     M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = 0x7530;
     M2C_FIELD(D_800DB5D0, s16 *, 0x176) = 0;
     func_80016BFC();
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_800193C8;
+    M2C_FIELD(D_800DB5D0, void (**)(void), 0) = func_800193C8;
 }

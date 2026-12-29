@@ -20,7 +20,12 @@ extern f32 m2c_fbits;
 extern s32 **D_800DB5D0;
 void *func_80031B90(s16);
 void func_8003EE1C(void *);
-void guMtxXFML(void *, f32, f32, f32, f32 *, f32 *, f32 *); /* extern */
+typedef long Mtx_t[4][4];
+typedef union {
+    Mtx_t m;
+    long long int force_structure_alignment;
+} Mtx;
+void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 typedef struct {
     u8 pad0[0x40];
     f64 unk40;
@@ -139,16 +144,16 @@ void func_80038508(s32 arg0, s32 arg1) {
         D_801652E8[var_s1] = (void *) temp_s7->unk3D8[var_s1];
         switch (var_s1) {
         case 0:
-            guMtxXFML((s32 **) ((s8 *) D_800DB5D0 + 0x88), ((Rec_temp_v0_4 *) D_801652E8[var_s1])->unk4 + 10.0f, ((Rec_temp_v0_4 *) D_801652E8[var_s1])->unk8, ((Rec_temp_v0_4 *) D_801652E8[var_s1])->unkC, &sp80, &sp7C, &sp78);
+            guMtxXFML((Mtx *) ((s8 *) D_800DB5D0 + 0x88), ((Rec_temp_v0_4 *) D_801652E8[var_s1])->unk4 + 10.0f, ((Rec_temp_v0_4 *) D_801652E8[var_s1])->unk8, ((Rec_temp_v0_4 *) D_801652E8[var_s1])->unkC, &sp80, &sp7C, &sp78);
             break;
         case 1:
-            guMtxXFML((s32 **) ((s8 *) D_800DB5D0 + 0x88), ((Rec_temp_v0_3 *) D_801652E8[var_s1])->unk4 - 10.0f, ((Rec_temp_v0_3 *) D_801652E8[var_s1])->unk8, ((Rec_temp_v0_3 *) D_801652E8[var_s1])->unkC, &sp80, &sp7C, &sp78);
+            guMtxXFML((Mtx *) ((s8 *) D_800DB5D0 + 0x88), ((Rec_temp_v0_3 *) D_801652E8[var_s1])->unk4 - 10.0f, ((Rec_temp_v0_3 *) D_801652E8[var_s1])->unk8, ((Rec_temp_v0_3 *) D_801652E8[var_s1])->unkC, &sp80, &sp7C, &sp78);
             break;
         case 2:
-            guMtxXFML((s32 **) ((s8 *) D_800DB5D0 + 0x88), ((Rec_temp_v0_2 *) D_801652E8[var_s1])->unk4 - 12.0f, ((Rec_temp_v0_2 *) D_801652E8[var_s1])->unk8, ((Rec_temp_v0_2 *) D_801652E8[var_s1])->unkC, &sp80, &sp7C, &sp78);
+            guMtxXFML((Mtx *) ((s8 *) D_800DB5D0 + 0x88), ((Rec_temp_v0_2 *) D_801652E8[var_s1])->unk4 - 12.0f, ((Rec_temp_v0_2 *) D_801652E8[var_s1])->unk8, ((Rec_temp_v0_2 *) D_801652E8[var_s1])->unkC, &sp80, &sp7C, &sp78);
             break;
         case 3:
-            guMtxXFML((s32 **) ((s8 *) D_800DB5D0 + 0x88), ((Rec_temp_v0 *) D_801652E8[var_s1])->unk4 + 12.0f, ((Rec_temp_v0 *) D_801652E8[var_s1])->unk8, ((Rec_temp_v0 *) D_801652E8[var_s1])->unkC, &sp80, &sp7C, &sp78);
+            guMtxXFML((Mtx *) ((s8 *) D_800DB5D0 + 0x88), ((Rec_temp_v0 *) D_801652E8[var_s1])->unk4 + 12.0f, ((Rec_temp_v0 *) D_801652E8[var_s1])->unk8, ((Rec_temp_v0 *) D_801652E8[var_s1])->unkC, &sp80, &sp7C, &sp78);
             break;
         }
         D_801652F8[var_s1] = ((Rec_func_80038508_D_800DB5D0 *) D_800DB5D0)->m40 + (f64) sp80;

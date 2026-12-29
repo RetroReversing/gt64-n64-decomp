@@ -10,7 +10,7 @@ typedef struct Node {
 extern Node *D_800DB5D0, *D_800DB5D4;
 extern s16 D_80162CE4[];
 extern u16 D_800DB246;
-void func_8000DEA8(s32);
+void func_8000DEA8(u8);
 void func_8000BFFC(void);
 void func_801AABC4(void) {
     s32 index;

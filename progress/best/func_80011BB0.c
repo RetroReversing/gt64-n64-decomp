@@ -24,7 +24,8 @@ extern u16 D_80093790;
 extern void *D_800DB5D0;
 extern u16 D_800F1414;
 extern u16 D_8015FD64;
-extern s32 D_8015FD6C;
+typedef struct RenderSettings RenderSettings;
+extern RenderSettings **D_8015FD6C;
 
 extern char D_800AA6F0[];
 void func_80011BB0(void) {
@@ -37,7 +38,7 @@ void func_80011BB0(void) {
     if ((D_800F1414 & 0x8000) && (temp_t7 = D_8015FD64 + 1, (D_8015FD64 != 7))) {
         D_8015FD64 = (D_8015FD64) + 1;
 
-func_800118C0(*(int *) ((char *) (D_8015FD6C + (D_8015FD64 * 4)) + 0x0));
+        func_800118C0(D_8015FD6C[D_8015FD64]);
         M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = 0x96;
     }
  else if (D_800F1414 & 0x4000) {
@@ -45,7 +46,7 @@ func_800118C0(*(int *) ((char *) (D_8015FD6C + (D_8015FD64 * 4)) + 0x0));
         if (D_8015FD64 != 0) {
             D_8015FD64 = (D_8015FD64) - 1;
 
-func_800118C0(*(int *) ((char *) (D_8015FD6C + (D_8015FD64 * 4)) + 0x0));
+            func_800118C0(D_8015FD6C[D_8015FD64]);
             M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = 0x96;
         }
     }
@@ -73,3 +74,5 @@ sprintf(sp30, D_800AA6F0, D_8015FD64, &D_8015FD64);
         M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32) (var_v1 - 1);
     }
 }
+
+

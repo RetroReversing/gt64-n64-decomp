@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
+s32 func_800017B4(u16, u16); /* matched callee */
 M2C_UNK func_80001854(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_8000BF00(M2C_UNK);                     /* extern */
-M2C_UNK func_8000BFE8();                            /* extern */
+void func_8000BF00(s32); /* matched callee */
+void func_8000BFE8(void); /* matched callee */
 extern void *D_800DB5D0;
 extern s8 D_800E8835;
 extern s8 D_800E8836;
@@ -67,3 +67,5 @@ void func_800053BC(void) {
         M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = 8;
     }
 }
+
+

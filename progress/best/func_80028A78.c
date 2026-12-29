@@ -29,9 +29,9 @@ void func_80034A10(void **arg0, f32 arg1, f32 arg2, s32 arg3);
 M2C_UNK func_80026DEC(void *, u16);                 /* extern */
 M2C_UNK func_800276E4(void *);                      /* extern */
 M2C_UNK func_80028604(void *, void **);             /* extern */
-void **func_80031B90(s16);                          /* extern */
-M2C_UNK func_80032338(void **, f32);                /* extern */
-M2C_UNK func_8003D84C(M2C_UNK, f32);                /* extern */
+void *func_80031B90(s16); /* matched callee */
+void func_80032338(void *, f32);
+void func_8003D84C(u8, f32);
 extern void *D_80162754;
 
 void func_80028A78(void) {
@@ -81,5 +81,9 @@ temp_s1 = func_80031B90(*(short *) ((char *) D_800DB5D0 + 0x22));
         }
     }
 }
+
+
+
+
 
 

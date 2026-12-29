@@ -33,7 +33,7 @@ void * func_80031B90(s16 arg0);
 M2C_UNK func_80028604(void *, void *);              /* extern */
 extern M2C_UNK D_80162670;
 extern M2C_UNK D_801626B0;
-extern M2C_UNK func_8002A26C;
+void func_8002A26C(void);
 
 void func_8002A158(void) {
     s32 sp1C;
@@ -64,8 +64,8 @@ void func_8002A158(void) {
             var_a1 |= temp_t7;
         } while ((u32) var_v0 < (u32) (temp_a2 + (s8 *)&D_801626B0));
     }
-    if (!(var_a0 & (0xFF << temp_t0)) && !(var_a1 & ((1 << (temp_t0 + 0x1F)) - 1))) {
-        M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_8002A26C;
+    if (!(var_a0 & (0xFF << temp_t0)) && !(var_a1 & ((1U << (temp_t0 - 1)) - 1U))) {
+        M2C_FIELD(D_800DB5D0, void (**)(void), 0) = func_8002A26C;
     }
     sp1C = (s32) temp_t0;
     func_80028604((temp_t0 * 0xA8) - 0xA8 + D_80162758, func_80031B90((s16) temp_t0));

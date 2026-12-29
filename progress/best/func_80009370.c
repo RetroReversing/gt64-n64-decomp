@@ -79,8 +79,8 @@ D_800F5D58 = D_800F5D58 + 1;
         temp_v0_2 = D_8010FFC8;
         D_8010FFC8 = temp_v0_2 + 8;
 
+        *(int *) ((char *) temp_v0_2 + 0x4) = 0x100000;
         M2C_FIELD(temp_v0_2, s32 *, 0) = 0xBA001402;
-*(int *) ((char *) temp_v0 + 0x4) = 0x100000;
         temp_v0_3 = D_8010FFC8;
         D_8010FFC8 = temp_v0_3 + 8;
         M2C_FIELD(temp_v0_3, s32 *, 4) = 0x08D13078;
@@ -125,7 +125,7 @@ D_800F5D58 = D_800F5D58 + 1;
         temp_v0_9 = D_8010FFC8;
 D_8010FFC8 = temp_v0_9 + 8;
 
-*(int *) ((char *) temp_v0 + 0x4) = 0;
+*(int *) ((char *) temp_v0_9 + 0x4) = 0;
         M2C_FIELD(temp_v0_9, s32 *, 0) = 0xB8000000;
         temp_t9 = (s32) (D_8010FFC8 + 0xF) & ~0xF;
         D_8010FFC8 = (void *) temp_t9;

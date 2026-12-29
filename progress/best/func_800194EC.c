@@ -23,7 +23,7 @@ void func_800191EC(s32, s32); /* matched callee */
 s32 func_800422F8(s16); /* matched callee */
 void func_800430C4(void); /* matched callee */
 void *func_800015C0(void (*)(void), u32, s32);
-M2C_UNK func_8000CD84(void *, s16, s32, M2C_UNK, s32); /* extern */
+void func_8000CD84(const char *, s32, s32, u16, s16);
 s32 func_80014444();                                /* extern */
 s32 func_80014524(M2C_UNK);                         /* extern */
 void func_80014660(s16);                         /* extern */
@@ -101,7 +101,7 @@ void func_800194EC(void) {
  else {
         func_80014660(M2C_FIELD(D_800DB5D0, s16 *, 0x150));
         temp_v0_3 = (D_80093790 * 8) + &D_80093850;
-        func_8000CD84(M2C_FIELD(temp_v0_3, M2C_UNK **, 0xA38), M2C_FIELD(temp_v0_3, s16 *, 0xA3C), (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 32.0f), 0, 0);
+        func_8000CD84((const char *)M2C_FIELD(temp_v0_3, M2C_UNK **, 0xA38), M2C_FIELD(temp_v0_3, s16 *, 0xA3C), (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 32.0f), 0, 0);
         switch (D_80093790) {                       /* irregular */
         case 0:
             func_8000CD84(D_800DB5D0 + 0x138, 0x40, (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 24.0f), 7, 3);
@@ -117,3 +117,5 @@ void func_800194EC(void) {
     func_80014D78(D_8015FC34);
     func_80015548();
 }
+
+

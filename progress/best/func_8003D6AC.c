@@ -1,5 +1,6 @@
 typedef struct { f64 values[21]; } SceneRecord;
 typedef struct { f64 x, y, z; } Position;
+struct RenderBody;
 
 typedef struct {
     u8 pad0[0x8];
@@ -54,7 +55,7 @@ typedef struct {
     u8 pad3C0[0x14];
     f32 field3D4;
     s32 counters[4];
-    s32 field3E8;
+    struct RenderBody *renderBody;
 } SceneGroup;
 
 void func_8003D600(void *);
@@ -119,5 +120,5 @@ void func_8003D6AC(SceneGroup *group) {
         index++;
         *(s32 *)((u8 *)&group->counters + offset) = 0;
     } while (index < 4);
-    group->field3E8 = 0;
+    group->renderBody = 0;
 }

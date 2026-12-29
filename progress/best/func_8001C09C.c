@@ -27,7 +27,7 @@ extern s16 D_8015FC34;
 extern u16 D_8015FD8E;
 extern s16 D_8016090E;
 extern s32 func_8001BE28;
-extern s32 func_8001C01C;
+void func_8001C01C(void);
 extern s32 func_8002B1B4;
 
 void func_8001C09C(void) {
@@ -51,7 +51,7 @@ void func_8001C09C(void) {
     if ((*(u8 *)((s8 *)temp_a0 + 0x123)) != 0) {
         D_8015FC30 |= 0x4000;
         (*(s32 **)((s8 *)D_800DB5D4 + 0x18)) = &func_8002B1B4;
-        (*(s32 **)((s8 *)D_800DB5D0 + 0)) = &func_8001C01C;
+        (*(void (**)(void))((s8 *)D_800DB5D0 + 0)) = func_8001C01C;
     } else if ((*(s16 *)((s8 *)D_800DB5D0 + 0x150)) >= D_8015FC34) {
         (*(u8 *)((s8 *)temp_a0 + 0x121)) |= (*(u16 *)((s8 *)D_800DB5D0 + 0x22));
     }

@@ -24,7 +24,7 @@ extern const char D_800AAE54[];
 
 s32 func_80042944(s16, s16);
 void func_8000172C(void);
-void func_8000CD84(char *, s32, s32, s16, s16);
+void func_8000CD84(const char *, s32, s32, u16, s16);
 int sprintf(char *, const char *, ...);
 
 void func_8002C594(void) {

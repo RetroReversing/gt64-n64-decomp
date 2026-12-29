@@ -13,15 +13,15 @@ extern void *D_800DB5D0;
 extern char D_F0500[];
 extern char D_129700[];
 extern char D_801A2520[];
-extern char func_800018A8[];
-extern char func_800045E8[];
+void func_800018A8(void);
+void func_800045E8(void);
 s32 func_80001A24();
 void func_8000239C(s32);
 void func_80008FBC(void);
 s32 func_80001F44(s32);
 void func_80031B48(s32);
 void func_80044734(s32, s32);
-void func_80001854(void *, void *);
+void func_80001854(s32, s32);
 
 void func_80004430(void) {
     s32 t9;
@@ -42,15 +42,18 @@ D_800E883C = v;
 D_800E883C = v;
     }
 
-if (D_800E884C < 8) {
-D_800E8839 = 0;
-}
-D_800E8839 = 0;
     func_80008FBC();
+    if (D_800E884C < 8) {
+        D_800E8839 = 0;
+    } else {
+        D_800E8839 = 0;
+    }
     D_800E883C = func_80001F44(D_800E883C);
     func_80031B48(0);
     func_80044734(0, 0);
     func_80044734(0, 1);
-    func_80001854(func_800018A8, func_800045E8);
+    func_80001854((s32)func_800018A8, (s32)func_800045E8);
     *(s32 *)((u8 *)D_800DB5D0 + 0x1C) = 8;
 }
+
+

@@ -75,7 +75,7 @@ void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
 
 void func_80040DBC(void) {
     SceneObject *owner = D_800DB5D0;
-    SceneObject *parent = owner->header.links.child;
+    u8 *parentCursor = (u8 *)owner->header.links.child + 0x120;
     ScenePayload *parentPayload;
     ScenePayload *ownerPayload;
     u32 pending;
@@ -92,8 +92,8 @@ void func_80040DBC(void) {
     s32 half;
     f32 x, y, z;
 
-    D_800DB5D4 = parent;
-    parentPayload = &parent->payload;
+    D_800DB5D4 = (SceneObject *)(parentCursor - 0x120);
+    parentPayload = (ScenePayload *)parentCursor;
     pending = parentPayload->child.pending58;
     scanned = 0;
     slot = 3;

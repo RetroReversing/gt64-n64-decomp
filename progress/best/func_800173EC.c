@@ -23,8 +23,8 @@ M2C_UNK func_8000CD84(M2C_UNK *, s16, s32, M2C_UNK, s32); /* extern */
 M2C_UNK func_8000CF80(M2C_UNK *, s16, s16, M2C_UNK, s32); /* extern */
 s32 func_80014444();                                /* extern */
 s32 func_80014524(M2C_UNK);                         /* extern */
-M2C_UNK func_80014660(s16);                         /* extern */
-M2C_UNK func_80014D78(s16);                         /* extern */
+void func_80014660(s16); /* matched callee */
+void func_80014D78(s16); /* matched callee */
 M2C_UNK func_800157A8(s32, u16);                    /* extern */
 M2C_UNK func_8001728C(s32);                         /* extern */
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s16);         /* extern */
@@ -160,3 +160,5 @@ block_9:
     func_80014D78((s16) (M2C_FIELD(D_800DB5D0, s16 *, 0x150) + 1));
     return sp38;
 }
+
+

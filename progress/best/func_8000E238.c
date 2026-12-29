@@ -103,7 +103,8 @@ void func_8000E238(void) {
 
     owner = D_800DB5D0;
     if (owner->flags & 0x10) {
-        u16 scale = (u16)((u32)(1.0f / owner->scale) << 10);
+        f32 reciprocal = 1.0f / owner->scale;
+        u16 scale = (u16)((u32)reciprocal << 10);
 
         owner->background.scaleX = scale;
         D_800DB5D0->background.scaleY = scale;

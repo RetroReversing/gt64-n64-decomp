@@ -1,7 +1,8 @@
 /* its saved C fitted to the target by autopilot */
-typedef union Mtx {
-    s32 words[4][4];
-    s64 alignment;
+typedef long Mtx_t[4][4];
+typedef union {
+    Mtx_t m;
+    long long int force_structure_alignment;
 } Mtx;
 
 typedef struct ShadowState {

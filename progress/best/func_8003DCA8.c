@@ -29,8 +29,8 @@ void func_80036310(u8 *arg0);
 void func_8003DA84(char *arg0);
 M2C_UNK func_800015C0(M2C_UNK *, s32, M2C_UNK);     /* extern */
 M2C_UNK func_8002FAB4(void *, void *, M2C_UNK, f64, f32, f32); /* extern */
-s8 *func_80031B90(s16);                             /* extern */
-M2C_UNK func_80032E7C(s8 *);                        /* extern */
+void *func_80031B90(s16); /* matched callee */
+void func_80032E7C(void *); /* matched callee */
 M2C_UNK func_8003CABC(s8 *, M2C_UNK, u16 *, s16 *); /* extern */
 M2C_UNK func_8003D6AC(s8 *, u16);                   /* extern */
 M2C_UNK func_80042BAC(s16, s16);                    /* extern */

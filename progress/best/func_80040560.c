@@ -30,7 +30,10 @@ typedef union Transform64 {
 
 typedef struct ScenePayload {
     VectorTable table;
-    u8 pad08[0x3C];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 pad20[0x24];
     const VectorSelector *selector;
     u8 pad48[0x22];
     u8 steps;
@@ -57,7 +60,7 @@ void func_8004067C(void);
 
 void func_80040560(void) {
     VectorSelector selector;
-    VectorTable *dest;
+    ScenePayload *dest;
     f32 x;
     f32 y;
     f32 z;
@@ -67,13 +70,15 @@ void func_80040560(void) {
     D_800DB5D4 = owner->child;
     source = &D_800DB5D4->payload;
     selector = *source->selector;
-    dest = &owner->payload.table;
-    dest->vectors = D_80094DD0;
+    dest = &owner->payload;
+    dest->table.vectors = D_80094DD0;
     source->steps++;
     D_800DB5D4 = D_800DB5D0->child->child;
-    func_80041C74(dest, selector, &x, &y, &z);
+    func_80041C74(&dest->table, selector, &x, &y, &z);
     func_80041ACC(D_800DB5D0, D_800DB5D4, x, y, z);
     func_80041B7C(dest, 1, (f64)x, (f64)y, (f64)z, &D_800DB5D4->transform.block);
     owner = D_800DB5D0;
     owner->step = func_8004067C;
 }
+
+

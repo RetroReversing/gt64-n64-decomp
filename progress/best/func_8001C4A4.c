@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_80015504(void); /* matched callee */
+s32 *func_80015504(void); /* matched callee */
 s32 func_80015548(void); /* matched callee */
 void func_8001E7A4(void *); /* matched callee */
 s16 func_80020674(void *); /* matched callee */
@@ -93,5 +93,7 @@ void func_8001C4A4(void) {
     M2C_FIELD(D_800DB5D0, s16 *, 0x15E) = (s16) sp24;
     D_8008E944 = (s16) sp24;
 }
+
+
 
 

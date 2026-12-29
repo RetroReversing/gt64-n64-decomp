@@ -24,7 +24,7 @@ extern SaveState *D_800DB5D0;
 extern u8 D_801CB320[];
 extern u8 D_800F1330[];
 s32 osSendMesg(void *, void *, s32);
-void func_80001854(Callback, Callback);
+void func_80001854(s32, s32);
 void func_801B4B90(void);
 void func_801B2F94(void);
 void func_801B506C(void);
@@ -48,7 +48,7 @@ void func_801B4928(void) {
         switch (command) {
         case -1:
             state->error = 3;
-            func_80001854(func_801B2F94, func_801B506C);
+            func_80001854((s32)func_801B2F94, (s32)func_801B506C);
             break;
         case -2:
             state->callback = func_801B48D8;
@@ -56,7 +56,7 @@ void func_801B4928(void) {
         case -5:
             if (message->capacity < 0x300 || message->count >= 0x10) {
                 state->error = 5;
-                func_80001854(func_801B2F94, func_801B506C);
+                func_80001854((s32)func_801B2F94, (s32)func_801B506C);
             } else {
                 state->callback = func_801B4C70;
             }
@@ -66,7 +66,7 @@ void func_801B4928(void) {
             break;
         default:
             state->error = 7;
-            func_80001854(func_801B2F94, func_801B506C);
+            func_80001854((s32)func_801B2F94, (s32)func_801B506C);
             break;
         }
     }

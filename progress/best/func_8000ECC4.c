@@ -61,12 +61,14 @@ void func_8000ECC4(void) {
         if (clip < 0x120) {
             u32 sourceWidth;
             s16 span;
+            u16 remaining;
 
             owner = D_800DB5D0;
+            remaining = (u16)(0x120 - clip);
             sourceWidth = (u16)*owner->width;
             span = (s16)(s32)((f32)sourceWidth * scale);
             if (clip + span >= 0x121) {
-                owner->background.frameW = (u16)((0x120 - clip) * 4);
+                owner->background.frameW = (u16)(remaining * 4);
             } else {
                 owner->background.frameW = (u16)(span * 4);
             }

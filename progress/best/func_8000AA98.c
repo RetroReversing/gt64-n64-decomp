@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80008734(void *, s32 *, M2C_UNK, M2C_UNK, s32); /* extern */
+void func_80008734(void *, s32, s32, s32, s32); /* extern */
 M2C_UNK func_80009174();                            /* extern */
 extern M2C_UNK D_800F9FC8;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -110,6 +110,6 @@ void func_8000AA98(void *arg0) {
         temp_a1 = M2C_FIELD(arg0, s32 **, 0x68);
         _cur1 = D_8010FFC8;
         M2C_FIELD(arg0, s32 *, 0x6C) = ((temp_a1 - _cur1) >> 3) * 8;
-        func_80008734(arg0, temp_a1, 0, 6, 1);
+        func_80008734(arg0, (s32)temp_a1, 0, 6, 1);
     }
 }

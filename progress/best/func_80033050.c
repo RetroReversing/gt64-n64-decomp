@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 func_8004FD40(f32); /* matched callee */
-f64 func_800348FC(f64, f64, void *);                /* extern */
+f64 func_800348FC(f64, f64);                /* extern */
 extern f32 D_80092BA0[];
 extern f64 D_800AB750;
 extern f64 D_800AB758;
@@ -139,7 +139,7 @@ void func_80033050(void *arg0, s32 arg1, s32 arg2) {
         var_fv1_4 = var_fv0_3;
     }
     sp18 = temp_v1;
-    M2C_FIELD(arg0, f32 *, 8) = (f32) func_800348FC((f64) M2C_FIELD(arg0, f32 *, 8), (f64) var_fv1_4, arg0);
+    M2C_FIELD(arg0, f32 *, 8) = (f32) func_800348FC((f64) M2C_FIELD(arg0, f32 *, 8), (f64) var_fv1_4);
     if (!(D_801626F2 & 1)) {
         temp_v0_3 = M2C_FIELD(temp_v1, u16 *, 0);
         if (temp_v0_3 & 8) {

@@ -34,7 +34,7 @@ typedef struct Owner {
 } Owner;
 
 s32 func_80028FEC(s32);
-u32 guRandom(void);
+int guRandom(void);
 extern u16 D_8008EC10[];
 extern f32 D_800919C0[];
 extern f32 D_800919D4[];

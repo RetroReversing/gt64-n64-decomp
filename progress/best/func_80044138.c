@@ -23,7 +23,7 @@ extern char D_8019A2E0[];
 void *func_80031B90(s16); /* extern */
 extern void *D_800DB5D4;
 extern M2C_UNK D_800F1396;
-extern M2C_UNK func_8000172C;
+void func_8000172C(void);
 extern M2C_UNK func_80044240;
 
 void func_80044138(void) {
@@ -36,7 +36,7 @@ void func_80044138(void) {
     D_800DB5D4 = temp_t6;
     temp_v1 = (*(u16 *)((s8 *)D_800DB5D4 + 0x22));
     if (((s32) temp_v1 >= 5) || (D_800E884C == 8) || (D_800E884C == 9) || (D_800E884C == 0xA)) {
-        (*(M2C_UNK **)((s8 *)D_800DB5D0 + 0)) = &func_8000172C;
+        (*(void (**)(void))((s8 *)D_800DB5D0 + 0)) = func_8000172C;
         return;
     }
     (*(s16 *)((s8 *)D_800DB5D0 + 0x22)) = (s16) *(M2C_UNK *)((s8 *)&D_800F1396 + (temp_v1 * 2));
@@ -49,5 +49,5 @@ void func_80044138(void) {
         (*(M2C_UNK **)((s8 *)D_800DB5D0 + 0)) = &func_80044240;
         return;
     }
-    (*(M2C_UNK **)((s8 *)D_800DB5D0 + 0)) = &func_8000172C;
+    (*(void (**)(void))((s8 *)D_800DB5D0 + 0)) = func_8000172C;
 }

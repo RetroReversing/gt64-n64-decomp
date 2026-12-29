@@ -19,7 +19,8 @@ extern f32 m2c_fbits;
 
 f64 func_8002FB58(f64); /* matched callee */
 f64 func_8002FBE0(f64, f64); /* matched callee */
-void func_8003AA6C(void *, f32, f32); /* matched callee */
+typedef struct SceneState SceneState;
+void func_8003AA6C(SceneState *, f32, f32); /* matched callee */
 f32 func_8004FF00(f32); /* matched callee */
 extern f64 D_800ABB80;
 extern f64 D_800ABB88;

@@ -4676,6 +4676,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9744993373faec3bc927d711ee1780b6a0ef46fe11a7ca173bd7980c94e3bb57"
  },
  {
+  "function": "func_8002DDF0",
+  "text": "Profile probe: this saved C scores 4592 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 5531 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950058.5147781,
+  "score_before": 5531,
+  "score_after": 4592,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
   "function": "func_800222B0",
   "text": "Profile probe: this saved C with its do-while fences opened and its scaffolding stripped scores 3815 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5916 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10091,6 +10100,15 @@
   "created_at": 1798051021.2535942,
   "score_before": 3035,
   "score_after": 3035
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Best 5336 (29.7%): hand-written f64 version with if/else abs branches, sp18 f64 local spilled across the jal (target frame 0x28, fv1 stored at 0x18). Target loads the D_800AB390 compare constant with lwc1 pairs (ido), mine uses ldc1; target keeps arg0 in $f12 and the multiply writes $f0-ish, mine moves into $f2 (extra mov.d). Tried: ternary abs (5341), arg copy before *1.5 (no change). Remaining big diffs are register allocation and the branch form (target bc1f, mine bc1fl).\nif/else abs, f64 locals, sp18 spill\n5336 (from 5531 draft)",
+  "by": "claude-haiku-178",
+  "created_at": 1798051036.0853262,
+  "score_before": 5531,
+  "score_after": 5336,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
  },
  {
   "function": "func_80013B54",
@@ -18285,6 +18303,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:13e4ecb3146999e468875ed5678898dc550076957e7c963bb6cfe0272718951c"
  },
  {
+  "function": "func_8002DDF0",
+  "text": "Profile probe: this saved C scores 877 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 5336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127474.8644621,
+  "score_before": 5336,
+  "score_after": 877,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
   "function": "func_80022174",
   "text": "Profile probe: this saved C scores 1827 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 2977 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22976,6 +23003,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8cc9474fffe7bbaa3fe81edf771f8d9936e093b9790945062be6586ab5e69f66"
  },
  {
+  "function": "func_8002DDF0",
+  "text": "Profile probe: this saved C scores 877 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 5336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288459.078411,
+  "score_before": 5336,
+  "score_after": 877,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
   "function": "func_800243B4",
   "text": "Profile probe: this saved C scores 400 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25784,6 +25820,15 @@
   "score_before": 2019,
   "score_after": 1775,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2e9d9aa5632958c44f8a8b9fef57fb3825a2a99c510126b8d1f827788ee30c74"
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Profile probe: this saved C scores 1172 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4871 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304712.915998,
+  "score_before": 4871,
+  "score_after": 1172,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
  },
  {
   "function": "func_80011D94",
@@ -30989,6 +31034,15 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76cd379db657bef1be69d7537264bdc1d3ce6b3b0236af6f13fb3cd3dcf1b3b3"
  },
  {
+  "function": "func_8002DDF0",
+  "text": "Saved faithful 1172\u219287 (attempt 395136999656) under active IDO 5.3 -O2 -mips1. Target excess starts at +0.0 and clamp replaces scaled input with D_800AB390 after calculating excess. Original draft omitted both. Plain double zeros score 572; spelling excess zero as 0.0f (or integer zero), or instead changing comparison literals, yields the same 87 code with two materialized double zero pairs. All 76 instructions present. Only 17 floating register rows (rotation f2/f14/f16) and frame prologue/epilogue 0x20 vs target 0x28 remain. Cached threshold initialized before scaling scores 1032; corrected inherited explicit locals and spill copy score 527. Untested focused controls include assigning the threshold inside the comparison instead of at declaration, a named sign zero, explicitly staging excess over the call, and a standard register hint. Preserve ordered sign comparisons including negative zero and NaN behavior.",
+  "by": "manual-92362054ca1d4fe1",
+  "created_at": 1798341280.920124,
+  "score_before": 87,
+  "score_after": 87,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
   "function": "func_8001AF4C",
   "text": "App saved 925\u2192685 (attempt 395136999660) under IDO 5.3 -O2 -mips1. The new typed state and actual helper signatures preserve the two callback paths. The final valid C shift count is (index + 31U) & 31U, matching the five low bits consumed by target srav for all u16 values. The selected low bit also agrees with unsigned right shift of a sign-extended flags word, checked across every signed halfword and legal shift. The table address is formed in 32-bit integer arithmetic from mapped base D_8015FD50 plus twice the index minus two, preserving native address without a potentially negative array subscript. No one-based range invariant assumed.\n\nThe typed C with the old signed one-based subscript scored 340 but does not handle index 0 in the C array model. Explicit mapped start D_8015FD4E scored 740 with the implicit event OR, while the full-address integer form scored 685. The saved code preserves native lhu for the event flag index by letting conversion occur at the byte store. Remaining differences are an extra addiu for the table offset instead of folded -2 memory offsets, the extra valid shift-count andi, and 37 register allocations. No change to the compiler profile.",
   "by": "manual-c263096455ba4149",
@@ -32871,6 +32925,14 @@
   "score_after": 5497
  },
  {
+  "function": "func_8002DDF0",
+  "text": "Threshold lifetime control: assigning threshold = D_800AB390 inside the first ordered comparison and reusing it for the clamp scores 1227 under the active IDO 5.3 O2 mips1 profile, versus saved 87. Not saved. This kept the three ordered sign tests and changed no FP comparison condition; target frame still 0x28 vs candidate 0x20.",
+  "by": "manual-dbc9904ec74d48a7",
+  "created_at": 1798353464.083363,
+  "score_before": 87,
+  "score_after": 87
+ },
+ {
   "function": "func_8003A3FC",
   "text": "Diagnostic 308\u21920 under IDO 5.3 -O2 -mips1 via existing ido_spill_home_order, changing declaration placement only. Not submitted: inherited f64\u2192f32 angle conversion and 8002FB58 f64\u2192s32 conversion lack proven finite/range domain for reference->angle; preserve existing comparison and conversion timing. Source /tmp/gt64-8003A3FC-diagnostic.c.",
   "by": "manual-671eb38bc2dd444a",
@@ -33718,6 +33780,15 @@
   "score_after": 1298
  },
  {
+  "function": "func_8002DDF0",
+  "text": "Official active IDO 5.3 -O2 -mips1 87\u219280 (attempt 395136999952, revision d5670408c300b36f53c2). Naming the sign comparison's f64 zero fixes frame 0x20\u21920x28 (85 independently). Staging the f32 complement of the cosine return, promotion and sequential f64 accumulation (82 independently) composes to 80. Staging the trig argument scored 142; reusing excess in the pre-call subtraction/product scored 187. The three ordered sign comparisons, separate excess zero, single f32 division, argument narrowing, and match-backed cosine ABI are preserved. All 76 instructions and stack homes align. Residual is the sign-zero/threshold f14/f16 swap and post-call allocation involving the two global scales and sum/multiply carriers. No profile change or artificial padding.",
+  "by": "manual-18c93ac68ac64fef",
+  "created_at": 1798356731.631161,
+  "score_before": 87,
+  "score_after": 80,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
   "function": "func_8000BF0C",
   "text": "Moving priority declaration to the outer scope while retaining its assignment inside the nonempty-list branch ties saved 60 on IDO 5.3 O2 mips1; same two reordered rows. Diagnostic only: six-entry enqueue bound remains unproved.",
   "by": "manual-6cbf8180b2324938",
@@ -34267,6 +34338,14 @@
   "created_at": 1798359076.948276,
   "score_before": 3647,
   "score_after": 3647
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "Distinct post-cosine scalar-capture check under active IDO 5.3 -O2 -mips1. Linked 8-byte scale symbols have only native load relocations. Staging the widened response and first scale as independent assignments, in both orders, while loading the final scale after the first multiply scored 715. Capturing both scales before summing, in both orders, scored 1225. Arithmetic operand order, f32 complement, f64 conversions, and three ordered sign comparisons were preserved. Live 80 stays. No profile change.",
+  "by": "manual-8379293f4de0418a",
+  "created_at": 1798359120.039013,
+  "score_before": 80,
+  "score_after": 80
  },
  {
   "function": "func_8000666C",
@@ -35991,6 +36070,14 @@
   "score_after": 20
  },
  {
+  "function": "func_8002DDF0",
+  "text": "R133 canonical 80 verified under IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Explicitly naming each of the three native f64 magnitude outputs individually or all together ties 80, with frame and stack homes still exact. Computing just first magnitude with standalone ordered comparison and assignment instead of ternary scores 310. These are distinct from the Sol2 inline magnitude/scale control, and preserve all three ordered sign tests, plus the separate threshold compare and the native f32 division before f64 product and f32 cosine input. Both calls from sole caller 800305D4 use f32 promoted to f64. The two linked 90.0 thresholds and finite scalar weights are verified; FIFO scope unchanged. Remaining register rotations in sign zero/threshold and post-cosine carriers remain. No source/profile change.",
+  "by": "manual-78ac89ad107e4330",
+  "created_at": 1798379276.768394,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
   "function": "func_8000E66C",
   "text": "Generic background setup diagnostic only: corrected native 0xAE width threshold and 0xB6 height threshold (width >= 0x121 stores 0x480 else copies +0xAA; height >= 0xD0 stores 0x340 else copies +0xB2), use unsigned u32 temporaries for native f64/f32 conversions and matched s16 func_8000E150(f64) prototype. /tmp/gt64-8000E66C-corrected.c scores 1505 under IDO 5.3 O2 MIPS I vs same-profile saved 10630; 93 register rows, 8 reordered, one extra and one opcode. Do not save: actual f64/f32 ranges and invalid/negative conversion behavior are unproved, and opaque descriptor pointer extent is unproved. Direct caller 80024944 overrides +0x40/+0x50/+0x58 from child f32; 8000E04C initially takes descriptor pointer from input+0x10. No profile change.",
   "by": "manual-ddd3e9a9585140c9",
@@ -37409,6 +37496,14 @@
   "score_after": 847
  },
  {
+  "function": "func_8002DDF0",
+  "text": "R159 binary64 literal-pool controls under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 80 reverified. Exact first late scale 0.4083333333333334, last late scale 0.9, both, and the post-threshold difference value 90.0 substituted independently all score 80. Scanned 122072 mapped instructions: only 12 paired target lwc1 reads of the six aligned constants, no constant-region stores or escaping address materialization, and zero aligned absolute pointer references in the owned ROM. All 76 instructions and native stack home choices stay aligned. Three ordered sign tests, f32 division/argument rounding/cosine/complement and f64 output product sequence retained. Remaining register-only differences coincide with baseline; no candidate or compiler profile saved.",
+  "by": "manual-26bd52c60dea4f2d",
+  "created_at": 1798385650.267491,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
   "function": "func_80011ECC",
   "text": "R171 active IDO 5.3 -O2 -mips1 baseline 2, 118 aligned instructions. Defining the s32 next only in its else branch, moving signed-halfword phase into a natural nested scope that ends before timer processing, or both, all score 2 with identical rows. Target stack frame remains 0x28 vs candidate 0x20, and transition pointer spill/reload at +0x1C agrees. Existing timer arithmetic, callback sequence, producer-table access and helper declaration unchanged. No source or profile change.",
   "by": "manual-8e4e98fd92f54c6c",
@@ -38093,6 +38188,14 @@
   "score_after": 380
  },
  {
+  "function": "func_8002DDF0",
+  "text": "R171 active IDO 5.3 -O2 -mips1 baseline 80. Reusing the dead f64 angle formal after the trig call for the true mixed-result f64 sum gives 105, for the first f64 scale product 115, or for the final result 80. Original formal is last consumed by the ordered magnitude and trig argument computation before native call delay-slot narrowing at 8002DED0. All three signs, f32 complement, f64 promotion, ordered sum and two products, and linked scale reads retained. No save/profile change.",
+  "by": "manual-aed6ba7dfbf04af6",
+  "created_at": 1798388015.581251,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
   "function": "func_801A4A98",
   "text": "R209 token-identical physical-line control joins 14-entry for header/body (/tmp/gt64-terra2-801A4A98-lines.c). Direct IDO5.3 O2 MIPS1 750 vs verified direct canonical 310; extra LUI/branch arrangement remains. Prior R177 structural prefix controls distinct. No save/profile change.",
   "by": "manual-f0ccf81993614e80",
@@ -38722,6 +38825,22 @@
   "created_at": 1798390663.626178,
   "score_before": 5,
   "score_after": 5
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "R214 active IDO 5.3 -O2 -mips1 baseline 80, 16 FP register rows. Narrow the genuine f64 signZero only to its three comparisons and cosine argument: 82, two additional frame adjustments. Combining the f32 cosine call and 1.0f complement into one assignment ties 80 with the same rows, and paired with narrow zero scope scores 82. All 76 instructions, order and precision of comparisons, argument division/scaling/narrowing, cosine, f32 complement, widened sum and sequential products preserved. No source or profile change.",
+  "by": "manual-fd4fbbea1e13457c",
+  "created_at": 1798390675.186202,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8002DDF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-fd4fbbea1e13457c",
+  "created_at": 1798390675.334773,
+  "score_before": 80,
+  "score_after": 80
  },
  {
   "function": "func_800081F0",
@@ -40442,6 +40561,14 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f03967cedfc6a7bc6efd0847935a3addcf535962023780a5aed4e841e7e1708"
  },
  {
+  "function": "func_8002DDF0",
+  "text": "R250 reverified the current active IDO 5.3 -O2 -mips1 35-point source. Genuine independent f64 sum and first-product locals, in native sub.s \u2192 cvt.d.s \u2192 add.d \u2192 mul.d \u2192 mul.d order, score 85. All 76 instructions still align, same separate exact linked D_800AB3B0/B3B8 high and low word loads, emitted operands differ only by FP register assignment (17 rows, vs seven baseline). Earlier R171 reuse of dead argument and Terra2 first linked literal tests were different controls. No source/profile change.",
+  "by": "manual-85ce1f82b30f4be5",
+  "created_at": 1798517619.696897,
+  "score_before": 35,
+  "score_after": 35
+ },
+ {
   "function": "func_80018FA8",
   "text": "R263 active IDO 5.3 -O2 -mips1 reverified saved 270. Separate signed s32 locale displacement and signed O32 link anchor addition scores 320. Exact table offsets, matched renderer and row-progress ABI, fresh owner read, all 27 instructions and native call order remain. Prologue scheduling is still unchanged versus 270 and ten register rows are added. Target link anchor 0x80093850 converts to signed -2146879408 and even u16 maximum displacement plus 0xAE6 gives -2146352338, within s32; real locale rows remain bounded by original evidence. No source/profile change.",
   "by": "manual-24fcc782dc2e4417",
@@ -40959,6 +41086,15 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ae1fdb4e3a8cd424a958d39c3981989543624377695baadf2d8254104e6a6d15"
  },
  {
+  "function": "func_8002DDF0",
+  "text": "R283 reviewed 35 to 20 under unchanged IDO 5.3 -O2 -mips1. Scope only the genuine binary64 response-plus-excess sum to a distinct local, then retain the existing excess carrier for the first product. Full raw diff has all 76 aligned instructions, 72 exact and four FP register operands. Native sub.s, cvt.d.s, add.d and both sequential mul.d, all original ordered comparisons, trig argument precision, paired original linked f64 inputs and stack accesses are preserved. First linked scale and add result now share the native registers. Remaining differences correspond to allocation of first product and second linked scale, with no behavior change. No profile or other function modified.",
+  "by": "manual-46dfad43081e45e1",
+  "created_at": 1798527183.016728,
+  "score_before": 35,
+  "score_after": 20,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+ },
+ {
   "function": "func_8000903C",
   "text": "R287 type-only fidelity correction. Exact 80008FBC and linked BSS metadata establish D_8010FFD0 as 16 eight-byte Entry records with signed key/value words. Replace scalar pointer arithmetic with compatible Entry[16] and typed member accesses. The current goto control, count test, read, ordered hit stores and miss return are preserved. The cursor visits at most slots 0\u201315 and can form a valid one-past address after the last miss without dereferencing it. Live active IDO 5.3 O2 mips1 confirms baseline and candidate score 350 with all 17 raw rows and code digest identical. Register and delay-slot residuals remain. Prior candidate 395136999841 retained.\n(The best attempt is now C that does what the game does, score 350: the lower-scoring C before it doesn't.)",
   "by": "manual-aafca0e2da184366",
@@ -41218,6 +41354,33 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4b558fb024fed4c0983577d87dc262109d2a5b09c8a1c6bb7f894c60ecc72ab5"
  },
  {
+  "function": "func_801B3ED0",
+  "text": "Initial reviewed IDO 5.3 -O2 -mips1 candidate scores 15; all nine native instructions align and only the owner-carrier register differs. Native loads the current owner, stores signed mode 1 to D_800E884C, then publishes matched void callback 801B3EF4 through the captured owner. Matched 80001118 defines a 128-object pool disjoint from the mode halfword for the observed allocator route. Shared owner callback-field effective type, task lifetime, and unobserved indirect callers remain inherited caveats.",
+  "by": "manual-b5c7696af5e240df",
+  "created_at": 1798530213.814188,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a5b61e6dda82f27e84ceeafe846107a6cac512d6ac1c105e2d9bdfa7bf5ec5a"
+ },
+ {
+  "function": "func_80017A9C",
+  "text": "IDO 5.3 -O2 -mips1 read-only active-profile ABI audit: 573 to 573, all 172 linked words identical (SHA-256 9c5114470470136f94b8db8ca5b50e29b8ae1ad156782d81f46a0e8635ccbb6b). Use official void(s32,s32) declaration for func_800157A8 (callee attempt 395137000266); native owner+0x22 lhu minus one in delay, child+0x16A lhu, and unused return match. Promotion from u16 to s32 preserves the complete observed argument domain. Earlier renderer bank-anchor/extent and owner storage concerns and other provisional declarations remain outside this declaration-only correction. Prior source and attempts retained.\n(The best attempt is now C that does what the game does, score 573: the lower-scoring C before it doesn't.)",
+  "by": "manual-6320a605bf654e6e",
+  "created_at": 1798530240.418002,
+  "score_before": 573,
+  "score_after": 573,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78df673171101621cf58086e6f4adc49c9bed96fe49a32f4ee467e56cc53ea0f"
+ },
+ {
+  "function": "func_801BEFAC",
+  "text": "115 with 23 register-only differences. Native table index wraps to u16 and uses stride 0x20. Traced allocator and EEF4/EF3C/F020 lifecycle establishes selector 0..6 for the ordinary route; native table starts at 801C9950 and ends at separate descriptor 801C9A30, seven physical rows. BF288 child may consume row 6. Candidate matches saved BF078 owner layout exactly, but EF3C/F020/BF288 retain different cross-unit owner declarations; global pointer ownership, lifetime and alias assumptions are inherited and remain unproved for arbitrary routes.",
+  "by": "manual-bc52b529b83d4af9",
+  "created_at": 1798530353.615676,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:260829be89fc34ad0ba07810b8ec35f902a8493b4f5f0628e76ec0f8a5177466"
+ },
+ {
   "function": "func_801A3E24",
   "text": "R295 exact score 0 under active IDO 5.3 -O2 -mips1, with all 20 linked instructions confirmed. The signed +0x162 halfword controls positive and negative branches, each clearing that halfword before freshly loading the owner and publishing its callback. Zero has no writes. Positive uses 801A3E74, negative uses the existing linker symbol func_801A3D84 at native address 0x801A3D84, also referenced by matched 801A3BA0 and 801A3CA8. The separate 801A3D90 catalog record still starts later and its boundary was left as-is. Existing owner type projections and lifecycle assumptions remain local to their TUs.",
   "by": "manual-ae03cbad2c564cce",
@@ -41227,139 +41390,696 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:387bc15f04289114b9228d3bfdd2aeace5ed456f0a051c39434eb3eaf7f8643e"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Profile probe: this saved C scores 4592 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (11 of its 12 nearest matched neighbours were built with it), 5531 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950058.5147781,
-  "score_before": 5531,
-  "score_after": 4592,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+  "function": "func_801B57EC",
+  "text": "R296 storage declaration fidelity correction. Model CB430 and CB432 as element 0 and element 1 of one aligned u16 D_801CB430[11]. The native 801B70F0 producer writes 11 halfwords up to CB446 exclusive. The independent 801B4E48 producer writes the same contiguous 22-byte span as five words and a trailing halfword. Native 57EC tests element 0 and reads elements 1\u20136 in six iterations, leaving the cursor at in-bounds element 7. Active IDO 5.3 O2 mips1 baseline and candidate both score 185 with identical entire 87-row alignment and code digest f2d1ab0212d60cca. Complete initialization dominance, indirect writer closure and shared typed-bank identity across unresolved sources remain provisional. No changed payload access, labels, selector values, helper calls or profile.\n(The best attempt is now C that does what the game does, score 185: the lower-scoring C before it doesn't.)",
+  "by": "manual-99cbbd1599b84b7c",
+  "created_at": 1798530477.100029,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b9d32802b48fdcd8d7be7e421e052cf17c1519688b24583cbb05bfa1735fe31d"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Best 5336 (29.7%): hand-written f64 version with if/else abs branches, sp18 f64 local spilled across the jal (target frame 0x28, fv1 stored at 0x18). Target loads the D_800AB390 compare constant with lwc1 pairs (ido), mine uses ldc1; target keeps arg0 in $f12 and the multiply writes $f0-ish, mine moves into $f2 (extra mov.d). Tried: ternary abs (5341), arg copy before *1.5 (no change). Remaining big diffs are register allocation and the branch form (target bc1f, mine bc1fl).\nif/else abs, f64 locals, sp18 spill\n5336 (from 5531 draft)",
-  "by": "claude-haiku-178",
-  "created_at": 1798051036.0853262,
-  "score_before": 5531,
-  "score_after": 5336,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+  "function": "func_800189C4",
+  "text": "R297 official isolated ABI correction 567 to 282, attempt395137000317 under IDO 5.3 O2 mips1. Declare 800434D8 signed-halfword formal and result, as its current typed definition and native low16 sign extension establish. The existing (s16)index actual is unchanged. Native 189C4 call now emits the second sll/sra/move and correct subsequent branch offsets. The caller still preserves and reloads the same word at sp+0x2C and passes the same later 44734 signed-halfword value. Neither a2 nor a3 is consumed by 434D8. Full diff has 56 GPR and two existing frame rows, with all linked memory access order/widths, control paths and helper targets preserved. Existing score bank lifetime/effective type, other helper signatures and original frame residuals remain provisional.",
+  "by": "manual-6ea5dd76868f48f0",
+  "created_at": 1798530759.871188,
+  "score_before": 567,
+  "score_after": 282,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:882e65d2aec46808d8ebb23e431fadec8c51c241eeddbc9123c59a477e2cd224"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Profile probe: this saved C scores 877 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 5336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127474.8644621,
-  "score_before": 5336,
-  "score_after": 877,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+  "function": "func_80004430",
+  "text": "IDO 5.3 -O2 -mips1 corrected native registry reset and flag order, 310 to 30. Native byte-for-byte region 80004550..80004580 now calls 80008FBC, loads signed mode, executes only the mutually exclusive 800E8839 clear, then reaches the continuation. Full linked output is 110 target-aligned words with six register-only differences. No transfer expressions, call arguments, existing declarations or range assumptions were changed. Inherited DMA argument count and prototype caveats, selector range and external object provenance remain open. No transferred payload inspected.",
+  "by": "manual-a2d02c7029db4908",
+  "created_at": 1798531020.417016,
+  "score_before": 310,
+  "score_after": 30,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca64c7eab2c62d1961062d9ca000c2be87e570ddf063a71d7257f09545fcf910"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Profile probe: this saved C scores 877 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 5336 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288459.078411,
-  "score_before": 5336,
-  "score_after": 877,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+  "function": "func_801B2D68",
+  "text": "Initial reviewed candidate scores 895 under IDO 5.3 -O2 -mips1. Native and emitted code capture the child, publish it to D_800DB5D4, call matched void 8000E04C(void *) with linked address 801C143C, read captured child+0x122 as an unsigned halfword, add 0x15D and store low 16 bits to freshly loaded owner+0x76, then independently reload owner for the byte flag update and callback publication to matched 801B2DF0. The candidate saves the child base and reads +0x122, while native saves child+0x120 and reads +2; physical read and call order agree. The aligned descriptor's 0x14-byte physical span lies within the overlay before the next independently used region. Its declared object/effective type, shared owner declarations and child lifetime across the helper remain inherited caveats; no descriptor contents were inspected.",
+  "by": "manual-23edd824cea64ae7",
+  "created_at": 1798531419.650077,
+  "score_before": 895,
+  "score_after": 895,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:228bf9f6dde3f41bec4e045f561c4fce1fed28f0a62f4d49b5bac496243abcd7"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Profile probe: this saved C scores 1172 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4871 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304712.915998,
-  "score_before": 4871,
-  "score_after": 1172,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+  "function": "func_8002C998",
+  "text": "R300 isolated signed SDK return declaration correction under IDO 5.3 -O2 -mips1. Both sources score 2494 with all 168 linked rows and digest e962e95daf9372a9 identical. The verified SDK guRandom declaration returns int. The existing addition explicitly casts its other operand to u32, preserving conversion modulo 2^32, the original low-bit mask and the linked gameplay call sequence. The 0x18 option-table selector domain and identity of the adjacent speed tables remain inherited fidelity gaps. The correction touches only the local prototype and makes no algorithm or data change.\n(The best attempt is now C that does what the game does, score 2494: the lower-scoring C before it doesn't.)",
+  "by": "manual-e92625ac16824881",
+  "created_at": 1798531639.044117,
+  "score_before": 2494,
+  "score_after": 2494,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c856ae3b135d03ba5124e90db04632f009ea0975472278ef40a19e524f8e7e89"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "Saved faithful 1172\u219287 (attempt 395136999656) under active IDO 5.3 -O2 -mips1. Target excess starts at +0.0 and clamp replaces scaled input with D_800AB390 after calculating excess. Original draft omitted both. Plain double zeros score 572; spelling excess zero as 0.0f (or integer zero), or instead changing comparison literals, yields the same 87 code with two materialized double zero pairs. All 76 instructions present. Only 17 floating register rows (rotation f2/f14/f16) and frame prologue/epilogue 0x20 vs target 0x28 remain. Cached threshold initialized before scaling scores 1032; corrected inherited explicit locals and spill copy score 527. Untested focused controls include assigning the threshold inside the comparison instead of at declaration, a named sign zero, explicitly staging excess over the call, and a standard register hint. Preserve ordered sign comparisons including negative zero and NaN behavior.",
-  "by": "manual-92362054ca1d4fe1",
-  "created_at": 1798341280.920124,
-  "score_before": 87,
-  "score_after": 87,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
- },
- {
-  "function": "func_8002DDF0",
-  "text": "Threshold lifetime control: assigning threshold = D_800AB390 inside the first ordered comparison and reusing it for the clamp scores 1227 under the active IDO 5.3 O2 mips1 profile, versus saved 87. Not saved. This kept the three ordered sign tests and changed no FP comparison condition; target frame still 0x28 vs candidate 0x20.",
-  "by": "manual-dbc9904ec74d48a7",
-  "created_at": 1798353464.083363,
-  "score_before": 87,
-  "score_after": 87
- },
- {
-  "function": "func_8002DDF0",
-  "text": "Official active IDO 5.3 -O2 -mips1 87\u219280 (attempt 395136999952, revision d5670408c300b36f53c2). Naming the sign comparison's f64 zero fixes frame 0x20\u21920x28 (85 independently). Staging the f32 complement of the cosine return, promotion and sequential f64 accumulation (82 independently) composes to 80. Staging the trig argument scored 142; reusing excess in the pre-call subtraction/product scored 187. The three ordered sign comparisons, separate excess zero, single f32 division, argument narrowing, and match-backed cosine ABI are preserved. All 76 instructions and stack homes align. Residual is the sign-zero/threshold f14/f16 swap and post-call allocation involving the two global scales and sum/multiply carriers. No profile change or artificial padding.",
-  "by": "manual-18c93ac68ac64fef",
-  "created_at": 1798356731.631161,
-  "score_before": 87,
-  "score_after": 80,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
- },
- {
-  "function": "func_8002DDF0",
-  "text": "Distinct post-cosine scalar-capture check under active IDO 5.3 -O2 -mips1. Linked 8-byte scale symbols have only native load relocations. Staging the widened response and first scale as independent assignments, in both orders, while loading the final scale after the first multiply scored 715. Capturing both scales before summing, in both orders, scored 1225. Arithmetic operand order, f32 complement, f64 conversions, and three ordered sign comparisons were preserved. Live 80 stays. No profile change.",
-  "by": "manual-8379293f4de0418a",
-  "created_at": 1798359120.039013,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "func_8002DDF0",
-  "text": "R133 canonical 80 verified under IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Explicitly naming each of the three native f64 magnitude outputs individually or all together ties 80, with frame and stack homes still exact. Computing just first magnitude with standalone ordered comparison and assignment instead of ternary scores 310. These are distinct from the Sol2 inline magnitude/scale control, and preserve all three ordered sign tests, plus the separate threshold compare and the native f32 division before f64 product and f32 cosine input. Both calls from sole caller 800305D4 use f32 promoted to f64. The two linked 90.0 thresholds and finite scalar weights are verified; FIFO scope unchanged. Remaining register rotations in sign zero/threshold and post-cosine carriers remain. No source/profile change.",
-  "by": "manual-78ac89ad107e4330",
-  "created_at": 1798379276.768394,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "func_8002DDF0",
-  "text": "R159 binary64 literal-pool controls under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 80 reverified. Exact first late scale 0.4083333333333334, last late scale 0.9, both, and the post-threshold difference value 90.0 substituted independently all score 80. Scanned 122072 mapped instructions: only 12 paired target lwc1 reads of the six aligned constants, no constant-region stores or escaping address materialization, and zero aligned absolute pointer references in the owned ROM. All 76 instructions and native stack home choices stay aligned. Three ordered sign tests, f32 division/argument rounding/cosine/complement and f64 output product sequence retained. Remaining register-only differences coincide with baseline; no candidate or compiler profile saved.",
-  "by": "manual-26bd52c60dea4f2d",
-  "created_at": 1798385650.267491,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "func_8002DDF0",
-  "text": "R171 active IDO 5.3 -O2 -mips1 baseline 80. Reusing the dead f64 angle formal after the trig call for the true mixed-result f64 sum gives 105, for the first f64 scale product 115, or for the final result 80. Original formal is last consumed by the ordered magnitude and trig argument computation before native call delay-slot narrowing at 8002DED0. All three signs, f32 complement, f64 promotion, ordered sum and two products, and linked scale reads retained. No save/profile change.",
-  "by": "manual-aed6ba7dfbf04af6",
-  "created_at": 1798388015.581251,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "func_8002DDF0",
-  "text": "R214 active IDO 5.3 -O2 -mips1 baseline 80, 16 FP register rows. Narrow the genuine f64 signZero only to its three comparisons and cosine argument: 82, two additional frame adjustments. Combining the f32 cosine call and 1.0f complement into one assignment ties 80 with the same rows, and paired with narrow zero scope scores 82. All 76 instructions, order and precision of comparisons, argument division/scaling/narrowing, cosine, f32 complement, widened sum and sequential products preserved. No source or profile change.",
-  "by": "manual-fd4fbbea1e13457c",
-  "created_at": 1798390675.186202,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "func_8002DDF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-fd4fbbea1e13457c",
-  "created_at": 1798390675.334773,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "func_8002DDF0",
-  "text": "R250 reverified the current active IDO 5.3 -O2 -mips1 35-point source. Genuine independent f64 sum and first-product locals, in native sub.s \u2192 cvt.d.s \u2192 add.d \u2192 mul.d \u2192 mul.d order, score 85. All 76 instructions still align, same separate exact linked D_800AB3B0/B3B8 high and low word loads, emitted operands differ only by FP register assignment (17 rows, vs seven baseline). Earlier R171 reuse of dead argument and Terra2 first linked literal tests were different controls. No source/profile change.",
-  "by": "manual-85ce1f82b30f4be5",
-  "created_at": 1798517619.696897,
+  "function": "func_801B48A4",
+  "text": "Initial score 35: seven register rows only. Native captured-owner return +0x120, halfword and pointer stores, and fresh callback owner reload preserved. Inherited owner effective type and lifetime remain unproved. Source uses matched buffer declaration and no buffer contents.",
+  "by": "manual-b765b88fd06343a7",
+  "created_at": 1798531705.857972,
   "score_before": 35,
-  "score_after": 35
+  "score_after": 35,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca4c2cf7f57e4bb30ebafb66703ef225fd551a836833cbaea570d1e6b80a89f4"
  },
  {
-  "function": "func_8002DDF0",
-  "text": "R283 reviewed 35 to 20 under unchanged IDO 5.3 -O2 -mips1. Scope only the genuine binary64 response-plus-excess sum to a distinct local, then retain the existing excess carrier for the first product. Full raw diff has all 76 aligned instructions, 72 exact and four FP register operands. Native sub.s, cvt.d.s, add.d and both sequential mul.d, all original ordered comparisons, trig argument precision, paired original linked f64 inputs and stack accesses are preserved. First linked scale and add result now share the native registers. Remaining differences correspond to allocation of first product and second linked scale, with no behavior change. No profile or other function modified.",
-  "by": "manual-46dfad43081e45e1",
-  "created_at": 1798527183.016728,
-  "score_before": 35,
-  "score_after": 20,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
+  "function": "func_801AABC4",
+  "text": "R299 active IDO 5.3 -O2 -mips1 ABI-only source-fidelity revision. Declare matched renderer func_8000DEA8 exactly as void(u8). Native JAL passes a0=1 in the delay slot, uses no return and follows with the same draw call. Both sources score 30 with identical 52 linked rows and word digest 573bb1c97044b544. Existing child-index and D_80162CE4 backing/type assumptions remain inherited. No profile change.\n(The best attempt is now C that does what the game does, score 30: the lower-scoring C before it doesn't.)",
+  "by": "manual-91d16c0e3b3844c6",
+  "created_at": 1798531992.007922,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
+  "function": "func_800076A4",
+  "text": "Reviewed linked fidelity correction under active IDO 5.3 -O2 -mips1, score 1540 to 1560. All 108 compiled words identical except address materialization at 80007774/80007778, now resolving to the native initialized RAM notification token at 800DB3C6 instead of callback 80007A3C. Native keeps 80007A3C at allocator and sends 800DB3C6 separately to 800078F0(s32); matched helper forwards the same one-word message unchanged. Candidate startup still emits halfword 0x60 to the linked RAM address. Other initializer, timer and shared scheduler declarations remain inherited, with no profile change. Preserve the prior source and scored attempts. No runtime or hardware operation.\n(The best attempt is now C that does what the game does, score 1560: the lower-scoring C before it doesn't.)",
+  "by": "manual-fa9d14d037ce44a3",
+  "created_at": 1798532040.8882298,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b37e86cecbfc4d86424b3de256fe1835280452849df5c5d3f2d7942889c4addd"
+ },
+ {
+  "function": "func_8000E66C",
+  "text": "R301 reviewed source improvement 10510 to 1060 under active IDO 5.3 -O2 -mips1. Native 8000E238 and 8000E66C share the first 263 identical words and identical epilogues; 8000E238 alone inserts a final BF0C queue call and its delay NOP. Transferred current typed E238 source, renamed this function and removed that final call/declaration. All 267 native positions, conversion branches, FCSR saves/restores, field stores and both original calls are present. Only 84 register rows and three integer constant moves against NOPs remain. The interrupted-path selector/descriptor extent and mutable camera-coordinate domains are inherited. The traced startup sets selector 1 for the uninterrupted FA24 route; +48 starts at zero but later follows the 245E0 result. These checks verify pinned effects on established native routes. No payload data read or modified.",
+  "by": "manual-a63b52b737964be2",
+  "created_at": 1798532199.407123,
+  "score_before": 10510,
+  "score_after": 1060,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ba192e989987ed4a00ebed439d69aebeac0bf5b9fbee72f9abef74326cd97a31"
+ },
+ {
+  "function": "func_8000E66C",
+  "text": "R301 follow-up improves 1060 to 1025 under active IDO 5.3 -O2 -mips1 by naming the existing reciprocal division result as an f32 local. All 267 linked instructions retain native operation order, effects and FCSR save/restore. The seven previously different FPR operand rows now match exactly, including div.s destination and conversion retry lane. Remaining differences are 77 GPR rows and three integer constant materializations moved against NOPs. Original runtime descriptor and FP source-domain caveats remain.",
+  "by": "manual-fe4e67da07dc47dc",
+  "created_at": 1798532411.339715,
+  "score_before": 1060,
+  "score_after": 1025,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ba192e989987ed4a00ebed439d69aebeac0bf5b9fbee72f9abef74326cd97a31"
+ },
+ {
+  "function": "func_80009000",
+  "text": "R303 type-only source fidelity correction. Use the 16-entry signed key/value record type from exact initializer 80008FBC and saved lookup 8000903C. Native reads a signed key and tests bgez, stores both words in order on success, keeps the same count and can form a one-past pointer only on the final miss. All 11 mapped direct callers pass fixed small positive keys, and the unchanged signed key formal accepts every s32 value. Active IDO 5.3 -O2 -mips1 score350 and all 16 linked rows and digest 48ee2e437294dc3c identical. No change to compiler profile or residual register allocation.\n(The best attempt is now C that does what the game does, score 350: the lower-scoring C before it doesn't.)",
+  "by": "manual-75311980a76e4c4f",
+  "created_at": 1798532866.811211,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:27627286de5c55cabf68b66e6a94acf151ae3b7dbc66311067dce43bb669d954"
+ },
+ {
+  "function": "func_80011BB0",
+  "text": "Verified active IDO 5.3 -O2 -mips1 133\u219278, body remains 121 words. Uses RenderSettings **D_8015FD6C, the pointer-table declaration from matched publisher 80011964, and forwards the indexed pointer unchanged to matched void 800118C0(void *) in both existing setup arms. Current-scope selector domain 0..7 corroborated by prior startup/transition audit. Raw candidate changes exactly 11 linked words in the two pointer-table projections and every changed word is now native-exact. Base addresses, shift/mask, call arguments, timer behavior, format arguments and all other 110 linked words are unchanged. Canonical source rechecked at 78. Other TUs' legacy integer declaration (for example matched 800119B4), inherited object and range assumptions, frame and register residuals are unchanged; no shared header or profile edits.",
+  "by": "manual-3d0f9d731f224f56",
+  "created_at": 1798533190.392592,
+  "score_before": 133,
+  "score_after": 78,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7c4b17b13389bc467d1508c37463f9c7ceeebc9271573139eec61fd361e28a48"
+ },
+ {
+  "function": "func_800186D8",
+  "text": "Final callback declaration-only correction. Match exact void 800188D4(void), the offset-zero callback in matched 80001118 Object and native 8000152C dispatch, and keep the fresh owner load plus original branch delay publication. Active IDO 5.3 O2 MIPS I source comparison ties 777 with all 125 linked words identical (SHA-256 441f8cad6f559922356e2455b54470ae87b584c07183980bd2e42cfd21c4cec2). Allocator and its callback, open helper declarations, score bank and inherited owner/pointer domains remain unchanged. No header or profile changes.\n(The best attempt is now C that does what the game does, score 777: the lower-scoring C before it doesn't.)",
+  "by": "manual-092cfc84d4f24fd4",
+  "created_at": 1798533553.6469388,
+  "score_before": 777,
+  "score_after": 777,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ae139d05d11507f034518e3ac8f40542d7b5060540315f2d8bbcca3c02ada90"
+ },
+ {
+  "function": "func_8001D544",
+  "text": "Correct matched 8001D7D0's declaration to void(void) and both existing owner+0 stores to the real scheduler callback pointer type, supported by matched Object initializer 80001118 and native 8000152C dispatch. Both native branches keep the same fresh owner read and exact callback store. Active IDO 5.3 O2 MIPS I equally scores 847 with all 167 linked words unchanged (SHA-256 eb51ff93738200ed5b6a2de3b8cbdd41b02f5dcf38b3f6550a57e06427f7c7d4). Prior 800015C0/800229D4 and score-bank/index caveats remain inherited, no shared header or profile change.\n(The best attempt is now C that does what the game does, score 847: the lower-scoring C before it doesn't.)",
+  "by": "manual-cd35f3409e064d85",
+  "created_at": 1798533707.172095,
+  "score_before": 847,
+  "score_after": 847,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fea66f137dbd76b379b74a61bc31f4d7ad0278e63b14e07dba78ab18981be5c5"
+ },
+ {
+  "function": "func_80028A78",
+  "text": "Correct only two declarations to exact matched helpers: void 80032338(void*,f32) and void 8003D84C(u8,f32). Existing native calls preserve motion pointer or literal 3 through a0, raw binary32 speed through a1 and no used return value. Independently reviewed. Same active IDO 5.3 O2 MIPS I 290, all 152 linked words identical with SHA-256 f07cf21b01b53c34112961be0c67117ce64a63d47176321fd93e9a301513e1fe. Keep reviewed slot shift, owner and range caveats, unmodified open helper/provisional views, and all other effects.\n(The best attempt is now C that does what the game does, score 290: the lower-scoring C before it doesn't.)",
+  "by": "manual-61da418a51794d9f",
+  "created_at": 1798533953.303336,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d12b8ae6cb370b085de07ccc20983c4759530fa914fafc0c7946561c25a5c6d8"
+ },
+ {
+  "function": "func_8001B800",
+  "text": "R310 variadic source-fidelity correction. The native SDK sprintf receives char[8] destination, original format address, and one promoted signed integer at both calls. Its implementation homes arguments, passes the a2 home as va_list start and returns the signed count. The two linked numeric formats write at most six and eight bytes including NUL, respectively, for the native values. Declare exact variadic prototype and decay the second format array to the same address. Active IDO 5.3 -O2 -mips1 score14, all 144 linked rows and digest 8498610755c54de1 identical. Existing renderer table and capacity assumptions remain inherited.\n(The best attempt is now C that does what the game does, score 14: the lower-scoring C before it doesn't.)",
+  "by": "manual-048fd1f0ce814753",
+  "created_at": 1798534019.0920708,
+  "score_before": 14,
+  "score_after": 14,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:59215fe70081450d67fa5c6a9ad450d7c7c3dfc5d7c2aecefa7cd33eb754ba1a"
+ },
+ {
+  "function": "func_800230E0",
+  "text": "R311 SDK formatter source-fidelity correction only. Declare actual int sprintf(char *, const char *, ...) and pass the four original destinations as char*. All existing argument expressions are preserved. In native, the promoted signed marker in a2 is consumed by the two integer formats, and the retained a3 marker is incidental to the negation. Original numeric format bounds including NUL are 10/5/10/7 at owner+0x128/+0x138/+0x148/+0x158. Active IDO 5.3 -O2 -mips1 score882, all 154 linked rows and digest e521a638df715f27 identical. Inherited packed table and cursor/owner allocation assumptions persist.\n(The best attempt is now C that does what the game does, score 882: the lower-scoring C before it doesn't.)",
+  "by": "manual-2dbbb2e472d14e2c",
+  "created_at": 1798534295.151586,
+  "score_before": 882,
+  "score_after": 882,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e5aad26ca33131ecb370bd70e4741f6dc6f116d3fbd193305aea40023b22b31f"
+ },
+ {
+  "function": "func_800112D0",
+  "text": "Correct only the exact matched void 800114D0(void) declaration and its two scheduler callback lvalues at current owner +0. Exact matched 80001118 initializer and native 8000152C dispatch establish that field. Both native branch publications preserve fresh owner reads, callback address and offsets. Active IDO 5.3 O2 MIPS I ties 990 with all 129 linked words identical SHA-256 d71b4c3de395222c6fa233f390c262bfa38ab987bc563474937e95fa939ea793. Alternate callback, game-only choice logic, history pointer split and selector range caveats stay as inherited. No additional assumptions or profile changes.\n(The best attempt is now C that does what the game does, score 990: the lower-scoring C before it doesn't.)",
+  "by": "manual-0d449b2ac93d4d28",
+  "created_at": 1798534327.080527,
+  "score_before": 990,
+  "score_after": 990,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7fea5bd1bf46d6251fdc435b156fd779f06f00284b2d574a6e0b454f38be2e9a"
+ },
+ {
+  "function": "func_80041D70",
+  "text": "Source-only ABI correction: matched transfer helper 80042118 is void(u8 *, u8 *, u32), and its result is unused. Pinned IDO5.3 O2 MIPS1 baseline and corrected source both score 3272 with all 143 linked rows and code identical. Native source/destination/length remain 0x92B700, 0x80196850, 0x37A0. Existing initializer, SDK callback and object-domain gaps remain. Compile and comparison only; no device operation.",
+  "by": "manual-fde4b02fc0b14ecb",
+  "created_at": 1798534471.303824,
+  "score_before": 3272,
+  "score_after": 3272,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6000b0ad4eb7910517770c2059e7b12572c2497f2b9c0c9e37faa0ad26498f5d"
+ },
+ {
+  "function": "func_800194EC",
+  "text": "Verified active IDO 5.3 -O2 -mips1 1439\u21921414. Corrects the local renderer declaration to matched void 8000CD84(const char*,s32,s32,u16,s16) and converts the same first text pointer expression to const char*. All four existing pointer, signed x/y, unsigned-layer and signed-color lanes remain identical to their prior linked call windows. Exactly five emitted register-only words change in the post-first-render locale load and branch sequence, all now target-exact at 19848/4C/54/60/68. All other 288 linked words, FCSR sequences, format calls and owner accesses remain byte-identical. Inherited locale table and owner field/conversion domains remain unchanged. No format data, text or execution used; no shared header or profile changes.",
+  "by": "manual-f0e37f0bb38d4c2e",
+  "created_at": 1798534573.734433,
+  "score_before": 1439,
+  "score_after": 1414,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ddf21186b0bf7dbeb3feada20782586090aaa25b97152c1a244e07922f82e50b"
+ },
+ {
+  "function": "func_8001C09C",
+  "text": "R313 matched callback source fidelity. Declare func_8001C01C as its verified void(void) function and publish through the actual callback-word lvalue at owner+0. Native reconstructs the linked function address, freshly reads owner and stores the same word. The original source treated the function symbol as a data object. Active IDO 5.3 -O2 -mips1 score25 and all 112 linked rows and digest 9250f515fc5f5a36 are identical. Earlier proven slot1/2 shifts, all other declarations, and inherited shared-owner view assumptions are unchanged.\n(The best attempt is now C that does what the game does, score 25: the lower-scoring C before it doesn't.)",
+  "by": "manual-56f9558113624c3e",
+  "created_at": 1798534691.510247,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:65a7309daa982d9fe202ee08e34033dd65cfeddc946f668dae4cc66815c066bb"
+ },
+ {
+  "function": "func_80015960",
+  "text": "Use the matched s32* return declaration for 80015504(void). The exact lookup returns a matched record pointer or the fixed D_8011A618 fallback; the caller's original void* local and destination field preserve that address. Native 15BCC call, heading publication in delay, post-call fresh child read and v0 store at child+0x108 stay exactly as linked. Active IDO 5.3 O2 MIPS I ties 343, all 188 linked words identical SHA-256 b2a1c13fc4c4640d9d5c3b8cf3c0ac006a9d3a958d6dce53ae93bd48479909f7. Existing camera and membership range/owner caveats, arithmetic and all other declarations stay inherited. No shared header/profile change.\n(The best attempt is now C that does what the game does, score 343: the lower-scoring C before it doesn't.)",
+  "by": "manual-03f624f6e1bf46b8",
+  "created_at": 1798534810.660347,
+  "score_before": 343,
+  "score_after": 343,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b26d9fcee1f111677e9eb191c2f1cea8e2c76d64d7718a64fa53cdf117d63975"
+ },
+ {
+  "function": "func_80041D70",
+  "text": "Source fidelity: matched 80042118 has void(u8*,u8*,u32) signature; existing caller discarded the result. Native addresses and 0x37A0 length retained. Fresh pinned compilation and full 143 linked rows/code identical at score3272. Existing initialization, SDK callback and object-domain gaps remain. Compile/compare only; no device operation.\n(The best attempt is now C that does what the game does, score 3272: the lower-scoring C before it doesn't.)",
+  "by": "manual-4b8784be250c483c",
+  "created_at": 1798534845.75951,
+  "score_before": 3272,
+  "score_after": 3272,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6000b0ad4eb7910517770c2059e7b12572c2497f2b9c0c9e37faa0ad26498f5d"
+ },
+ {
+  "function": "func_80019240",
+  "text": "R314 exact callback source-fidelity correction. The verified 800193C8 definition is void(void). Its native linked pointer is published with a one-word store to refreshed owner+0 after the existing helper. Replace the old data declaration and integer-pointer lvalue with that actual callback type. Active IDO 5.3 -O2 -mips1 score160 and all 99 linked rows and digest 0d6d7b1e9904ed68 identical. Existing preset/copy and shared-object assumptions remain inherited.\n(The best attempt is now C that does what the game does, score 160: the lower-scoring C before it doesn't.)",
+  "by": "manual-e1f34fab1d8e4d73",
+  "created_at": 1798534948.2924428,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:873fc4ff41cbc5d01bffd6368af553740bf98e8303575719d6af6277ae27f8b7"
+ },
+ {
+  "function": "func_801B8C88",
+  "text": "R315 exact callback source-fidelity correction. The verified 801B8E18 definition is void(void). Native refreshes D_800DB5D0, materializes the callback address, and publishes one pointer word at owner+0. Replace the phantom external data array and integer-word assignment with the matching callback declaration and lvalue. Existing owner-address projection and all rank table, selector, call and lifecycle assumptions remain inherited. Active IDO 5.3 -O2 -mips1 score740 and all103 linked rows and digest 58c19cb1d40612ae identical.\n(The best attempt is now C that does what the game does, score 740: the lower-scoring C before it doesn't.)",
+  "by": "manual-e45cb6e31e174522",
+  "created_at": 1798535208.576373,
+  "score_before": 740,
+  "score_after": 740,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bb3efcec3b602900769edcbae78da2afebdd9734d8a7812aca5a097670235df5"
+ },
+ {
+  "function": "func_80015DB8",
+  "text": "R311 restores the exact matched s32 *func_80015504(void) prototype instead of void *. Native JAL retains the existing float-store delay slot and the return pointer is published unchanged through a fresh owner read. The active IDO 5.3 O2 MIPS I baseline and prototype-only candidate both score 358 with all 215 raw rows and linked fingerprint 33bb15e1ae2d985a identical. Other provisional helper signatures and inherited owner/layout assumptions stay as recorded.\n(The best attempt is now C that does what the game does, score 358: the lower-scoring C before it doesn't.)",
+  "by": "manual-1ac6bbcd785f4c80",
+  "created_at": 1798535426.771264,
+  "score_before": 358,
+  "score_after": 358,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9515cec4eef762eeafd62196c515f6350fee5f1ec0250a17419139bf5daf2691"
+ },
+ {
+  "function": "func_801B1E08",
+  "text": "Active IDO 5.3 -O2 -mips1 ordinary menu snapshot fidelity correction, 1150 to 1140. Adopt exact matched sibling 801B2C8C source OR operand spelling. Raw linked comparison changes precisely two LHU instructions among 190 emitted words: at the native 801B2080/84 roles, same linked D_800F1410 base now reads offset 2 then offset 0, preserving both actual GPR destinations. OR, bit 0x1000 mask, condition, subsequent calls and all other linked rows unchanged. Existing ordinary frame publisher 80007F60 precedes callback dispatch in 80000540; raw controller worker updates independent pad storage. Full indirect alias and historical external signed/scalar declaration caveats are inherited. No controller operation, asset data or profile change.",
+  "by": "manual-41068639f4604237",
+  "created_at": 1798535513.454149,
+  "score_before": 1150,
+  "score_after": 1140,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e5366ae7af11855421ac05b418fcff43d446696d05255182b9562bf53c76953"
+ },
+ {
+  "function": "func_8002C594",
+  "text": "R316 source-fidelity tie: use the verified matched exact renderer prototype for 8000CD84 (const char pointer, signed x/y, unsigned halfword layer, signed halfword color). Native three calls pass layer 0 and color 3. Existing 24-byte output buffer and all source call expressions retained. Existing owner/index/FP preconditions unchanged. Active IDO 5.3 O2 MIPS1 score 2, all 136 linked instruction rows and digest fce00a4304e373e8 unchanged.\n(The best attempt is now C that does what the game does, score 2: the lower-scoring C before it doesn't.)",
+  "by": "manual-6dca23b0d07745ad",
+  "created_at": 1798535563.936996,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ef1cc0987b3752d010ff3f57fa4ca9160e6a3132a6c5eb651e455ccca4ddc1c3"
+ },
+ {
+  "function": "func_801B8C88",
+  "text": "Source fidelity: matched 8000D0B8 is void(s32,s32,s32,s32); native passes the same four words and ignores return. Pinned baseline and candidate both score740 and all 103 linked rows and code are identical. Existing rank-bank and selector-domain assumptions remain inherited.\n(The best attempt is now C that does what the game does, score 740: the lower-scoring C before it doesn't.)",
+  "by": "manual-f831ac04ac5246ce",
+  "created_at": 1798535666.768218,
+  "score_before": 740,
+  "score_after": 740,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bb3efcec3b602900769edcbae78da2afebdd9734d8a7812aca5a097670235df5"
+ },
+ {
+  "function": "func_8001C4A4",
+  "text": "Use the exact matched 80015504 s32 *(void) return type for the existing store to child+0x108, whose pointee is s32. Native calls 15504 at 8001C590, then loads the published child and stores v0 unchanged. All 150 linked words are identical under the active profile. Existing preset-object and other helper assumptions are inherited.\n(The best attempt is now C that does what the game does, score 409: the lower-scoring C before it doesn't.)",
+  "by": "manual-576e7b3be62741c1",
+  "created_at": 1798535818.8381581,
+  "score_before": 409,
+  "score_after": 409,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:016c20ac8d77526ada4e972263984bb63b7eab55d6608605e64b0a7d7f8419cf"
+ },
+ {
+  "function": "func_80040560",
+  "text": "Pass the containing ScenePayload as the first actual to matched 80041B7C. It stores three f64 values at +8, +0x10 and +0x18, also consumed by the matched 8004067C callback. Matched 80041C74 still takes the explicit leading VectorTable member. The same owner+0x120 address reaches both calls and all 71 linked words are identical under the active profile. Other cross-unit owner views and selector lifetimes are inherited.\n(The best attempt is now C that does what the game does, score 395: the lower-scoring C before it doesn't.)",
+  "by": "manual-195388c912ef4211",
+  "created_at": 1798535894.733482,
+  "score_before": 395,
+  "score_after": 395,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3dd5f97fb88425c7f5517e3066e4c358ca7225dfdfae1c2adfc733504b7f3c91"
+ },
+ {
+  "function": "func_8001D544",
+  "text": "Source fidelity: matched 80014660 is void(s16); native passes literal -1 and does not consume return. Pinned baseline and candidate both score847 with all 167 linked rows/code identical. Existing index, table and object-domain caveats remain.\n(The best attempt is now C that does what the game does, score 847: the lower-scoring C before it doesn't.)",
+  "by": "manual-04f8c9a5d5db4a3e",
+  "created_at": 1798535972.103848,
+  "score_before": 847,
+  "score_after": 847,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fea66f137dbd76b379b74a61bc31f4d7ad0278e63b14e07dba78ab18981be5c5"
+ },
+ {
+  "function": "func_80011ECC",
+  "text": "R317 source-fidelity tie: use the existing verified matched 800118C0 void(void *) declaration. Preserve the original RenderSettings pointer table and object argument, converted implicitly to void *. Native loads that pointer into a0 and the call uses no return. Matched 80011964 source remains exactly unchanged. Existing settings index domain and owner lifetime are inherited. Active IDO 5.3 O2 MIPS1 score 2, all 118 linked rows and digest 4e9201ac9a1df82c identical.\n(The best attempt is now C that does what the game does, score 2: the lower-scoring C before it doesn't.)",
+  "by": "manual-184e0f430cbc4ae1",
+  "created_at": 1798536054.3055098,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
+ },
+ {
+  "function": "func_80033050",
+  "text": "Matched 800348FC is f64(f64,f64); native supplies exactly two FP arguments and narrows its f64 result once before output. Remove fabricated third pointer formal and actual. IDO5.3 O2 MIPS1 1636 to 1534; full raw baseline/candidate external memory, call and FP instruction sequences identical, with only the extra private outgoing stack-word store eliminated and stack/register scheduling changed. Existing controller-record stride, selector/config bounds and FP domain caveats remain inherited.",
+  "by": "manual-4d0b1c55d5fb4804",
+  "created_at": 1798536170.481048,
+  "score_before": 1636,
+  "score_after": 1534,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c57d47fdfd4600ec6e905500a92f4b6df93a02fb40569a03f43ba2e64ccf33b3"
+ },
+ {
+  "function": "func_8003B644",
+  "text": "R318 source-fidelity tie: use matched 8003AA6C void(SceneState *, f32, f32) with its actual struct tag. Both original scene addresses and all rounded float arguments retain their source and physical call order. The larger scene aggregate and shared declarations elsewhere remain inherited. Active IDO 5.3 O2 MIPS1 score 6, all 185 linked rows and digest b72d55cd1dba65d2 identical.\n(The best attempt is now C that does what the game does, score 6: the lower-scoring C before it doesn't.)",
+  "by": "manual-06e18a1776594110",
+  "created_at": 1798536175.016045,
+  "score_before": 6,
+  "score_after": 6,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:af2e3f2b1afac467237bc86b259e5555ede864a82b06607ee6f862d2526e0c95"
+ },
+ {
+  "function": "func_80017A9C",
+  "text": "Source fidelity: matched 80014660 is void(s16); native guarded call passes signed owner halfword and does not consume return. Pinned baseline/candidate both score573 with all176 linked rows and code identical. Existing renderer, owner, and domain caveats remain inherited.\n(The best attempt is now C that does what the game does, score 573: the lower-scoring C before it doesn't.)",
+  "by": "manual-5f647aa980e246e3",
+  "created_at": 1798536379.1369228,
+  "score_before": 573,
+  "score_after": 573,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78df673171101621cf58086e6f4adc49c9bed96fe49a32f4ee467e56cc53ea0f"
+ },
+ {
+  "function": "func_8003D6AC",
+  "text": "R314 types the final +0x3E8 clear as a null RenderBody pointer. Matched 80037AC0 publishes its RenderBody* at the same offset of the group returned by matched 80031B90, and matched consumers read a pointer from that offset. Baseline and pointer-only source both score 260 in the active IDO 5.3 O2 MIPS I profile with all 104 comparison rows and linked fingerprint 27c3a7cc6346423c identical, including final SW zero. Slot-7 placement at the D_80164D98 split and differing inherited views retain their existing assumptions.\n(The best attempt is now C that does what the game does, score 260: the lower-scoring C before it doesn't.)",
+  "by": "manual-eb40e08c9b4d4416",
+  "created_at": 1798536381.979146,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a2def287e178ad8d4c9bf237078a869883ddc5ac40d3c9efd63a6f9201964a38"
+ },
+ {
+  "function": "func_8003AF70",
+  "text": "R319 source-fidelity tie: use verified matched 8003AA6C void(SceneState *, f32, f32) with its actual struct tag. Both original scene pointers and all f32 arguments are preserved. Existing larger record layout and other declarations are inherited. Active IDO5.3 O2 MIPS1 score 1030, all 253 raw linked rows and digest 850cc406d3f6642a identical.\n(The best attempt is now C that does what the game does, score 1030: the lower-scoring C before it doesn't.)",
+  "by": "manual-f70b65593b424ecd",
+  "created_at": 1798536552.1389492,
+  "score_before": 1030,
+  "score_after": 1030,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:881d862b06306dca6e7cd6ed604536c6c8095759f1dd4d2428aca9a0b2c474cb"
+ },
+ {
+  "function": "func_80040844",
+  "text": "Use void (**)(void) lvalues for both existing owner+0 callback stores. Matched 8000172C and 800409CC are void(void); native 408DC and 409B8 publish those exact addresses, and 01578-1580 loads and dispatches the callback. Both owner expressions and all 97 emitted linked words stay identical. Existing pending-mask cohort, sentinel and shared object assumptions are inherited.\n(The best attempt is now C that does what the game does, score 1461: the lower-scoring C before it doesn't.)",
+  "by": "manual-05f7ca8aee5f40d3",
+  "created_at": 1798536553.4334989,
+  "score_before": 1461,
+  "score_after": 1461,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0e746db66fd497614953f2843ab25c5a9486192cae6fba3f91b2afbaaa4f90d5"
+ },
+ {
+  "function": "func_80040A84",
+  "text": "Use void (**)(void) for both existing owner+0 scheduler callback stores. Matched 8000172C and 80040C10 are void(void); native 40B1C and 40BFC publish them, and 01578-1580 dispatches the same field. Both owner expressions and all 97 emitted linked words stay identical. Selector and shared owner-view assumptions remain inherited.\n(The best attempt is now C that does what the game does, score 1355: the lower-scoring C before it doesn't.)",
+  "by": "manual-0faffbdcdb8c48e7",
+  "created_at": 1798536587.4781692,
+  "score_before": 1355,
+  "score_after": 1355,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f1d9b66bd0fe13f7fdd420b06de65f9eb110837d04bc0835aa48126547a4be3"
+ },
+ {
+  "function": "func_801B57EC",
+  "text": "R320 source-fidelity tie: use the verified matched renderer declaration and its readonly character pointer in four calls. Both original opaque two-byte NUL-terminated label copies, integer constants and the recorded eleven-halfword selection object are preserved. Earlier bank initialization and ownership preconditions remain inherited. Active IDO5.3 O2 MIPS1 score 185, all 87 linked rows and digest f2d1ab0212d60cca identical.\n(The best attempt is now C that does what the game does, score 185: the lower-scoring C before it doesn't.)",
+  "by": "manual-f8e1665cdb4441ad",
+  "created_at": 1798536681.888628,
+  "score_before": 185,
+  "score_after": 185,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b9d32802b48fdcd8d7be7e421e052cf17c1519688b24583cbb05bfa1735fe31d"
+ },
+ {
+  "function": "func_80016C6C",
+  "text": "Use the exact matched 80015504 s32 *(void) return type. The only caller use stores the returned pointer through the existing s32 pointee field at the freshly loaded child+0x108. Native 1725C JAL and 17270 SW preserve the returned v0. All 400 linked words are identical under the current profile. Existing partial coordinate reconstruction and owner/view assumptions are inherited.\n(The best attempt is now C that does what the game does, score 3984: the lower-scoring C before it doesn't.)",
+  "by": "manual-a150191368444d69",
+  "created_at": 1798536834.788175,
+  "score_before": 3984,
+  "score_after": 3984,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c25b3fb336569c65fa83bbd23bdf85d3157e8290415f6fa127d57e8655f41371"
+ },
+ {
+  "function": "func_800239F0",
+  "text": "R321 source-fidelity tie: use the matched 8000CD84 const char*,s32,s32,u16,s16 prototype. Native uses original label pointer, signed X halfword, original Y, literal layer6 and color6. All original pinned integer address formation and memory projections remain unchanged as in R294. Existing selector routes and shared bank type assumptions are inherited. No label contents accessed. Active IDO5.3 O2 MIPS1 score3, all87 linked rows and digest 76ece04d02c0eb0f identical.\n(The best attempt is now C that does what the game does, score 3: the lower-scoring C before it doesn't.)",
+  "by": "manual-8b99157767a14d1a",
+  "created_at": 1798536891.8838348,
+  "score_before": 3,
+  "score_after": 3,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec6174c63c53626b2850fec409d6584d41ff6403fd655f921f8fb9366faa0e0c"
+ },
+ {
+  "function": "func_8000AA98",
+  "text": "Source fidelity: matched 80008734 is void(void*,s32,s32,s32,s32). Native passes the same address word in a1 and does not use the result. Existing pointer-to-s32 conversion uses target O32 representation. Pinned baseline/candidate both score4332 and all282 linked rows/code are identical. Existing capacity, alias and FP-domain concerns remain inherited.\n(The best attempt is now C that does what the game does, score 4332: the lower-scoring C before it doesn't.)",
+  "by": "manual-778890aa58304deb",
+  "created_at": 1798536983.386452,
+  "score_before": 4332,
+  "score_after": 4332,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b627bb5345cd101b21446b761371b8717419ef4811da8aacc65f2cae890a2f7d"
+ },
+ {
+  "function": "func_800190F0",
+  "text": "Reviewed native fidelity correction under unchanged IDO 5.3 -O2 -mips1. The previous score40 candidate shifts a promoted halfword by slot +31. All six observed constructor routes supply slot 1 or 2, making that source count 32 or 33 and undefined. Use signed slot minus one, which agrees with the native low-five SRAV count for each of 131072 flag/slot combinations and still emits the native ADDIU +31 and SRAV. Use the exact matched void(void) declaration at both 8001901C calls and typed void(void) values in the existing callback stores. Incoming a0 was only an address carrier for the caller; the matched callee never references a0. Linked comparison with score70 changes seven address-carrier register operands for D_8015FC30 while retaining all 63 instruction roles, physical flag accesses, both call paths, callback publications and distinct progress reloads. Known parent routing and shared object typing caveats remain inherited. Keep the previous compile in history as the lower-scoring alternate.\n(The best attempt is now C that does what the game does, score 70: the lower-scoring C before it doesn't.)",
+  "by": "manual-56e153c34a224fff",
+  "created_at": 1798537107.7137878,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f79e3bce5fcfece83ea61c39a11ca3bebb352c67150005f34337463220675b6"
+ },
+ {
+  "function": "func_8000CA9C",
+  "text": "R322 source-fidelity tie: use the exact matched 4FA60 and 4FA40 void * first formals. The already-published sprite and existing mask/position argument lanes are unchanged. Existing selector/queue/render-capacity conditions are inherited. Active IDO5.3 O2 MIPS1 score155, all187 linked instruction rows and digest b547fc51299bd9a7 identical.\n(The best attempt is now C that does what the game does, score 155: the lower-scoring C before it doesn't.)",
+  "by": "manual-7e167c2b554e40b4",
+  "created_at": 1798537203.5070028,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e25198fb85654b51a03447ec3f120a12eb1e16cb8ec6e8e9fd3f410650a5ff79"
+ },
+ {
+  "function": "func_800042E8",
+  "text": "Declare the exact matched success callback 80004408 as void(void) and store it into the owner+0 scheduler slot through a function-pointer lvalue. Both source versions emit the same fresh owner load, exact 04408 address, and branch-delay write at 43D4. All 72 linked words and active score 435 are identical. The other installer and inherited table/selector assumptions are untouched.\n(The best attempt is now C that does what the game does, score 435: the lower-scoring C before it doesn't.)",
+  "by": "manual-7d9c7878fd044207",
+  "created_at": 1798537283.838379,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
+ },
+ {
+  "function": "func_8002A158",
+  "text": "Reviewed source fidelity tie under active IDO 5.3 -O2 -mips1, score257 before and after. Replace only the second left shift count, originally slot +31 (32..39, undefined in C), with unsigned 1 shifted by slot minus one then subtract unsigned 1. Known native owner routes publish slots 1..8, so the mask equals original MIPS SLLV low-five results on each slot. No intervening calls change the captured slot. Canonical and corrected direct builds differ in only one of 69 linked instructions: the AND now has the original accumulated-mask operand first, same native SLLV and all other effects. The first mask, existing scan ranges/address interpretation, helper declarations and table storage are untouched. Retain the prior source in history.\n(The best attempt is now C that does what the game does, score 257: the lower-scoring C before it doesn't.)",
+  "by": "manual-9c29fba570ff4577",
+  "created_at": 1798537405.0702841,
+  "score_before": 257,
+  "score_after": 257,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a9dbdc1385cc9a78f7a5e5044089b1d321ae16369d70ed2d243824f16b5b90d"
+ },
+ {
+  "function": "func_80016750",
+  "text": "Use the exact matched 80015504 s32 *(void) return declaration. Its only caller use stores the same v0 pointer into the freshly loaded child+0x108 s32 pointee field. Native 16BCC JAL, preceding f32 publication in its delay slot, child reload and +0x108 store retain the same dataflow. All 302 linked words and active score 2340 are identical. Unresolved camera view widths and inherited owner/type assumptions are separate.\n(The best attempt is now C that does what the game does, score 2340: the lower-scoring C before it doesn't.)",
+  "by": "manual-17585b80532f4742",
+  "created_at": 1798537411.92163,
+  "score_before": 2340,
+  "score_after": 2340,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e0b36e7597f04c76f423ae872125c40ac08232eff7ac7a306ea06d104a852972"
+ },
+ {
+  "function": "func_8003B360",
+  "text": "R324 source-fidelity tie: preserve both actor pointer arguments and all FP expressions, correcting solely the exact tag and declaration of matched 3AA6C to void(SceneState *, f32, f32). Existing entry declarations elsewhere and actor view layouts remain inherited. Active IDO5.3 O2 MIPS1 score6, all185 linked instruction rows and digest 2fd1bcd293ce6339 identical.\n(The best attempt is now C that does what the game does, score 6: the lower-scoring C before it doesn't.)",
+  "by": "manual-6cfe74d113074a81",
+  "created_at": 1798537558.343217,
+  "score_before": 6,
+  "score_after": 6,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fe9d3c0fe93d8608981c8cd3b769669076b1124ca4d637781133fdd16e3925b6"
+ },
+ {
+  "function": "func_80028A78",
+  "text": "Use the exact matched void *80031B90(s16) group lookup declaration; the returned value converts to the same existing group pointer projection. Native 28A98 signs the owner halfword and calls 31B90 at 28A9C. Existing group field reads and calls are unchanged, all 152 emitted linked words and score 290 identical. Remaining shared owner and provisional helper assumptions are inherited.\n(The best attempt is now C that does what the game does, score 290: the lower-scoring C before it doesn't.)",
+  "by": "manual-8d2fbd8fb290417e",
+  "created_at": 1798537605.347649,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d12b8ae6cb370b085de07ccc20983c4759530fa914fafc0c7946561c25a5c6d8"
+ },
+ {
+  "function": "func_800173EC",
+  "text": "Correct the local declarations for exact matched void 80014660(s16) and void 80014D78(s16). The same signed halfword actuals reach the native calls at 17404 and 179EC, and neither result is consumed. Both versions emit identical 389 linked words at score 6444 under the active profile. Existing format arguments, scratch extent, and shared object assumptions remain inherited.\n(The best attempt is now C that does what the game does, score 6444: the lower-scoring C before it doesn't.)",
+  "by": "manual-3dbca36d59b646b6",
+  "created_at": 1798537714.846716,
+  "score_before": 6444,
+  "score_after": 6444,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:49cff28cbfb9fbb658bb871fc9e3e1d6fc6d613f40354dc0d649fd64c42e0207"
+ },
+ {
+  "function": "func_800186D8",
+  "text": "Use exact matched s32 80015548(void) at the final refresh call, in place of its old unspecified C parameter list. The native JAL at 188BC supplies no argument and the immediate epilogue ignores the result. All 125 linked words and score 777 stay identical under the active profile. Other caller declarations, shared owner layout, and score-table assumptions are inherited.\n(The best attempt is now C that does what the game does, score 777: the lower-scoring C before it doesn't.)",
+  "by": "manual-7f1ec15cd771420b",
+  "created_at": 1798537860.341153,
+  "score_before": 777,
+  "score_after": 777,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ae139d05d11507f034518e3ac8f40542d7b5060540315f2d8bbcca3c02ada90"
+ },
+ {
+  "function": "func_80038508",
+  "text": "R325 source-fidelity tie: use the published N64 SDK Mtx typedef and guMtxXFML prototype. The four existing owner+0x88 matrix pointers and input/output argument expressions are unchanged. Existing matrix owner and other helper declaration preconditions are inherited. Active IDO5.3 O2 MIPS1 score 7, all195 linked instruction rows and digest 6cf717894d7200db identical. SDK references: https://ultra64.ca/files/documentation/online-manuals/man-v5-1/header/gu.htm and https://ultra64.ca/files/documentation/online-manuals/man-v5-1/header/gbi.htm\n(The best attempt is now C that does what the game does, score 7: the lower-scoring C before it doesn't.)",
+  "by": "manual-a8b2268341cf4983",
+  "created_at": 1798537920.6637282,
+  "score_before": 7,
+  "score_after": 7,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4df48d2f9e31dd1f3df4557952b9927bfe7f906e0b8dfa9f60e33cc524340339"
+ },
+ {
+  "function": "func_800053BC",
+  "text": "Use the exact matched helpers void 8000BF00(s32), void 8000BFE8(void), and s32 800017B4(u16,u16). Native BF00 sees zero, BFE8 needs no actual, and all 017B4 literals fit their unsigned halfwords with ignored returns. All 102 linked words and score 70 stay identical under the active profile. The known reversed fallback callback pair remains an independent unresolved behavior.\n(The best attempt is now C that does what the game does, score 70: the lower-scoring C before it doesn't.)",
+  "by": "manual-08703b49cfe44cb6",
+  "created_at": 1798538140.899702,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ebb12323e6b1ba9d6bc46596eed6c84e9c9e121a016a5114b7b98b7532f0c282"
+ },
+ {
+  "function": "func_80041888",
+  "text": "R326 source-fidelity tie: use the documented N64 SDK Mtx typedef and guMtxXFML prototype. The original function body, aligned 64-byte matrix at grandchild+0x88, and all argument expressions are unchanged. Existing shared actor declarations and owner conditions are inherited. Active IDO5.3 O2 MIPS1 score467, all146 linked rows and digest 5e292b5cd8e36685 identical. SDK references: https://ultra64.ca/files/documentation/online-manuals/man-v5-1/header/gu.htm and https://ultra64.ca/files/documentation/online-manuals/man-v5-1/header/gbi.htm\n(The best attempt is now C that does what the game does, score 467: the lower-scoring C before it doesn't.)",
+  "by": "manual-83486c1f899e4619",
+  "created_at": 1798538180.292438,
+  "score_before": 467,
+  "score_after": 467,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:06ecaed49622b51d6fe5f1331784e1a294238484387cead1ff84127164c3e7ef"
+ },
+ {
+  "function": "func_80004430",
+  "text": "Reviewed source-fidelity tie under active IDO 5.3 O2 MIPS I. Use the matched 01854 void(s32,s32) installer declaration with exact void(void) callback symbols 018A8 and 045E8. Pinned MIPS O32 address conversions preserve a0=800018A8 and a1=800045E8 at native 45B4 through 45C4. Both builds score 30, with all 110 linked words and code digest 4add0fbe6a3666c0 identical. Original callback storage and post-call owner delay publication are preserved. Earlier transfer helper declarations, selector and storage assumptions are inherited. Preserve the prior attempt in history.\n(The best attempt is now C that does what the game does, score 30: the lower-scoring C before it doesn't.)",
+  "by": "manual-21e22886b69d4d07",
+  "created_at": 1798538285.866464,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca64c7eab2c62d1961062d9ca000c2be87e570ddf063a71d7257f09545fcf910"
+ },
+ {
+  "function": "func_800377C0",
+  "text": "R328 source-fidelity tie: use documented N64 SDK Mtx typedef, already used by matched 8004CAE4. The function body, four aligned local matrices, the owner+0x88 matrix and all pointer/float argument expressions are unchanged. Existing owner layouts and conditions remain inherited. Active IDO5.3 O2 MIPS1 score10, all99 linked instruction rows and digest 035f719183331cf1 identical. SDK type: https://ultra64.ca/files/documentation/online-manuals/man-v5-1/header/gbi.htm\n(The best attempt is now C that does what the game does, score 10: the lower-scoring C before it doesn't.)",
+  "by": "manual-cf80058831d048a5",
+  "created_at": 1798538534.029119,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f0ce382836eecbd95e70133756367d2013fac0dd81686ddd5cada5c786fb1853"
+ },
+ {
+  "function": "func_8000E238",
+  "text": "Reviewed native sibling transfer, active IDO 5.3 -O2 -mips1: score 1060 to 1025, attempt 395137000377. Name the existing f32 reciprocal before the same unsigned conversion; native E238 and E66C first 263 words and epilogue are identical, and E66C already uses this form. Full linked baseline/candidate audit: all 269 rows align without insertion or deletion. Only seven FP register changes in division/conversion now match target and six dependent integer register changes; all physical memory addresses, widths, calls, conversion retry and FCSR restoration order are unchanged. Main observed reciprocal inputs are 0.5 or 1; existing descriptor reachability, owner/queue capacity and portable floating-domain assumptions remain inherited. No payload read.",
+  "by": "manual-60e242f8398e4063",
+  "created_at": 1798538696.632459,
+  "score_before": 1060,
+  "score_after": 1025,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b439f36698f5042bf937f4a3de18693491e7858e640f50a8abd69bda56b86ecf"
+ },
+ {
+  "function": "func_8000E238",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-60e242f8398e4063",
+  "created_at": 1798538702.364122,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b439f36698f5042bf937f4a3de18693491e7858e640f50a8abd69bda56b86ecf"
+ },
+ {
+  "function": "func_801B4928",
+  "text": "Reviewed active IDO 5.3 O2 MIPS I source-fidelity tie at score 10. Use the exact matched 80001854 void(s32,s32) declaration and convert the existing matched void(void) callbacks to the original pinned O32 address words 801B2F94 and 801B506C at all three installer calls. Native and candidate transport both exact address words at the same calls. All 82 linked words and SHA256 4f7f447177ce398e are identical before and after. Queue, request, transfer declarations, memory operations and all other paths retain their previous source assumptions. Preserve prior attempt in history.\n(The best attempt is now C that does what the game does, score 10: the lower-scoring C before it doesn't.)",
+  "by": "manual-95c07abd4fa5435a",
+  "created_at": 1798538762.3129401,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:204bda4fb0197dc02af7e08a55b1083034ea28f4fb0b56e3e6a3889fe9b3875f"
+ },
+ {
+  "function": "func_8000313C",
+  "text": "R329 source-fidelity tie: use documented SDK int guRandom(void) declaration only. The other addition operand is u32 in both existing menu-choice sums, preserving unsigned arithmetic, existing low-nibble mask and modulus. No RNG internals or payload read or changed. Active IDO5.3 O2 MIPS1 score1298, all154 linked rows and digest 6f6e75edf12972ef identical. SDK declaration: https://ultra64.ca/files/documentation/online-manuals/man-v5-1/header/gu.htm\n(The best attempt is now C that does what the game does, score 1298: the lower-scoring C before it doesn't.)",
+  "by": "manual-caaeae81367d4550",
+  "created_at": 1798538826.270751,
+  "score_before": 1298,
+  "score_after": 1298,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4bb330441657e37977cd7515d227802de2ba3ecaa9fd81b21af0ad7e15a051ef"
+ },
+ {
+  "function": "func_80009AA0",
+  "text": "R330 source-fidelity tie: use documented SDK void return type for guMtxCatL; all four calls already ignore the result in source and native. Function body, matrix typedef, argument expressions, and command writes all remain identical. Existing descriptor/inline matrix extent and display-list capacity conditions are inherited. Active IDO5.3 O2 MIPS1 score178, all174 linked instruction rows and digest 18b674c9beb5e56c identical. SDK declaration: https://ultra64.ca/files/documentation/online-manuals/man-v5-1/header/gu.htm\n(The best attempt is now C that does what the game does, score 178: the lower-scoring C before it doesn't.)",
+  "by": "manual-e1a3f7c82f51473f",
+  "created_at": 1798538956.931839,
+  "score_before": 178,
+  "score_after": 178,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:732a2f09640d49a6b275031f858cf5ef85fe7c8244bb78b4110ab42b22de2bde"
+ },
+ {
+  "function": "func_8000CA9C",
+  "text": "Reviewed active IDO 5.3 O2 MIPS I source-fidelity tie at score 155. Use the exact matched final graphics task 80008734 definition void(void*,s32,s32,s32,s32). Preserve the existing +0x68 command-address word with a pinned O32 signed integer conversion. At native CD3C-CD54 all five physical argument lanes remain exact and the callee copies a1 to task+0x58. Both builds have all 186 linked words identical, SHA256 4bbef1bb9b3f01d7 and 187 normalized alignment rows. Existing render and bank capacity assumptions remain inherited. Retain the prior attempt.\n(The best attempt is now C that does what the game does, score 155: the lower-scoring C before it doesn't.)",
+  "by": "manual-ab4c3e32232b4af9",
+  "created_at": 1798539122.554044,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e25198fb85654b51a03447ec3f120a12eb1e16cb8ec6e8e9fd3f410650a5ff79"
+ },
+ {
+  "function": "func_80017A9C",
+  "text": "R332 source-fidelity tie: preserve native O32 integer address formation under original D_80093850 linker anchor. Verified local numeric selector bytes 6F/70 and locale0..2 map to aligned eight-byte records 800942B8/C0/C8/D0/D8/E0 in D_800941C8; these lie beyond the distinct original anchor extent. Only project to pointer word and signed halfwords after integer addition, preserving the native three loads. Existing locale lifecycle and shared type declarations remain inherited. Active IDO5.3 O2 MIPS1 score573, all176 linked rows and digest 7cfb6208caecd8c1 identical.\n(The best attempt is now C that does what the game does, score 573: the lower-scoring C before it doesn't.)",
+  "by": "manual-3c0e8f17ea244c0a",
+  "created_at": 1798539323.990186,
+  "score_before": 573,
+  "score_after": 573,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78df673171101621cf58086e6f4adc49c9bed96fe49a32f4ee467e56cc53ea0f"
+ },
+ {
+  "function": "func_801B3ED0",
+  "text": "Reviewed active IDO 5.3 O2 MIPS I source-fidelity tie at score 15. Use the exact matched 80001118 Object producer type and its true offset-zero void(void) update member. Native matched 801A544C publishes 801B3ED0 at priority 0x6000 through the 800015C0 pool allocator, and 80001280 dispatches through the captured live pooled owner. The same initial owner load, one signed mode store, and one final callback word store are preserved. Both builds retain all nine linked words, SHA256 9e83225aa182e201. The inherited global declaration remains, along with ownership caveats for unobserved publication paths. Retain the prior attempt in history.\n(The best attempt is now C that does what the game does, score 15: the lower-scoring C before it doesn't.)",
+  "by": "manual-9f0b16d1bcb84e93",
+  "created_at": 1798539417.463882,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a5b61e6dda82f27e84ceeafe846107a6cac512d6ac1c105e2d9bdfa7bf5ec5a"
+ },
+ {
+  "function": "func_800290CC",
+  "text": "R323 source fidelity at 1431 under pinned IDO 5.3 O2 MIPS I. Only the ordinary vehicle-feedback sum is unsigned before masking with 2, matching native ADDU for all word bits and yielding defined 0 or 2. All 237 linked words and normalized rows unchanged, including JAL then existing word read, ADDU and ANDI. RNG implementation, input structure and inherited mode/table/FP domains unchanged.\n(The best attempt is now C that does what the game does, score 1431: the lower-scoring C before it doesn't.)",
+  "by": "manual-072bfcecc1714812",
+  "created_at": 1798539455.346147,
+  "score_before": 1431,
+  "score_after": 1431,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7cd7bbd4716e6425126d64f2a602245a195f2eff87a3b79dbf714db72204d3e3"
+ },
+ {
+  "function": "func_8002A158",
+  "text": "R324 callback ABI source fidelity at score257. Matched func_8002A26C is void(void), published in the owner update slot as a function pointer. All 69 linked words and normalized rows identical on pinned IDO 5.3 O2 MIPS I, including callback address and publication before 31B90. Existing scan, prefix and helper assumptions inherited and no array changes.\n(The best attempt is now C that does what the game does, score 257: the lower-scoring C before it doesn't.)",
+  "by": "manual-20d8e32a5cc14773",
+  "created_at": 1798539744.936172,
+  "score_before": 257,
+  "score_after": 257,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3a9dbdc1385cc9a78f7a5e5044089b1d321ae16369d70ed2d243824f16b5b90d"
+ },
+ {
+  "function": "func_80044138",
+  "text": "Reviewed active IDO 5.3 O2 MIPS I source-fidelity tie at score 135. Declare exact matched scheduler remover 8000172C as void(void) and store that function pointer in the two existing owner+0 callback slots. Native 44198 and 4422C publish 8000172C, with the same owner loads and choice conditions. The independent 44240 publication and all other reads and writes are unchanged. Full build equality across 66 linked instructions, SHA256 d6144da57953ed7b. Existing owner and selector domain assumptions are inherited. Retain the original attempt.\n(The best attempt is now C that does what the game does, score 135: the lower-scoring C before it doesn't.)",
+  "by": "manual-be5ff9bb04264138",
+  "created_at": 1798539793.407137,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:cd821e1ccca2f5ee6bcf73de60d341ae3ec8f822bf5c42e7ef1aba66ab625b4e"
+ },
+ {
+  "function": "func_80009370",
+  "text": "Correct the stale pointer for the last packet second-word zero store. At 80009620 the target loads the current packet base, publishes the advanced cursor, then zeros +4 and stores the opcode at +0 in that same packet. The prior linked source writes zero at +4 through a different earlier pointer. The candidate now uses the true retained packet base for both stores. The other 22 changed words are one consistent s1/s2 allocator exchange with all other emitted words identical. Score 3592 to 3607. The existing valid aligned in-bank 8-byte packet precondition and unresolved total writer capacity remain inherited.\n(The best attempt is now C that does what the game does, score 3607: the lower-scoring C before it doesn't.)",
+  "by": "manual-b5c6b51160a74133",
+  "created_at": 1798539812.6811981,
+  "score_before": 3592,
+  "score_after": 3592,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d5c35d7bea88d07ef1a2cdb653bcb85863f419b3ac91fc25b3a145715b4ae7d5"
+ },
+ {
+  "function": "func_80017A9C",
+  "text": "Reviewed active IDO 5.3 O2 MIPS I source-fidelity tie at score 573. Use the exact matched void(void) declaration for 80017D5C and a function-pointer lvalue for the existing owner+0 publication. Native 17BEC rereads the current owner after the allocator call and 17C00 publishes the same 80017D5C code word. The matching linked instructions and all other operations remain identical, 172 physical words and 176 normalized alignment rows, SHA256 9c5114470470136f. Other provisional declarations, the task object and rendering input assumptions are inherited. Preserve the prior attempt.\n(The best attempt is now C that does what the game does, score 573: the lower-scoring C before it doesn't.)",
+  "by": "manual-1fa9e3e31185459b",
+  "created_at": 1798540036.554338,
+  "score_before": 573,
+  "score_after": 573,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78df673171101621cf58086e6f4adc49c9bed96fe49a32f4ee467e56cc53ea0f"
+ },
+ {
+  "function": "func_800338B4",
+  "text": "Use the exact matched 80034048 declaration void(MotionState *) with the actual struct MotionState tag. The same caller pointer already goes to a0 at native 33CD0/33CD4, and the caller immediately restores its frame without consuming a result. No new access or object projection is introduced. All 285 linked words and score 7595 stay identical under the current profile. Existing interval, frame, and other provisional helper assumptions remain inherited.\n(The best attempt is now C that does what the game does, score 7595: the lower-scoring C before it doesn't.)",
+  "by": "manual-9cb8fb4fa50c4c0d",
+  "created_at": 1798540182.707687,
+  "score_before": 7595,
+  "score_after": 7595,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:206fe01365a23a8955bc4b37514cd64278c4819b5c2179bc435518d9d3f8c748"
+ },
+ {
+  "function": "func_8003C4E0",
+  "text": "Use exact matched void 8003BF7C(u16,u16). Convert each of the four original placement+0x20 s32 word reads to u32 before shifting left 18 and right 28, so original native nibble extraction has defined unsigned word semantics for every bit pattern. Both sources emit identical 390 linked words at score 8637, preserving original reads, order and arguments. Larger scene selector domains and other provisional calls remain inherited.\n(The best attempt is now C that does what the game does, score 8637: the lower-scoring C before it doesn't.)",
+  "by": "manual-55c986e6450b4c15",
+  "created_at": 1798540296.025729,
+  "score_before": 8637,
+  "score_after": 8637,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
+ },
+ {
+  "function": "func_8003DCA8",
+  "text": "Use exact matched void *80031B90(s16) and void 80032E7C(void *) declarations for existing scene-group calls. Native 3DCC4/3DCC8 passes signed owner+0x22, and 3E0B0/3E0B4 passes the same retained group pointer to 32E7C with no result consumed. No added access or group projection. All 329 linked words and score 7819 are identical under the active profile. Existing scene placement, descriptor-domain and other helper assumptions are inherited.\n(The best attempt is now C that does what the game does, score 7819: the lower-scoring C before it doesn't.)",
+  "by": "manual-de3dcb227f7c4c86",
+  "created_at": 1798540469.017917,
+  "score_before": 7819,
+  "score_after": 7819,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2e5adaeb2bc1831d209c7838dc1a22c02ea8c28120b30cc27833ca262efd843f"
+ },
+ {
+  "function": "func_800239F0",
+  "text": "Active IDO 5.3 O2 MIPS I verified 3 to 2. Give the existing aligned two-byte SelectPair and its private timer scalar a shared lexical lifetime ending after the unaltered integer label projection and before the renderer. Their declarations do not add operations, and the entry snapshot, wrapped timer, FP sequence and renderer operands are unchanged. The only linked word change is 80023A10, stack address sp+0x34 to exact native sp+0x2C. All other 86 words preserved. Remaining two rows are frame adjust 0x38 vs native 0x30. The local is in frame and distinct from saved return and outgoing slots. Existing producer and rendering input assumptions inherited.",
+  "by": "manual-6307603d2b8d4d44",
+  "created_at": 1798540572.426247,
+  "score_before": 3,
+  "score_after": 2,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec6174c63c53626b2850fec409d6584d41ff6403fd655f921f8fb9366faa0e0c"
+ },
+ {
+  "function": "func_80009370",
+  "text": "Fix the first packet after the 8000A7DC call. Use the freshly loaded packet address for the existing +4 and +0 stores, in that order, as in native 80009498 and 8000949C. The prior C used the stale descriptor cursor for +4. The 3502 candidate matches both native effective addresses and store order, with the other linked changes limited to register allocation and the local two-word constant setup. The valid aligned in-bank 8-byte packet condition and unresolved cumulative writer capacity and descriptor provenance remain inherited.\n(The best attempt is now C that does what the game does, score 3502: the lower-scoring C before it doesn't.)",
+  "by": "manual-39383f5b72de4349",
+  "created_at": 1798540854.237368,
+  "score_before": 3592,
+  "score_after": 3502,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d5c35d7bea88d07ef1a2cdb653bcb85863f419b3ac91fc25b3a145715b4ae7d5"
+ },
+ {
+  "function": "func_80017A9C",
+  "text": "R328 matched renderer source fidelity at 573. Declare 8000CD84 void(const char *, s32, s32, u16, s16) and preserve the signed-word address load with exact O32 address conversion. All 172 linked words and normalized rows identical; argument/call 17B38..17B50 matches native exactly. Existing locale/table-anchor, owner and other declarations inherited. No payload contents accessed.\n(The best attempt is now C that does what the game does, score 573: the lower-scoring C before it doesn't.)",
+  "by": "manual-e47f5509e3c04c7c",
+  "created_at": 1798541003.1759539,
+  "score_before": 573,
+  "score_after": 573,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78df673171101621cf58086e6f4adc49c9bed96fe49a32f4ee467e56cc53ea0f"
  }
 ]

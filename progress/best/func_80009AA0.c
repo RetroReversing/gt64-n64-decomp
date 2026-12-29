@@ -25,7 +25,7 @@ typedef union {
 extern Gfx *D_8010FFC8;
 void func_8004CAE4(Mtx *arg0, f32 a1, f32 a2, f32 a3, f32 a4);
 u32 osVirtualToPhysical(void* vaddr);
-M2C_UNK guMtxCatL(Mtx *, Mtx *, Mtx *);             /* extern */
+void guMtxCatL(Mtx *, Mtx *, Mtx *);             /* extern */
 void guTranslate(Mtx *, f32, f32, f32);          /* extern */
 extern u32 D_8006695C[];
 extern f32 D_800AA620;

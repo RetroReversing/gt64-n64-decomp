@@ -22,7 +22,8 @@ extern char D_80093158[];
 extern s32 **D_800DB5D0;
 f64 func_8003741C(f64 arg0, s32 arg2, s32 arg3);
 s32 func_80033CE8();
-s32 func_80034048();
+typedef struct MotionState MotionState;
+void func_80034048(MotionState *state); /* matched callee */
 f64 func_800374E4(f64, f64, s16, u16);              /* extern */
 extern f64 D_800AB7B0;
 extern f64 D_800AB7B8;

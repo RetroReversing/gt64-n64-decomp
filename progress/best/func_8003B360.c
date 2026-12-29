@@ -10,7 +10,9 @@ extern f64 D_800ABBE8;
 f32 func_8004FD40(f32);
 f64 func_8002FB58(f64);
 f64 func_8002FBE0(f64, f64);
-void func_8003AA6C(void *, f32, f32);
+typedef struct SceneState SceneState;
+
+void func_8003AA6C(SceneState *, f32, f32);
 
 void func_8003B360(void *arg0, void *arg1, f32 arg2) {
     f32 sp44;

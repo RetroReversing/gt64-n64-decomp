@@ -2,7 +2,7 @@
 void func_801B87E4(void);
 void func_801B8A08(void);
 void *func_800015C0(s32, u32, s32);
-s32 func_8000D0B8(s32 a, s32 b, s32 c, s32 d);
+void func_8000D0B8(s32 a, s32 b, s32 c, s32 d);
 s32 func_800421E4(s32 a);
 s32 func_800422F8(s32 a);
 
@@ -17,7 +17,7 @@ void func_801BD464(void);
 void func_801AD07C(void);
 void func_801BD348(void);
 void func_801B8F10(void);
-extern char func_801B8E18[];
+void func_801B8E18(void);
 extern int D_800DB5D0;
 void func_801B8C88(void) {
     u32 *keys;
@@ -69,5 +69,5 @@ void func_801B8C88(void) {
     func_800015C0((s32)func_801BD348, 0x4802, 1);
     func_800015C0((s32)func_801B8F10, 0x4810, 1);
     func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
-*(int *) ((char *) D_800DB5D0 + 0x0) = &func_801B8E18;
+*(void (**)(void))((char *)D_800DB5D0 + 0x0) = func_801B8E18;
 }

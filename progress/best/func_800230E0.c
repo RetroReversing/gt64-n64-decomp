@@ -5,7 +5,7 @@ extern u8 D_801601F8[];
 void func_8000CD84(const char *, s32, s32, u16, s16);
 void func_80021A58(s32, s32);
 void func_80042480(s32, s32, s32);
-int sprintf();
+int sprintf(char *, const char *, ...);
 
 void func_800230E0(void) {
     s8 sp3B;
@@ -32,10 +32,10 @@ void func_800230E0(void) {
                 if (temp_t9 != 0) {
                     func_80021A58(temp_t9, (s32)(temp_s0 + 8));
                 } else {
-                    sprintf(temp_s0 + 8, " 0'00\"000");
+                    sprintf((char *)(temp_s0 + 8), " 0'00\"000");
                 }
 
-                sprintf(temp_s0 + 0x18, "%d<-:", -temp_a3, temp_a3);
+                sprintf((char *)(temp_s0 + 0x18), "%d<-:", -temp_a3, temp_a3);
                 *(s32 *)(temp_s0 + 4) = 0xC350;
                 func_80042480(4, 0x1F, 0x80);
                 var_t1 = *(s16 *)temp_s0 + 1;
@@ -52,9 +52,9 @@ void func_800230E0(void) {
             }
  else {
                 sp3B = temp_a3;
-                sprintf(temp_s0 + 0x28, " 0'00\"000");
+                sprintf((char *)(temp_s0 + 0x28), " 0'00\"000");
             }
-            sprintf(temp_s0 + 0x38, "->%d:", -temp_a3, temp_a3);
+            sprintf((char *)(temp_s0 + 0x38), "->%d:", -temp_a3, temp_a3);
             *(s32 *)(temp_s0 + 0x24) = 0xC350;
             func_80042480(4, 0x1F, 0x80);
         }

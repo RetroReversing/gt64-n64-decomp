@@ -22,7 +22,7 @@ s32 func_800015C0(void *, s32, s32);
 s32 func_80014524();
 void func_800147FC(s16);
 void func_80014D78(s16);
-s32 func_80015548();
+s32 func_80015548(void); /* matched callee */
 void func_80015940(void);
 s32 func_80042480();
 void func_800434D8(s16);
@@ -32,7 +32,7 @@ extern void *D_800DB5D4;
 extern s16 D_8015FC30;
 extern s16 D_8015FC34;
 extern u32 D_8015FC48;
-extern s32 func_800188D4;
+void func_800188D4(void);
 extern s32 func_800227E4;
 
 void func_800186D8(void) {
@@ -72,7 +72,7 @@ D_8015FC48 = temp_a3 / 10;
         func_80044734(1, (s16) sp20);
         func_80015940();
         func_80042480(4, 0xB, 0x80);
-        M2C_FIELD(D_800DB5D0, s32 **, 0) = &func_800188D4;
+        M2C_FIELD(D_800DB5D0, void (**)(void), 0) = func_800188D4;
     }
  else {
         func_800147FC((s16) (M2C_FIELD(D_800DB5D0, s16 *, 0x150) + 1));
@@ -80,3 +80,7 @@ D_8015FC48 = temp_a3 / 10;
     func_80014D78(D_8015FC34);
     func_80015548();
 }
+
+
+
+

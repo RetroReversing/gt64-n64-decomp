@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_80015504(void); /* matched callee */
+s32 *func_80015504(void); /* matched callee */
 s16 func_800206B0(void *); /* matched callee */
 f32 func_8004FD40(f32); /* matched callee */
 f32 func_8004FF00(f32); /* matched callee */
@@ -130,3 +130,5 @@ void func_80015960(void) {
         (((Rec_func_80015960_temp_t3 *) temp_t3)->m122) = (u8) ((((Rec_func_80015960_temp_t3 *) temp_t3)->m122) | (((Rec_func_80015960_D_800DB5D0 *) D_800DB5D0)->m22));
     }
 }
+
+

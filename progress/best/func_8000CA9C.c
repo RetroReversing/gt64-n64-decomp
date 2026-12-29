@@ -37,16 +37,16 @@ extern RenderCommand D_679A0[];
 
 void spResetRenderState(RenderCommand **);
 void emitSpriteRenderState(RenderCommand **);
-void func_8004FA60(TextSprite *, s32);
+void func_8004FA60(void *, s32);
 void func_8004FA1C(s32, s32, s32, s32);
 void func_8000C8F0(const char *, s32, s16);
-void func_8004FA40(TextSprite *, s32, s32);
+void func_8004FA40(void *, s32, s32);
 void func_8004FA80(TextSprite *, u8, u8, u8, u8);
 void spScale(TextSprite *, f32, f32);
 RenderCommand *spDraw(TextSprite *);
 void func_8000D184(void);
 void func_8000D638(void);
-void func_80008734(VideoTask *, RenderCommand *, s32, s32, s32);
+void func_80008734(void *, s32, s32, s32, s32);
 
 void func_8000CA9C(VideoTask *task) {
     s32 count = D_8013F624[D_8011A595];
@@ -118,5 +118,5 @@ void func_8000CA9C(VideoTask *task) {
 
         count = (D_8015F22C - task->commands) * sizeof(RenderCommand);
     }
-    func_80008734(task, task->commands, count, 6, (s32)0xC0000000u);
+    func_80008734(task, (s32)task->commands, count, 6, (s32)0xC0000000u);
 }

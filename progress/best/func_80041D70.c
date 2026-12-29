@@ -2,7 +2,7 @@
 void func_800454BC(s32, s32);
 void func_80045D18(s32, s32);
 void osCreateMesgQueue(void *, s32, s32);
-s32 func_80042118(s32 *, s32 *, s32);
+void func_80042118(u8 *, u8 *, u32);
 s32 func_800421E4(s32);
 s32 func_800451AC(s32 *);
 s32 osCreateThread(void *, s32, void *, s32, void *, s32);
@@ -39,7 +39,7 @@ s16 func_80041D70(void) {
 
     osCreateMesgQueue(&D_80167580, (s32) &D_80167598, 8);
     osCreateMesgQueue(&D_801675B8, (s32) &D_801675D0, 1);
-    func_80042118(&D_92B700, &D_80196850, (s32) &D_92EEA0 - (s32) &D_92B700);
+    func_80042118((u8 *)&D_92B700, (u8 *)&D_80196850, (u32)((s32) &D_92EEA0 - (s32) &D_92B700));
     tbl[0] = 0x11;
     tbl[1] = (s32) &D_800DB250;
     tbl[2] = 0x65;

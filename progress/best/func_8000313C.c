@@ -20,7 +20,7 @@ void func_80008FBC(void);
 void func_80001854(s32, s32);
 void func_800018A8(void);
 void func_80003388(void);
-u32 guRandom(void);
+int guRandom(void);
 
 extern u8 D_F0500[], D_129700[], D_801A2520[];
 extern RomRange D_800665B4[];

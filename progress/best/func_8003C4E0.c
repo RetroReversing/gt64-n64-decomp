@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 func_8003BEB0();          /* extern */
-M2C_UNK func_8003BF7C(M2C_UNK, s32);                /* extern */
+void func_8003BF7C(u16, u16); /* matched callee */
 f32 func_8003C048(s32, f32);                        /* extern */
 M2C_UNK func_8003C2F4(void *);                      /* extern */
 M2C_UNK func_80042480(); /* extern */
@@ -78,10 +78,10 @@ void func_8003C4E0(void *arg0) {
     var_v1_2 = M2C_FIELD(D_800DB5D0, s32 *, 0x170);
     var_t3 = var_v1_2 << 0xF;
     if (var_v1_2 & 0x100000) {
-        func_8003BF7C(0, ((u32) (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x3D8), s32 *, 0x20) << 0x12) >> 0x1C) & 0xFFFF);
-        func_8003BF7C(1, ((u32) (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x3DC), s32 *, 0x20) << 0x12) >> 0x1C) & 0xFFFF);
-        func_8003BF7C(2, ((u32) (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x3E0), s32 *, 0x20) << 0x12) >> 0x1C) & 0xFFFF);
-        func_8003BF7C(3, ((u32) (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x3E4), s32 *, 0x20) << 0x12) >> 0x1C) & 0xFFFF);
+        func_8003BF7C(0, (u16)(((u32)M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x3D8), s32 *, 0x20) << 0x12) >> 0x1C));
+        func_8003BF7C(1, (u16)(((u32)M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x3DC), s32 *, 0x20) << 0x12) >> 0x1C));
+        func_8003BF7C(2, (u16)(((u32)M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x3E0), s32 *, 0x20) << 0x12) >> 0x1C));
+        func_8003BF7C(3, (u16)(((u32)M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x3E4), s32 *, 0x20) << 0x12) >> 0x1C));
         var_v1_2 = M2C_FIELD(D_800DB5D0, s32 *, 0x170);
         var_t3 = var_v1_2 << 0xF;
     }

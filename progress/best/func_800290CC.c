@@ -85,7 +85,7 @@ void func_800290CC(s32 arg0, Obj *arg1) {
                 arg1->flags |= 0x20;
             } else {
                 var_v1 = 0;
-                temp_t0 = (guRandom() + D_800E8830) & 2;
+                temp_t0 = (s32)(((u32)guRandom() + (u32)D_800E8830) & 2U);
                 if (temp_t0 != 0) {
                     var_v1 = 1;
                     arg1->flags |= 0x20;

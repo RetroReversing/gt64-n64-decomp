@@ -80,7 +80,7 @@ void func_801B1E08(void) {
     } else if (D_800F1448 >= 2 && D_800E884C == 4) {
         text = D_801C12DC;
         func_8000CD84(text.text[(D_800F1318 >> 6) & 3], 0x18, 0xd4, 0, 0);
-        if ((D_800F1410[1] | D_800F1410[0]) & 0x1000) {
+        if ((D_800F1410[0] | D_800F1410[1]) & 0x1000) {
             if (D_800DB5D0->controller != 0) {
                 func_801B1850(1);
                 func_801B18F4(0);

@@ -4,7 +4,7 @@
 
 void func_8000CD84(const char *, s32, s32, u16, s16);
 s32 func_8000CF80();
-s32 sprintf();
+s32 sprintf(char *, const char *, ...);
 extern u16 D_80093790;
 extern char D_80093850[];
 extern void *D_800DB5D0;
@@ -50,7 +50,7 @@ __repair_addr = (char *)((D_80093790 * 8) + D_80093850);
         }
         labelY = yy + 0x54;
         func_8000CD84(buf, 0x20, labelY, 7, 3);
-sprintf(buf, &D_800AA9D0, D_8015FC34);
+sprintf(buf, D_800AA9D0, D_8015FC34);
 
         func_8000CD84(buf, 0x30, labelY, 7, 6);
         if (D_800F1318 & 0x20) {
