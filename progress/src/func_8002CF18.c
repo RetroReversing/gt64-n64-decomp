@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80001854(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_8002CC1C(s32);                         /* extern */
+M2C_UNK eventTimerInitCar(s32);                         /* extern */
 extern void *gEventTimer;
 extern M2C_UNK func_80028520;
-extern M2C_UNK func_80028894;
+extern M2C_UNK setupEventTimerPath;
 
 void func_8002CF18(void) {
     M2C_FIELD(gEventTimer, u16 *, 0x22) = 3U;
-    func_8002CC1C(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1);
-    func_80001854(&func_80028894, &func_80028520);
+    eventTimerInitCar(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1);
+    func_80001854(&setupEventTimerPath, &func_80028520);
 }

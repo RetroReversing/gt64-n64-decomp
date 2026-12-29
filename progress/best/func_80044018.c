@@ -27,9 +27,9 @@ extern s16 gEventType;
 extern u8 D_800F1398[];
 extern s16 D_80095A90;
 extern u8 D_80095A70[];
-extern u8 D_8019A2E0[];
+extern u8 gRumbleStatus[];
 
-s32 func_80043BFC(s32, s32);
+s32 setRumbleMotor(s32, s32);
 
 s32 func_80044018(s32 arg0, s16 controller) {
     s16 mode;
@@ -43,7 +43,7 @@ s32 func_80044018(s32 arg0, s16 controller) {
     if (D_80095A90 < arg0) {
         return 1;
     }
-    slot = (RumbleSlot *)((u32)D_8019A2E0 + (u32)(s32)controller * sizeof(*slot));
+    slot = (RumbleSlot *)((u32)gRumbleStatus + (u32)(s32)controller * sizeof(*slot));
     if ((slot->status.word >> 28) == 0) {
         return 2;
     }
@@ -63,9 +63,9 @@ s32 func_80044018(s32 arg0, s16 controller) {
     slot->bits = playback;
     slot->remaining = remaining;
     if (playback & 0x80000000U) {
-        func_80043BFC(1, controller);
+        setRumbleMotor(1, controller);
     } else {
-        func_80043BFC(0, controller);
+        setRumbleMotor(0, controller);
     }
     return 0;
 }

@@ -1,0 +1,28 @@
+typedef struct { s32 a; s16 b; s16 c; } E;
+typedef struct { u8 pad0[0xD8]; E x[3]; E y[3]; } G;
+extern G gEventLabelTable;
+extern u16 gTextLanguage;
+void func_801A2520(s16 *, u8, u8);
+void queueDrawRecord(s32, s32, s32, s32, s32);
+s32 pollEventMenuInput(s32);
+
+/* Draws the Yes/No confirm labels for the event record prompt and polls input: returns the status on a confirm, 0 on cancel, or -1 while still open. */ s32 pollEventConfirm(s32 eventIdx, s16 *status) {
+    s32 inputResult;
+
+    func_801A2520(status, 1, eventIdx);
+    if (*status != 0) {
+        queueDrawRecord(gEventLabelTable.x[gTextLanguage].a, gEventLabelTable.x[gTextLanguage].b, gEventLabelTable.x[gTextLanguage].c, 7, 3);
+        queueDrawRecord(gEventLabelTable.y[gTextLanguage].a, gEventLabelTable.y[gTextLanguage].b, gEventLabelTable.y[gTextLanguage].c, 7, 6);
+    } else {
+        queueDrawRecord(gEventLabelTable.x[gTextLanguage].a, gEventLabelTable.x[gTextLanguage].b, gEventLabelTable.x[gTextLanguage].c, 7, 6);
+        queueDrawRecord(gEventLabelTable.y[gTextLanguage].a, gEventLabelTable.y[gTextLanguage].b, gEventLabelTable.y[gTextLanguage].c, 7, 3);
+    }
+    inputResult = pollEventMenuInput(eventIdx);
+    if (inputResult > 0 || (inputResult < 0 && *status == 0)) {
+        return *status;
+    }
+    if (inputResult < 0) {
+        *status = 0;
+    }
+    return -1;
+}

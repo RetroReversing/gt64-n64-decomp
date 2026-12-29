@@ -5,9 +5,9 @@ extern s16 gRaceLapCount;
 extern s16 D_8015FD16[];
 extern s32 updateEventCamera(void);
 typedef void (*StateUpdate)(void);
-extern void *func_800015C0(StateUpdate, u32, s32);
-extern void func_800153C0(s32);
-extern s32 func_8001653C(void);
+extern void *eventTimerAdd(StateUpdate, u32, s32);
+extern void drawFuelRemainingHud(s32);
+extern s32 eventTimerCheckpointHit(void);
 extern s32 hudDrawRaceStatus(void);
 extern s16 func_800434D8(s16);
 extern s32 func_80044734(s32, s16);
@@ -29,16 +29,16 @@ extern void func_8001AEF8(void);
         *(*(u8 **)(gTimerTarget + 0xC) + 0x121) |= *(u16 *)(gEventTimer + 0x22);
         gTimerCompletedMask &= ~*(u16 *)(gEventTimer + 0x22);
     } else if (D_8015FD16[*(u16 *)(gEventTimer + 0x22)] < 0) {
-        if (func_800015C0(startEventTimerDisplay, 0xFFF0U, 1) != 0) {
+        if (eventTimerAdd(startEventTimerDisplay, 0xFFF0U, 1) != 0) {
             *(StateUpdate *)gEventTimer = func_80018400;
         }
-    } else if (func_8001653C() != 0) {
+    } else if (eventTimerCheckpointHit() != 0) {
         index = *(u16 *)(gEventTimer + 0x22) - 1;
         func_800434D8(index);
         func_80044734(1, (s16)index);
         *(StateUpdate *)gEventTimer = func_8001AEF8;
     }
     if (gRaceLapCount == 0x18) {
-        func_800153C0((s32)(*(f32 *)(gEventTimer + 0x12C) + 16.0f + 80.0f));
+        drawFuelRemainingHud((s32)(*(f32 *)(gEventTimer + 0x12C) + 16.0f + 80.0f));
     }
 }

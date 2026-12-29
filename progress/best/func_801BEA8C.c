@@ -24,7 +24,7 @@ extern LinkedText *gTimerTarget;
 extern u16 gTextLanguage;
 extern u32 D_800F1318;
 void queueDrawRecord(s32, s32, s32, u16, s16);
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
 void func_801BEA8C(void) {
@@ -70,7 +70,7 @@ void func_801BEA8C(void) {
     }
     if (limit < 4) {
         gEventTimer->position = (f64)(limit * 16 + 0xD0);
-        func_8000DEA8(1);
+        eventTimerUpdateSprite(1);
         func_8000BFFC();
     }
 }

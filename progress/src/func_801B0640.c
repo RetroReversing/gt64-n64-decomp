@@ -6,7 +6,7 @@ typedef s32 M2C_UNK32;
 extern u16 D_800F1410;
 extern void * gEventTimer;
 void func_801CB11A(void);
-void func_801B06A4(void);
+void eventTimerUpdateMenu(void);
 
 M2C_UNK func_801A2668(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_801AE568();                            /* extern */
@@ -16,6 +16,6 @@ void func_801B0640(void) {
     func_801AE568();
     if (D_800F1410 & 0x8000) {
         M2C_FIELD(gEventTimer, s16 *, 0x128) = 0;
-        M2C_FIELD(gEventTimer, s32 *, 0) = &func_801B06A4;
+        M2C_FIELD(gEventTimer, s32 *, 0) = &eventTimerUpdateMenu;
     }
 }

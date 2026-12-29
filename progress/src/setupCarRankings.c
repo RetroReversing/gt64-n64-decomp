@@ -1,0 +1,60 @@
+/* its saved C fitted to the target by autopilot */
+void randomizeEventTimers(void);
+void rollCarTimes(void);
+void *eventTimerAdd(s32, u32, s32);
+void func_8000D0B8(s32 a, s32 b, s32 c, s32 d);
+s32 eventTimerLoadAssetSet(s32 a);
+s32 eventTimerStartMusic(s32 a);
+
+extern u16 carRanks[];
+extern u16 D_8015FC78[];
+extern u32 carTimes[];
+extern u8 D_8015FC88[][8];
+extern u16 D_8015FD84;
+extern u16 gRankCount;
+
+void func_801BD464(void);
+void func_801AD07C(void);
+void func_801BD348(void);
+void func_801B8F10(void);
+void func_801B8E18(void);
+extern int gEventTimer;
+/* Sets up the race start: applies the timer mode, ranks the eight cars by their times, and registers the race callbacks. */ void setupCarRankings(void) {
+    s32 carIdx;
+    s32 otherIdx;
+    s32 carRank;
+    u32 carTime;
+    s32 rankRow;
+
+    eventTimerLoadAssetSet(4);
+    eventTimerStartMusic(1);
+    switch (D_8015FD84) {
+    case 0:
+        randomizeEventTimers();
+        break;
+    case 1:
+        rollCarTimes();
+        break;
+    }
+    rankRow = gRankCount - 1;
+    for (carIdx = 0; carIdx < 8; carIdx++) {
+        carTime = carTimes[carIdx];
+        carRank = 0;
+        for (otherIdx = 0; otherIdx < 8; otherIdx++) {
+            if (otherIdx != carIdx) {
+                if (carTimes[otherIdx] < carTime || (carTime == carTimes[otherIdx] && otherIdx < carIdx)) {
+                    carRank += 1;
+                }
+            }
+        }
+        carRanks[carIdx] = carRank;
+        D_8015FC78[carIdx] = carRank;
+        D_8015FC88[rankRow][carIdx] = carRank;
+    }
+    eventTimerAdd((s32) func_801BD464, 0x4800, 1);
+    eventTimerAdd((s32) func_801AD07C, 0x4801, 1);
+    eventTimerAdd((s32) func_801BD348, 0x4802, 1);
+    eventTimerAdd((s32) func_801B8F10, 0x4810, 1);
+    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+    *(void (**)(void)) ((char *) gEventTimer + 0x0) = func_801B8E18;
+}

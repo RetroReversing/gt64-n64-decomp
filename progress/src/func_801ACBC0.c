@@ -1,7 +1,7 @@
 typedef struct { void (*unk0)(void); u8 pad4[0x18]; s32 unk1C; u16 unk20; } S;
 extern S *gEventTimer;
 void D_8000172C(void);
-void func_8000DEA8(s32);
+void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 
 void func_801ACBC0(void) {
@@ -10,7 +10,7 @@ void func_801ACBC0(void) {
         gEventTimer->unk0 = D_8000172C;
         gEventTimer->unk20 |= 1;
     } else {
-        func_8000DEA8(1);
+        eventTimerUpdateSprite(1);
         func_8000BFFC();
     }
 }

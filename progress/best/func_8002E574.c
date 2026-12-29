@@ -22,7 +22,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_8002E0A0(f64, f64, f64, f32, f32);     /* extern */
 M2C_UNK func_8002E14C(void *, void *, void *, f64, f32, f32, f64); /* extern */
 M2C_UNK updateSteeringState(void *);                      /* extern */
-M2C_UNK func_8002FAB4(); /* extern */
+M2C_UNK headingToVector(); /* extern */
 f64 wrapAngle360();                        /* extern */
 f64 angleDeltaDeg(f64, f64);                        /* extern */
 f64 func_800334B0(f64, f64, s32);                   /* extern */
@@ -504,10 +504,10 @@ block_118:
     temp_fv0_11 = wrapAngle360(wrapAngle360(M2C_FIELD(arg0, f64 *, 0x3C0) + (f64) M2C_FIELD(arg0, f32 *, 0x3CC), var_fa1_4) - (f64) M2C_FIELD(arg0, f32 *, 0x3D0));
     sp110 = 0.0;
     sp114 = M2C_BITWISE(f32, temp_fv0_11);
-    func_8002FAB4(&spB8, &spB0, 0.0, var_fa1_4, temp_fv0_11);
+    headingToVector(&spB8, &spB0, 0.0, var_fa1_4, temp_fv0_11);
     M2C_FIELD(sp60, f64 *, 0x78) = (f64) (M2C_FIELD(gEventTimer, f64 *, 0x120) + spB8);
     M2C_FIELD(sp60, f64 *, 0x88) = (f64) (M2C_FIELD(gEventTimer, f64 *, 0x130) + spB0);
-    func_8002FAB4(&spB8, &spB0, 0.0, spC0, M2C_BITWISE(f64, 0.0), (f32) (f64) sp110);
+    headingToVector(&spB8, &spB0, 0.0, spC0, M2C_BITWISE(f64, 0.0), (f32) (f64) sp110);
     M2C_FIELD(sp5C, f64 *, 0x78) = (f64) (M2C_FIELD(gEventTimer, f64 *, 0x120) + spB8);
     M2C_FIELD(sp5C, f64 *, 0x88) = (f64) (M2C_FIELD(gEventTimer, f64 *, 0x130) + spB0);
     M2C_FIELD(arg0, f64 *, 0x3B8) = M2C_BITWISE(f64, sp110);

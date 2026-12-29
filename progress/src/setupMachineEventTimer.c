@@ -1,0 +1,26 @@
+void eventTimerAdd(void *, s32, s32);
+void func_8002C998(s32);
+void func_8003DCA8(void);
+int sprintf(char *, const char *);
+typedef struct { u8 b[0x14]; u16 h; } Blk16;
+extern u8 *gEventTimer;
+extern u8 D_8015FD98[];
+extern u8 D_8015FDC8[];
+extern void *gEventTimers;
+extern u8 eventTimerSetupViewControl[];
+extern u8 func_800220C0[];
+extern u8 setupEventTimerDisplay[];
+extern u8 updateEventActor[];
+
+void setupMachineEventTimer(void) {
+    *(s16 *)(gEventTimer + 0x22) = 1;
+    sprintf((char *)(gEventTimer + 0x26), "MACHINE");
+    eventTimerAdd(eventTimerSetupViewControl, (*(s32 *)(gEventTimer + 0x10) & 0xF) + 0x10E0, 1);
+    eventTimerAdd(setupEventTimerDisplay, 0x1400, 1);
+    eventTimerAdd(func_800220C0, 0x1401, 1);
+    *(Blk16 *)D_8015FDC8 = *(Blk16 *)D_8015FD98;
+    gEventTimers = gEventTimer;
+    func_8003DCA8();
+    func_8002C998(0);
+    *(void **)gEventTimer = updateEventActor;
+}

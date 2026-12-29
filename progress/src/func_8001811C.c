@@ -1,6 +1,6 @@
 void updateRacePosition(s32, u16);
-void func_80015C90(void);
-void func_80014D78(s16);
+void updateFinishBanner(void);
+void drawLapTimeRows(s16);
 
 typedef struct {
     u8 pad[0x16A];
@@ -22,6 +22,6 @@ extern Inner *gTimerTarget;
 void func_8001811C(void) {
     gTimerTarget = gEventTimer->inner;
     updateRacePosition(gEventTimer->index - 1, gTimerTarget->mode);
-    func_80015C90();
-    func_80014D78(gEventTimer->channel);
+    updateFinishBanner();
+    drawLapTimeRows(gEventTimer->channel);
 }

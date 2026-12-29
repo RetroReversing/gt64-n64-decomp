@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern s8 D_800E8835;
 extern s8 D_800E8836;
 extern s16 gEventType;
 extern M2C_UNK D_801B7148;
-extern M2C_UNK func_800053BC;
+extern M2C_UNK advanceEventRoundState;
 
 void func_80005320(void) {
     if (gEventType == 8) {
@@ -35,7 +35,7 @@ void func_80005320(void) {
         gEventType = 5;
     }
     D_800E8836 = 0;
-    func_800015C0(&D_801B7148, 0x4000, 0);
+    eventTimerAdd(&D_801B7148, 0x4000, 0);
     D_800E8835 = 0;
-    *gEventTimer = &func_800053BC;
+    *gEventTimer = &advanceEventRoundState;
 }

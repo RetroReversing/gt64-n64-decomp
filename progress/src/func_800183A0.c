@@ -1,7 +1,7 @@
 /* identical to func_8001811C (matched), with its names changed by decompdecomp */
 void updateRacePosition(s32, u16);
 void func_80015DB8(void);
-void func_80014D78(s16);
+void drawLapTimeRows(s16);
 
 typedef struct {
     u8 pad[0x16A];
@@ -24,5 +24,5 @@ void func_800183A0(void) {
     gTimerTarget = gEventTimer->inner;
     updateRacePosition(gEventTimer->index - 1, gTimerTarget->mode);
     func_80015DB8();
-    func_80014D78(gEventTimer->channel);
+    drawLapTimeRows(gEventTimer->channel);
 }

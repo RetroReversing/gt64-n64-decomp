@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8000BFFC();                            /* extern */
-M2C_UNK func_8000DEA8(M2C_UNK);                     /* extern */
+M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
 extern M2C_UNK func_80010CFC;
 
@@ -26,6 +26,6 @@ void func_80010C9C(void) {
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80010CFC;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

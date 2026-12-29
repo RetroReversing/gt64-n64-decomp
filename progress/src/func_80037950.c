@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037AC0(M2C_UNK);                     /* extern */
+M2C_UNK setupEventTimerBody(M2C_UNK);                     /* extern */
 extern M2C_UNK **gEventTimer;
 extern u8 D_800E8839;
 extern s16 gEventType;
@@ -20,9 +20,9 @@ extern M2C_UNK updateEventTimerSelection;
 
 void func_80037950(void) {
     if ((gEventType != 4) || (D_800E8839 == 0x31)) {
-        func_80037AC0(0);
+        setupEventTimerBody(0);
     } else {
-        func_80037AC0(2);
+        setupEventTimerBody(2);
     }
     *gEventTimer = &updateEventTimerSelection;
 }

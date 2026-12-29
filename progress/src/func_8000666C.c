@@ -3,7 +3,7 @@ struct SaveQueue;
 void func_80043B90(void);
 void func_80043BD0(void);
 s32 osEepromProbe(struct SaveQueue *);
-s32 func_80048FB0(struct SaveQueue *, u8, u8 *, s32);
+s32 eepromWriteBlocks(struct SaveQueue *, u8, u8 *, s32);
 extern struct SaveQueue D_800F1368;
 extern s32 D_800EAB20[8][4];
 
@@ -38,7 +38,7 @@ clear_row: {
     result = 0;
     slot <<= 5;
     func_80043B90();
-    status = func_80048FB0(&D_800F1368, (u8)slot, (u8 *)&D_800EAB20, 0x78);
+    status = eepromWriteBlocks(&D_800F1368, (u8)slot, (u8 *)&D_800EAB20, 0x78);
     func_80043BD0();
     if (status == 8) {
         result = 1;
@@ -46,7 +46,7 @@ clear_row: {
 
     slot += 16;
     func_80043B90();
-    slot = (u32)func_80048FB0(&D_800F1368, (u8)slot, (u8 *)&D_800EAB20, 0x78);
+    slot = (u32)eepromWriteBlocks(&D_800F1368, (u8)slot, (u8 *)&D_800EAB20, 0x78);
     func_80043BD0();
     if (slot == 8U) {
         result |= 2;

@@ -25,9 +25,9 @@ extern SceneState *gTimerTarget;
 extern u8 D_800E8839;
 
 void func_800379B8(void);
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void recordEventTimerEntry(u16);
-void func_80043EBC(s16);
+void updateRumbleSlot(s16);
 
 /* Picks the event timer's scene index from the stage variant and boost state, records the selection when it changes, and updates the timer's entry flags. */ void updateEventTimerSelection(void) {
     SceneSelection *selection;
@@ -57,15 +57,15 @@ void func_80043EBC(s16);
         if (gTimerTarget->flags_at_170 & 0x40) {
             u16 mask;
 
-            func_8000DEA8(0);
+            eventTimerUpdateSprite(0);
             mask = (u16)((~(u32)gTimerTarget->index_at_22) & 3U);
             recordEventTimerEntry(mask);
         } else {
-            func_8000DEA8(0);
+            eventTimerUpdateSprite(0);
             recordEventTimerEntry(3);
         }
         if (gTimerTarget->flags_at_170 & 3) {
-            func_80043EBC((s16)(gTimerTarget->index_at_22 - 1));
+            updateRumbleSlot((s16)(gTimerTarget->index_at_22 - 1));
         }
     }
 }

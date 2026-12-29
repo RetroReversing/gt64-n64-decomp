@@ -17,10 +17,10 @@ extern s32 func_800018A8;
 extern s32 func_800039CC;
 
 extern signed char D_800E8834;
-extern short D_8015FC0C;
+extern short gFadeMode;
 void func_8000391C(void) {
     D_800E8837 = 0;
-D_8015FC0C = 0;
+gFadeMode = 0;
 D_800E8834 = 2;
     D_800E8835 = 0;
     dmaRomChunk((s32)D_C7920, D_801A2520, D_F0500 - D_C7920);

@@ -15,7 +15,7 @@ s32 func_80001854(s32 *, s32 *);
 s32 osSendMesg(s32 *, s16 *, s32);
 extern s32 func_800018A8;
 extern void func_80004408(void);
-extern s32 func_80004430;
+extern s32 loadEventStage;
 
 void func_800042E8(void) {
     Blk32 sp20;
@@ -32,7 +32,7 @@ void func_800042E8(void) {
         *(void (**)(void))gEventTimer = func_80004408;
         return;
     }
-    func_80001854(&func_800018A8, &func_80004430);
+    func_80001854(&func_800018A8, &loadEventStage);
     ((s32 *)gEventTimer)[7] = 8;
 }
 

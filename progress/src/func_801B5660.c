@@ -1,5 +1,5 @@
 
-s32 func_801B2B30(s32, s16 *);
+s32 pollEventConfirm(s32, s16 *);
 void func_801B70A4(u8 *, s32);
 s32 queueDrawRecord(s32, s16, s16, s32, s32);
 void func_801B5748(void);
@@ -46,7 +46,7 @@ extern u16 gTextLanguage;
 extern SndTable gEventLabelTable;
 extern State *gEventTimer;
 extern u16 D_800E8850[];
-extern RecTable D_801CB120;
+extern RecTable gEventRecordTable;
 
 void func_801B5660(void) {
     s32 idx;
@@ -57,9 +57,9 @@ void func_801B5660(void) {
     sub = &gEventTimer->sub;
     idx = sub->m2;
     queueDrawRecord(gEventLabelTable.x[gTextLanguage].a, gEventLabelTable.x[gTextLanguage].b, gEventLabelTable.x[gTextLanguage].c, 7, 3);
-    res = func_801B2B30(idx, &gEventTimer->m14E);
+    res = pollEventConfirm(idx, &gEventTimer->m14E);
     if (res > 0) {
-        rec = &D_801CB120.rec[gEventTimer->m14A];
+        rec = &gEventRecordTable.rec[gEventTimer->m14A];
         D_800E8850[idx] = rec->h0;
         func_801B70A4(rec->data, idx);
         gEventTimer->fn = func_801B5748;

@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x10]; u8 unk10[8]; s32 unk18; u8 pad1C[4]; f64 unk20; 
 extern Rec_D_800DB5D0 *gEventTimer;
 extern Rec_D_800DB5D4 *gTimerTarget;
 void queueDrawRecord(void *, s32, s32, u16, s16);
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 void func_801BDBE4(void) {
     s32 t;
@@ -16,7 +16,7 @@ void func_801BDBE4(void) {
     queueDrawRecord(s0, t + 0x18, s0->unk18, 7, 3);
     queueDrawRecord(s0->unk10, t + 0x68, s0->unk18, 7, 3);
     if (gEventTimer->unk76 != 0xFFFF) {
-        func_8000DEA8(1);
+        eventTimerUpdateSprite(1);
         func_8000BFFC();
     }
 }

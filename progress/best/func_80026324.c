@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 sinRadians(f32); /* matched callee */
-f32 func_8000C25C(f64, f64, void *);                /* extern */
+f32 atan2Degrees(f64, f64, void *);                /* extern */
 void *getActorSlot(s16, void *);                   /* extern */
 f32 func_80050070(f32, f32);                        /* extern */
 extern M2C_UNK D_800AAF30;
@@ -92,7 +92,7 @@ f32 func_80026324(void *arg0, void *arg1) {
         sp48 = (f32) (temp_fv0_2 - D_800AAF40);
         sp18 = temp_ft4;
         sp54 = 0.0f;
-        var_fv0 = func_8000C25C(temp_fa0, (f64) sp60, arg0);
+        var_fv0 = atan2Degrees(temp_fa0, (f64) sp60, arg0);
     }
  else {
         if (temp_fv0_2 < D_800AAF48) {

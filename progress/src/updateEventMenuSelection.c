@@ -1,0 +1,56 @@
+typedef struct MenuSelection {
+    u8 pad00[2];
+    s16 index;
+} MenuSelection;
+
+typedef struct MenuPayload {
+    u8 pad00[0xC];
+    s32 display;
+    u8 pad10[0x14];
+    MenuSelection selection;
+} MenuPayload;
+
+typedef struct MenuState {
+    void (*step)(void);
+    u8 pad04[0x11C];
+    MenuPayload payload;
+} MenuState;
+
+typedef struct MenuTextEntry {
+    const char *text;
+    u8 pad04[4];
+} MenuTextEntry;
+
+void func_801A2668(s16 *, u8, u8);
+void func_80006D34(s16);
+void queueDrawRecord(const char *, s32, s32, u16, s16);
+void eventTimerMenuTick(void);
+void func_80007400(void);
+extern MenuState *gEventTimer;
+extern u16 gTextLanguage;
+extern MenuTextEntry D_80094180[];
+extern MenuTextEntry D_80094198[];
+extern u16 D_800E8884;
+extern u8 D_800E8885;
+extern u16 D_800F1410[];
+extern s32 D_800EADA8[];
+
+/* Per-frame update for the event menu: runs the menu selection, draws the two menu labels while the display flag is set, and switches the menu's step when the matching button bits are pressed. */ void updateEventMenuSelection(void) {
+    MenuPayload *payload = &gEventTimer->payload;
+    MenuSelection *selection;
+
+    selection = &payload->selection;
+    func_801A2668(&selection->index, 15, D_800E8885);
+    func_80006D34(selection->index);
+    if (payload->display > 0) {
+        queueDrawRecord(D_80094180[gTextLanguage].text, 0x38, 0xCC, 0, 0);
+        queueDrawRecord(D_80094198[gTextLanguage].text, 0x58, 0xD6, 0, 0);
+    }
+
+    if ((D_800F1410[D_800E8884] & 0x8000) && (D_800EADA8[selection->index] == 0)) {
+        gEventTimer->step = eventTimerMenuTick;
+    }
+    if (D_800F1410[D_800E8884] & 0x5000) {
+        gEventTimer->step = func_80007400;
+    }
+}

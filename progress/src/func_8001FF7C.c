@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
 extern s8 D_800DB24D;
 extern void *gEventTimer;
-extern s16 D_8015FC0C;
+extern s16 gFadeMode;
 extern M2C_UNK eventTimerFree;
 
 void func_8001FF7C(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - 0x14D);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) < 0) {
         D_800DB24D = 0;
-        D_8015FC0C = 0;
+        gFadeMode = 0;
         func_800017B4(0xF000, 0xF0FF);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerFree;
     }

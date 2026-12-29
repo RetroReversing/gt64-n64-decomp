@@ -22,7 +22,7 @@ s32 sfxStop();
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern char gTimerPathEntries[];
-extern s32 func_8002BC08;
+extern s32 updateEventTimerDisplay;
 
 void func_8002BB3C(void) {
     u8 *temp_v0;
@@ -34,7 +34,7 @@ void func_8002BB3C(void) {
         *temp_v0 |= 1;
         sfxStop(4, 0x15, &gTimerTarget);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0;
-        M2C_FIELD(gEventTimer, s32 **, 0) = &func_8002BC08;
+        M2C_FIELD(gEventTimer, s32 **, 0) = &updateEventTimerDisplay;
     }
     drawEventTimerMarkers();
     func_8002B358();

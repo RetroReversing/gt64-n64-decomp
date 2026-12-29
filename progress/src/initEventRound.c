@@ -33,7 +33,7 @@ extern s8 D_800E8834, D_800E8835, D_800E8837, D_800E8839;
 extern u16 gEventType;
 extern s16 D_80114538, D_800DB244, D_80162668, D_8016266A;
 extern s16 D_800E8868;
-extern u16 D_800E8850[2], D_800E8858[8];
+extern u16 D_800E8850[2], gEventSlotIds[8];
 extern SetupRecord D_8015FD98[2];
 extern s16 D_8015FDC4;
 
@@ -58,7 +58,7 @@ void initEventRound(void)
     firstSlot %= 14;
     firstSlot += 1;
     D_800E8850[0] = firstSlot;
-    D_800E8858[0] = firstSlot;
+    gEventSlotIds[0] = firstSlot;
     do {
         secondSlot = (s32)(guRandom() + D_800E8830);
         secondSlot &= 15;
@@ -66,7 +66,7 @@ void initEventRound(void)
         secondSlot += 1;
     } while (secondSlot == firstSlot);
     D_800E8850[1] = secondSlot;
-    D_800E8858[1] = secondSlot;
+    gEventSlotIds[1] = secondSlot;
 
     for (i = 0; i < 2; i++) {
         D_8015FD98[i].fields[3] = 0;

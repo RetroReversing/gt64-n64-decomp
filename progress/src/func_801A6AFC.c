@@ -1,6 +1,6 @@
 extern void * gEventTimer;
 extern u8 D_801C0748[];
-void func_8000E04C(void *);
+void loadEventTimerLabel(void *);
 void func_801A63EC(void);
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
@@ -13,7 +13,7 @@ void func_801A6AFC(void) {
 
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 1;
     M2C_FIELD(gEventTimer, s16 *, 0x122) = 0;
-    func_8000E04C(D_801C0748);
+    loadEventTimerLabel(D_801C0748);
     M2C_FIELD(gEventTimer, u8 *, 0x84) = 0x80;
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x77;
     temp_v0 = gEventTimer;

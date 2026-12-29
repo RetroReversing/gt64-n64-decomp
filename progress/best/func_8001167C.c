@@ -23,7 +23,7 @@ extern const LocalizedText gEventLabelTable[][3];
 extern LabelOwner *gEventTimer;
 extern u16 D_800E884E;
 extern u16 D_800E8868;
-extern u16 D_800E886A;
+extern u16 gRankCount;
 extern u16 gTextLanguage;
 extern u16 D_8015FD84;
 extern const char D_800AA6D0[];
@@ -43,17 +43,17 @@ void func_8001167C(void) {
 
         switch (locale) {
         case 0:
-            sprintf(gEventTimer->label, D_800AA6D0, (int)D_800E886A);
+            sprintf(gEventTimer->label, D_800AA6D0, (int)gRankCount);
             queueTextDraw(gEventTimer->label, 64, 80, 19, 0);
             locale = gTextLanguage;
             break;
         case 1:
-            sprintf(gEventTimer->label, D_800AA6D8, (int)D_800E886A);
+            sprintf(gEventTimer->label, D_800AA6D8, (int)gRankCount);
             queueTextDraw(gEventTimer->label, 64, 80, 19, 0);
             locale = gTextLanguage;
             break;
         case 2:
-            sprintf(gEventTimer->label, D_800AA6E4, (int)D_800E886A);
+            sprintf(gEventTimer->label, D_800AA6E4, (int)gRankCount);
             queueTextDraw(gEventTimer->label, 64, 80, 19, 0);
             locale = gTextLanguage;
             break;

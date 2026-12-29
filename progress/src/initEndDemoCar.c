@@ -1,0 +1,97 @@
+typedef void (*Callback)(void);
+
+typedef struct DemoRoot {
+    Callback update;
+    u8 pad4[0xC];
+    u32 tag;
+    u8 pad14[0xE];
+    u16 number;
+    u8 pad24[2];
+    char label[0x4E];
+    u16 configuration;
+    u8 pad76[0xA];
+    u8 flags;
+    u8 pad81[0x87];
+    s32 reset;
+} DemoRoot;
+
+typedef struct DemoCar {
+    u8 flags;
+    u8 pad1[0xB];
+    s16 phase;
+    u8 padE[0xA];
+    s32 enabled;
+    u8 pad1C[0x2C];
+    f32 q48;
+    f32 q4C;
+    f32 q50;
+    f32 q54;
+    f32 q58;
+    f32 q5C;
+    f32 q60;
+    f32 q64;
+    u8 pad68[4];
+    f32 q6C;
+    f32 q70;
+} DemoCar;
+
+void *eventTimerAdd(Callback, u32, s32);     /* extern */
+void func_8002C7B4(s32);                     /* extern */
+void func_8003E1D4(void);                         /* extern */
+s32 sprintf(char *, const char *, ...);                 /* extern */
+extern const char D_800AAE90[];
+extern f32 D_800AB314;
+extern DemoRoot *gEventTimer;
+extern u16 D_800E8850[2];
+extern DemoRoot *gEventTimers;
+extern DemoCar gTimerPathEntries;
+void func_8001FAD4(void);
+void func_8002C964(void);
+void func_8002D698(void);
+void func_800367A8(void);
+void func_80036840(void);
+void func_800368D8(void);
+void func_80036970(void);
+void initEventTimerShadow(void);
+void initTimerCarFromTarget(void);
+
+/* Sets up the end-of-demo car: copies its label, resets the demo state and path entries, and registers the update tasks for this demo slot. */ void initEndDemoCar(void) {
+    u32 taskBase;
+    f32 startScale;
+
+    sprintf(gEventTimer->label, D_800AAE90);
+    gEventTimer->number = 1;
+    gEventTimers = gEventTimer;
+    gEventTimer->configuration = D_800E8850[0];
+    func_8002C7B4(0);
+    startScale = 0.4f;
+    gEventTimer->reset = 0;
+    gEventTimer->flags = 0;
+    gTimerPathEntries.flags = 0;
+    gTimerPathEntries.phase = 0;
+    gTimerPathEntries.q48 = 1.0f;
+    gTimerPathEntries.q4C = 1.0f;
+    gTimerPathEntries.q50 = 1.0f;
+    gTimerPathEntries.q54 = 0.0f;
+    gTimerPathEntries.q58 = (f32) D_800AB314;
+
+    gTimerPathEntries.q60 = startScale;
+    gTimerPathEntries.q5C = startScale;
+
+    gTimerPathEntries.enabled = 0;
+    gTimerPathEntries.q64 = (f32) (90.0 / ((f64) gTimerPathEntries.q58 - 200.0));
+    gTimerPathEntries.q6C = 1.0f;
+    gTimerPathEntries.q70 = 0.0f;
+
+    func_8003E1D4();
+    taskBase = ((gEventTimer->tag * 0x10) & 0xFFFU) + 0x1000;
+    eventTimerAdd(func_8002C964, taskBase + 1, 1);
+    eventTimerAdd(func_800367A8, taskBase + 2, 1);
+    eventTimerAdd(func_80036840, taskBase + 3, 1);
+    eventTimerAdd(func_80036970, taskBase + 4, 1);
+    eventTimerAdd(func_800368D8, taskBase + 5, 1);
+    eventTimerAdd(initTimerCarFromTarget, taskBase + 6, 1);
+    eventTimerAdd(initEventTimerShadow, taskBase + 7, 1);
+    eventTimerAdd(func_8001FAD4, 0x1801, 1);
+    gEventTimer->update = func_8002D698;
+}

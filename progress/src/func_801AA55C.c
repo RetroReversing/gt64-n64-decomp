@@ -13,7 +13,7 @@ typedef struct Parent {
 } Parent;
 extern Parent *gEventTimer;
 extern Child *gTimerTarget;
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 void func_801AA55C(void) {
     s32 selected;
@@ -29,6 +29,6 @@ void func_801AA55C(void) {
         gEventTimer->current = *entry;
         gEventTimer->flags |= 0x80;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

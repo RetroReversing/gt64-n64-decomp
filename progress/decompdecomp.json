@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798576361.0919812,
- "revision": 3674,
+ "saved_at": 1798581139.940114,
+ "revision": 3697,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -1685,7 +1685,7 @@
   },
   "56644:2147537220": {
    "vram": 2147537220,
-   "function": "func_8000D144",
+   "function": "startScreenFade",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1727,7 +1727,7 @@
   },
   "70460:2147551036": {
    "vram": 2147551036,
-   "function": "func_8001073C",
+   "function": "eventTimerWaitForFadeStart",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1783,7 +1783,7 @@
   },
   "91456:2147572032": {
    "vram": 2147572032,
-   "function": "func_80015940",
+   "function": "eventTimerResetRaceState",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -1923,7 +1923,7 @@
   },
   "158376:2147638952": {
    "vram": 2147638952,
-   "function": "func_80025EA8",
+   "function": "eventTimerSelectTrack",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -3225,7 +3225,7 @@
   },
   "74944:2147555520": {
    "vram": 2147555520,
-   "function": "func_800118C0",
+   "function": "applyEventPhaseDisplay",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4215,8 +4215,7 @@
     "-non_shared",
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
-   ],
-   "timeout": 20
+   ]
   },
   "33888:2147514464": {
    "vram": 2147514464,
@@ -4388,7 +4387,7 @@
   },
   "82736:2147563312": {
    "vram": 2147563312,
-   "function": "func_80013730",
+   "function": "eventTimerSetupViewControl1",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4458,7 +4457,7 @@
   },
   "60492:2147541068": {
    "vram": 2147541068,
-   "function": "func_8000E04C",
+   "function": "loadEventTimerLabel",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -4486,7 +4485,7 @@
   },
   "147472:2147628048": {
    "vram": 2147628048,
-   "function": "func_80023410",
+   "function": "eventTimerSetupLayout",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -5029,7 +5028,7 @@
   },
   "157384:2147637960": {
    "vram": 2147637960,
-   "function": "func_80025AC8",
+   "function": "releaseTrackSegment",
    "toolchain": "ido-7.1",
    "flags": [
     "-O2",
@@ -5569,7 +5568,7 @@
   },
   "145536:2147626112": {
    "vram": 2147626112,
-   "function": "func_80022C80",
+   "function": "eventTimerEndCardTick",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -5583,7 +5582,7 @@
   },
   "149748:2147630324": {
    "vram": 2147630324,
-   "function": "func_80023CF4",
+   "function": "eventTimerSetupCarNavi",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -5597,7 +5596,7 @@
   },
   "107920:2147588496": {
    "vram": 2147588496,
-   "function": "func_80019990",
+   "function": "drawFinishScreen",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -5717,7 +5716,7 @@
   },
   "151180:2147631756": {
    "vram": 2147631756,
-   "function": "func_8002428C",
+   "function": "eventTimerInitNaviSign",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -6433,7 +6432,7 @@
   },
   "893472:2149273120": {
    "vram": 2149273120,
-   "function": "func_801B4E20",
+   "function": "startRoundAfterFade",
    "toolchain": "ido-7.1",
    "flags": [
     "-O2",
@@ -8408,7 +8407,7 @@
   },
   "859404:2149239052": {
    "vram": 2149239052,
-   "function": "func_801AC90C",
+   "function": "beginEventTimerSlideVariant",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -8422,7 +8421,7 @@
   },
   "860272:2149239920": {
    "vram": 2149239920,
-   "function": "func_801ACC70",
+   "function": "eventTimerStartEntrySlide",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -8436,7 +8435,7 @@
   },
   "893156:2149272804": {
    "vram": 2149272804,
-   "function": "func_801B4CE4",
+   "function": "initEventRoundTimers",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -8464,7 +8463,7 @@
   },
   "872472:2149252120": {
    "vram": 2149252120,
-   "function": "func_801AFC18",
+   "function": "initEventTimerTasks",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -8478,7 +8477,7 @@
   },
   "870456:2149250104": {
    "vram": 2149250104,
-   "function": "func_801AF438",
+   "function": "initEventTimerHandlers",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -8492,7 +8491,7 @@
   },
   "871464:2149251112": {
    "vram": 2149251112,
-   "function": "func_801AF828",
+   "function": "eventTimerInitHud",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -8522,7 +8521,7 @@
   },
   "873476:2149253124": {
    "vram": 2149253124,
-   "function": "func_801B0004",
+   "function": "setupEventTimerTasks",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -10376,7 +10375,7 @@
   },
   "907896:2149287544": {
    "vram": 2149287544,
-   "function": "func_801B8678",
+   "function": "eventTimerDrawHud",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -10504,7 +10503,7 @@
   },
   "884528:2149264176": {
    "vram": 2149264176,
-   "function": "func_801B2B30",
+   "function": "pollEventConfirm",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -10518,7 +10517,7 @@
   },
   "826468:2149206116": {
    "vram": 2149206116,
-   "function": "func_801A4864",
+   "function": "drawEventSlot",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -10714,7 +10713,7 @@
   },
   "859096:2149238744": {
    "vram": 2149238744,
-   "function": "func_801AC7D8",
+   "function": "beginEventTimerSlide",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -10966,7 +10965,7 @@
   },
   "851572:2149231220": {
    "vram": 2149231220,
-   "function": "func_801AAA74",
+   "function": "startEventSpritePhase",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -10980,7 +10979,7 @@
   },
   "851236:2149230884": {
    "vram": 2149230884,
-   "function": "func_801AA924",
+   "function": "startEventSpritePhase2",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11104,7 +11103,7 @@
   },
   "921024:2149300672": {
    "vram": 2149300672,
-   "function": "func_801BB9C0",
+   "function": "eventTimerSetupRound",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11120,7 +11119,7 @@
   },
   "921816:2149301464": {
    "vram": 2149301464,
-   "function": "func_801BBCD8",
+   "function": "startEventTimer",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11152,7 +11151,7 @@
   },
   "861632:2149241280": {
    "vram": 2149241280,
-   "function": "func_801AD1C0",
+   "function": "eventTimerSetupPhase",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11184,7 +11183,7 @@
   },
   "825984:2149205632": {
    "vram": 2149205632,
-   "function": "func_801A4680",
+   "function": "updateEventMenuChoice",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11200,7 +11199,7 @@
   },
   "933936:2149313584": {
    "vram": 2149313584,
-   "function": "func_801BEC30",
+   "function": "drawEventTimerLabels",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11232,7 +11231,7 @@
   },
   "826600:2149206248": {
    "vram": 2149206248,
-   "function": "func_801A48E8",
+   "function": "initEventSlotDeck",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11248,7 +11247,7 @@
   },
   "916988:2149296636": {
    "vram": 2149296636,
-   "function": "func_801BA9FC",
+   "function": "setupEventCarSlot",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11328,7 +11327,7 @@
   },
   "875172:2149254820": {
    "vram": 2149254820,
-   "function": "func_801B06A4",
+   "function": "eventTimerUpdateMenu",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11504,7 +11503,7 @@
   },
   "105964:2147586540": {
    "vram": 2147586540,
-   "function": "func_800191EC",
+   "function": "eventTimerSetSplit",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11518,7 +11517,7 @@
   },
   "277700:2147758276": {
    "vram": 2147758276,
-   "function": "func_800430C4",
+   "function": "resetEventTimerSlots",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11640,7 +11639,7 @@
   },
   "280572:2147761148": {
    "vram": 2147761148,
-   "function": "func_80043BFC",
+   "function": "setRumbleMotor",
    "toolchain": "ido-7.1",
    "flags": [
     "-O2",
@@ -11728,7 +11727,7 @@
   },
   "80372:2147560948": {
    "vram": 2147560948,
-   "function": "func_80012DF4",
+   "function": "setupMachineEventTimer",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11742,7 +11741,7 @@
   },
   "26496:2147507072": {
    "vram": 2147507072,
-   "function": "func_80005B80",
+   "function": "dispatchAudioCommand",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11756,7 +11755,7 @@
   },
   "23888:2147504464": {
    "vram": 2147504464,
-   "function": "func_80005150",
+   "function": "finishEventTimerRecords",
    "toolchain": "ido-7.1",
    "flags": [
     "-O2",
@@ -11816,7 +11815,7 @@
   },
   "888364:2149268012": {
    "vram": 2149268012,
-   "function": "func_801B3A2C",
+   "function": "finishEventRecord",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11974,7 +11973,7 @@
   },
   "225284:2147705860": {
    "vram": 2147705860,
-   "function": "func_80036404",
+   "function": "updateEventTimerPose",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -11988,7 +11987,7 @@
   },
   "182280:2147662856": {
    "vram": 2147662856,
-   "function": "func_8002BC08",
+   "function": "updateEventTimerDisplay",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -12489,7 +12488,7 @@
   },
   "279952:2147760528": {
    "vram": 2147760528,
-   "function": "func_80043990",
+   "function": "rumbleThread",
    "toolchain": "ido-7.1",
    "flags": [
     "-O2",
@@ -12579,7 +12578,7 @@
   },
   "92304:2147572880": {
    "vram": 2147572880,
-   "function": "func_80015C90",
+   "function": "updateFinishBanner",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -12805,7 +12804,7 @@
   },
   "206152:2147686728": {
    "vram": 2147686728,
-   "function": "func_80031948",
+   "function": "multiplyMat4",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -12961,7 +12960,7 @@
   },
   "287656:2147768232": {
    "vram": 2147768232,
-   "function": "func_800457A8",
+   "function": "audioAllocChannel",
    "toolchain": "ido-7.1",
    "flags": [
     "-O2",
@@ -13019,7 +13018,7 @@
   },
   "302000:2147782576": {
    "vram": 2147782576,
-   "function": "func_80048FB0",
+   "function": "eepromWriteBlocks",
    "toolchain": "ido-5.3",
    "flags": [
     "-O1",
@@ -13074,7 +13073,7 @@
   },
   "296736:2147777312": {
    "vram": 2147777312,
-   "function": "func_80047B20",
+   "function": "queueAudioFrameTask",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -13116,7 +13115,7 @@
   },
   "293752:2147774328": {
    "vram": 2147774328,
-   "function": "func_80046F78",
+   "function": "relocateSampleBank",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -13172,7 +13171,7 @@
   },
   "294580:2147775156": {
    "vram": 2147775156,
-   "function": "func_800472B4",
+   "function": "allocAudioVoice",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -13214,7 +13213,7 @@
   },
   "297248:2147777824": {
    "vram": 2147777824,
-   "function": "func_80047D20",
+   "function": "audioDmaGetBuffer",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -13232,6 +13231,20 @@
    "toolchain": "ido-5.3",
    "flags": [
     "-O1",
+    "-mips2",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ]
+  },
+  "295152:2147775728": {
+   "vram": 2147775728,
+   "function": "func_800474F0",
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
     "-mips2",
     "-G",
     "0",
@@ -13403,6 +13416,7 @@
   "local_source_395136992280": "common_local_source_395136992280.h",
   "local_source_395136992282": "common_local_source_395136992282.h",
   "local_source_395136992285": "common_local_source_395136992285.h",
+  "local_source_395136992288": "common_local_source_395136992288.h",
   "local_source_395136992289": "common_local_source_395136992289.h",
   "local_source_395136992290": "common_local_source_395136992290.h",
   "local_source_395136992292": "common_local_source_395136992292.h",
@@ -13807,8 +13821,7 @@
   "local_source_395136993183": "common_local_source_395136993183.h",
   "local_source_395136993184": "common_local_source_395136993184.h",
   "local_source_395136993186": "common_local_source_395136993186.h",
-  "local_source_395136993187": "common_local_source_395136993187.h",
-  "main": "common_main.h"
+  "local_source_395136993187": "common_local_source_395136993187.h"
  },
  "functions": {
   "main": {
@@ -13848,11 +13861,10 @@
    "readable": false,
    "build": "src/main/func_80001110.c"
   },
-  "func_80001118": {
+  "initEventTimerList": {
    "vram": 2147488024,
    "matched_by": "manual-3a317d3325204872",
-   "readable": false,
-   "build": "src/main/func_80001118.c"
+   "readable": true
   },
   "func_80001280": {
    "vram": 2147488384,
@@ -13864,10 +13876,10 @@
    "matched_by": "manual-938341d9e3e740fb",
    "readable": false
   },
-  "func_800015C0": {
+  "eventTimerAdd": {
    "vram": 2147489216,
    "matched_by": "manual-6694dbe2e3f04b37",
-   "readable": false
+   "readable": true
   },
   "eventTimerFree": {
    "vram": 2147489580,
@@ -14287,10 +14299,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80004430": {
+  "loadEventStage": {
    "vram": 2147501104,
    "matched_by": "manual-cc19af94e72a4f48",
-   "readable": false
+   "readable": true
   },
   "func_800045E8": {
    "vram": 2147501544,
@@ -14417,10 +14429,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80005150": {
+  "finishEventTimerRecords": {
    "vram": 2147504464,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_800052F8": {
    "vram": 2147504888,
@@ -14432,10 +14444,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800053BC": {
+  "advanceEventRoundState": {
    "vram": 2147505084,
    "matched_by": "manual-de92dc3f999e4d5d",
-   "readable": false
+   "readable": true
   },
   "func_80005554": {
    "vram": 2147505492,
@@ -14512,11 +14524,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80005B80": {
+  "dispatchAudioCommand": {
    "vram": 2147507072,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80005B80.c"
+   "readable": true
   },
   "func_80005CEC": {
    "vram": 2147507436,
@@ -14562,8 +14573,7 @@
   "func_8000677C": {
    "vram": 2147510140,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000677C.c"
+   "readable": false
   },
   "func_80006818": {
    "vram": 2147510296,
@@ -14617,8 +14627,7 @@
   "func_80006BA0": {
    "vram": 2147511200,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80006BA0.c"
+   "readable": false
   },
   "func_80006BC8": {
    "vram": 2147511240,
@@ -14642,18 +14651,18 @@
   },
   "func_80006D34": {
    "vram": 2147511604,
-   "best_score": 2,
-   "best_by": "manual-fe928d99af124e0a"
+   "matched_by": "manual-4880590a12b5435f",
+   "readable": false
   },
-  "func_80007084": {
+  "updateEventMenuSelection": {
    "vram": 2147512452,
    "matched_by": "manual-31e1f1d1173f4f5d",
-   "readable": false
+   "readable": true
   },
-  "func_800071C8": {
+  "eventTimerMenuTick": {
    "vram": 2147512776,
    "matched_by": "manual-347b87c6eac2463a",
-   "readable": false
+   "readable": true
   },
   "func_80007304": {
    "vram": 2147513092,
@@ -14742,8 +14751,8 @@
   },
   "func_80007F60": {
    "vram": 2147516256,
-   "best_score": 195,
-   "best_by": "manual-ddc07278ceb94b2f"
+   "best_score": 65,
+   "best_by": "manual-f18e44d51bf34432"
   },
   "func_80008128": {
    "vram": 2147516712,
@@ -14752,8 +14761,8 @@
   },
   "func_800081F0": {
    "vram": 2147516912,
-   "best_score": 160,
-   "best_by": "manual-5b98458fc5ef4166"
+   "best_score": 95,
+   "best_by": "manual-c1c11f78d28f4044"
   },
   "func_800083F8": {
    "vram": 2147517432,
@@ -14784,8 +14793,8 @@
   },
   "func_80008858": {
    "vram": 2147518552,
-   "best_score": 12289,
-   "best_by": "autopilot"
+   "best_score": 5264,
+   "best_by": "manual-1d3b313b39f84d1b"
   },
   "func_80008F10": {
    "vram": 2147520272,
@@ -14822,10 +14831,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800091D8": {
+  "clearRenderBuffers": {
    "vram": 2147520984,
    "matched_by": "manual-335dfcf95ef949ce",
-   "readable": false
+   "readable": true
   },
   "func_80009370": {
    "vram": 2147521392,
@@ -14877,10 +14886,10 @@
    "best_score": 16303,
    "best_by": "autopilot"
   },
-  "func_8000B8F0": {
+  "buildCameraOutput": {
    "vram": 2147530992,
-   "best_score": 120,
-   "best_by": "manual-32f780069aa24ad7"
+   "matched_by": "manual-a2729a9146384821",
+   "readable": true
   },
   "func_8000BB68": {
    "vram": 2147531624,
@@ -14911,8 +14920,8 @@
   },
   "func_8000BFFC": {
    "vram": 2147532796,
-   "best_score": 1320,
-   "best_by": "manual-60832d13ac914654"
+   "best_score": 775,
+   "best_by": "manual-e77af89784ce4d9a"
   },
   "func_8000C184": {
    "vram": 2147533188,
@@ -14925,7 +14934,7 @@
    "matched_by": "manual-063796ed87e64e45",
    "readable": false
   },
-  "func_8000C25C": {
+  "atan2Degrees": {
    "vram": 2147533404,
    "best_score": 1150,
    "best_by": "manual-725e1442acdf4c36"
@@ -14984,25 +14993,22 @@
   "func_8000D0B8": {
    "vram": 2147537080,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000D0B8.c"
+   "readable": false
   },
   "func_8000D104": {
    "vram": 2147537156,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000D104.c"
+   "readable": false
   },
-  "func_8000D144": {
+  "startScreenFade": {
    "vram": 2147537220,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8000D144.c"
+   "readable": false
   },
-  "func_8000D184": {
+  "drawScreenFadeOverlay": {
    "vram": 2147537284,
-   "best_score": 3255,
-   "best_by": "autopilot"
+   "matched_by": "manual-65997593a03a4e59",
+   "readable": true
   },
   "func_8000D550": {
    "vram": 2147538256,
@@ -15029,12 +15035,12 @@
    "matched_by": "manual-7503930c99e44a15",
    "readable": false
   },
-  "func_8000DEA8": {
+  "eventTimerUpdateSprite": {
    "vram": 2147540648,
    "matched_by": "manual-74d18d04c52c4f1d",
-   "readable": false
+   "readable": true
   },
-  "func_8000E04C": {
+  "loadEventTimerLabel": {
    "vram": 2147541068,
    "matched_by": "autopilot",
    "readable": false
@@ -15194,10 +15200,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8000FA24": {
+  "resetEventTimers": {
    "vram": 2147547684,
    "matched_by": "manual-b07e512b87274216",
-   "readable": false
+   "readable": true
   },
   "func_8000FBC0": {
    "vram": 2147548096,
@@ -15298,8 +15304,7 @@
   "func_8001028C": {
    "vram": 2147549836,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8001028C.c"
+   "readable": false
   },
   "func_800102B4": {
    "vram": 2147549876,
@@ -15319,8 +15324,7 @@
   "func_80010488": {
    "vram": 2147550344,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80010488.c"
+   "readable": false
   },
   "func_800104B0": {
    "vram": 2147550384,
@@ -15330,20 +15334,19 @@
   "func_80010574": {
    "vram": 2147550580,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80010574.c"
+   "readable": false
   },
   "func_8001059C": {
    "vram": 2147550620,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80010614": {
+  "eventTimerBeginEvent": {
    "vram": 2147550740,
    "matched_by": "manual-3529d81d8d5b49fe",
-   "readable": false
+   "readable": true
   },
-  "func_8001073C": {
+  "eventTimerWaitForFadeStart": {
    "vram": 2147551036,
    "matched_by": "autopilot",
    "readable": false
@@ -15483,13 +15486,12 @@
   "func_800112A8": {
    "vram": 2147553960,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800112A8.c"
+   "readable": false
   },
   "func_800112D0": {
    "vram": 2147554000,
-   "best_score": 990,
-   "best_by": "manual-0d449b2ac93d4d28"
+   "best_score": 320,
+   "best_by": "manual-f953e831304846e1"
   },
   "func_800114D0": {
    "vram": 2147554512,
@@ -15511,12 +15513,12 @@
    "best_score": 430,
    "best_by": "manual-9f9505732b184582"
   },
-  "func_800118C0": {
+  "applyEventPhaseDisplay": {
    "vram": 2147555520,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80011964": {
+  "eventTimerSetPhaseList": {
    "vram": 2147555684,
    "matched_by": "manual-fc212027b9df4e9b",
    "readable": false
@@ -15526,10 +15528,10 @@
    "matched_by": "manual-7aa871bef3b84885",
    "readable": true
   },
-  "func_80011BB0": {
+  "updateEventPhaseSelector": {
    "vram": 2147556272,
-   "best_score": 78,
-   "best_by": "manual-209e77b3cdf04fca"
+   "matched_by": "manual-66396322e8144368",
+   "readable": true
   },
   "func_80011D94": {
    "vram": 2147556756,
@@ -15566,10 +15568,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80012B78": {
+  "rankEventTimers": {
    "vram": 2147560312,
    "matched_by": "manual-3990966803b1473c",
-   "readable": false
+   "readable": true
   },
   "func_80012CD8": {
    "vram": 2147560664,
@@ -15587,7 +15589,7 @@
    "readable": false,
    "build": "src/main/func_80012DC4.c"
   },
-  "func_80012DF4": {
+  "setupMachineEventTimer": {
    "vram": 2147560948,
    "matched_by": "autopilot",
    "readable": false
@@ -15622,60 +15624,60 @@
    "best_score": 2545,
    "best_by": "manual-ba5c646978ab429a"
   },
-  "func_800135AC": {
+  "eventTimerSetupViewControl": {
    "vram": 2147562924,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80013730": {
+  "eventTimerSetupViewControl1": {
    "vram": 2147563312,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80013898": {
+  "setupEventViewControl": {
    "vram": 2147563672,
    "matched_by": "manual-4e1f9d22aa414ca1",
-   "readable": false
+   "readable": true
   },
-  "func_80013A00": {
+  "eventTimerSetupRepControl": {
    "vram": 2147564032,
    "matched_by": "manual-ea05de38239e44c5",
-   "readable": false
+   "readable": true
   },
-  "func_80013B54": {
+  "initReplayControl": {
    "vram": 2147564372,
    "matched_by": "manual-b3a7fa753894414b",
-   "readable": false
+   "readable": true
   },
-  "func_80013C8C": {
+  "eventTimerInitReplayControl": {
    "vram": 2147564684,
    "matched_by": "manual-77a5598dc95145cf",
-   "readable": false
+   "readable": true
   },
   "func_80013DC4": {
    "vram": 2147564996,
    "best_score": 12662,
    "best_by": "autopilot"
   },
-  "func_800141F0": {
+  "recordLapSplit": {
    "vram": 2147566064,
-   "best_score": 146,
-   "best_by": "manual-0a99ac99a7084474"
+   "best_score": 89,
+   "best_by": "manual-4e9972df463c40f8"
   },
-  "func_80014444": {
+  "eventTimerFindSlot": {
    "vram": 2147566660,
    "best_score": 1615,
    "best_by": "manual-ea757212abe14d2d"
   },
-  "func_80014524": {
+  "updateLapCounter": {
    "vram": 2147566884,
    "matched_by": "manual-574411ce3fc34b77",
-   "readable": false
+   "readable": true
   },
-  "func_80014660": {
+  "tickEventTimerLines": {
    "vram": 2147567200,
    "matched_by": "manual-a7bbc0e419144ee7",
-   "readable": false
+   "readable": true
   },
   "hudUpdateRaceTimeRow": {
    "vram": 2147567612,
@@ -15687,7 +15689,7 @@
    "matched_by": "manual-880051deda2b4016",
    "readable": true
   },
-  "func_80014D78": {
+  "drawLapTimeRows": {
    "vram": 2147569016,
    "matched_by": "manual-eb875541712b4b7d",
    "readable": false
@@ -15707,10 +15709,10 @@
    "matched_by": "manual-ebb15161660a4676",
    "readable": true
   },
-  "func_800153C0": {
+  "drawFuelRemainingHud": {
    "vram": 2147570624,
    "matched_by": "manual-1e4c28c38c87409d",
-   "readable": false
+   "readable": true
   },
   "func_80015504": {
    "vram": 2147570948,
@@ -15720,7 +15722,7 @@
   "updateEventCamera": {
    "vram": 2147571016,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80015698": {
    "vram": 2147571352,
@@ -15737,7 +15739,7 @@
    "best_score": 120,
    "best_by": "manual-e5c30623eb6648ff"
   },
-  "func_80015940": {
+  "eventTimerResetRaceState": {
    "vram": 2147572032,
    "matched_by": "autopilot",
    "readable": false
@@ -15747,20 +15749,20 @@
    "matched_by": "manual-5a3a9dc12eb74972",
    "readable": true
   },
-  "func_80015C50": {
+  "drawFinishBanner": {
    "vram": 2147572816,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80015C90": {
+  "updateFinishBanner": {
    "vram": 2147572880,
    "matched_by": "manual-cf6344571fad4b39",
-   "readable": false
+   "readable": true
   },
   "func_80015DB8": {
    "vram": 2147573176,
-   "best_score": 2,
-   "best_by": "manual-20a590840f454b34"
+   "matched_by": "manual-b6444db1bad342da",
+   "readable": false
   },
   "func_80016114": {
    "vram": 2147574036,
@@ -15792,7 +15794,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001653C": {
+  "eventTimerCheckpointHit": {
    "vram": 2147575100,
    "best_score": 45,
    "best_by": "manual-ba5dacfcbcde492b"
@@ -15820,8 +15822,8 @@
   },
   "func_80016C6C": {
    "vram": 2147576940,
-   "best_score": 1577,
-   "best_by": "manual-594f21269abf499c"
+   "best_score": 612,
+   "best_by": "manual-56bdcac8cd594ada"
   },
   "func_8001728C": {
    "vram": 2147578508,
@@ -15848,10 +15850,10 @@
    "matched_by": "manual-677a3d1f76134393",
    "readable": false
   },
-  "func_80017E78": {
+  "updateEventRankState": {
    "vram": 2147581560,
    "matched_by": "manual-0392fc10d7124d2e",
-   "readable": false
+   "readable": true
   },
   "func_80018020": {
    "vram": 2147581984,
@@ -15894,10 +15896,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001845C": {
+  "eventTimerRoundStep": {
    "vram": 2147583068,
    "matched_by": "manual-679eba526aac478b",
-   "readable": false
+   "readable": true
   },
   "func_800185C4": {
    "vram": 2147583428,
@@ -15937,14 +15939,14 @@
   "updateEventResultScreen": {
    "vram": 2147584452,
    "matched_by": "manual-a654f8b378294289",
-   "readable": false
+   "readable": true
   },
   "func_80018B90": {
    "vram": 2147584912,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80018BB0": {
+  "eventTimerCountdownDone": {
    "vram": 2147584944,
    "matched_by": "manual-d4b458d929ce4d06",
    "readable": false
@@ -15959,10 +15961,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80018D38": {
+  "eventTimerUpdate": {
    "vram": 2147585336,
    "matched_by": "manual-7913d0e0ce0d41e7",
-   "readable": false
+   "readable": true
   },
   "func_80018E98": {
    "vram": 2147585688,
@@ -15995,7 +15997,7 @@
    "best_score": 40,
    "best_by": "manual-29faa81bc6734c44"
   },
-  "func_800191EC": {
+  "eventTimerSetSplit": {
    "vram": 2147586540,
    "matched_by": "autopilot",
    "readable": false
@@ -16015,15 +16017,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800194EC": {
+  "updateEventTimerCheckpoint": {
    "vram": 2147587308,
-   "best_score": 42,
-   "best_by": "manual-8e31ecd1dccb4e1b"
+   "matched_by": "manual-45a74328fb254809",
+   "readable": true
   },
-  "func_80019990": {
+  "drawFinishScreen": {
    "vram": 2147588496,
    "matched_by": "claude-haiku-178",
-   "readable": false
+   "readable": true
   },
   "func_80019B48": {
    "vram": 2147588936,
@@ -16040,10 +16042,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80019D04": {
+  "updateEventTimerFrame": {
    "vram": 2147589380,
    "matched_by": "manual-99b9283f32de48dd",
-   "readable": false
+   "readable": true
   },
   "func_80019EB8": {
    "vram": 2147589816,
@@ -16081,10 +16083,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001A23C": {
+  "updateEventTimerLapCheck": {
    "vram": 2147590716,
    "matched_by": "manual-187d02dc2d16412f",
-   "readable": false
+   "readable": true
   },
   "func_8001A3C8": {
    "vram": 2147591112,
@@ -16141,10 +16143,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001AF4C": {
+  "updateEventTimerTarget": {
    "vram": 2147594060,
    "matched_by": "manual-24dc1e7fa5044617",
-   "readable": false
+   "readable": true
   },
   "hudTickRaceStatus": {
    "vram": 2147594384,
@@ -16166,20 +16168,20 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001B510": {
+  "eventTimerRaceTick": {
    "vram": 2147595536,
    "matched_by": "manual-bc6706e00bc941cf",
-   "readable": false
+   "readable": true
   },
   "func_8001B668": {
    "vram": 2147595880,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001B6BC": {
+  "eventTimerUpdateRaceState": {
    "vram": 2147595964,
    "matched_by": "manual-9330ac10a5a54092",
-   "readable": false
+   "readable": true
   },
   "func_8001B800": {
    "vram": 2147596288,
@@ -16221,10 +16223,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001C09C": {
+  "updateRaceLapState": {
    "vram": 2147598492,
    "matched_by": "manual-c249dad2b1654413",
-   "readable": false
+   "readable": true
   },
   "drawEventStatusHud": {
    "vram": 2147598940,
@@ -16251,10 +16253,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001C864": {
+  "eventTimerUpdateLap": {
    "vram": 2147600484,
    "matched_by": "manual-4091a98776994cae",
-   "readable": false
+   "readable": true
   },
   "func_8001CA20": {
    "vram": 2147600928,
@@ -16266,20 +16268,20 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001CAC0": {
+  "updateEventLapProgress": {
    "vram": 2147601088,
    "matched_by": "manual-b5d27961a5a04a39",
-   "readable": false
+   "readable": true
   },
   "func_8001CC50": {
    "vram": 2147601488,
    "matched_by": "manual-1e31cdd4f0934583",
    "readable": false
   },
-  "func_8001CD00": {
+  "eventTimerInitResult": {
    "vram": 2147601664,
    "matched_by": "manual-2549e9ae564b4410",
-   "readable": false
+   "readable": true
   },
   "func_8001CE30": {
    "vram": 2147601968,
@@ -16331,10 +16333,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8001D90C": {
+  "updateEventTargetLap": {
    "vram": 2147604748,
    "matched_by": "manual-54113db46f794923",
-   "readable": false
+   "readable": true
   },
   "func_8001DA78": {
    "vram": 2147605112,
@@ -16399,8 +16401,8 @@
   },
   "func_8001F5C8": {
    "vram": 2147612104,
-   "best_score": 6325,
-   "best_by": "autopilot"
+   "best_score": 2148,
+   "best_by": "manual-e52b4eda95764dbb"
   },
   "func_8001FAD4": {
    "vram": 2147613396,
@@ -16414,8 +16416,8 @@
   },
   "func_8001FC68": {
    "vram": 2147613800,
-   "best_score": 230,
-   "best_by": "manual-a348eca5d895453f"
+   "best_score": 205,
+   "best_by": "manual-33f6e95a59604a62"
   },
   "func_8001FE34": {
    "vram": 2147614260,
@@ -16486,18 +16488,17 @@
   "func_80020808": {
    "vram": 2147616776,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80020808.c"
+   "readable": false
   },
   "func_80020830": {
    "vram": 2147616816,
    "matched_by": "manual-e63d8429acea48f1",
    "readable": false
   },
-  "func_80020938": {
+  "updateEventTimerAngle": {
    "vram": 2147617080,
    "matched_by": "manual-10fd66abbecf4608",
-   "readable": false
+   "readable": true
   },
   "func_80020A88": {
    "vram": 2147617416,
@@ -16514,10 +16515,10 @@
    "matched_by": "manual-37550d6787b140a4",
    "readable": false
   },
-  "func_80020CF4": {
+  "updateEventTimerDigits": {
    "vram": 2147618036,
    "matched_by": "manual-baa2be6759a249dd",
-   "readable": false
+   "readable": true
   },
   "func_80020EA4": {
    "vram": 2147618468,
@@ -16552,7 +16553,7 @@
   "formatTimeMs": {
    "vram": 2147620992,
    "matched_by": "manual-1875e617021540c5",
-   "readable": false
+   "readable": true
   },
   "formatRaceTime": {
    "vram": 2147621464,
@@ -16602,23 +16603,22 @@
   "func_80022098": {
    "vram": 2147623064,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80022098.c"
+   "readable": false
   },
   "func_800220C0": {
    "vram": 2147623104,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80022174": {
+  "setupEventTimerDisplay": {
    "vram": 2147623284,
    "matched_by": "manual-cb87d68c57a1464e",
-   "readable": false
+   "readable": true
   },
-  "func_800222B0": {
+  "updateEventTimerScreenPos": {
    "vram": 2147623600,
    "matched_by": "manual-113b2cb068a748b5",
-   "readable": false
+   "readable": true
   },
   "func_800223E0": {
    "vram": 2147623904,
@@ -16628,8 +16628,7 @@
   "func_8002243C": {
    "vram": 2147623996,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8002243C.c"
+   "readable": false
   },
   "func_80022464": {
    "vram": 2147624036,
@@ -16674,7 +16673,7 @@
   "eventTimerLabelUpdate": {
    "vram": 2147624968,
    "matched_by": "manual-7d46fa33f46c4fc5",
-   "readable": false
+   "readable": true
   },
   "func_800229D4": {
    "vram": 2147625428,
@@ -16686,10 +16685,10 @@
    "matched_by": "manual-d6d6d3beb8ef41dd",
    "readable": false
   },
-  "func_80022C80": {
+  "eventTimerEndCardTick": {
    "vram": 2147626112,
    "matched_by": "claude-haiku-178",
-   "readable": false
+   "readable": true
   },
   "lapSignUpdate": {
    "vram": 2147626444,
@@ -16721,20 +16720,20 @@
    "matched_by": "manual-d2cc0683fb6d49b1",
    "readable": false
   },
-  "func_80023410": {
+  "eventTimerSetupLayout": {
    "vram": 2147628048,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80023584": {
+  "eventTimerCheckTimeout": {
    "vram": 2147628420,
    "matched_by": "manual-825dc8e796ec4183",
-   "readable": false
+   "readable": true
   },
-  "func_800236FC": {
+  "eventTimerUpdateCountdown": {
    "vram": 2147628796,
    "matched_by": "manual-b0e2419d4bad4ebf",
-   "readable": false
+   "readable": true
   },
   "func_80023884": {
    "vram": 2147629188,
@@ -16751,10 +16750,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_800239F0": {
+  "updateEventLabelBlink": {
    "vram": 2147629552,
    "matched_by": "manual-cf3f441490884de7",
-   "readable": false
+   "readable": true
   },
   "func_80023B4C": {
    "vram": 2147629900,
@@ -16776,25 +16775,25 @@
    "matched_by": "manual-c6043ef756984178",
    "readable": false
   },
-  "func_80023CF4": {
+  "eventTimerSetupCarNavi": {
    "vram": 2147630324,
    "matched_by": "claude-haiku-179",
-   "readable": false
+   "readable": true
   },
   "trackEventCheckpoint": {
    "vram": 2147630728,
    "matched_by": "manual-5364900b591243f4",
    "readable": true
   },
-  "func_8002428C": {
+  "eventTimerInitNaviSign": {
    "vram": 2147631756,
    "matched_by": "claude-haiku-178",
-   "readable": false
+   "readable": true
   },
-  "func_800243B4": {
+  "updateNaviSignTimer": {
    "vram": 2147632052,
    "matched_by": "manual-518442757d214ea0",
-   "readable": false
+   "readable": true
   },
   "func_800244E8": {
    "vram": 2147632360,
@@ -16804,8 +16803,7 @@
   "func_80024544": {
    "vram": 2147632452,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80024544.c"
+   "readable": false
   },
   "func_8002456C": {
    "vram": 2147632492,
@@ -16817,25 +16815,25 @@
    "matched_by": "manual-13eafc230bc4426a",
    "readable": false
   },
-  "func_800246B4": {
+  "eventTimerSyncDisplay": {
    "vram": 2147632820,
    "matched_by": "manual-792257d88d3e41ca",
-   "readable": false
+   "readable": true
   },
-  "func_800247FC": {
+  "initEventBackground": {
    "vram": 2147633148,
    "matched_by": "manual-b54925d0cfcd4727",
-   "readable": false
+   "readable": true
   },
-  "func_80024944": {
+  "eventTimerSyncTarget": {
    "vram": 2147633476,
    "matched_by": "manual-b792ea7b503b4a5e",
-   "readable": false
+   "readable": true
   },
-  "func_80024AAC": {
+  "setupEventDemoBackground": {
    "vram": 2147633836,
    "matched_by": "manual-9d7504497e3e4708",
-   "readable": false
+   "readable": true
   },
   "setupEventLabels": {
    "vram": 2147634132,
@@ -16863,10 +16861,10 @@
    "readable": false,
    "build": "src/main/func_80025340.c"
   },
-  "func_800253B4": {
+  "buildTrackHeadings": {
    "vram": 2147636148,
    "matched_by": "manual-9d8711d030dc446f",
-   "readable": false
+   "readable": true
   },
   "func_80025530": {
    "vram": 2147636528,
@@ -16884,22 +16882,20 @@
    "readable": false,
    "build": "src/main/func_80025968.c"
   },
-  "func_800259FC": {
+  "acquireTrackSegment": {
    "vram": 2147637756,
    "matched_by": "manual-f5345edbb2604be6",
-   "readable": false,
-   "build": "src/main/func_800259FC.c"
+   "readable": false
   },
-  "func_80025AC8": {
+  "releaseTrackSegment": {
    "vram": 2147637960,
    "matched_by": "claude-haiku-178",
-   "readable": false,
-   "build": "src/main/func_80025AC8.c"
+   "readable": false
   },
   "updateTrackNeighbors": {
    "vram": 2147638072,
    "matched_by": "manual-1ac55cb4a0a94d68",
-   "readable": false
+   "readable": true
   },
   "func_80025D00": {
    "vram": 2147638528,
@@ -16909,14 +16905,12 @@
   "func_80025E44": {
    "vram": 2147638852,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80025E44.c"
+   "readable": false
   },
-  "func_80025EA8": {
+  "eventTimerSelectTrack": {
    "vram": 2147638952,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80025EA8.c"
+   "readable": false
   },
   "func_80025EF0": {
    "vram": 2147639024,
@@ -16946,13 +16940,13 @@
   },
   "func_80026DEC": {
    "vram": 2147642860,
-   "best_score": 19259,
-   "best_by": "autopilot"
+   "best_score": 6420,
+   "best_by": "manual-4bc4820bdb864655"
   },
-  "func_80027534": {
+  "updateEventTimerSlot": {
    "vram": 2147644724,
    "matched_by": "manual-d9a83f2de4b54610",
-   "readable": false
+   "readable": true
   },
   "func_800276E4": {
    "vram": 2147645156,
@@ -16964,10 +16958,10 @@
    "best_score": 130,
    "best_by": "manual-1185085cc2044062"
   },
-  "func_800282A8": {
+  "updateEventTimerMotion": {
    "vram": 2147648168,
    "matched_by": "manual-78a8e6fb933f42ce",
-   "readable": false
+   "readable": true
   },
   "func_8002840C": {
    "vram": 2147648524,
@@ -16989,10 +16983,10 @@
    "best_score": 160,
    "best_by": "manual-0169f30fbe244a4d"
   },
-  "func_80028894": {
+  "setupEventTimerPath": {
    "vram": 2147649684,
    "matched_by": "manual-81119fc516594b02",
-   "readable": false
+   "readable": true
   },
   "func_80028A2C": {
    "vram": 2147650092,
@@ -17021,8 +17015,8 @@
   },
   "func_800290CC": {
    "vram": 2147651788,
-   "best_score": 1431,
-   "best_by": "manual-072bfcecc1714812"
+   "best_score": 302,
+   "best_by": "manual-eb166fb36f64477e"
   },
   "func_80029474": {
    "vram": 2147652724,
@@ -17045,10 +17039,10 @@
    "best_score": 7,
    "best_by": "manual-08af62e9e1254428"
   },
-  "func_80029A4C": {
+  "advanceTimerPathEntry": {
    "vram": 2147654220,
    "matched_by": "manual-53e71fe29a4b4a88",
-   "readable": false
+   "readable": true
   },
   "func_80029BBC": {
    "vram": 2147654588,
@@ -17070,10 +17064,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80029F8C": {
+  "eventTimerPlaceObject": {
    "vram": 2147655564,
    "matched_by": "manual-26a0ebd3fdb3427d",
-   "readable": false
+   "readable": true
   },
   "func_8002A0CC": {
    "vram": 2147655884,
@@ -17082,18 +17076,18 @@
   },
   "func_8002A158": {
    "vram": 2147656024,
-   "best_score": 4,
-   "best_by": "manual-d6195e71f9954407"
+   "matched_by": "manual-c35b5d62cb0a4b27",
+   "readable": false
   },
   "func_8002A26C": {
    "vram": 2147656300,
    "matched_by": "claude-haiku-179",
    "readable": false
   },
-  "func_8002A370": {
+  "eventTimerUpdatePathEntry": {
    "vram": 2147656560,
    "matched_by": "manual-f209a0554a004199",
-   "readable": false
+   "readable": true
   },
   "func_8002A4B8": {
    "vram": 2147656888,
@@ -17105,10 +17099,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8002A654": {
+  "eventTimerStartPath": {
    "vram": 2147657300,
    "matched_by": "manual-4ebac7b11b3c4636",
-   "readable": false
+   "readable": true
   },
   "func_8002A7EC": {
    "vram": 2147657708,
@@ -17140,10 +17134,10 @@
    "matched_by": "manual-e457d0b4862a4bc3",
    "readable": true
   },
-  "func_8002ADB8": {
+  "startEventTimerPath": {
    "vram": 2147659192,
    "matched_by": "manual-97122d0b625f4594",
-   "readable": false
+   "readable": true
   },
   "advanceTimerTraversal": {
    "vram": 2147659592,
@@ -17185,10 +17179,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8002BC08": {
+  "updateEventTimerDisplay": {
    "vram": 2147662856,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8002BD54": {
    "vram": 2147663188,
@@ -17277,13 +17271,13 @@
   },
   "func_8002C998": {
    "vram": 2147666328,
-   "best_score": 2294,
-   "best_by": "manual-9287c03818a54018"
+   "best_score": 1004,
+   "best_by": "autopilot"
   },
-  "func_8002CC1C": {
+  "eventTimerInitCar": {
    "vram": 2147666972,
    "matched_by": "manual-c0a8b2f2bd2c4c16",
-   "readable": false
+   "readable": true
   },
   "func_8002CDDC": {
    "vram": 2147667420,
@@ -17340,10 +17334,10 @@
    "best_score": 75,
    "best_by": "manual-a0176cfc33a24dc8"
   },
-  "func_8002D4D0": {
+  "initEndDemoCar": {
    "vram": 2147669200,
    "matched_by": "manual-b47155fd389d482d",
-   "readable": false
+   "readable": true
   },
   "func_8002D698": {
    "vram": 2147669656,
@@ -17386,10 +17380,10 @@
    "matched_by": "manual-9155f9ea3ed442e2",
    "readable": false
   },
-  "func_8002DDF0": {
+  "cosineRampValue": {
    "vram": 2147671536,
    "matched_by": "manual-b00eb76c50f346d3",
-   "readable": false
+   "readable": true
   },
   "scaleOverDivisor": {
    "vram": 2147671840,
@@ -17447,13 +17441,12 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8002F96C": {
+  "angleToForwardOffset": {
    "vram": 2147678572,
    "matched_by": "manual-7113a9dc1747446f",
-   "readable": false,
-   "build": "src/main/func_8002F96C.c"
+   "readable": true
   },
-  "func_8002FAB4": {
+  "headingToVector": {
    "vram": 2147678900,
    "matched_by": "manual-6d39d065c1a84c7a",
    "readable": false
@@ -17470,8 +17463,8 @@
   },
   "func_8002FC80": {
    "vram": 2147679360,
-   "best_score": 185,
-   "best_by": "manual-6b14b6f6dd804c09"
+   "best_score": 170,
+   "best_by": "manual-5e396c63af8d4334"
   },
   "func_8002FE10": {
    "vram": 2147679760,
@@ -17531,11 +17524,10 @@
    "readable": false,
    "build": "src/main/func_800301C4.c"
   },
-  "func_800301D0": {
+  "blendWeight": {
    "vram": 2147680720,
    "matched_by": "manual-a992ccf951a7432c",
-   "readable": false,
-   "build": "src/main/func_800301D0.c"
+   "readable": false
   },
   "func_8003028C": {
    "vram": 2147680908,
@@ -17543,15 +17535,15 @@
    "readable": false,
    "build": "src/main/func_8003028C.c"
   },
-  "func_800302A4": {
+  "updateBlendedOutput": {
    "vram": 2147680932,
    "matched_by": "manual-a89693b1af2b4401",
-   "readable": false
+   "readable": true
   },
-  "func_800303FC": {
+  "updateSmoothedOutput": {
    "vram": 2147681276,
    "matched_by": "manual-08529d6d6d174e56",
-   "readable": false
+   "readable": true
   },
   "func_8003054C": {
    "vram": 2147681612,
@@ -17615,17 +17607,15 @@
    "matched_by": "manual-82cdf7c1ab13475a",
    "readable": false
   },
-  "func_8003179C": {
+  "transformVec4ByMat4": {
    "vram": 2147686300,
    "matched_by": "manual-fcf3b197b1774a69",
-   "readable": false,
-   "build": "src/main/func_8003179C.c"
+   "readable": true
   },
-  "func_80031948": {
+  "multiplyMat4": {
    "vram": 2147686728,
    "matched_by": "manual-3fdd57c420f7437c",
-   "readable": false,
-   "build": "src/main/func_80031948.c"
+   "readable": true
   },
   "func_80031ACC": {
    "vram": 2147687116,
@@ -17648,21 +17638,20 @@
    "matched_by": "manual-ceb39910be1f4268",
    "readable": false
   },
-  "func_80031BD4": {
+  "updateEventActor": {
    "vram": 2147687380,
    "matched_by": "manual-72d6769a2b6c481d",
-   "readable": false
+   "readable": true
   },
-  "func_80031D48": {
+  "scaleByLevel": {
    "vram": 2147687752,
    "matched_by": "manual-08db040cfb6a4d0d",
-   "readable": false,
-   "build": "src/main/func_80031D48.c"
+   "readable": true
   },
-  "func_80031EC4": {
+  "ratioToLevel": {
    "vram": 2147688132,
    "matched_by": "manual-28564ea20a2e4af4",
-   "readable": false
+   "readable": true
   },
   "func_8003208C": {
    "vram": 2147688588,
@@ -17672,13 +17661,12 @@
   "func_80032178": {
    "vram": 2147688824,
    "matched_by": "manual-831e8a7e1a8840c9",
-   "readable": false,
-   "build": "src/main/func_80032178.c"
+   "readable": false
   },
-  "func_800321C8": {
+  "setEventActorSpeed": {
    "vram": 2147688904,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8003230C": {
    "vram": 2147689228,
@@ -17688,18 +17676,17 @@
   "func_80032338": {
    "vram": 2147689272,
    "matched_by": "manual-5343f5c3efed4998",
-   "readable": false,
-   "build": "src/main/func_80032338.c"
+   "readable": false
   },
-  "func_8003243C": {
+  "eventTimerSetJitter": {
    "vram": 2147689532,
    "matched_by": "manual-e820b9e1e8b34902",
-   "readable": false
+   "readable": true
   },
   "syncEventTimerFromActor": {
    "vram": 2147689880,
    "matched_by": "manual-762d2343837341f9",
-   "readable": false
+   "readable": true
   },
   "buildEventTimerMatrix": {
    "vram": 2147690220,
@@ -17748,10 +17735,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80033530": {
+  "slewTowardTarget": {
    "vram": 2147693872,
-   "best_score": 495,
-   "best_by": "manual-64cae1b827c94475"
+   "best_score": 490,
+   "best_by": "manual-5f6d3d9304074d56"
   },
   "func_80033794": {
    "vram": 2147694484,
@@ -17824,7 +17811,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80034A7C": {
+  "updateTargetByKind": {
    "vram": 2147699324,
    "matched_by": "manual-ced4df115a064bc6",
    "readable": false
@@ -17854,10 +17841,10 @@
    "matched_by": "claude-haiku-179",
    "readable": true
   },
-  "func_8003542C": {
+  "saveEventRecord": {
    "vram": 2147701804,
    "matched_by": "manual-8c8d8b137fb34dca",
-   "readable": false
+   "readable": true
   },
   "func_800355E4": {
    "vram": 2147702244,
@@ -17921,20 +17908,20 @@
    "readable": false,
    "build": "src/main/func_800363FC.c"
   },
-  "func_80036404": {
+  "updateEventTimerPose": {
    "vram": 2147705860,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8003654C": {
    "vram": 2147706188,
    "matched_by": "manual-df5587b6e3a74ab4",
    "readable": false
   },
-  "func_800365E0": {
+  "eventTimerSpawnMarker": {
    "vram": 2147706336,
    "matched_by": "manual-148a6d0be3344bac",
-   "readable": false
+   "readable": true
   },
   "func_800367A8": {
    "vram": 2147706792,
@@ -18042,8 +18029,8 @@
   },
   "calcMotionInput": {
    "vram": 2147710180,
-   "best_score": 2,
-   "best_by": "manual-94e64b9218c14dde"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_80037594": {
    "vram": 2147710356,
@@ -18069,15 +18056,15 @@
    "readable": false,
    "build": "src/main/func_80037664.c"
   },
-  "func_80037680": {
+  "initEventTimerShadow": {
    "vram": 2147710592,
    "matched_by": "manual-1e8d5e1c308445dc",
-   "readable": false
+   "readable": true
   },
-  "func_800377C0": {
+  "updateEventTimerShadow": {
    "vram": 2147710912,
    "matched_by": "manual-f761b901ae234ab3",
-   "readable": false
+   "readable": true
   },
   "func_80037950": {
    "vram": 2147711312,
@@ -18089,10 +18076,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80037AC0": {
+  "setupEventTimerBody": {
    "vram": 2147711680,
    "matched_by": "manual-42c7ff97fd82415f",
-   "readable": false
+   "readable": true
   },
   "updateEventTimerSelection": {
    "vram": 2147712088,
@@ -18104,10 +18091,10 @@
    "matched_by": "manual-e28d2f63461b4e82",
    "readable": false
   },
-  "func_80037F1C": {
+  "initTimerCarFromTarget": {
    "vram": 2147712796,
    "matched_by": "manual-1a526234a9b2458d",
-   "readable": false
+   "readable": true
   },
   "func_800380A0": {
    "vram": 2147713184,
@@ -18119,10 +18106,10 @@
    "matched_by": "claude-haiku-178",
    "readable": false
   },
-  "func_800381F4": {
+  "updateRumbleState": {
    "vram": 2147713524,
    "matched_by": "manual-b062a81a10184f7d",
-   "readable": false
+   "readable": true
   },
   "func_8003837C": {
    "vram": 2147713916,
@@ -18149,15 +18136,15 @@
    "best_score": 255,
    "best_by": "manual-508a417c7a0d4d57"
   },
-  "func_80038FC0": {
+  "findClearCameraHeading": {
    "vram": 2147717056,
-   "best_score": 38,
-   "best_by": "manual-fd79e8d6cb2447b1"
+   "matched_by": "manual-cb297ef060b94481",
+   "readable": true
   },
-  "func_80039510": {
+  "findClearCameraHeadingBehind": {
    "vram": 2147718416,
-   "best_score": 356,
-   "best_by": "manual-badb944d83d74040"
+   "matched_by": "manual-bec43af5b5154b48",
+   "readable": false
   },
   "func_80039AA4": {
    "vram": 2147719844,
@@ -18167,7 +18154,7 @@
   "steerTowardReference": {
    "vram": 2147722236,
    "matched_by": "manual-a862d57df93e40ca",
-   "readable": false
+   "readable": true
   },
   "func_8003A5C0": {
    "vram": 2147722688,
@@ -18181,20 +18168,20 @@
    "readable": false,
    "build": "src/main/func_8003A610.c"
   },
-  "func_8003A6D8": {
+  "segmentsIntersectXZ": {
    "vram": 2147722968,
    "best_score": 3060,
    "best_by": "manual-0278d8fa93e64ebd"
   },
-  "func_8003A8B8": {
+  "getCrossingEdgeMask": {
    "vram": 2147723448,
    "matched_by": "manual-150229ea3768496c",
-   "readable": false
+   "readable": true
   },
   "applyHeadingImpulse": {
    "vram": 2147723884,
    "matched_by": "manual-c1b693d962b34bf1",
-   "readable": false
+   "readable": true
   },
   "integrateActorMotion": {
    "vram": 2147724324,
@@ -18257,10 +18244,10 @@
    "matched_by": "manual-50707929f8b94025",
    "readable": true
   },
-  "func_8003CABC": {
+  "resetPositionState": {
    "vram": 2147732156,
    "matched_by": "manual-165899f2b7a543c2",
-   "readable": false
+   "readable": true
   },
   "func_8003CC34": {
    "vram": 2147732532,
@@ -18288,10 +18275,10 @@
    "readable": false,
    "build": "src/main/func_8003D600.c"
   },
-  "func_8003D6AC": {
+  "resetSceneGroup": {
    "vram": 2147735212,
    "matched_by": "manual-97e0ec00fe654eab",
-   "readable": false
+   "readable": true
   },
   "initEventTimerActor": {
    "vram": 2147735628,
@@ -18508,25 +18495,25 @@
    "best_score": 40,
    "best_by": "manual-995db4ba92a14482"
   },
-  "func_80040288": {
+  "eventTimerAimAtTarget": {
    "vram": 2147746440,
    "matched_by": "manual-2ee248666f5a4c5f",
-   "readable": false
+   "readable": true
   },
-  "func_8004040C": {
+  "updateEventTimerFromTarget": {
    "vram": 2147746828,
-   "best_score": 400,
-   "best_by": "manual-656987ba950747b8"
+   "matched_by": "manual-910faf984a4f47db",
+   "readable": true
   },
   "func_80040560": {
    "vram": 2147747168,
    "matched_by": "manual-58babf1223ab4a8d",
    "readable": false
   },
-  "func_8004067C": {
+  "updateEventTimerFall": {
    "vram": 2147747452,
    "matched_by": "manual-4a7c5d81c0004970",
-   "readable": false
+   "readable": true
   },
   "func_80040844": {
    "vram": 2147747908,
@@ -18543,10 +18530,10 @@
    "best_score": 1355,
    "best_by": "manual-0faffbdcdb8c48e7"
   },
-  "func_80040C10": {
+  "updateEventTimerFollower": {
    "vram": 2147748880,
    "matched_by": "manual-5c1570d2c7534d7f",
-   "readable": false
+   "readable": true
   },
   "func_80040DBC": {
    "vram": 2147749308,
@@ -18563,10 +18550,10 @@
    "matched_by": "manual-b7595084e1704a3d",
    "readable": true
   },
-  "func_80041360": {
+  "eventTimerUpdatePoint": {
    "vram": 2147750752,
    "matched_by": "manual-ba2a86bd677a450e",
-   "readable": false
+   "readable": true
   },
   "func_800414AC": {
    "vram": 2147751084,
@@ -18588,11 +18575,10 @@
    "best_score": 467,
    "best_by": "manual-83486c1f899e4619"
   },
-  "func_80041ACC": {
+  "transformEventTimerPoint": {
    "vram": 2147752652,
    "matched_by": "manual-28156a978b5b47f4",
-   "readable": false,
-   "build": "src/main/func_80041ACC.c"
+   "readable": false
   },
   "func_80041B7C": {
    "vram": 2147752828,
@@ -18621,13 +18607,12 @@
    "readable": false,
    "build": "src/main/func_80042118.c"
   },
-  "func_800421E4": {
+  "eventTimerLoadAssetSet": {
    "vram": 2147754468,
    "matched_by": "manual-672f69f9fdbf4c80",
-   "readable": false,
-   "build": "src/main/func_800421E4.c"
+   "readable": false
   },
-  "func_800422F8": {
+  "eventTimerStartMusic": {
    "vram": 2147754744,
    "matched_by": "manual-40ca0080e9ca42a5",
    "readable": false
@@ -18640,8 +18625,8 @@
   },
   "sfxStart": {
    "vram": 2147755136,
-   "best_score": 57,
-   "best_by": "manual-e910d52b1cd34136"
+   "matched_by": "manual-5fd0d99e679d4ab6",
+   "readable": true
   },
   "func_80042780": {
    "vram": 2147755904,
@@ -18659,7 +18644,7 @@
    "best_score": 746,
    "best_by": "autopilot"
   },
-  "func_80042A88": {
+  "resetSfxState": {
    "vram": 2147756680,
    "best_score": 190,
    "best_by": "manual-930379ebf4a14e2c"
@@ -18672,8 +18657,7 @@
   "func_80042BAC": {
    "vram": 2147756972,
    "matched_by": "manual-0e6807045dc94e80",
-   "readable": false,
-   "build": "src/main/func_80042BAC.c"
+   "readable": false
   },
   "func_80042CCC": {
    "vram": 2147757260,
@@ -18686,11 +18670,10 @@
    "readable": false,
    "build": "src/main/func_80043044.c"
   },
-  "func_800430C4": {
+  "resetEventTimerSlots": {
    "vram": 2147758276,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_800430C4.c"
+   "readable": false
   },
   "func_80043114": {
    "vram": 2147758356,
@@ -18737,25 +18720,23 @@
   },
   "func_800435D4": {
    "vram": 2147759572,
-   "best_score": 35,
-   "best_by": "manual-535db136b5434858"
+   "matched_by": "manual-e50e782547ba412f",
+   "readable": false
   },
   "func_80043650": {
    "vram": 2147759696,
    "best_score": 1110,
    "best_by": "autopilot"
   },
-  "func_800437F0": {
+  "updateSfxSlot": {
    "vram": 2147760112,
    "matched_by": "manual-b637431de281401d",
-   "readable": false,
-   "build": "src/main/func_800437F0.c"
+   "readable": true
   },
-  "func_80043990": {
+  "rumbleThread": {
    "vram": 2147760528,
    "matched_by": "manual-6a719c533da14c00",
-   "readable": false,
-   "build": "src/main/func_80043990.c"
+   "readable": true
   },
   "func_80043B40": {
    "vram": 2147760960,
@@ -18774,21 +18755,20 @@
    "readable": false,
    "build": "src/main/func_80043BD0.c"
   },
-  "func_80043BFC": {
+  "setRumbleMotor": {
    "vram": 2147761148,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80043BFC.c"
+   "readable": false
   },
   "func_80043CB4": {
    "vram": 2147761332,
    "best_score": 145,
    "best_by": "manual-7329240271474da9"
   },
-  "func_80043EBC": {
+  "updateRumbleSlot": {
    "vram": 2147761852,
    "matched_by": "manual-c57ab6fd93464331",
-   "readable": false
+   "readable": true
   },
   "func_80044018": {
    "vram": 2147762200,
@@ -18808,8 +18788,7 @@
   "func_80044424": {
    "vram": 2147763236,
    "matched_by": "manual-033b574a4bd84105",
-   "readable": false,
-   "build": "src/main/func_80044424.c"
+   "readable": false
   },
   "initControllerPakSlot": {
    "vram": 2147763324,
@@ -18825,26 +18804,22 @@
   "func_800446B0": {
    "vram": 2147763888,
    "matched_by": "manual-606e18e27a3a4f89",
-   "readable": false,
-   "build": "src/main/func_800446B0.c"
+   "readable": false
   },
   "func_80044734": {
    "vram": 2147764020,
    "matched_by": "manual-826b56dd4b8c4661",
-   "readable": false,
-   "build": "src/main/func_80044734.c"
+   "readable": false
   },
   "func_800447CC": {
    "vram": 2147764172,
    "matched_by": "manual-d89ca3badfe146cf",
-   "readable": false,
-   "build": "src/main/func_800447CC.c"
+   "readable": false
   },
   "func_80044828": {
    "vram": 2147764264,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/main/func_80044828.c"
+   "readable": false
   },
   "func_800448F0": {
    "vram": 2147764464,
@@ -19105,10 +19080,10 @@
    "matched_by": "manual-5fbd12b787a142ca",
    "readable": false
   },
-  "func_800457A8": {
+  "audioAllocChannel": {
    "vram": 2147768232,
    "matched_by": "manual-7b2cf2d2ac224909",
-   "readable": false
+   "readable": true
   },
   "func_80045924": {
    "vram": 2147768612,
@@ -19223,13 +19198,12 @@
   "exp2Approx": {
    "vram": 2147773936,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/exp2Approx.c"
+   "readable": true
   },
-  "func_80046F78": {
+  "relocateSampleBank": {
    "vram": 2147774328,
    "matched_by": "manual-4611b1cf079249f1",
-   "readable": false
+   "readable": true
   },
   "musRandomRange": {
    "vram": 2147774664,
@@ -19242,10 +19216,10 @@
    "best_score": 700,
    "best_by": "autopilot"
   },
-  "func_800472B4": {
+  "allocAudioVoice": {
    "vram": 2147775156,
    "matched_by": "manual-769d50ab3bc341d2",
-   "readable": false
+   "readable": true
   },
   "func_80047414": {
    "vram": 2147775508,
@@ -19261,18 +19235,18 @@
   },
   "func_800474F0": {
    "vram": 2147775728,
-   "best_score": 8225,
-   "best_by": "autopilot"
+   "matched_by": "manual-fa02384d2c1c45f5",
+   "readable": false
   },
   "audioPollMessages": {
    "vram": 2147776716,
    "matched_by": "manual-a7ff1cd698ef4f2b",
    "readable": true
   },
-  "func_80047B20": {
+  "queueAudioFrameTask": {
    "vram": 2147777312,
    "matched_by": "manual-af94884e3a2d4f9a",
-   "readable": false
+   "readable": true
   },
   "func_80047CE0": {
    "vram": 2147777760,
@@ -19280,22 +19254,20 @@
    "readable": false,
    "build": "src/main/func_80047CE0.c"
   },
-  "func_80047D20": {
+  "audioDmaGetBuffer": {
    "vram": 2147777824,
    "matched_by": "manual-9e163169effc48f6",
-   "readable": false
+   "readable": true
   },
   "initAudioDmaList": {
    "vram": 2147778244,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/initAudioDmaList.c"
+   "readable": false
   },
   "func_80047EFC": {
    "vram": 2147778300,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_80047EFC.c"
+   "readable": false
   },
   "osInitialize": {
    "vram": 2147778592,
@@ -19410,7 +19382,7 @@
    "best_score": 20,
    "best_by": "autopilot"
   },
-  "func_80048FB0": {
+  "eepromWriteBlocks": {
    "vram": 2147782576,
    "matched_by": "manual-a5cdd3b9a83743ec",
    "readable": false
@@ -19470,7 +19442,7 @@
   "osMotorStart": {
    "vram": 2147790824,
    "matched_by": "manual-1dc9b0da49f242c9",
-   "readable": false
+   "readable": true
   },
   "_MakeMotorData": {
    "vram": 2147791188,
@@ -19480,8 +19452,7 @@
   "osMotorInit": {
    "vram": 2147791568,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/main/osMotorInit.c"
+   "readable": true
   },
   "func_8004B4A0": {
    "vram": 2147792032,
@@ -19690,14 +19661,12 @@
   "spResetRenderState": {
    "vram": 2147809520,
    "matched_by": "claude-haiku-178",
-   "readable": false,
-   "build": "src/main/spResetRenderState.c"
+   "readable": true
   },
   "func_8004FA1C": {
    "vram": 2147809820,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/func_8004FA1C.c"
+   "readable": false
   },
   "func_8004FA40": {
    "vram": 2147809856,
@@ -19740,12 +19709,12 @@
   "sinRadians": {
    "vram": 2147810624,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "cosRadians": {
    "vram": 2147811072,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80050070": {
    "vram": 2147811440,
@@ -19817,8 +19786,7 @@
   "osAiSetFrequency": {
    "vram": 2147814032,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/osAiSetFrequency.c"
+   "readable": true
   },
   "alUnlink": {
    "vram": 2147814384,
@@ -20069,14 +20037,12 @@
   "__osPackRamReadData": {
    "vram": 2147833308,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osPackRamReadData.c"
+   "readable": true
   },
   "__osPackRamWriteData": {
    "vram": 2147834196,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/__osPackRamWriteData.c"
+   "readable": true
   },
   "__osPfsRequestData": {
    "vram": 2147834992,
@@ -20301,8 +20267,7 @@
   "envMixerCalcRate": {
    "vram": 2147849812,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/main/envMixerCalcRate.c"
+   "readable": true
   },
   "envmixerPullFilter": {
    "vram": 2147850276,
@@ -20526,10 +20491,10 @@
    "matched_by": "manual-a3d141ec6b49408b",
    "readable": false
   },
-  "func_801A3078": {
+  "updateEventSelectMenu": {
    "vram": 2149199992,
    "matched_by": "manual-2dbbd99fd5244fd4",
-   "readable": false
+   "readable": true
   },
   "func_801A31B4": {
    "vram": 2149200308,
@@ -20591,10 +20556,10 @@
    "matched_by": "manual-a3d141ec6b49408b",
    "readable": false
   },
-  "func_801A39B8": {
+  "updateEventYesNoMenu": {
    "vram": 2149202360,
    "matched_by": "manual-278b94f9961b4775",
-   "readable": false
+   "readable": true
   },
   "func_801A3AEC": {
    "vram": 2149202668,
@@ -20651,10 +20616,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_801A4218": {
+  "updateEventChoiceMenu": {
    "vram": 2149204504,
    "matched_by": "manual-bcaffeaed94a4dff",
-   "readable": false
+   "readable": true
   },
   "func_801A4360": {
    "vram": 2149204832,
@@ -20686,26 +20651,25 @@
    "matched_by": "manual-a3d141ec6b49408b",
    "readable": false
   },
-  "func_801A4680": {
+  "updateEventMenuChoice": {
    "vram": 2149205632,
    "matched_by": "manual-184bd6777bd54ee1",
-   "readable": false
+   "readable": true
   },
   "func_801A47BC": {
    "vram": 2149205948,
    "matched_by": "manual-a3d141ec6b49408b",
    "readable": false
   },
-  "func_801A4864": {
+  "drawEventSlot": {
    "vram": 2149206116,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false,
-   "build": "src/code_801A4864/func_801A4864.c"
+   "readable": false
   },
-  "func_801A48E8": {
+  "initEventSlotDeck": {
    "vram": 2149206248,
    "matched_by": "manual-184bd6777bd54ee1",
-   "readable": false
+   "readable": true
   },
   "func_801A4A54": {
    "vram": 2149206612,
@@ -20895,8 +20859,7 @@
   "func_801A66B0": {
    "vram": 2149213872,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false,
-   "build": "src/code_801A66B0/func_801A66B0.c"
+   "readable": false
   },
   "func_801A6790": {
    "vram": 2149214096,
@@ -20956,8 +20919,7 @@
   "func_801A6D0C": {
    "vram": 2149215500,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false,
-   "build": "src/code_801A6D0C/func_801A6D0C.c"
+   "readable": false
   },
   "func_801A6D88": {
    "vram": 2149215624,
@@ -20992,8 +20954,7 @@
   "func_801A70F4": {
    "vram": 2149216500,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false,
-   "build": "src/code_801A70F4/func_801A70F4.c"
+   "readable": false
   },
   "func_801A7170": {
    "vram": 2149216624,
@@ -21028,8 +20989,7 @@
   "func_801A74E4": {
    "vram": 2149217508,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false,
-   "build": "src/code_801A74E4/func_801A74E4.c"
+   "readable": false
   },
   "func_801A7560": {
    "vram": 2149217632,
@@ -21064,8 +21024,7 @@
   "func_801A78D4": {
    "vram": 2149218516,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false,
-   "build": "src/code_801A78D4/func_801A78D4.c"
+   "readable": false
   },
   "func_801A79F4": {
    "vram": 2149218804,
@@ -21190,8 +21149,7 @@
   "func_801A8500": {
    "vram": 2149221632,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false,
-   "build": "src/code_801A8500/func_801A8500.c"
+   "readable": false
   },
   "func_801A8584": {
    "vram": 2149221764,
@@ -21228,11 +21186,10 @@
    "matched_by": "claude-haiku-179",
    "readable": false
   },
-  "func_801A8828": {
+  "registerEventSlotTasks": {
    "vram": 2149222440,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false,
-   "build": "src/code_801A8828/func_801A8828.c"
+   "readable": true
   },
   "func_801A8958": {
    "vram": 2149222744,
@@ -21372,8 +21329,7 @@
   "func_801A9570": {
    "vram": 2149225840,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/code_801A9570/func_801A9570.c"
+   "readable": false
   },
   "func_801A959C": {
    "vram": 2149225884,
@@ -21383,8 +21339,7 @@
   "func_801A9A2C": {
    "vram": 2149227052,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false,
-   "build": "src/code_801A9A2C/func_801A9A2C.c"
+   "readable": false
   },
   "func_801A9A84": {
    "vram": 2149227140,
@@ -21501,17 +21456,17 @@
    "matched_by": "manual-a3d141ec6b49408b",
    "readable": false
   },
-  "func_801AA924": {
+  "startEventSpritePhase2": {
    "vram": 2149230884,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
-  "func_801AAA74": {
+  "startEventSpritePhase": {
    "vram": 2149231220,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
-  "func_801AABC4": {
+  "updateEventTimerVisibility": {
    "vram": 2149231556,
    "best_score": 30,
    "best_by": "manual-91d16c0e3b3844c6"
@@ -21519,8 +21474,7 @@
   "func_801AAC94": {
    "vram": 2149231764,
    "matched_by": "claude-haiku-178",
-   "readable": false,
-   "build": "src/code_801AAC94/func_801AAC94.c"
+   "readable": false
   },
   "func_801AACC0": {
    "vram": 2149231808,
@@ -21530,8 +21484,7 @@
   "func_801AB378": {
    "vram": 2149233528,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/code_801AB378/func_801AB378.c"
+   "readable": false
   },
   "func_801AB3A4": {
    "vram": 2149233572,
@@ -21541,17 +21494,17 @@
   "drawEventLabels": {
    "vram": 2149234464,
    "matched_by": "manual-d0768bbd3b884dd3",
-   "readable": false
+   "readable": true
   },
   "func_801AB8AC": {
    "vram": 2149234860,
    "matched_by": "claude-haiku-179",
    "readable": false
   },
-  "func_801AB900": {
+  "eventTimerPollMenu": {
    "vram": 2149234944,
    "matched_by": "manual-03a1f0db9d7649c5",
-   "readable": false
+   "readable": true
   },
   "func_801ABA58": {
    "vram": 2149235288,
@@ -21598,15 +21551,15 @@
    "matched_by": "manual-a3d141ec6b49408b",
    "readable": false
   },
-  "func_801AC7D8": {
+  "beginEventTimerSlide": {
    "vram": 2149238744,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
-  "func_801AC90C": {
+  "beginEventTimerSlideVariant": {
    "vram": 2149239052,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
   "func_801ACA3C": {
    "vram": 2149239356,
@@ -21623,10 +21576,10 @@
    "matched_by": "manual-a3d141ec6b49408b",
    "readable": false
   },
-  "func_801ACC70": {
+  "eventTimerStartEntrySlide": {
    "vram": 2149239920,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
   "func_801ACDA0": {
    "vram": 2149240224,
@@ -21673,10 +21626,10 @@
    "matched_by": "manual-f31219d1b9684682",
    "readable": false
   },
-  "func_801AD1C0": {
+  "eventTimerSetupPhase": {
    "vram": 2149241280,
    "matched_by": "manual-184bd6777bd54ee1",
-   "readable": false
+   "readable": true
   },
   "func_801AD378": {
    "vram": 2149241720,
@@ -21731,8 +21684,7 @@
   "func_801ADBD0": {
    "vram": 2149243856,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/code_801ADBD0/func_801ADBD0.c"
+   "readable": false
   },
   "func_801ADBF8": {
    "vram": 2149243896,
@@ -21898,18 +21850,17 @@
   "func_801AF3B0": {
    "vram": 2149249968,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_801AF3B0/func_801AF3B0.c"
+   "readable": false
   },
   "func_801AF3F4": {
    "vram": 2149250036,
    "matched_by": "manual-f31219d1b9684682",
    "readable": false
   },
-  "func_801AF438": {
+  "initEventTimerHandlers": {
    "vram": 2149250104,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
   "func_801AF57C": {
    "vram": 2149250428,
@@ -21936,10 +21887,10 @@
    "matched_by": "manual-f31219d1b9684682",
    "readable": false
   },
-  "func_801AF828": {
+  "eventTimerInitHud": {
    "vram": 2149251112,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
   "func_801AF96C": {
    "vram": 2149251436,
@@ -21966,10 +21917,10 @@
    "matched_by": "manual-f31219d1b9684682",
    "readable": false
   },
-  "func_801AFC18": {
+  "initEventTimerTasks": {
    "vram": 2149252120,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
   "func_801AFD58": {
    "vram": 2149252440,
@@ -21996,10 +21947,10 @@
    "matched_by": "manual-f31219d1b9684682",
    "readable": false
   },
-  "func_801B0004": {
+  "setupEventTimerTasks": {
    "vram": 2149253124,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
   "func_801B0158": {
    "vram": 2149253464,
@@ -22056,10 +22007,10 @@
    "matched_by": "manual-f31219d1b9684682",
    "readable": false
   },
-  "func_801B06A4": {
+  "eventTimerUpdateMenu": {
    "vram": 2149254820,
    "matched_by": "manual-184bd6777bd54ee1",
-   "readable": false
+   "readable": true
   },
   "func_801B0830": {
    "vram": 2149255216,
@@ -22109,8 +22060,7 @@
   "func_801B0C20": {
    "vram": 2149256224,
    "matched_by": "claude-haiku-178",
-   "readable": false,
-   "build": "src/code_801B0C20/func_801B0C20.c"
+   "readable": false
   },
   "func_801B0C48": {
    "vram": 2149256264,
@@ -22245,8 +22195,7 @@
   "func_801B27E8": {
    "vram": 2149263336,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/code_801B27E8/func_801B27E8.c"
+   "readable": false
   },
   "func_801B2810": {
    "vram": 2149263376,
@@ -22271,8 +22220,7 @@
   "func_801B29D0": {
    "vram": 2149263824,
    "matched_by": "claude-haiku-178",
-   "readable": false,
-   "build": "src/code_801B29D0/func_801B29D0.c"
+   "readable": false
   },
   "func_801B29F8": {
    "vram": 2149263864,
@@ -22284,10 +22232,10 @@
    "matched_by": "manual-a3d141ec6b49408b",
    "readable": false
   },
-  "func_801B2B30": {
+  "pollEventConfirm": {
    "vram": 2149264176,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
   "func_801B2C8C": {
    "vram": 2149264524,
@@ -22304,10 +22252,10 @@
    "matched_by": "claude-haiku-179",
    "readable": false
   },
-  "func_801B2E28": {
+  "registerEventTimerTasks": {
    "vram": 2149264936,
    "matched_by": "manual-8a658ab85dea4af4",
-   "readable": false
+   "readable": true
   },
   "func_801B2F94": {
    "vram": 2149265300,
@@ -22404,10 +22352,10 @@
    "matched_by": "manual-5e6ce6cbf51a43ee",
    "readable": false
   },
-  "func_801B3A2C": {
+  "finishEventRecord": {
    "vram": 2149268012,
    "matched_by": "manual-9a97c0a2dc9b4d15",
-   "readable": false
+   "readable": true
   },
   "func_801B3BAC": {
    "vram": 2149268396,
@@ -22494,15 +22442,15 @@
    "matched_by": "manual-f4893835a0464913",
    "readable": false
   },
-  "func_801B448C": {
+  "updateEventMenuSelect": {
    "vram": 2149270668,
    "matched_by": "manual-7770237ac10b4e39",
    "readable": false
   },
-  "func_801B453C": {
+  "updateEventConfirm": {
    "vram": 2149270844,
    "matched_by": "manual-7ad87db54b334b1b",
-   "readable": false
+   "readable": true
   },
   "func_801B46E0": {
    "vram": 2149271264,
@@ -22540,10 +22488,10 @@
    "matched_by": "claude-haiku-179",
    "readable": false
   },
-  "func_801B4928": {
+  "pollEventRecordLoad": {
    "vram": 2149271848,
    "matched_by": "manual-fe690898fdf441b3",
-   "readable": false
+   "readable": true
   },
   "func_801B4A70": {
    "vram": 2149272176,
@@ -22565,12 +22513,12 @@
    "best_score": 10,
    "best_by": "manual-9d4af250380a48db"
   },
-  "func_801B4CE4": {
+  "initEventRoundTimers": {
    "vram": 2149272804,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
-  "func_801B4E20": {
+  "startRoundAfterFade": {
    "vram": 2149273120,
    "matched_by": "manual-f31219d1b9684682",
    "readable": false
@@ -22595,10 +22543,10 @@
    "matched_by": "manual-071aec6638ee4019",
    "readable": false
   },
-  "func_801B518C": {
+  "updateEventRecordSave": {
    "vram": 2149273996,
    "matched_by": "manual-276c8d1162024407",
-   "readable": false
+   "readable": true
   },
   "func_801B52F0": {
    "vram": 2149274352,
@@ -22695,35 +22643,35 @@
    "matched_by": "manual-a3d141ec6b49408b",
    "readable": false
   },
-  "func_801B5E10": {
+  "queueHudRowDraws": {
    "vram": 2149277200,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false
+   "readable": true
   },
   "func_801B5F48": {
    "vram": 2149277512,
    "matched_by": "manual-c0bfd967e19d4991",
    "readable": false
   },
-  "func_801B5F94": {
+  "queueEventMenuLabels": {
    "vram": 2149277588,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false
+   "readable": true
   },
   "func_801B60EC": {
    "vram": 2149277932,
    "matched_by": "claude-haiku-179",
    "readable": false
   },
-  "func_801B6124": {
+  "queueEventRowDraws": {
    "vram": 2149277988,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false
+   "readable": true
   },
-  "func_801B625C": {
+  "eventTimerQueueMenuItems": {
    "vram": 2149278300,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false
+   "readable": true
   },
   "func_801B63A0": {
    "vram": 2149278624,
@@ -22750,10 +22698,10 @@
    "matched_by": "claude-haiku-178",
    "readable": false
   },
-  "func_801B6540": {
+  "eventTimerDrawPlayerRow": {
    "vram": 2149279040,
-   "best_score": 3010,
-   "best_by": "manual-24940c60be3b4c92"
+   "matched_by": "manual-39b8ca5fe3814638",
+   "readable": true
   },
   "func_801B6924": {
    "vram": 2149280036,
@@ -22790,7 +22738,7 @@
    "best_score": 3285,
    "best_by": "manual-732729c6edf94291"
   },
-  "func_801B6EEC": {
+  "loadEventRecordData": {
    "vram": 2149281516,
    "best_score": 845,
    "best_by": "manual-0345a2083bb947fc"
@@ -22814,8 +22762,7 @@
   "func_801B7120": {
    "vram": 2149282080,
    "matched_by": "claude-haiku-178",
-   "readable": false,
-   "build": "src/code_801B7120/func_801B7120.c"
+   "readable": false
   },
   "func_801B7244": {
    "vram": 2149282372,
@@ -22877,10 +22824,10 @@
    "matched_by": "claude-haiku-178",
    "readable": false
   },
-  "func_801B8678": {
+  "eventTimerDrawHud": {
    "vram": 2149287544,
    "matched_by": "manual-a3d141ec6b49408b",
-   "readable": false
+   "readable": true
   },
   "randomizeEventTimers": {
    "vram": 2149287908,
@@ -22892,10 +22839,10 @@
    "matched_by": "manual-54515bd1c9e74055",
    "readable": true
   },
-  "func_801B8C88": {
+  "setupCarRankings": {
    "vram": 2149289096,
    "matched_by": "manual-61e8e2b6336d4848",
-   "readable": false
+   "readable": true
   },
   "func_801B8E18": {
    "vram": 2149289496,
@@ -23007,10 +22954,10 @@
    "best_score": 25352,
    "best_by": "autopilot"
   },
-  "func_801BA9FC": {
+  "setupEventCarSlot": {
    "vram": 2149296636,
    "matched_by": "manual-21f182df38a94dfa",
-   "readable": false
+   "readable": true
   },
   "func_801BAB8C": {
    "vram": 2149297036,
@@ -23060,8 +23007,7 @@
   "func_801BADE8": {
    "vram": 2149297640,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/code_801BADE8/func_801BADE8.c"
+   "readable": false
   },
   "func_801BAE10": {
    "vram": 2149297680,
@@ -23093,10 +23039,10 @@
    "best_score": 2823,
    "best_by": "manual-f4a50b7d949b40ce"
   },
-  "func_801BB9C0": {
+  "eventTimerSetupRound": {
    "vram": 2149300672,
    "matched_by": "manual-184bd6777bd54ee1",
-   "readable": false
+   "readable": true
   },
   "func_801BBB84": {
    "vram": 2149301124,
@@ -23113,10 +23059,10 @@
    "matched_by": "manual-a3d141ec6b49408b",
    "readable": false
   },
-  "func_801BBCD8": {
+  "startEventTimer": {
    "vram": 2149301464,
    "matched_by": "manual-184bd6777bd54ee1",
-   "readable": false
+   "readable": true
   },
   "func_801BBE60": {
    "vram": 2149301856,
@@ -23151,8 +23097,7 @@
   "func_801BC15C": {
    "vram": 2149302620,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/code_801BC15C/func_801BC15C.c"
+   "readable": false
   },
   "func_801BC184": {
    "vram": 2149302660,
@@ -23169,7 +23114,7 @@
    "matched_by": "claude-haiku-179",
    "readable": false
   },
-  "func_801BC528": {
+  "drawEventHeaderLabels": {
    "vram": 2149303592,
    "matched_by": "manual-84f3eaa01eae47a6",
    "readable": false
@@ -23227,8 +23172,7 @@
   "func_801BCC38": {
    "vram": 2149305400,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/code_801BCC38/func_801BCC38.c"
+   "readable": false
   },
   "func_801BCC60": {
    "vram": 2149305440,
@@ -23253,8 +23197,7 @@
   "func_801BD20C": {
    "vram": 2149306892,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/code_801BD20C/func_801BD20C.c"
+   "readable": false
   },
   "func_801BD234": {
    "vram": 2149306932,
@@ -23300,8 +23243,7 @@
   "func_801BD520": {
    "vram": 2149307680,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/code_801BD520/func_801BD520.c"
+   "readable": false
   },
   "func_801BD548": {
    "vram": 2149307720,
@@ -23311,8 +23253,7 @@
   "func_801BD5F4": {
    "vram": 2149307892,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/code_801BD5F4/func_801BD5F4.c"
+   "readable": false
   },
   "func_801BD61C": {
    "vram": 2149307932,
@@ -23322,8 +23263,7 @@
   "func_801BD678": {
    "vram": 2149308024,
    "matched_by": "claude-haiku-179",
-   "readable": false,
-   "build": "src/code_801BD678/func_801BD678.c"
+   "readable": false
   },
   "func_801BD6A0": {
    "vram": 2149308064,
@@ -23365,15 +23305,15 @@
    "matched_by": "manual-f31219d1b9684682",
    "readable": false
   },
-  "func_801BD950": {
+  "formatTimingRecord": {
    "vram": 2149308752,
    "matched_by": "manual-4df5918350884094",
    "readable": false
   },
-  "func_801BD9E8": {
+  "fillEventRecordDisplay": {
    "vram": 2149308904,
    "matched_by": "manual-509fed89f7d94c9c",
-   "readable": false
+   "readable": true
   },
   "func_801BDB48": {
    "vram": 2149309256,
@@ -23395,10 +23335,10 @@
    "matched_by": "manual-6d68207fed93403e",
    "readable": false
   },
-  "func_801BDCC8": {
+  "setupTimingRow": {
    "vram": 2149309640,
    "matched_by": "manual-ba6205d10da74a5e",
-   "readable": false
+   "readable": true
   },
   "func_801BDE2C": {
    "vram": 2149309996,
@@ -23452,8 +23392,8 @@
   },
   "func_801BE484": {
    "vram": 2149311620,
-   "best_score": 1497,
-   "best_by": "manual-f7d67866588f4cf5"
+   "best_score": 435,
+   "best_by": "manual-af5120f91b964879"
   },
   "func_801BE6FC": {
    "vram": 2149312252,
@@ -23501,10 +23441,10 @@
    "matched_by": "claude-haiku-179",
    "readable": false
   },
-  "func_801BEC30": {
+  "drawEventTimerLabels": {
    "vram": 2149313584,
    "matched_by": "manual-184bd6777bd54ee1",
-   "readable": false
+   "readable": true
   },
   "func_801BEE90": {
    "vram": 2149314192,
@@ -23725,8 +23665,7 @@
   "func_801C0378": {
    "vram": 2149319544,
    "matched_by": "manual-f31219d1b9684682",
-   "readable": false,
-   "build": "src/code_801C0378/func_801C0378.c"
+   "readable": false
   }
  },
  "function_headers": {
@@ -23738,9 +23677,9 @@
   "func_80003760": "local_source_395136991303",
   "func_80003BB4": "local_source_395136991313",
   "func_80003D18": "local_source_395136991316",
-  "func_80005150": "local_source_395136991352",
+  "finishEventTimerRecords": "local_source_395136991352",
   "func_8000565C": "local_source_395136991359",
-  "func_80005B80": "local_source_395136991371",
+  "dispatchAudioCommand": "local_source_395136991371",
   "func_80006864": "local_source_395136991382",
   "func_80006974": "local_source_395136991384",
   "func_80006B5C": "local_source_395136991389",
@@ -23772,17 +23711,17 @@
   "func_800109B8": "local_source_395136991539",
   "func_80010A90": "local_source_395136991540",
   "func_80011178": "local_source_395136991557",
-  "func_80012DF4": "local_source_395136991583",
+  "setupMachineEventTimer": "local_source_395136991583",
   "func_80013014": "local_source_395136991585",
   "hudUpdateRaceTimeRow": "local_source_395136991601",
   "updateEventCamera": "local_source_395136991609",
   "func_80015698": "local_source_395136991610",
   "func_80015728": "local_source_395136991611",
-  "func_80015C90": "local_source_395136991616",
+  "updateFinishBanner": "local_source_395136991616",
   "func_800161F4": "local_source_395136991620",
   "func_80017A04": "local_source_395136991632",
-  "func_800191EC": "local_source_395136991663",
-  "func_80019990": "local_source_395136991668",
+  "eventTimerSetSplit": "local_source_395136991663",
+  "drawFinishScreen": "local_source_395136991668",
   "func_80019FB0": "local_source_395136991675",
   "func_8001E7A4": "local_source_395136991735",
   "func_8001FE34": "local_source_395136991747",
@@ -23793,14 +23732,14 @@
   "func_80021C94": "local_source_395136991778",
   "func_80021D9C": "local_source_395136991780",
   "func_80022640": "local_source_395136991793",
-  "func_80022C80": "local_source_395136991800",
+  "eventTimerEndCardTick": "local_source_395136991800",
   "lapSignDraw": "local_source_395136991802",
   "func_80023884": "local_source_395136991810",
-  "func_80023CF4": "local_source_395136991818",
-  "func_8002428C": "local_source_395136991820",
+  "eventTimerSetupCarNavi": "local_source_395136991818",
+  "eventTimerInitNaviSign": "local_source_395136991820",
   "func_8002526C": "local_source_395136991833",
   "func_80025340": "local_source_395136991834",
-  "func_80025AC8": "local_source_395136991840",
+  "releaseTrackSegment": "local_source_395136991840",
   "func_80025E44": "local_source_395136991843",
   "func_80028520": "local_source_395136991857",
   "func_80028EDC": "local_source_395136991863",
@@ -23813,9 +23752,9 @@
   "func_8002A9B0": "local_source_395136991886",
   "func_8002AA00": "local_source_395136991887",
   "func_8002B524": "local_source_395136991894",
-  "func_8002BC08": "local_source_395136991898",
+  "updateEventTimerDisplay": "local_source_395136991898",
   "func_8002C13C": "local_source_395136991905",
-  "func_8002CC1C": "local_source_395136991917",
+  "eventTimerInitCar": "local_source_395136991917",
   "func_8002D800": "local_source_395136991932",
   "func_8002DAB0": "local_source_395136991934",
   "updateBoostState": "local_source_395136991936",
@@ -23830,7 +23769,7 @@
   "func_80031200": "local_source_395136991972",
   "func_80031320": "local_source_395136991975",
   "func_80031454": "local_source_395136991977",
-  "func_80031948": "local_source_395136991981",
+  "multiplyMat4": "local_source_395136991981",
   "func_80032178": "local_source_395136991990",
   "func_80032E7C": "local_source_395136992000",
   "func_800334B0": "local_source_395136992004",
@@ -23839,7 +23778,7 @@
   "updateObjectTopPoints": "local_source_395136992024",
   "func_80036310": "local_source_395136992035",
   "func_800363B0": "local_source_395136992036",
-  "func_80036404": "local_source_395136992038",
+  "updateEventTimerPose": "local_source_395136992038",
   "func_80036BC0": "local_source_395136992047",
   "func_800373E4": "local_source_395136992058",
   "calcMotionSpeed": "local_source_395136992059",
@@ -23857,9 +23796,9 @@
   "func_8003F63C": "local_source_395136992134",
   "func_8003F6C4": "local_source_395136992135",
   "func_80043044": "local_source_395136992184",
-  "func_800430C4": "local_source_395136992185",
-  "func_80043990": "local_source_395136992197",
-  "func_80043BFC": "local_source_395136992201",
+  "resetEventTimerSlots": "local_source_395136992185",
+  "rumbleThread": "local_source_395136992197",
+  "setRumbleMotor": "local_source_395136992201",
   "func_80044828": "local_source_395136992213",
   "func_80044968": "local_source_395136992218",
   "func_80044A74": "local_source_395136992219",
@@ -23871,7 +23810,7 @@
   "func_800450B8": "local_source_395136992253",
   "audioInit": "local_source_395136992255",
   "audioSeqLoad": "local_source_395136992257",
-  "func_800457A8": "local_source_395136992259",
+  "audioAllocChannel": "local_source_395136992259",
   "audioUpdate": "local_source_395136992271",
   "updateVoiceVolumeAndPan": "local_source_395136992273",
   "audioUpdateVoicePitch": "local_source_395136992274",
@@ -23880,12 +23819,13 @@
   "func_80046BC8": "local_source_395136992278",
   "func_80046C60": "local_source_395136992279",
   "func_80046D28": "local_source_395136992280",
-  "func_80046F78": "local_source_395136992282",
-  "func_800472B4": "local_source_395136992285",
+  "relocateSampleBank": "local_source_395136992282",
+  "allocAudioVoice": "local_source_395136992285",
+  "func_800474F0": "local_source_395136992288",
   "audioPollMessages": "local_source_395136992289",
-  "func_80047B20": "local_source_395136992290",
-  "func_80047D20": "local_source_395136992292",
-  "func_80048FB0": "local_source_395136992321",
+  "queueAudioFrameTask": "local_source_395136992290",
+  "audioDmaGetBuffer": "local_source_395136992292",
+  "eepromWriteBlocks": "local_source_395136992321",
   "__osBlockSum": "local_source_395136992329",
   "osMotorStart": "local_source_395136992338",
   "osMotorInit": "local_source_395136992340",
@@ -23929,10 +23869,10 @@
   "func_801A445C": "local_source_395136992616",
   "func_801A4520": "local_source_395136992617",
   "func_801A45C8": "local_source_395136992618",
-  "func_801A4680": "local_source_395136992619",
+  "updateEventMenuChoice": "local_source_395136992619",
   "func_801A47BC": "local_source_395136992620",
-  "func_801A4864": "local_source_395136992621",
-  "func_801A48E8": "local_source_395136992622",
+  "drawEventSlot": "local_source_395136992621",
+  "initEventSlotDeck": "local_source_395136992622",
   "func_801A4ED0": "local_source_395136992626",
   "func_801A4FB0": "local_source_395136992627",
   "func_801A5064": "local_source_395136992628",
@@ -24057,20 +23997,20 @@
   "func_801AA70C": "local_source_395136992774",
   "func_801AA834": "local_source_395136992778",
   "func_801AA8A4": "local_source_395136992779",
-  "func_801AA924": "local_source_395136992780",
-  "func_801AAA74": "local_source_395136992781",
+  "startEventSpritePhase2": "local_source_395136992780",
+  "startEventSpritePhase": "local_source_395136992781",
   "func_801AB8AC": "local_source_395136992788",
   "func_801ABA58": "local_source_395136992790",
   "func_801ABC6C": "local_source_395136992792",
   "func_801ABD9C": "local_source_395136992794",
   "updateSettingsScreen": "local_source_395136992796",
   "func_801AC764": "local_source_395136992798",
-  "func_801AC7D8": "local_source_395136992799",
-  "func_801AC90C": "local_source_395136992800",
+  "beginEventTimerSlide": "local_source_395136992799",
+  "beginEventTimerSlideVariant": "local_source_395136992800",
   "func_801ACA3C": "local_source_395136992801",
   "func_801ACB0C": "local_source_395136992802",
   "func_801ACBC0": "local_source_395136993186",
-  "func_801ACC70": "local_source_395136992803",
+  "eventTimerStartEntrySlide": "local_source_395136992803",
   "func_801ACDA0": "local_source_395136992804",
   "func_801ACE70": "local_source_395136992805",
   "func_801ACF1C": "local_source_395136993187",
@@ -24079,7 +24019,7 @@
   "func_801AD07C": "local_source_395136992808",
   "func_801AD114": "local_source_395136992810",
   "func_801AD164": "local_source_395136992811",
-  "func_801AD1C0": "local_source_395136992812",
+  "eventTimerSetupPhase": "local_source_395136992812",
   "func_801AD378": "local_source_395136992813",
   "func_801AD550": "local_source_395136992815",
   "func_801AD628": "local_source_395136992816",
@@ -24107,25 +24047,25 @@
   "func_801AF138": "local_source_395136992852",
   "eventTimerResultUpdate": "local_source_395136992853",
   "func_801AF3F4": "local_source_395136992855",
-  "func_801AF438": "local_source_395136992856",
+  "initEventTimerHandlers": "local_source_395136992856",
   "func_801AF5BC": "local_source_395136992858",
   "func_801AF7F4": "local_source_395136992861",
-  "func_801AF828": "local_source_395136992862",
+  "eventTimerInitHud": "local_source_395136992862",
   "func_801AF96C": "local_source_395136992863",
   "func_801AF9AC": "local_source_395136992864",
   "func_801AFBE4": "local_source_395136992867",
-  "func_801AFC18": "local_source_395136992868",
+  "initEventTimerTasks": "local_source_395136992868",
   "func_801AFD58": "local_source_395136992869",
   "func_801AFD98": "local_source_395136992870",
   "func_801AFFD0": "local_source_395136992873",
-  "func_801B0004": "local_source_395136992874",
+  "setupEventTimerTasks": "local_source_395136992874",
   "func_801B0158": "local_source_395136992875",
   "func_801B0198": "local_source_395136992876",
   "func_801B03D0": "local_source_395136992879",
   "func_801B04D8": "local_source_395136992882",
   "func_801B05CC": "local_source_395136992883",
   "func_801B0640": "local_source_395136992884",
-  "func_801B06A4": "local_source_395136992885",
+  "eventTimerUpdateMenu": "local_source_395136992885",
   "func_801B0830": "local_source_395136992886",
   "func_801B0888": "local_source_395136992887",
   "func_801B09C8": "local_source_395136992890",
@@ -24157,7 +24097,7 @@
   "func_801B2974": "local_source_395136992924",
   "func_801B29F8": "local_source_395136992926",
   "func_801B2A54": "local_source_395136992927",
-  "func_801B2B30": "local_source_395136992928",
+  "pollEventConfirm": "local_source_395136992928",
   "func_801B2C8C": "local_source_395136992929",
   "func_801B2FEC": "local_source_395136992932",
   "func_801B3014": "local_source_395136992933",
@@ -24165,7 +24105,7 @@
   "func_801B3424": "local_source_395136992940",
   "func_801B35FC": "local_source_395136992943",
   "func_801B3718": "local_source_395136992944",
-  "func_801B3A2C": "local_source_395136992946",
+  "finishEventRecord": "local_source_395136992946",
   "func_801B3BFC": "local_source_395136992948",
   "func_801B3CB4": "local_source_395136992950",
   "func_801B3D84": "local_source_395136992952",
@@ -24175,8 +24115,8 @@
   "func_801B47B8": "local_source_395136992965",
   "func_801B4ACC": "local_source_395136992970",
   "func_801B4B90": "local_source_395136992971",
-  "func_801B4CE4": "local_source_395136992973",
-  "func_801B4E20": "local_source_395136992974",
+  "initEventRoundTimers": "local_source_395136992973",
+  "startRoundAfterFade": "local_source_395136992974",
   "func_801B5340": "local_source_395136992979",
   "func_801B53F0": "local_source_395136992981",
   "func_801B54B4": "local_source_395136992983",
@@ -24198,7 +24138,7 @@
   "func_801B8330": "local_source_395136993025",
   "func_801B8448": "local_source_395136993026",
   "func_801B8560": "local_source_395136993027",
-  "func_801B8678": "local_source_395136993028",
+  "eventTimerDrawHud": "local_source_395136993028",
   "randomizeEventTimers": "local_source_395136993029",
   "func_801B8E18": "local_source_395136993032",
   "func_801B8E40": "local_source_395136993033",
@@ -24209,17 +24149,17 @@
   "func_801B9E38": "local_source_395136993045",
   "func_801B9F34": "local_source_395136993048",
   "func_801B9F5C": "local_source_395136993049",
-  "func_801BA9FC": "local_source_395136993054",
+  "setupEventCarSlot": "local_source_395136993054",
   "func_801BAD40": "local_source_395136993063",
   "func_801BAE10": "local_source_395136993065",
   "func_801BAF04": "local_source_395136993066",
   "func_801BAFB0": "local_source_395136993067",
   "func_801BB070": "local_source_395136993068",
   "computeRacePlaces": "local_source_395136993069",
-  "func_801BB9C0": "local_source_395136993071",
+  "eventTimerSetupRound": "local_source_395136993071",
   "func_801BBB84": "local_source_395136993072",
   "func_801BBC5C": "local_source_395136993073",
-  "func_801BBCD8": "local_source_395136993074",
+  "startEventTimer": "local_source_395136993074",
   "func_801BBE60": "local_source_395136993075",
   "func_801BBF34": "local_source_395136993077",
   "func_801BC010": "local_source_395136993079",
@@ -24254,7 +24194,7 @@
   "updateEventTimerSequence": "local_source_395136993137",
   "func_801BE950": "local_source_395136993138",
   "func_801BEA30": "local_source_395136993141",
-  "func_801BEC30": "local_source_395136993145",
+  "drawEventTimerLabels": "local_source_395136993145",
   "func_801BEE90": "local_source_395136993146",
   "func_801BEEF4": "local_source_395136993147",
   "func_801BF020": "local_source_395136993149",
@@ -24332,7 +24272,7 @@
    "status": "open"
   },
   {
-   "name": "func_80001118",
+   "name": "initEventTimerList",
    "vram": 2147488024,
    "size": 360,
    "status": "open"
@@ -24350,7 +24290,7 @@
    "status": "open"
   },
   {
-   "name": "func_800015C0",
+   "name": "eventTimerAdd",
    "vram": 2147489216,
    "size": 364,
    "status": "open"
@@ -24848,7 +24788,7 @@
    "status": "open"
   },
   {
-   "name": "func_80004430",
+   "name": "loadEventStage",
    "vram": 2147501104,
    "size": 440,
    "status": "open"
@@ -25004,7 +24944,7 @@
    "status": "open"
   },
   {
-   "name": "func_80005150",
+   "name": "finishEventTimerRecords",
    "vram": 2147504464,
    "size": 424,
    "status": "open"
@@ -25022,7 +24962,7 @@
    "status": "open"
   },
   {
-   "name": "func_800053BC",
+   "name": "advanceEventRoundState",
    "vram": 2147505084,
    "size": 408,
    "status": "open"
@@ -25118,7 +25058,7 @@
    "status": "open"
   },
   {
-   "name": "func_80005B80",
+   "name": "dispatchAudioCommand",
    "vram": 2147507072,
    "size": 364,
    "status": "open"
@@ -25268,13 +25208,13 @@
    "status": "open"
   },
   {
-   "name": "func_80007084",
+   "name": "updateEventMenuSelection",
    "vram": 2147512452,
    "size": 324,
    "status": "open"
   },
   {
-   "name": "func_800071C8",
+   "name": "eventTimerMenuTick",
    "vram": 2147512776,
    "size": 316,
    "status": "open"
@@ -25472,7 +25412,7 @@
    "status": "open"
   },
   {
-   "name": "func_800091D8",
+   "name": "clearRenderBuffers",
    "vram": 2147520984,
    "size": 408,
    "status": "open"
@@ -25538,7 +25478,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000B8F0",
+   "name": "buildCameraOutput",
    "vram": 2147530992,
    "size": 632,
    "status": "open"
@@ -25592,7 +25532,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000C25C",
+   "name": "atan2Degrees",
    "vram": 2147533404,
    "size": 508,
    "status": "open"
@@ -25670,13 +25610,13 @@
    "status": "open"
   },
   {
-   "name": "func_8000D144",
+   "name": "startScreenFade",
    "vram": 2147537220,
    "size": 64,
    "status": "open"
   },
   {
-   "name": "func_8000D184",
+   "name": "drawScreenFadeOverlay",
    "vram": 2147537284,
    "size": 972,
    "status": "open"
@@ -25712,13 +25652,13 @@
    "status": "open"
   },
   {
-   "name": "func_8000DEA8",
+   "name": "eventTimerUpdateSprite",
    "vram": 2147540648,
    "size": 420,
    "status": "open"
   },
   {
-   "name": "func_8000E04C",
+   "name": "loadEventTimerLabel",
    "vram": 2147541068,
    "size": 260,
    "status": "open"
@@ -25910,7 +25850,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000FA24",
+   "name": "resetEventTimers",
    "vram": 2147547684,
    "size": 412,
    "status": "open"
@@ -26078,13 +26018,13 @@
    "status": "open"
   },
   {
-   "name": "func_80010614",
+   "name": "eventTimerBeginEvent",
    "vram": 2147550740,
    "size": 296,
    "status": "open"
   },
   {
-   "name": "func_8001073C",
+   "name": "eventTimerWaitForFadeStart",
    "vram": 2147551036,
    "size": 84,
    "status": "open"
@@ -26294,13 +26234,13 @@
    "status": "open"
   },
   {
-   "name": "func_800118C0",
+   "name": "applyEventPhaseDisplay",
    "vram": 2147555520,
    "size": 164,
    "status": "open"
   },
   {
-   "name": "func_80011964",
+   "name": "eventTimerSetPhaseList",
    "vram": 2147555684,
    "size": 80,
    "status": "open"
@@ -26312,7 +26252,7 @@
    "status": "open"
   },
   {
-   "name": "func_80011BB0",
+   "name": "updateEventPhaseSelector",
    "vram": 2147556272,
    "size": 484,
    "status": "open"
@@ -26366,7 +26306,7 @@
    "status": "asm"
   },
   {
-   "name": "func_80012B78",
+   "name": "rankEventTimers",
    "vram": 2147560312,
    "size": 352,
    "status": "open"
@@ -26390,7 +26330,7 @@
    "status": "open"
   },
   {
-   "name": "func_80012DF4",
+   "name": "setupMachineEventTimer",
    "vram": 2147560948,
    "size": 292,
    "status": "open"
@@ -26432,37 +26372,37 @@
    "status": "open"
   },
   {
-   "name": "func_800135AC",
+   "name": "eventTimerSetupViewControl",
    "vram": 2147562924,
    "size": 388,
    "status": "open"
   },
   {
-   "name": "func_80013730",
+   "name": "eventTimerSetupViewControl1",
    "vram": 2147563312,
    "size": 360,
    "status": "open"
   },
   {
-   "name": "func_80013898",
+   "name": "setupEventViewControl",
    "vram": 2147563672,
    "size": 360,
    "status": "open"
   },
   {
-   "name": "func_80013A00",
+   "name": "eventTimerSetupRepControl",
    "vram": 2147564032,
    "size": 340,
    "status": "open"
   },
   {
-   "name": "func_80013B54",
+   "name": "initReplayControl",
    "vram": 2147564372,
    "size": 312,
    "status": "open"
   },
   {
-   "name": "func_80013C8C",
+   "name": "eventTimerInitReplayControl",
    "vram": 2147564684,
    "size": 312,
    "status": "open"
@@ -26474,25 +26414,25 @@
    "status": "open"
   },
   {
-   "name": "func_800141F0",
+   "name": "recordLapSplit",
    "vram": 2147566064,
    "size": 596,
    "status": "open"
   },
   {
-   "name": "func_80014444",
+   "name": "eventTimerFindSlot",
    "vram": 2147566660,
    "size": 224,
    "status": "open"
   },
   {
-   "name": "func_80014524",
+   "name": "updateLapCounter",
    "vram": 2147566884,
    "size": 316,
    "status": "open"
   },
   {
-   "name": "func_80014660",
+   "name": "tickEventTimerLines",
    "vram": 2147567200,
    "size": 412,
    "status": "open"
@@ -26510,7 +26450,7 @@
    "status": "open"
   },
   {
-   "name": "func_80014D78",
+   "name": "drawLapTimeRows",
    "vram": 2147569016,
    "size": 240,
    "status": "open"
@@ -26534,7 +26474,7 @@
    "status": "open"
   },
   {
-   "name": "func_800153C0",
+   "name": "drawFuelRemainingHud",
    "vram": 2147570624,
    "size": 324,
    "status": "open"
@@ -26570,7 +26510,7 @@
    "status": "open"
   },
   {
-   "name": "func_80015940",
+   "name": "eventTimerResetRaceState",
    "vram": 2147572032,
    "size": 32,
    "status": "open"
@@ -26582,13 +26522,13 @@
    "status": "open"
   },
   {
-   "name": "func_80015C50",
+   "name": "drawFinishBanner",
    "vram": 2147572816,
    "size": 64,
    "status": "open"
   },
   {
-   "name": "func_80015C90",
+   "name": "updateFinishBanner",
    "vram": 2147572880,
    "size": 296,
    "status": "open"
@@ -26636,7 +26576,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001653C",
+   "name": "eventTimerCheckpointHit",
    "vram": 2147575100,
    "size": 432,
    "status": "open"
@@ -26702,7 +26642,7 @@
    "status": "open"
   },
   {
-   "name": "func_80017E78",
+   "name": "updateEventRankState",
    "vram": 2147581560,
    "size": 424,
    "status": "open"
@@ -26756,7 +26696,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001845C",
+   "name": "eventTimerRoundStep",
    "vram": 2147583068,
    "size": 360,
    "status": "open"
@@ -26816,7 +26756,7 @@
    "status": "open"
   },
   {
-   "name": "func_80018BB0",
+   "name": "eventTimerCountdownDone",
    "vram": 2147584944,
    "size": 136,
    "status": "open"
@@ -26834,7 +26774,7 @@
    "status": "open"
   },
   {
-   "name": "func_80018D38",
+   "name": "eventTimerUpdate",
    "vram": 2147585336,
    "size": 352,
    "status": "open"
@@ -26876,7 +26816,7 @@
    "status": "open"
   },
   {
-   "name": "func_800191EC",
+   "name": "eventTimerSetSplit",
    "vram": 2147586540,
    "size": 84,
    "status": "open"
@@ -26900,13 +26840,13 @@
    "status": "open"
   },
   {
-   "name": "func_800194EC",
+   "name": "updateEventTimerCheckpoint",
    "vram": 2147587308,
    "size": 1188,
    "status": "open"
   },
   {
-   "name": "func_80019990",
+   "name": "drawFinishScreen",
    "vram": 2147588496,
    "size": 440,
    "status": "open"
@@ -26930,7 +26870,7 @@
    "status": "open"
   },
   {
-   "name": "func_80019D04",
+   "name": "updateEventTimerFrame",
    "vram": 2147589380,
    "size": 436,
    "status": "open"
@@ -26978,7 +26918,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001A23C",
+   "name": "updateEventTimerLapCheck",
    "vram": 2147590716,
    "size": 396,
    "status": "open"
@@ -27050,7 +26990,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001AF4C",
+   "name": "updateEventTimerTarget",
    "vram": 2147594060,
    "size": 324,
    "status": "open"
@@ -27080,7 +27020,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001B510",
+   "name": "eventTimerRaceTick",
    "vram": 2147595536,
    "size": 344,
    "status": "open"
@@ -27092,7 +27032,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001B6BC",
+   "name": "eventTimerUpdateRaceState",
    "vram": 2147595964,
    "size": 324,
    "status": "open"
@@ -27146,7 +27086,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001C09C",
+   "name": "updateRaceLapState",
    "vram": 2147598492,
    "size": 448,
    "status": "open"
@@ -27182,7 +27122,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001C864",
+   "name": "eventTimerUpdateLap",
    "vram": 2147600484,
    "size": 444,
    "status": "open"
@@ -27200,7 +27140,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001CAC0",
+   "name": "updateEventLapProgress",
    "vram": 2147601088,
    "size": 400,
    "status": "open"
@@ -27212,7 +27152,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001CD00",
+   "name": "eventTimerInitResult",
    "vram": 2147601664,
    "size": 304,
    "status": "open"
@@ -27278,7 +27218,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001D90C",
+   "name": "updateEventTargetLap",
    "vram": 2147604748,
    "size": 364,
    "status": "open"
@@ -27470,7 +27410,7 @@
    "status": "open"
   },
   {
-   "name": "func_80020938",
+   "name": "updateEventTimerAngle",
    "vram": 2147617080,
    "size": 336,
    "status": "open"
@@ -27494,7 +27434,7 @@
    "status": "open"
   },
   {
-   "name": "func_80020CF4",
+   "name": "updateEventTimerDigits",
    "vram": 2147618036,
    "size": 432,
    "status": "open"
@@ -27608,13 +27548,13 @@
    "status": "open"
   },
   {
-   "name": "func_80022174",
+   "name": "setupEventTimerDisplay",
    "vram": 2147623284,
    "size": 316,
    "status": "open"
   },
   {
-   "name": "func_800222B0",
+   "name": "updateEventTimerScreenPos",
    "vram": 2147623600,
    "size": 304,
    "status": "open"
@@ -27698,7 +27638,7 @@
    "status": "open"
   },
   {
-   "name": "func_80022C80",
+   "name": "eventTimerEndCardTick",
    "vram": 2147626112,
    "size": 332,
    "status": "open"
@@ -27740,19 +27680,19 @@
    "status": "open"
   },
   {
-   "name": "func_80023410",
+   "name": "eventTimerSetupLayout",
    "vram": 2147628048,
    "size": 372,
    "status": "open"
   },
   {
-   "name": "func_80023584",
+   "name": "eventTimerCheckTimeout",
    "vram": 2147628420,
    "size": 376,
    "status": "open"
   },
   {
-   "name": "func_800236FC",
+   "name": "eventTimerUpdateCountdown",
    "vram": 2147628796,
    "size": 392,
    "status": "open"
@@ -27776,7 +27716,7 @@
    "status": "open"
   },
   {
-   "name": "func_800239F0",
+   "name": "updateEventLabelBlink",
    "vram": 2147629552,
    "size": 348,
    "status": "open"
@@ -27806,7 +27746,7 @@
    "status": "open"
   },
   {
-   "name": "func_80023CF4",
+   "name": "eventTimerSetupCarNavi",
    "vram": 2147630324,
    "size": 404,
    "status": "open"
@@ -27818,13 +27758,13 @@
    "status": "open"
   },
   {
-   "name": "func_8002428C",
+   "name": "eventTimerInitNaviSign",
    "vram": 2147631756,
    "size": 296,
    "status": "open"
   },
   {
-   "name": "func_800243B4",
+   "name": "updateNaviSignTimer",
    "vram": 2147632052,
    "size": 308,
    "status": "open"
@@ -27854,25 +27794,25 @@
    "status": "open"
   },
   {
-   "name": "func_800246B4",
+   "name": "eventTimerSyncDisplay",
    "vram": 2147632820,
    "size": 328,
    "status": "open"
   },
   {
-   "name": "func_800247FC",
+   "name": "initEventBackground",
    "vram": 2147633148,
    "size": 328,
    "status": "open"
   },
   {
-   "name": "func_80024944",
+   "name": "eventTimerSyncTarget",
    "vram": 2147633476,
    "size": 360,
    "status": "open"
   },
   {
-   "name": "func_80024AAC",
+   "name": "setupEventDemoBackground",
    "vram": 2147633836,
    "size": 296,
    "status": "open"
@@ -27908,7 +27848,7 @@
    "status": "open"
   },
   {
-   "name": "func_800253B4",
+   "name": "buildTrackHeadings",
    "vram": 2147636148,
    "size": 380,
    "status": "open"
@@ -27932,13 +27872,13 @@
    "status": "open"
   },
   {
-   "name": "func_800259FC",
+   "name": "acquireTrackSegment",
    "vram": 2147637756,
    "size": 204,
    "status": "open"
   },
   {
-   "name": "func_80025AC8",
+   "name": "releaseTrackSegment",
    "vram": 2147637960,
    "size": 112,
    "status": "open"
@@ -27962,7 +27902,7 @@
    "status": "open"
   },
   {
-   "name": "func_80025EA8",
+   "name": "eventTimerSelectTrack",
    "vram": 2147638952,
    "size": 72,
    "status": "open"
@@ -28004,7 +27944,7 @@
    "status": "open"
   },
   {
-   "name": "func_80027534",
+   "name": "updateEventTimerSlot",
    "vram": 2147644724,
    "size": 432,
    "status": "open"
@@ -28022,7 +27962,7 @@
    "status": "open"
   },
   {
-   "name": "func_800282A8",
+   "name": "updateEventTimerMotion",
    "vram": 2147648168,
    "size": 356,
    "status": "open"
@@ -28052,7 +27992,7 @@
    "status": "open"
   },
   {
-   "name": "func_80028894",
+   "name": "setupEventTimerPath",
    "vram": 2147649684,
    "size": 408,
    "status": "open"
@@ -28118,7 +28058,7 @@
    "status": "open"
   },
   {
-   "name": "func_80029A4C",
+   "name": "advanceTimerPathEntry",
    "vram": 2147654220,
    "size": 368,
    "status": "open"
@@ -28148,7 +28088,7 @@
    "status": "open"
   },
   {
-   "name": "func_80029F8C",
+   "name": "eventTimerPlaceObject",
    "vram": 2147655564,
    "size": 320,
    "status": "open"
@@ -28172,7 +28112,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002A370",
+   "name": "eventTimerUpdatePathEntry",
    "vram": 2147656560,
    "size": 328,
    "status": "open"
@@ -28190,7 +28130,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002A654",
+   "name": "eventTimerStartPath",
    "vram": 2147657300,
    "size": 408,
    "status": "open"
@@ -28232,7 +28172,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002ADB8",
+   "name": "startEventTimerPath",
    "vram": 2147659192,
    "size": 400,
    "status": "open"
@@ -28286,7 +28226,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002BC08",
+   "name": "updateEventTimerDisplay",
    "vram": 2147662856,
    "size": 332,
    "status": "open"
@@ -28400,7 +28340,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002CC1C",
+   "name": "eventTimerInitCar",
    "vram": 2147666972,
    "size": 448,
    "status": "open"
@@ -28472,7 +28412,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002D4D0",
+   "name": "initEndDemoCar",
    "vram": 2147669200,
    "size": 456,
    "status": "open"
@@ -28526,7 +28466,7 @@
    "status": "open"
   },
   {
-   "name": "func_8002DDF0",
+   "name": "cosineRampValue",
    "vram": 2147671536,
    "size": 304,
    "status": "open"
@@ -28598,13 +28538,13 @@
    "status": "open"
   },
   {
-   "name": "func_8002F96C",
+   "name": "angleToForwardOffset",
    "vram": 2147678572,
    "size": 328,
    "status": "open"
   },
   {
-   "name": "func_8002FAB4",
+   "name": "headingToVector",
    "vram": 2147678900,
    "size": 164,
    "status": "open"
@@ -28688,7 +28628,7 @@
    "status": "open"
   },
   {
-   "name": "func_800301D0",
+   "name": "blendWeight",
    "vram": 2147680720,
    "size": 188,
    "status": "open"
@@ -28700,13 +28640,13 @@
    "status": "open"
   },
   {
-   "name": "func_800302A4",
+   "name": "updateBlendedOutput",
    "vram": 2147680932,
    "size": 344,
    "status": "open"
   },
   {
-   "name": "func_800303FC",
+   "name": "updateSmoothedOutput",
    "vram": 2147681276,
    "size": 336,
    "status": "open"
@@ -28778,13 +28718,13 @@
    "status": "open"
   },
   {
-   "name": "func_8003179C",
+   "name": "transformVec4ByMat4",
    "vram": 2147686300,
    "size": 428,
    "status": "open"
   },
   {
-   "name": "func_80031948",
+   "name": "multiplyMat4",
    "vram": 2147686728,
    "size": 388,
    "status": "open"
@@ -28814,19 +28754,19 @@
    "status": "open"
   },
   {
-   "name": "func_80031BD4",
+   "name": "updateEventActor",
    "vram": 2147687380,
    "size": 372,
    "status": "open"
   },
   {
-   "name": "func_80031D48",
+   "name": "scaleByLevel",
    "vram": 2147687752,
    "size": 380,
    "status": "open"
   },
   {
-   "name": "func_80031EC4",
+   "name": "ratioToLevel",
    "vram": 2147688132,
    "size": 456,
    "status": "open"
@@ -28844,7 +28784,7 @@
    "status": "open"
   },
   {
-   "name": "func_800321C8",
+   "name": "setEventActorSpeed",
    "vram": 2147688904,
    "size": 324,
    "status": "open"
@@ -28862,7 +28802,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003243C",
+   "name": "eventTimerSetJitter",
    "vram": 2147689532,
    "size": 348,
    "status": "open"
@@ -28928,7 +28868,7 @@
    "status": "open"
   },
   {
-   "name": "func_80033530",
+   "name": "slewTowardTarget",
    "vram": 2147693872,
    "size": 612,
    "status": "open"
@@ -29018,7 +28958,7 @@
    "status": "open"
   },
   {
-   "name": "func_80034A7C",
+   "name": "updateTargetByKind",
    "vram": 2147699324,
    "size": 236,
    "status": "open"
@@ -29054,7 +28994,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003542C",
+   "name": "saveEventRecord",
    "vram": 2147701804,
    "size": 440,
    "status": "open"
@@ -29132,7 +29072,7 @@
    "status": "open"
   },
   {
-   "name": "func_80036404",
+   "name": "updateEventTimerPose",
    "vram": 2147705860,
    "size": 328,
    "status": "open"
@@ -29144,7 +29084,7 @@
    "status": "open"
   },
   {
-   "name": "func_800365E0",
+   "name": "eventTimerSpawnMarker",
    "vram": 2147706336,
    "size": 456,
    "status": "open"
@@ -29294,13 +29234,13 @@
    "status": "open"
   },
   {
-   "name": "func_80037680",
+   "name": "initEventTimerShadow",
    "vram": 2147710592,
    "size": 320,
    "status": "open"
   },
   {
-   "name": "func_800377C0",
+   "name": "updateEventTimerShadow",
    "vram": 2147710912,
    "size": 396,
    "status": "open"
@@ -29318,7 +29258,7 @@
    "status": "open"
   },
   {
-   "name": "func_80037AC0",
+   "name": "setupEventTimerBody",
    "vram": 2147711680,
    "size": 408,
    "status": "open"
@@ -29336,7 +29276,7 @@
    "status": "open"
   },
   {
-   "name": "func_80037F1C",
+   "name": "initTimerCarFromTarget",
    "vram": 2147712796,
    "size": 388,
    "status": "open"
@@ -29354,7 +29294,7 @@
    "status": "open"
   },
   {
-   "name": "func_800381F4",
+   "name": "updateRumbleState",
    "vram": 2147713524,
    "size": 392,
    "status": "open"
@@ -29390,13 +29330,13 @@
    "status": "open"
   },
   {
-   "name": "func_80038FC0",
+   "name": "findClearCameraHeading",
    "vram": 2147717056,
    "size": 1360,
    "status": "open"
   },
   {
-   "name": "func_80039510",
+   "name": "findClearCameraHeadingBehind",
    "vram": 2147718416,
    "size": 1428,
    "status": "open"
@@ -29426,13 +29366,13 @@
    "status": "open"
   },
   {
-   "name": "func_8003A6D8",
+   "name": "segmentsIntersectXZ",
    "vram": 2147722968,
    "size": 480,
    "status": "open"
   },
   {
-   "name": "func_8003A8B8",
+   "name": "getCrossingEdgeMask",
    "vram": 2147723448,
    "size": 436,
    "status": "open"
@@ -29516,7 +29456,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003CABC",
+   "name": "resetPositionState",
    "vram": 2147732156,
    "size": 376,
    "status": "open"
@@ -29552,7 +29492,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003D6AC",
+   "name": "resetSceneGroup",
    "vram": 2147735212,
    "size": 416,
    "status": "open"
@@ -29810,13 +29750,13 @@
    "status": "open"
   },
   {
-   "name": "func_80040288",
+   "name": "eventTimerAimAtTarget",
    "vram": 2147746440,
    "size": 388,
    "status": "open"
   },
   {
-   "name": "func_8004040C",
+   "name": "updateEventTimerFromTarget",
    "vram": 2147746828,
    "size": 340,
    "status": "open"
@@ -29828,7 +29768,7 @@
    "status": "open"
   },
   {
-   "name": "func_8004067C",
+   "name": "updateEventTimerFall",
    "vram": 2147747452,
    "size": 456,
    "status": "open"
@@ -29852,7 +29792,7 @@
    "status": "open"
   },
   {
-   "name": "func_80040C10",
+   "name": "updateEventTimerFollower",
    "vram": 2147748880,
    "size": 428,
    "status": "open"
@@ -29876,7 +29816,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041360",
+   "name": "eventTimerUpdatePoint",
    "vram": 2147750752,
    "size": 332,
    "status": "open"
@@ -29906,7 +29846,7 @@
    "status": "open"
   },
   {
-   "name": "func_80041ACC",
+   "name": "transformEventTimerPoint",
    "vram": 2147752652,
    "size": 176,
    "status": "open"
@@ -29942,13 +29882,13 @@
    "status": "open"
   },
   {
-   "name": "func_800421E4",
+   "name": "eventTimerLoadAssetSet",
    "vram": 2147754468,
    "size": 276,
    "status": "open"
   },
   {
-   "name": "func_800422F8",
+   "name": "eventTimerStartMusic",
    "vram": 2147754744,
    "size": 248,
    "status": "open"
@@ -29984,7 +29924,7 @@
    "status": "open"
   },
   {
-   "name": "func_80042A88",
+   "name": "resetSfxState",
    "vram": 2147756680,
    "size": 172,
    "status": "open"
@@ -30014,7 +29954,7 @@
    "status": "open"
   },
   {
-   "name": "func_800430C4",
+   "name": "resetEventTimerSlots",
    "vram": 2147758276,
    "size": 80,
    "status": "open"
@@ -30080,13 +30020,13 @@
    "status": "open"
   },
   {
-   "name": "func_800437F0",
+   "name": "updateSfxSlot",
    "vram": 2147760112,
    "size": 412,
    "status": "open"
   },
   {
-   "name": "func_80043990",
+   "name": "rumbleThread",
    "vram": 2147760528,
    "size": 432,
    "status": "open"
@@ -30110,7 +30050,7 @@
    "status": "open"
   },
   {
-   "name": "func_80043BFC",
+   "name": "setRumbleMotor",
    "vram": 2147761148,
    "size": 184,
    "status": "open"
@@ -30122,7 +30062,7 @@
    "status": "open"
   },
   {
-   "name": "func_80043EBC",
+   "name": "updateRumbleSlot",
    "vram": 2147761852,
    "size": 348,
    "status": "open"
@@ -30458,7 +30398,7 @@
    "status": "open"
   },
   {
-   "name": "func_800457A8",
+   "name": "audioAllocChannel",
    "vram": 2147768232,
    "size": 380,
    "status": "open"
@@ -30596,7 +30536,7 @@
    "status": "open"
   },
   {
-   "name": "func_80046F78",
+   "name": "relocateSampleBank",
    "vram": 2147774328,
    "size": 336,
    "status": "open"
@@ -30614,7 +30554,7 @@
    "status": "open"
   },
   {
-   "name": "func_800472B4",
+   "name": "allocAudioVoice",
    "vram": 2147775156,
    "size": 352,
    "status": "open"
@@ -30644,7 +30584,7 @@
    "status": "open"
   },
   {
-   "name": "func_80047B20",
+   "name": "queueAudioFrameTask",
    "vram": 2147777312,
    "size": 448,
    "status": "open"
@@ -30656,7 +30596,7 @@
    "status": "open"
   },
   {
-   "name": "func_80047D20",
+   "name": "audioDmaGetBuffer",
    "vram": 2147777824,
    "size": 420,
    "status": "open"
@@ -30830,7 +30770,7 @@
    "status": "asm"
   },
   {
-   "name": "func_80048FB0",
+   "name": "eepromWriteBlocks",
    "vram": 2147782576,
    "size": 292,
    "status": "open"
@@ -32438,7 +32378,7 @@
    "status": "open"
   },
   {
-   "name": "func_801A3078",
+   "name": "updateEventSelectMenu",
    "vram": 2149199992,
    "size": 308,
    "status": "open"
@@ -32516,7 +32456,7 @@
    "status": "open"
   },
   {
-   "name": "func_801A39B8",
+   "name": "updateEventYesNoMenu",
    "vram": 2149202360,
    "size": 308,
    "status": "open"
@@ -32588,7 +32528,7 @@
    "status": "open"
   },
   {
-   "name": "func_801A4218",
+   "name": "updateEventChoiceMenu",
    "vram": 2149204504,
    "size": 328,
    "status": "open"
@@ -32630,7 +32570,7 @@
    "status": "open"
   },
   {
-   "name": "func_801A4680",
+   "name": "updateEventMenuChoice",
    "vram": 2149205632,
    "size": 316,
    "status": "open"
@@ -32642,13 +32582,13 @@
    "status": "open"
   },
   {
-   "name": "func_801A4864",
+   "name": "drawEventSlot",
    "vram": 2149206116,
    "size": 132,
    "status": "open"
   },
   {
-   "name": "func_801A48E8",
+   "name": "initEventSlotDeck",
    "vram": 2149206248,
    "size": 364,
    "status": "open"
@@ -33272,7 +33212,7 @@
    "status": "open"
   },
   {
-   "name": "func_801A8828",
+   "name": "registerEventSlotTasks",
    "vram": 2149222440,
    "size": 304,
    "status": "open"
@@ -33596,19 +33536,19 @@
    "status": "open"
   },
   {
-   "name": "func_801AA924",
+   "name": "startEventSpritePhase2",
    "vram": 2149230884,
    "size": 336,
    "status": "open"
   },
   {
-   "name": "func_801AAA74",
+   "name": "startEventSpritePhase",
    "vram": 2149231220,
    "size": 336,
    "status": "open"
   },
   {
-   "name": "func_801AABC4",
+   "name": "updateEventTimerVisibility",
    "vram": 2149231556,
    "size": 208,
    "status": "open"
@@ -33650,7 +33590,7 @@
    "status": "open"
   },
   {
-   "name": "func_801AB900",
+   "name": "eventTimerPollMenu",
    "vram": 2149234944,
    "size": 344,
    "status": "open"
@@ -33710,13 +33650,13 @@
    "status": "open"
   },
   {
-   "name": "func_801AC7D8",
+   "name": "beginEventTimerSlide",
    "vram": 2149238744,
    "size": 308,
    "status": "open"
   },
   {
-   "name": "func_801AC90C",
+   "name": "beginEventTimerSlideVariant",
    "vram": 2149239052,
    "size": 304,
    "status": "open"
@@ -33740,7 +33680,7 @@
    "status": "open"
   },
   {
-   "name": "func_801ACC70",
+   "name": "eventTimerStartEntrySlide",
    "vram": 2149239920,
    "size": 304,
    "status": "open"
@@ -33800,7 +33740,7 @@
    "status": "open"
   },
   {
-   "name": "func_801AD1C0",
+   "name": "eventTimerSetupPhase",
    "vram": 2149241280,
    "size": 440,
    "status": "open"
@@ -34076,7 +34016,7 @@
    "status": "open"
   },
   {
-   "name": "func_801AF438",
+   "name": "initEventTimerHandlers",
    "vram": 2149250104,
    "size": 324,
    "status": "open"
@@ -34112,7 +34052,7 @@
    "status": "open"
   },
   {
-   "name": "func_801AF828",
+   "name": "eventTimerInitHud",
    "vram": 2149251112,
    "size": 324,
    "status": "open"
@@ -34148,7 +34088,7 @@
    "status": "open"
   },
   {
-   "name": "func_801AFC18",
+   "name": "initEventTimerTasks",
    "vram": 2149252120,
    "size": 320,
    "status": "open"
@@ -34184,7 +34124,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B0004",
+   "name": "setupEventTimerTasks",
    "vram": 2149253124,
    "size": 340,
    "status": "open"
@@ -34256,7 +34196,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B06A4",
+   "name": "eventTimerUpdateMenu",
    "vram": 2149254820,
    "size": 396,
    "status": "open"
@@ -34526,7 +34466,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B2B30",
+   "name": "pollEventConfirm",
    "vram": 2149264176,
    "size": 348,
    "status": "open"
@@ -34550,7 +34490,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B2E28",
+   "name": "registerEventTimerTasks",
    "vram": 2149264936,
    "size": 364,
    "status": "open"
@@ -34670,7 +34610,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B3A2C",
+   "name": "finishEventRecord",
    "vram": 2149268012,
    "size": 384,
    "status": "open"
@@ -34778,13 +34718,13 @@
    "status": "open"
   },
   {
-   "name": "func_801B448C",
+   "name": "updateEventMenuSelect",
    "vram": 2149270668,
    "size": 176,
    "status": "open"
   },
   {
-   "name": "func_801B453C",
+   "name": "updateEventConfirm",
    "vram": 2149270844,
    "size": 420,
    "status": "open"
@@ -34832,7 +34772,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B4928",
+   "name": "pollEventRecordLoad",
    "vram": 2149271848,
    "size": 328,
    "status": "open"
@@ -34862,13 +34802,13 @@
    "status": "open"
   },
   {
-   "name": "func_801B4CE4",
+   "name": "initEventRoundTimers",
    "vram": 2149272804,
    "size": 316,
    "status": "open"
   },
   {
-   "name": "func_801B4E20",
+   "name": "startRoundAfterFade",
    "vram": 2149273120,
    "size": 40,
    "status": "open"
@@ -34898,7 +34838,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B518C",
+   "name": "updateEventRecordSave",
    "vram": 2149273996,
    "size": 356,
    "status": "open"
@@ -35018,7 +34958,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B5E10",
+   "name": "queueHudRowDraws",
    "vram": 2149277200,
    "size": 312,
    "status": "open"
@@ -35030,7 +34970,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B5F94",
+   "name": "queueEventMenuLabels",
    "vram": 2149277588,
    "size": 344,
    "status": "open"
@@ -35042,13 +34982,13 @@
    "status": "open"
   },
   {
-   "name": "func_801B6124",
+   "name": "queueEventRowDraws",
    "vram": 2149277988,
    "size": 312,
    "status": "open"
   },
   {
-   "name": "func_801B625C",
+   "name": "eventTimerQueueMenuItems",
    "vram": 2149278300,
    "size": 312,
    "status": "open"
@@ -35084,7 +35024,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B6540",
+   "name": "eventTimerDrawPlayerRow",
    "vram": 2149279040,
    "size": 996,
    "status": "open"
@@ -35132,7 +35072,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B6EEC",
+   "name": "loadEventRecordData",
    "vram": 2149281516,
    "size": 344,
    "status": "open"
@@ -35234,7 +35174,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B8678",
+   "name": "eventTimerDrawHud",
    "vram": 2149287544,
    "size": 364,
    "status": "open"
@@ -35252,7 +35192,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B8C88",
+   "name": "setupCarRankings",
    "vram": 2149289096,
    "size": 400,
    "status": "open"
@@ -35390,7 +35330,7 @@
    "status": "open"
   },
   {
-   "name": "func_801BA9FC",
+   "name": "setupEventCarSlot",
    "vram": 2149296636,
    "size": 400,
    "status": "open"
@@ -35492,7 +35432,7 @@
    "status": "open"
   },
   {
-   "name": "func_801BB9C0",
+   "name": "eventTimerSetupRound",
    "vram": 2149300672,
    "size": 452,
    "status": "open"
@@ -35516,7 +35456,7 @@
    "status": "open"
   },
   {
-   "name": "func_801BBCD8",
+   "name": "startEventTimer",
    "vram": 2149301464,
    "size": 392,
    "status": "open"
@@ -35582,7 +35522,7 @@
    "status": "open"
   },
   {
-   "name": "func_801BC528",
+   "name": "drawEventHeaderLabels",
    "vram": 2149303592,
    "size": 292,
    "status": "open"
@@ -35810,13 +35750,13 @@
    "status": "open"
   },
   {
-   "name": "func_801BD950",
+   "name": "formatTimingRecord",
    "vram": 2149308752,
    "size": 152,
    "status": "open"
   },
   {
-   "name": "func_801BD9E8",
+   "name": "fillEventRecordDisplay",
    "vram": 2149308904,
    "size": 352,
    "status": "open"
@@ -35846,7 +35786,7 @@
    "status": "open"
   },
   {
-   "name": "func_801BDCC8",
+   "name": "setupTimingRow",
    "vram": 2149309640,
    "size": 356,
    "status": "open"
@@ -35972,7 +35912,7 @@
    "status": "open"
   },
   {
-   "name": "func_801BEC30",
+   "name": "drawEventTimerLabels",
    "vram": 2149313584,
    "size": 444,
    "status": "open"
@@ -36268,6 +36208,18 @@
    "kind": "func"
   },
   {
+   "name": "initEventTimerList",
+   "address": 2147488024,
+   "size": 360,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerAdd",
+   "address": 2147489216,
+   "size": 364,
+   "kind": "func"
+  },
+  {
    "name": "eventTimerFree",
    "address": 2147489580,
    "size": 136,
@@ -36304,6 +36256,30 @@
    "kind": "func"
   },
   {
+   "name": "loadEventStage",
+   "address": 2147501104,
+   "size": 440,
+   "kind": "func"
+  },
+  {
+   "name": "finishEventTimerRecords",
+   "address": 2147504464,
+   "size": 424,
+   "kind": "func"
+  },
+  {
+   "name": "advanceEventRoundState",
+   "address": 2147505084,
+   "size": 408,
+   "kind": "func"
+  },
+  {
+   "name": "dispatchAudioCommand",
+   "address": 2147507072,
+   "size": 364,
+   "kind": "func"
+  },
+  {
    "name": "unpackSaveRecord",
    "address": 2147509260,
    "size": 608,
@@ -36313,6 +36289,18 @@
    "name": "aitable_free",
    "address": 2147511092,
    "size": 40,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventMenuSelection",
+   "address": 2147512452,
+   "size": 324,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerMenuTick",
+   "address": 2147512776,
+   "size": 316,
    "kind": "func"
   },
   {
@@ -36346,6 +36334,12 @@
    "kind": "func"
   },
   {
+   "name": "clearRenderBuffers",
+   "address": 2147520984,
+   "size": 408,
+   "kind": "func"
+  },
+  {
    "name": "drawActorPart",
    "address": 2147523232,
    "size": 696,
@@ -36376,9 +36370,21 @@
    "kind": "func"
   },
   {
+   "name": "buildCameraOutput",
+   "address": 2147530992,
+   "size": 632,
+   "kind": "func"
+  },
+  {
    "name": "recordEventTimerEntry",
    "address": 2147531632,
    "size": 912,
+   "kind": "func"
+  },
+  {
+   "name": "atan2Degrees",
+   "address": 2147533404,
+   "size": 508,
    "kind": "func"
   },
   {
@@ -36412,9 +36418,33 @@
    "kind": "func"
   },
   {
+   "name": "startScreenFade",
+   "address": 2147537220,
+   "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "drawScreenFadeOverlay",
+   "address": 2147537284,
+   "size": 972,
+   "kind": "func"
+  },
+  {
    "name": "emitScreenFade",
    "address": 2147538488,
    "size": 1032,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerUpdateSprite",
+   "address": 2147540648,
+   "size": 420,
+   "kind": "func"
+  },
+  {
+   "name": "loadEventTimerLabel",
+   "address": 2147541068,
+   "size": 260,
    "kind": "func"
   },
   {
@@ -36430,15 +36460,123 @@
    "kind": "func"
   },
   {
+   "name": "resetEventTimers",
+   "address": 2147547684,
+   "size": 412,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerBeginEvent",
+   "address": 2147550740,
+   "size": 296,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerWaitForFadeStart",
+   "address": 2147551036,
+   "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "applyEventPhaseDisplay",
+   "address": 2147555520,
+   "size": 164,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSetPhaseList",
+   "address": 2147555684,
+   "size": 80,
+   "kind": "func"
+  },
+  {
    "name": "updateEventTimerPhase",
    "address": 2147555764,
    "size": 508,
    "kind": "func"
   },
   {
+   "name": "updateEventPhaseSelector",
+   "address": 2147556272,
+   "size": 484,
+   "kind": "func"
+  },
+  {
    "name": "eventTimerTransitionUpdate",
    "address": 2147557068,
    "size": 472,
+   "kind": "func"
+  },
+  {
+   "name": "rankEventTimers",
+   "address": 2147560312,
+   "size": 352,
+   "kind": "func"
+  },
+  {
+   "name": "setupMachineEventTimer",
+   "address": 2147560948,
+   "size": 292,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSetupViewControl",
+   "address": 2147562924,
+   "size": 388,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSetupViewControl1",
+   "address": 2147563312,
+   "size": 360,
+   "kind": "func"
+  },
+  {
+   "name": "setupEventViewControl",
+   "address": 2147563672,
+   "size": 360,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSetupRepControl",
+   "address": 2147564032,
+   "size": 340,
+   "kind": "func"
+  },
+  {
+   "name": "initReplayControl",
+   "address": 2147564372,
+   "size": 312,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerInitReplayControl",
+   "address": 2147564684,
+   "size": 312,
+   "kind": "func"
+  },
+  {
+   "name": "recordLapSplit",
+   "address": 2147566064,
+   "size": 596,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerFindSlot",
+   "address": 2147566660,
+   "size": 224,
+   "kind": "func"
+  },
+  {
+   "name": "updateLapCounter",
+   "address": 2147566884,
+   "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "tickEventTimerLines",
+   "address": 2147567200,
+   "size": 412,
    "kind": "func"
   },
   {
@@ -36454,9 +36592,21 @@
    "kind": "func"
   },
   {
+   "name": "drawLapTimeRows",
+   "address": 2147569016,
+   "size": 240,
+   "kind": "func"
+  },
+  {
    "name": "eventTimerRecordSplit",
    "address": 2147570076,
    "size": 548,
+   "kind": "func"
+  },
+  {
+   "name": "drawFuelRemainingHud",
+   "address": 2147570624,
+   "size": 324,
    "kind": "func"
   },
   {
@@ -36472,9 +36622,27 @@
    "kind": "func"
   },
   {
+   "name": "eventTimerResetRaceState",
+   "address": 2147572032,
+   "size": 32,
+   "kind": "func"
+  },
+  {
    "name": "updateTimerCamera",
    "address": 2147572064,
    "size": 752,
+   "kind": "func"
+  },
+  {
+   "name": "drawFinishBanner",
+   "address": 2147572816,
+   "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "updateFinishBanner",
+   "address": 2147572880,
+   "size": 296,
    "kind": "func"
   },
   {
@@ -36490,9 +36658,27 @@
    "kind": "func"
   },
   {
+   "name": "eventTimerCheckpointHit",
+   "address": 2147575100,
+   "size": 432,
+   "kind": "func"
+  },
+  {
    "name": "tickEventCameraOrbit",
    "address": 2147575632,
    "size": 1196,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventRankState",
+   "address": 2147581560,
+   "size": 424,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerRoundStep",
+   "address": 2147583068,
+   "size": 360,
    "kind": "func"
   },
   {
@@ -36505,6 +36691,48 @@
    "name": "updateEventResultScreen",
    "address": 2147584452,
    "size": 460,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerCountdownDone",
+   "address": 2147584944,
+   "size": 136,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerUpdate",
+   "address": 2147585336,
+   "size": 352,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSetSplit",
+   "address": 2147586540,
+   "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerCheckpoint",
+   "address": 2147587308,
+   "size": 1188,
+   "kind": "func"
+  },
+  {
+   "name": "drawFinishScreen",
+   "address": 2147588496,
+   "size": 440,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerFrame",
+   "address": 2147589380,
+   "size": 436,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerLapCheck",
+   "address": 2147590716,
+   "size": 396,
    "kind": "func"
   },
   {
@@ -36526,9 +36754,27 @@
    "kind": "func"
   },
   {
+   "name": "updateEventTimerTarget",
+   "address": 2147594060,
+   "size": 324,
+   "kind": "func"
+  },
+  {
    "name": "hudTickRaceStatus",
    "address": 2147594384,
    "size": 840,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerRaceTick",
+   "address": 2147595536,
+   "size": 344,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerUpdateRaceState",
+   "address": 2147595964,
+   "size": 324,
    "kind": "func"
   },
   {
@@ -36544,9 +36790,33 @@
    "kind": "func"
   },
   {
+   "name": "updateRaceLapState",
+   "address": 2147598492,
+   "size": 448,
+   "kind": "func"
+  },
+  {
    "name": "drawEventStatusHud",
    "address": 2147598940,
    "size": 584,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerUpdateLap",
+   "address": 2147600484,
+   "size": 444,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventLapProgress",
+   "address": 2147601088,
+   "size": 400,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerInitResult",
+   "address": 2147601664,
+   "size": 304,
    "kind": "func"
   },
   {
@@ -36568,6 +36838,12 @@
    "kind": "func"
   },
   {
+   "name": "updateEventTargetLap",
+   "address": 2147604748,
+   "size": 364,
+   "kind": "func"
+  },
+  {
    "name": "trackStepToNearest",
    "address": 2147615224,
    "size": 1148,
@@ -36577,6 +36853,18 @@
    "name": "findNearestTrackPoint",
    "address": 2147616432,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerAngle",
+   "address": 2147617080,
+   "size": 336,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerDigits",
+   "address": 2147618036,
+   "size": 432,
    "kind": "func"
   },
   {
@@ -36592,9 +36880,27 @@
    "kind": "func"
   },
   {
+   "name": "setupEventTimerDisplay",
+   "address": 2147623284,
+   "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerScreenPos",
+   "address": 2147623600,
+   "size": 304,
+   "kind": "func"
+  },
+  {
    "name": "eventTimerLabelUpdate",
    "address": 2147624968,
    "size": 460,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerEndCardTick",
+   "address": 2147626112,
+   "size": 332,
    "kind": "func"
   },
   {
@@ -36616,9 +36922,75 @@
    "kind": "func"
   },
   {
+   "name": "eventTimerSetupLayout",
+   "address": 2147628048,
+   "size": 372,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerCheckTimeout",
+   "address": 2147628420,
+   "size": 376,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerUpdateCountdown",
+   "address": 2147628796,
+   "size": 392,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventLabelBlink",
+   "address": 2147629552,
+   "size": 348,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSetupCarNavi",
+   "address": 2147630324,
+   "size": 404,
+   "kind": "func"
+  },
+  {
    "name": "trackEventCheckpoint",
    "address": 2147630728,
    "size": 1028,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerInitNaviSign",
+   "address": 2147631756,
+   "size": 296,
+   "kind": "func"
+  },
+  {
+   "name": "updateNaviSignTimer",
+   "address": 2147632052,
+   "size": 308,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSyncDisplay",
+   "address": 2147632820,
+   "size": 328,
+   "kind": "func"
+  },
+  {
+   "name": "initEventBackground",
+   "address": 2147633148,
+   "size": 328,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSyncTarget",
+   "address": 2147633476,
+   "size": 360,
+   "kind": "func"
+  },
+  {
+   "name": "setupEventDemoBackground",
+   "address": 2147633836,
+   "size": 296,
    "kind": "func"
   },
   {
@@ -36634,9 +37006,51 @@
    "kind": "func"
   },
   {
+   "name": "buildTrackHeadings",
+   "address": 2147636148,
+   "size": 380,
+   "kind": "func"
+  },
+  {
+   "name": "acquireTrackSegment",
+   "address": 2147637756,
+   "size": 204,
+   "kind": "func"
+  },
+  {
+   "name": "releaseTrackSegment",
+   "address": 2147637960,
+   "size": 112,
+   "kind": "func"
+  },
+  {
    "name": "updateTrackNeighbors",
    "address": 2147638072,
    "size": 448,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSelectTrack",
+   "address": 2147638952,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerSlot",
+   "address": 2147644724,
+   "size": 432,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerMotion",
+   "address": 2147648168,
+   "size": 356,
+   "kind": "func"
+  },
+  {
+   "name": "setupEventTimerPath",
+   "address": 2147649684,
+   "size": 408,
    "kind": "func"
   },
   {
@@ -36646,9 +37060,39 @@
    "kind": "func"
   },
   {
+   "name": "advanceTimerPathEntry",
+   "address": 2147654220,
+   "size": 368,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerPlaceObject",
+   "address": 2147655564,
+   "size": 320,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerUpdatePathEntry",
+   "address": 2147656560,
+   "size": 328,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerStartPath",
+   "address": 2147657300,
+   "size": 408,
+   "kind": "func"
+  },
+  {
    "name": "updateEventEntry",
    "address": 2147658436,
    "size": 756,
+   "kind": "func"
+  },
+  {
+   "name": "startEventTimerPath",
+   "address": 2147659192,
+   "size": 400,
    "kind": "func"
   },
   {
@@ -36664,15 +37108,33 @@
    "kind": "func"
   },
   {
+   "name": "updateEventTimerDisplay",
+   "address": 2147662856,
+   "size": 332,
+   "kind": "func"
+  },
+  {
    "name": "fuelTimerUpdate",
    "address": 2147665300,
    "size": 544,
    "kind": "func"
   },
   {
+   "name": "eventTimerInitCar",
+   "address": 2147666972,
+   "size": 448,
+   "kind": "func"
+  },
+  {
    "name": "initDemoCarTimer",
    "address": 2147668240,
    "size": 492,
+   "kind": "func"
+  },
+  {
+   "name": "initEndDemoCar",
+   "address": 2147669200,
+   "size": 456,
    "kind": "func"
   },
   {
@@ -36688,6 +37150,12 @@
    "kind": "func"
   },
   {
+   "name": "cosineRampValue",
+   "address": 2147671536,
+   "size": 304,
+   "kind": "func"
+  },
+  {
    "name": "scaleOverDivisor",
    "address": 2147671840,
    "size": 72,
@@ -36697,6 +37165,18 @@
    "name": "updateSteeringState",
    "address": 2147672656,
    "size": 612,
+   "kind": "func"
+  },
+  {
+   "name": "angleToForwardOffset",
+   "address": 2147678572,
+   "size": 328,
+   "kind": "func"
+  },
+  {
+   "name": "headingToVector",
+   "address": 2147678900,
+   "size": 164,
    "kind": "func"
   },
   {
@@ -36712,6 +37192,36 @@
    "kind": "func"
   },
   {
+   "name": "blendWeight",
+   "address": 2147680720,
+   "size": 188,
+   "kind": "func"
+  },
+  {
+   "name": "updateBlendedOutput",
+   "address": 2147680932,
+   "size": 344,
+   "kind": "func"
+  },
+  {
+   "name": "updateSmoothedOutput",
+   "address": 2147681276,
+   "size": 336,
+   "kind": "func"
+  },
+  {
+   "name": "transformVec4ByMat4",
+   "address": 2147686300,
+   "size": 428,
+   "kind": "func"
+  },
+  {
+   "name": "multiplyMat4",
+   "address": 2147686728,
+   "size": 388,
+   "kind": "func"
+  },
+  {
    "name": "gameRandom",
    "address": 2147687252,
    "size": 48,
@@ -36721,6 +37231,36 @@
    "name": "getActorSlot",
    "address": 2147687312,
    "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventActor",
+   "address": 2147687380,
+   "size": 372,
+   "kind": "func"
+  },
+  {
+   "name": "scaleByLevel",
+   "address": 2147687752,
+   "size": 380,
+   "kind": "func"
+  },
+  {
+   "name": "ratioToLevel",
+   "address": 2147688132,
+   "size": 456,
+   "kind": "func"
+  },
+  {
+   "name": "setEventActorSpeed",
+   "address": 2147688904,
+   "size": 324,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSetJitter",
+   "address": 2147689532,
+   "size": 348,
    "kind": "func"
   },
   {
@@ -36766,6 +37306,12 @@
    "kind": "func"
   },
   {
+   "name": "slewTowardTarget",
+   "address": 2147693872,
+   "size": 612,
+   "kind": "func"
+  },
+  {
    "name": "updateMotionState",
    "address": 2147694772,
    "size": 1076,
@@ -36802,6 +37348,12 @@
    "kind": "func"
   },
   {
+   "name": "updateTargetByKind",
+   "address": 2147699324,
+   "size": 236,
+   "kind": "func"
+  },
+  {
    "name": "updateObjectSegment",
    "address": 2147699828,
    "size": 584,
@@ -36820,9 +37372,27 @@
    "kind": "func"
   },
   {
+   "name": "saveEventRecord",
+   "address": 2147701804,
+   "size": 440,
+   "kind": "func"
+  },
+  {
    "name": "updateEventLightGroup",
    "address": 2147702992,
    "size": 1028,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerPose",
+   "address": 2147705860,
+   "size": 328,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSpawnMarker",
+   "address": 2147706336,
+   "size": 456,
    "kind": "func"
   },
   {
@@ -36838,9 +37408,39 @@
    "kind": "func"
   },
   {
+   "name": "initEventTimerShadow",
+   "address": 2147710592,
+   "size": 320,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerShadow",
+   "address": 2147710912,
+   "size": 396,
+   "kind": "func"
+  },
+  {
+   "name": "setupEventTimerBody",
+   "address": 2147711680,
+   "size": 408,
+   "kind": "func"
+  },
+  {
    "name": "updateEventTimerSelection",
    "address": 2147712088,
    "size": 464,
+   "kind": "func"
+  },
+  {
+   "name": "initTimerCarFromTarget",
+   "address": 2147712796,
+   "size": 388,
+   "kind": "func"
+  },
+  {
+   "name": "updateRumbleState",
+   "address": 2147713524,
+   "size": 392,
    "kind": "func"
   },
   {
@@ -36856,9 +37456,33 @@
    "kind": "func"
   },
   {
+   "name": "findClearCameraHeading",
+   "address": 2147717056,
+   "size": 1360,
+   "kind": "func"
+  },
+  {
+   "name": "findClearCameraHeadingBehind",
+   "address": 2147718416,
+   "size": 1428,
+   "kind": "func"
+  },
+  {
    "name": "steerTowardReference",
    "address": 2147722236,
    "size": 452,
+   "kind": "func"
+  },
+  {
+   "name": "segmentsIntersectXZ",
+   "address": 2147722968,
+   "size": 480,
+   "kind": "func"
+  },
+  {
+   "name": "getCrossingEdgeMask",
+   "address": 2147723448,
+   "size": 436,
    "kind": "func"
   },
   {
@@ -36916,9 +37540,21 @@
    "kind": "func"
   },
   {
+   "name": "resetPositionState",
+   "address": 2147732156,
+   "size": 376,
+   "kind": "func"
+  },
+  {
    "name": "updateSceneGroupCategories",
    "address": 2147732684,
    "size": 480,
+   "kind": "func"
+  },
+  {
+   "name": "resetSceneGroup",
+   "address": 2147735212,
+   "size": 416,
    "kind": "func"
   },
   {
@@ -36934,15 +37570,63 @@
    "kind": "func"
   },
   {
+   "name": "eventTimerAimAtTarget",
+   "address": 2147746440,
+   "size": 388,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerFromTarget",
+   "address": 2147746828,
+   "size": 340,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerFall",
+   "address": 2147747452,
+   "size": 456,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerFollower",
+   "address": 2147748880,
+   "size": 428,
+   "kind": "func"
+  },
+  {
    "name": "startEventTimerSlot",
    "address": 2147750092,
    "size": 660,
    "kind": "func"
   },
   {
+   "name": "eventTimerUpdatePoint",
+   "address": 2147750752,
+   "size": 332,
+   "kind": "func"
+  },
+  {
+   "name": "transformEventTimerPoint",
+   "address": 2147752652,
+   "size": 176,
+   "kind": "func"
+  },
+  {
    "name": "initAudioSystem",
    "address": 2147753328,
    "size": 564,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerLoadAssetSet",
+   "address": 2147754468,
+   "size": 276,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerStartMusic",
+   "address": 2147754744,
+   "size": 248,
    "kind": "func"
   },
   {
@@ -36955,6 +37639,42 @@
    "name": "sfxStop",
    "address": 2147756356,
    "size": 324,
+   "kind": "func"
+  },
+  {
+   "name": "resetSfxState",
+   "address": 2147756680,
+   "size": 172,
+   "kind": "func"
+  },
+  {
+   "name": "resetEventTimerSlots",
+   "address": 2147758276,
+   "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "updateSfxSlot",
+   "address": 2147760112,
+   "size": 412,
+   "kind": "func"
+  },
+  {
+   "name": "rumbleThread",
+   "address": 2147760528,
+   "size": 432,
+   "kind": "func"
+  },
+  {
+   "name": "setRumbleMotor",
+   "address": 2147761148,
+   "size": 184,
+   "kind": "func"
+  },
+  {
+   "name": "updateRumbleSlot",
+   "address": 2147761852,
+   "size": 348,
    "kind": "func"
   },
   {
@@ -36979,6 +37699,12 @@
    "name": "audioSeqLoad",
    "address": 2147767524,
    "size": 460,
+   "kind": "func"
+  },
+  {
+   "name": "audioAllocChannel",
+   "address": 2147768232,
+   "size": 380,
    "kind": "func"
   },
   {
@@ -37012,15 +37738,39 @@
    "kind": "func"
   },
   {
+   "name": "relocateSampleBank",
+   "address": 2147774328,
+   "size": 336,
+   "kind": "func"
+  },
+  {
    "name": "musRandomRange",
    "address": 2147774664,
    "size": 256,
    "kind": "func"
   },
   {
+   "name": "allocAudioVoice",
+   "address": 2147775156,
+   "size": 352,
+   "kind": "func"
+  },
+  {
    "name": "audioPollMessages",
    "address": 2147776716,
    "size": 596,
+   "kind": "func"
+  },
+  {
+   "name": "queueAudioFrameTask",
+   "address": 2147777312,
+   "size": 448,
+   "kind": "func"
+  },
+  {
+   "name": "audioDmaGetBuffer",
+   "address": 2147777824,
+   "size": 420,
    "kind": "func"
   },
   {
@@ -37153,6 +37903,12 @@
    "name": "guRandom",
    "address": 2147782528,
    "size": 44,
+   "kind": "func"
+  },
+  {
+   "name": "eepromWriteBlocks",
+   "address": 2147782576,
+   "size": 292,
    "kind": "func"
   },
   {
@@ -38302,6 +39058,18 @@
    "kind": "func"
   },
   {
+   "name": "gCountdownLabelIds",
+   "address": 2148070168,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "naviSignLabelParams",
+   "address": 2148071224,
+   "size": 20,
+   "kind": "data"
+  },
+  {
    "name": "gameRandomState",
    "address": 2148083648,
    "size": 16,
@@ -38329,6 +39097,24 @@
    "name": "gEventLabelTable",
    "address": 2148087888,
    "size": 2352,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerPointVectors",
+   "address": 2148093296,
+   "size": 96,
+   "kind": "data"
+  },
+  {
+   "name": "osClockRate",
+   "address": 2148172176,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gAiClockRate",
+   "address": 2148172184,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -38398,6 +39184,18 @@
    "kind": "data"
   },
   {
+   "name": "headingOffsetDeg",
+   "address": 2148181576,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "elevationOffsetDeg",
+   "address": 2148181584,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "gTimeFormat",
    "address": 2148182704,
    "size": 14,
@@ -38426,6 +39224,30 @@
    "address": 2148184888,
    "size": 8,
    "kind": "data"
+  },
+  {
+   "name": "gRampOverflowSlope",
+   "address": 2148184992,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gRampScale",
+   "address": 2148185008,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gRampGain",
+   "address": 2148185016,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "shadowLabelText",
+   "address": 2148186544,
+   "size": 13,
+   "kind": "string"
   },
   {
    "name": "kHalfTurnDeg",
@@ -38464,6 +39286,12 @@
    "kind": "data"
   },
   {
+   "name": "gEventTimerStep",
+   "address": 2148381258,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "gEventTimer",
    "address": 2148382160,
    "size": 4,
@@ -38476,9 +39304,39 @@
    "kind": "bss"
   },
   {
+   "name": "gEventTimerListHead",
+   "address": 2148382168,
+   "size": 38,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventTimerPool",
+   "address": 2148435416,
+   "size": 508,
+   "kind": "bss"
+  },
+  {
    "name": "gEventType",
    "address": 2148436044,
    "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventSlotIds",
+   "address": 2148436056,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gRankCount",
+   "address": 2148436074,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gPadPressed",
+   "address": 2148471828,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -38515,6 +39373,24 @@
    "name": "gGfxSegDescs",
    "address": 2148597712,
    "size": 128,
+   "kind": "bss"
+  },
+  {
+   "name": "cameraPool",
+   "address": 2148597968,
+   "size": 1848,
+   "kind": "bss"
+  },
+  {
+   "name": "cameraPoolEnd",
+   "address": 2148599816,
+   "size": 264,
+   "kind": "bss"
+  },
+  {
+   "name": "cameraPoolCursors",
+   "address": 2148600096,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -38584,6 +39460,42 @@
    "kind": "bss"
   },
   {
+   "name": "gFadeMode",
+   "address": 2148924428,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gFadeStep",
+   "address": 2148924432,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gFadeColorR",
+   "address": 2148924436,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gFadeColorG",
+   "address": 2148924440,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gFadeColorB",
+   "address": 2148924444,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gFadeAlpha",
+   "address": 2148924448,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "fadeState",
    "address": 2148924452,
    "size": 2,
@@ -38634,7 +39546,13 @@
   {
    "name": "rankHistory",
    "address": 2148924616,
-   "size": 0,
+   "size": 64,
+   "kind": "bss"
+  },
+  {
+   "name": "gRankScores",
+   "address": 2148924680,
+   "size": 14,
    "kind": "bss"
   },
   {
@@ -38674,6 +39592,12 @@
    "kind": "bss"
   },
   {
+   "name": "gEventPhaseList",
+   "address": 2148924780,
+   "size": 6,
+   "kind": "bss"
+  },
+  {
    "name": "gRaceFlagEnabled",
    "address": 2148924814,
    "size": 6,
@@ -38692,6 +39616,12 @@
    "kind": "bss"
   },
   {
+   "name": "eventTimerRecordTimes",
+   "address": 2148926520,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
    "name": "gEventTimerTexts",
    "address": 2148926544,
    "size": 512,
@@ -38704,9 +39634,39 @@
    "kind": "bss"
   },
   {
+   "name": "gPlayerFinishTimes",
+   "address": 2148927750,
+   "size": 6,
+   "kind": "bss"
+  },
+  {
    "name": "gLeaderLap",
    "address": 2148927758,
    "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gLapModeForward",
+   "address": 2148927762,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gLapModeReverse",
+   "address": 2148927764,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gTrackHeadingDeg",
+   "address": 2148934252,
+   "size": 1020,
+   "kind": "bss"
+  },
+  {
+   "name": "gTrackPath",
+   "address": 2148935508,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -38716,9 +39676,45 @@
    "kind": "bss"
   },
   {
+   "name": "gEventMenuSel",
+   "address": 2148936864,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventMenuNext",
+   "address": 2148937076,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gEventRecordBuf",
    "address": 2148937088,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventRecords",
+   "address": 2148945312,
+   "size": 1344,
+   "kind": "bss"
+  },
+  {
+   "name": "gRumblePaks",
+   "address": 2149163184,
+   "size": 416,
+   "kind": "bss"
+  },
+  {
+   "name": "gRumbleStatus",
+   "address": 2149163744,
+   "size": 96,
+   "kind": "bss"
+  },
+  {
+   "name": "gRumbleMsgQueue",
+   "address": 2149163896,
+   "size": 24,
    "kind": "bss"
   },
   {
@@ -38746,6 +39742,18 @@
    "kind": "bss"
   },
   {
+   "name": "gAudioKeyRanks",
+   "address": 2149172908,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "sampleTable",
+   "address": 2149172912,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gAudioFrameRate",
    "address": 2149172916,
    "size": 4,
@@ -38764,8 +39772,20 @@
    "kind": "bss"
   },
   {
+   "name": "sampleCount",
+   "address": 2149172932,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gAudioTickCount",
    "address": 2149172936,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "sampleBank",
+   "address": 2149172940,
    "size": 4,
    "kind": "bss"
   },
@@ -38779,6 +39799,30 @@
    "name": "gAudioSynth",
    "address": 2149173520,
    "size": 8272,
+   "kind": "bss"
+  },
+  {
+   "name": "gAudioDmaState",
+   "address": 2149181792,
+   "size": 12,
+   "kind": "bss"
+  },
+  {
+   "name": "gAudioDmaQueue",
+   "address": 2149181824,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
+   "name": "gAudioDmaIoMesgs",
+   "address": 2149181856,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gAudioDmaBufSize",
+   "address": 2149181864,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -38803,6 +39847,18 @@
    "name": "__osMaxControllers",
    "address": 2149191921,
    "size": 7,
+   "kind": "bss"
+  },
+  {
+   "name": "screenWidth",
+   "address": 2149192032,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "screenHeight",
+   "address": 2149192036,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -38848,15 +39904,81 @@
    "kind": "func"
   },
   {
+   "name": "updateEventSelectMenu",
+   "address": 2149199992,
+   "size": 308,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventYesNoMenu",
+   "address": 2149202360,
+   "size": 308,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventChoiceMenu",
+   "address": 2149204504,
+   "size": 328,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventMenuChoice",
+   "address": 2149205632,
+   "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "drawEventSlot",
+   "address": 2149206116,
+   "size": 132,
+   "kind": "func"
+  },
+  {
+   "name": "initEventSlotDeck",
+   "address": 2149206248,
+   "size": 364,
+   "kind": "func"
+  },
+  {
    "name": "dispatchEventMenuMode",
    "address": 2149206680,
    "size": 476,
    "kind": "func"
   },
   {
+   "name": "registerEventSlotTasks",
+   "address": 2149222440,
+   "size": 304,
+   "kind": "func"
+  },
+  {
+   "name": "startEventSpritePhase2",
+   "address": 2149230884,
+   "size": 336,
+   "kind": "func"
+  },
+  {
+   "name": "startEventSpritePhase",
+   "address": 2149231220,
+   "size": 336,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventTimerVisibility",
+   "address": 2149231556,
+   "size": 208,
+   "kind": "func"
+  },
+  {
    "name": "drawEventLabels",
    "address": 2149234464,
    "size": 396,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerPollMenu",
+   "address": 2149234944,
+   "size": 344,
    "kind": "func"
   },
   {
@@ -38872,6 +39994,30 @@
    "kind": "func"
   },
   {
+   "name": "beginEventTimerSlide",
+   "address": 2149238744,
+   "size": 308,
+   "kind": "func"
+  },
+  {
+   "name": "beginEventTimerSlideVariant",
+   "address": 2149239052,
+   "size": 304,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerStartEntrySlide",
+   "address": 2149239920,
+   "size": 304,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerSetupPhase",
+   "address": 2149241280,
+   "size": 440,
+   "kind": "func"
+  },
+  {
    "name": "eventTimerInit",
    "address": 2149246620,
    "size": 644,
@@ -38881,6 +40027,36 @@
    "name": "eventTimerResultUpdate",
    "address": 2149249444,
    "size": 524,
+   "kind": "func"
+  },
+  {
+   "name": "initEventTimerHandlers",
+   "address": 2149250104,
+   "size": 324,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerInitHud",
+   "address": 2149251112,
+   "size": 324,
+   "kind": "func"
+  },
+  {
+   "name": "initEventTimerTasks",
+   "address": 2149252120,
+   "size": 320,
+   "kind": "func"
+  },
+  {
+   "name": "setupEventTimerTasks",
+   "address": 2149253124,
+   "size": 340,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerUpdateMenu",
+   "address": 2149254820,
+   "size": 396,
    "kind": "func"
   },
   {
@@ -38914,15 +40090,105 @@
    "kind": "func"
   },
   {
+   "name": "pollEventConfirm",
+   "address": 2149264176,
+   "size": 348,
+   "kind": "func"
+  },
+  {
+   "name": "registerEventTimerTasks",
+   "address": 2149264936,
+   "size": 364,
+   "kind": "func"
+  },
+  {
+   "name": "finishEventRecord",
+   "address": 2149268012,
+   "size": 384,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventMenuSelect",
+   "address": 2149270668,
+   "size": 176,
+   "kind": "func"
+  },
+  {
+   "name": "updateEventConfirm",
+   "address": 2149270844,
+   "size": 420,
+   "kind": "func"
+  },
+  {
+   "name": "pollEventRecordLoad",
+   "address": 2149271848,
+   "size": 328,
+   "kind": "func"
+  },
+  {
+   "name": "initEventRoundTimers",
+   "address": 2149272804,
+   "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "startRoundAfterFade",
+   "address": 2149273120,
+   "size": 40,
+   "kind": "func"
+  },
+  {
    "name": "updateEventRoundState",
    "address": 2149273160,
    "size": 548,
    "kind": "func"
   },
   {
+   "name": "updateEventRecordSave",
+   "address": 2149273996,
+   "size": 356,
+   "kind": "func"
+  },
+  {
+   "name": "queueHudRowDraws",
+   "address": 2149277200,
+   "size": 312,
+   "kind": "func"
+  },
+  {
+   "name": "queueEventMenuLabels",
+   "address": 2149277588,
+   "size": 344,
+   "kind": "func"
+  },
+  {
+   "name": "queueEventRowDraws",
+   "address": 2149277988,
+   "size": 312,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerQueueMenuItems",
+   "address": 2149278300,
+   "size": 312,
+   "kind": "func"
+  },
+  {
+   "name": "eventTimerDrawPlayerRow",
+   "address": 2149279040,
+   "size": 996,
+   "kind": "func"
+  },
+  {
    "name": "eventTimerRowUpdate",
    "address": 2149280416,
    "size": 604,
+   "kind": "func"
+  },
+  {
+   "name": "loadEventRecordData",
+   "address": 2149281516,
+   "size": 344,
    "kind": "func"
   },
   {
@@ -38938,6 +40204,12 @@
    "kind": "func"
   },
   {
+   "name": "eventTimerDrawHud",
+   "address": 2149287544,
+   "size": 364,
+   "kind": "func"
+  },
+  {
    "name": "randomizeEventTimers",
    "address": 2149287908,
    "size": 548,
@@ -38947,6 +40219,12 @@
    "name": "rollCarTimes",
    "address": 2149288456,
    "size": 640,
+   "kind": "func"
+  },
+  {
+   "name": "setupCarRankings",
+   "address": 2149289096,
+   "size": 400,
    "kind": "func"
   },
   {
@@ -38968,15 +40246,57 @@
    "kind": "func"
   },
   {
+   "name": "setupEventCarSlot",
+   "address": 2149296636,
+   "size": 400,
+   "kind": "func"
+  },
+  {
    "name": "computeRacePlaces",
    "address": 2149298480,
    "size": 484,
    "kind": "func"
   },
   {
+   "name": "eventTimerSetupRound",
+   "address": 2149300672,
+   "size": 452,
+   "kind": "func"
+  },
+  {
+   "name": "startEventTimer",
+   "address": 2149301464,
+   "size": 392,
+   "kind": "func"
+  },
+  {
+   "name": "drawEventHeaderLabels",
+   "address": 2149303592,
+   "size": 292,
+   "kind": "func"
+  },
+  {
    "name": "eventTimerInitLabels",
    "address": 2149305840,
    "size": 464,
+   "kind": "func"
+  },
+  {
+   "name": "formatTimingRecord",
+   "address": 2149308752,
+   "size": 152,
+   "kind": "func"
+  },
+  {
+   "name": "fillEventRecordDisplay",
+   "address": 2149308904,
+   "size": 352,
+   "kind": "func"
+  },
+  {
+   "name": "setupTimingRow",
+   "address": 2149309640,
+   "size": 356,
    "kind": "func"
   },
   {
@@ -38990,6 +40310,48 @@
    "address": 2149312324,
    "size": 524,
    "kind": "func"
+  },
+  {
+   "name": "drawEventTimerLabels",
+   "address": 2149313584,
+   "size": 444,
+   "kind": "func"
+  },
+  {
+   "name": "gEventSlotPool",
+   "address": 2149320016,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerLanguageRows",
+   "address": 2149322912,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gRankPoints",
+   "address": 2149323868,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "timingDistanceTable",
+   "address": 2149355460,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "timingPositionTable",
+   "address": 2149355472,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gEventRecordTable",
+   "address": 2149364000,
+   "size": 0,
+   "kind": "data"
   },
   {
    "name": "bestTime",
@@ -39016,12 +40378,12 @@
   },
   {
    "address": 2147902900,
-   "type": "RomRange[]",
+   "type": "s32[]",
    "source": "match"
   },
   {
    "address": 2147902932,
-   "type": "u8 *[]",
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -39095,6 +40457,16 @@
    "source": "match"
   },
   {
+   "address": 2148066824,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2148066848,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 2148066872,
    "type": "u8[]",
    "source": "match"
@@ -39131,7 +40503,7 @@
   },
   {
    "address": 2148067280,
-   "type": "EventPanel",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -39546,7 +40918,7 @@
   },
   {
    "address": 2148087888,
-   "type": "E[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -39626,6 +40998,11 @@
   },
   {
    "address": 2148096208,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2148096209,
    "type": "u8[]",
    "source": "match"
   },
@@ -39870,6 +41247,16 @@
    "source": "match"
   },
   {
+   "address": 2148181576,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2148181584,
+   "type": "f64",
+   "source": "match"
+  },
+  {
    "address": 2148181664,
    "type": "u8[]",
    "source": "match"
@@ -39882,6 +41269,11 @@
   {
    "address": 2148181688,
    "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2148181744,
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -39991,6 +41383,21 @@
   },
   {
    "address": 2148183056,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2148183064,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2148183072,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2148183080,
    "type": "f64",
    "source": "match"
   },
@@ -40720,6 +42127,16 @@
    "source": "match"
   },
   {
+   "address": 2148186488,
+   "type": "f64",
+   "source": "match"
+  },
+  {
+   "address": 2148186496,
+   "type": "f64",
+   "source": "match"
+  },
+  {
    "address": 2148186504,
    "type": "f64",
    "source": "match"
@@ -41271,17 +42688,17 @@
   },
   {
    "address": 2148382160,
-   "type": "SceneState *",
+   "type": "u8 *",
    "source": "match"
   },
   {
    "address": 2148382164,
-   "type": "SceneState *",
+   "type": "u8 *",
    "source": "match"
   },
   {
    "address": 2148382168,
-   "type": "u8[]",
+   "type": "Object[128]",
    "source": "match"
   },
   {
@@ -41351,7 +42768,7 @@
   },
   {
    "address": 2148436023,
-   "type": "u8",
+   "type": "s8",
    "source": "match"
   },
   {
@@ -41366,7 +42783,7 @@
   },
   {
    "address": 2148436028,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -41401,7 +42818,7 @@
   },
   {
    "address": 2148436056,
-   "type": "u16",
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -41421,7 +42838,7 @@
   },
   {
    "address": 2148436076,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -41501,7 +42918,7 @@
   },
   {
    "address": 2148445096,
-   "type": "s32",
+   "type": "u8[16][32]",
    "source": "match"
   },
   {
@@ -41581,7 +42998,7 @@
   },
   {
    "address": 2148471704,
-   "type": "s16[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -41616,7 +43033,7 @@
   },
   {
    "address": 2148471824,
-   "type": "s16[]",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -41646,7 +43063,7 @@
   },
   {
    "address": 2148471888,
-   "type": "u16[4]",
+   "type": "s16[4]",
    "source": "match"
   },
   {
@@ -41710,6 +43127,21 @@
    "source": "match"
   },
   {
+   "address": 2148597968,
+   "type": "CameraOutput[]",
+   "source": "match"
+  },
+  {
+   "address": 2148599816,
+   "type": "CameraOutput",
+   "source": "match"
+  },
+  {
+   "address": 2148600096,
+   "type": "CameraOutput *[]",
+   "source": "match"
+  },
+  {
    "address": 2148600104,
    "type": "TimerRecordBank[]",
    "source": "match"
@@ -41761,7 +43193,7 @@
   },
   {
    "address": 2148640160,
-   "type": "char[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -41845,6 +43277,11 @@
    "source": "match"
   },
   {
+   "address": 2148921904,
+   "type": "Row18[]",
+   "source": "match"
+  },
+  {
    "address": 2148922744,
    "type": "Row18[]",
    "source": "match"
@@ -41871,6 +43308,16 @@
   },
   {
    "address": 2148924436,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148924440,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148924444,
    "type": "s32",
    "source": "match"
   },
@@ -41931,12 +43378,12 @@
   },
   {
    "address": 2148924488,
-   "type": "u32",
+   "type": "u32[]",
    "source": "match"
   },
   {
    "address": 2148924520,
-   "type": "s16[]",
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -41946,7 +43393,7 @@
   },
   {
    "address": 2148924616,
-   "type": "u8[][8]",
+   "type": "u8[8][8]",
    "source": "match"
   },
   {
@@ -41961,7 +43408,7 @@
   },
   {
    "address": 2148924696,
-   "type": "s16[2]",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -42061,7 +43508,7 @@
   },
   {
    "address": 2148924780,
-   "type": "RenderSettings **",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -42106,7 +43553,7 @@
   },
   {
    "address": 2148924824,
-   "type": "E[]",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -42136,7 +43583,7 @@
   },
   {
    "address": 2148924920,
-   "type": "u8[]",
+   "type": "u8[][128]",
    "source": "match"
   },
   {
@@ -42156,7 +43603,12 @@
   },
   {
    "address": 2148926520,
-   "type": "u32[6]",
+   "type": "s32[]",
+   "source": "match"
+  },
+  {
+   "address": 2148926528,
+   "type": "u32",
    "source": "match"
   },
   {
@@ -42166,7 +43618,7 @@
   },
   {
    "address": 2148927056,
-   "type": "LabelSlot[32]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -42186,7 +43638,7 @@
   },
   {
    "address": 2148927712,
-   "type": "D_801608E0_rec[2]",
+   "type": "Vehicle *[8]",
    "source": "match"
   },
   {
@@ -42281,12 +43733,12 @@
   },
   {
    "address": 2148935272,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
    "address": 2148935274,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
@@ -42311,7 +43763,7 @@
   },
   {
    "address": 2148935412,
-   "type": "float",
+   "type": "f32",
    "source": "match"
   },
   {
@@ -42336,22 +43788,27 @@
   },
   {
    "address": 2148935504,
-   "type": "TrackConfig *",
+   "type": "u8 *",
    "source": "match"
   },
   {
    "address": 2148935508,
-   "type": "Rec_D_80162754 *",
+   "type": "u8 *",
    "source": "match"
   },
   {
    "address": 2148935512,
-   "type": "char[]",
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2148936864,
+   "type": "u16",
    "source": "match"
   },
   {
    "address": 2148937088,
-   "type": "u8 *",
+   "type": "TimingPreset *",
    "source": "match"
   },
   {
@@ -42366,7 +43823,7 @@
   },
   {
    "address": 2148945312,
-   "type": "char[]",
+   "type": "Record[]",
    "source": "match"
   },
   {
@@ -42381,7 +43838,7 @@
   },
   {
    "address": 2148946664,
-   "type": "Scene *[]",
+   "type": "u8 *[]",
    "source": "match"
   },
   {
@@ -42416,7 +43873,7 @@
   },
   {
    "address": 2148946800,
-   "type": "s16[4]",
+   "type": "s16[]",
    "source": "match"
   },
   {
@@ -42491,7 +43948,7 @@
   },
   {
    "address": 2149162992,
-   "type": "AudioState",
+   "type": "SfxState",
    "source": "match"
   },
   {
@@ -42515,6 +43972,31 @@
    "source": "match"
   },
   {
+   "address": 2149163148,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2149163149,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2149163150,
+   "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2149163152,
+   "type": "s16",
+   "source": "match"
+  },
+  {
+   "address": 2149163154,
+   "type": "s16",
+   "source": "match"
+  },
+  {
    "address": 2149163156,
    "type": "s32",
    "source": "match"
@@ -42531,7 +44013,7 @@
   },
   {
    "address": 2149163184,
-   "type": "OSPfs[4]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -42541,7 +44023,7 @@
   },
   {
    "address": 2149163744,
-   "type": "Rec_D_8019A2E0[]",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -42566,7 +44048,7 @@
   },
   {
    "address": 2149172620,
-   "type": "OSMesgQueue *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -42581,7 +44063,7 @@
   },
   {
    "address": 2149172872,
-   "type": "ALHeap",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -42611,7 +44093,7 @@
   },
   {
    "address": 2149172908,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -42721,7 +44203,7 @@
   },
   {
    "address": 2149181868,
-   "type": "s32",
+   "type": "Voice *",
    "source": "match"
   },
   {
@@ -42855,6 +44337,36 @@
    "source": "sdk"
   },
   {
+   "address": 2149320016,
+   "type": "s16[]",
+   "source": "match"
+  },
+  {
+   "address": 2149322912,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
+   "address": 2149323868,
+   "type": "RankPoints",
+   "source": "match"
+  },
+  {
+   "address": 2149355460,
+   "type": "FloatTable",
+   "source": "match"
+  },
+  {
+   "address": 2149355472,
+   "type": "WordTable",
+   "source": "match"
+  },
+  {
+   "address": 2149364000,
+   "type": "u8[]",
+   "source": "match"
+  },
+  {
    "address": 2149364816,
    "type": "u32",
    "source": "match"
@@ -42948,42 +44460,112 @@
   }
  ],
  "source_folders": {
+  "__osPackRamReadData": "libultra/pfs",
+  "__osPackRamWriteData": "libultra/pfs",
   "__osPfsReleasePages": "libultra/pfs",
+  "advanceEventRoundState": "timer",
+  "advanceTimerPathEntry": "timer",
   "advanceTimerTraversal": "timer",
+  "allocAudioVoice": "audio",
+  "angleToForwardOffset": "timer",
   "applyEventTimerMode": "timer",
+  "applyHeadingImpulse": "vehicle",
   "applyWheelSlipJitter": "timer",
+  "audioAllocChannel": "audio",
+  "audioDmaGetBuffer": "audio",
   "audioInit": "timer",
   "audioPollMessages": "audio",
   "audioSeqLoad": "audio",
   "audioUpdate": "timer",
   "audioUpdateVoicePitch": "audio",
+  "beginEventTimerSlide": "timer",
+  "beginEventTimerSlideVariant": "timer",
+  "buildCameraOutput": "timer/camera",
   "buildGfxTask": "timer",
+  "buildTrackHeadings": "timer",
   "carUpdateSpeedInputs": "vehicle",
   "carUpdateWheelForces": "timer",
+  "clearRenderBuffers": "display",
   "computeRacePlaces": "timer",
+  "cosRadians": "math",
+  "cosineRampValue": "math",
   "debugDumpTaskList": "timer",
+  "dispatchAudioCommand": "audio",
   "dispatchEventMenuMode": "timer",
   "dmaLevelSegments": "timer",
   "drawActorPart": "timer",
+  "drawEventLabels": "timer/display",
   "drawEventStatusHud": "timer",
   "drawEventTimer": "timer",
+  "drawEventTimerLabels": "timer",
   "drawEventTimerMarkers": "timer",
   "drawEventTimerMenu": "timer",
   "drawEventTimerStandings": "timer",
+  "drawFinishScreen": "timer",
+  "drawFuelRemainingHud": "timer/display",
+  "drawScreenFadeOverlay": "timer",
   "emitScreenFade": "vehicle",
+  "envMixerCalcRate": "audio",
   "envmixerPullFilter": "timer",
+  "eventTimerAdd": "timer",
+  "eventTimerAimAtTarget": "timer",
+  "eventTimerBeginEvent": "timer/event",
+  "eventTimerCheckTimeout": "timer",
+  "eventTimerDrawHud": "timer/display",
+  "eventTimerDrawPlayerRow": "timer/display",
+  "eventTimerEndCardTick": "timer",
   "eventTimerInit": "timer",
+  "eventTimerInitCar": "timer",
+  "eventTimerInitHud": "timer",
   "eventTimerInitLabels": "timer",
+  "eventTimerInitNaviSign": "timer/event",
+  "eventTimerInitReplayControl": "timer",
+  "eventTimerInitResult": "timer/event",
+  "eventTimerLabelUpdate": "timer",
+  "eventTimerMenuTick": "timer/event",
   "eventTimerMenuUpdate": "timer",
+  "eventTimerPlaceObject": "timer",
+  "eventTimerPollMenu": "timer",
+  "eventTimerQueueMenuItems": "timer/display",
+  "eventTimerRaceTick": "timer",
   "eventTimerRecordSplit": "timer",
   "eventTimerResultUpdate": "timer",
+  "eventTimerRoundStep": "timer",
   "eventTimerRowUpdate": "timer",
+  "eventTimerSetJitter": "timer",
+  "eventTimerSetupCarNavi": "timer/display",
+  "eventTimerSetupLayout": "timer",
+  "eventTimerSetupPhase": "timer",
+  "eventTimerSetupRepControl": "timer/camera",
+  "eventTimerSetupRound": "timer",
+  "eventTimerSetupViewControl": "timer/camera",
+  "eventTimerSetupViewControl1": "timer/camera",
   "eventTimerSlotTick": "timer",
+  "eventTimerSpawnMarker": "timer",
+  "eventTimerStartEntrySlide": "timer/event",
+  "eventTimerStartPath": "timer",
+  "eventTimerSyncDisplay": "timer",
+  "eventTimerSyncTarget": "timer",
   "eventTimerTickRow": "timer",
   "eventTimerTransitionUpdate": "timer",
+  "eventTimerUpdate": "timer",
+  "eventTimerUpdateCountdown": "timer",
+  "eventTimerUpdateLap": "timer",
+  "eventTimerUpdateMenu": "timer",
+  "eventTimerUpdatePathEntry": "timer/event",
+  "eventTimerUpdatePoint": "timer/event",
+  "eventTimerUpdateRaceState": "timer/event",
+  "eventTimerUpdateSprite": "timer",
+  "exp2Approx": "math",
+  "fillEventRecordDisplay": "timer/display",
+  "findClearCameraHeading": "timer/camera",
+  "finishEventRecord": "timer",
+  "finishEventTimerRecords": "timer",
   "formatFloatFields": "timer",
+  "formatTimeMs": "timer",
   "fuelTimerUpdate": "timer",
   "gameMainLoop": "timer",
+  "getCrossingEdgeMask": "vehicle",
   "gfxDrawNodeList": "timer",
   "gfxEmitViewState": "timer",
   "hudDrawEventLabels": "timer",
@@ -42991,70 +44573,165 @@
   "hudTickRaceStatus": "timer",
   "hudUpdateRaceTimeRow": "timer",
   "initAudioSystem": "audio",
+  "initControllerPakSlot": "libultra/pfs",
   "initDemoCarTimer": "timer",
+  "initEndDemoCar": "timer",
+  "initEventBackground": "timer/display",
   "initEventRound": "timer",
+  "initEventRoundTimers": "timer/event",
+  "initEventSlotDeck": "timer",
   "initEventTimerActor": "vehicle",
+  "initEventTimerHandlers": "timer/event",
+  "initEventTimerList": "timer",
+  "initEventTimerShadow": "timer",
+  "initEventTimerTasks": "timer/event",
   "initInputSystem": "libultra/cont",
+  "initReplayControl": "timer/event",
   "initSystemThreads": "timer",
+  "initTimerCarFromTarget": "timer",
   "lapSignUpdate": "timer",
+  "loadEventStage": "timer",
   "loadStageSegments": "timer",
+  "multiplyMat4": "math",
+  "osAiSetFrequency": "libultra/vi",
   "osContInit": "libultra/cont",
   "osEepromReadBlock": "libultra/pfs",
+  "osMotorInit": "libultra/pfs",
+  "osMotorStart": "libultra/pfs",
   "osPfsInitPak": "libultra/pfs",
   "osPfsReadWriteFile": "libultra/pfs",
   "osViSwapContext": "libultra/vi",
   "pfsReadPackHeader": "libultra/pfs",
   "placeTrackMarkers": "timer",
+  "pollEventConfirm": "timer",
+  "pollEventRecordLoad": "timer/event",
+  "queueAudioFrameTask": "audio",
+  "queueEventMenuLabels": "timer",
+  "queueEventRowDraws": "timer/display",
+  "queueHudRowDraws": "timer/display",
   "randomizeEventPalette": "timer",
   "randomizeEventTimers": "timer",
+  "rankEventTimers": "timer",
   "rankEventTimes": "timer",
+  "ratioToLevel": "timer",
   "readPadIntoInput": "timer",
   "recordEventTimerEntry": "timer",
+  "registerEventSlotTasks": "timer/event",
+  "registerEventTimerTasks": "timer",
+  "relocateSampleBank": "audio",
   "resetEventTimerState": "timer",
+  "resetEventTimers": "timer",
+  "resetPositionState": "vehicle",
+  "resetSceneGroup": "timer",
   "resolveCarCollision": "vehicle",
   "rollCarTimes": "timer",
+  "rumbleThread": "libultra/pfs",
+  "saveEventRecord": "timer",
+  "scaleByLevel": "timer",
   "selectEventTimerState": "timer",
+  "setEventActorSpeed": "timer/event",
+  "setupCarRankings": "timer",
   "setupEventBackground": "timer",
   "setupEventBackgroundWithRefresh": "timer",
+  "setupEventCarSlot": "timer",
+  "setupEventDemoBackground": "timer/event",
   "setupEventLabels": "timer",
+  "setupEventTimerBody": "timer",
+  "setupEventTimerDisplay": "timer/display",
+  "setupEventTimerPath": "timer",
+  "setupEventTimerTasks": "timer/event",
+  "setupEventViewControl": "timer",
+  "setupTimingRow": "timer/display",
+  "sfxStart": "audio",
+  "sinRadians": "math",
+  "spResetRenderState": "timer/display",
+  "startEventSpritePhase": "timer/event",
+  "startEventSpritePhase2": "timer/display",
+  "startEventTimer": "timer",
   "startEventTimerDisplay": "timer",
+  "startEventTimerPath": "timer",
   "startEventTimerSlot": "timer",
+  "steerTowardReference": "vehicle",
   "stepMotionMode": "timer",
+  "syncEventTimerFromActor": "timer/event",
   "tickEventCameraOrbit": "timer",
   "tickEventTimer": "timer",
+  "tickEventTimerLines": "timer/display",
   "tickEventTransition": "timer",
   "trackEventCheckpoint": "timer",
   "trackStepToNearest": "timer",
+  "transformVec4ByMat4": "math",
   "unpackSaveRecord": "libultra/pfs",
+  "updateBlendedOutput": "timer/display",
   "updateBoostState": "timer",
   "updateCameraOrbit": "vehicle",
   "updateChannelEnvelope": "timer",
+  "updateEventActor": "timer/event",
+  "updateEventCamera": "timer/camera",
   "updateEventChoice": "timer",
+  "updateEventChoiceMenu": "timer/event",
+  "updateEventConfirm": "timer",
   "updateEventEntry": "timer",
+  "updateEventLabelBlink": "timer/display",
+  "updateEventLapProgress": "timer",
   "updateEventLightGroup": "timer",
   "updateEventMenu": "timer",
+  "updateEventMenuChoice": "timer/event",
+  "updateEventMenuSelection": "timer/event",
+  "updateEventPhaseSelector": "timer/display",
+  "updateEventRankState": "timer",
+  "updateEventRecordSave": "timer",
+  "updateEventResultScreen": "timer",
   "updateEventRoundState": "timer",
+  "updateEventSelectMenu": "timer/event",
   "updateEventStandings": "timer",
+  "updateEventTargetLap": "timer",
   "updateEventTimerActor": "timer",
+  "updateEventTimerAngle": "timer/event",
+  "updateEventTimerCheckpoint": "timer/event",
+  "updateEventTimerDigits": "timer/display",
+  "updateEventTimerDisplay": "timer/display",
+  "updateEventTimerFall": "timer",
+  "updateEventTimerFollower": "timer",
+  "updateEventTimerFrame": "timer",
+  "updateEventTimerFromTarget": "timer",
+  "updateEventTimerLapCheck": "timer",
   "updateEventTimerMenu": "timer",
+  "updateEventTimerMotion": "timer",
   "updateEventTimerPhase": "timer",
+  "updateEventTimerPose": "timer",
   "updateEventTimerProgress": "timer",
   "updateEventTimerRun": "timer",
+  "updateEventTimerScreenPos": "timer/display",
+  "updateEventTimerSelection": "timer",
   "updateEventTimerSequence": "timer",
+  "updateEventTimerShadow": "timer",
+  "updateEventTimerSlot": "timer",
+  "updateEventTimerTarget": "timer",
   "updateEventTimers": "timer",
+  "updateEventYesNoMenu": "timer/event",
+  "updateFinishBanner": "timer/display",
+  "updateLapCounter": "timer/lap",
   "updateMotionState": "timer",
+  "updateNaviSignTimer": "timer/display",
   "updateObjectBox": "timer",
   "updateObjectSegment": "timer",
   "updateObjectTopPoints": "timer",
   "updateOptionRow": "timer",
   "updatePlayerBoostMeter": "timer",
+  "updateRaceLapState": "timer",
   "updateRaceTimer": "timer",
   "updateRacerProgress": "timer",
+  "updateRumbleSlot": "libultra/pfs",
+  "updateRumbleState": "vehicle",
   "updateSettingsScreen": "timer",
+  "updateSfxSlot": "audio",
+  "updateSmoothedOutput": "timer",
   "updateSplitTimerDisplay": "timer",
   "updateSteerValue": "vehicle",
   "updateSteeringState": "timer",
   "updateTimerCamera": "timer",
+  "updateTrackNeighbors": "timer",
   "updateVoiceVolumeAndPan": "audio"
  },
  "set_aside": [
@@ -47079,7 +48756,7 @@
    "sha256": "e13ba5542abcdc6c46a7b4a8cfb1959e548005a1c62f7fa874911c277b43fff0"
   },
   {
-   "name": "func_801A39B8",
+   "name": "updateEventYesNoMenu",
    "rom_offset": 822712,
    "vram": 2149202360,
    "size": 308,
@@ -47156,7 +48833,7 @@
    "sha256": "9ab91a954358785ad868a591dbb8c497809840511a55f793e942ccabee6c696c"
   },
   {
-   "name": "func_801A4218",
+   "name": "updateEventChoiceMenu",
    "rom_offset": 824856,
    "vram": 2149204504,
    "size": 328,
@@ -47205,7 +48882,7 @@
    "sha256": "1432c1ac2f784027c93a60ee7e019a7c6f027b97ec7653d6a5b9b3f2405502e6"
   },
   {
-   "name": "func_801A4680",
+   "name": "updateEventMenuChoice",
    "rom_offset": 825984,
    "vram": 2149205632,
    "size": 316,
@@ -47219,14 +48896,14 @@
    "sha256": "ff0436eb2a16dab96de78aff6a29e27b135b22b8f64b0b2053b1b5e62763a7d8"
   },
   {
-   "name": "func_801A4864",
+   "name": "drawEventSlot",
    "rom_offset": 826468,
    "vram": 2149206116,
    "size": 132,
    "sha256": "64a9d1e4d53345ef18ebdc30746cc61c6eed90ec402bd96bf7ec7589b1bae148"
   },
   {
-   "name": "func_801A48E8",
+   "name": "initEventSlotDeck",
    "rom_offset": 826600,
    "vram": 2149206248,
    "size": 364,
@@ -47954,7 +49631,7 @@
    "sha256": "580128ea51e753f55c9e309e5bd8a7eb46c034b5f335799266a693559f1cd911"
   },
   {
-   "name": "func_801A8828",
+   "name": "registerEventSlotTasks",
    "rom_offset": 842792,
    "vram": 2149222440,
    "size": 304,
@@ -48332,21 +50009,21 @@
    "sha256": "3ee8f13f77dd9018b87f9e81d69c13e4f5f7560e85374f55bb75e4b96b1787ac"
   },
   {
-   "name": "func_801AA924",
+   "name": "startEventSpritePhase2",
    "rom_offset": 851236,
    "vram": 2149230884,
    "size": 336,
    "sha256": "82a2d6b38c0f087d37280469f530e97f97930e73982431f5a7a6f91fb4abf10c"
   },
   {
-   "name": "func_801AAA74",
+   "name": "startEventSpritePhase",
    "rom_offset": 851572,
    "vram": 2149231220,
    "size": 336,
    "sha256": "3a3231b6669e033265a637a71b2787031be531bdb23821e1fd402c47cfb205e7"
   },
   {
-   "name": "func_801AABC4",
+   "name": "updateEventTimerVisibility",
    "rom_offset": 851908,
    "vram": 2149231556,
    "size": 208,
@@ -48395,7 +50072,7 @@
    "sha256": "a80315cb735bd587063965a0c14bc46fddc90191f09c69ac619848e21b9d0393"
   },
   {
-   "name": "func_801AB900",
+   "name": "eventTimerPollMenu",
    "rom_offset": 855296,
    "vram": 2149234944,
    "size": 344,
@@ -48465,14 +50142,14 @@
    "sha256": "e2d4f6b70c669a2750fb4dff507dfded6990bc409c2867a6c19a9eff2fbe4923"
   },
   {
-   "name": "func_801AC7D8",
+   "name": "beginEventTimerSlide",
    "rom_offset": 859096,
    "vram": 2149238744,
    "size": 308,
    "sha256": "92173dd34a84cca1641a855049edb8341f644bef4e804acacb3b59de5d8d1ff7"
   },
   {
-   "name": "func_801AC90C",
+   "name": "beginEventTimerSlideVariant",
    "rom_offset": 859404,
    "vram": 2149239052,
    "size": 304,
@@ -48500,7 +50177,7 @@
    "sha256": "c7091b8391ad881e40a689346306e398fc1ac1c892368eefe9b8fd2a4e901b82"
   },
   {
-   "name": "func_801ACC70",
+   "name": "eventTimerStartEntrySlide",
    "rom_offset": 860272,
    "vram": 2149239920,
    "size": 304,
@@ -48570,7 +50247,7 @@
    "sha256": "54d30b7f35b667e8fd87ab019dd54ff0de5725ad3d98c1aa819380e741090acd"
   },
   {
-   "name": "func_801AD1C0",
+   "name": "eventTimerSetupPhase",
    "rom_offset": 861632,
    "vram": 2149241280,
    "size": 440,
@@ -48878,7 +50555,7 @@
    "sha256": "1c8900a78173a1367395a1f96298c30404fbed5589d0627776f5d6ce9fbb9738"
   },
   {
-   "name": "func_801AF438",
+   "name": "initEventTimerHandlers",
    "rom_offset": 870456,
    "vram": 2149250104,
    "size": 324,
@@ -48920,7 +50597,7 @@
    "sha256": "9778d4958cca606e5508195841024a07adac36f84c9beb3fafc6948c9276b271"
   },
   {
-   "name": "func_801AF828",
+   "name": "eventTimerInitHud",
    "rom_offset": 871464,
    "vram": 2149251112,
    "size": 324,
@@ -48962,7 +50639,7 @@
    "sha256": "d743ef255fc9ed2012a5c40e470a88f9313964dbfefcf2690b48d69f027a1c73"
   },
   {
-   "name": "func_801AFC18",
+   "name": "initEventTimerTasks",
    "rom_offset": 872472,
    "vram": 2149252120,
    "size": 320,
@@ -49004,7 +50681,7 @@
    "sha256": "b7bc774feedc7cf7390ba8f0645d66df118effe24c04db69499fd21647e75427"
   },
   {
-   "name": "func_801B0004",
+   "name": "setupEventTimerTasks",
    "rom_offset": 873476,
    "vram": 2149253124,
    "size": 340,
@@ -49081,7 +50758,7 @@
    "sha256": "101c85b02de303b07096197f37015311387f863df530298aae5e73f2488bdc7a"
   },
   {
-   "name": "func_801B06A4",
+   "name": "eventTimerUpdateMenu",
    "rom_offset": 875172,
    "vram": 2149254820,
    "size": 396,
@@ -49382,7 +51059,7 @@
    "sha256": "b8c2a9e24011b1205253f72293754a40b5cc853a7dbf3d4e87b745bc78dd1b0f"
   },
   {
-   "name": "func_801B2B30",
+   "name": "pollEventConfirm",
    "rom_offset": 884528,
    "vram": 2149264176,
    "size": 348,
@@ -49508,7 +51185,7 @@
    "sha256": "9dd6e9a1c1a44c79bf9901aa7ac40c374b94363fd74b6957d02bc645f497e50d"
   },
   {
-   "name": "func_801B3A2C",
+   "name": "finishEventRecord",
    "rom_offset": 888364,
    "vram": 2149268012,
    "size": 384,
@@ -49662,7 +51339,7 @@
    "sha256": "7117884e4191e3b7fa42f1607fe1efa381de9b732b8e038d91c0623e936b26cd"
   },
   {
-   "name": "func_801B4928",
+   "name": "pollEventRecordLoad",
    "rom_offset": 892200,
    "vram": 2149271848,
    "size": 328,
@@ -49697,14 +51374,14 @@
    "sha256": "bd05a6ca5de0d3b57f28128ac65ec69ad3a0ff78c374f06f37194335a6ca65bc"
   },
   {
-   "name": "func_801B4CE4",
+   "name": "initEventRoundTimers",
    "rom_offset": 893156,
    "vram": 2149272804,
    "size": 316,
    "sha256": "93f70bf611924b9a1ff369350f14acd439fdbeebfe80b8acc76ed821ab712cff"
   },
   {
-   "name": "func_801B4E20",
+   "name": "startRoundAfterFade",
    "rom_offset": 893472,
    "vram": 2149273120,
    "size": 40,
@@ -49725,7 +51402,7 @@
    "sha256": "0c7db6105044fd7d71bb7688da98d5632b93ea3fcad8fe7b326576d412cea7d8"
   },
   {
-   "name": "func_801B518C",
+   "name": "updateEventRecordSave",
    "rom_offset": 894348,
    "vram": 2149273996,
    "size": 356,
@@ -49851,14 +51528,14 @@
    "sha256": "f957329d05737a1a96e58de7c4d443421332fcad31b36ab091eb1697abbca448"
   },
   {
-   "name": "func_801B5E10",
+   "name": "queueHudRowDraws",
    "rom_offset": 897552,
    "vram": 2149277200,
    "size": 312,
    "sha256": "40f934537214506012d616eaae9c7a2e26f58b2b7a60fa38b1bc980fffe428b0"
   },
   {
-   "name": "func_801B5F94",
+   "name": "queueEventMenuLabels",
    "rom_offset": 897940,
    "vram": 2149277588,
    "size": 344,
@@ -49872,14 +51549,14 @@
    "sha256": "bf476efb7756bb80ae631df73ae6b0494ef02ab9588bb53cd42dc226f52115b2"
   },
   {
-   "name": "func_801B6124",
+   "name": "queueEventRowDraws",
    "rom_offset": 898340,
    "vram": 2149277988,
    "size": 312,
    "sha256": "b3461c1493cd2af8f7450b2876e4c566256d94bb9c9a3871e21b6f45b8dcdfd7"
   },
   {
-   "name": "func_801B625C",
+   "name": "eventTimerQueueMenuItems",
    "rom_offset": 898652,
    "vram": 2149278300,
    "size": 312,
@@ -49921,7 +51598,7 @@
    "sha256": "e8b819d05527b9005d7f8dfa796ecb2c0bb8575238a605d7ce046715c8c9e87c"
   },
   {
-   "name": "func_801B6540",
+   "name": "eventTimerDrawPlayerRow",
    "rom_offset": 899392,
    "vram": 2149279040,
    "size": 996,
@@ -50082,7 +51759,7 @@
    "sha256": "a1b0796384a24c2cecccbf83a27ba4d1705d4727ec9cd991bced5d9a5112bb42"
   },
   {
-   "name": "func_801B8678",
+   "name": "eventTimerDrawHud",
    "rom_offset": 907896,
    "vram": 2149287544,
    "size": 364,
@@ -50103,7 +51780,7 @@
    "sha256": "e5a1c5d1308c8bba1654ed73b1afc3208bf3a327ee70987cb073ba590d1a3a51"
   },
   {
-   "name": "func_801B8C88",
+   "name": "setupCarRankings",
    "rom_offset": 909448,
    "vram": 2149289096,
    "size": 400,
@@ -50264,7 +51941,7 @@
    "sha256": "934f7d2674762f57cfe07ae32fe954ba52f57f9b9a14e775d9d3c565fd41a723"
   },
   {
-   "name": "func_801BA9FC",
+   "name": "setupEventCarSlot",
    "rom_offset": 916988,
    "vram": 2149296636,
    "size": 400,
@@ -50383,7 +52060,7 @@
    "sha256": "80ce94208662e09f3bd7f93b591a33621b921f20dc6b7382ad1554213bfdb951"
   },
   {
-   "name": "func_801BB9C0",
+   "name": "eventTimerSetupRound",
    "rom_offset": 921024,
    "vram": 2149300672,
    "size": 452,
@@ -50404,7 +52081,7 @@
    "sha256": "85443a10cf46bb2312cd43dd34d055b3ba6fa3b7d3ea334fff2df3e05afb799b"
   },
   {
-   "name": "func_801BBCD8",
+   "name": "startEventTimer",
    "rom_offset": 921816,
    "vram": 2149301464,
    "size": 392,
@@ -50712,14 +52389,14 @@
    "sha256": "0ca54c83557c0f2430e6526c423bbd8eb66c261216e502f55909d8aa5e01606b"
   },
   {
-   "name": "func_801BD950",
+   "name": "formatTimingRecord",
    "rom_offset": 929104,
    "vram": 2149308752,
    "size": 152,
    "sha256": "75121e9ce73861a26bd932f54b494386552c6d7af3d74270d4cf18983a662a7e"
   },
   {
-   "name": "func_801BD9E8",
+   "name": "fillEventRecordDisplay",
    "rom_offset": 929256,
    "vram": 2149308904,
    "size": 352,
@@ -50754,7 +52431,7 @@
    "sha256": "27e6fc71a489755676d70b96558145a48fc6f749b96f8a3f1459736ce1e2e490"
   },
   {
-   "name": "func_801BDCC8",
+   "name": "setupTimingRow",
    "rom_offset": 929992,
    "vram": 2149309640,
    "size": 356,
@@ -50901,7 +52578,7 @@
    "sha256": "470b430366679d3a3545273313e64413435e113a167dfa313fd562968b37e750"
   },
   {
-   "name": "func_801BEC30",
+   "name": "drawEventTimerLabels",
    "rom_offset": 933936,
    "vram": 2149313584,
    "size": 444,

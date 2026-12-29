@@ -10,7 +10,7 @@ void queueDrawRecord(void *, s32, s32, s32, s32);
 void queueTextDraw(void *, s32, s32, s32, s32);
 void func_8000D104(s32, s32, s32, s32);
 void sfxStart(s32, s32, s32);
-void func_8000DEA8(s32);
+void eventTimerUpdateSprite(s32);
 void func_801AF3B0(void);
 void func_801AF3F4(void);
 

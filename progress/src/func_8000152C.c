@@ -1,11 +1,11 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 typedef s32 M2C_UNK;
 extern M2C_UNK *gEventTimer;
-extern M2C_UNK D_800DB5D8;
+extern M2C_UNK gEventTimerListHead;
 
 void func_8000152C(void) {
     M2C_UNK *var_s0;
-    gEventTimer = &D_800DB5D8;
+    gEventTimer = &gEventTimerListHead;
     var_s0 = gEventTimer;
     if (gEventTimer != (M2C_UNK *)0xFFFF) {
         do {

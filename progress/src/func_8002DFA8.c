@@ -18,7 +18,7 @@ typedef struct {
 extern Position *gEventTimer;
 f64 func_8002FEE4(f64, f64, f64);
 f64 wrapAngle360(f64);
-void func_8002FAB4(f64 *, f64 *, f64, f64);
+void headingToVector(f64 *, f64 *, f64, f64);
 
 void func_8002DFA8(Object *object, f64 initial_speed, f64 distance) {
     f64 speed;
@@ -32,7 +32,7 @@ void func_8002DFA8(Object *object, f64 initial_speed, f64 distance) {
     delta = func_8002FEE4(initial_speed, distance, speed);
     half = delta * 0.5;
     normalized = wrapAngle360(object->angle + half);
-    func_8002FAB4(&x, &z, distance, normalized);
+    headingToVector(&x, &z, distance, normalized);
     gEventTimer->x += x;
     gEventTimer->z += z;
     wrapAngle360(object->angle + delta);

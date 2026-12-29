@@ -17,11 +17,11 @@ extern GtObj *gEventTimer;
 extern void *gTimerTarget;
 extern u16 *D_801CB108;
 extern u16 D_801C03A0[];
-extern void func_8000E04C(void *arg0);
+extern void loadEventTimerLabel(void *arg0);
 extern void func_801A65C0(void);
 
 void func_801A64EC(void) {
-    func_8000E04C(gEventTimer->unk120);
+    loadEventTimerLabel(gEventTimer->unk120);
     gEventTimer->unk76 = *D_801CB108;
     D_801CB108 += 1;
     gEventTimer->unk118 = gEventTimer->unk118 | 0x80;

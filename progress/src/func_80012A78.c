@@ -20,18 +20,18 @@ M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8000D550(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
 extern s16 *D_8015FC08;
-extern s16 D_8015FC0C;
+extern s16 gFadeMode;
 extern M2C_UNK func_80012B24;
 
 void func_80012A78(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - 1);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) < 0) {
-        if (D_8015FC0C == -4) {
+        if (gFadeMode == -4) {
             func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
-            D_8015FC08 = &D_8015FC0C;
+            D_8015FC08 = &gFadeMode;
         } else {
             func_8000D550(0x10);
-            D_8015FC08 = &D_8015FC0C;
+            D_8015FC08 = &gFadeMode;
         }
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80012B24;
     }

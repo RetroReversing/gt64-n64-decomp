@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 typedef union { s32 words[16]; long long alignment; } LocalMtx;
-extern char D_80164DA0[];
+extern char gEventRecords[];
 void guRotate(LocalMtx *arg0, f32 a1, f32 a2, f32 a3, f32 a4);
 void guMtxCatL(LocalMtx *, LocalMtx *, LocalMtx *); /* extern */
 void guMtxXFML(LocalMtx *, f32, f32, f32, f32 *, f32 *, f32 *); /* extern */
@@ -26,7 +26,7 @@ void guMtxXFML(LocalMtx *, f32, f32, f32, f32 *, f32 *, f32 *); /* extern */
 void updateObjectBox(void *box, u16 index) {
     void *rec;
 
-    rec = (index * 0xA8) + D_80164DA0;
+    rec = (index * 0xA8) + gEventRecords;
     {
         LocalMtx axisX;
         LocalMtx axisY;

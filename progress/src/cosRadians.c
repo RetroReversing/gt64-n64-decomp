@@ -4,7 +4,7 @@
 /* identical to func_800F42E0 in WWF War Zone (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071410 in WORLD DRIVER CHAMP (matched), with its names changed by decompdecomp */
 /* identical to func_800015A0 in World Cup 98 (matched), with its names changed by decompdecomp */
-/* identical to func_8001CAC0 in WCWvs.NWO:World Tour (local match library) (matched), with its names changed by decompdecomp */
+/* identical to updateEventLapProgress in WCWvs.NWO:World Tour (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80104BD0_program_800F9B30 in KEN GRIFFEY SLUGFEST (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8030D270 in WAR GODS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80050200 in Wetrix (local match library) (matched), with its names changed by decompdecomp */
@@ -53,56 +53,56 @@ extern f64 D_800AD700;
 extern f64 D_800AD708;
 extern f32 D_800AD710;
 extern f32 D_800AD8A0;
-f32 cosRadians(f32 arg0)
+/* Returns the cosine of an angle in radians: reduces the angle to a quarter-period, evaluates a polynomial, and returns NaN-safe results for out-of-range inputs. */ f32 cosRadians(f32 angle)
 {
-  f32 x;
-  f64 xd;
-  f64 t;
-  f64 y2;
-  s32 n;
-  f64 r;
-  f64 y;
-  f64 p;
-  s32 bits = *((s32 *) (&arg0));
-  if (((bits >> 22) & 0x1FF) < 0x136)
+  f32 absAngle;
+  f64 absAngleD;
+  f64 scaledAngle;
+  f64 reducedSq;
+  s32 quadrant;
+  f64 halfStep;
+  f64 reduced;
+  f64 poly;
+  s32 angleBits = *((s32 *) (&angle));
+  if (((angleBits >> 22) & 0x1FF) < 0x136)
   {
-    if (arg0 > 0.0f)
+    if (angle > 0.0f)
     {
-      x = arg0;
+      absAngle = angle;
     }
     else
     {
-      x = -arg0;
+      absAngle = -angle;
     }
-    xd = (f64) x;
+    absAngleD = (f64) absAngle;
     goto dummy_label_494468;
     dummy_label_494468:
     ;
 
     ;
     ;
-    t = (xd * D_800AD6F8) + 0.5;
-    if (t >= 0.0)
+    scaledAngle = (absAngleD * D_800AD6F8) + 0.5;
+    if (scaledAngle >= 0.0)
     {
- if (x * 0) { }
-      n = (s32) (t + 0.5);
+ if (absAngle * 0) { }
+      quadrant = (s32) (scaledAngle + 0.5);
     }
     else
     {
-      n = (s32) (t - 0.5);
+      quadrant = (s32) (scaledAngle - 0.5);
     }
-    r = ((f64) n) - 0.5;
-    y = xd - (r * D_800AD700);
-    y = y - (r * D_800AD708);
-    y2 = y * y;
-    p = (((((D_800AD6D0[4] * y2) + D_800AD6D0[3]) * y2) + D_800AD6D0[2]) * y2) + D_800AD6D0[1];
-    if (!(n & 1))
+    halfStep = ((f64) quadrant) - 0.5;
+    reduced = absAngleD - (halfStep * D_800AD700);
+    reduced = reduced - (halfStep * D_800AD708);
+    reducedSq = reduced * reduced;
+    poly = (((((D_800AD6D0[4] * reducedSq) + D_800AD6D0[3]) * reducedSq) + D_800AD6D0[2]) * reducedSq) + D_800AD6D0[1];
+    if (!(quadrant & 1))
     {
-      return (f32) (((y * y2) * p) + y);
+      return (f32) (((reduced * reducedSq) * poly) + reduced);
     }
-    return -((f32) (((y * y2) * p) + y));
+    return -((f32) (((reduced * reducedSq) * poly) + reduced));
   }
-  if (arg0 != arg0)
+  if (angle != angle)
   {
     return D_800AD8A0;
   }

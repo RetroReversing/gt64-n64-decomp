@@ -13,7 +13,7 @@ typedef struct {
 
 extern SelectionTable *gTimerTarget;
 extern SelectionState *gEventTimer;
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
 void func_80021138(void) {
@@ -26,6 +26,6 @@ void func_80021138(void) {
         gEventTimer->display = gEventTimer->selection + 0x8F;
         gEventTimer->flags |= 0x80;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

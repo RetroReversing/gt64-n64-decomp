@@ -15,15 +15,15 @@ typedef struct {
     OverlaySelection selection;
 } OverlayState;
 extern OverlayState *gEventTimer;
-extern u16 D_800DB24A;
+extern u16 gEventTimerStep;
 extern u8 D_801C9A30[];
-void func_8000E04C(void *);
+void loadEventTimerLabel(void *);
 void func_801BF124(void);
 
 void func_801BF078(void) {
-    gEventTimer->timer = (s32)((u32)gEventTimer->timer - (u32)D_800DB24A);
+    gEventTimer->timer = (s32)((u32)gEventTimer->timer - (u32)gEventTimerStep);
     if ((s32)gEventTimer->timer <= 0) {
-        func_8000E04C(D_801C9A30);
+        loadEventTimerLabel(D_801C9A30);
         gEventTimer->field85 = 0;
         gEventTimer->field76 = 0;
         gEventTimer->flags118 |= 0x80;

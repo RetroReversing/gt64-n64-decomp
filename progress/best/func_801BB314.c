@@ -10,10 +10,10 @@ extern E80093850 gEventLabelTable[][3];
 extern u16 gTextLanguage;
 extern s32 D_800F1318;
 extern s16 carRanks[];
-extern u16 D_800E8858[];
-extern u16 D_8015FD08[];
+extern u16 gEventSlotIds[];
+extern u16 gRankScores[];
 extern s32 D_801C1610[];
-extern u16 D_800E886A;
+extern u16 gRankCount;
 extern u8 rankHistory[][8];
 extern char D_801CB024[];
 extern char D_801CB028[];
@@ -56,10 +56,10 @@ void func_801BB314(void) {
         py = &a.v[idx];
         queueGlyphDraw(b.v[car], 0x20, *py, 8, 3, color);
         x = 0xC0;
-        name = &D_801C1610[D_800E8858[i]];
+        name = &D_801C1610[gEventSlotIds[i]];
         queueGlyphDraw(*name, 0x2C, *py, 0xC, 3, color);
         queueGlyphDraw(*name, 0x40, *py, 0xA, 3, color);
-        n = D_800E886A - gEventTimer->unk140;
+        n = gRankCount - gEventTimer->unk140;
         scores = &rankHistory[i][gEventTimer->unk140];
         if (n >= 7) {
             n = 6;
@@ -73,7 +73,7 @@ void func_801BB314(void) {
             }
             x += 0xC;
         }
-        value = D_8015FD08[i];
+        value = gRankScores[i];
         sprintf(buf, D_801CB028, value);
         if (value < 0x14 && value >= 0xA) {
             queueTextEntry(buf, 0x10E, *py, 8, 3, color);

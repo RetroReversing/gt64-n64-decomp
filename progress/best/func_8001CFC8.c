@@ -18,11 +18,11 @@ extern s16 D_8015FD1E;
 extern s16 D_8015FD20;
 extern u32 D_8015FD24;
 extern s16 gLeaderLap;
-extern void *D_80162754;
+extern void *gTrackPath;
 extern u8 gTimerPathEntries[];
 
-s32 func_80014444(void);
-s16 func_80014524(s32);
+s32 eventTimerFindSlot(void);
+s16 updateLapCounter(s32);
 s32 func_80015504(void);
 void updateRacePosition(s32, s32);
 void func_800290CC(s32, void *);
@@ -43,11 +43,11 @@ void func_8001CFC8(void) {
     FLD(GS, s32, 0x134) += 0x14D;
     FLD(GS, s32, 0x130) += 0x14D;
     sp28 = 0;
-    n = func_80014444();
+    n = eventTimerFindSlot();
     if (n >= 0) {
         n = n + FLD(GS, s16, 0x150) * 3;
     } else {
-        n = func_80014524(0);
+        n = updateLapCounter(0);
         if (n >= 0) {
             ((s32 *)FLD(GS, void *, 0x148))[n] = FLD(GS, s32, 0x130);
             q = FLD(GS, s32, 0x130) / 10;
@@ -78,8 +78,8 @@ void func_8001CFC8(void) {
             *SLOT(FLD(PS, u16, 0x22)) |= 0x80;
             FLD(GS, void *, 0) = func_8001D47C;
         } else if (FLD(FLD(PS, void *, 0xC), u8, 0x122) != 0) {
-            sp28 = ((u32)((s32 *)FLD(GS, void *, 0x148))[FLD(GS, s16, 0x150) - 1] / (u16)FLD(D_80162754, u16, 0x16))
-                * ((u16)FLD(D_80162754, u16, 0x16) - FLD(PS, u16, 0x16) + 1);
+            sp28 = ((u32)((s32 *)FLD(GS, void *, 0x148))[FLD(GS, s16, 0x150) - 1] / (u16)FLD(gTrackPath, u16, 0x16))
+                * ((u16)FLD(gTrackPath, u16, 0x16) - FLD(PS, u16, 0x16) + 1);
             q = (FLD(GS, s32, 0x20) + (sp28 + ((D_800E8830 + guRandom(sp28)) % 10000)));
             PA1[-1] = q / 10U;
             PA1[-1] |= ((gRaceLapCount - FLD(GS, s16, 0x150)) - 1) << 24;

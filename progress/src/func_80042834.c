@@ -1,4 +1,4 @@
-s32 func_800457A8(u8, u8, s16, s32, s32, f32, s32);
+s32 audioAllocChannel(u8, u8, s16, s32, s32, f32, s32);
 extern u8 D_800958D0[];
 extern u8 D_80199FF0[];
 
@@ -40,7 +40,7 @@ s32 func_80042834(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     temp_v1->index = arg2;
 
     ((Rec_t2 *) ((Rec_t2 *)(D_80199FF0 + arg0 * 2)))->m30 = (s16)((Rec_v0 *) ((Rec_v0 *)(D_800958D0 + arg2 * 4)))->m3;
-    temp_v0_2 = func_800457A8(((Rec_v0 *) ((Rec_v0 *)(D_800958D0 + arg2 * 4)))->m0, ((Rec_v0 *) ((Rec_v0 *)(D_800958D0 + arg2 * 4)))->m2, arg3, 1, ((Rec_v0 *) ((Rec_v0 *)(D_800958D0 + arg2 * 4)))->m1, 0.0f, 0);
+    temp_v0_2 = audioAllocChannel(((Rec_v0 *) ((Rec_v0 *)(D_800958D0 + arg2 * 4)))->m0, ((Rec_v0 *) ((Rec_v0 *)(D_800958D0 + arg2 * 4)))->m2, arg3, 1, ((Rec_v0 *) ((Rec_v0 *)(D_800958D0 + arg2 * 4)))->m1, 0.0f, 0);
     temp_v1->m40 = temp_v0_2;
     if (temp_v0_2 == 0) {
         *(s32 *)((u8 *)temp_v1 + 0x10) = 0;

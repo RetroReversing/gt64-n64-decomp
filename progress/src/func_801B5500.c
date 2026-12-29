@@ -3,14 +3,14 @@ typedef struct S1 { u8 pad0[0x48]; f64 unk48; u8 pad50[0xD0]; u16 unk120; u8 pad
 typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; s32 unk10; u8 pad14[8]; s32 unk1C; u8 pad20[2]; u16 unk22; u8 pad24[0x1C]; f64 unk40; f64 unk48; f64 unk50; u8 pad58[0xC]; f32 unk64; f32 unk68; u8 pad6C[8]; s16 unk74; u16 unk76; u8 pad78[0xC]; u8 unk84; u8 unk85; u8 pad86[0x82]; void *unk108; u8 pad10C[0xC]; u8 unk118; u8 pad119[7]; u16 unk120; u16 unk122; f32 unk124; u8 pad128[0x22]; s16 unk14A; u8 pad14C[5]; u8 unk151; s16 unk152; u8 pad154[0xC]; s16 unk160; } S0;
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
-void func_8000E04C(void *);
-void func_8000DEA8(s32);
+void loadEventTimerLabel(void *);
+void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void D_8000172C(void);
 typedef struct { s32 a[3]; } T;
 extern T D_801C146C;
 extern u16 gTextLanguage;
-extern s16 D_8015FC0C;
+extern s16 gFadeMode;
 void queueTextDraw(s32, s32, s32, s32, s32);
 s32 pollEventMenuInput(s32);
 void func_801B48D8(void);
@@ -20,7 +20,7 @@ void func_801B5500(void) {
     u16 *p = (u16 *)&gEventTimer->unk120;
 
     queueTextDraw(v.a[gTextLanguage], 0x40, 0x8E, 7, 3);
-    if (D_8015FC0C == 0 && pollEventMenuInput(p[1]) != 0) {
+    if (gFadeMode == 0 && pollEventMenuInput(p[1]) != 0) {
         gEventTimer->unk0 = func_801B48D8;
     }
 }

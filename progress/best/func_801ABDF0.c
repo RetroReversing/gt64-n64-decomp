@@ -39,7 +39,7 @@ extern u16 D_801C0CAC;
 extern MenuNode *gEventTimer;
 extern MenuNode *gTimerTarget;
 extern u16 D_800DB3D8;
-extern Config2CA0 D_80162CA0;
+extern Config2CA0 gEventMenuSel;
 extern u16 gTextLanguage;
 extern MenuIconEntry gEventLabelTable[][3];
 extern u16 D_8015FD70[];
@@ -48,7 +48,7 @@ extern u16 D_801CB102;
 void func_801A2760(s16 *, u8);
 void func_801A2610(u16 *, u8);
 s32 pollEventMenuInput(s32);
-void *func_800015C0(void (*)(void), u32, s32);
+void *eventTimerAdd(void (*)(void), u32, s32);
 void queueGlyphDraw(s32, s32, s32, u16, s16, u16);
 void func_801ABD68(void);
 void updateSettingsScreen(void);
@@ -72,9 +72,9 @@ void func_801ABDF0(void) {
 
     sp80[0] = D_801C0CAC;
     gTimerTarget = gEventTimer->child;
-    sel = D_80162CA0.sel;
+    sel = gEventMenuSel.sel;
     if (!(D_800DB3D8 & 0x80)) {
-        func_801A2760(&D_80162CA0.sel, 4);
+        func_801A2760(&gEventMenuSel.sel, 4);
         if (sp94.data[sel] != 0) {
             func_801A2610(&D_8015FD70[sp8C.data[sel]], sp94.data[sel]);
         }
@@ -89,7 +89,7 @@ void func_801ABDF0(void) {
             y,
             4,
             9,
-            (i == D_80162CA0.sel) ? 0xFF : 0x60
+            (i == gEventMenuSel.sel) ? 0xFF : 0x60
         );
     }
 
@@ -158,21 +158,21 @@ void func_801ABDF0(void) {
     val = *ptr;
     if ((val != (flags & 0x7F)) && !(flags & 0x80)) {
         D_800DB3D8 = val | 0x80;
-        func_800015C0(func_801ABD68, 0x4FFF, 1);
+        eventTimerAdd(func_801ABD68, 0x4FFF, 1);
     }
 
     res = pollEventMenuInput(0);
-    if ((res > 0) && (D_80162CA0.sel == 3)) {
+    if ((res > 0) && (gEventMenuSel.sel == 3)) {
         gEventTimer->state = 0;
         gEventTimer->update = updateSettingsScreen;
         D_801CB102++;
         return;
     }
     if (res != 0) {
-        if (D_80162CA0.sel == 4) {
+        if (gEventMenuSel.sel == 4) {
             gTimerTarget->result = -1;
             return;
         }
-        D_80162CA0.sel = 4;
+        gEventMenuSel.sel = 4;
     }
 }

@@ -1,12 +1,12 @@
 extern u8 *gEventTimer;
 extern u8 D_801C0A94[];
-void func_8000E04C(void *);
+void loadEventTimerLabel(void *);
 void func_801A8958(void);
 
 void func_801A8B3C(void) {
     u8 *p;
 
-    func_8000E04C(D_801C0A94);
+    loadEventTimerLabel(D_801C0A94);
     *(f64 *)(gEventTimer + 0x48) = 100.0;
     *(s16 *)(gEventTimer + 0x120) = 2;
     *(s16 *)(gEventTimer + 0x76) = 0x173;

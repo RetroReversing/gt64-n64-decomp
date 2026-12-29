@@ -1,0 +1,29 @@
+typedef struct Vec4d2F96C {
+    f64 x, y, z, w;
+} Vec4d2F96C;
+
+typedef struct Mat4d2F96C {
+    f64 values[4][4];
+} Mat4d2F96C;
+
+extern Vec4d2F96C D_800923D0;
+extern Vec4d2F96C D_800923F0;
+extern f64 D_800AB540;
+extern f64 D_800AB548;
+Mat4d2F96C func_8003156C(f32, Mat4d2F96C *);
+Vec4d2F96C transformVec4ByMat4(const Vec4d2F96C *, const Mat4d2F96C *);
+
+/* Rotates a forward offset of forwardDist by angleDeg about the vertical axis; writes the rotated X and Z. */
+void angleToForwardOffset(f64 *outOffsetX, f64 *outOffsetZ, f64 forwardDist, f64 angleDeg) {
+    Mat4d2F96C rotation;
+    Vec4d2F96C forwardVec;
+    Vec4d2F96C rotatedVec;
+
+    forwardVec = D_800923D0;
+    rotatedVec = D_800923F0;
+    func_8003156C((f32)((angleDeg / D_800AB540) * D_800AB548), &rotation);
+    forwardVec.z = forwardDist;
+    rotatedVec = transformVec4ByMat4(&forwardVec, &rotation);
+    *outOffsetX = rotatedVec.x;
+    *outOffsetZ = rotatedVec.z;
+}

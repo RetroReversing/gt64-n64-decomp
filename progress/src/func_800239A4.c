@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK sfxStart(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern void *gEventTimer;
-extern M2C_UNK func_800239F0;
+extern M2C_UNK updateEventLabelBlink;
 
 void func_800239A4(void) {
     sfxStart(4, 0x24, 0x80);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x7F;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_800239F0;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventLabelBlink;
 }

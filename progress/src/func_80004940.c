@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800423F0();                            /* extern */
-M2C_UNK func_80042A88();                            /* extern */
-M2C_UNK func_800430C4();                            /* extern */
+M2C_UNK resetSfxState();                            /* extern */
+M2C_UNK resetEventTimerSlots();                            /* extern */
 extern u8 D_800DB24D;
 extern M2C_UNK **gEventTimer;
 extern s8 D_800E8837;
@@ -38,8 +38,8 @@ void func_80004940(void) {
     if (temp_t8 != 0) {
         D_800E8837 = 0;
         func_800423F0();
-        func_800430C4();
-        func_80042A88();
+        resetEventTimerSlots();
+        resetSfxState();
         temp_t1 = D_800DB24D & 0xF0;
         switch (temp_t1) {                          /* irregular */
         case 0x20:

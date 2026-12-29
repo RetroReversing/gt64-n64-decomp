@@ -26,12 +26,12 @@ extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern u32 carTimes;
 
-void *func_800015C0(HudCallback, u32, s32);
-s16 func_80014524(s32);
+void *eventTimerAdd(HudCallback, u32, s32);
+s16 updateLapCounter(s32);
 void hudUpdateRaceTimeRow(s16);
-void func_80014D78(s16);
+void drawLapTimeRows(s16);
 s32 updateEventCamera(void);
-void func_80015940(void);
+void eventTimerResetRaceState(void);
 s16 sfxStart(s16, s16, s16);
 s16 func_800434D8(s16);
 s32 func_80044734(u16, s16);
@@ -44,15 +44,15 @@ void func_800188D4(void);
     u32 bestTime;
 
     gTimerTarget = gEventTimer->child;
-    row = func_80014524(1);
+    row = updateLapCounter(1);
     if (row >= 0) {
         times = &gEventTimer->times[row & 0x1F];
         bestTime = *times / 10U;
         if (bestTime < carTimes) {
             carTimes = bestTime;
-            func_800015C0(func_800227E4, 0x1801, 1);
+            eventTimerAdd(func_800227E4, 0x1801, 1);
         } else {
-            func_800015C0(func_800227E4, 0x1801, 1);
+            eventTimerAdd(func_800227E4, 0x1801, 1);
         }
     }
     if ((gRaceLapCount >= 0) && (gEventTimer->progress >= gRaceLapCount)) {
@@ -67,12 +67,12 @@ void func_800188D4(void);
         index = gEventTimer->index - 1;
         func_800434D8((s16)index);
         func_80044734(1, (s16)index);
-        func_80015940();
+        eventTimerResetRaceState();
         sfxStart(4, 0xB, 0x80);
         gEventTimer->update = func_800188D4;
     } else {
         hudUpdateRaceTimeRow(gEventTimer->progress + 1);
     }
-    func_80014D78(gRaceLapCount);
+    drawLapTimeRows(gRaceLapCount);
     updateEventCamera();
 }

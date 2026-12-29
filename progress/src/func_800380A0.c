@@ -13,7 +13,7 @@ typedef struct {
 extern RenderParent *gEventTimer;
 extern RenderChild *gTimerTarget;
 void recordEventTimerEntry();
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_80037E30(void);
 
 void func_800380A0(void) {
@@ -21,10 +21,10 @@ void func_800380A0(void) {
     if (!(gTimerTarget->update_flags & 0x30)) {
         func_80037E30();
         if (gTimerTarget->display_flags & 0x40) {
-            func_8000DEA8(0);
+            eventTimerUpdateSprite(0);
             recordEventTimerEntry(((u16)(~gTimerTarget->index)) & 3);
         } else {
-            func_8000DEA8(0);
+            eventTimerUpdateSprite(0);
             recordEventTimerEntry(3);
         }
     }

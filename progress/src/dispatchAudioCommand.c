@@ -1,0 +1,78 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#endif
+
+M2C_UNK func_80005CEC();
+M2C_UNK func_80005DF0();
+M2C_UNK func_80005F74(u16);
+M2C_UNK func_80006094(u16);
+M2C_UNK func_8000666C(u16);
+M2C_UNK func_8000677C();
+s16 func_80006818();
+s16 func_80006864();
+s16 func_80006934();
+s16 func_80006974();
+s16 func_80006A34();
+s16 func_80006A88();
+s16 func_80006AD0();
+s16 aitable_free();
+s16 func_80006B5C();
+extern u16 D_800E886C;
+
+/* Dispatches an audio command by its code: runs the matching handler and returns its status
+ * (0 for commands that have no result). */
+s16 dispatchAudioCommand(s16 *arg0) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    switch (*arg0) {
+    case 1:
+        func_80005DF0();
+        break;
+    case 3:
+        func_80005F74(D_800E886C);
+        break;
+    case 4:
+        func_80006094(D_800E886C);
+        break;
+    case 2:
+        func_8000666C(D_800E886C);
+        break;
+    case 5:
+        func_8000677C();
+        break;
+    case 6:
+        func_80005CEC();
+        break;
+    case 10:
+        var_v1 = func_80006818();
+        break;
+    case 11:
+        var_v1 = func_80006864();
+        break;
+    case 12:
+        var_v1 = func_80006934();
+        break;
+    case 13:
+        var_v1 = func_80006974();
+        break;
+    case 14:
+        var_v1 = func_80006A34();
+        break;
+    case 15:
+        var_v1 = func_80006A88();
+        break;
+    case 16:
+        var_v1 = func_80006AD0();
+        break;
+    case 17:
+        var_v1 = aitable_free();
+        break;
+    case 18:
+        var_v1 = func_80006B5C();
+        break;
+    }
+    return (s16) var_v1;
+}

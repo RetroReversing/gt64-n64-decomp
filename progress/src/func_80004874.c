@@ -16,8 +16,8 @@ M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8000BF00(M2C_UNK);                     /* extern */
 M2C_UNK func_8000BFE8();                            /* extern */
 M2C_UNK func_800423F0();                            /* extern */
-M2C_UNK func_80042A88();                            /* extern */
-M2C_UNK func_800430C4();                            /* extern */
+M2C_UNK resetSfxState();                            /* extern */
+M2C_UNK resetEventTimerSlots();                            /* extern */
 extern s16 D_800DB244;
 extern s8 D_800DB24D;
 extern M2C_UNK **gEventTimer;
@@ -31,8 +31,8 @@ void func_80004874(void) {
     D_800E87E2 = 0xFFF;
     D_800E8837 = 0;
     func_800423F0();
-    func_800430C4();
-    func_80042A88();
+    resetEventTimerSlots();
+    resetSfxState();
     D_800DB244 = 0;
     D_8015FD18 = 0x40;
     func_8000BFE8();

@@ -21,7 +21,7 @@ extern const s16 D_801CB110[];
 extern HudState *gEventTimer;
 extern HudSelection *gTimerTarget;
 
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
 void func_801AE16C(void) {
@@ -32,6 +32,6 @@ void func_801AE16C(void) {
     gTimerTarget = gEventTimer->selection;
     index = gTimerTarget->selection - D_801CB110[gTimerTarget->group];
     gEventTimer->result = (f64)(u32)table.entries[index];
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

@@ -1,14 +1,14 @@
-void func_8000DEA8(s32);
+void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void func_80023944(void);
 
 extern f32 D_800AADE0;
-extern u16 D_800DB24A;
+extern u16 gEventTimerStep;
 extern void *gEventTimer;
 extern void *gTimerTarget;
 
 void func_80023884(void) {
-    *(s32 *)((s8 *)gEventTimer + 0x1C) = *(s32 *)((s8 *)gEventTimer + 0x1C) - D_800DB24A;
+    *(s32 *)((s8 *)gEventTimer + 0x1C) = *(s32 *)((s8 *)gEventTimer + 0x1C) - gEventTimerStep;
     if (*(s32 *)((s8 *)gEventTimer + 0x1C) <= 0) {
         gTimerTarget = *(void **)((s8 *)gEventTimer + 0xC);
         if ((f64) *(f32 *)((s8 *)gTimerTarget + 0x124) == 1.0) {
@@ -19,6 +19,6 @@ void func_80023884(void) {
         *(s32 *)((s8 *)gEventTimer + 0x1C) = 0x1E;
         *(void **)gEventTimer = (void *) func_80023944;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

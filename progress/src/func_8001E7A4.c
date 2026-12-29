@@ -7,7 +7,7 @@ typedef struct {
     s16 nearest;
 } NearestTrackPoint;
 
-void *func_8000B8F0(void *);
+void *buildCameraOutput(void *);
 u16 func_8001DB58(void *, void *);
 s16 func_80020674(NearestTrackPoint *);
 void updateTrackNeighbors(s32, s32);
@@ -28,7 +28,7 @@ void func_8001E7A4(void *arg0) {
     updateTrackNeighbors(temp_v0, *(s16 *)((s8 *)gEventTimer + 0x15C));
     *(s16 *)((s8 *)gEventTimer + 0x15C) = (s16) sp24;
     *(s16 *)((s8 *)temp_s0 + 0x54) = (s16) sp24;
-    temp_v0_2 = func_8000B8F0(temp_s0);
+    temp_v0_2 = buildCameraOutput(temp_s0);
     *(f32 *)((s8 *)gEventTimer + 0x64) = (f32) ((f64) *(f32 *)((s8 *)temp_v0_2 + 0xF0) + D_800AAD20);
     *(f32 *)((s8 *)gEventTimer + 0x5C) = (f32) (D_800AAD28 - (f64) *(f32 *)((s8 *)temp_v0_2 + 0xF4));
 }

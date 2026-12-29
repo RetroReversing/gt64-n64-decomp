@@ -1,4 +1,4 @@
-void func_800015C0(void *, s32, s32, s32);
+void eventTimerAdd(void *, s32, s32, s32);
 extern s32 *gEventTimer;
 extern u8 gSplitHistory[];
 extern s32 func_800229D4;
@@ -17,5 +17,5 @@ void func_80015698(s32 arg0) {
     temp_v0 = gEventTimer;
     temp_v1[0] = temp_v0[0x134 / 4] / 10;
     ((s16 *)temp_v0)[0x156 / 2] = arg0;
-    func_800015C0(&func_800229D4, 0x1801, 1, arg0);
+    eventTimerAdd(&func_800229D4, 0x1801, 1, arg0);
 }

@@ -20,7 +20,7 @@ struct State {
 extern State *gEventTimer;
 extern State *gTimerTarget;
 extern s16 gTimerCompletedMask;
-extern void func_80015940(void);
+extern void eventTimerResetRaceState(void);
 extern void func_80018FA8(void);
 extern s16 func_800434D8(s16);
 extern s32 func_80044734(s32, s16);
@@ -38,7 +38,7 @@ void func_80018E98(void) {
     index = gEventTimer->player - 1;
     func_800434D8(index);
     func_80044734(1, (s16)index);
-    func_80015940();
+    eventTimerResetRaceState();
     func_80018FA8();
     gEventTimer->update = func_80018FA8;
 }

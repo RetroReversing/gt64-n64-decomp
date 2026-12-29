@@ -22,7 +22,7 @@ extern f32 m2c_fbits;
 #endif
 
 f64 func_8002DAD4();                                /* extern */
-f64 func_8002DDF0(f64);                             /* extern */
+f64 cosineRampValue(f64);                             /* extern */
 M2C_UNK func_8002FE10(f32 *, f32 *, s16, u16, s32); /* extern */
 f64 func_80031ACC(f64, f64);                        /* extern */
 f64 func_80036FF8(f64, f32, f32);                   /* extern */
@@ -380,7 +380,7 @@ f64 func_800305D4(void *arg0, void *arg1, int arg4, f64 arg2, M2C_UNK arg3) {
  else {
         var_fv1 = temp_fv0_8;
     }
-    spF0 = func_8002DDF0((f64) var_fv1) * 0.5;
+    spF0 = cosineRampValue((f64) var_fv1) * 0.5;
     temp_fa0_3 = M2C_FIELD(arg0, f32 *, 0x3CC);
     if (temp_fa0_3 < 0.0f) {
         var_fv1_2 = -temp_fa0_3;
@@ -388,7 +388,7 @@ f64 func_800305D4(void *arg0, void *arg1, int arg4, f64 arg2, M2C_UNK arg3) {
  else {
         var_fv1_2 = temp_fa0_3;
     }
-    temp_ft0 = spF0 + func_8002DDF0((f64) var_fv1_2);
+    temp_ft0 = spF0 + cosineRampValue((f64) var_fv1_2);
     spF0 = temp_ft0;
     temp_fv1_6 = M2C_FIELD(arg1, f64 *, 0x60);
     if (temp_fv1_6 >= 0.0) {

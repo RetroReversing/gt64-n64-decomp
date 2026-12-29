@@ -1,0 +1,65 @@
+/* its saved C fitted to the target by autopilot */
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 updateEventCamera(void); /* matched callee */
+typedef void (*StateUpdate)(void);
+void *eventTimerAdd(StateUpdate, u32, s32);
+void updateRacePosition(s32, s32);
+extern void *gEventTimer;
+extern void *gTimerTarget;
+extern u32 carTimes[8];
+extern s16 carRanks[8];
+extern void func_80018020(void);
+extern void func_8001817C(void);
+extern void func_800182B8(void);
+extern void func_800224CC(void);
+extern void func_80022548(void);
+extern void func_800225C4(void);
+extern void func_80028CD8(void);
+
+/* Ranks the finished car against the others (ties go to the faster time), then sets the event timer's next state and camera from its rank. */ void updateEventRankState(void) {
+    s16 *var_a0;
+    s16 temp_v0;
+    s32 var_v1;
+
+    gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
+    updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(gTimerTarget, u16 *, 0x16A));
+    for (var_v1 = 1; var_v1 < 8; var_v1++) {
+        if ((carRanks[0] == carRanks[var_v1]) && (carRanks[var_v1] != -1) && (carTimes[var_v1] < carTimes[0])) {
+            carRanks[0]++;
+        }
+    }
+    if (carRanks[0] < 3) {
+        if (carRanks[0] == 0) {
+            eventTimerAdd(func_800224CC, 0x1A01, 1);
+        } else if (carRanks[0] == 1) {
+            eventTimerAdd(func_80022548, 0x1A02, 1);
+        } else if (carRanks[0] == 2) {
+            eventTimerAdd(func_800225C4, 0x1A03, 1);
+        }
+        M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_80018020;
+    } else if (carRanks[0] < 6) {
+        M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8001817C;
+    } else {
+        M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_800182B8;
+    }
+    updateEventCamera();
+    M2C_FIELD(gTimerTarget, StateUpdate *, 0x14) = func_80028CD8;
+    M2C_FIELD(gTimerTarget, u16 *, 0x20) = (u16) (M2C_FIELD(gTimerTarget, u16 *, 0x20) | 0x8000);
+}

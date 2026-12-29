@@ -1,4 +1,4 @@
-void func_800015C0(void (*)(void), s32, s32);
+void eventTimerAdd(void (*)(void), s32, s32);
 void dmaRomChunk(u8 *, u8 *, s32);
 void func_800021C0(s32);
 void debugPrintf(u8 *, u16);
@@ -28,7 +28,7 @@ void func_8000270C(void) {
     dmaRomChunk(D_C7920, D_801A2520, (s32)D_F0500 - (s32)D_C7920);
     func_800021C0(4);
     if (D_800F1448 <= 0) {
-        func_800015C0(func_801C031C, 0x10, 0);
+        eventTimerAdd(func_801C031C, 0x10, 0);
         *gEventTimer = func_80003134;
     } else {
         *(s16 *)(D_800E88B0 + 8) = 0x3637;

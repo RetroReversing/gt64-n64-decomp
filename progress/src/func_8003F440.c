@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800421E4(M2C_UNK);                     /* extern */
-M2C_UNK func_800422F8(M2C_UNK);                     /* extern */
+M2C_UNK eventTimerLoadAssetSet(M2C_UNK);                     /* extern */
+M2C_UNK eventTimerStartMusic(M2C_UNK);                     /* extern */
 M2C_UNK sfxStart(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern void *gEventTimer;
 extern M2C_UNK func_8003F49C;
 
 void func_8003F440(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x3840;
-    func_800421E4(3);
-    func_800422F8(1);
+    eventTimerLoadAssetSet(3);
+    eventTimerStartMusic(1);
     sfxStart(4, 0x14, 0x80);
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8003F49C;
 }

@@ -1,0 +1,70 @@
+typedef struct RaceDisplayState {
+    void (*step)(void);
+    u8 pad04[0x3C];
+    f64 coordinate;
+    u8 pad48[0xD9];
+    u8 active;
+    u8 pad122;
+    u8 ranking;
+} RaceDisplayState;
+
+typedef struct ModeOrdering {
+    u8 flags[8];
+} ModeOrdering;
+
+extern const ModeOrdering D_8008EE20;
+extern RaceDisplayState *gEventTimer;
+extern RaceDisplayState *gEventTimers[8];
+extern s16 gEventType;
+extern u16 D_800E8868;
+extern u16 D_800F1450[4];
+extern u8 D_80160850;
+extern u8 D_80160851;
+extern s16 D_80160910;
+void func_80012CD8(void);
+
+/* Ranks the two event timers by their coordinate, with the order flipped by the mode table,
+ * and stores the result as this timer's ranking before moving it to its next state. */
+void rankEventTimers(void) {
+    RaceDisplayState *timer;
+    u8 active;
+
+    if (gEventType == 9) {
+        D_80160850 = D_80160851;
+    }
+    timer = gEventTimer;
+    active = timer->active;
+    if (active & 3) {
+        if (active == 3) {
+            ModeOrdering order;
+            RaceDisplayState *left = gEventTimers[0];
+            RaceDisplayState *right = gEventTimers[1];
+            order = D_8008EE20;
+
+            if (order.flags[D_800E8868 - 1] == 0) {
+                if (right->coordinate < left->coordinate) {
+                    timer->ranking = 1;
+                } else if (left->coordinate < right->coordinate) {
+                    timer->ranking = 2;
+                } else {
+                    timer->ranking = 0x43;
+                }
+            } else {
+                if (left->coordinate < right->coordinate) {
+                    timer->ranking = 1;
+                } else if (right->coordinate < left->coordinate) {
+                    timer->ranking = 2;
+                } else {
+                    timer->ranking = 0x43;
+                }
+            }
+        } else {
+            timer->ranking = active;
+        }
+        timer = gEventTimer;
+        D_80160910 = timer->ranking;
+        D_800F1450[0] = 0;
+        D_800F1450[1] = 0;
+        timer->step = func_80012CD8;
+    }
+}

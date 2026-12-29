@@ -57,7 +57,7 @@ typedef struct {
 } RetObj;
 
 void guRotate(Mtx *, f32, f32, f32, f32);
-RetObj *func_8000B8F0(CamState *);
+RetObj *buildCameraOutput(CamState *);
 s16 trackStepToNearest(s16 *, f64, f64);
 void updateTrackNeighbors(s32, s16);
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
@@ -191,7 +191,7 @@ void func_8001EB28(void) {
         cam->lookZ = sp5C;
         cam->track = track;
         cam->field56 = gTimerTarget->field16A;
-        ret = func_8000B8F0(cam);
+        ret = buildCameraOutput(cam);
         gEventTimer->flags82 |= 1;
         gEventTimer->yaw = (f32)(ret->fieldF0 + D_800AAD68);
     }

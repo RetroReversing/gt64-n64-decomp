@@ -2,7 +2,7 @@ s32 *func_80015504(void);
 s16 findNearestTrackPoint(void *);
 f32 sinRadians(f32);
 f32 cosRadians(f32);
-void *func_8000B8F0(void *);
+void *buildCameraOutput(void *);
 s32 updateTrackNeighbors(s32, s16);
 extern f64 D_800AAC08;
 extern f64 D_800AAC10;
@@ -91,7 +91,7 @@ void updateTimerCamera(void) {
     updateTrackNeighbors(trackPoint, (((TimerState *) gEventTimer)->trackPoint));
     (((TimerState *) gEventTimer)->trackPoint) = (s16) trackPoint;
     ((TimerCamera *) camera)->flags56 = (u16) (((TimerTarget *) gTimerTarget)->flags16A);
-    groundSample = func_8000B8F0(camera);
+    groundSample = buildCameraOutput(camera);
     ((TimerState *) gEventTimer)->lookHeight = (f32) ((f64) *(f32 *) ((s8 *) groundSample + 0xF0) + D_800AAC10);
     lookup = func_80015504();
     ((TimerTarget *) gTimerTarget)->lookup = lookup;

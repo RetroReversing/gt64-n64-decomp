@@ -11,16 +11,16 @@ void func_801AE014(void);
 void func_801B19DC(void);
 void func_801B0E70(void);
 
-M2C_UNK func_800015C0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void func_801B0DB0(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 0;
     M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) D_800E8850;
-    func_800015C0(&func_801B0C48, 0x4802, 0);
-    func_800015C0(&func_801AD07C, 0x4803, 0);
-    func_800015C0(&func_801AE014, 0x4804, 1);
-    func_800015C0(&func_801B19DC, 0x4810, 1);
+    eventTimerAdd(&func_801B0C48, 0x4802, 0);
+    eventTimerAdd(&func_801AD07C, 0x4803, 0);
+    eventTimerAdd(&func_801AE014, 0x4804, 1);
+    eventTimerAdd(&func_801B19DC, 0x4810, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 0xFF;
     func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
     M2C_FIELD(gEventTimer, s32 *, 0) = &func_801B0E70;

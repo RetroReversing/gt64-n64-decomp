@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK osSendMesg(M2C_UNK, void *, M2C_UNK);       /* extern */
 
-extern char D_801CB120[];
+extern char gEventRecordTable[];
 extern char D_800F1330[];
 extern char func_801B4164[];
 extern char func_801B2F94[];
@@ -35,7 +35,7 @@ void func_801B3F60(int arg2, u8 *arg0, s32 **arg3) {
     temp_v1 = M2C_FIELD(arg0, s16 *, 0x0);
     if (temp_v1 == 0) {
 
-*(int *) ((char *) arg0 + 0x1C) = &D_801CB120;
+*(int *) ((char *) arg0 + 0x1C) = &gEventRecordTable;
         M2C_FIELD(arg0, s16 *, 0x0) = 0xF;
         M2C_FIELD(temp_a1, s32 *, 0x14) = 0;
         M2C_FIELD(temp_a1, s32 *, 0x18) = 0x200;

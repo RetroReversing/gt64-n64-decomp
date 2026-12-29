@@ -1,13 +1,13 @@
-f32 func_8000C25C(f64, f64);
+f32 atan2Degrees(f64, f64);
 f64 angleDeltaDeg(f64, f64);
 void *getActorSlot(s16);
 s32 func_8003A610(f64, f64, f64, f64);
-s32 func_8003A8B8(void *, void *);
+s32 getCrossingEdgeMask(void *, void *);
 void func_8003AF70(void *, void *, f32);
 void resolveCarCollision(void *, void *, f32);
 void func_8003B644(void *, void *, f32);
 void sfxStart(s32, s32, s32);
-void func_800437F0(f32, s16, s16);
+void updateSfxSlot(f32, s16, s16);
 void func_80044018(s32, s16);
 extern u8 D_80093780[];
 extern u8 *gEventTimer;
@@ -53,7 +53,7 @@ void func_8003B930(u8 *arg0) {
                 (func_8003A610(*(f64 *)(gEventTimer + 0x40), *(f64 *)(gEventTimer + 0x50),
                                *(f64 *)(other + 0x40), *(f64 *)(other + 0x50)) == 0)) {
                 otherData = getActorSlot(*(u16 *)(other + 0x22));
-                if ((s16)func_8003A8B8(arg0 + 0x2D8, otherData + 0x2D8) != 0) {
+                if ((s16)getCrossingEdgeMask(arg0 + 0x2D8, otherData + 0x2D8) != 0) {
                     flags = *(s32 *)(gEventTimer + 0x170);
                     if (!(flags & 0x200000)) {
                         sfxStart(4, 0xE, 0x80);
@@ -61,7 +61,7 @@ void func_8003B930(u8 *arg0) {
                         *(s32 *)(gEventTimer + 0x170) = flags | 0x200000;
                     }
                     func_80044018(1, (s16)(*(u16 *)(gEventTimer + 0x22) - 1));
-                    angle = (f32)(f64)func_8000C25C(*(f64 *)(other + 0x120) - *(f64 *)(gEventTimer + 0x120),
+                    angle = (f32)(f64)atan2Degrees(*(f64 *)(other + 0x120) - *(f64 *)(gEventTimer + 0x120),
                                           *(f64 *)(other + 0x130) - *(f64 *)(gEventTimer + 0x130));
                     diff = (f32)angleDeltaDeg(*(f64 *)(arg0 + 0x3C0), (f64)angle);
                     if ((diff < 60.0f) && (diff > -60.0f)) {
@@ -83,6 +83,6 @@ void func_8003B930(u8 *arg0) {
         }
     }
     if ((gEventType != 8) && (gEventType != 9) && (gEventType != 10)) {
-        func_800437F0((f32)best, sp74[0], *(s16 *)(arg0 + 0x2D2));
+        updateSfxSlot((f32)best, sp74[0], *(s16 *)(arg0 + 0x2D2));
     }
 }

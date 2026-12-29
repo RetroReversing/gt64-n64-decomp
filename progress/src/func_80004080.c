@@ -28,7 +28,7 @@ void func_80004080(void) {
         func_80001B00(t);
     }
     D_80114538 = 0;
-func_800430C4();
+resetEventTimerSlots();
     func_80001854(&func_800018A8, &func_80004124);
     *(s32 *)((u8 *)gEventTimer + 0x1C) = 4;
 }

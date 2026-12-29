@@ -4,7 +4,7 @@ typedef s32 M2C_UNK;
 void guRotate(s32, f32, f32, f32, f32);
 s32 guMtxCatL();
 s32 guMtxXFML(s32 *, f32, f32, f32, f32 *, f32 *, f32 *);
-extern char D_80164DA0[];
+extern char gEventRecords[];
 
 /* Works out an object's segment: rotates its local offset and a 100-unit arm
  * by the object's X and Y angles, then writes the two segment endpoints and
@@ -22,7 +22,7 @@ void updateObjectSegment(void *out, u16 index) {
     f32 armZ;
     void *obj;
 
-    obj = (index * 0xA8) + D_80164DA0;
+    obj = (index * 0xA8) + gEventRecords;
     guRotate((s32) &rotX, (f32) M2C_FIELD(obj, f64 *, 0x60), 1.0f, 0.0f, 0.0f);
     guRotate((s32) &rotY, (f32) M2C_FIELD(obj, f64 *, 0x68), 0.0f, 1.0f, 0.0f);
     guMtxCatL(&rotX, &rotY, &rot);

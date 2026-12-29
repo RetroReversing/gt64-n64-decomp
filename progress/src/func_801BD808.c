@@ -7,11 +7,11 @@ extern s32 * gEventTimer;
 void func_801BDFAC(void);
 void func_801BD85C(void);
 
-M2C_UNK func_800015C0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void func_801BD808(void) {
-    func_800015C0(&func_801BDFAC, 0x4100, 1);
+    eventTimerAdd(&func_801BDFAC, 0x4100, 1);
     func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
     *gEventTimer = &func_801BD85C;
 }

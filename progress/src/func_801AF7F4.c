@@ -5,10 +5,10 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern s16 D_80162D7C;
 extern u8 gEventTimer[];
-void func_801AF438(void);
+void initEventTimerHandlers(void);
 void func_801AF7F4(void) {
     if (D_80162D7C == -1) {
         D_80162D7C = 0;
-        **(void (***)(void))&gEventTimer = func_801AF438;
+        **(void (***)(void))&gEventTimer = initEventTimerHandlers;
     }
 }

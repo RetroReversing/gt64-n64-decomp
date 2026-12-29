@@ -20,9 +20,9 @@ typedef struct OverlayState {
 extern OverlayState *gEventTimer;
 extern OverlayState *gTimerTarget;
 extern s16 D_80162CB4;
-extern u16 D_800E8858[];
+extern u16 gEventSlotIds[];
 extern u16 D_801C0798[];
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
 void func_801A8FE8(void) {
@@ -41,17 +41,17 @@ void func_801A8FE8(void) {
         state->opacity = 0xFF;
         gEventTimer->tile = D_801C0798[D_80162CB4];
         gEventTimer->displayFlags |= 0x80;
-        func_8000DEA8(1);
+        eventTimerUpdateSprite(1);
         func_8000BFFC();
         return;
     }
 
     state->opacity = 0x80;
-    tile = D_800E8858[(u16)selection];
+    tile = gEventSlotIds[(u16)selection];
     if (tile != 0xFFFF) {
         gEventTimer->tile = D_801C0798[tile];
         gEventTimer->displayFlags |= 0x80;
-        func_8000DEA8(1);
+        eventTimerUpdateSprite(1);
         func_8000BFFC();
     }
 }

@@ -43,11 +43,11 @@ extern Config D_800A8028;
 extern Geom D_8015F230[35];
 extern Render D_8015F578[35];
 extern Geom D_8015F8C0[35];
-extern s16 D_8015FC0C;
-extern u32 D_8015FC14;
-extern u32 D_8015FC18;
-extern u32 D_8015FC1C;
-extern u32 D_8015FC20;
+extern s16 gFadeMode;
+extern u32 gFadeColorR;
+extern u32 gFadeColorG;
+extern u32 gFadeColorB;
+extern u32 gFadeAlpha;
 extern s16 fadeState;
 extern s16 D_8015FC26;
 
@@ -61,7 +61,7 @@ void func_8000C680(void) {
     s16 j;
     u16 width;
 
-    D_8015FC0C = 0;
+    gFadeMode = 0;
     g = D_8015F230;
     x = 0x40;
     for (i = 0; i < 5; i++) {
@@ -87,10 +87,10 @@ void func_8000C680(void) {
         x += 0x100;
     }
 
-    D_8015FC1C = 0xFF;
-    D_8015FC18 = D_8015FC1C;
-    D_8015FC14 = 0xFF;
-    D_8015FC20 = 0xFF;
+    gFadeColorB = 0xFF;
+    gFadeColorG = gFadeColorB;
+    gFadeColorR = 0xFF;
+    gFadeAlpha = 0xFF;
     fadeState = 0;
     D_8015FC26 = 0xFF;
 

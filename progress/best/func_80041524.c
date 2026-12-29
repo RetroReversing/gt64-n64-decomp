@@ -69,7 +69,7 @@ extern f64 D_800AD4E8, D_800AD4F0, D_800AD4F8;
 void eventTimerFree(void);
 void func_80041888(void);
 s32 guRandom(void);
-void func_80041ACC(SceneState *, SceneState *, f32, f32, f32);
+void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
 void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
 
 void func_80041524(s16 mode, u32 *requested) {
@@ -135,7 +135,7 @@ void func_80041524(s16 mode, u32 *requested) {
     ownerPayload->owner.x = gTimerTarget->header.state.x;
     ownerPayload->owner.y = gTimerTarget->header.state.y;
     ownerPayload->owner.z = gTimerTarget->header.state.z;
-    func_80041ACC(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
+    transformEventTimerPoint(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
     func_80041B7C(ownerPayload, mode, (f64)x, (f64)y, (f64)z, &parentPayload->child.block);
     gEventTimer->header.links.step = func_80041888;
 }

@@ -4,7 +4,7 @@ extern u16 D_80066604[];
 extern u32 D_80066624[];
 extern u32 D_8006669C[];
 extern u8 D_800E8839;
-extern u16 D_800E8858[];
+extern u16 gEventSlotIds[];
 extern s32 D_80110050[];
 extern s32 D_80110090[];
 
@@ -34,7 +34,7 @@ extern s32 D_865430;
     registerGfxSeg(1, level); cursor = dmaRomChunk((s32)&D_008339D0, level, (s32)&D_847AB0 - (s32)&D_008339D0);
     if (D_800E8839 != 0x31) {
         for (i = 0; i < segCount; i++) {
-            segId = D_800E8858[i];
+            segId = gEventSlotIds[i];
             if (D_80066604[segId] == 1) {
                 registerGfxSeg(2, cursor); cursor = dmaRomChunk((s32)&D_00847AB0, cursor, (s32)&D_855BF0 - (s32)&D_00847AB0);
                 registerGfxSeg(6, cursor); cursor = dmaRomChunk((s32)&D_00855BF0, cursor, (s32)&D_857470 - (s32)&D_00855BF0);
@@ -42,7 +42,7 @@ extern s32 D_865430;
             }
         }
         for (i = 0; i < segCount; i++) {
-            segId = D_800E8858[i];
+            segId = gEventSlotIds[i];
             if (D_80066604[segId] == 2) {
                 registerGfxSeg(3, cursor); cursor = dmaRomChunk((s32)&D_00857470, cursor, (s32)&D_85DAE0 - (s32)&D_00857470);
                 registerGfxSeg(7, cursor); cursor = dmaRomChunk((s32)&D_0085DAE0, cursor, (s32)&D_85ED20 - (s32)&D_0085DAE0);
@@ -50,7 +50,7 @@ extern s32 D_865430;
             }
         }
         for (i = 0; i < segCount; i++) {
-            segId = D_800E8858[i];
+            segId = gEventSlotIds[i];
             if (D_80066604[segId] == 3) {
                 registerGfxSeg(4, cursor); cursor = dmaRomChunk((s32)&D_0085ED20, cursor, (s32)&D_864090 - (s32)&D_0085ED20);
                 registerGfxSeg(8, cursor); cursor = dmaRomChunk((s32)&D_00864090, cursor, (s32)&D_865430 - (s32)&D_00864090);
@@ -60,7 +60,7 @@ extern s32 D_865430;
     }
     doneMask = 0;
     for (i = 0; i < segCount; i++) {
-        segId = D_800E8858[i];
+        segId = gEventSlotIds[i];
         if (segId != 0 && !((doneMask >> segId) & 1)) {
             D_80110050[segId] = cursor;
             cursor = dmaRomChunk(D_80066624[segId * 2], cursor, D_80066624[segId * 2 + 1] - D_80066624[segId * 2]);

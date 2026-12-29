@@ -4,7 +4,7 @@ extern MenuOwnerE3E0 *gEventTimer;
 extern s16 D_80162D7C;
 extern s16 D_80162D7A;
 extern s16 gEventType;
-void *func_800015C0(s32, u32, s32);
+void *eventTimerAdd(s32, u32, s32);
 void func_801B320C(void);
 void *func_801B48A4(void);
 void func_801AE460(void);
@@ -12,9 +12,9 @@ void func_801AE3E0(void) {
     D_80162D7C = 0;
     D_80162D7A = 5;
     if (gEventType == 1) {
-        func_800015C0((s32)func_801B320C, 0x4001, 1);
+        eventTimerAdd((s32)func_801B320C, 0x4001, 1);
     } else {
-        func_800015C0((s32)func_801B48A4, 0x4001, 1);
+        eventTimerAdd((s32)func_801B48A4, 0x4001, 1);
     }
     gEventTimer->callback = func_801AE460;
 }

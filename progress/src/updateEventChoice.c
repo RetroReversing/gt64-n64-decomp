@@ -5,7 +5,7 @@ extern u16 D_800F1410[];
 void func_8000D104(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_800431F4(void);
 s16 sfxStart(s16, s16, s16);
-void func_80042A88(void);
+void resetSfxState(void);
 void eventTimerFree(void);
 void func_80025240(void);
 
@@ -69,7 +69,7 @@ void func_80025240(void);
             D_800DB24D = (u8) D_800DB24D | 0x10;
             M2C_FIELD(gEventTimer, void (**)(void), 0) = eventTimerFree;
         } else {
-            func_80042A88();
+            resetSfxState();
             func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
             M2C_FIELD(gEventTimer, void (**)(void), 0) = func_80025240;
         }

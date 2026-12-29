@@ -8,7 +8,7 @@ extern char D_800AA990[], D_800AA994[], D_800AA998[], D_800AA9BC[], D_800AA9C4[]
 extern char D_800AA9AC[], D_800AA9B4[], D_800AA99C[], D_800AA9A4[];
 void queueTextDraw(const char *, s32, s32, u16, s16);
 void queueDrawRecord(s32, s32, s32, u16, s16);
-void func_80014660(s16);
+void tickEventTimerLines(s16);
 s32 updateEventCamera(void);
 void func_80015728(void);
 void updateRacePosition(s32, s32);
@@ -68,7 +68,7 @@ s32 hudTickRaceStatus(void) {
         if (lapOrColor < 0) {
             lapOrColor = 0;
         }
-        func_80014660(-1);
+        tickEventTimerLines(-1);
         switch (gTextLanguage) {
         case 0:
             sprintf(buffers.label, D_800AA99C, lapOrColor + 1);

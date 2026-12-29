@@ -32,7 +32,7 @@ void func_80028604(void *, void **);             /* extern */
 void *getActorSlot(s16); /* matched callee */
 void func_80032338(void *, f32);
 void initEventTimerActor(u8, f32);
-extern void *D_80162754;
+extern void *gTrackPath;
 
 /* Per-frame update for the event timer: refreshes its path entry, completes it when its bit is set in gTimerCompletedMask, and drives the actor while the timer is at index 1. */ void updateEventTimerActor(void) {
     s32 sp28;
@@ -50,10 +50,10 @@ actor = getActorSlot(*(short *) ((char *) gEventTimer + 0x22));
     timerIndex = (u16) M2C_FIELD(gEventTimer, s16 *, 0x22);
     isCompleted = ((s16) gTimerCompletedMask >> (timerIndex - 1)) & 1;
     if (isCompleted != 0) {
-        M2C_FIELD(pathEntry, s32 *, 0x10) = (s32) M2C_FIELD(D_80162754, s32 *, 0);
-        M2C_FIELD(pathEntry, u16 *, 0xE) = (u16) M2C_FIELD(D_80162754, u16 *, 0x14);
+        M2C_FIELD(pathEntry, s32 *, 0x10) = (s32) M2C_FIELD(gTrackPath, s32 *, 0);
+        M2C_FIELD(pathEntry, u16 *, 0xE) = (u16) M2C_FIELD(gTrackPath, u16 *, 0x14);
 
-        M2C_FIELD(pathEntry, s16 *, 0xA) = (s16) (M2C_FIELD(D_80162754, u16 *, 0x14) - 1);
+        M2C_FIELD(pathEntry, s16 *, 0xA) = (s16) (M2C_FIELD(gTrackPath, u16 *, 0x14) - 1);
 *(s16 *) ((u8 *) pathEntry + 0xc) = 0;
         M2C_FIELD(pathEntry, s8 *, 1) = 0;
         M2C_FIELD(pathEntry, s8 *, 2) = 1;

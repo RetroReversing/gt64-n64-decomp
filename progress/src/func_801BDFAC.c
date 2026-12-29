@@ -12,14 +12,14 @@ void func_801BDE60(void);
 void func_801BDE94(void);
 void hudDrawEventLabels(void);
 
-M2C_UNK func_800015C0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
 void func_801BDFAC(void) {
-    func_800015C0(&func_801BDB48, 0x4111, 1);
-    func_800015C0(&func_801BDB7C, 0x4112, 1);
-    func_800015C0(&func_801BDBB0, 0x4113, 1);
-    func_800015C0(&func_801BDE2C, 0x4121, 1);
-    func_800015C0(&func_801BDE60, 0x4122, 1);
-    func_800015C0(&func_801BDE94, 0x4123, 1);
+    eventTimerAdd(&func_801BDB48, 0x4111, 1);
+    eventTimerAdd(&func_801BDB7C, 0x4112, 1);
+    eventTimerAdd(&func_801BDBB0, 0x4113, 1);
+    eventTimerAdd(&func_801BDE2C, 0x4121, 1);
+    eventTimerAdd(&func_801BDE60, 0x4122, 1);
+    eventTimerAdd(&func_801BDE94, 0x4123, 1);
     *gEventTimer = &hudDrawEventLabels;
 }

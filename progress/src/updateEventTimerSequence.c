@@ -9,7 +9,7 @@ extern u16 gTextLanguage;
 void func_801A2610(void *, u8);
 void func_801A2760(void *, u8);
 s32 pollEventMenuInput(s32);
-void func_8000DEA8(s32);
+void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void func_801BE950(void);
 
@@ -44,6 +44,6 @@ void func_801BE950(void);
     gEventTimer->unk40 = D_801CB464 + entry->unk0 * 0x16;
     gEventTimer->unk48 = D_801CB466 - entry->unk2 * 0x1A;
     entry->unk8[entry->unk4] = D_801C9040[gTextLanguage][entry->unk2][entry->unk0];
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

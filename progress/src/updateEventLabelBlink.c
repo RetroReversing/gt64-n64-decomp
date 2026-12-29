@@ -1,0 +1,64 @@
+typedef union SelectPair {
+    u16 word;
+    u8 bytes[2];
+} SelectPair;
+
+typedef struct DrawEntry {
+    char *label;
+    s16 x;
+    s16 y;
+} DrawEntry;
+
+typedef struct DrawState {
+    void (*update)(void);
+    u8 pad04[8];
+    struct DrawState *child;
+    u8 pad10[0xC];
+    s32 timer;
+    u8 pad20[0x104];
+    f32 scale;
+    u8 pad128[4];
+    f32 y;
+} DrawState;
+
+extern SelectPair D_8008F320;
+extern DrawEntry gEventLabelTable[][3];
+extern u16 gTextLanguage;
+typedef struct {
+    void (*update)(void);
+    u8 pad4[8];
+    struct DrawState *child;
+    u8 pad10[0xC];
+    s32 timer;
+} Rec_D_800DB5D0;
+typedef struct {
+    u8 pad0[0x124];
+    f32 scale;
+    u8 pad128[4];
+    f32 y;
+} Rec_D_800DB5D4;
+extern Rec_D_800DB5D0 *gEventTimer;
+extern Rec_D_800DB5D4 *gTimerTarget;
+
+void queueTextDraw(const char *, s32, s32, u16, s16);
+void eventTimerFree(void);
+
+/* Per-frame update for the event timer label: draws one of two labels, switching every 32 frames, and frees the state when the count runs out. */
+void updateEventLabelBlink(void) {
+    SelectPair labelPair;
+    s32 textY;
+
+    labelPair = D_8008F320;
+    gTimerTarget = gEventTimer->child;
+    if ((f64) gTimerTarget->scale == 1.0) {
+        textY = (s32) (gTimerTarget->y + 80.0f);
+    } else {
+        textY = (s32) (gTimerTarget->y + 64.0f);
+    }
+    gEventTimer->timer = (s32) ((u32) gEventTimer->timer - 1U);
+    if (gEventTimer->timer < 0) {
+        gEventTimer->update = eventTimerFree;
+        return;
+    }
+    queueTextDraw(gEventLabelTable[labelPair.bytes[(gEventTimer->timer >> 5) & 1]][gTextLanguage].label, gEventLabelTable[labelPair.bytes[(gEventTimer->timer >> 5) & 1]][gTextLanguage].x, textY, 6, 6);
+}

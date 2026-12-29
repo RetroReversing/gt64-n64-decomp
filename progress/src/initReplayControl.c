@@ -1,0 +1,85 @@
+typedef void (*ReplayCallback)(void);
+
+typedef struct ReplayConfig {
+    u16 player;
+    u8 padding2[0x56];
+    s16 default_a;
+    s16 default_b;
+    s16 default_c;
+} ReplayConfig;
+
+typedef struct ReplayChild {
+    u8 padding0[0x16A];
+    u16 mode;
+} ReplayChild;
+
+typedef struct ReplayState {
+    ReplayCallback update;
+    u8 padding4[8];
+    ReplayChild *child;
+    u8 padding10[0x12];
+    u16 index;
+    u8 padding24[2];
+    char title[12];
+    u8 padding32[0x32];
+    f32 reset_value;
+    u8 padding68[0x18];
+    s16 flags;
+    u8 padding82[0x9E];
+    ReplayConfig *config;
+    f32 scale;
+    f32 position_a;
+    f32 position_b;
+    u8 padding130[0x18];
+    u8 *setting_a;
+    u8 *setting_b;
+    s16 channel;
+    s16 next_channel;
+    s16 previous_channel;
+    u8 padding156[2];
+    u16 mode;
+} ReplayState;
+
+extern ReplayState *gEventTimer;
+extern ReplayChild *gTimerTarget;
+extern ReplayConfig D_8008E950;
+extern u8 D_8015FDF8[];
+extern u8 gEventTimerTexts[];
+extern const char D_800AA818[];
+
+void initEventBackground(void);
+void func_80013DC4(void);
+void *eventTimerAdd(ReplayCallback, u32, s32);
+s32 sprintf(char *, const char *, ...);
+
+/* Sets up the replay control panel: its title, background and channel state, the default player settings, and the update callback. */ void initReplayControl(void) {
+    ReplayState *state;
+    u16 index;
+
+    sprintf(gEventTimer->title, D_800AA818);
+    eventTimerAdd(initEventBackground, 0x1810, 1);
+    index = 1;
+    gEventTimer->index = index;
+    gEventTimer->reset_value = 0.0f;
+    D_8008E950.player = index;
+    gEventTimer->config = &D_8008E950;
+    gEventTimer->position_a = 104.0f;
+    gEventTimer->position_b = 0.0f;
+    gEventTimer->scale = 0.5f;
+    gEventTimer->flags = 0x1000;
+
+    state = gEventTimer;
+    gTimerTarget = state->child;
+    state->mode = gTimerTarget->mode;
+    gEventTimer->channel = -1;
+    state = gEventTimer;
+    state->next_channel = state->channel + 1;
+    gEventTimer->previous_channel = -1;
+
+    D_8008E950.default_a = 5;
+    D_8008E950.default_b = 4;
+    D_8008E950.default_c = 2;
+    gEventTimer->setting_a = D_8015FDF8;
+    gEventTimer->setting_b = gEventTimerTexts;
+    gEventTimer->update = func_80013DC4;
+}

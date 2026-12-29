@@ -3,7 +3,7 @@ void func_80043B90(void);
 void func_80043BD0(void);
 s32 osContStartReadData(void *);
 void osCreateMesgQueue(void *, s32, s32);
-s16 func_80005B80(s16 *);
+s16 dispatchAudioCommand(s16 *);
 s32 func_80007944(void *, void *, s32);
 s32 osContGetReadData(void *);
 s32 osRecvMesg(void *, s16 **, s32);
@@ -30,7 +30,7 @@ void func_800083F8(void) {
         if (osRecvMesg(D_800F1330, &sp34, 0) == -1) {
             continue;
         }
-        *sp34 = func_80005B80(sp34);
+        *sp34 = dispatchAudioCommand(sp34);
         temp = *sp34;
         if (temp != 0) {
 

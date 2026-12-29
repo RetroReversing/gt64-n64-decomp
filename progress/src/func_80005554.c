@@ -16,7 +16,7 @@ extern M2C_UNK **gEventTimer;
 extern s8 D_800E8834;
 extern u16 D_800E8870;
 extern s16 D_800E8874;
-extern s16 D_8015FC0C;
+extern s16 gFadeMode;
 extern s16 carRanks;
 extern M2C_UNK func_800055DC;
 extern M2C_UNK func_8000565C;
@@ -24,7 +24,7 @@ extern M2C_UNK func_8000597C;
 
 void func_80005554(void) {
     D_800E8834 = 8;
-    D_8015FC0C = 0;
+    gFadeMode = 0;
     if (carRanks < 3) {
         D_800E8874 = carRanks;
         if (D_800E8870 != 0x1234) {

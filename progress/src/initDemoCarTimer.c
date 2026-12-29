@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800015C0(M2C_UNK *, s32, M2C_UNK);     /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK *, s32, M2C_UNK);     /* extern */
 M2C_UNK func_8002C7B4(M2C_UNK);                     /* extern */
 M2C_UNK func_8003E1D4();                            /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
@@ -39,8 +39,8 @@ extern M2C_UNK func_800367A8;
 extern M2C_UNK func_80036840;
 extern M2C_UNK func_800368D8;
 extern M2C_UNK func_80036970;
-extern M2C_UNK func_80037680;
-extern M2C_UNK func_80037F1C;
+extern M2C_UNK initEventTimerShadow;
+extern M2C_UNK initTimerCarFromTarget;
 
 /* Sets up the demo car's event timer: writes its label and fields, resets its path entries, and registers the timer's per-frame callbacks under ids derived from a base id. */ void initDemoCarTimer(void) {
     s32 baseId;
@@ -70,14 +70,14 @@ M2C_FIELD(&gTimerPathEntries, s32 *, 0x18) = 0;
 M2C_FIELD(&gTimerPathEntries, f32 *, 0x6C) = 1.0f;
     func_8003E1D4();
     baseId = ((M2C_FIELD(gEventTimer, u32 *, 0x10) * 0x10U) & 0xFFF) + 0x1000;
-    func_800015C0(&func_8002C964, baseId + 1, 1);
-    func_800015C0(&func_800367A8, baseId + 2, 1);
-    func_800015C0(&func_80036840, baseId + 3, 1);
-    func_800015C0(&func_80036970, baseId + 4, 1);
-    func_800015C0(&func_800368D8, baseId + 5, 1);
-    func_800015C0(&func_80037F1C, baseId + 6, 1);
-    func_800015C0(&func_80037680, baseId + 7, 1);
-    func_800015C0(&func_8001F4BC, baseId + 0xF, 1);
-    func_800015C0(&func_8001E99C, 0x1801, 1);
+    eventTimerAdd(&func_8002C964, baseId + 1, 1);
+    eventTimerAdd(&func_800367A8, baseId + 2, 1);
+    eventTimerAdd(&func_80036840, baseId + 3, 1);
+    eventTimerAdd(&func_80036970, baseId + 4, 1);
+    eventTimerAdd(&func_800368D8, baseId + 5, 1);
+    eventTimerAdd(&initTimerCarFromTarget, baseId + 6, 1);
+    eventTimerAdd(&initEventTimerShadow, baseId + 7, 1);
+    eventTimerAdd(&func_8001F4BC, baseId + 0xF, 1);
+    eventTimerAdd(&func_8001E99C, 0x1801, 1);
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8002D698;
 }

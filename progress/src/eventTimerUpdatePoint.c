@@ -1,0 +1,58 @@
+typedef struct ScenePayload {
+    u8 padding0[8];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 padding20[0x28];
+    s16 flag_index;
+    u8 padding4A[0x1B];
+    u8 flags;
+} ScenePayload;
+
+typedef struct SceneState {
+    void (*step)(void);
+    u8 padding4[8];
+    struct SceneState *child;
+    u8 padding10[0x12];
+    u16 index;
+    u8 padding24[0xF4];
+    u8 flags;
+    u8 padding119[7];
+    ScenePayload payload;
+} SceneState;
+
+extern SceneState *gEventTimer;
+extern SceneState *gTimerTarget;
+extern s16 D_801653C0;
+
+void eventTimerFree(void);
+void recordEventTimerEntry(u16);
+void eventTimerUpdateSprite(u8);
+void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
+
+/* Per-frame event timer point update: lowers the point's height, transforms it, and when the 0x40 flag is set clears the target flag bit and schedules eventTimerFree. */ void eventTimerUpdatePoint(void) {
+    ScenePayload *targetPayload;
+    ScenePayload *pointPayload;
+
+    gTimerTarget = gEventTimer->child;
+    targetPayload = &gTimerTarget->payload;
+    pointPayload = &gEventTimer->payload;
+    gTimerTarget = gEventTimer->child->child;
+    pointPayload->z -= 3.5;
+    transformEventTimerPoint(gEventTimer, gTimerTarget, (f32)pointPayload->x, (f32)pointPayload->y, (f32)pointPayload->z);
+    if (gEventTimer->flags & 0x40) {
+        targetPayload->flags ^= 1U << pointPayload->flag_index;
+        gEventTimer->step = eventTimerFree;
+    }
+
+    if (D_801653C0 != 0) {
+        u16 mask;
+
+        eventTimerUpdateSprite(0);
+        mask = (u16)((~(u32)gTimerTarget->index) & 3U);
+        recordEventTimerEntry(mask);
+        return;
+    }
+    eventTimerUpdateSprite(0);
+    recordEventTimerEntry(3);
+}

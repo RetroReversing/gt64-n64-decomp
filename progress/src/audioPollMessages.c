@@ -21,7 +21,7 @@ void func_800079C4(void **); /* matched callee */
 void func_80047CE0(s32); /* matched callee */
 void alSynStopVoice(M2C_UNK *, s32);             /* extern */
 M2C_UNK func_80007944(void **, M2C_UNK *, M2C_UNK); /* extern */
-s32 func_80047B20(s32, s32);                        /* extern */
+s32 queueAudioFrameTask(s32, s32);                        /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK **, M2C_UNK);    /* extern */
 extern u32 D_800A8170;
 extern s32 D_800A8180;
@@ -67,7 +67,7 @@ extern void *gAudioChannels;
                                 channel += 0x120;
                             } while (voiceIdx < gAudioNumVoices);
                         }
-                    } else if ((D_8019C6D2 == 0) && (func_80047B20(D_8019C6E0[D_800A8170 % 3U], D_800A8180) != 0)) {
+                    } else if ((D_8019C6D2 == 0) && (queueAudioFrameTask(D_8019C6E0[D_800A8170 % 3U], D_800A8180) != 0)) {
                         osRecvMesg(&D_8019C8D8, &msg, 1);
                         func_80047CE0(M2C_FIELD(msg, s32 *, 4));
                         D_800A8180 = M2C_FIELD(msg, s32 *, 4);

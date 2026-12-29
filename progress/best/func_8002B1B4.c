@@ -44,7 +44,7 @@ typedef struct TrackConfig2B1B4 {
 } TrackConfig2B1B4;
 
 extern RaceOwner2B1B4 *gEventTimer;
-extern TrackConfig2B1B4 *D_80162754;
+extern TrackConfig2B1B4 *gTrackPath;
 extern RaceEntry2B1B4 gTimerPathEntries[];
 extern u16 D_8008EC0E[];
 extern f32 D_800919C0[];
@@ -63,9 +63,9 @@ void func_8002B1B4(void) {
     entry = &gTimerPathEntries[gEventTimer->index - 1];
     entry->flags = (u8)(entry->flags & 0xFFEF);
     gEventTimer->flags170 &= ~3U;
-    entry->data = D_80162754->data;
-    entry->length = D_80162754->length;
-    entry->to = D_80162754->to;
+    entry->data = gTrackPath->data;
+    entry->length = gTrackPath->length;
+    entry->to = gTrackPath->to;
     entry->from = 0xFFFF;
     entry->active = 0;
     entry->state18 = 0;

@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 typedef struct Entry {
     u8 flags;
     u8 active;
@@ -83,7 +84,8 @@ void func_8002C998(s32 index) {
     if (gEventType == 1) {
         factor = unity * D_80091A28[D_8015FC78[index]];
         entry->factor = factor;
-    } else {
+    }
+ else {
         factor = unity + (f32)((f64)func_80028FEC(0) * 0.001);
         entry->factor = factor;
     }
@@ -95,9 +97,11 @@ void func_8002C998(s32 index) {
     if (gEventPhase != 7) {
         factor *= D_80091A60;
         entry->mode = 0;
-    } else {
+    }
+ else {
         factor *= D_80091A9C;
-        entry->mode = 1;
+*(s8 *) ((u8 *) entry + 0x5) = 1;
+
     }
     if (D_8015FC38 == 0x18) {
         u32 random = guRandom() + (u32)D_800E8830;

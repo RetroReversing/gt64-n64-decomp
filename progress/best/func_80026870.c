@@ -51,7 +51,7 @@ typedef struct {
 s32 func_80025EF0(Actor *);
 f32 sinRadians(f32);
 f32 cosRadians(f32);
-f32 func_8000C25C(f64, f64);
+f32 atan2Degrees(f64, f64);
 f32 func_80050070(f32);
 
 extern f32 D_800AAFB8;
@@ -63,7 +63,7 @@ extern f32 D_800AAFE0;
 extern f64 D_800AAFE8;
 extern f64 D_800AAFF0;
 extern OwnerPos *gEventTimer;
-extern TrackInfo *D_80162754;
+extern TrackInfo *gTrackPath;
 
 void func_80026870(Actor *arg0, TargetPos *arg1) {
     Waypoint *wps;
@@ -87,7 +87,7 @@ void func_80026870(Actor *arg0, TargetPos *arg1) {
     s32 mode;
     Waypoint *wp;
 
-    type = D_80162754->types[arg0->wpIdx];
+    type = gTrackPath->types[arg0->wpIdx];
     wps = arg0->wps;
     mode = type;
     switch (type) {
@@ -147,7 +147,7 @@ void func_80026870(Actor *arg0, TargetPos *arg1) {
         } else {
             sp3C = d1;
             wp = &wps[func_80025EF0(arg0)];
-            func_8000C25C(wp->x - arg0->tgtX, wp->z - arg0->tgtZ);
+            atan2Degrees(wp->x - arg0->tgtX, wp->z - arg0->tgtZ);
             sp3C = func_80050070(sp3C);
             sp38 = func_80050070(sp30);
             arg0->p1X = (f64)(sinRadians(sp5C) * sp3C) + tx;

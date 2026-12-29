@@ -1,4 +1,4 @@
-void func_80042A88(void);
+void resetSfxState(void);
 void func_800446B0(void);
 s32 func_80045A1C(s32, s32);
 
@@ -31,7 +31,7 @@ void func_80043114(void) {
     } else {
         flag = 0;
     }
-    func_80042A88();
+    resetSfxState();
     if (flag != 0) {
         D_8019A08A = 1;
     }

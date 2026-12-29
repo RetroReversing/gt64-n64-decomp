@@ -16,9 +16,9 @@ typedef struct BCC60Owner {
 extern BCC60Owner *gEventTimer;
 extern u16 D_800E8852;
 extern u8 D_801C1950[];
-void *func_800015C0(s32, u32, s32);
+void *eventTimerAdd(s32, u32, s32);
 void func_801BCBDC(void);
-void func_801AD1C0(void);
+void eventTimerSetupPhase(void);
 void eventTimerInitLabels(void);
 
 void func_801BCD28(void) {
@@ -28,7 +28,7 @@ void func_801BCD28(void) {
     gEventTimer->y = 0.0;
     gEventTimer->z = 0.0;
     gEventTimer->resource = D_801C1950;
-    func_800015C0((s32)func_801BCBDC, 0x4100, 1);
-    func_800015C0((s32)func_801AD1C0, gEventTimer->priority + 1U, 1);
+    eventTimerAdd((s32)func_801BCBDC, 0x4100, 1);
+    eventTimerAdd((s32)eventTimerSetupPhase, gEventTimer->priority + 1U, 1);
     gEventTimer->callback = eventTimerInitLabels;
 }

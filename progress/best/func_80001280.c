@@ -12,7 +12,7 @@ typedef struct Node {
 } Node;
 
 extern Node *gEventTimer;
-extern Node D_800DB5D8;
+extern Node gEventTimerListHead;
 extern u16 D_800E87E2;
 extern u16 D_800E87E4;
 extern u16 D_800E87E8[];
@@ -34,7 +34,7 @@ void func_80001280(void) {
     u16 shift;
     u32 tmp;
 
-    gEventTimer = &D_800DB5D8;
+    gEventTimer = &gEventTimerListHead;
     D_800E87F8 = NULL;
 
     while (gEventTimer != END) {
@@ -58,7 +58,7 @@ void func_80001280(void) {
         gEventTimer = gEventTimer->next;
     }
 
-    gEventTimer = &D_800DB5D8;
+    gEventTimer = &gEventTimerListHead;
     while (END != (gEventTimer = gEventTimer->next)) {
         if (gEventTimer->flags & 0x8000) {
             gEventTimer->fn = (void (*)(void)) gEventTimer->alt;
@@ -67,7 +67,7 @@ void func_80001280(void) {
     }
 
     if (D_800E87E4 != 0) {
-        gEventTimer = &D_800DB5D8;
+        gEventTimer = &gEventTimerListHead;
         while (END != (gEventTimer = gEventTimer->next)) {
             for (i = 0; i < D_800E87E4; i++) {
                 if (gEventTimer->key >= D_800E87E8[i] && gEventTimer->key <= D_800E87F0[i]) {

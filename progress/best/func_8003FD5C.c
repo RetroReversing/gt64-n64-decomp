@@ -56,9 +56,9 @@ extern f64 D_800AD4D8;
 
 void guRotate(Mtx *, f32, f32, f32, f32);
 void guMtxCatL(Mtx *, Mtx *, Mtx *);
-void *func_800015C0(s32, u32, s32);
+void *eventTimerAdd(s32, u32, s32);
 void eventTimerFree(void);
-void func_80040288(void);
+void eventTimerAimAtTarget(void);
 void func_80040560(void);
 void func_80040844(void);
 void func_80040A84(void);
@@ -96,21 +96,21 @@ void func_8003FD5C(void) {
 
     if ((flags & 0x04000000U) && scene->active6B == 0) {
         if ((scene->firstSelectors[0] >= 0) != 0) {
-            func_800015C0((s32)(u32)func_80040288, 0x1802, 1);
+            eventTimerAdd((s32)(u32)eventTimerAimAtTarget, 0x1802, 1);
         }
         if ((scene->firstSelectors[1] >= 0) != 0) {
-            func_800015C0((s32)(u32)func_80040288, 0x1802, 1);
+            eventTimerAdd((s32)(u32)eventTimerAimAtTarget, 0x1802, 1);
         }
         if ((scene->firstSelectors[2] >= 0) != 0) {
-            func_800015C0((s32)(u32)func_80040288, 0x1802, 1);
+            eventTimerAdd((s32)(u32)eventTimerAimAtTarget, 0x1802, 1);
         }
         if ((scene->firstSelectors[3] >= 0) != 0) {
-            func_800015C0((s32)(u32)func_80040288, 0x1802, 1);
+            eventTimerAdd((s32)(u32)eventTimerAimAtTarget, 0x1802, 1);
         }
     }
 
     if ((flags & 0x08000000U) && scene->active6A < 2) {
-        func_800015C0((s32)(u32)func_80040560, 0x1803, 1);
+        eventTimerAdd((s32)(u32)func_80040560, 0x1803, 1);
     }
 
     if (flags & 0xF00U) {
@@ -125,7 +125,7 @@ void func_8003FD5C(void) {
                     if (scene->running68 & (1U << slot)) {
                         scene->requested67 &= ~(1U << slot);
                     } else {
-                        func_800015C0((s32)(u32)func_80040A84, 0x1804, 1);
+                        eventTimerAdd((s32)(u32)func_80040A84, 0x1804, 1);
                         threshold = D_800AD4D8;
                     }
                 }
@@ -134,7 +134,7 @@ void func_8003FD5C(void) {
 
         for (slot = 0; count > 0; slot++, count--) {
             if (scene->active6C + slot < 3) {
-                func_800015C0((s32)(u32)func_80040844, 0x1804, 1);
+                eventTimerAdd((s32)(u32)func_80040844, 0x1804, 1);
             }
         }
     }
@@ -146,7 +146,7 @@ void func_8003FD5C(void) {
                 if (scene->running65 & (1U << slot)) {
                     scene->pending64 &= ~(1U << slot);
                 } else {
-                    func_800015C0((s32)(u32)startEventTimerSlot, 0x1805, 1);
+                    eventTimerAdd((s32)(u32)startEventTimerSlot, 0x1805, 1);
                 }
             }
         }
@@ -163,7 +163,7 @@ void func_8003FD5C(void) {
 
         for (slot = 0; count > 0; slot++, count--) {
             if (scene->active6D + slot < 6) {
-                func_800015C0((s32)(u32)func_80040DBC, 0x1805, 1);
+                eventTimerAdd((s32)(u32)func_80040DBC, 0x1805, 1);
             }
         }
     }
@@ -179,7 +179,7 @@ void func_8003FD5C(void) {
 
         for (slot = 0; count > 0; slot++, count--) {
             if (scene->active69 + slot < 6) {
-                func_800015C0((s32)(u32)func_800414AC, 0x1806, 1);
+                eventTimerAdd((s32)(u32)func_800414AC, 0x1806, 1);
             }
         }
     } else {
@@ -197,7 +197,7 @@ void func_8003FD5C(void) {
 
         for (slot = 0; count > 0; slot++, count--) {
             if (scene->active69 + slot < 6) {
-                func_800015C0((s32)(u32)func_800414E8, 0x1807, 1);
+                eventTimerAdd((s32)(u32)func_800414E8, 0x1807, 1);
             }
         }
     }

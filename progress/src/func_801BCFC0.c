@@ -28,7 +28,7 @@ extern u16 gTextLanguage;
 extern DrawEntry gEventLabelTable[];
 extern f64 D_8008E7D0[];
 void queueDrawRecord(void *, s32, s32, s32, s32);
-void func_8000B8F0(f64 *);
+void buildCameraOutput(f64 *);
 
 void func_801BCFC0(void) {
     Options local = D_801C198C;
@@ -40,5 +40,5 @@ void func_801BCFC0(void) {
                   (gEventLabelTable + gTextLanguage)[255].x,
                   (gEventLabelTable + gTextLanguage)[255].y, 5, local.values[frame]);
     gEventTimer->scroll = gEventTimer->scroll + 0.5;
-    func_8000B8F0(D_8008E7D0);
+    buildCameraOutput(D_8008E7D0);
 }

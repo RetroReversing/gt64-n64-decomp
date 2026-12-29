@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 extern void *gEventTimer;
-extern s16 D_8015FC0C;
+extern s16 gFadeMode;
 extern M2C_UNK func_800107C8;
 
 void func_80010790(void) {
-    if (D_8015FC0C == 0) {
+    if (gFadeMode == 0) {
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x1388;
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_800107C8;
     }

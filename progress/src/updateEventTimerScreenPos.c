@@ -1,0 +1,31 @@
+typedef struct DrawCoordinates { u8 pad00[0xC]; s16 x; s16 y; } DrawCoordinates;
+typedef struct MotionDisplay {
+    u8 pad00[0xC]; struct MotionDisplay *child; u8 pad10[0x30]; f64 x;
+    u8 pad48[8]; f64 z; u8 pad58[8]; f32 angle; f32 baseAngle;
+    u8 pad68[0x24]; DrawCoordinates *output; u8 pad90[0x90]; s16 originX; s16 originY;
+} MotionDisplay;
+extern MotionDisplay *gEventTimer;
+extern MotionDisplay *gTimerTarget;
+extern s16 D_80160900;
+extern s16 D_80160902;
+extern f32 D_80160904;
+void eventTimerUpdateSprite(u8);
+void func_8000BFFC(void);
+
+/* Per-frame update: turns the child's position and angle into the event timer's screen position, stores the offsets, and updates its sprite. */ void updateEventTimerScreenPos(void) {
+    s16 x;
+    s16 y;
+    DrawCoordinates *output;
+    gTimerTarget = gEventTimer->child;
+    gEventTimer->angle = (f32)((f64)gTimerTarget->baseAngle + 180.0);
+    x = gEventTimer->originX + (s16)(s32)(gTimerTarget->x / 500.0);
+    y = gEventTimer->originY + (s16)(s32)(gTimerTarget->z / 500.0);
+    D_80160904 = gEventTimer->angle;
+    D_80160900 = x - gEventTimer->originX;
+    D_80160902 = y - gEventTimer->originY;
+    eventTimerUpdateSprite(1);
+    output = gEventTimer->output;
+    output->x = x;
+    output->y = y;
+    func_8000BFFC();
+}

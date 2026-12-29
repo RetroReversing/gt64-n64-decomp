@@ -63,7 +63,7 @@ extern f64 D_80165378, D_80165388;
 extern f64 D_800AB9E8, D_800AB9F0;
 f64 wrapAngle360(f64);
 f64 angleDeltaDeg(f64, f64);
-void func_8002FAB4(f64 *, f64 *, f64, f64);
+void headingToVector(f64 *, f64 *, f64, f64);
 void func_8003EE1C(void *);
 typedef struct CameraDisplacements {
     f64 finalZ;
@@ -85,7 +85,7 @@ typedef struct CameraDisplacements {
         orbitDist += orbitStep;
         blockedMask = 0;
         D_801652E4->unk60 *= 0.8;
-        func_8002FAB4(&orbitOffsets.loopX, &orbitOffsets.loopZ, D_80165378 + orbitDist, angle);
+        headingToVector(&orbitOffsets.loopX, &orbitOffsets.loopZ, D_80165378 + orbitDist, angle);
         ((Rec_item1 *) D_801652E8[0])->unk40 = D_801652F8[0] - (gEventTimer->unk40 - (D_801652E0->unk78 + orbitOffsets.loopX));
         ((Rec_item1 *) D_801652E8[0])->unk48 = D_80165348[0] - (gEventTimer->unk50 - (D_801652E0->unk88 + orbitOffsets.loopZ));
         func_8003EE1C((u8 *) ((u8 *) (Rec_item1 *) D_801652E8[0] + 0x68));
@@ -102,7 +102,7 @@ typedef struct CameraDisplacements {
             break;
         }
     }
-    func_8002FAB4(&orbitOffsets.finalX, &orbitOffsets.finalZ, D_80165388 + orbitDist, angle);
+    headingToVector(&orbitOffsets.finalX, &orbitOffsets.finalZ, D_80165388 + orbitDist, angle);
     D_801652E4->unk78 = D_801652E0->unk78 + orbitOffsets.finalX;
     D_801652E4->unk88 = D_801652E0->unk88 + orbitOffsets.finalZ;
     D_801652E0->unk78 += orbitOffsets.loopX;

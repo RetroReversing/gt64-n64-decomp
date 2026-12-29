@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800015C0();
-s32 func_8000E04C();
+s32 eventTimerAdd();
+s32 loadEventTimerLabel();
 s32 sprintf();
 extern char D_8008F194[];
 extern u8 *gEventTimer;
@@ -32,10 +32,10 @@ char *__repair_addr;
 
     sprintf(gEventTimer + 0x26, "ConPane");
     gTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
-    func_800015C0(&func_80020830, 0x1421, 1);
-    func_800015C0(&func_80020A88, 0x1422, 1);
-    func_800015C0(&func_80020BFC, 0x1423, 1);
-    func_8000E04C(D_8008F194);
+    eventTimerAdd(&func_80020830, 0x1421, 1);
+    eventTimerAdd(&func_80020A88, 0x1422, 1);
+    eventTimerAdd(&func_80020BFC, 0x1423, 1);
+    loadEventTimerLabel(D_8008F194);
     M2C_FIELD(gEventTimer, f64 *, 0x50) = (f64) M2C_FIELD(gTimerTarget, f32 *, 0x128);
     M2C_FIELD(gEventTimer, u16 *, 0x80) += M2C_FIELD(gTimerTarget, u16 *, 0x80);
 __repair_addr = (char *)(M2C_FIELD(gTimerTarget, s32 **, 0x120));

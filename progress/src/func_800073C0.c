@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *gEventTimer;
 extern s32 func_80006C84;
-extern s32 func_80007084;
+extern s32 updateEventMenuSelection;
 
 void func_800073C0(void) {
 char *__repair_addr;
@@ -25,7 +25,7 @@ __repair_addr = (char *)((s8 *)gEventTimer + 0x120);
 
     temp_a0 = (*(s16 *)(__repair_addr));
     if (temp_a0 == 0) {
-        (*(s32 **)((s8 *)gEventTimer + 0)) = &func_80007084;
+        (*(s32 **)((s8 *)gEventTimer + 0)) = &updateEventMenuSelection;
         return;
     }
     if (temp_a0 < 0) {

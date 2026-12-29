@@ -16,7 +16,7 @@ typedef struct Obj {
 
 extern Obj *gEventTimer;
 extern Obj *gTimerTarget;
-void func_8000DEA8(s32, Obj **, s16);
+void eventTimerUpdateSprite(s32, Obj **, s16);
 void recordEventTimerEntry(u16, Obj **);
 
 void func_801AD378(void) {
@@ -31,7 +31,7 @@ void func_801AD378(void) {
         gEventTimer->unk118 |= 0x80;
     }
     if (gEventTimer->unk74 > 0) {
-        func_8000DEA8(0, &gEventTimer, new74);
+        eventTimerUpdateSprite(0, &gEventTimer, new74);
         recordEventTimerEntry(gEventTimer->unk22, &gEventTimer);
     }
 }

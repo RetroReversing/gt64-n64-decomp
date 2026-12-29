@@ -1,0 +1,78 @@
+typedef struct { f32 values[3]; } FloatTable;
+typedef struct { s32 values[3]; } WordTable;
+
+typedef struct {
+    u8 pad00[0xA];
+    u16 flags;
+} MenuMetadata;
+
+typedef struct {
+    u8 pad00[0x120];
+    MenuMetadata metadata;
+} ReferenceState;
+
+typedef struct {
+    u8 pad00[0xC];
+    ReferenceState *reference;
+} MenuLink;
+
+typedef struct {
+    char time[0x10];
+    char label[4];
+    u16 flags;
+    u16 group;
+    s32 position;
+    u8 pad1C[4];
+    f64 angle;
+} TimeDisplay;
+
+typedef struct {
+    u8 pad00[0xC];
+    MenuLink *link;
+    u8 pad10[0x30];
+    f64 angle;
+    f64 distance;
+    u8 pad50[8];
+    f32 scale;
+    u8 pad5C[0xC4];
+    TimeDisplay display;
+} MenuState;
+
+typedef struct {
+    char label[4];
+    u32 packedTime;
+} TimingEntry;
+
+extern FloatTable D_801C8F98;
+extern WordTable D_801C8FA4;
+extern MenuState *gEventTimer;
+extern TimingEntry *gEventRecordBuf;
+extern u8 D_801C8F84[];
+extern f32 D_801CB0E0;
+extern char D_801CB0B0[];
+
+void loadEventTimerLabel(void *);
+void formatTimingRecord(u32, char *);
+s32 sprintf(char *, const char *, ...);
+
+/* Fills the display row for one saved event record: its position, distance, time text, group, label and flags. */ void fillEventRecordDisplay(s32 index) {
+    s32 pad[2];
+    FloatTable distances;
+    WordTable positions;
+    MenuMetadata *metadata;
+    TimeDisplay *display;
+
+    distances = D_801C8F98;
+    positions = D_801C8FA4;
+    metadata = &gEventTimer->link->reference->metadata;
+    display = &gEventTimer->display;
+    loadEventTimerLabel(D_801C8F84);
+    gEventTimer->scale = D_801CB0E0;
+    gEventTimer->distance = distances.values[index];
+    display->position = positions.values[index];
+    display->angle = gEventTimer->angle;
+    formatTimingRecord(gEventRecordBuf[index].packedTime, display->time);
+    display->group = (gEventRecordBuf[index].packedTime >> 24) & 0xFF;
+    sprintf(display->label, D_801CB0B0, gEventRecordBuf[index].label);
+    display->flags = metadata->flags & 0xF;
+}

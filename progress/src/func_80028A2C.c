@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80028894();                            /* extern */
+M2C_UNK setupEventTimerPath();                            /* extern */
 extern void *gEventTimer;
 extern s16 gTimerCompletedMask;
 
 void func_80028A2C(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) & ~3);
     gTimerCompletedMask &= 0x7FFF;
-    func_80028894();
+    setupEventTimerPath();
 }

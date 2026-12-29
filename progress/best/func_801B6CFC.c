@@ -1,5 +1,5 @@
 
-extern u16 D_800E8858[8];
+extern u16 gEventSlotIds[8];
 extern u16 D_8015FD80[4];
 extern u8 rankHistory[8][8];
 extern u16 D_8015FD98[][11];
@@ -20,7 +20,7 @@ u16 func_801B6CFC(u8 *arg0, s32 arg1) {
     static u8 gEventCountdown;
     sum = 0;
     for (i = 0; i < 8; i++, arg0++) {
-        v = D_800E8858[i];
+        v = gEventSlotIds[i];
         sum += v;
         *arg0 = v;
     }

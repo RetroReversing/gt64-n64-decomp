@@ -20,9 +20,9 @@ typedef struct HudState {
     u32 flags;
 } HudState;
 
-s16 func_80014524(s32);
+s16 updateLapCounter(s32);
 void updateRacePosition(s32, s32);
-s32 func_8001653C(void);
+s32 eventTimerCheckpointHit(void);
 void func_8001B800(void);
 void updateRacerProgress(void);
 s16 func_800434D8(s16);
@@ -40,7 +40,7 @@ void func_8001C048(void);
 void updateRaceTimer(void) {
 
     gTimerTarget = gEventTimer->child;
-    func_80014524(0);
+    updateLapCounter(0);
     updateRacePosition(gEventTimer->index - 1, gTimerTarget->link_id);
     if (gEventTimer->mode == 1) {
         gLeaderLap = gEventTimer->progress;
@@ -56,7 +56,7 @@ void updateRaceTimer(void) {
     } else if (gEventTimer->progress >= gRaceLapCount) {
         gTimerTarget->child->completed |= gEventTimer->index;
         gTimerCompletedMask &= ~gEventTimer->index;
-    } else if (func_8001653C() != 0) {
+    } else if (eventTimerCheckpointHit() != 0) {
         s32 index = gEventTimer->index - 1;
 
         func_800434D8(index);

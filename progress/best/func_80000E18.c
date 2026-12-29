@@ -50,15 +50,15 @@ typedef struct Node {
 
 extern u8 D_800DB418;
 extern Node *D_800DB5C0;
-extern Node D_800DB5D8;
-extern u16 D_800F1414;
+extern Node gEventTimerListHead;
+extern u16 gPadPressed;
 
 void func_80000E18(void) {
     if (D_800DB418 == 0) {
-        D_800DB5C0 = &D_800DB5D8;
+        D_800DB5C0 = &gEventTimerListHead;
         D_800DB418 = 2;
-    } else if ((D_800F1414 & 0x10) || (D_800F1414 & 0x20)) {
-        if (D_800F1414 & 0x10) {
+    } else if ((gPadPressed & 0x10) || (gPadPressed & 0x20)) {
+        if (gPadPressed & 0x10) {
             if (D_800DB5C0->prev != (Node *)0xFFFF) {
                 D_800DB5C0 = D_800DB5C0->prev;
                 D_800DB418 = 2;

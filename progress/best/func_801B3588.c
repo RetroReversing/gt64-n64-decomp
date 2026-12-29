@@ -4,7 +4,7 @@ typedef struct MenuState {
 
 extern MenuState *gEventTimer;
 extern u8 D_801CB428[4];
-extern u32 D_801CB120[192];
+extern u32 gEventRecordTable[192];
 extern s16 D_801CB420;
 void func_801B35FC(void);
 
@@ -19,7 +19,7 @@ void func_801B3588(void) {
         *status++ = enabled;
     } while (status < limit);
 
-    for (i = 0, words = D_801CB120; i < 192; i++) {
+    for (i = 0, words = gEventRecordTable; i < 192; i++) {
         *words++ = 0xFFFFFFFF;
     }
 

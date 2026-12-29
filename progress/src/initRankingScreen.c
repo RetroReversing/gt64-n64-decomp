@@ -10,14 +10,14 @@ void func_801BD3A4(void);
 void func_801BA060(void);
 void func_801B9C4C(void);
 
-M2C_UNK func_800015C0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void initRankingScreen(void) {
-    func_800015C0(&func_801BD464, 0x4001, 1);
-    func_800015C0(&func_801AD07C, 0x4002, 1);
-    func_800015C0(&func_801BD3A4, 0x4800, 1);
-    func_800015C0(&func_801BA060, 0x4810, 1);
+    eventTimerAdd(&func_801BD464, 0x4001, 1);
+    eventTimerAdd(&func_801AD07C, 0x4002, 1);
+    eventTimerAdd(&func_801BD3A4, 0x4800, 1);
+    eventTimerAdd(&func_801BA060, 0x4810, 1);
     func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
     *gEventTimer = &func_801B9C4C;
 }

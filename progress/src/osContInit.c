@@ -404,7 +404,7 @@ extern s32 	osCicId;
 extern s32 	osVersion;
 extern u32	osMemSize;	 
 extern s32	osAppNMIBuffer[];
-extern u64	D_800A8190;
+extern u64	osClockRate;
 extern OSIntMask __OSGlobalIntMask;	 
 extern void		osInitialize(void);
 extern void		osExit(void);
@@ -651,9 +651,9 @@ s32 D_800A9390 = 0 ;
     }
     D_800A9390 = 1 ;
     t = osGetTime();
-    if (t < (((u64)(500000) * D_800A8190) / 1000000LL) ) {
+    if (t < (((u64)(500000) * osClockRate) / 1000000LL) ) {
         osCreateMesgQueue(&timerMesgQueue, &dummy, 1);
-        osSetTimer(&mytimer, (((u64)(500000) * D_800A8190) / 1000000LL)  - t, 0, &timerMesgQueue, &dummy);
+        osSetTimer(&mytimer, (((u64)(500000) * osClockRate) / 1000000LL)  - t, 0, &timerMesgQueue, &dummy);
         osRecvMesg(&timerMesgQueue, &dummy, 1 );
     }
     __osMaxControllers = 4;

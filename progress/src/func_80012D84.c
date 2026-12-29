@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK **gEventTimer;
 extern M2C_UNK gPadInput;
-extern s16 D_8015FC0C;
+extern s16 gFadeMode;
 extern M2C_UNK func_80012DC4;
 
 void func_80012D84(void) {
     M2C_FIELD(&gPadInput, s16 *, 0) = 0x4000;
     M2C_FIELD(&gPadInput, s16 *, 6) = 0x4000;
-    if (D_8015FC0C == -4) {
+    if (gFadeMode == -4) {
         *gEventTimer = &func_80012DC4;
     }
 }

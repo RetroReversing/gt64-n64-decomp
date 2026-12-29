@@ -10,7 +10,7 @@ typedef struct MenuState {
 } MenuState;
 
 extern MenuState *gEventTimer;
-extern MenuRecord D_801CB120[4];
+extern MenuRecord gEventRecordTable[4];
 extern MenuRecord D_801CB300[];
 extern u8 D_801CB428[4];
 extern s16 D_801CB420;
@@ -25,7 +25,7 @@ void func_801B4164(void) {
     s32 mode = *selection;
 
     if (mode == 0) {
-        u8 *status = D_801CB428; MenuRecord *record = D_801CB120; do {
+        u8 *status = D_801CB428; MenuRecord *record = gEventRecordTable; do {
             if (record->id != 0xFFFF) {
                 *status = func_801B3138(record);
             } else {

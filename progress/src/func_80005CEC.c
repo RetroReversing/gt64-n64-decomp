@@ -2,7 +2,7 @@ typedef struct OSMesgQueue OSMesgQueue;
 
 void func_80043B90(void);
 void func_80043BD0(void);
-s32 func_80048FB0(OSMesgQueue *, u8, u8 *, s32);
+s32 eepromWriteBlocks(OSMesgQueue *, u8, u8 *, s32);
 
 extern s32 D_800EAB20[32];
 extern u8 D_800668C0[20];
@@ -26,7 +26,7 @@ s32 func_80005CEC(void) {
     page = 0;
     for (count = 0; count != 12; count++, page &= 0xFF) {
         func_80043B90();
-        status = func_80048FB0(&D_800F1368, (u8)page, (u8 *)D_800EAB20, 0x78);
+        status = eepromWriteBlocks(&D_800F1368, (u8)page, (u8 *)D_800EAB20, 0x78);
         func_80043BD0();
         page += 0x10;
         if (status == 8) {
@@ -35,7 +35,7 @@ s32 func_80005CEC(void) {
     }
 
     func_80043B90();
-    finalStatus = func_80048FB0(&D_800F1368, 0xF0, D_800668C0, 0x10);
+    finalStatus = eepromWriteBlocks(&D_800F1368, 0xF0, D_800668C0, 0x10);
     func_80043BD0();
     if (finalStatus == 8) {
         return 1;

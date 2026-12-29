@@ -20,7 +20,7 @@ void func_80043B90(void); /* matched callee */
 void func_80043BD0(void); /* matched callee */
 s32 func_80005F30(void *);                          /* extern */
 M2C_UNK func_80006160(void *, M2C_UNK *);           /* extern */
-s32 func_80048FB0(M2C_UNK *, u8, M2C_UNK *, M2C_UNK); /* extern */
+s32 eepromWriteBlocks(M2C_UNK *, u8, M2C_UNK *, M2C_UNK); /* extern */
 s32 osEepromProbe(M2C_UNK *);                       /* extern */
 extern M2C_UNK D_800EAB20;
 extern M2C_UNK D_800F1368;
@@ -42,7 +42,7 @@ s32 func_80006094(s32 arg0) {
     M2C_FIELD(gEventRecordBuf, s32 *, 0x8C) = func_80005F30(gEventRecordBuf);
     func_80006160(gEventRecordBuf, &D_800EAB20);
     func_80043B90();
-    sp1C = func_80048FB0(&D_800F1368, (u8) arg0, &D_800EAB20, 0x78);
+    sp1C = eepromWriteBlocks(&D_800F1368, (u8) arg0, &D_800EAB20, 0x78);
     func_80043BD0();
     if (sp1C == 8) {
         sp24 = 1;

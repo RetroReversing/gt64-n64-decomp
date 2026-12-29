@@ -19,21 +19,21 @@ extern State *gEventTimer;
 extern Inner *gTimerTarget;
 extern u8 D_8008F180[];
 
-void func_8000E04C(void *);
-void func_8000DEA8(u8);
+void loadEventTimerLabel(void *);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 void func_80020078(void);
 
 void func_8001FFF0(void) {
     s32 mode;
 
-    func_8000E04C(D_8008F180);
+    loadEventTimerLabel(D_8008F180);
     gEventTimer->stage = 0;
     gTimerTarget = gEventTimer->inner;
     mode = gTimerTarget->seed + 0x168;
     gEventTimer->mode = mode;
     gEventTimer->flags |= 0x80;
     gEventTimer->next = func_80020078;
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

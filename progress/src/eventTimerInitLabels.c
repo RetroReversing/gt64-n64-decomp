@@ -9,7 +9,7 @@ extern s16 gEventType;
 extern u8 D_801CB05C[];
 extern EventPanel D_8008E7D0;
 void func_80048D54(void *, s32);
-void func_800015C0(void (*)(void), s32, s32);
+void eventTimerAdd(void (*)(void), s32, s32);
 void func_801B7DE4(void);
 void func_801BCFC0(void);
 
@@ -39,7 +39,7 @@ void eventTimerInitLabels(void) {
     D_8008E7D0.unk10 = 96.0;
     D_8008E7D0.unk18 = 320.0;
     D_8008E7D0.unk30 = 0.0;
-    func_800015C0(func_801B7DE4, 0x4401, 1);
+    eventTimerAdd(func_801B7DE4, 0x4401, 1);
     gEventTimer->unk0 = func_801BCFC0;
     gEventTimer->unk1C = 0;
 }

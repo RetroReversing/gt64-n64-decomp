@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80014524(M2C_UNK);                     /* extern */
+M2C_UNK updateLapCounter(M2C_UNK);                     /* extern */
 s32 func_80015504();                                /* extern */
 M2C_UNK updateRacePosition(s32, u16);                    /* extern */
 extern void *gEventTimer;
@@ -22,7 +22,7 @@ extern M2C_UNK func_8001CFC8;
 
 void func_8001CED0(void) {
     gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
-    func_80014524(0);
+    updateLapCounter(0);
     if (M2C_FIELD(gEventTimer, s16 *, 0x150) >= 0) {
         gTimerCompletedMask |= 1 << (M2C_FIELD(gEventTimer, u16 *, 0x22) + 0x1F);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001CFC8;

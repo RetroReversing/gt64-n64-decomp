@@ -13,7 +13,7 @@ typedef struct Options {
     s16 flags;
 } Options;
 
-extern Options D_80162CA0;
+extern Options gEventMenuSel;
 extern s16 D_80162CE4;
 extern s16 D_8015FD98;
 extern MenuGraphics D_801C0520;
@@ -32,7 +32,7 @@ void func_801A9DB8(void) {
     func_801A2610((s32)&D_80162CE4, 1);
     result = pollEventMenuInput(0);
     if (result > 0) {
-        D_80162CA0.flags |= 1;
+        gEventMenuSel.flags |= 1;
         D_8015FD98 = D_80162CE4;
         gEventTimer->active = 2;
         gEventTimer->update = func_801A9E78;

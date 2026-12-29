@@ -21,8 +21,8 @@ typedef struct MenuOptions1A4A98 {
 } MenuOptions1A4A98;
 
 extern MenuState1A4A98 *gEventTimer;
-extern MenuOptions1A4A98 D_80162CA0;
-s16 D_801C0550[14];
+extern MenuOptions1A4A98 gEventMenuSel;
+s16 gEventSlotPool[14];
 
 void func_801A2760(s16 *, u8);
 s32 pollEventMenuInput(s32);
@@ -37,11 +37,11 @@ void dispatchEventMenuMode(void) {
     s32 result;
     s32 i;
 
-    func_801A2760(&D_80162CA0.mode, 2);
+    func_801A2760(&gEventMenuSel.mode, 2);
     gEventTimer->fade = 255;
     result = pollEventMenuInput(0);
     if (result > 0) {
-        switch (D_80162CA0.mode) {
+        switch (gEventMenuSel.mode) {
         case 0:
             gEventTimer->next = func_801A4C74;
             gEventTimer->selection = gEventTimer->previous;
@@ -51,9 +51,9 @@ void dispatchEventMenuMode(void) {
         case 1:
             gEventTimer->next = func_801A4DE4;
             for (i = 0; i < 14; i++) {
-                D_801C0550[i] = i;
+                gEventSlotPool[i] = i;
             }
-            D_801C0550[D_80162CA0.excluded] = -1;
+            gEventSlotPool[gEventMenuSel.excluded] = -1;
             gEventTimer->selection = -1;
             gEventTimer->previous = 0;
             gEventTimer->stage = 2;

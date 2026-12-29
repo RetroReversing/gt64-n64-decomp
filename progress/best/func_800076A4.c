@@ -14,10 +14,10 @@ u64 __ll_mul(u64, u64);
 void func_80007860(s32);
 void func_800078F0(s32);
 void func_8000BFE8(void);
-void func_80001118(void);
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK);
+void initEventTimerList(void);
+M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK func_800423F0();
-M2C_UNK func_80042A88();
+M2C_UNK resetSfxState();
 u64 osGetTime(void);
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);
 extern s8 D_800DB24D;
@@ -56,12 +56,12 @@ loop_2:
             }
         } else {
             func_800423F0();
-            func_80042A88();
+            resetSfxState();
             func_8000BFE8();
             D_800DB24D = 0;
             D_800E8810 = &func_8000261C;
-            func_80001118();
-            func_800015C0(&func_80007A3C, 1, 0);
+            initEventTimerList();
+            eventTimerAdd(&func_80007A3C, 1, 0);
             func_800078F0((s32) &(*(s16 *) &func_80007A3C));
         }
         if (M2C_FIELD(&D_800F1310, s32 *, 0) != 0) {

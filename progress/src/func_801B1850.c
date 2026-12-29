@@ -1,6 +1,6 @@
 extern u8 *gEventTimer;
 extern u8 *gTimerTarget;
-void func_8000DEA8(s32);
+void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 typedef struct { s16 a[11]; } T;
 extern T D_8015FD98[];

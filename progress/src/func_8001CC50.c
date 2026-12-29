@@ -24,7 +24,7 @@ typedef struct State {
 extern State *gEventTimer;
 extern Controller *gTimerTarget;
 s32 sprintf(char *, const char *, ...);
-void func_8001CD00(void);
+void eventTimerInitResult(void);
 
 void func_8001CC50(void) {
     gTimerTarget = gEventTimer->controller;
@@ -34,5 +34,5 @@ void func_8001CC50(void) {
     gEventTimer->previous = -1;
     gEventTimer->next_index = gEventTimer->previous + 1;
     gEventTimer->remote = -1;
-    gEventTimer->next = func_8001CD00;
+    gEventTimer->next = eventTimerInitResult;
 }

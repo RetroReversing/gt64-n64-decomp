@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 /* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 
-s32 func_8000E04C();
+s32 loadEventTimerLabel();
 s32 sprintf();
 extern char D_8008F1A8[];
 extern u8 *gEventTimer;
@@ -27,7 +27,7 @@ extern s32 func_80020B60;
 void func_80020A88(void) {
     sprintf(gEventTimer + 0x26, "Gear Posi");
     gTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
-    func_8000E04C(D_8008F1A8);
+    loadEventTimerLabel(D_8008F1A8);
     M2C_FIELD(gEventTimer, f64 *, 0x50) = M2C_FIELD(gTimerTarget, f64 *, 0x50);
 
     M2C_FIELD(gEventTimer, u16 *, 0x80) += M2C_FIELD(gTimerTarget, u16 *, 0x80);

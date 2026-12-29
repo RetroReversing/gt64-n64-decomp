@@ -1,0 +1,49 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#endif
+
+typedef void (*StateUpdate)(void);
+
+void *eventTimerAdd(StateUpdate, u32, s32);
+void eventTimerTickRow(s16);
+void drawLapTimeRows(s16);
+void drawFuelRemainingHud(s32);
+s32 eventTimerCheckpointHit(void);
+s32 eventTimerCountdownDone(void);
+s16 func_800434D8(s16);
+s32 func_80044734(s32, s16);
+extern void *gEventTimer;
+extern void *gTimerTarget;
+extern s16 gRaceLapCount;
+extern s16 D_8015FD18;
+extern void startEventTimerDisplay(void);
+extern void func_80018E98(void);
+extern void func_80019014(void);
+extern void func_8001909C(void);
+extern void func_80028CD8(void);
+
+/* Per-frame event timer update: handles countdown completion, the start-of-event check and checkpoint crossings, then draws the lap time rows. */ void eventTimerUpdate(void) {
+    s32 splitIndex;
+
+    if (eventTimerCountdownDone() != 0) {
+        M2C_FIELD(gTimerTarget, StateUpdate *, 0x14) = func_80028CD8;
+        M2C_FIELD(gTimerTarget, u16 *, 0x20) |= 0x8000;
+        M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_80018E98;
+    } else if (D_8015FD18 < 0) {
+        if (eventTimerAdd(&startEventTimerDisplay, 0xFFF0, 1) != 0) {
+            M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_80019014;
+        }
+    } else if (eventTimerCheckpointHit() != 0) {
+        splitIndex = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
+        func_800434D8(splitIndex);
+        func_80044734(1, (s16)splitIndex);
+        M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8001909C;
+    }
+    if (gRaceLapCount == 0x18) {
+        drawFuelRemainingHud(0xC8);
+    }
+    eventTimerTickRow(M2C_FIELD(gEventTimer, s16 *, 0x150));
+    drawLapTimeRows((s16) (M2C_FIELD(gEventTimer, s16 *, 0x150) + 1));
+}

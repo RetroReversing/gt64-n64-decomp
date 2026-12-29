@@ -22,7 +22,7 @@ extern RenderState *gEventTimer;
 extern RenderChild *gTimerTarget;
 extern s16 D_801653C0;
 void eventTimerFree(void);
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void recordEventTimerEntry(u16);
 
 void func_800409CC(void) {
@@ -35,11 +35,11 @@ void func_800409CC(void) {
         gEventTimer->update = eventTimerFree;
     }
     if (D_801653C0 != 0) {
-        func_8000DEA8(0);
+        eventTimerUpdateSprite(0);
         bits = (u16)((~(u32)gTimerTarget->index) & 3U);
         recordEventTimerEntry(bits);
     } else {
-        func_8000DEA8(0);
+        eventTimerUpdateSprite(0);
         recordEventTimerEntry(3);
     }
 }

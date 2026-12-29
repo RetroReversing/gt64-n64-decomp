@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001845C();                            /* extern */
+M2C_UNK eventTimerRoundStep();                            /* extern */
 M2C_UNK func_80044734(M2C_UNK, s16);                /* extern */
 extern void *gEventTimer;
 
 void func_80018408(void) {
     func_80044734(0, (s16) (M2C_FIELD(gEventTimer, u16 *, 0x22) - 1));
-    func_8001845C();
-    M2C_FIELD(gEventTimer, M2C_UNK (**)(), 0) = func_8001845C;
+    eventTimerRoundStep();
+    M2C_FIELD(gEventTimer, M2C_UNK (**)(), 0) = eventTimerRoundStep;
 }

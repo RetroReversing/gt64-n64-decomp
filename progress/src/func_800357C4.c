@@ -1,5 +1,5 @@
 extern void *gEventTimer;
-extern char D_80164DA0[];
+extern char gEventRecords[];
 void func_800357C4(void *arg0, f64 x, f64 y, f64 z) {
     u16 v = *(u16 *)((char *)gEventTimer + 0x22) - 1;
     char *p;
@@ -9,7 +9,7 @@ void func_800357C4(void *arg0, f64 x, f64 y, f64 z) {
         *(f64 *)((char *)arg0 + 0x70) = z;
         return;
     }
-    p = D_80164DA0 + v * 168;
+    p = gEventRecords + v * 168;
     *(f64 *)(p + 0x60) = x;
     *(f64 *)(p + 0x68) = y;
     *(f64 *)(p + 0x70) = z;

@@ -48,7 +48,7 @@ int sprintf(char *, const char *, ...);
 void func_801B70F0(const u8 *);
 void queueTextEntry(const char *, s32, s32, u16, s16, u16);
 void queueGlyphDraw(s32, s32, s32, u16, s16, u16);
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
 /* Draws one row of the event timer menu: places it, shows the chosen value
@@ -97,7 +97,7 @@ void eventTimerRowUpdate(void) {
     } else {
         gEventTimer->x = (f64)(labelX + 0x36);
         gEventTimer->opacity = (u8)alpha;
-        func_8000DEA8(1);
+        eventTimerUpdateSprite(1);
         func_8000BFFC();
     }
 }

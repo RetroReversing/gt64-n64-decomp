@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8000BFFC();                            /* extern */
-M2C_UNK func_8000DEA8(M2C_UNK);                     /* extern */
-extern u16 D_800DB24A;
+M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
+extern u16 gEventTimerStep;
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern M2C_UNK func_8003FA70;
@@ -22,12 +22,12 @@ extern M2C_UNK func_8003FA70;
 void func_8003F9F0(void) {
     void *temp_t0;
 
-    M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - D_800DB24A);
+    M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - gEventTimerStep);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
         gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
         M2C_FIELD(gTimerTarget, s32 *, 0x1C) = 2;
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8003FA70;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

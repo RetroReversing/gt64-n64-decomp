@@ -37,7 +37,7 @@ typedef struct State {
 extern State *gEventTimer;
 extern Child *gTimerTarget;
 void func_801BF638(u16, E *);
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 void func_801BF3EC(void);
 
@@ -59,6 +59,6 @@ void func_801BF33C(void) {
         details->value = value;
     }
     func_801BF638(details->value, details->meta->data);
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

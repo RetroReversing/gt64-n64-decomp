@@ -12,30 +12,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8000BFFC();                            /* extern */
-M2C_UNK func_8000DEA8(M2C_UNK);                     /* extern */
+M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 M2C_UNK sfxStart(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern void *gEventTimer;
 extern u16 D_800E884E;
-extern s16 D_8015FC0C;
+extern s16 gFadeMode;
 extern s16 fadeState;
 extern M2C_UNK func_80011590;
 extern M2C_UNK func_8001167C;
 
 void func_800114D0(void) {
     if (fadeState == -4) {
-        D_8015FC0C = 0;
-        fadeState = D_8015FC0C;
+        gFadeMode = 0;
+        fadeState = gFadeMode;
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0xB4;
         if (D_800E884E == 1) {
             sfxStart(4, 0xC, 0x80);
         } else {
             sfxStart(4, 0xC, 0x80);
         }
-        func_800015C0(&func_8001167C, 0x4010, 1);
+        eventTimerAdd(&func_8001167C, 0x4010, 1);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80011590;
-        func_8000DEA8(1);
+        eventTimerUpdateSprite(1);
         func_8000BFFC();
     }
 }

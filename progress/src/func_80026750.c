@@ -12,7 +12,7 @@ typedef struct {
 
 extern Vehicle *gEventTimer;
 extern Vehicle *gEventTimers[8];
-extern Track *D_80162754;
+extern Track *gTrackPath;
 s32 func_80025F14(void *, void *);
 
 Vehicle *func_80026750(void *query) {
@@ -30,7 +30,7 @@ Vehicle *func_80026750(void *query) {
             if (candidate != 0) {
                 distance = (s16)(candidate->segment - referenceSegment);
                 if (distance < 0) {
-                    distance = (s16)(distance + D_80162754->segmentCount);
+                    distance = (s16)(distance + gTrackPath->segmentCount);
                 }
                 if (distance < 3 && distance >= 0) {
                     result = func_80025F14(candidate, query);

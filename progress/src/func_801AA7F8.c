@@ -1,11 +1,11 @@
 extern s32 gEventTimer;
 extern s32 D_801C0B94;
-void func_8000E04C(void *);
+void loadEventTimerLabel(void *);
 void func_801AA478(void);
 void func_801C07EC(void);
 
 void func_801AA7F8(void) {
-    func_8000E04C(&D_801C0B94);
+    loadEventTimerLabel(&D_801C0B94);
     *(void **)((s8 *)gEventTimer + 0x128) = func_801C07EC;
     func_801AA478();
 }

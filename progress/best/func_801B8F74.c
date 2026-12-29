@@ -31,14 +31,14 @@ s32 sprintf(char *, const char *, ...);
 extern Rows D_801C1754;
 extern u16 gTextLanguage;
 extern u16 D_800E8868;
-extern u16 D_800E886A;
+extern u16 gRankCount;
 extern s32 D_801C1594[3][8];
 extern Table gEventLabelTable;
 extern u16 D_800F1410;
 extern MenuObj *gEventTimer;
 extern s32 D_800F1318;
 extern s16 carRanks[8];
-extern u16 D_800E8858[8];
+extern u16 gEventSlotIds[8];
 extern s32 carTimes[8];
 extern const char *D_801C1610[];
 extern const char *D_801C15F8[];
@@ -67,15 +67,15 @@ void func_801B8F74(void) {
     rows = D_801C1754;
     switch (gTextLanguage) {
     case 0:
-        sprintf(buf, D_801CAED0, D_800E886A, D_801C1594[gTextLanguage][D_800E8868]);
+        sprintf(buf, D_801CAED0, gRankCount, D_801C1594[gTextLanguage][D_800E8868]);
         queueTextDraw(buf, 0x2C, 0x3A, 0, 0);
         break;
     case 1:
-        sprintf(buf, D_801CAEDC, D_800E886A, D_801C1594[gTextLanguage][D_800E8868]);
+        sprintf(buf, D_801CAEDC, gRankCount, D_801C1594[gTextLanguage][D_800E8868]);
         queueTextDraw(buf, 0x2C, 0x3A, 0, 0);
         break;
     case 2:
-        sprintf(buf, D_801CAEEC, D_800E886A, D_801C1594[gTextLanguage][D_800E8868]);
+        sprintf(buf, D_801CAEEC, gRankCount, D_801C1594[gTextLanguage][D_800E8868]);
         queueTextDraw(buf, 0x2C, 0x3A, 0, 0);
         break;
     }
@@ -97,7 +97,7 @@ void func_801B8F74(void) {
         alpha = 0x80;
     }
     for (i = 0; i < 8; i++) {
-        idx = D_800E8858[i];
+        idx = gEventSlotIds[i];
         row = carRanks[i] - gEventTimer->scroll;
         if ((row >= 0) && (row < 5)) {
             sprintf(buf, D_801CAEFC, carRanks[i] + 1);

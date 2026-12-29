@@ -7,8 +7,8 @@ extern int (*D_800A8040[])();
 extern u8 D_800A80E4[];
 extern s32 gAudioVoices;
 extern s32 D_8019C6A0;
-extern s32 D_8019C6B0;
-extern s32 D_8019C6C4;
+extern s32 sampleTable;
+extern s32 sampleCount;
 extern u16 D_8019C6D2;
 extern u8 gAudioSynth[];
 
@@ -123,7 +123,7 @@ loop_3:
                 }
                 temp_v0_7 = FLD(arg0, u16, 0xCC);
                 var_s0_2 = temp_v0_7;
-                if ((s32) temp_v0_7 >= D_8019C6C4) {
+                if ((s32) temp_v0_7 >= sampleCount) {
                     var_s0_2 = 0;
                 }
                 if (FLD(arg0, u8, 0xE5) == 0) {
@@ -133,7 +133,7 @@ loop_3:
                     FLD(arg0, u8, 0xE4) = 255;
                     FLD(arg0, s16, 0xB6) = 0xFFFF;
                     FLD(arg0, s8, 0xE3) = 0xFF;
-                    alSynStartVoice(gAudioSynth, (arg1 * 0x1C) + gAudioVoices, *(s32 *) (D_8019C6B0 + (var_s0_2 * 8)));
+                    alSynStartVoice(gAudioSynth, (arg1 * 0x1C) + gAudioVoices, *(s32 *) (sampleTable + (var_s0_2 * 8)));
                 }
                 FLD(arg0, s8, 0x100) = (*(u8 *) (D_8019C6A0 + var_s0_2) + FLD(arg0, u8, 0xFF)) - 5;
                 sp20 = arg1 * 0x1C;

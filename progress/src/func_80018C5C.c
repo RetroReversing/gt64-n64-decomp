@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800015C0();
+s32 eventTimerAdd();
 s32 queueTextDraw();
-s32 func_80014524();
+s32 updateLapCounter();
 s32 updateEventCamera();
 extern char D_8008EE28[];
 extern u16 gTextLanguage;
@@ -22,20 +22,20 @@ extern char gEventLabelTable[];
 extern u16 D_800DB246;
 extern void *gEventTimer;
 extern s32 gTimerTarget;
-extern s32 func_80018D38;
+extern s32 eventTimerUpdate;
 extern s32 func_800239A4;
 
 void func_80018C5C(void) {
     void *temp_v0;
 
     gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
-    func_80014524(0);
+    updateLapCounter(0);
     if (M2C_FIELD(gEventTimer, s16 *, 0x150) < 0) {
         temp_v0 = (*(D_8008EE28 + (((s32) D_800DB246 >> 6) & 1)) * 0x18) + (gTextLanguage * 8) + gEventLabelTable;
         queueTextDraw(M2C_FIELD(temp_v0, s32 *, 0), M2C_FIELD(temp_v0, s16 *, 4), M2C_FIELD(temp_v0, s16 *, 6), 4, 6);
     } else {
-        func_800015C0(&func_800239A4, 0x1801, 1);
-        M2C_FIELD(gEventTimer, s32 **, 0) = &func_80018D38;
+        eventTimerAdd(&func_800239A4, 0x1801, 1);
+        M2C_FIELD(gEventTimer, s32 **, 0) = &eventTimerUpdate;
     }
     updateEventCamera();
 }

@@ -22,7 +22,7 @@ s32 updateEventCamera(void); /* matched callee */
 s16 findNearestTrackPoint(void *); /* matched callee */
 f32 sinRadians(f32); /* matched callee */
 f32 cosRadians(f32); /* matched callee */
-void *func_8000B8F0(void *);                        /* extern */
+void *buildCameraOutput(void *);                        /* extern */
 M2C_UNK updateTrackNeighbors(s32, s16);                    /* extern */
 extern f64 D_800AAC38;
 extern f64 D_800AAC40;
@@ -107,7 +107,7 @@ extern u8 D_801626F2;
         updateTrackNeighbors(nearestIdx, M2C_FIELD(gEventTimer, s16 *, 0x15C));
         M2C_FIELD(gEventTimer, s16 *, 0x15C) = (s16) nearestIdx;
         M2C_FIELD(cfg, u16 *, 0x56) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
-        M2C_FIELD(gEventTimer, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(func_8000B8F0(cfg), f32 *, 0xF0) + 90.0);
+        M2C_FIELD(gEventTimer, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(buildCameraOutput(cfg), f32 *, 0xF0) + 90.0);
         M2C_FIELD(gTimerTarget, M2C_UNK **, 0x108) = func_80015504();
         return;
     }

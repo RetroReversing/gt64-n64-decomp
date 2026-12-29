@@ -30,7 +30,7 @@ extern TextEntry D_8013F628[][256];
 extern TextSprite D_8008E180[];
 extern TextSprite *D_8013F620;
 extern RenderCommand *gfxCursor;
-extern s16 D_8015FC0C;
+extern s16 gFadeMode;
 extern s16 fadeState;
 extern RenderCommand D_67910[];
 extern RenderCommand D_679A0[];
@@ -44,7 +44,7 @@ void func_8004FA40(void *, s32, s32);
 void func_8004FA80(TextSprite *, u8, u8, u8, u8);
 void spScale(TextSprite *, f32, f32);
 RenderCommand *spDraw(TextSprite *);
-void func_8000D184(void);
+void drawScreenFadeOverlay(void);
 void emitScreenFade(void);
 void submitGfxTask(void *, s32, s32, s32, s32);
 
@@ -52,7 +52,7 @@ void func_8000CA9C(VideoTask *task) {
     s32 count = D_8013F624[D_8011A595];
     RenderCommand *packet;
 
-    if (count != 0 || D_8015FC0C != 0 || fadeState != 0) {
+    if (count != 0 || gFadeMode != 0 || fadeState != 0) {
         gfxCursor = task->commands;
         packet = gfxCursor++;
         packet->word0 = 0xBC000006;
@@ -102,8 +102,8 @@ void func_8000CA9C(VideoTask *task) {
             gfxCursor--;
         }
 
-        if (D_8015FC0C != 0) {
-            func_8000D184();
+        if (gFadeMode != 0) {
+            drawScreenFadeOverlay();
         }
         if (fadeState != 0) {
             emitScreenFade();

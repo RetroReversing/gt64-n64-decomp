@@ -16,7 +16,7 @@ extern s32 D_801C11A4[6];
 
 void queueTextDraw(const char *, s32, s32, u16, s16);
 void func_801B0CA4(s32, s32, s32, s32, s32, u16);
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
 void func_801B57EC(void) {
@@ -52,7 +52,7 @@ void func_801B57EC(void) {
             if (row == end) break;
         }
 
-        func_8000DEA8(1);
+        eventTimerUpdateSprite(1);
         func_8000BFFC();
     }
 }

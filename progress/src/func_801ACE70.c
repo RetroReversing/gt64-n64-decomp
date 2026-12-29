@@ -2,8 +2,8 @@ typedef struct S1 { u8 pad0[0x1C]; s32 unk1C; u8 pad20[0x20]; f64 unk40; f64 unk
 typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; u8 pad10[0xC]; s32 unk1C; u8 pad20[0x20]; f64 unk40; f64 unk48; u8 pad50[0x14]; f32 unk64; f32 unk68; u8 pad6C[0xA]; u16 unk76; u8 pad78[0xB]; u8 unk83; u8 pad84[0x94]; u8 unk118; u8 pad119[7]; u16 unk120; u16 unk122; f32 unk124; u8 pad128[0x24]; u8 unk14C; } S0;
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
-void func_8000E04C(void *);
-void func_8000DEA8(s32);
+void loadEventTimerLabel(void *);
+void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 void D_8000172C(void);
 void func_801ACF1C(void);
@@ -19,6 +19,6 @@ void func_801ACE70(void) {
         gEventTimer->unk1C = 0x120;
         gEventTimer->unk0 = func_801ACF1C;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

@@ -28,7 +28,7 @@ extern MenuState1ABA98 *gTimerTarget;
 extern u16 gTextLanguage;
 extern MenuHeading1ABA98 D_80094738[];
 extern MenuHeading1ABA98 D_80094750[];
-extern MenuMode1ABA98 D_80162CA0;
+extern MenuMode1ABA98 gEventMenuSel;
 extern u16 D_801C09F8[];
 extern s16 D_800E886C;
 
@@ -36,10 +36,10 @@ void drawEventLabels(s32, s32);
 void func_801A2610(s32, u8);
 void queueTextEntry(s8 *, s32, s32, s16, s16, u16);
 s32 pollEventMenuInput(s32);
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 void func_801ABC6C(void);
-void func_801AB900(void);
+void eventTimerPollMenu(void);
 
 // Per-frame event menu update: draws the two options, previews the selected
 // timer value, and moves to the chosen state when input is given.
@@ -60,7 +60,7 @@ void updateEventMenu(void) {
         gEventTimer->selection != 0 ? 0xFF : 0x40);
 
     timer = gEventTimer;
-    preview = timer->selection + D_80162CA0.index * 2;
+    preview = timer->selection + gEventMenuSel.index * 2;
     preview = D_801C09F8[(u32)preview];
     if (preview != timer->preview) {
         timer->preview = preview;
@@ -71,12 +71,12 @@ void updateEventMenu(void) {
     if (input > 0) {
         gTimerTarget->response = 1;
         timer = gEventTimer;
-        D_800E886C = timer->selection + D_80162CA0.index * 2;
+        D_800E886C = timer->selection + gEventMenuSel.index * 2;
         timer->update = func_801ABC6C;
     } else if (input < 0) {
         gTimerTarget->response = -1;
-        gEventTimer->update = func_801AB900;
+        gEventTimer->update = eventTimerPollMenu;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

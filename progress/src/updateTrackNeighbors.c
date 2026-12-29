@@ -1,46 +1,49 @@
-void func_800259FC(s32);
-void func_80025AC8(s32);
+void acquireTrackSegment(s32);
+void releaseTrackSegment(s32);
 extern u16 D_80161F68[384];
 extern u16 D_80162668;
 extern u16 D_8016266A;
 
-void updateTrackNeighbors(s32 arg0, s32 arg1) {
+// Diffs the old and new neighbour lists of the current track position:
+// releases segments that are only in the old list and acquires segments
+// that are only in the new list.
+void updateTrackNeighbors(s32 nextSet, s32 prevSet) {
     s32 i;
-    s32 id1;
-    s32 id2;
+    s32 prevId;
+    s32 nextId;
     u8 flags[0x100];
-    u16 *p1;
-    u16 *p2;
+    u16 *prev;
+    u16 *next;
 
-    if (arg0 != arg1) {
-        p1 = &D_80161F68[arg1];
-        p2 = &D_80161F68[arg0];
+    if (nextSet != prevSet) {
+        prev = &D_80161F68[prevSet];
+        next = &D_80161F68[nextSet];
         for (i = 0; i < D_80162668 + D_8016266A + 1; i++) {
-            id1 = *p1++;
-            id2 = *p2++;
-            flags[id1] = 0;
-            flags[id2] = 0;
+            prevId = *prev++;
+            nextId = *next++;
+            flags[prevId] = 0;
+            flags[nextId] = 0;
         }
-        p1 = &D_80161F68[arg1];
-        p2 = &D_80161F68[arg0];
+        prev = &D_80161F68[prevSet];
+        next = &D_80161F68[nextSet];
         for (i = 0; i < D_80162668 + D_8016266A + 1; i++) {
-            id1 = *p1++;
-            id2 = *p2++;
-            flags[id1] += 2;
-            flags[id2] += 1;
+            prevId = *prev++;
+            nextId = *next++;
+            flags[prevId] += 2;
+            flags[nextId] += 1;
         }
-        p1 = &D_80161F68[arg1];
+        prev = &D_80161F68[prevSet];
         for (i = 0; i < D_80162668 + D_8016266A + 1; i++) {
-            id1 = *p1++;
-            if (flags[id1] == 2) {
-                func_80025AC8(id1);
+            prevId = *prev++;
+            if (flags[prevId] == 2) {
+                releaseTrackSegment(prevId);
             }
         }
-        p2 = &D_80161F68[arg0];
+        next = &D_80161F68[nextSet];
         for (i = 0; i < D_80162668 + D_8016266A + 1; i++) {
-            id2 = *p2++;
-            if (flags[id2] == 1) {
-                func_800259FC(id2);
+            nextId = *next++;
+            if (flags[nextId] == 1) {
+                acquireTrackSegment(nextId);
             }
         }
     }

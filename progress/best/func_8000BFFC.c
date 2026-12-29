@@ -27,38 +27,27 @@ typedef struct {
     u8 pad76[2];
 } DrawFrame;
 
-extern u8 D_800F5DD8[];
-extern DrawEntry D_8012AF50[];
+extern DrawFrame D_800F5DD8[];
+extern DrawEntry D_8012AF50[][0x40];
 extern DrawOwner *gEventTimer;
 extern u8 eventTimerBankIndex;
 
 void func_8000BFFC(void) {
-    u32 frame;
-    u16 count;
-    u16 key;
-    DrawFrame *bucket;
-    DrawOwner *owner;
     DrawEntry *entry;
     DrawEntry *current;
     DrawEntry **link;
+    DrawFrame *bucket;
+    u16 key;
 
-    frame = eventTimerBankIndex;
-    bucket = (DrawFrame *)((u32)D_800F5DD8 + frame * sizeof(DrawFrame));
-    count = bucket->count;
-    entry = (DrawEntry *)((u32)D_8012AF50 + ((frame << 12) + ((u32)count << 6)));
-    owner = gEventTimer;
-    bucket->count = (u16)(count + 1);
-    entry->owner = owner;
-    owner = gEventTimer;
-    entry->sort_key = owner->sort_key;
-    owner = gEventTimer;
-    entry->first = owner->first;
-    owner = gEventTimer;
-    entry->second = owner->second;
-    owner = gEventTimer;
-    owner->flags &= 0xFFFD;
+    entry = &D_8012AF50[eventTimerBankIndex][D_800F5DD8[eventTimerBankIndex].count];
+    D_800F5DD8[eventTimerBankIndex].count++;
+    entry->owner = gEventTimer;
+    entry->sort_key = gEventTimer->sort_key;
+    entry->first = gEventTimer->first;
+    entry->second = gEventTimer->second;
+    gEventTimer->flags &= ~2;
 
-    bucket = (DrawFrame *)((u32)D_800F5DD8 + eventTimerBankIndex * sizeof(DrawFrame));
+    bucket = &D_800F5DD8[eventTimerBankIndex];
     current = bucket->head;
     link = &bucket->head;
     if (current != 0) {

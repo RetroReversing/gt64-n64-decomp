@@ -2,7 +2,7 @@ extern void * gEventTimer;
 extern s32 D_80162D0C;
 extern u8 D_80162CA4[];
 void func_801A37C0(void);
-void func_801ACC70(void);
+void eventTimerStartEntrySlide(void);
 void func_801A4070(void);
 void func_801A31FC(void);
 typedef s32 M2C_UNK;
@@ -11,7 +11,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(e,t,o) (*(t)((s8 *)(e) + (o)))
 
-M2C_UNK func_800015C0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_801A2760(M2C_UNK, M2C_UNK);            /* extern */
 s32 pollEventMenuInput(M2C_UNK);                         /* extern */
 
@@ -24,7 +24,7 @@ void func_801A36E0(void) {
         M2C_FIELD(gEventTimer, s16 *, 0x158) = 0x4300;
         M2C_FIELD(gEventTimer, s16 *, 0x15A) = 0x43FF;
         D_80162D0C = func_801A37C0;
-        func_800015C0(func_801ACC70, 0x4080, 1);
+        eventTimerAdd(eventTimerStartEntrySlide, 0x4080, 1);
         M2C_FIELD(gEventTimer, s16 *, 0x154) = 1;
         M2C_FIELD(gEventTimer, s16 *, 0x156) = 0x12E;
         M2C_FIELD(gEventTimer, s32 *, 0) = func_801A4070;

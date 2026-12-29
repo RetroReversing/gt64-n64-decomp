@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001C09C();                            /* extern */
+M2C_UNK updateRaceLapState();                            /* extern */
 M2C_UNK func_80044734(M2C_UNK, s16);                /* extern */
 extern void *gEventTimer;
 
 void func_8001C048(void) {
     func_80044734(0, (s16) (M2C_FIELD(gEventTimer, u16 *, 0x22) - 1));
-    func_8001C09C();
-    M2C_FIELD(gEventTimer, M2C_UNK (**)(), 0) = func_8001C09C;
+    updateRaceLapState();
+    M2C_FIELD(gEventTimer, M2C_UNK (**)(), 0) = updateRaceLapState;
 }

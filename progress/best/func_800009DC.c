@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000DEA8(M2C_UNK);                     /* extern */
+M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 M2C_UNK debugPrintf(); /* extern */
 extern M2C_UNK D_800AA0FC;
 extern M2C_UNK D_800AA10C;
@@ -26,7 +26,7 @@ extern M2C_UNK D_800AA144;
 extern M2C_UNK D_800AA16C;
 extern f64 D_800AA340;
 extern M2C_UNK *gEventTimer;
-extern u16 D_800F1414;
+extern u16 gPadPressed;
 extern u16 D_800F141C;
 
 typedef struct {
@@ -83,7 +83,7 @@ void func_800009DC(void) {
     if (var_t4 != 0) {
         (((Rec_func_800009DC_D_800DB5D0 *) gEventTimer)->m40) = (f64) ((((Rec_func_800009DC_D_800DB5D0 *) gEventTimer)->m40) + 1.0);
     }
-    if (D_800F1414 & 0x20) {
+    if (gPadPressed & 0x20) {
         __repair_narrow_0 = (u8) ((((Rec_func_800009DC_D_800DB5D0 *) gEventTimer)->m82) ^ 0x80);
         (((Rec_func_800009DC_D_800DB5D0 *) gEventTimer)->m82) = __repair_narrow_0;
         if ((((Rec_func_800009DC_D_800DB5D0 *) gEventTimer)->m82) & 0x80) {
@@ -139,5 +139,5 @@ void func_800009DC(void) {
     debugPrintf(&D_800AA144);
     debugPrintf(&(*(M2C_UNK *) &gEventTimer));
     debugPrintf(&D_800AA16C, (((Rec_func_800009DC_D_800DB5D0 *) gEventTimer)->m76));
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
 }

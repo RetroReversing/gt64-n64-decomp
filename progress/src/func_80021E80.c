@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8000BFFC(void);                            /* extern */
-void func_8000DEA8(u8);            /* extern */
+void eventTimerUpdateSprite(u8);            /* extern */
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern s16 D_80160900;
@@ -33,9 +33,9 @@ void func_80021E80(void) {
     sp1E = D_80160900 - (s16) (s32) (M2C_FIELD(gTimerTarget, f64 *, 0x40) / 500.0);
     sp1C = D_80160902 - (s16) (s32) (M2C_FIELD(gTimerTarget, f64 *, 0x50) / 500.0);
     M2C_FIELD(gEventTimer, f32 *, 0x60) = (f32) D_80160904;
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     temp_v0 = M2C_FIELD(gEventTimer, M2C_UNK **, 0x8C);
     M2C_FIELD(temp_v0, s16 *, 0xC) = sp1E;
     M2C_FIELD(temp_v0, s16 *, 0xE) = sp1C;

@@ -18,7 +18,7 @@ extern u8 D_801626F2;
 void func_80020674();
 void func_80025968();
 s32 func_80013404();
-s32 func_80034A7C();
+s32 updateTargetByKind();
 extern void *gEventTimer;
 extern s16 gEventType;
 extern char D_800F1450[];
@@ -73,7 +73,7 @@ void func_80013DC4(void) {
     temp_t6 = (((Rec_func_80013DC4_D_800DB5D0 *) gEventTimer)->mC);
     gTimerTarget = temp_t6;
     (((Rec_func_80013DC4_D_800DB5D0 *) gEventTimer)->m74) = (s16) (((Rec_func_80013DC4_temp_t6 *) temp_t6)->m74);
-    func_80034A7C((((Rec_func_80013DC4_D_800DB5D0 *) gEventTimer)->m120), &gEventTimer);
+    updateTargetByKind((((Rec_func_80013DC4_D_800DB5D0 *) gEventTimer)->m120), &gEventTimer);
     func_80020674((((Rec_func_80013DC4_D_800DB5D0 *) gEventTimer)->m120));
     sp18 = unset_v0;
     func_80025968(unset_v0);

@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800358BC(void *, f32); /* matched callee */
-M2C_UNK func_80033050(void *, s32, u16);            /* extern */
+M2C_UNK readPadIntoInput(void *, s32, u16);            /* extern */
 void func_80035864(void *, f32);                /* extern */
 M2C_UNK func_80035CD4(void **);                     /* extern */
 M2C_UNK func_800360E0(void **);                     /* extern */
 
-void func_80034A10(void **arg0, f32 arg1, f32 arg2, s32 arg3) {
+void runActorControlStep(void **arg0, f32 arg1, f32 arg2, s32 arg3) {
     if (arg3 >= 0) {
-        func_80033050((s8 *) arg0 + 0x200, arg3, M2C_FIELD(*arg0, u16 *, 2));
+        readPadIntoInput((s8 *) arg0 + 0x200, arg3, M2C_FIELD(*arg0, u16 *, 2));
     }
     func_800360E0(arg0);
     func_80035864(arg0, arg2);

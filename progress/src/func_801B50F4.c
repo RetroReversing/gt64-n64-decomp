@@ -1,7 +1,7 @@
 extern u8 *gEventTimer;
 void func_801A2668(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
-void func_801B518C(void);
+void updateEventRecordSave(void);
 void updateEventRoundState(void);
 
 void func_801B50F4(void) {
@@ -12,7 +12,7 @@ void func_801B50F4(void) {
     res = pollEventMenuInput(*(u16 *)(p + 2));
     if (res > 0) {
         *(s16 *)(gEventTimer + 0x14E) = 0;
-        *(void **)gEventTimer = func_801B518C;
+        *(void **)gEventTimer = updateEventRecordSave;
     } else if (res < 0) {
         *(s16 *)(gEventTimer + 0x14A) = -1;
         *(void **)gEventTimer = updateEventRoundState;

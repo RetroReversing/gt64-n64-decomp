@@ -3,14 +3,14 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-extern s16 D_8015FC0C;
+extern s16 gFadeMode;
 extern s32 * gEventTimer;
 void func_801BA018(void);
 
 M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
 
 void func_801B9FD0(void) {
-    if (D_8015FC0C == -4) {
+    if (gFadeMode == -4) {
         func_800017B4(0x4800, 0x4FFF);
         *gEventTimer = &func_801BA018;
     }

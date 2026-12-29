@@ -4,7 +4,7 @@ typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; u8 pad10[0xC]; s32
 
 extern S0 *gEventTimer;
 extern u16 D_800F1410[];
-extern void *func_800015C0(s32, u32, s32);
+extern void *eventTimerAdd(s32, u32, s32);
 extern void func_8000D104(s32, s32, s32, s32);
 extern void func_801A2824(void);
 extern void func_801BBC5C(void);
@@ -13,7 +13,7 @@ void func_801BBBCC(void) {
     gEventTimer->unk48 = 84.0;
     if (D_800F1410[0] & 0xC000) {
         gEventTimer->unk1C = 0x10;
-        func_800015C0((s32)func_801A2824, 0x4FFF, 1);
+        eventTimerAdd((s32)func_801A2824, 0x4FFF, 1);
         func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
         gEventTimer->unk0 = func_801BBC5C;
     }

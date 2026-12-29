@@ -9,11 +9,11 @@ extern s32 * gEventTimer;
 void func_801B0DB0(void);
 void func_801AF104(void);
 
-M2C_UNK func_800015C0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
 void func_801AF0B0(void) {
     D_80162D7C = 0;
     D_80162D7A = 1;
-    func_800015C0(&func_801B0DB0, 0x4800, 1);
+    eventTimerAdd(&func_801B0DB0, 0x4800, 1);
     *gEventTimer = &func_801AF104;
 }

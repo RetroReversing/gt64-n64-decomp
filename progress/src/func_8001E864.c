@@ -16,19 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern M2C_UNK D_8008E8F0;
 extern u8 *gEventTimer;
 extern s16 D_8015FD54;
 extern s16 D_80160852;
 extern M2C_UNK func_8001E92C;
-extern M2C_UNK func_800247FC;
+extern M2C_UNK initEventBackground;
 
 void func_8001E864(void) {
     sprintf(gEventTimer + 0x26, "REP CONTROL");
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 4;
-    func_800015C0(&func_800247FC, 0x1810, 1);
+    eventTimerAdd(&initEventBackground, 0x1810, 1);
     M2C_FIELD(gEventTimer, f32 *, 0x128) = 0.0f;
     M2C_FIELD(gEventTimer, f32 *, 0x12C) = 0.0f;
     M2C_FIELD(gEventTimer, f32 *, 0x124) = 1.0f;

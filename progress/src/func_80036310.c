@@ -1,5 +1,5 @@
 extern void *gEventTimer;
-void func_8003542C(void *);
+void saveEventRecord(void *);
 void updateEventLightGroup(void *, u8);
 void func_80035CD4(void *);
 
@@ -20,5 +20,5 @@ void func_80036310(u8 *arg0) {
     *(f32 *)(arg0 + 0x2B4) = 0.0f;
     func_80035CD4(arg0);
     updateEventLightGroup(arg0, ((u8 *)gEventTimer)[0x166]);
-    func_8003542C(arg0 + 0x218);
+    saveEventRecord(arg0 + 0x218);
 }

@@ -28,7 +28,7 @@ void queueTextDraw(const char *, s32, s32, u16, s16);
 s16 sfxStart(s16, s16, s16);
 void eventTimerFree(void);
 
-void eventTimerLabelUpdate(void) {
+/* Per-frame update for the event timer label: draws the name of the selected row (highlighted on the final lap), plays a tick every 32 frames, and ends the timer after 96 frames. */ void eventTimerLabelUpdate(void) {
     s32 offset;
     LabelEntry *entry;
 

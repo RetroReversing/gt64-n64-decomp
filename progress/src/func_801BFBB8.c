@@ -10,7 +10,7 @@ extern u8 D_8000172C[];
 
 M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8000BFFC();                            /* extern */
-M2C_UNK func_8000DEA8(M2C_UNK);                     /* extern */
+M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 
 void func_801BFBB8(void) {
     if (D_800F1410 & 0xD000) {
@@ -22,6 +22,6 @@ void func_801BFBB8(void) {
         func_800017B4(0x10, 0x1F);
         M2C_FIELD(gEventTimer, s32 *, 0) = &D_8000172C;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

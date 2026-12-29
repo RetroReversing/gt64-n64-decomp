@@ -15,13 +15,13 @@ typedef struct {
 
 extern State *gEventTimer;
 extern Inner *gTimerTarget;
-extern u16 D_80160906[];
+extern u16 gPlayerFinishTimes[];
 
 void func_80023BA4(void);
 
 void func_80023B4C(void) {
     gTimerTarget = gEventTimer->inner;
     gEventTimer->selection = gTimerTarget->selection;
-    gEventTimer->timer = D_80160906[gEventTimer->selection];
+    gEventTimer->timer = gPlayerFinishTimes[gEventTimer->selection];
     gEventTimer->next = func_80023BA4;
 }

@@ -22,7 +22,7 @@ typedef struct {
 extern OverlayState *gEventTimer;
 void func_801BF288(void);
 void func_801BF020(void);
-void *func_800015C0(Callback, u32, s32);
+void *eventTimerAdd(Callback, u32, s32);
 
 void func_801BEF3C(void) {
     OverlaySelection *selection = &gEventTimer->selection;
@@ -32,6 +32,6 @@ void func_801BEF3C(void) {
     selection->amount = 0;
     selection->counter = 0;
     selection->selected = &selection->table[(u16)index];
-    func_800015C0(func_801BF288, 0x4100, 1);
+    eventTimerAdd(func_801BF288, 0x4100, 1);
     gEventTimer->callback = func_801BF020;
 }

@@ -16,7 +16,7 @@ extern GlobalState *gEventTimer;
 extern f64 D_800AB6D8;
 extern f64 D_800AB6E0;
 
-s8 func_80031EC4(f32, f32);
+s8 ratioToLevel(f32, f32);
 
 void func_8003208C(State *state) {
     f64 motion = state->motion;
@@ -39,5 +39,5 @@ void func_8003208C(State *state) {
             global->flags = flags | 0x400000;
         }
     }
-    gEventTimer->level = func_80031EC4(100.0f, (f32) state->remaining);
+    gEventTimer->level = ratioToLevel(100.0f, (f32) state->remaining);
 }

@@ -23,7 +23,7 @@ typedef struct {
 
 InfoObj *getActorSlot(s16);
 f32 sinRadians(f32);
-f32 func_8000C25C(f64, f64);
+f32 atan2Degrees(f64, f64);
 
 extern f64 D_800AAEB0;
 extern f64 D_800AAEB8;
@@ -89,7 +89,7 @@ s32 func_80025F14(CarObj *arg0, QueryObj *arg1) {
         angle1 = (f32)(d + D_800AAED8);
     }
 
-    angle2 = func_8000C25C((f64)dx, (f64)dz) - baseAngle;
+    angle2 = atan2Degrees((f64)dx, (f64)dz) - baseAngle;
     a2 = (f64)angle2;
     if (D_800AAEE0 < a2) {
         angle2 = (f32)(a2 - D_800AAEE8);

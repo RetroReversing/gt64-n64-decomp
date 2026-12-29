@@ -52,9 +52,9 @@ extern SceneState *gTimerTarget;
 extern const FloatVector D_80094DD0[];
 
 void func_80041C74(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
-void func_80041ACC(SceneState *, SceneState *, f32, f32, f32);
+void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
 void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
-void func_8004067C(void);
+void updateEventTimerFall(void);
 
 void func_80040560(void) {
     VectorSelector selector;
@@ -72,7 +72,7 @@ void func_80040560(void) {
     source->steps++;
     gTimerTarget = gEventTimer->child->child;
     func_80041C74(&dest->table, selector, &x, &y, &z);
-    func_80041ACC(gEventTimer, gTimerTarget, x, y, z);
+    transformEventTimerPoint(gEventTimer, gTimerTarget, x, y, z);
     func_80041B7C(dest, 1, (f64)x, (f64)y, (f64)z, &gTimerTarget->transform.block);
-    gEventTimer->step = func_8004067C;
+    gEventTimer->step = updateEventTimerFall;
 }

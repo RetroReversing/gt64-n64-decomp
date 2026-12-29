@@ -4,7 +4,7 @@ extern S *gEventTimer;
 extern S2 *gTimerTarget;
 extern f64 D_801C9D40;
 void func_801ACE70(void);
-void func_8000DEA8(s32);
+void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 
 void func_801ACDA0(void) {
@@ -16,6 +16,6 @@ void func_801ACDA0(void) {
         gTimerTarget->unk154 = 0;
         gEventTimer->unk0 = func_801ACE70;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

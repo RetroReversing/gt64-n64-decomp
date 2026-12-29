@@ -12,9 +12,9 @@ extern void (*D_80162D0C)(void);
 extern s16 D_80162CA2;
 void func_801A2760(s16 *, u8);
 s32 pollEventMenuInput(s32);
-void *func_800015C0(void (*)(void), u32, s32);
+void *eventTimerAdd(void (*)(void), u32, s32);
 void func_801A34E8(void);
-void func_801ACC70(void);
+void eventTimerStartEntrySlide(void);
 void func_801A4070(void);
 void func_801A540C(void);
 void func_801A31FC(void);
@@ -29,7 +29,7 @@ void func_801A33E8(void) {
         gEventTimer->last = 0x42FF;
         D_80162D0C = func_801A34E8;
         if (D_80162CA2 == 0) {
-            func_800015C0(func_801ACC70, 0x4080, 1);
+            eventTimerAdd(eventTimerStartEntrySlide, 0x4080, 1);
             gEventTimer->phase = 1;
             gEventTimer->duration = 0x13A;
             gEventTimer->next = func_801A4070;

@@ -23,7 +23,7 @@ void func_8000C8A0(s32 arg0);
 extern M2C_UNK D_800F5C68;
 extern M2C_UNK D_800F5DD8;
 extern M2C_UNK D_80110918;
-extern M2C_UNK D_80110920;
+extern M2C_UNK cameraPoolCursors;
 extern M2C_UNK eventTimerBanks;
 
 void func_80008F10(void) {
@@ -37,8 +37,8 @@ void func_80008F10(void) {
     *(short *) ((char *) (v1 + (char *) (&D_800F5DD8)) + 0x74) = 0;
     *(int *) ((char *) (v1 + (char *) (&D_800F5DD8)) + 0x70) = 0;
     v4 = v0 * 4;
-    v5 = (char *) (&D_80110920) + v4;
-    *(int *)v5 = *(int *)((char *)&D_80110920 + ((D_8011A595 & -129) * 4));
+    v5 = (char *) (&cameraPoolCursors) + v4;
+    *(int *)v5 = *(int *)((char *)&cameraPoolCursors + ((D_8011A595 & -129) * 4));
     *(int *)(v4 + (char *)&D_80110918) = *(int *)v5;
     func_8000C8A0((s32)(v1 + (char *)&D_800F5C68));
 

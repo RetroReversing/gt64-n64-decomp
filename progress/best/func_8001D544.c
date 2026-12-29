@@ -21,10 +21,10 @@ extern s32 gTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 M2C_UNK * func_80015504(void);
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-s32 func_80014444();                                /* extern */
-s16 func_80014524(M2C_UNK);                         /* extern */
-void func_80014660(s16);                     /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+s32 eventTimerFindSlot();                                /* extern */
+s16 updateLapCounter(M2C_UNK);                         /* extern */
+void tickEventTimerLines(s16);                     /* extern */
 M2C_UNK updateRacePosition(s32, u16);                    /* extern */
 M2C_UNK func_800290CC(s32, void *);                 /* extern */
 extern void *gEventTimer;
@@ -43,9 +43,9 @@ void func_8001D544(void) {
 
     gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
     M2C_FIELD(gEventTimer, u16 *, 0x15A) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
-    func_80014660(-1);
+    tickEventTimerLines(-1);
     gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
-    temp_v0 = func_80014444();
+    temp_v0 = eventTimerFindSlot();
     if (temp_v0 >= 0) {
         temp_t0 = temp_v0 + (M2C_FIELD(gEventTimer, s16 *, 0x150) * 3);
         temp_v0 = M2C_FIELD(((temp_t0 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120);
@@ -56,11 +56,11 @@ void func_8001D544(void) {
             M2C_FIELD(((temp_t0 * 4) + (s8 *)&gSplitHistory), s32 *, 0) = temp_v0;
             M2C_FIELD(((temp_t0 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
             M2C_FIELD(gEventTimer, s16 *, 0x156) = temp_t0;
-            func_800015C0(&func_800229D4, 0x1801, 1);
+            eventTimerAdd(&func_800229D4, 0x1801, 1);
         }
     }
  else {
-        temp_v0_2 = func_80014524(1);
+        temp_v0_2 = updateLapCounter(1);
         if (temp_v0_2 >= 0) {
             if (temp_v0_2 >= 0) {
                 func_800290CC(temp_v0_2 + 1, (M2C_FIELD(gEventTimer, u16 *, 0x22) * 0xA8) - 0xA8 + (s8 *)&gTimerPathEntries);
@@ -74,7 +74,7 @@ void func_8001D544(void) {
                 M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&gSplitHistory), s32 *, 0) = temp_t1_2;
                 M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
                 M2C_FIELD(gEventTimer, s16 *, 0x156) = temp_t0_2;
-                func_800015C0(&func_800229D4, 0x1801, 1);
+                eventTimerAdd(&func_800229D4, 0x1801, 1);
             }
         }
     }

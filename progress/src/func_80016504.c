@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK **gEventTimer;
 extern s8 D_800E8835;
-extern s16 D_8015FC0C;
+extern s16 gFadeMode;
 extern M2C_UNK eventTimerFree;
 
 void func_80016504(void) {
-    if (D_8015FC0C == -4) {
+    if (gFadeMode == -4) {
         D_800E8835 = -0x32;
         *gEventTimer = &eventTimerFree;
     }

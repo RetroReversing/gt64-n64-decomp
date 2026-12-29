@@ -1,6 +1,6 @@
 f64 func_800301C4(f64, f64);
-s32 func_800302A4(void *);
-s32 func_800303FC(void *);
+s32 updateBlendedOutput(void *);
+s32 updateSmoothedOutput(void *);
 s32 func_8003112C(void *);
 s32 func_80033794(void *);
 extern f64 D_800AB528;
@@ -23,8 +23,8 @@ void func_8002F81C(void *arg0) {
         *(f64 *)((u8 *)arg0 + 0x1E8) = (f64) (*(f64 *)((u8 *)arg0 + 0x1E8) * D_800AB538);
     }
     *(f64 *)((u8 *)arg0 + 0x1F0) = func_800301C4((f64) *(f32 *)((u8 *)*(void **)((u8 *)arg0 + 4) + 0x1C), temp_fa1);
-    func_800302A4(arg0);
-    func_800303FC(arg0);
+    updateBlendedOutput(arg0);
+    updateSmoothedOutput(arg0);
     func_80033794(arg0);
     func_8003112C(arg0);
 }

@@ -6,7 +6,7 @@ typedef struct Header {
     s32 *p3;
 } Header;
 void func_800471C8(void *);
-s32 func_800472B4(void *, s32);
+s32 allocAudioVoice(void *, s32);
 extern s32 D_8019C6BC;
 extern s32 gAudioChannels;
 
@@ -31,7 +31,7 @@ extern s32 gAudioChannels;
 
     for (k = 0; k < count; k++) {
         if (bank->p1[k] != 0) {
-            obj = (u8 *) (func_800472B4(bank, k) * 0x120 + gAudioChannels);
+            obj = (u8 *) (allocAudioVoice(bank, k) * 0x120 + gAudioChannels);
             func_800471C8(obj);
             *(void **) (obj + 0x54) = bank;
             v = bank->p2[k];

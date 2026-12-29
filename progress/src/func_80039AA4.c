@@ -47,13 +47,13 @@ typedef struct {
 
 void func_8002E0A0(f64, f64, f64, f64);
 f64 wrapAngle360(f64);
-f64 func_800381F4(f64, u16);
+f64 updateRumbleState(f64, u16);
 void func_8003837C(Car *, s16);
 void func_800383F0(Car *, s16, f32);
 void updateCameraOrbit(f64, f64);
 void func_80038C00(f64, f64);
-f32 func_80038FC0(f64, f64, s32, s32);
-f32 func_80039510(f64, f64, s32, s32);
+f32 findClearCameraHeading(f64, f64, s32, s32);
+f32 findClearCameraHeadingBehind(f64, f64, s32, s32);
 void func_80044018(s32, s16);
 
 extern f64 D_800ABA68;
@@ -134,43 +134,43 @@ void func_80039AA4(Car *arg0) {
             sp3C = 90.0f;
             break;
         case 11:
-            sp3C = func_80038FC0(sp44, D_800ABAC0, 0, 1);
+            sp3C = findClearCameraHeading(sp44, D_800ABAC0, 0, 1);
             func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 1:
-            sp3C = func_80038FC0(sp44, D_800ABAC8, 0, 1);
+            sp3C = findClearCameraHeading(sp44, D_800ABAC8, 0, 1);
             func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 9:
-            sp3C = func_80038FC0(sp44, D_800ABAD0, 0, 1);
+            sp3C = findClearCameraHeading(sp44, D_800ABAD0, 0, 1);
             func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 13:
-            sp3C = func_80039510(sp44, D_800ABAD8, 3, 2);
+            sp3C = findClearCameraHeadingBehind(sp44, D_800ABAD8, 3, 2);
             func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 8:
-            sp3C = func_80039510(sp44, D_800ABAE0, 3, 2);
+            sp3C = findClearCameraHeadingBehind(sp44, D_800ABAE0, 3, 2);
             func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 7:
-            sp3C = func_80038FC0(sp44, D_800ABAE8, 1, 0);
+            sp3C = findClearCameraHeading(sp44, D_800ABAE8, 1, 0);
             func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 2:
-            sp3C = func_80038FC0(sp44, D_800ABAF0, 1, 0);
+            sp3C = findClearCameraHeading(sp44, D_800ABAF0, 1, 0);
             func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 6:
-            sp3C = func_80038FC0(sp44, D_800ABAF8, 1, 0);
+            sp3C = findClearCameraHeading(sp44, D_800ABAF8, 1, 0);
             func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 14:
-            sp3C = func_80039510(sp44, D_800ABB00, 2, 3);
+            sp3C = findClearCameraHeadingBehind(sp44, D_800ABB00, 2, 3);
             func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 4:
-            sp3C = func_80039510(sp44, D_800ABB08, 2, 3);
+            sp3C = findClearCameraHeadingBehind(sp44, D_800ABB08, 2, 3);
             func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 5:
@@ -184,5 +184,5 @@ void func_80039AA4(Car *arg0) {
         gEventTimer->f120 += gEventTimer->f40 - D_80165318;
         gEventTimer->f130 += gEventTimer->f50 - D_80165368;
     }
-    arg0->f398 = (u16)(u32)func_800381F4(sp48 - arg0->f110, arg0->f398);
+    arg0->f398 = (u16)(u32)updateRumbleState(sp48 - arg0->f110, arg0->f398);
 }

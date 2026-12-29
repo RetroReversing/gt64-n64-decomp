@@ -4,7 +4,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 M2C_UNK func_8000BFFC();
 M2C_UNK queueTextDraw(s32, s16, s16, M2C_UNK, s32);
-M2C_UNK func_8000DEA8(M2C_UNK);
+M2C_UNK eventTimerUpdateSprite(M2C_UNK);
 extern u16 gTextLanguage;
 extern u8 gEventLabelTable[];
 extern void *gEventTimer;
@@ -22,7 +22,7 @@ void func_800109B8(void) {
     }
     *(u8 *)((s8 *)gEventTimer + 0x84) = (u8) var_v0;
     sp24 = var_v0;
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
     if (var_v0 >= 0x40) {
         queueTextDraw(*(s32 *)((s8 *)((gTextLanguage * 8) + gEventLabelTable) + 0x390), *(s16 *)((s8 *)((gTextLanguage * 8) + gEventLabelTable) + 0x394), *(s16 *)((s8 *)((gTextLanguage * 8) + gEventLabelTable) + 0x396), 0, 0);

@@ -23,7 +23,7 @@ extern MenuState *gEventTimer;
 
 void func_801A2668(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
-void func_801B448C(void);
+void updateEventMenuSelect(void);
 void func_801B4778(void);
 
 void func_801B437C(void) {
@@ -40,7 +40,7 @@ void func_801B437C(void) {
     if (res > 0) {
         if (gEventTimer->m148 == 9) {
             gEventTimer->m14A = 0;
-            gEventTimer->next = func_801B448C;
+            gEventTimer->next = updateEventMenuSelect;
         }
         if (gEventTimer->m148 == 0xA) {
             gEventTimer->next = func_801B4778;

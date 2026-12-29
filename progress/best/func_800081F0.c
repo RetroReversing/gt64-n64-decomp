@@ -24,8 +24,7 @@ extern ControllerRecord gPadInput[];
 extern ControllerRecord *D_800F13E8[];
 
 void func_800081F0(void) {
-    s32 index = 0;
-    s16 value;
+    s32 index;
     s32 remaining;
     ControllerRecord *record;
     ReplayPacket *frame;
@@ -33,9 +32,8 @@ void func_800081F0(void) {
     u8 stick_x;
     ControllerRecord *input;
 
-    do {
-        value = D_800F1450[index];
-        if ((value == -1) || (value == -2)) {
+    for (index = 0; index < 2; index++) {
+        if ((D_800F1450[index] == -1) || (D_800F1450[index] == -2)) {
             record = &gPadInput[index];
             *record = *D_800F13E8[index];
             func_80008128(index);
@@ -46,7 +44,7 @@ void func_800081F0(void) {
                 D_800E8844++;
                 D_800E8848--;
             }
-        } else if (value == -3) {
+        } else if (D_800F1450[index] == -3) {
             remaining = D_800E8848;
             record = &gPadInput[index];
             if (remaining > 0) {
@@ -66,13 +64,13 @@ void func_800081F0(void) {
                 record->frame.stick_y = 0;
             }
             func_80008128(index);
-        } else if (value == 0) {
+        } else if (D_800F1450[index] == 0) {
             record = &gPadInput[index];
             record->frame.buttons = 0;
             record->frame.stick_x = 0;
             record->frame.stick_y = 0;
             func_80008128(index);
         }
-        index++;
-    } while (index != 2);
+    }
 }
+

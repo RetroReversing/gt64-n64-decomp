@@ -1,6 +1,6 @@
 extern u8 *gEventTimer;
 extern u8 *gTimerTarget;
-void func_8000DEA8(s32);
+void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 extern s16 D_80162D7A;
 extern s16 D_80162D7C;

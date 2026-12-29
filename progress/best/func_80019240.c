@@ -1,5 +1,5 @@
 void func_80016BFC(void);
-s32 func_800015C0(void (*)(void), s32, s32);
+s32 eventTimerAdd(void (*)(void), s32, s32);
 void func_800193C8(void);
 void func_80021A98(void);
 void func_80021C94(void);
@@ -35,7 +35,7 @@ extern s32 D_8015FD30, D_8015FD34, D_8015FD38;
 extern s32 gSplitBestTime, gSplitSecondTime, gSplitThirdTime;
 extern s16 D_8015FD48, D_8015FD4A, D_8015FD4C;
 extern Rec gSplitHistory[];
-extern u8 D_80160438[];
+extern u8 eventTimerRecordTimes[];
 extern s32 D_8016044C;
 extern Preset *gEventRecordBuf;
 
@@ -52,8 +52,8 @@ void func_80019240(void) {
     gSplitBestTime = p->m34 & 0xFFFFFF;
     gSplitSecondTime = p->m3C & 0xFFFFFF;
     gSplitThirdTime = p->m44 & 0xFFFFFF;
-    *(s32 *)(D_80160438 + 0xC) = p->m60;
-    *(s32 *)(D_80160438 + 0x10) = gEventRecordBuf->m64;
+    *(s32 *)(eventTimerRecordTimes + 0xC) = p->m60;
+    *(s32 *)(eventTimerRecordTimes + 0x10) = gEventRecordBuf->m64;
     D_8016044C = gEventRecordBuf->m04 & 0xFFFFFF;
     D_8015FD30 = gEventRecordBuf->m04 & 0xFFFFFF;
     D_8015FD34 = gEventRecordBuf->m0C & 0xFFFFFF;
@@ -61,8 +61,8 @@ void func_80019240(void) {
     D_8015FD4C = -1;
     D_8015FD4A = D_8015FD4C;
     D_8015FD48 = D_8015FD4A;
-    func_800015C0(func_80021A98, 0x1901, 1);
-    func_800015C0(func_80021C94, 0x1902, 1);
+    eventTimerAdd(func_80021A98, 0x1901, 1);
+    eventTimerAdd(func_80021C94, 0x1902, 1);
     *(s32 *)(gEventTimer + 0x1C) = 0x7530;
     *(s16 *)(gEventTimer + 0x176) = 0;
     func_80016BFC();

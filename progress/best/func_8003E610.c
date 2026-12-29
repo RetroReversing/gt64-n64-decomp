@@ -46,7 +46,7 @@ typedef struct CollisionQuery {
     f64 outZ;
 } CollisionQuery;
 
-f32 func_8000C25C(f64, f64);
+f32 atan2Degrees(f64, f64);
 extern f64 D_80094990[];
 
 s32 func_8003E610(Vertex2D *verts, CollisionPolyFull *poly, CollisionQuery *query) {
@@ -98,7 +98,7 @@ s32 func_8003E610(Vertex2D *verts, CollisionPolyFull *poly, CollisionQuery *quer
                         if (t >= 0.0 && t <= 1.0) {
                             query->outX = qdx * t + outX;
                             query->outZ = qdz * t + outZ;
-                            query->angle = func_8000C25C(dz, dx);
+                            query->angle = atan2Degrees(dz, dx);
                             if (query->skipY) {
                                 return 2;
                             }
@@ -158,7 +158,7 @@ s32 func_8003E610(Vertex2D *verts, CollisionPolyFull *poly, CollisionQuery *quer
                         }
                     }
                 }
-                query->angle = func_8000C25C(v1z - v0z, v1x - v0x);
+                query->angle = atan2Degrees(v1z - v0z, v1x - v0x);
                 return 2;
             }
         }

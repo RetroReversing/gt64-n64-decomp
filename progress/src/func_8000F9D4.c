@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_800DB24A;
+extern u16 gEventTimerStep;
 extern void *gEventTimer;
 
 void func_8000F9D4(void) {
-    M2C_FIELD(gEventTimer, s32 *, 0x120) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x120) - D_800DB24A);
+    M2C_FIELD(gEventTimer, s32 *, 0x120) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x120) - gEventTimerStep);
     if (M2C_FIELD(gEventTimer, s32 *, 0x120) < 0) {
         M2C_FIELD(gEventTimer, s32 *, 0) = (s32) M2C_FIELD(gEventTimer, s32 *, 0x18);
     }

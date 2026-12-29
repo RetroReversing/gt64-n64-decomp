@@ -1,12 +1,12 @@
 extern s16 D_8015FD18;
-extern u16 D_800E886A;
+extern u16 gRankCount;
 extern u8 rankHistory[][8];
 extern u32 carTimes[];
 extern s16 carRanks[];
 extern u32 bestTime;
 extern void **gEventTimer;
-void func_800421E4(s32);
-void func_800422F8(s32);
+void eventTimerLoadAssetSet(s32);
+void eventTimerStartMusic(s32);
 void simulateRivalTimes(void);
 void initRankingScreen(void);
 
@@ -17,12 +17,12 @@ void initRankingScreen(void);
     s32 lastRound;
     u32 carTime;
 
-    func_800421E4(4);
-    func_800422F8(1);
+    eventTimerLoadAssetSet(4);
+    eventTimerStartMusic(1);
     if (D_8015FD18 == 0x40) {
         simulateRivalTimes();
     }
-    lastRound = D_800E886A - 1;
+    lastRound = gRankCount - 1;
     for (car = 0; car < 8; car++) {
         carTime = carTimes[car];
         rank = carRanks[car];

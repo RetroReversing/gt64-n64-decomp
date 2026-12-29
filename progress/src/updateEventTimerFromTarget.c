@@ -1,0 +1,58 @@
+typedef union Transform64 {
+    s32 words[16];
+    s64 align;
+} Transform64;
+
+typedef struct ScenePayload {
+    u8 pad00[0x08];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 pad20[0x4B];
+    u8 count;
+} ScenePayload;
+
+typedef struct SceneState {
+    void (*update)(void);
+    u8 pad04[0x08];
+    struct SceneState *child;
+    u8 pad10[0x12];
+    u16 index;
+    u8 pad24[0x64];
+    Transform64 transform;
+    u8 padC8[0x50];
+    u8 flags;
+    u8 pad119[0x07];
+    ScenePayload payload;
+} SceneState;
+
+extern void recordEventTimerEntry(u16);
+extern void eventTimerUpdateSprite(u8);
+extern void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
+extern SceneState *gEventTimer;
+extern SceneState *gTimerTarget;
+extern s16 D_801653C0;
+extern void eventTimerFree(void);
+
+/* Per-frame update: places the event timer at its child's point, copies the child's payload, and records the entry, ending the timer when its end flag is set. */ void updateEventTimerFromTarget(void) {
+    ScenePayload *childPayload;
+    ScenePayload *payload;
+
+    gTimerTarget = gEventTimer->child;
+    payload = &gEventTimer->payload;
+    childPayload = &gTimerTarget->payload;
+    gTimerTarget = gEventTimer->child->child;
+    transformEventTimerPoint(gEventTimer, gTimerTarget, (f32)payload->x, (f32)payload->y, (f32)payload->z);
+    gEventTimer->transform = *(Transform64 *)childPayload;
+    if (gEventTimer->flags & 0x40) {
+        childPayload->count--;
+        gEventTimer->update = eventTimerFree;
+    }
+    if (D_801653C0 != 0) {
+        eventTimerUpdateSprite(0);
+        recordEventTimerEntry(~gTimerTarget->index & 3);
+    } else {
+        eventTimerUpdateSprite(0);
+        recordEventTimerEntry(3);
+    }
+}

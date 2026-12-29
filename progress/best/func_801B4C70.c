@@ -6,9 +6,9 @@ typedef struct {
 
 extern OverlayState *gEventTimer;
 extern u8 D_801CB428[4];
-extern s32 D_801CB120[192];
+extern s32 gEventRecordTable[192];
 extern s16 D_801CB420;
-void func_801B4CE4(void);
+void initEventRoundTimers(void);
 
 void func_801B4C70(void) {
     s32 i;
@@ -22,9 +22,9 @@ void func_801B4C70(void) {
         *flag++ = enabled;
     } while (flag < end);
 
-    for (i = 0, word = D_801CB120; i < 192; i++) {
+    for (i = 0, word = gEventRecordTable; i < 192; i++) {
         *word++ = -1;
     }
     D_801CB420 = 1;
-    gEventTimer->callback = func_801B4CE4;
+    gEventTimer->callback = initEventRoundTimers;
 }

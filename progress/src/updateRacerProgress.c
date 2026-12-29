@@ -6,7 +6,7 @@ M2C_UNK updateEventCamera(void);
 M2C_UNK func_8001E7A4(void *);
 s16 findNearestTrackPoint(u16 *);
 M2C_UNK updateTrackNeighbors(s32, s16);
-M2C_UNK func_80034A7C(u16 *);
+M2C_UNK updateTargetByKind(u16 *);
 extern u16 D_8008E8F0;
 extern void *gEventTimer;
 extern void *gTimerTarget;
@@ -38,7 +38,7 @@ typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char
         }
  else {
             M2C_FIELD(racerState, s16 *, 0x54) = (s16) ((__repair_record_D_800DB5D0*)gEventTimer)->field_160;
-            func_80034A7C(racerState);
+            updateTargetByKind(racerState);
             ((__repair_record_D_800DB5D0*)gEventTimer)->field_160 = findNearestTrackPoint(racerState);
             if (((__repair_record_D_800DB5D0*)gEventTimer)->field_174 == 2) {
                 D_8015FD54 = (s16) racerIndex;
@@ -73,7 +73,7 @@ typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char
         }
     }
  else {
-        func_80034A7C(racerState);
+        updateTargetByKind(racerState);
         M2C_FIELD(racerState, s16 *, 0x54) = (s16) ((__repair_record_D_800DB5D0*)gEventTimer)->field_160;
         temp_v0_4 = findNearestTrackPoint(racerState);
         sp24 = temp_v0_4;

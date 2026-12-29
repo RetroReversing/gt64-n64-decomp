@@ -12,20 +12,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80016C6C();                            /* extern */
-extern u16 D_800DB24A;
+extern u16 gEventTimerStep;
 extern void *gEventTimer;
 extern s16 D_8016090C;
 extern M2C_UNK func_8001B4BC;
-extern M2C_UNK func_80023410;
+extern M2C_UNK eventTimerSetupLayout;
 
 void func_8001B424(void) {
-    M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - D_800DB24A);
+    M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - gEventTimerStep);
     M2C_FIELD(gEventTimer, s16 *, 0x176) = (s16) (M2C_FIELD(gEventTimer, s16 *, 0x176) + 1);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
         D_8016090C = M2C_FIELD(gEventTimer, s16 *, 0x176);
-        func_800015C0(&func_80023410, 0x1801, 1);
+        eventTimerAdd(&eventTimerSetupLayout, 0x1801, 1);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001B4BC;
     }
     func_80016C6C();

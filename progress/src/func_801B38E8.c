@@ -1,4 +1,4 @@
-s32 func_801B2B30(s32, s16 *);
+s32 pollEventConfirm(s32, s16 *);
 s32 queueDrawRecord(s32, s16, s16, s32, s32);
 void func_801B3990(void);
 void func_801B3850(void);
@@ -39,7 +39,7 @@ void func_801B38E8(void) {
     sub = &gEventTimer->sub;
     idx = sub->m2;
     queueDrawRecord(gEventLabelTable.x[gTextLanguage].a, gEventLabelTable.x[gTextLanguage].b, gEventLabelTable.x[gTextLanguage].c, 7, 3);
-    res = func_801B2B30(idx, &gEventTimer->m14E);
+    res = pollEventConfirm(idx, &gEventTimer->m14E);
     if (res > 0) {
         gEventTimer->fn = func_801B3990;
     } else if (res == 0) {

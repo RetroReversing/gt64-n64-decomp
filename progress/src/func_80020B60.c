@@ -13,7 +13,7 @@ typedef struct Node {
 
 extern Node *gEventTimer;
 extern Node *gTimerTarget;
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
 void func_80020B60(void) {
@@ -27,6 +27,6 @@ void func_80020B60(void) {
         gEventTimer->display = gEventTimer->selected + 0x87;
         gEventTimer->flags |= 0x80;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

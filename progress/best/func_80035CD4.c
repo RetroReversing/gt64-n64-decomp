@@ -1,4 +1,4 @@
-void func_8003542C(void *);
+void saveEventRecord(void *);
 void func_80035684(void *, f64, f64, f64);
 void func_80035724(void *, f64, f64, f64);
 void func_800357C4(void *, f64, f64, f64);
@@ -37,5 +37,5 @@ void func_80035CD4(u8 *arg0) {
         func_80035684(arg0 + 0x218, 0.0, 2.0, 100.0);
         break;
     }
-    func_8003542C(arg0 + 0x218);
+    saveEventRecord(arg0 + 0x218);
 }

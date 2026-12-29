@@ -78,7 +78,7 @@ extern const Offset D_80092DF0[6][2];
 
 void eventTimerFree(void);
 void func_80040FD0(void);
-void func_80041ACC(SceneState *, SceneState *, f32, f32, f32);
+void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
 void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
 
 void func_80040DBC(void) {
@@ -130,7 +130,7 @@ void func_80040DBC(void) {
         z = 0.0f - z;
     }
 
-    func_80041ACC(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
+    transformEventTimerPoint(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
     func_80041B7C(ownerPayload, 4, 0.0, 0.0, 0.0, &parentPayload->child.block);
     gEventTimer->header.links.step = func_80040FD0;
 } }

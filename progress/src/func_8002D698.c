@@ -36,7 +36,7 @@ typedef struct Group {
 } Group;
 
 extern Owner *gEventTimer;
-extern EntryConfig *D_80162754;
+extern EntryConfig *gTrackPath;
 extern Entry gTimerPathEntries[];
 
 void func_80026DEC(Entry *, s32);
@@ -49,8 +49,8 @@ void func_8002D698(void) {
     Entry *entry = &gTimerPathEntries[gEventTimer->index - 1];
     Group *group;
 
-    entry->data = D_80162754->data;
-    entry->length = D_80162754->length;
+    entry->data = gTrackPath->data;
+    entry->length = gTrackPath->length;
     entry->active = 0;
     entry->effect = 0;
     entry->to = 0;

@@ -5,7 +5,7 @@ extern S0 *gEventTimer;
 extern u16 gTextLanguage;
 extern E gEventLabelTable[];
 extern void queueTextDraw(const char *, s32, s32, u16, s16);
-extern void func_8000DEA8(u8);
+extern void eventTimerUpdateSprite(u8);
 extern void func_8000BFFC(void);
 
 void func_801BC690(void) {
@@ -14,7 +14,7 @@ void func_801BC690(void) {
                    (gEventLabelTable + gTextLanguage)[249].c, 0, 0);
     queueTextDraw((const char *)gEventTimer + 0x120, 0x38, 0xB4, 7, 3);
     if (gEventTimer->unk74 != -1) {
-        func_8000DEA8(1);
+        eventTimerUpdateSprite(1);
         func_8000BFFC();
     }
 }

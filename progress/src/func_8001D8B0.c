@@ -16,12 +16,12 @@ s32 func_80015504();                                /* extern */
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern s16 gTimerCompletedMask;
-extern M2C_UNK func_8001D90C;
+extern M2C_UNK updateEventTargetLap;
 
 void func_8001D8B0(void) {
     gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
     if (gTimerCompletedMask != 0) {
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001D90C;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTargetLap;
     }
     M2C_FIELD(gTimerTarget, s32 *, 0x108) = func_80015504();
 }

@@ -3,24 +3,24 @@ extern s16 gEventType[];
 extern u32 D_8015FD30, D_8015FD34, D_8015FD38;
 extern s16 D_8015FD48, D_8015FD4A, D_8015FD4C;
 extern u16 gEventTimerFlags;
-extern u32 D_80160438[];
+extern u32 eventTimerRecordTimes[];
 extern u32 *gEventRecordBuf;
 extern char D_800AA8CC[], D_800AA8D0[], D_800AA8D4[];
 void func_80014E68(void);
-void *func_800015C0(s32, u32, s32);
+void *eventTimerAdd(s32, u32, s32);
 s32 sprintf(char *, const char *, ...);
 
 u32 func_80014EA8(s32 arg0) {
-    u32 s0 = D_80160438[2];
+    u32 s0 = eventTimerRecordTimes[2];
     s32 t3 = (u32)*(s16 *)((u8 *)gEventTimer + 0x74) << 24;
     u16 f;
 
     if (s0 < D_8015FD30 || D_8015FD30 == 0) {
-        D_80160438[5] = (D_80160438[2]);
-        D_80160438[3] = D_80160438[0];
-        D_80160438[4] = D_80160438[1];
+        eventTimerRecordTimes[5] = (eventTimerRecordTimes[2]);
+        eventTimerRecordTimes[3] = eventTimerRecordTimes[0];
+        eventTimerRecordTimes[4] = eventTimerRecordTimes[1];
         if (gEventType[0] == 3) {
-            func_800015C0((s32)func_80014E68, 0xFFFE, 0);
+            eventTimerAdd((s32)func_80014E68, 0xFFFE, 0);
         }
         D_8015FD38 = D_8015FD34;
         D_8015FD34 = D_8015FD30;
@@ -28,8 +28,8 @@ u32 func_80014EA8(s32 arg0) {
         D_8015FD4C = D_8015FD4A;
         D_8015FD4A = D_8015FD48;
         D_8015FD48 = arg0;
-        gEventRecordBuf[0x60 / 4] = D_80160438[3];
-        gEventRecordBuf[0x64 / 4] = D_80160438[4];
+        gEventRecordBuf[0x60 / 4] = eventTimerRecordTimes[3];
+        gEventRecordBuf[0x64 / 4] = eventTimerRecordTimes[4];
 
         gEventRecordBuf[5] = gEventRecordBuf[3];
         gEventRecordBuf[4] = gEventRecordBuf[2];

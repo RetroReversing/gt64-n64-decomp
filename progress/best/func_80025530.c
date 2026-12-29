@@ -23,7 +23,7 @@ void func_8004C7E4(s32, f32, f32, f32); /* matched callee */
 void func_8004CD4C(s32, f32, f32, f32); /* matched callee */
 s32 dmaRomChunk();
 s32 registerGfxSeg();
-s32 func_800253B4();
+s32 buildTrackHeadings();
 s32 guMtxCatL();
 s32 guTranslate();
 s32 osWritebackDCacheAll();
@@ -180,7 +180,7 @@ s32 func_80025530(void) {
  else {
         D_8011A630 = 0;
     }
-    func_800253B4();
+    buildTrackHeadings();
     osWritebackDCacheAll();
     return D_800E883C;
 }

@@ -1,263 +1,187 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Waypoint {
+    f64 x;
+    f64 z;
+} Waypoint;
 
-s32 func_80025EF0(void *); /* matched callee */
-f32 func_8000C25C(); /* extern */
-f32 func_80050070();               /* extern */
-extern f64 D_800AAFF8;
-extern f64 D_800AB000;
-extern f64 D_800AB008;
-extern f64 D_800AB010;
-extern f64 D_800AB018;
-extern f64 D_800AB020;
-extern f64 D_800AB028;
-extern f64 D_800AB030;
-extern f64 D_800AB038;
-extern f64 D_800AB048;
-extern f64 D_800AB050;
-extern f32 D_800AB05C;
-extern f32 D_800AB05C;
-extern f64 D_800AB060;
-extern f64 D_800AB068;
-extern f64 D_800AB070;
-extern f64 D_800AB078;
-extern f64 D_800AB080;
-extern f64 D_800AB088;
-extern f64 D_800AB090;
-extern f64 D_800AB098;
-extern f64 D_800AB0C0;
-extern f64 D_800AB0B8;
-extern f64 D_800AB0B8;
-extern f64 D_800AB0C8;
-extern f64 D_800AB0D0;
-extern f64 D_800AB0D8;
-extern void *gEventTimer;
+typedef struct MotionEntry {
+    u8 flags;            /* 0x00 */
+    u8 subFlags;         /* 0x01 */
+    u8 state;            /* 0x02 */
+    u8 pad03[7];         /* 0x03 */
+    s16 prevIdx;         /* 0x0A */
+    u8 pad0C[4];         /* 0x0C */
+    Waypoint *waypoints; /* 0x10 */
+    u8 pad14[8];         /* 0x14 */
+    f32 unk1C;           /* 0x1C */
+    f32 unk20;           /* 0x20 */
+    f32 unk24;           /* 0x24 */
+    f32 angleDiff;       /* 0x28 */
+    u8 pad2C[4];         /* 0x2C */
+    f64 distSq;          /* 0x30 */
+    f64 targetX;         /* 0x38 */
+    f64 targetZ;         /* 0x40 */
+    u8 pad48[8];         /* 0x48 */
+    f32 unk50;           /* 0x50 */
+    f32 speed;           /* 0x54 */
+    f32 maxVal;          /* 0x58 */
+    u8 pad5C[0x0C];      /* 0x5C */
+    f32 unk68;           /* 0x68 */
+    f32 unk6C;           /* 0x6C */
+    f32 unk70;           /* 0x70 */
+    f32 unk74;           /* 0x74 */
+    f32 unk78;           /* 0x78 */
+} MotionEntry;
+
+typedef struct GameState {
+    u8 pad00[0x40];      /* 0x00 */
+    f64 posX;            /* 0x40 */
+    u8 pad48[8];         /* 0x48 */
+    f64 posZ;            /* 0x50 */
+    u8 pad58[0x0C];      /* 0x58 */
+    f32 heading;         /* 0x64 */
+    u8 pad68[0x102];     /* 0x68 */
+    u16 idx;             /* 0x16A */
+    u8 pad16C[4];        /* 0x16C */
+    s32 flags;           /* 0x170 */
+} GameState;
+
+s32 func_80025EF0(MotionEntry *);
+f32 atan2Degrees(f64, f64);
+f32 func_80050070(f32);
+
+extern GameState *gEventTimer;
 extern f32 D_80162268[];
 extern f32 D_80162700;
 
-extern f64 D_800AB07C;
-void func_80026DEC(void **arg0, s32 arg1) {
-    s32 sp5C;
-    f64 sp48;
-    f32 sp3C;
-    f32 sp38;
-    void *sp28;
-    f64 sp20;
-    f32 temp_fa0_2;
-    f32 temp_fa0_3;
-    f32 temp_fa1_4;
-    f32 temp_ft4;
-    f32 temp_fv0;
-    f32 temp_fv0_4;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1_3;
-    f32 var_ft0;
-    f32 var_ft4;
-    f32 var_ft4_2;
-    f32 var_fv0_3;
-    f32 var_fv1;
-    f32 var_fv1_2;
-    f32 var_fv1_4;
-    f64 temp_fa0;
-    f64 temp_fa1;
-    f64 temp_fa1_2;
-    f64 temp_fa1_3;
-    f64 temp_fs0;
-    f64 temp_fv0_2;
-    f64 temp_fv0_3;
-    f64 temp_fv1_4;
-    f64 temp_fv1_5;
-    f64 var_fs0;
-    f64 var_fs0_2;
-    f64 var_ft0_2;
-    f64 var_fv0;
-    f64 var_fv0_2;
-    f64 var_fv1_3;
-    s16 temp_a1;
-    s32 temp_a2;
-    u8 temp_v0;
-    u8 var_v1;
-    void *temp_v0_2;
-    void *temp_v1;
-    u8 *temp_v1_2;
-    void *temp_v1_3;
+void func_80026DEC(MotionEntry *arg0, s32 arg1) {
+    Waypoint *waypoints;
+    Waypoint *cur;
+    Waypoint *prev;
+    Waypoint *next;
+    f64 dx;
+    f64 dz;
+    f64 dist;
+    f32 diff;
+    f32 heading;
+    f32 ang;
+    f32 ang2;
+    f32 spd;
+    f32 lim;
+    f32 rem;
 
-    var_v1 = M2C_FIELD(arg0, u8 *, 2);
-    if (var_v1 == 0x30) {
-        temp_fv1 = D_80162268[M2C_FIELD(gEventTimer, u16 *, 0x16A)] - M2C_FIELD(gEventTimer, f32 *, 0x64);
-        if (temp_fv1 < 0.0f) {
-            var_fv1 = (f32) ((f64) temp_fv1 + D_800AAFF8);
-            goto block_5;
+    if (arg0->state == 0x30) {
+        diff = D_80162268[gEventTimer->idx] - gEventTimer->heading;
+        if (diff < 0.0f) {
+            diff += 360.0;
+        } else if (diff > 180.0) {
+            diff -= 360.0;
         }
-        var_fv0 = (f64) temp_fv1;
-        if (D_800AB000 < var_fv0) {
-            var_fv1 = (f32) (var_fv0 - D_800AB008);
-block_5:
-            var_fv0 = (f64) var_fv1;
+        if ((diff < 45.0) && (diff > -45.0)) {
+            arg0->state = 1;
+            arg0->flags &= ~4;
+        } else if (arg0->flags & 4) {
+            arg0->angleDiff = -arg0->angleDiff;
+            arg0->flags &= ~4;
         }
-        if ((var_fv0 < D_800AB010) && (D_800AB018 < var_fv0)) {
-            M2C_FIELD(arg0, u8 *, 2) = 1U;
-            M2C_FIELD(arg0, u8 *, 0) = (u8) (M2C_FIELD(arg0, u8 *, 0) & 0xFFFB);
-            var_v1 = 1 & 0xFF;
+    } else if (arg0->state != 0x40) {
+        diff = D_80162268[gEventTimer->idx] - gEventTimer->heading;
+        if (diff < -180.0) {
+            diff += 360.0;
+        } else if (diff > 180.0) {
+            diff -= 360.0;
         }
- else {
-            temp_v0 = M2C_FIELD(arg0, u8 *, 0);
-            if (temp_v0 & 4) {
-                var_v1 = M2C_FIELD(arg0, u8 *, 2);
-                M2C_FIELD(arg0, f32 *, 0x28) = (f32) -M2C_FIELD(arg0, f32 *, 0x28);
-
-            }
+        if ((diff > 90.0) || (diff < -90.0)) {
+            arg0->flags &= ~4;
+            arg0->state = 0x30;
+            arg0->angleDiff = diff;
+            arg0->unk74 = 2.0f;
+            arg0->unk70 = 9.065934f;
+            arg0->unk68 = 4.84f;
+            arg0->distSq = diff * diff;
+            arg0->subFlags = 0;
         }
     }
- else if (var_v1 != 0x40) {
-        var_fv1_2 = D_80162268[M2C_FIELD(gEventTimer, u16 *, 0x16A)] - M2C_FIELD(gEventTimer, f32 *, 0x64);
-        var_fv0_2 = (f64) var_fv1_2;
-        if (var_fv0_2 < D_800AB020) {
-            var_fv1_2 = (f32) (var_fv0_2 + D_800AB028);
-            goto block_16;
+
+    if (arg0->state != 0x30) {
+        waypoints = arg0->waypoints;
+        if (!(arg0->subFlags & 0xC1)) {
+            cur = &waypoints[arg1];
+            arg0->targetX = cur->x;
+            arg0->targetZ = cur->z;
         }
-        if (D_800AB030 < var_fv0_2) {
-            var_fv1_2 = (f32) (var_fv0_2 - D_800AB038);
-block_16:
-            var_fv0_2 = (f64) var_fv1_2;
+        dx = arg0->targetX - gEventTimer->posX;
+        dz = arg0->targetZ - gEventTimer->posZ;
+        arg0->distSq = (dx * dx) + (dz * dz);
+        heading = gEventTimer->heading;
+        ang = atan2Degrees(dx, dz);
+        diff = ang - heading;
+        if (diff > 180.0) {
+            diff -= 360.0;
         }
-        if ((D_800AB048 < var_fv0_2) || (var_fv0_2 < D_800AB050)) {
-            M2C_FIELD(arg0, u8 *, 0) = (u8) (M2C_FIELD(arg0, u8 *, 0) & 0xFFFB);
-            M2C_FIELD(arg0, u8 *, 2) = 0x30U;
-            M2C_FIELD(arg0, f32 *, 0x28) = var_fv1_2;
-            M2C_FIELD(arg0, f32 *, 0x74) = 2.0f;
-            M2C_FIELD(arg0, f32 *, 0x70) = (f32) D_800AB05C;
-            M2C_FIELD(arg0, f64 *, 0x30) = (f64) (var_fv1_2 * var_fv1_2);
-            M2C_FIELD(arg0, u8 *, 1) = 0U;
-            var_v1 = 0x30 & 0xFF;
-            M2C_FIELD(arg0, f32 *, 0x68) = (f32) D_800AB05C;
+        if (diff < -180.0) {
+            diff += 360.0;
         }
-    }
-    if (var_v1 != 0x30) {
-        temp_a2 = M2C_FIELD(arg0, s32 *, 0x10);
-        if (!(M2C_FIELD(arg0, u8 *, 1) & 0xC1)) {
-            temp_v1 = temp_a2 + (arg1 * 0x10);
-            M2C_FIELD(arg0, f64 *, 0x38) = (f64) M2C_FIELD(temp_v1, f64 *, 0);
-            M2C_FIELD(arg0, f64 *, 0x40) = (f64) M2C_FIELD(temp_v1, f64 *, 8);
+        arg0->angleDiff = diff;
+        arg0->unk1C = ang;
+        spd = arg0->speed * (36.4 / 11.0);
+        if (spd < 60.0) {
+            arg0->unk74 = 0.0f;
+        } else {
+            arg0->unk74 = (360.0 / (spd * spd * 0.045 * 2.0f * 3.141592653589793)) * 1.4;
         }
-        temp_fa0 = M2C_FIELD(arg0, f64 *, 0x38) - M2C_FIELD(gEventTimer, f64 *, 0x40);
-        temp_fa1 = M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x40)) - M2C_FIELD(gEventTimer, f64 *, 0x50);
-        M2C_FIELD(arg0, f64 *, 0x30) = (f64) ((temp_fa0 * temp_fa0) + (temp_fa1 * temp_fa1));
-        temp_ft4 = M2C_FIELD(gEventTimer, f32 *, 0x64);
-        sp5C = temp_a2;
-        sp3C = temp_ft4;
-        temp_fv0 = func_8000C25C(temp_fa0, temp_fa1, &gEventTimer, temp_a2, arg1);
-        var_ft4 = temp_fv0 - temp_ft4;
-        var_fv1_3 = (f64) var_ft4;
-        sp38 = temp_fv0;
-        if (D_800AB068 < var_fv1_3) {
-            var_ft4 = (f32) (var_fv1_3 - D_800AB060);
-            var_fv1_3 = (f64) var_ft4;
-        }
-        if (var_fv1_3 < D_800AB070) {
-            var_ft4 = (f32) (var_fv1_3 + D_800AB060);
-        }
-        M2C_FIELD(arg0, f32 *, 0x28) = var_ft4;
-        M2C_FIELD(arg0, f32 *, 0x1C) = temp_fv0;
-        temp_fv1_2 = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x54) * D_800AB07C);
-        if ((f64) temp_fv1_2 < 60.0) {
-            var_ft0 = 0.0f;
-*(f32 *) ((u8 *) arg0 + 0x74) = 0.0f;
-        }
- else {
-            var_ft0 = (f32) ((D_800AB090 / ((f64) (temp_fv1_2 * temp_fv1_2) * D_800AB080 * 2.0 * D_800AB088)) * D_800AB098);
-        }
-        M2C_FIELD(arg0, f32 *, 0x74) = var_ft0;
-        if (M2C_FIELD(arg0, u8 *, 2) == 1) {
-            temp_a1 = M2C_FIELD(arg0, s16 *, 0xA);
-            temp_v1_2 = temp_a2 + (arg1 * 0x10);
-            if (temp_a1 >= 0) {
-                temp_v0_2 = temp_a2 + (temp_a1 * 0x10);
-                var_ft0_2 = M2C_FIELD(temp_v0_2, f64 *, 8);
-                var_fs0 = M2C_FIELD(temp_v1_2, f64 *, 0) - M2C_FIELD(temp_v0_2, f64 *, 0);
+
+        if (arg0->state == 1) {
+            cur = &waypoints[arg1];
+            if (arg0->prevIdx >= 0) {
+                prev = &waypoints[arg0->prevIdx];
+                dx = cur->x - prev->x;
+                dz = cur->z - prev->z;
+            } else {
+                dx = cur->x - arg0->targetX;
+                dz = cur->z - arg0->targetZ;
             }
- else {
-                var_ft0_2 = M2C_FIELD(arg0, f64 *, 0x8);
-                var_fs0 = M2C_FIELD(temp_v1_2, f64 *, 0) - M2C_FIELD(arg0, f64 *, 0x38);
+            arg0->unk24 = atan2Degrees(dx, dz);
+            if (!(arg0->flags & 2)) {
+                next = &waypoints[func_80025EF0(arg0)];
+            } else {
+                next = cur + 1;
             }
-            sp28 = temp_v1_2;
-            sp5C = temp_a2;
-            M2C_FIELD(arg0, f32 *, 0x24) = func_8000C25C(var_fs0, M2C_FIELD(temp_v1_2, f64 *, 64) - var_ft0_2, arg0, (s32) temp_a1, temp_a2, arg1);
-            if (!(M2C_FIELD(arg0, u8 *, 0) & 2)) {
-                sp5C = temp_a2;
-                temp_v1_3 = temp_a2 + (func_80025EF0(arg0) * 0x10);
-                var_fs0_2 = M2C_FIELD(temp_v1_3, f64 *, 0) - M2C_FIELD(arg0, f64 *, 0x8);
-                temp_fa1_2 = M2C_FIELD(temp_v1_3, f64 *, 56) - M2C_FIELD(arg0, f64 *, 0x40);
-                sp48 = temp_fa1_2;
-                var_fv0_3 = func_8000C25C(var_fs0_2, temp_fa1_2, arg0, temp_a2);
-            }
- else {
-                var_fs0_2 = M2C_FIELD(temp_v1_2, f64 *, 0x10) - M2C_FIELD(arg0, f64 *, 0x38);
-                temp_fa1_3 = M2C_FIELD((temp_v1_2 + 0x10), f64 *, 8) - M2C_FIELD(arg0, f64 *, 0x40);
-                sp48 = temp_fa1_3;
-                var_fv0_3 = func_8000C25C(var_fs0_2, temp_fa1_3, arg0, temp_a2);
-            }
-            temp_fv1_3 = var_fv0_3 - sp38;
-            M2C_FIELD(arg0, f32 *, 0x20) = var_fv0_3;
-            var_ft4_2 = temp_fv1_3;
-            M2C_FIELD(arg0, u8 *, 2) = 0U;
-            if (var_fv0_3 != sp38) {
-                temp_fv0_2 = (f64) temp_fv1_3;
-                if (D_800AB0B8 <= temp_fv0_2) {
-                    var_ft4_2 = (f32) (temp_fv0_2 - D_800AB0C0);
+            dx = next->x - arg0->targetX;
+            dz = next->z - arg0->targetZ;
+            ang2 = atan2Degrees(dx, dz);
+            arg0->unk20 = ang2;
+            arg0->state = 0;
+            if (ang2 != ang) {
+                diff = ang2 - ang;
+                if (diff >= 180.0) {
+                    diff -= 360.0;
                 }
-                temp_fv1_4 = (f64) var_ft4_2;
-                if (temp_fv1_4 <= D_800AB0B8) {
-                    var_ft4_2 = (f32) (temp_fv1_4 + D_800AB0C0);
+                if (diff <= -180.0) {
+                    diff += 360.0;
                 }
-                if (var_ft4_2 < 0.0f) {
-                    var_ft4_2 = -var_ft4_2;
+                if (diff < 0.0f) {
+                    diff = -diff;
                 }
-                temp_fv0_3 = (var_fs0_2 * var_fs0_2) + (sp48 * sp48);
-                temp_fv1_5 = (f64) var_ft4_2;
-                M2C_FIELD(arg0, f32 *, 0x78) = (f32) (temp_fv0_3 * 0.0);
-                sp20 = temp_fv1_5;
-                temp_fs0 = (f64) func_80050070((f32) temp_fv0_3, sp48, arg0);
-                temp_fa0_2 = M2C_FIELD(arg0, f32 *, 0x58);
-                var_fv1_4 = (f32) ((f64) func_80050070((f32) (D_800AB0C8 / (f64) (f32) (temp_fv1_5 / temp_fs0))) * D_800AB0D0 * (f64) M2C_FIELD(arg0, f32 *, 0x50) * (f64) D_80162700);
-                if (temp_fa0_2 < var_fv1_4) {
-                    var_fv1_4 = temp_fa0_2;
+                arg0->unk78 = ((dx * dx) + (dz * dz)) * 0.0;
+                dist = func_80050070((dx * dx) + (dz * dz));
+                lim = func_80050070(1145.9 / (f32)(diff / dist)) * 0.28 * arg0->unk50 * D_80162700;
+                if (arg0->maxVal < lim) {
+                    lim = arg0->maxVal;
                 }
-                temp_fa0_3 = M2C_FIELD(arg0, f32 *, 0x54);
-                temp_fa1_4 = temp_fa0_3 - var_fv1_4;
-                M2C_FIELD(arg0, f32 *, 0x70) = var_fv1_4;
-                if (temp_fa1_4 > 0.0f) {
-                    M2C_FIELD(arg0, u8 *, 2) = 0x10U;
-                    temp_fv0_4 = (temp_fa1_4 / M2C_FIELD(arg0, f32 *, 0x6C)) * temp_fa0_3;
-                    M2C_FIELD(arg0, f32 *, 0x68) = temp_fv0_4;
-                    if (D_800AB0D8 < (f64) temp_fv0_4) {
-                        M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) | 0x10);
+                rem = arg0->speed - lim;
+                arg0->unk70 = lim;
+                if (rem > 0.0f) {
+                    arg0->state = 0x10;
+                    arg0->unk68 = (rem / arg0->unk6C) * arg0->speed;
+                    if (arg0->unk68 > 0.0484) {
+                        gEventTimer->flags |= 0x10;
+                    } else {
+                        gEventTimer->flags &= ~0x10;
                     }
- else {
-                        M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) & ~0x10);
-                    }
+                } else {
+                    gEventTimer->flags &= ~0x10;
                 }
- else {
-                    M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) & ~0x10);
-                }
-                M2C_FIELD(arg0, f32 *, 0x6C) = (f32) temp_fs0;
+                arg0->unk6C = dist;
             }
         }
     }

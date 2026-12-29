@@ -6,11 +6,11 @@ extern u8 D_800AA6A0[];
 extern u8 D_8008E6B4[];
 extern void *gEventTimer;
 extern void func_80010188(void);
-s32 func_8000E04C(void *);
+s32 loadEventTimerLabel(void *);
 
 void func_800100CC(void) {
     *(Str9 *)((u8 *)gEventTimer + 0x26) = *(Str9 *)D_800AA6A0;
-    func_8000E04C(D_8008E6B4);
+    loadEventTimerLabel(D_8008E6B4);
     *((u8 *)gEventTimer + 0x82) |= 0x80;
     *((s8 *)gEventTimer + 0x84) = 0;
     *(s16 *)((u8 *)gEventTimer + 0x76) = 0x74;

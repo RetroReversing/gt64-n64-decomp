@@ -1,6 +1,6 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
-s32 func_8000E04C(s32 *);
+s32 loadEventTimerLabel(s32 *);
 s32 sprintf(void *, char *);
 extern s32 D_8008F1BC;
 extern f64 D_800AADB0;
@@ -31,7 +31,7 @@ extern s32 func_80021138;
 void func_80020F80(void) {
     sprintf((u8 *) ((u8 *) gEventTimer + 0x26), "Speed Cnt2");
     gTimerTarget = gEventTimer->unkC;
-    func_8000E04C(&D_8008F1BC);
+    loadEventTimerLabel(&D_8008F1BC);
     gEventTimer->unk50 = gTimerTarget->unk50;
     gEventTimer->unk80 = (u16) (gEventTimer->unk80 + gTimerTarget->unk80 + 0x10);
     gEventTimer->unk40 = 258.0;

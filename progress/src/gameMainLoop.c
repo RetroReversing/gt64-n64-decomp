@@ -36,7 +36,7 @@ extern s32 D_800DB240;
 extern s16 D_800DB244;
 extern u16 D_800DB246;
 extern u16 D_800DB248;
-extern u16 D_800DB24A;
+extern u16 gEventTimerStep;
 extern u8 D_800DB24C;
 extern u8 D_800DB24D;
 extern u8 D_800DB24E;
@@ -48,7 +48,7 @@ extern s32 (**gEventTimer)(void);
 extern s32 (*D_800E8810)(void);
 extern s32 D_800F1318;
 extern u16 D_800F131C;
-extern u16 D_800F1414;
+extern u16 gPadPressed;
 extern u16 D_800F141C;
 extern s32 D_800F57D8;
 extern u8 eventTimerBankIndex;
@@ -89,7 +89,7 @@ extern u8 D_8011A595;
             D_800DB248 -= 1;
             D_800DB240 += 1;
             func_80007F60();
-            D_800DB24A = D_800F131C;
+            gEventTimerStep = D_800F131C;
             D_800F131C = 0;
             if ((D_800DB24C == 0xF0) || ((D_800DB24C != 0xF0) && (D_800F141C & 0x2000))) {
                 D_800DB418 = 2;
@@ -102,7 +102,7 @@ extern u8 D_8011A595;
                     }
                     func_80008F10();
                     func_80001280();
-                    if (D_800F1414 & 0x1000) {
+                    if (gPadPressed & 0x1000) {
                         D_800DB24C = 4;
                         D_800DB418 = 0;
                         func_80000930();
@@ -113,10 +113,10 @@ extern u8 D_8011A595;
                     D_8011A595 |= 0x80;
                 }
             } else {
-                if (D_800F1414 & 0x1000) {
+                if (gPadPressed & 0x1000) {
                     D_800DB24C = 0xF0;
                         }
-                if (D_800F1414 & 0x8000) {
+                if (gPadPressed & 0x8000) {
                     switch (D_800DB24C) {
                     case 1:
                         D_800DB24C = 2;

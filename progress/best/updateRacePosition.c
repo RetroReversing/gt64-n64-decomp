@@ -33,7 +33,7 @@ typedef struct {
 extern ProgressEntry D_80160858[8];
 extern RankOwner *gEventTimer;
 extern VehiclePosition *gTimerTarget;
-extern Track *D_80162754;
+extern Track *gTrackPath;
 extern u8 D_801608D8;
 
 void updateRacePosition(s32 index, s32 progress) {
@@ -47,12 +47,12 @@ void updateRacePosition(s32 index, s32 progress) {
         channel = 0x1F;
     }
     D_80160858[index].key |= (s16) ((u32) channel << 10);
-    if (progress == D_80162754->wrapIndex) {
+    if (progress == gTrackPath->wrapIndex) {
         progress = 0;
     }
-    __f32_tmp = ((TrackPoint *) (progress * sizeof(TrackPoint) + (s32) D_80162754->points))->x;
+    __f32_tmp = ((TrackPoint *) (progress * sizeof(TrackPoint) + (s32) gTrackPath->points))->x;
     __f32_tmp *= 2;
-    D_80160858[index].distance = ((f64) __f32_tmp - gTimerTarget->x) * ((f64) __f32_tmp - gTimerTarget->x) + ((f64) (((TrackPoint *) (progress * sizeof(TrackPoint) + (s32) D_80162754->points))->z * 2) - gTimerTarget->z) * ((f64) (((TrackPoint *) (progress * sizeof(TrackPoint) + (s32) D_80162754->points))->z * 2) - gTimerTarget->z);
+    D_80160858[index].distance = ((f64) __f32_tmp - gTimerTarget->x) * ((f64) __f32_tmp - gTimerTarget->x) + ((f64) (((TrackPoint *) (progress * sizeof(TrackPoint) + (s32) gTrackPath->points))->z * 2) - gTimerTarget->z) * ((f64) (((TrackPoint *) (progress * sizeof(TrackPoint) + (s32) gTrackPath->points))->z * 2) - gTimerTarget->z);
     channel = D_801608D8;
     gEventTimer->rank = (u8) (s8) channel;
     for (otherIndex = 0; otherIndex < D_801608D8; otherIndex++) {

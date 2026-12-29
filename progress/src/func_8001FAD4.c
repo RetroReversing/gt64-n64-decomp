@@ -37,14 +37,14 @@ typedef struct State {
 extern State *gEventTimer;
 extern Inner *gTimerTarget;
 extern Parameters D_8008EB40;
-void *func_800015C0(void (*)(void), u32, s32);
-void func_800247FC(void);
+void *eventTimerAdd(void (*)(void), u32, s32);
+void initEventBackground(void);
 void func_8001FBBC(void);
 
 void func_8001FAD4(void) {
     gTimerTarget = gEventTimer->inner;
     gEventTimer->mode = gTimerTarget->mode;
-    func_800015C0(func_800247FC, 0x1810, 1);
+    eventTimerAdd(initEventBackground, 0x1810, 1);
     gEventTimer->number = 1;
     gEventTimer->speed = 0.0f;
     gEventTimer->parameters = &D_8008EB40;

@@ -1,6 +1,6 @@
 extern u8 *gEventTimer;
 extern u8 *gTimerTarget;
-void func_8000DEA8(s32);
+void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 extern s32 D_8015FD30;
 extern u16 gTextLanguage;
@@ -13,7 +13,7 @@ extern u8 D_801CADFC[];
 extern u8 D_801CAE08[];
 extern u8 D_801CAE18[];
 extern u8 D_801CAE20[];
-void func_801B8678(void);
+void eventTimerDrawHud(void);
 
 void func_801B8330(void) {
     formatRaceTime(D_8015FD30, gEventTimer + 0x120);
@@ -31,5 +31,5 @@ void func_801B8330(void) {
         func_80048D54(gEventTimer + 0x160, D_801CAE20);
         break;
     }
-    *(void (**)(void))gEventTimer = func_801B8678;
+    *(void (**)(void))gEventTimer = eventTimerDrawHud;
 }

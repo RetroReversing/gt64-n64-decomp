@@ -23,7 +23,7 @@ s16 func_80020674(void *); /* matched callee */
 s16 findNearestTrackPoint(void *); /* matched callee */
 s16 func_8001DB58(void *, M2C_UNK *);               /* extern */
 M2C_UNK updateTrackNeighbors(s32, s16);                    /* extern */
-void func_80034A7C(void *);          /* extern */
+void updateTargetByKind(void *);          /* extern */
 extern M2C_UNK D_8008E7D0;
 extern u16 D_8008E826;
 extern M2C_UNK D_8008E8F0;
@@ -70,7 +70,7 @@ void func_8001C4A4(void) {
         M2C_FIELD(gTimerTarget, f32 *, 0x10C) = (f32) M2C_FIELD(gEventTimer, f32 *, 0x64);
         M2C_FIELD(gTimerTarget, f32 *, 0x110) = (f32) M2C_FIELD(gEventTimer, f32 *, 0x5C);
         M2C_FIELD(gEventTimer, s16 *, 0x15E) = (s16) M2C_FIELD(gEventTimer, s16 *, 0x15C);
-        func_80034A7C(&D_8008E7D0);
+        updateTargetByKind(&D_8008E7D0);
         temp_v0_2 = findNearestTrackPoint(&D_8008E7D0);
         sp24 = temp_v0_2;
         updateTrackNeighbors(temp_v0_2, M2C_FIELD(gEventTimer, s16 *, 0x160));

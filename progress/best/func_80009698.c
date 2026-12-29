@@ -1,5 +1,5 @@
 
-f32 func_8000C25C(f64, f64);
+f32 atan2Degrees(f64, f64);
 
 extern f64 D_800AA608;
 extern f64 D_800AA610;
@@ -68,7 +68,7 @@ void func_80009698(Obj *arg0, u16 arg1) {
             dz = arg0->m28 - gViewState->mE8;
             distXZ = dx * dx + dz * dz;
             signedDistXZ = distXZ;
-            yaw = func_8000C25C(dx, dz) - gViewState->mF0;
+            yaw = atan2Degrees(dx, dz) - gViewState->mF0;
             if (yaw < 0.0f) {
                 yaw += 360.0;
             }
@@ -79,7 +79,7 @@ void func_80009698(Obj *arg0, u16 arg1) {
             if (yaw > 180.0f) {
                 signedDistXZ = -distXZ;
             }
-            pitch = func_8000C25C(signedDistXZ, dySq) - gViewState->mF4;
+            pitch = atan2Degrees(signedDistXZ, dySq) - gViewState->mF4;
             if (pitch < 0.0f) {
                 pitch += 360.0;
             }

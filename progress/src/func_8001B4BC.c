@@ -16,12 +16,12 @@ M2C_UNK func_80016C6C();                            /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 gTimerCompletedMask;
 extern u8 D_801626F2;
-extern M2C_UNK func_8001B510;
+extern M2C_UNK eventTimerRaceTick;
 
 void func_8001B4BC(void) {
     if (gTimerCompletedMask != 0) {
         D_801626F2 &= 0xFFFE;
-        *gEventTimer = &func_8001B510;
+        *gEventTimer = &eventTimerRaceTick;
     }
     func_80016C6C();
 }

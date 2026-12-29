@@ -29,7 +29,7 @@ typedef struct {
     u16 unk14;
 } Rec_D_80162754;
 extern Rec_D_800DB5D0 *gEventTimer;
-extern Rec_D_80162754 *D_80162754;
+extern Rec_D_80162754 *gTrackPath;
 extern Entry gTimerPathEntries[];
 void *getActorSlot(s16);
 void func_80026DEC(Entry *, s32);
@@ -42,7 +42,7 @@ void func_8002840C(void) {
 
     saved_entry = (Entry *) &gTimerPathEntries[gEventTimer->unk22 - 1];
     group = getActorSlot((s16) gEventTimer->unk22);
-    saved_entry->count = (s16) (D_80162754->unk14 - 1);
+    saved_entry->count = (s16) (gTrackPath->unk14 - 1);
     saved_entry->phase = 0;
     saved_entry->active = 0;
     saved_entry->type = 1;

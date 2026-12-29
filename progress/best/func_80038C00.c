@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 extern s32 **gEventTimer;
 f64 angleDeltaDeg(f64 arg0, f64 arg1);
-void func_8002FAB4(f64 *, f64 *, f64, f64); /* extern */
+void headingToVector(f64 *, f64 *, f64, f64); /* extern */
 void func_8003EE1C(void *);                      /* extern */
 extern void *D_801652E0;
 extern void *D_801652E4;
@@ -48,7 +48,7 @@ void func_80038C00(f64 arg0, f64 arg1) {
         var_fs0 += arg1;
         var_s1 = 0;
         M2C_FIELD(D_801652E4, f64 *, 0x60) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x60) * temp_fs1);
-        func_8002FAB4(&sp90, &sp80, D_80165380 + var_fs0, arg0);
+        headingToVector(&sp90, &sp80, D_80165380 + var_fs0, arg0);
         M2C_FIELD(D_801652E8[3], f64 *, 0x40) = (f64) (D_801652F8[3] - (M2C_FIELD(gEventTimer, f64 *, 0x40) - (M2C_FIELD(D_801652E4, f64 *, 0x78) + sp90)));
         M2C_FIELD(D_801652E8[3], f64 *, 0x48) = (f64) (D_80165348[3] - (M2C_FIELD(gEventTimer, f64 *, 0x50) - (M2C_FIELD(D_801652E4, f64 *, 0x88) + sp80)));
         func_8003EE1C((s8 *)D_801652E8[3] + 0x68);
@@ -66,7 +66,7 @@ void func_80038C00(f64 arg0, f64 arg1) {
             break;
         }
     } while (var_s4 < 5);
-    func_8002FAB4(&sp88, &sp78, D_80165388 + var_fs0, arg0);
+    headingToVector(&sp88, &sp78, D_80165388 + var_fs0, arg0);
     M2C_FIELD(D_801652E0, f64 *, 0x78) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x78) + sp88);
     M2C_FIELD(D_801652E0, f64 *, 0x88) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x88) + sp78);
     M2C_FIELD(D_801652E4, f64 *, 0x78) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x78) + sp90);

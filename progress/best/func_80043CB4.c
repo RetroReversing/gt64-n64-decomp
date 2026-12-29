@@ -75,22 +75,22 @@ typedef struct OSPackId {
     u16 inverted_checksum;
 } OSPackId;
 extern s32 D_8019A0A0[];
-extern char D_8019A0B0[];
-extern u8 D_8019A2E0[];
+extern char gRumblePaks[];
+extern u8 gRumbleStatus[];
 extern u8 D_8019A340[];
 extern u8 D_8019A390[];
 extern u8 D_8019C558[];
 extern s32 D_8019C588;
 extern s32 D_8019C58C;
-s32 func_80043BFC(s32 arg0, s32 arg1);
+s32 setRumbleMotor(s32 arg0, s32 arg1);
 void osCreateMesgQueue(void *arg0, s32 arg1, s32 arg2);
 s32 osMotorInit(s32 arg0, void *arg1, s32 arg2);
 s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel);
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, u8 *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8019A378;
+extern M2C_UNK gRumbleMsgQueue;
 extern M2C_UNK D_8019A3A8;
-extern M2C_UNK func_80043990;
+extern M2C_UNK rumbleThread;
 
 typedef struct { u16 type; u8 status; u8 err; } CS;
 void func_80043CB4(s32 arg0, u8 arg1, CS *arg2, s32 arg3) {
@@ -100,21 +100,21 @@ void func_80043CB4(s32 arg0, u8 arg1, CS *arg2, s32 arg3) {
 
     D_8019C58C = arg0;
     D_8019C588 = 0;
-    osCreateMesgQueue(&D_8019A378, (s32) D_8019A390, 6);
-    osCreateThread(&D_8019A3A8, 0x22, &func_80043990, 0, D_8019C558, arg3);
+    osCreateMesgQueue(&gRumbleMsgQueue, (s32) D_8019A390, 6);
+    osCreateThread(&D_8019A3A8, 0x22, &rumbleThread, 0, D_8019C558, arg3);
     osStartThread(&D_8019A3A8);
     var_s3 = 0;
     var_s1 = 0;
     do {
         D_8019A340[var_s3] = 0;
-        D_8019A2E0[var_s3 * 0x18] &= 0xFFF0;
+        gRumbleStatus[var_s3 * 0x18] &= 0xFFF0;
         D_8019A0A0[var_s3] = 1;
-        if (((arg1 >> var_s1) & 1) && (((arg2[var_s3].type & 4) != 0)) && (arg2[var_s3].status & 1) && ((temp_v0 = osPfsInitPak((OSMesgQueue *) arg0, (OSPfs *)((var_s3 * 0x68) + D_8019A0B0), var_s1), D_8019A0A0[var_s3] = temp_v0, (temp_v0 == 0xA)) || (temp_v0 == 0xB)) && (osMotorInit(arg0, (OSPfs *)((var_s3 * 0x68) + D_8019A0B0), var_s1) == 0)) {
+        if (((arg1 >> var_s1) & 1) && (((arg2[var_s3].type & 4) != 0)) && (arg2[var_s3].status & 1) && ((temp_v0 = osPfsInitPak((OSMesgQueue *) arg0, (OSPfs *)((var_s3 * 0x68) + gRumblePaks), var_s1), D_8019A0A0[var_s3] = temp_v0, (temp_v0 == 0xA)) || (temp_v0 == 0xB)) && (osMotorInit(arg0, (OSPfs *)((var_s3 * 0x68) + gRumblePaks), var_s1) == 0)) {
             D_8019A0A0[var_s3] = 1;
-            D_8019A2E0[var_s3 * 0x18] = (D_8019A2E0[var_s3 * 0x18] & 0xFF0F) | 0x10;
-            func_80043BFC(0, var_s1);
+            gRumbleStatus[var_s3 * 0x18] = (gRumbleStatus[var_s3 * 0x18] & 0xFF0F) | 0x10;
+            setRumbleMotor(0, var_s1);
         } else {
-            D_8019A2E0[var_s3 * 0x18] &= 0xFF0F;
+            gRumbleStatus[var_s3 * 0x18] &= 0xFF0F;
         }
         var_s1 = (var_s3 + 1) & 0xFF;
         var_s3 = var_s1;

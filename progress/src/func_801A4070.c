@@ -1,6 +1,6 @@
 extern void * gEventTimer;
 extern s16 D_801CB100;
-void func_801AC7D8(void);
+void beginEventTimerSlide(void);
 void func_801A4134(void);
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 
 void func_801A2B50(void); /* matched callee */
 void func_801A78D4(void); /* matched callee */
-M2C_UNK func_800015C0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
 void func_801A4070(void) {
     void *temp_v0;
@@ -18,7 +18,7 @@ void func_801A4070(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x160) = 0;
     func_801A78D4();
     D_801CB100 = 0;
-    func_800015C0(func_801AC7D8, 0x4080, 1);
+    eventTimerAdd(beginEventTimerSlide, 0x4080, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x152) = 0x111;
     M2C_FIELD(gEventTimer, s8 *, 0x151) = 1;
     temp_v0 = gEventTimer;

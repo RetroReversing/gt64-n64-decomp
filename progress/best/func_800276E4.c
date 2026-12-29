@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 s32 func_80025EF0(void *); /* matched callee */
 f32 sinRadians(f32); /* matched callee */
 f32 cosRadians(f32); /* matched callee */
-f32 func_8000C25C();          /* extern */
+f32 atan2Degrees();          /* extern */
 f32 func_80050070();                   /* extern */
 extern f64 D_800AB0E8;
 extern f64 D_800AB0F0;
@@ -169,7 +169,7 @@ s32 func_800276E4(void *arg0) {
                 temp_fs0_3 = temp_fv0_2 - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40);
                 sp54 = M2C_BITWISE(f32, temp_fa1_2);
                 sp50 = 0.0;
-                M2C_FIELD(arg0, f32 *, 0x20) = func_8000C25C(temp_fs0_3, temp_fa1_2, &gEventTimer);
+                M2C_FIELD(arg0, f32 *, 0x20) = atan2Degrees(temp_fs0_3, temp_fa1_2, &gEventTimer);
                 M2C_FIELD(arg0, f32 *, 0x78) = (f32) (((temp_fs0_3 * temp_fs0_3) + (M2C_BITWISE(f64, sp50) * M2C_BITWISE(f64, sp50))) * 0.0);
             }
         }
@@ -177,7 +177,7 @@ s32 func_800276E4(void *arg0) {
  else if ((var_ft5 < (f64) M2C_FIELD(arg0, f32 *, 0x78)) && !(temp_v0 & 0xC1) && !(M2C_FIELD(arg0, u8 *, 0) & 0x50)) {
         sp48 = var_ft5f;
         sp4C = M2C_BITWISE(f32, var_ft5);
-        var_a1 = (s32) (((f64) func_8000C25C(temp_fs0_2, temp_fa1, &gEventTimer) + D_800AB110) - (f64) M2C_FIELD(arg0, f32 *, 0x20));
+        var_a1 = (s32) (((f64) atan2Degrees(temp_fs0_2, temp_fa1, &gEventTimer) + D_800AB110) - (f64) M2C_FIELD(arg0, f32 *, 0x20));
         if (var_a1 >= 0xB5) {
             var_a1 -= 0x168;
         }
@@ -189,7 +189,7 @@ s32 func_800276E4(void *arg0) {
         sp4C = M2C_BITWISE(f32, var_ft5);
         temp_a2 = M2C_FIELD(arg0, s32 *, 0x10);
         temp_a0 = temp_a2 + (func_80025EF0(arg0) * 0x10);
-        temp_fv0_3 = func_8000C25C((((Rec_func_800276E4_temp_a0 *) temp_a0)->m0) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40), (((Rec_func_800276E4_temp_a0 *) temp_a0)->m8) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m50), temp_a0, temp_a2);
+        temp_fv0_3 = atan2Degrees((((Rec_func_800276E4_temp_a0 *) temp_a0)->m0) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40), (((Rec_func_800276E4_temp_a0 *) temp_a0)->m8) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m50), temp_a0, temp_a2);
         var_v0 = (s32) (((f64) temp_fv0_3 + D_800AB118) - (f64) M2C_FIELD(arg0, f32 *, 0x20));
         if (var_v0 >= 0xB5) {
             var_v0 -= 0x168;

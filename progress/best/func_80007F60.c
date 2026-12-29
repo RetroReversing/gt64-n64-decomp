@@ -10,15 +10,13 @@ extern s16 D_800F13C8[];
 extern s16 D_800F1410[];
 extern s16 D_800F141C[];
 extern u16 D_800F1418[];
-extern u16 D_800F1414[];
+extern u16 gPadPressed[];
 extern s32 D_800F1448;
 extern Rec D_800F1404[];
 
 void func_80007F60(void) {
     s32 i;
     u16 flags;
-    u16 old;
-    s16 cnt;
 
     for (i = 0; i < D_800F1448; i++) {
         Entry *ent;
@@ -37,8 +35,7 @@ void func_80007F60(void) {
             flags |= 0x400;
         }
 
-        *(Bytes4 *)&D_800F13F8[i] = *(Bytes4 *)ent;
-        D_800F13F8[i].w2 = ent->val;
+        D_800F13F8[i] = *(Rec *)ent;
         D_800F13F8[i].w0 |= flags;
 
         flags = flags | ent->id;
@@ -46,18 +43,13 @@ void func_80007F60(void) {
         D_800F13B8[i] = flags;
         D_800F1418[i] = 0;
         if (flags) {
-            old = D_800F13C0[i];
-            if (flags != old) {
-                D_800F1418[i] = (old & flags) ^ flags;
+            if (flags != D_800F13C0[i]) {
+                D_800F1418[i] = (D_800F13C0[i] & flags) ^ flags;
                 D_800F13C0[i] = flags;
                 D_800F13C8[i] = 0x20;
-            } else {
-                cnt = D_800F13C8[i];
-                D_800F13C8[i] = cnt - 1;
-                if (cnt < 0) {
-                    D_800F1418[i] = old;
-                    D_800F13C8[i] = 8;
-                }
+            } else if (D_800F13C8[i]-- < 0) {
+                D_800F1418[i] = D_800F13C0[i];
+                D_800F13C8[i] = 8;
             }
         } else {
             D_800F13C0[i] = 0;
@@ -65,9 +57,11 @@ void func_80007F60(void) {
         }
     }
 
-    for (i = 0; i < 2; i++) {
-        D_800F1404[i].w0 = 0;
-        D_800F1414[i] = 0;
-        D_800F141C[i] = 0;
+    { s32 j;
+      for (j = 0; j < 2; j++) {
+          D_800F1404[j].w0 = 0;
+          gPadPressed[j] = 0;
+          D_800F141C[j] = 0;
+      }
     }
 }

@@ -11,7 +11,7 @@ extern f64 D_800AB180;
 extern f64 D_800AB188;
 extern void *gEventTimer;
 extern u16 gEventPhase;
-extern void *D_80162754;
+extern void *gTrackPath;
 extern u8 gTimerPathEntries[];
 
 void func_80028CD8(void) {
@@ -24,11 +24,11 @@ void func_80028CD8(void) {
     d = gEventTimer;
     rec = gTimerPathEntries + (*(u16 *)((u8 *)d + 0x22) * 0xA8 - 0xA8);
     *(s32 *)((u8 *)gEventTimer + 0x170) &= ~3;
-    *(s32 *)(rec + 0x10) = *(s32 *)D_80162754;
+    *(s32 *)(rec + 0x10) = *(s32 *)gTrackPath;
 
 
-*(u16 *)(rec + 0xE) = *(u16 *)((u8 *)D_80162754 + 0x14);
-    *(s16 *)(rec + 0xA) = (s16) (*(u16 *)((u8 *)D_80162754 + 0x14) - 1);
+*(u16 *)(rec + 0xE) = *(u16 *)((u8 *)gTrackPath + 0x14);
+    *(s16 *)(rec + 0xA) = (s16) (*(u16 *)((u8 *)gTrackPath + 0x14) - 1);
 *(s16 *)(rec + 0xC) = 0;
     *(s8 *)(rec + 1) = 0;
     *(s32 *)(rec + 0x18) = 0;

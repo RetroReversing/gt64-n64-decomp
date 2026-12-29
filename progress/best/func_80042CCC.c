@@ -38,7 +38,7 @@ extern f64 D_800AD528;
 extern u8 D_80199FF0[];
 extern s16 D_8019A088;
 
-s32 func_800457A8(s32, s32, s32, s32, s32, f32, u8);
+s32 audioAllocChannel(s32, s32, s32, s32, s32, f32, u8);
 s32 func_80045A1C(s32, s32);
 s32 func_80045AE4(s32, s32);
 s32 func_80045BAC(s32, f32);
@@ -93,7 +93,7 @@ s32 func_80042CCC(s16 slot, f32 value) {
                 func_80045AE4(state->count, 0);
                 func_80045A1C(state->count, 1);
             }
-            state->count = func_800457A8(state->b3, state->lastPhase + state->b5 + entry->vol, 0x80, 0, 0xFF, state->freq, state->phase);
+            state->count = audioAllocChannel(state->b3, state->lastPhase + state->b5 + entry->vol, 0x80, 0, 0xFF, state->freq, state->phase);
         } else {
             func_80045BAC(state->count, state->freq);
             func_80045AE4(state->count, state->lastPhase + state->b5 + entry->vol);

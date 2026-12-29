@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800365E0(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK eventTimerSpawnMarker(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern u8 *gEventTimer;
 extern u8 D_800E8839;
@@ -24,7 +24,7 @@ extern M2C_UNK func_80036A08;
 
 void func_80036840(void) {
     sprintf(gEventTimer + 0x26, "FR TIRE");
-    func_800365E0(2, 1);
+    eventTimerSpawnMarker(2, 1);
     if (D_800E8839 == 0x31) {
         M2C_FIELD(gEventTimer, s16 *, 0x76) = 0xD;
     } else {

@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 extern u8 *gEventTimer;
-extern s16 D_8015FC0C;
-extern M2C_UNK func_80007084;
+extern s16 gFadeMode;
+extern M2C_UNK updateEventMenuSelection;
 extern M2C_UNK func_80007400;
 
 void func_80006CE0(void) {
@@ -28,10 +28,10 @@ void func_80006CE0(void) {
     temp_v0 = gEventTimer + 0x120;
     temp_a0 = M2C_FIELD(temp_v0, s16 *, 0x0);
     if (temp_a0 == 0) {
-        D_8015FC0C = 0;
+        gFadeMode = 0;
         M2C_FIELD(temp_v0, s16 *, 0x24) = 0;
         M2C_FIELD(temp_v0, s16 *, 0x26) = 0;
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80007084;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventMenuSelection;
         return;
     }
     if (temp_a0 < 0) {

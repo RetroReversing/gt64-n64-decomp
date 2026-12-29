@@ -29,12 +29,12 @@ typedef struct MotionPhysics {
 } MotionPhysics;
 
 extern MotionControl *gEventTimer;
-extern TrackControl *D_80162754;
+extern TrackControl *gTrackPath;
 extern s16 D_8008E826;
 extern s16 gEventType;
 extern s16 D_8015FC3C;
 
-void func_800282A8(void *);
+void updateEventTimerMotion(void *);
 void applyEventTimerMode(void *, s32);
 void runActorControlStep(void **, f32, f32, s32);
 
@@ -45,8 +45,8 @@ void func_80028604(MotionInput *input, MotionPhysics *physics) {
     s32 low;
     u32 flags;
     center -= D_8008E826;
-    high = D_80162754->margin + center;
-    low = center - D_80162754->margin;
+    high = gTrackPath->margin + center;
+    low = center - gTrackPath->margin;
     flags = owner->flags & 0xFF8F;
 
     owner->flags = flags;
@@ -84,7 +84,7 @@ void func_80028604(MotionInput *input, MotionPhysics *physics) {
         applyEventTimerMode(physics, 0x20000000);
     }
 
-    func_800282A8(input);
+    updateEventTimerMotion(input);
     physics->speed = (f64)input->speed;
     owner = gEventTimer;
     if (owner->playerIndex == 1) {

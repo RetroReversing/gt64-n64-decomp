@@ -1,12 +1,10 @@
 typedef struct {
     u8 pad00[0x8];
-    f32 lookY;
-    f32 lookX;
+    f64 posX;
     f64 posY;
     f64 posZ;
     f64 targetX;
-    f32 targetZ_f32;
-    f32 targetY;
+    f64 targetY;
     f64 targetZ;
     u8 pad38[0x1E];
     u16 field56;
@@ -49,7 +47,7 @@ s32 updateEventCamera(void);
 s16 findNearestTrackPoint(void *);
 f32 sinRadians(f32);
 f32 cosRadians(f32);
-void *func_8000B8F0(void *);
+void *buildCameraOutput(void *);
 void updateTrackNeighbors(s32, s16);
 
 extern f64 D_800AAC88;
@@ -75,7 +73,6 @@ extern u8 D_801626F2;
 void func_80016C6C(void) {
     f32 angle;
     Camera *camera;
-    f32 rad;
     s32 point;
 
     if (gEventTimer->mode >= 0) {
@@ -138,20 +135,18 @@ void func_80016C6C(void) {
         if (D_800AACD8 <= (f64)angle) {
             angle = (f32)((f64)angle - D_800AACD8);
         }
-        rad = (f32)(((f64)(angle / 180.0f)) * D_800AACE0);
-        camera->lookX = (f32)(gTimerTarget->x - (f64)((f32)(gEventTimer->dist + 0x145) * sinRadians(rad)));
-        camera->lookY = 0.0f;
-        camera->posZ = gTimerTarget->z - (f64)((f32)(gEventTimer->dist + 0x145) * cosRadians(rad));
+        angle = (f32)(((f64)(angle / 180.0f)) * D_800AACE0);
+        camera->posX = gTimerTarget->x - (f64)(sinRadians(angle) * (f32)(gEventTimer->dist + 0x145));
+        camera->posZ = gTimerTarget->z - (f64)(cosRadians(angle) * (f32)(gEventTimer->dist + 0x145));
         camera->posY = (f64)gEventTimer->height + D_800AACE8;
         camera->targetX = gTimerTarget->x;
         camera->targetZ = gTimerTarget->z;
-        camera->targetY = gEventTimer->height + 106.0f;
-        camera->targetZ_f32 = *(f32 *)&gTimerTarget->z;
+        camera->targetY = (f64)(gEventTimer->height + 106.0f);
         point = findNearestTrackPoint(camera);
         updateTrackNeighbors(point, gEventTimer->trackPoint);
         gEventTimer->trackPoint = point;
         camera->field56 = gTimerTarget->field16A;
-        gEventTimer->field64 = (f32)((f64)*(f32 *)((u8 *)func_8000B8F0(camera) + 0xF0) + D_800AACF0);
+        gEventTimer->field64 = (f32)((f64)*(f32 *)((u8 *)buildCameraOutput(camera) + 0xF0) + D_800AACF0);
         gTimerTarget->trackData = func_80015504();
         return;
     }

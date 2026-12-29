@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 M2C_UNK queueTextDraw(s32, s16, s16, M2C_UNK, s32); /* extern */
 extern u16 gTextLanguage;
 extern u8 gEventLabelTable[];
-extern u16 D_800DB24A;
+extern u16 gEventTimerStep;
 extern void *gEventTimer;
 extern s8 D_800E8835;
 extern M2C_UNK eventTimerFree;
@@ -29,7 +29,7 @@ void func_8000F704(void) {
     void *temp_v0;
     void *temp_v0_2;
 
-    M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - D_800DB24A);
+    M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - gEventTimerStep);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) < 0) {
         D_800E8835 = -1;
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerFree;

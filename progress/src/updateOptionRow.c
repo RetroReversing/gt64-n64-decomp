@@ -27,7 +27,7 @@ s32 pollEventMenuInput(s32 arg0);
 void drawEventTimerMenu(s32 arg0, s32 arg1);
 void updateEventTimerMenu(void);
 void queueDrawRecord(s32, s32, s32, s32, s32);
-void func_8000DEA8(s32);
+void eventTimerUpdateSprite(s32);
 void func_8000BFFC(void);
 
 /* Draws the selection row for the current menu item and handles its value step. */
@@ -80,7 +80,7 @@ void updateOptionRow(void) {
         }
     }
     if (gEventTimer->selectedId != 0xFFFF) {
-        func_8000DEA8(1);
+        eventTimerUpdateSprite(1);
         func_8000BFFC();
     }
 }

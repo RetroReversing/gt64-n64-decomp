@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8000BFFC();
-s32 func_8000DEA8();
-s32 func_8000E04C();
+s32 eventTimerUpdateSprite();
+s32 loadEventTimerLabel();
 extern char D_8008F16C[];
 extern s8 D_800DB24D;
 extern void *gEventTimer;
@@ -23,12 +23,12 @@ extern s32 func_8001FF64;
 void func_8001FEC4(void) {
     D_800DB24D = 0xC;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0xC350;
-    func_8000E04C(D_8008F16C);
+    loadEventTimerLabel(D_8008F16C);
     M2C_FIELD(gEventTimer, s8 *, 0x85) = 0;
     M2C_FIELD(gEventTimer, u8 *, 0x84) = 0x80;
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x76;
     M2C_FIELD(gEventTimer, u8 *, 0x118) |= 0x80;
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
     M2C_FIELD(gEventTimer, s32 **, 0) = &func_8001FF64;
 }

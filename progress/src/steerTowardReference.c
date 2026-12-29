@@ -29,6 +29,10 @@ f64 wrapAngle360(f64);
 f64 angleDeltaDeg(f64, f64);
 void applyHeadingImpulse(MotionActor *, f32, f32);
 
+/* Steers an actor toward its reference heading when the reference angle is
+ * valid: applies a heading impulse scaled by speed (clamped to 20), then turns
+ * the event timer's angle toward the same heading by at most 10 degrees per
+ * call. */
 void steerTowardReference(MotionActor *actor) {
     f64 magnitude;
     f64 angle;
@@ -36,6 +40,7 @@ void steerTowardReference(MotionActor *actor) {
     f64 speed;
     MotionReference *reference;
     f32 adjustment;
+
     speed = actor->velocity;
     magnitude = speed < 0.0 ? -speed : speed;
     reference = actor->reference;

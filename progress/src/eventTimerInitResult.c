@@ -1,0 +1,64 @@
+typedef struct ResultChild {
+    u8 pad00[0x22];
+    u16 index;
+} ResultChild;
+
+typedef struct ResultState {
+    void (*next)(void);
+    u8 pad04[8];
+    ResultChild *child;
+    u8 pad10[0x12];
+    u16 index;
+    u8 pad24[0x100];
+    f32 scale;
+    f32 x;
+    f32 y;
+    s32 start;
+    s32 end;
+    u8 pad138[0x10];
+    char *result;
+    char *labels;
+} ResultState;
+
+extern ResultState *gEventTimer;
+extern ResultChild *gTimerTarget;
+extern s16 gEventType;
+extern u16 D_800E884E;
+extern u8 D_8015FDF8[][128];
+extern char D_8015FE78[];
+extern char D_80160650[];
+
+void func_80013404(void);
+void func_8001CED0(void);
+void func_8001D4E8(void);
+void func_8001D8B0(void);
+
+/* Resets the event result state from the child entry, then picks the result text and next state by event type. */ void eventTimerInitResult(void) {
+    s32 index;
+
+    gTimerTarget = gEventTimer->child;
+    gEventTimer->index = gTimerTarget->index;
+    gEventTimer->start = 0;
+    gEventTimer->end = 0;
+    gEventTimer->x = 0.0f;
+    gEventTimer->y = 0.0f;
+    gEventTimer->scale = 1.0f;
+    switch (gEventType) {
+    case 1:
+        index = gTimerTarget->index - 1;
+        gEventTimer->result = (s8 *) &D_8015FDF8[index];
+        if (D_800E884E == 3) {
+            gEventTimer->next = func_8001CED0;
+        }
+        break;
+    case 5:
+        gEventTimer->result = D_8015FE78;
+        gEventTimer->labels = D_80160650;
+        func_80013404();
+        gEventTimer->next = func_8001D4E8;
+        break;
+    case 10:
+        gEventTimer->next = func_8001D8B0;
+        break;
+    }
+}

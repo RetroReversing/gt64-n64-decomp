@@ -13,16 +13,16 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(e,t,o) (*(t)((s8 *)(e) + (o)))
 
-M2C_UNK func_800015C0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void func_801B04D8(void) {
     M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) D_800E8850;
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 1;
-    func_800015C0(func_801BD464, 0x4001, 0);
-    func_800015C0(func_801ADBF8, 0x4010, 0);
-    func_800015C0(func_801AE0F0, 0x4020, 1);
-    func_800015C0(func_801B0404, 0x4030, 1);
+    eventTimerAdd(func_801BD464, 0x4001, 0);
+    eventTimerAdd(func_801ADBF8, 0x4010, 0);
+    eventTimerAdd(func_801AE0F0, 0x4020, 1);
+    eventTimerAdd(func_801B0404, 0x4030, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 5;
     M2C_FIELD(gEventTimer, s16 *, 0x122) = 2;
     M2C_FIELD(gEventTimer, s32 *, 0x124) = (s32) ((gTextLanguage * 0xC) + D_801C10DC);

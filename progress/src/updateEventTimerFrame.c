@@ -1,0 +1,42 @@
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((u8 *)(expr) + (offset)))
+
+typedef void (*StateUpdate)(void);
+void *eventTimerAdd(StateUpdate, u32, s32);
+s32 eventTimerFindSlot(void);
+s32 updateLapCounter(s32);
+void hudUpdateRaceTimeRow(s16);
+void drawLapTimeRows(s16);
+u32 func_80014EA8(s32);
+s32 updateEventCamera(void);
+void eventTimerSetSplit(s32, s32);
+extern void *gEventTimer;
+extern void *gTimerTarget;
+extern u16 D_8015FD72;
+extern u32 eventTimerRecordTimes[6];
+extern void func_800227E4(void);
+
+/* Per-frame event timer update: records the current lap or split time and refreshes the HUD rows and camera. */ void updateEventTimerFrame(void) {
+    s32 slot;
+    u32 *elapsedPtr;
+
+    gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
+    slot = eventTimerFindSlot();
+    if (slot >= 0) {
+        eventTimerRecordTimes[slot] = (s32) M2C_FIELD(gEventTimer, s32 *, 0x130) / 10;
+        eventTimerSetSplit(slot, (s32) M2C_FIELD(gEventTimer, s32 *, 0x130) / 10);
+    } else {
+        slot = updateLapCounter(1);
+        if (slot >= 0) {
+            elapsedPtr = M2C_FIELD(gEventTimer, u32 **, 0x148) + (slot & 0x1F);
+            eventTimerSetSplit(2, (s32) ((u32) *elapsedPtr / 10U));
+            if (D_8015FD72 != 0) {
+                eventTimerAdd(func_800227E4, 0x1801U, 1);
+            }
+            eventTimerRecordTimes[2] = (u32) *elapsedPtr / 10U;
+            func_80014EA8(slot);
+        }
+    }
+    hudUpdateRaceTimeRow((s16) (M2C_FIELD(gEventTimer, s16 *, 0x150) + 1));
+    drawLapTimeRows(M2C_FIELD(gEventTimer, s16 *, 0x150));
+    updateEventCamera();
+}

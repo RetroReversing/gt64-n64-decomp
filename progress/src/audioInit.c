@@ -72,7 +72,7 @@ void func_800454BC(s32, s32);
 void func_80047414(u8 *, u8, u32);
 void *alHeapDBAlloc(u8 *, s32, ALHeap *, s32, s32);
 s32 alSynAllocVoice(void *, VoiceEntry *, ALVoiceConfig *);
-s32 func_80046F78(s32, s32);
+s32 relocateSampleBank(s32, s32);
 s32 func_800471C8(ChanEntry *);
 s32 func_800474F0(s32, ALSynConfig *, s32, OutConfig *, s32, s32, s32);
 void audioUpdate(void);
@@ -85,7 +85,7 @@ extern VoiceEntry *gAudioVoices;
 extern s32 D_8019C6A0;
 extern s32 D_8019C6A4;
 extern s32 D_8019C6A8;
-extern s32 D_8019C6AC;
+extern s32 gAudioKeyRanks;
 extern s32 gAudioFrameRate;
 extern s32 D_8019C6BC;
 extern s32 D_8019C6C0;
@@ -106,7 +106,7 @@ s32 audioInit(AudioInitConfig *cfg) {
     D_8019C6A0 = cfg->m1C;
     D_8019C6A4 = cfg->m20;
     D_8019C6A8 = cfg->m24;
-    D_8019C6AC = cfg->m28;
+    gAudioKeyRanks = cfg->m28;
     gForceCenterPan = 0;
     D_8019C6D2 = 0;
     if (osTvType == 0) {
@@ -134,7 +134,7 @@ s32 audioInit(AudioInitConfig *cfg) {
     outCfg.c = cfg->m34;
 
     func_800474F0(cfg->m04, &synCfg, cfg->outputRate, &outCfg, cfg->m3C, cfg->m40, gAudioFrameRate);
-    func_80046F78(cfg->m14, cfg->m18);
+    relocateSampleBank(cfg->m14, cfg->m18);
     func_800454BC(3, 0x7FFF);
 
     gAudioTickCount = 0;

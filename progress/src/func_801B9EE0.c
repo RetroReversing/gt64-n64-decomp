@@ -7,11 +7,11 @@ extern s32 * gEventTimer;
 void computeRacePlaces(void);
 void func_801B9F34(void);
 
-M2C_UNK func_800015C0(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void func_801B9EE0(void) {
-    func_800015C0(&computeRacePlaces, 0x4810, 1);
+    eventTimerAdd(&computeRacePlaces, 0x4810, 1);
     func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
     *gEventTimer = &func_801B9F34;
 }

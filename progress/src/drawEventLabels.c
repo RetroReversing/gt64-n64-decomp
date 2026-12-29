@@ -22,27 +22,27 @@ extern u16 gTextLanguage;
 extern u16 D_800E8870;
 extern u16 D_80162D78;
 extern u16 D_80162CE8;
-extern MenuSelection1AB720 D_80162CA0;
+extern MenuSelection1AB720 gEventMenuSel;
 extern MenuWideLabels1AB720 D_801C0C84;
 extern MenuShortLabels1AB720 D_801C0C8C;
 void queueTextDraw(s8 *, s32, s32, s16, s16);
 
-void drawEventLabels(s32 x, s32 y) {
-    s32 i;
-    MenuWideLabels1AB720 extended;
-    MenuShortLabels1AB720 normal;
-    u8 *labelIds;
-    u8 *selectedIds;
+/* Draws the event menu's label column, one row per label, stacking downwards from y; the selected row gets the highlight colour. */ void drawEventLabels(s32 x, s32 y) {
+    s32 row;
+    MenuWideLabels1AB720 wideLabels;
+    MenuShortLabels1AB720 shortLabels;
+    u8 *labelIdPtr;
+    u8 *labelIdList;
 
-    extended = D_801C0C84;
-    normal = D_801C0C8C;
-    selectedIds = (D_800E8870 == 0x1234 || D_80162D78 == 0x1234)
-        ? extended.ids : normal.ids;
-    for (i = 0, labelIds = selectedIds; i <= D_80162CE8; i++, labelIds++, y += 0x18) {
-        if (i == D_80162CA0.selected) {
-            queueTextDraw(gEventLabelTable[*labelIds][gTextLanguage].text, x, y - 0xC, 3, 6);
+    wideLabels = D_801C0C84;
+    shortLabels = D_801C0C8C;
+    labelIdList = (D_800E8870 == 0x1234 || D_80162D78 == 0x1234)
+        ? wideLabels.ids : shortLabels.ids;
+    for (row = 0, labelIdPtr = labelIdList; row <= D_80162CE8; row++, labelIdPtr++, y += 0x18) {
+        if (row == gEventMenuSel.selected) {
+            queueTextDraw(gEventLabelTable[*labelIdPtr][gTextLanguage].text, x, y - 0xC, 3, 6);
         } else {
-            queueTextDraw(gEventLabelTable[*labelIds][gTextLanguage].text, x, y - 0xC, 3, 9);
+            queueTextDraw(gEventLabelTable[*labelIdPtr][gTextLanguage].text, x, y - 0xC, 3, 9);
         }
     }
 }

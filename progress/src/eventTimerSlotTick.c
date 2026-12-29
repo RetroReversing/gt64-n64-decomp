@@ -1,20 +1,20 @@
 /* its saved C fitted to the target by autopilot */
-s32 func_80043BFC(s32, s32);
+s32 setRumbleMotor(s32, s32);
 extern u8 *gEventTimer;
 extern s16 D_80095A94[];
-extern u32 D_8019A2E0[];
+extern u32 gRumbleStatus[];
 
 /* Per-frame tick for one event timer slot: when the slot is active, counts its timer down by the input rate and fires the slot event when the countdown reaches zero. */ void eventTimerSlotTick(void) {
     u8 *v0;
     u8 *a2;
     f64 temp_fv0;
 
-    if (((*(u32 *)(((*(u16 *)(gEventTimer + 0x22) * 6) * 4) + (u8 *)D_8019A2E0)) >> 28) != 0) {
+    if (((*(u32 *)(((*(u16 *)(gEventTimer + 0x22) * 6) * 4) + (u8 *)gRumbleStatus)) >> 28) != 0) {
         v0 = gEventTimer + 0x120;
         a2 = *(u8 **)v0;
         if (*(u16 *)(v0 + 0xC) != 0) {
             *(u16 *)(v0 + 0xC) = 0;
-            func_80043BFC(0, *(u16 *)(gEventTimer + 0x22));
+            setRumbleMotor(0, *(u16 *)(gEventTimer + 0x22));
         }
         if ((((*(u32 *)(*(u8 **)(v0 + 4)) << 18) >> 28) >= 8) || (D_80095A94[((*(u32 *)(*(u8 **)(v0 + 4)) << 18) >> 28)] == 0)) {
             *(u16 *)(v0 + 0xA) = 0xFFFF;
@@ -31,7 +31,7 @@ extern u32 D_8019A2E0[];
 
                     *(s16 *)(v0 + 8) = D_80095A94[*(u16 *)(v0 + 0xA)];
                     *(u16 *)(v0 + 0xC) = 1;
-                    func_80043BFC(1, *(u16 *)(gEventTimer + 0x22));
+                    setRumbleMotor(1, *(u16 *)(gEventTimer + 0x22));
                 }
             }
         }

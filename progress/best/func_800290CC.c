@@ -1,7 +1,7 @@
 s32 func_80028FEC(s32);
 s32 guRandom(void);
-extern s32 D_800919D4;
-extern s32 D_80091A60;
+extern f32 D_800919D4[];
+extern f32 D_80091A60[];
 extern s32 D_80091B10;
 extern s32 D_80091B30;
 extern f64 D_800AB190;
@@ -43,14 +43,13 @@ typedef struct {
 } Tbl;
 
 void func_800290CC(s32 arg0, Obj *arg1) {
+    f32 var_fa0;
+    f32 var_fv1;
     Spb spB8;
     Tbl sp38;
     s32 var_v1;
-    s32 temp_t0;
     s16 cnt;
     s32 v;
-    f32 var_fa0;
-    f32 var_fv1;
     f32 temp_fv1;
     f32 temp_fa0;
 
@@ -80,24 +79,22 @@ void func_800290CC(s32 arg0, Obj *arg1) {
             arg1->cnt = cnt + 1;
         }
         if ((f64) temp_fv1 <= D_800AB1A0 && arg0 < 0x15) {
+            var_v1 = 0;
             if ((f64) temp_fv1 <= D_800AB1A8 || arg0 == 0x14) {
                 var_v1 = 1;
                 arg1->flags |= 0x20;
-            } else {
-                var_v1 = 0;
-                temp_t0 = (s32)(((u32)guRandom() + (u32)D_800E8830) & 2U);
-                if (temp_t0 != 0) {
-                    var_v1 = 1;
-                    arg1->flags |= 0x20;
-                }
+            } else if (((u32)guRandom() + (u32)D_800E8830) & 2U) {
+                var_v1 = 1;
+                arg1->flags |= 0x20;
             }
             if (var_v1 != 0 && (f32) (0x17 - arg0) * D_80162708 < 8.0f) {
                 arg1->cnt = -1;
             }
         }
     }
-    arg1->f4C = ((f32 *) &D_800919D4)[*(s16 *) ((u8 *) gTimerTarget + 0x74)] * var_fa0 * D_80162704;
-    temp_fa0 = ((f32 *) &D_80091A60)[(arg1->kind + (arg1->kind * 7)) + gRaceStage];
+    arg1->f4C = D_800919D4[*(s16 *) ((u8 *) gTimerTarget + 0x74)] * var_fa0 * D_80162704;
+    v = (arg1->kind << 3) + gRaceStage;
+    temp_fa0 = D_80091A60[v];
     arg1->f50 = arg1->f4C * temp_fa0;
     arg1->f5C = arg1->f60 * temp_fa0;
 }

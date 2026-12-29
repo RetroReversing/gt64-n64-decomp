@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80014D78(s16);                         /* extern */
-M2C_UNK func_80015C50();                            /* extern */
+M2C_UNK drawLapTimeRows(s16);                         /* extern */
+M2C_UNK drawFinishBanner();                            /* extern */
 extern s16 gRaceLapCount;
 
 void func_8001A408(void) {
-    func_80015C50();
-    func_80014D78(gRaceLapCount);
+    drawFinishBanner();
+    drawLapTimeRows(gRaceLapCount);
 }

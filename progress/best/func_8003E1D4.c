@@ -20,10 +20,10 @@ extern f32 m2c_fbits;
 
 void buildEventTimerMatrix(void);
 void resetEventTimerState(char *);
-void *func_800015C0(s32, u32, s32);
+void *eventTimerAdd(s32, u32, s32);
 void *getActorSlot(s16);
 void func_80032E7C(void *);
-s32 func_8003D6AC();
+s32 resetSceneGroup();
 extern char D_80093660[];
 extern char D_80093780[];
 extern void *gEventTimer;
@@ -38,7 +38,7 @@ void func_8003E1D4(void) {
 
     temp_v0 = getActorSlot(M2C_FIELD(gEventTimer, s16 *, 0x22));
     M2C_FIELD(temp_v0, s16 *, 0x2D4) = (s16) ((u16) M2C_FIELD(gEventTimer, s16 *, 0x22) - 1);
-    func_8003D6AC(temp_v0);
+    resetSceneGroup(temp_v0);
     sp20 = (s32) M2C_FIELD(gEventTimer, s16 *, 0x74);
     resetEventTimerState((char *)temp_v0);
     M2C_FIELD(gEventTimer, s16 *, 0x74) = (s16) sp20;
@@ -56,5 +56,5 @@ M2C_FIELD(temp_v0, f32 *, 0x3C8) = 0.0f;
     M2C_FIELD(temp_v0, f32 *, 0x3CC) = 0.0f;
     buildEventTimerMatrix();
     func_80032E7C(temp_v0);
-    func_800015C0((s32)func_8003FC80, ((M2C_FIELD(gEventTimer, s32 *, 0x10) * 0x10) & 0xFFF) + 0x1008, 1);
+    eventTimerAdd((s32)func_8003FC80, ((M2C_FIELD(gEventTimer, s32 *, 0x10) * 0x10) & 0xFFF) + 0x1008, 1);
 }

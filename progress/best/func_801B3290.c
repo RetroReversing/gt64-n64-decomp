@@ -21,7 +21,7 @@ typedef struct {
 } SaveState;
 
 extern SaveState *gEventTimer;
-extern u8 D_801CB120[];
+extern u8 gEventRecordTable[];
 extern u8 D_800F1330[];
 s32 osSendMesg(void *, void *, s32);
 void func_801B34B8(void);
@@ -34,7 +34,7 @@ void func_801B3290(void) {
     SaveMessage *message = &gEventTimer->request;
 
     if (message->command == 0) {
-        message->destination = D_801CB120;
+        message->destination = gEventRecordTable;
         message->command = 0xF;
         message->offset = 0;
         message->length = 0x200;

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8000D104(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80042A88();                            /* extern */
+M2C_UNK resetSfxState();                            /* extern */
 extern void *gEventTimer;
 extern s8 D_800E8836;
 extern u16 D_800F1410;
@@ -43,7 +43,7 @@ void func_80010824(void) {
     if ((D_800E8836 == -1) || (M2C_FIELD(gEventTimer, s32 *, 0x120) < 0)) {
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0xFF;
         func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
-        func_80042A88();
+        resetSfxState();
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80010910;
     }
 }

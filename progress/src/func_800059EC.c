@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
-extern s16 D_8015FC0C;
+extern s16 gFadeMode;
 extern M2C_UNK D_801BEE90;
 extern M2C_UNK func_80005A34;
 
 void func_800059EC(void) {
-    D_8015FC0C = 0;
-    func_800015C0(&D_801BEE90, 0x4000, 1);
+    gFadeMode = 0;
+    eventTimerAdd(&D_801BEE90, 0x4000, 1);
     *gEventTimer = &func_80005A34;
 }

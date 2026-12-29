@@ -36,7 +36,7 @@ typedef struct DemoCar {
     u8 pad74[0x34];
 } DemoCar;
 
-void *func_800015C0(Callback, u32, s32);     /* extern */
+void *eventTimerAdd(Callback, u32, s32);     /* extern */
 void func_8002C7B4(s32);                     /* extern */
 void func_8003E1D4(void);                         /* extern */
 s32 sprintf(char *, const char *, ...);                 /* extern */
@@ -56,8 +56,8 @@ void func_800367A8(void);
 void func_80036840(void);
 void func_800368D8(void);
 void func_80036970(void);
-void func_80037680(void);
-void func_80037F1C(void);
+void initEventTimerShadow(void);
+void initTimerCarFromTarget(void);
 
 void func_8002D2FC(void) {
     u32 temp_s0;
@@ -92,13 +92,13 @@ void func_8002D2FC(void) {
     gTimerPathEntries[1].q6C = 1.0f;
     func_8003E1D4();
     temp_s0 = ((gEventTimer->tag * 0x10) & 0xFFFU) + 0x1000;
-    func_800015C0(func_8002C964, temp_s0 + 1, 1);
-    func_800015C0(func_800367A8, temp_s0 + 2, 1);
-    func_800015C0(func_80036840, temp_s0 + 3, 1);
-    func_800015C0(func_80036970, temp_s0 + 4, 1);
-    func_800015C0(func_800368D8, temp_s0 + 5, 1);
-    func_800015C0(func_80037F1C, temp_s0 + 6, 1);
-    func_800015C0(func_80037680, temp_s0 + 7, 1);
-    func_800015C0(func_8001F4BC, temp_s0 + 0xF, 1);
+    eventTimerAdd(func_8002C964, temp_s0 + 1, 1);
+    eventTimerAdd(func_800367A8, temp_s0 + 2, 1);
+    eventTimerAdd(func_80036840, temp_s0 + 3, 1);
+    eventTimerAdd(func_80036970, temp_s0 + 4, 1);
+    eventTimerAdd(func_800368D8, temp_s0 + 5, 1);
+    eventTimerAdd(initTimerCarFromTarget, temp_s0 + 6, 1);
+    eventTimerAdd(initEventTimerShadow, temp_s0 + 7, 1);
+    eventTimerAdd(func_8001F4BC, temp_s0 + 0xF, 1);
     gEventTimer->update = func_8002D698;
 }

@@ -1,5 +1,5 @@
 extern void func_8000BFFC(void);
-extern void func_8000DEA8(s32);
+extern void eventTimerUpdateSprite(s32);
 extern void *gEventTimer;
 extern void func_800103F0(void);
 
@@ -14,6 +14,6 @@ void func_80010388(void) {
         var_v0 = 0xFF;
     }
     *((u8 *)gEventTimer + 0x84) = (u8)var_v0;
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

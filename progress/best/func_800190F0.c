@@ -12,17 +12,17 @@ typedef struct {
 extern SceneState *gEventTimer;
 extern SceneState *gTimerTarget;
 extern s16 gTimerCompletedMask;
-s32 func_80018BB0(void);
+s32 eventTimerCountdownDone(void);
 void func_8001901C(s16 *);
 void eventTimerTickRow(s16);
-void func_80014D78(s16);
+void drawLapTimeRows(s16);
 void func_8002B1B4(void);
 void func_80018E98(void);
-void func_80018D38(void);
+void eventTimerUpdate(void);
 
 void func_800190F0(void) {
     SceneState *p;
-    if (func_80018BB0() != 0) {
+    if (eventTimerCountdownDone() != 0) {
         gTimerTarget->unk18 = func_8002B1B4;
         gTimerCompletedMask |= 0x4000;
         func_8001901C(&gTimerCompletedMask);
@@ -30,8 +30,8 @@ void func_800190F0(void) {
         p->callback = func_80018E98;
     } else if ((gTimerCompletedMask >> (gEventTimer->index - 1)) & 1) {
         func_8001901C(&gTimerCompletedMask);
-        gEventTimer->callback = func_80018D38;
+        gEventTimer->callback = eventTimerUpdate;
     }
     eventTimerTickRow(gEventTimer->progress);
-    func_80014D78(gEventTimer->progress + 1);
+    drawLapTimeRows(gEventTimer->progress + 1);
 }

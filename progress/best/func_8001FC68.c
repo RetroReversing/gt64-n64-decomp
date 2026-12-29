@@ -46,12 +46,12 @@ extern u16 D_800E8872;
 extern f64 D_800AAD78;
 extern f64 D_800AAD80;
 
-void *func_800015C0(SceneCallback, u32, s32);
+void *eventTimerAdd(SceneCallback, u32, s32);
 void func_8001FEC4(void);
 void func_8001FFF0(void);
 void func_8001FE34(void);
 void func_8001E7A4(SceneState *);
-CameraView *func_8000B8F0(CameraConfig *);
+CameraView *buildCameraOutput(CameraConfig *);
 void *func_80015504(void);
 
 void func_8001FC68(void) {
@@ -60,18 +60,18 @@ void func_8001FC68(void) {
     CameraView *view;
     const s16 *mode_table;
     const s8 *event_table;
-    u16 scene;
     s16 index;
     s8 event;
+    u16 mode;
 
     owner = gEventTimer;
     subject.child = owner->child;
     gTimerTarget = subject.child;
-    scene = D_800E8872;
+    mode_table = D_8008F144[D_800E8872];
+    event_table = D_8008F164[D_800E8872];
     index = owner->sequence;
-    mode_table = D_8008F144[scene];
-    event_table = D_8008F164[scene];
-    if (subject.child->mode == mode_table[index]) {
+    mode = subject.child->mode;
+    if (mode == mode_table[index]) {
         owner->sequence = index + 1;
         event = event_table[index];
         subject.config = owner->config;
@@ -81,13 +81,13 @@ void func_8001FC68(void) {
                 subject.config->z = gTimerTarget->z;
                 subject.config->y = gTimerTarget->y;
             }
-            func_800015C0(func_8001FEC4, 0xF000, 1);
-            func_800015C0(func_8001FFF0, 0xF001, 1);
+            eventTimerAdd(func_8001FEC4, 0xF000, 1);
+            eventTimerAdd(func_8001FFF0, 0xF001, 1);
         } else {
             D_800E8836 = -1;
             gEventTimer->update = func_8001FE34;
         }
-        view = func_8000B8F0(subject.config);
+        view = buildCameraOutput(subject.config);
         gEventTimer->heading = (f32)((f64)view->heading + D_800AAD78);
         gEventTimer->elevation = (f32)(360.0 - (f64)view->elevation);
     } else {

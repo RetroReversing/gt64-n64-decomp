@@ -8,7 +8,7 @@ extern u8 D_801CAE98[];
 extern u8 D_801CAEA4[];
 extern u8 D_801CAEB8[];
 extern u8 D_801CAEC0[];
-void func_801B8678(void);
+void eventTimerDrawHud(void);
 void formatRaceTime(s32, void *);
 void sprintf();
 
@@ -28,5 +28,5 @@ void func_801B8560(void) {
         sprintf(gEventTimer + 0x160, D_801CAEC0);
         break;
     }
-    *(void (**)(void))gEventTimer = func_801B8678;
+    *(void (**)(void))gEventTimer = eventTimerDrawHud;
 }

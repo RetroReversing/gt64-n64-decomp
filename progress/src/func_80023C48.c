@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 s32 queueDrawRecord();
 extern u16 gTextLanguage;
 extern char gEventLabelTable[];
-extern u16 D_800DB24A;
+extern u16 gEventTimerStep;
 extern void *gEventTimer;
 extern s16 gTimerCompletedMask;
 extern void *gTimerTarget;
@@ -26,7 +26,7 @@ void func_80023C48(void) {
     void *temp_t0;
     void *temp_v0;
 
-    M2C_FIELD(gEventTimer, s32 *, 0x1C) -= D_800DB24A;
+    M2C_FIELD(gEventTimer, s32 *, 0x1C) -= gEventTimerStep;
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
         gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
         gTimerCompletedMask |= M2C_FIELD(gTimerTarget, u16 *, 0x22);

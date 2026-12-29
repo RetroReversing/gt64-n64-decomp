@@ -6,7 +6,7 @@ extern u8 *gTimerTarget;
 extern u16 D_8015FD74;
 void eventTimerFree(void);
 void func_80021E80(void);
-void func_8000E04C(void *);
+void loadEventTimerLabel(void *);
 int sprintf(char *, const char *, ...);
 void func_80021F84(void) {
     Table local;
@@ -14,7 +14,7 @@ void func_80021F84(void) {
         local = D_8008F24C;
         sprintf((char *)gEventTimer + 0x26, "ENEMY MARK");
         gTimerTarget = *(u8 **)(gEventTimer + 0xc);
-        func_8000E04C(D_8008F224);
+        loadEventTimerLabel(D_8008F224);
         *(u16 *)(gEventTimer + 0x76) = local.values[*(s16 *)(gTimerTarget + 0x74)];
         gEventTimer[0x118] |= 0x80;
         *(void (**)(void))gEventTimer = func_80021E80;

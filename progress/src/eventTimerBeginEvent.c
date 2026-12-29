@@ -1,0 +1,51 @@
+typedef struct Vehicle Vehicle;
+typedef struct SceneObject {
+    void (*update)(void);
+} SceneObject;
+
+SceneObject *eventTimerAdd(void (*)(void), u32, s32);
+void startScreenFade(s32, s32, s32, s32);
+void eventTimerSetPhaseList(s32);
+s32 func_80025530(void);
+void eventTimerSelectTrack(s32);
+s32 eventTimerLoadAssetSet(s16);
+s32 eventTimerStartMusic(s16);
+void eventTimerWaitForFadeStart(void);
+void initEndDemoCar(void);
+void updateEventTimers(void);
+
+extern SceneObject *gEventTimer;
+extern s8 D_800E8837;
+extern u16 D_800E8868;
+extern s16 D_800F1450[4];
+extern s16 gTimerCompletedMask, D_8015FC32, D_8015FC38, D_8015FC3A;
+extern s16 gRaceStage, D_8015FD62, gEventPhase;
+extern Vehicle *gEventTimers[8];
+
+/* Resets the event timer state, loads the track and assets, starts music and a fade, then hands control to eventTimerWaitForFadeStart. */ void eventTimerBeginEvent(void)
+{
+    s32 slot;
+
+    D_8015FC38 = -1;
+    D_8015FC3A = 1;
+    D_800F1450[0] = 0;
+    D_800F1450[1] = 0;
+    for (slot = 0; slot < 8; slot++) {
+        gEventTimers[slot] = 0;
+    }
+    eventTimerSelectTrack(D_800E8868 - 1);
+    gRaceStage = 0;
+    D_8015FD62 = 0;
+    gEventPhase = 0;
+    eventTimerSetPhaseList((D_800E8868 - 1) >> 1);
+    D_8015FC32 = 0;
+    func_80025530();
+    gTimerCompletedMask = 0;
+    eventTimerAdd(initEndDemoCar, 0x1010, 1);
+    eventTimerAdd(updateEventTimers, 0x101F, 1);
+    D_800E8837 = 1;
+    eventTimerLoadAssetSet(6);
+    eventTimerStartMusic(1);
+    startScreenFade(0xFF, 0xFF, 0xFF, 0xFF);
+    gEventTimer->update = eventTimerWaitForFadeStart;
+}

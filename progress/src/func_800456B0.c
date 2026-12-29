@@ -1,4 +1,4 @@
-extern s32 *D_8019C6AC;
+extern s32 *gAudioKeyRanks;
 extern s32 gAudioNumVoices;
 extern u8 *gAudioChannels;
 
@@ -13,7 +13,7 @@ s32 func_800456B0(s32 arg0) {
     s32 var_v1;
     u8 *var_s0;
 
-    temp_t0 = D_8019C6AC[arg0];
+    temp_t0 = gAudioKeyRanks[arg0];
     var_s0 = gAudioChannels;
     var_v1 = 0;
     var_a1 = temp_t0 + 1;

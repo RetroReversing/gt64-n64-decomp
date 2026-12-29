@@ -3,7 +3,7 @@ typedef struct { void (*unk0)(void); u8 pad4[0x81]; u8 unk85; u8 pad86[0x9A]; s1
 extern S *gEventTimer;
 void func_80043260(s32 arg0);
 void func_800423F0(void);
-void func_80042A88(void);
+void resetSfxState(void);
 
 void func_801BF214(void);
 extern signed char D_800E8835;
@@ -15,7 +15,7 @@ void func_801BF180(void) {
     var_s0 = gEventTimer->unk85 - 5;
     if (var_s0 <= 0) {
         var_s0 = 0;
-        func_80042A88();
+        resetSfxState();
         func_800423F0();
 
         D_800E8835 = -8;

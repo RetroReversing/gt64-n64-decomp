@@ -27,12 +27,12 @@ void func_80032178(void *arg0, void *arg1);
 void buildEventTimerMatrix(void);
 void func_80036310(u8 *arg0);
 void resetEventTimerState(char *arg0);
-M2C_UNK func_800015C0(M2C_UNK *, s32, M2C_UNK);     /* extern */
-M2C_UNK func_8002FAB4(void *, void *, M2C_UNK, f64, f32, f32); /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK *, s32, M2C_UNK);     /* extern */
+M2C_UNK headingToVector(void *, void *, M2C_UNK, f64, f32, f32); /* extern */
 void *getActorSlot(s16); /* matched callee */
 void func_80032E7C(void *); /* matched callee */
-M2C_UNK func_8003CABC(s8 *, M2C_UNK, u16 *, s16 *); /* extern */
-M2C_UNK func_8003D6AC(s8 *, u16);                   /* extern */
+M2C_UNK resetPositionState(s8 *, M2C_UNK, u16 *, s16 *); /* extern */
+M2C_UNK resetSceneGroup(s8 *, u16);                   /* extern */
 M2C_UNK func_80042BAC(s16, s16);                    /* extern */
 M2C_UNK func_800435D4(s16);                         /* extern */
 M2C_UNK func_8004464C(s16);                         /* extern */
@@ -41,9 +41,9 @@ extern M2C_UNK func_800367A8;
 extern M2C_UNK func_80036840;
 extern M2C_UNK func_800368D8;
 extern M2C_UNK func_80036970;
-extern M2C_UNK func_80037680;
+extern M2C_UNK initEventTimerShadow;
 extern M2C_UNK func_80037950;
-extern M2C_UNK func_80037F1C;
+extern M2C_UNK initTimerCarFromTarget;
 extern M2C_UNK func_8003FC80;
 extern M2C_UNK func_80044138;
 
@@ -75,7 +75,7 @@ void func_8003DCA8(void) {
     sp3C = temp_t1;
     sp40 = temp_t0;
     sp3A = temp_t8;
-    func_8003D6AC(temp_v0, temp_a1);
+    resetSceneGroup(temp_v0, temp_a1);
     resetEventTimerState(temp_v0);
 
     if (sp3A == 0) {
@@ -110,7 +110,7 @@ void func_8003DCA8(void) {
     sp3C = temp_t1;
     sp40 = temp_t0;
     sp28 = temp_a2;
-    func_8003CABC(temp_v0, 0, temp_a2, &gEventType);
+    resetPositionState(temp_v0, 0, temp_a2, &gEventType);
     func_80032178(temp_v0, sp28);
     M2C_FIELD(temp_v0, f64 *, 0x3B8) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
     M2C_FIELD(temp_v0, f32 *, 0x3C8) = 0.0f;
@@ -120,12 +120,12 @@ void func_8003DCA8(void) {
     M2C_FIELD(temp_t0, f64 *, 0x48) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
     M2C_FIELD(temp_t1, f64 *, 0x40) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
     M2C_FIELD(temp_t1, f64 *, 0x48) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
-    func_8002FAB4(temp_t0 + 0x78, temp_t0 + 0x88, 0.0, (f64) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), f32 *, 0x20), 0.0, M2C_BITWISE(f32, (f64) M2C_FIELD(gEventTimer, f32 *, 0x64)));
+    headingToVector(temp_t0 + 0x78, temp_t0 + 0x88, 0.0, (f64) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), f32 *, 0x20), 0.0, M2C_BITWISE(f32, (f64) M2C_FIELD(gEventTimer, f32 *, 0x64)));
     M2C_FIELD(temp_t0, f64 *, 0x78) = (f64) (M2C_FIELD(temp_t0, f64 *, 0x78) + M2C_FIELD(gEventTimer, f64 *, 0x40));
     M2C_FIELD(temp_t0, f32 *, 0x80) = (f64) (M2C_BITWISE(f64, M2C_FIELD(temp_t0, f32 *, 0x80)) + M2C_FIELD(gEventTimer, f64 *, 0x48));
     M2C_FIELD(temp_t0, f32 *, 0x88) = (f64) (M2C_BITWISE(f64, M2C_FIELD(temp_t0, f32 *, 0x8C)) + M2C_FIELD(gEventTimer, f64 *, 0x50));
     M2C_FIELD(temp_t0, f64 *, 0x18) = (f64) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), f32 *, 0xC);
-    func_8002FAB4(temp_t1 + 0x78, temp_t1 + 0x88, 0.0, (f64) -M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), f32 *, 0x24), 0.0, M2C_BITWISE(f32, (f64) M2C_FIELD(gEventTimer, f32 *, 0x64)));
+    headingToVector(temp_t1 + 0x78, temp_t1 + 0x88, 0.0, (f64) -M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), f32 *, 0x24), 0.0, M2C_BITWISE(f32, (f64) M2C_FIELD(gEventTimer, f32 *, 0x64)));
     M2C_FIELD(temp_t1, f64 *, 0x78) = (f64) (M2C_FIELD(temp_t1, f64 *, 0x78) + M2C_FIELD(gEventTimer, f64 *, 0x40));
     M2C_FIELD(temp_t1, f32 *, 0x80) = (f64) (M2C_BITWISE(f64, M2C_FIELD(temp_t1, f32 *, 0x80)) + M2C_FIELD(gEventTimer, f64 *, 0x48));
     M2C_FIELD(temp_t1, f32 *, 0x88) = (f64) (M2C_BITWISE(f64, M2C_FIELD(temp_t1, f32 *, 0x88)) + M2C_FIELD(gEventTimer, f64 *, 0x50));
@@ -139,13 +139,13 @@ void func_8003DCA8(void) {
     func_800435D4((s16) sp28);
     func_8004464C((s16) sp28);
     temp_s0 = ((M2C_FIELD(gEventTimer, s32 *, 0x10) * 0x10) & 0xFFF) + 0x1000;
-    func_800015C0(&func_80037950, temp_s0 + 1, 1);
-    func_800015C0(&func_800367A8, temp_s0 + 2, 1);
-    func_800015C0(&func_80036840, temp_s0 + 3, 1);
-    func_800015C0(&func_80036970, temp_s0 + 4, 1);
-    func_800015C0(&func_800368D8, temp_s0 + 5, 1);
-    func_800015C0(&func_80037F1C, temp_s0 + 6, 1);
-    func_800015C0(&func_80037680, temp_s0 + 7, 1);
-    func_800015C0(&func_8003FC80, temp_s0 + 8, 1);
-    func_800015C0(&func_80044138, temp_s0 + 9, 1);
+    eventTimerAdd(&func_80037950, temp_s0 + 1, 1);
+    eventTimerAdd(&func_800367A8, temp_s0 + 2, 1);
+    eventTimerAdd(&func_80036840, temp_s0 + 3, 1);
+    eventTimerAdd(&func_80036970, temp_s0 + 4, 1);
+    eventTimerAdd(&func_800368D8, temp_s0 + 5, 1);
+    eventTimerAdd(&initTimerCarFromTarget, temp_s0 + 6, 1);
+    eventTimerAdd(&initEventTimerShadow, temp_s0 + 7, 1);
+    eventTimerAdd(&func_8003FC80, temp_s0 + 8, 1);
+    eventTimerAdd(&func_80044138, temp_s0 + 9, 1);
 }

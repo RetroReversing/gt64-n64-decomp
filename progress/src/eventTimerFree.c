@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern void *gEventTimer;
-extern void *D_800E85D8;
+extern void *gEventTimerPool;
 extern M2C_UNK D_800E87D4;
 extern void **D_800E87DC;
 extern u16 D_800E87E0;
@@ -37,7 +37,7 @@ void eventTimerFree(void) {
     D_800E8800 = temp_v0;
     D_800E87FC = temp_a0;
     if ((u32) &D_800E87D4 < (u32) D_800E87DC) {
-        D_800E87DC = &D_800E85D8;
+        D_800E87DC = &gEventTimerPool;
     }
     D_800E87E0 -= 1;
 }

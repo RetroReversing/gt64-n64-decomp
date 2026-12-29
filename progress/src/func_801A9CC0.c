@@ -16,16 +16,16 @@ typedef struct Options {
     s16 flags;
 } Options;
 
-extern Options D_80162CA0;
+extern Options gEventMenuSel;
 extern s16 D_80162CE0;
 extern MenuGraphics D_801C0528;
 extern MenuState *gEventTimer;
 
 void func_801A2610(s32, u8);
 s32 pollEventMenuInput(s32);
-MenuTask *func_800015C0(void (*)(void), s32, s32);
-void func_801AA924(void);
-void func_801AAA74(void);
+MenuTask *eventTimerAdd(void (*)(void), s32, s32);
+void startEventSpritePhase2(void);
+void startEventSpritePhase(void);
 void func_801A9DB8(void);
 void func_801A9A84(void);
 
@@ -37,14 +37,14 @@ void func_801A9CC0(void) {
     result = pollEventMenuInput(0);
     if (result > 0) {
         gEventTimer->graphics = &D_801C0528;
-        D_80162CA0.flags &= 0xFFEF;
-        func_800015C0(func_801AA924, 0x4B81, 1);
-        func_800015C0(func_801AAA74, 0x4B82, 1);
+        gEventMenuSel.flags &= 0xFFEF;
+        eventTimerAdd(startEventSpritePhase2, 0x4B81, 1);
+        eventTimerAdd(startEventSpritePhase, 0x4B82, 1);
         gEventTimer->active = 1;
         gEventTimer->update = func_801A9DB8;
     } else if (result < 0) {
-        D_80162CA0.flags |= 0x10;
-        D_80162CA0.flags &= 0xFFFE;
+        gEventMenuSel.flags |= 0x10;
+        gEventMenuSel.flags &= 0xFFFE;
     }
     func_801A9A84();
 }

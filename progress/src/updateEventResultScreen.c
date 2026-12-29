@@ -25,11 +25,11 @@ extern ScoreScene *gTimerTarget;
 extern s16 gTimerCompletedMask;
 extern u32 carTimes;
 
-s16 func_80014524(s32);
-void *func_800015C0(s32, u32, s32);
+s16 updateLapCounter(s32);
+void *eventTimerAdd(s32, u32, s32);
 void hudUpdateRaceTimeRow(s16);
 s32 updateEventCamera(void);
-void func_80015940(void);
+void eventTimerResetRaceState(void);
 void formatRaceTime(s32, s32);
 void queueTextDraw(const char *, s32, s32, u16, s16);
 s16 sfxStart(s16, s16, s16);
@@ -38,16 +38,16 @@ s32 func_80044734(u16, s16);
 void func_800227E4(void);
 void func_80018B90(void);
 
-void updateEventResultScreen(void) {
-    s32 result;
-    u32 *times;
+/* Per-frame update for the event result screen: shows the best time for the finished car, or on the next press starts the completion animation and marks the course as done. */ void updateEventResultScreen(void) {
+    s32 slot;
+    u32 *scoreEntry;
 
     gTimerTarget = gEventTimer->child;
-    result = func_80014524(1);
-    if (result >= 0) {
-        times = &gEventTimer->score_table[result & 0x1F];
-        carTimes = *times / 10U;
-        func_800015C0((s32)func_800227E4, 0x1801, 1);
+    slot = updateLapCounter(1);
+    if (slot >= 0) {
+        scoreEntry = &gEventTimer->score_table[slot & 0x1F];
+        carTimes = *scoreEntry / 10U;
+        eventTimerAdd((s32)func_800227E4, 0x1801, 1);
     }
     if (gEventTimer->pending > 0) {
         s32 index;
@@ -61,7 +61,7 @@ void updateEventResultScreen(void) {
         index = gEventTimer->index - 1;
         func_800434D8((s16)index);
         func_80044734(1, (s16)index);
-        func_80015940();
+        eventTimerResetRaceState();
         sfxStart(4, 0xB, 0x80);
         gEventTimer->callback = func_80018B90;
     } else {

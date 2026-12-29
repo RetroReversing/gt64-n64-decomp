@@ -20,7 +20,7 @@ typedef struct {
 extern Parent *gEventTimer;
 extern Child *gTimerTarget;
 extern s16 D_80162CAE;
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
 void func_801A7BDC(void) {
@@ -37,7 +37,7 @@ void func_801A7BDC(void) {
         gEventTimer->current = *entry;
         gEventTimer->flags |= 0x80;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }
 

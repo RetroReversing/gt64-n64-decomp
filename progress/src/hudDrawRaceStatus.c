@@ -8,7 +8,7 @@ void func_80015728(void);
 void formatRaceTime(s32, s32);
 void queueTextDraw(const char *, s32, s32, u16, s16);
 void queueDrawRecord(s32, s32, s32, u16, s16);
-void func_80014660(s16);
+void tickEventTimerLines(s16);
 void updateRacePosition(s32, s32);
 int sprintf(char *, const char *, ...);
 extern char D_800AA954[], D_800AA958[], D_800AA95C[], D_800AA960[], D_800AA968[], D_800AA970[], D_800AA978[], D_800AA980[], D_800AA988[];
@@ -64,7 +64,7 @@ s32 hudDrawRaceStatus(void) {
         if (lapOrColor < 0) {
             lapOrColor = 0;
         }
-        func_80014660(-1);
+        tickEventTimerLines(-1);
         switch (gTextLanguage) {
         case 0:
             sprintf(text, D_800AA960, lapOrColor + 1);

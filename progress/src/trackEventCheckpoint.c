@@ -67,7 +67,7 @@ extern f64 D_800AADF0;
 extern f64 D_800AADF8;
 extern f64 D_800AAE00;
 extern f64 D_800AAE08;
-extern u16 D_800DB24A;
+extern u16 gEventTimerStep;
 extern u16 D_800E886E;
 extern s16 gTimerCompletedMask;
 
@@ -163,7 +163,7 @@ void trackEventCheckpoint(void) {
         }
         if (gTimerCompletedMask & gEventTimer->unk22) {
             queueDrawRecord(gEventLabelTable[gTextLanguage + 0x192].unk0, gEventLabelTable[gTextLanguage + 0x192].unk4, (s32) gEventTimer->unk48, 6, 4);
-            gEventTimer->unk1C -= D_800DB24A;
+            gEventTimer->unk1C -= gEventTimerStep;
             if (gEventTimer->unk1C <= 0) {
                 gEventTimer->unk1C = 0x2710;
                 sfxStart(4, 0x28, 0x80);

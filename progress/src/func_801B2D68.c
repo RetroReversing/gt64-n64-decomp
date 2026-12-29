@@ -18,7 +18,7 @@ typedef struct MenuTask2D68 {
 extern MenuTask2D68 *gEventTimer;
 extern MenuTask2D68 *gTimerTarget;
 extern u8 D_801C143C[];
-void func_8000E04C(void *);
+void loadEventTimerLabel(void *);
 void func_801B2DF0(void);
 
 void func_801B2D68(void) {
@@ -26,7 +26,7 @@ void func_801B2D68(void) {
 
     gTimerTarget = gEventTimer->child;
     input = &gTimerTarget->input;
-    func_8000E04C(D_801C143C);
+    loadEventTimerLabel(D_801C143C);
     gEventTimer->label = input->input + 0x15D;
     gEventTimer->flags |= 0x80;
     gEventTimer->callback = func_801B2DF0;

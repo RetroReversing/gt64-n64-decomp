@@ -17,17 +17,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000E04C(void *); /* matched callee */
+void loadEventTimerLabel(void *); /* matched callee */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern M2C_UNK D_8008F194;
 extern u8 *gEventTimer;
 extern void *gTimerTarget;
-extern M2C_UNK func_80020938;
+extern M2C_UNK updateEventTimerAngle;
 
 void func_80020830(void) {
     sprintf(gEventTimer + 0x26, "Rev Meter");
     gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
-    func_8000E04C(&D_8008F194);
+    loadEventTimerLabel(&D_8008F194);
     M2C_FIELD(gEventTimer, f64 *, 0x50) = M2C_FIELD(gTimerTarget, f64 *, 0x50);
 
     M2C_FIELD(gEventTimer, u16 *, 0x80) += M2C_FIELD(gTimerTarget, u16 *, 0x80);
@@ -36,5 +36,5 @@ void func_80020830(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x86;
     M2C_FIELD(gEventTimer, u8 *, 0x118) |= 0x80;
     M2C_FIELD(gEventTimer, f32 *, 0x120) = 0.0f;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80020938;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerAngle;
 }

@@ -26,7 +26,7 @@ extern MenuEntry D_8015FD98[];
 extern MenuState *gEventTimer;
 extern u16 D_800E8868;
 void updateEventStandings(void);
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void func_8000BFFC(void);
 
 void func_801B1708(void) {
@@ -65,6 +65,6 @@ void func_801B1708(void) {
     state->tail = 0;
     state = gEventTimer;
     state->callback = updateEventStandings;
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

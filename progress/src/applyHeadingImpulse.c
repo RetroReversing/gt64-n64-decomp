@@ -4,13 +4,16 @@ typedef struct SceneState {
     f32 longitudinal;
 } SceneState;
 
-void func_8002FAB4(f64 *, f64 *, f64, f64);
+void headingToVector(f64 *, f64 *, f64, f64);
 
+// Turns a heading impulse (magnitude at an angle in degrees) into lateral and
+// longitudinal components, then pushes each stored speed toward that impulse,
+// never past it.
 void applyHeadingImpulse(SceneState *state, f32 magnitude, f32 angle) {
     f64 lateralDelta;
     f64 longitudinalDelta;
 
-    func_8002FAB4(&lateralDelta, &longitudinalDelta, (f64)magnitude, (f64)angle);
+    headingToVector(&lateralDelta, &longitudinalDelta, (f64)magnitude, (f64)angle);
 
     if (state->lateral >= 0.0f) {
         if (lateralDelta < 0.0) {

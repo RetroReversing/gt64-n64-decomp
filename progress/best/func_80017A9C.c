@@ -26,10 +26,10 @@ extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern u8 D_801626F2;
 extern float D_801626F4;
-M2C_UNK func_800015C0(s32 *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK eventTimerAdd(s32 *, M2C_UNK, M2C_UNK); /* extern */
 void queueTextDraw(const char *, s32, s32, u16, s16);
-M2C_UNK func_80014524(M2C_UNK);                     /* extern */
-void func_80014660(s16);                         /* extern */
+M2C_UNK updateLapCounter(M2C_UNK);                     /* extern */
+void tickEventTimerLines(s16);                         /* extern */
 void updateRacePosition(s32, s32);                    /* extern */
 M2C_UNK tickEventCameraOrbit();                            /* extern */
 s32 guRandom();                                     /* extern */
@@ -47,7 +47,7 @@ void func_80017A9C(void) {
 
     sp3C = D_8008EE34;
     gTimerTarget = (s32) gEventTimer->fC;
-    func_80014524(0);
+    updateLapCounter(0);
     if (M2C_FIELD(gEventTimer, s16 *, 0x150) < 0) {
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) ((u32) M2C_FIELD(gEventTimer, s32 *, 0x1C) + 1U);
         temp_v0 = (u32)gEventLabelTable +
@@ -60,11 +60,11 @@ void func_80017A9C(void) {
         gTimerCompletedMask |= 1;
         carTimes[M2C_FIELD(gEventTimer, u16 *, 0x22) - 1] = (s32) (((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10) & 0xFFFFFF);
         carTimes[M2C_FIELD(gEventTimer, u16 *, 0x22) - 1] = (s32) ((u32) gRaceLapCount << 0x18);
-        func_800015C0(&func_800239A4, 0x1801, 1);
+        eventTimerAdd(&func_800239A4, 0x1801, 1);
         *(void (**)(void))gEventTimer = func_80017D5C;
     }
     if (gTimerCompletedMask & 0xFFF) {
-        func_80014660(M2C_FIELD(gEventTimer, s16 *, 0x150));
+        tickEventTimerLines(M2C_FIELD(gEventTimer, s16 *, 0x150));
     }
     updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(gTimerTarget, u16 *, 0x16A));
     tickEventCameraOrbit();

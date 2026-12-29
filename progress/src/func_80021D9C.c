@@ -1,14 +1,14 @@
 s32 queueDrawRecord();
 extern u16 gTextLanguage;
 extern char gEventLabelTable[];
-extern u16 D_800DB24A;
+extern u16 gEventTimerStep;
 extern u8 *gEventTimer;
 extern s32 func_80021CD8;
 
 void func_80021D9C(void) {
     s32 v1;
 
-    *(s32 *)(gEventTimer + 0x1C) -= D_800DB24A;
+    *(s32 *)(gEventTimer + 0x1C) -= gEventTimerStep;
     v1 = *(s32 *)(gEventTimer + 0x1C);
     if (v1 <= 0) {
         *(s32 *)(gEventTimer + 0x1C) = 0;

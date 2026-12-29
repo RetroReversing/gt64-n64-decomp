@@ -16,20 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80014524(M2C_UNK);                     /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK updateLapCounter(M2C_UNK);                     /* extern */
 M2C_UNK updateEventCamera();                            /* extern */
 extern void *gEventTimer;
 extern s32 gTimerTarget;
-extern M2C_UNK func_80019D04;
+extern M2C_UNK updateEventTimerFrame;
 extern M2C_UNK func_800239A4;
 
 void func_80019C90(void) {
     gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
-    func_80014524(0);
+    updateLapCounter(0);
     if (M2C_FIELD(gEventTimer, s16 *, 0x150) >= 0) {
-        func_800015C0(&func_800239A4, 0x1801, 1);
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80019D04;
+        eventTimerAdd(&func_800239A4, 0x1801, 1);
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerFrame;
     }
     updateEventCamera();
 }

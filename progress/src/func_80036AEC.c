@@ -24,9 +24,9 @@ typedef struct RenderParent {
 extern RenderParent *gEventTimer;
 extern RenderChild *gTimerTarget;
 void recordEventTimerEntry();
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 f32 func_800363B0(f32, f32);
-void func_80036404(void);
+void updateEventTimerPose(void);
 void func_8003654C(void);
 
 void func_80036AEC(void) {
@@ -36,13 +36,13 @@ void func_80036AEC(void) {
     transform = &gEventTimer->transform;
     if (!(gTimerTarget->update_flags & 0x30)) {
         transform->value = func_800363B0(transform->value, gTimerTarget->vector_component);
-        func_80036404();
+        updateEventTimerPose();
         func_8003654C();
         if (gTimerTarget->display_flags & 0x40) {
-            func_8000DEA8(0);
+            eventTimerUpdateSprite(0);
             recordEventTimerEntry(((u16)(~gTimerTarget->mode)) & 3);
         } else {
-            func_8000DEA8(0);
+            eventTimerUpdateSprite(0);
             recordEventTimerEntry(3);
         }
     }

@@ -6,7 +6,7 @@ extern Tbl801C16D4 D_801C1714;
 extern s32 D_801C1670[];
 extern u16 D_800E8868;
 extern s32 carTimes[];
-extern u16 D_800E8858[];
+extern u16 gEventSlotIds[];
 extern s16 D_8015FC3A;
 extern u16 gEventPhase;
 extern f32 D_800919D4[];
@@ -36,7 +36,7 @@ else {
         }
         factor *= D_80091A48[D_8015FC3A];
         if (factor != 0.0f) {
-            factor *= D_800919D4[D_800E8858[i]];
+            factor *= D_800919D4[gEventSlotIds[i]];
             if (gEventPhase == 7) {
                 factor *= slowFactor;
             }

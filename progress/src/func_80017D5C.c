@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 updateEventCamera(void); /* matched callee */
-s32 func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_800153C0(M2C_UNK);                     /* extern */
-s32 func_8001653C(void);                       /* extern */
+s32 eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
+M2C_UNK drawFuelRemainingHud(M2C_UNK);                     /* extern */
+s32 eventTimerCheckpointHit(void);                       /* extern */
 s32 func_800173EC();                                /* extern */
 M2C_UNK func_800434D8(s16);                    /* extern */
 M2C_UNK func_80044734(M2C_UNK, s32);                /* extern */
@@ -29,7 +29,7 @@ extern void *gTimerTarget;
 extern s16 gRaceLapCount;
 extern s16 D_8015FD18;
 extern M2C_UNK startEventTimerDisplay;
-extern M2C_UNK func_80017E78;
+extern M2C_UNK updateEventRankState;
 extern M2C_UNK func_800182B8;
 extern M2C_UNK func_80018408;
 
@@ -39,14 +39,14 @@ void func_80017D5C(void) {
     updateEventCamera();
     M2C_FIELD(gEventTimer, u16 *, 0x15A) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
     if (func_800173EC() != 0) {
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80017E78;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventRankState;
     }
  else if (D_8015FD18 < 0) {
-        if (func_800015C0(&startEventTimerDisplay, 0xFFF0, 1) != 0) {
+        if (eventTimerAdd(&startEventTimerDisplay, 0xFFF0, 1) != 0) {
             M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_800182B8;
         }
     }
- else if (func_8001653C() != 0) {
+ else if (eventTimerCheckpointHit() != 0) {
         s32 index;
         index = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
         func_800434D8(index);
@@ -54,6 +54,6 @@ void func_80017D5C(void) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80018408;
     }
     if (gRaceLapCount == 0x18) {
-        func_800153C0(0xC8);
+        drawFuelRemainingHud(0xC8);
     }
 }

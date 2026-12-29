@@ -3,7 +3,7 @@ typedef s32 M2C_UNK;
 void guRotate(s32, f32, f32, f32, f32);
 s32 guMtxCatL();
 s32 guMtxXFML(s32 *, f32, f32, f32, f32 *, f32 *, f32 *);
-extern char D_80164DA0[];
+extern char gEventRecords[];
 
 /* Works out two points above object arg1 (its position plus its rotated
  * offsets) and writes them into arg0; the object's stride is 0xA8 bytes. */
@@ -22,7 +22,7 @@ void updateObjectTopPoints(void *arg0, u16 arg1) {
     f32 sp40;
     void *obj;
 
-    obj = (arg1 * 0xA8) + D_80164DA0;
+    obj = (arg1 * 0xA8) + gEventRecords;
     guRotate((s32) mtxYaw, (f32) M2C_FIELD(obj, f64 *, 0x28), 0.0f, 1.0f, 0.0f);
     guRotate((s32) mtxPitch, (f32) M2C_FIELD(obj, f64 *, 0x60), 1.0f, 0.0f, 0.0f);
     guRotate((s32) mtxYaw2, (f32) M2C_FIELD(obj, f64 *, 0x68), 0.0f, 1.0f, 0.0f);

@@ -46,11 +46,11 @@ typedef union { s32 m[4][4]; long long align; } Mtx;
 void guRotate(Mtx *, f32, f32, f32, f32);
 f32 sinRadians(f32);
 f32 cosRadians(f32);
-f32 func_8000C25C(f64, f64);
+f32 atan2Degrees(f64, f64);
 f32 func_80050070(f32);
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 
-extern TrackInfo *D_80162754;
+extern TrackInfo *gTrackPath;
 extern CarState *gEventTimer;
 
 u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
@@ -68,7 +68,7 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
     f32 scale;
     Mtx mtx;
 
-    seg = D_80162754->segs;
+    seg = gTrackPath->segs;
     while (arg0->segIdx < seg->min || seg->max < arg0->segIdx) {
         seg++;
     }
@@ -79,7 +79,7 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             sp12C = (f32)(seg->flags & 0x7F) / 100.0;
             dx = arg0->x - seg->x * 2;
             dz = arg0->z - seg->z * 2;
-            angle = func_8000C25C(dx, dz);
+            angle = atan2Degrees(dx, dz);
             dist = func_80050070(dx * dx + dz * dz);
             if (dist != 0.0f) {
                 scale = dist * sp12C;
@@ -100,7 +100,7 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
         ly = arg0->y + sp130;
         lz = arg0->z;
     } else {
-        ext = &D_80162754->extras[-1 - seg->flags];
+        ext = &gTrackPath->extras[-1 - seg->flags];
         switch (ext->type) {
         case 1:
             arg1->px = seg->x * 2;
@@ -124,7 +124,7 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             f64 pz = sdz * t + z1;
             f32 w = ext->unkC;
             if (w != 0.0f) {
-                f32 a = (func_8000C25C(sdx, sdz) / 180.0f) * 3.141592653589793;
+                f32 a = (atan2Degrees(sdx, sdz) / 180.0f) * 3.141592653589793;
                 px += (s32)(sinRadians(a) * w);
                 pz += (s32)(cosRadians(a) * w);
             }
@@ -163,7 +163,7 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             lz = arg0->z;
             ly = arg0->y + ext->y_off;
             rad = ext->f0;
-            angDeg = func_8000C25C((f32)(arg0->x - seg->x * 2), (f32)(arg0->z - seg->z * 2)) + ext->f4;
+            angDeg = atan2Degrees((f32)(arg0->x - seg->x * 2), (f32)(arg0->z - seg->z * 2)) + ext->f4;
             diff = (s32)angDeg - ext->unkC;
             if (diff >= 181) {
                 diff -= 360;

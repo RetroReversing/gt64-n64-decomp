@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK **gEventTimer;
 extern M2C_UNK gSplitHistory;
-extern M2C_UNK D_80160438;
+extern M2C_UNK eventTimerRecordTimes;
 extern M2C_UNK eventTimerFree;
 
 void func_80014E68(void) {
-    M2C_FIELD(&gSplitHistory, s32 *, 0x120) = (s32) M2C_FIELD(&D_80160438, s32 *, 0);
-    M2C_FIELD(&gSplitHistory, s32 *, 0x124) = (s32) M2C_FIELD(&D_80160438, s32 *, 4);
-    M2C_FIELD(&gSplitHistory, s32 *, 0x128) = (s32) M2C_FIELD(&D_80160438, s32 *, 8);
+    M2C_FIELD(&gSplitHistory, s32 *, 0x120) = (s32) M2C_FIELD(&eventTimerRecordTimes, s32 *, 0);
+    M2C_FIELD(&gSplitHistory, s32 *, 0x124) = (s32) M2C_FIELD(&eventTimerRecordTimes, s32 *, 4);
+    M2C_FIELD(&gSplitHistory, s32 *, 0x128) = (s32) M2C_FIELD(&eventTimerRecordTimes, s32 *, 8);
     *gEventTimer = &eventTimerFree;
 }

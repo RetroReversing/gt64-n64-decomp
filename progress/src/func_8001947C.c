@@ -12,21 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80014D78(s16);                         /* extern */
+M2C_UNK drawLapTimeRows(s16);                         /* extern */
 M2C_UNK func_80016C6C();                            /* extern */
 extern void *gEventTimer;
 extern s32 gTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern u8 D_801626F2;
-extern M2C_UNK func_800194EC;
+extern M2C_UNK updateEventTimerCheckpoint;
 
 void func_8001947C(void) {
     gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
     if (gTimerCompletedMask != 0) {
         D_801626F2 &= 0xFFFE;
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_800194EC;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerCheckpoint;
     }
-    func_80014D78(gRaceLapCount);
+    drawLapTimeRows(gRaceLapCount);
     func_80016C6C();
 }

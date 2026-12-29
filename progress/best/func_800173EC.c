@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 void queueTextDraw(const char *, s32, s32, u16, s16);
 M2C_UNK queueDrawRecord(M2C_UNK *, s16, s16, M2C_UNK, s32); /* extern */
-s32 func_80014444();                                /* extern */
-s32 func_80014524(M2C_UNK);                         /* extern */
-void func_80014660(s16); /* matched callee */
-void func_80014D78(s16); /* matched callee */
+s32 eventTimerFindSlot();                                /* extern */
+s32 updateLapCounter(M2C_UNK);                         /* extern */
+void tickEventTimerLines(s16); /* matched callee */
+void drawLapTimeRows(s16); /* matched callee */
 M2C_UNK updateRacePosition(s32, u16);                    /* extern */
 M2C_UNK func_8001728C(s32);                         /* extern */
 int sprintf(char *, const char *, ...);
@@ -65,14 +65,14 @@ s32 func_800173EC(void) {
     void *temp_v0_7;
 
     sp38 = 0;
-    func_80014660(M2C_FIELD(gEventTimer, s16 *, 0x150));
+    tickEventTimerLines(M2C_FIELD(gEventTimer, s16 *, 0x150));
     sp3C = 0;
-    temp_v0 = func_80014444();
+    temp_v0 = eventTimerFindSlot();
     if (temp_v0 >= 0) {
         var_t1 = temp_v0 + (M2C_FIELD(gEventTimer, s16 *, 0x150) * 3);
         goto block_9;
     }
-    temp_v0_2 = func_80014524(1);
+    temp_v0_2 = updateLapCounter(1);
     sp44 = temp_v0_2;
     if (temp_v0_2 >= 0) {
         temp_lo = (u32) *(s32 *)(M2C_FIELD(gEventTimer, s32 *, 0x148) + (temp_v0_2 * 4)) / 10U;
@@ -85,9 +85,9 @@ s32 func_800173EC(void) {
             sp3C = 1;
         }
  else {
-            func_800015C0(&lapSignUpdate, 0x1802, 1);
+            eventTimerAdd(&lapSignUpdate, 0x1802, 1);
         }
-        func_800015C0(&func_800227E4, 0x1801, 1);
+        eventTimerAdd(&func_800227E4, 0x1801, 1);
         carTimes[M2C_FIELD(gEventTimer, u16 *, 0x22) - 1] =
             (u32)(M2C_FIELD(gEventTimer, s32 *, 0x134) / 10) & 0xFFFFFFU;
         temp_a0 = &carTimes[M2C_FIELD(gEventTimer, u16 *, 0x22)];
@@ -161,7 +161,7 @@ block_9:
             func_8001728C(sp44);
         }
     }
-    func_80014D78((s16) (M2C_FIELD(gEventTimer, s16 *, 0x150) + 1));
+    drawLapTimeRows((s16) (M2C_FIELD(gEventTimer, s16 *, 0x150) + 1));
     return sp38;
 }
 

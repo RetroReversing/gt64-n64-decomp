@@ -1,184 +1,148 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 b[8];
+} Str8;
 
-extern s32 *gTrackNodes;
-extern u8 eventTimerBankIndex;
-extern u8 D_8011A595;
-extern s8 D_8011A598;
-extern s16 gScreenMode;
-extern s32 gFogColor;
-extern s32 gFogRange;
+typedef struct {
+    u8 b[9];
+} Str9;
+
+typedef struct {
+    u8 b[10];
+} Str10;
+
+typedef struct GfxTask {
+    s32 status;     /* 0x00 */
+    char name[16];  /* 0x04 */
+    s32 index;      /* 0x14 */
+    s32 type;       /* 0x18 */
+    u8 pad1C[0x4C]; /* 0x1C */
+    void *buf;      /* 0x68 */
+    s32 bufSize;    /* 0x6C */
+    s32 unk70;      /* 0x70 */
+    s16 unk74;      /* 0x74 */
+    u8 pad76[2];    /* 0x76 */
+} GfxTask;
+
 void func_800087E8(void *arg0);
 void func_8004C7E4(s32 arg0, f32 arg1, f32 arg2, f32 arg3);
 void osCreateMesgQueue(void *arg0, s32 arg1, s32 arg2);
-M2C_UNK submitGfxTask(M2C_UNK *, void *, s32, M2C_UNK, s32); /* extern */
-M2C_UNK func_80008FBC();                            /* extern */
-M2C_UNK func_8000907C();                            /* extern */
-M2C_UNK func_800091D8();                            /* extern */
-M2C_UNK func_80009370();                            /* extern */
-M2C_UNK buildGfxTask();                            /* extern */
-M2C_UNK func_8000AA98(M2C_UNK *);                   /* extern */
-M2C_UNK func_8000AEE8(void *);                      /* extern */
-M2C_UNK func_8000C680();                            /* extern */
-M2C_UNK func_8000CA9C(void *);                      /* extern */
-M2C_UNK osRecvMesg(M2C_UNK *, s16 **, M2C_UNK);     /* extern */
-M2C_UNK osViBlack(M2C_UNK);                         /* extern */
-M2C_UNK osViSetSpecialFeatures(M2C_UNK);            /* extern */
-M2C_UNK osViSetYScale(M2C_UNK);                     /* extern */
-M2C_UNK osWritebackDCacheAll();                     /* extern */
-M2C_UNK sprintf(void *, M2C_UNK *, u16);            /* extern */
-extern M2C_UNK D_800AA4A8;
-extern M2C_UNK D_800F57D8;
-extern M2C_UNK D_800F57F0;
-extern M2C_UNK D_800AA4A0;
-extern M2C_UNK D_800F5BF0;
-extern M2C_UNK D_800F5BF4;
+void submitGfxTask(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_80008FBC(void);
+void func_8000907C(void);
+void clearRenderBuffers(void);
+void func_80009370(void);
+void buildGfxTask(void);
+void func_8000AA98(void *);
+void func_8000AEE8(void *);
+void func_8000C680(void);
+void func_8000CA9C(void *);
+s32 osRecvMesg(void *, s16 **, s32);
+void osViBlack(s32);
+void osViSetSpecialFeatures(u32);
+void osViSetYScale(f32);
+void osWritebackDCacheAll(void);
+s32 sprintf(char *, const char *, ...);
+
+extern char D_800AA4A0[];
+extern char D_800AA4A8[];
+extern char D_800AA4B4[];
+extern char D_800AA4C8[];
+extern char D_800AA4D4[];
+extern char D_800AA4E4[];
+
+extern u8 D_800F57CE[];
+extern u8 D_800F57D8[];
+extern u8 D_800F57F0[];
+extern GfxTask gGfxTasks[];
+extern GfxTask D_800F5BF0;
 extern u8 *D_800F5C58;
-extern M2C_UNK D_800F5C68;
-extern M2C_UNK D_800F5D60;
-extern M2C_UNK D_800F5D64;
-extern M2C_UNK D_800F5DD8;
-extern M2C_UNK D_800F5EC8;
-extern M2C_UNK D_800F5FC8;
-extern M2C_UNK D_800FAFC8;
-extern M2C_UNK D_800FBFC8;
+extern GfxTask D_800F5C68[];
+extern GfxTask D_800F5D60;
+extern GfxTask D_800F5DD8[];
+extern u8 D_800F5EC8[];
+extern u8 D_800F5FC8[];
+extern u8 D_800FAFC8[];
+extern u8 D_800FBFC8[];
+
 extern u8 *gGfxDlPtr;
-extern M2C_UNK D_801100D0;
-extern M2C_UNK D_80110808;
+extern u8 cameraPool[];
+extern u8 *cameraPoolEnd;
 extern u32 gViewState;
-extern M2C_UNK D_80110918;
-extern M2C_UNK D_80110920;
-extern M2C_UNK eventTimerBanks;
-extern M2C_UNK D_80114540;
-extern M2C_UNK D_80114590;
-extern M2C_UNK *D_8011A590;
+extern u32 D_80110910;
+extern u32 D_80110918[];
+extern u32 cameraPoolCursors[];
+extern s16 eventTimerBanks[];
+extern u8 D_80114540[];
+extern u8 D_80114590[];
+extern u8 *D_8011A590;
+extern u8 D_8011A595;
 extern u8 D_8011A596;
 extern u8 D_8011A597;
+extern s8 D_8011A598;
+extern u8 eventTimerBankIndex;
 extern s16 D_8011A630;
-extern M2C_UNK D_8011BA40;
-extern void *D_8011EA40;
-extern M2C_UNK D_8011EA48;
-extern void *D_8012AF48;
+extern u8 D_8011BA40[];
+extern u8 *D_8011EA40;
+extern u8 D_8011EA48[];
+extern u8 *D_8012AF48;
+extern s32 *gTrackNodes;
+extern s16 gScreenMode;
+extern u8 gFogColor[];
+extern s32 gFogRange;
+extern u16 gGfxTaskIndex;
 
-extern char gGfxTasks[];
-extern char D_800AA4B4[];
-extern unsigned short gGfxTaskIndex;
 void func_80008858(void) {
     s16 *sp60;
-    M2C_UNK *temp_t3;
-    M2C_UNK *temp_t7;
-    M2C_UNK *temp_t7_2;
-    s16 temp_v0;
-    s32 temp_a1;
-    s32 var_a2;
-    s32 var_a2_2;
-    s32 var_s0;
-    s32 var_s0_2;
-    u16 temp_t2;
-    u16 temp_t8;
-    u32 var_v0;
-    u8 temp_v1;
-    void *temp_a0;
-    void *temp_a0_2;
-    void *temp_a0_3;
-    u8 *temp_v0_2;
-    u8 *temp_v0_3;
+    u32 *g;
+    u32 v;
 
     sp60 = NULL;
-    osCreateMesgQueue(&D_800F57D8, (s32) &D_800F57F0, 0x10);
-    temp_t7 = "Graphic";
-
-osViSetSpecialFeatures(66);
-
-
-    temp_t3 = "RCP INIT";
-
-
-
-    M2C_FIELD(&D_800AA4A0, s32 *, 0x3D4) = 8;
-    M2C_FIELD(&D_800AA4A0, s32 *, 0x3C0) = -1;
-    M2C_FIELD(&D_800AA4A0, s32 *, 0x3D8) = 0;
-    M2C_FIELD(&D_800AA4A0, M2C_UNK **, 0x428) = &D_800F5EC8;
-    M2C_FIELD(&D_800AA4A0, s32 *, 0x42C) = 0x100;
+    osCreateMesgQueue(&D_800F57D8, (s32)&D_800F57F0, 0x10);
+    *(Str8 *)D_800F57CE = *(Str8 *)D_800AA4A0;
+    osViSetSpecialFeatures(0x42);
+    *(Str9 *)D_800F5BF0.name = *(Str9 *)D_800AA4A8;
+    gGfxTasks[8].index = 8;
+    gGfxTasks[8].status = -1;
+    gGfxTasks[8].type = 0;
+    gGfxTasks[8].buf = D_800F5EC8;
+    gGfxTasks[8].bufSize = 0x100;
     func_800087E8(&D_800F5BF0);
-    var_s0 = 0 & 0xFFFF;
 
-    var_a2 = var_s0;
-    if (var_s0 < 8) {
-        do {
-
-            temp_a0 = ((*(u16 *) &D_800AA4B4) * 0x78) + (s8 *)&D_800AA4A0;
-sprintf(((var_s0_2 * 120) + (char *) (&gGfxTasks)) + 4, &D_800AA4B4, var_s0_2);
-            M2C_FIELD(temp_a0, s32 *, 0) = -1;
-            M2C_FIELD(temp_a0, s32 *, 0x14) = (s32) (*(u16 *) &D_800AA4B4);
-
-            temp_t8 = (*(u16 *) &D_800AA4B4) + 1;
-            var_s0 = temp_t8 & 0xFFFF;
-            var_a2 = var_s0;
-            (*(u16 *) &D_800AA4B4) = temp_t8;
-        } while (var_s0 < 8);
+    for (gGfxTaskIndex = 0; gGfxTaskIndex < 8; gGfxTaskIndex++) {
+        sprintf(gGfxTasks[gGfxTaskIndex].name, D_800AA4B4, gGfxTaskIndex);
+        gGfxTasks[gGfxTaskIndex].status = -1;
+        gGfxTasks[gGfxTaskIndex].index = gGfxTaskIndex;
+        func_800087E8(&gGfxTasks[gGfxTaskIndex]);
     }
-    temp_t7_2 = "BG SPRITE";
 
-
-    M2C_FIELD(&D_800F5D64, u8 *, 9) = (u8) M2C_FIELD(temp_t7_2, u8 *, 9);
-    M2C_FIELD(&D_800F5D64, u8 *, 8) = (u8) M2C_FIELD(temp_t7_2, u8 *, 8);
-    M2C_FIELD(&D_800F5D60, s32 *, 0x14) = 0;
-    M2C_FIELD(&D_800F5D60, s32 *, 0) = -1;
-    M2C_FIELD(&D_800F5D60, s32 *, 0x18) = 6;
-    M2C_FIELD(&D_800F5D60, s32 *, 0x70) = 0;
-    M2C_FIELD(&D_800F5D60, s16 *, 0x74) = 0;
-    M2C_FIELD(&D_800F5D60, s32 *, 0x6C) = 0x800;
+    *(Str10 *)D_800F5D60.name = *(Str10 *)D_800AA4C8;
+    D_800F5D60.index = 0;
+    D_800F5D60.status = -1;
+    D_800F5D60.type = 6;
+    D_800F5D60.unk70 = 0;
+    D_800F5D60.unk74 = 0;
+    D_800F5D60.bufSize = 0x800;
     func_800087E8(&D_800F5D60);
-(*(u16 *) &D_800AA4B4) = 0;
 
+    for (gGfxTaskIndex = 0; gGfxTaskIndex < 2; gGfxTaskIndex++) {
+        sprintf(D_800F5C68[gGfxTaskIndex].name, D_800AA4D4, gGfxTaskIndex);
+        D_800F5C68[gGfxTaskIndex].index = -1;
+        D_800F5C68[gGfxTaskIndex].status = -1;
+        D_800F5C68[gGfxTaskIndex].buf = &D_800FAFC8[gGfxTaskIndex * 0x800];
+        D_800F5C68[gGfxTaskIndex].bufSize = 0x800;
+        func_800087E8(&D_800F5C68[gGfxTaskIndex]);
 
-
-    if (var_s0_2 < 2) {
-        do {
-            sprintf((var_s0_2 * 0x78) + 4 + (s8 *)&D_800F5C68, "FIX SPRITE-%d", var_s0_2);
-            temp_a0_2 = ((*(u16 *) &D_800AA4B4) * 0x78) + (s8 *)&D_800F5C68;
-            M2C_FIELD(temp_a0_2, s32 *, 0x14) = -1;
-            M2C_FIELD(temp_a0_2, s32 *, 0) = -1;
-            M2C_FIELD(temp_a0_2, M2C_UNK **, 0x68) = 0x800;
-            M2C_FIELD(temp_a0_2, s32 *, 0x6C) = 0x800;
-            func_800087E8(temp_a0_2);
-            sprintf(((*(u16 *) &D_800AA4B4) * 0x78) + 4 + (s8 *)&D_800F5DD8, "OBJ TASK %d", (*(u16 *) &D_800AA4B4));
-            temp_a0_3 = ((*(u16 *) &D_800AA4B4) * 0x78) + (s8 *)&D_800F5DD8;
-            M2C_FIELD(temp_a0_3, s32 *, 0x14) = 0;
-            M2C_FIELD(temp_a0_3, s32 *, 0x70) = 0;
-            M2C_FIELD(temp_a0_3, s16 *, 0x74) = 0;
-            M2C_FIELD(temp_a0_3, M2C_UNK **, 0x68) = (char *) (&D_800F5FC8) + (gGfxTaskIndex * (0x2000));
-            M2C_FIELD(temp_a0_3, s32 *, 0x6C) = 0x2000;
-            func_800087E8(temp_a0_3);
-            temp_t2 = (*(u16 *) &D_800AA4B4) + 1;
-            var_s0_2 = temp_t2 & 0xFFFF;
-            var_a2_2 = var_s0_2;
-            (*(u16 *) &D_800AA4B4) = temp_t2;
-        } while (var_s0_2 < 2);
-        (*(u16 *) &D_800AA4B4) = 0;
-(*(u16 *) &D_800AA4B4) = 0;
+        sprintf(D_800F5DD8[gGfxTaskIndex].name, D_800AA4E4, gGfxTaskIndex);
+        D_800F5DD8[gGfxTaskIndex].index = 0;
+        D_800F5DD8[gGfxTaskIndex].unk70 = 0;
+        D_800F5DD8[gGfxTaskIndex].unk74 = 0;
+        D_800F5DD8[gGfxTaskIndex].buf = &D_800F5FC8[gGfxTaskIndex * 0x2000];
+        D_800F5DD8[gGfxTaskIndex].bufSize = 0x2000;
+        func_800087E8(&D_800F5DD8[gGfxTaskIndex]);
     }
-    D_8011A590 = &D_80114590;
+    gGfxTaskIndex = 0;
+
+    D_8011A590 = D_80114590;
     gTrackNodes = NULL;
     D_8011A595 = 0;
     D_8011A596 = 0;
@@ -186,72 +150,67 @@ sprintf(((var_s0_2 * 120) + (char *) (&gGfxTasks)) + 4, &D_800AA4B4, var_s0_2);
     D_8011A598 = 0;
     eventTimerBankIndex = 0;
     D_8011A630 = 0;
-    M2C_FIELD(&eventTimerBanks, s16 *, 0) = 0;
-    M2C_FIELD(&eventTimerBanks, s16 *, 0x1E08) = 0;
-    M2C_FIELD(&D_80110920, M2C_UNK **, 0) = &D_801100D0;
-    M2C_FIELD(&D_80110920, M2C_UNK **, 4) = &D_801100D0;
-    M2C_FIELD(&D_80110918, M2C_UNK **, 0) = &D_801100D0;
-    M2C_FIELD(&D_80110918, M2C_UNK **, 4) = &D_801100D0;
+    eventTimerBanks[0] = 0;
+    *(s16 *)((u8 *)eventTimerBanks + 0x1E08) = 0;
+    cameraPoolCursors[0] = (u32)cameraPool;
+    cameraPoolCursors[1] = (u32)cameraPool;
+    D_80110918[0] = (u32)cameraPool;
+    D_80110918[1] = (u32)cameraPool;
     gScreenMode = 0;
-    M2C_FIELD(&gFogColor, s8 *, 0) = 0;
-    M2C_FIELD(&gFogColor, s8 *, 1) = 0;
-    M2C_FIELD(&gFogColor, s8 *, 2) = 0;
-    M2C_FIELD(&gFogColor, s8 *, 3) = 255;
+    gFogColor[0] = 0;
+    gFogColor[1] = 0;
+    gFogColor[2] = 0;
+    gFogColor[3] = 0xFF;
     gFogRange = 0x3E4;
-    func_8004C7E4((s32) &D_80114540, 1.0f, 1.0f, 1.0f);
+    func_8004C7E4((s32)D_80114540, 1.0f, 1.0f, 1.0f);
     func_8000C680();
     func_80008FBC();
     osWritebackDCacheAll();
-loop_8:
-    osRecvMesg(&D_800F57D8, &sp60, 1);
-    temp_v0 = *sp60;
-    if (temp_v0 != 0x60) {
-        if ((temp_v0 == 0x63) && (D_8011A595 & 0x80) && (D_8011A598 <= 0) && (D_8011A598 >= 0)) {
-            D_8011A595 &= 0xFF7F;
-            D_8011A598 -= 1;
-            gGfxDlPtr = D_800F5C58;
-            func_8000907C();
-            func_800091D8();
-            temp_v0_2 = gGfxDlPtr;
-            gGfxDlPtr = temp_v0_2 + 8;
-            M2C_FIELD(temp_v0_2, s32 *, 4) = 0;
-            M2C_FIELD(temp_v0_2, s32 *, 0) = 0xE9000000;
-            temp_v0_3 = gGfxDlPtr;
-            gGfxDlPtr = temp_v0_3 + 8;
-            M2C_FIELD(temp_v0_3, s32 *, 4) = 0;
-            M2C_FIELD(temp_v0_3, s32 *, 0) = 0xB8000000;
-            submitGfxTask(&D_800F5BF0, D_800F5C58, ((s32) (gGfxDlPtr - D_800F5C58) >> 3) * 8, 1, 0);
-            func_8000AA98(&D_800F5D60);
-            gGfxDlPtr = (D_8011A597 * 0xA000) + (s8 *)&D_800FBFC8;
-            D_8012AF48 = (D_8011A597 * 0x6280) + (s8 *)&D_8011EA48;
-            D_8011EA40 = (D_8011A597 * 0x1800) + (s8 *)&D_8011BA40;
-            temp_v1 = D_8011A595;
-            temp_a1 = temp_v1 * 4;
-            D_8011A597 ^= 1;
-            var_v0 = *(M2C_UNK *)((s8 *)&D_80110918 + temp_a1);
-            gViewState = var_v0;
-            if (var_v0 != *(M2C_UNK *)((s8 *)&D_80110920 + temp_a1)) {
-                do {
-                    (*(M2C_UNK * *) &D_80110808) = (M2C_UNK *) var_v0;
+
+    while (1) {
+        osRecvMesg(&D_800F57D8, &sp60, 1);
+        if (*sp60 != 0x60) {
+            if ((*sp60 == 0x63) && (D_8011A595 & 0x80) && (D_8011A598 <= 0) && (D_8011A598 >= 0)) {
+                D_8011A595 &= ~0x80;
+                D_8011A598--;
+                gGfxDlPtr = D_800F5C58;
+                func_8000907C();
+                clearRenderBuffers();
+                g = (u32 *)gGfxDlPtr;
+                gGfxDlPtr += 8;
+                g[1] = 0;
+                g[0] = 0xE9000000;
+                g = (u32 *)gGfxDlPtr;
+                gGfxDlPtr += 8;
+                g[1] = 0;
+                g[0] = 0xB8000000;
+                submitGfxTask(&D_800F5BF0, (s32)D_800F5C58, ((s32)(gGfxDlPtr - D_800F5C58) >> 3) * 8, 1, 0);
+                func_8000AA98(&D_800F5D60);
+                gGfxDlPtr = &D_800FBFC8[D_8011A597 * 0xA000];
+                D_8012AF48 = &D_8011EA48[D_8011A597 * 0x6280];
+                D_8011EA40 = &D_8011BA40[D_8011A597 * 0x1800];
+                D_8011A597 ^= 1;
+                v = D_80110918[D_8011A595];
+                D_80110910 = v;
+                while (v != cameraPoolCursors[D_8011A595]) {
+                    gViewState = v;
                     buildGfxTask();
                     func_80009370();
-                    var_v0 = gViewState + 0x108;
-                    gViewState = var_v0;
-                    if ((u32) &D_80110808 < var_v0) {
-                        gViewState = (u32) &D_801100D0;
-                        var_v0 = (u32) &D_801100D0;
+                    v = D_80110910 + 0x108;
+                    D_80110910 = v;
+                    if ((u32)&cameraPoolEnd < v) {
+                        v = (u32)cameraPool;
+                        D_80110910 = (u32)cameraPool;
                     }
-                } while (var_v0 != *(M2C_UNK *)((s8 *)&D_80110920 + (D_8011A595 * 4)));
+                }
+                func_8000AEE8(&D_800F5DD8[D_8011A595]);
+                func_8000CA9C(&D_800F5C68[D_8011A595]);
+                D_8011A596 ^= 1;
             }
-            func_8000AEE8((temp_v1 * 0x78) + (s8 *)&D_800F5DD8);
-            func_8000CA9C((D_8011A595 * 0x78) + (s8 *)&D_800F5C68);
-            D_8011A596 ^= 1;
+        } else {
+            osViBlack(1);
+            osViSetYScale(1.0f);
         }
+        osWritebackDCacheAll();
     }
- else {
-        osViBlack(1);
-
-    }
-    osWritebackDCacheAll();
-    goto loop_8;
 }

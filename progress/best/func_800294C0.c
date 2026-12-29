@@ -8,7 +8,7 @@ extern u8 D_80091BB0[];
 extern s32 D_800DB240;
 extern u8 D_801608D8;
 extern void *gEventTimers[];
-extern void *D_80162754;
+extern void *gTrackPath;
 
 void func_800294C0(void) {
     f32 sp9C;
@@ -64,7 +64,7 @@ void func_800294C0(void) {
                         var_v0 = M2C_FIELD(temp_s0, u16 *, 0x16A);
                         var_v0 -= temp_s6;
                         if (var_v0 < -1) {
-                            var_v0 += M2C_FIELD(D_80162754, u16 *, 0x16);
+                            var_v0 += M2C_FIELD(gTrackPath, u16 *, 0x16);
                         }
                         if ((M2C_FIELD(temp_s0, u8 *, 0x119) & 0x40) && (var_v0 >= -1) && (var_v0 < 2)) {
                             temp_v0_2 = D_80091BB0 + D_8008EC10[M2C_FIELD(temp_s0, s16 *, 0x74)] * 0xC;

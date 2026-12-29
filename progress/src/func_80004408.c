@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK **gEventTimer;
 extern s16 D_800E892C;
-extern M2C_UNK func_80004430;
+extern M2C_UNK loadEventStage;
 
 void func_80004408(void) {
     if (D_800E892C == 0) {
-        *gEventTimer = &func_80004430;
+        *gEventTimer = &loadEventStage;
     }
 }

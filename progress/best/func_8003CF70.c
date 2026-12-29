@@ -35,7 +35,7 @@ typedef struct {
     Node *n[4];
 } Obj;
 
-f32 func_8000C25C(f64, f64);
+f32 atan2Degrees(f64, f64);
 s16 sfxStart(s16, s16, s16);
 extern Vec4d D_80093618;
 extern Vec4d D_80093638;
@@ -61,8 +61,8 @@ void func_8003CF70(Obj *arg0) {
     b.v[2] = (a.v[3] - a.v[2]) * 0.5 + a.v[2];
     b.v[3] = (a.v[0] - a.v[3]) * 0.5 + a.v[3];
 
-    arg0->f2AC = func_8000C25C(x, b.v[0] - b.v[2]) - 90.0f;
-    arg0->f2B0 = func_8000C25C(y, b.v[1] - b.v[3]) - 90.0f;
+    arg0->f2AC = atan2Degrees(x, b.v[0] - b.v[2]) - 90.0f;
+    arg0->f2B0 = atan2Degrees(y, b.v[1] - b.v[3]) - 90.0f;
     arg0->f2B4 = (a.v[3] + (a.v[2] + (a.v[1] + a.v[0]))) * 0.25;
 
     a.v[0] += arg0->n[0]->vel;
@@ -75,8 +75,8 @@ void func_8003CF70(Obj *arg0) {
     b.v[2] = (a.v[3] - a.v[2]) * 0.5 + a.v[2];
     b.v[3] = (a.v[0] - a.v[3]) * 0.5 + a.v[3];
 
-    pitch = func_8000C25C(x, b.v[0] - b.v[2]) - 90.0f;
-    roll = func_8000C25C(y, b.v[1] - b.v[3]) - 90.0f;
+    pitch = atan2Degrees(x, b.v[0] - b.v[2]) - 90.0f;
+    roll = atan2Degrees(y, b.v[1] - b.v[3]) - 90.0f;
     avg = (a.v[0] + a.v[1] + a.v[2] + a.v[3]) * 0.25;
 
     if ((f64)((gEventTimer->pitch < pitch) ? -(gEventTimer->pitch - pitch) : (gEventTimer->pitch - pitch)) > 2.0 && !(gEventTimer->f170 & 0x20000)) {

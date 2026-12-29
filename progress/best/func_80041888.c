@@ -45,7 +45,7 @@ extern s16 D_801653C0;
 
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 void eventTimerFree(void);
-void func_8000DEA8(u8);
+void eventTimerUpdateSprite(u8);
 void recordEventTimerEntry(u16);
 
 void func_80041888(void) {
@@ -73,10 +73,10 @@ void func_80041888(void) {
         gEventTimer->update = eventTimerFree;
     }
     if (D_801653C0 != 0) {
-        func_8000DEA8(0);
+        eventTimerUpdateSprite(0);
         recordEventTimerEntry(~gTimerTarget->index & 3);
         return;
     }
-    func_8000DEA8(0);
+    eventTimerUpdateSprite(0);
     recordEventTimerEntry(3);
 }

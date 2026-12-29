@@ -7,7 +7,7 @@ extern u8 *gTimerTarget;
 extern s16 D_801653C0;
 extern void eventTimerFree(void);
 
-void func_8000DEA8(s32);
+void eventTimerUpdateSprite(s32);
 void recordEventTimerEntry();
 
 void func_80040FD0(void) {
@@ -23,10 +23,10 @@ void func_80040FD0(void) {
         *(void (**)(void))gEventTimer = eventTimerFree;
     }
     if (D_801653C0 != 0) {
-        func_8000DEA8(0);
+        eventTimerUpdateSprite(0);
         recordEventTimerEntry(((u16)~*(u16 *)(gTimerTarget + 0x22)) & 3);
         return;
     }
-    func_8000DEA8(0);
+    eventTimerUpdateSprite(0);
     recordEventTimerEntry(3);
 }

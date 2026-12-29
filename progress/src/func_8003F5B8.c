@@ -16,21 +16,21 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8000BFFC();                            /* extern */
-M2C_UNK func_8000DEA8(M2C_UNK);                     /* extern */
-extern u16 D_800DB24A;
+M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
+extern u16 gEventTimerStep;
 extern void *gEventTimer;
 extern M2C_UNK func_8003F63C;
 extern M2C_UNK func_8003F76C;
 
 void func_8003F5B8(void) {
-    M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - D_800DB24A);
+    M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - gEventTimerStep);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0;
-        func_800015C0(&func_8003F76C, 0x4100, 1);
+        eventTimerAdd(&func_8003F76C, 0x4100, 1);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8003F63C;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

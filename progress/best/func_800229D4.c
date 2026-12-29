@@ -25,7 +25,7 @@ extern PlayerDisplay *gTimerTarget;
 extern s16 gEventType;
 extern s32 gSplitHistory[];
 extern void func_80022B64(void);
-extern void func_80022C80(void);
+extern void eventTimerEndCardTick(void);
 
 void func_800229D4(void) {
     u8 sp27;
@@ -60,7 +60,7 @@ void func_800229D4(void) {
     } else {
         sprintf(gEventTimer->first, D_800AAAFC, gEventTimer->text);
         sprintf(gEventTimer->second, D_800AAB00, gEventTimer->text);
-        gEventTimer->update = func_80022C80;
+        gEventTimer->update = eventTimerEndCardTick;
     }
     gEventTimer->timer = 0;
 }

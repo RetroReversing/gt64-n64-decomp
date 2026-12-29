@@ -10,7 +10,7 @@ typedef struct {
     u8 padF3[0x2D];
 } State;
 
-s32 func_800457A8(s32, s32, s32, s32, s32, f32, u8);
+s32 audioAllocChannel(s32, s32, s32, s32, s32, f32, u8);
 extern s32 gAudioNumVoices;
 extern State *gAudioChannels;
 
@@ -23,7 +23,7 @@ u8 *func_800450B8(State *state, u8 *cursor) {
     if (value >= 0x80) {
         value = *cursor++ + ((value & 0x7F) << 8);
     }
-    result = func_800457A8(value, state->selectorA, state->selectorB, 0,
+    result = audioAllocChannel(value, state->selectorA, state->selectorB, 0,
                          state->depth++, 0.0f, 0);
     state->depth--;
     if (result == 0) {

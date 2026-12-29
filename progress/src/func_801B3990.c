@@ -21,17 +21,17 @@ typedef struct {
 } MenuState;
 
 extern MenuState *gEventTimer;
-extern MenuRecord D_801CB120[];
+extern MenuRecord gEventRecordTable[];
 extern u8 D_801CB428[4];
 extern s16 D_800E87E2;
-void *func_800015C0(Callback, u32, s32);
+void *eventTimerAdd(Callback, u32, s32);
 void func_801BE484(void);
-void func_801B3A2C(void);
+void finishEventRecord(void);
 
 void func_801B3990(void) {
     MenuState *state = gEventTimer;
     s16 index = state->selected;
-    MenuRecord *entry = &D_801CB120[state->selected];
+    MenuRecord *entry = &gEventRecordTable[state->selected];
 
     if (D_801CB428[index] != 0) {
         state->time = -1;
@@ -40,6 +40,6 @@ void func_801B3990(void) {
     }
 
     D_800E87E2 = 64;
-    func_800015C0(func_801BE484, 0x5000, 1);
-    gEventTimer->callback = func_801B3A2C;
+    eventTimerAdd(func_801BE484, 0x5000, 1);
+    gEventTimer->callback = finishEventRecord;
 }

@@ -1,5 +1,5 @@
 /* its saved C fitted to the target by autopilot */
-void func_8000E04C(void *arg0);
+void loadEventTimerLabel(void *arg0);
 extern char D_801C0E88[];
 extern char L_801ADF0C[];
 extern u8 *gEventTimer;
@@ -13,7 +13,7 @@ void func_801ADE00(void) {
     s16 temp_v0;
     s32 var_v1;
 
-    func_8000E04C((void *)D_801C0E88);
+    loadEventTimerLabel((void *)D_801C0E88);
     temp_v0 = gEventType;
     if (temp_v0 == 1) {
         if ((D_800E884E < 3)) {

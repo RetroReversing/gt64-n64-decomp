@@ -7,7 +7,7 @@ extern void * gEventTimer;
 extern u8 D_8000172C[];
 
 M2C_UNK func_8000BFFC();                            /* extern */
-M2C_UNK func_8000DEA8(M2C_UNK);                     /* extern */
+M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 
 void func_801A6654(void) {
     void *temp_v0;
@@ -16,6 +16,6 @@ void func_801A6654(void) {
     if (M2C_FIELD(temp_v0, f64 *, 0x40) <= -64.0) {
         M2C_FIELD(temp_v0, s32 *, 0) = &D_8000172C;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }

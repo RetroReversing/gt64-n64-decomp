@@ -1,4 +1,4 @@
-s32 func_80043BFC(s32, s32);
+s32 setRumbleMotor(s32, s32);
 s32 osMotorInit(s32, void *, s32);
 typedef struct OSMesgQueue OSMesgQueue;
 typedef struct OSPfs {
@@ -23,8 +23,8 @@ typedef struct {
 } Rec_D_8019A2E0;
 extern s16 D_800F1398[];
 extern s32 D_8019A0A0[];
-extern Rec_D_8019A2E0 D_8019A2E0[];
-extern OSPfs D_8019A0B0[4];
+extern Rec_D_8019A2E0 gRumbleStatus[];
+extern OSPfs gRumblePaks[4];
 extern OSMesgQueue *D_8019C58C;
 
 /* Maps a player slot to its controller channel, retries osPfsInitPak until it stops reporting busy, sets up rumble if a Pak is present, and returns the Pak status. */ s32 initControllerPakSlot(s16 slot, OSPfs **pakOut) {
@@ -36,24 +36,24 @@ extern OSMesgQueue *D_8019C58C;
         return 0;
     }
     for (attempt = 0; attempt < 4; attempt = (attempt + 1) & 0xFFFF) {
-        result = osPfsInitPak(D_8019C58C, &D_8019A0B0[slot], slot);
+        result = osPfsInitPak(D_8019C58C, &gRumblePaks[slot], slot);
         if (result != 2) {
             break;
         }
     }
     if (result == 0xA || result == 0xB) {
         D_8019A0A0[slot] = 1;
-        D_8019A2E0[slot].unk0 &= 0xFFF0;
-        if (osMotorInit((s32)D_8019C58C, &D_8019A0B0[slot], slot) == 0) {
-            D_8019A2E0[slot].unk0 = (D_8019A2E0[slot].unk0 & 0xFF0F) | 0x10;
-            func_80043BFC(0, slot);
+        gRumbleStatus[slot].unk0 &= 0xFFF0;
+        if (osMotorInit((s32)D_8019C58C, &gRumblePaks[slot], slot) == 0) {
+            gRumbleStatus[slot].unk0 = (gRumbleStatus[slot].unk0 & 0xFF0F) | 0x10;
+            setRumbleMotor(0, slot);
         } else {
-            D_8019A2E0[slot].unk0 &= 0xFF0F;
+            gRumbleStatus[slot].unk0 &= 0xFF0F;
         }
     } else {
         D_8019A0A0[slot] = result;
-        D_8019A2E0[slot].unk0 &= 0xFF0F;
+        gRumbleStatus[slot].unk0 &= 0xFF0F;
     }
-    *pakOut = &D_8019A0B0[slot];
+    *pakOut = &gRumblePaks[slot];
     return result;
 }

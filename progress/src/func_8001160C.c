@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8000BFFC();                            /* extern */
-M2C_UNK func_8000DEA8(M2C_UNK);                     /* extern */
+M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 fadeState;
 extern M2C_UNK func_80011658;
@@ -22,6 +22,6 @@ void func_8001160C(void) {
     if (fadeState == -4) {
         *gEventTimer = &func_80011658;
     }
-    func_8000DEA8(1);
+    eventTimerUpdateSprite(1);
     func_8000BFFC();
 }
