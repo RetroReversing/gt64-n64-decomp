@@ -39923,15 +39923,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:429d56f2c6b03f2dc555d3e3ac7c25d3a5fcd37e948d769f5524065c572b13c9"
  },
  {
-  "function": "func_801AE3E0",
-  "text": "Initial reviewed source scores 245 under IDO 5.3 -O2 -mips1. Native sets signed D_80162D7C to zero, reads signed D_800E884C once, sets signed D_80162D7A to five, then passes the native mode-selected callback address, 0x4001 and 1 to the existing void *(s32,u32,s32) allocator before freshly loading the owner and publishing 801AE460. Linked callback addresses and all memory accesses match; remaining rows are register allocation and non-memory address materialization order. 801B48A4's pointer-return declaration follows its native return and independently staged definition; its result is not consumed here. The callback-address conversion to s32 is target-specific O32, matching the existing allocator convention. Existing cross-translation-unit owner declarations and owner lifetime remain inherited caveats.",
-  "by": "manual-873f220054264de6",
-  "created_at": 1798529924.787905,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dc50535ff85f725ed161f126bdc3e36b9ca61aa127d9fd8624f6db8a20aed267"
- },
- {
   "function": "func_801BCD28",
   "text": "Matched publisher 801BC878 schedules this callback in mode 2. Full linked raw proof shows opaque resource address 0x801C1950, both allocator callback addresses and arguments, owner accesses and wrap behavior match native. Inherited assumptions remain: resource object extent, current-owner lifetime and cross-translation-unit type/alias identity are unproved. Allocator declaration uses target-specific callback pointer-to-s32 casts. Native leaves &D_800DB5D0 in v0; observed scheduler paths ignore callback return, but other indirect callers are not excluded.",
   "by": "manual-e28b1c43c7b64f9b",
@@ -42914,5 +42905,14 @@
   "score_before": 8637,
   "score_after": 8637,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:203191dbfa600469fc1ce6c5a1d8f28682e0984dfc0a0e07e9527e279638f675"
+ },
+ {
+  "function": "func_801AE3E0",
+  "text": "Initial reviewed source scores 245 under IDO 5.3 -O2 -mips1. Native sets signed D_80162D7C to zero, reads signed D_800E884C once, sets signed D_80162D7A to five, then passes the native mode-selected callback address, 0x4001 and 1 to the existing void *(s32,u32,s32) allocator before freshly loading the owner and publishing 801AE460. Linked callback addresses and all memory accesses match; remaining rows are register allocation and non-memory address materialization order. 801B48A4's pointer-return declaration follows its native return and independently staged definition; its result is not consumed here. The callback-address conversion to s32 is target-specific O32, matching the existing allocator convention. Existing cross-translation-unit owner declarations and owner lifetime remain inherited caveats.",
+  "by": "manual-873f220054264de6",
+  "created_at": 1798529924.787905,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dc50535ff85f725ed161f126bdc3e36b9ca61aa127d9fd8624f6db8a20aed267"
  }
 ]
