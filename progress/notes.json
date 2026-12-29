@@ -41244,5 +41244,32 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:055e3e6073878465750b528e6d1fd3b26726db704b2d7c534a48457584aae717"
+ },
+ {
+  "function": "func_801AE460",
+  "text": "Matched 0 under IDO 5.3 -O2 -mips1 after restoring the positively published E460 entry. Native reads signed D_80162D7C, and only when it equals -5 clears it, loads the current owner once, then copies its callback pointer at +0x18 into +0. Matched 801A28E0 and 801AF1A4 independently corroborate +0x18 callback type. Existing cross-translation-unit owner declarations and the lifecycle/producer of the saved callback remain inherited caveats; no new selector or capacity assumption was added.",
+  "by": "manual-32223e5930fa41c0",
+  "created_at": 1798529248.831984,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:21df6007610c00c480fbe3addd2955ef7bd65496bb7140205e3bb6803c415866"
+ },
+ {
+  "function": "func_801B320C",
+  "text": "Matched 0 under IDO 5.3 -O2 -mips1 after recovering the callback entry positively published by 801AE3E0. Native loads the current owner once and writes the address of matched void callback 801B3224 to its first word in the return delay slot. The u8 pointer global declaration follows matched 801B3224; the shared owner callback-field object type and task lifetime remain inherited cross-translation-unit caveats.",
+  "by": "manual-360a3a5f45af459a",
+  "created_at": 1798529445.904131,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6870091a73410e5998f389384569087baccb525a7afdc9722fd6ae14fe82b8b8"
+ },
+ {
+  "function": "func_801BF078",
+  "text": "Native callback 801BEFAC publishes this at index 6; exact linked 43-instruction source uses defined unsigned subtraction then IDO/MIPS signed conversion, matching native SUBU/BGTZ. Raw linked address of opaque descriptor D_801C9A30 verified 0x801C9A30. Inherited limits: helper requires descriptor readable through +0x13, but its actual object extent/lifetime is unproved; current owner lifetime and cross-translation-unit owner struct type compatibility remain unproved. Matched source uses refined OverlayState layout also staged for EFAC; other existing matched TUs use different views.",
+  "by": "manual-4c38d9554f1b4dd1",
+  "created_at": 1798529455.045482,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5295d07a8404590e3d0d0cb03e456b1e2cde3e2660e6d9590cbb9e1be4ec9147"
  }
 ]

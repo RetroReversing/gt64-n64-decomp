@@ -131654,6 +131654,92 @@
    "unit": "",
    "mode": "rom"
   },
+  "func_801BF078": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "e061bb1d96f4f9495db8463decb8f7867b2a19776c3d544636aa942c73f9bf59",
+   "recorded_at": 1798529443.820086,
+   "attempt_id": 395137000301,
+   "source_sha256": "8ca016f124e7e124f9298279a4d77e60a79bf1deee663a64c1da1c09c0b6f2ee",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "82ced4bef24db116ad4afc4181bba3565e04f4ef9f8f219fad58e49c8c83d3f0",
+   "relocations_sha256": "de0e00a3f2501a34b9fe9b79a7718d4f64d5c579a7adef96e2c0f11d61bf75e3",
+   "vram": 2149314680,
+   "unit": "",
+   "mode": "rom"
+  },
   "func_801AE460": {
    "format": 1,
    "verdict": "exact",
@@ -131738,6 +131824,92 @@
    "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
    "vram": 2149246048,
    "unit": "code_801AE3A8",
+   "mode": "rom"
+  },
+  "func_801B320C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "e061bb1d96f4f9495db8463decb8f7867b2a19776c3d544636aa942c73f9bf59",
+   "recorded_at": 1798529437.231573,
+   "attempt_id": 395137000300,
+   "source_sha256": "d754061681b20d5bef8f0c7454c430f016927fc8f12921afda090b5548501650",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "718eb1193224800505a8ec535043f848e798f729364973c017859fa20780a64e",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2149265932,
+   "unit": "code_801B3138",
    "mode": "rom"
   }
  },
@@ -133231,7 +133403,9 @@
   "7d4a9ef1155d06f8f69a09260705e0041846d4112f6acd2d496002f32bb4f46b": "typedef struct S1 { u8 pad0[0x1C]; u16 *unk1C; u8 pad20[0x20]; f64 unk40; } S1;\ntypedef struct { void *unk0; u8 pad4[8]; S1 *unkC; u8 pad10[0x30]; f64 unk40; u8 pad48[0x2E]; u16 unk76; u8 pad78[0xA0]; u8 unk118; u8 pad119[7]; s16 unk120; s16 unk122; f32 unk124; u16 *unk128; u16 unk12C; } S0;\n\nextern S0 *D_800DB5D0;\nextern void *func_800015C0(s32, u32, s32);\nextern void func_8000DEA8(u8);\nextern void func_8000BFFC(void);\nextern void func_801BF958(void);\nextern void func_801BFA10(void);\nextern void func_801BFEE4(void);\n\nvoid func_801BFE50(void) {\n    D_800DB5D0->unk76 = 0x101;\n    D_800DB5D0->unk118 |= 0x80;\n    func_800015C0((s32)func_801BF958, 0x11, 1);\n    func_800015C0((s32)func_801BFA10, 0x12, 1);\n    D_800DB5D0->unk120 = 0;\n    D_800DB5D0->unk0 = (void *)func_801BFEE4;\n    func_8000DEA8(1);\n    func_8000BFFC();\n}\n",
   "350944a3f7f094e7ec8a6efdb5dc5c078a18729168ee6bbeae443e5c7e0cf017": "typedef struct S1 { u8 pad0[0x1C]; s32 unk1C; u8 pad20[0x20]; f64 unk40; f64 unk48; u8 pad50[0xD0]; u16 unk120; u8 pad122[0x2E]; u8 unk150; u8 unk151; u8 pad152[2]; s16 unk154; u8 pad156[0xA]; s16 unk160; } S1;\ntypedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; u8 pad10[0xC]; s32 unk1C; u8 pad20[0x20]; f64 unk40; f64 unk48; u8 pad50[0x14]; f32 unk64; f32 unk68; u8 pad6C[0xA]; u16 unk76; u8 pad78[0xB]; u8 unk83; u8 pad84[0x94]; u8 unk118; u8 pad119[7]; u16 unk120; u16 unk122; f32 unk124; u8 pad128[0x24]; u8 unk14C; } S0;\n\nextern S0 *D_800DB5D0;\nextern s8 D_800E8835;\nextern s8 D_800E8836;\nextern s32 func_800017B4(u16, u16);\nextern void func_8000172C(void);\n\nvoid func_801B09FC(void) {\n    D_800E8836 = -1;\n    D_800E8835 = -3;\n    func_800017B4(0x4000, 0x4FFF);\n    D_800DB5D0->unk0 = func_8000172C;\n}\n",
   "ade0c33e8069aea18826dd0c3bb29fdbf33074de16a1e65705670639fe4ea4bc": "typedef struct S1 { u8 pad0[0x1C]; s32 unk1C; u8 pad20[0x20]; f64 unk40; f64 unk48; u8 pad50[0xD0]; u16 unk120; u8 pad122[0x2E]; u8 unk150; u8 unk151; u8 pad152[2]; s16 unk154; u8 pad156[0xA]; s16 unk160; } S1;\ntypedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; u8 pad10[0xC]; s32 unk1C; u8 pad20[0x20]; f64 unk40; f64 unk48; u8 pad50[0x14]; f32 unk64; f32 unk68; u8 pad6C[0xA]; u16 unk76; u8 pad78[0xB]; u8 unk83; u8 pad84[0x94]; u8 unk118; u8 pad119[7]; u16 unk120; u16 unk122; f32 unk124; u8 pad128[0x24]; u8 unk14C; } S0;\nextern S0 *D_800DB5D0;\nextern s8 D_800E8835;\nextern s8 D_800E8836;\ns32 func_800017B4(u16, u16);\nvoid func_8000172C(void);\n\nvoid func_801B0A4C(void) {\n    D_800E8836 = -2;\n    D_800E8835 = -3;\n    func_800017B4(0x4000, 0x4FFF);\n    D_800DB5D0->unk0 = func_8000172C;\n}\n",
-  "630898fe8abf2a32a6ce325069b1c7361f1b0b57598b2c610aa378b611b7300f": "typedef void (*MenuCallbackE460)(void);\ntypedef struct MenuOwnerE460 {\n    MenuCallbackE460 callback;\n    u8 pad04[0x14];\n    MenuCallbackE460 previous;\n} MenuOwnerE460;\nextern MenuOwnerE460 *D_800DB5D0;\nextern s16 D_80162D7C;\n\nvoid func_801AE460(void) {\n    MenuOwnerE460 *owner;\n\n    if (D_80162D7C == -5) {\n        D_80162D7C = 0;\n        owner = D_800DB5D0;\n        owner->callback = owner->previous;\n    }\n}\n"
+  "8ca016f124e7e124f9298279a4d77e60a79bf1deee663a64c1da1c09c0b6f2ee": "typedef void (*Callback)(void);\ntypedef struct { u8 data[0x20]; } OverlayEntry;\ntypedef struct { u16 state; u16 ready; u16 amount; u16 counter; OverlayEntry *table; OverlayEntry *selected; } OverlaySelection;\ntypedef struct {\n    Callback callback;\n    u8 pad04[0x18];\n    s32 timer;\n    u8 pad20[0x56];\n    u16 field76;\n    u8 pad78[0x0D];\n    u8 field85;\n    u8 pad86[0x92];\n    u8 flags118;\n    u8 pad119[7];\n    OverlaySelection selection;\n} OverlayState;\nextern OverlayState *D_800DB5D0;\nextern u16 D_800DB24A;\nextern u8 D_801C9A30[];\nvoid func_8000E04C(void *);\nvoid func_801BF124(void);\n\nvoid func_801BF078(void) {\n    D_800DB5D0->timer = (s32)((u32)D_800DB5D0->timer - (u32)D_800DB24A);\n    if ((s32)D_800DB5D0->timer <= 0) {\n        func_8000E04C(D_801C9A30);\n        D_800DB5D0->field85 = 0;\n        D_800DB5D0->field76 = 0;\n        D_800DB5D0->flags118 |= 0x80;\n        D_800DB5D0->timer = 0x36B0;\n        D_800DB5D0->callback = func_801BF124;\n    }\n}\n",
+  "630898fe8abf2a32a6ce325069b1c7361f1b0b57598b2c610aa378b611b7300f": "typedef void (*MenuCallbackE460)(void);\ntypedef struct MenuOwnerE460 {\n    MenuCallbackE460 callback;\n    u8 pad04[0x14];\n    MenuCallbackE460 previous;\n} MenuOwnerE460;\nextern MenuOwnerE460 *D_800DB5D0;\nextern s16 D_80162D7C;\n\nvoid func_801AE460(void) {\n    MenuOwnerE460 *owner;\n\n    if (D_80162D7C == -5) {\n        D_80162D7C = 0;\n        owner = D_800DB5D0;\n        owner->callback = owner->previous;\n    }\n}\n",
+  "d754061681b20d5bef8f0c7454c430f016927fc8f12921afda090b5548501650": "extern u8 *D_800DB5D0;\nvoid func_801B3224(void);\n\nvoid func_801B320C(void) {\n    *(void (**)(void))D_800DB5D0 = func_801B3224;\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n"

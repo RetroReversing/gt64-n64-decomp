@@ -1,0 +1,33 @@
+typedef void (*Callback)(void);
+typedef struct { u8 data[0x20]; } OverlayEntry;
+typedef struct { u16 state; u16 ready; u16 amount; u16 counter; OverlayEntry *table; OverlayEntry *selected; } OverlaySelection;
+typedef struct {
+    Callback callback;
+    u8 pad04[0x18];
+    s32 timer;
+    u8 pad20[0x56];
+    u16 field76;
+    u8 pad78[0x0D];
+    u8 field85;
+    u8 pad86[0x92];
+    u8 flags118;
+    u8 pad119[7];
+    OverlaySelection selection;
+} OverlayState;
+extern OverlayState *D_800DB5D0;
+extern u16 D_800DB24A;
+extern u8 D_801C9A30[];
+void func_8000E04C(void *);
+void func_801BF124(void);
+
+void func_801BF078(void) {
+    D_800DB5D0->timer = (s32)((u32)D_800DB5D0->timer - (u32)D_800DB24A);
+    if ((s32)D_800DB5D0->timer <= 0) {
+        func_8000E04C(D_801C9A30);
+        D_800DB5D0->field85 = 0;
+        D_800DB5D0->field76 = 0;
+        D_800DB5D0->flags118 |= 0x80;
+        D_800DB5D0->timer = 0x36B0;
+        D_800DB5D0->callback = func_801BF124;
+    }
+}

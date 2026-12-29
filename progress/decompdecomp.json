@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798529217.528532,
- "revision": 3305,
+ "saved_at": 1798529461.348505,
+ "revision": 3309,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -12987,21 +12987,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "866400:2149246048": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O2",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "func_801AE460",
-   "vram": 2149246048
   }
  },
  "instructions": "",
@@ -13553,8 +13538,7 @@
   "local_source_395136993183": "common_local_source_395136993183.h",
   "local_source_395136993184": "common_local_source_395136993184.h",
   "local_source_395136993186": "common_local_source_395136993186.h",
-  "local_source_395136993187": "common_local_source_395136993187.h",
-  "code_801AE3A8": "common_code_801AE3A8.h"
+  "local_source_395136993187": "common_local_source_395136993187.h"
  },
  "functions": {
   "main": {
@@ -23022,6 +23006,11 @@
    "best_score": 525,
    "best_by": "manual-da19c370a62f4a81"
   },
+  "func_801B320C": {
+   "vram": 2149265932,
+   "matched_by": "manual-360a3a5f45af459a",
+   "readable": false
+  },
   "func_801B3224": {
    "vram": 2149265956,
    "matched_by": "claude-haiku-178",
@@ -24281,6 +24270,11 @@
    "matched_by": "claude-haiku-179",
    "readable": false,
    "build": "src/code_801BF020/func_801BF020.c"
+  },
+  "func_801BF078": {
+   "vram": 2149314680,
+   "matched_by": "manual-4c38d9554f1b4dd1",
+   "readable": false
   },
   "func_801BF124": {
    "vram": 2149314852,
@@ -35355,6 +35349,12 @@
    "status": "open"
   },
   {
+   "name": "func_801B320C",
+   "vram": 2149265932,
+   "size": 24,
+   "status": "open"
+  },
+  {
    "name": "func_801B3224",
    "vram": 2149265956,
    "size": 96,
@@ -35568,6 +35568,12 @@
    "name": "func_801B4814",
    "vram": 2149271572,
    "size": 144,
+   "status": "open"
+  },
+  {
+   "name": "func_801B48A4",
+   "vram": 2149271716,
+   "size": 52,
    "status": "open"
   },
   {
@@ -39848,7 +39854,7 @@
   },
   {
    "address": 2148382160,
-   "type": "MenuOwnerE460 *",
+   "type": "OverlayState *",
    "source": "match"
   },
   {
