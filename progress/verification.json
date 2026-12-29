@@ -137842,6 +137842,92 @@
    "vram": 2147649684,
    "unit": "main",
    "mode": "rom"
+  },
+  "func_80044968": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "04046db7509222d4da3dff6c4d00d6b8f58597afeb816b0e722bc474f9c40f19",
+   "recorded_at": 1798556335.493761,
+   "attempt_id": 395137000574,
+   "source_sha256": "8a40ef2750938bec9da9de60547fbab5b6c99372fc815361399aa6f5a6c2aa5b",
+   "header_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b",
+   "context_version": 546,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips2",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips2",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_395136992218",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b"
+   },
+   "target_sha256": "762e69b33f7c20bb296784bbf914b100c7014150abf2f927cbad7de20c5303b0",
+   "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "vram": 2147764584,
+   "unit": "local_source_395136992218",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -139405,7 +139491,8 @@
   "491c0439fcfed66c582305d4a97bdcd2dcc07a6dd2b6240986783338dad8387f": "typedef void (*HudCallback)(void);\n\ntypedef struct HudState {\n    HudCallback update;\n    u8 padding4[8];\n    struct HudState *child;\n    u8 padding10[0xC];\n    s32 timer;\n    u8 padding20[2];\n    u16 index;\n    u8 padding24[0xFD];\n    u8 finished;\n    u8 padding122[0x26];\n    u32 *times;\n    u8 padding14C[4];\n    s16 progress;\n    u8 padding152[0x12];\n    f32 heading;\n    f32 distance;\n    s16 limit;\n} HudState;\n\nextern HudState *D_800DB5D0;\nextern HudState *D_800DB5D4;\nextern s16 D_8015FC30;\nextern s16 D_8015FC34;\nextern u32 D_8015FC48;\n\nvoid *func_800015C0(HudCallback, u32, s32);\ns16 func_80014524(s32);\nvoid func_800147FC(s16);\nvoid func_80014D78(s16);\ns32 func_80015548(void);\nvoid func_80015940(void);\ns16 func_80042480(s16, s16, s16);\ns16 func_800434D8(s16);\ns32 func_80044734(u16, s16);\nvoid func_800227E4(void);\nvoid func_800188D4(void);\n\nvoid func_800186D8(void) {\n    s32 sel;\n    u32 *times;\n    u32 val;\n\n    D_800DB5D4 = D_800DB5D0->child;\n    sel = func_80014524(1);\n    if (sel >= 0) {\n        times = &D_800DB5D0->times[sel & 0x1F];\n        val = *times / 10U;\n        if (val < D_8015FC48) {\n            D_8015FC48 = val;\n            func_800015C0(func_800227E4, 0x1801, 1);\n        } else {\n            func_800015C0(func_800227E4, 0x1801, 1);\n        }\n    }\n    if ((D_8015FC34 >= 0) && (D_800DB5D0->progress >= D_8015FC34)) {\n        s32 index;\n\n        (D_800DB5D4->child)->finished |= D_800DB5D0->index;\n        D_8015FC30 &= ~D_800DB5D0->index;\n        D_800DB5D0->timer = 60000;\n        D_800DB5D0->heading = 180.0f;\n        D_800DB5D0->limit = 0x40;\n        D_800DB5D0->distance = 64.0f;\n        index = D_800DB5D0->index - 1;\n        func_800434D8((s16)index);\n        func_80044734(1, (s16)index);\n        func_80015940();\n        func_80042480(4, 0xB, 0x80);\n        D_800DB5D0->update = func_800188D4;\n    } else {\n        func_800147FC(D_800DB5D0->progress + 1);\n    }\n    func_80014D78(D_8015FC34);\n    func_80015548();\n}\n",
   "aa93bda1086b1bcd0cf36426aacd329ea1f71aa5f6d43e9a33febd1e6359e1d8": "void func_8000C198(u8 *dest, const u8 *source, s32 count) {\n    s32 i = 0;\n    u8 *out = dest;\n    const u8 *in = source;\n\n    dest[0] = source[0];\n    dest[1] = source[1];\n    dest[2] = source[2];\n    dest[3] = 0;\n    dest[4] = source[0];\n    dest[5] = source[1];\n    dest[6] = source[2];\n    dest[7] = 0;\n    if (count > 0) {\n    expand_components:\n        i++;\n        out[8] = in[8];\n        out[9] = in[9];\n        out[10] = in[10];\n        out[11] = 0;\n        out[12] = in[8];\n        out[13] = in[9];\n        out[14] = in[10];\n        out[15] = 0;\n        out += 16;\n        in += 16;\n        ((s8 *)out)[0] = ((const s8 *)in)[0];\n        ((s8 *)out)[1] = ((const s8 *)in)[1];\n        ((s8 *)out)[2] = ((const s8 *)in)[2];\n        out[3] = 0;\n        if (i != count) {\n            goto expand_components;\n        }\n    }\n}\n",
   "225a81e2ac4e7eb8e8591d1eca0d8d4702fe033ae797edde1489089617be1bcc": "extern s32 func_80015548(void);\nextern s32 func_8001B090(void);\nextern u8 *D_800DB5D0;\nextern u8 *D_800DB5D4;\nextern s16 D_8015FC30;\nextern s16 D_8015FD50[2];\nextern void func_8001AC8C(void);\nextern void func_8001B510(void);\nextern void func_8002B1B4(void);\n\nvoid func_8001B6BC(void) {\n    D_800DB5D4 = *(u8 **)(D_800DB5D0 + 0xC);\n    func_80015548();\n    *(u16 *)(D_800DB5D0 + 0x15A) = *(u16 *)(D_800DB5D4 + 0x16A);\n    if (func_8001B090() != 0) {\n        *(void (**)(void))(D_800DB5D4 + 0x18) = func_8002B1B4;\n        D_8015FC30 |= 0x4000;\n        *(void (**)(void))D_800DB5D0 = func_8001AC8C;\n    } else if (*(u8 *)(*(u8 **)(D_800DB5D4 + 0xC) + 0x123) != 0) {\n        D_8015FD50[*(u16 *)(D_800DB5D0 + 0x22) - 1] |= 0x8000;\n        *(void (**)(void))(D_800DB5D4 + 0x18) = func_8002B1B4;\n        D_8015FC30 |= 0x4000;\n        *(void (**)(void))D_800DB5D0 = func_8001AC8C;\n    }\n    {\n        s32 bit = D_8015FC30 >> (*(u16 *)(D_800DB5D0 + 0x22) - 1);\n\n        if (bit & 1) {\n            *(void (**)(void))D_800DB5D0 = func_8001B510;\n        }\n    }\n}\n",
-  "d1631142511692ec8e3f1605f53c22831fb776501c9a6f7596552e3d28edadf3": "typedef struct {\n    u8 flags;\n    u8 pad01[9];\n    u16 from;\n    u16 to;\n    u16 length;\n    void *data;\n    u8 pad14[0x24];\n    f64 x;\n    f64 z;\n    u8 pad48[0xC];\n    f32 rate;\n    u8 pad58[0x50];\n} MotionEntry;\n\ntypedef struct {\n    void *evenData;\n    void *oddData;\n    u8 *choices;\n} TrackConfig;\n\ntypedef struct {\n    void (*next)(void);\n    u8 pad04[0x1E];\n    u16 player;\n    u8 pad24[0x1C];\n    f64 x;\n    u8 pad48[8];\n    f64 z;\n    u8 pad58[0x118];\n    u32 flags;\n} MotionOwner;\n\nextern MotionOwner *D_800DB5D0;\nextern s16 D_8015FC30;\nextern s16 D_8015FC78[];\nextern TrackConfig *D_80162750;\nextern MotionEntry D_80162758[];\nextern f32 D_801626F4;\n\nvoid func_80026DEC(MotionEntry *, u16);\nvoid func_8003D84C(u8, f32);\nvoid func_80028A78(void);\n\nvoid func_80028894(void) {\n    MotionEntry *entry;\n    s32 selection;\n    if ((D_8015FC30 & 0x8000) == 0) {\n    \n        entry = &D_80162758[D_800DB5D0->player - 1];\n        selection = (D_8015FC78[0] & 1) + 6;\n        selection = (D_8015FC78[D_800DB5D0->player - 1] - D_8015FC78[0]) + selection;\n\n        if ((selection & 1) == 0) {\n            entry->data = D_80162750->evenData;\n        } else {\n            entry->data = D_80162750->oddData;\n        }\n        entry->length = 0x80;\n        entry->from = 0xFFFF;\n\n        entry->to = D_80162750->choices[selection];\n        entry->x = D_800DB5D0->x;\n        entry->z = D_800DB5D0->z;\n        entry->flags |= 0x40;\n        entry->rate = D_801626F4;\n        func_80026DEC(entry, entry->to);\n\n        if (D_800DB5D0->player == 1) {\n            func_8003D84C(3, entry->rate);\n        }\n        D_800DB5D0->flags &= ~0x10u;\n        D_800DB5D0->next = func_80028A78;\n    }\n}\n"
+  "d1631142511692ec8e3f1605f53c22831fb776501c9a6f7596552e3d28edadf3": "typedef struct {\n    u8 flags;\n    u8 pad01[9];\n    u16 from;\n    u16 to;\n    u16 length;\n    void *data;\n    u8 pad14[0x24];\n    f64 x;\n    f64 z;\n    u8 pad48[0xC];\n    f32 rate;\n    u8 pad58[0x50];\n} MotionEntry;\n\ntypedef struct {\n    void *evenData;\n    void *oddData;\n    u8 *choices;\n} TrackConfig;\n\ntypedef struct {\n    void (*next)(void);\n    u8 pad04[0x1E];\n    u16 player;\n    u8 pad24[0x1C];\n    f64 x;\n    u8 pad48[8];\n    f64 z;\n    u8 pad58[0x118];\n    u32 flags;\n} MotionOwner;\n\nextern MotionOwner *D_800DB5D0;\nextern s16 D_8015FC30;\nextern s16 D_8015FC78[];\nextern TrackConfig *D_80162750;\nextern MotionEntry D_80162758[];\nextern f32 D_801626F4;\n\nvoid func_80026DEC(MotionEntry *, u16);\nvoid func_8003D84C(u8, f32);\nvoid func_80028A78(void);\n\nvoid func_80028894(void) {\n    MotionEntry *entry;\n    s32 selection;\n    if ((D_8015FC30 & 0x8000) == 0) {\n    \n        entry = &D_80162758[D_800DB5D0->player - 1];\n        selection = (D_8015FC78[0] & 1) + 6;\n        selection = (D_8015FC78[D_800DB5D0->player - 1] - D_8015FC78[0]) + selection;\n\n        if ((selection & 1) == 0) {\n            entry->data = D_80162750->evenData;\n        } else {\n            entry->data = D_80162750->oddData;\n        }\n        entry->length = 0x80;\n        entry->from = 0xFFFF;\n\n        entry->to = D_80162750->choices[selection];\n        entry->x = D_800DB5D0->x;\n        entry->z = D_800DB5D0->z;\n        entry->flags |= 0x40;\n        entry->rate = D_801626F4;\n        func_80026DEC(entry, entry->to);\n\n        if (D_800DB5D0->player == 1) {\n            func_8003D84C(3, entry->rate);\n        }\n        D_800DB5D0->flags &= ~0x10u;\n        D_800DB5D0->next = func_80028A78;\n    }\n}\n",
+  "8a40ef2750938bec9da9de60547fbab5b6c99372fc815361399aa6f5a6c2aa5b": "u8 *func_80044968(u8 *arg0, u8 *arg1) {\n    u32 v;\n\n    v = *arg1++;\n    if (v == 0) {\n        v = 1;\n    }\n    arg0[0xF5] = v;\n\n    arg0[0xF6] = *arg1++;\n    v = *arg1++;\n    if (v == 0) {\n        v = 1;\n    }\n    arg0[0xFC] = v;\n    *(f32 *)(arg0 + 0x30) = (f32)(1.0 / (f64)(f32)v);\n\n    arg0[0xF7] = *arg1++;\n    v = *arg1++;\n    if (v == 0) {\n        v = 1;\n    }\n    arg0[0xFD] = v;\n    *(f32 *)(arg0 + 0x34) = (f32)(1.0 / (f64)(f32)v);\n\n    arg0[0xF8] = *arg1++;\n    v = *arg1++;\n    if (v == 0) {\n        v = 1;\n    }\n    arg0[0xFE] = v;\n    *(f32 *)(arg0 + 0x38) = (f32)(1.0 / (f64)(f32)v);\n    return arg1;\n}\n"
  },
  "headers": {
   "7c01c817098e0f44779c048fbfd32b5aaf8908ff909e2b675e6247c21c302a6b": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
