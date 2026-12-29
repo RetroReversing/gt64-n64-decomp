@@ -7417,15 +7417,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76c1c1bad105996ccca4c67d9cac07b4146ab14ea4de021915f69ec5d3a71a77"
  },
  {
-  "function": "func_8000903C",
-  "text": "Best 545 (65.9%). Same loop shape as func_80009000 (16 entries of 8 bytes at D_8010FFD0, counter in v1, pointer in v0, compare then slti in the branch delay slot). Goto form with `at = var_v1 < 0x10` gives 545. Remaining: pointer lands in $v1 and counter in $a1 (declaration order did not help), and ido emits slti in the bne delay slot which this source does not reproduce (it emits slti $t8 before the bne). Also bne offset encoding differs by one instruction (148e0006 vs 148e0005). Next step: same fix as func_80009000 (make the counter take $v1 by writing `var_v1 = var_v1 + 1`), then check the slti placement.",
-  "by": "claude-haiku-178",
-  "created_at": 1798037815.786714,
-  "score_before": 740,
-  "score_after": 545,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee663c0d227808a52ef83771c9cee86f84d0787bec9d4968c3682ad338bd3475"
- },
- {
   "function": "func_8002FE10",
   "text": "Ruled out: (1) struct-by-value V2 (1853/1368); (2) f32 f(f32,f32) with arg1->b,arg1->a (530, best; frame 0x18 matches, but the second f32 arg lands in f14 not f13); (3) union DW with hi/lo locals (833; stack temporaries the target lacks); (4) f64 f(f64) with *(f64*)arg1 (800; compiler emits ldc1, target has two lwc1 at offsets 4 and 0). Target: no locals; f12 <- arg1+4, f13 <- arg1+0 (double pair), jal, then swc1 f1 -> arg0+0, swc1 f0 -> arg0+4.\nf32 f(f32,f32) with the loads reordered; f64 callee with a union; f64 deref\n530 best; the other variants are worse (833, 800)",
   "by": "claude-haiku-179",
@@ -15897,15 +15888,6 @@
   "score_before": 530,
   "score_after": 110,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6a345581d4cb473bde96515666450d0990fa6520c3670c28f6b4dc134da2e480"
- },
- {
-  "function": "func_8000903C",
-  "text": "Profile probe: this saved C scores 350 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127371.178581,
-  "score_before": 545,
-  "score_after": 350,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee663c0d227808a52ef83771c9cee86f84d0787bec9d4968c3682ad338bd3475"
  },
  {
   "function": "func_8002DAD4",
@@ -28941,14 +28923,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:653f681c79d68fa7a867be51a81a4d7a5a48cc85b5cb2f2b3193a2176be47334"
  },
  {
-  "function": "func_8000903C",
-  "text": "Reconfirmed saved 350 under current IDO 5.3 -O2 -mips1. All-family proof scored 170 only using do-while(0) fence on one store; not submitted as artificial scaffolding. Subsequent 128 children did not improve it. A natural for-loop preserving key comparison, writes, and return count scored 3090 because compiler unrolled it. No source/profile change.",
-  "by": "manual-27bab241ea4a4593",
-  "created_at": 1798330401.727243,
-  "score_before": 545,
-  "score_after": 545
- },
- {
   "function": "func_80044C3C",
   "text": "Saved 230\u219215 via existing early_return_tail_else and local_weight_ladder; one-shot scope retained. Remaining AND masked-value register and ADD operand register choices. Swapping sum operands scored 15 unchanged. 44 children of 204 left unjudged at proof cap.",
   "by": "manual-82596d5a42184a49",
@@ -31366,14 +31340,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7c2aa492bc14279aa7909b58be4d314aa768629df44cc6b5e0b20f1d412611bf"
  },
  {
-  "function": "func_8000903C",
-  "text": "Use existing typed attempt 395136999841 (350) for defined C: adjacent fill 80008FBC proves a contiguous sixteen-element array of 8-byte key/value records. The saved scalar pointer arithmetic crosses its declared bounds. In distinct IDO 5.3 -O2 -mips1 controls, explicit compared key capture and comma return scored 460, cursor before compare 700\u20131050, success exit after loop 1145, and whole-record clearing 1815. There was no faithful gain and no changes to the active source or compiler. Target carries the count into slti in the key-comparison delay slot; a meaningful scheduling lever remains unresolved.",
-  "by": "manual-e2ac75e2663f486b",
-  "created_at": 1798351624.041994,
-  "score_before": 350,
-  "score_after": 350
- },
- {
   "function": "func_80025D00",
   "text": "Saved and rechecked 3167\u2192888 in attempt 395136999886 under the same IDO profile. Recovered pointer table (4 words), f32 scale aggregate (8 words), two alternating 32-byte clears and native endpoint D_801626D0 exactly one past D_801626B0. Caller bound: both matched wrappers pass mode\u22121; all D_800E8868 stores supply 1,2,6 or allowed table {3,1,7,4,2,8}, so index 0..7 and pair index 0..3. One-past arithmetic control 1723; native endpoint do/while 5946; native for/break form restores downstream register allocation at 888. Remaining frame 0x28 instead of 0x30, scale aggregate at sp+0x0 instead of sp+0xC, and interleaved clear loop increment/store-base rows. No profile change.",
   "by": "manual-5c01f7fb7194457e",
@@ -33715,14 +33681,6 @@
   "score_after": 245
  },
  {
-  "function": "func_8000903C",
-  "text": "Typed natural 16\u00d78 cursor controls under active IDO 5.3 -O2 -mips1: key snapshot followed by ++count in do/while scores 3250, continue on miss 4640, comma increment 3250, and direct test after increment 3240, all due to unrolling. Keeping explicit bottom miss return avoids unrolling but gives 750. Prior typed attempt 395136999841 remains available at 350 with defined bounds. Current saved 350 has the scalar declaration issue and was not changed.",
-  "by": "manual-649794b90e5c4fa6",
-  "created_at": 1798375073.995722,
-  "score_before": 350,
-  "score_after": 350
- },
- {
   "function": "func_80022174",
   "text": "IDO 5.3 -O2 -mips1: reverse only the declarations of the two genuine eight-byte coordinate aggregates, retaining copy, indexing and store order. Diagnostic scores 241 versus canonical 225; inherited selector domain remains unproved. No save or profile change.",
   "by": "manual-52d7bf4fd1954bce",
@@ -35457,14 +35415,6 @@
   "score_after": 20125
  },
  {
-  "function": "func_8000903C",
-  "text": "Typed fidelity correction /tmp/gt64-8000903C-typed.c scores 350 under IDO5.3 -O2 -mips1, tied current best 350. Matched initializer 80008FBC declares Entry {s32 key,value;} table[16] and initializes all entries; target scans exactly 16, writes key=-1/value=0 on match and forms one-past only after final miss. Existing saved scalar declaration crosses its bounds. Normal promotion requires strict score improvement; no tie override or canonical save.",
-  "by": "manual-501ecd2c86644e7c",
-  "created_at": 1798383648.668146,
-  "score_before": 350,
-  "score_after": 350
- },
- {
   "function": "func_80009D58",
   "text": "Native descriptor loop correction /tmp/gt64-80009D58-list.c scored 8615 under active IDO5.3 O2 vs recorded 9070 (historical profile unverified). At 09DF8 skip when signed first length <=0; 09E10\u201328 emit ((u32(length)<<2 & 0xffff)<<8)|0xBC000006; 09E44 advances descriptor eight bytes. Saved C reverses initial guard, uses shift 2 instead of 8, and advances eight s32 elements. Native 80008FBC initializes 16 descriptor pairs at 8010FFD0..8011004F, 80009000 may fill all and 8000903C removes; terminator and command output capacity remain unproved. Diagnostic only, no save; inherited cursor arithmetic/effective type and helper ABIs also require review.",
   "by": "manual-c3f88ac88bd5406e",
@@ -36445,14 +36395,6 @@
   "created_at": 1798387875.766873,
   "score_before": 415,
   "score_after": 415
- },
- {
-  "function": "func_8000903C",
-  "text": "R170 active IDO 5.3 -O2 -mips1 compared canonical and correctly typed Entry[16] baseline (both 350). Grouped increment/predicate/branch line, grouped predicate/branch line, explicit branch block, and ++count folded into bound test all tie 350. Layout variants preserve tokens apart from the explicit branch block. Native 80008FBC proves compatible key/value half of each two-word record: cursor visits 0..15, count 1..16, then reaches at most one-past. Key read and two separate successful-clear stores are unchanged. No save or profile change.",
-  "by": "manual-44b548fc672d451f",
-  "created_at": 1798387894.645783,
-  "score_before": 350,
-  "score_after": 350
  },
  {
   "function": "func_80029C84",
@@ -39128,15 +39070,6 @@
   "score_before": 35,
   "score_after": 20,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be8141a1fc907db50edcc2e078d4b57f9f51efbb337eb221a4d205033c2e50eb"
- },
- {
-  "function": "func_8000903C",
-  "text": "R287 type-only fidelity correction. Exact 80008FBC and linked BSS metadata establish D_8010FFD0 as 16 eight-byte Entry records with signed key/value words. Replace scalar pointer arithmetic with compatible Entry[16] and typed member accesses. The current goto control, count test, read, ordered hit stores and miss return are preserved. The cursor visits at most slots 0\u201315 and can form a valid one-past address after the last miss without dereferencing it. Live active IDO 5.3 O2 mips1 confirms baseline and candidate score 350 with all 17 raw rows and code digest identical. Register and delay-slot residuals remain. Prior candidate 395136999841 retained.\n(The best attempt is now C that does what the game does, score 350: the lower-scoring C before it doesn't.)",
-  "by": "manual-aafca0e2da184366",
-  "created_at": 1798527218.002663,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee663c0d227808a52ef83771c9cee86f84d0787bec9d4968c3682ad338bd3475"
  },
  {
   "function": "func_801B0260",
@@ -42216,5 +42149,72 @@
   "created_at": 1798399344.623243,
   "score_before": 347,
   "score_after": 347
+ },
+ {
+  "function": "func_8000903C",
+  "text": "Best 545 (65.9%). Same loop shape as func_80009000 (16 entries of 8 bytes at D_8010FFD0, counter in v1, pointer in v0, compare then slti in the branch delay slot). Goto form with `at = var_v1 < 0x10` gives 545. Remaining: pointer lands in $v1 and counter in $a1 (declaration order did not help), and ido emits slti in the bne delay slot which this source does not reproduce (it emits slti $t8 before the bne). Also bne offset encoding differs by one instruction (148e0006 vs 148e0005). Next step: same fix as func_80009000 (make the counter take $v1 by writing `var_v1 = var_v1 + 1`), then check the slti placement.",
+  "by": "claude-haiku-178",
+  "created_at": 1798037815.786714,
+  "score_before": 740,
+  "score_after": 545,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee663c0d227808a52ef83771c9cee86f84d0787bec9d4968c3682ad338bd3475"
+ },
+ {
+  "function": "func_8000903C",
+  "text": "Profile probe: this saved C scores 350 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), 545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127371.178581,
+  "score_before": 545,
+  "score_after": 350,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee663c0d227808a52ef83771c9cee86f84d0787bec9d4968c3682ad338bd3475"
+ },
+ {
+  "function": "func_8000903C",
+  "text": "Reconfirmed saved 350 under current IDO 5.3 -O2 -mips1. All-family proof scored 170 only using do-while(0) fence on one store; not submitted as artificial scaffolding. Subsequent 128 children did not improve it. A natural for-loop preserving key comparison, writes, and return count scored 3090 because compiler unrolled it. No source/profile change.",
+  "by": "manual-27bab241ea4a4593",
+  "created_at": 1798330401.727243,
+  "score_before": 545,
+  "score_after": 545
+ },
+ {
+  "function": "func_8000903C",
+  "text": "Use existing typed attempt 395136999841 (350) for defined C: adjacent fill 80008FBC proves a contiguous sixteen-element array of 8-byte key/value records. The saved scalar pointer arithmetic crosses its declared bounds. In distinct IDO 5.3 -O2 -mips1 controls, explicit compared key capture and comma return scored 460, cursor before compare 700\u20131050, success exit after loop 1145, and whole-record clearing 1815. There was no faithful gain and no changes to the active source or compiler. Target carries the count into slti in the key-comparison delay slot; a meaningful scheduling lever remains unresolved.",
+  "by": "manual-e2ac75e2663f486b",
+  "created_at": 1798351624.041994,
+  "score_before": 350,
+  "score_after": 350
+ },
+ {
+  "function": "func_8000903C",
+  "text": "Typed natural 16\u00d78 cursor controls under active IDO 5.3 -O2 -mips1: key snapshot followed by ++count in do/while scores 3250, continue on miss 4640, comma increment 3250, and direct test after increment 3240, all due to unrolling. Keeping explicit bottom miss return avoids unrolling but gives 750. Prior typed attempt 395136999841 remains available at 350 with defined bounds. Current saved 350 has the scalar declaration issue and was not changed.",
+  "by": "manual-649794b90e5c4fa6",
+  "created_at": 1798375073.995722,
+  "score_before": 350,
+  "score_after": 350
+ },
+ {
+  "function": "func_8000903C",
+  "text": "Typed fidelity correction /tmp/gt64-8000903C-typed.c scores 350 under IDO5.3 -O2 -mips1, tied current best 350. Matched initializer 80008FBC declares Entry {s32 key,value;} table[16] and initializes all entries; target scans exactly 16, writes key=-1/value=0 on match and forms one-past only after final miss. Existing saved scalar declaration crosses its bounds. Normal promotion requires strict score improvement; no tie override or canonical save.",
+  "by": "manual-501ecd2c86644e7c",
+  "created_at": 1798383648.668146,
+  "score_before": 350,
+  "score_after": 350
+ },
+ {
+  "function": "func_8000903C",
+  "text": "R170 active IDO 5.3 -O2 -mips1 compared canonical and correctly typed Entry[16] baseline (both 350). Grouped increment/predicate/branch line, grouped predicate/branch line, explicit branch block, and ++count folded into bound test all tie 350. Layout variants preserve tokens apart from the explicit branch block. Native 80008FBC proves compatible key/value half of each two-word record: cursor visits 0..15, count 1..16, then reaches at most one-past. Key read and two separate successful-clear stores are unchanged. No save or profile change.",
+  "by": "manual-44b548fc672d451f",
+  "created_at": 1798387894.645783,
+  "score_before": 350,
+  "score_after": 350
+ },
+ {
+  "function": "func_8000903C",
+  "text": "R287 type-only fidelity correction. Exact 80008FBC and linked BSS metadata establish D_8010FFD0 as 16 eight-byte Entry records with signed key/value words. Replace scalar pointer arithmetic with compatible Entry[16] and typed member accesses. The current goto control, count test, read, ordered hit stores and miss return are preserved. The cursor visits at most slots 0\u201315 and can form a valid one-past address after the last miss without dereferencing it. Live active IDO 5.3 O2 mips1 confirms baseline and candidate score 350 with all 17 raw rows and code digest identical. Register and delay-slot residuals remain. Prior candidate 395136999841 retained.\n(The best attempt is now C that does what the game does, score 350: the lower-scoring C before it doesn't.)",
+  "by": "manual-aafca0e2da184366",
+  "created_at": 1798527218.002663,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee663c0d227808a52ef83771c9cee86f84d0787bec9d4968c3682ad338bd3475"
  }
 ]
