@@ -1445,15 +1445,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d47bc48084162b671a019d6b83efaffd222f22bde00463ead36e427e98a5ee2b"
  },
  {
-  "function": "func_80044CF8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1494 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1749 under its own settings (the saved C: 1269); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739888.1295419,
-  "score_before": 1269,
-  "score_after": 1494,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
- },
- {
   "function": "func_8004464C",
   "text": "Profile probe: this saved C scores 170 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -6985,15 +6976,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:eb5ce03c3aeecaf1c48985c20867f08ae4454d6bbf15df5dd104e190611a71fd"
- },
- {
-  "function": "func_80044CF8",
-  "text": "Best 134 (from draft 1269). Body matches apart from the frame: target uses addiu sp,-0x18 with ra at 0x14 and stores p at 0x1c(sp) (outside its own frame, looks like a caller-area slot); ours uses frame 0x20 and spills p at 0x18. Tried: s16/u32 locals, p = arg1+1 with the read before p+=1 (279 -> 134), p = p + 1 (no change). Next step: find a local layout that gives a 0x18 frame (e.g. p as a char* local with v as u16, or split p into a separate call-site temp) without changing the body; if none, release.\n(The best attempt is now C that does what the game does, score 134: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-179",
-  "created_at": 1798032981.3338938,
-  "score_before": 1269,
-  "score_after": 134,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
  },
  {
   "function": "func_80044F44",
@@ -15904,15 +15886,6 @@
   "score_before": 805,
   "score_after": 490,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3666545761086dcb1e2c5632d77175590e83b1cb1d86fc76d2b2c2d5a4723ad7"
- },
- {
-  "function": "func_80044CF8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1494 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1749 under its own settings (the saved C: 134); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127391.424098,
-  "score_before": 134,
-  "score_after": 1494,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
  },
  {
   "function": "func_80031200",
@@ -26915,15 +26888,6 @@
   "score_after": 245
  },
  {
-  "function": "func_80044CF8",
-  "text": "Improved saved score 134 -> 20 on IDO 7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Use the second source parameter as the updated cursor directly. That spills it into its incoming word at 0x1c(sp), recovering the exact 0x18 frame. The existing arm_copy_into_parameter child also gives 20 but retains the prior draft's incorrect third argument. I submitted the faithful two-argument call with a byte pointer result prototype: the full callee assembly reads a0/a1 only and explicitly returns its advanced a1, whereas this caller returns its own saved cursor. All 23 instruction opcodes, positions and stack slots match now.\nThe four remaining rows rotate three decode temporaries: target mask 0x7f -> t7, shift 8 -> t8, second-byte load -> t9, OR t8|t9. Ugen for saved C actually emits low byte read t7 first, then mask t8, shift t9 and OR t7|t9 before as1. The assembler schedules the same final row order as target but the temporary numbers survive. Flipping OR operands, postincrement spelling, a scoped high temporary, unsigned index and explicit promotion all give 20. Explicit high and low locals match the mask/shift registers but color the byte into v1 and shift the later table-address temporaries (35). Hoisting mask/shift through the value variable gave 540; changing OR to addition gave 215. IDO 5.3 -mips2 is also 20; both IDOs at -mips1 score 240. Default chain found the cursor rewrite, but no child improved beyond 20. Next lead: preserve the mask and shift as in-block operations before the low-byte read at ugen while avoiding a 2-use named byte local that uopt colors into v1. No compiler profile change, no match, no added scaffolding.",
-  "by": "manual-b6b52737b1b54392",
-  "created_at": 1798322133.462442,
-  "score_before": 134,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
- },
- {
   "function": "func_80001B00",
   "text": "Saved 305 to 80 typed_draft to 60 parameter_read_scope to 20 ido_same_line_block_collapse; source has generated do-while(0) and same-line block layout. Remaining four rows use s0 where target uses s2. 466 further children did not improve; IDO -g3 scored 420.",
   "by": "manual-a994b03ae10f4846",
@@ -27406,15 +27370,6 @@
   "score_before": 200,
   "score_after": 515,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:33f677daa0edfc592d740d510ad15b8367107dfeae8c37ac844accb2b68c7e11"
- },
- {
-  "function": "func_80044CF8",
-  "text": "Profile probe: this saved C scores 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328729.848715,
-  "score_before": 240,
-  "score_after": 20,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
  },
  {
   "function": "func_80025340",
@@ -34226,14 +34181,6 @@
   "created_at": 1798379599.451837,
   "score_before": 220,
   "score_after": 220
- },
- {
-  "function": "func_80044CF8",
-  "text": "R134 generic scalar-only matching: active IDO5.3 -O2 -mips1 reproduces 240. Splitting the existing masked integer into separate mask, shift and OR statements gives active 220 and an exact standalone 0 under IDO5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Exact C leaves both cursor advances, per-record shift/subtract stride, structural table-pointer load and helper call untouched. Active separate byte and high-lane staging variants scored 390/400/730. Native dispatcher 80045FD8 uses slot 16 of linked D_800A8040 and passes state plus cursor, consuming the returned cursor. Native 80044968 consumes two pointers and returns its advanced second pointer; its own open draft void type is stale. Preconditions: readable first byte and conditional second byte, live descriptor at state+0x54, table pointer at descriptor+0x10, addressed seven-byte table row valid for the encoded index, and valid state for the helper. Shift/merge bound is 0..32767 and cannot overflow index arithmetic. No data-derived row bound established from code or structural metadata. Opaque stream data and expressive content were not examined. Canonical 240 retained. If confirmed, normal exact route uses a single function compiler_experiments trial plus suggest without ranges; no adjacent profile changes needed.",
-  "by": "manual-e0173455de0649c6",
-  "created_at": 1798379721.649522,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_8002840C",
@@ -42914,5 +42861,58 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:50589c867aa77f5564d5feec2de11638e2388042463527342441520aac34b8d8"
+ },
+ {
+  "function": "func_80044CF8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1494 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1749 under its own settings (the saved C: 1269); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739888.1295419,
+  "score_before": 1269,
+  "score_after": 1494,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
+ },
+ {
+  "function": "func_80044CF8",
+  "text": "Best 134 (from draft 1269). Body matches apart from the frame: target uses addiu sp,-0x18 with ra at 0x14 and stores p at 0x1c(sp) (outside its own frame, looks like a caller-area slot); ours uses frame 0x20 and spills p at 0x18. Tried: s16/u32 locals, p = arg1+1 with the read before p+=1 (279 -> 134), p = p + 1 (no change). Next step: find a local layout that gives a 0x18 frame (e.g. p as a char* local with v as u16, or split p into a separate call-site temp) without changing the body; if none, release.\n(The best attempt is now C that does what the game does, score 134: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-179",
+  "created_at": 1798032981.3338938,
+  "score_before": 1269,
+  "score_after": 134,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
+ },
+ {
+  "function": "func_80044CF8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1494 under ido-7.1 -O3 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1749 under its own settings (the saved C: 134); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127391.424098,
+  "score_before": 134,
+  "score_after": 1494,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
+ },
+ {
+  "function": "func_80044CF8",
+  "text": "Improved saved score 134 -> 20 on IDO 7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Use the second source parameter as the updated cursor directly. That spills it into its incoming word at 0x1c(sp), recovering the exact 0x18 frame. The existing arm_copy_into_parameter child also gives 20 but retains the prior draft's incorrect third argument. I submitted the faithful two-argument call with a byte pointer result prototype: the full callee assembly reads a0/a1 only and explicitly returns its advanced a1, whereas this caller returns its own saved cursor. All 23 instruction opcodes, positions and stack slots match now.\nThe four remaining rows rotate three decode temporaries: target mask 0x7f -> t7, shift 8 -> t8, second-byte load -> t9, OR t8|t9. Ugen for saved C actually emits low byte read t7 first, then mask t8, shift t9 and OR t7|t9 before as1. The assembler schedules the same final row order as target but the temporary numbers survive. Flipping OR operands, postincrement spelling, a scoped high temporary, unsigned index and explicit promotion all give 20. Explicit high and low locals match the mask/shift registers but color the byte into v1 and shift the later table-address temporaries (35). Hoisting mask/shift through the value variable gave 540; changing OR to addition gave 215. IDO 5.3 -mips2 is also 20; both IDOs at -mips1 score 240. Default chain found the cursor rewrite, but no child improved beyond 20. Next lead: preserve the mask and shift as in-block operations before the low-byte read at ugen while avoiding a 2-use named byte local that uopt colors into v1. No compiler profile change, no match, no added scaffolding.",
+  "by": "manual-b6b52737b1b54392",
+  "created_at": 1798322133.462442,
+  "score_before": 134,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
+ },
+ {
+  "function": "func_80044CF8",
+  "text": "Profile probe: this saved C scores 20 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target does not show that its flags name the right MIPS instruction set), 240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328729.848715,
+  "score_before": 240,
+  "score_after": 20,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:802092f8aa39f1178aaa627d520cc74ecf0395fb8d7a6adc8c37f98ebdf8bf68"
+ },
+ {
+  "function": "func_80044CF8",
+  "text": "R134 generic scalar-only matching: active IDO5.3 -O2 -mips1 reproduces 240. Splitting the existing masked integer into separate mask, shift and OR statements gives active 220 and an exact standalone 0 under IDO5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Exact C leaves both cursor advances, per-record shift/subtract stride, structural table-pointer load and helper call untouched. Active separate byte and high-lane staging variants scored 390/400/730. Native dispatcher 80045FD8 uses slot 16 of linked D_800A8040 and passes state plus cursor, consuming the returned cursor. Native 80044968 consumes two pointers and returns its advanced second pointer; its own open draft void type is stale. Preconditions: readable first byte and conditional second byte, live descriptor at state+0x54, table pointer at descriptor+0x10, addressed seven-byte table row valid for the encoded index, and valid state for the helper. Shift/merge bound is 0..32767 and cannot overflow index arithmetic. No data-derived row bound established from code or structural metadata. Opaque stream data and expressive content were not examined. Canonical 240 retained. If confirmed, normal exact route uses a single function compiler_experiments trial plus suggest without ranges; no adjacent profile changes needed.",
+  "by": "manual-e0173455de0649c6",
+  "created_at": 1798379721.649522,
+  "score_before": 20,
+  "score_after": 20
  }
 ]
