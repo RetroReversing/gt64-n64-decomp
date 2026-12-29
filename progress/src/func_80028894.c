@@ -43,28 +43,28 @@ void func_8003D84C(u8, f32);
 void func_80028A78(void);
 
 void func_80028894(void) {
+    MotionEntry *entry;
+    s32 selection;
     if ((D_8015FC30 & 0x8000) == 0) {
-        u16 player = D_800DB5D0->player;
-        s16 initial = D_8015FC78[0];
-        s32 selection = D_8015FC78[player - 1] - initial + ((initial & 1) + 6);
-        MotionEntry *entry = &D_80162758[player - 1];
-        u8 next;
+    
+        entry = &D_80162758[D_800DB5D0->player - 1];
+        selection = (D_8015FC78[0] & 1) + 6;
+        selection = (D_8015FC78[D_800DB5D0->player - 1] - D_8015FC78[0]) + selection;
 
-        entry->length = 0x80;
         if ((selection & 1) == 0) {
             entry->data = D_80162750->evenData;
         } else {
             entry->data = D_80162750->oddData;
         }
+        entry->length = 0x80;
         entry->from = 0xFFFF;
 
-        next = D_80162750->choices[selection];
-        entry->to = next;
+        entry->to = D_80162750->choices[selection];
         entry->x = D_800DB5D0->x;
         entry->z = D_800DB5D0->z;
         entry->flags |= 0x40;
         entry->rate = D_801626F4;
-        func_80026DEC(entry, next);
+        func_80026DEC(entry, entry->to);
 
         if (D_800DB5D0->player == 1) {
             func_8003D84C(3, entry->rate);
