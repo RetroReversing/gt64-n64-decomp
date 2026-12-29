@@ -5630,15 +5630,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f517f754f73042a2ef7f140ccdc3990c91e6464536b12e0dcb53e9a8526015c"
  },
  {
-  "function": "func_80022808",
-  "text": "Profile probe: this saved C scores 2405 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 7395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950111.261041,
-  "score_before": 7395,
-  "score_after": 2405,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
- },
- {
   "function": "func_8002D2FC",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2125 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 2735 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10759,15 +10750,6 @@
   "score_before": 5912,
   "score_after": 5912,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5d151bff07098c66a3bde4ceaa6114853ed1dbd1a87aa9e0047c7a6463d07ad4"
- },
- {
-  "function": "func_80022808",
-  "text": "Profile: under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul this C scores 1625 (85.9%); under the claim's ido-7.1 -mips2 profile it does not compile to a comparable score yet (the m2c draft is 7395 there). Remaining diffs under -mips1: regalloc (t-registers and $a0/$t1 usage), the store to D_800DB5D4 is emitted with lui/sw %lo instead of lui+addiu+sw ($a0) in the target, and the 0x68/0x48 select block is laid out differently (target loads 0x48 path first with bc1f .L58). Not tried: rewriting the select as a separate temp; moving the D_800DB5D4 store after the float compare; checking ido-7.1 -mips2 with this same source via compile_and_diff.\n(The best attempt is now C that does what the game does, score 6825: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-178",
-  "created_at": 1798053493.705947,
-  "score_before": 7395,
-  "score_after": 6825,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
  },
  {
   "function": "func_8002DB18",
@@ -18763,15 +18745,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:882e65d2aec46808d8ebb23e431fadec8c51c241eeddbc9123c59a477e2cd224"
  },
  {
-  "function": "func_80022808",
-  "text": "Profile probe: this saved C scores 1625 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 6825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127526.1413162,
-  "score_before": 6825,
-  "score_after": 1625,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
- },
- {
   "function": "func_800365E0",
   "text": "Profile probe: this saved C scores 3019 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4369 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22998,15 +22971,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:053c4f4681a9d572fbf92a36ec4aa1f76a454aef9696d615badf2091a300df36"
  },
  {
-  "function": "func_80022808",
-  "text": "Profile probe: the attempt kept under another profile scores 1545 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 6825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288525.383044,
-  "score_before": 6825,
-  "score_after": 1545,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
- },
- {
   "function": "func_80021880",
   "text": "Profile probe: the attempt kept under another profile scores 2527 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3797 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -26032,15 +25996,6 @@
   "score_before": 3048,
   "score_after": 1994,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:053c4f4681a9d572fbf92a36ec4aa1f76a454aef9696d615badf2091a300df36"
- },
- {
-  "function": "func_80022808",
-  "text": "Profile probe: the attempt kept under another profile scores 1545 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 6820 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304961.329825,
-  "score_before": 6820,
-  "score_after": 1545,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
  },
  {
   "function": "func_800365E0",
@@ -30349,15 +30304,6 @@
   "created_at": 1798343277.695969,
   "score_before": 3797,
   "score_after": 3797
- },
- {
-  "function": "func_80022808",
-  "text": "Saved faithful 1600\u2192880 under active IDO 5.3 -O2 -mips1, attempt 395136999724. Target offsets are signed word 104/72, selected using an f64 comparison after f32 child scale load. Child y and vertical offset add at f32 precision; special mode adds 24.0f before truncation. Label is first +4 of typed 16-byte row, true renderer formal widths are used. Corrected published child uses global-derived value and arithmetic for selected row uses labels + selection - 1, letting IDO shift before subtracting 0x10. Typed index of selection-1 scores 1270. Byte pointer form ties 880, label with duplicated post-draw reload and early guard both score 1470. Target 115, candidate 111; compiler merges the post-draw reloads and branch while C both paths retain correct state reload. Remaining work needs supported control-flow and register allocation evidence. No profile change.",
-  "by": "manual-bfe632cf83804ecf",
-  "created_at": 1798343305.952832,
-  "score_before": 1600,
-  "score_after": 880,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
  },
  {
   "function": "func_8002D2FC",
@@ -35129,14 +35075,6 @@
   "score_after": 155
  },
  {
-  "function": "func_80022808",
-  "text": "R137 active IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul canonical 860 reproduced. Matching function 8000CD84 signature is void(const char*,s32,s32,u16,s16). Correcting formal types and removing a dead disjunct gave 880, retaining two native branches, ordered f32 additions and timer reloads. Explicit signed-halfword selector also 880; separate f32 coordinate and f32 offset locals score 925. Sole publisher 800227E4 is allocated by seven native callbacks through 800015C0 with parent linkage. These publishers gate on successful 80014524 transition; on that path it increments logical selection after returning previous selection and creates a progress display for the same linked parent. Known +0x12C Y producers set 0.0f or 104.0f so with 72/104 plus optional 24 the corresponding signed conversion range is 72..232. Opaque D_80160450 and D_80160650 label storage have 512 bytes each at the verified 16-byte stride. Full dynamic upper bound on the selected record remains unproved. All controls diagnostic only and no source/profile change.",
-  "by": "manual-61d25ba02537441e",
-  "created_at": 1798380523.512271,
-  "score_before": 860,
-  "score_after": 860
- },
- {
   "function": "func_80039510",
   "text": "R150 confirmed 3780 active IDO 5.3 -O2 -mips1. Sibling 80038FC0-style post-f32-trig scale owner capture ties 3780 here, unlike sibling. Explicit fallback normalize call, then fresh D_80165390 read for f64 delta call, then fresh owner and double 0.125 scale narrowed once to f32, scores 3785, as does combination. The ordering is independently visible at 3970C\u201339744 and 399F0\u201339A30. Four direct calls pass only 2/3 in either order, in actual four-entry tables. Residual target frame 0xD8, candidate at least 0x100 with these controls, missing spills and instruction scheduling. No source or profile change.",
   "by": "manual-a824e3521ac04fe3",
@@ -37300,14 +37238,6 @@
   "created_at": 1798389295.915648,
   "score_before": 55,
   "score_after": 55
- },
- {
-  "function": "func_80022808",
-  "text": "R217 active IDO 5.3 -O2 -mips1 baseline 860. Correcting only matched 8000CD84 declaration to void(const char*,s32,s32,u16,s16), retaining both literal-7 calls, scores 860 with identical mismatch categories. Distinct from R137 combined ABI and dead-disjunct control. Dynamic label index remains unproved. No save or profile change; labels remain opaque.",
-  "by": "manual-86b395c3be844bca",
-  "created_at": 1798389353.23505,
-  "score_before": 860,
-  "score_after": 860
  },
  {
   "function": "func_80007084",
@@ -42914,5 +42844,75 @@
   "score_before": 435,
   "score_after": 435,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
+ },
+ {
+  "function": "func_80022808",
+  "text": "Profile probe: this saved C scores 2405 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 7395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950111.261041,
+  "score_before": 7395,
+  "score_after": 2405,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
+ },
+ {
+  "function": "func_80022808",
+  "text": "Profile: under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul this C scores 1625 (85.9%); under the claim's ido-7.1 -mips2 profile it does not compile to a comparable score yet (the m2c draft is 7395 there). Remaining diffs under -mips1: regalloc (t-registers and $a0/$t1 usage), the store to D_800DB5D4 is emitted with lui/sw %lo instead of lui+addiu+sw ($a0) in the target, and the 0x68/0x48 select block is laid out differently (target loads 0x48 path first with bc1f .L58). Not tried: rewriting the select as a separate temp; moving the D_800DB5D4 store after the float compare; checking ido-7.1 -mips2 with this same source via compile_and_diff.\n(The best attempt is now C that does what the game does, score 6825: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-178",
+  "created_at": 1798053493.705947,
+  "score_before": 7395,
+  "score_after": 6825,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
+ },
+ {
+  "function": "func_80022808",
+  "text": "Profile probe: this saved C scores 1625 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 6825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127526.1413162,
+  "score_before": 6825,
+  "score_after": 1625,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
+ },
+ {
+  "function": "func_80022808",
+  "text": "Profile probe: the attempt kept under another profile scores 1545 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 6825 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288525.383044,
+  "score_before": 6825,
+  "score_after": 1545,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
+ },
+ {
+  "function": "func_80022808",
+  "text": "Profile probe: the attempt kept under another profile scores 1545 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), the saved C scores 6820 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304961.329825,
+  "score_before": 6820,
+  "score_after": 1545,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
+ },
+ {
+  "function": "func_80022808",
+  "text": "Saved faithful 1600\u2192880 under active IDO 5.3 -O2 -mips1, attempt 395136999724. Target offsets are signed word 104/72, selected using an f64 comparison after f32 child scale load. Child y and vertical offset add at f32 precision; special mode adds 24.0f before truncation. Label is first +4 of typed 16-byte row, true renderer formal widths are used. Corrected published child uses global-derived value and arithmetic for selected row uses labels + selection - 1, letting IDO shift before subtracting 0x10. Typed index of selection-1 scores 1270. Byte pointer form ties 880, label with duplicated post-draw reload and early guard both score 1470. Target 115, candidate 111; compiler merges the post-draw reloads and branch while C both paths retain correct state reload. Remaining work needs supported control-flow and register allocation evidence. No profile change.",
+  "by": "manual-bfe632cf83804ecf",
+  "created_at": 1798343305.952832,
+  "score_before": 1600,
+  "score_after": 880,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bb36e8627b421b74d147f612ba2e39e97fe51be459b1076a86aa3447c1a3140"
+ },
+ {
+  "function": "func_80022808",
+  "text": "R137 active IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul canonical 860 reproduced. Matching function 8000CD84 signature is void(const char*,s32,s32,u16,s16). Correcting formal types and removing a dead disjunct gave 880, retaining two native branches, ordered f32 additions and timer reloads. Explicit signed-halfword selector also 880; separate f32 coordinate and f32 offset locals score 925. Sole publisher 800227E4 is allocated by seven native callbacks through 800015C0 with parent linkage. These publishers gate on successful 80014524 transition; on that path it increments logical selection after returning previous selection and creates a progress display for the same linked parent. Known +0x12C Y producers set 0.0f or 104.0f so with 72/104 plus optional 24 the corresponding signed conversion range is 72..232. Opaque D_80160450 and D_80160650 label storage have 512 bytes each at the verified 16-byte stride. Full dynamic upper bound on the selected record remains unproved. All controls diagnostic only and no source/profile change.",
+  "by": "manual-61d25ba02537441e",
+  "created_at": 1798380523.512271,
+  "score_before": 860,
+  "score_after": 860
+ },
+ {
+  "function": "func_80022808",
+  "text": "R217 active IDO 5.3 -O2 -mips1 baseline 860. Correcting only matched 8000CD84 declaration to void(const char*,s32,s32,u16,s16), retaining both literal-7 calls, scores 860 with identical mismatch categories. Distinct from R137 combined ABI and dead-disjunct control. Dynamic label index remains unproved. No save or profile change; labels remain opaque.",
+  "by": "manual-86b395c3be844bca",
+  "created_at": 1798389353.23505,
+  "score_before": 860,
+  "score_after": 860
  }
 ]
