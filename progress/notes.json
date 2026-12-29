@@ -5315,15 +5315,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:378dd4c7ff51f3cc25b52fd6ce4b7b2896f009767504e07fb243cba7c1bd11d6"
  },
  {
-  "function": "func_80017E78",
-  "text": "Profile probe: this saved C scores 1265 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950097.7640169,
-  "score_before": 2950,
-  "score_after": 1265,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
- },
- {
   "function": "func_8002B1B4",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4415 under ido-7.1 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 5522 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10424,15 +10415,6 @@
   "score_before": 3865,
   "score_after": 3865,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3ade808be398df9e965ac9ab6f7c21810bba49dba9b97e9120b43184e6f8c27b"
- },
- {
-  "function": "func_80017E78",
-  "text": "Best saved 2950 (machine-draft revision e92afd76100ce008ff28). Clean rewrite 2965 (72%, revision 9c9a3731b245b0af1d5e): correct three-arg func_800015C0 calls (the draft's extra -1 is wrong), function-typed symbols, D_8015FC48 as u32 array. Pointer-walk variant with a register counter scored 3050 (worse). Remaining diffs: the target keeps D_8015FC68 reloaded per store and loads the loop base as &D_8015FC68 (a2) separately from &D_8015FC6A (a0); the loop body branch shape differs (bne/beq to a shared target). Next step (untested): keep the draft's loop (indexed D_8015FC6A[i-1]) but use the clean three-arg calls and function-typed symbols from revision 9c9a3731b245b0af1d5e.\nclean rewrite; pointer-walk with register counter\n2965 (clean) and 3050 (pointer-walk) vs saved 2950",
-  "by": "claude-haiku-178",
-  "created_at": 1798052805.606653,
-  "score_before": 2950,
-  "score_after": 2950,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
  },
  {
   "function": "func_8000C8F0",
@@ -22525,15 +22507,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:378dd4c7ff51f3cc25b52fd6ce4b7b2896f009767504e07fb243cba7c1bd11d6"
  },
  {
-  "function": "func_80017E78",
-  "text": "Profile probe: this saved C scores 625 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288509.825054,
-  "score_before": 2855,
-  "score_after": 625,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
- },
- {
   "function": "func_8000C8F0",
   "text": "Profile probe: the attempt kept under another profile scores 4385 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 7010 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25442,15 +25415,6 @@
   "score_before": 3865,
   "score_after": 2855,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3ade808be398df9e965ac9ab6f7c21810bba49dba9b97e9120b43184e6f8c27b"
- },
- {
-  "function": "func_80017E78",
-  "text": "Profile probe: this saved C scores 475 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2705 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304906.159828,
-  "score_before": 2705,
-  "score_after": 475,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
  },
  {
   "function": "func_8002ADB8",
@@ -28994,15 +28958,6 @@
   "score_after": 605
  },
  {
-  "function": "func_80017E78",
-  "text": "App saved 475\u219250 under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, revision bbec255a9daeb5adbb24, attempt 395136999493. Direct global assignment then direct read-back for the entry helper removes the pointer temporary and accounts for the score change. Saved source also incorporates verified registration ABI and successors, plus the eight-word value array and seven-halfword rank walk. Remaining six rows: target preheader completes the low halves for value array a1, current-rank address t0, rank cursor a0, then sets v1=1; candidate orders these a0,v1,a1,t0. The two equality branches also have reversed register operands. Source equality operand swap, signed rank-cell width, split condition, and loop increment order tie at 50. Sentinel-first evaluates a different first comparison and scores 305. Address locals score 370 for values and 2705 for rank. Explicit continue-style goto branches score 150. The most focused unsolved problem is the preheader low-half order, with high-half and loop bodies already aligned.",
-  "by": "manual-4121673e3c7c4ace",
-  "created_at": 1798334898.919433,
-  "score_before": 475,
-  "score_after": 50,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
- },
- {
   "function": "func_8003FC80",
   "text": "Saved 555\u2192460 via existing disjoint_local_merge, merging the old loop-index and increment temporaries; redundant generated self-assignment removed without changing score. Under IDO 5.3 -O2 -mips1, target 55 vs candidate 53 instructions: ~52 register rows and target-only andi narrowing before scaled address generation. Target loads the table entry with lbu, so avoid forcing unsupported wider table type or an artificial fence. 2154 first-step repair children were unjudged at the bounded cap. No profile change.",
   "by": "manual-0f96f34f7d4140a9",
@@ -29218,14 +29173,6 @@
   "score_before": 485,
   "score_after": 30,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
- },
- {
-  "function": "func_80017E78",
-  "text": "Reconfirmed saved 50 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Diff is still exactly four preheader instruction positions and two equality operand swaps. Target low halves/loop index order is values a1, rank address t0, cursor a0, index v1. Candidate order is cursor a0, index v1, values a1, rank address t0. Independent and comma-grouped assignments of all three witnessed pointer locals scored 2235 with the tested orders, with individual array/rank pointer controls 370/1850 and for-preheader variants 2230. A real carried rank reloaded after its store scored 1505 (1625 via explicit rank pointer). Reversing existing initializations, signed/unsigned word comparisons and halfword-to-word lifetime controls stayed 50. Explicit unsigned halfword comparisons scored 780. Cursor/index initialized in declarations scored 732/457. IDO5.3 -g3 scored 490 on the saved source and the explicit word comparison. No source or profile change. The remaining question is which original loop shape places the hoisted address completions in the other order while preserving the already aligned high-half and loop operations.",
-  "by": "manual-c54794495a0041f6",
-  "created_at": 1798336897.767604,
-  "score_before": 50,
-  "score_after": 50
  },
  {
   "function": "func_800374E4",
@@ -40016,15 +39963,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7c4b17b13389bc467d1508c37463f9c7ceeebc9271573139eec61fd361e28a48"
  },
  {
-  "function": "func_80017E78",
-  "text": "Declare the full signed rank bank documented by native initialization and matched writers. The cursor reads slots 1 through 7 then advances to one-past, while slot 0 is accessed through the same eight-element array. Pinned IDO 5.3 O2 MIPS I compile preserves all 106 linked words at score 50. Existing scalar views in other translation units and owner alias assumptions remain.\n(The best attempt is now C that does what the game does, score 50: the lower-scoring C before it doesn't.)",
-  "by": "manual-b70ae844e33e4765",
-  "created_at": 1798545958.7002392,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
- },
- {
   "function": "func_800015C0",
   "text": "Source fidelity: declare SDK sprintf as s32(char *,const char *,...) and omit two side-effect-free arguments unconsumed by the existing no-conversion format; the destination and format addresses are unchanged. Native 16694 calls identified SDK sprintf; matched 8000CE80 and 8001CC50 use the same variadic declaration. Active IDO5.3 O2 baseline and corrected candidate both score 489, 92 rows, linked instruction digest 94b068dfc01e8f4b. Prior attempt retained. Destination object capacity, callback/list and priority lifetime assumptions remain inherited.\n(The best attempt is now C that does what the game does, score 489: the lower-scoring C before it doesn't.)",
   "by": "manual-6d0dac9d12cc4652",
@@ -42914,5 +42852,67 @@
   "score_before": 1435,
   "score_after": 1435,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:429d56f2c6b03f2dc555d3e3ac7c25d3a5fcd37e948d769f5524065c572b13c9"
+ },
+ {
+  "function": "func_80017E78",
+  "text": "Profile probe: this saved C scores 1265 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2950 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950097.7640169,
+  "score_before": 2950,
+  "score_after": 1265,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
+ },
+ {
+  "function": "func_80017E78",
+  "text": "Best saved 2950 (machine-draft revision e92afd76100ce008ff28). Clean rewrite 2965 (72%, revision 9c9a3731b245b0af1d5e): correct three-arg func_800015C0 calls (the draft's extra -1 is wrong), function-typed symbols, D_8015FC48 as u32 array. Pointer-walk variant with a register counter scored 3050 (worse). Remaining diffs: the target keeps D_8015FC68 reloaded per store and loads the loop base as &D_8015FC68 (a2) separately from &D_8015FC6A (a0); the loop body branch shape differs (bne/beq to a shared target). Next step (untested): keep the draft's loop (indexed D_8015FC6A[i-1]) but use the clean three-arg calls and function-typed symbols from revision 9c9a3731b245b0af1d5e.\nclean rewrite; pointer-walk with register counter\n2965 (clean) and 3050 (pointer-walk) vs saved 2950",
+  "by": "claude-haiku-178",
+  "created_at": 1798052805.606653,
+  "score_before": 2950,
+  "score_after": 2950,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
+ },
+ {
+  "function": "func_80017E78",
+  "text": "Profile probe: this saved C scores 625 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288509.825054,
+  "score_before": 2855,
+  "score_after": 625,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
+ },
+ {
+  "function": "func_80017E78",
+  "text": "Profile probe: this saved C scores 475 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2705 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304906.159828,
+  "score_before": 2705,
+  "score_after": 475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
+ },
+ {
+  "function": "func_80017E78",
+  "text": "App saved 475\u219250 under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, revision bbec255a9daeb5adbb24, attempt 395136999493. Direct global assignment then direct read-back for the entry helper removes the pointer temporary and accounts for the score change. Saved source also incorporates verified registration ABI and successors, plus the eight-word value array and seven-halfword rank walk. Remaining six rows: target preheader completes the low halves for value array a1, current-rank address t0, rank cursor a0, then sets v1=1; candidate orders these a0,v1,a1,t0. The two equality branches also have reversed register operands. Source equality operand swap, signed rank-cell width, split condition, and loop increment order tie at 50. Sentinel-first evaluates a different first comparison and scores 305. Address locals score 370 for values and 2705 for rank. Explicit continue-style goto branches score 150. The most focused unsolved problem is the preheader low-half order, with high-half and loop bodies already aligned.",
+  "by": "manual-4121673e3c7c4ace",
+  "created_at": 1798334898.919433,
+  "score_before": 475,
+  "score_after": 50,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
+ },
+ {
+  "function": "func_80017E78",
+  "text": "Reconfirmed saved 50 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Diff is still exactly four preheader instruction positions and two equality operand swaps. Target low halves/loop index order is values a1, rank address t0, cursor a0, index v1. Candidate order is cursor a0, index v1, values a1, rank address t0. Independent and comma-grouped assignments of all three witnessed pointer locals scored 2235 with the tested orders, with individual array/rank pointer controls 370/1850 and for-preheader variants 2230. A real carried rank reloaded after its store scored 1505 (1625 via explicit rank pointer). Reversing existing initializations, signed/unsigned word comparisons and halfword-to-word lifetime controls stayed 50. Explicit unsigned halfword comparisons scored 780. Cursor/index initialized in declarations scored 732/457. IDO5.3 -g3 scored 490 on the saved source and the explicit word comparison. No source or profile change. The remaining question is which original loop shape places the hoisted address completions in the other order while preserving the already aligned high-half and loop operations.",
+  "by": "manual-c54794495a0041f6",
+  "created_at": 1798336897.767604,
+  "score_before": 50,
+  "score_after": 50
+ },
+ {
+  "function": "func_80017E78",
+  "text": "Declare the full signed rank bank documented by native initialization and matched writers. The cursor reads slots 1 through 7 then advances to one-past, while slot 0 is accessed through the same eight-element array. Pinned IDO 5.3 O2 MIPS I compile preserves all 106 linked words at score 50. Existing scalar views in other translation units and owner alias assumptions remain.\n(The best attempt is now C that does what the game does, score 50: the lower-scoring C before it doesn't.)",
+  "by": "manual-b70ae844e33e4765",
+  "created_at": 1798545958.7002392,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:aaca02028eb1b9d20432587d7aebf0c8c2ab7551fe30f2115c1082bdc6178b03"
  }
 ]

@@ -40,16 +40,11 @@ void func_80017E78(void) {
 
     D_800DB5D4 = M2C_FIELD(D_800DB5D0, void **, 0xC);
     func_800157A8(M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1, M2C_FIELD(D_800DB5D4, u16 *, 0x16A));
-    var_a0 = D_8015FC68 + 1;
-    var_v1 = 1;
-    do {
-        temp_v0 = *var_a0;
-        if ((D_8015FC68[0] == temp_v0) && (temp_v0 != -1) && (D_8015FC48[var_v1] < D_8015FC48[0])) {
-            D_8015FC68[0] += 1;
+    for (var_v1 = 1; var_v1 < 8; var_v1++) {
+        if ((D_8015FC68[0] == D_8015FC68[var_v1]) && (D_8015FC68[var_v1] != -1) && (D_8015FC48[var_v1] < D_8015FC48[0])) {
+            D_8015FC68[0]++;
         }
-        var_v1 += 1;
-        var_a0 += 1;
-    } while (var_v1 != 8);
+    }
     if (D_8015FC68[0] < 3) {
         if (D_8015FC68[0] == 0) {
             func_800015C0(func_800224CC, 0x1A01, 1);
