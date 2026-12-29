@@ -18534,15 +18534,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2cee0a7808b72c97687f9a26a12e42060fad6df72baa308371489d461b5f6d08"
  },
  {
-  "function": "func_801A4A98",
-  "text": "Profile probe: this saved C scores 7015 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 8260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127532.789519,
-  "score_before": 8260,
-  "score_after": 7015,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
- },
- {
   "function": "func_801B6CFC",
   "text": "Profile probe: this saved C scores 15435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 17660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -19757,15 +19748,6 @@
   "score_before": 12632,
   "score_after": 7907,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1ce8baf7f0c40d1e4de98b642e1dd320aec9d025b3457f3b516c1eb8158031af"
- },
- {
-  "function": "func_801A4A98",
-  "text": "Best 8260 (int-constant version). Two later variants were worse: extern-symbol version (11090) made lui/addiu use %hi/%lo of invented symbols, not the 0x8016/0x800E split. Target uses lui+addiu for the address constants 0x80162CB6 (=0x80162CA0+0x16, struct field), 0x800DB5D0 (pointer global, lw from it), and the 0x801C0550 table; the int-constant form emits ori instead of addiu. Also the earlier draft wrongly used 0x80162CB0 for the index read; target index is at 0x80162CA0+0xE (0x80162CAE). Next step: write the address constants as typed pointers to a struct at 0x80162CA0 (field 0x16 passed by address) so ido emits addiu, and fix the 0xE index; compile once before other changes.\nint-constant addresses (best, 8260); extern u8 D_80162CA0[] symbol version (11090, worse)\nsymbol version made address constants %hi/%lo of inferred symbols; score worse",
-  "by": "claude-haiku-179",
-  "created_at": 1798152429.13968,
-  "score_before": 8260,
-  "score_after": 8260,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
  },
  {
   "function": "func_801ABA98",
@@ -22564,15 +22546,6 @@
   "score_before": 4590,
   "score_after": 610,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:67971955411e516f2cee0e36ea31b894b18db61ebecd8dff06a0fc36160bd66e"
- },
- {
-  "function": "func_801A4A98",
-  "text": "Profile probe: this saved C scores 4165 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 6315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288528.1243021,
-  "score_before": 6315,
-  "score_after": 4165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
  },
  {
   "function": "func_800021C0",
@@ -25672,15 +25645,6 @@
   "score_before": 9896,
   "score_after": 3127,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2cee0a7808b72c97687f9a26a12e42060fad6df72baa308371489d461b5f6d08"
- },
- {
-  "function": "func_801A4A98",
-  "text": "Profile probe: this saved C scores 3637 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 5487 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305011.548739,
-  "score_before": 5487,
-  "score_after": 3637,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
  },
  {
   "function": "func_80022DCC",
@@ -30118,15 +30082,6 @@
   "score_before": 160,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d07d53652ceb1536e1a58c49bcf61ab271cf55f82e45c1f0afa8376123116daf"
- },
- {
-  "function": "func_801A4A98",
-  "text": "Saved typed 3472 \u2192 310 on existing IDO 5.3 -O2 -mips1, attempt 395136999801. Selector lives at D_80162CA0+0x16 and excluded index at +0xE. Matched menu helper and two-argument cancel helper contracts, proper typed callback addresses, zero fades for cases 0 and 1, 255 for initial and case 2, and exact 14-entry halfword choice table (matching sibling 801A48E8). The entire diff is in the compiler-unrolled loop's peel. Target materializes the 0x801C high half once then stores [1]=1 before [0]=0, followed by the four-way unrolled loop from index 2. Candidate first stores [0]=0 and materializes 0x801C again before [1]=1, leaving one extra instruction overall and four differing rows. The four-way loop and everything around it align. Initializing the prefix explicitly in either order 1530, explicit four-way loop 2915, pointer loop 1525, narrow counter 3495, two-element second-first body 4695. Full-width signed/unsigned counts, relational vs inequality exit, unbounded extern table, explicit halfword assignment cast and -g3 all tie 310. Future attempt should keep automatic loop unrolling and isolate the first two peeled store materializations.",
-  "by": "manual-65e95078dd564f49",
-  "created_at": 1798347268.403647,
-  "score_before": 3472,
-  "score_after": 310,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
  },
  {
   "function": "func_8003D6AC",
@@ -35429,14 +35384,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7e2df764de84956f472bd923cded1c2f8e5cf7d03f88a5cb091eb79d718ed9"
  },
  {
-  "function": "func_801A4A98",
-  "text": "R177 active IDO 5.3 -O2 -mips1 canonical 310 reverified. Explicit native prefix choices[1]=1 then choices[0]=0 through one real table pointer, followed by 2..13 through a tail pointer, scores 1550 in both postincrement and iteration-update forms. Forming the tail pointer before prefix stores then using cursor[i-2] scores 2255. Callback publication, independent prefix write order, full 14-slot initialization, and excluded 0..13 write after the loop retained. Separate prefix worsens post-peel allocation. No source/profile change.",
-  "by": "manual-c210a844945c410f",
-  "created_at": 1798386483.09174,
-  "score_before": 310,
-  "score_after": 310
- },
- {
   "function": "func_80033530",
   "text": "R208 active IDO 5.3 -O2 -mips1 baseline 1360 frame 0x58. D_800AB798 and D_800AB7A0 each have linked bytes 400921FB54442D18. Named branch-local exact binary64 literal for first pool reference scored 1200 frame 0x60 but link check reports D_800AB798 words reversed versus ROM: diagnostic only. Replacing both references scored 1360 frame 0x68, tied baseline without link data warning. Native table index domain remains inherited/unproved. No save or profile change.",
   "by": "manual-ca401887470745d1",
@@ -35788,14 +35735,6 @@
   "created_at": 1798388015.581251,
   "score_before": 80,
   "score_after": 80
- },
- {
-  "function": "func_801A4A98",
-  "text": "R209 token-identical physical-line control joins 14-entry for header/body (/tmp/gt64-terra2-801A4A98-lines.c). Direct IDO5.3 O2 MIPS1 750 vs verified direct canonical 310; extra LUI/branch arrangement remains. Prior R177 structural prefix controls distinct. No save/profile change.",
-  "by": "manual-f0ccf81993614e80",
-  "created_at": 1798388058.35415,
-  "score_before": 310,
-  "score_after": 310
  },
  {
   "function": "func_80044A74",
@@ -42216,5 +42155,66 @@
   "score_before": 178,
   "score_after": 178,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:732a2f09640d49a6b275031f858cf5ef85fe7c8244bb78b4110ab42b22de2bde"
+ },
+ {
+  "function": "func_801A4A98",
+  "text": "Profile probe: this saved C scores 7015 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 8260 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127532.789519,
+  "score_before": 8260,
+  "score_after": 7015,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
+ },
+ {
+  "function": "func_801A4A98",
+  "text": "Best 8260 (int-constant version). Two later variants were worse: extern-symbol version (11090) made lui/addiu use %hi/%lo of invented symbols, not the 0x8016/0x800E split. Target uses lui+addiu for the address constants 0x80162CB6 (=0x80162CA0+0x16, struct field), 0x800DB5D0 (pointer global, lw from it), and the 0x801C0550 table; the int-constant form emits ori instead of addiu. Also the earlier draft wrongly used 0x80162CB0 for the index read; target index is at 0x80162CA0+0xE (0x80162CAE). Next step: write the address constants as typed pointers to a struct at 0x80162CA0 (field 0x16 passed by address) so ido emits addiu, and fix the 0xE index; compile once before other changes.\nint-constant addresses (best, 8260); extern u8 D_80162CA0[] symbol version (11090, worse)\nsymbol version made address constants %hi/%lo of inferred symbols; score worse",
+  "by": "claude-haiku-179",
+  "created_at": 1798152429.13968,
+  "score_before": 8260,
+  "score_after": 8260,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
+ },
+ {
+  "function": "func_801A4A98",
+  "text": "Profile probe: this saved C scores 4165 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 6315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288528.1243021,
+  "score_before": 6315,
+  "score_after": 4165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
+ },
+ {
+  "function": "func_801A4A98",
+  "text": "Profile probe: this saved C scores 3637 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 5487 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305011.548739,
+  "score_before": 5487,
+  "score_after": 3637,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
+ },
+ {
+  "function": "func_801A4A98",
+  "text": "Saved typed 3472 \u2192 310 on existing IDO 5.3 -O2 -mips1, attempt 395136999801. Selector lives at D_80162CA0+0x16 and excluded index at +0xE. Matched menu helper and two-argument cancel helper contracts, proper typed callback addresses, zero fades for cases 0 and 1, 255 for initial and case 2, and exact 14-entry halfword choice table (matching sibling 801A48E8). The entire diff is in the compiler-unrolled loop's peel. Target materializes the 0x801C high half once then stores [1]=1 before [0]=0, followed by the four-way unrolled loop from index 2. Candidate first stores [0]=0 and materializes 0x801C again before [1]=1, leaving one extra instruction overall and four differing rows. The four-way loop and everything around it align. Initializing the prefix explicitly in either order 1530, explicit four-way loop 2915, pointer loop 1525, narrow counter 3495, two-element second-first body 4695. Full-width signed/unsigned counts, relational vs inequality exit, unbounded extern table, explicit halfword assignment cast and -g3 all tie 310. Future attempt should keep automatic loop unrolling and isolate the first two peeled store materializations.",
+  "by": "manual-65e95078dd564f49",
+  "created_at": 1798347268.403647,
+  "score_before": 3472,
+  "score_after": 310,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:343de233704e404165b45517375d698475393366f07a5345eb90ce2b8b036a51"
+ },
+ {
+  "function": "func_801A4A98",
+  "text": "R177 active IDO 5.3 -O2 -mips1 canonical 310 reverified. Explicit native prefix choices[1]=1 then choices[0]=0 through one real table pointer, followed by 2..13 through a tail pointer, scores 1550 in both postincrement and iteration-update forms. Forming the tail pointer before prefix stores then using cursor[i-2] scores 2255. Callback publication, independent prefix write order, full 14-slot initialization, and excluded 0..13 write after the loop retained. Separate prefix worsens post-peel allocation. No source/profile change.",
+  "by": "manual-c210a844945c410f",
+  "created_at": 1798386483.09174,
+  "score_before": 310,
+  "score_after": 310
+ },
+ {
+  "function": "func_801A4A98",
+  "text": "R209 token-identical physical-line control joins 14-entry for header/body (/tmp/gt64-terra2-801A4A98-lines.c). Direct IDO5.3 O2 MIPS1 750 vs verified direct canonical 310; extra LUI/branch arrangement remains. Prior R177 structural prefix controls distinct. No save/profile change.",
+  "by": "manual-f0ccf81993614e80",
+  "created_at": 1798388058.35415,
+  "score_before": 310,
+  "score_after": 310
  }
 ]

@@ -22,7 +22,7 @@ typedef struct MenuOptions1A4A98 {
 
 extern MenuState1A4A98 *D_800DB5D0;
 extern MenuOptions1A4A98 D_80162CA0;
-extern s16 D_801C0550[14];
+s16 D_801C0550[14];
 
 void func_801A2760(s16 *, u8);
 s32 func_801A27B8(s32);
