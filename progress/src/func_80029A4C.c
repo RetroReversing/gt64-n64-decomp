@@ -16,19 +16,20 @@ extern u8 *D_80162754;
 
 s32 func_800276E4(void *);
 s32 func_80029A4C(void *arg0) {
+    s32 res;
     s32 temp_a2;
-    f32 finish_scale;
 
     temp_a2 = M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1;
     func_80027DE0(arg0);
     func_80026DEC(arg0, M2C_FIELD(arg0, u16 *, 0xC));
-    if (func_800276E4(arg0) > 0) {
+    res = func_800276E4(arg0);
+    if (res > 0) {
         if (M2C_FIELD(arg0, u16 *, 0xC) == (M2C_FIELD(D_80162750, u8 **, 0xC)[temp_a2] + 1)) {
             D_80162670[M2C_FIELD(arg0, u16 *, 0xA)] &= ~(1u << temp_a2);
             M2C_FIELD(arg0, u16 *, 0xA) = 0xFFFF;
             M2C_FIELD(arg0, u16 *, 0xC) = 0;
             M2C_FIELD(arg0, u8 *, 1) = 0;
-            M2C_FIELD(arg0, void **, 0x10) = M2C_FIELD(D_80162750 + (temp_a2 * 4), void **, 0x18);
+            M2C_FIELD(arg0, void **, 0x10) = ((void **)(D_80162750 + 0x18))[temp_a2];
             M2C_FIELD(arg0, u16 *, 0xE) = M2C_FIELD(D_80162750, u16 *, 0x5A);
             return 1;
         }
@@ -39,9 +40,8 @@ s32 func_80029A4C(void *arg0) {
             M2C_FIELD(arg0, u8 *, 0) |= 0x10;
             M2C_FIELD(arg0, f32 *, 0x68) = 4.0f;
 
-            finish_scale = D_800AB1C8;
+            M2C_FIELD(arg0, f32 *, 0x70) = D_800AB1C8;
             M2C_FIELD(arg0, u8 *, 0x2) = 16;
-            M2C_FIELD(arg0, f32 *, 0x70) = finish_scale;
         }
     }
     return 0;
