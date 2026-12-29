@@ -30,24 +30,21 @@ void func_8000BFFC(void);
 
 void func_800236FC(void) {
     CountdownLabels labels = D_8008F318;
-    CountdownOwner *owner = D_800DB5D0;
-    s32 remaining = (owner->timer + 9999) / 10000;
+    s32 remaining = (D_800DB5D0->timer + 9999) / 10000;
 
-    if (remaining != owner->previous && remaining < 4) {
+    if (remaining != D_800DB5D0->previous && remaining < 4) {
         func_80042480(4, 0x19, 0x80);
         D_800DB5D0->label = labels.entries[remaining - 1];
         D_800DB5D0->flags |= 0x80;
         D_800DB5D0->previous = (s16)remaining;
-        owner = D_800DB5D0;
-    }
+        }
 
-    owner->elapsed++;
+    D_800DB5D0->elapsed++;
     D_800DB5D0->timer -= D_800DB24A;
-    owner = D_800DB5D0;
-    if (owner->timer <= 0) {
-        D_80160906[owner->player] = (u16)owner->elapsed;
-        D_8015FC30 |= owner->player;
-        owner->timer = 5000;
+    if (D_800DB5D0->timer <= 0) {
+        D_80160906[D_800DB5D0->player] = (u16)D_800DB5D0->elapsed;
+        D_8015FC30 |= D_800DB5D0->player;
+        D_800DB5D0->timer = 5000;
         D_800DB5D0->label = 0xCA;
         D_800DB5D0->flags |= 0x80;
         func_80042480(4, 0x20, 0x80);

@@ -5090,15 +5090,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee58825f4a8e0ebdfe5fe014eebd3b4ea9d6155b6a9efa869c09205a6b83d317"
  },
  {
-  "function": "func_800236FC",
-  "text": "Profile probe: this saved C scores 2618 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4477 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950084.111157,
-  "score_before": 4477,
-  "score_after": 2618,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
- },
- {
   "function": "func_80019240",
   "text": "Profile probe: this saved C scores 1265 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 4585 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10150,14 +10141,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d17a13757e3b0a2c715e413b3a7d339695772326fb55b05247592a23a62bd7db"
  },
  {
-  "function": "func_800236FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best: 1688 (82.8%) under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Source: a 6-byte header copy sp20 = D_8008F318 (struct {s32 a; u16 b;}, which ido copies as 8 bytes, so the target's lw/lhu/sw/sh 6-byte copy is not matched yet), the temp_a3 = D_800DB5D0->0x1C + 0x270F, /10000 test against 0x120, and the 0x1C countdown with reset to 0x1388. The 256-byte fake array from the draft is wrong: the target's frame is 0x28 and it reads a u16 at sp+0x1E+2*idx, which overlaps the copied header. Next step (untested): model the local as a u16 array whose elements 1..3 are the copied header (a 4-element u16 array with the copy written as s32 at element 1 and u16 at element 3), so the frame shrinks to 0x28 and the lhu offset becomes 0x1E.",
-  "by": "claude-haiku-179",
-  "created_at": 1798052363.585494,
-  "score_before": 4477,
-  "score_after": 4477
- },
- {
   "function": "func_800381F4",
   "text": "Saved best 4293 (revision 328020d07beaeaeb1624) stays the best. Compiled the next step (m2c arg reassignments, flag logic cut down): 8715, much worse. The target does not reuse arg2 after the flag tests: it spills a2 to 0x20 and the two float args to 0x18/0x1c before calling func_80038160, then reloads them into $f12/$f13 and reads flags again. None of my forms reproduce the spill set. Next step: start from the saved 4293 draft, not these rewrites, and check the call-site argument order around func_80038160 with guess_struct/get_callers before editing the float locals.",
   "by": "claude-haiku-178",
@@ -12409,14 +12392,6 @@
   "score_after": 4585
  },
  {
-  "function": "func_800236FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the handoff struct-copy C reproduces 1688 (try_compiler). Two variants tried this session: byte-array sp20[8] with split s32/u16 copy from D_8008F318/D_8008F31C scores 2892 (worse). Remaining diffs are register/stack: target frame 0x28 with the 6-byte header at sp+0x20 copied as lw/lhu/sw/sh through $t7/$t6 and no separate spill of the pointer; ours frame 0x38, with a spill of the D_800DB5D0 pointer (sw t0,0x20(sp)) and a 0x34 offset for the sp1C index that the target does not have (target uses 0x1E). Next step: keep the Hdr6 struct copy, then express the index as an s32 offset so the frame shrinks to 0x28; check the 0x1E offset (the target's lhu index base is sp+0x10, i.e. the header is at sp+0x10 for that read).",
-  "by": "claude-haiku-178",
-  "created_at": 1798057877.897562,
-  "score_before": 4477,
-  "score_after": 4477
- },
- {
   "function": "func_8001A23C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: the FIELD version with s32 sp20/temp_a1 and (s16) casts on the func_800434D8 args scores 1207 (try_compiler; the handoff's 1197 is about the same). Remaining diffs are register/stack: target keeps the D_800DB5D0 pointer in $s0 (saved at 0x18(sp)), frame 0x30, with $ra saved at 0x1C; ours uses $s1 and frame 0x28. Also the target adds the 4-byte stack slot for sp20 before the $ra save. Next step: make the D_800DB5D0 pointer a named local that is live across the func_800434D8 call so ido allocates $s0 and grows the frame to 0x30.",
   "by": "claude-haiku-178",
@@ -13484,14 +13459,6 @@
   "score_before": 6370,
   "score_after": 6370,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee58825f4a8e0ebdfe5fe014eebd3b4ea9d6155b6a9efa869c09205a6b83d317"
- },
- {
-  "function": "func_800236FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the handoff struct-copy C reproduces at 1688 (82.8%). Tried this session: (a) explicit field copy sp20.a / sp20.b instead of the struct assignment: 2412, worse. Observed: the target copies the header as lw (4 bytes) plus lhu/sh (2 bytes) at sp+0x20/sp+0x24, but the struct assignment copies 8 bytes via two lw and two sw, and the field copy adds extra spills. The target frame is 0x28; ours is 0x38 (0x30 is the sp20 copy location in our build). The target also reads the table at sp+0x1E relative to (sp1C*2), which suggests the 0x6-byte header sits at sp+0x18 rather than sp+0x20, so the sp20 local may be declared with a different base or the array is larger in the original. Next step: untested. Declare the header as a u8 sp[0x0C] local with the copy at offset 0x0 (s32 at 0, u16 at 4) and index the table as sp[4 + sp1C*2] to see whether the frame drops to 0x28.",
-  "by": "claude-haiku-178",
-  "created_at": 1798060334.504517,
-  "score_before": 4477,
-  "score_after": 4477
  },
  {
   "function": "func_8001A23C",
@@ -18028,15 +17995,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ee58825f4a8e0ebdfe5fe014eebd3b4ea9d6155b6a9efa869c09205a6b83d317"
  },
  {
-  "function": "func_800236FC",
-  "text": "Profile probe: the attempt kept under another profile scores 1688 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 4477 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127498.581214,
-  "score_before": 4477,
-  "score_after": 1688,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
- },
- {
   "function": "osMotorStart",
   "text": "Profile probe: the attempt kept under another profile scores 850 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 3440 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -20107,14 +20065,6 @@
   "score_after": 4585
  },
  {
-  "function": "func_800236FC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: the handoff C (Hdr6 struct copy) scores 1688 (82.8%). First mismatch is the header copy: the target copies sp+0x20 as lw (4 bytes from D_8008F318) plus lhu/sh (2 bytes at +4) and frame -0x28; mine uses a padded 8-byte Hdr6 at sp+0x30 and frame -0x38, so the struct local is 8 bytes where the target's is 6 (the struct copy pads). Remaining diffs are register rows (D_800DB5D0 loaded into v1 then t0 in mine, v0 in the target). Next step: make the header local a 6-byte object (u8 sp20[6] copied as a 4-byte word and a 2-byte half, not a struct assignment), then check whether the frame drops to -0x28; keep the D_800DB5D0 reads through one local pointer.",
-  "by": "claude-haiku-178",
-  "created_at": 1798153210.255647,
-  "score_before": 4477,
-  "score_after": 4477
- },
- {
   "function": "func_80012B78",
   "text": "Not matched. Best under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: 2552 (71.0%) with `u8 sp20[8]`. Frame is 0x38 vs target 0x30 and the D_8008EE20 copy is ordered differently (target copies it before the D_800E8868 read; I interleave). Tried two s32 locals (w0/w1) copied from D_8008EE20 before the index read, under own profile: 6746, worse. Own profile saved best 5881. Next step: under -mips1, keep `u8 sp20[8]` but copy with `*(s32 *)sp20 = D_8008EE20` as a single statement, and move the `D_800E8868` load after the copy, to test the stack-slot ordering.\ntwo s32 locals w0/w1 in place of sp20\nown profile 6746 (worse); -mips1 unmeasured for this variant",
   "by": "claude-haiku-179",
@@ -20495,15 +20445,6 @@
   "score_before": 4330,
   "score_after": 3890,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6535df2c918126a6adf876f5c00ca618433397868c45020c383c84a92f15f7b6"
- },
- {
-  "function": "func_800236FC",
-  "text": "Not matched. Best 3871 (60.5%): field-wise S6 local sp20 copied from D_8008F318 (s32 a, u16 b); temp_v0 removed so D_800DB5D0 is reloaded after calls; sp1C int local; array read *(u16*)((u8*)&sp20 - 2 + idx*2). Remaining diff: frame is 0x38 vs target 0x28 (target ra 0x14, sp1C 0x1C, sp20 0x20); target loads &D_8008F318 into $t7 and uses it for both loads. Tried: reordering locals (no effect), struct Loc holding n/a/b (4571, frame 0x40), dropping sp1C (3881, frame 0x30). Next step (untested): find a local layout giving frame 0x28, e.g. check whether ido spills temp_a3 across the call.\n(The best attempt is now C that does what the game does, score 3871: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-179",
-  "created_at": 1798154118.884408,
-  "score_before": 4477,
-  "score_after": 3871,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
  },
  {
   "function": "func_800229D4",
@@ -22194,15 +22135,6 @@
   "score_before": 3230,
   "score_after": 738,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3efe94ffce3a8260707eac8f5fa6a00f56feecc2aec1a455bb138d1a3865a988"
- },
- {
-  "function": "func_800236FC",
-  "text": "Profile probe: the attempt kept under another profile scores 1688 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 3871 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288497.384733,
-  "score_before": 3871,
-  "score_after": 1688,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
  },
  {
   "function": "func_8001A23C",
@@ -25043,15 +24975,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:61baa3e60774e56de896ad6ae921b075cca9dc3949c47925016d0bc1b4da9443"
  },
  {
-  "function": "func_800236FC",
-  "text": "Profile probe: the attempt kept under another profile scores 1688 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 3476 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304847.659573,
-  "score_before": 3476,
-  "score_after": 1688,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
- },
- {
   "function": "func_80029A4C",
   "text": "Profile probe: this saved C scores 467 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 1882 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -27868,15 +27791,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3efe94ffce3a8260707eac8f5fa6a00f56feecc2aec1a455bb138d1a3865a988"
  },
  {
-  "function": "func_800236FC",
-  "text": "Profile probe: this saved C scores 1542 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1901 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798328988.801482,
-  "score_before": 1901,
-  "score_after": 1542,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
- },
- {
   "function": "func_800377C0",
   "text": "Profile probe: this saved C scores 1567 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (78 functions of this project were built with it), 1862 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30369,14 +30283,6 @@
   "created_at": 1798349451.269048,
   "score_before": 2275,
   "score_after": 2275
- },
- {
-  "function": "func_800236FC",
-  "text": "Target initializes six-byte stack snapshot from D_8008F318 before use; saved 1901 sp20 is uninitialized and indexes two bytes before object. Reconstructed candidate assumes nonnegative quotient index 0..3 and scores 3592; not submitted since target permits negative quotient and reads preceding stack bytes, domain not established. Target uses wrapped addu/subu for timer, 80042480 called with three live args. No profile/source change.",
-  "by": "manual-e37f8f7e63f3480b",
-  "created_at": 1798349514.649105,
-  "score_before": 1901,
-  "score_after": 1901
  },
  {
   "function": "func_801BEA8C",
@@ -36870,15 +36776,6 @@
   "score_after": 414
  },
  {
-  "function": "func_800236FC",
-  "text": "R202 saved and rechecked active IDO 5.3 -O2 -mips1 1901 to 330, attempt 395137000072. Restore native six-byte stack snapshot of three u16 entries, in-bounds entries[remaining-1], operator widths, actual feedback s16(s16,s16,s16) and animation void(u8) ABIs, owner callback type, and native postcall reloads. Publisher 80023584 sets timer=35000 plus optional positive linked +10000..+90000. D_8015FD8C is initialized to 9 at 801A2CE0; 801A5A00 sets a maximum of 18 from linked menu row 2 through the wrapping 801A2610/801A2520 helpers. Thus the audited route starts 35000..125000, subtracts u16 elapsed and switches away when nonpositive; on remaining<4 the observed positive entry timer yields indices 0..2. Four observed 23410 paths via 18610, 193C8, 1A484 and 1B424 trace to 13DC4 and six 1/2 constructors, and 23410 copies parent player; result table D_80160906 is three u16 elements. Evidence covers the mapped constructor, UI edit and callback routes; unobserved indirect writes are not excluded. All 98 instructions align; 62 GPR rows and quotient stack home +0x18 instead of +0x1C remain. No profile change, media payload opaque.",
-  "by": "manual-01c1c842228947be",
-  "created_at": 1798393495.226995,
-  "score_before": 1901,
-  "score_after": 330,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
- },
- {
   "function": "func_8000A7DC",
   "text": "R389 isolated first display cursor correction loads D_8010FFC8 before first command and advances it once, scores 1550 vs live 1605 under IDO 5.3 -O2 -mips1. Native third-command advance is still absent; prior full cursor correction 2690. Display-list capacity and floating conversion domains remain unproved. Diagnostic only; no save.",
   "by": "manual-c7c56ccfc3604554",
@@ -36901,14 +36798,6 @@
   "created_at": 1798393556.837858,
   "score_before": 1360,
   "score_after": 1360
- },
- {
-  "function": "func_800236FC",
-  "text": "R203 active IDO 5.3 -O2 -mips1 baseline 330, group genuine s32 quotient and six-byte CountdownLabels into one nonescaping local aggregate 1405. Table initialization and indexed first/second/third element behavior stay defined and ordered. Aggregate reproduces native quotient +0x1C and labels +0x20, but compiler emits unaligned swl/swr for the six-byte member first word and an early quotient store before the comparison, losing its native call delay-slot spill. Original 330 remains; no source/profile change.",
-  "by": "manual-ba3aa9f258e845a7",
-  "created_at": 1798393625.815319,
-  "score_before": 330,
-  "score_after": 330
  },
  {
   "function": "func_8000D638",
@@ -42914,5 +42803,116 @@
   "created_at": 1798517710.766309,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "func_800236FC",
+  "text": "Profile probe: this saved C scores 2618 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4477 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950084.111157,
+  "score_before": 4477,
+  "score_after": 2618,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
+ },
+ {
+  "function": "func_800236FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best: 1688 (82.8%) under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Source: a 6-byte header copy sp20 = D_8008F318 (struct {s32 a; u16 b;}, which ido copies as 8 bytes, so the target's lw/lhu/sw/sh 6-byte copy is not matched yet), the temp_a3 = D_800DB5D0->0x1C + 0x270F, /10000 test against 0x120, and the 0x1C countdown with reset to 0x1388. The 256-byte fake array from the draft is wrong: the target's frame is 0x28 and it reads a u16 at sp+0x1E+2*idx, which overlaps the copied header. Next step (untested): model the local as a u16 array whose elements 1..3 are the copied header (a 4-element u16 array with the copy written as s32 at element 1 and u16 at element 3), so the frame shrinks to 0x28 and the lhu offset becomes 0x1E.",
+  "by": "claude-haiku-179",
+  "created_at": 1798052363.585494,
+  "score_before": 4477,
+  "score_after": 4477
+ },
+ {
+  "function": "func_800236FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the handoff struct-copy C reproduces 1688 (try_compiler). Two variants tried this session: byte-array sp20[8] with split s32/u16 copy from D_8008F318/D_8008F31C scores 2892 (worse). Remaining diffs are register/stack: target frame 0x28 with the 6-byte header at sp+0x20 copied as lw/lhu/sw/sh through $t7/$t6 and no separate spill of the pointer; ours frame 0x38, with a spill of the D_800DB5D0 pointer (sw t0,0x20(sp)) and a 0x34 offset for the sp1C index that the target does not have (target uses 0x1E). Next step: keep the Hdr6 struct copy, then express the index as an s32 offset so the frame shrinks to 0x28; check the 0x1E offset (the target's lhu index base is sp+0x10, i.e. the header is at sp+0x10 for that read).",
+  "by": "claude-haiku-178",
+  "created_at": 1798057877.897562,
+  "score_before": 4477,
+  "score_after": 4477
+ },
+ {
+  "function": "func_800236FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the handoff struct-copy C reproduces at 1688 (82.8%). Tried this session: (a) explicit field copy sp20.a / sp20.b instead of the struct assignment: 2412, worse. Observed: the target copies the header as lw (4 bytes) plus lhu/sh (2 bytes) at sp+0x20/sp+0x24, but the struct assignment copies 8 bytes via two lw and two sw, and the field copy adds extra spills. The target frame is 0x28; ours is 0x38 (0x30 is the sp20 copy location in our build). The target also reads the table at sp+0x1E relative to (sp1C*2), which suggests the 0x6-byte header sits at sp+0x18 rather than sp+0x20, so the sp20 local may be declared with a different base or the array is larger in the original. Next step: untested. Declare the header as a u8 sp[0x0C] local with the copy at offset 0x0 (s32 at 0, u16 at 4) and index the table as sp[4 + sp1C*2] to see whether the frame drops to 0x28.",
+  "by": "claude-haiku-178",
+  "created_at": 1798060334.504517,
+  "score_before": 4477,
+  "score_after": 4477
+ },
+ {
+  "function": "func_800236FC",
+  "text": "Profile probe: the attempt kept under another profile scores 1688 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 4477 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127498.581214,
+  "score_before": 4477,
+  "score_after": 1688,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
+ },
+ {
+  "function": "func_800236FC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: the handoff C (Hdr6 struct copy) scores 1688 (82.8%). First mismatch is the header copy: the target copies sp+0x20 as lw (4 bytes from D_8008F318) plus lhu/sh (2 bytes at +4) and frame -0x28; mine uses a padded 8-byte Hdr6 at sp+0x30 and frame -0x38, so the struct local is 8 bytes where the target's is 6 (the struct copy pads). Remaining diffs are register rows (D_800DB5D0 loaded into v1 then t0 in mine, v0 in the target). Next step: make the header local a 6-byte object (u8 sp20[6] copied as a 4-byte word and a 2-byte half, not a struct assignment), then check whether the frame drops to -0x28; keep the D_800DB5D0 reads through one local pointer.",
+  "by": "claude-haiku-178",
+  "created_at": 1798153210.255647,
+  "score_before": 4477,
+  "score_after": 4477
+ },
+ {
+  "function": "func_800236FC",
+  "text": "Not matched. Best 3871 (60.5%): field-wise S6 local sp20 copied from D_8008F318 (s32 a, u16 b); temp_v0 removed so D_800DB5D0 is reloaded after calls; sp1C int local; array read *(u16*)((u8*)&sp20 - 2 + idx*2). Remaining diff: frame is 0x38 vs target 0x28 (target ra 0x14, sp1C 0x1C, sp20 0x20); target loads &D_8008F318 into $t7 and uses it for both loads. Tried: reordering locals (no effect), struct Loc holding n/a/b (4571, frame 0x40), dropping sp1C (3881, frame 0x30). Next step (untested): find a local layout giving frame 0x28, e.g. check whether ido spills temp_a3 across the call.\n(The best attempt is now C that does what the game does, score 3871: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-179",
+  "created_at": 1798154118.884408,
+  "score_before": 4477,
+  "score_after": 3871,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
+ },
+ {
+  "function": "func_800236FC",
+  "text": "Profile probe: the attempt kept under another profile scores 1688 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 3871 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288497.384733,
+  "score_before": 3871,
+  "score_after": 1688,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
+ },
+ {
+  "function": "func_800236FC",
+  "text": "Profile probe: the attempt kept under another profile scores 1688 under ido-7.1 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 3476 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304847.659573,
+  "score_before": 3476,
+  "score_after": 1688,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
+ },
+ {
+  "function": "func_800236FC",
+  "text": "Profile probe: this saved C scores 1542 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 1901 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798328988.801482,
+  "score_before": 1901,
+  "score_after": 1542,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
+ },
+ {
+  "function": "func_800236FC",
+  "text": "Target initializes six-byte stack snapshot from D_8008F318 before use; saved 1901 sp20 is uninitialized and indexes two bytes before object. Reconstructed candidate assumes nonnegative quotient index 0..3 and scores 3592; not submitted since target permits negative quotient and reads preceding stack bytes, domain not established. Target uses wrapped addu/subu for timer, 80042480 called with three live args. No profile/source change.",
+  "by": "manual-e37f8f7e63f3480b",
+  "created_at": 1798349514.649105,
+  "score_before": 1901,
+  "score_after": 1901
+ },
+ {
+  "function": "func_800236FC",
+  "text": "R202 saved and rechecked active IDO 5.3 -O2 -mips1 1901 to 330, attempt 395137000072. Restore native six-byte stack snapshot of three u16 entries, in-bounds entries[remaining-1], operator widths, actual feedback s16(s16,s16,s16) and animation void(u8) ABIs, owner callback type, and native postcall reloads. Publisher 80023584 sets timer=35000 plus optional positive linked +10000..+90000. D_8015FD8C is initialized to 9 at 801A2CE0; 801A5A00 sets a maximum of 18 from linked menu row 2 through the wrapping 801A2610/801A2520 helpers. Thus the audited route starts 35000..125000, subtracts u16 elapsed and switches away when nonpositive; on remaining<4 the observed positive entry timer yields indices 0..2. Four observed 23410 paths via 18610, 193C8, 1A484 and 1B424 trace to 13DC4 and six 1/2 constructors, and 23410 copies parent player; result table D_80160906 is three u16 elements. Evidence covers the mapped constructor, UI edit and callback routes; unobserved indirect writes are not excluded. All 98 instructions align; 62 GPR rows and quotient stack home +0x18 instead of +0x1C remain. No profile change, media payload opaque.",
+  "by": "manual-01c1c842228947be",
+  "created_at": 1798393495.226995,
+  "score_before": 1901,
+  "score_after": 330,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
+ },
+ {
+  "function": "func_800236FC",
+  "text": "R203 active IDO 5.3 -O2 -mips1 baseline 330, group genuine s32 quotient and six-byte CountdownLabels into one nonescaping local aggregate 1405. Table initialization and indexed first/second/third element behavior stay defined and ordered. Aggregate reproduces native quotient +0x1C and labels +0x20, but compiler emits unaligned swl/swr for the six-byte member first word and an early quotient store before the comparison, losing its native call delay-slot spill. Original 330 remains; no source/profile change.",
+  "by": "manual-ba3aa9f258e845a7",
+  "created_at": 1798393625.815319,
+  "score_before": 330,
+  "score_after": 330
  }
 ]
