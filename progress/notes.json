@@ -41173,5 +41173,23 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:77a1c41f797005488818c0142454613867877a44f153497b98612f5af1449b28"
+ },
+ {
+  "function": "func_8001C4A4",
+  "text": "Camera dispatch caller declaration fidelity, active IDO 5.3 -O2 -mips1. Declare func_80034A7C as void(void*) and keep the same D_8008E7D0 context pointer in a0. Native 8001C5E0's a1 merely holds the preceding D_800DB5D4 store address. The 236-byte retained 34A7C head takes its index from the published object's +0x22 and defines outgoing a1 independently in all five dispatch arms, forwarding only its incoming a0. Seven mapped direct calls ignore v0. The baseline and corrected source both score409 with all 150 linked words bit-identical (SHA-256 ebdcf7ee55e87eb1). No other effects, object views, declarations or inputs changed. The existing caller frame/stack rows, split preset storage, and current 1DB58/25B38 declarations remain inherited. Other callers 13DC4 and 1BA40 still use provisional declarations and were left outside this correction. Keep normal attempt history.\n(The best attempt is now C that does what the game does, score 409: the lower-scoring C before it doesn't.)",
+  "by": "manual-b1edd025e2354302",
+  "created_at": 1798528518.937115,
+  "score_before": 409,
+  "score_after": 409,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:016c20ac8d77526ada4e972263984bb63b7eab55d6608605e64b0a7d7f8419cf"
+ },
+ {
+  "function": "func_801B09FC",
+  "text": "Exact under IDO 5.3 -O2 -mips1. Matched 801B0888 directly publishes this callback for selector 1; owner S0/S1 tags follow that publisher. Native separately stores -1 to D_800E8836 and -3 to D_800E8835, calls matched 800017B4(u16,u16), then freshly reloads current owner before publishing 8000172C. Direct helper accesses are separate task-list globals, while indirect aliasing and owner lifetime remain inherited assumptions. The adjacent independently published 801B0A4C is a separate function.",
+  "by": "manual-a0d71b9eff1f42aa",
+  "created_at": 1798528663.335027,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:46572d04af6d1ffc02c0d8b555a641d0f7502cc9f44b6d6e693059a170b5f239"
  }
 ]
