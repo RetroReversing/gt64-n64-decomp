@@ -76,8 +76,10 @@ typedef struct {
 } Rec_temp_v0_6;
 typedef struct {
     u8 pad0[0x20];
-    u32 unk20;
-} Rec_temp_v0_7;
+    u32 hi : 7;
+    u32 val : 11;
+    u32 lo : 14;
+} Rec_bf_7;
 extern void *D_801652E8[];
 extern f64 D_801652F8[];
 extern f64 D_80165348[];
@@ -161,7 +163,7 @@ void func_80038508(s32 arg0, s32 arg1) {
         D_80165348[var_s1] = ((Rec_func_80038508_D_800DB5D0 *) D_800DB5D0)->m50 + (f64) sp78;
         ((Rec_temp_v0_5 *) D_801652E8[var_s1])->unk20 &= 0x9FFFFFFF;
         ((Rec_temp_v0_6 *) D_801652E8[var_s1])->unk20 |= arg0;
-        ((Rec_temp_v0_7 *) D_801652E8[var_s1])->unk20 = (u32) (((u32) (((arg1 & 0x7FF) ^ (((Rec_temp_v0_7 *) D_801652E8[var_s1])->unk20 >> 0xE)) << 0x15) >> 7) ^ ((Rec_temp_v0_7 *) D_801652E8[var_s1])->unk20);
+        ((Rec_bf_7 *) D_801652E8[var_s1])->val = arg1;
         ((Rec_item1 *) D_801652E8[var_s1])->unk40 = (f64) D_801652F8[var_s1];
         ((Rec_item1 *) D_801652E8[var_s1])->unk48 = (f64) D_80165348[var_s1];
         func_8003EE1C((u8 *) D_801652E8[var_s1] + 0x68);
