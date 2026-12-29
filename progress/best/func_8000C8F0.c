@@ -40,7 +40,7 @@ void func_8000C8F0(const char *text, s32 fontIndex, s16 textureIndex) {
     s32 count = 0;
     const Font *font;
 
-    if (remaining > 0) {
+    do { if (remaining > 0) {
         const Font *font = &D_8008DFF0[fontIndex];
         const Glyph *glyphs = font->glyphs;
         const u8 *cursor = (const u8 *)text;
@@ -70,7 +70,7 @@ void func_8000C8F0(const char *text, s32 fontIndex, s16 textureIndex) {
     font = &D_8008DFF0[fontIndex];
     D_8013F620->height = font->lineHeight;
     D_8013F620->parameter2C = font->parameter0E;
-    D_8013F620->parameter2E = font->parameter10;
+    D_8013F620->parameter2E = font->parameter10; } while (0);
     D_8013F620->texture = font->texture + textureIndex * 0x20;
     D_8013F620->glyphCount = count;
 }

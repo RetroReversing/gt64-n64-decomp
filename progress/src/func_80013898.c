@@ -1,0 +1,57 @@
+/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+void *func_800015C0(void (*)(void), u32, s32); /* extern */
+s32 sprintf(char *, const char *, ...);                 /* extern */
+extern const char D_800AA7FC[];
+typedef struct { s16 index; u8 gap[0x56]; s16 x; s16 y; u16 z; } View;
+extern View D_8008E890;
+extern u8 *gEventTimer;
+extern void *gTimerTarget;
+extern M2C_UNK D_8015FE78;
+extern M2C_UNK D_80160650;
+void func_80013DC4(void);
+void func_800206EC(void);
+void func_80023CF4(void);
+void func_800247FC(void);
+
+void func_80013898(void) {
+    sprintf((char *)gEventTimer + 0x26, D_800AA7FC);
+    gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
+    func_800015C0(func_800206EC, 0x1410, 1);
+    func_800015C0(func_80023CF4, 0x1420, 1);
+    func_800015C0(func_800247FC, 0x1810, 1);
+    M2C_FIELD(gEventTimer, s16 *, 0x22) = 2;
+    M2C_FIELD(gEventTimer, f32 *, 0x64) = 0.0f;
+    D_8008E890.index = 2;
+    M2C_FIELD(gEventTimer, View **, 0x120) = &D_8008E890;
+    M2C_FIELD(gEventTimer, f32 *, 0x128) = 0.0f;
+    M2C_FIELD(gEventTimer, f32 *, 0x12C) = 104.0f;
+    M2C_FIELD(gEventTimer, f32 *, 0x124) = 0.5f;
+    M2C_FIELD(gEventTimer, s16 *, 0x80) = 0x2000;
+    D_8008E890.x = 5;
+    D_8008E890.y = 4;
+    D_8008E890.z = 2;
+    M2C_FIELD(gEventTimer, u16 *, 0x158) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
+    M2C_FIELD(gEventTimer, s16 *, 0x150) = -1;
+    M2C_FIELD(gEventTimer, s16 *, 0x152) = (s16) (M2C_FIELD(gEventTimer, s16 *, 0x150) + 1);
+    M2C_FIELD(gEventTimer, s16 *, 0x154) = -1;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0x148) = &D_8015FE78;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0x14C) = &D_80160650;
+    *(void (**)(void))gEventTimer = func_80013DC4;
+}

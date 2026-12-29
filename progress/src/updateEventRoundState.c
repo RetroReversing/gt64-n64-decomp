@@ -1,0 +1,81 @@
+typedef struct {
+    u16 data[0x0B];
+} ConfigEntry;
+
+typedef struct {
+    u8 pad00[0x02];
+    union {
+        u16 idx;
+        struct {
+            u8 hi;
+            u8 flag;
+        } b;
+    } u;
+} SubState;
+
+typedef struct {
+    void (*next)(void);     /* 0x000 */
+    u8 pad04[0x70];
+    u16 m74;                /* 0x074 */
+    u8 pad76[0xAA];
+    SubState sub;           /* 0x120 */
+    u8 pad124[0x22];
+    s16 m146;               /* 0x146 */
+    s16 m148;               /* 0x148 */
+    s16 m14A;               /* 0x14A */
+} MenuState;
+
+extern MenuState *gEventTimer;
+extern u16 D_800E8850[];
+extern ConfigEntry D_8015FD98[];
+extern ConfigEntry D_801CB430;
+
+void func_801A2668(s16 *, u8, u8);
+s32 pollEventMenuInput(s32);
+s32 func_801B2C8C(void);
+void func_801B506C(void);
+void func_801B50F4(void);
+void func_801B55B0(void);
+void func_801B5748(void);
+
+/* Per-frame state step for the event round: loads the selected slot's data,
+ * updates the round mode and moves the state machine to the next step. */
+void updateEventRoundState(void) {
+    SubState *sub = &gEventTimer->sub;
+    s32 result;
+
+    gEventTimer->m74 = D_800E8850[sub->u.idx];
+    D_801CB430 = D_8015FD98[sub->u.idx];
+    func_801A2668(&gEventTimer->m146, 2, sub->u.b.flag);
+    if (gEventTimer->m146 == 0) {
+        gEventTimer->m148 = 8;
+    } else if (gEventTimer->m146 == 1) {
+        gEventTimer->m148 = 9;
+    } else if (gEventTimer->m146 == 2) {
+        gEventTimer->m148 = 0xA;
+    }
+    result = pollEventMenuInput(sub->u.idx);
+    if (result > 0) {
+        if (gEventTimer->m148 == 8) {
+            gEventTimer->m14A = 0;
+            gEventTimer->next = func_801B50F4;
+        }
+        if (gEventTimer->m148 == 9) {
+            gEventTimer->m14A = 0;
+            gEventTimer->next = func_801B55B0;
+        }
+        if (gEventTimer->m148 == 0xA) {
+            gEventTimer->next = func_801B5748;
+        }
+    } else if (result < 0) {
+        if (gEventTimer->m148 == 0xA) {
+            gEventTimer->next = func_801B5748;
+        } else {
+            gEventTimer->m146 = 2;
+            gEventTimer->m148 = 0xA;
+        }
+    } else if (func_801B2C8C() != 0) {
+        sub->u.idx ^= 1;
+        gEventTimer->next = func_801B506C;
+    }
+}

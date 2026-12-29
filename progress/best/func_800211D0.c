@@ -43,9 +43,9 @@ typedef struct ControlRow {
     u8 pad0C[0xA];
 } ControlRow;
 
-extern ControlState *D_800DB5D0;
-extern ControlChild *D_800DB5D4;
-extern s16 D_800E884C;
+extern ControlState *gEventTimer;
+extern ControlChild *gTimerTarget;
+extern s16 gEventType;
 extern ControlRow D_8015FDC8[2];
 
 void func_80021308(void);
@@ -55,14 +55,14 @@ void func_800211D0(void) {
     ControlRecord *record;
     s32 index;
 
-    state = D_800DB5D0;
-    D_800DB5D4 = state->child;
+    state = gEventTimer;
+    gTimerTarget = state->child;
     record = &state->record;
-    state->index = D_800DB5D4->index;
-    state = D_800DB5D0;
+    state->index = gTimerTarget->index;
+    state = gEventTimer;
     index = state->index - 1;
     if (index == 0) {
-        if (D_800E884C != 4) {
+        if (gEventType != 4) {
             state->y = 96.0;
         } else {
             state->y = 24.0;
@@ -74,16 +74,16 @@ void func_800211D0(void) {
     record->second = D_8015FDC8[index].second;
     record->third = D_8015FDC8[index].third;
     record->flags = 0;
-    record->current = D_800DB5D4->data->current;
+    record->current = gTimerTarget->data->current;
     if (record->current <= 0) {
         record->remaining = 9;
         record->previous = 0;
-        D_800DB5D0->timer = 1;
+        gEventTimer->timer = 1;
     } else {
         record->remaining = 10 - record->current;
         record->previous = record->current - 1;
-        D_800DB5D0->timer = 0;
+        gEventTimer->timer = 0;
     }
     record->mode = 0;
-    D_800DB5D0->next = func_80021308;
+    gEventTimer->next = func_80021308;
 }

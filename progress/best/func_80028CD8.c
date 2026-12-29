@@ -9,19 +9,21 @@ extern u8 D_80091A60[];
 extern f64 D_800AB178;
 extern f64 D_800AB180;
 extern f64 D_800AB188;
-extern void *D_800DB5D0;
-extern u16 D_8015FD64;
+extern void *gEventTimer;
+extern u16 gEventPhase;
 extern void *D_80162754;
-extern u8 D_80162758[];
+extern u8 gTimerPathEntries[];
 
 void func_80028CD8(void) {
     u8 *rec;
     s32 temp_v1;
+    void *d;
     f32 temp_f0;
     f32 unity;
 
-    rec = D_80162758 + (*(u16 *)((u8 *)D_800DB5D0 + 0x22) * 0xA8 - 0xA8);
-    *(s32 *)((u8 *)D_800DB5D0 + 0x170) &= ~3;
+    d = gEventTimer;
+    rec = gTimerPathEntries + (*(u16 *)((u8 *)d + 0x22) * 0xA8 - 0xA8);
+    *(s32 *)((u8 *)gEventTimer + 0x170) &= ~3;
     *(s32 *)(rec + 0x10) = *(s32 *)D_80162754;
 
 
@@ -32,25 +34,25 @@ void func_80028CD8(void) {
     *(s32 *)(rec + 0x18) = 0;
     *(f32 *)(rec + 0x54) = 0.0f;
     *(f32 *)(rec + 0x70) = 0.0f;
-    temp_v1 = D_8008EC0E[*(s16 *)((u8 *)D_800DB5D0 + 0x74)] * 4;
+    temp_v1 = D_8008EC0E[*(s16 *)((u8 *)gEventTimer + 0x74)] * 4;
     *(f32 *)(rec + 0x58) = *(f32 *)(D_800919C0 + temp_v1);
+    *(f32 *)(rec + 0x60) = *(f32 *)(D_80091A10 + temp_v1);
     unity = (f32)1.0;
     *(f32 *)(rec + 0x48) = unity;
     *(f32 *)(rec + 0x4C) = unity;
     *(f32 *)(rec + 0x7C) = 0.0f;
-    *(f32 *)(rec + 0x60) = *(f32 *)(D_80091A10 + temp_v1);
-    temp_f0 = *(f32 *)(D_80091A60 + (D_8015FD64 * 4));
+    temp_f0 = *(f32 *)(D_80091A60 + (gEventPhase * 4));
     *(f32 *)(rec + 0x5C) = *(f32 *)(rec + 0x60) * temp_f0;
     *(f32 *)(rec + 0x50) = unity * temp_f0;
-    *(f32 *)(rec + 0x64) = (f32) (D_800AB178 / (f64) (f32) ((f64) *(f32 *)(rec + 0x58) - 200.0));
+    *(f32 *)(rec + 0x64) = (f32) (90.0 / (f64) (f32) ((f64) *(f32 *)(rec + 0x58) - 200.0));
 
+    *(f32 *)(rec + 0x54) = (f32) (((f64) *(f32 *)((u8 *)gEventTimer + 0x15C) * 0.385) * D_800AB188);
     *(u8 *)(rec + 2) = 1;
-    *(f32 *)(rec + 0x54) = (f32) (((f64) *(f32 *)((u8 *)D_800DB5D0 + 0x15C) * D_800AB180) * D_800AB188);
     func_80026DEC(rec, 0);
     if (*(u8 *)(rec + 2) == 0) {
-        *(f32 *)((u8 *)D_800DB5D0 + 0x64) = *(f32 *)(rec + 0x1C);
+        *(f32 *)((u8 *)gEventTimer + 0x64) = *(f32 *)(rec + 0x1C);
     }
-    *(u8 *)((u8 *)D_800DB5D0 + 0x119) |= 0x80;
+    *(u8 *)((u8 *)gEventTimer + 0x119) |= 0x80;
     func_80028EDC();
-    *(void **)D_800DB5D0 = (void *) func_80028EDC;
+    *(void **)gEventTimer = (void *) func_80028EDC;
 }

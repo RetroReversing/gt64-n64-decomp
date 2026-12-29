@@ -17,8 +17,8 @@ typedef struct OverlayState {
     s16 childSelection;
 } OverlayState;
 
-extern OverlayState *D_800DB5D0;
-extern OverlayState *D_800DB5D4;
+extern OverlayState *gEventTimer;
+extern OverlayState *gTimerTarget;
 extern s16 D_80162CB4;
 extern u16 D_800E8858[];
 extern u16 D_801C0798[];
@@ -31,16 +31,16 @@ void func_801A8FE8(void) {
     s32 selection;
     u16 tile;
 
-    state = D_800DB5D0;
-    D_800DB5D4 = state->child;
-    child = D_800DB5D4;
+    state = gEventTimer;
+    gTimerTarget = state->child;
+    child = gTimerTarget;
     state->x = (f64)state->startX - child->x;
-    state = D_800DB5D0;
+    state = gEventTimer;
     selection = state->selection;
-    if ((u16)selection == D_800DB5D4->childSelection) {
+    if ((u16)selection == gTimerTarget->childSelection) {
         state->opacity = 0xFF;
-        D_800DB5D0->tile = D_801C0798[D_80162CB4];
-        D_800DB5D0->displayFlags |= 0x80;
+        gEventTimer->tile = D_801C0798[D_80162CB4];
+        gEventTimer->displayFlags |= 0x80;
         func_8000DEA8(1);
         func_8000BFFC();
         return;
@@ -49,8 +49,8 @@ void func_801A8FE8(void) {
     state->opacity = 0x80;
     tile = D_800E8858[(u16)selection];
     if (tile != 0xFFFF) {
-        D_800DB5D0->tile = D_801C0798[tile];
-        D_800DB5D0->displayFlags |= 0x80;
+        gEventTimer->tile = D_801C0798[tile];
+        gEventTimer->displayFlags |= 0x80;
         func_8000DEA8(1);
         func_8000BFFC();
     }

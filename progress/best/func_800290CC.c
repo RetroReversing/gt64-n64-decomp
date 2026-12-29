@@ -8,11 +8,11 @@ extern f64 D_800AB190;
 extern f64 D_800AB198;
 extern f64 D_800AB1A0;
 extern f64 D_800AB1A8;
-extern void *D_800DB5D4;
+extern void *gTimerTarget;
 extern s32 D_800E8830;
 extern u16 D_800E8868;
 extern s16 D_8015FC38;
-extern s16 D_8015FD60;
+extern s16 gRaceStage;
 extern f32 D_801626F8;
 extern f32 D_801626FC;
 extern f32 D_80162704;
@@ -96,8 +96,8 @@ void func_800290CC(s32 arg0, Obj *arg1) {
             }
         }
     }
-    arg1->f4C = ((f32 *) &D_800919D4)[*(s16 *) ((u8 *) D_800DB5D4 + 0x74)] * var_fa0 * D_80162704;
-    temp_fa0 = ((f32 *) &D_80091A60)[(arg1->kind + (arg1->kind * 7)) + D_8015FD60];
+    arg1->f4C = ((f32 *) &D_800919D4)[*(s16 *) ((u8 *) gTimerTarget + 0x74)] * var_fa0 * D_80162704;
+    temp_fa0 = ((f32 *) &D_80091A60)[(arg1->kind + (arg1->kind * 7)) + gRaceStage];
     arg1->f50 = arg1->f4C * temp_fa0;
     arg1->f5C = arg1->f60 * temp_fa0;
 }

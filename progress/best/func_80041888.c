@@ -39,14 +39,14 @@ typedef struct SceneState {
     ScenePayload payload;
 } SceneState;
 
-extern SceneState *D_800DB5D0;
-extern SceneState *D_800DB5D4;
+extern SceneState *gEventTimer;
+extern SceneState *gTimerTarget;
 extern s16 D_801653C0;
 
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
-void func_8000172C(void);
+void eventTimerFree(void);
 void func_8000DEA8(u8);
-void func_8000BB70(u16);
+void recordEventTimerEntry(u16);
 
 void func_80041888(void) {
     SceneState *child;
@@ -56,27 +56,27 @@ void func_80041888(void) {
     f32 dy;
     f32 dz;
 
-    child = D_800DB5D4 = D_800DB5D0->child;
-    payload = &D_800DB5D0->payload;
-    D_800DB5D0->ticks = (s32)((u32)D_800DB5D0->ticks + 1U);
+    child = gTimerTarget = gEventTimer->child;
+    payload = &gEventTimer->payload;
+    gEventTimer->ticks = (s32)((u32)gEventTimer->ticks + 1U);
     child_payload = &child->payload;
-    D_800DB5D4 = D_800DB5D0->child->child;
-    payload->dy += 0.3 * (f64)(f32)D_800DB5D0->ticks;
+    gTimerTarget = gEventTimer->child->child;
+    payload->dy += 0.3 * (f64)(f32)gEventTimer->ticks;
     payload->dz += (f64)child_payload->time / 4.5 - 10.0;
-    guMtxXFML(&D_800DB5D4->matrix, (f32)payload->dx, (f32)payload->dy, (f32)payload->dz, &dx, &dy, &dz);
-    D_800DB5D0->x = payload->base_x + (f64)dx;
-    D_800DB5D0->y = payload->base_y + (f64)dy;
-    D_800DB5D0->z = payload->base_z + (f64)dz;
-    if (D_800DB5D0->flags & 0x40) {
+    guMtxXFML(&gTimerTarget->matrix, (f32)payload->dx, (f32)payload->dy, (f32)payload->dz, &dx, &dy, &dz);
+    gEventTimer->x = payload->base_x + (f64)dx;
+    gEventTimer->y = payload->base_y + (f64)dy;
+    gEventTimer->z = payload->base_z + (f64)dz;
+    if (gEventTimer->flags & 0x40) {
         child_payload->counters[9]--;
         child_payload->counters[payload->counter_index]--;
-        D_800DB5D0->update = func_8000172C;
+        gEventTimer->update = eventTimerFree;
     }
     if (D_801653C0 != 0) {
         func_8000DEA8(0);
-        func_8000BB70(~D_800DB5D4->index & 3);
+        recordEventTimerEntry(~gTimerTarget->index & 3);
         return;
     }
     func_8000DEA8(0);
-    func_8000BB70(3);
+    recordEventTimerEntry(3);
 }

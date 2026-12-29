@@ -1,73 +1,69 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef void (*Callback)(void);
 
-M2C_UNK osSendMesg(M2C_UNK, void *, M2C_UNK);       /* extern */
+typedef struct {
+    s16 command;
+    u8 pad02[2];
+    s32 capacity;
+    u8 pad08[4];
+    s32 count;
+    u8 pad10[4];
+    s32 offset;
+    s32 length;
+    void *destination;
+} SaveMessage;
 
-extern char D_801CB120[];
-extern char D_800F1330[];
-extern char func_801B34B8[];
-extern char func_801B2F94[];
-extern char func_801B3224[];
-extern char func_801B3588[];
-extern char func_801B33C4[];
-extern int D_800DB5D0;
-void func_801B3290(int arg2, u8 *arg0, s32 **arg3) {
-    s16 temp_v1;
-    void *temp_a1;
+typedef struct {
+    Callback callback;
+    u8 pad04[0x11C];
+    SaveMessage request;
+    u8 pad140[0xC];
+    s16 error;
+} SaveState;
 
-    temp_a1 = arg0 + 0xFFFFFFFE;
-    temp_v1 = M2C_FIELD(arg0, s16 *, 0x0);
-    if (temp_v1 == 0) {
+extern SaveState *gEventTimer;
+extern u8 D_801CB120[];
+extern u8 D_800F1330[];
+s32 osSendMesg(void *, void *, s32);
+void func_801B34B8(void);
+void func_801B2F94(void);
+void func_801B3224(void);
+void func_801B3588(void);
+void func_801B33C4(void);
 
+void func_801B3290(void) {
+    SaveMessage *message = &gEventTimer->request;
 
-        M2C_FIELD(temp_a1, s32 *, 0x14) = 0;
-*(short *) ((char *) arg2 + 0x0) = 15;
-        M2C_FIELD(temp_a1, s32 *, 0x18) = 0x200;
-        osSendMesg(&D_800F1330, temp_a1, 1);
-*(int *) ((char *) D_800DB5D0 + 0x0) = &func_801B34B8;
-        return;
-    }
-    if (temp_v1 < 0) {
-        if (temp_v1 != -0xA) {
-            if (temp_v1 != -5) {
-                if (temp_v1 != -2) {
-                    if (temp_v1 != -1) {
-                        M2C_FIELD(arg0, s16 *, 0x14C) = 7;
-                        **arg3 = &func_801B2F94;
-                        return;
-                    }
-                    M2C_FIELD(arg0, s16 *, 0x14C) = 3;
-                    **arg3 = &func_801B2F94;
-                    return;
-                }
-                M2C_FIELD(arg0, s32 *, 0) = &func_801B3224;
-                return;
+    if (message->command == 0) {
+        message->destination = D_801CB120;
+        message->command = 0xF;
+        message->offset = 0;
+        message->length = 0x200;
+        osSendMesg(D_800F1330, message, 1);
+        gEventTimer->callback = func_801B34B8;
+    } else if (message->command < 0) {
+        switch (message->command) {
+        case -1:
+            gEventTimer->error = 3;
+            gEventTimer->callback = func_801B2F94;
+            break;
+        case -2:
+            gEventTimer->callback = func_801B3224;
+            break;
+        case -5:
+            if (message->capacity < 0x300 || message->count >= 0x10) {
+                gEventTimer->error = 5;
+                gEventTimer->callback = func_801B2F94;
+            } else {
+                gEventTimer->callback = func_801B3588;
             }
-            if ((M2C_FIELD(temp_a1, s32 *, 4) < 0x300) || (M2C_FIELD(temp_a1, s32 *, 0xC) >= 0x10)) {
-                M2C_FIELD(arg0, s16 *, 0x14C) = 5;
-                **arg3 = &func_801B2F94;
-                return;
-            }
-            M2C_FIELD(arg0, s32 *, 0) = &func_801B3588;
-            return;
+            break;
+        case -10:
+            gEventTimer->callback = func_801B33C4;
+            break;
+        default:
+            gEventTimer->error = 7;
+            gEventTimer->callback = func_801B2F94;
+            break;
         }
-        M2C_FIELD(arg0, s32 *, 0) = &func_801B33C4;
     }
 }

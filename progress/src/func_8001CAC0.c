@@ -22,45 +22,45 @@ typedef struct HudState {
     u16 linkId;
 } HudState;
 
-extern HudState *D_800DB5D0;
-extern HudState *D_800DB5D4;
-extern s16 D_8015FC30;
-extern s16 D_8015FC34;
-extern s16 D_8016090E;
+extern HudState *gEventTimer;
+extern HudState *gTimerTarget;
+extern s16 gTimerCompletedMask;
+extern s16 gRaceLapCount;
+extern s16 gLeaderLap;
 
 s16 func_80014524(s32);
-void func_800157A8(s32, s32);
-void func_8001C25C(void);
+void updateRacePosition(s32, s32);
+void drawEventStatusHud(void);
 void func_8001C4A4(void);
 void func_8001C864(void);
 void func_8001CA20(void);
 void func_8002B1B4(void);
 
 void func_8001CAC0(void) {
-    D_800DB5D4 = D_800DB5D0->child;
-    D_800DB5D0->display = D_800DB5D4->linkId;
+    gTimerTarget = gEventTimer->child;
+    gEventTimer->display = gTimerTarget->linkId;
     func_80014524(0);
-    func_800157A8(D_800DB5D0->index - 1, D_800DB5D4->linkId);
-    if (D_800DB5D0->mode == 1) {
-        D_8016090E = D_800DB5D0->progress;
+    updateRacePosition(gEventTimer->index - 1, gTimerTarget->linkId);
+    if (gEventTimer->mode == 1) {
+        gLeaderLap = gEventTimer->progress;
     }
-    if (D_800DB5D0->progress >= D_8015FC34) {
-        D_800DB5D4->child->completed |= D_800DB5D0->index;
-        D_8015FC30 |= 0x4000;
-        D_800DB5D4->secondaryUpdate = func_8002B1B4;
-        D_800DB5D0->update = func_8001CA20;
-    } else if (D_800DB5D4->child->trigger != 0) {
-        D_8015FC30 |= 0x4000;
-        D_800DB5D4->secondaryUpdate = func_8002B1B4;
-        D_800DB5D0->update = func_8001CA20;
+    if (gEventTimer->progress >= gRaceLapCount) {
+        gTimerTarget->child->completed |= gEventTimer->index;
+        gTimerCompletedMask |= 0x4000;
+        gTimerTarget->secondaryUpdate = func_8002B1B4;
+        gEventTimer->update = func_8001CA20;
+    } else if (gTimerTarget->child->trigger != 0) {
+        gTimerCompletedMask |= 0x4000;
+        gTimerTarget->secondaryUpdate = func_8002B1B4;
+        gEventTimer->update = func_8001CA20;
     }
     {
-        s32 bit = D_8015FC30 >> (D_800DB5D0->index - 1);
+        s32 bit = gTimerCompletedMask >> (gEventTimer->index - 1);
 
         if (bit & 1) {
-            D_800DB5D0->update = func_8001C864;
+            gEventTimer->update = func_8001C864;
         }
     }
     func_8001C4A4();
-    func_8001C25C();
+    drawEventStatusHud();
 }

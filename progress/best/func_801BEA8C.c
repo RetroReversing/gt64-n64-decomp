@@ -19,11 +19,11 @@ typedef struct {
     u8 text[];
 } MenuText;
 
-extern MenuText *D_800DB5D0;
-extern LinkedText *D_800DB5D4;
-extern u16 D_80093790;
+extern MenuText *gEventTimer;
+extern LinkedText *gTimerTarget;
+extern u16 gTextLanguage;
 extern u32 D_800F1318;
-void func_8000CF80(s32, s32, s32, u16, s16);
+void queueDrawRecord(s32, s32, s32, u16, s16);
 void func_8000DEA8(u8);
 void func_8000BFFC(void);
 
@@ -33,9 +33,9 @@ void func_801BEA8C(void) {
     s32 limit;
     s32 count = 0;
 
-    out = D_800DB5D0->text;
-    D_800DB5D4 = D_800DB5D0->child;
-    sub = &D_800DB5D4->sub;
+    out = gEventTimer->text;
+    gTimerTarget = gEventTimer->child;
+    sub = &gTimerTarget->sub;
     limit = sub->finalIndex;
     if (limit >= 0) {
         const u8 *cursor = sub->text;
@@ -44,7 +44,7 @@ void func_801BEA8C(void) {
         do {
             *destination = *cursor++;
             if (*destination == 0) {
-                switch (D_80093790) {
+                switch (gTextLanguage) {
                 case 0:
                     *destination = 0x67;
                     break;
@@ -64,12 +64,12 @@ void func_801BEA8C(void) {
     }
     out[count] = 0;
     if (limit >= 4 && (D_800F1318 & 4)) {
-        func_8000CF80((s32)out, 0xD8, 0x3E, 6, 8);
+        queueDrawRecord((s32)out, 0xD8, 0x3E, 6, 8);
     } else {
-        func_8000CF80((s32)out, 0xD8, 0x3E, 6, 5);
+        queueDrawRecord((s32)out, 0xD8, 0x3E, 6, 5);
     }
     if (limit < 4) {
-        D_800DB5D0->position = (f64)(limit * 16 + 0xD0);
+        gEventTimer->position = (f64)(limit * 16 + 0xD0);
         func_8000DEA8(1);
         func_8000BFFC();
     }

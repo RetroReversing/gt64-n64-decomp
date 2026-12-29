@@ -20,30 +20,30 @@ extern f32 m2c_fbits;
 s32 func_80026DEC(void *, u16);
 s32 func_800276E4();
 s32 func_80028604();
-s32 func_80031B90();
+s32 getActorSlot();
 extern f64 D_800AB200;
 extern f64 D_800AB208;
-extern void *D_800DB5D0;
+extern void *gEventTimer;
 extern u8 D_801626B0[];
-extern char D_80162758[];
+extern char gTimerPathEntries[];
 extern s32 func_8002A4B8;
 
 void func_8002A370(void) {
     void *temp_s0;
     s32 temp_a2;
 
-    temp_s0 = M2C_FIELD(D_800DB5D0, u16 *, 0x22) * 0xA8 - 0xA8 + D_80162758;
-    temp_a2 = 1U << (M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1);
+    temp_s0 = M2C_FIELD(gEventTimer, u16 *, 0x22) * 0xA8 - 0xA8 + gTimerPathEntries;
+    temp_a2 = 1U << (M2C_FIELD(gEventTimer, u16 *, 0x22) - 1);
     if ((f64) M2C_FIELD(temp_s0, f32 *, 0x54) < D_800AB200) {
         M2C_FIELD(temp_s0, f32 *, 0x54) = (f32) ((f64) M2C_FIELD(temp_s0, f32 *, 0x54) + D_800AB208);
     }
     func_80026DEC(temp_s0, M2C_FIELD(temp_s0, u16 *, 0xC));
     if (func_800276E4(temp_s0) < 0) {
         D_801626B0[M2C_FIELD(temp_s0, u16 *, 0xA)] &= ~temp_a2;
-        M2C_FIELD(D_800DB5D0, s32 **, 0) = &func_8002A4B8;
+        M2C_FIELD(gEventTimer, s32 **, 0) = &func_8002A4B8;
     } else {
         D_801626B0[M2C_FIELD(temp_s0, u16 *, 0xA)] &= ~temp_a2;
         D_801626B0[M2C_FIELD(temp_s0, u16 *, 0xC)] |= temp_a2;
     }
-    func_80028604(temp_s0, func_80031B90(M2C_FIELD(D_800DB5D0, s16 *, 0x22)));
+    func_80028604(temp_s0, getActorSlot(M2C_FIELD(gEventTimer, s16 *, 0x22)));
 }

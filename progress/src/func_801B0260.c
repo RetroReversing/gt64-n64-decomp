@@ -1,5 +1,5 @@
 typedef void (*Callback0260)(void);
-extern void *D_800DB5D0;
+extern void *gEventTimer;
 extern s16 D_8015FC0C;
 extern s16 D_801CB118;
 extern u16 D_800E884E;
@@ -17,20 +17,20 @@ void func_801B0260(void) {
     if (D_8015FC0C == -4) {
         switch (*(u16 *)&D_801CB118) {
         case 0:
-            *(s32 *)D_800DB5D0 = (s32)func_801B0344;
+            *(s32 *)gEventTimer = (s32)func_801B0344;
             break;
         case 1:
             D_800E884E = 3;
-            *(s32 *)D_800DB5D0 = (s32)func_801AE520;
+            *(s32 *)gEventTimer = (s32)func_801AE520;
             break;
         case 2:
             func_80001854((s32)func_801AE3A8, (s32)func_801B0004);
             break;
         case 3:
-            *(s32 *)D_800DB5D0 = (s32)func_801AE498;
+            *(s32 *)gEventTimer = (s32)func_801AE498;
             break;
         case 4:
-            *(s32 *)D_800DB5D0 = (s32)func_801AE4DC;
+            *(s32 *)gEventTimer = (s32)func_801AE4DC;
             break;
         }
     }

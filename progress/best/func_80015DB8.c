@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #endif
 
 s32 *func_80015504(void); /* matched callee */
-s16 func_800206B0(void *); /* matched callee */
-f32 func_8004FD40(f32); /* matched callee */
-f32 func_8004FF00(f32); /* matched callee */
+s16 findNearestTrackPoint(void *); /* matched callee */
+f32 sinRadians(f32); /* matched callee */
+f32 cosRadians(f32); /* matched callee */
 void *func_8000B8F0(void *);                        /* extern */
-void func_8000CD84(const char *, s32, s32, u16, s16); /* extern */
-M2C_UNK func_80025B38(s32, s16);                    /* extern */
+void queueTextDraw(const char *, s32, s32, u16, s16); /* extern */
+M2C_UNK updateTrackNeighbors(s32, s16);                    /* extern */
 extern f64 D_800AAC18;
 extern f64 D_800AAC20;
 extern f64 D_800AAC28;
-extern void *D_800DB5D0;
-extern void *D_800DB5D4;
+extern void *gEventTimer;
+extern void *gTimerTarget;
 
 typedef struct {
     char pad0[0xC];
@@ -80,58 +80,47 @@ typedef struct {
 } Rec_func_80015DB8_temp_t7_2;
 
 void func_80015DB8(void) {
-    s32 sp34;
-    f32 sp30;
-    f32 temp_fa0;
     f32 wave;
     f32 var_fa0;
-    f64 temp_fv0;
     s32 temp_v0;
     void *temp_s0;
-    void *temp_t7;
-    void *temp_t7_2;
     void *point;
     void *lookup;
 
-    func_8000CD84("FINISH!!", 0x60, 0x94, 6, 3);
-    temp_t7 = (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->mC);
-    D_800DB5D4 = temp_t7;
-    temp_s0 = (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m120);
-    if ((((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16E) >= 0) {
-        var_fa0 = (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m164) + (((Rec_func_80015DB8_temp_t7 *) temp_t7)->m64);
-        temp_fv0 = (f64) var_fa0;
-        if (D_800AAC18 <= temp_fv0) {
-            var_fa0 = (f32) (temp_fv0 - D_800AAC18);
+    queueTextDraw("FINISH!!", 0x60, 0x94, 6, 3);
+    gTimerTarget = (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->mC);
+    temp_s0 = (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m120);
+    if ((((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16E) >= 0) {
+        var_fa0 = (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m164) + (((Rec_func_80015DB8_temp_t7 *) gTimerTarget)->m64);
+        if (D_800AAC18 <= (f64) var_fa0) {
+            var_fa0 = (f32) ((f64) var_fa0 - D_800AAC18);
         }
-        temp_fa0 = (f32) ((f64) (var_fa0 / 180.0f) * D_800AAC20);
-        sp30 = temp_fa0;
-        wave = func_8004FD40(temp_fa0);
-        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m8) = (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m40) - (f64)((f32)(((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16C) * wave);
+        var_fa0 = (f32) ((f64) (var_fa0 / 180.0f) * D_800AAC20);
+        wave = sinRadians(var_fa0);
+        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m8) = (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m40) - (f64)((f32)(((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16C) * wave);
 
-        wave = func_8004FF00(temp_fa0);
-        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m18) = (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m50) - (f64)((f32)(((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16C) * wave);
-        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m10) = (f64) (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m168);
-        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m28) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m48);
-        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m20) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m40);
-        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m30) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m50);
-        (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m164) = (f32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m164) + 4.0);
-        (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16E) = (s16) (s32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16E) - 4.0);
-        (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m168) = (f32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m168) + 1.0);
-        (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16C) = (s16) (s32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m16C) + 2.0);
-        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m56) = (u16) (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m16A);
+        wave = cosRadians(var_fa0);
+        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m18) = (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m50) - (f64)((f32)(((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16C) * wave);
+        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m10) = (f64) (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m168);
+        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m28) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m48);
+        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m20) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m40);
+        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m30) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m50);
+        (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m164) = (f32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m164) + 4.0);
+        (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16E) = (s16) (s32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16E) - 4.0);
+        (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m168) = (f32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m168) + 1.0);
+        (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16C) = (s16) (s32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16C) + 2.0);
+        (((Rec_func_80015DB8_temp_s0 *) temp_s0)->m56) = (u16) (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m16A);
     }
-    temp_v0 = func_800206B0(temp_s0);
-    sp34 = temp_v0;
-    func_80025B38(temp_v0, (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m15C));
-    (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m15C) = (s16) sp34;
+    temp_v0 = findNearestTrackPoint(temp_s0);
+    updateTrackNeighbors(temp_v0, (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m15C));
+    (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m15C) = (s16) temp_v0;
     point = func_8000B8F0(temp_s0);
-    (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m64) = (f32) ((f64) M2C_FIELD(point, f32 *, 0xF0) + D_800AAC28);
+    (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m64) = (f32) ((f64) M2C_FIELD(point, f32 *, 0xF0) + D_800AAC28);
     lookup = func_80015504();
-    (((Rec_func_80015DB8_D_800DB5D4 *) D_800DB5D4)->m108) = lookup;
-    (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m1C) = (s32) ((u32)(((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m1C) - 0x14DU);
-    if ((((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m1C) < 0) {
-        temp_t7_2 = M2C_FIELD((((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->mC), M2C_UNK **, 0xC);
-        D_800DB5D4 = temp_t7_2;
-        (((Rec_func_80015DB8_temp_t7_2 *) temp_t7_2)->m122) = (u8) ((((Rec_func_80015DB8_temp_t7_2 *) temp_t7_2)->m122) | (((Rec_func_80015DB8_D_800DB5D0 *) D_800DB5D0)->m22));
+    (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m108) = lookup;
+    (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m1C) = (s32) ((u32)(((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m1C) - 0x14DU);
+    if ((((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m1C) < 0) {
+        gTimerTarget = M2C_FIELD((((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->mC), M2C_UNK **, 0xC);
+        (((Rec_func_80015DB8_temp_t7_2 *) gTimerTarget)->m122) |= (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m22);
     }
 }

@@ -1,14 +1,13 @@
 s32 func_80005F30(void *);
 
 void func_80006160(u8 *arg0, u32 *arg1) {
-    u32 *orig;
+    s32 i;
     u8 *base;
     u8 *src;
     u8 *src2;
-    s32 i;
+    u32 *orig;
     u8 *out8;
     u32 val;
-    u32 tmp;
 
     base = arg0;
     orig = arg1;
@@ -23,31 +22,25 @@ void func_80006160(u8 *arg0, u32 *arg1) {
         *arg1 = *(u32 *)(src + 4);
     }
     val = ((*(u32 *)(base + 0x60) << 8) & 0xFFFFFF00);
-    tmp = *(u32 *)(base + 0x64);
-    val |= (tmp >> 16) & 0xFF;
+    i = ((*(u32 *)(base + 0x64)) >> 16) & 0xFF; val |= i;
     *arg1++ = val;
     val = ((*(u32 *)(base + 0x64) << 16) & 0xFFFF0000);
-    tmp = *(u32 *)(base + 0x68);
-    val |= (tmp >> 8) & 0xFFFF;
+    val |= ((*(u32 *)(base + 0x68)) >> 8) & 0xFFFF;
     *arg1++ = val;
     val = ((*(u32 *)(base + 0x68) << 24) & 0xFF000000);
-    tmp = *(u32 *)(base + 0x6C);
-    val |= tmp & 0xFFFFFF;
+    val |= (*(u32 *)(base + 0x6C)) & 0xFFFFFF;
     *arg1++ = val;
     val = ((*(u32 *)(base + 0x70) << 8) & 0xFFFFFF00);
-    tmp = *(u32 *)(base + 0x74);
-    val |= (tmp >> 16) & 0xFF;
+    val |= ((*(u32 *)(base + 0x74)) >> 16) & 0xFF;
     *arg1++ = val;
     val = ((*(u32 *)(base + 0x74) << 16) & 0xFFFF0000);
-    tmp = *(u32 *)(base + 0x78);
-    val |= (tmp >> 8) & 0xFFFF;
+    val |= ((*(u32 *)(base + 0x78)) >> 8) & 0xFFFF;
     *arg1++ = val;
     val = ((*(u32 *)(base + 0x78) << 24) & 0xFF000000);
-    tmp = *(u32 *)(base + 0x7C);
-    val |= tmp & 0xFFFFFF;
+    val |= (*(u32 *)(base + 0x7C)) & 0xFFFFFF;
     *arg1++ = val;
     val = ((*(u32 *)(base + 0x80) << 8) & 0xFFFFFF00);
-    val |= ((*(u32 *)(base + 0x84) >> 16) & 0xFF);
+    i = ((*(u32 *)(base + 0x84) >> 16) & 0xFF); val |= i;
     *arg1++ = val;
     val = ((*(u32 *)(base + 0x84) << 16) & 0xFFFF0000);
     val |= ((*(u16 *)(base + 0x88) << 8) & 0xFF00) | (*(u16 *)(base + 0x8A) & 0xFF);

@@ -43,15 +43,14 @@ typedef struct TrackConfig2B1B4 {
     u8 to;
 } TrackConfig2B1B4;
 
-extern RaceOwner2B1B4 *D_800DB5D0;
+extern RaceOwner2B1B4 *gEventTimer;
 extern TrackConfig2B1B4 *D_80162754;
-extern RaceEntry2B1B4 D_80162758[];
+extern RaceEntry2B1B4 gTimerPathEntries[];
 extern u16 D_8008EC0E[];
 extern f32 D_800919C0[];
 extern f32 D_80091A10[];
 extern f32 D_80091A60[];
-extern u16 D_8015FD64;
-extern f64 D_800AB2A0;
+extern u16 gEventPhase;
 void func_80028EDC(void);
 
 void func_8002B1B4(void) {
@@ -60,32 +59,30 @@ void func_8002B1B4(void) {
     f32 scale;
     f32 unity;
     f64 quotient;
-    u16 initialTo;
 
-    entry = &D_80162758[D_800DB5D0->index - 1];
+    entry = &gTimerPathEntries[gEventTimer->index - 1];
     entry->flags = (u8)(entry->flags & 0xFFEF);
-    D_800DB5D0->flags170 &= ~3U;
+    gEventTimer->flags170 &= ~3U;
     entry->data = D_80162754->data;
     entry->length = D_80162754->length;
-    initialTo = D_80162754->to;
+    entry->to = D_80162754->to;
     entry->from = 0xFFFF;
     entry->active = 0;
     entry->state18 = 0;
     entry->progress70 = 0.0f;
-    entry->to = initialTo;
-    tableIndex = D_8008EC0E[D_800DB5D0->tableKey];
+    tableIndex = D_8008EC0E[gEventTimer->tableKey];
     entry->base58 = D_800919C0[tableIndex];
     entry->base60 = D_80091A10[tableIndex];
     unity = (f32)1.0;
     entry->first48 = unity;
     entry->first4C = unity;
-    scale = D_80091A60[D_8015FD64];
+    scale = D_80091A60[gEventPhase];
     entry->value5C = entry->base60 * scale;
     entry->factor50 = unity * scale;
-    quotient = D_800AB2A0 / (f64)(f32)((f64)entry->base58 - 200.0);
+    quotient = 90.0 / (f64)(f32)((f64)entry->base58 - 200.0);
     entry->kind = 1;
     entry->value64 = (f32)quotient;
     func_80028EDC();
-    D_800DB5D0->flags119 |= 0x80;
-    D_800DB5D0->update = func_80028EDC;
+    gEventTimer->flags119 |= 0x80;
+    gEventTimer->update = func_80028EDC;
 }

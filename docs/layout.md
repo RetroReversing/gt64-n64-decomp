@@ -9,17 +9,17 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | Segment | In the file | In memory | Size | Overlay slot | Functions | Matched |
 | --- | --- | --- | --- | --- | --- | --- |
 | `entry` | `0x00001000` | `0x80000400` | 80 bytes |  | 0 | 0 |
-| `main` | `0x00001050` | `0x80000450` | 813,264 bytes |  | 1,339: [main](../src/main/main.c "[[main]]"), [func\_800004A8](../src/main/func_800004A8.c "[[func_800004A8]]"), [func\_80000540](../progress/src/func_80000540.c "[[func_80000540]]"), [func\_80000930](../src/main/func_80000930.c "[[func_80000930]]"), `func_800009DC`, … | 903 |
+| `main` | `0x00001050` | `0x80000450` | 813,264 bytes |  | 1,339: [main](../src/main/main.c "[[main]]"), [func\_800004A8](../src/main/func_800004A8.c "[[func_800004A8]]"), `func_80000540`, [func\_80000930](../src/main/func_80000930.c "[[func_80000930]]"), `func_800009DC`, … | 903 |
 | `code_801A2520` | `0x000C7920` | `0x801A2520` | 240 bytes | `runtime_overlap_000C7350` | 1: [func\_801A2520](../src/code_801A2520/func_801A2520.c "[[func_801A2520]]") | 1 |
 | `code_801A2610` | `0x000C7A10` | `0x801A2610` | 44 bytes | `runtime_overlap_000C7350` | 1: [func\_801A2610](../src/code_801A2610/func_801A2610.c "[[func_801A2610]]") | 1 |
 | `code_801A263C` | `0x000C7A3C` | `0x801A263C` | 44 bytes | `runtime_overlap_000C7350` | 1: [func\_801A263C](../src/code_801A263C/func_801A263C.c "[[func_801A263C]]") | 1 |
 | `code_801A2668` | `0x000C7A68` | `0x801A2668` | 248 bytes | `runtime_overlap_000C7350` | 1: [func\_801A2668](../src/code_801A2668/func_801A2668.c "[[func_801A2668]]") | 1 |
 | `code_801A2760` | `0x000C7B60` | `0x801A2760` | 44 bytes | `runtime_overlap_000C7350` | 1: [func\_801A2760](../src/code_801A2760/func_801A2760.c "[[func_801A2760]]") | 1 |
 | `code_801A278C` | `0x000C7B8C` | `0x801A278C` | 44 bytes | `runtime_overlap_000C7350` | 1: [func\_801A278C](../src/code_801A278C/func_801A278C.c "[[func_801A278C]]") | 1 |
-| `code_801A27B8` | `0x000C7BB8` | `0x801A27B8` | 108 bytes | `runtime_overlap_000C7350` | 1: [func\_801A27B8](../src/code_801A27B8/func_801A27B8.c "[[func_801A27B8]]") | 1 |
+| `code_801A27B8` | `0x000C7BB8` | `0x801A27B8` | 108 bytes | `runtime_overlap_000C7350` | 1: `func_801A27B8` | 1 |
 | `code_801A2824` | `0x000C7C24` | `0x801A2824` | 40 bytes | `runtime_overlap_000C7350` | 1: [func\_801A2824](../src/code_801A2824/func_801A2824.c "[[func_801A2824]]") | 1 |
 | `code_801A284C` | `0x000C7C4C` | `0x801A284C` | 148 bytes | `runtime_overlap_000C7350` | 1: [func\_801A284C](../src/code_801A284C/func_801A284C.c "[[func_801A284C]]") | 1 |
-| `code_801A28E0` | `0x000C7CE0` | `0x801A28E0` | 624 bytes | `runtime_overlap_000C7350` | 1: [func\_801A28E0](../src/code_801A28E0/func_801A28E0.c "[[func_801A28E0]]") | 1 |
+| `code_801A28E0` | `0x000C7CE0` | `0x801A28E0` | 624 bytes | `runtime_overlap_000C7350` | 1: `func_801A28E0` | 1 |
 | `code_801A2B50` | `0x000C7F50` | `0x801A2B50` | 56 bytes | `runtime_overlap_000C7350` | 1: [func\_801A2B50](../src/code_801A2B50/func_801A2B50.c "[[func_801A2B50]]") | 1 |
 | `code_801A2B88` | `0x000C7F88` | `0x801A2B88` | 456 bytes | `runtime_overlap_000C7350` | 1: `func_801A2B88` | 0 |
 | `code_801A2D50` | `0x000C8150` | `0x801A2D50` | 208 bytes | `runtime_overlap_000C7350` | 1: [func\_801A2D50](../src/code_801A2D50/func_801A2D50.c "[[func_801A2D50]]") | 1 |
@@ -62,7 +62,7 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801A4864` | `0x000C9C64` | `0x801A4864` | 132 bytes | `runtime_overlap_000C7350` | 1: [func\_801A4864](../src/code_801A4864/func_801A4864.c "[[func_801A4864]]") | 1 |
 | `code_801A48E8` | `0x000C9CE8` | `0x801A48E8` | 364 bytes | `runtime_overlap_000C7350` | 1: [func\_801A48E8](../src/code_801A48E8/func_801A48E8.c "[[func_801A48E8]]") | 1 |
 | `code_801A4A54` | `0x000C9E54` | `0x801A4A54` | 68 bytes | `runtime_overlap_000C7350` | 1: [func\_801A4A54](../src/code_801A4A54/func_801A4A54.c "[[func_801A4A54]]") | 1 |
-| `code_801A4A98` | `0x000C9E98` | `0x801A4A98` | 476 bytes | `runtime_overlap_000C7350` | 1: [func\_801A4A98](../src/code_801A4A98/func_801A4A98.c "[[func_801A4A98]]") | 0 |
+| `code_801A4A98` | `0x000C9E98` | `0x801A4A98` | 476 bytes | `runtime_overlap_000C7350` | 1: `func_801A4A98` | 0 |
 | `code_801A4C80` | `0x000CA080` | `0x801A4C80` | 356 bytes | `runtime_overlap_000C7350` | 1: `func_801A4C80` | 0 |
 | `code_801A4ED0` | `0x000CA2D0` | `0x801A4ED0` | 224 bytes | `runtime_overlap_000C7350` | 1: [func\_801A4ED0](../src/code_801A4ED0/func_801A4ED0.c "[[func_801A4ED0]]") | 1 |
 | `code_801A4FB0` | `0x000CA3B0` | `0x801A4FB0` | 180 bytes | `runtime_overlap_000C7350` | 1: [func\_801A4FB0](../src/code_801A4FB0/func_801A4FB0.c "[[func_801A4FB0]]") | 1 |
@@ -225,16 +225,16 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801AACC0` | `0x000D00C0` | `0x801AACC0` | 1,720 bytes | `runtime_overlap_000C7350` | 1: `func_801AACC0` | 0 |
 | `code_801AB378` | `0x000D0778` | `0x801AB378` | 44 bytes | `runtime_overlap_000C7350` | 1: [func\_801AB378](../src/code_801AB378/func_801AB378.c "[[func_801AB378]]") | 1 |
 | `code_801AB3A4` | `0x000D07A4` | `0x801AB3A4` | 892 bytes | `runtime_overlap_000C7350` | 1: `func_801AB3A4` | 0 |
-| `code_801AB720` | `0x000D0B20` | `0x801AB720` | 396 bytes | `runtime_overlap_000C7350` | 1: [func\_801AB720](../src/code_801AB720/func_801AB720.c "[[func_801AB720]]") | 1 |
+| `code_801AB720` | `0x000D0B20` | `0x801AB720` | 396 bytes | `runtime_overlap_000C7350` | 1: `func_801AB720` | 1 |
 | `code_801AB8AC` | `0x000D0CAC` | `0x801AB8AC` | 84 bytes | `runtime_overlap_000C7350` | 1: [func\_801AB8AC](../src/code_801AB8AC/func_801AB8AC.c "[[func_801AB8AC]]") | 1 |
 | `code_801AB900` | `0x000D0D00` | `0x801AB900` | 344 bytes | `runtime_overlap_000C7350` | 1: [func\_801AB900](../src/code_801AB900/func_801AB900.c "[[func_801AB900]]") | 1 |
 | `code_801ABA58` | `0x000D0E58` | `0x801ABA58` | 64 bytes | `runtime_overlap_000C7350` | 1: [func\_801ABA58](../src/code_801ABA58/func_801ABA58.c "[[func_801ABA58]]") | 1 |
-| `code_801ABA98` | `0x000D0E98` | `0x801ABA98` | 468 bytes | `runtime_overlap_000C7350` | 1: [func\_801ABA98](../src/code_801ABA98/func_801ABA98.c "[[func_801ABA98]]") | 1 |
+| `code_801ABA98` | `0x000D0E98` | `0x801ABA98` | 468 bytes | `runtime_overlap_000C7350` | 1: `func_801ABA98` | 1 |
 | `code_801ABC6C` | `0x000D106C` | `0x801ABC6C` | 252 bytes | `runtime_overlap_000C7350` | 1: [func\_801ABC6C](../src/code_801ABC6C/func_801ABC6C.c "[[func_801ABC6C]]") | 1 |
 | `code_801ABD68` | `0x000D1168` | `0x801ABD68` | 52 bytes | `runtime_overlap_000C7350` | 1: [func\_801ABD68](../src/code_801ABD68/func_801ABD68.c "[[func_801ABD68]]") | 1 |
 | `code_801ABD9C` | `0x000D119C` | `0x801ABD9C` | 84 bytes | `runtime_overlap_000C7350` | 1: [func\_801ABD9C](../src/code_801ABD9C/func_801ABD9C.c "[[func_801ABD9C]]") | 1 |
 | `code_801ABDF0` | `0x000D11F0` | `0x801ABDF0` | 1,472 bytes | `runtime_overlap_000C7350` | 1: `func_801ABDF0` | 0 |
-| `code_801AC3B0` | `0x000D17B0` | `0x801AC3B0` | 796 bytes | `runtime_overlap_000C7350` | 1: [func\_801AC3B0](../src/code_801AC3B0/func_801AC3B0.c "[[func_801AC3B0]]") | 1 |
+| `code_801AC3B0` | `0x000D17B0` | `0x801AC3B0` | 796 bytes | `runtime_overlap_000C7350` | 1: `func_801AC3B0` | 1 |
 | `code_801AC6CC` | `0x000D1ACC` | `0x801AC6CC` | 152 bytes | `runtime_overlap_000C7350` | 1: [func\_801AC6CC](../src/code_801AC6CC/func_801AC6CC.c "[[func_801AC6CC]]") | 1 |
 | `code_801AC764` | `0x000D1B64` | `0x801AC764` | 108 bytes | `runtime_overlap_000C7350` | 1: [func\_801AC764](../src/code_801AC764/func_801AC764.c "[[func_801AC764]]") | 1 |
 | `code_801AC7D8` | `0x000D1BD8` | `0x801AC7D8` | 308 bytes | `runtime_overlap_000C7350` | 1: [func\_801AC7D8](../src/code_801AC7D8/func_801AC7D8.c "[[func_801AC7D8]]") | 1 |
@@ -282,7 +282,7 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801AE520` | `0x000D3920` | `0x801AE520` | 72 bytes | `runtime_overlap_000C7350` | 1: [func\_801AE520](../src/code_801AE520/func_801AE520.c "[[func_801AE520]]") | 1 |
 | `code_801AE568` | `0x000D3968` | `0x801AE568` | 236 bytes | `runtime_overlap_000C7350` | 1: [func\_801AE568](../src/code_801AE568/func_801AE568.c "[[func_801AE568]]") | 1 |
 | `code_801AE654` | `0x000D3A54` | `0x801AE654` | 72 bytes | `runtime_overlap_000C7350` | 1: [func\_801AE654](../src/code_801AE654/func_801AE654.c "[[func_801AE654]]") | 1 |
-| `code_801AE69C` | `0x000D3A9C` | `0x801AE69C` | 644 bytes | `runtime_overlap_000C7350` | 1: [func\_801AE69C](../src/code_801AE69C/func_801AE69C.c "[[func_801AE69C]]") | 1 |
+| `code_801AE69C` | `0x000D3A9C` | `0x801AE69C` | 644 bytes | `runtime_overlap_000C7350` | 1: `func_801AE69C` | 1 |
 | `code_801AE920` | `0x000D3D20` | `0x801AE920` | 252 bytes | `runtime_overlap_000C7350` | 1: [func\_801AE920](../src/code_801AE920/func_801AE920.c "[[func_801AE920]]") | 1 |
 | `code_801AEB0C` | `0x000D3F0C` | `0x801AEB0C` | 244 bytes | `runtime_overlap_000C7350` | 1: [func\_801AEB0C](../src/code_801AEB0C/func_801AEB0C.c "[[func_801AEB0C]]") | 1 |
 | `code_801AEC00` | `0x000D4000` | `0x801AEC00` | 200 bytes | `runtime_overlap_000C7350` | 1: [func\_801AEC00](../src/code_801AEC00/func_801AEC00.c "[[func_801AEC00]]") | 1 |
@@ -293,7 +293,7 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801AF0B0` | `0x000D44B0` | `0x801AF0B0` | 84 bytes | `runtime_overlap_000C7350` | 1: [func\_801AF0B0](../src/code_801AF0B0/func_801AF0B0.c "[[func_801AF0B0]]") | 1 |
 | `code_801AF104` | `0x000D4504` | `0x801AF104` | 52 bytes | `runtime_overlap_000C7350` | 1: [func\_801AF104](../src/code_801AF104/func_801AF104.c "[[func_801AF104]]") | 1 |
 | `code_801AF138` | `0x000D4538` | `0x801AF138` | 108 bytes | `runtime_overlap_000C7350` | 1: [func\_801AF138](../src/code_801AF138/func_801AF138.c "[[func_801AF138]]") | 1 |
-| `code_801AF1A4` | `0x000D45A4` | `0x801AF1A4` | 524 bytes | `runtime_overlap_000C7350` | 1: [func\_801AF1A4](../src/code_801AF1A4/func_801AF1A4.c "[[func_801AF1A4]]") | 1 |
+| `code_801AF1A4` | `0x000D45A4` | `0x801AF1A4` | 524 bytes | `runtime_overlap_000C7350` | 1: `func_801AF1A4` | 1 |
 | `code_801AF3B0` | `0x000D47B0` | `0x801AF3B0` | 68 bytes | `runtime_overlap_000C7350` | 1: [func\_801AF3B0](../src/code_801AF3B0/func_801AF3B0.c "[[func_801AF3B0]]") | 1 |
 | `code_801AF3F4` | `0x000D47F4` | `0x801AF3F4` | 68 bytes | `runtime_overlap_000C7350` | 1: [func\_801AF3F4](../src/code_801AF3F4/func_801AF3F4.c "[[func_801AF3F4]]") | 1 |
 | `code_801AF438` | `0x000D4838` | `0x801AF438` | 324 bytes | `runtime_overlap_000C7350` | 1: [func\_801AF438](../src/code_801AF438/func_801AF438.c "[[func_801AF438]]") | 1 |
@@ -344,16 +344,16 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801B1010` | `0x000D6410` | `0x801B1010` | 52 bytes | `runtime_overlap_000C7350` | 1: [func\_801B1010](../src/code_801B1010/func_801B1010.c "[[func_801B1010]]") | 1 |
 | `code_801B1044` | `0x000D6444` | `0x801B1044` | 88 bytes | `runtime_overlap_000C7350` | 1: [func\_801B1044](../src/code_801B1044/func_801B1044.c "[[func_801B1044]]") | 1 |
 | `code_801B109C` | `0x000D649C` | `0x801B109C` | 92 bytes | `runtime_overlap_000C7350` | 1: [func\_801B109C](../src/code_801B109C/func_801B109C.c "[[func_801B109C]]") | 1 |
-| `code_801B1110` | `0x000D6510` | `0x801B1110` | 872 bytes | `runtime_overlap_000C7350` | 1: [func\_801B1110](../src/code_801B1110/func_801B1110.c "[[func_801B1110]]") | 1 |
-| `code_801B1478` | `0x000D6878` | `0x801B1478` | 480 bytes | `runtime_overlap_000C7350` | 1: [func\_801B1478](../src/code_801B1478/func_801B1478.c "[[func_801B1478]]") | 1 |
+| `code_801B1110` | `0x000D6510` | `0x801B1110` | 872 bytes | `runtime_overlap_000C7350` | 1: `func_801B1110` | 1 |
+| `code_801B1478` | `0x000D6878` | `0x801B1478` | 480 bytes | `runtime_overlap_000C7350` | 1: `func_801B1478` | 1 |
 | `code_801B1658` | `0x000D6A58` | `0x801B1658` | 176 bytes | `runtime_overlap_000C7350` | 1: [func\_801B1658](../src/code_801B1658/func_801B1658.c "[[func_801B1658]]") | 1 |
 | `code_801B1708` | `0x000D6B08` | `0x801B1708` | 312 bytes | `runtime_overlap_000C7350` | 1: `func_801B1708` | 0 |
 | `code_801B1850` | `0x000D6C50` | `0x801B1850` | 164 bytes | `runtime_overlap_000C7350` | 1: [func\_801B1850](../src/code_801B1850/func_801B1850.c "[[func_801B1850]]") | 1 |
 | `code_801B18F4` | `0x000D6CF4` | `0x801B18F4` | 232 bytes | `runtime_overlap_000C7350` | 1: [func\_801B18F4](../src/code_801B18F4/func_801B18F4.c "[[func_801B18F4]]") | 1 |
 | `code_801B19DC` | `0x000D6DDC` | `0x801B19DC` | 212 bytes | `runtime_overlap_000C7350` | 1: [func\_801B19DC](../src/code_801B19DC/func_801B19DC.c "[[func_801B19DC]]") | 1 |
-| `code_801B1AB0` | `0x000D6EB0` | `0x801B1AB0` | 856 bytes | `runtime_overlap_000C7350` | 1: [func\_801B1AB0](../src/code_801B1AB0/func_801B1AB0.c "[[func_801B1AB0]]") | 1 |
-| `code_801B1E08` | `0x000D7208` | `0x801B1E08` | 756 bytes | `runtime_overlap_000C7350` | 1: [func\_801B1E08](../src/code_801B1E08/func_801B1E08.c "[[func_801B1E08]]") | 0 |
-| `code_801B20FC` | `0x000D74FC` | `0x801B20FC` | 884 bytes | `runtime_overlap_000C7350` | 1: [func\_801B20FC](../src/code_801B20FC/func_801B20FC.c "[[func_801B20FC]]") | 1 |
+| `code_801B1AB0` | `0x000D6EB0` | `0x801B1AB0` | 856 bytes | `runtime_overlap_000C7350` | 1: `func_801B1AB0` | 1 |
+| `code_801B1E08` | `0x000D7208` | `0x801B1E08` | 756 bytes | `runtime_overlap_000C7350` | 1: `func_801B1E08` | 0 |
+| `code_801B20FC` | `0x000D74FC` | `0x801B20FC` | 884 bytes | `runtime_overlap_000C7350` | 1: `func_801B20FC` | 1 |
 | `code_801B2470` | `0x000D7870` | `0x801B2470` | 292 bytes | `runtime_overlap_000C7350` | 1: `func_801B2470` | 0 |
 | `code_801B2594` | `0x000D7994` | `0x801B2594` | 116 bytes | `runtime_overlap_000C7350` | 1: [func\_801B2594](../src/code_801B2594/func_801B2594.c "[[func_801B2594]]") | 1 |
 | `code_801B2608` | `0x000D7A08` | `0x801B2608` | 48 bytes | `runtime_overlap_000C7350` | 1: [func\_801B2608](../src/code_801B2608/func_801B2608.c "[[func_801B2608]]") | 1 |
@@ -451,7 +451,7 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801B6A1C` | `0x000DBE1C` | `0x801B6A1C` | 44 bytes | `runtime_overlap_000C7350` | 1: [func\_801B6A1C](../src/code_801B6A1C/func_801B6A1C.c "[[func_801B6A1C]]") | 1 |
 | `code_801B6A48` | `0x000DBE48` | `0x801B6A48` | 44 bytes | `runtime_overlap_000C7350` | 1: [func\_801B6A48](../src/code_801B6A48/func_801B6A48.c "[[func_801B6A48]]") | 1 |
 | `code_801B6A74` | `0x000DBE74` | `0x801B6A74` | 44 bytes | `runtime_overlap_000C7350` | 1: [func\_801B6A74](../src/code_801B6A74/func_801B6A74.c "[[func_801B6A74]]") | 1 |
-| `code_801B6AA0` | `0x000DBEA0` | `0x801B6AA0` | 604 bytes | `runtime_overlap_000C7350` | 1: [func\_801B6AA0](../src/code_801B6AA0/func_801B6AA0.c "[[func_801B6AA0]]") | 0 |
+| `code_801B6AA0` | `0x000DBEA0` | `0x801B6AA0` | 604 bytes | `runtime_overlap_000C7350` | 1: `func_801B6AA0` | 0 |
 | `code_801B6CFC` | `0x000DC0FC` | `0x801B6CFC` | 496 bytes | `runtime_overlap_000C7350` | 1: `func_801B6CFC` | 0 |
 | `code_801B7044` | `0x000DC444` | `0x801B7044` | 96 bytes | `runtime_overlap_000C7350` | 1: [func\_801B7044](../src/code_801B7044/func_801B7044.c "[[func_801B7044]]") | 1 |
 | `code_801B70F0` | `0x000DC4F0` | `0x801B70F0` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801B70F0` | 0 |
@@ -462,24 +462,24 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801B7830` | `0x000DCC30` | `0x801B7830` | 232 bytes | `runtime_overlap_000C7350` | 1: [func\_801B7830](../src/code_801B7830/func_801B7830.c "[[func_801B7830]]") | 1 |
 | `code_801B7918` | `0x000DCD18` | `0x801B7918` | 232 bytes | `runtime_overlap_000C7350` | 1: [func\_801B7918](../src/code_801B7918/func_801B7918.c "[[func_801B7918]]") | 1 |
 | `code_801B7A00` | `0x000DCE00` | `0x801B7A00` | 136 bytes | `runtime_overlap_000C7350` | 1: [func\_801B7A00](../src/code_801B7A00/func_801B7A00.c "[[func_801B7A00]]") | 1 |
-| `code_801B7A88` | `0x000DCE88` | `0x801B7A88` | 860 bytes | `runtime_overlap_000C7350` | 1: [func\_801B7A88](../progress/src/func_801B7A88.c "[[func_801B7A88]]") | 0 |
+| `code_801B7A88` | `0x000DCE88` | `0x801B7A88` | 860 bytes | `runtime_overlap_000C7350` | 1: `func_801B7A88` | 0 |
 | `code_801B7DE4` | `0x000DD1E4` | `0x801B7DE4` | 144 bytes | `runtime_overlap_000C7350` | 1: [func\_801B7DE4](../src/code_801B7DE4/func_801B7DE4.c "[[func_801B7DE4]]") | 1 |
 | `code_801B7E74` | `0x000DD274` | `0x801B7E74` | 1,212 bytes | `runtime_overlap_000C7350` | 1: `func_801B7E74` | 0 |
 | `code_801B8330` | `0x000DD730` | `0x801B8330` | 280 bytes | `runtime_overlap_000C7350` | 1: [func\_801B8330](../src/code_801B8330/func_801B8330.c "[[func_801B8330]]") | 1 |
 | `code_801B8448` | `0x000DD848` | `0x801B8448` | 280 bytes | `runtime_overlap_000C7350` | 1: [func\_801B8448](../src/code_801B8448/func_801B8448.c "[[func_801B8448]]") | 1 |
 | `code_801B8560` | `0x000DD960` | `0x801B8560` | 280 bytes | `runtime_overlap_000C7350` | 1: [func\_801B8560](../src/code_801B8560/func_801B8560.c "[[func_801B8560]]") | 1 |
 | `code_801B8678` | `0x000DDA78` | `0x801B8678` | 364 bytes | `runtime_overlap_000C7350` | 1: [func\_801B8678](../src/code_801B8678/func_801B8678.c "[[func_801B8678]]") | 1 |
-| `code_801B87E4` | `0x000DDBE4` | `0x801B87E4` | 548 bytes | `runtime_overlap_000C7350` | 1: [func\_801B87E4](../src/code_801B87E4/func_801B87E4.c "[[func_801B87E4]]") | 1 |
-| `code_801B8A08` | `0x000DDE08` | `0x801B8A08` | 640 bytes | `runtime_overlap_000C7350` | 1: [func\_801B8A08](../src/code_801B8A08/func_801B8A08.c "[[func_801B8A08]]") | 1 |
-| `code_801B8C88` | `0x000DE088` | `0x801B8C88` | 400 bytes | `runtime_overlap_000C7350` | 1: `func_801B8C88` | 0 |
+| `code_801B87E4` | `0x000DDBE4` | `0x801B87E4` | 548 bytes | `runtime_overlap_000C7350` | 1: `func_801B87E4` | 1 |
+| `code_801B8A08` | `0x000DDE08` | `0x801B8A08` | 640 bytes | `runtime_overlap_000C7350` | 1: `func_801B8A08` | 1 |
+| `code_801B8C88` | `0x000DE088` | `0x801B8C88` | 400 bytes | `runtime_overlap_000C7350` | 1: [func\_801B8C88](../progress/src/func_801B8C88.c "[[func_801B8C88]]") | 0 |
 | `code_801B8E18` | `0x000DE218` | `0x801B8E18` | 40 bytes | `runtime_overlap_000C7350` | 1: [func\_801B8E18](../src/code_801B8E18/func_801B8E18.c "[[func_801B8E18]]") | 1 |
 | `code_801B8E40` | `0x000DE240` | `0x801B8E40` | 116 bytes | `runtime_overlap_000C7350` | 1: [func\_801B8E40](../src/code_801B8E40/func_801B8E40.c "[[func_801B8E40]]") | 1 |
 | `code_801B8EB4` | `0x000DE2B4` | `0x801B8EB4` | 92 bytes | `runtime_overlap_000C7350` | 1: [func\_801B8EB4](../src/code_801B8EB4/func_801B8EB4.c "[[func_801B8EB4]]") | 1 |
 | `code_801B8F10` | `0x000DE310` | `0x801B8F10` | 100 bytes | `runtime_overlap_000C7350` | 1: [func\_801B8F10](../src/code_801B8F10/func_801B8F10.c "[[func_801B8F10]]") | 1 |
 | `code_801B8F74` | `0x000DE374` | `0x801B8F74` | 1,544 bytes | `runtime_overlap_000C7350` | 1: `func_801B8F74` | 0 |
 | `code_801B957C` | `0x000DE97C` | `0x801B957C` | 904 bytes | `runtime_overlap_000C7350` | 1: `func_801B957C` | 0 |
-| `code_801B9904` | `0x000DED04` | `0x801B9904` | 696 bytes | `runtime_overlap_000C7350` | 1: [func\_801B9904](../src/code_801B9904/func_801B9904.c "[[func_801B9904]]") | 1 |
-| `code_801B9BBC` | `0x000DEFBC` | `0x801B9BBC` | 144 bytes | `runtime_overlap_000C7350` | 1: [func\_801B9BBC](../src/code_801B9BBC/func_801B9BBC.c "[[func_801B9BBC]]") | 1 |
+| `code_801B9904` | `0x000DED04` | `0x801B9904` | 696 bytes | `runtime_overlap_000C7350` | 1: `func_801B9904` | 1 |
+| `code_801B9BBC` | `0x000DEFBC` | `0x801B9BBC` | 144 bytes | `runtime_overlap_000C7350` | 1: `func_801B9BBC` | 1 |
 | `code_801B9C4C` | `0x000DF04C` | `0x801B9C4C` | 40 bytes | `runtime_overlap_000C7350` | 1: [func\_801B9C4C](../src/code_801B9C4C/func_801B9C4C.c "[[func_801B9C4C]]") | 1 |
 | `code_801B9C74` | `0x000DF074` | `0x801B9C74` | 96 bytes | `runtime_overlap_000C7350` | 1: [func\_801B9C74](../src/code_801B9C74/func_801B9C74.c "[[func_801B9C74]]") | 1 |
 | `code_801B9CD4` | `0x000DF0D4` | `0x801B9CD4` | 72 bytes | `runtime_overlap_000C7350` | 1: [func\_801B9CD4](../src/code_801B9CD4/func_801B9CD4.c "[[func_801B9CD4]]") | 1 |

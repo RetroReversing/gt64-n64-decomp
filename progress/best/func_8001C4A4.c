@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 s32 *func_80015504(void); /* matched callee */
-s32 func_80015548(void); /* matched callee */
+s32 updateEventCamera(void); /* matched callee */
 void func_8001E7A4(void *); /* matched callee */
 s16 func_80020674(void *); /* matched callee */
-s16 func_800206B0(void *); /* matched callee */
+s16 findNearestTrackPoint(void *); /* matched callee */
 s16 func_8001DB58(void *, M2C_UNK *);               /* extern */
-M2C_UNK func_80025B38(s32, s16);                    /* extern */
+M2C_UNK updateTrackNeighbors(s32, s16);                    /* extern */
 void func_80034A7C(void *);          /* extern */
 extern M2C_UNK D_8008E7D0;
 extern u16 D_8008E826;
@@ -32,8 +32,8 @@ extern f64 D_8008E918;
 extern f64 D_8008E920;
 extern s16 D_8008E944;
 extern s16 D_8008E946;
-extern void *D_800DB5D0;
-extern void *D_800DB5D4;
+extern void *gEventTimer;
+extern void *gTimerTarget;
 extern u16 D_800F1410;
 extern void *D_801608E4;
 
@@ -46,51 +46,51 @@ void func_8001C4A4(void) {
     void *var_a2;
 
     if (D_800F1410 & 0xD) {
-        M2C_FIELD(D_800DB5D0, s8 *, 0x174) = 0;
+        M2C_FIELD(gEventTimer, s8 *, 0x174) = 0;
     } else if (D_800F1410 & 2) {
-        M2C_FIELD(D_800DB5D0, s8 *, 0x174) = 1;
+        M2C_FIELD(gEventTimer, s8 *, 0x174) = 1;
     }
-    temp_v0 = M2C_FIELD(D_800DB5D0, s16 *, 0x19A);
+    temp_v0 = M2C_FIELD(gEventTimer, s16 *, 0x19A);
     if (temp_v0 > 0) {
-        M2C_FIELD(D_800DB5D0, s16 *, 0x19A) = (s16) (temp_v0 - 1);
-        var_a2 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x19C);
+        M2C_FIELD(gEventTimer, s16 *, 0x19A) = (s16) (temp_v0 - 1);
+        var_a2 = M2C_FIELD(gEventTimer, M2C_UNK **, 0x19C);
     } else {
         var_a2 = D_801608E4;
-        if (M2C_FIELD(D_800DB5D0, s16 *, 0x162) < 2) {
-            var_a2 = D_800DB5D4;
+        if (M2C_FIELD(gEventTimer, s16 *, 0x162) < 2) {
+            var_a2 = gTimerTarget;
         }
-        M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x19C) = var_a2;
-        M2C_FIELD(D_800DB5D0, s16 *, 0x19A) = 0xF;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0x19C) = var_a2;
+        M2C_FIELD(gEventTimer, s16 *, 0x19A) = 0xF;
     }
-    if (M2C_FIELD(D_800DB5D0, u8 *, 0x174) != 0) {
-        M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x120) = &D_8008E8F0;
-        M2C_FIELD(D_800DB5D0, s16 *, 0x15C) = (s16) M2C_FIELD(D_800DB5D0, s16 *, 0x15E);
+    if (M2C_FIELD(gEventTimer, u8 *, 0x174) != 0) {
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0x120) = &D_8008E8F0;
+        M2C_FIELD(gEventTimer, s16 *, 0x15C) = (s16) M2C_FIELD(gEventTimer, s16 *, 0x15E);
         func_8001E7A4(var_a2);
-        M2C_FIELD(D_800DB5D4, M2C_UNK **, 0x108) = func_80015504();
-        M2C_FIELD(D_800DB5D4, f32 *, 0x10C) = (f32) M2C_FIELD(D_800DB5D0, f32 *, 0x64);
-        M2C_FIELD(D_800DB5D4, f32 *, 0x110) = (f32) M2C_FIELD(D_800DB5D0, f32 *, 0x5C);
-        M2C_FIELD(D_800DB5D0, s16 *, 0x15E) = (s16) M2C_FIELD(D_800DB5D0, s16 *, 0x15C);
+        M2C_FIELD(gTimerTarget, M2C_UNK **, 0x108) = func_80015504();
+        M2C_FIELD(gTimerTarget, f32 *, 0x10C) = (f32) M2C_FIELD(gEventTimer, f32 *, 0x64);
+        M2C_FIELD(gTimerTarget, f32 *, 0x110) = (f32) M2C_FIELD(gEventTimer, f32 *, 0x5C);
+        M2C_FIELD(gEventTimer, s16 *, 0x15E) = (s16) M2C_FIELD(gEventTimer, s16 *, 0x15C);
         func_80034A7C(&D_8008E7D0);
-        temp_v0_2 = func_800206B0(&D_8008E7D0);
+        temp_v0_2 = findNearestTrackPoint(&D_8008E7D0);
         sp24 = temp_v0_2;
-        func_80025B38(temp_v0_2, M2C_FIELD(D_800DB5D0, s16 *, 0x160));
-        M2C_FIELD(D_800DB5D0, s16 *, 0x160) = (s16) sp24;
-        D_8008E826 = M2C_FIELD(D_800DB5D4, u16 *, 0x16A);
+        updateTrackNeighbors(temp_v0_2, M2C_FIELD(gEventTimer, s16 *, 0x160));
+        M2C_FIELD(gEventTimer, s16 *, 0x160) = (s16) sp24;
+        D_8008E826 = M2C_FIELD(gTimerTarget, u16 *, 0x16A);
         return;
     }
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x120) = &D_8008E7D0;
-    M2C_FIELD(D_800DB5D0, s16 *, 0x15C) = (s16) M2C_FIELD(D_800DB5D0, s16 *, 0x160);
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0x120) = &D_8008E7D0;
+    M2C_FIELD(gEventTimer, s16 *, 0x15C) = (s16) M2C_FIELD(gEventTimer, s16 *, 0x160);
     sp2C = var_a2;
-    func_80015548();
-    M2C_FIELD(D_800DB5D0, s16 *, 0x160) = (s16) M2C_FIELD(D_800DB5D0, s16 *, 0x15C);
+    updateEventCamera();
+    M2C_FIELD(gEventTimer, s16 *, 0x160) = (s16) M2C_FIELD(gEventTimer, s16 *, 0x15C);
     D_8008E946 = func_8001DB58(sp2C, &D_8008E8F0);
     D_8008E910 = M2C_FIELD(var_a2, f64 *, 0x40);
     D_8008E918 = M2C_FIELD(var_a2, f64 *, 0x48);
     D_8008E920 = M2C_FIELD(var_a2, f64 *, 0x50);
     temp_v0_3 = func_80020674(&D_8008E8F0);
     sp24 = temp_v0_3;
-    func_80025B38(temp_v0_3, M2C_FIELD(D_800DB5D0, s16 *, 0x15E));
-    M2C_FIELD(D_800DB5D0, s16 *, 0x15E) = (s16) sp24;
+    updateTrackNeighbors(temp_v0_3, M2C_FIELD(gEventTimer, s16 *, 0x15E));
+    M2C_FIELD(gEventTimer, s16 *, 0x15E) = (s16) sp24;
     D_8008E944 = (s16) sp24;
 }
 

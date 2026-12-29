@@ -25,7 +25,7 @@ typedef struct {
 extern Queue D_800F5D60;
 extern Entry *D_800F5DD0;
 extern Entry D_8012CF50[];
-extern State *D_800DB5D0;
+extern State *gEventTimer;
 
 void func_8000BF0C(void) {
     Entry *entry;
@@ -33,13 +33,13 @@ void func_8000BF0C(void) {
     Entry **link;
 
     entry = &D_8012CF50[D_800F5D60.used++];
-    entry->priority = D_800DB5D0->priority;
-    entry->field82 = &D_800DB5D0->raw[0];
+    entry->priority = gEventTimer->priority;
+    entry->field82 = &gEventTimer->raw[0];
     link = &D_800F5DD0;
-    entry->field83 = &D_800DB5D0->raw[1];
-    entry->field84 = &D_800DB5D0->raw[2];
-    entry->field90 = &D_800DB5D0->raw[0xE];
-    entry->fieldA8 = &D_800DB5D0->raw[0x26];
+    entry->field83 = &gEventTimer->raw[1];
+    entry->field84 = &gEventTimer->raw[2];
+    entry->field90 = &gEventTimer->raw[0xE];
+    entry->fieldA8 = &gEventTimer->raw[0x26];
 
     next = D_800F5D60.head;
     if (next != 0) {

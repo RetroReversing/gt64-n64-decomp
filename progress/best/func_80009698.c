@@ -39,9 +39,9 @@ typedef struct Node {
     char pad_24[0x4];
 } Node;
 
-extern View *D_8010FFCC;
+extern View *gViewState;
 extern Node D_8011A638;
-extern Node *D_8011BA38;
+extern Node *gDrawListHead;
 
 void func_80009698(Obj *arg0, u16 arg1) {
     s32 count;
@@ -62,13 +62,13 @@ void func_80009698(Obj *arg0, u16 arg1) {
 
     count = arg1;
     while (count > 0) {
-        m0 = D_8010FFCC->m0; if (m0 & arg0->m0) {
-            dx = arg0->m18 - D_8010FFCC->mD8;
-            dy = arg0->m20 - D_8010FFCC->mE0;
-            dz = arg0->m28 - D_8010FFCC->mE8;
+        m0 = gViewState->m0; if (m0 & arg0->m0) {
+            dx = arg0->m18 - gViewState->mD8;
+            dy = arg0->m20 - gViewState->mE0;
+            dz = arg0->m28 - gViewState->mE8;
             distXZ = dx * dx + dz * dz;
             signedDistXZ = distXZ;
-            yaw = func_8000C25C(dx, dz) - D_8010FFCC->mF0;
+            yaw = func_8000C25C(dx, dz) - gViewState->mF0;
             if (yaw < 0.0f) {
                 yaw += 360.0;
             }
@@ -79,7 +79,7 @@ void func_80009698(Obj *arg0, u16 arg1) {
             if (yaw > 180.0f) {
                 signedDistXZ = -distXZ;
             }
-            pitch = func_8000C25C(signedDistXZ, dySq) - D_8010FFCC->mF4;
+            pitch = func_8000C25C(signedDistXZ, dySq) - gViewState->mF4;
             if (pitch < 0.0f) {
                 pitch += 360.0;
             }
@@ -89,16 +89,16 @@ void func_80009698(Obj *arg0, u16 arg1) {
             if (((pitch <= 180.0f) && ((distSq = dySq + distXZ) <= D_800AA608)) ||
                 ((yaw >= 45.0f) && (yaw <= 135.0f) && (pitch <= 180.0f) && ((distSq = dySq + distXZ) <= D_800AA610)) ||
                 ((pitch > 180.0f) && ((distSq = dySq + distXZ) <= D_800AA618))) {
-                D_8011BA38->m8 = distSq;
-                D_8011BA38->m0 = arg0->m2;
-                D_8011BA38->m2 = arg0->m4;
-                D_8011BA38->m14 = arg0;
-                D_8011BA38->m18 = dx;
-                D_8011BA38->m1C = dy;
-                D_8011BA38->m20 = dz;
+                gDrawListHead->m8 = distSq;
+                gDrawListHead->m0 = arg0->m2;
+                gDrawListHead->m2 = arg0->m4;
+                gDrawListHead->m14 = arg0;
+                gDrawListHead->m18 = dx;
+                gDrawListHead->m1C = dy;
+                gDrawListHead->m20 = dz;
                 prev = &D_8011A638;
                 cur = D_8011A638.m10;
-                if ((D_8011BA38->m2 & 0x10) == 0) {
+                if ((gDrawListHead->m2 & 0x10) == 0) {
                     while (cur != NULL) {
                         if (distSq < cur->m8) {
                             break;
@@ -107,7 +107,7 @@ void func_80009698(Obj *arg0, u16 arg1) {
                         cur = cur->m10;
                     }
                 } else {
-                    flags = D_8011BA38->m2;
+                    flags = gDrawListHead->m2;
                     flags &= 0x10;
                     while (cur != NULL) {
                         if ((flags == cur->m2) && (distSq < cur->m8)) {
@@ -117,9 +117,9 @@ void func_80009698(Obj *arg0, u16 arg1) {
                         cur = cur->m10;
                     }
                 }
-                prev->m10 = D_8011BA38;
-                D_8011BA38->m10 = cur;
-                D_8011BA38++;
+                prev->m10 = gDrawListHead;
+                gDrawListHead->m10 = cur;
+                gDrawListHead++;
             }
         }
         count = (count - 1) & 0xFFFF;

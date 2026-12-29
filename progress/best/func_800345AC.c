@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8004FD40(f32); /* matched callee */
+f32 sinRadians(f32); /* matched callee */
 f64 func_800343F0(f64, f64, f64, f64);         /* extern */
-f64 func_800348FC(f64, f64);                /* extern */
+f64 clampToBound(f64, f64);                /* extern */
 extern f64 D_800AB820;
 extern f64 D_800AB828;
 extern f64 D_800AB830;
@@ -36,6 +36,7 @@ void func_800345AC(void *arg0) {
     f64 temp_fv0;
     f64 temp_fv0_2;
     f64 var_fa1;
+    f64 fa1_d;
     s32 var_t7;
     s32 var_v0;
     s32 var_v1;
@@ -52,7 +53,7 @@ void func_800345AC(void *arg0) {
  else {
             var_fa1 = temp_fa0;
         }
-        wave = func_8004FD40((f32) ((var_fa1 / D_800AB820) * D_800AB828));
+        wave = sinRadians((f32) ((var_fa1 / D_800AB820) * D_800AB828));
         M2C_FIELD(arg0, f64 *, 0x198) = M2C_FIELD(arg0, f64 *, 0x198) * (f64) wave;
         temp_fa0 = M2C_FIELD(arg0, f64 *, 0x198);
         if (temp_fa0 < 0.0) {
@@ -76,7 +77,7 @@ void func_800345AC(void *arg0) {
         if (temp_fa1 < 0.0f) {
             var_v1 = 1;
         }
-        if (var_v1 & (var_v0 == 0)) {
+        if ((var_v0 == 0) & var_v1) {
             if (var_v1 != 0) {
                 var_fv1 = -temp_fa1;
             }
@@ -88,7 +89,7 @@ void func_800345AC(void *arg0) {
 
             }
  else {
-                M2C_FIELD(arg0, f64 *, 0x198) = (f64) (temp_fa0 + (temp_fv0 * (f64) temp_fa1 * 0.125));
+                fa1_d = temp_fa1; fa1_d = temp_fv0 * fa1_d * 0.125; M2C_FIELD(arg0, f64 *, 0x198) = temp_fa0 + fa1_d;
             }
             temp_fv0_2 = (f64) temp_fa1 * 30.0;
             if (temp_fv0_2 < 0.0) {
@@ -97,7 +98,7 @@ void func_800345AC(void *arg0) {
  else {
                 var_fa1 = temp_fv0_2;
             }
-            var_fv0 = func_800348FC(M2C_FIELD(arg0, f64 *, 0x198), var_fa1);
+            var_fv0 = clampToBound(M2C_FIELD(arg0, f64 *, 0x198), var_fa1);
             M2C_FIELD(arg0, f64 *, 0x198) = var_fv0;
             return;
         }
@@ -105,11 +106,7 @@ void func_800345AC(void *arg0) {
         if (temp_fa0 < 0.0) {
             var_v0 = 1;
         }
-        var_t7 = 0;
-        if (temp_fa1 > 0.0f) {
-            var_t7 = 1;
-        }
-        if (var_t7 & (var_v0 == 0)) {
+        if (!(var_v0) & (temp_fa1 > 0.0f)) {
             if (var_v1 != 0) {
                 var_fv1 = -temp_fa1;
             }
@@ -121,7 +118,7 @@ void func_800345AC(void *arg0) {
 
             }
  else {
-                M2C_FIELD(arg0, f64 *, 0x198) = (f64) (temp_fa0 + (temp_fv0 * (f64) temp_fa1 * 0.125));
+                fa1_d = temp_fa1; fa1_d = temp_fv0 * fa1_d * 0.125; M2C_FIELD(arg0, f64 *, 0x198) = temp_fa0 + fa1_d;
             }
             temp_fv0_2 = (f64) temp_fa1 * 30.0;
             if (temp_fv0_2 < 0.0) {
@@ -130,7 +127,7 @@ void func_800345AC(void *arg0) {
  else {
                 var_fa1 = temp_fv0_2;
             }
-            var_fv0 = func_800348FC(M2C_FIELD(arg0, f64 *, 0x198), var_fa1);
+            var_fv0 = clampToBound(M2C_FIELD(arg0, f64 *, 0x198), var_fa1);
             M2C_FIELD(arg0, f64 *, 0x198) = var_fv0;
         }
     }

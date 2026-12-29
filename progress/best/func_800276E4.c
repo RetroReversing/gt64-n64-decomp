@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80025EF0(void *); /* matched callee */
-f32 func_8004FD40(f32); /* matched callee */
-f32 func_8004FF00(f32); /* matched callee */
+f32 sinRadians(f32); /* matched callee */
+f32 cosRadians(f32); /* matched callee */
 f32 func_8000C25C();          /* extern */
 f32 func_80050070();                   /* extern */
 extern f64 D_800AB0E8;
@@ -32,7 +32,7 @@ extern f64 D_800AB110;
 extern f64 D_800AB118;
 extern f64 D_800AB120;
 extern f64 D_800AB128;
-extern void *D_800DB5D0;
+extern void *gEventTimer;
 
 typedef struct {
     char pad0[0x40];
@@ -100,24 +100,24 @@ s32 func_800276E4(void *arg0) {
             var_fv1 = (f64) M2C_FIELD(arg0, f32 *, 0x28) * temp_ft5;
         }
     }
-    (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m64) = (f32) ((f64) (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m64) + var_fv1);
-    var_fv0 = (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m64);
+    (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64) = (f32) ((f64) (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64) + var_fv1);
+    var_fv0 = (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64);
     if (var_fv0 < 0.0f) {
-        (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m64) = (f32) ((f64) var_fv0 + D_800AB0E8);
-        var_fv0 = (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m64);
+        (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64) = (f32) ((f64) var_fv0 + D_800AB0E8);
+        var_fv0 = (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64);
     }
     temp_fv1 = (f64) var_fv0;
     if (D_800AB0F0 < temp_fv1) {
-        (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m64) = (f32) (temp_fv1 - D_800AB0F0);
-        var_fv0 = (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m64);
+        (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64) = (f32) (temp_fv1 - D_800AB0F0);
+        var_fv0 = (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64);
     }
-    temp_fs0 = (f64) (func_8004FD40((f32) ((f64) (var_fv0 / 180.0f) * D_800AB0F8)) * M2C_FIELD(arg0, f32 *, 0x54));
-    temp_ft0 = func_8004FF00((f32) ((f64) ((((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m64) / 180.0f) * D_800AB100)) * M2C_FIELD(arg0, f32 *, 0x54);
-    (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m40) = (f64) ((((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m40) + temp_fs0);
+    temp_fs0 = (f64) (sinRadians((f32) ((f64) (var_fv0 / 180.0f) * D_800AB0F8)) * M2C_FIELD(arg0, f32 *, 0x54));
+    temp_ft0 = cosRadians((f32) ((f64) ((((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64) / 180.0f) * D_800AB100)) * M2C_FIELD(arg0, f32 *, 0x54);
+    (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40) = (f64) ((((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40) + temp_fs0);
 
     sp34 = 0;
-    temp_fs0_2 = M2C_FIELD(arg0, f64 *, 0x38) - (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m40);
-    temp_fa1 = M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x44)) - (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m50);
+    temp_fs0_2 = M2C_FIELD(arg0, f64 *, 0x38) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40);
+    temp_fa1 = M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x44)) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m50);
     temp_fa0 = M2C_FIELD(arg0, f32 *, 0x54);
     temp_v0 = M2C_FIELD(arg0, u8 *, 8);
     temp_ft4 = (temp_fs0_2 * temp_fs0_2) + (temp_fa1 * temp_fa1);
@@ -165,11 +165,11 @@ s32 func_800276E4(void *arg0) {
 
 
                 M2C_FIELD(arg0, f32 *, 0x44) = temp_fv1_2;
-                temp_fa1_2 = temp_fv1_2 - (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m50);
-                temp_fs0_3 = temp_fv0_2 - (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m40);
+                temp_fa1_2 = temp_fv1_2 - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m50);
+                temp_fs0_3 = temp_fv0_2 - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40);
                 sp54 = M2C_BITWISE(f32, temp_fa1_2);
                 sp50 = 0.0;
-                M2C_FIELD(arg0, f32 *, 0x20) = func_8000C25C(temp_fs0_3, temp_fa1_2, &D_800DB5D0);
+                M2C_FIELD(arg0, f32 *, 0x20) = func_8000C25C(temp_fs0_3, temp_fa1_2, &gEventTimer);
                 M2C_FIELD(arg0, f32 *, 0x78) = (f32) (((temp_fs0_3 * temp_fs0_3) + (M2C_BITWISE(f64, sp50) * M2C_BITWISE(f64, sp50))) * 0.0);
             }
         }
@@ -177,7 +177,7 @@ s32 func_800276E4(void *arg0) {
  else if ((var_ft5 < (f64) M2C_FIELD(arg0, f32 *, 0x78)) && !(temp_v0 & 0xC1) && !(M2C_FIELD(arg0, u8 *, 0) & 0x50)) {
         sp48 = var_ft5f;
         sp4C = M2C_BITWISE(f32, var_ft5);
-        var_a1 = (s32) (((f64) func_8000C25C(temp_fs0_2, temp_fa1, &D_800DB5D0) + D_800AB110) - (f64) M2C_FIELD(arg0, f32 *, 0x20));
+        var_a1 = (s32) (((f64) func_8000C25C(temp_fs0_2, temp_fa1, &gEventTimer) + D_800AB110) - (f64) M2C_FIELD(arg0, f32 *, 0x20));
         if (var_a1 >= 0xB5) {
             var_a1 -= 0x168;
         }
@@ -189,7 +189,7 @@ s32 func_800276E4(void *arg0) {
         sp4C = M2C_BITWISE(f32, var_ft5);
         temp_a2 = M2C_FIELD(arg0, s32 *, 0x10);
         temp_a0 = temp_a2 + (func_80025EF0(arg0) * 0x10);
-        temp_fv0_3 = func_8000C25C((((Rec_func_800276E4_temp_a0 *) temp_a0)->m0) - (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m40), (((Rec_func_800276E4_temp_a0 *) temp_a0)->m8) - (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m50), temp_a0, temp_a2);
+        temp_fv0_3 = func_8000C25C((((Rec_func_800276E4_temp_a0 *) temp_a0)->m0) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40), (((Rec_func_800276E4_temp_a0 *) temp_a0)->m8) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m50), temp_a0, temp_a2);
         var_v0 = (s32) (((f64) temp_fv0_3 + D_800AB118) - (f64) M2C_FIELD(arg0, f32 *, 0x20));
         if (var_v0 >= 0xB5) {
             var_v0 -= 0x168;
@@ -203,11 +203,11 @@ s32 func_800276E4(void *arg0) {
             temp_fs0_4 = func_80050070((f32) var_ft5, temp_fv0_3, var_a1);
             temp_fa0_2 = (f32) ((f64) (temp_fv0_3 / 180.0f) * D_800AB120);
             sp2C = temp_fa0_2;
-            M2C_FIELD(arg0, f32 *, 0x3C) = M2C_BITWISE(f32, ((f64) (func_8004FD40(temp_fa0_2) * temp_fs0_4) + (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m40)));
+            M2C_FIELD(arg0, f32 *, 0x3C) = M2C_BITWISE(f32, ((f64) (sinRadians(temp_fa0_2) * temp_fs0_4) + (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40)));
 
-            M2C_FIELD(arg0, f32 *, 0x40) = (f64) ((f64) (func_8004FF00(temp_fa0_2) * temp_fs0_4) + (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m50));
+            M2C_FIELD(arg0, f32 *, 0x40) = (f64) ((f64) (cosRadians(temp_fa0_2) * temp_fs0_4) + (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m50));
         }
     }
-    (((Rec_func_800276E4_D_800DB5D0 *) D_800DB5D0)->m15C) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x54) * D_800AB128);
+    (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m15C) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x54) * D_800AB128);
     return sp34;
 }

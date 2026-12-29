@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 **D_800DB5D0;
-f64 func_8002FBE0(f64 arg0, f64 arg1);
+extern s32 **gEventTimer;
+f64 angleDeltaDeg(f64 arg0, f64 arg1);
 void func_8002FAB4(f64 *, f64 *, f64, f64); /* extern */
 void func_8003EE1C(void *);                      /* extern */
 extern void *D_801652E0;
@@ -49,11 +49,11 @@ void func_80038C00(f64 arg0, f64 arg1) {
         var_s1 = 0;
         M2C_FIELD(D_801652E4, f64 *, 0x60) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x60) * temp_fs1);
         func_8002FAB4(&sp90, &sp80, D_80165380 + var_fs0, arg0);
-        M2C_FIELD(D_801652E8[3], f64 *, 0x40) = (f64) (D_801652F8[3] - (M2C_FIELD(D_800DB5D0, f64 *, 0x40) - (M2C_FIELD(D_801652E4, f64 *, 0x78) + sp90)));
-        M2C_FIELD(D_801652E8[3], f64 *, 0x48) = (f64) (D_80165348[3] - (M2C_FIELD(D_800DB5D0, f64 *, 0x50) - (M2C_FIELD(D_801652E4, f64 *, 0x88) + sp80)));
+        M2C_FIELD(D_801652E8[3], f64 *, 0x40) = (f64) (D_801652F8[3] - (M2C_FIELD(gEventTimer, f64 *, 0x40) - (M2C_FIELD(D_801652E4, f64 *, 0x78) + sp90)));
+        M2C_FIELD(D_801652E8[3], f64 *, 0x48) = (f64) (D_80165348[3] - (M2C_FIELD(gEventTimer, f64 *, 0x50) - (M2C_FIELD(D_801652E4, f64 *, 0x88) + sp80)));
         func_8003EE1C((s8 *)D_801652E8[3] + 0x68);
-        M2C_FIELD(D_801652E8[2], f64 *, 0x40) = (f64) (D_801652F8[2] - (M2C_FIELD(D_800DB5D0, f64 *, 0x40) - (M2C_FIELD(D_801652E4, f64 *, 0x78) + sp90)));
-        M2C_FIELD(D_801652E8[2], f64 *, 0x48) = (f64) (D_80165348[2] - (M2C_FIELD(D_800DB5D0, f64 *, 0x50) - (M2C_FIELD(D_801652E4, f64 *, 0x88) + sp80)));
+        M2C_FIELD(D_801652E8[2], f64 *, 0x40) = (f64) (D_801652F8[2] - (M2C_FIELD(gEventTimer, f64 *, 0x40) - (M2C_FIELD(D_801652E4, f64 *, 0x78) + sp90)));
+        M2C_FIELD(D_801652E8[2], f64 *, 0x48) = (f64) (D_80165348[2] - (M2C_FIELD(gEventTimer, f64 *, 0x50) - (M2C_FIELD(D_801652E4, f64 *, 0x88) + sp80)));
         func_8003EE1C((s8 *)D_801652E8[2] + 0x68);
         var_s4 += 1;
         if (M2C_FIELD(D_801652E8[3], f32 *, 0x24) < 0.0f) {
@@ -71,5 +71,5 @@ void func_80038C00(f64 arg0, f64 arg1) {
     M2C_FIELD(D_801652E0, f64 *, 0x88) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x88) + sp78);
     M2C_FIELD(D_801652E4, f64 *, 0x78) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x78) + sp90);
     M2C_FIELD(D_801652E4, f64 *, 0x88) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x88) + sp80);
-    M2C_FIELD(D_80165390, f32 *, 0x3A8) = (f32) (func_8002FBE0(M2C_FIELD(D_80165390, f64 *, 0x3C0), arg0) * 0.25);
+    M2C_FIELD(D_80165390, f32 *, 0x3A8) = (f32) (angleDeltaDeg(M2C_FIELD(D_80165390, f64 *, 0x3C0), arg0) * 0.25);
 }

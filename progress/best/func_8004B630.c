@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 s32 func_800561B0(void); /* matched callee */
 M2C_UNK __osTimerInterrupt();                       /* extern */
 u32 func_80052B40();                                /* extern */
-M2C_UNK func_800561C0();                            /* extern */
+M2C_UNK osViSwapContext();                            /* extern */
 M2C_UNK osRecvMesg(s32, u16 **, M2C_UNK);           /* extern */
 M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
 extern u16 D_801A0FE0;
@@ -58,7 +58,7 @@ loop_3:
 
     temp_s0 = *sp2C;
     if (temp_s0 == 0xD) {
-        func_800561C0();
+        osViSwapContext();
         temp_t3 = D_801A0FE0 - 1;
         D_801A0FE0 = temp_t3;
         if (!(temp_t3 & 0xFFFF)) {

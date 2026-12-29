@@ -3,7 +3,7 @@ typedef struct TaskOwner2E28 {
     u8 pad00[0x14C];
     s16 mode;
 } TaskOwner2E28;
-extern TaskOwner2E28 *D_800DB5D0;
+extern TaskOwner2E28 *gEventTimer;
 void *func_800015C0(s32, u32, s32);
 void func_801B29F8(void);
 void func_801AD07C(void);
@@ -22,7 +22,7 @@ void func_801B2E28(void) {
     func_800015C0((s32)func_801AD07C, 0x6002, 0);
     func_800015C0((s32)func_801B2A54, 0x6003, 0);
     func_800015C0((s32)func_801B2D68, 0x6004, 1);
-    switch (D_800DB5D0->mode) {
+    switch (gEventTimer->mode) {
     case 3:
         func_800015C0((s32)func_801B5E10, 0x6010, 0);
         break;

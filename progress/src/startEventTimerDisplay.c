@@ -1,0 +1,83 @@
+typedef union TextCodes {
+    u16 word;
+    u8 bytes[2];
+} TextCodes;
+
+typedef struct LocalizedText {
+    const char *text;
+    s16 x;
+    s16 y;
+} LocalizedText;
+
+typedef struct DrawPlayer {
+    u8 pad00[0x22];
+    u16 index;
+} DrawPlayer;
+
+typedef struct DrawOwner {
+    void (*step)(void);
+    u8 pad04[8];
+    DrawPlayer *player;
+    u8 pad10[0xC];
+    s32 time;
+    u8 pad20[0x152];
+    u8 pending;
+} DrawOwner;
+
+extern DrawOwner *gEventTimer;
+extern DrawPlayer *gTimerTarget;
+extern const TextCodes D_8008EE2C;
+extern const TextCodes D_8008EE30;
+extern u16 gTextLanguage;
+extern const LocalizedText gEventLabelTable[][3];
+extern u8 D_800DB24D;
+extern s16 gEventType;
+extern u16 D_800E884E;
+extern u16 D_800F1450[4];
+extern s32 gEventCountdown;
+extern s16 D_8015FD18[2];
+extern s16 D_80160910;
+
+void queueTextDraw(const char *, s32, s32, s16, s16);
+void tickEventCountdown(void);
+
+/* Starts the event timer display: targets the event player, queues the two event labels plus the countdown label, then arms tickEventCountdown with 40000 ticks. */ void startEventTimerDisplay(void) {
+    TextCodes active_codes = D_8008EE2C;
+    TextCodes other_codes = D_8008EE30;
+    s32 otherIndex;
+    s32 playerIndex;
+    s32 y;
+
+    gTimerTarget = gEventTimer->player;
+    D_800DB24D = 0xC;
+    D_80160910 = gTimerTarget->index ^ 3;
+    D_800F1450[0] = 0;
+    D_800F1450[1] = 0;
+    playerIndex = gTimerTarget->index - 1;
+    if (gEventType == 4) {
+        if (playerIndex == 0) {
+            y = 0x28;
+        } else {
+            y = 0x90;
+        }
+    } else {
+        y = 0x50;
+    }
+
+    otherIndex = -1 - D_8015FD18[playerIndex];
+    queueTextDraw(gEventLabelTable[active_codes.bytes[playerIndex]][gTextLanguage].text,
+                  gEventLabelTable[active_codes.bytes[playerIndex]][gTextLanguage].x, y, 6, 3);
+    queueTextDraw(gEventLabelTable[other_codes.bytes[otherIndex]][gTextLanguage].text,
+                  gEventLabelTable[other_codes.bytes[otherIndex]][gTextLanguage].x, y + 0x14, 6, 3);
+    if (D_800E884E == 3) {
+        queueTextDraw(gEventLabelTable[108][gTextLanguage].text,
+                      gEventLabelTable[108][gTextLanguage].x, y + 0x28, 6, 3);
+    } else {
+        queueTextDraw(gEventLabelTable[116][gTextLanguage].text,
+                      gEventLabelTable[116][gTextLanguage].x, y + 0x30, 6, 3);
+        gEventCountdown = 0;
+        gEventTimer->pending = 1;
+    }
+    gEventTimer->time = 40000;
+    gEventTimer->step = tickEventCountdown;
+}

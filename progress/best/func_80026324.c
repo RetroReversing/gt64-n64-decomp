@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8004FD40(f32); /* matched callee */
+f32 sinRadians(f32); /* matched callee */
 f32 func_8000C25C(f64, f64, void *);                /* extern */
-void *func_80031B90(s16, void *);                   /* extern */
+void *getActorSlot(s16, void *);                   /* extern */
 f32 func_80050070(f32, f32);                        /* extern */
 extern M2C_UNK D_800AAF30;
 extern f64 D_800AAF38;
@@ -38,7 +38,7 @@ extern f64 D_800AAF98;
 extern f64 D_800AAFA0;
 extern f64 D_800AAFA8;
 extern f64 D_800AAFB0;
-extern void *D_800DB5D0;
+extern void *gEventTimer;
 
 f32 func_80026324(void *arg0, void *arg1) {
     f32 sp60;
@@ -69,13 +69,13 @@ f32 func_80026324(void *arg0, void *arg1) {
     f64 temp_fv1_4;
     f64 temp_fv1_5;
 
-    sp58 = (f32) M2C_FIELD(func_80031B90(M2C_FIELD(arg0, s16 *, 0x22), arg0), f64 *, 0x1E8);
+    sp58 = (f32) M2C_FIELD(getActorSlot(M2C_FIELD(arg0, s16 *, 0x22), arg0), f64 *, 0x1E8);
     temp_fv0 = M2C_FIELD(arg1, f32 *, 0x54) - sp58;
     if (temp_fv0 <= 0.0f) {
         return 0.0f;
     }
-    temp_ft5 = (f32) (M2C_FIELD(arg0, f64 *, 0x40) - M2C_FIELD(D_800DB5D0, f64 *, 0x40));
-    temp_ft3 = (f32) (M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x50)) - M2C_FIELD(D_800DB5D0, f64 *, 0x50));
+    temp_ft5 = (f32) (M2C_FIELD(arg0, f64 *, 0x40) - M2C_FIELD(gEventTimer, f64 *, 0x40));
+    temp_ft3 = (f32) (M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x50)) - M2C_FIELD(gEventTimer, f64 *, 0x50));
     sp60 = temp_ft3;
     temp_ft2 = (temp_ft5 * temp_ft5) + (temp_ft3 * temp_ft3);
     temp_ft4 = (f64) temp_ft2;
@@ -83,7 +83,7 @@ f32 func_80026324(void *arg0, void *arg1) {
     if ((f64) ((f32) (temp_ft4 - M2C_BITWISE(f64, M2C_FIELD(&D_800AAF30, f32 *, 4))) / (temp_fv0 * temp_fv0)) > 9.0) {
         return 0.0f;
     }
-    sp40 = M2C_FIELD(D_800DB5D0, f32 *, 0x64);
+    sp40 = M2C_FIELD(gEventTimer, f32 *, 0x64);
     temp_fv1 = M2C_FIELD(arg1, f32 *, 0x40) - sp40;
     temp_fv0_2 = (f64) temp_fv1;
     sp48 = temp_fv1;
@@ -115,7 +115,7 @@ f32 func_80026324(void *arg0, void *arg1) {
         return 0.0f;
     }
     sp44 = var_fa1;
-    temp_fv0_4 = func_8004FD40((f32) ((f64) (var_fa1 / 180.0f) * D_800AAF88));
+    temp_fv0_4 = sinRadians((f32) ((f64) (var_fa1 / 180.0f) * D_800AAF88));
 
     if (sp48 > 0.0f) {
         temp_fv1_3 = (f64) temp_fv0_4;

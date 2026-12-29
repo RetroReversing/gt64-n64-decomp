@@ -23,54 +23,48 @@ typedef struct {
     SpriteMatrix matrix;
 } SpriteOwner;
 
-extern SpriteOwner *D_800DB5D0;
+extern SpriteOwner *gEventTimer;
 extern f32 D_800AA690;
 extern f32 D_800AA694;
 s16 coss(u16);
 s16 sins(u16);
 
 void func_8000DA40(void) {
-    SpriteOwner *owner = D_800DB5D0;
-    const s32 fixedPointOne = 0x10000;
-    s32 cosine = fixedPointOne;
-    s32 sine = 0;
+    s32 cosine;
+    s32 sine;
     u32 scale;
 
-    owner->matrix.x = (u16)(((u32)(s32)owner->x + 16U) << 2);
-    owner = D_800DB5D0;
-    owner->matrix.y = (u16)((224U - (u32)(s32)(owner->y + owner->height)) << 2);
-    owner = D_800DB5D0;
-    if (owner->flags & 0x40) {
-        u16 cosineAngle = (u16)(u32)(((owner->angle * D_800AA690) / 2) / 180.0f);
+    { s32 x = (s32)gEventTimer->x + 16; gEventTimer->matrix.x = (u16)(x << 2); }
+    gEventTimer->matrix.y = (u16)((224U - (u32)(s32)(gEventTimer->y + gEventTimer->height)) << 2);
+    if (gEventTimer->flags & 0x40) {
+        u16 cosineAngle = (u16)(u32)(((gEventTimer->angle * D_800AA690) / 2) / 180.0f);
         u16 sineAngle;
 
         cosine = (s32)coss(cosineAngle) * 2;
-        owner = D_800DB5D0;
-        sineAngle = (u16)(u32)(((owner->angle * D_800AA694) / 2) / 180.0f);
+            sineAngle = (u16)(u32)(((gEventTimer->angle * D_800AA694) / 2) / 180.0f);
         sine = (s32)sins(sineAngle) * 2;
-        owner = D_800DB5D0;
+        } else {
+        cosine = 0x10000;
+        sine = 0;
     }
     if (cosine == 0xFFFE) {
-        cosine = fixedPointOne;
+        cosine = 0x10000;
     }
     if (sine == 0xFFFE) {
-        sine = fixedPointOne;
+        sine = 0x10000;
     }
     if (cosine == -0xFFFE) {
-        cosine = -fixedPointOne;
+        cosine = -0x10000;
     }
     if (sine == -0xFFFE) {
-        sine = -fixedPointOne;
+        sine = -0x10000;
     }
 
-    owner->matrix.d = cosine;
-    owner = D_800DB5D0;
-    owner->matrix.a = owner->matrix.d;
-    D_800DB5D0->matrix.c = sine;
-    owner = D_800DB5D0;
-    owner->matrix.b = (s32)(0U - (u32)owner->matrix.c);
-    owner = D_800DB5D0;
-    scale = (u32)((1.0f / owner->scale) * 1024.0f);
-    owner->matrix.scaleX = (u16)scale;
-    D_800DB5D0->matrix.scaleY = (u16)scale;
+    gEventTimer->matrix.d = cosine;
+    gEventTimer->matrix.a = gEventTimer->matrix.d;
+    gEventTimer->matrix.c = sine;
+    gEventTimer->matrix.b = (s32)(0U - (u32)gEventTimer->matrix.c);
+    scale = (u32)((1.0f / gEventTimer->scale) * 1024.0f);
+    gEventTimer->matrix.scaleX = (u16)scale;
+    gEventTimer->matrix.scaleY = (u16)scale;
 }

@@ -23,9 +23,9 @@ typedef struct {
 
 extern MenuTemplates D_801C11EC;
 extern MenuEntry D_8015FD98[];
-extern MenuState *D_800DB5D0;
+extern MenuState *gEventTimer;
 extern u16 D_800E8868;
-void func_801B1478(void);
+void updateEventStandings(void);
 void func_8000DEA8(u8);
 void func_8000BFFC(void);
 
@@ -38,7 +38,7 @@ void func_801B1708(void) {
     s32 index;
 
     templates = D_801C11EC;
-    state = D_800DB5D0;
+    state = gEventTimer;
     index = state->activeEntry - 1;
     entry = &D_8015FD98[index];
     entry->values[3] = 0;
@@ -46,25 +46,25 @@ void func_801B1708(void) {
 
     end = (u16 *)((u8 *)templates.values + D_800E8868 * 0xA);
     value = end[-5];
-    state = D_800DB5D0;
+    state = gEventTimer;
     state->templateValues[0] = entry->values[4] = value;
     value = end[-4];
-    state = D_800DB5D0;
+    state = gEventTimer;
     state->templateValues[1] = entry->values[5] = value;
     value = end[-3];
-    state = D_800DB5D0;
+    state = gEventTimer;
     state->templateValues[2] = entry->values[6] = value;
     value = end[-2];
-    state = D_800DB5D0;
+    state = gEventTimer;
     state->templateValues[3] = entry->values[7] = value;
     value = *--end;
-    state = D_800DB5D0;
+    state = gEventTimer;
     state->templateValues[4] = entry->values[8] = value;
-    state = D_800DB5D0;
+    state = gEventTimer;
     entry->values[9] = 0;
     state->tail = 0;
-    state = D_800DB5D0;
-    state->callback = func_801B1478;
+    state = gEventTimer;
+    state->callback = updateEventStandings;
     func_8000DEA8(1);
     func_8000BFFC();
 }

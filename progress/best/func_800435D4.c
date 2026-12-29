@@ -5,7 +5,7 @@ extern s16 D_8019A090;
 extern s16 D_8019A092;
 void func_800435D4(s16 arg0) {
     if (arg0 < 2) {
-        u8 flags = D_8019A08D;
+        u32 flags = D_8019A08D;
         u32 bit = 1u << arg0;
         if (flags & bit) {
             flags = D_8019A08D = 0;

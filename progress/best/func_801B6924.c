@@ -30,28 +30,28 @@ typedef struct {
     u8 data[0x68];
 } MenuRecord;
 
-extern DisplayState *D_800DB5D0;
+extern DisplayState *gEventTimer;
 extern MenuRecord D_801CB120[4];
 extern u16 D_801C0796[];
 extern u8 D_801C1558[];
 
 void func_8000E04C(void *);
-void func_801B6AA0(void);
+void eventTimerRowUpdate(void);
 
 void func_801B6924(void) {
-    Choice *choice = &D_800DB5D0->choice;
+    Choice *choice = &gEventTimer->choice;
     u32 entry;
     s32 selection;
 
-    entry = (u32)D_801CB120 + ((u32)D_800DB5D0->index + 32U) * 16U;
+    entry = (u32)D_801CB120 + ((u32)gEventTimer->index + 32U) * 16U;
     selection = *(u16 *)entry;
     choice->table = (u8 *)(entry + 4U);
     choice->selection = (u16)selection;
     if ((u16)selection != 0xFFFF) {
         func_8000E04C(D_801C1558);
-        D_800DB5D0->display = D_801C0796[choice->selection];
-        D_800DB5D0->flags |= 0x80;
-        D_800DB5D0->x = 160.0;
+        gEventTimer->display = D_801C0796[choice->selection];
+        gEventTimer->flags |= 0x80;
+        gEventTimer->x = 160.0;
     }
-    D_800DB5D0->callback = func_801B6AA0;
+    gEventTimer->callback = eventTimerRowUpdate;
 }

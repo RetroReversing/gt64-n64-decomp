@@ -34,7 +34,7 @@ extern M2C_UNK D_8019C8A0;
 extern M2C_UNK D_8019C8B8;
 extern M2C_UNK D_8019C8D8;
 extern M2C_UNK D_8019C8F0;
-extern M2C_UNK D_8019C910;
+extern M2C_UNK gAudioSynth;
 extern s8 D_8019E960;
 extern s32 D_8019E96C;
 extern s32 D_8019E970;
@@ -46,7 +46,7 @@ extern M2C_UNK *D_8019E99C;
 extern M2C_UNK *D_8019E9A0;
 extern M2C_UNK *D_8019E9A4;
 extern s32 D_8019E9A8;
-extern M2C_UNK func_800478CC;
+extern M2C_UNK audioPollMessages;
 extern M2C_UNK initAudioDmaList;
 
 typedef struct {
@@ -126,7 +126,7 @@ void func_800474F0(s32 arg0, void *arg1, s32 arg2, void *arg3, s32 arg4, s32 arg
     D_8019E96C = var_v1 - 0x10;
     D_8019E974 = var_v1 + 0x100;
     temp_s0 = arg4 - 1;
-    alInit((s32) &D_8019C910);
+    alInit((s32) &gAudioSynth);
     var_s1 = 0;
     (((Rec_func_800474F0_D_8019E99C *) D_8019E99C)->m4) = 0;
     var_s2 = 0;
@@ -163,7 +163,7 @@ void func_800474F0(s32 arg0, void *arg1, s32 arg2, void *arg3, s32 arg4, s32 arg
     osCreateMesgQueue(&D_8019C8A0, (s32) &D_8019C8B8, 8);
     osCreateMesgQueue(&D_8019E980, (s32) D_8019E9A4, sp44);
     if (D_800A817C == 0) {
-        osCreateThread(&D_8019C6F0, 3, &func_800478CC, 0, &D_8019E960, arg2);
+        osCreateThread(&D_8019C6F0, 3, &audioPollMessages, 0, &D_8019E960, arg2);
     }
     osStartThread(&D_8019C6F0);
     D_800A817C = 1;

@@ -37,8 +37,8 @@ typedef struct SceneState {
     u16 mode;
 } SceneState;
 
-extern SceneState *D_800DB5D0;
-extern SceneState *D_800DB5D4;
+extern SceneState *gEventTimer;
+extern SceneState *gTimerTarget;
 extern const s16 *D_8008F144[];
 extern const s8 *D_8008F164[];
 extern s8 D_800E8836;
@@ -64,9 +64,9 @@ void func_8001FC68(void) {
     s16 index;
     s8 event;
 
-    owner = D_800DB5D0;
+    owner = gEventTimer;
     subject.child = owner->child;
-    D_800DB5D4 = subject.child;
+    gTimerTarget = subject.child;
     scene = D_800E8872;
     index = owner->sequence;
     mode_table = D_8008F144[scene];
@@ -77,23 +77,23 @@ void func_8001FC68(void) {
         subject.config = owner->config;
         if (event >= 0) {
             if (event > 0) {
-                subject.config->x = D_800DB5D4->x;
-                subject.config->z = D_800DB5D4->z;
-                subject.config->y = D_800DB5D4->y;
+                subject.config->x = gTimerTarget->x;
+                subject.config->z = gTimerTarget->z;
+                subject.config->y = gTimerTarget->y;
             }
             func_800015C0(func_8001FEC4, 0xF000, 1);
             func_800015C0(func_8001FFF0, 0xF001, 1);
         } else {
             D_800E8836 = -1;
-            D_800DB5D0->update = func_8001FE34;
+            gEventTimer->update = func_8001FE34;
         }
         view = func_8000B8F0(subject.config);
-        D_800DB5D0->heading = (f32)((f64)view->heading + D_800AAD78);
-        D_800DB5D0->elevation = (f32)(360.0 - (f64)view->elevation);
+        gEventTimer->heading = (f32)((f64)view->heading + D_800AAD78);
+        gEventTimer->elevation = (f32)(360.0 - (f64)view->elevation);
     } else {
         func_8001E7A4(subject.child);
     }
-    D_800DB5D4->render_info = func_80015504();
-    D_800DB5D4->published_heading = D_800DB5D0->heading;
-    D_800DB5D4->published_elevation = D_800DB5D0->elevation;
+    gTimerTarget->render_info = func_80015504();
+    gTimerTarget->published_heading = gEventTimer->heading;
+    gTimerTarget->published_elevation = gEventTimer->elevation;
 }

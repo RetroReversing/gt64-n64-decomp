@@ -1,0 +1,68 @@
+typedef void (*Callback)(void);
+
+typedef struct HudState {
+    Callback update;
+    u8 pad4[8];
+    struct HudState *child;
+    u8 pad10[0x12];
+    u16 index;
+    u8 pad24[0xFD];
+    u8 completed;
+    u8 pad122;
+    u8 trigger;
+    u8 pad124[0x2C];
+    s16 progress;
+    u8 pad152[0x10];
+    s16 mode;
+    u8 pad164[6];
+    u16 link_id;
+    u8 pad16C[4];
+    u32 flags;
+} HudState;
+
+s16 func_80014524(s32);
+void updateRacePosition(s32, s32);
+s32 func_8001653C(void);
+void func_8001B800(void);
+void updateRacerProgress(void);
+s16 func_800434D8(s16);
+s32 func_80044734(u16, s16);
+extern HudState *gEventTimer;
+extern HudState *gTimerTarget;
+extern s16 gTimerCompletedMask;
+extern s16 gRaceLapCount;
+extern u16 gRaceFlagEnabled;
+extern s16 gLeaderLap;
+void func_8001C01C(void);
+void func_8001C048(void);
+
+/* Per-frame race timer update: picks the racer slot for the current timer, syncs lap and flag state, and advances the timer's update callback when the race state changes. */
+void updateRaceTimer(void) {
+
+    gTimerTarget = gEventTimer->child;
+    func_80014524(0);
+    updateRacePosition(gEventTimer->index - 1, gTimerTarget->link_id);
+    if (gEventTimer->mode == 1) {
+        gLeaderLap = gEventTimer->progress;
+    }
+    if ((gRaceFlagEnabled != 0) && (gEventTimer->mode == 1)) {
+        gTimerTarget->flags &= ~0x200U;
+    } else if (gRaceFlagEnabled != 0) {
+        gTimerTarget->flags |= 0x200U;
+    }
+    if (gTimerTarget->child->trigger != 0) {
+        gTimerCompletedMask &= ~gEventTimer->index;
+        gEventTimer->update = func_8001C01C;
+    } else if (gEventTimer->progress >= gRaceLapCount) {
+        gTimerTarget->child->completed |= gEventTimer->index;
+        gTimerCompletedMask &= ~gEventTimer->index;
+    } else if (func_8001653C() != 0) {
+        s32 index = gEventTimer->index - 1;
+
+        func_800434D8(index);
+        func_80044734(1, (s16)index);
+        gEventTimer->update = func_8001C048;
+    }
+    updateRacerProgress();
+    func_8001B800();
+}

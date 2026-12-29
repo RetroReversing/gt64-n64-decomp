@@ -4,7 +4,7 @@ typedef struct {
     Callback callback;
 } OverlayState;
 
-extern OverlayState *D_800DB5D0;
+extern OverlayState *gEventTimer;
 extern u8 D_801CB428[4];
 extern s32 D_801CB120[192];
 extern s16 D_801CB420;
@@ -26,5 +26,5 @@ void func_801B4C70(void) {
         *word++ = -1;
     }
     D_801CB420 = 1;
-    D_800DB5D0->callback = func_801B4CE4;
+    gEventTimer->callback = func_801B4CE4;
 }

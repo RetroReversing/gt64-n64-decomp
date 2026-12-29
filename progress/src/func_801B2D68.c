@@ -15,8 +15,8 @@ typedef struct MenuTask2D68 {
     MenuInput2D68 input;
 } MenuTask2D68;
 
-extern MenuTask2D68 *D_800DB5D0;
-extern MenuTask2D68 *D_800DB5D4;
+extern MenuTask2D68 *gEventTimer;
+extern MenuTask2D68 *gTimerTarget;
 extern u8 D_801C143C[];
 void func_8000E04C(void *);
 void func_801B2DF0(void);
@@ -24,10 +24,10 @@ void func_801B2DF0(void);
 void func_801B2D68(void) {
     MenuInput2D68 *input;
 
-    D_800DB5D4 = D_800DB5D0->child;
-    input = &D_800DB5D4->input;
+    gTimerTarget = gEventTimer->child;
+    input = &gTimerTarget->input;
     func_8000E04C(D_801C143C);
-    D_800DB5D0->label = input->input + 0x15D;
-    D_800DB5D0->flags |= 0x80;
-    D_800DB5D0->callback = func_801B2DF0;
+    gEventTimer->label = input->input + 0x15D;
+    gEventTimer->flags |= 0x80;
+    gEventTimer->callback = func_801B2DF0;
 }

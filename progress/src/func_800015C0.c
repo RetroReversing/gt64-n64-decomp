@@ -1,6 +1,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-extern s32 **D_800DB5D0;
+extern s32 **gEventTimer;
 extern void **D_800E87DC;
 extern u16 D_800E87E0;
 s32 sprintf(char *, const char *, ...);
@@ -47,7 +47,7 @@ void *func_800015C0(s32 arg0, u32 arg1, s32 arg2) {
     M2C_FIELD(obj, s8 *, 0x119) = 0;
     sprintf((char *)obj + 0x26, "----");
     if (arg2 != 0) {
-        M2C_FIELD(obj, s32 ***, 0xC) = (s32 **) D_800DB5D0;
+        M2C_FIELD(obj, s32 ***, 0xC) = (s32 **) gEventTimer;
     } else {
         M2C_FIELD(obj, s32 ***, 0xC) = NULL;
     }

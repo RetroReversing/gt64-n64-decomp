@@ -9,8 +9,8 @@ typedef struct ProgressState {
     u16 mode;
 } ProgressState;
 
-extern ProgressState *D_800DB5D0;
-extern ProgressState *D_800DB5D4;
+extern ProgressState *gEventTimer;
+extern ProgressState *gTimerTarget;
 extern u16 D_80160912;
 extern u16 D_80160914;
 
@@ -19,21 +19,21 @@ void func_800141F0(s16);
 s16 func_80014524(s32 notify) {
     s16 result = -1;
 
-    if (D_800DB5D0->prior_mode != D_800DB5D4->mode) {
-        if (D_800DB5D4->mode == D_80160912 && D_800DB5D0->prior_mode == D_80160914) {
-            D_800DB5D0->counter++;
-            if (D_800DB5D0->counter == D_800DB5D0->next) {
+    if (gEventTimer->prior_mode != gTimerTarget->mode) {
+        if (gTimerTarget->mode == D_80160912 && gEventTimer->prior_mode == D_80160914) {
+            gEventTimer->counter++;
+            if (gEventTimer->counter == gEventTimer->next) {
                 if (notify != 0) {
-                    func_800141F0(D_800DB5D0->current);
+                    func_800141F0(gEventTimer->current);
                 }
-                result = D_800DB5D0->current;
-                D_800DB5D0->current = D_800DB5D0->next;
-                D_800DB5D0->next++;
+                result = gEventTimer->current;
+                gEventTimer->current = gEventTimer->next;
+                gEventTimer->next++;
             }
-        } else if (D_800DB5D0->prior_mode == D_80160912 && D_800DB5D4->mode == D_80160914) {
-            D_800DB5D0->counter--;
+        } else if (gEventTimer->prior_mode == D_80160912 && gTimerTarget->mode == D_80160914) {
+            gEventTimer->counter--;
         }
-        D_800DB5D0->prior_mode = D_800DB5D4->mode;
+        gEventTimer->prior_mode = gTimerTarget->mode;
     }
     return result;
 }

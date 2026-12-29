@@ -23,11 +23,11 @@ typedef struct MenuTextEntry {
 
 void func_801A2668(s16 *, u8, u8);
 void func_80006D34(s16);
-void func_8000CF80(const char *, s32, s32, u16, s16);
+void queueDrawRecord(const char *, s32, s32, u16, s16);
 void func_800071C8(void);
 void func_80007400(void);
-extern MenuState *D_800DB5D0;
-extern u16 D_80093790;
+extern MenuState *gEventTimer;
+extern u16 gTextLanguage;
 extern MenuTextEntry D_80094180[];
 extern MenuTextEntry D_80094198[];
 extern u16 D_800E8884;
@@ -36,21 +36,21 @@ extern u16 D_800F1410[];
 extern s32 D_800EADA8[];
 
 void func_80007084(void) {
-    MenuPayload *payload = &D_800DB5D0->payload;
+    MenuPayload *payload = &gEventTimer->payload;
     MenuSelection *selection;
 
     selection = &payload->selection;
     func_801A2668(&selection->index, 15, D_800E8885);
     func_80006D34(selection->index);
     if (payload->display > 0) {
-        func_8000CF80(D_80094180[D_80093790].text, 0x38, 0xCC, 0, 0);
-        func_8000CF80(D_80094198[D_80093790].text, 0x58, 0xD6, 0, 0);
+        queueDrawRecord(D_80094180[gTextLanguage].text, 0x38, 0xCC, 0, 0);
+        queueDrawRecord(D_80094198[gTextLanguage].text, 0x58, 0xD6, 0, 0);
     }
 
     if ((D_800F1410[D_800E8884] & 0x8000) && (D_800EADA8[selection->index] == 0)) {
-        D_800DB5D0->step = func_800071C8;
+        gEventTimer->step = func_800071C8;
     }
     if (D_800F1410[D_800E8884] & 0x5000) {
-        D_800DB5D0->step = func_80007400;
+        gEventTimer->step = func_80007400;
     }
 }

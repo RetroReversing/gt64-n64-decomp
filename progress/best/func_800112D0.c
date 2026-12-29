@@ -21,9 +21,9 @@ void func_8000E04C(void *);
 void func_8000D58C(s32, s32);
 s32 guRandom(void);
 extern char D_8008E730[];
-extern void *D_800DB5D0;
+extern void *gEventTimer;
 extern s32 D_800E8830;
-extern s16 D_800E884C;
+extern s16 gEventType;
 extern u16 D_800E884E;
 extern u16 D_800E886A;
 extern u8 D_800E8877[];
@@ -36,7 +36,7 @@ void func_800112D0(void) {
     s32 var_v1;
     char *var_v0;
 
-    if ((D_800E884C == 1) && (D_800E884E == 1)) {
+    if ((gEventType == 1) && (D_800E884E == 1)) {
         *(D_800E8877 + D_800E886A) = 0xFF;
         var_a1 = (s32) (((u32)guRandom() + (u32)D_800E8830) & 7);
         var_a1 %= 7;
@@ -61,20 +61,20 @@ loop_5:
         *(D_800E8877 + D_800E886A) = var_a1;
         func_8000D58C(0x10, var_a1);
         func_8000E04C(D_8008E730);
-        M2C_FIELD(D_800DB5D0, s16 *, 0x76) = 0;
-        M2C_FIELD(D_800DB5D0, u8 *, 0x118) |= 0x80;
-        M2C_FIELD(D_800DB5D0, void (**)(void), 0) = func_800114D0;
+        M2C_FIELD(gEventTimer, s16 *, 0x76) = 0;
+        M2C_FIELD(gEventTimer, u8 *, 0x118) |= 0x80;
+        M2C_FIELD(gEventTimer, void (**)(void), 0) = func_800114D0;
         return;
     }
-    if ((D_800E884C == 1) && (D_800E884E == 3)) {
+    if ((gEventType == 1) && (D_800E884E == 3)) {
         func_8000D58C(0x10, *(D_800E8877 + D_800E886A) + 8);
         func_8000E04C(D_8008E730);
-        M2C_FIELD(D_800DB5D0, s16 *, 0x76) = 0;
-        M2C_FIELD(D_800DB5D0, u8 *, 0x118) |= 0x80;
-        M2C_FIELD(D_800DB5D0, void (**)(void), 0) = func_800114D0;
+        M2C_FIELD(gEventTimer, s16 *, 0x76) = 0;
+        M2C_FIELD(gEventTimer, u8 *, 0x118) |= 0x80;
+        M2C_FIELD(gEventTimer, void (**)(void), 0) = func_800114D0;
         return;
     }
-    M2C_FIELD(D_800DB5D0, s32 **, 0) = &func_80011658;
+    M2C_FIELD(gEventTimer, s32 **, 0) = &func_80011658;
 }
 
 

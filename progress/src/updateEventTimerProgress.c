@@ -1,0 +1,78 @@
+typedef void (*HudCallback)(void);
+
+typedef struct HudState {
+    HudCallback update;
+    u8 padding4[8];
+    struct HudState *child;
+    u8 padding10[0xC];
+    s32 timer;
+    u8 padding20[2];
+    u16 index;
+    u8 padding24[0xFD];
+    u8 finished;
+    u8 padding122[0x26];
+    u32 *times;
+    u8 padding14C[4];
+    s16 progress;
+    u8 padding152[0x12];
+    f32 heading;
+    f32 distance;
+    s16 limit;
+} HudState;
+
+extern HudState *gEventTimer;
+extern HudState *gTimerTarget;
+extern s16 gTimerCompletedMask;
+extern s16 gRaceLapCount;
+extern u32 carTimes;
+
+void *func_800015C0(HudCallback, u32, s32);
+s16 func_80014524(s32);
+void hudUpdateRaceTimeRow(s16);
+void func_80014D78(s16);
+s32 updateEventCamera(void);
+void func_80015940(void);
+s16 sfxStart(s16, s16, s16);
+s16 func_800434D8(s16);
+s32 func_80044734(u16, s16);
+void func_800227E4(void);
+void func_800188D4(void);
+
+/* Checks the event timer's lap progress and car's best time, records a new best if it beats the saved one, and ends the run when the final lap is reached. */ void updateEventTimerProgress(void) {
+    s32 row;
+    u32 *times;
+    u32 bestTime;
+
+    gTimerTarget = gEventTimer->child;
+    row = func_80014524(1);
+    if (row >= 0) {
+        times = &gEventTimer->times[row & 0x1F];
+        bestTime = *times / 10U;
+        if (bestTime < carTimes) {
+            carTimes = bestTime;
+            func_800015C0(func_800227E4, 0x1801, 1);
+        } else {
+            func_800015C0(func_800227E4, 0x1801, 1);
+        }
+    }
+    if ((gRaceLapCount >= 0) && (gEventTimer->progress >= gRaceLapCount)) {
+        s32 index;
+
+        (gTimerTarget->child)->finished |= gEventTimer->index;
+        gTimerCompletedMask &= ~gEventTimer->index;
+        gEventTimer->timer = 60000;
+        gEventTimer->heading = 180.0f;
+        gEventTimer->limit = 0x40;
+        gEventTimer->distance = 64.0f;
+        index = gEventTimer->index - 1;
+        func_800434D8((s16)index);
+        func_80044734(1, (s16)index);
+        func_80015940();
+        sfxStart(4, 0xB, 0x80);
+        gEventTimer->update = func_800188D4;
+    } else {
+        hudUpdateRaceTimeRow(gEventTimer->progress + 1);
+    }
+    func_80014D78(gRaceLapCount);
+    updateEventCamera();
+}

@@ -1,0 +1,28 @@
+typedef struct Sub { u16 unk0; u16 unk2; u16 unk4; u16 unk6; s32 unk8; u16 *unkC; } Sub;
+typedef struct S1 { u8 pad0[0x48]; f64 unk48; u8 pad50[0xD0]; u16 unk120; u8 pad122[0x3E]; s16 unk160; } S1;
+typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; s32 unk10; u8 pad14[8]; s32 unk1C; u8 pad20[2]; u16 unk22; u8 pad24[0x1C]; f64 unk40; f64 unk48; f64 unk50; u8 pad58[0xC]; f32 unk64; f32 unk68; u8 pad6C[8]; s16 unk74; u16 unk76; u8 pad78[0xC]; u8 unk84; u8 unk85; u8 pad86[0x82]; void *unk108; u8 pad10C[0xC]; u8 unk118; u8 pad119[7]; u16 unk120; u16 unk122; f32 unk124; u8 pad128[0x22]; s16 unk14A; u8 pad14C[5]; u8 unk151; s16 unk152; u8 pad154[0xC]; s16 unk160; } S0;
+extern S0 *gEventTimer;
+extern S1 *gTimerTarget;
+void func_8000E04C(void *);
+void func_8000DEA8(s32);
+void func_8000BFFC(void);
+void D_8000172C(void);
+extern s16 D_80162CB8;
+void func_800015C0(void (*)(void), s32, s32);
+void func_801A9A2C(void);
+void func_801AC7D8(void);
+void func_801A522C(void);
+void func_801A2B50(void);
+
+void func_801A5354(void) {
+    func_801A9A2C();
+    func_800015C0(func_801AC7D8, 0x4080, 1);
+    gEventTimer->unk152 = 0x111;
+    gEventTimer->unk151 = 0xFF;
+    *(f64 *)((u8 *)gEventTimer + 0x140) -= 288.0;
+    *(f64 *)((u8 *)gEventTimer + 0x148) = -16.0;
+    *(s16 *)((u8 *)gEventTimer + 0x15E) = -0xE;
+    D_80162CB8 = 0;
+    gEventTimer->unk0 = func_801A522C;
+    func_801A2B50();
+}

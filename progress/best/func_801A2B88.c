@@ -7,7 +7,7 @@ typedef struct MenuObject {
     s16 step;
 } MenuObject;
 
-extern MenuObject *D_800DB5D0;
+extern MenuObject *gEventTimer;
 MenuObject *func_800015C0(void (*)(void), u32, s32);
 s32 func_800421E4(s16);
 s32 func_800422F8(s16);
@@ -36,7 +36,7 @@ void func_801A2B88(void) {
     } else {
         D_80162CE8 = 3;
     }
-    object = D_800DB5D0;
+    object = gEventTimer;
     D_80162CA0[0] = 0;
     D_80162CA0[1] = 0;
     D_80162CA0[2] = 0;
@@ -72,8 +72,8 @@ void func_801A2B88(void) {
     D_8015FD70[3] = 0;
     D_8015FD70[4] = 0;
     D_800DB3D8 = 0;
-    D_800DB5D0->visible = 0xFF;
-    D_800DB5D0->step = 0;
+    gEventTimer->visible = 0xFF;
+    gEventTimer->step = 0;
     D_801CB108 = D_801C03A0;
-    D_800DB5D0->update = func_801A2F2C;
+    gEventTimer->update = func_801A2F2C;
 }

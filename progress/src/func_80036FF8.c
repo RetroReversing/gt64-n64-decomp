@@ -1,0 +1,10 @@
+f32 cosRadians(f32);
+extern f64 D_800AB918;
+
+f64 func_80036FF8(f64 arg0, f64 arg1, f32 arg4) {
+    f64 temp;
+
+    temp = arg0 * arg1;
+    temp *= (f64) cosRadians((f32) ((f64) (arg4 / 180.0f) * D_800AB918));
+    return temp;
+}

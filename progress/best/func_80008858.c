@@ -20,22 +20,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 *D_80114580;
-extern u8 D_8011A594;
+extern s32 *gTrackNodes;
+extern u8 eventTimerBankIndex;
 extern u8 D_8011A595;
 extern s8 D_8011A598;
-extern s16 D_8011A620;
-extern s32 D_8011A624;
-extern s32 D_8011A628;
+extern s16 gScreenMode;
+extern s32 gFogColor;
+extern s32 gFogRange;
 void func_800087E8(void *arg0);
 void func_8004C7E4(s32 arg0, f32 arg1, f32 arg2, f32 arg3);
 void osCreateMesgQueue(void *arg0, s32 arg1, s32 arg2);
-M2C_UNK func_80008734(M2C_UNK *, void *, s32, M2C_UNK, s32); /* extern */
+M2C_UNK submitGfxTask(M2C_UNK *, void *, s32, M2C_UNK, s32); /* extern */
 M2C_UNK func_80008FBC();                            /* extern */
 M2C_UNK func_8000907C();                            /* extern */
 M2C_UNK func_800091D8();                            /* extern */
 M2C_UNK func_80009370();                            /* extern */
-M2C_UNK func_80009D58();                            /* extern */
+M2C_UNK buildGfxTask();                            /* extern */
 M2C_UNK func_8000AA98(M2C_UNK *);                   /* extern */
 M2C_UNK func_8000AEE8(void *);                      /* extern */
 M2C_UNK func_8000C680();                            /* extern */
@@ -61,13 +61,13 @@ extern M2C_UNK D_800F5EC8;
 extern M2C_UNK D_800F5FC8;
 extern M2C_UNK D_800FAFC8;
 extern M2C_UNK D_800FBFC8;
-extern u8 *D_8010FFC8;
+extern u8 *gGfxDlPtr;
 extern M2C_UNK D_801100D0;
 extern M2C_UNK D_80110808;
-extern u32 D_8010FFCC;
+extern u32 gViewState;
 extern M2C_UNK D_80110918;
 extern M2C_UNK D_80110920;
-extern M2C_UNK D_80110928;
+extern M2C_UNK eventTimerBanks;
 extern M2C_UNK D_80114540;
 extern M2C_UNK D_80114590;
 extern M2C_UNK *D_8011A590;
@@ -79,9 +79,9 @@ extern void *D_8011EA40;
 extern M2C_UNK D_8011EA48;
 extern void *D_8012AF48;
 
-extern char D_800F5830[];
+extern char gGfxTasks[];
 extern char D_800AA4B4[];
-extern unsigned short D_800F5D58;
+extern unsigned short gGfxTaskIndex;
 void func_80008858(void) {
     s16 *sp60;
     M2C_UNK *temp_t3;
@@ -127,7 +127,7 @@ osViSetSpecialFeatures(66);
         do {
 
             temp_a0 = ((*(u16 *) &D_800AA4B4) * 0x78) + (s8 *)&D_800AA4A0;
-sprintf(((var_s0_2 * 120) + (char *) (&D_800F5830)) + 4, &D_800AA4B4, var_s0_2);
+sprintf(((var_s0_2 * 120) + (char *) (&gGfxTasks)) + 4, &D_800AA4B4, var_s0_2);
             M2C_FIELD(temp_a0, s32 *, 0) = -1;
             M2C_FIELD(temp_a0, s32 *, 0x14) = (s32) (*(u16 *) &D_800AA4B4);
 
@@ -167,7 +167,7 @@ sprintf(((var_s0_2 * 120) + (char *) (&D_800F5830)) + 4, &D_800AA4B4, var_s0_2);
             M2C_FIELD(temp_a0_3, s32 *, 0x14) = 0;
             M2C_FIELD(temp_a0_3, s32 *, 0x70) = 0;
             M2C_FIELD(temp_a0_3, s16 *, 0x74) = 0;
-            M2C_FIELD(temp_a0_3, M2C_UNK **, 0x68) = (char *) (&D_800F5FC8) + (D_800F5D58 * (0x2000));
+            M2C_FIELD(temp_a0_3, M2C_UNK **, 0x68) = (char *) (&D_800F5FC8) + (gGfxTaskIndex * (0x2000));
             M2C_FIELD(temp_a0_3, s32 *, 0x6C) = 0x2000;
             func_800087E8(temp_a0_3);
             temp_t2 = (*(u16 *) &D_800AA4B4) + 1;
@@ -179,25 +179,25 @@ sprintf(((var_s0_2 * 120) + (char *) (&D_800F5830)) + 4, &D_800AA4B4, var_s0_2);
 (*(u16 *) &D_800AA4B4) = 0;
     }
     D_8011A590 = &D_80114590;
-    D_80114580 = NULL;
+    gTrackNodes = NULL;
     D_8011A595 = 0;
     D_8011A596 = 0;
     D_8011A597 = 0;
     D_8011A598 = 0;
-    D_8011A594 = 0;
+    eventTimerBankIndex = 0;
     D_8011A630 = 0;
-    M2C_FIELD(&D_80110928, s16 *, 0) = 0;
-    M2C_FIELD(&D_80110928, s16 *, 0x1E08) = 0;
+    M2C_FIELD(&eventTimerBanks, s16 *, 0) = 0;
+    M2C_FIELD(&eventTimerBanks, s16 *, 0x1E08) = 0;
     M2C_FIELD(&D_80110920, M2C_UNK **, 0) = &D_801100D0;
     M2C_FIELD(&D_80110920, M2C_UNK **, 4) = &D_801100D0;
     M2C_FIELD(&D_80110918, M2C_UNK **, 0) = &D_801100D0;
     M2C_FIELD(&D_80110918, M2C_UNK **, 4) = &D_801100D0;
-    D_8011A620 = 0;
-    M2C_FIELD(&D_8011A624, s8 *, 0) = 0;
-    M2C_FIELD(&D_8011A624, s8 *, 1) = 0;
-    M2C_FIELD(&D_8011A624, s8 *, 2) = 0;
-    M2C_FIELD(&D_8011A624, s8 *, 3) = 255;
-    D_8011A628 = 0x3E4;
+    gScreenMode = 0;
+    M2C_FIELD(&gFogColor, s8 *, 0) = 0;
+    M2C_FIELD(&gFogColor, s8 *, 1) = 0;
+    M2C_FIELD(&gFogColor, s8 *, 2) = 0;
+    M2C_FIELD(&gFogColor, s8 *, 3) = 255;
+    gFogRange = 0x3E4;
     func_8004C7E4((s32) &D_80114540, 1.0f, 1.0f, 1.0f);
     func_8000C680();
     func_80008FBC();
@@ -209,36 +209,36 @@ loop_8:
         if ((temp_v0 == 0x63) && (D_8011A595 & 0x80) && (D_8011A598 <= 0) && (D_8011A598 >= 0)) {
             D_8011A595 &= 0xFF7F;
             D_8011A598 -= 1;
-            D_8010FFC8 = D_800F5C58;
+            gGfxDlPtr = D_800F5C58;
             func_8000907C();
             func_800091D8();
-            temp_v0_2 = D_8010FFC8;
-            D_8010FFC8 = temp_v0_2 + 8;
+            temp_v0_2 = gGfxDlPtr;
+            gGfxDlPtr = temp_v0_2 + 8;
             M2C_FIELD(temp_v0_2, s32 *, 4) = 0;
             M2C_FIELD(temp_v0_2, s32 *, 0) = 0xE9000000;
-            temp_v0_3 = D_8010FFC8;
-            D_8010FFC8 = temp_v0_3 + 8;
+            temp_v0_3 = gGfxDlPtr;
+            gGfxDlPtr = temp_v0_3 + 8;
             M2C_FIELD(temp_v0_3, s32 *, 4) = 0;
             M2C_FIELD(temp_v0_3, s32 *, 0) = 0xB8000000;
-            func_80008734(&D_800F5BF0, D_800F5C58, ((s32) (D_8010FFC8 - D_800F5C58) >> 3) * 8, 1, 0);
+            submitGfxTask(&D_800F5BF0, D_800F5C58, ((s32) (gGfxDlPtr - D_800F5C58) >> 3) * 8, 1, 0);
             func_8000AA98(&D_800F5D60);
-            D_8010FFC8 = (D_8011A597 * 0xA000) + (s8 *)&D_800FBFC8;
+            gGfxDlPtr = (D_8011A597 * 0xA000) + (s8 *)&D_800FBFC8;
             D_8012AF48 = (D_8011A597 * 0x6280) + (s8 *)&D_8011EA48;
             D_8011EA40 = (D_8011A597 * 0x1800) + (s8 *)&D_8011BA40;
             temp_v1 = D_8011A595;
             temp_a1 = temp_v1 * 4;
             D_8011A597 ^= 1;
             var_v0 = *(M2C_UNK *)((s8 *)&D_80110918 + temp_a1);
-            D_8010FFCC = var_v0;
+            gViewState = var_v0;
             if (var_v0 != *(M2C_UNK *)((s8 *)&D_80110920 + temp_a1)) {
                 do {
                     (*(M2C_UNK * *) &D_80110808) = (M2C_UNK *) var_v0;
-                    func_80009D58();
+                    buildGfxTask();
                     func_80009370();
-                    var_v0 = D_8010FFCC + 0x108;
-                    D_8010FFCC = var_v0;
+                    var_v0 = gViewState + 0x108;
+                    gViewState = var_v0;
                     if ((u32) &D_80110808 < var_v0) {
-                        D_8010FFCC = (u32) &D_801100D0;
+                        gViewState = (u32) &D_801100D0;
                         var_v0 = (u32) &D_801100D0;
                     }
                 } while (var_v0 != *(M2C_UNK *)((s8 *)&D_80110920 + (D_8011A595 * 4)));

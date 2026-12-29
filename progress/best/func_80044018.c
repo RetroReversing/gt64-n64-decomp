@@ -23,7 +23,7 @@ typedef struct {
     u32 bits;
 } RumblePattern;
 
-extern s16 D_800E884C;
+extern s16 gEventType;
 extern u8 D_800F1398[];
 extern s16 D_80095A90;
 extern u8 D_80095A70[];
@@ -50,7 +50,7 @@ s32 func_80044018(s32 arg0, s16 controller) {
     if (slot->status.bytes.flags & 0xF) {
         return 5;
     }
-    mode = D_800E884C;
+    mode = gEventType;
     if (mode == 8 || mode == 9 || mode == 10) {
         return 3;
     }

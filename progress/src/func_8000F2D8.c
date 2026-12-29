@@ -1,0 +1,23 @@
+extern void *gEventTimer;
+
+void func_8000F2D8(void) {
+    s16 var_t6;
+    s16 var_v0;
+    u16 temp_a0;
+
+    var_v0 = (s16) (s32) *(f64 *)((s8 *)gEventTimer + 0x40);
+    if (var_v0 < 0) {
+        do {
+            var_v0 += **(u16 **)((s8 *)gEventTimer + 0x88);
+        } while (var_v0 < 0);
+    }
+    do { temp_a0 = **(u16 **)((s8 *)gEventTimer + 0x88); } while (0);
+    var_t6 = ((u16)var_v0) << 5;
+    if (var_v0 >= (s32) temp_a0) {
+        do {
+            var_v0 -= temp_a0;
+        } while (var_v0 >= (s32) temp_a0);
+        var_t6 = ((u16)var_v0) << 5;
+    }
+    *(s16 *)((s8 *)gEventTimer + 0xA8) = var_t6;
+}

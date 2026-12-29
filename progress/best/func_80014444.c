@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800DB5D0;
-extern void *D_800DB5D4;
+extern void *gEventTimer;
+extern void *gTimerTarget;
 extern u16 D_800E886E;
 extern s32 D_80160918;
 extern u8 D_80160920[];
@@ -31,10 +31,10 @@ s32 func_80014444(void) {
     u16 temp_a3;
     u8 *temp_v1_2;
 
-    temp_v1 = M2C_FIELD(D_800DB5D0, s16 *, 0x154);
+    temp_v1 = M2C_FIELD(gEventTimer, s16 *, 0x154);
     var_a0 = 0;
     if (temp_v1 >= 0) {
-        temp_a1 = M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1;
+        temp_a1 = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
         var_t6 = temp_a1 * 2;
 loop_2:
         temp_v1_2 = D_80160920 + var_t6 + var_a0;
@@ -44,7 +44,7 @@ loop_2:
             if (D_800E886E != 0x1234) {
                 var_t0 = temp_a3 - 1;
             }
-            if ((var_t0 == M2C_FIELD(D_800DB5D0, s16 *, 0x158)) && (temp_a3 == M2C_FIELD(D_800DB5D4, u16 *, 0x16A))) {
+            if ((var_t0 == M2C_FIELD(gEventTimer, s16 *, 0x158)) && (temp_a3 == M2C_FIELD(gTimerTarget, u16 *, 0x16A))) {
                 *temp_v1_2 = (u8) temp_v1;
                 return var_a0;
             }

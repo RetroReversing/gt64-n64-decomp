@@ -2,7 +2,7 @@ typedef struct MenuState {
     void (*update)(void);
 } MenuState;
 
-extern MenuState *D_800DB5D0;
+extern MenuState *gEventTimer;
 extern u8 D_801CB428[4];
 extern u32 D_801CB120[192];
 extern s16 D_801CB420;
@@ -24,5 +24,5 @@ void func_801B3588(void) {
     }
 
     D_801CB420 = 1;
-    D_800DB5D0->update = func_801B35FC;
+    gEventTimer->update = func_801B35FC;
 }

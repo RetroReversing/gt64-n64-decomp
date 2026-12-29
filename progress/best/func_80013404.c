@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 int sprintf(char *, const char *, ...);
-extern u16 D_80093790;
+extern u16 gTextLanguage;
 extern M2C_UNK D_800AA770;
 extern M2C_UNK D_800AA784;
 extern M2C_UNK D_800AA798;
 extern M2C_UNK D_800AA7AC;
 extern M2C_UNK D_800AA7BC;
 extern M2C_UNK D_800AA7CC;
-extern void *D_800DB5D0;
-extern s16 D_8015FC34;
+extern void *gEventTimer;
+extern s16 gRaceLapCount;
 
 void func_80013404(void) {
     int temp_a0 ;
@@ -30,32 +30,32 @@ void func_80013404(void) {
     s32 var_v0;
     int phi_a0 ;
 
-    M2C_FIELD(D_800DB5D0, s32 *, 0x130) = 0;
-    M2C_FIELD(D_800DB5D0, s32 *, 0x134) = 0;
-    temp_a0 = D_8015FC34;
-    var_s1 = M2C_FIELD(D_800DB5D0, s32 *, 0x14C);
+    M2C_FIELD(gEventTimer, s32 *, 0x130) = 0;
+    M2C_FIELD(gEventTimer, s32 *, 0x134) = 0;
+    temp_a0 = gRaceLapCount;
+    var_s1 = M2C_FIELD(gEventTimer, s32 *, 0x14C);
     var_v0 = 0;
     phi_a0 = temp_a0;
     if (temp_a0 > 0) {
         do {
             var_s0 = var_v0 + 1;
-            switch (D_80093790) {                   /* switch 1; irregular */
+            switch (gTextLanguage) {                   /* switch 1; irregular */
             default:                                /* switch 1 */
                 var_s0 = var_v0 + 1;
                 break;
             case 0:                                 /* switch 1 */
                 sprintf((char *)var_s1, (const char *)&D_800AA770, var_s0);
-                phi_a0 = D_8015FC34;
+                phi_a0 = gRaceLapCount;
                 break;
             case 1:                                 /* switch 1 */
                 var_s0 = var_v0 + 1;
                 sprintf((char *)var_s1, (const char *)&D_800AA784, var_s0);
-                phi_a0 = D_8015FC34;
+                phi_a0 = gRaceLapCount;
                 break;
             case 2:                                 /* switch 1 */
                 var_s0 = var_v0 + 1;
                 sprintf((char *)var_s1, (const char *)&D_800AA798, var_s0);
-                phi_a0 = D_8015FC34;
+                phi_a0 = gRaceLapCount;
                 break;
             }
             var_v0 = var_s0;
@@ -63,7 +63,7 @@ void func_80013404(void) {
         } while (var_s0 < phi_a0);
     }
     if (phi_a0 > 0) {
-        switch (D_80093790) {                       /* switch 2; irregular */
+        switch (gTextLanguage) {                       /* switch 2; irregular */
         case 0:                                     /* switch 2 */
             sprintf((char *)var_s1, (const char *)&D_800AA7AC);
             return;

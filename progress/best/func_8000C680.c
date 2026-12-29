@@ -48,7 +48,7 @@ extern u32 D_8015FC14;
 extern u32 D_8015FC18;
 extern u32 D_8015FC1C;
 extern u32 D_8015FC20;
-extern s16 D_8015FC24;
+extern s16 fadeState;
 extern s16 D_8015FC26;
 
 void func_8000C680(void) {
@@ -59,6 +59,7 @@ void func_8000C680(void) {
     s16 y;
     s16 i;
     s16 j;
+    u16 width;
 
     D_8015FC0C = 0;
     g = D_8015F230;
@@ -90,7 +91,7 @@ void func_8000C680(void) {
     D_8015FC18 = D_8015FC1C;
     D_8015FC14 = 0xFF;
     D_8015FC20 = 0xFF;
-    D_8015FC24 = 0;
+    fadeState = 0;
     D_8015FC26 = 0xFF;
 
     g = D_8015F8C0;
@@ -100,20 +101,23 @@ void func_8000C680(void) {
     for (i = 0; i < 7; i++) {
         x = 0x40;
         for (j = 0; j < 5; j++) {
+            width = inp->h;
             g->y = y;
             g->sy = 0x400;
-            g->h = inp->h << 5;
+            g->h = width << 5;
             g->padE = 0;
+            width = inp->w;
             g->x = x;
             g->sx = 0x400;
-            g->w = inp->w << 5;
+            g->w = width << 5;
             g->pad6 = 0;
-            g->unk10 = inp->w >> 4;
+            g->unk10 = width >> 4;
             g->pad12 = 0;
             g->unk14 = 2;
             g->unk15 = D_800A8028.unk14;
+            width = D_800A8028.unk12;
             g->unk17 = 0;
-            g->unk16 = D_800A8028.unk12;
+            g->unk16 = width;
             r->unk0 = 0xFC1034;
             r->unk8 = 0;
             r->unkE = 0;

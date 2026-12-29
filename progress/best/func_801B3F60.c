@@ -26,7 +26,7 @@ extern char func_801B4164[];
 extern char func_801B2F94[];
 extern char func_801B3EF4[];
 extern char func_801B4064[];
-extern int D_800DB5D0;
+extern int gEventTimer;
 void func_801B3F60(int arg2, u8 *arg0, s32 **arg3) {
     s16 temp_v1;
     void *temp_a1;
@@ -40,7 +40,7 @@ void func_801B3F60(int arg2, u8 *arg0, s32 **arg3) {
         M2C_FIELD(temp_a1, s32 *, 0x14) = 0;
         M2C_FIELD(temp_a1, s32 *, 0x18) = 0x200;
         osSendMesg(&D_800F1330, temp_a1, 1);
-*(int *) ((char *) D_800DB5D0 + 0x0) = &func_801B4164;
+*(int *) ((char *) gEventTimer + 0x0) = &func_801B4164;
         return;
     }
     switch (temp_v1) {                              /* irregular */

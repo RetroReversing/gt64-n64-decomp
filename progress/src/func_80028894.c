@@ -31,25 +31,25 @@ typedef struct {
     u32 flags;
 } MotionOwner;
 
-extern MotionOwner *D_800DB5D0;
-extern s16 D_8015FC30;
+extern MotionOwner *gEventTimer;
+extern s16 gTimerCompletedMask;
 extern s16 D_8015FC78[];
 extern TrackConfig *D_80162750;
-extern MotionEntry D_80162758[];
+extern MotionEntry gTimerPathEntries[];
 extern f32 D_801626F4;
 
 void func_80026DEC(MotionEntry *, u16);
-void func_8003D84C(u8, f32);
-void func_80028A78(void);
+void initEventTimerActor(u8, f32);
+void updateEventTimerActor(void);
 
 void func_80028894(void) {
     MotionEntry *entry;
     s32 selection;
-    if ((D_8015FC30 & 0x8000) == 0) {
+    if ((gTimerCompletedMask & 0x8000) == 0) {
     
-        entry = &D_80162758[D_800DB5D0->player - 1];
+        entry = &gTimerPathEntries[gEventTimer->player - 1];
         selection = (D_8015FC78[0] & 1) + 6;
-        selection = (D_8015FC78[D_800DB5D0->player - 1] - D_8015FC78[0]) + selection;
+        selection = (D_8015FC78[gEventTimer->player - 1] - D_8015FC78[0]) + selection;
 
         if ((selection & 1) == 0) {
             entry->data = D_80162750->evenData;
@@ -60,16 +60,16 @@ void func_80028894(void) {
         entry->from = 0xFFFF;
 
         entry->to = D_80162750->choices[selection];
-        entry->x = D_800DB5D0->x;
-        entry->z = D_800DB5D0->z;
+        entry->x = gEventTimer->x;
+        entry->z = gEventTimer->z;
         entry->flags |= 0x40;
         entry->rate = D_801626F4;
         func_80026DEC(entry, entry->to);
 
-        if (D_800DB5D0->player == 1) {
-            func_8003D84C(3, entry->rate);
+        if (gEventTimer->player == 1) {
+            initEventTimerActor(3, entry->rate);
         }
-        D_800DB5D0->flags &= ~0x10u;
-        D_800DB5D0->next = func_80028A78;
+        gEventTimer->flags &= ~0x10u;
+        gEventTimer->next = updateEventTimerActor;
     }
 }

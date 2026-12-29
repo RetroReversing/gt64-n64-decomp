@@ -47,50 +47,50 @@ typedef struct {
     uObjBg background;
 } BackgroundOwner;
 
-extern BackgroundOwner *D_800DB5D0;
+extern BackgroundOwner *gEventTimer;
 void guS2DInitBg(uObjBg *);
 
 void func_8000ECC4(void) {
-    f64 x = D_800DB5D0->x;
-    f32 scale = D_800DB5D0->scale;
+    f64 x = gEventTimer->x;
+    f32 scale = gEventTimer->scale;
     s16 span;
 
     if (x >= 0.0) {
-        D_800DB5D0->background.b.imageX = (u16)((u16)(u32)(f32)x << 5);
-        D_800DB5D0->background.b.frameX = 0x40;
-        span = (s16)(s32)((f32)((*D_800DB5D0->width) - ((s16)(s32)D_800DB5D0->x)) * scale);
+        gEventTimer->background.b.imageX = (u16)((u16)(u32)(f32)x << 5);
+        gEventTimer->background.b.frameX = 0x40;
+        span = (s16)(s32)((f32)((*gEventTimer->width) - ((s16)(s32)gEventTimer->x)) * scale);
         if (span > 0) {
             if (span >= 0x120) {
-                D_800DB5D0->background.b.frameW = 0x480;
+                gEventTimer->background.b.frameW = 0x480;
             } else {
-                D_800DB5D0->background.b.frameW = (s16)(span * 4);
+                gEventTimer->background.b.frameW = (s16)(span * 4);
             }
         } else {
-            D_800DB5D0->background.b.frameW = 0;
+            gEventTimer->background.b.frameW = 0;
         }
     } else {
         f64 scaledClip = -x * (f64)scale;
         s16 clip;
 
-        D_800DB5D0->background.b.imageX = 0;
+        gEventTimer->background.b.imageX = 0;
         clip = (s16)(s32)scaledClip;
-        D_800DB5D0->background.b.frameX = (s16)((u16)(clip + 0x10)) * 4;
+        gEventTimer->background.b.frameX = (s16)((u16)(clip + 0x10)) * 4;
         if (clip < 0x120) {
             s16 remaining;
 
             remaining = (s16)(0x120 - clip);
-            span = (s16)(s32)((f32)((u16)*D_800DB5D0->width) * scale);
+            span = (s16)(s32)((f32)((u16)*gEventTimer->width) * scale);
             if (clip + span >= 0x121) {
-                D_800DB5D0->background.b.frameW = (s16)(remaining * 4);
+                gEventTimer->background.b.frameW = (s16)(remaining * 4);
             } else {
-                D_800DB5D0->background.b.frameW = (s16)(span * 4);
+                gEventTimer->background.b.frameW = (s16)(span * 4);
             }
         } else {
-            D_800DB5D0->background.b.frameW = 0;
+            gEventTimer->background.b.frameW = 0;
         }
     }
 
-    if (!(D_800DB5D0->flags & 0x10)) {
-        guS2DInitBg(&D_800DB5D0->background);
+    if (!(gEventTimer->flags & 0x10)) {
+        guS2DInitBg(&gEventTimer->background);
     }
 }

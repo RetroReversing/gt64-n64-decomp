@@ -1,0 +1,39 @@
+typedef struct { f32 v[16]; } Tbl801C1694;
+extern Tbl801C1694 D_801C1694;
+extern s32 D_801C1670[];
+extern u16 D_800E8868;
+extern f64 D_801CB088;
+extern s32 D_8015FC4C[];
+extern u16 D_800E885A[];
+extern s16 D_8015FC3A;
+extern u16 gEventPhase;
+extern f32 D_800919D8[];
+extern f32 D_80091A48[];
+extern s32 D_800E8830;
+u32 guRandom(void);
+
+/* Fills the seven event timer slots with random values, each scaled from a base
+ * value by a table factor; the last set of rows uses an extra scale. */
+void randomizeEventTimers(void) {
+    Tbl801C1694 factors = D_801C1694;
+    s32 base = D_801C1670[D_800E8868];
+    f64 bonusScale = D_801CB088;
+    f32 baseF = base;
+    s32 i;
+    f32 factor;
+    s32 roll;
+
+    for (i = 0; i < 7; i++) {
+        roll = guRandom() + D_800E8830;
+        factor = D_800919D8[D_800E885A[i] - 1];
+        factor *= D_80091A48[D_8015FC3A];
+        if (gEventPhase != 7) {
+            factor *= factors.v[roll & 0xF];
+        } else {
+            factor *= factors.v[roll & 7];
+            factor *= bonusScale;
+        }
+        roll %= 1000;
+        D_8015FC4C[i] = (s32) (baseF * (1.0 - factor)) + base + roll;
+    }
+}

@@ -1,0 +1,13 @@
+extern u8 *gEventTimer;
+extern u8 *gTimerTarget;
+void func_8000DEA8(s32);
+void func_8000BFFC(void);
+
+void func_801AA3D8(void) {
+    gTimerTarget = *(u8 **)(gEventTimer + 0xC);
+    *(f64 *)(gEventTimer + 0x40) = *(f64 *)(gTimerTarget + 0x40);
+    *(f64 *)(gEventTimer + 0x48) = *(f64 *)(gTimerTarget + 0x50) + *(f64 *)(gTimerTarget + 0x48) - 8.0;
+    gEventTimer[0x83] = (*(u8 **)(gTimerTarget + 0xC))[0x83];
+    func_8000DEA8(1);
+    func_8000BFFC();
+}

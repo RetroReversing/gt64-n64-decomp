@@ -1,0 +1,32 @@
+extern u8 *gEventTimer;
+extern s32 D_8015FD38;
+extern s16 D_8015FD4C;
+extern u16 gTextLanguage;
+extern u8 D_801CAE80[];
+extern u8 D_801CAE88[];
+extern u8 D_801CAE98[];
+extern u8 D_801CAEA4[];
+extern u8 D_801CAEB8[];
+extern u8 D_801CAEC0[];
+void func_801B8678(void);
+void formatRaceTime(s32, void *);
+void sprintf();
+
+void func_801B8560(void) {
+    formatRaceTime(D_8015FD38, gEventTimer + 0x120);
+    switch (gTextLanguage) {
+    case 0:
+        sprintf(gEventTimer + 0x130, D_801CAE80, D_8015FD4C + 1);
+        sprintf(gEventTimer + 0x160, D_801CAE88);
+        break;
+    case 1:
+        sprintf(gEventTimer + 0x130, D_801CAE98, D_8015FD4C + 1);
+        sprintf(gEventTimer + 0x160, D_801CAEA4);
+        break;
+    case 2:
+        sprintf(gEventTimer + 0x130, D_801CAEB8, D_8015FD4C + 1);
+        sprintf(gEventTimer + 0x160, D_801CAEC0);
+        break;
+    }
+    *(void (**)(void))gEventTimer = func_801B8678;
+}

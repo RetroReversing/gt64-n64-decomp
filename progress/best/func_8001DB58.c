@@ -43,15 +43,15 @@ typedef struct TargetOut {
 } TargetOut;
 
 typedef union { s32 m[4][4]; long long align; } Mtx;
-void func_8004CAE4(Mtx *, f32, f32, f32, f32);
-f32 func_8004FD40(f32);
-f32 func_8004FF00(f32);
+void guRotate(Mtx *, f32, f32, f32, f32);
+f32 sinRadians(f32);
+f32 cosRadians(f32);
 f32 func_8000C25C(f64, f64);
 f32 func_80050070(f32);
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 
 extern TrackInfo *D_80162754;
-extern CarState *D_800DB5D0;
+extern CarState *gEventTimer;
 
 u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
     TrackSeg *seg;
@@ -86,7 +86,7 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             } else {
                 scale = 1.0f;
             }
-            func_8004CAE4(&mtx, angle, 0.0f, 1.0f, 0.0f);
+            guRotate(&mtx, angle, 0.0f, 1.0f, 0.0f);
             guMtxXFML(&mtx, 32, seg->y, scale, &rx, &ry, &rz);
             arg1->px = seg->x * 2 + rx;
             arg1->pz = seg->z * 2 + rz;
@@ -125,8 +125,8 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             f32 w = ext->unkC;
             if (w != 0.0f) {
                 f32 a = (func_8000C25C(sdx, sdz) / 180.0f) * 3.141592653589793;
-                px += (s32)(func_8004FD40(a) * w);
-                pz += (s32)(func_8004FF00(a) * w);
+                px += (s32)(sinRadians(a) * w);
+                pz += (s32)(cosRadians(a) * w);
             }
             if (((px <= x1 && x2 <= px) || (x1 <= px && px <= x2)) &&
                 ((pz <= z1 && z2 <= pz) || (z1 <= pz && pz <= z2))) {
@@ -147,9 +147,9 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             lx = arg0->x;
             lz = arg0->z;
             ly = arg0->y + ext->y_off;
-            D_800DB5D0->x = arg1->px;
-            D_800DB5D0->z = arg1->pz;
-            D_800DB5D0->y = arg1->py;
+            gEventTimer->x = arg1->px;
+            gEventTimer->z = arg1->pz;
+            gEventTimer->y = arg1->py;
             break;
         }
         case 3: {
@@ -181,19 +181,19 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
                 angRad = (angDeg / 180.0f) * 3.141592653589793;
             } else {
                 f32 a1 = ((f32)ext->unkC / 180.0f) * 3.141592653589793;
-                f32 dx1 = (func_8004FD40(a1) * rad + seg->x * 2) - lx;
-                f32 dz1 = (func_8004FF00(a1) * rad + seg->z * 2) - lz;
+                f32 dx1 = (sinRadians(a1) * rad + seg->x * 2) - lx;
+                f32 dz1 = (cosRadians(a1) * rad + seg->z * 2) - lz;
                 f32 a2 = ((f32)end / 180.0f) * 3.141592653589793;
-                f32 dx2 = (func_8004FD40(a2) * rad + seg->x * 2) - lx;
-                f32 dz2 = (func_8004FF00(a2) * rad + seg->z * 2) - lz;
+                f32 dx2 = (sinRadians(a2) * rad + seg->x * 2) - lx;
+                f32 dz2 = (cosRadians(a2) * rad + seg->z * 2) - lz;
                 if (dx1 * dx1 + dz1 * dz1 <= dx2 * dx2 + dz2 * dz2) {
                     angRad = ((f32)ext->unkC / 180.0f) * 3.141592653589793;
                 } else {
                     angRad = a2;
                 }
             }
-            arg1->px = func_8004FD40(angRad) * rad + seg->x * 2;
-            arg1->pz = func_8004FF00(angRad) * rad + seg->z * 2;
+            arg1->px = sinRadians(angRad) * rad + seg->x * 2;
+            arg1->pz = cosRadians(angRad) * rad + seg->z * 2;
             arg1->py = seg->y + arg0->y;
             break;
         }

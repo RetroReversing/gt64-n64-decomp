@@ -23,9 +23,9 @@ typedef struct {
 
 extern MenuTemplates D_801C136C;
 extern MenuEntry D_8015FD98[];
-extern MenuState *D_800DB5D0;
+extern MenuState *gEventTimer;
 extern u16 D_800E8868;
-void func_801B1E08(void);
+void updateEventTimerMenu(void);
 
 void func_801B2470(void) {
     MenuTemplates templates;
@@ -36,32 +36,32 @@ void func_801B2470(void) {
     u16 value_b1;
 
     templates = D_801C136C;
-    state = D_800DB5D0;
+    state = gEventTimer;
     entry = &D_8015FD98[state->activeEntry];
     entry->values[3] = 0;
     state->base = 0;
 
     end = (u16 *)((u8 *)templates.values + D_800E8868 * 0xA);
     value = end[-5];
-    state = D_800DB5D0;
+    state = gEventTimer;
     state->templateValues[0] = entry->values[4] = value;
     value_b1 = end[-4];
-    state = D_800DB5D0;
+    state = gEventTimer;
     state->templateValues[1] = entry->values[5] = value_b1;
     value = end[-3];
-    state = D_800DB5D0;
+    state = gEventTimer;
     state->templateValues[2] = entry->values[6] = value;
     value = end[-2];
-    state = D_800DB5D0;
+    state = gEventTimer;
     state->templateValues[3] = entry->values[7] = value;
     value = *--end;
-    state = D_800DB5D0;
+    state = gEventTimer;
     state->templateValues[4] = entry->values[8] = value;
-    state = D_800DB5D0;
+    state = gEventTimer;
     entry->values[9] = 0;
     state->tail = 0;
-    state = D_800DB5D0;
+    state = gEventTimer;
     state->command = 1;
-    state = D_800DB5D0;
-    state->callback = func_801B1E08;
+    state = gEventTimer;
+    state->callback = updateEventTimerMenu;
 }

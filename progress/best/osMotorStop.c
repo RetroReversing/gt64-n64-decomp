@@ -3,8 +3,8 @@
 typedef struct { u8 b[40]; } PifBuf;
 
 s32 __osSiRawStartDma();
-s32 func_80054290();
-s32 func_800542D4();
+s32 pfsLockMesgQueue();
+s32 pfsUnlockMesgQueue();
 s32 osRecvMesg();
 extern s8 __osContLastCmd;
 extern char __osPfsPifRam[];
@@ -17,7 +17,7 @@ s32 osMotorStop(void *arg0) {
     PifBuf buf;
 
     p = __osPfsPifRam;
-    func_80054290();
+    pfsLockMesgQueue();
     __osContLastCmd = 3;
     __osSiRawStartDma(1, (((s32 *)arg0)[2] << 6) + D_8019FB90);
     osRecvMesg(((s32 *)arg0)[1], 0, 1);
@@ -33,7 +33,7 @@ s32 osMotorStop(void *arg0) {
     if (ret == 0 && buf.b[38] != 0) {
         ret = 4;
     }
-    func_800542D4();
-func_800542D4();
+    pfsUnlockMesgQueue();
+pfsUnlockMesgQueue();
     return ret;
 }

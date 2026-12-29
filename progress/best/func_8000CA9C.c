@@ -29,9 +29,9 @@ extern u16 D_8013F624[];
 extern TextEntry D_8013F628[][256];
 extern TextSprite D_8008E180[];
 extern TextSprite *D_8013F620;
-extern RenderCommand *D_8015F22C;
+extern RenderCommand *gfxCursor;
 extern s16 D_8015FC0C;
-extern s16 D_8015FC24;
+extern s16 fadeState;
 extern RenderCommand D_67910[];
 extern RenderCommand D_679A0[];
 
@@ -45,28 +45,28 @@ void func_8004FA80(TextSprite *, u8, u8, u8, u8);
 void spScale(TextSprite *, f32, f32);
 RenderCommand *spDraw(TextSprite *);
 void func_8000D184(void);
-void func_8000D638(void);
-void func_80008734(void *, s32, s32, s32, s32);
+void emitScreenFade(void);
+void submitGfxTask(void *, s32, s32, s32, s32);
 
 void func_8000CA9C(VideoTask *task) {
     s32 count = D_8013F624[D_8011A595];
     RenderCommand *packet;
 
-    if (count != 0 || D_8015FC0C != 0 || D_8015FC24 != 0) {
-        D_8015F22C = task->commands;
-        packet = D_8015F22C++;
+    if (count != 0 || D_8015FC0C != 0 || fadeState != 0) {
+        gfxCursor = task->commands;
+        packet = gfxCursor++;
         packet->word0 = 0xBC000006;
         packet->word1 = 0;
 
-        packet = D_8015F22C++;
+        packet = gfxCursor++;
         packet->word1 = (u32)D_679A0;
         packet->word0 = 0x06000000;
 
-        packet = D_8015F22C++;
+        packet = gfxCursor++;
         packet->word1 = (u32)D_67910;
         packet->word0 = 0x06000000;
 
-        packet = D_8015F22C++;
+        packet = gfxCursor++;
         packet->word0 = 0xB6000000;
         packet->word1 = 0x33205;
 
@@ -78,7 +78,7 @@ void func_8000CA9C(VideoTask *task) {
             sprite = D_8013F620 = &D_8008E180[bank];
             entry = D_8013F628[bank];
             sprite->cursor = sprite->displayList;
-            spResetRenderState(&D_8015F22C);
+            spResetRenderState(&gfxCursor);
             func_8004FA60(D_8013F620, 1);
             func_8004FA1C(0x10, 0x130, 0x10, 0xE0);
 
@@ -92,31 +92,31 @@ void func_8000CA9C(VideoTask *task) {
                 func_8004FA80(D_8013F620, intensity, intensity, intensity, 0xFF);
                 spScale(D_8013F620, 1.0f, 1.0f);
                 listAddress = (u32)spDraw(D_8013F620) + 0x80000000u;
-                packet = D_8015F22C++;
+                packet = gfxCursor++;
                 packet->word1 = listAddress;
                 packet->word0 = 0x06000000;
                 count--;
                 entry++;
             }
-            emitSpriteRenderState(&D_8015F22C);
-            D_8015F22C--;
+            emitSpriteRenderState(&gfxCursor);
+            gfxCursor--;
         }
 
         if (D_8015FC0C != 0) {
             func_8000D184();
         }
-        if (D_8015FC24 != 0) {
-            func_8000D638();
+        if (fadeState != 0) {
+            emitScreenFade();
         }
-        packet = D_8015F22C++;
+        packet = gfxCursor++;
         packet->word1 = 0;
         packet->word0 = 0xE9000000;
 
-        packet = D_8015F22C++;
+        packet = gfxCursor++;
         packet->word1 = 0;
         packet->word0 = 0xB8000000;
 
-        count = (D_8015F22C - task->commands) * sizeof(RenderCommand);
+        count = (gfxCursor - task->commands) * sizeof(RenderCommand);
     }
-    func_80008734(task, (s32)task->commands, count, 6, (s32)0xC0000000u);
+    submitGfxTask(task, (s32)task->commands, count, 6, (s32)0xC0000000u);
 }

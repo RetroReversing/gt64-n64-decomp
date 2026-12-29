@@ -1,0 +1,74 @@
+typedef struct BackgroundImage {
+    u16 width;
+    u16 height;
+} BackgroundImage;
+
+typedef struct BackgroundSettings {
+    u8 pad00[0x50];
+    u32 descriptor;
+} BackgroundSettings;
+
+typedef struct BackgroundChild {
+    u8 pad00[0x22];
+    u16 index;
+    u8 pad24[0xFC];
+    BackgroundSettings *settings;
+    f32 scale;
+    f32 height;
+} BackgroundChild;
+
+typedef struct BackgroundState {
+    void (*next)(void);
+    u8 pad04[8];
+    BackgroundChild *child;
+    u8 pad10[0xC];
+    s32 timer;
+    u8 pad20[2];
+    u16 index;
+    u8 pad24[2];
+    char name[0x1A];
+    f64 x;
+    f64 y;
+    f64 height;
+    f32 scale;
+    u8 pad5C[0x24];
+    u16 mode;
+    u8 flags;
+    u8 palette;
+    u32 descriptor;
+    BackgroundImage *image;
+} BackgroundState;
+
+extern BackgroundState *gEventTimer;
+extern BackgroundChild *gTimerTarget;
+extern u16 D_800E8868;
+extern BackgroundImage *D_8008F760[];
+extern const char D_800AAB70[];
+
+int sprintf(char *, const char *, ...);
+void setupEventBackgroundWithRefresh(void);
+void func_800246B4(void);
+
+void func_800247FC(void) {
+    s32 index;
+    BackgroundSettings *settings;
+
+    sprintf(gEventTimer->name, D_800AAB70);
+    gTimerTarget = gEventTimer->child;
+    gEventTimer->index = gTimerTarget->index;
+    gEventTimer->x = 0.0;
+    gEventTimer->y = 0.0;
+    gEventTimer->height = gTimerTarget->height;
+    gEventTimer->scale = gTimerTarget->scale;
+    gEventTimer->mode = 0;
+    gEventTimer->flags = 0x90;
+    gEventTimer->palette = 0xE;
+    settings = gTimerTarget->settings;
+    gEventTimer->descriptor = settings->descriptor;
+    index = D_800E8868 - 1;
+    gEventTimer->image = D_8008F760[index >> 1];
+    setupEventBackgroundWithRefresh();
+    gEventTimer->flags |= 1;
+    gEventTimer->next = func_800246B4;
+    gEventTimer->timer = 0x7530;
+}

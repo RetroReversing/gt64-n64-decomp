@@ -1,0 +1,8 @@
+extern void *gEventTimer;
+void func_800017B4(s32, s32);
+extern void func_801AE3E0(void);
+
+void func_801AE3A8(void) {
+    func_800017B4(0x4010, 0x47FF);
+    *(void **)gEventTimer = func_801AE3E0;
+}

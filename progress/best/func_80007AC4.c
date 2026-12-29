@@ -15,7 +15,6 @@ extern Sched D_800DB250;
 extern u8 D_800DB28C[];
 extern u8 D_800DB2FC[];
 extern u8 D_800DB334[];
-extern GfxTask *D_80066910;
 
 void osSpTaskStartGo(s32);
 void osSpTaskYield(void);
@@ -26,8 +25,9 @@ s32 osSpTaskLoad(s32);
 s32 osWritebackDCacheAll(void);
 
 void func_80007AC4(void) {
+    static GfxTask *D_80066910;
     void *msg = NULL;
-    s32 yielded;
+    u16 yielded;
     u8 *other;
 
     while (1) {
@@ -56,7 +56,7 @@ void func_80007AC4(void) {
             osSpTaskLoad((s32)(other + 0x28));
             osSpTaskStartGo((s32)(other + 0x28));
         }
-        if (yielded == 2) {
+        else if (yielded == 2) {
             osSendMesg(D_800DB28C, &msg, 1);
         }
         osSendMesg(D_80066910->msgQ, D_80066910->msg, 1);

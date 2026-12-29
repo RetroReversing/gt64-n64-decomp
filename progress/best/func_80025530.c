@@ -21,8 +21,8 @@ extern f32 m2c_fbits;
 void func_8000BF00();
 void func_8004C7E4(s32, f32, f32, f32); /* matched callee */
 void func_8004CD4C(s32, f32, f32, f32); /* matched callee */
-s32 func_80001A24();
-s32 func_80009000();
+s32 dmaRomChunk();
+s32 registerGfxSeg();
 s32 func_800253B4();
 s32 guMtxCatL();
 s32 guTranslate();
@@ -76,8 +76,8 @@ s32 func_80025530(void) {
     D_80161F60 = M2C_FIELD(temp_v0, u16 *, 0x10);
     D_80161F5C = M2C_FIELD(temp_v0, s32 *, 0xC);
     D_80161F64 = M2C_FIELD(temp_v0, s32 *, 0);
-    func_80009000(0xA, D_800E883C);
-    D_800E883C = func_80001A24(M2C_FIELD((*(void * *) &D_800E883C), s32 *, 0), D_800E883C, M2C_FIELD((*(void * *) &D_800E883C), s32 *, 4));
+    registerGfxSeg(0xA, D_800E883C);
+    D_800E883C = dmaRomChunk(M2C_FIELD((*(void * *) &D_800E883C), s32 *, 0), D_800E883C, M2C_FIELD((*(void * *) &D_800E883C), s32 *, 4));
     temp_lo = D_800E8840 * (D_8016266A + D_8016266A + 1);
     var_s0 = 0;
     if (temp_lo != 0) {

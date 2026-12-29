@@ -86,7 +86,7 @@ void func_8003F110(ObjArg0 *arg0, Item48 *arg1, s16 arg2, s16 arg3) {
                         item->unk0C = arg0->sub->items[j].unk0C;
                         item->unk10 = arg0->sub->items[j].unk10;
                         item->unk14 = arg0->sub->items[j].unk14;
-                        *(s16 *)((u8 *)&D_80094CE0 + (((u32)(*(s32 *)arg1 * 8) >> 28) * 2)) = ((u32)(*(u16 *)((u8 *)&arg0->sub->items[j] + 2))) >> 12;
+                        *(s16 *)((u8 *)&D_80094CE0 + (((u32)(*(s32 *)arg1 * 8) >> 28) * 2)) = arg0->sub->items[j].f3;
                         break;
                     }
                 }

@@ -1,0 +1,10 @@
+void func_801A5D9C(void);
+void func_801A6160(void);
+extern void *gEventTimer;
+void func_8000D104(s32, s32, s32, s32);
+
+void func_801A6118(void) {
+    func_801A5D9C();
+    func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
+    *(void **)gEventTimer = (void *)func_801A6160;
+}

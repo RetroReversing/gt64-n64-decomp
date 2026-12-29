@@ -19,38 +19,38 @@ typedef struct {
     s16 m14A;               /* 0x14A */
 } MenuState;
 
-extern MenuState *D_800DB5D0;
+extern MenuState *gEventTimer;
 
 void func_801A2668(s16 *, u8, u8);
-s32 func_801A27B8(s32);
+s32 pollEventMenuInput(s32);
 void func_801B448C(void);
 void func_801B4778(void);
 
 void func_801B437C(void) {
-    SubState *sub = &D_800DB5D0->sub;
+    SubState *sub = &gEventTimer->sub;
     s32 res;
 
-    func_801A2668(&D_800DB5D0->m146, 1, sub->u.b.flag);
-    if (D_800DB5D0->m146 == 0) {
-        D_800DB5D0->m148 = 9;
-    } else if (D_800DB5D0->m146 == 1) {
-        D_800DB5D0->m148 = 0xA;
+    func_801A2668(&gEventTimer->m146, 1, sub->u.b.flag);
+    if (gEventTimer->m146 == 0) {
+        gEventTimer->m148 = 9;
+    } else if (gEventTimer->m146 == 1) {
+        gEventTimer->m148 = 0xA;
     }
-    res = func_801A27B8(sub->u.idx);
+    res = pollEventMenuInput(sub->u.idx);
     if (res > 0) {
-        if (D_800DB5D0->m148 == 9) {
-            D_800DB5D0->m14A = 0;
-            D_800DB5D0->next = func_801B448C;
+        if (gEventTimer->m148 == 9) {
+            gEventTimer->m14A = 0;
+            gEventTimer->next = func_801B448C;
         }
-        if (D_800DB5D0->m148 == 0xA) {
-            D_800DB5D0->next = func_801B4778;
+        if (gEventTimer->m148 == 0xA) {
+            gEventTimer->next = func_801B4778;
         }
     } else if (res < 0) {
-        if (D_800DB5D0->m148 == 0xA) {
-            D_800DB5D0->next = func_801B4778;
+        if (gEventTimer->m148 == 0xA) {
+            gEventTimer->next = func_801B4778;
         } else {
-            D_800DB5D0->m146 = 1;
-            D_800DB5D0->m148 = 0xA;
+            gEventTimer->m146 = 1;
+            gEventTimer->m148 = 0xA;
         }
     }
 }

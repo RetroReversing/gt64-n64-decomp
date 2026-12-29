@@ -53,13 +53,13 @@ typedef struct CameraOutput {
 extern CameraOutput *D_80110920[];
 extern CameraOutput D_801100D0[];
 extern CameraOutput D_80110808;
-extern u8 D_8011A594;
+extern u8 eventTimerBankIndex;
 extern f64 D_800AA648;
 extern f64 D_800AA650;
 
 void guPerspective(Mtx *, u16 *, f32, f32, f32, f32, f32);
 void guLookAt(Mtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-void func_8004CAE4(Mtx *, f32, f32, f32, f32);
+void guRotate(Mtx *, f32, f32, f32, f32);
 f32 func_8000C25C(f64, f64);
 
 CameraOutput *func_8000B8F0(CameraConfig *config) {
@@ -68,11 +68,11 @@ CameraOutput *func_8000B8F0(CameraConfig *config) {
     f64 dx;
     f64 dz;
 
-    camera = D_80110920[D_8011A594];
+    camera = D_80110920[eventTimerBankIndex];
     next = (u32)camera + sizeof(*camera);
-    D_80110920[D_8011A594] = (CameraOutput *)next;
+    D_80110920[eventTimerBankIndex] = (CameraOutput *)next;
     if ((u32)&D_80110808 < next) {
-        D_80110920[D_8011A594] = D_801100D0;
+        D_80110920[eventTimerBankIndex] = D_801100D0;
     }
 
     guPerspective(&camera->perspective, &camera->normalize, config->field_of_view,
@@ -81,7 +81,7 @@ CameraOutput *func_8000B8F0(CameraConfig *config) {
              (f32)(config->target_x - config->eye_x),
              (f32)(config->target_y - config->eye_y),
              (f32)(config->target_z - config->eye_z), 0.0f, 1.0f, 0.0f);
-    func_8004CAE4(&camera->rotation, config->rotation, 0.0f, 0.0f, 1.0f);
+    guRotate(&camera->rotation, config->rotation, 0.0f, 0.0f, 1.0f);
 
     camera->index = config->index;
     camera->word4C = config->word4C;

@@ -1,0 +1,56 @@
+typedef struct LabelEntry {
+    u8 prefix[4];
+    char name[12];
+} LabelEntry;
+
+typedef struct DisplayState {
+    void (*next)(void);
+    u8 pad04[8];
+    struct DisplayState *child;
+    u8 pad10[0xC];
+    s32 timer;
+    u8 pad20[0x104];
+    f32 scale;
+    u8 pad128[4];
+    f32 y;
+    u8 pad130[0x1C];
+    LabelEntry *labels;
+    s16 selection;
+} DisplayState;
+
+extern DisplayState *gEventTimer;
+extern DisplayState *gTimerTarget;
+extern s16 gEventType;
+extern u16 D_800E884E;
+extern s16 gRaceLapCount;
+
+void queueTextDraw(const char *, s32, s32, u16, s16);
+s16 sfxStart(s16, s16, s16);
+void eventTimerFree(void);
+
+void eventTimerLabelUpdate(void) {
+    s32 offset;
+    LabelEntry *entry;
+
+    if (!(gEventTimer->timer & 0x10)) {
+        gTimerTarget = gEventTimer->child;
+        if ((f64)gTimerTarget->scale == 1.0) {
+            offset = 0x68;
+        } else {
+            offset = 0x48;
+        }
+        entry = gTimerTarget->selection + gTimerTarget->labels - 1;
+        if (gEventType == 1 && D_800E884E == 3 && gTimerTarget->selection == gRaceLapCount) {
+            queueTextDraw(entry->name, 0x78, (s32)((gTimerTarget->y + (f32)offset) + 24.0f), 7, 6);
+        } else {
+            queueTextDraw(entry->name, 0x78, (s32)(gTimerTarget->y + (f32)offset), 7, 6);
+        }
+    }
+    if (!(gEventTimer->timer & 0x1F)) {
+        sfxStart(4, 0x1F, 0x80);
+    }
+    gEventTimer->timer = gEventTimer->timer + 1;
+    if (gEventTimer->timer >= 0x60) {
+        gEventTimer->next = eventTimerFree;
+    }
+}

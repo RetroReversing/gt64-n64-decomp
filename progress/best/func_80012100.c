@@ -40,58 +40,60 @@ typedef struct {
     s32 ptr;
 } Ctl;
 extern s16 D_8008E7D0[];
-extern State *D_800DB5D0;
+extern State *gEventTimer;
 extern s8 D_800E8837;
-extern s16 D_800E884C;
+extern s16 gEventType;
 extern u16 D_800E8868;
 extern u16 D_800E886E;
-extern s16 D_8015FC68;
+extern s16 carRanks[8];
 extern s16 D_8015FD18;
-extern u16 D_8015FD1C;
+extern u16 gEventTimerFlags;
 extern u8 D_80160850;
 extern s16 D_80160852;
 void func_80025E44(s32 arg0);
 s32 func_800422F8(s16 arg0);
 M2C_UNK func_800015C0(); /* extern */
-M2C_UNK func_80011964(s32, State **);               /* extern */
+void func_80011964(s32);               /* extern */
 u32 func_80025530();                                /* extern */
 M2C_UNK func_800421E4(M2C_UNK);                     /* extern */
 M2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008E8F0;
 extern M2C_UNK D_8008EBB4;
 extern M2C_UNK D_8008EBEC;
-extern M2C_UNK D_800AAB90;
+extern f64 D_800AAB90;
+typedef struct { s16 a; u8 pad[6]; f64 d; } Entry16;
+typedef struct { s32 a, b, c, d; } Quad;
 extern s8 D_800E8838;
 extern M2C_UNK *D_800E8844;
 extern s32 D_800E8848;
 extern u16 D_800E884E;
 extern M2C_UNK D_800F1450;
-extern s16 D_8015FC30;
+extern s16 gTimerCompletedMask;
 extern s16 D_8015FC32;
 extern s16 D_8015FC36;
 extern s16 D_8015FC3C;
-extern M2C_UNK D_8015FC48;
-extern M2C_UNK D_8015FC78;
+extern s32 carTimes[8];
+extern s16 D_8015FC78[];
 extern s16 D_8015FD1E;
 extern s32 D_8015FD24;
 extern s16 D_8015FD48;
 extern s16 D_8015FD4A;
 extern s16 D_8015FD4C;
-extern s16 D_8015FD60;
+extern s16 gRaceStage;
 extern s16 D_8015FD62;
-extern M2C_UNK D_801601F8;
-extern M2C_UNK D_80160318;
+extern Quad gSplitHistory[18];
+extern Quad D_80160318[18];
 extern s8 D_80160851;
-extern M2C_UNK D_80160858;
+extern Entry16 D_80160858[8];
 extern s8 D_801608D8;
-extern M2C_UNK D_801608E0;
+extern s32 gEventTimers[8];
 extern s16 D_80160912;
 extern s16 D_80160914;
 extern s32 D_80160918;
-extern M2C_UNK D_80160920;
-extern M2C_UNK D_80160930;
+extern u8 D_80160920[8][2];
+extern u8 D_80160930[];
 extern M2C_UNK D_8035F800;
-extern M2C_UNK func_800119B4;
+extern M2C_UNK updateEventTimerPhase;
 extern M2C_UNK func_80012A40;
 extern M2C_UNK func_80012DF4;
 extern M2C_UNK func_80012F18;
@@ -111,99 +113,92 @@ extern M2C_UNK func_8002CFC0;
 extern M2C_UNK func_8002D014;
 extern M2C_UNK func_8002D068;
 extern M2C_UNK func_8002D0BC;
-extern M2C_UNK func_80032C04;
+extern M2C_UNK updateEventTimers;
 
 void func_80012100(void) {
     u32 sp18;
-    M2C_UNK *var_a0;
-    M2C_UNK *var_a1;
-    M2C_UNK *var_v0_2;
-    M2C_UNK *var_v1;
-    M2C_UNK *var_v1_2;
-    M2C_UNK *var_v1_3;
-    s16 *var_v0_3;
-    s32 var_v0;
 
-    sprintf(&D_800DB5D0->pad2[2], "GAME PROS");
-    D_8015FC30 = 0;
-    D_800DB5D0->pad2[0xFC] = 0;
-    D_800DB5D0->pad2[0xFD] = 0;
-    D_800DB5D0->pad2[0xFE] = 0;
-    D_800DB5D0->pad2[0xFF] = 0;
-    M2C_FIELD(D_800DB5D0, s16 *, 0x124) = 0;
+    sprintf(&gEventTimer->pad2[2], "GAME PROS");
+    gTimerCompletedMask = 0;
+    gEventTimer->pad2[0xFC] = 0;
+    gEventTimer->pad2[0xFD] = 0;
+    gEventTimer->pad2[0xFE] = 0;
+    gEventTimer->pad2[0xFF] = 0;
+    M2C_FIELD(gEventTimer, s16 *, 0x124) = 0;
     M2C_FIELD(&D_800F1450, s16 *, 0) = 0;
     M2C_FIELD(&D_800F1450, s16 *, 2) = 0;
     D_8015FC36 = 0;
     D_8015FC3C = 0;
     D_8015FD1E = 0;
     D_8015FD24 = 0x07FFFFFF;
-    if (D_800E884C < 8) {
+    if (gEventType < 8) {
         D_8015FD48 = -1;
         D_8015FD4A = D_8015FD48;
         D_8015FD4C = D_8015FD4A;
-        D_8015FD1C = 0;
+        gEventTimerFlags = 0;
     }
 
 
-*(s16 *) &D_8015FD60 = 0;
-    func_80011964((s32) (D_800E8868 - 1) >> 1, &D_800DB5D0);
+    {
+        s32 n = D_800E8868;
+        gRaceStage = 0;
+        D_8015FD62 = 0;
+        func_80011964((n - 1) >> 1);
+    }
     if (D_800E886E != 0x1234) {
         D_80160918 = *(M2C_UNK *)((s8 *)&D_8008EBB4 + (D_800E8868 * 4));
-    }
- else {
+    } else {
         D_80160918 = *(M2C_UNK *)((s8 *)&D_8008EBEC + (D_800E8868 * 4));
     }
-    var_a1 = &D_80160920;
-
-    do {
-        var_v1 = var_a1;
-loop_7:
-        var_v0 += 1;
-        var_v1 = (M2C_UNK *)((s8 *)var_v1 + 1);
-        M2C_FIELD(var_v1, s8 *, -1) = 0xFF;
-        if (var_v0 != 2) {
-            goto loop_7;
+    {
+        s32 i, j;
+        for (i = 0; i < 8; i++) {
+            for (j = 0; j < 2; j++) {
+                D_80160920[i][j] = 0xFF;
+            }
         }
-        var_a1 = (M2C_UNK *)((s8 *)var_a1 + 2);
-        var_v0 = 0;
-    } while ((u32) var_a1 < (u32) &D_80160930);
-    var_v0_2 = &D_80160858;
-    do {
-*(s16 *) ((u8 *) var_v0_3 + -0x10) = 0;
-
-
-
-
-    } while ((u32) var_v0_2 < (u32) &D_801608D8);
-    var_v0_3 = &D_8015FC68;
-    var_a0 = &D_8015FC48;
-    var_v1_2 = &D_801608E0;
-    do {
-        var_v0_3 += 1;
-        var_v1_2 += 1;
-        var_a0 += 1;
-
-
-        M2C_FIELD(var_v0_3, s16 *, -2) = -1;
-    } while ((u32) var_v0_3 < (u32) &D_8015FC78);
+        {
+            Entry16 *p858 = D_80160858;
+            do {
+                p858->a = 0;
+                p858->d = 2147483647.0;
+                p858++;
+            } while (p858 < D_80160858 + 8);
+        }
+        {
+            s32 *p8e0 = gEventTimers;
+            s32 *pc48 = carTimes;
+            s16 *pc68 = carRanks;
+            do {
+                *p8e0++ = 0;
+                *pc48++ = 0;
+                *pc68++ = -1;
+            } while (pc68 < D_8015FC78);
+        }
+    }
     M2C_FIELD(&D_8015FD18, s16 *, 0) = 0;
     M2C_FIELD(&D_8015FD18, s16 *, 2) = 0;
     func_80025E44(D_800E8868 - 1);
     D_8015FC32 = 0;
     sp18 = func_80025530();
-
-    var_v1_3 = &D_801601F8;
-    do {
-
-
-
-
-
-
-
-
-
-    } while (var_v1_3 != &D_80160318);
+    D_80160852 = 0;
+    {
+        s32 i;
+        {
+            Quad *p = gSplitHistory;
+            do {
+                p->b = 0;
+                (p + 18)->b = 0;
+                p->c = 0;
+                (p + 18)->c = 0;
+                p->d = 0;
+                (p + 18)->d = 0;
+                p->a = 0;
+                (p + 18)->a = 0;
+                p++;
+            } while (p < D_80160318);
+        }
+    }
     if (D_800E886E != 0x1234) {
         D_80160912 = 2;
         D_80160914 = 1;
@@ -214,16 +209,16 @@ loop_7:
     }
     *D_8008E7D0 = 1;
     D_800E8838 = 0;
-    switch (D_800E884C) {
+    switch (gEventType) {
     case 1:
-        func_800015C0(&func_800119B4, 0x1001, 0);
+        func_800015C0(&updateEventTimerPhase, 0x1001, 0);
         if ((D_800E884E == 2) || (D_800E884E == 4) || (D_800E884E == 1)) {
-            func_800015C0(&func_80012DF4, 0x1010, 1, 2);
-            func_800015C0(&func_80032C04, 0x101F, 1);
+            func_800015C0(&func_80012DF4, 0x1010, 1);
+            func_800015C0(&updateEventTimers, 0x101F, 1);
         }
  else {
-            D_8015FC30 = -0x8000;
-            func_800015C0(&func_80012DF4, 0x1010, 1, 2);
+            gTimerCompletedMask = -0x8000;
+            func_800015C0(&func_80012DF4, 0x1010, 1);
             func_800015C0(&func_8002CEC4, 0x1011, 1);
             func_800015C0(&func_8002CF18, 0x1012, 1);
             func_800015C0(&func_8002CF6C, 0x1013, 1);
@@ -233,21 +228,21 @@ loop_7:
             func_800015C0(&func_8002D0BC, 0x1017, 1);
             D_801608D8 = 8;
             func_800015C0(&func_80029474, 0x101E, 1);
-            func_800015C0(&func_80032C04, 0x101F, 1);
+            func_800015C0(&updateEventTimers, 0x101F, 1);
             func_800015C0(&func_800230AC, 0x1100, 1);
         }
         D_800E8838 = 1;
-        D_800DB5D0->pad2[0xFC] |= 1;
+        gEventTimer->pad2[0xFC] |= 1;
         break;
     case 4:
-        func_800015C0(&func_800119B4, 0x1001, 0);
+        func_800015C0(&updateEventTimerPhase, 0x1001, 0);
         func_800015C0(&func_80012F18, 0x1010, 1);
         func_800015C0(&func_80013014, 0x1011, 1);
         func_800015C0(&func_800244E8, 0x1FFF, 1);
         D_800E8838 = 3;
-        D_800DB5D0->pad2[0xFC] |= 3;
+        gEventTimer->pad2[0xFC] |= 3;
         D_801608D8 = 2;
-        func_800015C0(&func_80032C04, 0x101F, 1);
+        func_800015C0(&updateEventTimers, 0x101F, 1);
         if ((u32) &D_8035F800 >= sp18) {
             D_800E8844 = &D_8035F800;
             D_800E8848 = 0xC000;
@@ -257,13 +252,13 @@ loop_7:
         }
         break;
     case 5:
-        func_800015C0(&func_800119B4, 0x1001, 0);
+        func_800015C0(&updateEventTimerPhase, 0x1001, 0);
         func_800015C0(&func_80012DF4, 0x1010, 1);
         func_800015C0(&func_8002CE50, 0x1011, 1);
         D_800E8838 = 1;
-        D_800DB5D0->pad2[0xFC] |= 1;
+        gEventTimer->pad2[0xFC] |= 1;
         D_801608D8 = 2;
-        func_800015C0(&func_80032C04, 0x101F, 1);
+        func_800015C0(&updateEventTimers, 0x101F, 1);
         if ((u32) &D_8035F800 >= sp18) {
             D_800E8844 = &D_8035F800;
             D_800E8848 = 0xC000;
@@ -273,29 +268,29 @@ loop_7:
         }
         break;
     case 2:
-        func_800015C0(&func_800119B4, 0x1001, 0);
+        func_800015C0(&updateEventTimerPhase, 0x1001, 0);
         func_800015C0(&func_80012DF4, 0x1010, 1);
-        func_800015C0(&func_80032C04, 0x101F, 1);
+        func_800015C0(&updateEventTimers, 0x101F, 1);
         D_800E8838 = 1;
-        D_800DB5D0->pad2[0xFC] |= 1;
+        gEventTimer->pad2[0xFC] |= 1;
         D_800E8844 = &D_8035F800;
         D_800E8848 = 0xC000;
         break;
     case 3:
-        func_800015C0(&func_800119B4, 0x1001, 0);
+        func_800015C0(&updateEventTimerPhase, 0x1001, 0);
         func_800015C0(&func_80012DF4, 0x1010, 1);
-        func_800015C0(&func_80032C04, 0x101F, 1);
+        func_800015C0(&updateEventTimers, 0x101F, 1);
         D_800E8838 = 1;
-        D_800DB5D0->pad2[0xFC] |= 1;
+        gEventTimer->pad2[0xFC] |= 1;
         break;
     case 8:
         D_800E8837 = 1;
         func_800421E4(6);
         func_800422F8(1);
         func_800015C0(&func_80013110, 0x1010, 1);
-        func_800015C0(&func_80032C04, 0x101F, 1);
+        func_800015C0(&updateEventTimers, 0x101F, 1);
         D_800E8838 = 1;
-        D_800DB5D0->pad2[0xFC] |= 1;
+        gEventTimer->pad2[0xFC] |= 1;
         D_800E8844 = &D_8035F800;
         D_800E8848 = 0xC000;
         break;
@@ -303,13 +298,13 @@ loop_7:
         D_800E8837 = 1;
         func_800421E4(6);
         func_800422F8(1);
-        func_800015C0(&func_800119B4, 0x1001, 0);
+        func_800015C0(&updateEventTimerPhase, 0x1001, 0);
         func_800015C0(&func_8001320C, 0x1010, 1);
         func_800015C0(&func_80013308, 0x1011, 1);
         D_800E8838 = 3;
-        D_800DB5D0->pad2[0xFC] |= 3;
+        gEventTimer->pad2[0xFC] |= 3;
         D_801608D8 = 2;
-        func_800015C0(&func_80032C04, 0x101F, 1);
+        func_800015C0(&updateEventTimers, 0x101F, 1);
         D_800E8844 = &D_8035F800;
         D_800E8848 = 0xC000;
         D_80160850 = 0x80;
@@ -323,19 +318,19 @@ loop_7:
         D_800E8837 = 1;
         func_800421E4(6);
         func_800422F8(1);
-        func_800015C0(&func_800119B4, 0x1001, 0);
+        func_800015C0(&updateEventTimerPhase, 0x1001, 0);
         func_800015C0(&func_80013110, 0x1010, 1);
         func_800015C0(&func_8002CE50, 0x1011, 1);
         D_800E8838 = 1;
-        D_800DB5D0->pad2[0xFC] |= 1;
+        gEventTimer->pad2[0xFC] |= 1;
         D_801608D8 = 2;
         D_800E8844 = &D_8035F800;
         D_800E8848 = 0xC000;
-        func_800015C0(&func_80032C04, 0x101F, 1);
+        func_800015C0(&updateEventTimers, 0x101F, 1);
         M2C_FIELD(&D_8008E8F0, s16 *, 0x58) = 8;
         M2C_FIELD(&D_8008E8F0, s16 *, 0x5A) = 8;
         M2C_FIELD(&D_8008E8F0, s16 *, 0x5C) = 6;
         break;
     }
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0) = &func_80012A40;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80012A40;
 }

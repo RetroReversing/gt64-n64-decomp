@@ -1,212 +1,156 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    const char *text;
+    s16 x;
+    s16 y;
+} LangEntry;
 
-M2C_UNK func_8000CE80(M2C_UNK *, s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_8000D018(s32, s32, s32, M2C_UNK, s32, s32); /* extern */
-M2C_UNK sprintf(M2C_UNK *, M2C_UNK, s32);           /* extern */
+typedef struct {
+    u8 pad00[0xC];
+    void *child;
+    u8 pad10[0x154];
+    s32 baseX;
+} NodeObj;
+
+typedef struct {
+    u8 b[6];
+} RowIds;
+
+typedef struct {
+    u8 b[3];
+} Pair3;
+
+typedef struct {
+    u8 b[2];
+} Pair2;
+
+typedef struct {
+    const char *s[4];
+} Str4;
+
+void queueTextEntry(const char *text, s32 x, s32 y, u16 layer, s16 color, u16 alpha);
+void queueGlyphDraw(const char *text, s32 x, s32 y, u16 layer, s16 color, u16 alpha);
+s32 sprintf(char *dst, const char *fmt, ...);
+
+extern RowIds D_801C0C34;
+extern Pair3 D_801C0C3C;
+extern Pair2 D_801C0C40;
+extern Str4 D_801C0C44;
 
 extern char D_801C9BF4[];
 extern char D_801C9BF8[];
+extern char D_801C9C08[];
 extern char D_801C9C18[];
 extern char D_801C9C2C[];
+extern char D_801C9C3C[];
 extern char D_801C9C4C[];
-extern char D_80093850[];
-extern unsigned short D_80093790;
-extern int D_800DB5D4;
+
+extern u8 gEventLabelTable[];
+extern u16 gTextLanguage;
+extern NodeObj *gEventTimer;
+extern NodeObj *gTimerTarget;
+extern s16 D_80162CBC;
+extern u16 D_8015FD88;
+extern u16 D_8015FD8A;
+extern u16 D_8015FD8C;
+extern u16 gRaceFlagEnabled;
+
+#define TBL(idx) (*(const char **)(gEventLabelTable + (((idx) * 4 - (idx)) << 3) + (gTextLanguage << 3)))
+
 void func_801AACC0(void) {
-    s32 sp85;
-    u8 sp[256];
-    s32 unksp79;
-    s32 sp98;
-    s32 sp8C;
-    u8 sp80;
-    M2C_UNK sp7C;
-    u16 sp78;
-    M2C_UNK *sp68;
-    M2C_UNK sp58;
-    M2C_UNK **var_s0;
-    s32 temp_s0;
-    s32 temp_s1;
-    s32 temp_s2_2;
-    s32 temp_s2_3;
-    s32 temp_s3;
-    s32 temp_s3_2;
-    s32 temp_s3_3;
-    s32 temp_s3_4;
-    s32 temp_t8;
-    s32 var_s1_2;
-    s32 var_s2;
-    s32 var_s2_2;
-    s32 var_s4;
-    s32 var_v0;
-    s32 var_v1;
-    s32 var_v1_2;
-    s32 var_v1_3;
-    s32 var_v1_4;
-    u16 temp_s2;
-    u16 temp_t0;
-    u16 temp_t0_2;
-    u8 *var_s1;
-    void *temp_t3;
+    s32 baseX;
+    s32 alpha;
+    RowIds sp80;
+    Pair3 sp7C;
+    Pair2 sp78;
+    Str4 sp68;
+    char sp58[16];
+    s32 i;
+    s32 y;
+    s32 x;
+    u16 val;
+    const char *p;
 
+    sp80 = D_801C0C34;
+    sp7C = D_801C0C3C;
+    sp78 = D_801C0C40;
+    sp68 = D_801C0C44;
 
-    M2C_FIELD(&sp80, u16 *, 4) = (u16) M2C_FIELD((void *)0x801C0C34, u16 *, 4);
-    sp7C = M2C_FIRST3BYTES(*(M2C_UNK *)0x801C0C3C);
-    sp78 = *(u16 *)0x801C0C40;
-    M2C_FIELD(&sp68, M2C_UNK **, 0) = M2C_FIELD((void *)0x801C0C44, M2C_UNK **, 0);
-
-    M2C_FIELD(&sp68, s32 *, 0xC) = (s32) M2C_FIELD((void *)0x801C0C44, s32 *, 0xC);
-    M2C_FIELD(&sp68, s32 *, 8) = (s32) M2C_FIELD((void *)0x801C0C44, s32 *, 8);
-    temp_t3 = M2C_FIELD(*(void **)0x800DB5D0, M2C_UNK **, 0xC);
-D_800DB5D4 = temp_t3;
-    temp_t8 = M2C_FIELD(temp_t3, s32 *, 0x164);
-    var_s4 = 0x48;
-    var_s1 = &sp80;
-    var_s2 = 0;
-    sp98 = temp_t8;
-    temp_s3 = temp_t8 + 0x4;
-    do {
-        if (var_s2 == *(s16 *)0x80162CBC) {
-            var_v0 = 0xFF;
+    gTimerTarget = gEventTimer->child;
+    baseX = gTimerTarget->baseX;
+    y = 0x48;
+    for (i = 0; i < 5; i++) {
+        alpha = ((i == D_80162CBC) ? 0xFF : 0x60) & 0xFFFF;
+        queueGlyphDraw(TBL(sp80.b[i]), baseX + 0x20, y, 4, 9, alpha);
+        if (i == 3) {
+            y += 0x10;
+            queueGlyphDraw(TBL(sp80.b[5]), baseX + 0x20, y, 4, 9, alpha);
         }
- else {
-            var_v0 = 0x60;
+        if (i < 4) {
+            queueGlyphDraw(D_801C9BF4, baseX + 0x9C, y, 4, 9, alpha);
         }
-        temp_s0 = var_v0 & 0xFFFF;
+        y += 0x18;
+    }
 
-
-        if (var_s2 < 4) {
-func_8000D018(*(int *) ((char *) (((char *) (&D_80093850) + ((*(unsigned char *) ((char *) var_s1_2 + 0x0)) * 24)) + (D_80093790 * 8)) + 0x0), temp_t8 + 32, var_s4, 4, 9, var_v0 & 0xFFFF);
-if (var_s2_2 == 3) {
-            func_8000D018(&D_801C9BF4, sp98 + 0x9C, var_s4, 4, 9, temp_s0);
-}
-        }
-        var_s2 += 1;
-        var_s1 += 1;
-
-    } while (var_s2 < 1);
-    var_s2_2 = 0;
-    var_s0 = &sp68;
-    if (*(s16 *)0x80162CBC == 0) {
-        var_v1 = 0xFF;
-    }
- else {
-        var_v1 = 0x80;
-    }
-    temp_s3_2 = var_v1 & 0xFFFF;
-    var_s1_2 = sp98 + 0xA8;
-    do {
-        if (var_s2_2 == *(u16 *)0x8015FD88) {
-            func_8000CE80(*var_s0, var_s1_2, 0x48, 3, 5, temp_s3_2);
-        }
- else {
-            func_8000CE80(*var_s0, var_s1_2, 0x50, 0, 0, temp_s3_2);
-        }
-        var_s2_2 += 1;
-        var_s0 += 1;
-        var_s1_2 += 0x18;
-    } while (var_s2_2 < 4);
-    if (*(s16 *)0x80162CBC == 1) {
-        var_v1_2 = 0xFF;
-    }
- else {
-        var_v1_2 = 0x80;
-    }
-    temp_s1 = sp98 + 0xB0;
-    func_8000D018(*(s32 *)((M2C_FIELD((sp + *(u16 *)0x8015FD8A), u8 *, 0x7C) * 0x18) + 0x80093850 + (*(u16 *)0x80093790 * 8)), temp_s1, 0x60, 3, 5, var_v1_2);
-    if (*(s16 *)0x80162CBC == 2) {
-        var_v1_3 = 0xFF;
-    }
- else {
-        var_v1_3 = 0x80;
-    }
-    temp_s2 = *(u16 *)0x8015FD8C;
-    if (temp_s2 == 9) {
-        func_8000CE80(M2C_FIELD(((*(u16 *)0x80093790 * 8) + 0x80093850), M2C_UNK **, 0xED0), temp_s1, 0x78, 3, 5, var_v1_3);
-    }
- else if ((s32) temp_s2 < 9) {
-        temp_t0 = *(u16 *)0x80093790;
-        temp_s2_2 = 9 - temp_s2;
-        if (temp_t0 != 0) {
-            if (temp_t0 != 1) {
-                if (temp_t0 != 2) {
-
-                }
- else {
-                    sp8C = var_v1_3;
-                    sprintf(&sp58, &D_801C9BF8, temp_s2_2);
-                    func_8000CE80(&sp58, temp_s1, 0x78, 3, 5, sp8C);
-                }
-            }
- else {
-
-                sprintf(&sp58, 0x801C9C08, temp_s2_2);
-                func_8000CE80(&sp58, temp_s1, 0x78, 3, 5, sp8C);
-            }
-        }
- else {
-
-            sprintf(&sp58, &D_801C9C18, temp_s2_2);
-            func_8000CE80(&sp58, temp_s1, 0x78, 3, 5, sp8C);
+    alpha = (D_80162CBC == 0) ? 0xFF : 0x80;
+    x = baseX + 0xA8;
+    for (i = 0; i < 4; i++, x += 0x18) {
+        p = sp68.s[i];
+        if (i == D_8015FD88) {
+            queueTextEntry(p, x, 0x48, 3, 5, alpha);
+        } else {
+            queueTextEntry(p, x, 0x50, 0, 0, alpha);
         }
     }
- else {
-        temp_t0_2 = *(u16 *)0x80093790;
-        temp_s2_3 = temp_s2 - 9;
-        if (temp_t0_2 != 0) {
-            if (temp_t0_2 != 1) {
-                if (temp_t0_2 != 2) {
 
-                }
- else {
-                    sp8C = var_v1_3;
-                    sprintf(&sp58, &D_801C9C2C, temp_s2_3);
-                    func_8000CE80(&sp58, temp_s1, 0x3, 3, 5, sp8C);
-                }
-            }
- else {
-                sp8C = var_v1_3;
-                sprintf(&sp58, &D_801C9C4C, temp_s2_3);
-                func_8000CE80(&sp58, temp_s1, 0x78, 3, 5, sp8C);
-            }
+    alpha = (D_80162CBC == 1) ? 0xFF : 0x80;
+    y = 0x60;
+    x = baseX + 0xB0;
+    queueGlyphDraw(TBL(sp7C.b[D_8015FD8A]), x, y, 3, 5, alpha);
+
+    y += 0x18;
+    alpha = (D_80162CBC == 2) ? 0xFF : 0x80;
+    val = D_8015FD8C;
+    if (val == 9) {
+        queueTextEntry(*(const char **)(gEventLabelTable + 0xED0 + gTextLanguage * 8), x, y, 3, 5, alpha);
+    } else if (val < 9) {
+        switch (gTextLanguage) {
+        case 0:
+            sprintf(sp58, D_801C9BF8, 9 - val);
+            queueTextEntry(sp58, x, y, 3, 5, alpha);
+            break;
+        case 1:
+            sprintf(sp58, D_801C9C08, 9 - val);
+            queueTextEntry(sp58, x, y, 3, 5, alpha);
+            break;
+        case 2:
+            sprintf(sp58, D_801C9C18, 9 - val);
+            queueTextEntry(sp58, x, y, 3, 5, alpha);
+            break;
         }
- else {
-            sp8C = var_v1_3;
-            sprintf(&sp58, 0x801C9C2C, temp_s2_3);
-            func_8000CE80(&sp58, temp_s1, 0x78, 3, 5, sp8C);
+    } else {
+        switch (gTextLanguage) {
+        case 0:
+            sprintf(sp58, D_801C9C2C, val - 9);
+            queueTextEntry(sp58, x, y, 3, 5, alpha);
+            break;
+        case 1:
+            sprintf(sp58, D_801C9C3C, val - 9);
+            queueTextEntry(sp58, x, y, 3, 5, alpha);
+            break;
+        case 2:
+            sprintf(sp58, D_801C9C4C, val - 9);
+            queueTextEntry(sp58, x, y, 3, 5, alpha);
+            break;
         }
     }
-    if (*(s16 *)0x80162CBC == 3) {
-        var_v1_4 = 0xFF;
+
+    y += 0x28;
+    alpha = (D_80162CBC == 3) ? 0xFF : 0x80;
+    if (gRaceFlagEnabled == 0) {
+        queueTextEntry(TBL(sp78.b[0]), x, y, 3, 5, alpha);
+        queueTextEntry(TBL(sp78.b[1]), baseX + 0xD0, y + 8, 0, 0, alpha);
+    } else {
+        queueTextEntry(TBL(sp78.b[0]), x, y + 8, 0, 0, alpha);
+        queueTextEntry(TBL(sp78.b[1]), baseX + 0xD0, y, 3, 5, alpha);
     }
- else {
-        var_v1_4 = 0x80;
-    }
-    if (*(u16 *)0x8015FD8E == 0) {
-        temp_s3_3 = var_v1_4 & 0xFFFF;
-        func_8000CE80(*(s32 *)(((u8) sp78 * 0x18) + 0x80093850 + (*(u16 *)0x80093790 * 8)), temp_s1, 0xA0, 3, 5, temp_s3_3);
-        func_8000CE80(*(s32 *)((unksp79 * 0x18) + 0x80093850 + (*(u16 *)0x80093790 * 8)), sp98 + 0xD0, 0x8, 0, 0, temp_s3_3);
-        return;
-    }
-    temp_s3_4 = var_v1_4 & 0xFFFF;
-    func_8000CE80(*(s32 *)(((u8) sp78 * 0x18) + 0x80093850 + (*(u16 *)0x80093790 * 4)), temp_s1, 0x8, 0, 0, temp_s3_4);
-    func_8000CE80(*(s32 *)((unksp79 * 0x18) + 0x80093850 + (*(u16 *)0x80093790 * 8)), sp98 + 0xD0, 0xA0, 3, 5, temp_s3_4);
 }

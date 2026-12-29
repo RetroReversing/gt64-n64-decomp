@@ -1,26 +1,31 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad00[0x22];
+    s16 f22;
+    u8 pad24[0x1C];
+    f64 f40;
+    u8 pad48[0x8];
+    f64 f50;
+    u8 pad58[0xC];
+    f32 f64;
+} CarObj;
 
-void * func_80031B90(s16); /* matched callee */
-f32 func_8004FD40(f32); /* matched callee */
-f32 func_8000C25C(f64, f64, void *);                /* extern */
-extern M2C_UNK D_800AAEB0;
+typedef struct {
+    u8 pad00[0x54];
+    f32 f54;
+    u8 pad58[0x4];
+    f32 f5C;
+} QueryObj;
+
+typedef struct {
+    u8 pad00[0x1E8];
+    f64 f1E8;
+} InfoObj;
+
+InfoObj *getActorSlot(s16);
+f32 sinRadians(f32);
+f32 func_8000C25C(f64, f64);
+
+extern f64 D_800AAEB0;
 extern f64 D_800AAEB8;
 extern f64 D_800AAEC0;
 extern f64 D_800AAEC8;
@@ -36,111 +41,88 @@ extern f64 D_800AAF10;
 extern f64 D_800AAF18;
 extern f64 D_800AAF20;
 extern f64 D_800AAF28;
-extern void *D_800DB5D0;
+extern CarObj *gEventTimer;
 
-s32 func_80025F14(void *arg0, void *arg1) {
-    int pad[2];
-    s32 unksp1C;
-    f32 sp78[2];
-    f32 sp64;
-    f32 sp60;
-    f32 sp5C;
-    f64 sp28;
-    f64 sp18;
-    f32 temp_fa0;
-    f32 temp_fa1;
-    f32 temp_ft1;
-    f32 temp_ft2;
-    f32 temp_ft4;
-    f32 temp_fv0;
-    f32 temp_fv0_3;
-    f32 temp_fv1;
-    f32 var_fa1;
-    f32 var_ft4;
-    f64 temp_ft5;
-    f64 temp_fv0_2;
-    f64 temp_fv1_2;
-    f64 temp_fv1_3;
-    f64 temp_fv1_4;
-    f64 temp_fv1_5;
-    f64 temp_fv1_6;
-    s32 var_v0;
+s32 func_80025F14(CarObj *arg0, QueryObj *arg1) {
+    f32 dx;
+    f32 dz;
+    f32 distSq;
+    f32 diff;
+    f32 maxSpeed;
+    f32 relSpeed;
+    f32 angle1;
+    f32 angle2;
+    f32 baseAngle;
+    f32 s;
+    f32 ratio;
+    f64 d;
+    f64 a2;
+    InfoObj *info;
 
-    temp_fa0 = M2C_FIELD(arg1, f32 *, 0x54);
-    temp_fv0 = temp_fa0 - (f32) M2C_FIELD(func_80031B90(M2C_FIELD(arg0, s16 *, 0x22)), f64 *, 0x1E8);
-    if (temp_fv0 <= 0.0f) {
+    info = getActorSlot(arg0->f22);
+    relSpeed = arg1->f54 - (f32)info->f1E8;
+    maxSpeed = arg1->f54;
+    if (relSpeed <= 0.0f) {
         return 0;
     }
-    temp_ft1 = (f32) (M2C_FIELD(arg0, f64 *, 0x40) - M2C_FIELD(D_800DB5D0, f64 *, 0x40));
-    sp78[1] = temp_ft1;
-    temp_ft2 = (f32) (M2C_FIELD(arg0, f64 *, 0x50) - M2C_FIELD(D_800DB5D0, f64 *, 0x50));
-    sp78[0] = temp_ft2;
-    temp_fv1 = (temp_ft1 * temp_ft1) + (temp_ft2 * temp_ft2);
-    temp_ft5 = (f64) temp_fv1;
-    temp_fa1 = (f32) (temp_ft5 - M2C_BITWISE(f64, M2C_FIELD(&D_800AAEB0, f32 *, 4)));
-    if (temp_fa1 > 0.0f) {
-        temp_ft4 = temp_fa1 / (temp_fv0 * temp_fv0);
-        if (D_800AAEB8 < (f64) temp_ft4) {
+
+    dx = (f32)(arg0->f40 - gEventTimer->f40);
+    dz = (f32)(arg0->f50 - gEventTimer->f50);
+    distSq = (dx * dx) + (dz * dz);
+    diff = (f32)((f64)distSq - D_800AAEB0);
+    if (diff > 0.0f) {
+        ratio = diff / (relSpeed * relSpeed);
+        if (D_800AAEB8 < (f64)ratio) {
             return 0;
         }
-        if ((temp_fv1 / (temp_fa0 * temp_fa0)) < temp_ft4) {
+        if ((distSq / (maxSpeed * maxSpeed)) < ratio) {
             return 0;
         }
-        goto block_7;
     }
-block_7:
-    sp5C = M2C_FIELD(D_800DB5D0, f32 *, 0x64);
-    var_ft4 = M2C_FIELD(arg1, f32 *, 0x5C) - sp5C;
-    temp_fv0_2 = (f64) var_ft4;
-    if (D_800AAEC0 < temp_fv0_2) {
-        var_ft4 = (f32) (temp_fv0_2 - D_800AAEC8);
+
+    baseAngle = gEventTimer->f64;
+    angle1 = arg1->f5C - baseAngle;
+    d = (f64)angle1;
+    if (D_800AAEC0 < d) {
+        angle1 = (f32)(d - D_800AAEC8);
+    } else if (d < D_800AAED0) {
+        angle1 = (f32)(d + D_800AAED8);
     }
- else if (temp_fv0_2 < D_800AAED0) {
-        var_ft4 = (f32) (temp_fv0_2 + D_800AAED8);
+
+    angle2 = func_8000C25C((f64)dx, (f64)dz) - baseAngle;
+    a2 = (f64)angle2;
+    if (D_800AAEE0 < a2) {
+        angle2 = (f32)(a2 - D_800AAEE8);
+    } else if (a2 < D_800AAEF0) {
+        angle2 = (f32)(a2 + D_800AAEF8);
     }
-    sp64 = var_ft4;
-    sp28 = temp_ft5;
-    var_fa1 = func_8000C25C((f64) sp78[1], (f64) sp78[0], arg0) - sp5C;
-    temp_fv1_2 = (f64) var_fa1;
-    if (D_800AAEE0 < temp_fv1_2) {
-        var_fa1 = (f32) (temp_fv1_2 - D_800AAEE8);
-    }
- else if (temp_fv1_2 < D_800AAEF0) {
-        var_fa1 = (f32) (temp_fv1_2 + D_800AAEF8);
-    }
-    temp_fv1_3 = (f64) var_fa1;
-    if ((D_800AAF00 < temp_fv1_3) || (temp_fv1_3 < D_800AAF08)) {
+
+    a2 = (f64)angle2;
+    if ((D_800AAF00 < a2) || (a2 < D_800AAF08)) {
         return 0;
     }
-    sp18 = temp_fv1_3;
-    sp60 = var_fa1;
-    sp64 = var_ft4;
-    sp28 = temp_ft5;
-    temp_fv0_3 = func_8004FD40((f32) ((f64) (var_fa1 / 180.0f) * D_800AAF10));
-    if (var_ft4 > 0.0f) {
-        if ((M2C_BITWISE(f64, unksp1C) < -1.5) || (var_ft4 < var_fa1)) {
+
+    s = sinRadians((f32)((f64)(angle2 / 180.0f) * D_800AAF10));
+    if (angle1 > 0.0f) {
+        if ((a2 < -1.5) || (angle1 < angle2)) {
             return 0;
         }
-        temp_fv1_4 = (f64) temp_fv0_3;
-        if ((temp_fv1_4 * temp_fv1_4 * temp_ft5) < D_800AAF18) {
+        if (((f64)s * (f64)s * (f64)distSq) < D_800AAF18) {
             return 0x40;
         }
         return 0x40;
     }
-    if (var_ft4 < 0.0f) {
-        if ((M2C_BITWISE(f64, unksp1C) > 1.5) || (var_fa1 < var_ft4)) {
+    if (angle1 < 0.0f) {
+        if ((a2 > 1.5) || (angle2 < angle1)) {
             return 0;
         }
-        temp_fv1_5 = (f64) temp_fv0_3;
-        if ((temp_fv1_5 * temp_fv1_5 * temp_ft5) < D_800AAF20) {
+        if (((f64)s * (f64)s * (f64)distSq) < D_800AAF20) {
             return 0x40;
         }
         return 0x40;
     }
-    temp_fv1_6 = (f64) temp_fv0_3;
-    var_v0 = 0;
-    if ((temp_fv1_6 * temp_fv1_6 * temp_ft5) < D_800AAF28) {
-        var_v0 = 0x60;
+    if (((f64)s * (f64)s * (f64)distSq) < D_800AAF28) {
+        return 0x60;
     }
-    return var_v0;
+    return 0;
 }

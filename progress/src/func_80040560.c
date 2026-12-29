@@ -47,8 +47,8 @@ typedef struct SceneState {
     ScenePayload payload;
 } SceneState;
 
-extern SceneState *D_800DB5D0;
-extern SceneState *D_800DB5D4;
+extern SceneState *gEventTimer;
+extern SceneState *gTimerTarget;
 extern const FloatVector D_80094DD0[];
 
 void func_80041C74(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
@@ -64,15 +64,15 @@ void func_80040560(void) {
     f32 y;
     f32 z;
 
-    D_800DB5D4 = D_800DB5D0->child;
-    dest = &D_800DB5D0->payload;
-    source = &D_800DB5D4->payload;
+    gTimerTarget = gEventTimer->child;
+    dest = &gEventTimer->payload;
+    source = &gTimerTarget->payload;
     selector = *source->selector;
     dest->table.vectors = D_80094DD0;
     source->steps++;
-    D_800DB5D4 = D_800DB5D0->child->child;
+    gTimerTarget = gEventTimer->child->child;
     func_80041C74(&dest->table, selector, &x, &y, &z);
-    func_80041ACC(D_800DB5D0, D_800DB5D4, x, y, z);
-    func_80041B7C(dest, 1, (f64)x, (f64)y, (f64)z, &D_800DB5D4->transform.block);
-    D_800DB5D0->step = func_8004067C;
+    func_80041ACC(gEventTimer, gTimerTarget, x, y, z);
+    func_80041B7C(dest, 1, (f64)x, (f64)y, (f64)z, &gTimerTarget->transform.block);
+    gEventTimer->step = func_8004067C;
 }

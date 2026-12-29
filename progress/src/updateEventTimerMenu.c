@@ -1,0 +1,91 @@
+typedef struct MenuOwner {
+    void (*update)(void);
+    u8 pad04[8];
+    void *child;
+    u8 pad10[0x12];
+    u16 controller;
+    u8 pad24[0x52];
+    u16 selected;
+    u8 pad78[0xa0];
+    u8 flags;
+    u8 pad119[7];
+    s16 values[16];
+    s16 row;
+    u16 maxrow;
+    s16 saved;
+    s16 busy;
+} MenuOwner;
+typedef struct { u16 values[10]; } RowMap;
+typedef struct { const char *text[4]; } TextMap;
+extern MenuOwner *gEventTimer;
+extern u8 *gTimerTarget;
+extern const RowMap D_801C12C8;
+extern const TextMap D_801C12DC;
+extern s32 D_800F1448;
+extern s16 gEventType;
+extern u32 D_800F1318;
+extern u16 D_800F1410[];
+void func_801A2668(s16 *, u8, u8);
+void func_801A2520(s16 *, u8, u8);
+s32 pollEventMenuInput(s32);
+void drawEventTimerMenu(s32, s32);
+void func_801B1850(s32);
+void func_801B18F4(s32);
+s16 sfxStart(s16, s16, s16);
+void *func_800015C0(void (*)(void), u32, s32);
+void queueTextDraw(const char *, s32, s32, u16, s16);
+void func_801B2594(void);
+void func_801B2470(void);
+void func_801B28E4(void);
+void updateOptionRow(void);
+
+/* Per-frame update for the event timer menu: handles row navigation and selection, then shows the hint text and toggles the controller when Start-type input is pressed. */ void updateEventTimerMenu(void) {
+    s32 unused;
+    s32 menuAction = 0;
+    s32 controller = gEventTimer->controller;
+
+    gTimerTarget = gEventTimer->child;
+    if (*(u16 *)(gTimerTarget + 0x120) != 0xff) {
+        func_801A2668(&gEventTimer->row, (u8)gEventTimer->maxrow, (u8)controller);
+        if (gEventTimer->row == 0) {
+            func_801A2520(&gEventTimer->values[0], 1, (u8)controller);
+        }
+        menuAction = pollEventMenuInput(controller);
+    }
+    drawEventTimerMenu(gEventTimer->row, controller);
+    if (menuAction > 0) {
+        if (gEventTimer->row == 0) {
+            if (gEventTimer->values[0] != 0) gEventTimer->update = func_801B2594;
+            else gEventTimer->update = func_801B2470;
+        } else {
+            RowMap rows = D_801C12C8;
+            gEventTimer->selected = rows.values[gEventTimer->row - 1];
+            gEventTimer->flags |= 0x80;
+            func_800015C0(func_801B28E4, 0x483f, 1);
+            gEventTimer->busy = 0xff;
+            gEventTimer->saved = gEventTimer->values[gEventTimer->row];
+            gEventTimer->update = updateOptionRow;
+        }
+    } else if (menuAction < 0) {
+        if (gEventTimer->row == 0 && gEventTimer->values[0] != 0) {
+            gEventTimer->update = func_801B2594;
+        } else {
+            gEventTimer->row = 0;
+            gEventTimer->values[0] = 1;
+        }
+    } else if (D_800F1448 >= 2 && gEventType == 4) {
+        TextMap text = D_801C12DC;
+        s32 textIdx = (D_800F1318 >> 6) & 3;
+        queueTextDraw(text.text[textIdx], 0x18, 0xd4, 0, 0);
+        if ((D_800F1410[0] | D_800F1410[1]) & 0x1000) {
+            if (gEventTimer->controller != 0) {
+                func_801B1850(1);
+                func_801B18F4(0);
+            } else {
+                func_801B1850(0);
+                func_801B18F4(1);
+            }
+            sfxStart(4, 1, 0x80);
+        }
+    }
+}

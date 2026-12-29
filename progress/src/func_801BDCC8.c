@@ -45,13 +45,13 @@ typedef struct {
 
 extern FloatTable D_801C8FC4;
 extern WordTable D_801C8FD0;
-extern MenuState *D_800DB5D0;
+extern MenuState *gEventTimer;
 typedef struct {
     u8 prefix[0x30];
     TimingEntry rows[3];
 } TimingPreset;
 
-extern TimingPreset *D_80162D80;
+extern TimingPreset *gEventRecordBuf;
 extern u8 D_801C8FB0[];
 extern f32 D_801CB0E4;
 extern char D_801CB0B4[];
@@ -68,18 +68,18 @@ void func_801BDCC8(s32 index) {
     MenuMetadata *metadata;
     distances = D_801C8FC4;
     positions = D_801C8FD0;
-    metadata = &D_800DB5D0->link->reference->metadata;
-    display = &D_800DB5D0->display;
+    metadata = &gEventTimer->link->reference->metadata;
+    display = &gEventTimer->display;
     func_8000E04C(D_801C8FB0);
     {
         f32 next = 0.9f;
-        D_800DB5D0->scale = next;
+        gEventTimer->scale = next;
     }
-    D_800DB5D0->distance = distances.values[index];
+    gEventTimer->distance = distances.values[index];
     display->position = positions.values[index];
-    display->angle = D_800DB5D0->angle;
-    func_801BD950(D_80162D80->rows[index].packedTime, display->time);
-    display->group = (D_80162D80->rows[index].packedTime >> 24) & 0xFF;
-    sprintf(display->label, D_801CB0B4, D_80162D80->rows[index].label);
+    display->angle = gEventTimer->angle;
+    func_801BD950(gEventRecordBuf->rows[index].packedTime, display->time);
+    display->group = (gEventRecordBuf->rows[index].packedTime >> 24) & 0xFF;
+    sprintf(display->label, D_801CB0B4, gEventRecordBuf->rows[index].label);
     display->flags = metadata->flags & 0xF;
 }

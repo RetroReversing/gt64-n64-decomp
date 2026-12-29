@@ -48,42 +48,40 @@ struct SceneObject {
     } payload;
 };
 
-extern SceneObject *D_800DB5D0;
-extern SceneObject *D_800DB5D4;
+extern SceneObject *gEventTimer;
+extern SceneObject *gTimerTarget;
 extern s16 D_801653C0;
 extern f64 D_800AD4D0;
 extern f64 D_800AD4D8;
 
-void func_8004CAE4(Mtx *, f32, f32, f32, f32);
+void guRotate(Mtx *, f32, f32, f32, f32);
 void guMtxCatL(Mtx *, Mtx *, Mtx *);
 void *func_800015C0(s32, u32, s32);
-void func_8000172C(void);
+void eventTimerFree(void);
 void func_80040288(void);
 void func_80040560(void);
 void func_80040844(void);
 void func_80040A84(void);
 void func_80040DBC(void);
-void func_800410CC(void);
+void startEventTimerSlot(void);
 void func_800414AC(void);
 void func_800414E8(void);
 
 void func_8003FD5C(void) {
+    u32 flags;
+    ScenePayload *scene;
+    u16 count;
+    u16 slot;
     Mtx yRotation;
     Mtx xRotation;
-    SceneObject *parent;
-    ScenePayload *scene;
-    u32 flags;
-    u16 slot;
-    u16 count;
 
-    parent = D_800DB5D0->child;
-    D_800DB5D4 = parent;
-    flags = parent->payload.parent.flags;
-    parent->payload.parent.flags = 0;
-    scene = &D_800DB5D0->payload.scene;
-    scene->height = D_800DB5D4->payload.parent.height;
+    gTimerTarget = gEventTimer->child;
+    flags = gTimerTarget->payload.parent.flags;
+    gTimerTarget->payload.parent.flags = 0;
+    scene = &gEventTimer->payload.scene;
+    scene->height = gTimerTarget->payload.parent.height;
     if (flags & 0x80000000U) {
-        D_800DB5D0->step = func_8000172C;
+        gEventTimer->step = eventTimerFree;
         return;
     }
     if (flags & 0x40000000U) {
@@ -92,21 +90,21 @@ void func_8003FD5C(void) {
         D_801653C0 = 0;
     }
 
-    func_8004CAE4(&yRotation, D_800DB5D4->angleY, 0.0f, 1.0f, 0.0f);
-    func_8004CAE4(&xRotation, D_800DB5D4->angleX, 1.0f, 0.0f, 0.0f);
+    guRotate(&yRotation, gTimerTarget->angleY, 0.0f, 1.0f, 0.0f);
+    guRotate(&xRotation, gTimerTarget->angleX, 1.0f, 0.0f, 0.0f);
     guMtxCatL(&xRotation, &yRotation, &scene->matrix);
 
     if ((flags & 0x04000000U) && scene->active6B == 0) {
-        if (scene->firstSelectors[0] >= 0) {
+        if ((scene->firstSelectors[0] >= 0) != 0) {
             func_800015C0((s32)(u32)func_80040288, 0x1802, 1);
         }
-        if (scene->firstSelectors[1] >= 0) {
+        if ((scene->firstSelectors[1] >= 0) != 0) {
             func_800015C0((s32)(u32)func_80040288, 0x1802, 1);
         }
-        if (scene->firstSelectors[2] >= 0) {
+        if ((scene->firstSelectors[2] >= 0) != 0) {
             func_800015C0((s32)(u32)func_80040288, 0x1802, 1);
         }
-        if (scene->firstSelectors[3] >= 0) {
+        if ((scene->firstSelectors[3] >= 0) != 0) {
             func_800015C0((s32)(u32)func_80040288, 0x1802, 1);
         }
     }
@@ -117,118 +115,90 @@ void func_8003FD5C(void) {
 
     if (flags & 0xF00U) {
         f64 threshold;
-        u8 nibble = (flags >> 8) & 15;
-        scene->requested67 = nibble;
-        scene->pending66 = nibble;
+        scene->pending66 = scene->requested67 = (flags >> 8) & 0xF;
         threshold = D_800AD4D0;
         count = 0;
-        slot = 0;
-        do {
-            u32 bit = 1U << slot;
-            if (scene->pending66 & bit) {
+        for (slot = 0; slot < 4; slot++) {
+                if (scene->pending66 & (1U << slot)) {
                 count++;
                 if (threshold < (f64)scene->height) {
-                    if (scene->running68 & bit) {
-                        scene->requested67 &= ~bit;
+                    if (scene->running68 & (1U << slot)) {
+                        scene->requested67 &= ~(1U << slot);
                     } else {
                         func_800015C0((s32)(u32)func_80040A84, 0x1804, 1);
                         threshold = D_800AD4D8;
                     }
                 }
             }
-            slot++;
-        } while (slot < 4);
+        }
 
-        slot = 0;
-        while (count > 0) {
+        for (slot = 0; count > 0; slot++, count--) {
             if (scene->active6C + slot < 3) {
                 func_800015C0((s32)(u32)func_80040844, 0x1804, 1);
             }
-            slot++;
-            count--;
         }
     }
 
     if (flags & 0xF00000U) {
         scene->pending64 = (flags >> 20) & 15;
-        slot = 0;
-        do {
-            u8 pending = scene->pending64;
-            u32 bit = 1U << slot;
-            if (pending & bit) {
-                if (scene->running65 & bit) {
-                    scene->pending64 = pending & ~bit;
+        for (slot = 0; slot < 4; slot++) {
+                if (scene->pending64 & (1U << slot)) {
+                if (scene->running65 & (1U << slot)) {
+                    scene->pending64 &= ~(1U << slot);
                 } else {
-                    func_800015C0((s32)(u32)func_800410CC, 0x1805, 1);
+                    func_800015C0((s32)(u32)startEventTimerSlot, 0x1805, 1);
                 }
             }
-            slot++;
-        } while (slot < 4);
+        }
     }
 
     if (flags & 0xF0000U) {
         scene->pending58 = flags;
         count = 0;
-        slot = 0;
-        do {
+        for (slot = 0; slot < 4; slot++) {
             if (flags & (0x10000U << slot)) {
                 count++;
             }
-            slot++;
-        } while (slot < 4);
+        }
 
-        slot = 0;
-        while (count > 0) {
+        for (slot = 0; count > 0; slot++, count--) {
             if (scene->active6D + slot < 6) {
                 func_800015C0((s32)(u32)func_80040DBC, 0x1805, 1);
             }
-            slot++;
-            count--;
         }
     }
 
     if (flags & 15U) {
         scene->firstMask = flags;
         count = 0;
-        slot = 0;
-        do {
+        for (slot = 0; slot < 4; slot++) {
             if (flags & (1U << slot)) {
                 count++;
             }
-            slot++;
-        } while (slot < 4);
+        }
 
-        slot = 0;
-        while (count > 0) {
+        for (slot = 0; count > 0; slot++, count--) {
             if (scene->active69 + slot < 6) {
                 func_800015C0((s32)(u32)func_800414AC, 0x1806, 1);
             }
-            slot++;
-            count--;
         }
     } else {
         scene->firstMask = 0;
     }
 
     if (flags & 0xF0U) {
-        u32 second = (flags >> 4) & ~scene->firstMask;
-        scene->secondMask = second;
+        scene->secondMask = (flags >> 4) & ~scene->firstMask;
         count = 0;
-        slot = 0;
-        do {
-            if (second & (1U << slot)) {
+        for (slot = 0; slot < 4; slot++) {
+            if (scene->secondMask & (1U << slot)) {
                 count++;
             }
-            slot++;
-        } while (slot < 4);
+        }
 
-        slot = 0;
-        while (count > 0) {
+        for (slot = 0; count > 0; slot++, count--) {
             if (scene->active69 + slot < 6) {
                 func_800015C0((s32)(u32)func_800414E8, 0x1807, 1);
             }
-            slot++;
-            count--;
         }
     }
 }

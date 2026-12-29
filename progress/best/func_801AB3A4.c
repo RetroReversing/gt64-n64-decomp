@@ -10,17 +10,17 @@ extern A801C0C54 D_801C0C54;
 extern B801C0C58 D_801C0C58;
 extern B801C0C58 D_801C0C5C;
 extern D801C0C60 D_801C0C60;
-extern S800DB5D0 *D_800DB5D0;
-extern S800DB5D4 *D_800DB5D4;
-extern E80093850 D_80093850[][3];
-extern u16 D_80093790;
+extern S800DB5D0 *gEventTimer;
+extern S800DB5D4 *gTimerTarget;
+extern E80093850 gEventLabelTable[][3];
+extern u16 gTextLanguage;
 extern s16 D_80162CBE;
 extern u16 D_8015FD90;
 extern u16 D_8015FD92;
 extern u16 D_8015FD94;
 extern char D_801C9C70[];
-void func_8000D018(s32, s32, s32, s32, s16, u16);
-void func_8000CE80(s32, s32, s32, s32, s16, u16);
+void queueGlyphDraw(s32, s32, s32, s32, s16, u16);
+void queueTextEntry(s32, s32, s32, s32, s16, u16);
 
 void func_801AB3A4(void) {
     s32 i;
@@ -33,37 +33,37 @@ void func_801AB3A4(void) {
     B801C0C58 c = D_801C0C5C;
     D801C0C60 d = D_801C0C60;
 
-    D_800DB5D4 = D_800DB5D0->unkC;
-    x = D_800DB5D4->unk164;
+    gTimerTarget = gEventTimer->unkC;
+    x = gTimerTarget->unk164;
     y = 0x48;
     for (i = 0; i < 4; i++) {
         color = i == D_80162CBE ? 0xFF : 0x60;
-        func_8000D018(D_80093850[a.v[i]][D_80093790].str, x + 0x20, y, 4, 9, color);
+        queueGlyphDraw(gEventLabelTable[a.v[i]][gTextLanguage].str, x + 0x20, y, 4, 9, color);
         if (i < 3) {
-            func_8000D018((s32) D_801C9C70, x + 0x78, y, 4, 9, color);
+            queueGlyphDraw((s32) D_801C9C70, x + 0x78, y, 4, 9, color);
         }
         y += 0x20;
     }
     color = D_80162CBE == 0 ? 0xFF : 0x80;
     for (i = 0, k = 0x90; i < 3; i++, k += 0x30) {
         if (i == D_8015FD90) {
-            func_8000CE80(D_80093850[b.v[i]][D_80093790].str, D_80093850[b.v[i]][D_80093790].w + x + k - 8, 0x48, 3, 5, color);
+            queueTextEntry(gEventLabelTable[b.v[i]][gTextLanguage].str, gEventLabelTable[b.v[i]][gTextLanguage].w + x + k - 8, 0x48, 3, 5, color);
         }
  else {
-            func_8000CE80(D_80093850[b.v[i]][D_80093790].str, D_80093850[b.v[i]][D_80093790].w + x + k - 8, 0x4E, 0, 0, color);
+            queueTextEntry(gEventLabelTable[b.v[i]][gTextLanguage].str, gEventLabelTable[b.v[i]][gTextLanguage].w + x + k - 8, 0x4E, 0, 0, color);
         }
     }
     y = 0x68;
     color = D_80162CBE == 1 ? 0xFF : 0x80;
     for (i = 0; i < 4; i++) {
         if (i == D_8015FD92) {
-            func_8000CE80(d.v[i], x + 0x80 + i * 0x20, y, 3, 5, color);
+            queueTextEntry(d.v[i], x + 0x80 + i * 0x20, y, 3, 5, color);
         }
  else {
-            func_8000CE80(d.v[i], x + 0x80 + i * 0x20, y + 6, 0, 0, color);
+            queueTextEntry(d.v[i], x + 0x80 + i * 0x20, y + 6, 0, 0, color);
         }
     }
     y += 0x20;
     color = D_80162CBE == 2 ? 0xFF : 0x80;
-    func_8000D018(D_80093850[c.v[D_8015FD94]][D_80093790].str, x + 0x88, y, 3, 5, color);
+    queueGlyphDraw(gEventLabelTable[c.v[D_8015FD94]][gTextLanguage].str, x + 0x88, y, 3, 5, color);
 }

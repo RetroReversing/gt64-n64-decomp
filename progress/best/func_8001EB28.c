@@ -1,173 +1,198 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
 
-void func_8004CAE4(s32, f32, f32, f32, f32); /* matched callee */
-void *func_8000B8F0(void *);                        /* extern */
-s32 func_800201F8(); /* extern */
-M2C_UNK func_80025B38(s32, s16);                    /* extern */
-void guMtxXFML(void *, f32, f32, f32, f32 *, f32 *, f32 *); /* extern */
+typedef long Mtx[4][4];
+
+typedef struct {
+    u8 pad00[0x8];
+    f64 posX;
+    f64 posY;
+    f64 posZ;
+    f64 lookX;
+    f64 lookY;
+    f64 lookZ;
+    u8 pad38[0x1C];
+    s16 track;
+    u16 field56;
+} CamState;
+
+typedef struct ChildObj {
+    u8 pad00[0xC];
+    struct ChildObj *child;
+    u8 pad10[0xC];
+    s32 flags;
+    u8 pad20[0x20];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 pad58[0xC];
+    f32 yaw;
+    u8 pad68[0x20];
+    Mtx mtx;
+    u8 padC8[0xA2];
+    u16 field16A;
+} ChildObj;
+
+typedef struct {
+    u8 pad00[0xC];
+    ChildObj *child;
+    u8 pad10[0x30];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 pad58[0xC];
+    f32 yaw;
+    u8 pad68[0x1A];
+    u8 flags82;
+    u8 pad83[0x9D];
+    CamState *cam;
+    f32 field124;
+    f32 field128;
+    u8 pad12C[0x8];
+    s16 trackList[20];
+    f32 field138_pad;
+} OwnerObj;
+
+typedef struct {
+    u8 pad00[0xF0];
+    f32 fieldF0;
+} RetObj;
+
+void guRotate(Mtx *, f32, f32, f32, f32);
+RetObj *func_8000B8F0(CamState *);
+s16 trackStepToNearest(s16 *, f64, f64);
+void updateTrackNeighbors(s32, s16);
+void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
+
 extern f64 D_800AAD48;
 extern f64 D_800AAD50;
 extern f64 D_800AAD58;
 extern f32 D_800AAD60;
 extern f64 D_800AAD68;
-extern u8 *D_800DB5D0;
-extern void *D_800DB5D4;
-extern void *D_8015FD58;
-extern void *D_801608E4;
+extern OwnerObj *gEventTimer;
+extern ChildObj *gTimerTarget;
+extern CamState *D_8015FD58;
+extern ChildObj *D_801608E4;
 
 void func_8001EB28(void) {
-    s32 spA8[16];
-    s32 sp68[16];
+    Mtx spA8;
+    Mtx sp68;
     f32 sp5C;
     f32 sp60;
     f32 sp64;
-    void *sp58;
+    ChildObj *sp58;
     s32 sp50;
-    s32 var_v0;
-    void *temp_s2;
-    void *temp_v0_2;
+    s32 track;
+    CamState *cam;
+    RetObj *ret;
 
-    D_800DB5D4 = M2C_FIELD(M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC), M2C_UNK **, 0xC);
-    temp_s2 = D_8015FD58;
-    M2C_FIELD(D_800DB5D0, M2C_UNK **, 0x120) = temp_s2;
+    gTimerTarget = gEventTimer->child->child;
+    cam = D_8015FD58;
+    gEventTimer->cam = cam;
     sp50 = 0;
-    M2C_FIELD(D_800DB5D0, u8 *, 0x82) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x82) & 0xFFFE);
-        if (M2C_FIELD(D_800DB5D4, s32 *, 0x1C) & 0x8000) {
-        M2C_FIELD(D_800DB5D4, s32 *, 0x1C) = (s32) (M2C_FIELD(D_800DB5D4, s32 *, 0x1C) & 0xFFFF7FFF);
-        M2C_FIELD(D_800DB5D0, f32 *, 0x128) = 104.0f;
-        M2C_FIELD(D_800DB5D0, f32 *, 0x138) = 0.0f;
-        M2C_FIELD(D_800DB5D0, f32 *, 0x124) = 0.5f;
-        M2C_FIELD(D_800DB5D0, u8 *, 0x82) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x82) | 2);
-            }
- else if (M2C_FIELD(D_800DB5D4, s32 *, 0x1C) & 0x4000) {
-        M2C_FIELD(D_800DB5D4, s32 *, 0x1C) = (s32) (M2C_FIELD(D_800DB5D4, s32 *, 0x1C) & ~0x4000);
-        M2C_FIELD(D_800DB5D0, f32 *, 0x138) = 0.0f;
-        M2C_FIELD(D_800DB5D0, f32 *, 0x128) = 0.0f;
-        M2C_FIELD(D_800DB5D0, f32 *, 0x124) = 1.0f;
-        M2C_FIELD(D_800DB5D0, u8 *, 0x82) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x82) | 2);
-            }
-    switch (M2C_FIELD(D_800DB5D4, s32 *, 0x1C) & 0xFF) {                              /* irregular */
-    case 0x0:
-        D_800DB5D4 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
-        func_8004CAE4((s32) spA8, M2C_FIELD(D_800DB5D4, f32 *, 0x64), 0.0f, 1.0f, 0.0f);
-        guMtxXFML(spA8, 0.0f, 256.0f, 256.0f, &sp64, &sp60, &sp5C);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x40) + (f64) sp64);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x48) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x48) + (f64) sp60);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x50) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x50) + (f64) sp5C);
-        func_8004CAE4((s32) sp68, M2C_FIELD(D_800DB5D4, f32 *, 0x64), 0.0f, 1.0f, 0.0f);
-        guMtxXFML(sp68, 0.0f, -256.0f, 64.0f, &sp64, &sp60, &sp5C);
-        sp64 = (f32) ((f64) sp64 + M2C_FIELD(D_800DB5D0, f64 *, 0x40));
-        sp60 = (f32) ((f64) sp60 + M2C_FIELD(D_800DB5D0, f64 *, 0x48));
-        sp5C = (f32) ((f64) sp5C + M2C_FIELD(D_800DB5D0, f64 *, 0x50));
+    gEventTimer->flags82 &= ~1;
+    if (gTimerTarget->flags & 0x8000) {
+        gTimerTarget->flags &= ~0x8000;
+        gEventTimer->field128 = 104.0f;
+        ((f32 *)gEventTimer)[0x138 / 4] = 0.0f;
+        gEventTimer->field124 = 0.5f;
+        gEventTimer->flags82 |= 2;
+    } else if (gTimerTarget->flags & 0x4000) {
+        gTimerTarget->flags &= ~0x4000;
+        ((f32 *)gEventTimer)[0x138 / 4] = 0.0f;
+        gEventTimer->field128 = 0.0f;
+        gEventTimer->field124 = 1.0f;
+        gEventTimer->flags82 |= 2;
+    }
+    switch (gTimerTarget->flags & 0xFF) {
+    case 0:
+        gTimerTarget = gEventTimer->child;
+        guRotate(&spA8, gTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
+        guMtxXFML(&spA8, 0.0f, 256.0f, 256.0f, &sp64, &sp60, &sp5C);
+        gEventTimer->x = gTimerTarget->x + sp64;
+        gEventTimer->y = gTimerTarget->y + sp60;
+        gEventTimer->z = gTimerTarget->z + sp5C;
+        guRotate(&sp68, gTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
+        guMtxXFML(&sp68, 0.0f, -256.0f, 64.0f, &sp64, &sp60, &sp5C);
+        sp64 = sp64 + gEventTimer->x;
+        sp60 = sp60 + gEventTimer->y;
+        sp5C = sp5C + gEventTimer->z;
         break;
-    case 0x1:
-        D_800DB5D4 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
-        func_8004CAE4((s32) spA8, M2C_FIELD(D_800DB5D4, f32 *, 0x64), 0.0f, 1.0f, 0.0f);
-        guMtxXFML(spA8, 0.0f, 16.0f, -200.0f, &sp64, &sp60, &sp5C);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x40) + (f64) sp64);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x48) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x48) + (f64) sp60);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x50) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x50) + (f64) sp5C);
-        sp64 = (f32) M2C_FIELD(D_801608E4, f64 *, 0x40);
-        sp60 = (f32) M2C_FIELD(D_801608E4, f64 *, 0x48);
-        sp5C = (f32) M2C_FIELD(D_801608E4, f64 *, 0x50);
-
+    case 1:
+        gTimerTarget = gEventTimer->child;
+        guRotate(&spA8, gTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
+        guMtxXFML(&spA8, 0.0f, 16.0f, -200.0f, &sp64, &sp60, &sp5C);
+        gEventTimer->x = gTimerTarget->x + sp64;
+        gEventTimer->y = gTimerTarget->y + sp60;
+        gEventTimer->z = gTimerTarget->z + sp5C;
+        sp64 = D_801608E4->x;
+        sp60 = D_801608E4->y;
+        sp5C = D_801608E4->z;
         break;
-    case 0x2:
-        D_800DB5D4 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
-        guMtxXFML((u8 *)D_800DB5D4 + 0x88, 24.0f, 24.0f, 48.0f, &sp64, &sp60, &sp5C);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x40) + (f64) sp64);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x48) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x48) + (f64) sp60);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x50) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x50) + (f64) sp5C);
-        sp64 = (f32) M2C_FIELD(D_800DB5D4, f64 *, 0x40);
-        sp60 = (f32) (M2C_FIELD(D_800DB5D4, f64 *, 0x48) + 56.0);
-        sp5C = (f32) M2C_FIELD(D_800DB5D4, f64 *, 0x50);
-
+    case 2:
+        gTimerTarget = gEventTimer->child;
+        guMtxXFML(&gTimerTarget->mtx, 24.0f, 24.0f, 48.0f, &sp64, &sp60, &sp5C);
+        gEventTimer->x = gTimerTarget->x + sp64;
+        gEventTimer->y = gTimerTarget->y + sp60;
+        gEventTimer->z = gTimerTarget->z + sp5C;
+        sp64 = gTimerTarget->x;
+        sp60 = gTimerTarget->y + 56.0;
+        sp5C = gTimerTarget->z;
         break;
-    case 0x3:
-        D_800DB5D4 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
-        func_8004CAE4((s32) spA8, M2C_FIELD(D_800DB5D4, f32 *, 0x64), 0.0f, 1.0f, 0.0f);
-        guMtxXFML(spA8, 0.0f, 640.0f, -32.0f, &sp64, &sp60, &sp5C);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x40) + (f64) sp64);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x48) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x48) + (f64) sp60);
-
-        M2C_FIELD(D_800DB5D0, f64 *, 0x50) = (f64) (M2C_FIELD(D_800DB5D4, f64 *, 0x50) + (f64) sp5C);
-        sp64 = (f32) M2C_FIELD(D_800DB5D4, f64 *, 0x40);
-        sp60 = (f32) M2C_FIELD(D_800DB5D4, f64 *, 0x48);
-        sp5C = (f32) M2C_FIELD(D_800DB5D4, f64 *, 0x50);
-
+    case 3:
+        gTimerTarget = gEventTimer->child;
+        guRotate(&spA8, gTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
+        guMtxXFML(&spA8, 0.0f, 640.0f, -32.0f, &sp64, &sp60, &sp5C);
+        gEventTimer->x = gTimerTarget->x + sp64;
+        gEventTimer->y = gTimerTarget->y + sp60;
+        gEventTimer->z = gTimerTarget->z + sp5C;
+        sp64 = gTimerTarget->x;
+        sp60 = gTimerTarget->y;
+        sp5C = gTimerTarget->z;
         break;
-    case 0x4:
-        D_800DB5D4 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
+    case 4:
+        gTimerTarget = gEventTimer->child;
         sp58 = D_801608E4;
-        func_8004CAE4((s32) spA8, (f32) ((f64) M2C_FIELD(D_801608E4, f32 *, 0x64) + D_800AAD48), 0.0f, 1.0f, 0.0f);
-        guMtxXFML(spA8, 72.0f, 40.0f, 196.0f, &sp64, &sp60, &sp5C);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) (M2C_FIELD(sp58, f64 *, 0x40) + (f64) sp64);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x48) = (f64) (M2C_FIELD(sp58, f64 *, 0x48) + (f64) sp60);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x50) = (f64) (M2C_FIELD(sp58, f64 *, 0x50) + (f64) sp5C);
-        guMtxXFML(spA8, 0.0f, 48.0f, 32.0f, &sp64, &sp60, &sp5C);
-        sp64 = (f32) ((f64) sp64 + M2C_FIELD(sp58, f64 *, 0x40));
-        sp60 = (f32) ((f64) sp60 + M2C_FIELD(sp58, f64 *, 0x48));
-        sp5C = (f32) ((f64) sp5C + M2C_FIELD(sp58, f64 *, 0x50));
-
+        guRotate(&spA8, (f32)(D_801608E4->yaw + D_800AAD48), 0.0f, 1.0f, 0.0f);
+        guMtxXFML(&spA8, 72.0f, 40.0f, 196.0f, &sp64, &sp60, &sp5C);
+        gEventTimer->x = sp58->x + sp64;
+        gEventTimer->y = sp58->y + sp60;
+        gEventTimer->z = sp58->z + sp5C;
+        guMtxXFML(&spA8, 0.0f, 48.0f, 32.0f, &sp64, &sp60, &sp5C);
+        sp64 = sp64 + sp58->x;
+        sp60 = sp60 + sp58->y;
+        sp5C = sp5C + sp58->z;
         break;
-    case 0x5:
-        D_800DB5D4 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) D_800AAD50;
-        M2C_FIELD(D_800DB5D0, f64 *, 0x48) = 48.0;
-        M2C_FIELD(D_800DB5D0, f64 *, 0x50) = D_800AAD58;
+    case 5:
+        gTimerTarget = gEventTimer->child;
+        gEventTimer->x = D_800AAD50;
+        gEventTimer->y = 48.0;
+        gEventTimer->z = D_800AAD58;
         sp64 = 22400.0f;
         sp60 = 320.0f;
         sp5C = D_800AAD60;
-
-
-
-
-
         break;
     case 0xFF:
-        D_800DB5D4 = M2C_FIELD(D_800DB5D0, M2C_UNK **, 0xC);
+        gTimerTarget = gEventTimer->child;
         sp50 = 1;
-        M2C_FIELD(D_800DB5D0, f64 *, 0x40) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x40);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x48) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x48);
-        M2C_FIELD(D_800DB5D0, f64 *, 0x50) = (f64) M2C_FIELD(D_800DB5D4, f64 *, 0x50);
-        /* fallthrough */
+        gEventTimer->x = gTimerTarget->x;
+        gEventTimer->y = gTimerTarget->y;
+        gEventTimer->z = gTimerTarget->z;
     default:
-
         break;
     }
-    var_v0 = func_800201F8(D_800DB5D0 + 0x134, M2C_FIELD(D_800DB5D0, f64 *, 0x40), M2C_FIELD(D_800DB5D0, f64 *, 0x50));
-    func_80025B38(var_v0, M2C_FIELD(D_800DB5D0, s16 *, 0x15C));
-    M2C_FIELD(D_800DB5D0, s16 *, 0x15C) = (s16) var_v0;
+    track = trackStepToNearest(gEventTimer->trackList, gEventTimer->x, gEventTimer->z);
+    updateTrackNeighbors(track, gEventTimer->trackList[0x14]);
+    gEventTimer->trackList[0x14] = track;
     if (sp50 == 0) {
-        M2C_FIELD(temp_s2, f64 *, 8) = (f64) M2C_FIELD(D_800DB5D0, f64 *, 0x40);
-        M2C_FIELD(temp_s2, f64 *, 0x10) = (f64) M2C_FIELD(D_800DB5D0, f64 *, 0x48);
-        M2C_FIELD(temp_s2, f64 *, 0x18) = (f64) M2C_FIELD(D_800DB5D0, f64 *, 0x50);
-        M2C_FIELD(temp_s2, f64 *, 0x20) = (f64) sp64;
-        M2C_FIELD(temp_s2, f64 *, 0x28) = (f64) sp60;
-
-        M2C_FIELD(temp_s2, f64 *, 0x30) = (f64) sp5C;
-*(short *) ((char *) temp_s2 + 0x54) = var_v0;
-        M2C_FIELD(temp_s2, u16 *, 0x56) = (u16) M2C_FIELD(D_800DB5D4, u16 *, 0x16A);
-        temp_v0_2 = func_8000B8F0(temp_s2);
-        M2C_FIELD(D_800DB5D0, u8 *, 0x82) = (u8) (M2C_FIELD(D_800DB5D0, u8 *, 0x82) | 1);
-        M2C_FIELD(D_800DB5D0, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(temp_v0_2, f32 *, 0xF0) + D_800AAD68);
+        cam->posX = gEventTimer->x;
+        cam->posY = gEventTimer->y;
+        cam->posZ = gEventTimer->z;
+        cam->lookX = sp64;
+        cam->lookY = sp60;
+        cam->lookZ = sp5C;
+        cam->track = track;
+        cam->field56 = gTimerTarget->field16A;
+        ret = func_8000B8F0(cam);
+        gEventTimer->flags82 |= 1;
+        gEventTimer->yaw = (f32)(ret->fieldF0 + D_800AAD68);
     }
 }

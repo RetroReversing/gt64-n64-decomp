@@ -13,11 +13,11 @@ typedef struct SceneOwner {
     u32 flags;
 } SceneOwner;
 
-extern SceneOwner *D_800DB5D0;
-void func_800358D0(void *, u8);
+extern SceneOwner *gEventTimer;
+void updateEventLightGroup(void *, u8);
 
 void func_800360E0(SceneGroup *group) {
-    SceneOwner **root = &D_800DB5D0;
+    SceneOwner **root = &gEventTimer;
     SceneOwner *owner;
     u32 flags;
     s16 event;
@@ -28,7 +28,8 @@ void func_800360E0(SceneGroup *group) {
         flags = owner->flags;
         if (flags & 0x1000) {
             owner->flags = flags & ~0x1000u;
-            (*root)->flags |= 0x2000u;
+            owner = (*root);
+            owner->flags |= 0x2000u;
             group->progress = 0.0f;
         } else if (flags & 0x2000) {
             owner->flags = flags & ~0x2000u;
@@ -57,16 +58,16 @@ void func_800360E0(SceneGroup *group) {
             owner = (*root);
             selection = owner->alternateSelection;
         }
-        if (selection >= 8) {
+        if (selection >= 8U) {
             owner->alternateSelection = 0;
             selection = (*root)->alternateSelection;
         }
-        func_800358D0(group, selection);
+        updateEventLightGroup(group, selection);
         return;
     }
 
     if (flags & 0x2000) {
-        func_800358D0(group, 0);
+        updateEventLightGroup(group, 0);
         return;
     }
 
@@ -86,9 +87,9 @@ void func_800360E0(SceneGroup *group) {
         owner = (*root);
         selection = owner->standardSelection;
     }
-    if (selection >= 5) {
+    if (selection >= 5U) {
         owner->standardSelection = 4;
         selection = (*root)->standardSelection;
     }
-    func_800358D0(group, selection);
+    updateEventLightGroup(group, selection);
 }

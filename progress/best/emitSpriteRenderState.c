@@ -13,11 +13,10 @@ void emitSpriteRenderState(RenderCommand **output) {
     RenderCommand *next;
 
     packet = cursor++;
-    next = cursor++;
     packet->word0 = 0xBB000000;
     packet->word1 = 0x80008000;
-    next->word0 = 0xFCFFFFFF;
-    next->word1 = 0xFFFE793C;
+    next = cursor++;
+    { next->word0 = 0xFCFFFFFF; next->word1 = 0xFFFE793C; }
     if (D_800A93A4 & 1) {
         EMIT(packet, cursor, 0xB900031D, 0x0F0A4000);
     }

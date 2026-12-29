@@ -19,31 +19,31 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-void func_8000CD84(const char *, s32, s32, u16, s16);
-M2C_UNK func_8000CF80(M2C_UNK *, s16, s16, M2C_UNK, s32); /* extern */
+void queueTextDraw(const char *, s32, s32, u16, s16);
+M2C_UNK queueDrawRecord(M2C_UNK *, s16, s16, M2C_UNK, s32); /* extern */
 s32 func_80014444();                                /* extern */
 s32 func_80014524(M2C_UNK);                         /* extern */
 void func_80014660(s16); /* matched callee */
 void func_80014D78(s16); /* matched callee */
-M2C_UNK func_800157A8(s32, u16);                    /* extern */
+M2C_UNK updateRacePosition(s32, u16);                    /* extern */
 M2C_UNK func_8001728C(s32);                         /* extern */
 int sprintf(char *, const char *, ...);
-extern u16 D_80093790;
-extern M2C_UNK D_80093850;
-extern u8 *D_800DB5D0;
-extern void *D_800DB5D4;
-extern s16 D_8015FC30;
-extern s16 D_8015FC34;
+extern u16 gTextLanguage;
+extern M2C_UNK gEventLabelTable;
+extern u8 *gEventTimer;
+extern void *gTimerTarget;
+extern s16 gTimerCompletedMask;
+extern s16 gRaceLapCount;
 extern s16 D_8015FC36;
 extern s16 D_8015FC3C;
-extern u32 D_8015FC48[8];
-extern s16 D_8015FC68[8];
+extern u32 carTimes[8];
+extern s16 carRanks[8];
 extern s16 D_8015FD1E;
 extern s16 D_8015FD20;
 extern u32 D_8015FD24;
-extern s16 D_8016090E;
+extern s16 gLeaderLap;
 extern M2C_UNK func_800227E4;
-extern M2C_UNK func_80022DCC;
+extern M2C_UNK lapSignUpdate;
 
 s32 func_800173EC(void) {
     char sp48[8];
@@ -65,103 +65,103 @@ s32 func_800173EC(void) {
     void *temp_v0_7;
 
     sp38 = 0;
-    func_80014660(M2C_FIELD(D_800DB5D0, s16 *, 0x150));
+    func_80014660(M2C_FIELD(gEventTimer, s16 *, 0x150));
     sp3C = 0;
     temp_v0 = func_80014444();
     if (temp_v0 >= 0) {
-        var_t1 = temp_v0 + (M2C_FIELD(D_800DB5D0, s16 *, 0x150) * 3);
+        var_t1 = temp_v0 + (M2C_FIELD(gEventTimer, s16 *, 0x150) * 3);
         goto block_9;
     }
     temp_v0_2 = func_80014524(1);
     sp44 = temp_v0_2;
     if (temp_v0_2 >= 0) {
-        temp_lo = (u32) *(s32 *)(M2C_FIELD(D_800DB5D0, s32 *, 0x148) + (temp_v0_2 * 4)) / 10U;
+        temp_lo = (u32) *(s32 *)(M2C_FIELD(gEventTimer, s32 *, 0x148) + (temp_v0_2 * 4)) / 10U;
         if (temp_lo < (u32) D_8015FD24) {
             D_8015FD1E = (s16) temp_v0_2;
             D_8015FD24 = temp_lo;
-            D_8015FD20 = M2C_FIELD(D_800DB5D4, s16 *, 0x74);
+            D_8015FD20 = M2C_FIELD(gTimerTarget, s16 *, 0x74);
         }
         if (D_8015FC36 != 0) {
             sp3C = 1;
         }
  else {
-            func_800015C0(&func_80022DCC, 0x1802, 1);
+            func_800015C0(&lapSignUpdate, 0x1802, 1);
         }
         func_800015C0(&func_800227E4, 0x1801, 1);
-        D_8015FC48[M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1] =
-            (u32)(M2C_FIELD(D_800DB5D0, s32 *, 0x134) / 10) & 0xFFFFFFU;
-        temp_a0 = &D_8015FC48[M2C_FIELD(D_800DB5D0, u16 *, 0x22)];
+        carTimes[M2C_FIELD(gEventTimer, u16 *, 0x22) - 1] =
+            (u32)(M2C_FIELD(gEventTimer, s32 *, 0x134) / 10) & 0xFFFFFFU;
+        temp_a0 = &carTimes[M2C_FIELD(gEventTimer, u16 *, 0x22)];
         var_t1 = (sp44 * 3) + 2;
         temp_a0[-1] = temp_a0[-1] |
-            ((u32)(D_8015FC34 - M2C_FIELD(D_800DB5D0, s16 *, 0x150)) << 24);
+            ((u32)(gRaceLapCount - M2C_FIELD(gEventTimer, s16 *, 0x150)) << 24);
 block_9:
         sp44 = var_t1;
     }
-    func_800157A8(M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1, M2C_FIELD(D_800DB5D4, u16 *, 0x16A));
-    if (M2C_FIELD(D_800DB5D0, s16 *, 0x162) == 1) {
-        D_8016090E = M2C_FIELD(D_800DB5D0, s16 *, 0x150);
+    updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(gTimerTarget, u16 *, 0x16A));
+    if (M2C_FIELD(gEventTimer, s16 *, 0x162) == 1) {
+        gLeaderLap = M2C_FIELD(gEventTimer, s16 *, 0x150);
     }
-    sprintf(sp48, "%d", M2C_FIELD(D_800DB5D0, s16 *, 0x162));
-    if (M2C_FIELD(D_800DB5D0, s16 *, 0x162) == 1) {
+    sprintf(sp48, "%d", M2C_FIELD(gEventTimer, s16 *, 0x162));
+    if (M2C_FIELD(gEventTimer, s16 *, 0x162) == 1) {
         var_v0 = 8;
     }
  else {
         var_v0 = 9;
     }
-    func_8000CD84(sp48, 0x104, 0x24, 3, var_v0);
-    func_8000CF80("/8", 0x10C, 0x24, 3, 9);
-    func_8000CF80("o", 0xF8, 0x1C, 0, 0);
-    if ((D_8015FC34 >= 0) && (M2C_FIELD(D_800DB5D0, s16 *, 0x150) >= D_8015FC34)) {
-        temp_v0_3 = M2C_FIELD(D_800DB5D4, M2C_UNK **, 0xC);
-        M2C_FIELD(temp_v0_3, u8 *, 0x121) = (u8) (M2C_FIELD(temp_v0_3, u8 *, 0x121) | M2C_FIELD(D_800DB5D0, u16 *, 0x22));
-        temp_v0_4 = M2C_FIELD(D_800DB5D4, M2C_UNK **, 0xC);
+    queueTextDraw(sp48, 0x104, 0x24, 3, var_v0);
+    queueDrawRecord("/8", 0x10C, 0x24, 3, 9);
+    queueDrawRecord("o", 0xF8, 0x1C, 0, 0);
+    if ((gRaceLapCount >= 0) && (M2C_FIELD(gEventTimer, s16 *, 0x150) >= gRaceLapCount)) {
+        temp_v0_3 = M2C_FIELD(gTimerTarget, M2C_UNK **, 0xC);
+        M2C_FIELD(temp_v0_3, u8 *, 0x121) = (u8) (M2C_FIELD(temp_v0_3, u8 *, 0x121) | M2C_FIELD(gEventTimer, u16 *, 0x22));
+        temp_v0_4 = M2C_FIELD(gTimerTarget, M2C_UNK **, 0xC);
         sp38 = 1;
         M2C_FIELD(temp_v0_4, u16 *, 0x124) = (u16) (M2C_FIELD(temp_v0_4, u16 *, 0x124) + 1);
-        D_8015FC30 &= ~M2C_FIELD(D_800DB5D0, u16 *, 0x22);
+        gTimerCompletedMask &= ~M2C_FIELD(gEventTimer, u16 *, 0x22);
         D_8015FC36 = -1;
         D_8015FC3C = -1;
-        *(u16 *)&D_8015FC68[M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1] =
-            (u16)(M2C_FIELD(D_800DB5D0, s16 *, 0x162) - 1);
+        *(u16 *)&carRanks[M2C_FIELD(gEventTimer, u16 *, 0x22) - 1] =
+            (u16)(M2C_FIELD(gEventTimer, s16 *, 0x162) - 1);
     }
  else if (sp3C != 0) {
-        temp_v0_5 = M2C_FIELD(D_800DB5D4, M2C_UNK **, 0xC);
-        M2C_FIELD(temp_v0_5, u8 *, 0x121) = (u8) (M2C_FIELD(temp_v0_5, u8 *, 0x121) | M2C_FIELD(D_800DB5D0, u16 *, 0x22));
-        D_8015FC30 &= ~M2C_FIELD(D_800DB5D0, u16 *, 0x22);
+        temp_v0_5 = M2C_FIELD(gTimerTarget, M2C_UNK **, 0xC);
+        M2C_FIELD(temp_v0_5, u8 *, 0x121) = (u8) (M2C_FIELD(temp_v0_5, u8 *, 0x121) | M2C_FIELD(gEventTimer, u16 *, 0x22));
+        gTimerCompletedMask &= ~M2C_FIELD(gEventTimer, u16 *, 0x22);
         sp38 = 1;
         D_8015FC3C = -1;
-        *(u16 *)&D_8015FC68[M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1] =
-            (u16)(M2C_FIELD(D_800DB5D0, s16 *, 0x162) - 1);
+        *(u16 *)&carRanks[M2C_FIELD(gEventTimer, u16 *, 0x22) - 1] =
+            (u16)(M2C_FIELD(gEventTimer, s16 *, 0x162) - 1);
     }
  else {
-        temp_v0_6 = (D_80093790 * 8) + &D_80093850;
-        func_8000CD84((const char *)M2C_FIELD(temp_v0_6, M2C_UNK **, 0xA38), M2C_FIELD(temp_v0_6, s16 *, 0xA3C), (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 32.0f), 0, 0);
-        temp_v1 = D_80093790;
+        temp_v0_6 = (gTextLanguage * 8) + &gEventLabelTable;
+        queueTextDraw((const char *)M2C_FIELD(temp_v0_6, M2C_UNK **, 0xA38), M2C_FIELD(temp_v0_6, s16 *, 0xA3C), (s32) (M2C_FIELD(gEventTimer, f32 *, 0x12C) + 32.0f), 0, 0);
+        temp_v1 = gTextLanguage;
         switch (temp_v1) {                          /* irregular */
         case 0:
-            func_8000CD84((const char *)D_800DB5D0 + 0x138, 0x7, (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 24.0f), 312, 3);
+            queueTextDraw((const char *)gEventTimer + 0x138, 0x7, (s32) (M2C_FIELD(gEventTimer, f32 *, 0x12C) + 24.0f), 312, 3);
             break;
         case 1:
-            func_8000CD84((const char *)D_800DB5D0 + 0x138, 0x7, (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 24.0f), 312, 3);
+            queueTextDraw((const char *)gEventTimer + 0x138, 0x7, (s32) (M2C_FIELD(gEventTimer, f32 *, 0x12C) + 24.0f), 312, 3);
             break;
         case 2:
-            func_8000CD84((const char *)D_800DB5D0 + 0x138, 0x7, (s32) (M2C_FIELD(D_800DB5D0, f32 *, 0x12C) + 24.0f), 312, 3);
+            queueTextDraw((const char *)gEventTimer + 0x138, 0x7, (s32) (M2C_FIELD(gEventTimer, f32 *, 0x12C) + 24.0f), 312, 3);
             break;
         }
-        temp_v0_7 = (temp_v1 * 8) + &D_80093850;
-        func_8000CF80(M2C_FIELD(temp_v0_7, M2C_UNK **, 0xA50), M2C_FIELD(temp_v0_7, s16 *, 0xA54), M2C_FIELD(temp_v0_7, s16 *, 0xA56), 8, 3);
-        var_a2 = D_8016090E + 1;
+        temp_v0_7 = (temp_v1 * 8) + &gEventLabelTable;
+        queueDrawRecord(M2C_FIELD(temp_v0_7, M2C_UNK **, 0xA50), M2C_FIELD(temp_v0_7, s16 *, 0xA54), M2C_FIELD(temp_v0_7, s16 *, 0xA56), 8, 3);
+        var_a2 = gLeaderLap + 1;
         if (var_a2 <= 0) {
             var_a2 = 1;
         }
         sprintf(sp48, "%2d", var_a2);
-        func_8000CD84(sp48, 0x20, 0xCC, 7, 3);
-        sprintf(sp48, "/%-2d", D_8015FC34);
-        func_8000CD84(sp48, 0x30, 0xCC, 7, 6);
+        queueTextDraw(sp48, 0x20, 0xCC, 7, 3);
+        sprintf(sp48, "/%-2d", gRaceLapCount);
+        queueTextDraw(sp48, 0x30, 0xCC, 7, 6);
         if (sp44 >= 0) {
             func_8001728C(sp44);
         }
     }
-    func_80014D78((s16) (M2C_FIELD(D_800DB5D0, s16 *, 0x150) + 1));
+    func_80014D78((s16) (M2C_FIELD(gEventTimer, s16 *, 0x150) + 1));
     return sp38;
 }
 

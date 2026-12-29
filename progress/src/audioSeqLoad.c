@@ -1,0 +1,50 @@
+
+typedef struct Header {
+    s32 count;
+    s32 *p1;
+    s32 *p2;
+    s32 *p3;
+} Header;
+void func_800471C8(void *);
+s32 func_800472B4(void *, s32);
+extern s32 D_8019C6BC;
+extern s32 gAudioChannels;
+
+/* Loads an audio sequence bank: fixes up its pointers if they are still offsets, then sets up one audio channel per entry and returns the new sequence id. */ s32 audioSeqLoad(Header *bank) {
+    s32 seq;
+    s32 count;
+    s32 k;
+    s32 v;
+    u8 *obj;
+    s32 *p;
+
+    seq = D_8019C6BC++;
+    count = bank->count;
+    if ((u32) bank->p1 < 0x400U) {
+        p = (s32 *) &bank->p1;
+        for (k = 0; k < count * 3 + 5; k++) {
+            if (p[k] != 0) {
+                p[k] += (s32) bank;
+            }
+        }
+    }
+
+    for (k = 0; k < count; k++) {
+        if (bank->p1[k] != 0) {
+            obj = (u8 *) (func_800472B4(bank, k) * 0x120 + gAudioChannels);
+            func_800471C8(obj);
+            *(void **) (obj + 0x54) = bank;
+            v = bank->p2[k];
+            *(s32 *) (obj + 0x64) = v;
+            *(s32 *) (obj + 0x60) = v;
+            v = bank->p3[k];
+            *(s32 *) (obj + 0x6C) = v;
+            *(s32 *) (obj + 0x68) = v;
+            v = bank->p1[k];
+            *(s32 *) (obj + 0x14) = seq;
+            *(s32 *) (obj + 0x5C) = v;
+            *(s32 *) (obj + 0x58) = v;
+        }
+    }
+    return seq;
+}

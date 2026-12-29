@@ -1,0 +1,106 @@
+typedef struct {
+    u32 m0;
+    char pad4[0x8];
+    u32 mC;
+    s32 m10;
+    char pad14[0x4];
+    s32 m18;
+    char pad1C[0x24];
+    f32 m40;
+    char pad44[0x14];
+    s32 m58;
+    char pad5C[0x4];
+    s32 m60;
+    char pad64[0x4];
+    s32 m68;
+    char pad6C[0x4C];
+    u16 mB8;
+    char padBA[0x2];
+    u16 mBC;
+    char padBE[0x8];
+    s16 mC6;
+    char padC8[0x1A];
+    u8 mE2;
+    char padE3[0x1];
+    u8 mE4;
+    char padE5[0xF];
+    u8 mF4;
+} Rec;
+
+extern s32 gAudioNumVoices;
+extern s32 gAudioVoices;
+extern s32 gAudioFrameRate;
+extern s32 gAudioTickCount;
+extern u16 D_8019C6D2;
+extern s32 gAudioSynth;
+extern Rec *gAudioChannels;
+
+extern void alSynSetFXMix(s32 *, s32, s32);
+extern void alSynStopVoice(s32 *, s32);
+extern s32 func_800448F0(Rec *, s32);
+extern s32 func_80045FD8(Rec *, s32);
+extern void updateVoiceVolumeAndPan(Rec *, s32, s16);
+extern void audioUpdateVoicePitch(Rec *, s32);
+extern void updateChannelEnvelope(Rec *);
+extern void func_80046B78(Rec *);
+extern void func_80046BC8(Rec *);
+extern void func_80046C60(Rec *);
+extern void func_80046D28(Rec *);
+
+/* Advances every active audio channel by one tick and returns the tick length in microseconds. */ s32 audioUpdate(s32 arg0) {
+    s32 voiceIdx;
+    Rec *channel;
+    u32 fxMix;
+
+    if (D_8019C6D2 != 0) {
+        return 0;
+    }
+
+    channel = gAudioChannels;
+    for (voiceIdx = 0; voiceIdx < gAudioNumVoices; voiceIdx++, channel = (Rec *)((u8 *)channel + 0x120)) {
+        if (channel->m58 != 0) {
+            channel->m0 += channel->mB8;
+            if (channel->mBC != 0x7FFF) {
+                while (channel->mC < channel->m0 && channel->m58 != 0) {
+                    func_80045FD8(channel, voiceIdx);
+                }
+            }
+            if (channel->m58 == 0) {
+                continue;
+            }
+            if (channel->m60 != 0) {
+                func_80046C60(channel);
+            }
+            if (channel->m68 != 0) {
+                func_80046D28(channel);
+            }
+            if (channel->m18 != -1) {
+                channel->m18--;
+                if (channel->m18 == -1) {
+                    channel->m58 = func_800448F0(channel, 0);
+                    if (channel->mE4 != 0) {
+                        channel->mE4 = 0;
+                        alSynStopVoice(&gAudioSynth, (voiceIdx * 0x1C) + gAudioVoices);
+                    }
+                }
+            }
+            if (channel->mE4 != 0) {
+                updateChannelEnvelope(channel);
+                func_80046BC8(channel);
+                func_80046B78(channel);
+                audioUpdateVoicePitch(channel, voiceIdx);
+                updateVoiceVolumeAndPan(channel, voiceIdx, 0);
+                fxMix = channel->mF4;
+                if (fxMix != 0 && fxMix != channel->mE2) {
+                    channel->mE2 = fxMix;
+                    alSynSetFXMix(&gAudioSynth, (voiceIdx * 0x1C) + gAudioVoices, (u8)fxMix);
+                }
+            }
+            channel->mC6 = (u32)(channel->m0 - channel->m10) >> 8;
+            channel->m40 = (f32)(u32)(u16)channel->mC6;
+        }
+    }
+
+    gAudioTickCount++;
+    return 0xF4240 / gAudioFrameRate;
+}

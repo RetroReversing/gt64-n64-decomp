@@ -20,7 +20,7 @@ typedef struct {
 extern ReplayPacket *D_800E8844;
 extern s32 D_800E8848;
 extern s16 D_800F1450[];
-extern ControllerRecord D_800F1420[];
+extern ControllerRecord gPadInput[];
 extern ControllerRecord *D_800F13E8[];
 
 void func_800081F0(void) {
@@ -36,7 +36,7 @@ void func_800081F0(void) {
     do {
         value = D_800F1450[index];
         if ((value == -1) || (value == -2)) {
-            record = &D_800F1420[index];
+            record = &gPadInput[index];
             *record = *D_800F13E8[index];
             func_80008128(index);
             if ((D_800F1450[index] == -2) && (D_800E8848 > 0)) {
@@ -48,7 +48,7 @@ void func_800081F0(void) {
             }
         } else if (value == -3) {
             remaining = D_800E8848;
-            record = &D_800F1420[index];
+            record = &gPadInput[index];
             if (remaining > 0) {
                 frame = D_800E8844;
                 buttons = frame->buttons;
@@ -67,7 +67,7 @@ void func_800081F0(void) {
             }
             func_80008128(index);
         } else if (value == 0) {
-            record = &D_800F1420[index];
+            record = &gPadInput[index];
             record->frame.buttons = 0;
             record->frame.stick_x = 0;
             record->frame.stick_y = 0;

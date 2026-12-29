@@ -1,0 +1,17 @@
+extern u8 *gEventTimer;
+void func_800015C0(void (*)(void), s32, s32);
+void func_801A8500(void);
+void func_801AC7D8(void);
+void func_801A4680(void);
+void func_801A2B50(void);
+
+void func_801A4520(void) {
+    *(f64 *)(gEventTimer + 0x140) += 288.0;
+    *(f64 *)(gEventTimer + 0x148) = 16.0;
+    func_801A8500();
+    func_800015C0(func_801AC7D8, 0x4080, 1);
+    *(s16 *)(gEventTimer + 0x152) = 0x113;
+    gEventTimer[0x151] = 1;
+    *(void (**)(void))gEventTimer = func_801A4680;
+    func_801A2B50();
+}

@@ -10,20 +10,20 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gDPSetOtherMode(pkt, mode0, mode1) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xEF, 24, 8) | (mode0); _g->words.w1 = (mode1); }
 #define gDPSetDepthImage(pkt, i) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xFE, 24, 8); _g->words.w1 = (unsigned int)(i); }
 #define gDPSetColorImage(pkt, f, s, w, i) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12); _g->words.w1 = (unsigned int)(i); }
-extern Gfx *D_8010FFC8;
+extern Gfx *gGfxDlPtr;
 extern u8 D_8011A596;
 extern char D_803B5000[];
 
 void func_800091D8(void) {
-    gDPPipeSync(D_8010FFC8++);
-    { Gfx *_g = D_8010FFC8++; _g->words.w0 = 0xBA001402; _g->words.w1 = 0x00300000; }
-    gDPSetDepthImage(D_8010FFC8++, &D_38F800);
-    gDPSetColorImage(D_8010FFC8++, 0, 2, 320, &D_38F800);
-    gDPSetFillColor(D_8010FFC8++, 0xFFFCFFFC);
-    gDPFillRectangle(D_8010FFC8++, 0, 0, 319, 239);
-    gDPPipeSync(D_8010FFC8++);
-    gDPSetColorImage(D_8010FFC8++, 0, 2, 320, osVirtualToPhysical((void *)((u32)D_803B5000 + (u32)D_8011A596 * 0x25800U)));
-    gDPSetFillColor(D_8010FFC8++, 0x10001);
-    gDPFillRectangle(D_8010FFC8++, 0, 0, 319, 239);
-    gDPPipeSync(D_8010FFC8++);
+    gDPPipeSync(gGfxDlPtr++);
+    { Gfx *_g = gGfxDlPtr++; _g->words.w0 = 0xBA001402; _g->words.w1 = 0x00300000; }
+    gDPSetDepthImage(gGfxDlPtr++, &D_38F800);
+    gDPSetColorImage(gGfxDlPtr++, 0, 2, 320, &D_38F800);
+    gDPSetFillColor(gGfxDlPtr++, 0xFFFCFFFC);
+    gDPFillRectangle(gGfxDlPtr++, 0, 0, 319, 239);
+    gDPPipeSync(gGfxDlPtr++);
+    gDPSetColorImage(gGfxDlPtr++, 0, 2, 320, osVirtualToPhysical((void *)((u32)D_803B5000 + (u32)D_8011A596 * 0x25800U)));
+    gDPSetFillColor(gGfxDlPtr++, 0x10001);
+    gDPFillRectangle(gGfxDlPtr++, 0, 0, 319, 239);
+    gDPPipeSync(gGfxDlPtr++);
 }

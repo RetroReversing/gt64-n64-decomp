@@ -16,8 +16,8 @@ typedef struct {
     f32 z;
 } CarState;
 
-extern CarState *D_800DB5D0;
-extern s16 D_800E884C;
+extern CarState *gEventTimer;
+extern s16 gEventType;
 extern u16 D_800E884E;
 extern u16 D_800E8868;
 extern u16 D_800E886E;
@@ -35,7 +35,7 @@ void func_8002C7B4(s32 arg0) {
     s32 t;
 
     idx = arg0;
-    switch (D_800E884C) {
+    switch (gEventType) {
     case 2:
     case 3:
     case 8:
@@ -71,10 +71,10 @@ void func_8002C7B4(s32 arg0) {
         break;
     }
     point = &sp4[((D_800E8868 - 1) & 0xFFFE) >> 1][idx];
-    D_800DB5D0->x = point->x;
-    D_800DB5D0->y = point->y;
-    D_800DB5D0->z = point->z;
-    D_800DB5D0->f60 = 0.0f;
-    D_800DB5D0->f5C = 0.0f;
-    D_800DB5D0->f58 = 1.0f;
+    gEventTimer->x = point->x;
+    gEventTimer->y = point->y;
+    gEventTimer->z = point->z;
+    gEventTimer->f60 = 0.0f;
+    gEventTimer->f5C = 0.0f;
+    gEventTimer->f58 = 1.0f;
 }

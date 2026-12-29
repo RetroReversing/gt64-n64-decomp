@@ -29,8 +29,8 @@ typedef struct {
 
 extern u8 D_800F5DD8[];
 extern DrawEntry D_8012AF50[];
-extern DrawOwner *D_800DB5D0;
-extern u8 D_8011A594;
+extern DrawOwner *gEventTimer;
+extern u8 eventTimerBankIndex;
 
 void func_8000BFFC(void) {
     u32 frame;
@@ -42,23 +42,23 @@ void func_8000BFFC(void) {
     DrawEntry *current;
     DrawEntry **link;
 
-    frame = D_8011A594;
+    frame = eventTimerBankIndex;
     bucket = (DrawFrame *)((u32)D_800F5DD8 + frame * sizeof(DrawFrame));
     count = bucket->count;
     entry = (DrawEntry *)((u32)D_8012AF50 + ((frame << 12) + ((u32)count << 6)));
-    owner = D_800DB5D0;
+    owner = gEventTimer;
     bucket->count = (u16)(count + 1);
     entry->owner = owner;
-    owner = D_800DB5D0;
+    owner = gEventTimer;
     entry->sort_key = owner->sort_key;
-    owner = D_800DB5D0;
+    owner = gEventTimer;
     entry->first = owner->first;
-    owner = D_800DB5D0;
+    owner = gEventTimer;
     entry->second = owner->second;
-    owner = D_800DB5D0;
+    owner = gEventTimer;
     owner->flags &= 0xFFFD;
 
-    bucket = (DrawFrame *)((u32)D_800F5DD8 + D_8011A594 * sizeof(DrawFrame));
+    bucket = (DrawFrame *)((u32)D_800F5DD8 + eventTimerBankIndex * sizeof(DrawFrame));
     current = bucket->head;
     link = &bucket->head;
     if (current != 0) {

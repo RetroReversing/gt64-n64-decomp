@@ -4,7 +4,7 @@ typedef struct MenuOwnerE460 {
     u8 pad04[0x14];
     MenuCallbackE460 previous;
 } MenuOwnerE460;
-extern MenuOwnerE460 *D_800DB5D0;
+extern MenuOwnerE460 *gEventTimer;
 extern s16 D_80162D7C;
 
 void func_801AE460(void) {
@@ -12,7 +12,7 @@ void func_801AE460(void) {
 
     if (D_80162D7C == -5) {
         D_80162D7C = 0;
-        owner = D_800DB5D0;
+        owner = gEventTimer;
         owner->callback = owner->previous;
     }
 }

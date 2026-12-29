@@ -1,0 +1,26 @@
+extern s32 **gEventTimer;
+extern s16 D_800E8888;
+extern void func_80002B5C(void);
+extern void func_80002D04(void);
+
+void func_80002C80(void) {
+    s32 temp;
+
+    if (D_800E8888 == 0) {
+        *gEventTimer = (s32 *)func_80002B5C;
+        return;
+    }
+    if (D_800E8888 >= 0) {
+        return;
+    }
+    temp = -D_800E8888;
+    switch (temp) {
+    case 1:
+        *gEventTimer = (s32 *)func_80002B5C;
+        break;
+    case 4:
+    case 11:
+        *gEventTimer = (s32 *)func_80002D04;
+        break;
+    }
+}

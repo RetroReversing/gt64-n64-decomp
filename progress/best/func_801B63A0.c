@@ -1,6 +1,6 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
-extern s32 *D_800DB5D0;
+extern s32 *gEventTimer;
 extern u8 D_801CB120[];
 extern char D_801C1518[];
 extern void func_8000E04C(void *);
@@ -30,9 +30,9 @@ void func_801B63A0(u8 *arg0, s32 **arg1) {
         sp1C = v1;
         func_8000E04C(D_801C1518);
         v1 = sp1C;
-        a1 = (s32 **)D_800DB5D0;
-        *(u16 *)((u8 *)*D_800DB5D0 + 0x76) = *(u16 *)(0x801C07EA + *(u16 *)v1 * 2);
-        *((u8 *)*D_800DB5D0 + 0x118) |= 0x80;
+        a1 = (s32 **)gEventTimer;
+        *(u16 *)((u8 *)*gEventTimer + 0x76) = *(u16 *)(0x801C07EA + *(u16 *)v1 * 2);
+        *((u8 *)*gEventTimer + 0x118) |= 0x80;
     }
     **a1 = &func_801B6540;
 }

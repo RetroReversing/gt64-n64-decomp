@@ -5,19 +5,19 @@
 
 extern int (*D_800A8040[])();
 extern u8 D_800A80E4[];
-extern s32 D_8019C69C;
+extern s32 gAudioVoices;
 extern s32 D_8019C6A0;
 extern s32 D_8019C6B0;
 extern s32 D_8019C6C4;
 extern u16 D_8019C6D2;
-extern u8 D_8019C910[];
+extern u8 gAudioSynth[];
 
 void alSynSetFXMix(void *, s32, u8);
 void alSynStartVoice(void *, s32, s32);
 void alSynStopVoice(void *, s32);
 void func_80044968(void *, s32, s32);
-void func_80046424(void *, s32, s32);
-void func_8004662C(void *, s32);
+void updateVoiceVolumeAndPan(void *, s32, s32);
+void audioUpdateVoicePitch(void *, s32);
 void func_80046858(void *);
 
 void func_80045FD8(void *arg0, s32 arg1) {
@@ -128,12 +128,12 @@ loop_3:
                 }
                 if (FLD(arg0, u8, 0xE5) == 0) {
                     if (FLD(arg0, u8, 0xE4) != 0) {
-                        alSynStopVoice(D_8019C910, (arg1 * 0x1C) + D_8019C69C);
+                        alSynStopVoice(gAudioSynth, (arg1 * 0x1C) + gAudioVoices);
                     }
                     FLD(arg0, u8, 0xE4) = 255;
                     FLD(arg0, s16, 0xB6) = 0xFFFF;
                     FLD(arg0, s8, 0xE3) = 0xFF;
-                    alSynStartVoice(D_8019C910, (arg1 * 0x1C) + D_8019C69C, *(s32 *) (D_8019C6B0 + (var_s0_2 * 8)));
+                    alSynStartVoice(gAudioSynth, (arg1 * 0x1C) + gAudioVoices, *(s32 *) (D_8019C6B0 + (var_s0_2 * 8)));
                 }
                 FLD(arg0, s8, 0x100) = (*(u8 *) (D_8019C6A0 + var_s0_2) + FLD(arg0, u8, 0xFF)) - 5;
                 sp20 = arg1 * 0x1C;
@@ -142,8 +142,8 @@ loop_3:
                     FLD(arg0, u8, 0xFA) = FLD(arg0, u8, 0xF6);
                     func_80046858(arg0);
                 }
-                func_8004662C(arg0, arg1);
-                func_80046424(arg0, arg1, 0);
+                audioUpdateVoicePitch(arg0, arg1);
+                updateVoiceVolumeAndPan(arg0, arg1, 0);
                 temp_v0_8 = FLD(arg0, u8, 0xF4);
                 if (temp_v0_8 != 0) {
                     FLD(arg0, u8, 0xE2) = temp_v0_8;
@@ -151,7 +151,7 @@ loop_3:
  else {
                     FLD(arg0, u8, 0xE2) = FLD(arg0, u8, 0xF3);
                 }
-                alSynSetFXMix(D_8019C910, sp20 + D_8019C69C, FLD(arg0, u8, 0xE2));
+                alSynSetFXMix(gAudioSynth, sp20 + gAudioVoices, FLD(arg0, u8, 0xE2));
                 return;
             }
             if ((s32) FLD(arg0, u8, 0xF9) < 4) {
@@ -161,12 +161,12 @@ loop_3:
                 FLD(arg0, u8, 0x108) = FLD(arg0, u8, 0xFA);
             }
             if (FLD(arg0, s16, 0xB0) != 0x80) {
-                func_80046424(arg0, arg1, 1);
+                updateVoiceVolumeAndPan(arg0, arg1, 1);
             }
         }
  else if (FLD(arg0, u8, 0xE4) != 0) {
             FLD(arg0, u8, 0xE4) = 0;
-            alSynStopVoice(D_8019C910, (arg1 * 0x1C) + D_8019C69C);
+            alSynStopVoice(gAudioSynth, (arg1 * 0x1C) + gAudioVoices);
         }
     }
 }

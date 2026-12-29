@@ -28,35 +28,36 @@ typedef struct MotionPhysics {
     f64 rightAngle;
 } MotionPhysics;
 
-extern MotionControl *D_800DB5D0;
+extern MotionControl *gEventTimer;
 extern TrackControl *D_80162754;
 extern s16 D_8008E826;
-extern s16 D_800E884C;
+extern s16 gEventType;
 extern s16 D_8015FC3C;
 
 void func_800282A8(void *);
-void func_80032874(void *, s32);
-void func_80034A10(void **, f32, f32, s32);
+void applyEventTimerMode(void *, s32);
+void runActorControlStep(void **, f32, f32, s32);
 
 void func_80028604(MotionInput *input, MotionPhysics *physics) {
-    MotionControl *owner = D_800DB5D0;
-    u8 flags = owner->flags & 0xFF8F;
-    s32 center = owner->distance - D_8008E826;
-    s32 margin = D_80162754->margin;
+    MotionControl *owner = gEventTimer;
+    s32 center = owner->distance;
     s32 high;
     s32 low;
+    u32 flags;
+    center -= D_8008E826;
+    high = D_80162754->margin + center;
+    low = center - D_80162754->margin;
+    flags = owner->flags & 0xFF8F;
 
     owner->flags = flags;
-    owner = D_800DB5D0;
+    owner = gEventTimer;
     flags = owner->flags;
-    high = margin + center;
-    low = center - margin;
 
     if (flags & 0x80) {
         owner->flags = flags | 0x40;
-        func_80032874(physics, 0x20000004);
-    } else if (D_800E884C >= 8 || D_800E884C == 5) {
-        func_80032874(physics, 0x20000005);
+        applyEventTimerMode(physics, 0x20000004);
+    } else if (gEventType >= 8 || gEventType == 5) {
+        applyEventTimerMode(physics, 0x20000005);
     } else if (D_8015FC3C == 0) {
         if ((center < 5 && center >= -2) || high < 5 || low >= -2) {
             s32 command = 0x20000004;
@@ -68,28 +69,28 @@ void func_80028604(MotionInput *input, MotionPhysics *physics) {
                 owner->flags = flags | 0x10;
             }
             if ((center < 2 && center >= 0) || high < 2 || low >= 0) {
-                D_800DB5D0->flags |= 0x40;
+                gEventTimer->flags |= 0x40;
             }
-            func_80032874(physics, command);
+            applyEventTimerMode(physics, command);
         } else {
             owner->flags = flags | 0x20;
-            func_80032874(physics, 0x20000000);
+            applyEventTimerMode(physics, 0x20000000);
         }
     } else if ((center < 8 && center >= -7) || high < 8 || low >= -7) {
         owner->flags = flags | 0x40;
-        func_80032874(physics, 0x20000005);
+        applyEventTimerMode(physics, 0x20000005);
     } else {
         owner->flags = flags | 0x20;
-        func_80032874(physics, 0x20000000);
+        applyEventTimerMode(physics, 0x20000000);
     }
 
     func_800282A8(input);
     physics->speed = (f64)input->speed;
-    owner = D_800DB5D0;
+    owner = gEventTimer;
     if (owner->playerIndex == 1) {
         physics->leftAngle = (f64)owner->targetAngle;
         physics->rightAngle = (f64)owner->targetAngle;
-        func_80034A10((void *)physics, (f32)physics->leftAngle,
+        runActorControlStep((void *)physics, (f32)physics->leftAngle,
                       (f32)physics->rightAngle, owner->playerIndex - 1);
     }
 }

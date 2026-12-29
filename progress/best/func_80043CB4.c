@@ -92,36 +92,29 @@ extern M2C_UNK D_8019A378;
 extern M2C_UNK D_8019A3A8;
 extern M2C_UNK func_80043990;
 
-void func_80043CB4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 sp4C;
-    OSPfs *temp_s2;
-    s32 *temp_s4;
+typedef struct { u16 type; u8 status; u8 err; } CS;
+void func_80043CB4(s32 arg0, u8 arg1, CS *arg2, s32 arg3) {
     s32 temp_v0;
     s32 var_s1;
     s32 var_s3;
-    u8 *temp_s0;
-    void *temp_v1;
 
     D_8019C58C = arg0;
     D_8019C588 = 0;
-    osCreateMesgQueue(D_8019A390, (s32) &D_8019A378, 6);
+    osCreateMesgQueue(&D_8019A378, (s32) D_8019A390, 6);
     osCreateThread(&D_8019A3A8, 0x22, &func_80043990, 0, D_8019C558, arg3);
     osStartThread(&D_8019A3A8);
     var_s3 = 0;
-    sp4C = arg1 & 0xFF;
     var_s1 = 0;
     do {
         D_8019A340[var_s3] = 0;
-        temp_s0 = D_8019A2E0 + (var_s3 * 0x18);
-        temp_s4 = &D_8019A0A0[var_s3];
-        *temp_s0 &= 0xFFF0;
-        *temp_s4 = 1;
-        if (((sp4C >> var_s1) & 1) && (temp_v1 = arg2 + (var_s3 * 4), ((M2C_FIELD(temp_v1, u16 *, 0) & 4) != 0)) && (M2C_FIELD(temp_v1, u8 *, 2) & 1) && ((temp_s2 = (var_s3 * 0x68) + D_8019A0B0, temp_v0 = osPfsInitPak((OSMesgQueue *) arg0, temp_s2, var_s1), *temp_s4 = temp_v0, (temp_v0 == 0xA)) || (temp_v0 == 0xB)) && (osMotorInit(arg0, temp_s2, var_s1) == 0)) {
-            *temp_s4 = 1;
-            *temp_s0 = (*temp_s0 & 0xFF0F) | 0x10;
+        D_8019A2E0[var_s3 * 0x18] &= 0xFFF0;
+        D_8019A0A0[var_s3] = 1;
+        if (((arg1 >> var_s1) & 1) && (((arg2[var_s3].type & 4) != 0)) && (arg2[var_s3].status & 1) && ((temp_v0 = osPfsInitPak((OSMesgQueue *) arg0, (OSPfs *)((var_s3 * 0x68) + D_8019A0B0), var_s1), D_8019A0A0[var_s3] = temp_v0, (temp_v0 == 0xA)) || (temp_v0 == 0xB)) && (osMotorInit(arg0, (OSPfs *)((var_s3 * 0x68) + D_8019A0B0), var_s1) == 0)) {
+            D_8019A0A0[var_s3] = 1;
+            D_8019A2E0[var_s3 * 0x18] = (D_8019A2E0[var_s3 * 0x18] & 0xFF0F) | 0x10;
             func_80043BFC(0, var_s1);
         } else {
-            *temp_s0 &= 0xFF0F;
+            D_8019A2E0[var_s3 * 0x18] &= 0xFF0F;
         }
         var_s1 = (var_s3 + 1) & 0xFF;
         var_s3 = var_s1;

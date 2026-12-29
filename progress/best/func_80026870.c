@@ -1,27 +1,59 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    f64 x;
+    f64 z;
+} Waypoint;
 
-s32 func_80025EF0(void *); /* matched callee */
-f32 func_8004FD40(f32); /* matched callee */
-f32 func_8004FF00(f32); /* matched callee */
-M2C_UNK func_8000C25C(f64, f64);                    /* extern */
-f32 func_80050070();                /* extern */
+typedef struct {
+    u8 pad00[4];
+    s8 *types;
+} TrackInfo;
+
+typedef struct {
+    u8 pad00[0x40];
+    f64 x;
+    u8 pad48[8];
+    f64 z;
+    u8 pad58[0xC];
+    f32 yaw;
+} OwnerPos;
+
+typedef struct {
+    u8 pad00[0x40];
+    f64 x;
+    u8 pad48[8];
+    f64 z;
+} TargetPos;
+
+typedef struct {
+    u8 pad00[1];
+    u8 flags;
+    u8 pad02[0xA];
+    u16 wpIdx;
+    u8 pad0E[2];
+    Waypoint *wps;
+    u8 pad14[0x10];
+    f32 angle;
+    u8 pad28[0x10];
+    f64 tgtX;
+    f64 tgtZ;
+    u8 pad48[0xC];
+    f32 speed;
+    u8 pad58[0x20];
+    f32 distSq;
+    f32 field7C;
+    u8 pad80[8];
+    f64 p1X;
+    f64 p1Z;
+    f64 p2X;
+    f64 p2Z;
+} Actor;
+
+s32 func_80025EF0(Actor *);
+f32 sinRadians(f32);
+f32 cosRadians(f32);
+f32 func_8000C25C(f64, f64);
+f32 func_80050070(f32);
+
 extern f32 D_800AAFB8;
 extern f64 D_800AAFC0;
 extern f32 D_800AAFC8;
@@ -29,153 +61,111 @@ extern f64 D_800AAFD0;
 extern f64 D_800AAFD8;
 extern f32 D_800AAFE0;
 extern f64 D_800AAFE8;
-extern f64 D_800AAFEC;
-extern void *D_800DB5D0;
-extern void *D_80162754;
+extern f64 D_800AAFF0;
+extern OwnerPos *gEventTimer;
+extern TrackInfo *D_80162754;
 
-void func_80026870(void *arg0, void *arg1) {
-    s32 sp9C;
+void func_80026870(Actor *arg0, TargetPos *arg1) {
+    Waypoint *wps;
     f32 sp64;
     f32 sp60;
     f32 sp5C;
     f32 sp58;
-    f32 sp44;
-    f32 sp40;
+    f64 sp40;
     f32 sp3C;
     f32 sp38;
     f32 sp30;
-    f32 temp_fa0;
-    f32 temp_fa0_2;
-    f32 temp_fa0_5;
-    f32 temp_fa1;
-    f32 temp_ft2;
-    f32 temp_fv0_3;
-    f32 var_fa0;
-    f32 var_ft0;
-    f32 var_fv1;
-    f64 temp_fa0_3;
-    f64 temp_fa0_4;
-    f64 temp_fs0;
-    f64 temp_fs1;
-    f64 temp_ft5;
-    f64 temp_fv0;
-    f64 temp_fv0_2;
-    f64 temp_fv1;
-    f64 temp_fv1_2;
-    s32 temp_t1;
-    s8 temp_a3;
-    s8 var_v0;
-    u8 var_v1;
-    void *temp_v0;
-    void *temp_v1;
+    f64 tx;
+    f64 tz;
+    f64 dx1;
+    f64 dz1;
+    f64 dx2;
+    f64 dz2;
+    f32 d1;
+    f32 d2;
+    s8 type;
+    s32 mode;
+    Waypoint *wp;
 
-    temp_a3 = *(s32 *)(M2C_FIELD(D_80162754, s32 *, 8) + M2C_FIELD(arg0, u16 *, 0xC));
-    temp_t1 = M2C_FIELD(arg0, s32 *, 0x10);
-    var_v0 = temp_a3;
-    switch (temp_a3) {                              /* switch 1; irregular */
-    default:                                        /* switch 1 */
-        var_v1 = M2C_FIELD(arg0, u8 *, 1);
-        var_fa0 = sp60;
-        var_fv1 = sp5C;
-        break;
-    case -128:                                      /* switch 1 */
-        var_v1 = M2C_FIELD(arg0, u8 *, 1);
-        var_fa0 = sp60;
-        if (var_v1 & 0x20) {
-            var_v0 = 0;
+    type = D_80162754->types[arg0->wpIdx];
+    wps = arg0->wps;
+    mode = type;
+    switch (type) {
+    case -128:
+        if (arg0->flags & 0x20) {
+            mode = 0;
         }
-        var_fv1 = sp5C;
         break;
-    case -2:                                        /* switch 1 */
-    case 1:                                         /* switch 1 */
-        temp_fv0 = (f64) (f32) temp_a3;
+    case -2:
+    case 2:
         sp64 = 48.0f;
-        var_v1 = M2C_FIELD(arg0, u8 *, 1);
-        var_fa0 = (f32) (temp_fv0 * 15.0);
-        var_v0 = -1;
-        var_fv1 = (f32) (temp_fv0 * 2.5);
-        M2C_FIELD(arg0, f32 *, 0x7C) = (f32) D_800AAFB8;
+        sp60 = (f32)((f64)(f32)type * 15.0);
+        sp5C = (f32)((f64)(f32)type * 2.5);
+        arg0->field7C = D_800AAFB8;
+        mode = -1;
         break;
-    case -1:                                        /* switch 1 */
-    case 2:                                         /* switch 1 */
-        temp_fv0_2 = (f64) (f32) temp_a3;
-        sp5C = (f32) (2.0 * temp_fv0_2);
+    case -1:
+    case 1:
+        sp5C = (f32)((f64)(f32)type * 2.0);
         sp64 = 64.0f;
-        M2C_FIELD(arg0, f32 *, 0x7C) = (f32) D_800AAFC8;
-        var_fv1 = sp5C;
-        var_v1 = M2C_FIELD(arg0, u8 *, 1);
-        var_fa0 = (f32) (temp_fv0_2 * D_800AAFC0);
-        var_v0 = -1;
+        arg0->field7C = D_800AAFC8;
+        sp60 = (f32)((f64)(f32)type * D_800AAFC0);
+        mode = -1;
+        break;
+    default:
         break;
     }
-    M2C_FIELD(arg0, u8 *, 1) = (u8) (var_v1 | 0x80);
-    switch (var_v0) {                               /* switch 2; irregular */
-    case -128:                                      /* switch 2 */
-        M2C_FIELD(arg0, f64 *, 0x88) = (f64) M2C_FIELD(arg0, f64 *, 0x40);
-*(float *) ((char *) arg0 + 0x90) = *(float *) ((char *) arg0 + 0x40);
-*(float *) ((char *) arg0 + 0x94) = *(float *) ((char *) arg0 + 0x44);
-        M2C_FIELD(arg0, f32 *, 0x90) = (f64) M2C_FIELD(arg0, f64 *, 0x38);
-        temp_fa0 = (f32) ((f64) (M2C_FIELD(D_800DB5D0, f32 *, 0x64) / 180.0f) * D_800AAFD0);
-        sp60 = temp_fa0;
-        sp44 = M2C_BITWISE(f32, ((f64) M2C_FIELD(arg0, f32 *, 0x54) * D_800AAFD8));
-        sp40 = 0.0;
-        M2C_FIELD(arg0, f32 *, 0x3C) = M2C_BITWISE(f32, (((f64) func_8004FD40(temp_fa0) * M2C_BITWISE(f64, sp40)) + M2C_FIELD(D_800DB5D0, f64 *, 0x40)));
-        M2C_FIELD(arg0, f64 *, 0x3C) = (f32) 0.0;
-        temp_ft5 = ((f64) func_8004FF00(temp_fa0) * M2C_BITWISE(f64, sp40)) + M2C_BITWISE(f64, M2C_FIELD(D_800DB5D0, f32 *, 0x50));
-        M2C_FIELD(arg0, u8 *, 1) = (u8) (M2C_FIELD(arg0, u8 *, 1) | 2);
-        M2C_FIELD(arg0, f64 *, 0x40) = temp_ft5;
-        var_ft0 = D_800AAFE0;
-block_21:
-        M2C_FIELD(arg0, f32 *, 0x7C) = D_800AAFE0;
-        return;
-    case -1:                                        /* switch 2 */
-        temp_fv0_3 = M2C_FIELD(arg0, f32 *, 0x24);
-        sp9C = temp_t1;
-        sp58 = temp_fv0_3;
-        temp_fa0_2 = (f32) ((f64) ((temp_fv0_3 + var_fa0) / 180.0f) * D_800AAFE8);
-        sp60 = temp_fa0_2;
-        sp5C = (f32) ((f64) ((temp_fv0_3 + var_fv1) / 180.0f) * D_800AAFE8);
-        temp_fs0 = (f64) (func_8004FD40(temp_fa0_2) * sp64) + M2C_FIELD(arg1, f64 *, 0x40);
-        temp_fv1 = temp_fs0 - M2C_FIELD(D_800DB5D0, f64 *, 0x40);
-        temp_fs1 = (f64) (func_8004FF00(temp_fa0_2) * sp64) + M2C_FIELD(arg1, f64 *, 0x50);
-        temp_fa0_3 = temp_fs1 - M2C_BITWISE(f64, M2C_FIELD(D_800DB5D0, f32 *, 0x54));
-        temp_fv1_2 = temp_fs0 - M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x3C));
-        temp_fa1 = (f32) ((temp_fv1 * temp_fv1) + (temp_fa0_3 * temp_fa0_3));
-        temp_fa0_4 = temp_fs1 - M2C_FIELD(arg0, f64 *, 0x54);
-        M2C_FIELD(arg0, f32 *, 0x78) = (f32) (temp_fa1 * 0.0f);
-        temp_ft2 = (f32) ((temp_fv1_2 * temp_fv1_2) + (temp_fa0_4 * temp_fa0_4));
-        sp30 = temp_ft2;
-        if (temp_ft2 <= temp_fa1) {
-            sp38 = func_80050070(temp_ft2, temp_fa1, arg0);
-            M2C_FIELD(arg0, f64 *, 0x88) = (f64) ((f64) (func_8004FD40(sp5C) * sp38) + temp_fs0);
-            M2C_FIELD(arg0, f32 *, 0x94) = M2C_BITWISE(f32, ((f64) (func_8004FF00(sp5C) * sp38) + temp_fs1));
-            M2C_FIELD(arg0, f32 *, 0x90) = (f32) 0.0;
-        }
- else {
-            sp3C = temp_fa1;
-            temp_v1 = sp9C + (func_80025EF0(arg0) * 0x10);
-            func_8000C25C(M2C_FIELD(temp_v1, f64 *, 0) - M2C_FIELD(arg0, f64 *, 0x8), M2C_FIELD(temp_v1, f64 *, 56) - M2C_FIELD(arg0, f64 *, 0x40));
+    arg0->flags |= 0x80;
+    switch (mode) {
+    case -128:
+        arg0->p1X = arg0->tgtX;
+        arg0->p1Z = arg0->tgtZ;
+        sp60 = (f32)((f64)(gEventTimer->yaw / 180.0f) * D_800AAFD0);
+        sp40 = (f64)arg0->speed * D_800AAFD8;
+        arg0->tgtX = (f64)sinRadians(sp60) * sp40 + gEventTimer->x;
+        arg0->tgtZ = (f64)cosRadians(sp60) * sp40 + gEventTimer->z;
+        arg0->flags |= 2;
+        arg0->field7C = D_800AAFE0;
+        break;
+    case -1:
+        sp58 = arg0->angle;
+        sp60 = (f32)((f64)((sp58 + sp60) / 180.0f) * D_800AAFE8);
+        sp5C = (f32)((f64)((sp58 + sp5C) / 180.0f) * D_800AAFE8);
+        tx = (f64)(sinRadians(sp60) * sp64) + arg1->x;
+        tz = (f64)(cosRadians(sp60) * sp64) + arg1->z;
+        dx1 = tx - gEventTimer->x;
+        dz1 = tz - gEventTimer->z;
+        d1 = (f32)(dx1 * dx1 + dz1 * dz1);
+        dx2 = tx - arg0->tgtX;
+        dz2 = tz - arg0->tgtZ;
+        d2 = (f32)(dx2 * dx2 + dz2 * dz2);
+        sp30 = d2;
+        if (d2 <= d1) {
+            sp38 = func_80050070(d2);
+            arg0->p1X = (f64)(sinRadians(sp5C) * sp38) + tx;
+            arg0->p1Z = (f64)(cosRadians(sp5C) * sp38) + tz;
+        } else {
+            sp3C = d1;
+            wp = &wps[func_80025EF0(arg0)];
+            func_8000C25C(wp->x - arg0->tgtX, wp->z - arg0->tgtZ);
             sp3C = func_80050070(sp3C);
             sp38 = func_80050070(sp30);
-            M2C_FIELD(arg0, f64 *, 0x88) = (f64) ((f64) (func_8004FD40(sp5C) * sp3C) + temp_fs0);
-            M2C_FIELD(arg0, f32 *, 0x90) = (f64) ((f64) (func_8004FF00(sp5C) * sp3C) + temp_fs1);
-            temp_fa0_5 = (f32) ((f64) (sp58 / 180.0f) * D_800AAFEC);
-            sp58 = temp_fa0_5;
-            M2C_FIELD(arg0, f64 *, 0x98) = (f64) ((f64) (func_8004FD40(temp_fa0_5) * sp38) + M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x8C)));
-            M2C_FIELD(arg0, f64 *, 0xA0) = (f64) ((f64) (func_8004FF00(temp_fa0_5) * sp38) + M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x94)));
-            M2C_FIELD(arg0, u8 *, 1) = (u8) (M2C_FIELD(arg0, u8 *, 1) | 4);
+            arg0->p1X = (f64)(sinRadians(sp5C) * sp3C) + tx;
+            arg0->p1Z = (f64)(cosRadians(sp5C) * sp3C) + tz;
+            sp58 = (f32)((f64)(sp58 / 180.0f) * D_800AAFF0);
+            arg0->p2X = (f64)(sinRadians(sp58) * sp38) + arg0->p1X;
+            arg0->p2Z = (f64)(cosRadians(sp58) * sp38) + arg0->p1Z;
+            arg0->flags |= 4;
         }
-        M2C_FIELD(arg0, f64 *, 0x38) = temp_fs0;
-        M2C_FIELD(arg0, f64 *, 0x3C) = (f32) 0.0;
-        M2C_FIELD(arg0, f32 *, 0x44) = M2C_BITWISE(f32, temp_fs1);
-        return;
-    case 0:                                         /* switch 2 */
-        temp_v0 = temp_t1 + (M2C_FIELD(arg0, u16 *, 0xC) * 0x10);
-        M2C_FIELD(arg0, f64 *, 0x38) = (f64) M2C_FIELD(temp_v0, f64 *, 0);
-        var_ft0 = 0.0f;
-        M2C_FIELD(arg0, u8 *, 1) = (u8) (M2C_FIELD(arg0, u8 *, 1) & 0xFF7F);
-        M2C_FIELD(arg0, f64 *, 0x40) = (f64) M2C_FIELD(temp_v0, f64 *, 8);
-*(float *) ((char *) arg0 + 0x7c) = 0.0f;
-        goto block_21;
+        arg0->tgtX = tx;
+        arg0->tgtZ = tz;
+        break;
+    case 0:
+        wp = &wps[arg0->wpIdx];
+        arg0->tgtX = wp->x;
+        arg0->flags &= ~0x80;
+        arg0->tgtZ = wp->z;
+        arg0->field7C = 0.0f;
+        break;
     }
 }

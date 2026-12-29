@@ -5,7 +5,7 @@ typedef struct MotionCorrection {
     f32 step;
 } MotionCorrection;
 
-f64 func_800348FC(f64, f64);
+f64 clampToBound(f64, f64);
 
 void func_8003449C(MotionCorrection *state) {
     f32 step = state->step;
@@ -17,7 +17,7 @@ void func_8003449C(MotionCorrection *state) {
     if (negativeStep & positiveAngle) {
         f64 delta = (f64)step;
         state->angle = angle + (delta + delta);
-        state->angle = func_800348FC(state->angle, 30.0);
+        state->angle = clampToBound(state->angle, 30.0);
         return;
     }
 
@@ -26,6 +26,6 @@ void func_8003449C(MotionCorrection *state) {
     if (positiveStep & negativeAngle) {
         f64 delta = (f64)step;
         state->angle = angle + (delta + delta);
-        state->angle = func_800348FC(state->angle, 30.0);
+        state->angle = clampToBound(state->angle, 30.0);
     }
 }

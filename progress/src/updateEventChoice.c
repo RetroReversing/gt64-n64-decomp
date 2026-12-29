@@ -1,0 +1,77 @@
+extern u16 gTextLanguage;
+extern s8 D_800DB24D;
+extern u8 *gEventTimer;
+extern u16 D_800F1410[];
+void func_8000D104(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_800431F4(void);
+s16 sfxStart(s16, s16, s16);
+void func_80042A88(void);
+void eventTimerFree(void);
+void func_80025240(void);
+
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+
+/* Moves the event menu's 3-way choice with the d-pad (plays a click on change), sets the three palette values for the chosen option, and on confirm runs its action callback. */ void updateEventChoice(void) {
+    u16 colorBase;
+    s32 padIndex;
+    u16 *padInput;
+
+    colorBase = gTextLanguage * 0xA00;
+    padIndex = ((u8) D_800DB24D & 3) - 1;
+    padInput = &D_800F1410[padIndex];
+    if (M2C_FIELD(gEventTimer, s16 *, 0x132) == 1) {
+        if (*padInput & 0x800) {
+            if (M2C_FIELD(gEventTimer, s16 *, 0x130) != 0) {
+                M2C_FIELD(gEventTimer, s16 *, 0x130) = 0;
+                sfxStart(4, 2, 0x80);
+            }
+        }
+        if ((*padInput & 0x400) && (M2C_FIELD(gEventTimer, s16 *, 0x130) == 0)) {
+            M2C_FIELD(gEventTimer, s16 *, 0x130) = 1;
+            sfxStart(4, 2, 0x80);
+        }
+    } else {
+        if (*padInput & 0x800) {
+            M2C_FIELD(gEventTimer, s16 *, 0x130) -= 1;
+            if (M2C_FIELD(gEventTimer, s16 *, 0x130) < 0) {
+                M2C_FIELD(gEventTimer, s16 *, 0x130) = 2;
+            }
+            sfxStart(4, 2, 0x80);
+        }
+        if (*padInput & 0x400) {
+            M2C_FIELD(gEventTimer, s16 *, 0x130) += 1;
+            if (M2C_FIELD(gEventTimer, s16 *, 0x130) >= 3) {
+                M2C_FIELD(gEventTimer, s16 *, 0x130) = 0;
+            }
+            sfxStart(4, 2, 0x80);
+        }
+    }
+    switch (M2C_FIELD(gEventTimer, s16 *, 0x130)) {
+    case 0:
+        M2C_FIELD(gEventTimer, s16 *, 0x122) = (s16) (colorBase + 0x400);
+        M2C_FIELD(gEventTimer, s16 *, 0x124) = (s16) (colorBase + 0x500);
+        M2C_FIELD(gEventTimer, s16 *, 0x126) = (s16) (colorBase + 0x800);
+        break;
+    case 1:
+        M2C_FIELD(gEventTimer, s16 *, 0x122) = (s16) (colorBase + 0x300);
+        M2C_FIELD(gEventTimer, s16 *, 0x124) = (s16) (colorBase + 0x600);
+        M2C_FIELD(gEventTimer, s16 *, 0x126) = (s16) (colorBase + 0x800);
+        break;
+    case 2:
+        M2C_FIELD(gEventTimer, s16 *, 0x122) = (s16) (colorBase + 0x300);
+        M2C_FIELD(gEventTimer, s16 *, 0x124) = (s16) (colorBase + 0x500);
+        M2C_FIELD(gEventTimer, s16 *, 0x126) = (s16) (colorBase + 0x900);
+        break;
+    }
+    if (*padInput & 0x9000) {
+        func_800431F4();
+        if (M2C_FIELD(gEventTimer, s16 *, 0x130) == 0) {
+            D_800DB24D = (u8) D_800DB24D | 0x10;
+            M2C_FIELD(gEventTimer, void (**)(void), 0) = eventTimerFree;
+        } else {
+            func_80042A88();
+            func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
+            M2C_FIELD(gEventTimer, void (**)(void), 0) = func_80025240;
+        }
+    }
+}

@@ -1,0 +1,27 @@
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK osSendMesg(M2C_UNK *, s16 *, M2C_UNK);   /* extern */
+extern M2C_UNK **gEventTimer;
+extern s8 D_800E8835;
+extern s16 D_800E8888;
+extern M2C_UNK D_800F1330;
+extern M2C_UNK func_80002E0C;
+
+void func_80002DB8(void) {
+    D_800E8835 = 0;
+    D_800E8888 = 0x11;
+    osSendMesg(&D_800F1330, &D_800E8888, 1);
+    *gEventTimer = &func_80002E0C;
+}

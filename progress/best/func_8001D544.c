@@ -17,80 +17,79 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800DB5D4;
-extern s16 D_8015FC30;
-extern s16 D_8015FC34;
+extern s32 gTimerTarget;
+extern s16 gTimerCompletedMask;
+extern s16 gRaceLapCount;
 M2C_UNK * func_80015504(void);
-M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK func_800015C0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 s32 func_80014444();                                /* extern */
-s32 func_80014524(M2C_UNK);                         /* extern */
+s16 func_80014524(M2C_UNK);                         /* extern */
 void func_80014660(s16);                     /* extern */
-M2C_UNK func_800157A8(s32, u16);                    /* extern */
+M2C_UNK updateRacePosition(s32, u16);                    /* extern */
 M2C_UNK func_800290CC(s32, void *);                 /* extern */
-extern void *D_800DB5D0;
-extern M2C_UNK D_801601F8;
-extern M2C_UNK D_80162758;
-void func_8001D7D0(void);
+extern void *gEventTimer;
+extern M2C_UNK gSplitHistory;
+extern M2C_UNK gTimerPathEntries;
+void armEventTimer(void);
 extern M2C_UNK func_800229D4;
 
 void func_8001D544(void) {
-    s16 temp_t0;
+    s32 temp_t0;
     s16 temp_t0_2;
     s32 temp_t1_2;
-    s32 temp_t6;
     s32 temp_v0;
     s32 temp_v0_2;
     void *temp_v0_3;
 
-    D_800DB5D4 = M2C_FIELD(D_800DB5D0, s32 *, 0xC);
-    M2C_FIELD(D_800DB5D0, u16 *, 0x15A) = (u16) M2C_FIELD(D_800DB5D4, u16 *, 0x16A);
+    gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
+    M2C_FIELD(gEventTimer, u16 *, 0x15A) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
     func_80014660(-1);
-    D_800DB5D4 = M2C_FIELD(D_800DB5D0, s32 *, 0xC);
+    gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
     temp_v0 = func_80014444();
     if (temp_v0 >= 0) {
-        temp_t0 = temp_v0 + (M2C_FIELD(D_800DB5D0, s16 *, 0x150) * 3);
-        temp_v0 = M2C_FIELD(((temp_t0 * 4) + (s8 *)&D_801601F8), s32 *, 0x120);
+        temp_t0 = temp_v0 + (M2C_FIELD(gEventTimer, s16 *, 0x150) * 3);
+        temp_v0 = M2C_FIELD(((temp_t0 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120);
         if (temp_v0 == 0) {
-            M2C_FIELD(((temp_t0 * 4) + (s8 *)&D_801601F8), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(D_800DB5D0, s32 *, 0x134) / 10);
+            M2C_FIELD(((temp_t0 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
         }
  else {
-            M2C_FIELD(((temp_t0 * 4) + (s8 *)&D_801601F8), s32 *, 0) = temp_v0;
-            M2C_FIELD(((temp_t0 * 4) + (s8 *)&D_801601F8), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(D_800DB5D0, s32 *, 0x134) / 10);
-            M2C_FIELD(D_800DB5D0, s16 *, 0x156) = temp_t0;
-            func_800015C0(&func_800229D4, 0x1801, 1, ((temp_t0 * 4) + (s8 *)&D_801601F8));
+            M2C_FIELD(((temp_t0 * 4) + (s8 *)&gSplitHistory), s32 *, 0) = temp_v0;
+            M2C_FIELD(((temp_t0 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
+            M2C_FIELD(gEventTimer, s16 *, 0x156) = temp_t0;
+            func_800015C0(&func_800229D4, 0x1801, 1);
         }
     }
  else {
         temp_v0_2 = func_80014524(1);
         if (temp_v0_2 >= 0) {
             if (temp_v0_2 >= 0) {
-                func_800290CC(temp_v0_2 + 1, (M2C_FIELD(D_800DB5D0, u16 *, 0x22) * 0xA8) - 0xA8 + (s8 *)&D_80162758);
+                func_800290CC(temp_v0_2 + 1, (M2C_FIELD(gEventTimer, u16 *, 0x22) * 0xA8) - 0xA8 + (s8 *)&gTimerPathEntries);
             }
             temp_t0_2 = (temp_v0_2 * 3) + 2;
-            temp_t1_2 = M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&D_801601F8), s32 *, 0x120);
+            temp_t1_2 = M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120);
             if (temp_t1_2 == 0) {
-                M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&D_801601F8), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(D_800DB5D0, s32 *, 0x134) / 10);
+                M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
             }
  else {
-                M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&D_801601F8), s32 *, 0) = temp_t1_2;
-                M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&D_801601F8), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(D_800DB5D0, s32 *, 0x134) / 10);
-                M2C_FIELD(D_800DB5D0, s16 *, 0x156) = temp_t0_2;
-                func_800015C0(&func_800229D4, 0x1801, 1, ((temp_t0_2 * 4) + (s8 *)&D_801601F8));
+                M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&gSplitHistory), s32 *, 0) = temp_t1_2;
+                M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
+                M2C_FIELD(gEventTimer, s16 *, 0x156) = temp_t0_2;
+                func_800015C0(&func_800229D4, 0x1801, 1);
             }
         }
     }
-    if (M2C_FIELD(D_800DB5D0, s16 *, 0x150) < D_8015FC34) {
-        func_800157A8(M2C_FIELD(D_800DB5D0, u16 *, 0x22) - 1, M2C_FIELD(D_800DB5D4, u16 *, 0x16A));
+    if (M2C_FIELD(gEventTimer, s16 *, 0x150) < gRaceLapCount) {
+        updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(gTimerTarget, u16 *, 0x16A));
     }
  else {
-        M2C_FIELD((M2C_FIELD(D_800DB5D4, M2C_UNK **, 0xC)), u8 *, 0x121) = (u8) (M2C_FIELD((M2C_FIELD(D_800DB5D4, M2C_UNK **, 0xC)), u8 *, 0x121) | M2C_FIELD(D_800DB5D0, u16 *, 0x22));
-        D_8015FC30 &= ~M2C_FIELD(D_800DB5D0, u16 *, 0x22);
-        M2C_FIELD(D_800DB5D0, void (**)(void), 0) = func_8001D7D0;
+        M2C_FIELD((M2C_FIELD(gTimerTarget, M2C_UNK **, 0xC)), u8 *, 0x121) = (u8) (M2C_FIELD((M2C_FIELD(gTimerTarget, M2C_UNK **, 0xC)), u8 *, 0x121) | M2C_FIELD(gEventTimer, u16 *, 0x22));
+        gTimerCompletedMask &= ~M2C_FIELD(gEventTimer, u16 *, 0x22);
+        M2C_FIELD(gEventTimer, void (**)(void), 0) = armEventTimer;
     }
-    if (M2C_FIELD(M2C_FIELD(D_800DB5D4, M2C_UNK **, 0xC), u8 *, 0x123) != 0) {
-        M2C_FIELD(D_800DB5D0, void (**)(void), 0) = func_8001D7D0;
+    if (M2C_FIELD(M2C_FIELD(gTimerTarget, M2C_UNK **, 0xC), u8 *, 0x123) != 0) {
+        M2C_FIELD(gEventTimer, void (**)(void), 0) = armEventTimer;
     }
-    M2C_FIELD(D_800DB5D4, s32 **, 0x108) = func_80015504();
+    M2C_FIELD(gTimerTarget, s32 **, 0x108) = func_80015504();
 }
 
 

@@ -43,20 +43,20 @@ extern f32 D_80091A28[];
 extern f32 D_80091A60;
 extern f32 D_80091A9C;
 extern u8 D_80092300[];
-extern Owner *D_800DB5D0;
+extern Owner *gEventTimer;
 extern s32 D_800E8830;
-extern s16 D_800E884C;
+extern s16 gEventType;
 extern u16 D_800E8868;
 extern s16 D_8015FC38;
 extern s16 D_8015FC3A;
 extern s16 D_8015FC78[];
-extern u16 D_8015FD64;
+extern u16 gEventPhase;
 extern f32 D_80162704;
-extern Entry D_80162758[];
+extern Entry gTimerPathEntries[];
 
 void func_8002C998(s32 index) {
-    Entry *entry = &D_80162758[index];
-    s16 type = D_800DB5D0->type;
+    Entry *entry = &gTimerPathEntries[index];
+    s16 type = gEventTimer->type;
     u16 typeIndex;
     f32 unity = 1.0f;
     f32 factor;
@@ -78,21 +78,21 @@ void func_8002C998(s32 index) {
     entry->vertical = D_80091A10[typeIndex] * scale;
     displacement = (f32)((f64)entry->speed - 200.0);
     reciprocal = 90.0 / (f64)displacement;
-    entry->ratio = unity;
     entry->reciprocal = (f32)reciprocal;
-    if (D_800E884C == 1) {
+    entry->ratio = unity;
+    if (gEventType == 1) {
         factor = unity * D_80091A28[D_8015FC78[index]];
         entry->factor = factor;
     } else {
         factor = unity + (f32)((f64)func_80028FEC(0) * 0.001);
         entry->factor = factor;
     }
-    displacement = D_800919D4[D_800DB5D0->type] * factor;
+    displacement = D_800919D4[gEventTimer->type] * factor;
     scale = D_80162704;
     entry->option = 0;
     entry->ready = 1;
     entry->horizontal = displacement * scale;
-    if (D_8015FD64 != 7) {
+    if (gEventPhase != 7) {
         factor *= D_80091A60;
         entry->mode = 0;
     } else {

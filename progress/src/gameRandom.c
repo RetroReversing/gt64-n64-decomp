@@ -1,0 +1,10 @@
+/* fitted from the matched look-alike func_80158B64 in CASTLEVANIA (100% similar) by autopilot */
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+extern u32 gameRandomState;
+
+s32 gameRandom(void) {
+    u32 temp_t8;
+
+    gameRandomState = (gameRandomState * 0x41C64E6D) + 0x3039;
+    return (gameRandomState >> 0x10) & 0x7FFF;
+}

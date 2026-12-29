@@ -61,26 +61,21 @@ struct SceneObject {
     ScenePayload payload;
 };
 
-extern SceneObject *D_800DB5D0;
-extern SceneObject *D_800DB5D4;
+extern SceneObject *gEventTimer;
+extern SceneObject *gTimerTarget;
 extern const Offset D_80092DF0[6][2];
 extern f64 D_800AD4E8, D_800AD4F0, D_800AD4F8;
 
-void func_8000172C(void);
+void eventTimerFree(void);
 void func_80041888(void);
 s32 guRandom(void);
 void func_80041ACC(SceneState *, SceneState *, f32, f32, f32);
 void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
 
 void func_80041524(s16 mode, u32 *requested) {
-    ScenePayload *parentPayload;
-    SceneObject *owner;
-    ScenePayload *ownerPayload;
-    SceneObject *nested;
-    u8 *perSlot;
-    u32 mask;
-    s16 scanned;
-    u16 slot;
+    f32 x;
+    f32 y;
+    f32 z;
     struct {
         unsigned char top : 1;
         unsigned char flipX : 1;
@@ -88,48 +83,45 @@ void func_80041524(s16 mode, u32 *requested) {
         unsigned char flipZ : 1;
         unsigned char index : 4;
     } selector;
-    s32 half;
-    f32 x, y, z;
+    ScenePayload *parentPayload;
+    ScenePayload *ownerPayload;
+    s16 scanned;
+    u16 slot;
     s32 remainder;
-    f64 zJitter;
 
-    parentPayload = &D_800DB5D4->payload;
-    mask = *requested;
+    parentPayload = &gTimerTarget->payload;
     scanned = 0;
     slot = 3;
     do {
         u32 bit = 8 >> scanned;
-        if (mask & bit) {
-            *requested = mask & ~bit;
+        if ((*requested) & bit) {
+            *requested = (*requested) & ~bit;
             break;
         }
         scanned++;
         slot--;
     } while (scanned < 4);
     if (scanned == 4 || parentPayload->child.total >= 6 ||
-        *(perSlot = &parentPayload->child.perSlot[slot]) >= 3) {
-        D_800DB5D0->header.links.step = func_8000172C;
+        parentPayload->child.perSlot[slot] >= 3) {
+        gEventTimer->header.links.step = eventTimerFree;
         return;
     }
 
-    owner = D_800DB5D0;
-    ownerPayload = &owner->payload;
+    ownerPayload = &gEventTimer->payload;
     ownerPayload->owner.selected = slot;
-    /* IDO places all selector fields in this first byte on big-endian MIPS. */
     *(u8 *)&selector = parentPayload->child.selectors[slot];
-    half = slot >> 1;
-    (*perSlot)++;
+    parentPayload->child.perSlot[slot]++;
     parentPayload->child.total++;
 
-    x = D_80092DF0[selector.index][half].x;
+    x = D_80092DF0[selector.index][slot >> 1].x;
     if (selector.flipX) {
         x = 0.0f - x;
     }
-    y = (f32)((f64)D_80092DF0[selector.index][half].y - D_800AD4E8);
+    y = (f32)((f64)D_80092DF0[selector.index][slot >> 1].y - D_800AD4E8);
     if (selector.flipY) {
         y = 0.0f - y;
     }
-    z = (f32)((f64)D_80092DF0[selector.index][half].z - 2.0);
+    z = (f32)((f64)D_80092DF0[selector.index][slot >> 1].z - 2.0);
     if (selector.flipZ) {
         z = 0.0f - z;
     }
@@ -137,21 +129,13 @@ void func_80041524(s16 mode, u32 *requested) {
     remainder = guRandom() % 1800;
     x = (f32)((f64)x + ((f64)(f32)remainder * D_800AD4F0 - 9.0));
     remainder = guRandom() % 1000;
-    nested = D_800DB5D0->header.links.child->header.links.child;
-    D_800DB5D4 = nested;
+    z = (f32)((f64)z + ((f64)(f32)remainder * D_800AD4F8 - 5.0));
+    gTimerTarget = gEventTimer->header.links.child->header.links.child;
 
-    zJitter = (f64)(f32)remainder * D_800AD4F8;
-    ownerPayload->owner.x = nested->header.state.x;
-    nested = D_800DB5D4;
-    zJitter -= 5.0;
-    ownerPayload->owner.y = nested->header.state.y;
-    nested = D_800DB5D4;
-    zJitter = (f64)z + zJitter;
-    ownerPayload->owner.z = nested->header.state.z;
-    z = (f32)zJitter;
-    nested = D_800DB5D4;
-    owner = D_800DB5D0;
-    func_80041ACC(&owner->header.state, &nested->header.state, x, y, z);
+    ownerPayload->owner.x = gTimerTarget->header.state.x;
+    ownerPayload->owner.y = gTimerTarget->header.state.y;
+    ownerPayload->owner.z = gTimerTarget->header.state.z;
+    func_80041ACC(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
     func_80041B7C(ownerPayload, mode, (f64)x, (f64)y, (f64)z, &parentPayload->child.block);
-    D_800DB5D0->header.links.step = func_80041888;
+    gEventTimer->header.links.step = func_80041888;
 }

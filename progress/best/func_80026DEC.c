@@ -47,7 +47,7 @@ extern f64 D_800AB0B8;
 extern f64 D_800AB0C8;
 extern f64 D_800AB0D0;
 extern f64 D_800AB0D8;
-extern void *D_800DB5D0;
+extern void *gEventTimer;
 extern f32 D_80162268[];
 extern f32 D_80162700;
 
@@ -101,7 +101,7 @@ void func_80026DEC(void **arg0, s32 arg1) {
 
     var_v1 = M2C_FIELD(arg0, u8 *, 2);
     if (var_v1 == 0x30) {
-        temp_fv1 = D_80162268[M2C_FIELD(D_800DB5D0, u16 *, 0x16A)] - M2C_FIELD(D_800DB5D0, f32 *, 0x64);
+        temp_fv1 = D_80162268[M2C_FIELD(gEventTimer, u16 *, 0x16A)] - M2C_FIELD(gEventTimer, f32 *, 0x64);
         if (temp_fv1 < 0.0f) {
             var_fv1 = (f32) ((f64) temp_fv1 + D_800AAFF8);
             goto block_5;
@@ -127,7 +127,7 @@ block_5:
         }
     }
  else if (var_v1 != 0x40) {
-        var_fv1_2 = D_80162268[M2C_FIELD(D_800DB5D0, u16 *, 0x16A)] - M2C_FIELD(D_800DB5D0, f32 *, 0x64);
+        var_fv1_2 = D_80162268[M2C_FIELD(gEventTimer, u16 *, 0x16A)] - M2C_FIELD(gEventTimer, f32 *, 0x64);
         var_fv0_2 = (f64) var_fv1_2;
         if (var_fv0_2 < D_800AB020) {
             var_fv1_2 = (f32) (var_fv0_2 + D_800AB028);
@@ -157,13 +157,13 @@ block_16:
             M2C_FIELD(arg0, f64 *, 0x38) = (f64) M2C_FIELD(temp_v1, f64 *, 0);
             M2C_FIELD(arg0, f64 *, 0x40) = (f64) M2C_FIELD(temp_v1, f64 *, 8);
         }
-        temp_fa0 = M2C_FIELD(arg0, f64 *, 0x38) - M2C_FIELD(D_800DB5D0, f64 *, 0x40);
-        temp_fa1 = M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x40)) - M2C_FIELD(D_800DB5D0, f64 *, 0x50);
+        temp_fa0 = M2C_FIELD(arg0, f64 *, 0x38) - M2C_FIELD(gEventTimer, f64 *, 0x40);
+        temp_fa1 = M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x40)) - M2C_FIELD(gEventTimer, f64 *, 0x50);
         M2C_FIELD(arg0, f64 *, 0x30) = (f64) ((temp_fa0 * temp_fa0) + (temp_fa1 * temp_fa1));
-        temp_ft4 = M2C_FIELD(D_800DB5D0, f32 *, 0x64);
+        temp_ft4 = M2C_FIELD(gEventTimer, f32 *, 0x64);
         sp5C = temp_a2;
         sp3C = temp_ft4;
-        temp_fv0 = func_8000C25C(temp_fa0, temp_fa1, &D_800DB5D0, temp_a2, arg1);
+        temp_fv0 = func_8000C25C(temp_fa0, temp_fa1, &gEventTimer, temp_a2, arg1);
         var_ft4 = temp_fv0 - temp_ft4;
         var_fv1_3 = (f64) var_ft4;
         sp38 = temp_fv0;
@@ -248,14 +248,14 @@ block_16:
                     temp_fv0_4 = (temp_fa1_4 / M2C_FIELD(arg0, f32 *, 0x6C)) * temp_fa0_3;
                     M2C_FIELD(arg0, f32 *, 0x68) = temp_fv0_4;
                     if (D_800AB0D8 < (f64) temp_fv0_4) {
-                        M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) | 0x10);
+                        M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) | 0x10);
                     }
  else {
-                        M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) & ~0x10);
+                        M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) & ~0x10);
                     }
                 }
  else {
-                    M2C_FIELD(D_800DB5D0, s32 *, 0x170) = (s32) (M2C_FIELD(D_800DB5D0, s32 *, 0x170) & ~0x10);
+                    M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) & ~0x10);
                 }
                 M2C_FIELD(arg0, f32 *, 0x6C) = (f32) temp_fs0;
             }

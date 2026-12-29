@@ -27,7 +27,7 @@ M2C_UNK osSetThreadPri(M2C_UNK, s32);               /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 extern M2C_UNK *D_800A81F0;
 extern s32 D_800A8200;
-extern s32 D_800A820C;
+extern s32 viVStartOffset;
 extern M2C_UNK D_8019FDD0;
 extern M2C_UNK D_8019BF80;
 extern M2C_UNK D_801A0F80;
@@ -49,7 +49,7 @@ int *__repair_home0 = &arg0;
 
     if (D_800A81F0 == NULL) {
         __osTimerServicesInit();
-        D_800A820C = 0;
+        viVStartOffset = 0;
         osCreateMesgQueue(&D_801A0F80, &D_801A0F98, 5);
         D_801A0FB0 = 0xD;
         D_801A0FB0 = 0;

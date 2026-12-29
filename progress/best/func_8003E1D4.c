@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800326EC(void);
-void func_8003DA84(char *);
+void buildEventTimerMatrix(void);
+void resetEventTimerState(char *);
 void *func_800015C0(s32, u32, s32);
-void *func_80031B90(s16);
+void *getActorSlot(s16);
 void func_80032E7C(void *);
 s32 func_8003D6AC();
 extern char D_80093660[];
 extern char D_80093780[];
-extern void *D_800DB5D0;
+extern void *gEventTimer;
 extern char D_8015FD98[];
 void func_8003FC80(void);
 
@@ -36,25 +36,25 @@ void func_8003E1D4(void) {
     s8 *temp_v0;
     u8 temp_t9;
 
-    temp_v0 = func_80031B90(M2C_FIELD(D_800DB5D0, s16 *, 0x22));
-    M2C_FIELD(temp_v0, s16 *, 0x2D4) = (s16) ((u16) M2C_FIELD(D_800DB5D0, s16 *, 0x22) - 1);
+    temp_v0 = getActorSlot(M2C_FIELD(gEventTimer, s16 *, 0x22));
+    M2C_FIELD(temp_v0, s16 *, 0x2D4) = (s16) ((u16) M2C_FIELD(gEventTimer, s16 *, 0x22) - 1);
     func_8003D6AC(temp_v0);
-    sp20 = (s32) M2C_FIELD(D_800DB5D0, s16 *, 0x74);
-    func_8003DA84((char *)temp_v0);
-    M2C_FIELD(D_800DB5D0, s16 *, 0x74) = (s16) sp20;
-    M2C_FIELD(D_800DB5D0, s32 *, 0x170) = 0;
-    M2C_FIELD(D_800DB5D0, s32 *, 0x170) |= 4;
-    temp_t9 = *(D_80093780 + M2C_FIELD(D_800DB5D0, s16 *, 0x74));
+    sp20 = (s32) M2C_FIELD(gEventTimer, s16 *, 0x74);
+    resetEventTimerState((char *)temp_v0);
+    M2C_FIELD(gEventTimer, s16 *, 0x74) = (s16) sp20;
+    M2C_FIELD(gEventTimer, s32 *, 0x170) = 0;
+    M2C_FIELD(gEventTimer, s32 *, 0x170) |= 4;
+    temp_t9 = *(D_80093780 + M2C_FIELD(gEventTimer, s16 *, 0x74));
     __base_D_80093660 = D_80093660;
     M2C_FIELD(temp_v0, s32 **, 4) = (void *) ((temp_t9 * 0x30) + __base_D_80093660);
     M2C_FIELD(temp_v0, s32 **, 0) = D_8015FD98;
     M2C_FIELD(temp_v0, s32 *, 0x2D0) = (s32) temp_t9;
 
-    M2C_FIELD(temp_v0, f64 *, 0x3B8) = (f64) M2C_FIELD(D_800DB5D0, f32 *, 0x64);
-    M2C_FIELD(temp_v0, f64 *, 0x3C0) = (f64) M2C_FIELD(D_800DB5D0, f32 *, 0x64);
+    M2C_FIELD(temp_v0, f64 *, 0x3B8) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
+    M2C_FIELD(temp_v0, f64 *, 0x3C0) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
 M2C_FIELD(temp_v0, f32 *, 0x3C8) = 0.0f;
     M2C_FIELD(temp_v0, f32 *, 0x3CC) = 0.0f;
-    func_800326EC();
+    buildEventTimerMatrix();
     func_80032E7C(temp_v0);
-    func_800015C0((s32)func_8003FC80, ((M2C_FIELD(D_800DB5D0, s32 *, 0x10) * 0x10) & 0xFFF) + 0x1008, 1);
+    func_800015C0((s32)func_8003FC80, ((M2C_FIELD(gEventTimer, s32 *, 0x10) * 0x10) & 0xFFF) + 0x1008, 1);
 }

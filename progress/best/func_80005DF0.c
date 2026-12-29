@@ -1,5 +1,6 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,6 +29,7 @@ extern s16 D_800EADFA;
 extern OSMesgQueue D_800F1368;
 
 s32 func_80005DF0(void) {
+    int pad[4];
     s32 sp2C;
     s32 sp1C;
     s32 var_a0;

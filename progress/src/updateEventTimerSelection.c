@@ -1,0 +1,71 @@
+typedef struct {
+    u8 pad00[0x10];
+    u16 base_index;
+    u16 saved_index;
+} SceneSelection;
+
+typedef struct SceneState {
+    u8 pad00[0xC];
+    struct SceneState *child;
+    u8 pad10[0x12];
+    u16 index_at_22;
+    u8 pad24[0x52];
+    u16 index_at_76;
+    u8 pad78[0xA0];
+    u8 flags_at_118;
+    u8 flags_at_119;
+    u8 pad11A[6];
+    SceneSelection selection;
+    u8 pad134[0x3C];
+    u32 flags_at_170;
+} SceneState;
+
+extern SceneState *gEventTimer;
+extern SceneState *gTimerTarget;
+extern u8 D_800E8839;
+
+void func_800379B8(void);
+void func_8000DEA8(u8);
+void recordEventTimerEntry(u16);
+void func_80043EBC(s16);
+
+/* Picks the event timer's scene index from the stage variant and boost state, records the selection when it changes, and updates the timer's entry flags. */ void updateEventTimerSelection(void) {
+    SceneSelection *selection;
+    u16 first_index;
+    u16 second_index;
+
+    gTimerTarget = gEventTimer->child;
+    selection = &gEventTimer->selection;
+    if (!(gTimerTarget->flags_at_119 & 0x20)) {
+
+        func_800379B8();
+        first_index = (u16)((D_800E8839 == 0x31 ? 10 : 0) + selection->base_index);
+        second_index = (u16)((D_800E8839 == 0x31 ? 11 : 1) + selection->base_index);
+        if (gTimerTarget->flags_at_170 & 0x10) {
+            if (second_index != selection->saved_index) {
+                gEventTimer->index_at_76 = second_index;
+                gEventTimer->flags_at_118 |= 0x80;
+                selection->saved_index = second_index;
+                    }
+        } else {
+            if (first_index != selection->saved_index) {
+                gEventTimer->index_at_76 = first_index;
+                gEventTimer->flags_at_118 |= 0x80;
+                selection->saved_index = first_index;
+                    }
+        }
+        if (gTimerTarget->flags_at_170 & 0x40) {
+            u16 mask;
+
+            func_8000DEA8(0);
+            mask = (u16)((~(u32)gTimerTarget->index_at_22) & 3U);
+            recordEventTimerEntry(mask);
+        } else {
+            func_8000DEA8(0);
+            recordEventTimerEntry(3);
+        }
+        if (gTimerTarget->flags_at_170 & 3) {
+            func_80043EBC((s16)(gTimerTarget->index_at_22 - 1));
+        }
+    }
+}

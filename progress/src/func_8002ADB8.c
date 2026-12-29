@@ -1,0 +1,93 @@
+typedef struct Entry {
+    u8 flags;
+    u8 active;
+    u8 type;
+    u8 pad03[7];
+    u16 from;
+    u16 to;
+    u16 length;
+    void *data;
+    u8 pad14[8];
+    f32 position;
+    u8 pad20[8];
+    f32 velocity;
+    u8 pad2C[0x28];
+    f32 rate;
+    u8 pad58[0x10];
+    f32 factor;
+    u8 pad6C[4];
+    f32 threshold;
+    f32 progress;
+    u8 pad78[0x30];
+} Entry;
+
+typedef struct TrackConfig {
+    u8 pad00[0x14];
+    void *data;
+    u8 pad18[0x40];
+    u16 length;
+} TrackConfig;
+
+typedef struct InitialConfig {
+    u8 pad00[0x1C];
+    u8 to;
+    u8 pad1D[0xB];
+    f64 x;
+    f64 y;
+} InitialConfig;
+
+typedef struct Owner {
+    void (*next)(void);
+    u8 pad04[0x1E];
+    u16 index;
+    u8 pad24[0x1C];
+    f64 x;
+    u8 pad48[8];
+    f64 y;
+    u8 pad58[0xC];
+    f32 position;
+    u8 pad68[0xF4];
+    f32 rate;
+    u8 pad160[0x10];
+    u32 flags;
+} Owner;
+
+extern Owner *gEventTimer;
+extern TrackConfig *D_80162750;
+extern InitialConfig *D_80162754;
+extern Entry gTimerPathEntries[];
+extern f64 D_800AB258;
+extern f64 D_800AB260;
+extern f32 D_800AB268;
+
+void func_80026DEC(Entry *, s32);
+s32 func_800276E4(Entry *);
+void func_8002A59C(void *);
+void advanceTimerTraversal(void);
+
+void func_8002ADB8(void) {
+    Entry *entry = &gTimerPathEntries[gEventTimer->index - 1];
+
+    entry->flags |= 0x10;
+    entry->from = 0xFFFF;
+    entry->to = D_80162754->to;
+    entry->active = 0;
+    entry->data = D_80162750->data;
+    entry->length = D_80162750->length;
+    gEventTimer->x = D_80162754->x;
+    gEventTimer->y = D_80162754->y;
+    entry->type = 0x40;
+    func_80026DEC(entry, entry->to);
+
+    gEventTimer->position = entry->position;
+    entry->velocity = 0.0f;
+    entry->progress = 0.0f;
+    entry->rate = (f32)((f64)gEventTimer->rate * D_800AB258 * D_800AB260);
+    entry->factor = 4.0f;
+    entry->threshold = D_800AB268;
+    entry->type = 0x10;
+    func_800276E4(entry);
+    func_8002A59C(entry);
+    gEventTimer->flags &= ~3U;
+    gEventTimer->next = advanceTimerTraversal;
+}

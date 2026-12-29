@@ -19,16 +19,16 @@ typedef struct {
     u16 frameH;
 } ScrollOwner;
 
-extern ScrollOwner *D_800DB5D0;
+extern ScrollOwner *gEventTimer;
 s16 func_8000E150(f64);
 
 void func_8000EF54(void) {
-    ScrollOwner *owner = D_800DB5D0;
+    ScrollOwner *owner = gEventTimer;
     s16 limit = (s16)(s32)(owner->scale * 208.0f);
     f64 y;
 
     owner->y += (f64)owner->deltaY;
-    owner = D_800DB5D0;
+    owner = gEventTimer;
     y = owner->y;
     if (y >= 0.0) {
         s16 height = (s16)owner->image->height;
@@ -42,24 +42,24 @@ void func_8000EF54(void) {
         } else {
             owner->frameH = 0;
         }
-        owner = D_800DB5D0;
+        owner = gEventTimer;
         owner->imageY = (u16)((u32)owner->y << 5);
-        owner = D_800DB5D0;
+        owner = gEventTimer;
         frameY = func_8000E150(owner->anchor);
-        owner = D_800DB5D0;
+        owner = gEventTimer;
         owner->frameY = frameY;
     } else {
         f64 anchor;
         s16 frameY;
 
         owner->frameH = (u16)(((u32)(s32)y + 208U) << 2);
-        owner = D_800DB5D0;
+        owner = gEventTimer;
         anchor = owner->anchor;
         y = owner->y;
         frameY = func_8000E150(anchor + y);
-        owner = D_800DB5D0;
+        owner = gEventTimer;
         owner->frameY = frameY;
-        owner = D_800DB5D0;
+        owner = gEventTimer;
         owner->imageY = 0;
     }
 }

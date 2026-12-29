@@ -14,20 +14,20 @@ typedef struct {
     u8 pad119[7];
     OverlaySelection selection;
 } OverlayState;
-extern OverlayState *D_800DB5D0;
+extern OverlayState *gEventTimer;
 extern u16 D_800DB24A;
 extern u8 D_801C9A30[];
 void func_8000E04C(void *);
 void func_801BF124(void);
 
 void func_801BF078(void) {
-    D_800DB5D0->timer = (s32)((u32)D_800DB5D0->timer - (u32)D_800DB24A);
-    if ((s32)D_800DB5D0->timer <= 0) {
+    gEventTimer->timer = (s32)((u32)gEventTimer->timer - (u32)D_800DB24A);
+    if ((s32)gEventTimer->timer <= 0) {
         func_8000E04C(D_801C9A30);
-        D_800DB5D0->field85 = 0;
-        D_800DB5D0->field76 = 0;
-        D_800DB5D0->flags118 |= 0x80;
-        D_800DB5D0->timer = 0x36B0;
-        D_800DB5D0->callback = func_801BF124;
+        gEventTimer->field85 = 0;
+        gEventTimer->field76 = 0;
+        gEventTimer->flags118 |= 0x80;
+        gEventTimer->timer = 0x36B0;
+        gEventTimer->callback = func_801BF124;
     }
 }

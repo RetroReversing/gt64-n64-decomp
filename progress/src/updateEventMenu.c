@@ -1,0 +1,82 @@
+typedef struct MenuState1ABA98 {
+    void (*update)(void);
+    u8 unk04[8];
+    struct MenuState1ABA98 *child;
+    u8 unk10[0x66];
+    u16 preview;
+    u8 unk78[0xA0];
+    u8 flags118;
+    u8 unk119[7];
+    s16 selection;
+    u8 unk122[0x40];
+    s16 response;
+    s32 x;
+} MenuState1ABA98;
+
+typedef struct MenuHeading1ABA98 {
+    s8 *text;
+    s32 unk04;
+} MenuHeading1ABA98;
+
+typedef struct MenuMode1ABA98 {
+    u8 unk00[8];
+    s16 index;
+} MenuMode1ABA98;
+
+extern MenuState1ABA98 *gEventTimer;
+extern MenuState1ABA98 *gTimerTarget;
+extern u16 gTextLanguage;
+extern MenuHeading1ABA98 D_80094738[];
+extern MenuHeading1ABA98 D_80094750[];
+extern MenuMode1ABA98 D_80162CA0;
+extern u16 D_801C09F8[];
+extern s16 D_800E886C;
+
+void drawEventLabels(s32, s32);
+void func_801A2610(s32, u8);
+void queueTextEntry(s8 *, s32, s32, s16, s16, u16);
+s32 pollEventMenuInput(s32);
+void func_8000DEA8(u8);
+void func_8000BFFC(void);
+void func_801ABC6C(void);
+void func_801AB900(void);
+
+// Per-frame event menu update: draws the two options, previews the selected
+// timer value, and moves to the chosen state when input is given.
+void updateEventMenu(void) {
+    s32 x;
+    MenuState1ABA98 *timer;
+    s32 preview;
+    s32 input;
+
+    gTimerTarget = gEventTimer->child;
+    x = gTimerTarget->x + 0x30;
+    drawEventLabels(x, 0x40);
+    x += 0x80;
+    func_801A2610((s32)&gEventTimer->selection, 1);
+    queueTextEntry(D_80094738[gTextLanguage].text, x, 0x60, 3, 5,
+        gEventTimer->selection == 0 ? 0xFF : 0x40);
+    queueTextEntry(D_80094750[gTextLanguage].text, x + 0x40, 0x60, 3, 5,
+        gEventTimer->selection != 0 ? 0xFF : 0x40);
+
+    timer = gEventTimer;
+    preview = timer->selection + D_80162CA0.index * 2;
+    preview = D_801C09F8[(u32)preview];
+    if (preview != timer->preview) {
+        timer->preview = preview;
+        timer = gEventTimer;
+        timer->flags118 |= 0x80;
+    }
+    input = pollEventMenuInput(0);
+    if (input > 0) {
+        gTimerTarget->response = 1;
+        timer = gEventTimer;
+        D_800E886C = timer->selection + D_80162CA0.index * 2;
+        timer->update = func_801ABC6C;
+    } else if (input < 0) {
+        gTimerTarget->response = -1;
+        gEventTimer->update = func_801AB900;
+    }
+    func_8000DEA8(1);
+    func_8000BFFC();
+}

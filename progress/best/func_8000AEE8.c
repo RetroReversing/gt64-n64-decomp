@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80009174(void); /* matched callee */
-M2C_UNK func_80008734(M2C_UNK, f32, void *, void *, M2C_UNK, M2C_UNK, s32); /* extern */
-extern u8 *D_8010FFC8;
+M2C_UNK submitGfxTask(M2C_UNK, f32, void *, void *, M2C_UNK, M2C_UNK, s32); /* extern */
+extern u8 *gGfxDlPtr;
 extern M2C_UNK D_8011A560;
 extern M2C_UNK D_8011A560;
 extern M2C_UNK *D_80114590;
@@ -253,16 +253,16 @@ void func_8000AEE8(void *arg0) {
     if (temp_s0 != NULL) {
 
         func_80009174();
-        temp_t0 = D_8010FFC8;
-        D_8010FFC8 = temp_t0 + 8;
+        temp_t0 = gGfxDlPtr;
+        gGfxDlPtr = temp_t0 + 8;
         (((Rec_func_8000AEE8_temp_t0 *) temp_t0)->m4) = 0x2000;
         (((Rec_func_8000AEE8_temp_t0 *) temp_t0)->m0) = 0xBA000C02;
-        temp_t0_2 = D_8010FFC8;
-        D_8010FFC8 = temp_t0_2 + 8;
+        temp_t0_2 = gGfxDlPtr;
+        gGfxDlPtr = temp_t0_2 + 8;
         (((Rec_func_8000AEE8_temp_t0_2 *) temp_t0_2)->m0) = 0xBA001402;
         (((Rec_func_8000AEE8_temp_t0_2 *) temp_t0_2)->m4) = 0;
-        temp_t0_3 = D_8010FFC8;
-        D_8010FFC8 = temp_t0_3 + 8;
+        temp_t0_3 = gGfxDlPtr;
+        gGfxDlPtr = temp_t0_3 + 8;
         (((Rec_func_8000AEE8_temp_t0_3 *) temp_t0_3)->m0) = 0xE7000000;
         (((Rec_func_8000AEE8_temp_t0_3 *) temp_t0_3)->m4) = 0;
         spE4 = temp_s0;
@@ -273,80 +273,80 @@ void func_8000AEE8(void *arg0) {
             temp_t9 = ((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m82) ^ ((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m7E) & 0x30)) & 0xFF;
             temp_t1 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m8C);
             if ((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m88) != NULL) {
-                temp_t0_4 = D_8010FFC8;
-                D_8010FFC8 = temp_t0_4 + 8;
+                temp_t0_4 = gGfxDlPtr;
+                gGfxDlPtr = temp_t0_4 + 8;
                 temp_v0_2 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m88);
                 (((Rec_func_8000AEE8_temp_t0_4 *) temp_t0_4)->m0) = (s32) ((((s32) ((f32) (((Rec_func_8000AEE8_temp_v0_2 *) temp_v0_2)->m4) * 4.0f) & 0xFFF) << 0xC) | 0xED000000 | ((s32) ((f32) (((Rec_func_8000AEE8_temp_v0_2 *) temp_v0_2)->m8) * 4.0f) & 0xFFF));
                 temp_v0_3 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m88);
                 (((Rec_func_8000AEE8_temp_t0_4 *) temp_t0_4)->m4) = (s32) ((((((Rec_func_8000AEE8_temp_v0_3 *) temp_v0_3)->m0) & 3) << 0x18) | (((s32) ((f32) (((Rec_func_8000AEE8_temp_v0_3 *) temp_v0_3)->mC) * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) (((Rec_func_8000AEE8_temp_v0_3 *) temp_v0_3)->m10) * 4.0f) & 0xFFF));
             }
-            temp_t0_5 = D_8010FFC8;
-            D_8010FFC8 = temp_t0_5 + 8;
+            temp_t0_5 = gGfxDlPtr;
+            gGfxDlPtr = temp_t0_5 + 8;
             (((Rec_func_8000AEE8_temp_t0_5 *) temp_t0_5)->m4) = 0x8000;
             (((Rec_func_8000AEE8_temp_t0_5 *) temp_t0_5)->m0) = 0xBA000E02;
             if (!((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m82) & 1)) {
-                temp_t0_6 = D_8010FFC8;
-                D_8010FFC8 = temp_t0_6 + 8;
+                temp_t0_6 = gGfxDlPtr;
+                gGfxDlPtr = temp_t0_6 + 8;
                 (((Rec_func_8000AEE8_temp_t0_6 *) temp_t0_6)->m0) = 0xC1000017;
                 (((Rec_func_8000AEE8_temp_t0_6 *) temp_t0_6)->m4) = (void *) (spE4 + 0x10);
             }
  else {
-                temp_t0_7 = D_8010FFC8;
-                D_8010FFC8 = temp_t0_7 + 8;
+                temp_t0_7 = gGfxDlPtr;
+                gGfxDlPtr = temp_t0_7 + 8;
                 (((Rec_func_8000AEE8_temp_t0_7 *) temp_t0_7)->m4) = (void *) (temp_s1 + 0x90);
                 (((Rec_func_8000AEE8_temp_t0_7 *) temp_t0_7)->m0) = 0xC1000017;
             }
             sp5C = temp_t9;
             if (temp_t9 & 0x80) {
-                temp_t0_8 = D_8010FFC8;
-                D_8010FFC8 = temp_t0_8 + 8;
+                temp_t0_8 = gGfxDlPtr;
+                gGfxDlPtr = temp_t0_8 + 8;
                 (((Rec_func_8000AEE8_temp_t0_8 *) temp_t0_8)->m0) = 0xB900031D;
                 (((Rec_func_8000AEE8_temp_t0_8 *) temp_t0_8)->m4) = 0x5041C8;
-                temp_t0_9 = D_8010FFC8;
-                D_8010FFC8 = temp_t0_9 + 8;
+                temp_t0_9 = gGfxDlPtr;
+                gGfxDlPtr = temp_t0_9 + 8;
                 (((Rec_func_8000AEE8_temp_t0_9 *) temp_t0_9)->m4) = 0xFF2FFFFF;
                 (((Rec_func_8000AEE8_temp_t0_9 *) temp_t0_9)->m0) = 0xFC119623;
                 if (sp5C & 8) {
-                    temp_t0_10 = D_8010FFC8;
-                    D_8010FFC8 = temp_t0_10 + 8;
+                    temp_t0_10 = gGfxDlPtr;
+                    gGfxDlPtr = temp_t0_10 + 8;
                     (((Rec_func_8000AEE8_temp_t0_10 *) temp_t0_10)->m0) = 0xFA000000;
                     temp_t6 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m85);
                     var_a0 = 0xA;
                     (((Rec_func_8000AEE8_temp_t0_10 *) temp_t0_10)->m4) = (s32) ((temp_t6 << 0x18) | (temp_t6 << 0x10) | (temp_t6 << 8) | (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m84));
                 }
  else {
-                    temp_t0_11 = D_8010FFC8;
-                    D_8010FFC8 = temp_t0_11 + 8;
+                    temp_t0_11 = gGfxDlPtr;
+                    gGfxDlPtr = temp_t0_11 + 8;
                     (((Rec_func_8000AEE8_temp_t0_11 *) temp_t0_11)->m0) = 0xFA000000;
                     (((Rec_func_8000AEE8_temp_t0_11 *) temp_t0_11)->m4) = (s32) ((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m84) | ~0xFF);
 
                 }
             }
  else {
-                temp_t0_12 = D_8010FFC8;
-                D_8010FFC8 = temp_t0_12 + 8;
+                temp_t0_12 = gGfxDlPtr;
+                gGfxDlPtr = temp_t0_12 + 8;
                 (((Rec_func_8000AEE8_temp_t0_12 *) temp_t0_12)->m0) = 0xB900031D;
                 (((Rec_func_8000AEE8_temp_t0_12 *) temp_t0_12)->m4) = 0x0F0A4000;
-                temp_t0_13 = D_8010FFC8;
-                D_8010FFC8 = temp_t0_13 + 8;
+                temp_t0_13 = gGfxDlPtr;
+                gGfxDlPtr = temp_t0_13 + 8;
                 (((Rec_func_8000AEE8_temp_t0_13 *) temp_t0_13)->m4) = 0xFF2FFFFF;
                 (((Rec_func_8000AEE8_temp_t0_13 *) temp_t0_13)->m0) = 0xFC119623;
                 if (sp5C & 8) {
-                    temp_t0_14 = D_8010FFC8;
-                    D_8010FFC8 = temp_t0_14 + 8;
+                    temp_t0_14 = gGfxDlPtr;
+                    gGfxDlPtr = temp_t0_14 + 8;
                     (((Rec_func_8000AEE8_temp_t0_14 *) temp_t0_14)->m0) = 0xFA000000;
                     temp_t6_2 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m85);
                     (((Rec_func_8000AEE8_temp_t0_14 *) temp_t0_14)->m4) = (s32) ((temp_t6_2 << 0x18) | (temp_t6_2 << 0x10) | (temp_t6_2 << 8) | 0xFF);
                 }
  else {
-                    temp_t0_15 = D_8010FFC8;
-                    D_8010FFC8 = temp_t0_15 + 8;
+                    temp_t0_15 = gGfxDlPtr;
+                    gGfxDlPtr = temp_t0_15 + 8;
                     (((Rec_func_8000AEE8_temp_t0_15 *) temp_t0_15)->m4) = -1;
                     (((Rec_func_8000AEE8_temp_t0_15 *) temp_t0_15)->m0) = 0xFA000000;
                 }
             }
-            temp_t0_16 = D_8010FFC8;
-            D_8010FFC8 = temp_t0_16 + 8;
+            temp_t0_16 = gGfxDlPtr;
+            gGfxDlPtr = temp_t0_16 + 8;
             (((Rec_func_8000AEE8_temp_t0_16 *) temp_t0_16)->m4) = var_a0;
             (((Rec_func_8000AEE8_temp_t0_16 *) temp_t0_16)->m0) = 0xB1000000;
             temp_fa1 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m58);
@@ -372,14 +372,14 @@ void func_8000AEE8(void *arg0) {
                 var_t4 *= -1;
             }
             if (!((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m82) & 1)) {
-                temp_t0_17 = D_8010FFC8;
-                D_8010FFC8 = temp_t0_17 + 8;
+                temp_t0_17 = gGfxDlPtr;
+                gGfxDlPtr = temp_t0_17 + 8;
                 (((Rec_func_8000AEE8_temp_t0_17 *) temp_t0_17)->m0) = 0x05170000;
                 (((Rec_func_8000AEE8_temp_t0_17 *) temp_t0_17)->m4) = (void *) (spE4 + 0x28);
             }
  else {
-                temp_t0_18 = D_8010FFC8;
-                D_8010FFC8 = temp_t0_18 + 8;
+                temp_t0_18 = gGfxDlPtr;
+                gGfxDlPtr = temp_t0_18 + 8;
                 (((Rec_func_8000AEE8_temp_t0_18 *) temp_t0_18)->m4) = (void *) (temp_s1 + 0xA8);
                 (((Rec_func_8000AEE8_temp_t0_18 *) temp_t0_18)->m0) = 0x05170000;
             }
@@ -439,16 +439,16 @@ void func_8000AEE8(void *arg0) {
                             if (sp5C & 0x40) {
                                 (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m18) = var_a2;
                                 (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m20) = var_t4;
-                                temp_t0_19 = D_8010FFC8;
-                                D_8010FFC8 = temp_t0_19 + 8;
+                                temp_t0_19 = gGfxDlPtr;
+                                gGfxDlPtr = temp_t0_19 + 8;
                                 (((Rec_func_8000AEE8_temp_t0_19 *) temp_t0_19)->m0) = 0xC200002F;
                                 (((Rec_func_8000AEE8_temp_t0_19 *) temp_t0_19)->m4) = (M2C_UNK *) D_80114590;
                             }
  else {
                                 (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m18) = var_a2;
                                 (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m20) = var_t4;
-                                temp_t0_20 = D_8010FFC8;
-                                D_8010FFC8 = temp_t0_20 + 8;
+                                temp_t0_20 = gGfxDlPtr;
+                                gGfxDlPtr = temp_t0_20 + 8;
                                 (((Rec_func_8000AEE8_temp_t0_20 *) temp_t0_20)->m0) = 0xC400002F;
                                 (((Rec_func_8000AEE8_temp_t0_20 *) temp_t0_20)->m4) = (M2C_UNK *) D_80114590;
                             }
@@ -475,16 +475,16 @@ void func_8000AEE8(void *arg0) {
             temp_v0 = (((Rec_func_8000AEE8_spE4 *) spE4)->m0);
             spE4 = temp_v0;
         } while (temp_v0 != NULL);
-        temp_t0_21 = D_8010FFC8;
-        D_8010FFC8 = temp_t0_21 + 8;
+        temp_t0_21 = gGfxDlPtr;
+        gGfxDlPtr = temp_t0_21 + 8;
         (((Rec_func_8000AEE8_temp_t0_21 *) temp_t0_21)->m0) = 0xE9000000;
         (((Rec_func_8000AEE8_temp_t0_21 *) temp_t0_21)->m4) = 0;
-        temp_t0_22 = D_8010FFC8;
-        D_8010FFC8 = temp_t0_22 + 8;
+        temp_t0_22 = gGfxDlPtr;
+        gGfxDlPtr = temp_t0_22 + 8;
         (((Rec_func_8000AEE8_temp_t0_22 *) temp_t0_22)->m4) = 0;
         (((Rec_func_8000AEE8_temp_t0_22 *) temp_t0_22)->m0) = 0xB8000000;
         temp_a1 = (((Rec_func_8000AEE8_arg0 *) arg0)->m68);
-        (((Rec_func_8000AEE8_arg0 *) arg0)->m6C) = (s32) (((s32) (D_8010FFC8 - temp_a1) >> 3) * 8);
-        func_80008734(0, temp_fa1, arg0, 6, 1, 6, 1);
+        (((Rec_func_8000AEE8_arg0 *) arg0)->m6C) = (s32) (((s32) (gGfxDlPtr - temp_a1) >> 3) * 8);
+        submitGfxTask(0, temp_fa1, arg0, 6, 1, 6, 1);
     }
 }

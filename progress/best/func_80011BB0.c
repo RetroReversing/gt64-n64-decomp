@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #endif
 
 void func_800118C0(void *); /* matched callee */
-void func_8000CD84(const char *, s32, s32, u16, s16); /* extern */
+void queueTextDraw(const char *, s32, s32, u16, s16); /* extern */
 int sprintf(char *, const char *, ...);
-extern u16 D_80093790;
-extern void *D_800DB5D0;
+extern u16 gTextLanguage;
+extern void *gEventTimer;
 extern u16 D_800F1414;
-extern u16 D_8015FD64;
+extern u16 gEventPhase;
 typedef struct RenderSettings RenderSettings;
 extern RenderSettings **D_8015FD6C;
 
@@ -35,43 +35,43 @@ void func_80011BB0(void) {
     u16 temp_t7;
     void *temp_v0;
 
-    if ((D_800F1414 & 0x8000) && (temp_t7 = D_8015FD64 + 1, (D_8015FD64 != 7))) {
-        D_8015FD64 = (D_8015FD64) + 1;
+    if ((D_800F1414 & 0x8000) && (temp_t7 = gEventPhase + 1, (gEventPhase != 7))) {
+        gEventPhase = (gEventPhase) + 1;
 
-        func_800118C0(D_8015FD6C[D_8015FD64]);
-        M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = 0x96;
+        func_800118C0(D_8015FD6C[gEventPhase]);
+        M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x96;
     }
  else if (D_800F1414 & 0x4000) {
-        temp_t5 = D_8015FD64 - 1;
-        if (D_8015FD64 != 0) {
-            D_8015FD64 = (D_8015FD64) - 1;
+        temp_t5 = gEventPhase - 1;
+        if (gEventPhase != 0) {
+            gEventPhase = (gEventPhase) - 1;
 
-            func_800118C0(D_8015FD6C[D_8015FD64]);
-            M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = 0x96;
+            func_800118C0(D_8015FD6C[gEventPhase]);
+            M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x96;
         }
     }
-    temp_v0 = D_800DB5D0;
+    temp_v0 = gEventTimer;
     var_v1 = M2C_FIELD(temp_v0, s32 *, 0x1C);
     if (var_v1 > 0) {
-        switch (D_80093790) {                       /* irregular */
+        switch (gTextLanguage) {                       /* irregular */
         case 0:
 
-sprintf(sp30, D_800AA6F0, D_8015FD64, &D_8015FD64);
-            func_8000CD84(sp30, 0x30, 0xD0, 0, 0);
-            var_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
+sprintf(sp30, D_800AA6F0, gEventPhase, &gEventPhase);
+            queueTextDraw(sp30, 0x30, 0xD0, 0, 0);
+            var_v1 = M2C_FIELD(gEventTimer, s32 *, 0x1C);
             break;
         case 1:
-            sprintf(sp30, "WETEO=%d", D_8015FD64, &D_8015FD64);
-            func_8000CD84(sp30, 0x30, 0xD0, 0, 0);
-            var_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
+            sprintf(sp30, "WETEO=%d", gEventPhase, &gEventPhase);
+            queueTextDraw(sp30, 0x30, 0xD0, 0, 0);
+            var_v1 = M2C_FIELD(gEventTimer, s32 *, 0x1C);
             break;
         case 2:
-            sprintf(sp30, "WETTER=%d", D_8015FD64, &D_8015FD64);
-            func_8000CD84(sp30, 0x30, 0xD0, 0, 0);
-            var_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
+            sprintf(sp30, "WETTER=%d", gEventPhase, &gEventPhase);
+            queueTextDraw(sp30, 0x30, 0xD0, 0, 0);
+            var_v1 = M2C_FIELD(gEventTimer, s32 *, 0x1C);
             break;
         }
-        M2C_FIELD(D_800DB5D0, s32 *, 0x1C) = (s32)((u32)var_v1 - 1U);
+        M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32)((u32)var_v1 - 1U);
     }
 }
 
