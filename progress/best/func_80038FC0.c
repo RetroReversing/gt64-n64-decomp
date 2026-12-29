@@ -21,7 +21,7 @@ f32 func_80038FC0(f64 arg0, f64 arg1, s32 arg4, s32 arg5) {
     temp_fa1 = (f64)func_8000C25C(F(D_801652E8[arg4], f64, 0x40) - F(D_801652E8[arg4], f64, 0x50), F(D_801652E8[arg4], f64, 0x48) - F(D_801652E8[arg4], f64, 0x60));
     if (func_8002FBE0(temp_fs1, temp_fa1) < 0.0) var_fv1 = -func_8002FBE0(temp_fs1, temp_fa1);
     else var_fv1 = func_8002FBE0(temp_fs1, temp_fa1);
-    var_fa0 = D_800ABA08 - var_fv1;
+    var_fa0 = 90.0 - var_fv1;
     var_s3 = 0;
     if (var_fa0 >= 20.0) var_fa0 = 20.0;
     temp_fa0 = var_fa0 * 4.5;

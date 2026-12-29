@@ -39002,5 +39002,1544 @@
   "created_at": 1798391614.971036,
   "score_before": 2343,
   "score_after": 2343
+ },
+ {
+  "function": "func_80009AA0",
+  "text": "R194 active IDO 5.3 -O2 -mips1 canonical 178. Native D_800AA620 maps to owned main ROM AB220, exact target binary32 word 3DCCCCCD (0.1f). Entire mapped instruction audit identifies only target 80009C4C lwc1 and no mapped writer or escaping address, no aligned absolute address in ROM. Replacing only fourth scalar rotation argument with exact rounded f32 literal retains 178 and same linkage, order, writes and ABI. Original graphics descriptor/arena extent assumptions remain open; payloads opaque. No source/profile change.",
+  "by": "manual-c528995473e84085",
+  "created_at": 1798391691.183013,
+  "score_before": 178,
+  "score_after": 178
+ },
+ {
+  "function": "func_8001B6BC",
+  "text": "R220 active IDO 5.3 -O2 -mips1 baseline and defined idx-1 reference each 20 (81 aligned instructions, four final register rows). Reference declares matched s32 80015548(void) and true D_8015FD50[2], using proven 1/2 owner index to avoid C undefined shift count. Reuse the first matched 8001B090 s32 result after its last use in the branch as the fresh signed flags snapshot, or as the shifted result: both 185 with 37 register differences only. All native read/call/store positions preserved at these controls. No canonical source/profile change.",
+  "by": "manual-3fc4325fbfde48dc",
+  "created_at": 1798391709.728219,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_8001B6BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-3fc4325fbfde48dc",
+  "created_at": 1798391709.851581,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_801B3138",
+  "text": "R221 ordinary save-record corruption check, noncryptographic additive sum. Active IDO 5.3 -O2 -mips1 baseline 525; changing existing loop counter u32 to u8 scores 2915 with extra masks and changed loop allocation. Checksum loop reaches 103 and clear loop reaches 51, so u8 does not wrap; record accesses and effects unchanged. No save or profile change, payload opaque.",
+  "by": "manual-5f3baa788c384490",
+  "created_at": 1798391749.413989,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "func_8003112C",
+  "text": "R195 active IDO 5.3 -O2 -mips1 canonical 2. Linked D_800AB630 maps to owned main ROM AC230 and exact binary64 40C3880000000000 = 10000.0, sole paired mapped reads 8003113C/40, no aligned pointer to either word or mapped stores. Replacing only original ordered <= threshold operand with 10000.0 ties 2, preserving exact calls, FP instruction order and linked constant addresses. Sole residual remains native frame adjust 0x48 versus candidate 0x50. No source/profile or shared ABI changes.",
+  "by": "manual-4693974e91834e90",
+  "created_at": 1798391817.159424,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_800120A4",
+  "text": "R215 replace only (timer & 7)==0 with timer%8==0 after existing nonnegative clamp; equivalent for full promoted s16 input range, no state/callback changes (/tmp/gt64-terra2-800120A4-mod.c). IDO5.3 O2 MIPS1 345 ties canonical; nine register/two store operands unchanged. No save/profile change.",
+  "by": "manual-183545dd58944180",
+  "created_at": 1798391849.556429,
+  "score_before": 345,
+  "score_after": 345
+ },
+ {
+  "function": "func_80040560",
+  "text": "R221 active IDO 5.3 -O2 -mips1 baseline410, reuse initial owner local for original fresh callback owner load after 80041B7C gives 395; reusing it for earlier fresh owner passed to 80041ACC gives 1326 alone or combined. Best diagnostic restores initial owner/child payload allocation, leaves three final owner register rows, and preserves both global child publications, native fresh owner loads, byte selector ABI, coordinate order and all original store/call positions. Inherited type remains open: exact matched 80041B7C last formal is Block64* (struct with s32 words[16]), but caller uses differently declared aligned Transform64* union. Native address/footprint agrees; do not assume compatible C object without independent evidence. No canonical save/profile change.",
+  "by": "manual-fcb6b9bb31ca4d7f",
+  "created_at": 1798391850.429957,
+  "score_before": 410,
+  "score_after": 410
+ },
+ {
+  "function": "func_80040560",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-fcb6b9bb31ca4d7f",
+  "created_at": 1798391850.534619,
+  "score_before": 410,
+  "score_after": 410
+ },
+ {
+  "function": "func_8003F110",
+  "text": "R382 isolated target-backed byte-stride correction: retaining canonical source and replacing only mode*65536 with native mode*8 in the byte-address expression scores 3000 versus baseline 2865 under IDO 5.3 -O2 -mips1. Existing typed-overlay combined diagnostic 2260 is better. No save: mode-index range, cross-symbol backing object, and descriptor types remain unresolved.",
+  "by": "manual-c145efb065734ef9",
+  "created_at": 1798391892.848194,
+  "score_before": 2865,
+  "score_after": 2865
+ },
+ {
+  "function": "func_80042B34",
+  "text": "R196 active IDO 5.3 -O2 -mips1 canonical 135. Reuse loaded unsigned packed word for its final top bit via >>=31 immediately inside existing successful tag equality and nonzero conditional handle branch. Native 80042B78 already uses same packed word there. Same 135, unchanged eight-slot bound, ordered short-circuit reads, status result, address projection and signed key comparison. Existing shared effective type question remains open. No source/profile change.",
+  "by": "manual-967001c0d7eb4852",
+  "created_at": 1798391937.873586,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_800290CC",
+  "text": "R216 reuse dead initial gameplay-RNG value v for later masked RNG result on prior typed aggregate diagnostic (/tmp/gt64-terra2-800290CC-reuse.c). Result 0/2 fits s32; call/read/store order unchanged. IDO5.3 O2 MIPS1 1208 vs prior 1186 and canonical 1431. No save: mode, selector and float conversion domains remain open.",
+  "by": "manual-6a9e6e21ace64684",
+  "created_at": 1798391988.604303,
+  "score_before": 1431,
+  "score_after": 1431
+ },
+ {
+  "function": "func_800294C0",
+  "text": "R222 diagnostic only, IDO 5.3 -O2 -mips1. Rechecked earlier corrected count/reload source at 1241. In the first-actor refresh only, store each existing f32 trig result before separately reading the second hitbox f32 at +4 and computing the same f32 subtraction and product. Native performs fresh +4 loads after sine at 800295FC and cosine at 80029618. New split source reproduces both native multiplication operand rows, 1231 with unchanged effects, FP widths, relocations and schedule categories relative to 1241. Catalog independently gives 20 u16 type-map cells and six 12-byte hitboxes, but full selector bounds and compatibility of the split eight-pointer actor table remain open. No canonical save or profile change.",
+  "by": "manual-f78b307780534c86",
+  "created_at": 1798391995.987338,
+  "score_before": 7045,
+  "score_after": 7045
+ },
+ {
+  "function": "func_800294C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-f78b307780534c86",
+  "created_at": 1798391996.107336,
+  "score_before": 7045,
+  "score_after": 7045
+ },
+ {
+  "function": "func_801B6540",
+  "text": "R383 isolated native inactive alpha correction 0x120 to 0x60 scores 3010 versus live 3145 under IDO 5.3 -O2 -mips1; target explicitly loads 0x60. One token changed; no extra accesses or ABI changes. Prior corrected 4033 diagnostic also fixes a missing table draw and p[2] test, while locale/record index, queue and string bounds remain inherited gaps. No save pending review.",
+  "by": "manual-1c06865318c24558",
+  "created_at": 1798392035.593344,
+  "score_before": 8670,
+  "score_after": 8670
+ },
+ {
+  "function": "func_8001BE28",
+  "text": "R222 active IDO 5.3 -O2 -mips1 baseline 2. Changing only the branch-local index carrier from s32 to u32 ties 2, with same native 0x20 vs compiled 0x28 frame adjustments. Six publisher routes bound index to 1 or 2; after decrement handle is 0 or 1 and both verified s16 helper calls remain unchanged. Distinct from prior s16/u16 and inline controls. No save or profile change.",
+  "by": "manual-fdc3c28ac9484935",
+  "created_at": 1798392158.095015,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80029C84",
+  "text": "R223 IDO 5.3 -O2 -mips1 private corrected ABI/store-order baseline 457 reverified, saved 414 unchanged. Make native pre-compare u16 owner-index read a standalone s32 assignment and decrement once after the growth arm: 869. Reuse real dead 800276E4 result for the bounded unsigned mask after its positive test: 457. No change to FP widths, helper/callback sequencing, or target reset writes in the corrected reference. Native 80025D00 actually clears D_801626B0 through D_801626CF (32 bytes), and D_801626D0 starts the next symbol. 800276E4 updates previous node from current before 80025EF0; 80025EF0 advances only while the next node is below the stored halfword count, otherwise returns zero. Need full dominating node initialization and count publisher closure for both calling routes before interpreting bounds as complete. No canonical source/profile change.",
+  "by": "manual-d684a5a773254427",
+  "created_at": 1798392164.080591,
+  "score_before": 414,
+  "score_after": 414
+ },
+ {
+  "function": "func_80029C84",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-d684a5a773254427",
+  "created_at": 1798392164.218725,
+  "score_before": 414,
+  "score_after": 414
+ },
+ {
+  "function": "func_800230AC",
+  "text": "R224 active IDO 5.3 -O2 -mips1 canonical 45 reverified. Snapshot old owner+0x120 after four clears, then reuse dead old owner local for the same fresh global read immediately before callback store: 255. Advancing the cursor local before saving the return or using a real address-of-global local for both reads ties 255. Native and C keep one initial owner load, four typed stores, one fresh owner reload and callback store; source is equivalent for valid existing backing. Allocation moves the global address to a1 and uses v1 for both loaded owners, and IDO computes cached return earlier than native. No source or profile change.",
+  "by": "manual-ba8ed3d4bed248aa",
+  "created_at": 1798392345.706192,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "func_800230AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-ba8ed3d4bed248aa",
+  "created_at": 1798392345.810176,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "func_8001CAC0",
+  "text": "R197 active IDO 5.3 -O2 -mips1 baseline 25. Keep the original signed s32 flags capture and single native owner-index read, but use flags >>= D_800DB5D0->index - 1, then test flags & 1. This tested separately from the earlier two-local reassignment/reversed-load controls. Scores 45 with 9 register rows, all 100 instruction positions aligned. Candidate shifts into native v1 but also uses v1 as signed flags source; target uses t2. Candidate rotates subsequent mask and callback address registers earlier. Original shift domain 0/1, reads, calls and stores preserved. No source or profile change.",
+  "by": "manual-0f9bc2879be04d64",
+  "created_at": 1798392360.714084,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_801B6AA0",
+  "text": "R384 isolated load of owner+0xC before existing child publication scores 7020 vs live 6635 under IDO 5.3 -O2 -mips1. Current saved source publishes an uninitialized temporary; this control retains later owner and child rereads. Broader table initialization, locale and buffer gaps remain. No save.",
+  "by": "manual-5e1485156fb54ba8",
+  "created_at": 1798392472.514443,
+  "score_before": 6635,
+  "score_after": 6635
+ },
+ {
+  "function": "func_80011D94",
+  "text": "R198 active IDO 5.3 -O2 -mips1 baseline 40. Separate block-scoped u16 nextIndex = (u16)(n+1) for the +0x120 store ties 40, with identical eight register rows across all 78 instructions. Original t7 arithmetic/store remains correct; candidate retains v1 as old unsigned index and a0 as cursor where target uses a0/a2, respectively. Native old-index read, flag write, incremented index write, fresh owner callback store, opaque payload reads and case-4 reread retained. Diagnostic only under inherited split-symbol lookahead precondition. No source or profile change.",
+  "by": "manual-3cf0566705fd484c",
+  "created_at": 1798392502.007542,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_800042E8",
+  "text": "Typed 16-halfword Table and corrected callback/helper ABI direct baseline 435 under IDO 5.3 -O2 -mips1. Distinct native-address expression (copy.values + D_800E8868)[-1] also scores 435 with identical mismatch categories; no save. Selector 1..16 remains an inherited domain assumption. Diagnostic files /tmp/gt64-terra2-800042E8-base.c and /tmp/gt64-terra2-800042E8-index.c.",
+  "by": "manual-8f80380066c7495e",
+  "created_at": 1798392524.482123,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_80044240",
+  "text": "R225 unchanged live source compiled under active IDO 5.3 -O2 -mips1 and scored 4 (frame 0x40 vs native 0x20, one pointer spill pair). Exact nearby functions 80043B90 and 80043BFC use IDO 7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Diagnostic comparison with those exact flags scores 319 (43 register rows, four stack rows, one missing move), keeps same incorrect frame. Alternate ran as single judge override only. No compiler profile or source change. Generic haptic timing only, inherited magnitude/owner bounds still open.",
+  "by": "manual-95950091510c4dee",
+  "created_at": 1798392558.321029,
+  "score_before": 4,
+  "score_after": 4
+ },
+ {
+  "function": "func_800433C8",
+  "text": "R223 active IDO 5.3 -O2 -mips1 canonical 421 to 419, attempt 395137000068: use matched helper prototypes s32 80045AE4(s32,s32) and s32 80045CB0(s32,u8), remove unread local pointer assignment. Existing field accesses, interim and clamp stores, and post-first-call reloads unchanged. Native sole mapped caller 8003CEAC supplies mode 1 or 0x7F and narrowed owner slot minus one; six known 80031BD4 publishers set owner slots 1/2. Full lifetime/alias provenance and indirect-path closure remain inherited assumptions, not proved by this edit. Remaining target frame 0x28 versus candidate 0x38 and register/scheduling differences. Generic parameter bookkeeping only; no content accessed. No profile change or added scaffolding.",
+  "by": "manual-3e4c518805a34ee1",
+  "created_at": 1798392707.49837,
+  "score_before": 421,
+  "score_after": 419,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff9bd106dc920b878c257eb335b432bf96745606bc6171dcf45301cb3814cccd"
+ },
+ {
+  "function": "func_80028A78",
+  "text": "R199 IDO 5.3 -O2 -mips1 canonical 505. Applying R166 verified callee ABI plus original rate and target reads before the initial store, native early flag byte capture, real +0x10 data pointer and owner callback pointer, and +0xC clear before +0xA store scores 565 (89 vs 77 register rows, same two operands and extra defined shift mask). No save. 80012100 installs seven wrappers 2CEC4/2CF18/2CF6C/2CFC0/2D014/2D068/2D0BC, which publish owner index 2..8 before 80028894 installs 80028A78. 80017A04 alternate via 13DC4 and six constructor families uses index 1/2. Eight 0xA8 rows fit D_80162758. Both linked D_80091AD0/AF0 config tables contain null entries at positions 4/5. 80005774 track 6/mode 3 can reach 80010614 through 800058D4; 80010614 clears D_8015FC30 before installing 8002D4D0. Whole lifecycle dominance of zero selector state still open, so retain diagnostics only.",
+  "by": "manual-6178ca63a71c4e37",
+  "created_at": 1798392786.995952,
+  "score_before": 505,
+  "score_after": 505
+ },
+ {
+  "function": "func_80023E88",
+  "text": "R385 isolated matched func_80042480 s16(s16,s16,s16) declaration ties live 4190 under IDO 5.3 -O2 -mips1; all three existing literal arguments fit and return is unused. Same mismatch categories. Previously recorded 1785 diagnostic combined this with loop, FP and other helper corrections. Inherited table/FP domains remain unproved. No save.",
+  "by": "manual-50697fd5931d472a",
+  "created_at": 1798392844.943366,
+  "score_before": 4190,
+  "score_after": 4190
+ },
+ {
+  "function": "func_80032E94",
+  "text": "R224 IDO5.3 -O2 -mips1 official 322 to 310, attempt 395137000070. Reordered uninitialized local declarations only; all C expressions and access ordering unchanged. Full diff confirms the two reordered rows are one register shift moving across table-base addiu; emitted memory and guRandom-call order agrees with native. Frame now matches 0x20; remaining 50 register rows. Direct track writers and 8-row table metadata were audited in R143, but first-use dominance and indirect writes to track/entry remain inherited unproved bounds assumptions. No scaffolding or profile change.",
+  "by": "manual-ea9c59e88e7e4748",
+  "created_at": 1798392981.350867,
+  "score_before": 322,
+  "score_after": 310,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:914e529b687f738dab176d1c320b579a774f6ca6a7da429ab1c069f3e2df8305"
+ },
+ {
+  "function": "func_80032C04",
+  "text": "R226 verified official 1337\u219295 (attempt 395137000069), unchanged IDO 5.3 -O2 -mips1, 158/158 instructions. Recover previous near target with a four-byte cursor bounded by one-past of the whole 32-byte D_801608E0[2] declaration corroborated by exact 8000FA24, seven verified helper signatures and native owner readbacks. Exact binary64 pi literal rounds to linked 400921FB54442D18 at ROM +0xAC340; mapped references are only this function's paired loads and no aligned absolute-address word or escape was seen. Judge links pool with correct late load/results. Explicit f32 weight stage before the final add restores native source-operand provenance (group+0x3C0 then promoted weight), all six affected FPR rows and numeric/call chain. Readable source only needs end/cursor assignments on same physical line to keep two native LUI positions; splitting them gives 115 without behavior/order differences elsewhere. Pure symbolic pi controls 1345; embedded whole weight 125 was diagnostic because addition operand provenance swapped. Final remaining 19 rendered register rows are earlier flag/test carriers and final owner restore. The broader project still uses differing declarations for linked pointer storage in other functions; same complete-object backing view as incumbent. No profile change.",
+  "by": "manual-ce8020a6cbc34400",
+  "created_at": 1798392984.054484,
+  "score_before": 1337,
+  "score_after": 95,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1880db9d091dbd6c7119e0296cf87851dc063b4bc950a9cbd5541a27016e53b0"
+ },
+ {
+  "function": "func_80032C04",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-ce8020a6cbc34400",
+  "created_at": 1798392984.243995,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1880db9d091dbd6c7119e0296cf87851dc063b4bc950a9cbd5541a27016e53b0"
+ },
+ {
+  "function": "func_80031EC4",
+  "text": "Direct active IDO5.3 O2 MIPS1 baseline 620; routing both case 9 and default through existing return 9 scores 920 and changes jump table targets. Original conversion domain remains unproved. No save. Diagnostic /tmp/gt64-terra2-80031EC4-common.c.",
+  "by": "manual-a3c3127043384108",
+  "created_at": 1798393027.642881,
+  "score_before": 620,
+  "score_after": 620
+ },
+ {
+  "function": "func_800141F0",
+  "text": "R386 isolated native first output-base correction owner+0x130 to owner+0x14C scores 3822 versus live 3422 on IDO 5.3 -O2 -mips1. Native first output base is +0x14C; +0x130 is timer. All other source unchanged. Prior fully corrected diagnostic 5459, with buffer and index domains unresolved. No save.",
+  "by": "manual-ea1c525584ad41e5",
+  "created_at": 1798393033.405139,
+  "score_before": 3422,
+  "score_after": 3422
+ },
+ {
+  "function": "func_8003CCCC",
+  "text": "R200 active IDO 5.3 -O2 -mips1 baseline 415. Whole nonescaping CategoryCounts pointer used for the ten-byte aggregate copy, all category increments and max reduction scores 1027 (compiler treats destination alignment as two, emits swl/swr, frame 0x60). Bounded Entry** slot address derived from each group index and retained through classification, pre-call entry reads, matched f32(s32,f32) helper and fresh post-call slot load scores 1307 (separate +0x3D8 addiu, frame 0x60). Both keep native four-slot access and count handling. Native unsigned nibble range 0..15, 1/2/4/5 categories and all other codes to catchall; matched helper masks input to u16 and defaults outside unsigned <6. All five linked initializer halfwords are zero. Native max uses lhu and signed slt on values 0..4, with indices 1..3. No source/profile change.",
+  "by": "manual-675d6ad0593c42ad",
+  "created_at": 1798393075.406205,
+  "score_before": 415,
+  "score_after": 415
+ },
+ {
+  "function": "func_800194EC",
+  "text": "R225 IDO5.3 -O2 -mips1 official 1594 to 1439, attempt 395137000071. Corrected native 434D8 sole s16 input, 44734(u16,s16), 42480(s16,s16,s16), 015C0 callback/u32/s32, matched void(s16) helpers and void(void) callbacks; removed unused extra actuals. Full emitted diff confirms native sign-extended index in a0 to 434D8, 44734 receives 1 and signed index, and 015C0 receives the original callback and three live inputs. Source field accesses, FP expressions and stores unchanged. Inherited owner+0x12C f32-to-s32 domain, owner+0x148 score-table extent, locale index and object lifetime remain unproved; constructor 0/104 writes do not by themselves establish whole lifecycle. No profile change or scaffolding.",
+  "by": "manual-3994e49401a74574",
+  "created_at": 1798393128.948858,
+  "score_before": 1594,
+  "score_after": 1439,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ddf21186b0bf7dbeb3feada20782586090aaa25b97152c1a244e07922f82e50b"
+ },
+ {
+  "function": "func_80032C04",
+  "text": "R227 active IDO 5.3 -O2 -mips1 canonical 95 reverified. Reusing true s32 flag local for the first +0x170 word snapshot after 80031B90 and second fresh snapshot after 8003AC24/800326EC ties 95, all 19 register rows identical. Reusing the old per-entry pointer variable for the actual fresh owner read immediately after 80031B90 gives 574 alone and combined, adding two instructions and growing frame 0x60\u21920x68. C read widths/order, callback sequence, loop and verified R226 weighted FP chain preserved. No source/profile change.",
+  "by": "manual-c9f628a7fca44091",
+  "created_at": 1798393147.33222,
+  "score_before": 95,
+  "score_after": 95
+ },
+ {
+  "function": "func_80032C04",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-c9f628a7fca44091",
+  "created_at": 1798393147.467995,
+  "score_before": 95,
+  "score_after": 95
+ },
+ {
+  "function": "func_801B57EC",
+  "text": "R201 active IDO 5.3 -O2 -mips1 canonical 185 and typed renderer ABI (const char*,s32,s32,u16,s16) plus actual D_801CB430[11] 185 reproduce. Group y/end/row initializers into one comma expression retaining current assignment order and same six-iteration do loop: 205, all 86 instructions align with 25 register, two order and two additional operand rows. Native labels remain opaque; verified both two-byte records contain a NUL, six row limits are 2..4, and selection slots 1..6 fit the matched producer 801B70F0 backing array. No source/profile change.",
+  "by": "manual-e2266ab0d0e4436a",
+  "created_at": 1798393207.702313,
+  "score_before": 185,
+  "score_after": 185
+ },
+ {
+  "function": "func_8003C2F4",
+  "text": "R387 isolated matched 8003BEB0 f32(u16,u16) declaration ties live 3564 under IDO 5.3 -O2 -mips1 with identical mismatch categories; all four existing first arguments are masked to 16 bits and second arguments are 2. Prior 1095 diagnostic combined the ABI with coefficient/output/shift corrections. Inherited mode/index and FP operation order remain unresolved. No save.",
+  "by": "manual-c81b1ef10d914aef",
+  "created_at": 1798393259.300874,
+  "score_before": 3564,
+  "score_after": 3564
+ },
+ {
+  "function": "func_80019240",
+  "text": "Active IDO5.3 O2 MIPS1 true two-bank enclosing aggregate: prebiased source cursor directly rechecks 1660; true preset base cursor with +0x68/+0x6C/+0x70/+0x74 native offsets scores 865, all instruction roles present (49 register, six operand rows). Diagnostic /tmp/gt64-terra2-80019240-true-base.c; preset/object type identity remains unproved. No save.",
+  "by": "manual-58a61ed274314fa9",
+  "created_at": 1798393352.044251,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_8000BFFC",
+  "text": "R226 active IDO5.3 -O2 -mips1 rechecked canonical 1320 and typed two-frame diagnostic 1305, source /tmp/dd-terra3-0bffc.YtSi8m/candidate.c and full diff beside it. Native 80008858 initializes two 0x78-stride records at D_800F5DD8; 80008F10 clears +0x74 in each. Candidate changes only declaration and two bucket address expressions, retaining existing arena count calculation. Compiled candidate loads fixed D_800DB5D0 pointer slot before bucket count, whereas target loads it after count load and before count store; canonical already reorders similarly. Common C effective-object identity across split symbols, indirect selector writers and separate 64-node per-bank capacity remain unproved. Diagnostic only, no source/profile change.",
+  "by": "manual-a22773d3e8a74d31",
+  "created_at": 1798393353.364409,
+  "score_before": 1320,
+  "score_after": 1320
+ },
+ {
+  "function": "func_80029C84",
+  "text": "R388 isolated matched 80026DEC void(void**,s32) and 800276E4 s32(void*) declarations, dropping fabricated extra 26DEC arguments on both calls, scores 662 vs live 414 under IDO 5.3 -O2 -mips1. Prior ABI plus native reset/order 457 diagnostic remains closer. Inherited index, shift and reset-order issues remain; no save.",
+  "by": "manual-8af217b47f6b4a76",
+  "created_at": 1798393414.509053,
+  "score_before": 414,
+  "score_after": 414
+ },
+ {
+  "function": "func_800236FC",
+  "text": "R202 saved and rechecked active IDO 5.3 -O2 -mips1 1901 to 330, attempt 395137000072. Restore native six-byte stack snapshot of three u16 entries, in-bounds entries[remaining-1], operator widths, actual feedback s16(s16,s16,s16) and animation void(u8) ABIs, owner callback type, and native postcall reloads. Publisher 80023584 sets timer=35000 plus optional positive linked +10000..+90000. D_8015FD8C is initialized to 9 at 801A2CE0; 801A5A00 sets a maximum of 18 from linked menu row 2 through the wrapping 801A2610/801A2520 helpers. Thus the audited route starts 35000..125000, subtracts u16 elapsed and switches away when nonpositive; on remaining<4 the observed positive entry timer yields indices 0..2. Four observed 23410 paths via 18610, 193C8, 1A484 and 1B424 trace to 13DC4 and six 1/2 constructors, and 23410 copies parent player; result table D_80160906 is three u16 elements. Evidence covers the mapped constructor, UI edit and callback routes; unobserved indirect writes are not excluded. All 98 instructions align; 62 GPR rows and quotient stack home +0x18 instead of +0x1C remain. No profile change, media payload opaque.",
+  "by": "manual-01c1c842228947be",
+  "created_at": 1798393495.226995,
+  "score_before": 1901,
+  "score_after": 330,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7f385fedf8318f106eab774a60ebc3ee09d5debe8eb6774ad710377776ea66b5"
+ },
+ {
+  "function": "func_8000A7DC",
+  "text": "R389 isolated first display cursor correction loads D_8010FFC8 before first command and advances it once, scores 1550 vs live 1605 under IDO 5.3 -O2 -mips1. Native third-command advance is still absent; prior full cursor correction 2690. Display-list capacity and floating conversion domains remain unproved. Diagnostic only; no save.",
+  "by": "manual-c7c56ccfc3604554",
+  "created_at": 1798393556.642344,
+  "score_before": 1605,
+  "score_after": 1605
+ },
+ {
+  "function": "func_80033530",
+  "text": "R228 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 1360, named f32 row 1380, raw f32 threshold before each f64 delta 1035, plus reusing the now-dead divisor as the branch quotient 965 (private). Frame 0x50 vs target 0x38, up from 0x58 canonical; remaining 39 register, 20 stack and control/scheduling rows. Both callers establish f64(f64,f64,f64,s32) and linked 320-byte storage establishes ten physical 32-byte rows. Historic profile 526 has false intervening f32 formals and is inapplicable. Normal publisher holds +8/+A in 0..4: initializer 8000313C supplies 3/1, six constructors copy both, 8001901C copies live row zero back, and 800211D0 publishes 80021308 after initializing the editor, whose modes 1/2 wrap the two selectors and publish on confirm. Still open: full child-slot selection domain and indirect config alias writes. Both sine paths, ordered FP semantics and separate linked pi loads audited. No save, profile change, or rule.",
+  "by": "manual-023438fe79204c5c",
+  "created_at": 1798393556.679114,
+  "score_before": 1360,
+  "score_after": 1360
+ },
+ {
+  "function": "func_80033530",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-023438fe79204c5c",
+  "created_at": 1798393556.837858,
+  "score_before": 1360,
+  "score_after": 1360
+ },
+ {
+  "function": "func_800236FC",
+  "text": "R203 active IDO 5.3 -O2 -mips1 baseline 330, group genuine s32 quotient and six-byte CountdownLabels into one nonescaping local aggregate 1405. Table initialization and indexed first/second/third element behavior stay defined and ordered. Aggregate reproduces native quotient +0x1C and labels +0x20, but compiler emits unaligned swl/swr for the six-byte member first word and an early quotient store before the comparison, losing its native call delay-slot spill. Original 330 remains; no source/profile change.",
+  "by": "manual-ba3aa9f258e845a7",
+  "created_at": 1798393625.815319,
+  "score_before": 330,
+  "score_after": 330
+ },
+ {
+  "function": "func_8001519C",
+  "text": "R227 IDO5.3 -O2 -mips1 official 1660 to 390, attempt 395137000073. Use same-array endpoint D_801601F8+8 for the actual eight-word 0x20-byte source (two four-word transfers), and store pre-copy temp_s0 to D_8015FD3C as native does, instead of rereading D_80160218 after the copy. The cached value preserves native behavior even under alias. Full diff confirms copy load/store and formatter-call order; three linked format labels have no conversions and each emits four bytes including NUL. `!=` endpoint with cached value scored 1120; `<` scores 390 with remaining sltu/bnez vs bne and independent address setup. Direct destination publisher/0x98 physical span documented, but complete D_80162D80 lifetime and alias provenance remain inherited assumptions. No profile change or scaffolding.",
+  "by": "manual-ae895912573d4c6d",
+  "created_at": 1798393691.584636,
+  "score_before": 1660,
+  "score_after": 390,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4e7a2c562c70e7e395356466ba40c79fcd5ed0df9078a574ab0476a7be72317e"
+ },
+ {
+  "function": "func_8000D638",
+  "text": "R390 isolated removal of spurious midstream D_8015F22C reset scores 5531 vs live 4516 under IDO 5.3 -O2 -mips1. Prior combined cursor and row/endpoint correction scores 4411. Row object bounds and other inherited arithmetic remain unproved; no save.",
+  "by": "manual-12370877abb24c5f",
+  "created_at": 1798393716.559205,
+  "score_before": 4516,
+  "score_after": 4516
+ },
+ {
+  "function": "func_80011BB0",
+  "text": "R229 active IDO 5.3 -O2 -mips1 canonical 133 reproduced, with only 25 register and 8 stack rows incl. frame 0x48 vs 0x40 and label +0x38 vs +0x30. Explicit one-read input snapshot, split button tests with successful increment branching to rendering, genuine widened old/new index through the low-half store, named selector address, and per-arm owner/timer reloads 4370. Direct selector with otherwise same source 923, with candidate frame 0x58 and label +0x3C; compiler rematerializes the button global despite its C snapshot. Narrowing each label buffer lifetime to its exclusive locale case ties 4370. Prior typed 363 remains stronger. Matched 80011964 confirms pointer table, matched 800118C0 and 8000CD84 definitions confirm true prototypes; symbolic varargs path is sprintf at 80048D54. Opaque formats and 16-byte spaces preserved. No source/profile change.",
+  "by": "manual-bb2360cd6d704900",
+  "created_at": 1798393735.781492,
+  "score_before": 133,
+  "score_after": 133
+ },
+ {
+  "function": "func_80011BB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-bb2360cd6d704900",
+  "created_at": 1798393735.931534,
+  "score_before": 133,
+  "score_after": 133
+ },
+ {
+  "function": "func_8000AA98",
+  "text": "R391 isolated matched 80009174 void(void) declaration and removal of its fabricated argument on canonical source ties live 4332 under IDO 5.3 -O2 -mips1. R206 applied the same ABI to corrected scissor diagnostic and tied 6377. Inherited scissor, output capacity and FP domains unresolved; no save.",
+  "by": "manual-6177a7e870804dbf",
+  "created_at": 1798393812.068318,
+  "score_before": 4332,
+  "score_after": 4332
+ },
+ {
+  "function": "func_8001A568",
+  "text": "R228 official 904 to 697, attempt 395137000074, IDO5.3 -O2 -mips1. Restore native 0/1/2 dispatch and default skip, symbolic linked format/text addresses, actual 8-byte marker and 16-byte time buffers, and matched helper declarations. Full emitted diff preserves branch case values, format/call and FP operation order; native signed-half progress clamps to 0..32767 before +1, making formatted marker at most 8 bytes including NUL; time output at most 13 bytes in 16. Native six constructors write owner+0x12C as 0 or104 and 66 reachable direct callees have no nonstack write, but indirect alias/lifetime closure for inherited f32-to-s32 conversions remains unproved. Remaining frame 0x60 vs target 0x58, two missing branches and register/stack allocation. No profile change or synthetic scaffolding.",
+  "by": "manual-24b2d52d14e54ca9",
+  "created_at": 1798393889.437765,
+  "score_before": 904,
+  "score_after": 697,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
+ },
+ {
+  "function": "func_8001728C",
+  "text": "R204 active IDO 5.3 -O2 -mips1 canonical and true [2][72] table reference score 20, same four GPR rows. Explicit unsigned final delta after signed quotient-low, then mask low 24 bits, scores 985. Signed subtraction range is safe for every signed tick and 24-bit low word. New mapped bound evidence: 13DC4 linked mode table places 17A04\u219217D5C/1845C\u2192173EC only in mode 1/submode 3, where FC34 copies FC38. 801A61B8 supplies 3/6/12/24 from audited option 0..3. Two mapped FC38=-1 writes trace to mode 4 (0313C\u2192034F8\u21920FA24) and mode 3 (05774\u2192058D4\u219210614), whose routes are distinct. 69-body direct-call closure of eight 17A04 callback handlers found only 14524 writing owner progress +0x150/+0x152. Constructors start at \u22121/0; successful 14524 returns old and assigns current=next before incrementing next. 173EC finish guard bypasses the table consumer at current >= FC34 and returns 1 so 17D5C/1845C leave the active handler. On mapped no-alias routes this bounds first index to <=70 and second to <=68 before nonnegative guard. Indirect writers/lifecycle alias closure remains limited. No canonical or profile change.",
+  "by": "manual-7f1270caeb2a4e55",
+  "created_at": 1798393953.208573,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80043CB4",
+  "text": "R229 generic controller/motor initialization: IDO5.3 -O2 -mips1 canonical 778, native queue/buffer order and u8 input with typed SDK queue/thread prototypes scores diagnostic 155. Full diff has four register zero/address reorderings only, no memory/call order changes; frame 0x70 vs 0x68. Native D_8019A378 queue has 0x18 bytes and D_8019A390 has six words; matched caller supplies SI queue, mask and four status records. SDK thread callback is void(void*), sole mapped publisher passes NULL, but existing matched worker 80043990 is void(void); a read-only unused-argument signature probe scored 230 under worker IDO7.1 profile, not exact. Therefore caller remains private at /tmp/dd-terra3-43cb4.q5slYh/caller.c, full diff there; no device operation, matched-source or profile change.",
+  "by": "manual-eca040c902864a6b",
+  "created_at": 1798394120.316009,
+  "score_before": 778,
+  "score_after": 778
+ },
+ {
+  "function": "func_8001167C",
+  "text": "R230 reviewed active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul save 3830\u2192430, attempt 395137000076, same-source recheck 430. Restores the two exact physical map copies (8-byte lw/sw pair and 3-byte lwr/swr), all dispatch lanes and original post-draw input reloads, actual sprintf and draw ABI, and typed linked text/x/y table with the same LocalizedText declaration as matched 8001626C. Short index is the native s32 spill of a u16 snapshot before the first draw. Native 801A2B88 initializes selector FD80+4 to 0; 801A5064\u2192801A2610\u2192801A2520 edits that slot with ROM cap 1. Long one-based track sources are startup 1, special 2/6, and the six-entry linked track table with values 1..8. The round increments to terminal 7 and dispatches away from the next track selection. Locale starts zero and both directly observed writes reset zero; known address consumers only read, while arbitrary indirect writer exclusion remains unproved. Legacy sibling declarations also view the text table as bytes/opaque pointer words. Map rows 24..35 fit the linked extent. Allocator clears 128 bytes at owner+0x120; formats/payload data unchanged and referenced by symbols. Typed u16 selector 819, s32 430, flat table 718, natural short-map plus selector aggregate 1078 (scalarizes the physical 3-byte copy). 144 aligned instructions, 23 register, 5 stack, 3 operand rows; frame 0x48 versus 0x40. Profile unchanged.",
+  "by": "manual-9f9505732b184582",
+  "created_at": 1798394201.467202,
+  "score_before": 3830,
+  "score_after": 430,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bac1d41e868d6e455598f1ece96838ae57caf91a18dd08401ea3f0d0aae91a7b"
+ },
+ {
+  "function": "func_8001167C",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-9f9505732b184582",
+  "created_at": 1798394201.556396,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bac1d41e868d6e455598f1ece96838ae57caf91a18dd08401ea3f0d0aae91a7b"
+ },
+ {
+  "function": "func_8003AC24",
+  "text": "R205 IDO 5.3 -O2 -mips1 official 2600 to 2542, attempt 395137000077. Preserve native f64 2FBE0 return staging, fresh ABB60 threshold and ABB68 multiplication, postcall heading +0x3B8 and f32 +0x3CC captures, ordered f64 heading subtraction/store, then f32-to-f64 response promotion and multiply, fresh +0x3A8 capture, f32 rounding and +0x3CC store. Full emitted audit finds native physical read/store order (the +0x3CC read only crosses address LUI), native operand roles, native X rounding before Y multiply, and native X sign before third multiply. Initial c.eq.s operand swap is symmetric and preserved from baseline. Compiler spills exact f32 response locally and duplicates linked immutable binary64 0.01 at ABB50 (no other mapped references, writes or aligned absolute address words). Residual 53 register, 7 stack, 2 branch-target, 5 operand, 9 reorder, 11 inserted, 1 deleted. Independent X/Y/sign source staging scored 2630 and forwarded the native X reload, so it was not saved. No profile change.",
+  "by": "manual-08f3e855f8b34c66",
+  "created_at": 1798394236.593317,
+  "score_before": 2600,
+  "score_after": 2542,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:878406ec95520e7633a19e1a128cf1e232eaeda9b96a1f60a2dfcd5d24d9ae94"
+ },
+ {
+  "function": "func_800435D4",
+  "text": "On current unsigned-linked 85 source, single u32 bit=1u<<arg0 computed after flags read and reused in existing test and OR scores 80 under IDO5.3 O2 MIPS1 (16 register-only rows). Sole mapped caller domain arg0=0/1 is documented through six owner publishers; same global read/store order and no intervening arg mutation. Diagnostic /tmp/gt64-terra2-800435D4-bit.c; no save pending review.",
+  "by": "manual-cc0c2d2e459343f9",
+  "created_at": 1798394248.769303,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_80024F38",
+  "text": "R392 isolated matched 80042480 s16(s16,s16,s16) ABI with all four native (4,2,128) calls scores 3107 vs live 3059 on IDO 5.3 -O2 -mips1. Prior 708 combined this with native owner readbacks. Split-bank selector and inherited owner reread gaps remain; no save.",
+  "by": "manual-d3285e28decc4b7a",
+  "created_at": 1798394277.299376,
+  "score_before": 3059,
+  "score_after": 3059
+ },
+ {
+  "function": "func_80013404",
+  "text": "R231 active IDO 5.3 -O2 -mips1 baseline2545 reproduced. Independent typed 16-byte cursor with real formatter ABI, locale-address carrier, by-branch fresh signed count loads and separate actual three call sites scores3130 in both function-scope and separate lexical locale-address forms. Both recover native 0x38 frame, but compiler keeps count address in s2 and emits direct short locale loads instead of native shared s5 locale address and fresh count address. One captured locale and common post-sprintf reload join with default bypass scores4080. Known 32-slot buffers at D_80160450 (race initializer branch) and D_80160650 (8001CD00 delay-slot publication) and linked format metadata preserved. No source/profile change; all labels kept symbolic.",
+  "by": "manual-4cb1e00365db4d9f",
+  "created_at": 1798394385.080035,
+  "score_before": 2545,
+  "score_after": 2545
+ },
+ {
+  "function": "func_80013404",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-4cb1e00365db4d9f",
+  "created_at": 1798394385.179551,
+  "score_before": 2545,
+  "score_after": 2545
+ },
+ {
+  "function": "func_801BEA8C",
+  "text": "R230 ordinary bounded opaque text copy: active IDO5.3 -O2 -mips1 baseline 1840. Change captured signed child+0x124 limit local from s32 to s16; value range and integer promotions preserve copy/terminator/call behavior, but score worsens to 2646 because IDO spills/reloads a halfword at sp+0x26 rather than native word at sp+0x28. Terra1 confirmed prior R361 narrowed only byte carrier; Sol2 confirmed prior per-arm controls. No source/profile change.",
+  "by": "manual-6ec10026ca1d4cef",
+  "created_at": 1798394437.48184,
+  "score_before": 1840,
+  "score_after": 1840
+ },
+ {
+  "function": "func_8000C680",
+  "text": "R393 isolated native D_8015FC18=0xFF insertion after FC1C and before FC14 scores 2805 vs live 2795 on IDO 5.3 -O2 -mips1. Prior full typed grid correction 3064 also restores this store plus second-grid field values. Inherited grid errors remain; no save.",
+  "by": "manual-9604afcf29554a5a",
+  "created_at": 1798394477.299588,
+  "score_before": 2795,
+  "score_after": 2795
+ },
+ {
+  "function": "func_8000EF54",
+  "text": "Active IDO5.3 O2 MIPS1 baseline 4045; isolated native positive-branch narrow-scale multiplication *4, target 8000F004 and store 8000F02C, scores 4110. Inherited float conversion bounds and helper ABI errors remain. Diagnostic /tmp/gt64-terra2-8000EF54-width.c; no save.",
+  "by": "manual-f8efd3016aef4f2c",
+  "created_at": 1798394538.638279,
+  "score_before": 4045,
+  "score_after": 4045
+ },
+ {
+  "function": "func_8002C7B4",
+  "text": "R394 isolated native mode-1/submode-3 parity correction (first & 1) + 6 instead of (first & 1) & 6 scores 3005 vs live 2990 under IDO 5.3 -O2 -mips1. Both link checks report jump-table difference; prior combined parity and f64 placement correction scores 1950. Mode/table and output-width gaps remain; no save.",
+  "by": "manual-0728431bcb694087",
+  "created_at": 1798394605.381396,
+  "score_before": 2990,
+  "score_after": 2990
+ },
+ {
+  "function": "func_8000A350",
+  "text": "R232 active IDO 5.3 -O2 -mips1 baseline2633 reproduced. Replace entry's separate view expressions with native single captured pointer for heading, index and initial marker: 2633. Independently retain the post-first-append view through the forward threshold when backward appends are skipped, reload after the backward loop otherwise: 2655, with entry snapshot also 2655. No changes to FP stages, marker narrowing, queue publication or callback count. Sole 80009D58 passes a nonnull pointer copied from D_80114580. 80020140 scans that source geometry in 40-byte rows and publishes last marker from a terminator; render view 8000B8F0 copies marker/heading/three caps from input+54..5C. 0x1400 physical queue bytes accommodate 128 40-byte entries including its initial head, but aggregate extent across D_8011A638/D_8011A648 and maximum combined producer caps were not proved. No save/profile change.",
+  "by": "manual-879e3550f42b4074",
+  "created_at": 1798394666.650964,
+  "score_before": 2633,
+  "score_after": 2633
+ },
+ {
+  "function": "func_8000A350",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-879e3550f42b4074",
+  "created_at": 1798394666.752395,
+  "score_before": 2633,
+  "score_after": 2633
+ },
+ {
+  "function": "func_8003EE1C",
+  "text": "R206 ordinary track geometry diagnostic under active IDO 5.3 -O2 -mips1. Fresh baseline 4175, prior narrow physical widths 905 reproduced, clean typed array/probe/call 7280 and byte-offset probe plus end-pointer table loop 8995. Typed forms chiefly merged native geometry/section reloads, changed cursor allocation, and lost the explicit 0x48 outer-loop byte bound shape. Native 80037AC0 and 800365E0 both publish count=1 and embed a 0x48 probe immediately before context at +0x60/+0x68. Native 8003E610 receives vertex, section and probe pointers and reads/writes binary64 probe field pairs plus f32 fields. D_800949B0 has two 139-halfword rows with offsets -69..69, D_80094CE0 has 16 halfwords, and the native packed base index is bits 24:14 (11 bits). The constructor only publishes the section after successful geometry lookup; a no-hit initial bound and native RAM-mapped section counts >=69 remain unproved. No submission or compiler change.",
+  "by": "manual-cb82367bf41148b8",
+  "created_at": 1798394679.689886,
+  "score_before": 4175,
+  "score_after": 4175
+ },
+ {
+  "function": "func_80035CD4",
+  "text": "R231 IDO5.3 -O2 -mips1: saved 9650, earlier native ABI/branch corrected diagnostic 1107, but full diff establishes case0 emitted +2A0 f32-to-f64 conversion precedes +2A8 conversion/mul whereas native converts/multiplies +2A8 first. Case4 compiler also reverses both native add.s operands (arg0 field then owner field). Native case0 named weighted-z before x control scored 2412, but moves +2A8 ahead of native +298 conversion; reversed case4 C expression scored 1117 and emits native arg-first, but source NaN behavior is not established; combined scored 2412. Cases1\u20133 conversion sequences match. Known 31B90 output has 0x3F0 stride covering matrix+218 and max field+2B9; 349A0/34A10/36310/2D698 forward pointers but complete producer/object provenance remains open. Diagnostic only, no profile/source change. Full diffs /tmp/dd-terra3-35cd4.C7PnLR/.",
+  "by": "manual-66291b7d5fc542ee",
+  "created_at": 1798394728.189947,
+  "score_before": 9650,
+  "score_after": 9650
+ },
+ {
+  "function": "func_80026324",
+  "text": "Active IDO5.3 O2 MIPS1 direct baseline 7910; isolated removal of fabricated arguments from matched 31B90(s16), 0C25C(f64,f64), and 50070(f32) scores 7457. Other saved field/sign/output bugs remain, so diagnostic only /tmp/gt64-terra2-80026324-abi.c; full corrected prior witness 2456 still needs object and FP domain proof. No save.",
+  "by": "manual-d6ef300d68fb488d",
+  "created_at": 1798394732.03477,
+  "score_before": 7910,
+  "score_after": 7910
+ },
+ {
+  "function": "func_80035CD4",
+  "text": "R231 follow-up ordered real locals for native case0 reads/conversions: capture 298 then 2A0, convert 298, capture/convert/multiply 2A8, convert 2A0. IDO5.3 O2 MIPS1 scored 2017 and still hoisted +2A8 conversion/mul ahead of +298 conversion, so emitted FP exception order differs. Diagnostic only; /tmp/dd-terra3-35cd4.C7PnLR/case0-ordered-diff.txt. No source/profile change.",
+  "by": "manual-66291b7d5fc542ee",
+  "created_at": 1798394754.611366,
+  "score_before": 9650,
+  "score_after": 9650
+ },
+ {
+  "function": "func_800245E0",
+  "text": "R233 active IDO 5.3 -O2 -mips1 reproduces canonical1835 and corrected typed reference2472. Naming ordered-zero predicate before vertical square ties2472; staging f32 division, f64 linked pi multiply, then f32 sine/gain 2492; also moving the true x square ahead of z delta 3112. Candidate still lacks native f20 live result and frame 0x20 (emits 0x18). Producer audit: both caller wrappers 800247FC/80024AAC read parent+0x120; 247FC's seven mapped creators set it to E7D0/E830/E890/E8F0/E950/E9B0/EB40. 24AAC's two creators use D_8015FD58/D_8015FD5C, whose direct setters 8000FDA0/8000FD1C bind EA58/EAB8. All nine linked prefixes are aligned and contain six bounded finite f64 coordinates in ROM; each horizontal radius starts at zero. Runtime writes to these mutable camera records and exceptional FP bounds/order remain open. Native offsets are x +8/+20, y +10/+28, z +18/+30 (hex). Saved draft incorrect coordinates were already reported. No save or profile change.",
+  "by": "manual-e4306374a8ce4fab",
+  "created_at": 1798394850.16013,
+  "score_before": 1835,
+  "score_after": 1835
+ },
+ {
+  "function": "func_800245E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-e4306374a8ce4fab",
+  "created_at": 1798394850.25971,
+  "score_before": 1835,
+  "score_after": 1835
+ },
+ {
+  "function": "func_80015960",
+  "text": "R395 isolated matched 80025B38 void(s32,s32) declaration ties live 983 under IDO 5.3 -O2 -mips1 with identical mismatch categories. Existing s16 argument promotes exactly, return unused. R157 bundled this correction with removal of an angle assignment and scored 985. No save.",
+  "by": "manual-909e0d62d9804e36",
+  "created_at": 1798394906.329521,
+  "score_before": 983,
+  "score_after": 983
+ },
+ {
+  "function": "func_80025F14",
+  "text": "R207 ordinary collision geometry, active IDO 5.3 -O2 -mips1 baseline 5075, prior partial 4029 reproduced. Restore native query+0x1C f32 (80026038; previous +0x5C wrong) and 31B90 lookup before query+0x54. Corrected typed and raw-field sources both 3406, witness /tmp/gt64-80025F14-r207-native-query.c and diff in /tmp/gt64-80025F14-r207-diff.txt. Native 80027DE0 writes query speed; 80026DEC writes +0x1C before 80028520 forwards its 0xA8 D_80162758 row through 80027534 and 80026750. 31B90 selects one of eight 0x3F0 records, and 80026750 checks candidate pointer nonnull. New emitted code retains both f64 sign-arm products and AAF18/AAF20 comparisons even though each arm returns 0x40 either way. It nonetheless squares Z before X whereas native squares X before the Z conversion, and it moves the X promotion for the angle call into an earlier branch delay. Fully typed shared owner layout and observability of FP ordering remain open. Native frame 0x80 vs raw 0xC0/typed 0xC8, 81 register, 11 stack, 7 extra, 12 missing. No submission or profile change.",
+  "by": "manual-072af19a9e0b4413",
+  "created_at": 1798394963.274523,
+  "score_before": 5075,
+  "score_after": 5075
+ },
+ {
+  "function": "func_8003CCCC",
+  "text": "Active IDO5.3 O2 MIPS1 baseline 415; equivalent u32 nibble `(flags >> 10) & 15U` at both independent existing reads scores 1165 as compiler emits srl/andi instead of native sll/srl. All input words and four-slot bounds preserved. No save; diagnostic /tmp/gt64-terra2-8003CCCC-nibble.c.",
+  "by": "manual-58da0406b22d4484",
+  "created_at": 1798395009.438733,
+  "score_before": 415,
+  "score_after": 415
+ },
+ {
+  "function": "func_801B6AA0",
+  "text": "R234 reviewed save 6635\u21922242, attempt 395137000080, same-source recheck2242 under active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Preserves physical two-word position-map copy, +0x120 choice capture, indexed lhu snapshot and actual integer-to-f64 y; child publication and unsigned owner versus signed child comparison; one payload pointer load at choice+4 and one 801B70F0; all three exact linked format/renderer calls; post-format selector and locale rereads; and distinct x/opacity owner reads before DEA8/BFFC. 801B4CE4 registers four menu wrappers with parent links, and matched wrappers set indexes 0..3. Native 801B6924 publishes the 12-byte payload of a 16-byte row; 70F0 consumes exactly eleven bytes. Local format metadata confirms all three single decimal outputs at indexes1..4 fit 8 bytes (max7 incl NUL). Locale is initially zero and two direct observed reset writers set zero. Outside observed 0..2 locale domain, source returns early where target would use uninitialized x; arbitrary indirect locale writers remain unproved. Render queue has two 256-record banks, formatter copies into a 0xEA00-byte text bank, and C8A0 resets the active bank. These four callbacks add at most eight records and 28 formatted bytes per dispatch, as native; absolute unrelated same-frame occupancy not proved. Typed Choice from R225 2242, real word-aligned map tie2242, s32 opacity2976, staged second word4945. 151 target vs 143 candidate, frame0x58 both. Remaining owner-base register lifetime, locals and unreachable-locale control dominate. No profile change.",
+  "by": "manual-b3b58648a5764e38",
+  "created_at": 1798395124.693086,
+  "score_before": 6635,
+  "score_after": 2242,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
+ },
+ {
+  "function": "func_801B6AA0",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-b3b58648a5764e38",
+  "created_at": 1798395124.791888,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f7ccdb956af18add98bf3a1eb528f19986079c857fbf542f32e4c9af0bca49d"
+ },
+ {
+  "function": "func_801BE484",
+  "text": "Active IDO5.3 O2 MIPS1 typed baseline 2347; natural do/break post-test four-byte scan scores 1742. Starting length 0, both forms read identical offsets in order and return identical length for all 16 zero/nonzero patterns. Existing linked child+0x1C..1F pool extent applies. No other source tokens change. Diagnostic /tmp/gt64-terra2-801BE484-loop.c, pending review; no save.",
+  "by": "manual-388642b017e641a3",
+  "created_at": 1798395173.050382,
+  "score_before": 2347,
+  "score_after": 2347
+ },
+ {
+  "function": "func_8001F5C8",
+  "text": "R396 combined previously independent native ABI corrections: two-double 8000C25C; 80020140(s16*,f64,f64) with full owner+0x40/+0x50; one-pointer 8000B8F0. /tmp/gt64-8001F5C8-combined-abi.c scores 5245 vs live 6325 and separate diagnostics 5560/6010 on IDO 5.3 -O2 -mips1. Inherited wrong-width path, matrix/FP, selector and object domains remain unresolved; diagnostic only, no save.",
+  "by": "manual-b0f0c91b52c64ee1",
+  "created_at": 1798395221.06235,
+  "score_before": 6325,
+  "score_after": 6325
+ },
+ {
+  "function": "func_8000C25C",
+  "text": "R232 ordinary bounded angle lookup: active IDO5.3 -O2 -mips1 baseline 1150; changing only scan index s32 to s16 scores 2400. Sentinel proof in R146/R162 bounds index 0..463 even for unordered/inf ratio, so conversion and increment remain defined and all FP/table expressions unchanged. IDO instead uses halfword stack home +0x2E versus native word +0x2C and adds table address work. Terra1 confirmed prior unsigned-index control did not test signed halfword. No source/profile change.",
+  "by": "manual-63b54bd2ff6e4e06",
+  "created_at": 1798395313.68099,
+  "score_before": 1150,
+  "score_after": 1150
+ },
+ {
+  "function": "func_801BE484",
+  "text": "Active IDO5.3 O2 MIPS1 baseline 1742; widening only bounded 0..4 loop-local length from s16 to s32 scores 1507 and removes native-absent per-iteration sign extension. Final s16 selection store and each byte-read/branch unchanged. Diagnostic /tmp/gt64-terra2-801BE484-wide.c pending review.",
+  "by": "manual-681fb1253d6345a7",
+  "created_at": 1798395342.84764,
+  "score_before": 1742,
+  "score_after": 1742
+ },
+ {
+  "function": "func_801B6540",
+  "text": "R235 active IDO 5.3 -O2 -mips1 baseline3145 and previous native-corrected4033 reproduced. Sibling-style typed embedded record, one fresh unsigned owner index captured after signed child publication, matched narrow draw API and exact p[2] test score6759; full s32 opacity with explicit halfword draw views scores6439. Both retain physical nine-word aggregate copy, but frame grows to 0x88 versus target 0x78 and compiler keeps label address live. No save. Native parent wrappers 801B6494/64BC/64E8/6514 set index0..3; all linked locale formats fit 8 bytes (max7 incl NUL). 801B63A0 copies raw +0/+2/+4/+6 into same four local halfword lanes and all four +0xA..0xD name bytes. Native reads glyph index at +2, then later branch condition from +4 &0x7F (not +6). Ordinary writer 801B3A2C uses D_800E886A for +2, 1..7 on established progression. Imported storage paths 801B34B8/4164 lack demonstrated independent <9 index validation, so no fidelity claim for arbitrary records. Scope ordinary presentation, all payloads and linked formats opaque.",
+  "by": "manual-f1509fb3a78e49e8",
+  "created_at": 1798395400.560451,
+  "score_before": 8670,
+  "score_after": 8670
+ },
+ {
+  "function": "func_801B6540",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-f1509fb3a78e49e8",
+  "created_at": 1798395400.699581,
+  "score_before": 8670,
+  "score_after": 8670
+ },
+ {
+  "function": "func_80041888",
+  "text": "R208 verified active IDO 5.3 -O2 -mips1 official 617 to 467, attempt 395137000083, revision 18fb812aef152a082504. Use exact binary64 0.3 in place of D_800AD500. The main ROM stores 3fd3333333333333 at 0xAE100 (split data labels D_800AD500 and D_800AD504). Mapped instruction scan saw only native linked 800418DC and 800418E4 loads, no direct writer and no aligned absolute KSEG0/KSEG1/physical pointer words to either half. Full emitted rows confirm target high-base relocation and low-half-first loads now exactly match, as do signed word-to-f32 conversion, f32-to-f64 promotion, constant-left mul.d and downstream FP operations. Operand rows 9 to 8, otherwise identical: 8 GPR, 7 stack, 1 inserted and 1 deleted. Remaining mismatch includes frame 0x48 vs native 0x40 and folded child time field at +0x17C vs payload+0x5C. No compiler/profile/helper change.",
+  "by": "manual-3708303959f74131",
+  "created_at": 1798395430.710398,
+  "score_before": 617,
+  "score_after": 467,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:06ecaed49622b51d6fe5f1331784e1a294238484387cead1ff84127164c3e7ef"
+ },
+ {
+  "function": "func_800345AC",
+  "text": "R209 scoped ordinary scene motion, active IDO 5.3 -O2 -mips1 baseline 590 verified. Independent exact binary64 literals 3.141592653589793 for D_800AB828 and 0.001 for D_800AB830 both score 590 with 42 register, 6 reorder, 1 inserted and 1 deleted rows. Main ROM values are 400921fb54442d18 and 3f50624dd2f1a9fc, with only the four mapped target FPU word loads and no mapped direct stores or aligned absolute VRAM/KSEG1/physical pointer words. Each replacement preserves all source arithmetic, narrowing, calls and control flow. Duplicate D_800AB838/840 thresholds were left separate. No source or profile change.",
+  "by": "manual-80809e72b2574364",
+  "created_at": 1798395563.382716,
+  "score_before": 590,
+  "score_after": 590
+ },
+ {
+  "function": "func_8000ECC4",
+  "text": "R397 isolated native positive branch +0xAC=0x40 (replacing saved 1) scores 4125 vs live 3980 IDO 5.3 -O2 -mips1. Prior combined negative-clip, unsigned conversion and helper-ABI reconstruction scores 640; conversion domains unproved. No save.",
+  "by": "manual-c01a23f95a9b4ca4",
+  "created_at": 1798395665.914077,
+  "score_before": 3980,
+  "score_after": 3980
+ },
+ {
+  "function": "func_801B7A88",
+  "text": "R236 reviewed save 3647\u21922047 attempt 395137000084, same-source recheck2047, IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul unchanged. Restored full f64 coordinates including third optional y-10 and tail y, exact s16 row offsets widened to f64, native default/override color, and verified CF80(s32,s32,s32,u16,s16) and matched CD84(const char*,s32,s32,u16,s16). Uses matched LocalizedText view, exact linked row64 glyph handle and rows65..67 text; checked each optional text terminates in <=15 bytes, content opaque. Native ordered x-before-y truncating conversion and FCSR save/restore preserved. Emitted tail y words are scheduled earlier within the same owner snapshot, without intervening writes/calls. 801BBCD8 sole mapped creates 7A00 after parent id1/x176/y84; 7A00 sole mapped publisher binds owner bank0, slot3, x176/y180. Both 0x200 label banks are 32 16-byte slots; legitimate O32 address arithmetic forms base+bank*0x200+slot*0x10+3 as native, no cross-object C pointer arithmetic. The known formatter writes 14-byte numbered/13-byte terminal outputs plus NUL; untouched slots are BSS zero. This supports the routed bank/label and signed conversion ranges. Legacy declarations, arbitrary indirect owner/locale writers and unrelated renderer occupancy were not exhaustively proved. Calls append at most three native entries, two text copies. Active controls: native-width linked2227, typed separate banks3292, checked banks3887, native color branch2047, optional scalar offset staging2605. Native/chosen frame 0x28, 215/218 instructions, 21 register, 20 reorder, 4 operand, 2 stack, 3 extra, 2 missing.",
+  "by": "manual-e9efaf7244204f16",
+  "created_at": 1798395738.204869,
+  "score_before": 3647,
+  "score_after": 2047,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:50589c867aa77f5564d5feec2de11638e2388042463527342441520aac34b8d8"
+ },
+ {
+  "function": "func_801B7A88",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-e9efaf7244204f16",
+  "created_at": 1798395738.292416,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:50589c867aa77f5564d5feec2de11638e2388042463527342441520aac34b8d8"
+ },
+ {
+  "function": "func_80038C00",
+  "text": "R210 active IDO 5.3 -O2 -mips1 official 1405 to 1260, attempt 395137000085 revision 2dd9999b61f64647768e. Replace only D_800ABA00 scale with exact binary64 0.8 and remove its unused extern. Native split words 3fe999999999999a at ROM 0xAC600, only mapped word loads at 80038C68/6C, with no mapped direct writer or aligned absolute VRAM/KSEG1/physical pointers. Full raw rows verify corrected hi(D_800ABA04) relocation, unchanged native low-then-high FPU word reads and same right operand of the same mul.d. Other old/new rows differ only in saved FPR assignments for the constant and the arg1 increment. Typed four-entry table plus literal scored the same 1260 with identical instruction rows, but shared source declarations remain provisional and were not changed. Residual 38 register, 13 operand, 4 inserted, 2 missing, and 1 different raw rows. No profile change.",
+  "by": "manual-4ab83b42ec324f28",
+  "created_at": 1798395782.070409,
+  "score_before": 1405,
+  "score_after": 1260,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f95a753f56ae51afedfad8f72a4111e3adc772a2c5543ab352076bd88a2b52b"
+ },
+ {
+  "function": "func_80023E88",
+  "text": "R398 isolated native first search-loop backedge counter != 2 (saved == 2) scores 4380 vs live 4190 under IDO 5.3 -O2 -mips1. Prior full control-flow and ABI reconstruction scores 1785. Inherited table/FP/helper defects remain; no save.",
+  "by": "manual-e66a3895188248a1",
+  "created_at": 1798395789.295289,
+  "score_before": 4190,
+  "score_after": 4190
+ },
+ {
+  "function": "func_801B1708",
+  "text": "R234 active IDO5.3 -O2 -mips1 baseline 207. Reusing dead signed entry index for five subsequent zero-extended u16 snapshot values after entry address formation scores 732, preserving source read/store and callback order. No save or profile change; selector/entry domain inherited.",
+  "by": "manual-25fa492eb0a94394",
+  "created_at": 1798396052.780388,
+  "score_before": 207,
+  "score_after": 207
+ },
+ {
+  "function": "func_80016750",
+  "text": "R211 scoped ordinary view geometry, active IDO 5.3 O2 MIPS I. Fresh canonical 2340, prior width/25B38 ABI reference 1087, exact pool replacements 787, and explicit trig results plus natural commuting of finite-length/trig products 787. Both low-first word pairs now use native hi(D_800AAC3C) and hi(D_800AAC74); exact binary64 0.8 (3fe999999999999a) and 112.231802 (405c0ed5d80e496f) each had only its two mapped target reads. Final raw rows match length-left mul.s for both trig returns and keep trig call before fresh owner +0x16C and child f64 +0x40/+0x50 reads, source full f64 stores, FCSR conversion controls and branch destinations. Residual 115 register, 12 stack, one phase-branch delay copy vs nop, frame 0x58 vs 0x30. Constructors 135AC/13730/13898/13A00/13B54/13C8C publish owner+0x120 through fixed 0x60-spaced view storage, and 13DC4 mode1/submode3 publishes 17A04 then 17A9C, the two direct callers. 206B0 consumes f64 +8/+0x18 and s16 +0x54; caller writes +0x56. D_8008E7D0+0x56 carries split label D_8008E826. Full indirect mutation/lifecycle and shared containing type remain open. No save or profile change. Private witness /tmp/gt64-80016750-r211-787.c and raw rows /tmp/gt64-80016750-r211-raw.txt.",
+  "by": "manual-7473484b77024a77",
+  "created_at": 1798396099.517917,
+  "score_before": 2340,
+  "score_after": 2340
+ },
+ {
+  "function": "func_80016C6C",
+  "text": "R237 diagnostic only, unchanged IDO5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Fresh baseline3984, prior f64 correction2925, call-order/typed/direct view2900 each. Full diff exposed inherited stale entry-owner +0x22 after phases 2/3 in the 2900 sources, so these are incomplete. Capturing the same truly fresh owner for post-phase +0x164 and +0x22 in branches 1/2/3 removes both spill pairs and yields 3438, tied by widened mode carrier. Target/candidate frame 0x30/0x58, 392/391 instructions. Preserved precise trig-call order and f32 product before f64 subtraction, six ordered paired f64 stores, s16 prior lane, exact +0x56 store, result+0xF0, parent+0x64 and post-allocation child+0x108. CameraConfig/CameraOutput tags match 8000B8F0. Eight mapped callers originate in four 13DC4 callbacks initialized by 16BFC. Prior constructor trace shows fixed six 0x60 view slots; 19240 +0x120 store applies to fixed scoreboard, not the owner. Full callback/mutation and child/owner effective-type provenance remain unproved. No save/profile change. Private fresh-parent source and diff at /tmp/gt64-80016C6C-r237-diagnostic.{c,txt}.",
+  "by": "manual-3788683c707e45e4",
+  "created_at": 1798396168.396338,
+  "score_before": 3984,
+  "score_after": 3984
+ },
+ {
+  "function": "func_80016C6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-3788683c707e45e4",
+  "created_at": 1798396168.511499,
+  "score_before": 3984,
+  "score_after": 3984
+ },
+ {
+  "function": "func_8002B1B4",
+  "text": "R212 ordinary vehicle initializer diagnostic under IDO 5.3 -O2 -mips1. Canonical 1240 reproduced; exact binary64 literal 90.0 for D_800AB2A0 ties 1240 with a new linker warning for .rodata+0x0. Linked ROM 0xABEA0 stores 4056800000000000, with only actual mapped low-then-high reads at 8002B2F8/FC and no mapped direct writer or aligned direct address words. Candidate still loads high then low, materializes pool base later, and retains the established double subtraction, f32 rounding roundtrip, double division and f32 write. Native reads low-first on the other side of the rounded conversion; literal alone does not repair the relocation or scheduling. No source/profile change.",
+  "by": "manual-a3896d40beb04e07",
+  "created_at": 1798396253.260763,
+  "score_before": 1240,
+  "score_after": 1240
+ },
+ {
+  "function": "func_801B3138",
+  "text": "R238 ordinary noncryptographic save-record comparison, opaque payload. Active IDO 5.3 -O2 -mips1 baseline525; separate named u16 initial checksum then u16 or explicitly masked u32 accumulator each 720; move the payload halfword pointer through the existing clear loop after original first three stores 530. All retain six header reads, 103 unsigned bytes with 16-bit sum, equal read-only return, physical 51-halfword mismatch clear and header writes. Baseline full diff shows native a1 retained as payload base across byte compare then moved into v0 before second/third halfword clears, while candidate uses one base then creates v0 only for the unrolled tail. No source or profile change.",
+  "by": "manual-7bb25f6a4a5640ea",
+  "created_at": 1798396299.840218,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "func_801B3138",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-7bb25f6a4a5640ea",
+  "created_at": 1798396300.008075,
+  "score_before": 525,
+  "score_after": 525
+ },
+ {
+  "function": "func_80038814",
+  "text": "R213 active IDO 5.3 -O2 -mips1 official 487 to 337, attempt 395137000086 revision a765e0cff8806dd10391. Substitute the exact binary64 180.0 for D_800AB9F8 only. ROM 0xAC5F8 = 4066800000000000; mapped uses are only 80038B5C/60 reading low D_800AB9FC then high D_800AB9F8, and no direct mapped writer or aligned absolute virtual/uncached/physical pointer words. Across 252 raw diff rows exactly one candidate instruction annotation changes: high-base relocation now matches hi(D_800AB9FC). Same physical loads, f64 addition, normalize call, fresh owner+0x3C0 paired load, signed angle helper, separate owner reload and mul.d/cvt.s.d/store at +0x3A8. Residual 21 register, 22 stack, 2 reorder and 1 operand rows. Independent staged normalization result with symbolic constant ties 487 but reduces frame 0xC0 to 0xB8 vs native 0xA8 without any other diff changes beyond stack homes; source /tmp/gt64-80038814-r213-refresh.c and full rows /tmp/gt64-80038814-r213-raw.txt. No profile change.",
+  "by": "manual-3058a47c76844c4d",
+  "created_at": 1798396481.302748,
+  "score_before": 487,
+  "score_after": 337,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:34bed190b54d3d8dc710a7e3994ef45b356b2c290ee5030bcc6fca3e9ea7d952"
+ },
+ {
+  "function": "func_8000640C",
+  "text": "R235 saved 2500 to 1770, attempt 395137000087, active IDO 5.3 -O2 -mips1. Reused unsigned locals for masked shifts and OR only; full diff confirms native physical load/store widths and order across both six-word loops, packed words, two six-triplet banks, and trailing word. Mapped caller input is aligned 128-byte storage and initialized output spans 152 bytes. Inherited open caller 80005F74 currently declares scalar s32 input and incompatible function prototype; reconcile common object declarations separately. No profile change.",
+  "by": "manual-e8e0346c29ef4535",
+  "created_at": 1798396545.667443,
+  "score_before": 2500,
+  "score_after": 1770,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:1b554edac64dad2687ac4637ec32c5ef5314cfccb644ec53c172f8514fb70304"
+ },
+ {
+  "function": "func_80039510",
+  "text": "R239 reviewed save 3780\u21923500 attempt 395137000088, fresh same-source recheck3500 and identical full private diff, IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul unchanged. Scope a natural { f64 z; f64 x; } displacement pair from immediately before first use through the final consumers. All three 8002FAB4 calls write their independent f64 outputs through a0/a1 before returning and do not retain addresses. All four native callers supply only 2/3 or 3/2 within four-entry banks. Native x/z homes +C8/+C0; incumbent compiler +F0/+E8, late pair +A8/+A0. Function-scope pair ties3780; late reverse-declared scalars tie3500. Across the full emitted diff, exactly 22 changed instruction rows are the displacement stack addresses/halves; all source FP operations, actual call paths, memory effects and compiled non-stack rows remain identical to incumbent. Frame target0xD8 versus compiled0xF8; 357/355 instructions. Prior multiplication across the rounding-preserving normalizer remains a schedule difference; arbitrary FP exception-state observability and broader scene-object alias assumptions inherited. No profile or rules changed.",
+  "by": "manual-3c5d698a26ce4378",
+  "created_at": 1798396564.712461,
+  "score_before": 3780,
+  "score_after": 3500,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66d607513765d47d6eea6ebdc2fc127dcd772f63d25e542c3d298d7dd42e3f5e"
+ },
+ {
+  "function": "func_80039510",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-3c5d698a26ce4378",
+  "created_at": 1798396564.830669,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66d607513765d47d6eea6ebdc2fc127dcd772f63d25e542c3d298d7dd42e3f5e"
+ },
+ {
+  "function": "func_8000C680",
+  "text": "R400 full native-correct R189 typed grid source with both fixed-count outer/inner loops expressed as ordinary for headers scores 3847 vs live incomplete 2795 under IDO 5.3 -O2 -mips1. The source preserves native record read/write order and real flag/geometry corrections, moving only bounded local counter updates to latches. R189 base scores 4712; earlier full correction remains closer at 3064. No save.",
+  "by": "manual-dd786732d91f4e0e",
+  "created_at": 1798396682.620075,
+  "score_before": 2795,
+  "score_after": 2795
+ },
+ {
+  "function": "func_80038814",
+  "text": "R214 active IDO 5.3 -O2 -mips1: canonical 337; naming the actual final f64 normalization result before owner refresh also 337, as does reusing the dead normalized-angle local for that result. Full 252-row raw comparison: 22 changed stack-only rows; other 230 byte-identical. Frame 0xC0 -> 0xB8 -> 0xB0 (target 0xA8), first real transform output home 0xA8 -> 0xA0 -> 0x98 (target 0x80). Original physical 180.0 pool reads, all calls, owner reads, FP operations and stores unchanged. No tied replacement. The 0xB0 witness is retained offline.",
+  "by": "manual-c7912c49e11e4fbc",
+  "created_at": 1798396688.898447,
+  "score_before": 337,
+  "score_after": 337
+ },
+ {
+  "function": "func_80038C00",
+  "text": "R240 reviewed save 1260\u2192255 (attempt 395137000089), fresh same-source recheck255 and identical full private diff, IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul unchanged. Use actual four-entry pointer/f64 BSS arrays (16,32,32 bytes) and a do-while with local signed halfword mask, explicit break on mask==3 and then count<5 latch. Both f32 status reads are after second geometry helper, slot3 then slot2; signed count stays 1..5 and uses native loop predicate. Full 240/240 aligned instruction audit shows unchanged native FP operands/operation order, all call/store/access order, both displacement call argument pairs and four stack homes. Only nine scratch register positions, independent local count-zero scheduling and hi(D_80165380) vs hi(D_80165384) text remain. Both adjusted HI16 values are 0x8016 and identical low accesses are 0x5384 then 0x5380. Typed-reference and native-ordered interleaved displacement aggregate both 1260; late final-output scope 1282, combined latch295, split latch255 with either mask scope. No profile or repair changes.",
+  "by": "manual-508a417c7a0d4d57",
+  "created_at": 1798396819.654244,
+  "score_before": 1260,
+  "score_after": 255,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f95a753f56ae51afedfad8f72a4111e3adc772a2c5543ab352076bd88a2b52b"
+ },
+ {
+  "function": "func_80038C00",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-508a417c7a0d4d57",
+  "created_at": 1798396819.778294,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0f95a753f56ae51afedfad8f72a4111e3adc772a2c5543ab352076bd88a2b52b"
+ },
+ {
+  "function": "func_801B8F74",
+  "text": "R401 wrapped the complete six-u16 local Rows12 in a union with u32[3] for natural four-byte alignment, assigned/read through its same half member. Scores 9224 vs live 9949 under IDO 5.3 -O2 -mips1; earlier 2-byte-aligned Rows12 full-copy/index diagnostic is 8335. Table effective type, selector/locale and formatter bounds still unproved; no save.",
+  "by": "manual-38703c1ca20243b3",
+  "created_at": 1798396906.396121,
+  "score_before": 9949,
+  "score_after": 9949
+ },
+ {
+  "function": "func_80015960",
+  "text": "R215 official 983\u2192343 (attempt 395137000090, revision ebed1feb4e7df4d1d1a5), same IDO 5.3 -O2 -mips1. Only replace immutable binary64 D_800AAC00 with exactly 360.0 in the normalization branch test and subtract. ROM 0xAB800 bytes 4076800000000000. Mapped code and aligned absolute pointer scan find only original paired reads at 8001598C/90 and no direct writers or address escapes. All 188 emitted instructions align. Physical threshold pair, ordered comparisons, subtraction, f32 rounding, division, subsequent f64 scale, call order, object reads/stores and FCSR operations follow native. Residual 66 register differences and four stack rows for the private angle/result homes. Independent \u03c0 and 90.0 controls scored 985 and 983; no changes to those sites or to profile/ABI.",
+  "by": "manual-3fab8f0f3a8d4507",
+  "created_at": 1798396916.838302,
+  "score_before": 983,
+  "score_after": 343,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b26d9fcee1f111677e9eb191c2f1cea8e2c76d64d7718a64fa53cdf117d63975"
+ },
+ {
+  "function": "func_80038C00",
+  "text": "R241 active IDO5.3 -O2 -mips1 baseline255; capture slot3 pointer before signed local count increment and read its f32 status after, 362. Capture slot2 pointer before pure mask|2 and commit staged mask on unchanged f32 comparison, 762; combine both, 762. Named locals preserve the source count/mask and physical pointer/read semantics but shift stack homes and allocation. No gain or profile/source change.",
+  "by": "manual-8bdc0452342b45c8",
+  "created_at": 1798396987.153309,
+  "score_before": 255,
+  "score_after": 255
+ },
+ {
+  "function": "func_80038C00",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-8bdc0452342b45c8",
+  "created_at": 1798396987.308639,
+  "score_before": 255,
+  "score_after": 255
+ },
+ {
+  "function": "func_80021308",
+  "text": "R402 prior native two-controller-bit menu reconstruction plus matched void 8000D018(s32,s32,s32,u16,s16,u16) declaration scores 7683 vs live 8893 on IDO 5.3 -O2 -mips1; prior corrected-menu source without prototype scores 7418. Sole symbol-resolved publisher 800211D0 initializes mode to zero, native +/- branches wrap into 0..3 conditional on owner lifetime; record/locale/capacity/FP domains still unproved. No save.",
+  "by": "manual-663ba6cc9e1b4b52",
+  "created_at": 1798397058.95889,
+  "score_before": 8893,
+  "score_after": 8893
+ },
+ {
+  "function": "func_80032874",
+  "text": "R216 IDO 5.3 -O2 -mips1 canonical 1051. Independent and combined exact binary64 literals 3.6 and 0.6493506493506493 both tie 1051. ROM AC330/AC338 bytes 400ccccccccccccd and 3fe4c77b03531dec. Mapped native scan finds only original paired lwc1 at 800328B0/B4 and C8/CC, no direct writers or aligned absolute pointers to those words. Physical pool reads, both ordered f64 multiplies and all other output stay the same. No source/profile change.",
+  "by": "manual-9c27a95496b741cb",
+  "created_at": 1798397071.77845,
+  "score_before": 1051,
+  "score_after": 1051
+ },
+ {
+  "function": "func_8003AF70",
+  "text": "R236 active IDO 5.3 -O2 -mips1 baseline 1030; replacing the two -heldConstant expressions with the exact -60.0f literal scored 1355. Original heldConstant is assigned 60.0f and not changed; comparisons preserve c.lt.s operand order. Literal removes neg.s but adds scheduling/reorder differences. No save or profile change.",
+  "by": "manual-002a9059990f4815",
+  "created_at": 1798397156.182354,
+  "score_before": 1030,
+  "score_after": 1030
+ },
+ {
+  "function": "func_8000A350",
+  "text": "R217 IDO 5.3 -O2 -mips1 baseline 2633. Independent exact ROM binary64 substitutions at D_800AA628/630/638/640 (360.0, 360.0, 180.0, 180.0) score 3073/3083/3073/3073 respectively. Main ROM AB228/230/238/240 has 4076800000000000 or 4066800000000000 and uniquely paired lwc1 sites, no direct stores or aligned absolute aliases in mapped scan. Each candidate has half-pair relocation warnings because the emitted load order differs from the target site. No combined test or source/profile save. Inherited combined queue occupancy still not proved.",
+  "by": "manual-7572a161611d4cd3",
+  "created_at": 1798397227.725172,
+  "score_before": 2633,
+  "score_after": 2633
+ },
+ {
+  "function": "func_80038814",
+  "text": "R242 reviewed save 337\u2192287, attempt 395137000091, same-source recheck287 and identical full private diff under unchanged IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Split the 1..5-iteration mask/count latch after the second f32 status read, explicitly reuse the dead prepared heading for the final 2FB58 result, and scope naturally aligned output f64 members to their true live region. Both 2FAB4 calls assign each of the independently live outputs before use and retain no address. Interleaved finalZ/loopZ/finalX/loopX matches all four native stack homes +78/+80/+88/+90; independently declared late scalars tie287. All 251 instruction rows align readily: preserved each native memory access and binary64 operand/order, status loads/compare and mask & count logic, both helper output calls and final normalize then owner+3C0 load, signed angle helper, then fresh owner+3A8 store with one f32 narrowing. Remaining frame0xB8 vs0xA8, fifteen regalloc, two reordered local count-init rows, and equivalent hi(80165378/7C) text. Other active scores: split307, heading-only337 (0xB0 frame), combined without late output scope307, reverse-declared late outputs337. No profile change.",
+  "by": "manual-302ba537332d472d",
+  "created_at": 1798397235.96927,
+  "score_before": 337,
+  "score_after": 287,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:34bed190b54d3d8dc710a7e3994ef45b356b2c290ee5030bcc6fca3e9ea7d952"
+ },
+ {
+  "function": "func_80038814",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-302ba537332d472d",
+  "created_at": 1798397236.157006,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:34bed190b54d3d8dc710a7e3994ef45b356b2c290ee5030bcc6fca3e9ea7d952"
+ },
+ {
+  "function": "func_8001FC68",
+  "text": "R237 saved 380 to 230, attempt 395137000092, IDO 5.3 -O2 -mips1. Literal-only 360.0 replaces D_800AAD80: AB980 binary64 words 40768000 00000000, verified sole mapped split reads and no aligned absolute pointer per R185. Full diff has target/candidate identical high/low pool loads, f32-to-f64, constant-left sub.d, f64-to-f32 and destination store; 46 GPR rows remain. Inherited scene selector and owner sequence lifecycle remain unproved; source operations otherwise unchanged. No profile change.",
+  "by": "manual-a348eca5d895453f",
+  "created_at": 1798397356.814658,
+  "score_before": 380,
+  "score_after": 230,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:256602513efa35f2c55f084abf593af93f9713c1fa9738a61326671f260f94e5"
+ },
+ {
+  "function": "func_80038FC0",
+  "text": "R243 active IDO5.3 -O2 -mips1 baseline298; scope nonescaping f64 displacement outputs to actual live region using natural z/x pair or independent scalar orders, all 298. Pair and x/z declaration move only displacement addresses from +F0/+E8 to +A8/+A0, reverse declares +A0/+A8; native +C8/+C0. Frame0xF8 vs native0xD8 unchanged. The ordinary output helper writes both f64s at each of three call sites; all six mapped 39AA4 calls supply 0/1 or 1/0 inside four-entry arrays. All other comparisons, call, load/store and precision behavior unchanged. Unlike sibling 39510's equivalent scoped change, this moved stack homes without score gain. No code or profile change.",
+  "by": "manual-f24c0bfaf15e420b",
+  "created_at": 1798397376.947093,
+  "score_before": 298,
+  "score_after": 298
+ },
+ {
+  "function": "func_80039510",
+  "text": "R218 official 3500\u21923490 (attempt 395137000093, revision ecf73ba3660f77e94ba7), same IDO 5.3 -O2 -mips1. Replace only immutable binary64 D_800ABA30 by 90.0 in the heading complement subtraction. ROM 0xAC630 bytes 4056800000000000; native pair ABA30 then +4 is emitted identically, likewise constant-left sub.d. Mapped direct scan finds only original pair and no aligned absolute pointers/writers. Across 355 candidate rows only four coherent FPR renames changed, materializing and consuming the same binary64 20.0 clamp. Both independent 180.0 substitutions scored 3790 with unresolved .rodata relocations, kept symbolic. Native still 357 instructions versus 355, with existing frame/physical residual; no profile or ABI edit.",
+  "by": "manual-1549c42ba50c47bb",
+  "created_at": 1798397459.740375,
+  "score_before": 3500,
+  "score_after": 3490,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66d607513765d47d6eea6ebdc2fc127dcd772f63d25e542c3d298d7dd42e3f5e"
+ },
+ {
+  "function": "func_8003FD5C",
+  "text": "R219 IDO 5.3 -O2 -mips1 canonical 735 reproduced. Initial immutable binary64 D_800AD4D0 replaced by exact 130.0 yields identical judge result and emitted rows. Independent post-callback refresh literal for D_800AD4D8 scores 1695 with unresolved .rodata+0x0/+0x4 relocations. Distinct ROM pools AE0D0 and AE0D8 both have 4060400000000000; native mapped reference scan finds only original paired reads at 3FF28/2C and 3FFA8/AC, no direct writers or aligned absolute pointers. No combined pool control, source save or profile edit.",
+  "by": "manual-d3d8a18d6f864467",
+  "created_at": 1798397818.960841,
+  "score_before": 735,
+  "score_after": 735
+ },
+ {
+  "function": "func_8003AC24",
+  "text": "R244 reviewed official save 2542\u21921722, attempt 395137000094, identical private recheck diff and app same-source recheck1722 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Load readonly D_800ABB50 once at first clamp and share with the later two comparisons. Native 8003ADA8/AC loads exact paired binary64 0.01 (ROM AC750 bits 3F847AE147AE147B); later clamp checks use the same native FPR value. Sole mapped call 32C04 passes clamped 31B90-aligned D_80162E20 BSS record, stride0x3F0, disjoint from threshold. Confirmed emitted single paired read, same ordered f32 sign/absolute path and f64 comparisons, original f32 stores/reloads, and untouched ABB58/ABB60 final phase plus post-call heading/response accesses. Original ABI, owner access expressions and profile retained. Other staged scores: input projection2542, explicit owner placement and combined2772, typed plus threshold1722 but frame0x80 vs chosen0x78 and native0x18. Residual 211/215 instructions, retained FPR spill/alloc, branch and scheduling rows.",
+  "by": "manual-a78ee8630fb94d5c",
+  "created_at": 1798397890.252761,
+  "score_before": 2542,
+  "score_after": 1722,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:878406ec95520e7633a19e1a128cf1e232eaeda9b96a1f60a2dfcd5d24d9ae94"
+ },
+ {
+  "function": "func_8003AC24",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-a78ee8630fb94d5c",
+  "created_at": 1798397890.360596,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:878406ec95520e7633a19e1a128cf1e232eaeda9b96a1f60a2dfcd5d24d9ae94"
+ },
+ {
+  "function": "func_8003B360",
+  "text": "R220 IDO 5.3 -O2 -mips1 canonical 6 reproduced. Independently substitute exact binary64 heading wrap 180.0, upper +90.0, lower -90.0 in D_800ABBC0/C8/D0, respectively. Native paired reads uniquely map to AC7C0/C8/D0, with no direct writers or aligned absolute address aliases. All four raw results are identical, retaining all 185 instructions and six stack operand rows. No source/profile change.",
+  "by": "manual-a79bff4461c84292",
+  "created_at": 1798397972.775365,
+  "score_before": 6,
+  "score_after": 6
+ },
+ {
+  "function": "func_80015DB8",
+  "text": "R221 IDO 5.3 -O2 -mips1 canonical 358. Independent exact binary64 literals for immutable 360.0 wrap threshold, \u03c0, and 90.0 output offset (D_800AAC18/20/28, bytes at AB818/820/828) score 378, 360, 358, respectively. Compared to baseline only register or private spill-homing changes result for the former two; final offset ties. Mapped native reference scan finds only the six original lwc1 and no directly named writes/aligned absolute aliases. No profile or source change. Kept shared camera ABI/owner order and opaque labels untouched.",
+  "by": "manual-b72bc8b13f6e413e",
+  "created_at": 1798398314.389629,
+  "score_before": 358,
+  "score_after": 358
+ },
+ {
+  "function": "func_8003CF70",
+  "text": "R245 IDO5.3 active score 29545 reproduced. Full typed diagnostic 10658 preserved two symbolic 32-byte copies, four angle f32(f64,f64) calls, three output stores, and ordered owner flag/low-halfword helper/reloads, all four damping stores and all four fresh cutoff checks. Recovered native config f32 offsets 0x28/0x2C and the two f64 cyclic midpoint phases; canonical C contains uninitialized scalar halves and wrong helper ABI. Diagnostic only. Emitted average uses reversed second/third addition operand order and first forced probe reread floats before native angleZ store. 80031B90 proves eight aligned 0x3F0 records, 8003E1D4 initializes config and clears the gate; 800365E0 receives exact slots 0\u20133 through four registered callbacks and 80032874 guards 80032C04's call, but registration exhaustion and cross-route dominance remain open. Native load-staged and raw field-projection controls were prepared but not judged. No submit/profile changes.",
+  "by": "manual-38c5319653e648b6",
+  "created_at": 1798398430.511214,
+  "score_before": 29545,
+  "score_after": 29545
+ },
+ {
+  "function": "func_8003CF70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-38c5319653e648b6",
+  "created_at": 1798398430.656941,
+  "score_before": 29545,
+  "score_after": 29545
+ },
+ {
+  "function": "func_8002E574",
+  "text": "R238 active IDO5.3 -O2 -mips1 baseline27598; isolated matched 8004FD40(f32) prototype and removal of seven pure extra f64 call arguments scores27788. All native sites set f12 in call delay slot; exact callee reads one f32. No save: worsens and major inherited draft gaps remain. Separate matched 8004FF00(f32) declaration/one extra arg control retained unjudged at /tmp/gt64-terra3-8002e574-r238/cosine-abi.c.",
+  "by": "manual-5e250f19c0a048fe",
+  "created_at": 1798399018.654615,
+  "score_before": 27598,
+  "score_after": 27598
+ },
+ {
+  "function": "func_80014524",
+  "text": "R246 active IDO 5.3 -O2 -mips1 baseline 1855. Native direct increment latch with an independent outgoing mode store and explicit child refresh after optional progress callback scores 2650. Separating the cold decrement/default path with a common early return scores 4830. Source preserves signed counter/next/current semantics, unsigned child mode reads, two physical transition counter writes, child-before-owner reload after the decrement and the post-helper fresh owner and next read. Both variants retain the D_800DB5D4 address materialization discrepancy and regress code generation. No save or profile change.",
+  "by": "manual-728557fa8fef4840",
+  "created_at": 1798399087.519082,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "func_80014524",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-728557fa8fef4840",
+  "created_at": 1798399087.733535,
+  "score_before": 1855,
+  "score_after": 1855
+ },
+ {
+  "function": "func_8003AF70",
+  "text": "R222 IDO 5.3 -O2 -mips1 canonical 1030. Independent exact binary64 literals at ABB80 heading 180.0, ABB88 divisor 180.0 and ABBB8 damping 0.9 scored 1030, 1480 and 1040. Linked own ROM AC780/AC788/AC7B8 holds 4066800000000000, 4066800000000000 and 3feccccccccccccd; mapped sole references are the respective two lwc1 per pool, no direct writes/aligned absolute aliases. Heading ties, divisor adds half-pool/relocation warnings, damping adds two register rows. No source/profile save. Separate pools retained.",
+  "by": "manual-e22d4b176b19419d",
+  "created_at": 1798399209.338954,
+  "score_before": 1030,
+  "score_after": 1030
+ },
+ {
+  "function": "func_8004040C",
+  "text": "R247 active IDO 5.3 -O2 -mips1 baseline 400. Capturing native root and original child before first global publication, retaining both root+0xC reads and both child global writes, scores 2102. Adding the explicit owner reread between the child-byte decrement and callback store scores 2145. Full diff confirms IDO folds root+0x120 into three coordinate displacements and saves the raw child at sp+0x20 rather than the preformed +0x120 payload at target sp+0x24, despite unchanged effective accesses and calls. Baseline already keeps exact first call prefix and stack offsets; remaining differences are mostly 64-byte copy allocation and final child global-base address addiu. No save/profile change.",
+  "by": "manual-ecaf99c398e24119",
+  "created_at": 1798399286.711908,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_8004040C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-ecaf99c398e24119",
+  "created_at": 1798399287.407059,
+  "score_before": 400,
+  "score_after": 400
+ },
+ {
+  "function": "func_800222B0",
+  "text": "R223 IDO 5.3 -O2 -mips1 canonical 347. Isolated exact 180.0 heading literal for D_800AADD8 produces the identical raw emitted result (including pool loads and all FP operations). ROM AB9D8 binary64 4066800000000000, only mapped paired lwc1 800222E8/EC and no aligned absolute pointers or direct writes. Unchanged inherited position conversions and selector handling. No divisor trial (distinct site has an unresolved aligned absolute reference); no source/profile change.",
+  "by": "manual-a00ffd75cc0d4650",
+  "created_at": 1798399344.623243,
+  "score_before": 347,
+  "score_after": 347
+ },
+ {
+  "function": "func_8002D2FC",
+  "text": "R225 active IDO 5.3 -O2 -mips1 baseline 75 (15 FPR rows). Independent exact binary32 literal 51.53845977783203f replaces previously untested fourth D_800AB304 offset and scores 1140. Owned ROM ABF04 bytes 424E2762; only mapped original lwc1 8002D39C, no direct stores or aligned absolute aliases. The literal moves this f32 and the separate f64 numerator into .rodata at +0 and +8, unresolved in linked judge, and reorders independent record initialization stores. No save/profile change.",
+  "by": "manual-83612113f7d84d7e",
+  "created_at": 1798399548.220929,
+  "score_before": 75,
+  "score_after": 75
+ },
+ {
+  "function": "func_80037C58",
+  "text": "R248 active IDO 5.3 -O2 -mips1 baseline 1910. Capture one actual post-BB70 child for both native flag and index reads ties 1910 with identical categories. Capturing the initial child before publication/flag test and refreshed post-379B8 child before the second index sum gives 2585. The pre-call child does not cross 379B8, which republishes the child. Same effect order, calls, u16 index and low-halfword feedback values. Compound unjudged. No source/profile change.",
+  "by": "manual-337f3c68ec364176",
+  "created_at": 1798399618.386274,
+  "score_before": 1910,
+  "score_after": 1910
+ },
+ {
+  "function": "func_80037C58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-337f3c68ec364176",
+  "created_at": 1798399618.532345,
+  "score_before": 1910,
+  "score_after": 1910
+ },
+ {
+  "function": "func_8003AC24",
+  "text": "R226 active IDO 5.3 -O2 -mips1 canonical 1722 reproduced. Two independent split-label f64 literals: D_800ABB48 yaw 0.8 ties 1722 but gives unresolved .rodata+0x8; D_800ABB70 response 0.6 scores 1812 with unresolved .rodata+0x8 and +0xC. Owned ROM AC748/AC770 exact bytes 3fe999999999999a and 3fe3333333333333; sole mapped reads are respective native +4/low-first lwc1 pairs 8003AD7C/80 and 8003AEEC/F0. No linked writer/absolute alias in mapped scan. No combined literal, helper or profile change and no saved improvement.",
+  "by": "manual-1d4039f0cf85495c",
+  "created_at": 1798399859.917389,
+  "score_before": 1722,
+  "score_after": 1722
+ },
+ {
+  "function": "func_80028604",
+  "text": "R249 active IDO 5.3 -O2 -mips1 baseline 2290. Native command-latch source tests positive center before common bounds, zero before fallback, and otherwise tests the same high/low constraints. It starts with 0x20000004 and sets 0x20000005 only on fallback. Retains all gameplay state byte stores, helper arguments and f32/f64 widths. Scores 2670 with four fewer register differences and two additional instructions overall. Tail source left unjudged after dedup with R224. No source or profile change.",
+  "by": "manual-8c0573f859754307",
+  "created_at": 1798399923.21498,
+  "score_before": 2290,
+  "score_after": 2290
+ },
+ {
+  "function": "func_80028604",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-8c0573f859754307",
+  "created_at": 1798399923.699018,
+  "score_before": 2290,
+  "score_after": 2290
+ },
+ {
+  "function": "func_8001519C",
+  "text": "R227 IDO 5.3 -O2 -mips1 canonical 390. One explicit linked numeric sentinel (u32)var_v0 != (u32)&D_80160218 scores 11164. Native and linked layout prove D_801601F8 extent 0x20 with cursor step 0x10, therefore the independently named D_80160218 address is reached after two copy groups. IDO emits runtime span/remainder calculation and loop unrolling, 218 candidate instructions versus native 137. Source keeps original pre-copy scalar cached and repeated destination loads. Mapped direct destination publishers 800043AC/801BD7D8 both bind D_80162D88, cataloged 0x98 bytes; native copy reaches byte 0x87 at most. Format symbols stay opaque. No source/profile change.",
+  "by": "manual-f14e8dc8d7974b3b",
+  "created_at": 1798400053.523591,
+  "score_before": 390,
+  "score_after": 390
+ },
+ {
+  "function": "func_800360E0",
+  "text": "R250 active IDO 5.3 -O2 -mips1 canonical 1435, explicit valid-byte branches to existing mode-local call 1435, plus explicit 0xFF branches to shared bound check 1435. Both retain native separate 0xFF and upper-limit stores/readbacks, unsigned byte values and three exact 800358D0(void*,u8) calls. Identical mismatch categories; no save/profile change.",
+  "by": "manual-febf09e1555941b7",
+  "created_at": 1798400098.564342,
+  "score_before": 1435,
+  "score_after": 1435
+ },
+ {
+  "function": "func_800360E0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-febf09e1555941b7",
+  "created_at": 1798400098.676406,
+  "score_before": 1435,
+  "score_after": 1435
+ },
+ {
+  "function": "func_8003CCCC",
+  "text": "R228 active IDO 5.3 -O2 -mips1 baseline 415. Explicit native-width group+4*i numeric base with Entry** access at +0x3D8 scores 707, with or without explicitly storing the matched f32 helper return before the destination slot reread. Both diagnostic outputs are identical and retain all three fresh slot reads at +0x3D8 and same helper lanes and post-call final store. Canonical already computes equivalent dynamic base in s1. Diagnostics keep v1 before the call and copy it to s1, expanding frame 0x58 to 0x60, while the native group lives in s2 and candidate s3. Four-entry bound and physical backing untouched. No source/profile change.",
+  "by": "manual-e1553ab644584185",
+  "created_at": 1798400233.840818,
+  "score_before": 415,
+  "score_after": 415
+ },
+ {
+  "function": "func_8000DA40",
+  "text": "R229 diagnostic under active IDO 5.3 -O2 -mips1: Sol2 native 1575 reference recompiled at 1575; two integer literal /2 spellings in existing f32 angle expressions score 875. Only four emitted rows differ: materialize exact binary32 2.0 instead of 0.5 and div.s instead of mul.s at each site. All four angle divisions now exact including ordered widths/registers; 222 emitted rows with remaining branch/stack/register differences. Original native cfc1/ctc1/cvt.w.s sequences and SDK calls unchanged vs 1575. Numeric out-of-range input/reciprocal contracts remain unproved; no source or compiler profile save. Private corrected witness and raw audit retained.",
+  "by": "manual-74ba2575b0c84a93",
+  "created_at": 1798400510.159173,
+  "score_before": 11462,
+  "score_after": 11462
+ },
+ {
+  "function": "func_8000DA40",
+  "text": "R229 reviewed official 11462\u2192875, fresh same-source raw proof and app recheck875, attempt 395137000095 revision 5b81ce5952e763401d89. IDO 5.3 -O2 -mips1 unchanged. Correct +16 screen origin, native unsigned word wrap, real s16 coss(u16)/sins(u16) ABI and fresh owner reads. Independent /2 integer spelling after f32 multiply restores true div.s, then ordered div.s /180.0f, in both angle paths. Native and candidate have matching two signed and all three unsigned FCSR conversion sequences including mask 0x78, subtract 2^31/retry, high-bit reconstruction or -1 fallback and restore order. Six ordered physical rotation/scale stores match, including FCSR restoration between +BC and +BE. Residual 223 target versus 222 candidate, GPR/spill shifts and redundant branch folded after sine; control effect unchanged under pinned compiler. Portable C input bounds for floating conversions and nonzero scale remain provisional; the emitted target-path behavior was audited separately. No profile or shared context edit.",
+  "by": "manual-4cb28e5f8c894132",
+  "created_at": 1798400666.450703,
+  "score_before": 11462,
+  "score_after": 875,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:82561e4b766f56778315b7a4212185ddbf7bf2af27e5f0095bf6db75af2540b9"
+ },
+ {
+  "function": "func_8000E66C",
+  "text": "R230 diagnostic active IDO 5.3 -O2 -mips1. Prior corrected reference reproduced 1505. Swapping descriptor height and f64 owner Y conversion assignments scores 2470. Native loads Y pair at 8000E804/E808, then descriptor pointer and converts before fetching height at E814 inside FCSR sequence. Candidate instead defers the descriptor read until the entire conversion and FCSR restoration finish. The reference is closer but some FCSR setup/read scheduling still differs; descriptor route can be nullable pending caller lifecycle closure. No source/profile change. Opaque background references retained.",
+  "by": "manual-f5488d7ff9364f29",
+  "created_at": 1798400844.82858,
+  "score_before": 10510,
+  "score_after": 10510
+ },
+ {
+  "function": "func_801BE484",
+  "text": "R244 official 1507 to 1497, attempt 395137000096, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Genuine four-byte signed word/character union for the child and selection slots plus explicit row/origin and column/origin coordinate stages. Union-only ties 1507 with same emitted rows. Verified opaque format outputs exactly three bytes plus NUL with no directives, and bounded 0..4 byte scan, lbu, signed sentinel and full word readback/publication/reset remain physically ordered. Both coordinate expression domains fit s32 for all signed halfword inputs and native double conversion/output lanes are preserved. Actual selection pointer spill now matches native +0x1C; frame grew 0x30 to 0x50 vs native0x20. 159 generated against 158 native. No profile change, no scratch padding or artificial storage.",
+  "by": "manual-f7d67866588f4cf5",
+  "created_at": 1798401040.980851,
+  "score_before": 1507,
+  "score_after": 1497,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:552e39436ac4cef84203adeba8492db25a79d30be2ae9a8b3d7e9cf1ade962e2"
+ },
+ {
+  "function": "func_8003C4E0",
+  "text": "R231 active IDO 5.3 -O2 -mips1 prior corrected diagnostic reproduced 6432. Independent exact binary64 250000.0 substitution for D_800ABC90 ties with fully identical raw emitted instructions and code digest. ROM AC890 410e848000000000, only linked paired lwc1 8003C848/4C and no mapped direct writers/aligned absolute pointers. f32 scale sample widening, binary64 product and both ordered div.d unchanged. Inherited selector/descriptor/alias proof remains open. No source/profile change.",
+  "by": "manual-7a86b09f77244560",
+  "created_at": 1798401118.31691,
+  "score_before": 8637,
+  "score_after": 8637
+ },
+ {
+  "function": "func_80027DE0",
+  "text": "R232 IDO 5.3 -O2 -mips1 corrected private reference reproduced 5479. Independent aligned binary64 D_800AB148 -> 0.024200000000000003 also 5479, with unresolved .rodata+0x0. Owned ROM ABD48 bytes 3f98c7e28240b781; sole mapped references native low-first 80028188/8C, no direct stores or aligned absolute pointer words. Physical source operation retains constant-left binary64 multiplication, f32 round and subtraction. Recorded 5214 was historical O3; this private comparison is under active O2. Selector/float semantics unresolved, no source/profile change.",
+  "by": "manual-0e81c3bb160b4d91",
+  "created_at": 1798401442.303093,
+  "score_before": 5214,
+  "score_after": 5214
+ },
+ {
+  "function": "func_8003DCA8",
+  "text": "R233 private diagnostic: active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul reproduced the prior 3815 corrected source; a single f32 heading snapshot lowers it to 2676. It rereads the owner and +0x64 before the existing group +0x3C8 float-zero store, then widens that snapshot and stores +0x3C4 low and +0x3C0 high before clearing +0x3CC. Physical order in the diagnostic matches native 8003DEAC..8003DEC8; first +0x3B8 conversion/store and independent heading read stay separate. Residual frame is 0x70 vs 0x48; early slot home, branch and status timing remain mismatched. Keep diagnostic only: existing group/owner typed projections, config-row effective type and cross-symbol address arithmetic, and wider callback ABI/side effects remain provisional. Canonical 7819 unchanged. Private witness /tmp/gt64-8003DCA8-r233-heading-order-2676.c.",
+  "by": "manual-321f68e7aaef4bec",
+  "created_at": 1798401697.394642,
+  "score_before": 7819,
+  "score_after": 7819
+ },
+ {
+  "function": "func_800201F8",
+  "text": "R251 active IDO 5.3 -O2 -mips1 baseline 14685, prior native typed reference 2945 reverified. Forward do/while with explicit native count advancement, backward six advance-before-FP samples and final seventh without decrement, with staged x-square before z subtraction scores 3475. Preserves binary64 arithmetic, strict comparison, 2^32 initial threshold, wrapped one-step publication and 14 neighbors at source. Diagnostic only. 80020140 initializes best index -1 and retains it if no record qualifies, and lifetimes/initial index for both native 800206B0 and 8001EB28 routes remain unproved. No source/profile change.",
+  "by": "manual-d6e06424eefa4cd7",
+  "created_at": 1798401700.56986,
+  "score_before": 14685,
+  "score_after": 14685
+ },
+ {
+  "function": "func_800201F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-d6e06424eefa4cd7",
+  "created_at": 1798401700.727737,
+  "score_before": 14685,
+  "score_after": 14685
+ },
+ {
+  "function": "func_80033050",
+  "text": "R234 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul reproduces Sol2 native sign-diamond / two-f64 clamp diagnostic at 375. Independently replaced D_800AB760 (ROM AC360, high-first binary64 3FF4924924924925, 1.2857142857142858) and D_800AB768 (ROM AC368, 400921FB54442D18, 3.141592653589793) by exact literals, preserving product widths, rounding/casts and nested comparisons. Each has one native paired read in 80033050 and linked symbol extent 8 bytes. Both probes produce byte-identical raw reports at 375; this pair gives no schedule leverage. Residue 42 register, six operand, five stack and one deletion. 80028EDC upper controller domain and config +2 index closure still open. Diagnostic only; no source/profile change.",
+  "by": "manual-12b171d581984025",
+  "created_at": 1798401947.229669,
+  "score_before": 1636,
+  "score_after": 1636
+ },
+ {
+  "function": "func_8000ECC4",
+  "text": "R246 reviewed partial 3980\u21921225, attempt 395137000097, active IDO 5.3 -O2 -mips1 unchanged. Typed owner/0x28-byte embedded background, native clipping constants and signed widths, repeated owner reads, one-argument guS2DInitBg and exact FCSR paths verified in emitted assembly. Initial unsigned truncation's FCSR save/restore and 0x78 mask tests, 2^31 retry, high-bit path and -1 fallback are instruction-identical; four signed conversion sequences and their FCSR changes likewise preserved. Remaining pure move/register allocation and exact integer reassociation in the s16 clip range account for residue. Portable C conversion-range preconditions remain open. Runtime x motion through 8000EA98 and direct 8000EB84 route do not establish all x/scale domains; treat this candidate as verified for the pinned native output rather than proof of defined casts on other compilers. No runtime or payload examination.",
+  "by": "manual-ce59f586bcba476b",
+  "created_at": 1798401975.66873,
+  "score_before": 3980,
+  "score_after": 1225,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:71ecdc0072ea5528bf6e39866328ac3598f88f43ce633c4aef653fa51bdb7aa4"
+ },
+ {
+  "function": "func_80036CA4",
+  "text": "R235 diagnostic under pinned IDO 5.3 -O2 -mips1: a true two-argument func_80036BC0(s32,f64) reference reconstructed from the guarded caller scores 6135, versus canonical5394. Staging only one postcall D_800AB8F8 load in a real binary64 divisor local also scores 6135. Both already emit one high/low pair at the equivalent of native 80036E08/0C, and the new source only reverses the operands in each of the three c.eq.d zero tests, matching their native logical order but retaining different registers. Gear/table index assumptions and the currently recorded three-formal declaration of the callee still need closure. No source/profile save.",
+  "by": "manual-148cdac6d79c4e19",
+  "created_at": 1798514871.171148,
+  "score_before": 14882,
+  "score_after": 14882
+ },
+ {
+  "function": "func_801AACC0",
+  "text": "R252 active IDO 5.3 -O2 -mips1 baseline 23058 (unresolved M2C_FIRST3BYTES). Whole symbolic correction 24044, same source with exact unsigned (row*4-row)<<3 address calculation 13253. The compiler emits the native 4+2, lwr/swr three-byte, halfword, and four-pointer local copies, five sprite and four option row control, full glyph/text ABIs, six opaque sprintf branches, and final two draw cases. The +0xED0 identity row lies in split backing D_800941C8..D_80094990 and its target-width effective address is retained. No invented long C array. Keep private diagnostic: the loaded byte-table and D_8015FD8A domain, 16-byte format buffer bound, and downstream queue occupancy remain unproved. No label or format bytes inspected, no source or profile save.",
+  "by": "manual-af66e8f6a1ab437c",
+  "created_at": 1798514875.140029,
+  "score_before": 23058,
+  "score_after": 23058
+ },
+ {
+  "function": "func_801AACC0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-af66e8f6a1ab437c",
+  "created_at": 1798514875.507492,
+  "score_before": 23058,
+  "score_after": 23058
+ },
+ {
+  "function": "func_8000EF54",
+  "text": "R247 reviewed partial 4045\u2192645, attempt 395137000241, active IDO 5.3 -O2 -mips1 unchanged. All 139 instructions present. The typed owner, signed width read, +B6 scaled limit and one-f64 E150 helper reproduce native behavior. Verified the three signed conversion blocks and native unsigned double conversion, 0x78 masks, 2^31 retry, fallback -1, high bit and original FCSR restore. Positive +B0 store and owner resample both precede that restore as in the target. Branch paths, physical FP inputs, alias-sensitive reloads, widths and post-call outputs reproduced, with register and constant/nop scheduling differences. Portable C conversion ranges are unproven because 8000EC60 only dispatches on flags and y is repeatedly advanced by delta. This is evidence for the pinned native output. No runtime or content examination.",
+  "by": "manual-8c24feba0ba2426a",
+  "created_at": 1798514906.101254,
+  "score_before": 4045,
+  "score_after": 645,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a6b2ab50509872325dece748cc48c3db2a46d585931e0a3afebfb3be27179f32"
+ },
+ {
+  "function": "func_800290CC",
+  "text": "R236 under active IDO 5.3 -O2 -mips1, canonical 1431. Independent exact binary64 replacements D_800AB1A0 -> 0.94 (ROM ABDA0 3FEE147AE147AE14) and D_800AB1A8 -> 0.9 (ROM ABDA8 3FECCCCCCCCCCCCD) each score 1431. Scoped symbolic references show only the separate paired reads in their native comparison arms, with no aligned ROM pointers to either scalar. No source/profile save; inherited selector and conversion domains remain unproved.",
+  "by": "manual-8c62538802524ee4",
+  "created_at": 1798515024.558826,
+  "score_before": 1431,
+  "score_after": 1431
+ },
+ {
+  "function": "func_8001F5C8",
+  "text": "R253 active IDO 5.3 -O2 -mips1 canonical 6325, R396 ABI reference 5245, late native f64 view correction 4225. Native sole mapped D_8015FD5C writer 8000FD1C publishes D_8008EAB8, aligned 0x60 bytes through next symbol D_8008EB18. Candidate restores matched effective xyz loads and all six lane stores plus the signed index publication, preserves final z low word as camera call delay store, and preserves post-call f32/f64 widening/add/narrowing and two fresh owner-based writes. Earlier path retains missing +0x128 store and other inherited matrix, selector and owner defects. Diagnostic only; no source/profile change.",
+  "by": "manual-8695a7e389434bd3",
+  "created_at": 1798515103.968666,
+  "score_before": 6325,
+  "score_after": 6325
+ },
+ {
+  "function": "func_8001F5C8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-8695a7e389434bd3",
+  "created_at": 1798515104.105249,
+  "score_before": 6325,
+  "score_after": 6325
+ },
+ {
+  "function": "func_801A4C80",
+  "text": "R237 active IDO 5.3 -O2 -mips1 canonical 20. Added an internal newline after + in the existing offset expression, or after the comma before argument 6, in separate token-identical trials with no preprocessor directives. Both score 20 with byte-identical raw results. Target still sets a1=6 before jal and a0+=0x134 in delay slot; candidate reverses those setup positions. No source/profile change.",
+  "by": "manual-cad0077124f742b7",
+  "created_at": 1798515140.513378,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_8001F5C8",
+  "text": "R254 active IDO 5.3 -O2 -mips1 references 4225 and combined native diagnostic 2707. Restores full owner f64 X read and f64 Y writes in both transform/fallback paths; keeps exact native matrix helper arg widths and three nonescaping f32 outputs, 0x1000 +0x128 f32 zero with required fresh owner before +0x138, and correct late view effects. Emitted rotate-path X add.s and nonzero scale mul.s reverse native operand order; do not save without FP domain/order and entry closure. D_8008EE38\u2013D_8008F11C is 37 contiguous native 0x14 rows spanning split symbols; linked low/high halfwords cover only 161 of 65536 possible owner keys. Need prove actual owner +0x16A track-key domain and D_8015FD54 low-nibble bank selection reaches valid nonnull root plus table row. No source/profile change.",
+  "by": "manual-c6fe491e1e8e4dbd",
+  "created_at": 1798515251.514328,
+  "score_before": 6325,
+  "score_after": 6325
+ },
+ {
+  "function": "func_8001B6BC",
+  "text": "R238 active IDO 5.3 -O2 -mips1 verified the defined idx-1 tail, matched s32 80015548(void), and linked two-halfword D_8015FD50 reference at 20. Using a real s32 index and overwriting it with the arithmetic shift result after its last use as a count scores 40, eight register differences instead of four; all 81 rows align. Signed flags are widened before the arithmetic shift, index loads remain lhu, and the six publisher routes restrict index to 1/2, hence counts 0/1. No save/profile change.",
+  "by": "manual-d5909e30d2e04660",
+  "created_at": 1798515283.374579,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_8000E238",
+  "text": "R248 reviewed partial 1870\u21921060, attempt 395137000243, active IDO 5.3 -O2 -mips1 unchanged. All 269 instructions present. Using a single typed wrapping expression for imageY restores native conversion, descriptor read and store scheduling that separate captures lost at 1720. Verified both double and final float unsigned conversion blocks, 0x78 checks, 2^31 retries and -1 fallback, exact FCSR restoration relative to +AC/+B0/+C4/+C6, native repeated owner and descriptor reads, both clamps, and matching helper ABI/order. Six order rows are only three integer constants moved against nops. The original descriptor precondition remains: 247FC and 24AAC publish the entry from D_8008F760[(selector\u22121)>>1], whose slot2 is null, and reachability of selectors5/6 is unproved. The source adds no dereference or new condition on the descriptor. Portable floating-point cast input bounds are verified only on mapped direct producer routes. This is evidence for pinned output. No runtime or content examination.",
+  "by": "manual-fc8a770464864c75",
+  "created_at": 1798515379.964086,
+  "score_before": 1870,
+  "score_after": 1060,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b439f36698f5042bf937f4a3de18693491e7858e640f50a8abd69bda56b86ecf"
+ },
+ {
+  "function": "func_801B518C",
+  "text": "R239 IDO5.3 -O2 -mips1 baseline1389; genuine nonescaping u8 ** owner_slot=&D_800DB5D0 retained across all existing fresh dereferences scores3267. Native 519C\u201351E4 keeps slot address across renderer call; this direct spelling did not reproduce it. All labels remained symbolic; no save/profile change. Inherited selector/locale bounds remain open.",
+  "by": "manual-5d0dceb757924229",
+  "created_at": 1798515411.809894,
+  "score_before": 1389,
+  "score_after": 1389
+ },
+ {
+  "function": "func_8000A570",
+  "text": "R239 isolated native display command effect under active IDO 5.3 -O2 -mips1. Canonical 2629 rechecked. Immediately after preserving the old cursor and advancing the shared cursor by eight, restore unsigned command word 0xBC002C06 at old cursor +0, before the existing address-conversion call and old cursor +4 write. Native store is 8000A618. This isolated fix scores 3337, with fewer register differences (35 vs 55) but more schedule differences. The remaining matrix and cursor defects, capacity, and ABI assumptions are inherited. No source/profile change.",
+  "by": "manual-d52998201b924bb3",
+  "created_at": 1798515463.445381,
+  "score_before": 4799,
+  "score_after": 4799
+ },
+ {
+  "function": "func_80025B38",
+  "text": "R255 active IDO 5.3 -O2 -mips1 baseline 2725. Full diff confirms initial and both post-callback count loads read D_80162668 then D_8016266A, opposite native. Separate scoped u16 loads restore 6266A then 62668 at all three sites and preserve callback and all membership effects. Scores 3075; compiler still retains both global addresses in saved registers, grows frame by 0x10 and shifts membership stack home. Native second-pass source IDs already read first and second before either update in baseline; that control was not repeated. No source/profile change.",
+  "by": "manual-0d8c0420f6cf4dcf",
+  "created_at": 1798515622.221728,
+  "score_before": 2725,
+  "score_after": 2725
+ },
+ {
+  "function": "func_80025B38",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-0d8c0420f6cf4dcf",
+  "created_at": 1798515622.332788,
+  "score_before": 2725,
+  "score_after": 2725
+ },
+ {
+  "function": "func_800141F0",
+  "text": "R240 active IDO 5.3 -O2 -mips1 canonical3422. Correcting only the first formatter block scores5459: real char[20] at the native local spanning sp+0x30..0x43, true first rank slot pointer loaded from owner+0x148 and text base pointer from owner+0x14C, and exactly one call per locale using the native three format symbols. Saved case 2 had two formatter calls. The later formatter block is unchanged in this control. Native row extent is 16 bytes; unrestricted timer/index formatter output domains are not established. Correctness diagnostic only, no source/profile change.",
+  "by": "manual-068529f524b149e7",
+  "created_at": 1798515765.151413,
+  "score_before": 3422,
+  "score_after": 3422
+ },
+ {
+  "function": "func_80011ECC",
+  "text": "R256 private unchanged-source provenance check: the saved IDO 5.3 -O2 -mips1 source replayed 2. Native uses frame 0x28 and compilation 0x20, with only the two stack adjustments different. Both retain the transition-pointer spill and reload at +0x1C. Adding -g3 to otherwise identical flags scored 511 and retained the 0x20 frame. No live source or compiler profile change. No additional native stack object has been established.",
+  "by": "manual-d76514302117444d",
+  "created_at": 1798515814.058522,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_80011ECC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-d76514302117444d",
+  "created_at": 1798515814.310534,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_801B6924",
+  "text": "R241 active IDO 5.3 -O2 -mips1 canonical115. Transfer exact nearby 801BF4A8 scalar reuse: after the original 8000E04C call, take a fresh lhu-equivalent of choice selection into the now-dead existing s32 selection local before the original table index lookup. Same 115 and 23 register-only mismatches over 52 aligned rows. No linked payload read outside original source operations, new bounds or ABI changes. No save/profile change.",
+  "by": "manual-17bcd81500d94d66",
+  "created_at": 1798515910.267352,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_8002B1B4",
+  "text": "R257 source-only tail diagnostic under active IDO 5.3 -O2 -mips1. Canonical 1240 reproduced. Explicit +60/+58 snapshots, staged f32 products, f64 difference, f32 rounded denominator then f64 quotient, and native +5C/+50/kind/+64 source commit order scored 1360. The extra 1.0f carrier remains. The earlier Terra1 source already tested the middle +60 table-load and store interleave, so that edit was omitted. No profile/source change.",
+  "by": "manual-28586c9488b84dda",
+  "created_at": 1798515988.275335,
+  "score_before": 1240,
+  "score_after": 1240
+ },
+ {
+  "function": "func_8002B1B4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-28586c9488b84dda",
+  "created_at": 1798515988.417032,
+  "score_before": 1240,
+  "score_after": 1240
+ },
+ {
+  "function": "func_80033530",
+  "text": "R242 active IDO 5.3 -O2 -mips1 canonical 1360. The exact 8002D8B4-style final positive-zero clamp literal 0.0f in the existing f64 comparison/assignment scores 1555. Placing that same clamp after both mutually exclusive decrement sites, following native separate c.lt.d sites 800336AC/80033770, scores 2070. Cast promotion is exact and one clamp remains evaluated on each decreasing path. The literal restores final f0 for its compare/move but adds a redundant zero-pair load and nop; the split duplicates more of the control tail than native. No improvement or profile change; inherited row-selector proof still provisional.",
+  "by": "manual-0e9858cd744a451d",
+  "created_at": 1798516053.573247,
+  "score_before": 1360,
+  "score_after": 1360
+ },
+ {
+  "function": "func_80009000",
+  "text": "R243 active IDO 5.3 -O2 -mips1 canonical and bounded typed reference both 350, byte-identical raw results. Matched 80008FBC proves 16 signed two-word entries across linked 0x80 bytes. Count-first comma for initializer and post-miss cursor advance scores 3340 because compiler expands the loop (26 inserted rows). The source reads one signed key per attempt, stores key then value only on hit and returns 0, and all misses form only a one-past pointer and return 16. No source/profile change.",
+  "by": "manual-605a97985c854d56",
+  "created_at": 1798516167.200412,
+  "score_before": 645,
+  "score_after": 645
+ },
+ {
+  "function": "func_80015960",
+  "text": "R258 current active IDO 5.3 -O2 -mips1 baseline 343 reproduced. Replacing both remaining linked doubles with exact literals (pi 3.141592653589793 and 90.0) together on the saved 360.0 literal source scored 345; 66 register differences and one operand difference stay, two stack-adjustment rows added, emitted frame 0x68 vs native 0x38. Verified owned ROM AB808/AB810 binary64 400921fb54442d18/4056800000000000, only native symbolic/HA-LO paired reads, no aligned absolute pointers to bank scalars. Prior independent literal checks used the pre-360.0 source. No correction saved or profile changed.",
+  "by": "manual-37879699921445f0",
+  "created_at": 1798516171.541424,
+  "score_before": 343,
+  "score_after": 343
+ },
+ {
+  "function": "func_80015960",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-37879699921445f0",
+  "created_at": 1798516171.680257,
+  "score_before": 343,
+  "score_after": 343
+ },
+ {
+  "function": "func_800053BC",
+  "text": "R245 under active IDO 5.3 -O2 -mips1 canonical 70. Reconstructed reference with separate old u16 read/reset/update and true func_80001854(s32,s32), func_800017B4(u16,u16), func_8000BF00(s32) and func_8000BFE8(void) ABI scores 205 (earlier optimized faithful 85 still stronger). It restores native 800018A8 then 80003D18 in both fallback paths. A genuine static inline helper factoring only the identical pair-plus-timer-publish bodies also scores 205. No source/profile save.",
+  "by": "manual-9e92179bc3d447df",
+  "created_at": 1798516344.814772,
+  "score_before": 70,
+  "score_after": 70
+ },
+ {
+  "function": "func_800141F0",
+  "text": "R259 active IDO 5.3 -O2 -mips1 baseline 3422; distinct second-block-only diagnostic scores 4577. It restores the three separate linked format addresses (contents opaque), captured output +0x14C before rank word commit, fresh owner/+0x134 value after commit for matched 80021A58(s32,s32), and owner+0x138 rereads for the selected formatter. Six direct constructors publish 128/896-byte rank banks and 512-byte 16-byte-row text banks, spanning all masked indices 0..31 on those paths. Verified numerical formatter uses 60000.0 and unsigned milliseconds, at most 12 output chars, plus exactly three fixed prefix bytes and NUL for each of the three second-block formats. Full dynamic owner and rank effective type remain open. First block still has existing wrong output base, duplicate call and scalar scratch; second-only diagnostic is unsaved. No profile change.",
+  "by": "manual-05732c04449e4940",
+  "created_at": 1798516501.614478,
+  "score_before": 3422,
+  "score_after": 3422
+ },
+ {
+  "function": "func_800141F0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-05732c04449e4940",
+  "created_at": 1798516501.852516,
+  "score_before": 3422,
+  "score_after": 3422
+ },
+ {
+  "function": "func_80005F74",
+  "text": "R246 active IDO 5.3 -O2 -mips1 canonical2281, restored-effect typed decoder reference2174, true EEPROM SDK declarations and byte-buffer argument2174, raw reports byte-identical. Local SDK os_eeprom.h defines osEepromProbe(OSMesgQueue*) and osEepromLongRead(OSMesgQueue*,u8,u8*,int); native 80008500 creates the 24-byte queue at D_800F1368. Source retains each lock/read/unlock, original low-byte page selection, status/error and checksum branching, fresh destination reloads and clearing. Known publishers 800042E8 and 801BD73C both set D_80162D80 to D_80162D88 (0x98); direct caller 80005B80 declares u16 while diagnostic s32 receives the same physical lane. Resolve C formal compatibility, decoder/buffer effective type and indirect lifetime before saving. Private witness /tmp/gt64-80005F74-r246-sdk.c. No source/profile changes.",
+  "by": "manual-5ce76717b00d439d",
+  "created_at": 1798516672.389475,
+  "score_before": 2281,
+  "score_after": 2281
+ },
+ {
+  "function": "func_801B6924",
+  "text": "R260 active IDO 5.3 -O2 -mips1 canonical 115 reverified. Combined pre-call owner capture, row selection load, payload address formation and late choice projection scores 665. Native words 801B692C/38/50/54/5C support that order, but the compiled result folds choice addressing into parent +0x120/+0x124 and loses the native standalone +0x120 choice base. Original post-call selection and owner rereads remain in source, and verified 8000E04C(void*) and 801B6AA0(void) callback ABI are unchanged. Opaque UI data untouched. No source or profile change.",
+  "by": "manual-7485c652d3944e78",
+  "created_at": 1798516843.099549,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_801B6924",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-7485c652d3944e78",
+  "created_at": 1798516843.382104,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "func_8000D638",
+  "text": "R247 active IDO 5.3 -O2 -mips1 canonical4516. Recovered profile_attempt source1532 reproduced and retains generic native command sequence, eliminating the spurious midstream cursor reset. Replacing the eight interior scalar-symbol pointer additions with u32 target-address arithmetic and making fade add/sub follow native modulo word semantics scores3654. Source addresses are opaque. 8000C680 initializes the two underlying 35x24-byte row banks; prefix rows0..2 and eight four-row groups cover rows3..34, so all 70 row addresses used by packets fit. D638 writes 79 packets (0x278 bytes) and sole caller CA9C adds two termination packets; with 0x800-byte storage, earlier work must occupy at most175 packets, but text enqueue/optional D184 path does not yet establish that capacity. Reference still has invalid C pointer-arithmetic assumptions after projecting split singleton symbols. Private 1532/3654 witnesses preserved. No source/profile save.",
+  "by": "manual-611bcd48fc5c4096",
+  "created_at": 1798516904.481426,
+  "score_before": 4516,
+  "score_after": 4516
+ },
+ {
+  "function": "func_801BA0AC",
+  "text": "R248 active IDO 5.3 -O2 -mips1 canonical25352. Isolated complete symbolic local copy of the three original words at D_801C1780, retaining existing word0/word2 and restoring word1 at native 801BA0F0/801BA0FC, scores25423. This control changes only the local initialization and leaves inherited byte indexing, selector, locale, format and other issues untouched. Prior combined six-u16 source24035 remains separate. No payload read or decoded outside symbolic accesses. No source/profile save.",
+  "by": "manual-25133ed9acf44938",
+  "created_at": 1798517141.923998,
+  "score_before": 25352,
+  "score_after": 25352
+ },
+ {
+  "function": "func_8000152C",
+  "text": "R249 active IDO 5.3 -O2 -mips1 canonical5, same pointer-type negated equality at the do-while backedge scores5 with byte-identical raw result. Predicate preserves pointer conversion, chained next publication and evaluation count. No historical official attempt or profile trial used that pointer negated equality. Remaining one row is native bne sentinel s3 then next t8 versus emitted t8 then s3; no source/profile save.",
+  "by": "manual-5684ee1f585f4561",
+  "created_at": 1798517464.655784,
+  "score_before": 5,
+  "score_after": 5
  }
 ]

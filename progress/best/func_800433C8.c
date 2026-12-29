@@ -1,7 +1,7 @@
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 extern u8 D_80199FF0[];
-s32 func_80045AE4();
-s32 func_80045CB0();
+s32 func_80045AE4(s32, s32);
+s32 func_80045CB0(s32, u8);
 typedef struct {
     char pad0[0x60];
     u32 m60;
@@ -17,7 +17,6 @@ typedef struct {
 } Rec_func_800433C8_var_v0;
 
 void func_800433C8(s16 arg0, u8 arg1) {
-    void *sp1C;
     s32 temp_v1_2;
     u8 temp_t3;
     u8 temp_t7;
@@ -54,7 +53,6 @@ void func_800433C8(s16 arg0, u8 arg1) {
                     (((Rec_func_800433C8_var_v0 *) var_v0)->m18) = 0x7FU;
                 }
 block_9:
-                sp1C = var_v0;
                 func_80045AE4((((Rec_func_800433C8_var_v0 *) var_v0)->m10), (((Rec_func_800433C8_var_v0 *) var_v0)->m19) + (((Rec_func_800433C8_var_v0 *) var_v0)->m2));
                 func_80045CB0((((Rec_func_800433C8_var_v0 *) var_v0)->m10), (((Rec_func_800433C8_var_v0 *) var_v0)->m18));
             }

@@ -1,74 +1,81 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u16 imageX;
+    u16 imageW;
+    u16 frameX;
+    u16 frameW;
+    u8 other[0x20];
+} Background;
 
-M2C_UNK guS2DInitBg(void *, void **);               /* extern */
-extern u8 *D_800DB5D0;
+typedef struct {
+    u8 pad00[0x40];
+    f64 x;
+    u8 pad48[0x10];
+    f32 scale;
+    u8 pad5C[0x26];
+    u8 flags;
+    u8 pad83[5];
+    s16 *width;
+    u8 pad8C[0x1C];
+    Background background;
+} BackgroundOwner;
+
+extern BackgroundOwner *D_800DB5D0;
+void guS2DInitBg(Background *);
 
 void func_8000ECC4(void) {
-    f32 temp_fv1;
-    f32 var_ft2;
-    f64 temp_fv0;
-    s32 temp_ft0;
-    s32 temp_ft2;
-    s32 temp_ft5;
-    u16 temp_t4;
+    BackgroundOwner *owner = D_800DB5D0;
+    f64 x = owner->x;
+    f32 scale = owner->scale;
 
-    temp_fv0 = M2C_FIELD(D_800DB5D0, f64 *, 0x40);
-    temp_fv1 = M2C_FIELD(D_800DB5D0, f32 *, 0x58);
-    if (temp_fv0 >= 0.0) {
-        M2C_FIELD(D_800DB5D0, s16 *, 0xA8) = (s16) ((s32) (f32) temp_fv0 << 5);
-        M2C_FIELD(D_800DB5D0, s16 *, 0xAC) = 0x1;
-        temp_ft2 = (s32) ((f32) (*M2C_FIELD(D_800DB5D0, s16 **, 0x88) - (s16) (s32) M2C_FIELD(D_800DB5D0, f64 *, 0x40)) * temp_fv1);
-        if ((s16) temp_ft2 > 0) {
-            if ((s16) temp_ft2 >= 0x120) {
-                M2C_FIELD(D_800DB5D0, s16 *, 0xAE) = 0x480;
+    if (x >= 0.0) {
+        s16 wholeX;
+        s16 span;
+        s16 sourceWidth;
+
+        owner->background.imageX = (u16)((u32)(f32)x << 5);
+        owner = D_800DB5D0;
+        owner->background.frameX = 0x40;
+        owner = D_800DB5D0;
+        wholeX = (s16)(s32)owner->x;
+        sourceWidth = *owner->width;
+        span = (s16)(s32)((f32)(sourceWidth - wholeX) * scale);
+        if (span > 0) {
+            if (span >= 0x120) {
+                owner->background.frameW = 0x480;
+            } else {
+                owner->background.frameW = (u16)(span * 4);
             }
- else {
-                M2C_FIELD(D_800DB5D0, s16 *, 0xAE) = (s16) ((s16) temp_ft2 * 4);
-            }
+        } else {
+            owner->background.frameW = 0;
         }
- else {
-            M2C_FIELD(D_800DB5D0, s16 *, 0xAE) = 0;
+    } else {
+        f64 scaledClip = -x * (f64)scale;
+        s16 clip;
+
+        owner->background.imageX = 0;
+        owner = D_800DB5D0;
+        clip = (s16)(s32)scaledClip;
+        owner->background.frameX = (u16)((clip + 0x10) * 4);
+        if (clip < 0x120) {
+            u32 sourceWidth;
+            s16 span;
+
+            owner = D_800DB5D0;
+            sourceWidth = (u16)*owner->width;
+            span = (s16)(s32)((f32)sourceWidth * scale);
+            if (clip + span >= 0x121) {
+                owner->background.frameW = (u16)((0x120 - clip) * 4);
+            } else {
+                owner->background.frameW = (u16)(span * 4);
+            }
+        } else {
+            owner = D_800DB5D0;
+            owner->background.frameW = 0;
         }
     }
- else {
-*(short *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0xa8) = 0;
-        temp_ft0 = (s32) (-temp_fv0 * (f64) temp_fv1);
-        M2C_FIELD(D_800DB5D0, s16 *, 0xAC) = (s16) (((s16) temp_ft0 + 0x4) * 4);
-        if ((s16) temp_ft0 < 0x120) {
-            temp_t4 = *M2C_FIELD(D_800DB5D0, s16 **, 0x88);
-            var_ft2 = (f32) temp_t4;
 
-            temp_ft5 = (s32) (var_ft2 * temp_fv1);
-            if (((s16) temp_ft0 + (s16) temp_ft5) >= 0x121) {
-                M2C_FIELD(D_800DB5D0, s16 *, 0xAE) = (s16) ((0x120 - (s16) temp_ft0) * 4);
-            }
- else {
-                M2C_FIELD(D_800DB5D0, s16 *, 0xAE) = (s16) ((s16) temp_ft5 * 4);
-            }
-        }
- else {
-            M2C_FIELD(D_800DB5D0, s16 *, 0xAE) = 0;
-        }
-    }
-    if (!(M2C_FIELD(D_800DB5D0, u8 *, 0x82) & 0x10)) {
-        guS2DInitBg(D_800DB5D0 + 0xA8, &D_800DB5D0);
+    owner = D_800DB5D0;
+    if (!(owner->flags & 0x10)) {
+        guS2DInitBg(&owner->background);
     }
 }

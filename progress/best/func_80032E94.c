@@ -32,17 +32,17 @@ extern TrackTable D_80092B60[];
 u32 guRandom(void);
 
 void func_80032E94(TrackProgress *progress) {
-    f64 position_threshold;
+    TrackRecord *record;
+    u16 probability;
     s16 marker_change;
+    TrackTable *table;
     u16 current_marker;
     u16 entry;
     u16 record_marker;
     u16 threshold;
-    u16 probability;
     u16 entry_count;
 
-    TrackTable *table;
-    TrackRecord *record;
+    f64 position_threshold;
 
     entry = progress->entry;
     table = &D_80092B60[progress->track];

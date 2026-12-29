@@ -6,8 +6,8 @@
 - **Compiler:** ido-5.3
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1476 matching function(s), 408 best attempt(s)
-- **Completion:** 1,476 / 1,801 functions (82.0%). 154 set aside, excluded from completion.
+- **Progress:** 1477 matching function(s), 407 best attempt(s)
+- **Completion:** 1,477 / 1,802 functions (82.0%). 154 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)

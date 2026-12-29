@@ -49,9 +49,9 @@ u32 func_8001519C(void) {
             M2C_FIELD(D_80162D80 + var_v1, s32 *, 0x74) = var_v0[3];
             var_v0 += 4;
             var_v1 += 0x10;
-        } while (var_v1 != 0x20);
+        } while (var_v0 < D_801601F8 + 8);
         D_8015FD1C |= 0x88;
-D_8015FD3C = D_80160218;
+D_8015FD3C = temp_s0;
 
         M2C_FIELD(D_80162D80, s32 *, 0x44) = (s32) M2C_FIELD(D_80162D80, s32 *, 0x3C);
         M2C_FIELD(D_80162D80, s32 *, 0x40) = (s32) M2C_FIELD(D_80162D80, s32 *, 0x38);

@@ -38,7 +38,7 @@ void func_801B6540(void) {
     y = b.v[D_800DB5D0->unk22];
     D_800DB5D0->unk48 = 0xD7 - y;
     D_800DB5D4 = D_800DB5D0->unkC;
-    color = D_800DB5D0->unk22 == D_800DB5D4->unk14A ? 0xFF : 0x120;
+    color = D_800DB5D0->unk22 == D_800DB5D4->unk14A ? 0xFF : 0x60;
     switch (D_80093790) {
     case 0:
         sprintf(buf, D_801CAAEC, D_800DB5D0->unk22 + 1);

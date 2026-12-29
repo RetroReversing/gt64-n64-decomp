@@ -1,78 +1,116 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#endif
+typedef struct {
+    u16 width;
+    u16 height;
+    u32 sourceWord;
+    u32 formatWord;
+    u16 count;
+    u16 paletteOffset;
+    u8 mode;
+} ImageDescriptor;
 
-extern void *D_800DB5D0;
-s32 func_8000E150(f64);
-void guS2DInitBg(void *);
+typedef struct {
+    u16 imageX, imageWidth, frameX, frameWidth;
+    u16 imageY, imageHeight, frameY, frameHeight;
+    u32 sourceWord;
+    u16 attributes;
+    u8 pixelSize, mode;
+    u16 palette, flip, scaleX, scaleY;
+    u32 originY;
+    u8 extra[4];
+} Background;
+
+typedef struct {
+    u8 pad00[0x40];
+    f64 x, y, anchor;
+    f32 scale;
+    u8 pad5C[0x26];
+    u8 flags, palette;
+    u8 pad84[4];
+    ImageDescriptor *image;
+    u8 pad8C[4];
+    u32 setup90, setup94;
+    u16 setup98, setup9A, setup9C, setup9E;
+    u32 setupA0, setupA4;
+    Background background;
+} BackgroundOwner;
+
+extern BackgroundOwner *D_800DB5D0;
+s16 func_8000E150(f64);
+void guS2DInitBg(Background *);
 void func_8000BF0C(void);
 
 void func_8000E238(void) {
-    u32 t5;
-    u32 t6;
-    u32 t8;
-    u32 t4;
-    f32 fv;
+    BackgroundOwner *owner;
+    ImageDescriptor *image;
+    u8 palette;
+    s16 frameY;
 
-    M2C_FIELD(D_800DB5D0, s32 *, 0x90) = 0x30;
-    M2C_FIELD(D_800DB5D0, s32 *, 0x94) = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), s32 *, 8);
-    M2C_FIELD(D_800DB5D0, u16 *, 0x98) = 0x100;
-    M2C_FIELD(D_800DB5D0, u16 *, 0x9A) = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 0xC) - 1;
-    M2C_FIELD(D_800DB5D0, u16 *, 0x9C) = 0;
-    M2C_FIELD(D_800DB5D0, u16 *, 0x9E) = 0;
-    M2C_FIELD(D_800DB5D0, s32 *, 0xA0) = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), s32 *, 8);
-    M2C_FIELD(D_800DB5D0, s32 *, 0xA4) = -1;
-    M2C_FIELD(D_800DB5D0, u16 *, 0xAA) = (u16) (M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 0) << 2);
+    D_800DB5D0->setup90 = 0x30;
+    owner = D_800DB5D0;
+    owner->setup94 = owner->image->formatWord;
+    D_800DB5D0->setup98 = 0x100;
+    owner = D_800DB5D0;
+    owner->setup9A = (u16)(owner->image->count - 1);
+    D_800DB5D0->setup9C = 0;
+    D_800DB5D0->setup9E = 0;
+    owner = D_800DB5D0;
+    owner->setupA0 = owner->image->formatWord;
+    D_800DB5D0->setupA4 = (u32)-1;
+    owner = D_800DB5D0;
+    owner->background.imageWidth = (u16)(owner->image->width << 2);
 
-    t5 = (u32) M2C_FIELD(D_800DB5D0, f64 *, 0x40);
-    M2C_FIELD(D_800DB5D0, u16 *, 0xAC) = (u16) ((t5 + 0x10) << 2);
-
-    if (M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 0) >= 0x121) {
-        M2C_FIELD(D_800DB5D0, u16 *, 0xAE) = 0x480;
-    }
- else {
-        M2C_FIELD(D_800DB5D0, u16 *, 0xAE) = *(unsigned short *) ((char *) (*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0xaa);
-    }
-
-    t4 = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 2);
-    t6 = (u32) M2C_FIELD(D_800DB5D0, f64 *, 0x48);
-    M2C_FIELD(D_800DB5D0, u16 *, 0xB0) = (u16) ((t4 - t6 - 0xD0) << 5);
-    M2C_FIELD(D_800DB5D0, u16 *, 0xB2) = (u16) (M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 2) << 2);
-
-    M2C_FIELD(D_800DB5D0, u16 *, 0xB4) = (u16) func_8000E150(M2C_FIELD(D_800DB5D0, f64 *, 0x50));
-
-    if (M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 2) >= 0xD0) {
-        M2C_FIELD(D_800DB5D0, u16 *, 0xB6) = M2C_FIELD(D_800DB5D0, u16 *, 0xB2);
-    }
- else {
-        M2C_FIELD(D_800DB5D0, u16 *, 0xB6) = 0x340;
+    owner = D_800DB5D0;
+    owner->background.frameX = (u16)(((u32)owner->x + 16U) << 2);
+    owner = D_800DB5D0;
+    if (owner->image->width >= 289) {
+        owner->background.frameWidth = 1152;
+    } else {
+        owner->background.frameWidth = owner->background.imageWidth;
     }
 
-    M2C_FIELD(D_800DB5D0, s32 *, 0xB8) = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), s32 *, 4);
-    M2C_FIELD(D_800DB5D0, u16 *, 0xBC) = 0xFFF4;
-    M2C_FIELD(D_800DB5D0, u8 *, 0xBE) = 2;
-    M2C_FIELD(D_800DB5D0, u8 *, 0xBF) = M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u8 *, 0x10);
-    M2C_FIELD(D_800DB5D0, u16 *, 0xC0) = (u16) (M2C_FIELD(M2C_FIELD(D_800DB5D0, void **, 0x88), u16 *, 0xE) + M2C_FIELD(D_800DB5D0, u8 *, 0x83));
+    owner = D_800DB5D0;
+    owner->background.imageY = (u16)((owner->image->height - (u32)owner->y - 208U) << 5);
+    owner = D_800DB5D0;
+    owner->background.imageHeight = (u16)(owner->image->height << 2);
 
-    if (M2C_FIELD(D_800DB5D0, u8 *, 0x82) & 0x20) {
-        M2C_FIELD(D_800DB5D0, u16 *, 0xC2) = 1;
-    }
- else {
-        M2C_FIELD(D_800DB5D0, u16 *, 0xC2) = 0;
+    owner = D_800DB5D0;
+    frameY = func_8000E150(owner->anchor);
+    D_800DB5D0->background.frameY = (u16)frameY;
+    owner = D_800DB5D0;
+    if (owner->image->height >= 208) {
+        owner->background.frameHeight = 832;
+    } else {
+        owner->background.frameHeight = owner->background.imageHeight;
     }
 
-    if (M2C_FIELD(D_800DB5D0, u8 *, 0x82) & 0x10) {
-        fv = 1.0f / M2C_FIELD(D_800DB5D0, f32 *, 0x58);
-        t8 = (u32) fv;
-        M2C_FIELD(D_800DB5D0, u16 *, 0xC4) = (u16) (t8 << 10);
-        M2C_FIELD(D_800DB5D0, u16 *, 0xC6) = (u16) (t8 << 10);
-        M2C_FIELD(D_800DB5D0, s32 *, 0xC8) = M2C_FIELD(D_800DB5D0, u16 *, 0xB0);
+    owner = D_800DB5D0;
+    owner->background.sourceWord = owner->image->sourceWord;
+    D_800DB5D0->background.attributes = 0xFFF4;
+    D_800DB5D0->background.pixelSize = 2;
+    owner = D_800DB5D0;
+    owner->background.mode = owner->image->mode;
+    owner = D_800DB5D0;
+    image = owner->image;
+    palette = owner->palette;
+    owner->background.palette = (u16)(image->paletteOffset + palette);
+
+    owner = D_800DB5D0;
+    if (owner->flags & 0x20) {
+        owner->background.flip = 1;
+    } else {
+        owner->background.flip = 0;
     }
- else {
-        guS2DInitBg((u8 *) D_800DB5D0 + 0xA8);
+
+    owner = D_800DB5D0;
+    if (owner->flags & 0x10) {
+        u16 scale = (u16)((u32)(1.0f / owner->scale) << 10);
+
+        owner->background.scaleX = scale;
+        D_800DB5D0->background.scaleY = scale;
+        owner = D_800DB5D0;
+        owner->background.originY = owner->background.imageY;
+    } else {
+        guS2DInitBg(&owner->background);
     }
     func_8000BF0C();
 }

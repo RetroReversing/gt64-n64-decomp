@@ -89,7 +89,7 @@ void func_8001FC68(void) {
         }
         view = func_8000B8F0(subject.config);
         D_800DB5D0->heading = (f32)((f64)view->heading + D_800AAD78);
-        D_800DB5D0->elevation = (f32)(D_800AAD80 - (f64)view->elevation);
+        D_800DB5D0->elevation = (f32)(360.0 - (f64)view->elevation);
     } else {
         func_8001E7A4(subject.child);
     }

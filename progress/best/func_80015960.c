@@ -23,7 +23,6 @@ f32 func_8004FD40(f32); /* matched callee */
 f32 func_8004FF00(f32); /* matched callee */
 void *func_8000B8F0(void *);                        /* extern */
 M2C_UNK func_80025B38(s32, s16);                    /* extern */
-extern f64 D_800AAC00;
 extern f64 D_800AAC08;
 extern f64 D_800AAC10;
 extern void *D_800DB5D0;
@@ -96,8 +95,8 @@ void func_80015960(void) {
     var_fa0 = (((Rec_func_80015960_D_800DB5D0 *) D_800DB5D0)->m164) + (((Rec_func_80015960_temp_t6 *) temp_t6)->m64);
     temp_fv0 = (f64) var_fa0;
     temp_s0 = (((Rec_func_80015960_D_800DB5D0 *) D_800DB5D0)->m120);
-    if (D_800AAC00 <= temp_fv0) {
-        var_fa0 = (f32) (temp_fv0 - D_800AAC00);
+    if (360.0 <= temp_fv0) {
+        var_fa0 = (f32) (temp_fv0 - 360.0);
     }
     temp_fa0 = (f32) ((f64) (var_fa0 / 180.0f) * D_800AAC08);
     sp34 = temp_fa0;

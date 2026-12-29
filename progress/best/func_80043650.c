@@ -1,8 +1,8 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
-s32 func_8003F408();
-s32 func_80042480();
-s32 func_80045AE4();
+s32 func_8003F408(s16);
+s16 func_80042480(s16, s16, s16);
+s32 func_80045AE4(s32, s32);
 extern s32 D_8019A048;
 extern s16 D_8019A088;
 extern u8 D_8019A08C;
@@ -15,12 +15,12 @@ void func_80043650(s16 arg0, s16 arg1) {
     s32 temp_v0;
 
     if ((D_8019A088 == 0) && (arg0 < 2)) {
-        D_8019A08E |= 1 << arg0;
-        temp_v0 = func_8003F408(arg1, arg0 << 0x10);
+        D_8019A08E |= 1U << ((u32)arg0 & 31U);
+        temp_v0 = func_8003F408(arg1);
         if ((s32) D_8019A08C < temp_v0) {
             D_8019A08C = (u8) temp_v0;
         }
-        if (D_8019A08E == D_8019A08D) {
+        if (D_8019A08D == D_8019A08E) {
             D_8019A090 = D_8019A08C * 0x32;
             if (D_8019A092 < D_8019A090) {
                 D_8019A092 += 0xC;
@@ -35,7 +35,7 @@ block_10:
                 }
             }
             if (D_8019A048 == 0) {
-                func_80042480(arg0, 0x14, 0x80, &D_8019A092);
+                func_80042480(arg0, 0x14, 0x80);
             }
             if (D_8019A048 != 0) {
                 func_80045AE4(D_8019A048, (s16) D_8019A092 / 2);

@@ -22,8 +22,8 @@ extern s16 D_801653C0;
 extern void func_8000172C(void);
 
 void func_8004040C(void) {
-    u8 *temp_v0;
     u8 *temp_v1;
+    u8 *temp_v0;
     void *temp_a1;
 
     D_800DB5D4 = *(u8 **)(D_800DB5D0 + 0xC);
@@ -39,7 +39,7 @@ void func_8004040C(void) {
     }
     if (D_801653C0 != 0) {
         func_8000DEA8(0);
-        func_8000BB70(~*(u16 *)((u8 *)D_800DB5D4 + 0x22) & 3);
+        func_8000BB70(((u16)~*(u16 *)((u8 *)D_800DB5D4 + 0x22)) & 3);
         return;
     }
     func_8000DEA8(0);

@@ -40,7 +40,6 @@ typedef struct SceneState {
 
 extern SceneState *D_800DB5D0;
 extern SceneState *D_800DB5D4;
-extern f64 D_800AD500;
 extern s16 D_801653C0;
 
 void guMtxXFML(SceneMatrix *, f32, f32, f32, f32 *, f32 *, f32 *);
@@ -61,7 +60,7 @@ void func_80041888(void) {
     D_800DB5D0->ticks = (s32)((u32)D_800DB5D0->ticks + 1U);
     child_payload = &child->payload;
     D_800DB5D4 = D_800DB5D0->child->child;
-    payload->dy += D_800AD500 * (f64)(f32)D_800DB5D0->ticks;
+    payload->dy += 0.3 * (f64)(f32)D_800DB5D0->ticks;
     payload->dz += (f64)child_payload->time / 4.5 - 10.0;
     guMtxXFML(&D_800DB5D4->matrix, (f32)payload->dx, (f32)payload->dy, (f32)payload->dz, &dx, &dy, &dz);
     D_800DB5D0->x = payload->base_x + (f64)dx;

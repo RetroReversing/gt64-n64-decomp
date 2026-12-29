@@ -1,5 +1,10 @@
-typedef struct { s16 row, column, length; u8 pad[2]; s32 value; } Selection;
-typedef struct { u8 pad[0x1c]; s32 value; } Child;
+typedef union {
+    s32 word;
+    char bytes[4];
+} SelectionValue;
+
+typedef struct { s16 row, column, length; u8 pad[2]; SelectionValue value; } Selection;
+typedef struct { u8 pad[0x1c]; SelectionValue value; } Child;
 typedef struct { void (*update)(void); u8 pad04[8]; Child *child; u8 pad10[0x30]; f64 x, y; u8 pad50[0x26]; s16 sprite; u8 pad78[0xa0]; u8 flags; u8 pad119[7]; Selection selection; } Owner;
 extern Owner *D_800DB5D0;
 extern Child *D_800DB5D4;
@@ -15,7 +20,7 @@ void func_801BE484(void) {
     Owner *owner;
     Selection *selection;
     Child *child;
-    s16 length;
+    s32 length;
     u8 *cursor;
     func_800015C0(func_801AD07C, 0x5001, 0);
     func_800015C0(func_801BE2FC, 0x5002, 0);
@@ -30,24 +35,38 @@ void func_801BE484(void) {
         D_801CB460 = 10; D_801CB462 = 3; D_801CB464 = 34; D_801CB466 = 112;
     }
     child = D_800DB5D4 = owner->child;
-    if (child->value == -1) {
+    if (child->value.word == -1) {
         selection->length = 0;
-        sprintf((char *)&selection->value, D_801CB0B8);
+        sprintf(selection->value.bytes, D_801CB0B8);
         selection->row = 0;
         selection->column = 0;
     } else {
         length = 0;
-        cursor = (u8 *)&child->value;
-        while (length != 4 && *cursor != 0) { length++; cursor++; }
+        cursor = (u8 *)child->value.bytes;
+        do {
+            if (*cursor == 0) break;
+            length++;
+            cursor++;
+        } while (length != 4);
         selection->length = length;
-        selection->value = D_800DB5D4->value;
-        D_800DB5D4->value = -1;
+        selection->value.word = D_800DB5D4->value.word;
+        D_800DB5D4->value.word = -1;
         selection->row = 9;
         selection->column = 3;
     }
     func_8000E04C(D_801C902C);
-    D_800DB5D0->x = (f64)(D_801CB464 + selection->row * 22);
-    D_800DB5D0->y = (f64)(D_801CB466 - selection->column * 26);
+    {
+        s16 row = selection->row;
+        s16 origin = D_801CB464;
+        f64 x = (f64)(origin + row * 22);
+        D_800DB5D0->x = x;
+    }
+    {
+        s16 column = selection->column;
+        s16 origin = D_801CB466;
+        f64 y = (f64)(origin - column * 26);
+        D_800DB5D0->y = y;
+    }
     D_800DB5D0->sprite = 0xe5;
     D_800DB5D0->flags |= 0x80;
     func_800015C0(func_801BEA30, 0x5020, 1);

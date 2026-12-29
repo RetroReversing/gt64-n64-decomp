@@ -59,6 +59,8 @@ void func_8003AC24(void *arg0) {
 
     temp_fv1 = M2C_FIELD(arg0, f32 *, 0x39C);
     if ((temp_fv1 != 0.0f) || (M2C_FIELD(arg0, f32 *, 0x3A0) != 0.0f) || (M2C_FIELD(arg0, f32 *, 0x3A4) != 0.0f)) {
+        f64 stopThreshold;
+
         if ((((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m170) & 4) {
             (((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m40) += (f64) temp_fv1;
             (((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m50) += (f64) M2C_FIELD(arg0, f32 *, 0x3A0);
@@ -81,7 +83,8 @@ void func_8003AC24(void *arg0) {
  else {
             var_fv0_2 = temp_fv1_2;
         }
-        if ((f64) var_fv0_2 < D_800ABB50) {
+        stopThreshold = D_800ABB50;
+        if ((f64) var_fv0_2 < stopThreshold) {
             M2C_FIELD(arg0, f32 *, 0x39C) = 0.0f;
         }
         temp_fv1_3 = M2C_FIELD(arg0, f32 *, 0x3A0);
@@ -91,7 +94,7 @@ void func_8003AC24(void *arg0) {
  else {
             var_fv0_3 = temp_fv1_3;
         }
-        if ((f64) var_fv0_3 < D_800ABB50) {
+        if ((f64) var_fv0_3 < stopThreshold) {
             M2C_FIELD(arg0, f32 *, 0x3A0) = 0.0f;
         }
         temp_fv1_4 = M2C_FIELD(arg0, f32 *, 0x3A4);
@@ -101,7 +104,7 @@ void func_8003AC24(void *arg0) {
  else {
             var_fv0_4 = temp_fv1_4;
         }
-        if ((f64) var_fv0_4 < D_800ABB50) {
+        if ((f64) var_fv0_4 < stopThreshold) {
             M2C_FIELD(arg0, f32 *, 0x3A4) = 0.0f;
         }
     }
@@ -109,12 +112,22 @@ void func_8003AC24(void *arg0) {
     var_ft5 = D_800ABB58;
     if (var_fv1 != 0.0f) {
         if ((((Rec_func_8003AC24_D_800DB5D0 *) D_800DB5D0)->m170) & 3) {
-            M2C_FIELD(arg0, f64 *, 0x3C0) += (f64) var_fv1;
+            f64 adjustment;
+            f64 heading;
+            f32 response;
+            f64 responseProduct;
 
-            M2C_FIELD(arg0, f64 *, 0x3B8) -= (func_8002FBE0(M2C_FIELD(arg0, f64 *, 0x3C0), M2C_FIELD(arg0, f64 *, 0x3B8)) * D_800ABB68);
+            M2C_FIELD(arg0, f64 *, 0x3C0) += (f64)var_fv1;
+            adjustment = func_8002FBE0(M2C_FIELD(arg0, f64 *, 0x3C0),
+                                      M2C_FIELD(arg0, f64 *, 0x3B8));
             var_ft5 = D_800ABB60;
+            adjustment *= D_800ABB68;
+            heading = M2C_FIELD(arg0, f64 *, 0x3B8);
+            response = M2C_FIELD(arg0, f32 *, 0x3CC);
+            M2C_FIELD(arg0, f64 *, 0x3B8) = heading - adjustment;
+            responseProduct = (f64)response * D_800ABB70;
             var_fv1 = M2C_FIELD(arg0, f32 *, 0x3A8);
-            M2C_FIELD(arg0, f32 *, 0x3CC) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x3CC) * D_800ABB70);
+            M2C_FIELD(arg0, f32 *, 0x3CC) = (f32)responseProduct;
         }
         M2C_FIELD(arg0, f32 *, 0x3A8) = (f32) ((f64) var_fv1 * D_800ABB78);
         temp_fv1_5 = M2C_FIELD(arg0, f32 *, 0x3A8);

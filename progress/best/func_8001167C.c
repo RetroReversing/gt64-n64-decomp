@@ -1,50 +1,77 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-extern s32 D_8008E744[];
-extern u8 D_8008E74C[];
-extern u16 D_80093790;
-extern u8 D_80093850[];
-extern u8 *D_800DB5D0;
+typedef struct LocalizedText {
+    const char *text;
+    s16 x;
+    s16 y;
+} LocalizedText;
+
+typedef struct LongLabelMap {
+    u32 words[2];
+} LongLabelMap;
+
+typedef struct ShortLabelMap {
+    u8 rows[3];
+} ShortLabelMap;
+
+typedef struct LabelOwner {
+    u8 pad00[0x120];
+    char label[128];
+} LabelOwner;
+
+extern const LongLabelMap D_8008E744;
+extern const ShortLabelMap D_8008E74C;
+extern const LocalizedText D_80093850[][3];
+extern LabelOwner *D_800DB5D0;
 extern u16 D_800E884E;
 extern u16 D_800E8868;
 extern u16 D_800E886A;
+extern u16 D_80093790;
 extern u16 D_8015FD84;
-extern int sprintf(char *, const char *, ...);
-extern void func_8000CD84(s32, s16, s16, s32, s32);
+extern const char D_800AA6D0[];
+extern const char D_800AA6D8[];
+extern const char D_800AA6E4[];
 
-extern char D_800AA6D0[];
+void func_8000CD84(const char *, s32, s32, u16, s16);
+int sprintf(char *, const char *, ...);
+
 void func_8001167C(void) {
-    s32 tmp[2];
-    u8 buf[8];
-    s32 idx;
+    const LocalizedText *entry;
 
     if (D_800E884E == 3) {
+        LongLabelMap map = D_8008E744;
+        u16 locale = D_80093790;
+        u8 row;
 
-
-        if (D_80093790 != 0) {
-sprintf((*(int *) ((char *) &D_800DB5D0 + 0x0)) + 0x120, &D_800AA6D0, D_800E886A);
-            sprintf(D_800DB5D0 + 0x120, "EPREUVE%d", D_800E886A);
-            func_8000CD84((s32)(D_800DB5D0 + 0x120), 0x40, 0x50, 0x13, 0);
+        switch (locale) {
+        case 0:
+            sprintf(D_800DB5D0->label, D_800AA6D0, (int)D_800E886A);
+            func_8000CD84(D_800DB5D0->label, 64, 80, 19, 0);
+            locale = D_80093790;
+            break;
+        case 1:
+            sprintf(D_800DB5D0->label, D_800AA6D8, (int)D_800E886A);
+            func_8000CD84(D_800DB5D0->label, 64, 80, 19, 0);
+            locale = D_80093790;
+            break;
+        case 2:
+            sprintf(D_800DB5D0->label, D_800AA6E4, (int)D_800E886A);
+            func_8000CD84(D_800DB5D0->label, 64, 80, 19, 0);
+            locale = D_80093790;
+            break;
         }
- else if (D_80093790 == 1) {
-            sprintf(D_800DB5D0 + 0x120, "RUNDE%d", D_800E886A);
-            func_8000CD84((s32)(D_800DB5D0 + 0x120), 0x40, 0x50, 0x13, 0);
-        }
- else if (D_80093790 == 2) {
+        row = ((const u8 *)&map)[D_800E8868 - 1];
+        entry = &D_80093850[row][locale];
+        func_8000CD84(entry->text, entry->x, entry->y, 19, 0);
+    } else {
+        ShortLabelMap map = D_8008E74C;
+        u16 locale = D_80093790;
+        s32 selection = D_8015FD84;
+        u8 row;
 
-            func_8000CD84((s32)(D_800DB5D0 + 0x120), 0x40, 0x50, 0x13, 0);
-
-        }
-        func_8000CD84(*(s32 *)(D_80093850 + buf[7 + D_800E8868] * 0x18 + D_80093790 * 8),
-                      *(s16 *)(D_80093850 + buf[7 + D_800E8868] * 0x18 + D_80093790 * 8 + 4),
-                      *(s16 *)(D_80093850 + buf[7 + D_800E8868] * 0x18 + D_80093790 * 8 + 6), 0x13, 0);
-        return;
+        entry = &D_80093850[35][locale];
+        func_8000CD84(entry->text, entry->x, entry->y, 19, 0);
+        row = map.rows[selection];
+        locale = D_80093790;
+        entry = &D_80093850[row][locale];
+        func_8000CD84(entry->text, entry->x, entry->y, 19, 0);
     }
-    *(u16 *)&buf[2] = *(u16 *)(D_8008E74C + 2);
-    idx = D_8015FD84;
-    func_8000CD84(*(s32 *)(D_80093850 + D_80093790 * 8 + 0x348), *(s16 *)(D_80093850 + D_80093790 * 8 + 0x34C),
-                  *(s16 *)(D_80093850 + D_80093790 * 8 + 0x34E), 0x13, 0);
-    func_8000CD84(*(s32 *)(D_80093850 + buf[idx] * 0x18 + D_80093790 * 8),
-                  *(s16 *)(D_80093850 + buf[idx] * 0x18 + D_80093790 * 8 + 4),
-                  *(s16 *)(D_80093850 + buf[idx] * 0x18 + D_80093790 * 8 + 6), 0x13, 0);
 }
