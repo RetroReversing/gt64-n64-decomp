@@ -3,7 +3,7 @@
 f64 func_80031ACC(f64);
 extern f64 D_800AB5E0;
 
-f64 func_8003054C(s32 arg0, void *arg1, f64 arg2) {
+f64 func_8003054C(void *arg0, void *arg1, f64 arg2) {
     f64 temp_fv1;
     f64 temp_fv0;
     f64 temp_fa0;

@@ -1269,7 +1269,7 @@
     "src/main/func_8002DCF0.c": "35162c271ea2821265c08788767dac74fe72de435e74dadf911d1aaad9d2f257",
     "src/main/func_8002A4B8.c": "7104a49ff69916a7c634e0f70ffa172812003d4c4606dd8c796aab4d7dfa3cf1",
     "src/main/func_80001A6C.c": "72c509d59d62da7067702625b46d43fe83f303d1bf522cbf5602b633a0b3653c",
-    "src/main/func_8003054C.c": "5b10064046bcdfccbb1e8be267ad6bffbdb7ee1f3d96f6499098e7d2db227f74",
+    "src/main/func_8003054C.c": "e2d1580ea60f784dcd40e32fa86347076350fc11ad885553085ca7b0a4c59a47",
     "src/main/func_8003654C.c": "bf02e9ada4c7a77fb08eadcfc9cd4832200797e9384067b19af84897bd65ac95",
     "src/main/func_8003156C.c": "975d2533ef83d330fc9689940c2043541b96f618711014a6844f067820751b53",
     "src/code_801ADE00/func_801ADE00.c": "aa270ede840a11cab881c5f2d96e0cd8ddb40f5fdf26dfb78c7b8f2e87f053b5",
@@ -1478,7 +1478,8 @@
     "src/main/func_8002D4D0.c": "c10b4ef0eae96da1e2fb7e8be7588705ea86fd80ad76a14f0e3f7a44a324c765",
     "src/main/func_800358D0.c": "8ecd765c12bb075703e0c908c1a0e2709c7511d8c5966cb2711b11792c3eb511",
     "src/main/func_800004A8.c": "b4a5afdf32dc0cc2dc7d5de5eb9424ad4d6c303d2ba77921ae92abe1e4204650",
-    "src/main/func_800348FC.c": "738d6da93eab41e98789ca458ad12f01609a846055373670e5288adfd4c42d13"
+    "src/main/func_800348FC.c": "738d6da93eab41e98789ca458ad12f01609a846055373670e5288adfd4c42d13",
+    "src/main/func_800301D0.c": "b83ec3c4fca29e207b4820defb356bdf0b02db7fd5c65f0b74abf9eb3f646441"
   },
   "accepted": [
     "_Putfld",
@@ -2081,6 +2082,7 @@
     "func_800300F0",
     "func_8003015C",
     "func_800301C4",
+    "func_800301D0",
     "func_8003028C",
     "func_8003054C",
     "func_80031200",
@@ -2963,6 +2965,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80034B68",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "envmixerPullFilter",
       "reason": "Extra function bodies could not be isolated safely; preserve assembly and review helper linkage."
     },
@@ -2976,7 +2982,7 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 1479,
+  "matched_app": 1481,
   "build_tools": {
     "build.py": "113bc48c717b50803767b7143e9acbf4cfc1397d99bcad9f388220f96d98ba0b",
     "export_entry.py": "b9a1d2bd6f68acdcd02e39216b566da1254bc6c2b4eb8e859d464434e7e19649"
