@@ -37,7 +37,6 @@ void func_8001C01C(void);
 void func_8001C048(void);
 
 void func_8001BE28(void) {
-    HudState *child;
 
     D_800DB5D4 = D_800DB5D0->child;
     func_80014524(0);
@@ -50,21 +49,17 @@ void func_8001BE28(void) {
     } else if (D_8015FD8E != 0) {
         D_800DB5D4->flags |= 0x200U;
     }
-    child = D_800DB5D4->child;
-    if (child->trigger != 0) {
+    if (D_800DB5D4->child->trigger != 0) {
         D_8015FC30 &= ~D_800DB5D0->index;
         D_800DB5D0->update = func_8001C01C;
     } else if (D_800DB5D0->progress >= D_8015FC34) {
-        child->completed |= D_800DB5D0->index;
+        D_800DB5D4->child->completed |= D_800DB5D0->index;
         D_8015FC30 &= ~D_800DB5D0->index;
     } else if (func_8001653C() != 0) {
-        s32 index = D_800DB5D0->index;
-        s16 handle;
+        s32 index = D_800DB5D0->index - 1;
 
-        index -= 1;
-        handle = (s16)index;
-        func_800434D8(handle);
-        func_80044734(1, handle);
+        func_800434D8(index);
+        func_80044734(1, (s16)index);
         D_800DB5D0->update = func_8001C048;
     }
     func_8001BA40();

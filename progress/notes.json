@@ -5837,15 +5837,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5f01c957b3a07e9ab1887d990b2da27fc120d171c1f54ed8d99e84cbaf24e25f"
  },
  {
-  "function": "func_8001BE28",
-  "text": "Profile probe: this saved C scores 3428 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 5812 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950119.4037619,
-  "score_before": 5812,
-  "score_after": 3428,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
- },
- {
   "function": "func_800081F0",
   "text": "Profile probe: this saved C scores 6030 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 7430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -11089,14 +11080,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3ba9b4eea4c3267bd2aa8fd46f73d8cae2d176d24305a68a39aace8b33637218"
  },
  {
-  "function": "func_8001BE28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The saved C scores 3428 under ido-5.3 -O2 -mips1 (10 of 12 neighbours built with it), so the next agent should try the saved C with that compiler before changing the source. Next step (untested): compile the saved C under that profile and read the frame size first.\n\n[Released without compiling it once; notes not checked by a compile.] Not attempted. Next step (untested): compile the saved C under ido-5.3 -O2 -mips1 and check the frame size first.",
-  "by": "claude-haiku-179",
-  "created_at": 1798053691.43156,
-  "score_before": 5812,
-  "score_after": 5812
- },
- {
   "function": "func_8000C25C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The machine draft scores 3959 under ido-7.1 -O2 -mips1 and the saved C scores 11801 at project flags. Next step (untested): try the draft under the -mips1 profile via compiler_experiments and fix the float/double casts at the return.",
   "by": "claude-haiku-179",
@@ -13064,14 +13047,6 @@
   "created_at": 1798058047.727881,
   "score_before": 5622,
   "score_after": 5622
- },
- {
-  "function": "func_8001BE28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] try_compiler: saved C scores 3428 (72.6%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712; not exact. Differences: target frame 0x20 (ours 0x28, extra s0 save at 0x18). Target reloads D_800DB5D0 with lui/lw %lo each use; ours keeps &D_800DB5D0 in s0 because &D_800DB5D0 is taken for func_8001653C, so the address gets CSE'd. Next step (untested): make the address of D_800DB5D0 only materialize in the else-if branch, e.g. by typing the call arg differently, then recheck frame size.",
-  "by": "claude-haiku-178",
-  "created_at": 1798058059.786068,
-  "score_before": 5812,
-  "score_after": 5812
  },
  {
   "function": "func_8000C25C",
@@ -21053,15 +21028,6 @@
   "score_after": 2531
  },
  {
-  "function": "func_8001BE28",
-  "text": "Not matched. Best: own profile 4105 (the by-value func_8001653C call); under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the same source is 2145 (82.8%). Tried the local `tmp` before storing D_800DB5D4 under own profile: 4125 (worse), target still uses `sw %lo(D_800DB5D4)($at)` and the `lui $t8,%hi(D_800DB5D0)` placement is different. Remaining differences: register allocation and the store/lui ordering for D_800DB5D4. Next step: under -mips1 only, test the original with `func_800157A8` argument order swapped (the `&D_800DB5D4` argument evaluated before the `*(u16 *)` read) to see if the lui for D_800DB5D4 moves ahead of the D_800DB5D0 load.\nlocal tmp before storing D_800DB5D4\nown profile 4125 (worse than 4105); best stays 4105",
-  "by": "claude-haiku-179",
-  "created_at": 1798153276.513705,
-  "score_before": 5812,
-  "score_after": 4105,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
- },
- {
   "function": "func_80009AA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under -O2 -mips1 (the target was built -mips1; the nop after the load shows it), the best C is the cleaned rewrite that scores 1291 (92.6%). It uses Gfx union writes via words.w0/w1, osVirtualToPhysical into w1, and sp50/sp90 as M2C_UNK[16] arrays. Frame is 0xE0 against the target's 0xE8. The target's Mtx arrays sit at 0x50 and 0x90, and spills at 0x48/0x4C. Tried: (a) s32 scalar spills sp4C/sp48 plus arrays: 1517; (b) arrays declared sp50 before sp90 with separate temp_v1_2: 1315; (c) sp4C/sp48 scalars with the 1291 structure: 1517. None changed the frame size. Remaining diff is 50 regalloc rows plus the 8-byte frame gap. Not yet compiled under the function's own -mips2 profile; the saved best there is 5948.",
   "by": "claude-haiku-179",
@@ -23639,15 +23605,6 @@
   "score_before": 6179,
   "score_after": 834,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3f3755cd84ac4b2d0389ac1f327b35f04cc7939361bac716f9b615b23798bdaf"
- },
- {
-  "function": "func_8001BE28",
-  "text": "Profile probe: this saved C scores 2120 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288532.584312,
-  "score_before": 4105,
-  "score_after": 2120,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
  },
  {
   "function": "func_8000C25C",
@@ -26819,15 +26776,6 @@
   "score_before": 2060,
   "score_after": 1445,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ff94dffef7f970f3202880e44a2061c6e832ae5a18ec27cad47f968dd62d26c1"
- },
- {
-  "function": "func_8001BE28",
-  "text": "Profile probe: this saved C scores 1425 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304989.494275,
-  "score_before": 3190,
-  "score_after": 1425,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
  },
  {
   "function": "func_800186D8",
@@ -31250,15 +31198,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3ade808be398df9e965ac9ab6f7c21810bba49dba9b97e9120b43184e6f8c27b"
  },
  {
-  "function": "func_8001BE28",
-  "text": "Saved 1425\u21924, attempt 395136999733, with IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 125 instructions on both sides. Verified two args for 800157A8, zero for 8001653C, and a single signed 16-bit arg for 800434D8 by reading each callee. 800434D8 overwrites its incoming a1 without reading it. Typed root and child fields cover the actual accesses, with one captured child pointer and a single s32 index from the u16 load and subtraction. Keep that signed narrow conversion at each call. ABI correction alone scores 377. An s16 index scores 750, collapsing the two flag conditions scores over 1000, and immediately casting the word index scores 73. Moving local declarations, adding valid register hints, lexical scoping, and implicit prototype narrowing all stayed at 4. The entire diff is native frame 0x20 vs compiled 0x28 and native spill/reload 0x18 vs compiled 0x1c.",
-  "by": "manual-c48810d7eacb48b7",
-  "created_at": 1798343752.603274,
-  "score_before": 4,
-  "score_after": 4,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
- },
- {
   "function": "func_800302A4",
   "text": "Saved 4758\u21922557 by reconstructing f64 flow like sibling 800303FC: source float divisor/numerator/base at params+4/+8/+C, object doubles at +1F8,+170,+1C0,+1F0,+A8, 800301D0 on +1F0 with two u16 indices and mode 0. Target computes base+((1F8+interpolation)*1C0)+(-(170*numerator)/divisor) using div.d; 80033530 takes (f64,f64,f64,s32) as confirmed by target callee stack reads. Store returned result, A8 scale and result*scale to output fields. Target frame 0x98 vs candidate 0x70 and homes/registers remain. Proof 914 used dead parameter clobber and changed load order; rejected as scaffolding/fidelity risk. No profile change.",
   "by": "manual-ac1cdc1e2f0f4d77",
@@ -34890,15 +34829,6 @@
   "score_after": 250
  },
  {
-  "function": "func_8001BE28",
-  "text": "Saved/rechecked 4\u21922 attempt 395136999994 on existing IDO 5.3 -O2 -mips1. Retain actual s32 read and decrement, then copy the narrowed result to one real s16 handle local before the two native narrow call operands. The six transitive publishers constrain owner index to 1 or 2 and the native route does not mutate it, so the handle is 0 or 1. Both calls keep their verified arities and output state writes fixed. Cross-call store/reload now match sp+0x18. Only the frame adjustments differ (target 0x20 versus 0x28), 125/125 instructions. Isolated read/decrement spellings score 4, separate u16 source 162. Short nested word lifetimes and register qualifiers on either real local tie 2; direct single narrow assignment scores 750. No synthetic storage or profile change.",
-  "by": "manual-229604be371643a6",
-  "created_at": 1798374077.886456,
-  "score_before": 4,
-  "score_after": 2,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
- },
- {
   "function": "func_80025F14",
   "text": "Target-backed geometry diagnostic 4029 under active IDO 5.3 O2 MIPS1 vs live saved 5180 under O2 (5075 O3). Corrected D_800AAEB0 to full f64 from target lwc1 pair, corrected matched 8000C25C to two doubles, and replaced uninitialized unksp1C by full sp18 double saved before cosine. Removed unused pad. Linked 80031B90 clamps input to 0..7, so its output record selection is bounded; source caller object extents and FP exception behavior remain unproved. Target retains div.s and multiply/compare branches even when both return 0x40; preserve native behavior, no save. Diagnostic /tmp/gt64-80025F14-corrected.c; target frame 0x80 vs candidate 0xB8, 82 register rows, 13 missing instructions. No profile change.",
   "by": "manual-8af2a396f09e4c2d",
@@ -37736,14 +37666,6 @@
   "score_after": 224
  },
  {
-  "function": "func_8001BE28",
-  "text": "R167 actual two-call controller handle lifetime via static __inline under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 2 reverified. Inline helper takes the staged decremented s32 index, narrows real handle inside, and issues original two calls: 2 with same two frame adjustments, no new call/link differences. Inline helper taking the already narrowed s16 scores 4 and moving the original u16 index decrement/narrowing inside scores 168. Existing six native publishers and intervening route prove original index 1/2, real signed handle 0/1. Keep verified single signed-halfword 800434D8 and two arguments for 80044734. The target a1 becomes live for the second call only, and warnings about apparent extra registers are not evidence for additional parameters. Native home +0x18 is already exact between the calls in the best source, frame only 0x28 vs 0x20. No source or profile save.",
-  "by": "manual-0e0ff5940b9f47e6",
-  "created_at": 1798386893.133844,
-  "score_before": 2,
-  "score_after": 2
- },
- {
   "function": "func_8002FAB4",
   "text": "R180 active IDO 5.3 -O2 -mips1 canonical 2 reverified. Token-identical same-line declarations, angle/scale assignments, scale assignment with first output, both output statements, or all together, each score 2 with 41 aligned instruction rows and unchanged two angle slot differences, native +0x18 versus compiled +0x24. All precise float/double operations, argument widths and output stores retained. No source/profile change.",
   "by": "manual-1457101d4a3b44ca",
@@ -39008,14 +38930,6 @@
   "created_at": 1798392035.593344,
   "score_before": 8670,
   "score_after": 8670
- },
- {
-  "function": "func_8001BE28",
-  "text": "R222 active IDO 5.3 -O2 -mips1 baseline 2. Changing only the branch-local index carrier from s32 to u32 ties 2, with same native 0x20 vs compiled 0x28 frame adjustments. Six publisher routes bound index to 1 or 2; after decrement handle is 0 or 1 and both verified s16 helper calls remain unchanged. Distinct from prior s16/u16 and inline controls. No save or profile change.",
-  "by": "manual-fdc3c28ac9484935",
-  "created_at": 1798392158.095015,
-  "score_before": 2,
-  "score_after": 2
  },
  {
   "function": "func_80029C84",
@@ -42198,5 +42112,91 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
+ },
+ {
+  "function": "func_8001BE28",
+  "text": "Profile probe: this saved C scores 3428 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 5812 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950119.4037619,
+  "score_before": 5812,
+  "score_after": 3428,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
+ },
+ {
+  "function": "func_8001BE28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The saved C scores 3428 under ido-5.3 -O2 -mips1 (10 of 12 neighbours built with it), so the next agent should try the saved C with that compiler before changing the source. Next step (untested): compile the saved C under that profile and read the frame size first.\n\n[Released without compiling it once; notes not checked by a compile.] Not attempted. Next step (untested): compile the saved C under ido-5.3 -O2 -mips1 and check the frame size first.",
+  "by": "claude-haiku-179",
+  "created_at": 1798053691.43156,
+  "score_before": 5812,
+  "score_after": 5812
+ },
+ {
+  "function": "func_8001BE28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] try_compiler: saved C scores 3428 (72.6%) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712; not exact. Differences: target frame 0x20 (ours 0x28, extra s0 save at 0x18). Target reloads D_800DB5D0 with lui/lw %lo each use; ours keeps &D_800DB5D0 in s0 because &D_800DB5D0 is taken for func_8001653C, so the address gets CSE'd. Next step (untested): make the address of D_800DB5D0 only materialize in the else-if branch, e.g. by typing the call arg differently, then recheck frame size.",
+  "by": "claude-haiku-178",
+  "created_at": 1798058059.786068,
+  "score_before": 5812,
+  "score_after": 5812
+ },
+ {
+  "function": "func_8001BE28",
+  "text": "Not matched. Best: own profile 4105 (the by-value func_8001653C call); under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the same source is 2145 (82.8%). Tried the local `tmp` before storing D_800DB5D4 under own profile: 4125 (worse), target still uses `sw %lo(D_800DB5D4)($at)` and the `lui $t8,%hi(D_800DB5D0)` placement is different. Remaining differences: register allocation and the store/lui ordering for D_800DB5D4. Next step: under -mips1 only, test the original with `func_800157A8` argument order swapped (the `&D_800DB5D4` argument evaluated before the `*(u16 *)` read) to see if the lui for D_800DB5D4 moves ahead of the D_800DB5D0 load.\nlocal tmp before storing D_800DB5D4\nown profile 4125 (worse than 4105); best stays 4105",
+  "by": "claude-haiku-179",
+  "created_at": 1798153276.513705,
+  "score_before": 5812,
+  "score_after": 4105,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
+ },
+ {
+  "function": "func_8001BE28",
+  "text": "Profile probe: this saved C scores 2120 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288532.584312,
+  "score_before": 4105,
+  "score_after": 2120,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
+ },
+ {
+  "function": "func_8001BE28",
+  "text": "Profile probe: this saved C scores 1425 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3190 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304989.494275,
+  "score_before": 3190,
+  "score_after": 1425,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
+ },
+ {
+  "function": "func_8001BE28",
+  "text": "Saved 1425\u21924, attempt 395136999733, with IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, 125 instructions on both sides. Verified two args for 800157A8, zero for 8001653C, and a single signed 16-bit arg for 800434D8 by reading each callee. 800434D8 overwrites its incoming a1 without reading it. Typed root and child fields cover the actual accesses, with one captured child pointer and a single s32 index from the u16 load and subtraction. Keep that signed narrow conversion at each call. ABI correction alone scores 377. An s16 index scores 750, collapsing the two flag conditions scores over 1000, and immediately casting the word index scores 73. Moving local declarations, adding valid register hints, lexical scoping, and implicit prototype narrowing all stayed at 4. The entire diff is native frame 0x20 vs compiled 0x28 and native spill/reload 0x18 vs compiled 0x1c.",
+  "by": "manual-c48810d7eacb48b7",
+  "created_at": 1798343752.603274,
+  "score_before": 4,
+  "score_after": 4,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
+ },
+ {
+  "function": "func_8001BE28",
+  "text": "Saved/rechecked 4\u21922 attempt 395136999994 on existing IDO 5.3 -O2 -mips1. Retain actual s32 read and decrement, then copy the narrowed result to one real s16 handle local before the two native narrow call operands. The six transitive publishers constrain owner index to 1 or 2 and the native route does not mutate it, so the handle is 0 or 1. Both calls keep their verified arities and output state writes fixed. Cross-call store/reload now match sp+0x18. Only the frame adjustments differ (target 0x20 versus 0x28), 125/125 instructions. Isolated read/decrement spellings score 4, separate u16 source 162. Short nested word lifetimes and register qualifiers on either real local tie 2; direct single narrow assignment scores 750. No synthetic storage or profile change.",
+  "by": "manual-229604be371643a6",
+  "created_at": 1798374077.886456,
+  "score_before": 4,
+  "score_after": 2,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7b55cbef939c5d53a82ce12dda1bfb6313c154212a2ca7b7277d6aa7d14829b8"
+ },
+ {
+  "function": "func_8001BE28",
+  "text": "R167 actual two-call controller handle lifetime via static __inline under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 2 reverified. Inline helper takes the staged decremented s32 index, narrows real handle inside, and issues original two calls: 2 with same two frame adjustments, no new call/link differences. Inline helper taking the already narrowed s16 scores 4 and moving the original u16 index decrement/narrowing inside scores 168. Existing six native publishers and intervening route prove original index 1/2, real signed handle 0/1. Keep verified single signed-halfword 800434D8 and two arguments for 80044734. The target a1 becomes live for the second call only, and warnings about apparent extra registers are not evidence for additional parameters. Native home +0x18 is already exact between the calls in the best source, frame only 0x28 vs 0x20. No source or profile save.",
+  "by": "manual-0e0ff5940b9f47e6",
+  "created_at": 1798386893.133844,
+  "score_before": 2,
+  "score_after": 2
+ },
+ {
+  "function": "func_8001BE28",
+  "text": "R222 active IDO 5.3 -O2 -mips1 baseline 2. Changing only the branch-local index carrier from s32 to u32 ties 2, with same native 0x20 vs compiled 0x28 frame adjustments. Six publisher routes bound index to 1 or 2; after decrement handle is 0 or 1 and both verified s16 helper calls remain unchanged. Distinct from prior s16/u16 and inline controls. No save or profile change.",
+  "by": "manual-fdc3c28ac9484935",
+  "created_at": 1798392158.095015,
+  "score_before": 2,
+  "score_after": 2
  }
 ]
