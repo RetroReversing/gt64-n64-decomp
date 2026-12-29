@@ -60,9 +60,8 @@ void func_8001845C(void) {
         return;
     }
     {
-        s16 flags = D_8015FC30;
-
-        if ((flags >> (D_800DB5D0->index - 1)) & 1) {
+        s32 v = D_8015FC30 >> (D_800DB5D0->index - 1);
+        if (v & 1) {
             D_800DB5D0->update = func_80017D5C;
         }
     }
