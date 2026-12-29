@@ -2219,15 +2219,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02ac085dd918886ba7e1765c31d426c8eab91ec335a573fe345e697a8ff6e2ab"
  },
  {
-  "function": "func_800348FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 365 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797949943.623393,
-  "score_before": 985,
-  "score_after": 365,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0f23bd91ca737b9877b27c58e50b7ea555898f88f2ae18e975ead390bc606c3"
- },
- {
   "function": "func_800230AC",
   "text": "Profile probe: this saved C scores 950 under ido-7.1 -g3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), 1300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -7603,15 +7594,6 @@
   "score_before": 545,
   "score_after": 545,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:02ac085dd918886ba7e1765c31d426c8eab91ec335a573fe345e697a8ff6e2ab"
- },
- {
-  "function": "func_800348FC",
-  "text": "Best 610 (56.4%): if/else with ret var (then: ret=arg1; else: temp=-arg1, ret=arg0, if arg0<temp ret=temp). Target is a double fabs-like max: c.lt.d fa1,fa0; bc1f (plain, nop delay); then-path `jr $ra; mov.d fv0,fa1` (arg1 returned in delay slot); else-path neg.d fv0,fa1; c.lt.d fa0,fv0; bc1f skip; mov.d fa0,fv0; jr; mov.d fv0,fa0. Compiler emits bc1fl with the mov in the delay slot and extra fa2 copies. Tried: early returns (825), if(arg1>=arg0) with early return (620), -arg1 inline (610), 985 original orientation. Not matched. Next step: try a source where the then-branch is `return arg1;` written as the last statement of the else-block so the jr delay slot holds the mov, or use f64 temps declared in the else block only.",
-  "by": "claude-haiku-178",
-  "created_at": 1798037488.165292,
-  "score_before": 985,
-  "score_after": 610,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0f23bd91ca737b9877b27c58e50b7ea555898f88f2ae18e975ead390bc606c3"
  },
  {
   "function": "func_800373E4",
@@ -16342,15 +16324,6 @@
   "score_before": 1110,
   "score_after": 450,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6990f614f29a73f8949e431d933fe19e7dc58098edc70915a0de4dbb87c70e9c"
- },
- {
-  "function": "func_800348FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 365 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127366.684586,
-  "score_before": 610,
-  "score_after": 365,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0f23bd91ca737b9877b27c58e50b7ea555898f88f2ae18e975ead390bc606c3"
  },
  {
   "function": "func_8002FF38",
@@ -29893,15 +29866,6 @@
   "score_after": 380
  },
  {
-  "function": "func_800348FC",
-  "text": "Saved 160 from 365 at revision f7a21d9be20ff23ca0da (own IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Parameter copy removal alone reaches 160 with faithful bounds and comparison order. Target ends jr $ra; mov.d $f0,$f12. Candidate puts mov.d before jr and nop in its slot, adding one instruction. Ugen shows the final move is a branch-target block at $33 and the jump begins the separate immediately following $34 block. All remaining compiled instructions align. Direct if, else-if, lexical scope, label/goto, same line, and one-shot-loop variants stayed 160; early alternative returns scored 425 or 475 and ternary 515. IDO 7.1 same flags and IDO 5.3 -g3 both 160. Look for an epilogue shape that lets as1 schedule the existing mov.d into the shared return slot, or compare assembler scheduling evidence before more source respellings.",
-  "by": "manual-ea7921ba5c9045b6",
-  "created_at": 1798329806.198475,
-  "score_before": 365,
-  "score_after": 160,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0f23bd91ca737b9877b27c58e50b7ea555898f88f2ae18e975ead390bc606c3"
- },
- {
   "function": "func_801BF124",
   "text": "Corrected saved source pointer to D_800DB5D0+0x120: target stores halfword at that pointer+6, not base+6. Existing sum_compound_steps separates base assignment/increment; submitted faithful 350 to 40 under current IDO 5.3 -O2 -mips1. Remaining 8 rows are register allocation for shared constant 50 and callback address. A local constant shared by both stores plus typed function-pointer store scored 40 unchanged. All-family proof from corrected source found no further gain in 88 followups. Saved source retains M2C macros; callback type warning remains.",
   "by": "manual-2d30d03160e64271",
@@ -33476,14 +33440,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:493932404d6e692e82b246e2219e1c5a3db380471083583bc61f53b1322fbea3"
  },
  {
-  "function": "func_800348FC",
-  "text": "Pure symmetric f64 clamp. IDO 5.3 -O2 -mips1 named lower bound, assigning lower inside the comparison, and old-style parameter definition all tie 160. Reusing bound for its negation 175, branch-local assignment-return 425, negated upper guard 435. -O3 also reproduces 160 for the saved source. Only the final mov.d f0,f12 is before jr plus a nop instead of filling the return delay slot. Matched neighbor 8000C458 demonstrates the equivalent lower-compare / first-argument update / branch into jr with delayed mov.d at these exact flags. Distinct future lead is a natural inline lower-bound helper returning its first f64 argument, with upper early return kept outside, to see if this changes the branch-target split before assembly. Not judged. No synthetic epilogue, profile changes, or candidate submission.",
-  "by": "manual-cee300c4fe794ce2",
-  "created_at": 1798355667.284862,
-  "score_before": 160,
-  "score_after": 160
- },
- {
   "function": "func_8001CE30",
   "text": "Swapping declarations of existing signed t and a0 locals, with all operations unchanged, ties saved 85 under IDO 5.3 O2 mips1 (17 register-only rows). No save.",
   "by": "manual-1f57c13852524cf1",
@@ -35570,14 +35526,6 @@
   "created_at": 1798377469.830924,
   "score_before": 9786,
   "score_after": 9786
- },
- {
-  "function": "func_800348FC",
-  "text": "Active IDO 5.3 -O2 -mips1: natural static inline lower-clamp helper with named negated bound and original upper early return scores 365 versus canonical 160. Both ordered comparisons and one lower negation are preserved, including unordered-result path. No source or profile change.",
-  "by": "manual-530104c9136f4fc4",
-  "created_at": 1798377499.436182,
-  "score_before": 160,
-  "score_after": 160
  },
  {
   "function": "func_800053BC",
@@ -40749,6 +40697,58 @@
   "created_at": 1798520675.270855,
   "score_before": 3,
   "score_after": 3
+ },
+ {
+  "function": "func_800348FC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 365 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), the saved C scores 985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797949943.623393,
+  "score_before": 985,
+  "score_after": 365,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0f23bd91ca737b9877b27c58e50b7ea555898f88f2ae18e975ead390bc606c3"
+ },
+ {
+  "function": "func_800348FC",
+  "text": "Best 610 (56.4%): if/else with ret var (then: ret=arg1; else: temp=-arg1, ret=arg0, if arg0<temp ret=temp). Target is a double fabs-like max: c.lt.d fa1,fa0; bc1f (plain, nop delay); then-path `jr $ra; mov.d fv0,fa1` (arg1 returned in delay slot); else-path neg.d fv0,fa1; c.lt.d fa0,fv0; bc1f skip; mov.d fa0,fv0; jr; mov.d fv0,fa0. Compiler emits bc1fl with the mov in the delay slot and extra fa2 copies. Tried: early returns (825), if(arg1>=arg0) with early return (620), -arg1 inline (610), 985 original orientation. Not matched. Next step: try a source where the then-branch is `return arg1;` written as the last statement of the else-block so the jr delay slot holds the mov, or use f64 temps declared in the else block only.",
+  "by": "claude-haiku-178",
+  "created_at": 1798037488.165292,
+  "score_before": 985,
+  "score_after": 610,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0f23bd91ca737b9877b27c58e50b7ea555898f88f2ae18e975ead390bc606c3"
+ },
+ {
+  "function": "func_800348FC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 365 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target does not show that its flags name the right MIPS instruction set), the saved C scores 610 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127366.684586,
+  "score_before": 610,
+  "score_after": 365,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0f23bd91ca737b9877b27c58e50b7ea555898f88f2ae18e975ead390bc606c3"
+ },
+ {
+  "function": "func_800348FC",
+  "text": "Saved 160 from 365 at revision f7a21d9be20ff23ca0da (own IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul). Parameter copy removal alone reaches 160 with faithful bounds and comparison order. Target ends jr $ra; mov.d $f0,$f12. Candidate puts mov.d before jr and nop in its slot, adding one instruction. Ugen shows the final move is a branch-target block at $33 and the jump begins the separate immediately following $34 block. All remaining compiled instructions align. Direct if, else-if, lexical scope, label/goto, same line, and one-shot-loop variants stayed 160; early alternative returns scored 425 or 475 and ternary 515. IDO 7.1 same flags and IDO 5.3 -g3 both 160. Look for an epilogue shape that lets as1 schedule the existing mov.d into the shared return slot, or compare assembler scheduling evidence before more source respellings.",
+  "by": "manual-ea7921ba5c9045b6",
+  "created_at": 1798329806.198475,
+  "score_before": 365,
+  "score_after": 160,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d0f23bd91ca737b9877b27c58e50b7ea555898f88f2ae18e975ead390bc606c3"
+ },
+ {
+  "function": "func_800348FC",
+  "text": "Pure symmetric f64 clamp. IDO 5.3 -O2 -mips1 named lower bound, assigning lower inside the comparison, and old-style parameter definition all tie 160. Reusing bound for its negation 175, branch-local assignment-return 425, negated upper guard 435. -O3 also reproduces 160 for the saved source. Only the final mov.d f0,f12 is before jr plus a nop instead of filling the return delay slot. Matched neighbor 8000C458 demonstrates the equivalent lower-compare / first-argument update / branch into jr with delayed mov.d at these exact flags. Distinct future lead is a natural inline lower-bound helper returning its first f64 argument, with upper early return kept outside, to see if this changes the branch-target split before assembly. Not judged. No synthetic epilogue, profile changes, or candidate submission.",
+  "by": "manual-cee300c4fe794ce2",
+  "created_at": 1798355667.284862,
+  "score_before": 160,
+  "score_after": 160
+ },
+ {
+  "function": "func_800348FC",
+  "text": "Active IDO 5.3 -O2 -mips1: natural static inline lower-clamp helper with named negated bound and original upper early return scores 365 versus canonical 160. Both ordered comparisons and one lower negation are preserved, including unordered-result path. No source or profile change.",
+  "by": "manual-530104c9136f4fc4",
+  "created_at": 1798377499.436182,
+  "score_before": 160,
+  "score_after": 160
  },
  {
   "function": "func_800348FC",
