@@ -72,7 +72,7 @@ None recognised.
 | `0x8004A720` | [\_\_osPfsGetNextPage](../src/main/__osPfsGetNextPage.c "[[__osPfsGetNextPage]]") | `__osPfsGetNextPage` | libultra | Follows a Controller Pak file's page chain to its next page. | Its name |
 | `0x8004A81C` | [osPfsReadWriteFile](../src/main/osPfsReadWriteFile.c "[[osPfsReadWriteFile]]") | `osPfsReadWriteFile` | libultra | Reads or writes bytes of a Controller Pak note at an offset. | Its name |
 | `0x8004AE80` | `osMotorStop` | `osMotorStop` | libultra | Turns the Rumble Pak motor off. | Its name |
-| `0x8004AFE8` | [osMotorStart](../progress/src/osMotorStart.c "[[osMotorStart]]") | `osMotorStart` | libultra | Turns the Rumble Pak motor on. | Its name |
+| `0x8004AFE8` | [osMotorStart](../src/main/osMotorStart.c "[[osMotorStart]]") | `osMotorStart` | libultra | Turns the Rumble Pak motor on. | Its name |
 | `0x8004B154` | `_MakeMotorData` | `_MakeMotorData` | decompals/ultralib e24c836796df | Builds the controller-pak write block that turns a Rumble Pak motor on or off. | Exact bytes |
 | `0x8004B2D0` | [osMotorInit](../src/main/osMotorInit.c "[[osMotorInit]]") | `osMotorInit` | libultra | Initialises the Rumble Pak on a controller port and fills in its handle; returns an error if absent. | Its name |
 | `0x8004B800` | `osViSetYScale` | `osViSetYScale` | decompals/ultralib e24c836796df | Sets the vertical scale factor of the displayed image. | Exact bytes |
