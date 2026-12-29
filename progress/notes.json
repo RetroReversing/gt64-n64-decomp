@@ -38546,15 +38546,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4b558fb024fed4c0983577d87dc262109d2a5b09c8a1c6bb7f894c60ecc72ab5"
  },
  {
-  "function": "func_801B3ED0",
-  "text": "Initial reviewed IDO 5.3 -O2 -mips1 candidate scores 15; all nine native instructions align and only the owner-carrier register differs. Native loads the current owner, stores signed mode 1 to D_800E884C, then publishes matched void callback 801B3EF4 through the captured owner. Matched 80001118 defines a 128-object pool disjoint from the mode halfword for the observed allocator route. Shared owner callback-field effective type, task lifetime, and unobserved indirect callers remain inherited caveats.",
-  "by": "manual-b5c7696af5e240df",
-  "created_at": 1798530213.814188,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a5b61e6dda82f27e84ceeafe846107a6cac512d6ac1c105e2d9bdfa7bf5ec5a"
- },
- {
   "function": "func_80017A9C",
   "text": "IDO 5.3 -O2 -mips1 read-only active-profile ABI audit: 573 to 573, all 172 linked words identical (SHA-256 9c5114470470136f94b8db8ca5b50e29b8ae1ad156782d81f46a0e8635ccbb6b). Use official void(s32,s32) declaration for func_800157A8 (callee attempt 395137000266); native owner+0x22 lhu minus one in delay, child+0x16A lhu, and unused return match. Promotion from u16 to s32 preserves the complete observed argument domain. Earlier renderer bank-anchor/extent and owner storage concerns and other provisional declarations remain outside this declaration-only correction. Prior source and attempts retained.\n(The best attempt is now C that does what the game does, score 573: the lower-scoring C before it doesn't.)",
   "by": "manual-6320a605bf654e6e",
@@ -39084,15 +39075,6 @@
   "score_before": 573,
   "score_after": 573,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:78df673171101621cf58086e6f4adc49c9bed96fe49a32f4ee467e56cc53ea0f"
- },
- {
-  "function": "func_801B3ED0",
-  "text": "Reviewed active IDO 5.3 O2 MIPS I source-fidelity tie at score 15. Use the exact matched 80001118 Object producer type and its true offset-zero void(void) update member. Native matched 801A544C publishes 801B3ED0 at priority 0x6000 through the 800015C0 pool allocator, and 80001280 dispatches through the captured live pooled owner. The same initial owner load, one signed mode store, and one final callback word store are preserved. Both builds retain all nine linked words, SHA256 9e83225aa182e201. The inherited global declaration remains, along with ownership caveats for unobserved publication paths. Retain the prior attempt in history.\n(The best attempt is now C that does what the game does, score 15: the lower-scoring C before it doesn't.)",
-  "by": "manual-9f0b16d1bcb84e93",
-  "created_at": 1798539417.463882,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a5b61e6dda82f27e84ceeafe846107a6cac512d6ac1c105e2d9bdfa7bf5ec5a"
  },
  {
   "function": "func_800290CC",
@@ -42914,5 +42896,23 @@
   "created_at": 1798393625.815319,
   "score_before": 330,
   "score_after": 330
+ },
+ {
+  "function": "func_801B3ED0",
+  "text": "Initial reviewed IDO 5.3 -O2 -mips1 candidate scores 15; all nine native instructions align and only the owner-carrier register differs. Native loads the current owner, stores signed mode 1 to D_800E884C, then publishes matched void callback 801B3EF4 through the captured owner. Matched 80001118 defines a 128-object pool disjoint from the mode halfword for the observed allocator route. Shared owner callback-field effective type, task lifetime, and unobserved indirect callers remain inherited caveats.",
+  "by": "manual-b5c7696af5e240df",
+  "created_at": 1798530213.814188,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a5b61e6dda82f27e84ceeafe846107a6cac512d6ac1c105e2d9bdfa7bf5ec5a"
+ },
+ {
+  "function": "func_801B3ED0",
+  "text": "Reviewed active IDO 5.3 O2 MIPS I source-fidelity tie at score 15. Use the exact matched 80001118 Object producer type and its true offset-zero void(void) update member. Native matched 801A544C publishes 801B3ED0 at priority 0x6000 through the 800015C0 pool allocator, and 80001280 dispatches through the captured live pooled owner. The same initial owner load, one signed mode store, and one final callback word store are preserved. Both builds retain all nine linked words, SHA256 9e83225aa182e201. The inherited global declaration remains, along with ownership caveats for unobserved publication paths. Retain the prior attempt in history.\n(The best attempt is now C that does what the game does, score 15: the lower-scoring C before it doesn't.)",
+  "by": "manual-9f0b16d1bcb84e93",
+  "created_at": 1798539417.463882,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0a5b61e6dda82f27e84ceeafe846107a6cac512d6ac1c105e2d9bdfa7bf5ec5a"
  }
 ]
