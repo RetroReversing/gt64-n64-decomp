@@ -1,7 +1,7 @@
 /* its saved C fitted to the target by autopilot */
 void func_801B87E4(void);
 void func_801B8A08(void);
-s32 func_800015C0(void *a, s32 b, s32 c, ...);
+void *func_800015C0(s32, u32, s32);
 s32 func_8000D0B8(s32 a, s32 b, s32 c, s32 d);
 s32 func_800421E4(s32 a);
 s32 func_800422F8(s32 a);
@@ -13,10 +13,10 @@ extern u8 D_8015FC88[];
 extern u16 D_8015FD84;
 extern u16 D_800E886A;
 
-extern char func_801BD464[];
-extern char func_801AD07C[];
-extern char func_801BD348[];
-extern char func_801B8F10[];
+void func_801BD464(void);
+void func_801AD07C(void);
+void func_801BD348(void);
+void func_801B8F10(void);
 extern char func_801B8E18[];
 extern int D_800DB5D0;
 void func_801B8C88(void) {
@@ -64,10 +64,10 @@ void func_801B8C88(void) {
         cnt_c[i] = rank;
     }
 
-    func_800015C0(&func_801BD464, 0x4800, 18432, 1);
-    func_800015C0(&func_801AD07C, 0x4801, 1);
-    func_800015C0(&func_801BD348, 0x4802, 1);
-    func_800015C0(&func_801B8F10, 0x4810, 1);
+    func_800015C0((s32)func_801BD464, 0x4800, 1);
+    func_800015C0((s32)func_801AD07C, 0x4801, 1);
+    func_800015C0((s32)func_801BD348, 0x4802, 1);
+    func_800015C0((s32)func_801B8F10, 0x4810, 1);
     func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
 *(int *) ((char *) D_800DB5D0 + 0x0) = &func_801B8E18;
 }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80014524();
-s32 func_800157A8();
+void func_800157A8(s32, s32);
 s32 func_8001B800();
 void func_8001BA40(void);
 extern void *D_800DB5D0;
@@ -62,3 +62,5 @@ void func_8001C09C(void) {
     func_8001BA40();
     func_8001B800();
 }
+
+

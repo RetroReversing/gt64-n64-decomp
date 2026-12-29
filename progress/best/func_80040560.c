@@ -19,8 +19,12 @@ typedef struct VectorSelector {
 
 typedef char VerifySelectorSize[(sizeof(VectorSelector) == 1) ? 1 : -1];
 
-typedef union Transform64 {
+typedef struct {
     s32 words[16];
+} Block64;
+
+typedef union Transform64 {
+    Block64 block;
     s64 align;
 } Transform64;
 
@@ -48,7 +52,7 @@ extern const FloatVector D_80094DD0[];
 
 void func_80041C74(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
 void func_80041ACC(SceneState *, SceneState *, f32, f32, f32);
-void func_80041B7C(void *, s16, f64, f64, f64, Transform64 *);
+void func_80041B7C(void *, s16, f64, f64, f64, Block64 *);
 void func_8004067C(void);
 
 void func_80040560(void) {
@@ -69,6 +73,7 @@ void func_80040560(void) {
     D_800DB5D4 = D_800DB5D0->child->child;
     func_80041C74(dest, selector, &x, &y, &z);
     func_80041ACC(D_800DB5D0, D_800DB5D4, x, y, z);
-    func_80041B7C(dest, 1, (f64)x, (f64)y, (f64)z, &D_800DB5D4->transform);
-    D_800DB5D0->step = func_8004067C;
+    func_80041B7C(dest, 1, (f64)x, (f64)y, (f64)z, &D_800DB5D4->transform.block);
+    owner = D_800DB5D0;
+    owner->step = func_8004067C;
 }

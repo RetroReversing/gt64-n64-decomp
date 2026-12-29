@@ -41191,5 +41191,58 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:46572d04af6d1ffc02c0d8b555a641d0f7502cc9f44b6d6e693059a170b5f239"
+ },
+ {
+  "function": "func_801B0A4C",
+  "text": "Native callback recovered at 801B0A4C..801B0A9C; direct publisher 801B0888 and matched 801B09FC establish callback and owner shape. Matched 800017B4 takes u16 arguments, performs no calls and does not directly access current owner; native reloads owner after it. Source retains publisher S0/S1 declarations and byte globals. Inherited limitation: complete owner lifetime and indirect alias/type compatibility across translation units are not independently proven. Exact linked score 0; source and bytes verified.",
+  "by": "manual-b4ec3698452f40fa",
+  "created_at": 1798528727.876698,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_801B8C88",
+  "text": "R292 official ABI-only 1000 to 740, attempt 395137000294 under active IDO5.3 O2 mips1. All four native callback allocator calls now use the exact callback address word and three defined arguments. In the first delay slot a2=1 replaces a2=0x4800/a3=1; no other linked baseline words change. Native 800015C0 saves incoming a0/a2, first defines a3 locally, and consumes the original a2 solely through zero/nonzero parent attachment. Thus both former and corrected flag pass the same attachment path. Definitions of 801BD464, 801AD07C, 801BD348 and 801B8F10 independently verified exact void(void). The O32 cast preserves their linked address bits. Rank loop, all stores, and other calls unchanged. Inherited effective type/extent declarations for neighboring rank banks and complete selector publication dominance remain open.",
+  "by": "manual-8971404c51674b38",
+  "created_at": 1798528774.406181,
+  "score_before": 1000,
+  "score_after": 740,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:bb3efcec3b602900769edcbae78da2afebdd9734d8a7812aca5a097670235df5"
+ },
+ {
+  "function": "func_80011BB0",
+  "text": "R292 formatter-only ABI correction under IDO 5.3 -O2 -mips1. Baseline and candidate both score 133, with all 121 linked instruction rows and judge digest f7ae7c064c9f5930 identical. Native SDK sprintf uses argument homes starting at a2, a char output buffer and a const format address. All three calls retain the native a3 pointer to D_8015FD64, the original selector with standard integer promotion, and existing format operands. The existing 8000CD84 renderer correction, output buffer, timer and all table accesses stay as in the prior source. Residual frame/label homes and register allocation remain.\n(The best attempt is now C that does what the game does, score 133: the lower-scoring C before it doesn't.)",
+  "by": "manual-97568747dc984e49",
+  "created_at": 1798528841.5252569,
+  "score_before": 133,
+  "score_after": 133,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7c4b17b13389bc467d1508c37463f9c7ceeebc9271573139eec61fd361e28a48"
+ },
+ {
+  "function": "func_80040560",
+  "text": "Reviewed R286 pinned IDO 5.3 -O2 -mips1 410\u2192395. Corrects the sixth actual to matched 80041B7C: an aligned, same-address Block64 member contains exactly sixteen signed words at the published grandparent+0x88, and restores the original fresh final-owner local before setting callback 8004067C. Both normal allocation routes use 0x1A0 clear slots and parent flag 1. Complete raw comparison changes only eleven register operands from incumbent. Both owner/child publications, selector by-value byte, steps byte write, call order, all three cvt.d.s and argument lanes, grandparent reload and callback effects are unchanged. Inherited portability limits remain for generic/short/full owner declarations and the leading VectorTable destination-pointer view into the original payload. No shared header or profile change.",
+  "by": "manual-9d8ddbe08ee74a0b",
+  "created_at": 1798528899.48768,
+  "score_before": 410,
+  "score_after": 395,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3dd5f97fb88425c7f5517e3066e4c358ca7225dfdfae1c2adfc733504b7f3c91"
+ },
+ {
+  "function": "func_8001C09C",
+  "text": "Active IDO 5.3 -O2 -mips1 ABI-only caller fidelity correction. The live 800157A8 definition is void(s32 index, s32 progress); native 8001C0EC passes owner slot minus one in a0 and unsigned child progress in a1, then discards v0. Declare that exact signature locally, replacing the misleading no-prototype s32 declaration. The prior and corrected source both score25 and all 112 linked words are identical (SHA-256 prefix 64a14512b39b7141). The existing index calculation, arguments, progress calls, earlier shift-count fix and 8001BA40 declaration are unchanged. Other old-style helper declarations and existing object views remain inherited. No profile or shared header change.\n(The best attempt is now C that does what the game does, score 25: the lower-scoring C before it doesn't.)",
+  "by": "manual-f8bb7ed6de4d4584",
+  "created_at": 1798529078.9161768,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:65a7309daa982d9fe202ee08e34033dd65cfeddc946f668dae4cc66815c066bb"
+ },
+ {
+  "function": "func_8003112C",
+  "text": "R293 ABI-only fidelity correction to the 8002FC80 call. Use its established void(struct MotionState *) prototype. Native 800311DC passes the original state pointer in a0 and the callee final delay slot completes the +0x170 output store. The original return lane is unused. Verified native route from 80031B90 supplies one aligned 0x3F0 scene slot, and 8002FC80 state fields through +0x200 lie within that slot. The local pointer projection emits no new access or assumption. Both active IDO 5.3 O2 mips1 results score 2 with identical 50 raw rows and code digest f6ff2310a1dd0725. Inherited frame 0x50 vs target 0x48, heterogeneous owner view and caller draft declarations remain as recorded. No other ABI, caller, or profile edits.\n(The best attempt is now C that does what the game does, score 2: the lower-scoring C before it doesn't.)",
+  "by": "manual-4d2c6cf9e9db4462",
+  "created_at": 1798529173.151575,
+  "score_before": 2,
+  "score_after": 2,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:055e3e6073878465750b528e6d1fd3b26726db704b2d7c534a48457584aae717"
  }
 ]

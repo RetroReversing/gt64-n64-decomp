@@ -15,7 +15,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FC80(void *);
+struct MotionState;
+void func_8002FC80(struct MotionState *);
 f64 func_8003054C(void *, void *, f64);
 f64 func_800305D4(void *, void *, f64);
 f64 func_80036CA4(f64, f64, s32, s32, f64);
@@ -29,5 +30,5 @@ void func_8003112C(u8 *arg0) {
         M2C_FIELD(arg0, f64 *, 0x180) = 0.0;
     }
     func_8003054C(arg0, arg0 + 8, func_800305D4(arg0, temp_a1, func_80036CA4(M2C_FIELD(arg0, f64 *, 0x180), M2C_FIELD(temp_a1, f64 *, 0x50), (s32) M2C_FIELD(arg0, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0), u16 *, 0x10), M2C_FIELD(temp_a1, f64 *, 0x60))));
-    func_8002FC80(arg0);
+    func_8002FC80((struct MotionState *)arg0);
 }

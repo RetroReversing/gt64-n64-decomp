@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 void func_800118C0(void *); /* matched callee */
 void func_8000CD84(const char *, s32, s32, u16, s16); /* extern */
-M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, u16, u16 *);  /* extern */
+int sprintf(char *, const char *, ...);
 extern u16 D_80093790;
 extern void *D_800DB5D0;
 extern u16 D_800F1414;
@@ -55,17 +55,17 @@ func_800118C0(*(int *) ((char *) (D_8015FD6C + (D_8015FD64 * 4)) + 0x0));
         switch (D_80093790) {                       /* irregular */
         case 0:
 
-sprintf((M2C_UNK *)sp30, &D_800AA6F0, D_8015FD64, &D_8015FD64);
+sprintf(sp30, D_800AA6F0, D_8015FD64, &D_8015FD64);
             func_8000CD84(sp30, 0x30, 0xD0, 0, 0);
             var_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
             break;
         case 1:
-            sprintf((M2C_UNK *)sp30, "WETEO=%d", D_8015FD64, &D_8015FD64);
+            sprintf(sp30, "WETEO=%d", D_8015FD64, &D_8015FD64);
             func_8000CD84(sp30, 0x30, 0xD0, 0, 0);
             var_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
             break;
         case 2:
-            sprintf((M2C_UNK *)sp30, "WETTER=%d", D_8015FD64, &D_8015FD64);
+            sprintf(sp30, "WETTER=%d", D_8015FD64, &D_8015FD64);
             func_8000CD84(sp30, 0x30, 0xD0, 0, 0);
             var_v1 = M2C_FIELD(D_800DB5D0, s32 *, 0x1C);
             break;

@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798528678.118801,
- "revision": 3294,
+ "saved_at": 1798529217.528532,
+ "revision": 3305,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -12987,21 +12987,6 @@
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
    ]
-  },
-  "876028:2149255676": {
-   "toolchain": "ido-5.3",
-   "flags": [
-    "-O2",
-    "-mips1",
-    "-G",
-    "0",
-    "-non_shared",
-    "-Xcpluscomm",
-    "-Wab,-r4300_mul"
-   ],
-   "timeout": 20,
-   "function": "func_801B09FC",
-   "vram": 2149255676
   }
  },
  "instructions": "",
@@ -15503,7 +15488,7 @@
   "func_80011BB0": {
    "vram": 2147556272,
    "best_score": 133,
-   "best_by": "manual-efb2f9d974464e24"
+   "best_by": "manual-97568747dc984e49"
   },
   "func_80011D94": {
    "vram": 2147556756,
@@ -16291,7 +16276,7 @@
   "func_8001C09C": {
    "vram": 2147598492,
    "best_score": 25,
-   "best_by": "manual-1bf17a368f9d495f"
+   "best_by": "manual-f8bb7ed6de4d4584"
   },
   "func_8001C25C": {
    "vram": 2147598940,
@@ -17804,7 +17789,7 @@
   "func_8003112C": {
    "vram": 2147684652,
    "best_score": 2,
-   "best_by": "manual-2ba190273dc74b0f"
+   "best_by": "manual-4d2c6cf9e9db4462"
   },
   "func_80031200": {
    "vram": 2147684864,
@@ -18852,8 +18837,8 @@
   },
   "func_80040560": {
    "vram": 2147747168,
-   "best_score": 410,
-   "best_by": "manual-7158f6ff02d14583"
+   "best_score": 395,
+   "best_by": "manual-9d8ddbe08ee74a0b"
   },
   "func_8004067C": {
    "vram": 2147747452,
@@ -22401,6 +22386,11 @@
    "readable": false,
    "build": "src/code_801AE3A8/func_801AE3A8.c"
   },
+  "func_801AE460": {
+   "vram": 2149246048,
+   "matched_by": "manual-32223e5930fa41c0",
+   "readable": false
+  },
   "func_801AE498": {
    "vram": 2149246104,
    "matched_by": "claude-haiku-179",
@@ -23564,8 +23554,8 @@
   },
   "func_801B8C88": {
    "vram": 2149289096,
-   "best_score": 1000,
-   "best_by": "autopilot"
+   "best_score": 740,
+   "best_by": "manual-8971404c51674b38"
   },
   "func_801B8E18": {
    "vram": 2149289496,
@@ -34707,6 +34697,18 @@
    "status": "open"
   },
   {
+   "name": "func_801AE3E0",
+   "vram": 2149245920,
+   "size": 128,
+   "status": "open"
+  },
+  {
+   "name": "func_801AE460",
+   "vram": 2149246048,
+   "size": 56,
+   "status": "open"
+  },
+  {
    "name": "func_801AE498",
    "vram": 2149246104,
    "size": 68,
@@ -36705,9 +36707,21 @@
    "status": "open"
   },
   {
+   "name": "func_801BEFAC",
+   "vram": 2149314476,
+   "size": 116,
+   "status": "open"
+  },
+  {
    "name": "func_801BF020",
    "vram": 2149314592,
    "size": 88,
+   "status": "open"
+  },
+  {
+   "name": "func_801BF078",
+   "vram": 2149314680,
+   "size": 172,
    "status": "open"
   },
   {
@@ -39818,7 +39832,7 @@
   },
   {
    "address": 2148382160,
-   "type": "S0 *",
+   "type": "MenuOwnerE460 *",
    "source": "match"
   },
   {
