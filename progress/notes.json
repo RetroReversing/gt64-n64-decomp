@@ -11505,15 +11505,6 @@
   "score_after": 13563
  },
  {
-  "function": "func_800451AC",
-  "text": "Saved best 1806 (90.7%) at revision dc0f084dea796d225dcd under the project profile. Frame now matches (0x98): a 2-word pad declared after sp94 gives the frame, and sp60[3] is the only other array. Remaining diff: sp6C/sp60 stores land at 0x68 and 0x5c-0x64 in mine vs 0x60-0x68 in target, sp90 sits at 0x82/0x88 vs 0x90, and the target keeps sp6C in $v0 (lw $v0,($fp)) and writes it 5 times. Tried: moving the 2-word pad to the end of the locals (frame 0x88, score 1820, worse) and a 4-word pad after sp60 (frame 0x98, slots shifted, 1818). Next step (untested): change the sp92/sp90 declarations so sp90 lands at 0x90, then re-check the sp60 offsets.",
-  "by": "claude-haiku-179",
-  "created_at": 1798055188.06882,
-  "score_before": 1820,
-  "score_after": 1806,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:81b2435bb6b0715b5b8ea837f243fc81b27c006491b11575c928c2024e3c26ac"
- },
- {
   "function": "func_80014EA8",
   "text": "Best 4927 (revision 96b23ae0814f2ecb9eec), down from saved 6822. Not matched. The C uses direct D_80160438[n] accesses, returns u32 s0 (v0 = s0 on every path), and `s32 f` for the flag word. Target structure: `if (s0<a2 || a2==0)` compiles to bnez/bnez with the then-block as fall-through; ours emits bnel for the same test, and the if/else order and !() form made no difference. Remaining diff is mostly register allocation and scheduling of the first loads (target loads D_800DB5D0 into t6 first, then a3), plus the extra `move t3,t7` pair. Tried: local pointer vs direct globals (direct is better), reversed if/else (no change), u32 t3 (no change), do{}while(0) around the a2/t6 reloads (4932, a hack; not kept), dropping the sprintf 4th arg (worse). Next step: rewrite the first block so the D_800DB5D0 load and shift happen after the v0/a2 loads, and test whether the call-arg reload order after func_800015C0 can be expressed without the do-while.",
   "by": "claude-haiku-178",
@@ -29053,15 +29044,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:088a02d8abfb11508cad792271470cedd631d08a29f32559d7a8dd887bcc1c0a"
  },
  {
-  "function": "func_800451AC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1945 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), the saved C scores 4003 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798329247.6330528,
-  "score_before": 4003,
-  "score_after": 1945,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:81b2435bb6b0715b5b8ea837f243fc81b27c006491b11575c928c2024e3c26ac"
- },
- {
   "function": "func_801B6540",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 15237 under ido-5.3 -O3 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of its compiler), 17217 under its own settings (the saved C: 3145); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -42914,5 +42896,23 @@
   "created_at": 1798389167.176206,
   "score_before": 644,
   "score_after": 644
+ },
+ {
+  "function": "func_800451AC",
+  "text": "Saved best 1806 (90.7%) at revision dc0f084dea796d225dcd under the project profile. Frame now matches (0x98): a 2-word pad declared after sp94 gives the frame, and sp60[3] is the only other array. Remaining diff: sp6C/sp60 stores land at 0x68 and 0x5c-0x64 in mine vs 0x60-0x68 in target, sp90 sits at 0x82/0x88 vs 0x90, and the target keeps sp6C in $v0 (lw $v0,($fp)) and writes it 5 times. Tried: moving the 2-word pad to the end of the locals (frame 0x88, score 1820, worse) and a 4-word pad after sp60 (frame 0x98, slots shifted, 1818). Next step (untested): change the sp92/sp90 declarations so sp90 lands at 0x90, then re-check the sp60 offsets.",
+  "by": "claude-haiku-179",
+  "created_at": 1798055188.06882,
+  "score_before": 1820,
+  "score_after": 1806,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:81b2435bb6b0715b5b8ea837f243fc81b27c006491b11575c928c2024e3c26ac"
+ },
+ {
+  "function": "func_800451AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1945 under ido-5.3 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), the saved C scores 4003 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329247.6330528,
+  "score_before": 4003,
+  "score_after": 1945,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:81b2435bb6b0715b5b8ea837f243fc81b27c006491b11575c928c2024e3c26ac"
  }
 ]
