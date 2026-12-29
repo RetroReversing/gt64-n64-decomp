@@ -40,33 +40,32 @@ void func_80018B90(void);
 
 void func_800189C4(void) {
     s32 result;
-    s32 index;
-    ScoreScene *owner;
-    ScoreScene *child;
+    u32 *times;
 
     D_800DB5D4 = D_800DB5D0->child;
     result = func_80014524(1);
     if (result >= 0) {
-        D_8015FC48 = D_800DB5D0->score_table[result & 0x1F] / 10U;
+        times = &D_800DB5D0->score_table[result & 0x1F];
+        D_8015FC48 = *times / 10U;
         func_800015C0((s32)func_800227E4, 0x1801, 1);
     }
     if (D_800DB5D0->pending > 0) {
-        child = D_800DB5D4->child;
-        child->flags121 |= D_800DB5D0->index;
-        owner = D_800DB5D0;
-        D_8015FC30 &= ~owner->index;
-        owner->timer = 0xEA60;
+        s32 index;
+
+        (D_800DB5D4->child)->flags121 |= D_800DB5D0->index;
+        D_8015FC30 &= ~D_800DB5D0->index;
+        D_800DB5D0->timer = 0xEA60;
         D_800DB5D0->angle = 180.0f;
         D_800DB5D0->size = 0x40;
         D_800DB5D0->scale = 64.0f;
-        index = (s16)(D_800DB5D0->index - 1);
+        index = D_800DB5D0->index - 1;
         func_800434D8((s16)index);
         func_80044734(1, (s16)index);
         func_80015940();
         func_80042480(4, 0xB, 0x80);
         D_800DB5D0->callback = func_80018B90;
     } else {
-        char text[28];
+        char text[16];
 
         func_800147FC(-1);
         func_80021A58(D_800DB5D0->score / 10, (s32)text);
