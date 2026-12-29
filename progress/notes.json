@@ -7015,15 +7015,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:9f793a9766f8599c8d43fdcf5afabe3a8c6171e47fcc4e07d435f3667bfe3fa9"
  },
  {
-  "function": "func_80044EC4",
-  "text": "Best 60 (88%), revision 56e9a134ec7fd22e4967 (`u8 *p = arg1 + 1; *(s8 *)((u8 *)arg0 + 0xED) = 0; *((u8 *)arg0 + 0xEE) = *arg1; return p;`). Only remaining diff: target order is lbu, addiu, sb $zero,0xED, jr, sb $t6 (delay slot); ours always places sb $zero first. Tried: byte load into local, 0xEE store first, return pointer first (all 60\u201370). try_local_repairs produced no variants (paused at generation budget).\n\nNext step: try a struct-typed arg0 with u8 fields at 0xED/0xEE, or write the 0xEE store as a conditional/one-shot scope, to change the store scheduling.",
-  "by": "claude-haiku-179",
-  "created_at": 1798032523.514528,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6d6a29e950dbfd29dac50df303bcd2561c8b27a45dc943c88c54704599b2561c"
- },
- {
   "function": "func_80044B54",
   "text": "Best 140 (82.5%): `u16 t; u8 *ret; u8 b0 = arg1[0]; ret = arg1 + 2; t = (u16)((b0 << 8) | arg1[1]); *(u16*)((char*)arg0+0xC2) = t; *(s16*)((char*)arg0+0xC4) = 0; return ret;`. Signed s16 store gave extra sll/sra (345); u16 fixed it. Remaining: target keeps byte0 in v1, loads byte1 into t9, and schedules addiu v0 before the sh zero; ours uses t6/t7/a2 and puts sh zero first. Statement reorder and split hi/lo temporaries (both 140) did not change it.\nNext step: try making the return pointer computed from a separate variable declared before the loads, or a single expression `ret = arg1 + 2` placed between the two byte loads.",
   "by": "claude-haiku-178",
@@ -27893,22 +27884,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:604ff38aeef834f4bf640b8270d13c8aac9a31e37072eed9e73e81aee73e13a5"
  },
  {
-  "function": "func_80044EC4",
-  "text": "Score 60 under IDO 7.1 -O2 -mips2: only mismatch is zero byte store scheduled before lbu/addiu rather than after them. prove_chain all: 94 scored, no improvement. fp-flip source failed to compile. Replacing raw offset fields with a typed record scored 60. A volatile load before the zero store scored 70 (load moved first but zero store stayed before addiu and byte register changed); volatility is diagnostic only. Compiler trial -g3 -O2 scored 310; -g3 -O1 remains untried. No improvement submitted.",
-  "by": "manual-6e1b596a017f40f7",
-  "created_at": 1798321429.526511,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "func_80044EC4",
-  "text": "Follow-up: compiler experiment -g3 -O1 -mips2 also scored 310, unchanged candidate. Best remains 60.",
-  "by": "manual-6e1b596a017f40f7",
-  "created_at": 1798321446.818788,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_800017B4",
   "text": "Saved best 270 to 265 via existing narrow_store_roundtrip_cast. All-family proof then found no improvement among 213 children; fp-flip did not compile under IDO -mfp64. Copies of both u16 arguments after the n guard scored 330; target still needs the missing move and distinct temporary registers.",
   "by": "manual-a994b03ae10f4846",
@@ -29818,14 +29793,6 @@
   "score_before": 2660,
   "score_after": 60,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:a270e8398aee14e53023d3788cba3f38e177236503fca535a62c72a0fd198a6c"
- },
- {
-  "function": "func_80044EC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 60 clears arg0+0xED before reading *arg1; target reads first, so source differs if arg1 aliases that field. Explicit u8 value=*arg1; u8 *next=arg1+1; clear; store value; return next scores 70, but preserves target alias behavior; do not treat lower-scoring saved code as semantically proven. 94 family children no gain.",
-  "by": "manual-3d898af0516d4cde",
-  "created_at": 1798333054.6629,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "func_8001C09C",
@@ -34486,15 +34453,6 @@
   "score_after": 410
  },
  {
-  "function": "func_80044EC4",
-  "text": "Verified saved 60\u219210 under active IDO 5.3 -O2 -mips1, attempt 395136999992, 5/5 instructions. Native reads the input byte before both output writes; revised typed input postincrement preserves legal input aliasing with the cleared/stored byte. Retains original void* return and first argument ABI. Typed explicit increment before writes, widened byte local, and ordinary raw unsigned byte view score identical 10. Moving increment after writes scores 70. Only register selection for the same loaded byte remains, native t6 versus compiler v1 in the load and delay-slot store. No profile change or additional access.",
-  "by": "manual-9266ab6f71074d5f",
-  "created_at": 1798373698.520589,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6d6a29e950dbfd29dac50df303bcd2561c8b27a45dc943c88c54704599b2561c"
- },
- {
   "function": "func_800423F0",
   "text": "IDO 5.3 -O2 -mips1: use a single local pointer to the static ResetState object, preserving all individual post-call field reads and stores. Scored 2275 versus canonical 75; compiler folds field references into separate global relocations. No save or profile change.",
   "by": "manual-20f10cf794c84ee0",
@@ -35509,14 +35467,6 @@
   "created_at": 1798378832.627074,
   "score_before": 573,
   "score_after": 573
- },
- {
-  "function": "func_80044EC4",
-  "text": "R142 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul rechecks 10. Native generic scalar operation: load original u8, return advanced cursor, independently clear output+0xED then write original byte to +0xEE. A true inline separate-byte commit with either direct loaded argument or local snapshot scores 70 (preserves input-first alias order, but cursor addiu follows zero store). Genuine paired local snapshot with separate output commits ties 10, i.e. t6 vs v1 for the input value in two instruction rows. No extra access, no payload material, unchanged canonical C and compiler profile.",
-  "by": "manual-ec8c36f4d49949be",
-  "created_at": 1798378861.71772,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_800409CC",
@@ -42198,5 +42148,55 @@
   "score_before": 3,
   "score_after": 2,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ec6174c63c53626b2850fec409d6584d41ff6403fd655f921f8fb9366faa0e0c"
+ },
+ {
+  "function": "func_80044EC4",
+  "text": "Best 60 (88%), revision 56e9a134ec7fd22e4967 (`u8 *p = arg1 + 1; *(s8 *)((u8 *)arg0 + 0xED) = 0; *((u8 *)arg0 + 0xEE) = *arg1; return p;`). Only remaining diff: target order is lbu, addiu, sb $zero,0xED, jr, sb $t6 (delay slot); ours always places sb $zero first. Tried: byte load into local, 0xEE store first, return pointer first (all 60\u201370). try_local_repairs produced no variants (paused at generation budget).\n\nNext step: try a struct-typed arg0 with u8 fields at 0xED/0xEE, or write the 0xEE store as a conditional/one-shot scope, to change the store scheduling.",
+  "by": "claude-haiku-179",
+  "created_at": 1798032523.514528,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6d6a29e950dbfd29dac50df303bcd2561c8b27a45dc943c88c54704599b2561c"
+ },
+ {
+  "function": "func_80044EC4",
+  "text": "Score 60 under IDO 7.1 -O2 -mips2: only mismatch is zero byte store scheduled before lbu/addiu rather than after them. prove_chain all: 94 scored, no improvement. fp-flip source failed to compile. Replacing raw offset fields with a typed record scored 60. A volatile load before the zero store scored 70 (load moved first but zero store stayed before addiu and byte register changed); volatility is diagnostic only. Compiler trial -g3 -O2 scored 310; -g3 -O1 remains untried. No improvement submitted.",
+  "by": "manual-6e1b596a017f40f7",
+  "created_at": 1798321429.526511,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80044EC4",
+  "text": "Follow-up: compiler experiment -g3 -O1 -mips2 also scored 310, unchanged candidate. Best remains 60.",
+  "by": "manual-6e1b596a017f40f7",
+  "created_at": 1798321446.818788,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80044EC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 60 clears arg0+0xED before reading *arg1; target reads first, so source differs if arg1 aliases that field. Explicit u8 value=*arg1; u8 *next=arg1+1; clear; store value; return next scores 70, but preserves target alias behavior; do not treat lower-scoring saved code as semantically proven. 94 family children no gain.",
+  "by": "manual-3d898af0516d4cde",
+  "created_at": 1798333054.6629,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80044EC4",
+  "text": "Verified saved 60\u219210 under active IDO 5.3 -O2 -mips1, attempt 395136999992, 5/5 instructions. Native reads the input byte before both output writes; revised typed input postincrement preserves legal input aliasing with the cleared/stored byte. Retains original void* return and first argument ABI. Typed explicit increment before writes, widened byte local, and ordinary raw unsigned byte view score identical 10. Moving increment after writes scores 70. Only register selection for the same loaded byte remains, native t6 versus compiler v1 in the load and delay-slot store. No profile change or additional access.",
+  "by": "manual-9266ab6f71074d5f",
+  "created_at": 1798373698.520589,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6d6a29e950dbfd29dac50df303bcd2561c8b27a45dc943c88c54704599b2561c"
+ },
+ {
+  "function": "func_80044EC4",
+  "text": "R142 active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul rechecks 10. Native generic scalar operation: load original u8, return advanced cursor, independently clear output+0xED then write original byte to +0xEE. A true inline separate-byte commit with either direct loaded argument or local snapshot scores 70 (preserves input-first alias order, but cursor addiu follows zero store). Genuine paired local snapshot with separate output commits ties 10, i.e. t6 vs v1 for the input value in two instruction rows. No extra access, no payload material, unchanged canonical C and compiler profile.",
+  "by": "manual-ec8c36f4d49949be",
+  "created_at": 1798378861.71772,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
