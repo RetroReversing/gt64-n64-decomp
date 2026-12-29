@@ -9820,15 +9820,6 @@
   "score_after": 2817
  },
  {
-  "function": "func_800042E8",
-  "text": "Best 2390 (66.8%): local `Blk32 sp20` (8-word struct) assigned from extern `Blk32 D_80066894`, `temp_t2 = ((u16*)&sp20)[D_800E8868-1]`, frame is 0x40 so the local is 8 words. Remaining diff is scheduling/regalloc of the 8-word copy: target alternates at/t8 loads with stores and computes sp+0x20 after the first lw. Per-element s32 copies scored 5095 (worse). Struct-pointer copy `*(Blk32*)sp20 = D_80066894` also 2390.\n8-word struct copy (sp20 local struct, or *(Blk32*) store) with u16 index read; per-element copy\n2390, unchanged across struct variants; per-element copy 5095",
-  "by": "claude-haiku-178",
-  "created_at": 1798050939.3277388,
-  "score_before": 5097,
-  "score_after": 2390,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
- },
- {
   "function": "func_80012DF4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best is 180 (97.5%), not a match; only register allocation differs. The target's 0x16-byte block copy is inlined as lwl/lwr/swl/swr pairs, which only a struct assignment produces: typedef struct { u8 b[0x14]; u16 h; } Blk16; *(Blk16 *)D_8015FDC8 = *(Blk16 *)D_8015FD98; (with D_8015FD98/D_8015FDC8 as u8[] externs). Tried and worse: memcpy(...,0x16) scored 2680; a 16-byte struct {u8 b[0x16]} scored 2165; Blk16 declared as globals scored 3080; word-by-word u32 copies scored 3080. Rest of the function: sprintf(D_800DB5D0+0x26,\"MACHINE\"), the three func_800015C0 calls, D_801608E0 = D_800DB5D0, func_8003DCA8(), func_8002C998(0), and *(void **)D_800DB5D0 = func_80031BD4 all match in shape. Next step: keep the Blk16 struct copy and vary the statement order or temporaries for the D_8015FD98/D_8015FDC8 addresses (the target computes the source base in t1 before the destination base in t0), so that the lwl loads land in $at.\nBlk16 struct assignment (0x14 bytes plus u16) under ido-7.1 -mips1\n180 (97.5%), register-only diffs, not a match",
   "by": "claude-haiku-179",
@@ -17791,15 +17782,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6535df2c918126a6adf876f5c00ca618433397868c45020c383c84a92f15f7b6"
  },
  {
-  "function": "func_800042E8",
-  "text": "Profile probe: this saved C scores 435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 2390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127468.840509,
-  "score_before": 2390,
-  "score_after": 435,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
- },
- {
   "function": "func_80017D5C",
   "text": "Profile probe: this saved C scores 741 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 1521 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22387,15 +22369,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8e91b8f73a4efb9f66efe83c27709de9459549a2d6916d7a0bf582988f571801"
  },
  {
-  "function": "func_800042E8",
-  "text": "Profile probe: this saved C scores 435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 2390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288455.444027,
-  "score_before": 2390,
-  "score_after": 435,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
- },
- {
   "function": "func_80048FB0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4308 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 8810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25114,15 +25087,6 @@
   "score_before": 4955,
   "score_after": 4020,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8e91b8f73a4efb9f66efe83c27709de9459549a2d6916d7a0bf582988f571801"
- },
- {
-  "function": "func_800042E8",
-  "text": "Profile probe: this saved C scores 580 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 2385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304697.295486,
-  "score_before": 2385,
-  "score_after": 580,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
  },
  {
   "function": "func_80020830",
@@ -29560,14 +29524,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76988970105ca23b8c2637da2203b47a9baef9a66d72cfc1f50693c76a0fb86c"
  },
  {
-  "function": "func_800042E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 435; 224 all-family children no gain. IDO5.3 -g3 scored 925. Remaining struct copy/record base register and osSendMesg call-setup scheduling differences; verify typed record and offsets before rewriting.",
-  "by": "manual-93599f235e1f4717",
-  "created_at": 1798335721.504022,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "func_801B70F0",
   "text": "Saved faithful 485\u2192385 on active IDO 5.3 -O2 -mips1 (attempt 395136999512, revision 5e5c08954b925a56321c). The source takes a const u8 pointer and stores each of 11 bytes as a halfword to the target global. Explicit read/increment/store through destination[-1] gave 385. Six ordinary forms (bounded external array, struct one-past, subscript, register, while, staged end adjustment) were byte-identical at 425. Pointer inequality unrolls to 2765. The plain -O1 control scores 1850. Target materializes destination once and derives the limit with `addiu a1,a2,0x16`; candidate separately materializes the end through D_801CB446, and current best also has a source-pointer move. Future match needs the compiler stage that chooses whether a base-plus-constant stays based off the live global address.",
   "by": "manual-78ba0aa62106467d",
@@ -30593,14 +30549,6 @@
   "score_before": 1911,
   "score_after": 247,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d17a13757e3b0a2c715e413b3a7d339695772326fb55b05247592a23a62bd7db"
- },
- {
-  "function": "func_800042E8",
-  "text": "No gain from 435 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. A typed 16-halfword table (or a union with 8 words for alignment) preserves the native full 32-byte aggregate copy and one-based lookup without treating the local as a pointer to another underlying type. Verified 80001854 consumes two callbacks and returns void, and 800018A8/80004408/80004430 are void callbacks. Typed state callback at +0 and delay at +0x1C, and void pointers for osSendMesg, keep the target ABI. Aggregate, local narrow/word variants and mode snapshot tie 435. Explicit pointer to table members and separate queue/message/reply/blocking locals score 442, index local 992, result address local 2097. Remaining target uses v0 for table stack base and v1 for result slot, places queue-base LUI in sentinel branch delay and blocking literal in call delay. No source or profile change.",
-  "by": "manual-f9451eece28a43d8",
-  "created_at": 1798345044.407325,
-  "score_before": 435,
-  "score_after": 435
  },
  {
   "function": "func_8003B644",
@@ -37928,14 +37876,6 @@
   "score_after": 40
  },
  {
-  "function": "func_800042E8",
-  "text": "Typed 16-halfword Table and corrected callback/helper ABI direct baseline 435 under IDO 5.3 -O2 -mips1. Distinct native-address expression (copy.values + D_800E8868)[-1] also scores 435 with identical mismatch categories; no save. Selector 1..16 remains an inherited domain assumption. Diagnostic files /tmp/gt64-terra2-800042E8-base.c and /tmp/gt64-terra2-800042E8-index.c.",
-  "by": "manual-8f80380066c7495e",
-  "created_at": 1798392524.482123,
-  "score_before": 435,
-  "score_after": 435
- },
- {
   "function": "func_80044240",
   "text": "R225 unchanged live source compiled under active IDO 5.3 -O2 -mips1 and scored 4 (frame 0x40 vs native 0x20, one pointer spill pair). Exact nearby functions 80043B90 and 80043BFC use IDO 7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Diagnostic comparison with those exact flags scores 319 (43 register rows, four stack rows, one missing move), keeps same incorrect frame. Alternate ran as single judge override only. No compiler profile or source change. Generic haptic timing only, inherited magnitude/owner bounds still open.",
   "by": "manual-95950091510c4dee",
@@ -40380,15 +40320,6 @@
   "score_before": 155,
   "score_after": 155,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e25198fb85654b51a03447ec3f120a12eb1e16cb8ec6e8e9fd3f410650a5ff79"
- },
- {
-  "function": "func_800042E8",
-  "text": "Declare the exact matched success callback 80004408 as void(void) and store it into the owner+0 scheduler slot through a function-pointer lvalue. Both source versions emit the same fresh owner load, exact 04408 address, and branch-delay write at 43D4. All 72 linked words and active score 435 are identical. The other installer and inherited table/selector assumptions are untouched.\n(The best attempt is now C that does what the game does, score 435: the lower-scoring C before it doesn't.)",
-  "by": "manual-7d9c7878fd044207",
-  "created_at": 1798537283.838379,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
  },
  {
   "function": "func_8002A158",
@@ -42914,5 +42845,74 @@
   "score_before": 245,
   "score_after": 245,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:dc50535ff85f725ed161f126bdc3e36b9ca61aa127d9fd8624f6db8a20aed267"
+ },
+ {
+  "function": "func_800042E8",
+  "text": "Best 2390 (66.8%): local `Blk32 sp20` (8-word struct) assigned from extern `Blk32 D_80066894`, `temp_t2 = ((u16*)&sp20)[D_800E8868-1]`, frame is 0x40 so the local is 8 words. Remaining diff is scheduling/regalloc of the 8-word copy: target alternates at/t8 loads with stores and computes sp+0x20 after the first lw. Per-element s32 copies scored 5095 (worse). Struct-pointer copy `*(Blk32*)sp20 = D_80066894` also 2390.\n8-word struct copy (sp20 local struct, or *(Blk32*) store) with u16 index read; per-element copy\n2390, unchanged across struct variants; per-element copy 5095",
+  "by": "claude-haiku-178",
+  "created_at": 1798050939.3277388,
+  "score_before": 5097,
+  "score_after": 2390,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
+ },
+ {
+  "function": "func_800042E8",
+  "text": "Profile probe: this saved C scores 435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (570 functions of this project were built with it), 2390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127468.840509,
+  "score_before": 2390,
+  "score_after": 435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
+ },
+ {
+  "function": "func_800042E8",
+  "text": "Profile probe: this saved C scores 435 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), 2390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288455.444027,
+  "score_before": 2390,
+  "score_after": 435,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
+ },
+ {
+  "function": "func_800042E8",
+  "text": "Profile probe: this saved C scores 580 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 2385 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304697.295486,
+  "score_before": 2385,
+  "score_after": 580,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
+ },
+ {
+  "function": "func_800042E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved 435; 224 all-family children no gain. IDO5.3 -g3 scored 925. Remaining struct copy/record base register and osSendMesg call-setup scheduling differences; verify typed record and offsets before rewriting.",
+  "by": "manual-93599f235e1f4717",
+  "created_at": 1798335721.504022,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_800042E8",
+  "text": "No gain from 435 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. A typed 16-halfword table (or a union with 8 words for alignment) preserves the native full 32-byte aggregate copy and one-based lookup without treating the local as a pointer to another underlying type. Verified 80001854 consumes two callbacks and returns void, and 800018A8/80004408/80004430 are void callbacks. Typed state callback at +0 and delay at +0x1C, and void pointers for osSendMesg, keep the target ABI. Aggregate, local narrow/word variants and mode snapshot tie 435. Explicit pointer to table members and separate queue/message/reply/blocking locals score 442, index local 992, result address local 2097. Remaining target uses v0 for table stack base and v1 for result slot, places queue-base LUI in sentinel branch delay and blocking literal in call delay. No source or profile change.",
+  "by": "manual-f9451eece28a43d8",
+  "created_at": 1798345044.407325,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_800042E8",
+  "text": "Typed 16-halfword Table and corrected callback/helper ABI direct baseline 435 under IDO 5.3 -O2 -mips1. Distinct native-address expression (copy.values + D_800E8868)[-1] also scores 435 with identical mismatch categories; no save. Selector 1..16 remains an inherited domain assumption. Diagnostic files /tmp/gt64-terra2-800042E8-base.c and /tmp/gt64-terra2-800042E8-index.c.",
+  "by": "manual-8f80380066c7495e",
+  "created_at": 1798392524.482123,
+  "score_before": 435,
+  "score_after": 435
+ },
+ {
+  "function": "func_800042E8",
+  "text": "Declare the exact matched success callback 80004408 as void(void) and store it into the owner+0 scheduler slot through a function-pointer lvalue. Both source versions emit the same fresh owner load, exact 04408 address, and branch-delay write at 43D4. All 72 linked words and active score 435 are identical. The other installer and inherited table/selector assumptions are untouched.\n(The best attempt is now C that does what the game does, score 435: the lower-scoring C before it doesn't.)",
+  "by": "manual-7d9c7878fd044207",
+  "created_at": 1798537283.838379,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f9c5687eac5f57fbb90efd5c67cf9ebfb894449f4128294fe8ed6512f4d27b93"
  }
 ]
