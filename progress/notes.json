@@ -10769,14 +10769,6 @@
   "score_after": 11150
  },
  {
-  "function": "func_80041D70",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The machine draft is not compilable as-is: it returns `unksp76`, an uninitialized local, and it has a large prologue of stack-array and global-address setup (sp2C..sp58 with osCreateMesgQueue, func_80042118, func_800451AC and osCreateThread). Next step: read the target assembly for the return value and the order of the initial stores, then rewrite the stack-array setup as separate locals before any compile.",
-  "by": "claude-haiku-179",
-  "created_at": 1798053893.054657,
-  "score_before": 8358,
-  "score_after": 8358
- },
- {
   "function": "func_80053C10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target is ido-5.3 -O2 -mips1 (per compiler map). A plain-C attempt under that profile scored 11641 (15%), worse than the saved best (10485 under ido-7.1). Mismatch is structural: the frame is 0x48 with arg0 spilled as a word (sw a0,0x48), but my draft used void* arg0 and got a 0x58 frame with extra saved registers. Facts established from the asm: arg0 is an s32/word (passed through unchanged to __osEepStatus, osRecvMesg); the 2-byte status lives at 0x28 (lhu, andi 0xC000, stored to 0x3E); byte 0x2A is read before any store (uninitialised in this shape, so a larger local record is probably involved); the 12-byte copy from __osEepPifRam+4 uses lwl/lwr pairs (unaligned), so a plain byte loop will not match; the result is (byte at 0x2D & 0xC0) >> 4.",
   "by": "claude-haiku-178",
@@ -12602,15 +12594,6 @@
   "score_before": 1735,
   "score_after": 1735,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:be89196df748efdecd588b0541c8f41d3366bb025e9f45ee24acd9594a52dd0b"
- },
- {
-  "function": "func_80041D70",
-  "text": "Table as s32 tbl[17] with sequential stores; temp s32 returned as (s16)temp; temp declared before tbl (no change); aggregate initializer for tbl (11102, emits .data); extra tbl[6]=&D_92EEA0 re-store after call (no change, 6362); return (s16)temp + 0*(s16)D_8019A088 (6661, adds sll/sra, wrong).\nBest 6362. Frame 0x80 vs target 0x78; candidate spills &D_92EEA0 to 0x28($sp) and reuses it across the call, target reloads lui/addiu per use. spill_normalization and stack_padding offered no applicable repairs.",
-  "by": "claude-haiku-178",
-  "created_at": 1798058225.324693,
-  "score_before": 8358,
-  "score_after": 6362,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6000b0ad4eb7910517770c2059e7b12572c2497f2b9c0c9e37faa0ad26498f5d"
  },
  {
   "function": "func_800365E0",
@@ -33181,14 +33164,6 @@
   "score_after": 4332
  },
  {
-  "function": "func_80041D70",
-  "text": "Active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul baseline 3272 verified. Restored symbolic native cursor loops (first 1 trip clearing +0xA/+0xC, second 8 trips clearing +0x10/+0x40 lanes, third 2 trips clearing +0x60/+0x70 and +0x7C/+0x8C) score 4970. Adding native config word 6 gives 5709; combined with verified transfer and called initializer signatures gives 4222. BSS clear accesses fit +0..+0x97. Symbolic first ROM interval length is exactly D_80196850's 0x37A0 extent. Config word 0 is 17, and this is the sole native call to 800451AC. Inherited SDK callback and local source still need full audit. All diagnostics only, no candidate or compiler-profile change and no resource contents accessed.",
-  "by": "manual-e6e20b7c45b3415c",
-  "created_at": 1798375220.660085,
-  "score_before": 3287,
-  "score_after": 3287
- },
- {
   "function": "func_80042A88",
   "text": "Explicit loop-tail index increment, projection into u16 or s32, count increment, and index commit ties 190 with identical instructions. Compound increment/mask controls in both index/count source orders also tie 190 at active IDO 5.3 -O2 -mips1. Original 0..7 slot visits and all clears/calls/order preserved. No save or profile change.",
   "by": "manual-fc7f21f608e54fd1",
@@ -39015,15 +38990,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7fea5bd1bf46d6251fdc435b156fd779f06f00284b2d574a6e0b454f38be2e9a"
  },
  {
-  "function": "func_80041D70",
-  "text": "Source-only ABI correction: matched transfer helper 80042118 is void(u8 *, u8 *, u32), and its result is unused. Pinned IDO5.3 O2 MIPS1 baseline and corrected source both score 3272 with all 143 linked rows and code identical. Native source/destination/length remain 0x92B700, 0x80196850, 0x37A0. Existing initializer, SDK callback and object-domain gaps remain. Compile and comparison only; no device operation.",
-  "by": "manual-fde4b02fc0b14ecb",
-  "created_at": 1798534471.303824,
-  "score_before": 3272,
-  "score_after": 3272,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6000b0ad4eb7910517770c2059e7b12572c2497f2b9c0c9e37faa0ad26498f5d"
- },
- {
   "function": "func_800194EC",
   "text": "Verified active IDO 5.3 -O2 -mips1 1439\u21921414. Corrects the local renderer declaration to matched void 8000CD84(const char*,s32,s32,u16,s16) and converts the same first text pointer expression to const char*. All four existing pointer, signed x/y, unsigned-layer and signed-color lanes remain identical to their prior linked call windows. Exactly five emitted register-only words change in the post-first-render locale load and branch sequence, all now target-exact at 19848/4C/54/60/68. All other 288 linked words, FCSR sequences, format calls and owner accesses remain byte-identical. Inherited locale table and owner field/conversion domains remain unchanged. No format data, text or execution used; no shared header or profile changes.",
   "by": "manual-f0e37f0bb38d4c2e",
@@ -39049,15 +39015,6 @@
   "score_before": 343,
   "score_after": 343,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b26d9fcee1f111677e9eb191c2f1cea8e2c76d64d7718a64fa53cdf117d63975"
- },
- {
-  "function": "func_80041D70",
-  "text": "Source fidelity: matched 80042118 has void(u8*,u8*,u32) signature; existing caller discarded the result. Native addresses and 0x37A0 length retained. Fresh pinned compilation and full 143 linked rows/code identical at score3272. Existing initialization, SDK callback and object-domain gaps remain. Compile/compare only; no device operation.\n(The best attempt is now C that does what the game does, score 3272: the lower-scoring C before it doesn't.)",
-  "by": "manual-4b8784be250c483c",
-  "created_at": 1798534845.75951,
-  "score_before": 3272,
-  "score_after": 3272,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6000b0ad4eb7910517770c2059e7b12572c2497f2b9c0c9e37faa0ad26498f5d"
  },
  {
   "function": "func_80019240",
@@ -42914,5 +42871,48 @@
   "created_at": 1798388062.700122,
   "score_before": 455,
   "score_after": 455
+ },
+ {
+  "function": "func_80041D70",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The machine draft is not compilable as-is: it returns `unksp76`, an uninitialized local, and it has a large prologue of stack-array and global-address setup (sp2C..sp58 with osCreateMesgQueue, func_80042118, func_800451AC and osCreateThread). Next step: read the target assembly for the return value and the order of the initial stores, then rewrite the stack-array setup as separate locals before any compile.",
+  "by": "claude-haiku-179",
+  "created_at": 1798053893.054657,
+  "score_before": 8358,
+  "score_after": 8358
+ },
+ {
+  "function": "func_80041D70",
+  "text": "Table as s32 tbl[17] with sequential stores; temp s32 returned as (s16)temp; temp declared before tbl (no change); aggregate initializer for tbl (11102, emits .data); extra tbl[6]=&D_92EEA0 re-store after call (no change, 6362); return (s16)temp + 0*(s16)D_8019A088 (6661, adds sll/sra, wrong).\nBest 6362. Frame 0x80 vs target 0x78; candidate spills &D_92EEA0 to 0x28($sp) and reuses it across the call, target reloads lui/addiu per use. spill_normalization and stack_padding offered no applicable repairs.",
+  "by": "claude-haiku-178",
+  "created_at": 1798058225.324693,
+  "score_before": 8358,
+  "score_after": 6362,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6000b0ad4eb7910517770c2059e7b12572c2497f2b9c0c9e37faa0ad26498f5d"
+ },
+ {
+  "function": "func_80041D70",
+  "text": "Active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul baseline 3272 verified. Restored symbolic native cursor loops (first 1 trip clearing +0xA/+0xC, second 8 trips clearing +0x10/+0x40 lanes, third 2 trips clearing +0x60/+0x70 and +0x7C/+0x8C) score 4970. Adding native config word 6 gives 5709; combined with verified transfer and called initializer signatures gives 4222. BSS clear accesses fit +0..+0x97. Symbolic first ROM interval length is exactly D_80196850's 0x37A0 extent. Config word 0 is 17, and this is the sole native call to 800451AC. Inherited SDK callback and local source still need full audit. All diagnostics only, no candidate or compiler-profile change and no resource contents accessed.",
+  "by": "manual-e6e20b7c45b3415c",
+  "created_at": 1798375220.660085,
+  "score_before": 3287,
+  "score_after": 3287
+ },
+ {
+  "function": "func_80041D70",
+  "text": "Source-only ABI correction: matched transfer helper 80042118 is void(u8 *, u8 *, u32), and its result is unused. Pinned IDO5.3 O2 MIPS1 baseline and corrected source both score 3272 with all 143 linked rows and code identical. Native source/destination/length remain 0x92B700, 0x80196850, 0x37A0. Existing initializer, SDK callback and object-domain gaps remain. Compile and comparison only; no device operation.",
+  "by": "manual-fde4b02fc0b14ecb",
+  "created_at": 1798534471.303824,
+  "score_before": 3272,
+  "score_after": 3272,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6000b0ad4eb7910517770c2059e7b12572c2497f2b9c0c9e37faa0ad26498f5d"
+ },
+ {
+  "function": "func_80041D70",
+  "text": "Source fidelity: matched 80042118 has void(u8*,u8*,u32) signature; existing caller discarded the result. Native addresses and 0x37A0 length retained. Fresh pinned compilation and full 143 linked rows/code identical at score3272. Existing initialization, SDK callback and object-domain gaps remain. Compile/compare only; no device operation.\n(The best attempt is now C that does what the game does, score 3272: the lower-scoring C before it doesn't.)",
+  "by": "manual-4b8784be250c483c",
+  "created_at": 1798534845.75951,
+  "score_before": 3272,
+  "score_after": 3272,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6000b0ad4eb7910517770c2059e7b12572c2497f2b9c0c9e37faa0ad26498f5d"
  }
 ]

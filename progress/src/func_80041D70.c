@@ -1,12 +1,33 @@
-/* its saved C fitted to the target by autopilot */
 void func_800454BC(s32, s32);
 void func_80045D18(s32, s32);
 void osCreateMesgQueue(void *, s32, s32);
 void func_80042118(u8 *, u8 *, u32);
-s32 func_800421E4(s32);
+s32 func_800421E4(s16);
 s32 func_800451AC(s32 *);
 s32 osCreateThread(void *, s32, void *, s32, void *, s32);
 s32 osStartThread(void *);
+
+typedef struct {
+    u8 pad0[0x1C];
+} Sub1C;
+
+typedef struct {
+    u8 pad0[2];
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    s16 unk8;
+    s16 unkA[1];
+    s32 unkC[1];
+    s32 unk10[8];
+    s32 pad30[4];
+    s32 unk40[8];
+    s16 unk60;
+    u8 pad62[0xE];
+    s32 unk70;
+    u8 pad74[8];
+} AudioState;
+
 extern s32 D_80095218;
 extern s32 D_800952E0;
 extern s32 D_800953A8;
@@ -21,10 +42,7 @@ extern s32 D_801675B8;
 extern s32 D_801675D0;
 extern s32 D_801675D8;
 extern s32 D_80196850;
-extern s32 D_80199FF0;
-extern s32 D_80199FF4;
-extern s32 D_80199FF0;
-extern s32 D_8019A028;
+extern AudioState D_80199FF0;
 extern s16 D_8019A088;
 extern s16 D_8019A08A;
 extern s32 D_92B700;
@@ -32,21 +50,20 @@ extern s32 D_92EEA0;
 extern s32 func_80041FA4;
 
 s16 func_80041D70(void) {
-    s32 tbl[17];
     s32 temp;
-    s16 *p16;
-    s32 *p32;
+    s32 i;
+    s32 tbl[17];
 
     osCreateMesgQueue(&D_80167580, (s32) &D_80167598, 8);
     osCreateMesgQueue(&D_801675B8, (s32) &D_801675D0, 1);
-    func_80042118((u8 *)&D_92B700, (u8 *)&D_80196850, (u32)((s32) &D_92EEA0 - (s32) &D_92B700));
+    func_80042118((u8 *)&D_92B700, (u8 *)&D_80196850, (u32)((u8 *)&D_92EEA0 - (u8 *)&D_92B700));
     tbl[0] = 0x11;
     tbl[1] = (s32) &D_800DB250;
     tbl[2] = 0x65;
     tbl[3] = (s32) &D_801675D8;
     tbl[4] = 0x29EB4;
     tbl[5] = (s32) &D_80196850;
-
+    tbl[6] = (s32) &D_92EEA0;
     tbl[7] = (s32) &D_80095530;
     tbl[8] = (s32) &D_80095580;
     tbl[9] = (s32) &D_80095218;
@@ -61,29 +78,26 @@ s16 func_80041D70(void) {
     D_8019A088 = 0;
     D_8019A08A = 0;
 
-*(short *) ((char *) &D_80199FF0 + 0x2) = 0;
-*(short *) ((char *) &D_80199FF0 + 0x4) = 1;
-*(short *) ((char *) &D_80199FF0 + 0x6) = 8;
-*(short *) ((char *) &D_80199FF0 + 0x8) = 2;
+    D_80199FF0.unk2 = 0;
+    D_80199FF0.unk4 = 1;
+    D_80199FF0.unk6 = 8;
+    D_80199FF0.unk8 = 2;
 
-    do {
+    for (i = 0; i < 1; i++) {
+        D_80199FF0.unkA[i] = 0;
+        D_80199FF0.unkC[i] = 0;
+    }
 
-        p16[5] = 0;
-        p16 += 1;
+    for (i = 0; i < 8; i++) {
+        D_80199FF0.unk10[i] = 0;
+        D_80199FF0.unk40[i] = 0;
+    }
 
-    } while ((u32) p32 < (u32) &D_80199FF4);
+    for (i = 0; i < 2; i++) {
+        *(s16 *)((u8 *)&D_80199FF0 + 0x60 + i * 0x1C) = 0;
+        *(s32 *)((u8 *)&D_80199FF0 + 0x70 + i * 0x1C) = 0;
+    }
 
-    do {
-        p32 += 1;
-        p32[3] = 0;
-        p32[15] = 0;
-    } while ((u32) p32 < (u32) &D_80199FF0);
-
-    do {
-
-
-
-    } while ((u32) p16 != (u32) &D_8019A028);
     func_800454BC(2, 0x7FFF);
     func_800454BC(1, 0x7FFF);
     func_80045D18((s32) &D_800953A8, (s32) &D_800953F8);
