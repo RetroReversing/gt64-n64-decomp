@@ -12,4 +12,8 @@ The game file hasn't been scanned yet. Scan it in ROM Explorer and the formats f
 
 The game's own code for collision, and why each function is listed. A reason is a lead, not proof of what the function does.
 
-No function is known to be about collision yet. One is listed here once its name, folder or description says so.
+| Address | Function | What it does | Why it's here | Based on |
+| --- | --- | --- | --- | --- |
+| `0x80029474` | [checkEventTimerCollisions](../progress/src/checkEventTimerCollisions.c "[[checkEventTimerCollisions]]") |  | Its name | Matched C |
+| `0x8003A6D8` | `segmentsIntersectXZ` |  | Its name | Not matched yet |
+| `0x8003B360` | [resolveCarCollision](../progress/src/resolveCarCollision.c "[[resolveCarCollision]]") | Two cars touch at contactAngleDeg: each one loses speed to the other, the impulse is pushed back into both, and carA leans away from the hit. | Its name | Matched C |
