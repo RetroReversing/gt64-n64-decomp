@@ -45,10 +45,10 @@ typedef struct {
     f64 f3B8;
 } Car;
 
-void func_8002E0A0(f64, f64, f64, f64);
+void setEventTimerPointByHeading(f64, f64, f64, f64);
 f64 wrapAngle360(f64);
 f64 updateRumbleState(f64, u16);
-void func_8003837C(Car *, s16);
+void setWheelMaskFlagsIfFast(Car *, s16);
 void updateWobbleOutputs(Car *, s16, f32);
 void updateCameraOrbit(f64, f64);
 void nudgeCameraAwayFromWalls(f64, f64);
@@ -124,54 +124,54 @@ void func_80039AA4(Car *arg0) {
         case 3:
             t = (f64)sp40 * D_800ABAB0;
             updateCameraOrbit(sp44, t < 0.0f ? -t : t);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             sp3C = 90.0f;
             break;
         case 12:
             t = (f64)sp40 * D_800ABAB8;
             nudgeCameraAwayFromWalls(sp44, t < 0.0f ? -t : t);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             sp3C = 90.0f;
             break;
         case 11:
             sp3C = findClearCameraHeading(sp44, D_800ABAC0, 0, 1);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 1:
             sp3C = findClearCameraHeading(sp44, D_800ABAC8, 0, 1);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 9:
             sp3C = findClearCameraHeading(sp44, D_800ABAD0, 0, 1);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 13:
             sp3C = findClearCameraHeadingBehind(sp44, D_800ABAD8, 3, 2);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 8:
             sp3C = findClearCameraHeadingBehind(sp44, D_800ABAE0, 3, 2);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 7:
             sp3C = findClearCameraHeading(sp44, D_800ABAE8, 1, 0);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 2:
             sp3C = findClearCameraHeading(sp44, D_800ABAF0, 1, 0);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 6:
             sp3C = findClearCameraHeading(sp44, D_800ABAF8, 1, 0);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 14:
             sp3C = findClearCameraHeadingBehind(sp44, D_800ABB00, 2, 3);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 4:
             sp3C = findClearCameraHeadingBehind(sp44, D_800ABB08, 2, 3);
-            func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
+            setEventTimerPointByHeading(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             break;
         case 5:
         case 10:
@@ -180,7 +180,7 @@ void func_80039AA4(Car *arg0) {
             break;
         }
         updateWobbleOutputs(arg0, mask, sp3C);
-        func_8003837C(arg0, mask);
+        setWheelMaskFlagsIfFast(arg0, mask);
         gEventTimer->f120 += gEventTimer->f40 - D_80165318;
         gEventTimer->f130 += gEventTimer->f50 - D_80165368;
     }

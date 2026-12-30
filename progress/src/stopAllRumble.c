@@ -1,22 +1,22 @@
 s32 setRumbleMotor();
 extern char gRumbleStatus[];
 
-void stopAllRumble(void) {
+/* Stops the rumble motor on every controller slot that is currently running a pattern, clearing its state first. */ void stopAllRumble(void) {
     s32 temp_t9;
-    s32 var_s0;
-    void *temp_v0;
+    s32 slot;
+    void *rumbleStatus;
 
-    for (var_s0 = 0; ; ) {
-        temp_v0 = gRumbleStatus + (var_s0 * 0x18);
-        if (((u32) *(u32 *)temp_v0 >> 0x1C) != 0) {
-            *((s8 *)temp_v0 + 1) = 0;
-            *((s8 *)temp_v0 + 2) = 0;
-            setRumbleMotor(0, var_s0);
+    for (slot = 0; ; ) {
+        rumbleStatus = gRumbleStatus + (slot * 0x18);
+        if (((u32) *(u32 *)rumbleStatus >> 0x1C) != 0) {
+            *((s8 *)rumbleStatus + 1) = 0;
+            *((s8 *)rumbleStatus + 2) = 0;
+            setRumbleMotor(0, slot);
         }
-        var_s0 = var_s0 + 1;
-        temp_t9 = var_s0 & 0xFFFF;
-        var_s0 = temp_t9;
-        temp_t9 = var_s0;
+        slot = slot + 1;
+        temp_t9 = slot & 0xFFFF;
+        slot = temp_t9;
+        temp_t9 = slot;
         if (temp_t9 >= 4) break;
     }
 }

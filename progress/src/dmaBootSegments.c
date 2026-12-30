@@ -7,7 +7,7 @@ typedef struct {
 extern s32 D_80110054[];
 extern Rec_D_8006662C D_8006662C[];
 extern s32 D_8006669C;
-extern u8 D_800E8839;
+extern u8 eventRegionCode;
 extern s32 D_847AB0;
 extern s32 D_855BF0;
 extern s32 D_857470;
@@ -18,7 +18,7 @@ extern s32 D_864090;
 /* DMAs the boot segments (gfx segments 2-4 unless the region byte is 0x31), then the 14 table segments, recording each destination. */ void dmaBootSegments(s32 arg0) {
     s32 i;
 
-    if (D_800E8839 != 0x31) {
+    if (eventRegionCode != 0x31) {
         registerGfxSeg(2, arg0); arg0 = dmaRomChunk(&D_847AB0, arg0, (s32) &D_855BF0 - (s32) &D_847AB0);
         registerGfxSeg(3, arg0); arg0 = dmaRomChunk(&D_857470, arg0, (s32) &D_85DAE0 - (s32) &D_857470);
         registerGfxSeg(4, arg0); arg0 = dmaRomChunk(&D_85ED20, arg0, (s32) &D_864090 - (s32) &D_85ED20);

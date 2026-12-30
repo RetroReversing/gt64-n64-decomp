@@ -37,11 +37,11 @@ typedef struct State {
 } State;
 
 extern State *gEventTimer;
-extern Child *gTimerTarget;
-void func_801BF638(u16, E *);
+extern Child *eventTimerTarget;
+void drawEventTextEntries(u16, E *);
 void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
-void func_801BF59C(void);
+void tickEventStepCountdown(void);
 void eventTimerFree(void);
 
 /* Counts the event step down for the current child (kind 6 uses its limit instead). At
@@ -49,20 +49,20 @@ void eventTimerFree(void);
 void updateEventStepCountdown(void) {
     Details *details;
     s32 stepValue;
-    gTimerTarget = gEventTimer->child;
-    details = &gTimerTarget->details;
+    eventTimerTarget = gEventTimer->child;
+    details = &eventTimerTarget->details;
     if (details->kind == 6) stepValue = details->limit;
     else stepValue = gEventTimer->step - 5;
     if (stepValue <= 0) {
         gEventTimer->timer = 0x2ee0;
         stepValue = 0;
         if (details->kind == 6) gEventTimer->next = eventTimerFree;
-        else gEventTimer->next = func_801BF59C;
+        else gEventTimer->next = tickEventStepCountdown;
     }
     gEventTimer->step = stepValue;
     if (details->meta->flags & 2) details->value = stepValue;
     stepValue = details->value;
-    func_801BF638((u16)stepValue, details->meta->data);
+    drawEventTextEntries((u16)stepValue, details->meta->data);
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();
 }

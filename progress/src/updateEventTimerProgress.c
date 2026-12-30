@@ -21,7 +21,7 @@ typedef struct HudState {
 } HudState;
 
 extern HudState *gEventTimer;
-extern HudState *gTimerTarget;
+extern HudState *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern u32 carTimes;
@@ -43,7 +43,7 @@ void func_800188D4(void);
     u32 *times;
     u32 bestTime;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     row = updateLapCounter(1);
     if (row >= 0) {
         times = &gEventTimer->times[row & 0x1F];
@@ -58,7 +58,7 @@ void func_800188D4(void);
     if ((gRaceLapCount >= 0) && (gEventTimer->progress >= gRaceLapCount)) {
         s32 index;
 
-        (gTimerTarget->child)->finished |= gEventTimer->index;
+        (eventTimerTarget->child)->finished |= gEventTimer->index;
         gTimerCompletedMask &= ~gEventTimer->index;
         gEventTimer->timer = 60000;
         gEventTimer->heading = 180.0f;

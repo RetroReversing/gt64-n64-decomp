@@ -7,29 +7,29 @@ extern M2C_UNK D_8008F6F4;
 extern u16 D_8008F716;
 extern u16 D_8008F726;
 extern u8 *gEventTimer;
-extern void *gTimerTarget;
-extern u16 D_800E8868;
+extern void *eventTimerTarget;
+extern u16 gRankLookupResult;
 extern u16 D_800E886E;
 extern M2C_UNK trackEventCheckpoint;
 extern M2C_UNK eventTimerInitNaviSign;
 
 /* Sets up the CAR NAVI event timer phase: copies the target racer's position and speed, picks the checkpoint table for the current track, resets the navi counters, and registers the navi update callback. */ void eventTimerSetupCarNavi(void) {
     sprintf(gEventTimer + 0x26, "CAR NAVI");
-    gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
-    M2C_FIELD(gEventTimer, u16 *, 0x22) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x22);
-    M2C_FIELD(gEventTimer, f64 *, 0x48) = (f64) (M2C_FIELD(gTimerTarget, f32 *, 0x12C) + ((f64) M2C_FIELD(gTimerTarget, f32 *, 0x124) * 96.0));
+    eventTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
+    M2C_FIELD(gEventTimer, u16 *, 0x22) = (u16) M2C_FIELD(eventTimerTarget, u16 *, 0x22);
+    M2C_FIELD(gEventTimer, f64 *, 0x48) = (f64) (M2C_FIELD(eventTimerTarget, f32 *, 0x12C) + ((f64) M2C_FIELD(eventTimerTarget, f32 *, 0x124) * 96.0));
     if (D_800E886E != 0x1234) {
-        M2C_FIELD(gEventTimer, s32 *, 0x120) = (s32) *((M2C_UNK *)((s8 *)&D_8008F6D4 + (D_800E8868 * 4)));
-        M2C_FIELD(gEventTimer, u16 *, 0x128) = (u16) (*((u16 *)((s8 *)&D_8008F716 + (D_800E8868 * 2))) - 1);
+        M2C_FIELD(gEventTimer, s32 *, 0x120) = (s32) *((M2C_UNK *)((s8 *)&D_8008F6D4 + (gRankLookupResult * 4)));
+        M2C_FIELD(gEventTimer, u16 *, 0x128) = (u16) (*((u16 *)((s8 *)&D_8008F716 + (gRankLookupResult * 2))) - 1);
     } else {
-        M2C_FIELD(gEventTimer, s32 *, 0x120) = (s32) *((M2C_UNK *)((s8 *)&D_8008F6F4 + (D_800E8868 * 4)));
-        M2C_FIELD(gEventTimer, u16 *, 0x128) = (u16) (*((u16 *)((s8 *)&D_8008F726 + (D_800E8868 * 2))) - 1);
+        M2C_FIELD(gEventTimer, s32 *, 0x120) = (s32) *((M2C_UNK *)((s8 *)&D_8008F6F4 + (gRankLookupResult * 4)));
+        M2C_FIELD(gEventTimer, u16 *, 0x128) = (u16) (*((u16 *)((s8 *)&D_8008F726 + (gRankLookupResult * 2))) - 1);
     }
     M2C_FIELD(gEventTimer, s16 *, 0x124) = 0;
     M2C_FIELD(gEventTimer, u16 *, 0x126) = (u16) M2C_FIELD(gEventTimer, u16 *, 0x128);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0;
-    M2C_FIELD(gEventTimer, s16 *, 0x12A) = (s16) M2C_FIELD(gTimerTarget, s16 *, 0x15A);
+    M2C_FIELD(gEventTimer, s16 *, 0x12A) = (s16) M2C_FIELD(eventTimerTarget, s16 *, 0x15A);
     M2C_FIELD(gEventTimer, s16 *, 0x12C) = 0;
-    eventTimerAdd(&eventTimerInitNaviSign, 0x1421, 1, &gTimerTarget);
+    eventTimerAdd(&eventTimerInitNaviSign, 0x1421, 1, &eventTimerTarget);
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &trackEventCheckpoint;
 }

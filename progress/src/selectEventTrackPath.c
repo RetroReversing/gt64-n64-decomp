@@ -1,0 +1,18 @@
+extern void loadEventTrackSettings(void);
+extern s32 D_80091A48;
+extern s32 D_80091A54;
+extern s32 eventTrackPaths;
+extern s16 D_8015FC3A;
+extern f32 eventTrackScaleA;
+extern f32 eventTrackScaleB;
+extern s32 gTrackPath;
+
+/* Selects the track at trackIndex: sets gTrackPath from eventTrackPaths, loads the track settings, and sets the two scale values for the current scale index. */ void selectEventTrackPath(s32 trackIndex) {
+    s32 scaleOffset;
+
+    gTrackPath = *((s32 *)((s8 *)&eventTrackPaths + (trackIndex * 4)));
+    loadEventTrackSettings();
+    scaleOffset = D_8015FC3A * 4;
+    eventTrackScaleA = *((f32 *)((s8 *)&D_80091A48 + scaleOffset));
+    eventTrackScaleB = *((f32 *)((s8 *)&D_80091A54 + scaleOffset));
+}

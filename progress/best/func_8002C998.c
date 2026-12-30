@@ -17,7 +17,7 @@ typedef struct Entry {
     f32 horizontal;
     f32 horizontalOutput;
     f32 rate;
-    f32 speed;
+    volatile f32 speed;
     f32 verticalOutput;
     f32 vertical;
     f32 reciprocal;
@@ -47,12 +47,12 @@ extern u8 D_80092300[];
 extern Owner *gEventTimer;
 extern s32 D_800E8830;
 extern s16 gEventType;
-extern u16 D_800E8868;
+extern u16 gRankLookupResult;
 extern s16 gEventLapCount;
 extern s16 D_8015FC3A;
 extern s16 D_8015FC78[];
 extern u16 gEventPhase;
-extern f32 D_80162704;
+extern f32 eventTrackScaleA;
 extern Entry gTimerPathEntries[];
 
 void func_8002C998(s32 index) {
@@ -63,10 +63,8 @@ void func_8002C998(s32 index) {
     f32 factor;
     f32 scale;
     f32 displacement;
-    f64 reciprocal;
 
-    entry->flags = 0;
-    entry->active = 0;
+    entry->active = entry->flags = 0;
     entry->state = 0;
     entry->from = 0;
     entry->to = 0;
@@ -74,23 +72,25 @@ void func_8002C998(s32 index) {
     entry->rate = 0.0f;
     entry->threshold = 0.0;
     typeIndex = D_8008EC10[type];
-    scale = D_80162704;
-    entry->speed = D_800919C0[typeIndex] * scale;
-    entry->vertical = D_80091A10[typeIndex] * scale;
+    displacement = eventTrackScaleA;
+    entry->speed = D_800919C0[typeIndex] * displacement;
+    entry->vertical = D_80091A10[typeIndex] * displacement;
     displacement = (f32)((f64)entry->speed - 200.0);
-    reciprocal = 90.0 / (f64)displacement;
-    entry->reciprocal = (f32)reciprocal;
+    entry->reciprocal = (f32)(90.0 / (f64)displacement);
     entry->ratio = unity;
     if (gEventType == 1) {
-        factor = unity * D_80091A28[D_8015FC78[index]];
+        s16 temp;
+        temp = D_8015FC78[index];
+        factor = unity * D_80091A28[temp];
         entry->factor = factor;
     }
  else {
-        factor = unity + (f32)((f64)rollEventSlotValue(0) * 0.001);
+        factor = unity;
+        factor += (f32)((f64)rollEventSlotValue(0) * 0.001);
         entry->factor = factor;
     }
     displacement = D_800919D4[gEventTimer->type] * factor;
-    scale = D_80162704;
+    scale = eventTrackScaleA;
     entry->option = 0;
     entry->ready = 1;
     entry->horizontal = displacement * scale;
@@ -105,7 +105,7 @@ void func_8002C998(s32 index) {
     }
     if (gEventLapCount == 0x18) {
         u32 random = guRandom() + (u32)D_800E8830;
-        entry->option = D_80092300[D_8015FC3A * 64 + D_800E8868 * 8 + (s32)(random & 7U)];
+        entry->option = D_80092300[D_8015FC3A * 64 + gRankLookupResult * 8 + (s32)(random & 7U)];
     }
     entry->counter = 0;
     entry->verticalOutput = entry->vertical * factor;

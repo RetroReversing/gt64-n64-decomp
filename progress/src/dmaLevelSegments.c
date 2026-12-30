@@ -3,7 +3,7 @@ extern s32 registerGfxSeg(s32, s32);
 extern u16 D_80066604[];
 extern u32 D_80066624[];
 extern u32 D_8006669C[];
-extern u8 D_800E8839;
+extern u8 eventRegionCode;
 extern u16 gEventSlotIds[];
 extern s32 D_80110050[];
 extern s32 D_80110090[];
@@ -32,7 +32,7 @@ extern s32 D_865430;
     s32 segId;
 
     registerGfxSeg(1, level); cursor = dmaRomChunk((s32)&D_008339D0, level, (s32)&D_847AB0 - (s32)&D_008339D0);
-    if (D_800E8839 != 0x31) {
+    if (eventRegionCode != 0x31) {
         for (i = 0; i < segCount; i++) {
             segId = gEventSlotIds[i];
             if (D_80066604[segId] == 1) {

@@ -32,18 +32,18 @@ typedef struct EventTimer {
 } EventTimer;
 
 extern EventTimer *gEventTimer;
-extern TimerTarget *gTimerTarget;
+extern TimerTarget *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void resetEventTimerToTrackPoint(u8);
 void recordEventTimerEntry(u16);
 
 /* Keeps the event timer on its target's track point. If the target's track index changed, the timer resets to the new point; while the index is positive, it advances its sprite and records an entry. */
 void eventTimerStepToTarget(void) {
-    gTimerTarget = gEventTimer->target;
-    if (gTimerTarget->trackIndex != gEventTimer->trackIndex) {
+    eventTimerTarget = gEventTimer->target;
+    if (eventTimerTarget->trackIndex != gEventTimer->trackIndex) {
         gEventTimer->unk76 = gEventTimer->unk76;
         gEventTimer->stateFlags |= 0x80;
-        gEventTimer->trackIndex = gTimerTarget->trackIndex;
+        gEventTimer->trackIndex = eventTimerTarget->trackIndex;
         resetEventTimerToTrackPoint(gEventTimer->resetFlags);
     }
     if (gEventTimer->trackIndex > 0) {

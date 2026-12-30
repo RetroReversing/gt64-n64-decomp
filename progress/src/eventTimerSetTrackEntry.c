@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000DA40();                            /* extern */
+M2C_UNK updateEventTimerMatrix();                            /* extern */
 extern void *gEventTimer;
 
 /* Copies the track entry's 12-bit id and flag nibble into the event timer; when animated, also sets up the frame range and counters. */ void eventTimerSetTrackEntry(void *entry, u8 isAnimated) {
@@ -35,5 +35,5 @@ extern void *gEventTimer;
     M2C_FIELD(gEventTimer, s16 *, 0x9E) = 0;
     M2C_FIELD(gEventTimer, s32 *, 0xA0) = -1;
     M2C_FIELD(gEventTimer, s32 *, 0xA4) = (s32) M2C_FIELD(M2C_FIELD(entry, M2C_UNK **, 4), s32 *, 8);
-    func_8000DA40();
+    updateEventTimerMatrix();
 }

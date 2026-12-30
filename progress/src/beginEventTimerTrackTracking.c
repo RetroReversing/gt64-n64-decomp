@@ -1,23 +1,23 @@
 extern u8 *gEventTimer;
 extern u8 *D_8015FD58;
-extern s32 gTimerTarget;
+extern s32 eventTimerTarget;
 extern u16 gLeaderSlot;
 extern void func_8001EB28(void);
-s16 func_80020140(s16 *, f64, f64);
-void func_80025968(s32);
+s16 findNearestTrackNode(s16 *, f64, f64);
+void retainTrackSegmentGroup(s32);
 void updateTargetByKind(void *);
 
 /* Starts tracking the event timer's target: sets up its track, initial position and timer values, then switches to the tracking update. */
 void beginEventTimerTrackTracking(void) {
     u8 *track;
 
-    gTimerTarget = *(s32 *)(gEventTimer + 0xC);
+    eventTimerTarget = *(s32 *)(gEventTimer + 0xC);
     track = D_8015FD58;
     *(u8 **)(gEventTimer + 0x120) = track;
 
     updateTargetByKind(track);
-    *(s16 *)(track + 0x54) = func_80020140((s16 *)(gEventTimer + 0x134), *(f64 *)(track + 0x8), *(f64 *)(track + 0x18));
-    func_80025968(*(s16 *)(track + 0x54));
+    *(s16 *)(track + 0x54) = findNearestTrackNode((s16 *)(gEventTimer + 0x134), *(f64 *)(track + 0x8), *(f64 *)(track + 0x18));
+    retainTrackSegmentGroup(*(s16 *)(track + 0x54));
     *(s16 *)(gEventTimer + 0x15C) = *(s16 *)(track + 0x54);
     gLeaderSlot = 0xFFFF;
     *(int *)((char *)(*(int *)((char *)&gEventTimer + 0x0)) + 0x1c) = 0xC350;

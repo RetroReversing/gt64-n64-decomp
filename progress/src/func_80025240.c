@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK **gEventTimer;
 extern s16 gFadeMode;
-extern M2C_UNK func_8002526C;
+extern M2C_UNK setEventTimerExitPhase;
 
 void func_80025240(void) {
     if (gFadeMode == -4) {
-        *gEventTimer = &func_8002526C;
+        *gEventTimer = &setEventTimerExitPhase;
     }
 }

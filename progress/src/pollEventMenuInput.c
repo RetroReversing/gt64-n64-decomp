@@ -1,12 +1,13 @@
 extern u16 padButtonsPressed[];
 void sfxStart(s32, s32, s32);
 
-s32 pollEventMenuInput(s32 arg0) {
-    if (padButtonsPressed[arg0] & 0x8000) {
+/* Checks the event menu controller port for a press this frame: A confirms (returns 1), B cancels (returns -1), and nothing returns 0. */
+s32 pollEventMenuInput(s32 port) {
+    if (padButtonsPressed[port] & 0x8000) {
         sfxStart(4, 1, 0x80);
         return 1;
     }
-    if (padButtonsPressed[arg0] & 0x4000) {
+    if (padButtonsPressed[port] & 0x4000) {
         sfxStart(4, 0, 0x80);
         return -1;
     }

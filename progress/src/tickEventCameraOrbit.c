@@ -34,7 +34,7 @@ extern f64 D_800AAC68;
 extern f64 D_800AAC70;
 extern f64 D_800AAC78;
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern u8 gEventFlagMask;
 
@@ -46,7 +46,7 @@ extern u8 gEventFlagMask;
     f32 height;
 
     if (M2C_FIELD(gEventTimer, s16 *, 0x170) >= 0) {
-        gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
+        eventTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
         cfg = M2C_FIELD(gEventTimer, M2C_UNK **, 0x120);
         M2C_FIELD(gEventTimer, s16 *, 0x16E) = (s16) (M2C_FIELD(gEventTimer, s16 *, 0x16E) - 0x14D);
         switch (M2C_FIELD(gEventTimer, s16 *, 0x170)) {                          /* irregular */
@@ -91,24 +91,24 @@ extern u8 gEventFlagMask;
                 }
             break;
         }
-        orbitAngle = M2C_FIELD(gTimerTarget, f32 *, 0x64) + M2C_FIELD(gEventTimer, f32 *, 0x164);
+        orbitAngle = M2C_FIELD(eventTimerTarget, f32 *, 0x64) + M2C_FIELD(gEventTimer, f32 *, 0x164);
         if ((f64) orbitAngle >= 360.0) {
             orbitAngle = (f32) ((f64) orbitAngle - 360.0);
         }
         orbitAngle = (f32) ((f64) (orbitAngle / 180.0f) * 3.141592653589793);
-        M2C_FIELD(cfg, f64 *, 0x8) = (M2C_FIELD(gTimerTarget, f64 *, 0x40) - (f64) (sinRadians(orbitAngle) * (f32) (M2C_FIELD(gEventTimer, s16 *, 0x16C) + 0x145)));
-        M2C_FIELD(cfg, f64 *, 0x18) = (f64) (M2C_FIELD(gTimerTarget, f64 *, 0x50) - (f64) (cosRadians(orbitAngle) * (f32) (M2C_FIELD(gEventTimer, s16 *, 0x16C) + 0x145)));
+        M2C_FIELD(cfg, f64 *, 0x8) = (M2C_FIELD(eventTimerTarget, f64 *, 0x40) - (f64) (sinRadians(orbitAngle) * (f32) (M2C_FIELD(gEventTimer, s16 *, 0x16C) + 0x145)));
+        M2C_FIELD(cfg, f64 *, 0x18) = (f64) (M2C_FIELD(eventTimerTarget, f64 *, 0x50) - (f64) (cosRadians(orbitAngle) * (f32) (M2C_FIELD(gEventTimer, s16 *, 0x16C) + 0x145)));
         M2C_FIELD(cfg, f64 *, 0x10) = (f64) ((f64) M2C_FIELD(gEventTimer, f32 *, 0x168) + 112.231802);
-        M2C_FIELD(cfg, f64 *, 0x20) = M2C_FIELD(gTimerTarget, f64 *, 0x40);
-        M2C_FIELD(cfg, f64 *, 0x30) = (f64) M2C_FIELD(gTimerTarget, f64 *, 0x50);
+        M2C_FIELD(cfg, f64 *, 0x20) = M2C_FIELD(eventTimerTarget, f64 *, 0x40);
+        M2C_FIELD(cfg, f64 *, 0x30) = (f64) M2C_FIELD(eventTimerTarget, f64 *, 0x50);
         M2C_FIELD(cfg, f64 *, 0x28) = (f64) (M2C_FIELD(gEventTimer, f32 *, 0x168) + 106.0f);
 
         nearestIdx = findNearestTrackPoint(cfg);
         updateTrackNeighbors(nearestIdx, M2C_FIELD(gEventTimer, s16 *, 0x15C));
         M2C_FIELD(gEventTimer, s16 *, 0x15C) = (s16) nearestIdx;
-        M2C_FIELD(cfg, u16 *, 0x56) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
+        M2C_FIELD(cfg, u16 *, 0x56) = (u16) M2C_FIELD(eventTimerTarget, u16 *, 0x16A);
         M2C_FIELD(gEventTimer, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(buildCameraOutput(cfg), f32 *, 0xF0) + 90.0);
-        M2C_FIELD(gTimerTarget, M2C_UNK **, 0x108) = findTargetTrackEntry();
+        M2C_FIELD(eventTimerTarget, M2C_UNK **, 0x108) = findTargetTrackEntry();
         return;
     }
     updateEventCamera();

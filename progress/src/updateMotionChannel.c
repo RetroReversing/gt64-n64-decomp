@@ -1,0 +1,37 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+struct MotionState;
+void stepMotionValue(struct MotionState *);
+f64 updateMotionForwardSpeed(void *, void *, f64);
+f64 func_800305D4(void *, void *, f64);
+f64 func_80036CA4(f64, f64, s32, s32, f64);
+extern f64 D_800AB630;
+
+/* Advances one motion channel by a frame: resets its timer at the limit, computes the motion step from the axis state, runs the physics update, then the output step. */ void updateMotionChannel(u8 *channel) {
+    void *axis;
+    register f64 motion;
+
+    axis = channel + 0xB0;
+    if (D_800AB630 <= M2C_FIELD(channel, f64 *, 0x100)) {
+        M2C_FIELD(channel, f64 *, 0x180) = 0.0;
+    }
+    motion = func_80036CA4(M2C_FIELD(channel, f64 *, 0x180), M2C_FIELD(axis, f64 *, 0x50), (s32) M2C_FIELD(channel, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(channel, M2C_UNK **, 0), u16 *, 0x10), M2C_FIELD(axis, f64 *, 0x60));
+    motion = func_800305D4(channel, axis, motion);
+    updateMotionForwardSpeed(channel, channel + 8, motion);
+    stepMotionValue((struct MotionState *)channel);
+}

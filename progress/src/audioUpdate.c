@@ -43,9 +43,9 @@ extern void updateVoiceVolumeAndPan(Rec *, s32, s16);
 extern void audioUpdateVoicePitch(Rec *, s32);
 extern void updateChannelEnvelope(Rec *);
 extern void func_80046B78(Rec *);
-extern void func_80046BC8(Rec *);
-extern void func_80046C60(Rec *);
-extern void func_80046D28(Rec *);
+extern void updateAudioSineLfo(Rec *);
+extern void audioAdvanceRunStream(Rec *);
+extern void audioAdvanceRleStream(Rec *);
 
 /* Advances every active audio channel by one tick and returns the tick length in microseconds. */ s32 audioUpdate(s32 arg0) {
     s32 voiceIdx;
@@ -69,10 +69,10 @@ extern void func_80046D28(Rec *);
                 continue;
             }
             if (channel->m60 != 0) {
-                func_80046C60(channel);
+                audioAdvanceRunStream(channel);
             }
             if (channel->m68 != 0) {
-                func_80046D28(channel);
+                audioAdvanceRleStream(channel);
             }
             if (channel->m18 != -1) {
                 channel->m18--;
@@ -86,7 +86,7 @@ extern void func_80046D28(Rec *);
             }
             if (channel->mE4 != 0) {
                 updateChannelEnvelope(channel);
-                func_80046BC8(channel);
+                updateAudioSineLfo(channel);
                 func_80046B78(channel);
                 audioUpdateVoicePitch(channel, voiceIdx);
                 updateVoiceVolumeAndPan(channel, voiceIdx, 0);

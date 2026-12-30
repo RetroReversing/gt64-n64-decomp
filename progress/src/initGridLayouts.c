@@ -49,7 +49,7 @@ extern u32 gFadeColorG;
 extern u32 gFadeColorB;
 extern u32 gFadeAlpha;
 extern s16 fadeState;
-extern s16 D_8015FC26;
+extern s16 gFadeChunkIndex;
 
 /* Fills the two grid layout tables: the first 5x7 block of geometry, the fade defaults, then a 7x5 block of geometry and render records taken from the grid input list. */ void initGridLayouts(void) {
     Geom *geom;
@@ -90,7 +90,7 @@ extern s16 D_8015FC26;
     gFadeColorR = gFadeColorG = gFadeColorB = 0xFF;
     gFadeAlpha = 0xFF;
     fadeState = 0;
-    D_8015FC26 = 0xFF;
+    gFadeChunkIndex = 0xFF;
 
     geom = gGridGeomB;
     render = gGridRenders;

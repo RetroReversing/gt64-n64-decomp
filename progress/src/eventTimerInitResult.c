@@ -21,7 +21,7 @@ typedef struct ResultState {
 } ResultState;
 
 extern ResultState *gEventTimer;
-extern ResultChild *gTimerTarget;
+extern ResultChild *eventTimerTarget;
 extern s16 gEventType;
 extern u16 gEventSubtype;
 extern u8 D_8015FDF8[][128];
@@ -36,8 +36,8 @@ void func_8001D8B0(void);
 /* Resets the event result state from the child entry, then picks the result text and next state by event type. */ void eventTimerInitResult(void) {
     s32 index;
 
-    gTimerTarget = gEventTimer->child;
-    gEventTimer->index = gTimerTarget->index;
+    eventTimerTarget = gEventTimer->child;
+    gEventTimer->index = eventTimerTarget->index;
     gEventTimer->start = 0;
     gEventTimer->end = 0;
     gEventTimer->x = 0.0f;
@@ -45,7 +45,7 @@ void func_8001D8B0(void);
     gEventTimer->scale = 1.0f;
     switch (gEventType) {
     case 1:
-        index = gTimerTarget->index - 1;
+        index = eventTimerTarget->index - 1;
         gEventTimer->result = (s8 *) &D_8015FDF8[index];
         if (gEventSubtype == 3) {
             gEventTimer->next = tickEventTimerLapProgress;

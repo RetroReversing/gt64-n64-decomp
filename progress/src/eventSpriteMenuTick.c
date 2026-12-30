@@ -26,8 +26,8 @@ s32 pollEventMenuInput(s32);
 MenuTask *eventTimerAdd(void (*)(void), s32, s32);
 void startEventSpritePhase2(void);
 void startEventSpritePhase(void);
-void func_801AA22C(void);
-void func_801A9EF0(void);
+void eventMenuHandleInput(void);
+void eventTimerCameraTick(void);
 
 /* Per-frame sprite-phase event menu: runs the cursor, and on A starts the sprite phase, on B clears the option flag. */ void eventSpriteMenuTick(void) {
     s32 input;
@@ -41,10 +41,10 @@ void func_801A9EF0(void);
         eventTimerAdd(startEventSpritePhase2, 0x4B91, 1);
         eventTimerAdd(startEventSpritePhase, 0x4B92, 1);
         gEventTimer->active = 1;
-        gEventTimer->update = func_801AA22C;
+        gEventTimer->update = eventMenuHandleInput;
     } else if (input < 0) {
         gEventMenuSel.flags |= 0x20;
         gEventMenuSel.flags &= 0xFFFD;
     }
-    func_801A9EF0();
+    eventTimerCameraTick();
 }

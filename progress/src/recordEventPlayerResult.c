@@ -1,6 +1,6 @@
 s32 func_8003F408(s16);
 s16 sfxStart(s16, s16, s16);
-s32 func_80045AE4(s32, s32);
+s32 setVoiceVolumeByHandle(s32, s32);
 extern s32 D_8019A048;
 extern s16 D_8019A088;
 extern u8 D_8019A08C;
@@ -35,7 +35,7 @@ extern s16 D_8019A092;
                 sfxStart(playerIdx, 0x14, 0x80);
             }
             if (D_8019A048 != 0) {
-                func_80045AE4(D_8019A048, (s16) D_8019A092 / 2);
+                setVoiceVolumeByHandle(D_8019A048, (s16) D_8019A092 / 2);
             }
             D_8019A08E = D_8019A08C = 0;
         }

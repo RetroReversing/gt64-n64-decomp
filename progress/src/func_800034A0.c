@@ -16,13 +16,13 @@ s32 sumActiveSlotIds();                                /* extern */
 extern M2C_UNK **gEventTimer;
 extern u8 D_800EAB18;
 extern M2C_UNK func_800034F8;
-extern M2C_UNK func_80003640;
+extern M2C_UNK startEventTimerHold;
 
 void func_800034A0(void) {
     if (D_800EAB18 != 0) {
         *gEventTimer = &func_800034F8;
     }
     if (sumActiveSlotIds() != 0) {
-        *gEventTimer = &func_80003640;
+        *gEventTimer = &startEventTimerHold;
     }
 }

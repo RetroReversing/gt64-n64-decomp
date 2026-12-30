@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK osSendMesg(M2C_UNK *, s16 *, M2C_UNK);   /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 D_800E892C;
-extern M2C_UNK D_800F1330;
+extern M2C_UNK eventTimerMsgQueue;
 extern M2C_UNK func_800029A0;
 
 void func_80002954(void) {
     D_800E892C = 1;
-    osSendMesg(&D_800F1330, &D_800E892C, 1);
+    osSendMesg(&eventTimerMsgQueue, &D_800E892C, 1);
     *gEventTimer = &func_800029A0;
 }

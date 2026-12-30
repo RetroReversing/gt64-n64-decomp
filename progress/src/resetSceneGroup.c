@@ -58,13 +58,13 @@ typedef struct {
     struct RenderBody *renderBody;
 } SceneGroup;
 
-void func_8003D600(void *);
+void clearSceneGroupState(void *);
 
 /* Resets a scene group to its idle state: clears both record sets, the position table, counters and timers, and drops the render body. */ void resetSceneGroup(SceneGroup *group) {
     s16 index;
 
-    func_8003D600(&group->first);
-    func_8003D600(&group->second);
+    clearSceneGroupState(&group->first);
+    clearSceneGroupState(&group->second);
     group->field178 = 1;
     group->field17A = 1;
     group->field200 = 0;

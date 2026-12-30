@@ -11,18 +11,18 @@ typedef struct {
     u16 selection;
 } SelectionState;
 
-extern SelectionTable *gTimerTarget;
+extern SelectionTable *eventTimerTarget;
 extern SelectionState *gEventTimer;
 void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
 
-void tickEventTimerSelection(void) {
-    u16 *entry;
+/* Per-frame check of the selection table entry: when it differs from the stored selection, stores the new value, updates the display number (selection + 0x8F) and flags the timer, then refreshes the sprite and draw entry. */ void tickEventTimerSelection(void) {
+    u16 *tableEntry;
 
-    gTimerTarget = gEventTimer->table;
-    entry = (u16 *)(gEventTimer->table_index * 2 + (u8 *)gTimerTarget + 0x120);
-    if (gEventTimer->selection != *entry) {
-        gEventTimer->selection = *entry;
+    eventTimerTarget = gEventTimer->table;
+    tableEntry = (u16 *)(gEventTimer->table_index * 2 + (u8 *)eventTimerTarget + 0x120);
+    if (gEventTimer->selection != *tableEntry) {
+        gEventTimer->selection = *tableEntry;
         gEventTimer->display = gEventTimer->selection + 0x8F;
         gEventTimer->flags |= 0x80;
     }

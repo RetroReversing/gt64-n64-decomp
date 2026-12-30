@@ -10,10 +10,10 @@ typedef struct {
 } SceneState;
 
 extern SceneState *gEventTimer;
-extern SceneState *gTimerTarget;
+extern SceneState *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 s32 eventTimerCountdownDone(void);
-void func_8001901C(void);
+void resetEventTimerControllerRow(void);
 void eventTimerTickRow(s16);
 void drawLapTimeRows(s16);
 void setupEventTimerPathEntry(void);
@@ -24,14 +24,14 @@ void eventTimerUpdate(void);
 void eventTimerProgressStep(void) {
     s32 rowBit;
     if (eventTimerCountdownDone() != 0) {
-        gTimerTarget->unk18 = setupEventTimerPathEntry;
+        eventTimerTarget->unk18 = setupEventTimerPathEntry;
         gTimerCompletedMask |= 0x4000;
-        func_8001901C();
+        resetEventTimerControllerRow();
         gEventTimer->callback = eventTimerFinishPlayer;
     } else {
         rowBit = gTimerCompletedMask >> (gEventTimer->index - 1);
         if (rowBit & 1) {
-            func_8001901C();
+            resetEventTimerControllerRow();
             gEventTimer->callback = eventTimerUpdate;
         }
     }

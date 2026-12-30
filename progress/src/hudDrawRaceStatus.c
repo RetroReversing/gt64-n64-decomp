@@ -1,10 +1,10 @@
 extern u16 gTextLanguage;
 extern u8 *gEventTimer;
-extern u8 *gTimerTarget;
+extern u8 *eventTimerTarget;
 extern s16 gRaceLapCount;
 extern s16 gLeaderLap;
 extern u16 gRaceFlagEnabled;
-void func_80015728(void);
+void checkEventCheckpoint(void);
 void formatRaceTime(s32, s32);
 void queueTextDraw(const char *, s32, s32, u16, s16);
 void queueDrawRecord(s32, s32, s32, u16, s16);
@@ -40,9 +40,9 @@ s32 hudDrawRaceStatus(void) {
     char timeText[16];
 
     finished = 0;
-    func_80015728();
+    checkEventCheckpoint();
     if ((((RaceTimer *) gEventTimer)->lap) < gRaceLapCount) {
-        updateRacePosition((((RaceTimer *) gEventTimer)->racerSlot) - 1, (((RaceCar *) gTimerTarget)->trackProgress));
+        updateRacePosition((((RaceTimer *) gEventTimer)->racerSlot) - 1, (((RaceCar *) eventTimerTarget)->trackProgress));
         if ((((RaceTimer *) gEventTimer)->rank) == 1) {
             gLeaderLap = (((RaceTimer *) gEventTimer)->lap);
         }
@@ -53,9 +53,9 @@ s32 hudDrawRaceStatus(void) {
             lapOrColor = 9;
         }
         if ((gRaceFlagEnabled != 0) && (1 == (((RaceTimer *) gEventTimer)->rank))) {
-            (((RaceCar *) gTimerTarget)->hudFlags) &= ~0x200;
+            (((RaceCar *) eventTimerTarget)->hudFlags) &= ~0x200;
         } else if (gRaceFlagEnabled != 0) {
-            (((RaceCar *) gTimerTarget)->hudFlags) |= 0x200;
+            (((RaceCar *) eventTimerTarget)->hudFlags) |= 0x200;
         }
         queueTextDraw(text, 0x110, (s32) ((((RaceTimer *) gEventTimer)->hudY) + 18.0f), 3, lapOrColor);
         queueDrawRecord((s32) D_800AA958, 0x118, (s32) ((((RaceTimer *) gEventTimer)->hudY) + 18.0f), 3, 9);

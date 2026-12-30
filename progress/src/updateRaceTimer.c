@@ -28,7 +28,7 @@ void updateRacerProgress(void);
 s16 sfxReleaseVoice(s16);
 s32 setRumbleMode(u16, s16);
 extern HudState *gEventTimer;
-extern HudState *gTimerTarget;
+extern HudState *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern u16 gRaceFlagEnabled;
@@ -39,22 +39,22 @@ void func_8001C048(void);
 /* Per-frame race timer update: picks the racer slot for the current timer, syncs lap and flag state, and advances the timer's update callback when the race state changes. */
 void updateRaceTimer(void) {
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     updateLapCounter(0);
-    updateRacePosition(gEventTimer->index - 1, gTimerTarget->link_id);
+    updateRacePosition(gEventTimer->index - 1, eventTimerTarget->link_id);
     if (gEventTimer->mode == 1) {
         gLeaderLap = gEventTimer->progress;
     }
     if ((gRaceFlagEnabled != 0) && (gEventTimer->mode == 1)) {
-        gTimerTarget->flags &= ~0x200U;
+        eventTimerTarget->flags &= ~0x200U;
     } else if (gRaceFlagEnabled != 0) {
-        gTimerTarget->flags |= 0x200U;
+        eventTimerTarget->flags |= 0x200U;
     }
-    if (gTimerTarget->child->trigger != 0) {
+    if (eventTimerTarget->child->trigger != 0) {
         gTimerCompletedMask &= ~gEventTimer->index;
         gEventTimer->update = func_8001C01C;
     } else if (gEventTimer->progress >= gRaceLapCount) {
-        gTimerTarget->child->completed |= gEventTimer->index;
+        eventTimerTarget->child->completed |= gEventTimer->index;
         gTimerCompletedMask &= ~gEventTimer->index;
     } else if (eventTimerCheckpointHit() != 0) {
         s32 index = gEventTimer->index - 1;

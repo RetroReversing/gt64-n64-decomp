@@ -21,7 +21,7 @@ s32 loadEventTimerLabel();
 s32 sprintf();
 extern char revMeterLabel[];
 extern u8 *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s32 func_80020808;
 extern s32 initRevMeterTimer;
 extern s32 initEventTimerGearPanel;
@@ -31,14 +31,14 @@ extern s32 setupSpeedPanelEventTimer;
 char *__repair_addr;
 
     sprintf(gEventTimer + 0x26, "ConPane");
-    gTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
     eventTimerAdd(&initRevMeterTimer, 0x1421, 1);
     eventTimerAdd(&initEventTimerGearPanel, 0x1422, 1);
     eventTimerAdd(&setupSpeedPanelEventTimer, 0x1423, 1);
     loadEventTimerLabel(revMeterLabel);
-    M2C_FIELD(gEventTimer, f64 *, 0x50) = (f64) M2C_FIELD(gTimerTarget, f32 *, 0x128);
-    M2C_FIELD(gEventTimer, u16 *, 0x80) += M2C_FIELD(gTimerTarget, u16 *, 0x80);
-__repair_addr = (char *)(M2C_FIELD(gTimerTarget, s32 **, 0x120));
+    M2C_FIELD(gEventTimer, f64 *, 0x50) = (f64) M2C_FIELD(eventTimerTarget, f32 *, 0x128);
+    M2C_FIELD(gEventTimer, u16 *, 0x80) += M2C_FIELD(eventTimerTarget, u16 *, 0x80);
+__repair_addr = (char *)(M2C_FIELD(eventTimerTarget, s32 **, 0x120));
 
     M2C_FIELD(gEventTimer, s32 *, 0x88) = (s32) M2C_FIELD(__repair_addr, s32 *, 0x50);
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x85;

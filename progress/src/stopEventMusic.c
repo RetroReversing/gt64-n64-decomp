@@ -6,20 +6,20 @@ typedef struct {
     s32 handle;
 } ResetState;
 
-s32 func_80045AE4(s32, s32);
-s32 func_80045A1C(s32, s32);
+s32 setVoiceVolumeByHandle(s32, s32);
+s32 setSfxVoiceState(s32, s32);
 void func_80045D18(s32, s32);
 extern u8 D_800953A8[];
 extern u8 D_800953F8[];
 extern ResetState gSfxVoices;
 
-s32 stopEventMusic(void) {
+/* Stops the event music if it is playing: silences and releases its voice, clears the playing flag, and restarts the music track table. Returns 1 if nothing was playing, 0 otherwise. */ s32 stopEventMusic(void) {
     if (!gSfxVoices.b0) {
         return 1;
     }
     if (gSfxVoices.handle != 0) {
-        func_80045AE4(gSfxVoices.handle, 0);
-        func_80045A1C(gSfxVoices.handle, 1);
+        setVoiceVolumeByHandle(gSfxVoices.handle, 0);
+        setSfxVoiceState(gSfxVoices.handle, 1);
         gSfxVoices.handle = 0;
     }
     gSfxVoices.b2 = 0;

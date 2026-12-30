@@ -43,11 +43,12 @@ typedef struct {
     Probe *probes;
 } ProbeList;
 
-extern s16 D_800949B0[];
 extern s16 D_80094CE0[];
+extern s16 D_800949B0[];
 s32 func_8003E610(s32, Section *, Probe *);
 
 void updateTrackProbes(ProbeList *arg0) {
+    static s16 D_800949B0[278];
     s32 i;
     s32 j;
     u32 idx;

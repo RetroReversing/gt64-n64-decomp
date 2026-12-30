@@ -53,8 +53,8 @@ typedef struct RenderGroup {
 } RenderGroup;
 
 extern RenderState *gEventTimer;
-extern RenderState *gTimerTarget;
-extern u8 D_800E8839;
+extern RenderState *eventTimerTarget;
+extern u8 eventRegionCode;
 extern const char D_800AB9C0[];
 
 void *getActorSlot(s16);
@@ -66,7 +66,7 @@ s32 sprintf(char *, const char *, ...);
     s16 formOffset;
     RenderBody *body;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     body = &gEventTimer->body;
     body->q0 = 0.0f;
     body->q4 = 0.0f;
@@ -78,11 +78,11 @@ s32 sprintf(char *, const char *, ...);
     gEventTimer->flags |= 0x40;
     gEventTimer->zero_state = 0;
     gEventTimer->scale = 1.0f;
-    gEventTimer->kind = gTimerTarget->kind;
-    gEventTimer->index = gTimerTarget->index;
+    gEventTimer->kind = eventTimerTarget->kind;
+    gEventTimer->index = eventTimerTarget->index;
     body->unset = 0xFFFF;
     body->form = form;
-    if (D_800E8839 == 0x31) {
+    if (eventRegionCode == 0x31) {
         formOffset = 10;
     } else {
         formOffset = 0;
@@ -92,7 +92,7 @@ s32 sprintf(char *, const char *, ...);
     ((RenderGroup *)getActorSlot((s16)gEventTimer->index))->body = body;
     body->x = gEventTimer->x;
     body->z = gEventTimer->z;
-    func_8003F110(&body->renderer_data, &body->renderer, 1, (s16)gTimerTarget->index);
+    func_8003F110(&body->renderer_data, &body->renderer, 1, (s16)eventTimerTarget->index);
     body->renderer |= 0x60000000;
-    gTimerTarget->body.renderer_index = (s16)(body->renderer & 0x3FF);
+    eventTimerTarget->body.renderer_index = (s16)(body->renderer & 0x3FF);
 }

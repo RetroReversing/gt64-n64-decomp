@@ -1,5 +1,5 @@
 extern EventTimer *gEventTimer;
-extern TimerTarget *gTimerTarget;
+extern TimerTarget *eventTimerTarget;
 extern u8 D_801C0CCC[];
 void stepEventTimerCountdown(void);
 void loadEventTimerLabel(void *);
@@ -11,12 +11,12 @@ void eventTimerStartEntrySlide(void) {
     EventTimer *timer2;
     EventTimer *timer3;
 
-    gTimerTarget = gEventTimer->target;
+    eventTimerTarget = gEventTimer->target;
     loadEventTimerLabel((void *)D_801C0CCC);
-    gEventTimer->unk76 = gTimerTarget->unk156;
+    gEventTimer->unk76 = eventTimerTarget->unk156;
     timer = gEventTimer;
     timer->flags118 = (u8) (timer->flags118 | 0x80);
-    slideDir = gTimerTarget->unk154;
+    slideDir = eventTimerTarget->unk154;
     if (slideDir == 1) {
         timer2 = gEventTimer;
         timer2->posX = timer2->posX - 288.0;

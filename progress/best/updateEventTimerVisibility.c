@@ -7,19 +7,19 @@ typedef struct Node {
     u8 p122[2]; f32 base;
     u8 p128[0x38]; s16 state;
 } Node;
-extern Node *gEventTimer, *gTimerTarget;
+extern Node *gEventTimer, *eventTimerTarget;
 extern s16 D_80162CE4[];
 extern u16 gEventLabelBlink;
 void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
 void updateEventTimerVisibility(void) {
     s32 index;
-    gTimerTarget = gEventTimer->child->child;
-    gEventTimer->y = gEventTimer->base - gTimerTarget->y;
-    gTimerTarget = gEventTimer->child;
-    index = gTimerTarget->index - 1;
+    eventTimerTarget = gEventTimer->child->child;
+    gEventTimer->y = gEventTimer->base - eventTimerTarget->y;
+    eventTimerTarget = gEventTimer->child;
+    index = eventTimerTarget->index - 1;
     if (D_80162CE4[index] == gEventTimer->selection &&
-        (gTimerTarget->state == 1 || (gEventLabelBlink & 2))) {
+        (eventTimerTarget->state == 1 || (gEventLabelBlink & 2))) {
         gEventTimer->visible = 1;
     } else {
         gEventTimer->visible = 0;

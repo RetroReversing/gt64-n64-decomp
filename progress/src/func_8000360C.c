@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000BF00(M2C_UNK);                     /* extern */
+M2C_UNK setTrackNodes(M2C_UNK);                     /* extern */
 extern M2C_UNK **gEventTimer;
 extern M2C_UNK resetEventState;
 
 void func_8000360C(void) {
-    func_8000BF00(0);
+    setTrackNodes(0);
     *gEventTimer = &resetEventState;
 }

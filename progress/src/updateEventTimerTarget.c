@@ -17,9 +17,9 @@ typedef struct HudState {
 } HudState;
 
 extern HudState *gEventTimer;
-extern HudState *gTimerTarget;
+extern HudState *eventTimerTarget;
 extern s16 gTimerCompletedMask;
-extern s16 D_8015FD50[2];
+extern s16 eventTimerFlags[2];
 
 s32 updateEventCamera(void);
 s32 hudDrawRaceStatus(void);
@@ -31,17 +31,17 @@ void updateEventTimerRun(void);
 void updateEventTimerTarget(void) {
     HudState *target;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     updateEventCamera();
-    gEventTimer->display_id = gTimerTarget->current_id;
-    target = gTimerTarget;
+    gEventTimer->display_id = eventTimerTarget->current_id;
+    target = eventTimerTarget;
     if (target->child->state_ready != 0) {
-        D_8015FD50[gEventTimer->index - 1] |= 0x8000;
+        eventTimerFlags[gEventTimer->index - 1] |= 0x8000;
         target->alternate = setupEventTimerPathEntry;
         gTimerCompletedMask |= 0x4000;
         gEventTimer->update = selectEventTimerState;
     } else if (hudDrawRaceStatus() != 0) {
-        gTimerTarget->child->event_flags |= gEventTimer->index;
+        eventTimerTarget->child->event_flags |= gEventTimer->index;
         gTimerCompletedMask &= ~gEventTimer->index;
     }
     {

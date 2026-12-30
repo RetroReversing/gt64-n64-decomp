@@ -1,4 +1,4 @@
-void func_80043044(s16);
+void clearSfxVoiceHold(s16);
 
 void resetEventTimerSlots(void) {
     s32 var_s0;
@@ -7,7 +7,7 @@ void resetEventTimerSlots(void) {
     var_s0 = 0;
     var_s1 = 0;
     do {
-        func_80043044((s16)var_s1);
+        clearSfxVoiceHold((s16)var_s1);
         var_s0 = var_s0 + 1;
         var_s1 = var_s0 & 0xFFFF;
         var_s0 = var_s1;

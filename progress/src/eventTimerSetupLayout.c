@@ -30,27 +30,27 @@ typedef struct EventTimerObj {
 
 extern char D_8008F2E0[];
 extern EventTimerObj *gEventTimer;
-extern TimerTarget *gTimerTarget;
+extern TimerTarget *eventTimerTarget;
 void func_80023584(void);
 
 s32 loadEventTimerLabel();
 
 /* Sets up the event timer's on-screen layout from its target: a fixed spot when the target is at phase 1, otherwise an offset spot with a speed. */
 void eventTimerSetupLayout(void) {
-    gTimerTarget = gEventTimer->target;
-    loadEventTimerLabel(D_8008F2E0, &gTimerTarget);
-    if ((f64)gTimerTarget->phase == 1.0) {
+    eventTimerTarget = gEventTimer->target;
+    loadEventTimerLabel(D_8008F2E0, &eventTimerTarget);
+    if ((f64)eventTimerTarget->phase == 1.0) {
         gEventTimer->posX = 160.0;
         gEventTimer->posY = 96.0;
         gEventTimer->angle = -4.0f;
     } else {
-        gEventTimer->posX = (f64)gTimerTarget->offset + 68.0;
+        gEventTimer->posX = (f64)eventTimerTarget->offset + 68.0;
         gEventTimer->posY = 50.0;
         gEventTimer->angle = -3.0f;
         gEventTimer->speed = 0.75f;
     }
-    gEventTimer->flagsA += gTimerTarget->flagsA;
-    gEventTimer->slot = gTimerTarget->slot;
+    gEventTimer->flagsA += eventTimerTarget->flagsA;
+    gEventTimer->slot = eventTimerTarget->slot;
     gEventTimer->sprite = 0xC6;
     gEventTimer->flags |= 0x80;
     gEventTimer->next = func_80023584;

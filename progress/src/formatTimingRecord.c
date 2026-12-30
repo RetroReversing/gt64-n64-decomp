@@ -9,14 +9,14 @@ extern OverlayState *gEventTimer;
 extern u16 D_801C07EA[];
 void formatRaceTime(s32, s32);
 
-void formatTimingRecord(u32 packedTime, char *output) {
-    s32 selector;
+/* Formats the low 24 bits of a packed time into text and sets the overlay record id from the top byte's slot (or 0xFFFF when there is none). */ void formatTimingRecord(u32 packed, char *text) {
+    s32 slot;
 
-    selector = (packedTime >> 24) & 0x7F;
-    formatRaceTime(packedTime & 0xFFFFFF, (s32)output);
-    if (selector != 0) {
-        selector = (selector & 0xF) - 1;
-        gEventTimer->record = D_801C07EA[selector + 1];
+    slot = (packed >> 24) & 0x7F;
+    formatRaceTime(packed & 0xFFFFFF, (s32)text);
+    if (slot != 0) {
+        slot = (slot & 0xF) - 1;
+        gEventTimer->record = D_801C07EA[slot + 1];
         gEventTimer->flags |= 0x80;
         return;
     }

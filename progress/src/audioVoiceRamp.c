@@ -19,8 +19,8 @@ typedef struct {
 } Voice433C8;
 
 extern Entry433C8 gSfxVoices[];
-s32 func_80045AE4(s32, s32);
-s32 func_80045CB0(s32, u8);
+s32 setVoiceVolumeByHandle(s32, s32);
+s32 setVoiceFlagByOwner(s32, u8);
 
 /* Steps an active voice's volume and pitch up (direction != 1) or down (direction == 1), clamps them at their limits, then sends pitch and volume to the audio driver. */ void audioVoiceRamp(s16 voiceIndex, u8 direction) {
     Voice433C8 *voice;
@@ -43,8 +43,8 @@ s32 func_80045CB0(s32, u8);
                     voice->vol = 0x7F; voice->pitch = 0x10;
                 }
 send:
-                func_80045AE4(voice->handle, voice->pitch + voice->base);
-                func_80045CB0(voice->handle, voice->vol);
+                setVoiceVolumeByHandle(voice->handle, voice->pitch + voice->base);
+                setVoiceFlagByOwner(voice->handle, voice->vol);
             }
         }
     }

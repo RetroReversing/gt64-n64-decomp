@@ -53,7 +53,7 @@ s32 func_8003E610(s32, void *, void *);
 extern Entry8 D_80094C80[];
 extern SubData *D_80094CBC[];
 extern s32 D_80094CE0;
-extern u16 D_800E8868;
+extern u16 gRankLookupResult;
 extern void *D_801653B0;
 
 void func_8003F110(ObjArg0 *arg0, Item48 *arg1, s16 arg2, s16 arg3) {
@@ -63,9 +63,9 @@ void func_8003F110(ObjArg0 *arg0, Item48 *arg1, s16 arg2, s16 arg3) {
     Item48 *item;
 
     arg0->count = arg2;
-    arg0->sub = D_80094CBC[D_800E8868];
+    arg0->sub = D_80094CBC[gRankLookupResult];
     arg0->items = arg1;
-    D_801653B0 = &D_80094C80[D_800E8868 - 1];
+    D_801653B0 = &D_80094C80[gRankLookupResult - 1];
     i = 0;
     if (arg2 > 0) {
         offset = 0;

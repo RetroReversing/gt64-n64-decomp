@@ -16,28 +16,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000C184(s32, s32); /* matched callee */
-M2C_UNK func_8000C198(M2C_UNK *, s32, s32, void *); /* extern */
-extern u8 D_8008ECF8[];
-extern M2C_UNK D_8011A5A0;
+void setEventPhaseBlock(s32, s32); /* matched callee */
+M2C_UNK expandRgbBlocks(M2C_UNK *, s32, s32, void *); /* extern */
+extern u8 gEventPhaseBlocks[];
+extern M2C_UNK gEventPhaseRgbBuffer;
 extern s16 gScreenMode;
 extern s32 gFogColor;
 extern s32 gFogRange;
 extern u16 gEventPhase;
 
-void applyEventPhaseDisplay(void *arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
+/* Applies the display state for the current event phase: sets the screen mode, copies fog values from phaseInfo, expands the phase's RGB blocks into gEventPhaseRgbBuffer, and records the block descriptor in gEventPhaseBlock. */ void applyEventPhaseDisplay(void *phaseInfo) {
+    void *blockEntry;
+    void *blockEntryForCall;
 
     if (gEventPhase != 0) {
         gScreenMode = 0x84;
     } else {
         gScreenMode = 0;
     }
-    gFogColor = M2C_FIELD(arg0, s32 *, 0);
-    temp_v0 = (gEventPhase * 8) + D_8008ECF8;
-    gFogRange = M2C_FIELD(arg0, s32 *, 4);
-    func_8000C198(&D_8011A5A0, M2C_FIELD(((gEventPhase * 8) + D_8008ECF8), s32 *, 4), M2C_FIELD(temp_v0, s32 *, 0), arg0);
-    temp_v0_2 = (gEventPhase * 8) + D_8008ECF8;
-    func_8000C184(M2C_FIELD(temp_v0_2, s32 *, 4), M2C_FIELD(temp_v0_2, s32 *, 0));
+    gFogColor = M2C_FIELD(phaseInfo, s32 *, 0);
+    blockEntry = (gEventPhase * 8) + gEventPhaseBlocks;
+    gFogRange = M2C_FIELD(phaseInfo, s32 *, 4);
+    expandRgbBlocks(&gEventPhaseRgbBuffer, M2C_FIELD(((gEventPhase * 8) + gEventPhaseBlocks), s32 *, 4), M2C_FIELD(blockEntry, s32 *, 0), phaseInfo);
+    blockEntryForCall = (gEventPhase * 8) + gEventPhaseBlocks;
+    setEventPhaseBlock(M2C_FIELD(blockEntryForCall, s32 *, 4), M2C_FIELD(blockEntryForCall, s32 *, 0));
 }

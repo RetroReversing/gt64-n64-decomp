@@ -1,13 +1,13 @@
 extern f32 D_80092518[5][3];
 extern f32 D_80092554[5][3];
 
-f64 blendWeight(f64 scale, u16 row, u16 column, u16 side) {
-    f64 result = (f64)D_80092554[row][column] * scale;
+/* Returns a table gain for one row and column, scaled by scale; side 0 multiplies by the blend factor for that cell, side 1 by its complement, and other sides use the gain alone. */ f64 blendWeight(f64 scale, u16 row, u16 column, u16 side) {
+    f64 weight = (f64)D_80092554[row][column] * scale;
 
     if (side == 0) {
-        result *= (f64)D_80092518[row][column];
+        weight *= (f64)D_80092518[row][column];
     } else if (side == 1) {
-        result *= 1.0 - (f64)D_80092518[row][column];
+        weight *= 1.0 - (f64)D_80092518[row][column];
     }
-    return result;
+    return weight;
 }

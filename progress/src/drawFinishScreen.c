@@ -2,7 +2,7 @@ void drawFinishBanner(void);
 void queueTextDraw(void *a, s32 b, s32 c, s32 d, s32 e);
 void drawLapTimeRows(s32 a);
 extern u16 gTextLanguage;
-extern u8 gEventLabelTable[];
+extern u8 gEventTimerLabels[];
 extern u8 *gEventTimer;
 extern s16 gRaceLapCount;
 
@@ -10,7 +10,7 @@ extern s16 gRaceLapCount;
     u8 *langEntry;
 
     drawFinishBanner();
-    langEntry = gEventLabelTable + gTextLanguage * 8;
+    langEntry = gEventTimerLabels + gTextLanguage * 8;
     queueTextDraw(*(void **)(langEntry + 0xA38), *(s16 *)(langEntry + 0xA3C), (s32)(*(f32 *)(gEventTimer + 0x12C) + 32.0f), 0, 0);
     switch (gTextLanguage) {
     case 0:

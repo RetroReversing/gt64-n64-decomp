@@ -8,15 +8,15 @@ extern f64 D_800AB190;
 extern f64 D_800AB198;
 extern f64 D_800AB1A0;
 extern f64 D_800AB1A8;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s32 D_800E8830;
-extern u16 D_800E8868;
+extern u16 gRankLookupResult;
 extern s16 gEventLapCount;
 extern s16 gRaceStage;
 extern f32 D_801626F8;
 extern f32 D_801626FC;
-extern f32 D_80162704;
-extern f32 D_80162708;
+extern f32 eventTrackScaleA;
+extern f32 eventTrackScaleB;
 
 typedef struct Obj {
     u8 flags;
@@ -69,7 +69,7 @@ typedef struct {
         spB8 = *(Spb *) &D_80091B10;
         sp38 = *(Tbl *) &D_80091B30;
         cnt = car->cnt;
-        factor = spB8.f[D_800E8868 - 1] * (f32) cnt * D_80162708;
+        factor = spB8.f[gRankLookupResult - 1] * (f32) cnt * eventTrackScaleB;
         if (factor > 0.0f && (f64) factor < 1.0) {
             factor = 1.0f;
         }
@@ -89,14 +89,14 @@ typedef struct {
                 car->flags |= 0x20;
             }
             if (lookupIndex != 0) {
-                temp_fa0 = (f32) (0x17 - slot) * D_80162708;
+                temp_fa0 = (f32) (0x17 - slot) * eventTrackScaleB;
                 if (temp_fa0 < 8.0f) {
                     car->cnt = -1;
                 }
             }
         }
     }
-    car->f4C = D_800919D4[*(s16 *) ((u8 *) gTimerTarget + 0x74)] * scale * D_80162704;
+    car->f4C = D_800919D4[*(s16 *) ((u8 *) eventTimerTarget + 0x74)] * scale * eventTrackScaleA;
     tableIndex = car->kind;
     tableIndex = (tableIndex << 3) + gRaceStage;
     scale = D_80091A60[tableIndex];

@@ -40,7 +40,7 @@ typedef struct SceneState {
 } SceneState;
 
 extern SceneState *gEventTimer;
-extern SceneState *gTimerTarget;
+extern SceneState *eventTimerTarget;
 extern s16 D_801653C0;
 
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
@@ -55,14 +55,14 @@ void recordEventTimerEntry(u16);
     f32 dy;
     f32 dz;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     payload = &gEventTimer->payload;
-    childPayload = &gTimerTarget->payload;
+    childPayload = &eventTimerTarget->payload;
     gEventTimer->ticks = (s32)((u32)gEventTimer->ticks + 1U);
-    gTimerTarget = gEventTimer->child->child;
+    eventTimerTarget = gEventTimer->child->child;
     payload->dy += 0.3 * (f64)(f32)gEventTimer->ticks;
     payload->dz += (f64)childPayload->time / 4.5 - 10.0;
-    guMtxXFML(&gTimerTarget->matrix, (f32)payload->dx, (f32)payload->dy, (f32)payload->dz, &dx, &dy, &dz);
+    guMtxXFML(&eventTimerTarget->matrix, (f32)payload->dx, (f32)payload->dy, (f32)payload->dz, &dx, &dy, &dz);
     gEventTimer->x = payload->base_x + (f64)dx;
     gEventTimer->y = payload->base_y + (f64)dy;
     gEventTimer->z = payload->base_z + (f64)dz;
@@ -73,7 +73,7 @@ void recordEventTimerEntry(u16);
     }
     if (D_801653C0 != 0) {
         eventTimerUpdateSprite(0);
-        recordEventTimerEntry(~gTimerTarget->index & 3);
+        recordEventTimerEntry(~eventTimerTarget->index & 3);
         return;
     }
     eventTimerUpdateSprite(0);

@@ -1,4 +1,4 @@
-s32 func_80045A1C(s32, s32);
+s32 setSfxVoiceState(s32, s32);
 extern u8 D_800958D3[];
 extern u8 gSfxVoices[];
 extern s16 D_8019A08A;
@@ -45,7 +45,7 @@ typedef struct {
     *(s32 *)(gSfxVoices + voice * 4 + 0x10) = 0;
     *(s16 *)(gSfxVoices + voice * 2 + 0x30) = 0;
     if (V(voice)->channel != 0) {
-        func_80045A1C(V(voice)->channel, 0);
+        setSfxVoiceState(V(voice)->channel, 0);
         V(voice)->channel = 0;
     }
     return 0;

@@ -25,26 +25,26 @@ typedef struct ShadowState {
 } ShadowState;
 
 extern ShadowState *gEventTimer;
-extern ShadowState *gTimerTarget;
+extern ShadowState *eventTimerTarget;
 extern const char shadowLabelText[];
 
 int sprintf(char *, const char *, ...);
 void updateEventTimerShadow(void);
 
 /* Sets up the event timer's shadow object from its child target: copies position, index and shade, labels it SHADOW and hands it to updateEventTimerShadow. */ void initEventTimerShadow(void) {
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     sprintf(gEventTimer->label, shadowLabelText);
-    gEventTimer->x = gTimerTarget->x;
-    gEventTimer->y = gTimerTarget->y;
-    gEventTimer->z = gTimerTarget->z;
+    gEventTimer->x = eventTimerTarget->x;
+    gEventTimer->y = eventTimerTarget->y;
+    gEventTimer->z = eventTimerTarget->z;
     gEventTimer->velocityX = 0.0f;
     gEventTimer->velocityZ = 0.0f;
     gEventTimer->velocityY = 0.0f;
     gEventTimer->type = 0x20;
     gEventTimer->timer = 0;
     gEventTimer->scale = 1.0f;
-    gEventTimer->shade = gTimerTarget->shade;
-    gEventTimer->index = gTimerTarget->index;
+    gEventTimer->shade = eventTimerTarget->shade;
+    gEventTimer->index = eventTimerTarget->index;
     gEventTimer->texture = 9;
     gEventTimer->flags |= 0x80;
     gEventTimer->next = updateEventTimerShadow;

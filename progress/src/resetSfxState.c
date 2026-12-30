@@ -1,25 +1,25 @@
-s32 func_80045A1C(s32, s32);
+s32 setSfxVoiceState(s32, s32);
 extern u8 gSfxVoices[];
 extern s16 D_8019A08A;
 
-s16 resetSfxState(void) {
-    u16 i;
-    u16 n;
-    s32 a0;
+/* Clears the state of all 8 SFX voices and returns how many were reset. */ s16 resetSfxState(void) {
+    u16 voice;
+    u16 count;
+    s32 voiceHandle;
 
-    for (i = 0, n = 0; i < 8; i++) {
-        u32 wordAddress = (u32)gSfxVoices + (u32)i * 4U;
-        u32 halfAddress = (u32)gSfxVoices + (u32)i * 2U;
+    for (voice = 0, count = 0; voice < 8; voice++) {
+        u32 voiceWord = (u32)gSfxVoices + (u32)voice * 4U;
+        u32 voiceHalf = (u32)gSfxVoices + (u32)voice * 2U;
 
-        *(s32 *)(wordAddress + 0x10) = 0;
-        *(s16 *)(halfAddress + 0x30) = 0;
-        a0 = *(s32 *)(wordAddress + 0x40);
-        if (a0 != 0) {
-            func_80045A1C(a0, 0);
-            *(s32 *)(wordAddress + 0x40) = 0;
+        *(s32 *)(voiceWord + 0x10) = 0;
+        *(s16 *)(voiceHalf + 0x30) = 0;
+        voiceHandle = *(s32 *)(voiceWord + 0x40);
+        if (voiceHandle != 0) {
+            setSfxVoiceState(voiceHandle, 0);
+            *(s32 *)(voiceWord + 0x40) = 0;
         }
-        n++;
+        count++;
     }
     D_8019A08A = 0;
-    return (s16)n;
+    return (s16)count;
 }

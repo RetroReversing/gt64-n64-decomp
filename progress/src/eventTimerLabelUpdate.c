@@ -19,7 +19,7 @@ typedef struct DisplayState {
 } DisplayState;
 
 extern DisplayState *gEventTimer;
-extern DisplayState *gTimerTarget;
+extern DisplayState *eventTimerTarget;
 extern s16 gEventType;
 extern u16 gEventSubtype;
 extern s16 gRaceLapCount;
@@ -33,17 +33,17 @@ void eventTimerFree(void);
     LabelEntry *entry;
 
     if (!(gEventTimer->timer & 0x10)) {
-        gTimerTarget = gEventTimer->child;
-        if ((f64)gTimerTarget->scale == 1.0) {
+        eventTimerTarget = gEventTimer->child;
+        if ((f64)eventTimerTarget->scale == 1.0) {
             offset = 0x68;
         } else {
             offset = 0x48;
         }
-        entry = gTimerTarget->selection + gTimerTarget->labels - 1;
-        if (gEventType == 1 && gEventSubtype == 3 && gTimerTarget->selection == gRaceLapCount) {
-            queueTextDraw(entry->name, 0x78, (s32)((gTimerTarget->y + (f32)offset) + 24.0f), 7, 6);
+        entry = eventTimerTarget->selection + eventTimerTarget->labels - 1;
+        if (gEventType == 1 && gEventSubtype == 3 && eventTimerTarget->selection == gRaceLapCount) {
+            queueTextDraw(entry->name, 0x78, (s32)((eventTimerTarget->y + (f32)offset) + 24.0f), 7, 6);
         } else {
-            queueTextDraw(entry->name, 0x78, (s32)(gTimerTarget->y + (f32)offset), 7, 6);
+            queueTextDraw(entry->name, 0x78, (s32)(eventTimerTarget->y + (f32)offset), 7, 6);
         }
     }
     if (!(gEventTimer->timer & 0x1F)) {

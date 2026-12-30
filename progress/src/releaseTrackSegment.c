@@ -1,16 +1,16 @@
 extern s32 gTrackSlots[];
-extern s32 gTrackBuffers[];
-extern s32 D_80161F54;
+extern s32 gFreeTrackBuffers[];
+extern s32 gFreeTrackBufferIndex;
 
-void releaseTrackSegment(s32 arg0) {
-    s16 *temp_v0;
+/* Drops one user of a track slot. When the last user is gone, returns the slot's buffer to the free buffer ring. */ void releaseTrackSegment(s32 slotIndex) {
+    s16 *slot;
 
-    temp_v0 = (s16 *)((char *)gTrackSlots + arg0 * 0x14);
-    if (*(s32 *)((char *)temp_v0 + 8) != 0) {
-        temp_v0[8] = temp_v0[8] - 1;
-        if (temp_v0[8] == 0) {
-            gTrackBuffers[D_80161F54] = *(s32 *)temp_v0;
-            D_80161F54 = (D_80161F54 + 1) & 0x7F;
+    slot = (s16 *)((char *)gTrackSlots + slotIndex * 0x14);
+    if (*(s32 *)((char *)slot + 8) != 0) {
+        slot[8] = slot[8] - 1;
+        if (slot[8] == 0) {
+            gFreeTrackBuffers[gFreeTrackBufferIndex] = *(s32 *)slot;
+            gFreeTrackBufferIndex = (gFreeTrackBufferIndex + 1) & 0x7F;
         }
     }
 }

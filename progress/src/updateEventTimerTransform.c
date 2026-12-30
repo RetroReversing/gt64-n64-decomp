@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void guRotate(s32, f32, f32, f32, f32); /* matched callee */
 M2C_UNK guMtxCatL(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 extern u8 *gEventTimer;
-extern u8 *gTimerTarget;
+extern u8 *eventTimerTarget;
 
 typedef struct { unsigned char pad_0[320]; float field_140; unsigned char pad_144[4]; float field_148; float field_14C; } __repair_record_D_800DB5D4;
 /* Copies the target's position and angle values into the event timer, then builds its transform matrix from the target's X and Z rotations. */ void updateEventTimerTransform(void) {
@@ -28,12 +28,12 @@ typedef struct { unsigned char pad_0[320]; float field_140; unsigned char pad_14
     s32 combined[16];
     void *unusedPtr;
 
-    gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
-    M2C_FIELD(gEventTimer, f64 *, 0x40) = (f64) M2C_FIELD(gTimerTarget, f64 *, 0x40);
-    M2C_FIELD(gEventTimer, f64 *, 0x48) = (f64) (M2C_FIELD(gTimerTarget, f64 *, 0x48) + (f64) ((__repair_record_D_800DB5D4*)gTimerTarget)->field_14C + 2.0);
-    M2C_FIELD(gEventTimer, f64 *, 0x50) = (f64) M2C_FIELD(gTimerTarget, f64 *, 0x50);
-    guRotate((s32) rotX, ((__repair_record_D_800DB5D4*)gTimerTarget)->field_140, 1.0f, 0.0f, 0.0f);
-    guRotate((s32) rotZ, ((__repair_record_D_800DB5D4*)gTimerTarget)->field_148, 0.0f, 0.0f, 1.0f);
+    eventTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
+    M2C_FIELD(gEventTimer, f64 *, 0x40) = (f64) M2C_FIELD(eventTimerTarget, f64 *, 0x40);
+    M2C_FIELD(gEventTimer, f64 *, 0x48) = (f64) (M2C_FIELD(eventTimerTarget, f64 *, 0x48) + (f64) ((__repair_record_D_800DB5D4*)eventTimerTarget)->field_14C + 2.0);
+    M2C_FIELD(gEventTimer, f64 *, 0x50) = (f64) M2C_FIELD(eventTimerTarget, f64 *, 0x50);
+    guRotate((s32) rotX, ((__repair_record_D_800DB5D4*)eventTimerTarget)->field_140, 1.0f, 0.0f, 0.0f);
+    guRotate((s32) rotZ, ((__repair_record_D_800DB5D4*)eventTimerTarget)->field_148, 0.0f, 0.0f, 1.0f);
     guMtxCatL(rotZ, rotX, combined);
-    guMtxCatL(combined, gTimerTarget + 0x88, gEventTimer + 0x88);
+    guMtxCatL(combined, eventTimerTarget + 0x88, gEventTimer + 0x88);
 }

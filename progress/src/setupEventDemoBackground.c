@@ -30,8 +30,8 @@ typedef struct {
     s16 channel;
 } State;
 extern State *gEventTimer;
-extern Inner *gTimerTarget;
-extern u16 D_800E8868;
+extern Inner *eventTimerTarget;
+extern u16 gRankLookupResult;
 void setupEventBackgroundWithRefresh(void);        /* extern */
 M2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008F760;
@@ -42,18 +42,18 @@ extern M2C_UNK eventTimerSyncTarget;
     void *targetSub;
 
     sprintf(&gEventTimer->pad2[2], "Demo BackG");
-    gTimerTarget = gEventTimer->inner;
-    M2C_FIELD(gEventTimer, f64 *, 0x40) = (f64) M2C_FIELD(gTimerTarget, f32 *, 0x138);
+    eventTimerTarget = gEventTimer->inner;
+    M2C_FIELD(gEventTimer, f64 *, 0x40) = (f64) M2C_FIELD(eventTimerTarget, f32 *, 0x138);
     M2C_FIELD(gEventTimer, f64 *, 0x48) = 0.0;
 
-    M2C_FIELD(gEventTimer, f64 *, 0x50) = (f64) M2C_FIELD(gTimerTarget, f32 *, 0x128);
-    M2C_FIELD(gEventTimer, f32 *, 0x58) = (f32) M2C_FIELD(gTimerTarget, f32 *, 0x124);
+    M2C_FIELD(gEventTimer, f64 *, 0x50) = (f64) M2C_FIELD(eventTimerTarget, f32 *, 0x128);
+    M2C_FIELD(gEventTimer, f32 *, 0x58) = (f32) M2C_FIELD(eventTimerTarget, f32 *, 0x124);
     M2C_FIELD(gEventTimer, s16 *, 0x80) = 0;
     gEventTimer->pad2[0x5E] = 0x90;
     gEventTimer->pad2[0x5F] = 0;
-    targetSub = M2C_FIELD(gTimerTarget, M2C_UNK **, 0x120);
+    targetSub = M2C_FIELD(eventTimerTarget, M2C_UNK **, 0x120);
     M2C_FIELD(gEventTimer, s32 *, 0x84) = (s32) M2C_FIELD(targetSub, s32 *, 0x50);
-    tableIndex = D_800E8868 - 1;
+    tableIndex = gRankLookupResult - 1;
     M2C_FIELD(gEventTimer, s32 *, 0x88) = (s32) *(M2C_UNK *)((s8 *)&D_8008F760 + ((tableIndex >> 1) * 4));
     setupEventBackgroundWithRefresh();
     M2C_FIELD(gEventTimer, s32 *, 0xA4) = 0;

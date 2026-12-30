@@ -11,7 +11,7 @@ typedef struct {
     s32 flag180;
 } Sched;
 
-extern Sched D_800DB250;
+extern Sched gNodeListHead;
 extern u8 D_800DB28C[];
 extern u8 D_800DB2FC[];
 extern u8 D_800DB334[];
@@ -34,7 +34,7 @@ void func_80007AC4(void) {
         yielded = 0;
         osRecvMesg(D_800DB334, &D_80066910, 1);
         osWritebackDCacheAll();
-        other = D_800DB250.curOther;
+        other = gNodeListHead.curOther;
         if (other != NULL) {
             osSpTaskYield();
             osRecvMesg(D_800DB28C, &msg, 1);
@@ -44,12 +44,12 @@ void func_80007AC4(void) {
                 yielded = 2;
             }
         }
-        D_800DB250.curGfx = D_80066910;
+        gNodeListHead.curGfx = D_80066910;
         osSpTaskLoad((s32)D_80066910 + 0x10);
         osSpTaskStartGo((s32)D_80066910 + 0x10);
         osRecvMesg(D_800DB28C, &msg, 1);
-        D_800DB250.curGfx = NULL;
-        if (D_800DB250.flag180 != 0) {
+        gNodeListHead.curGfx = NULL;
+        if (gNodeListHead.flag180 != 0) {
             osSendMesg(D_800DB2FC, &msg, 1);
         }
         if (yielded == 1) {

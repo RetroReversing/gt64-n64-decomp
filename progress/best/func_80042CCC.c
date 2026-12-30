@@ -24,7 +24,7 @@ typedef struct {
     u8 pad06[2];
     f32 freq;
     f32 current;
-    u32 count;
+    s32 count;
     Setting *setting;
     u8 phase;
     u8 lastPhase;
@@ -39,14 +39,14 @@ extern u8 gSfxVoices[];
 extern s16 D_8019A088;
 
 s32 audioAllocChannel(s32, s32, s32, s32, s32, f32, u8);
-s32 func_80045A1C(s32, s32);
-s32 func_80045AE4(s32, s32);
-s32 func_80045BAC(s32, f32);
+s32 setSfxVoiceState(s32, s32);
+s32 setVoiceVolumeByHandle(s32, s32);
+s32 setAudioVoiceVolume(s32, f32);
 
 s32 func_80042CCC(s16 slot, f32 value) {
     State *state;
     f64 dval;
-    s16 step;
+    s32 step;
     u16 i;
     u8 note;
     SubEntry *entry;
@@ -78,11 +78,11 @@ s32 func_80042CCC(s16 slot, f32 value) {
         }
     }
 
+    entry = &state->setting->entries[i];
     scaled -= (f64)step;
     state->b5 = (u8)(u32)(state->setting->unk00 + state->setting->unk04 * fstep);
-    entry = &state->setting->entries[i];
     state->freq = (f32)((f64)entry->baseFreq
-                        + (f64)entry->slope * (f64)(s16)(step - entry->key)
+                        + (f64)entry->slope * (f64)(s16)(step - state->setting->entries[i].key)
                         + (f64)entry->slope * scaled);
     note = entry->note[state->b2];
     if (state->b3 != note) {
@@ -93,13 +93,13 @@ s32 func_80042CCC(s16 slot, f32 value) {
         if (state->b1) {
             state->b1 = 0;
             if (state->count != 0) {
-                func_80045AE4(state->count, 0);
-                func_80045A1C(state->count, 1);
+                setVoiceVolumeByHandle(state->count, 0);
+                setSfxVoiceState(state->count, 1);
             }
             state->count = audioAllocChannel(state->b3, state->lastPhase + state->b5 + entry->vol, 0x80, 0, 0xFF, state->freq, state->phase);
         } else {
-            func_80045BAC(state->count, state->freq);
-            func_80045AE4(state->count, state->lastPhase + state->b5 + entry->vol);
+            setAudioVoiceVolume(state->count, state->freq);
+            setVoiceVolumeByHandle(state->count, state->lastPhase + state->b5 + entry->vol);
         }
     }
     return 0;

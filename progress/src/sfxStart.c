@@ -1,7 +1,7 @@
-s16 func_80042780(s32, s16, s16, s16);
+s16 requestSfxVoice(s32, s16, s16, s16);
 s16 startSfxVoice(s16, s16, s16, s16);
-s32 func_80045AE4(s32, s32);
-s32 func_80045A1C(s32, s32);
+s32 setVoiceVolumeByHandle(s32, s32);
+s32 setSfxVoiceState(s32, s32);
 
 typedef struct {
     u32 unk0 : 1;
@@ -37,20 +37,20 @@ extern SfxState gSfxVoices;
         return -3;
     }
     if (sfxId == 0x21) {
-        return func_80042780(3, voice, sfxId, priority);
+        return requestSfxVoice(3, voice, sfxId, priority);
     }
     if (sfxId == 0x18) {
-        return func_80042780(4, voice, sfxId, priority);
+        return requestSfxVoice(4, voice, sfxId, priority);
     }
     if (sfxId == 6) {
-        return func_80042780(5, voice, sfxId, priority);
+        return requestSfxVoice(5, voice, sfxId, priority);
     }
     if (sfxId == 0x14) {
-        return func_80042780(6, voice, sfxId, priority);
+        return requestSfxVoice(6, voice, sfxId, priority);
     }
     best_prio = 0xFF;
     if (sfxId == 0x33) {
-        return func_80042780(7, voice, sfxId, priority);
+        return requestSfxVoice(7, voice, sfxId, priority);
     }
     best_idx = 0;
     if (sfxId < 3) {
@@ -84,8 +84,8 @@ extern SfxState gSfxVoices;
         }
         slot = best_idx;
         if (gSfxVoices.unk40[slot] != 0) {
-            func_80045AE4(gSfxVoices.unk40[slot], 0);
-            func_80045A1C(gSfxVoices.unk40[slot], 1);
+            setVoiceVolumeByHandle(gSfxVoices.unk40[slot], 0);
+            setSfxVoiceState(gSfxVoices.unk40[slot], 1);
         }
         gSfxVoices.slots[slot].mask = 0;
         result = 3;

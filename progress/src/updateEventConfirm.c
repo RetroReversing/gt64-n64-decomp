@@ -34,7 +34,7 @@ typedef struct {
 } RankPoints;
 
 extern u16 gTextLanguage;
-extern EventLabelTable gEventLabelTable;
+extern EventLabelTable gEventTimerLabels;
 extern EventTimer *gEventTimer;
 extern EventRecord gEventRecordTable[];
 extern RankPoints gRankPoints;
@@ -64,7 +64,7 @@ void updateEventConfirm(void) {
 
     p = (u8 *)gEventTimer + 0x120;
     input = *(u16 *)(p + 2);
-    queueDrawRecord(gEventLabelTable.hdr[gTextLanguage].str, gEventLabelTable.hdr[gTextLanguage].x, gEventLabelTable.hdr[gTextLanguage].y, 7, 3);
+    queueDrawRecord(gEventTimerLabels.hdr[gTextLanguage].str, gEventTimerLabels.hdr[gTextLanguage].x, gEventTimerLabels.hdr[gTextLanguage].y, 7, 3);
     result = pollEventConfirm(input, &gEventTimer->confirmChoice);
     if (result > 0) {
         rec = &gEventRecordTable[gEventTimer->recordIndex];

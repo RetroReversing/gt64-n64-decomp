@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
 extern void *gEventTimer;
-extern s16 D_8015FD54;
-extern M2C_UNK func_8000F9D4;
-extern M2C_UNK func_8001002C;
+extern s16 repControlSlot;
+extern M2C_UNK tickEventTimerCountdownStep;
+extern M2C_UNK initEventTimerReplay;
 
 void func_8000FFD4(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x120) = 0xEA60;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0xFF;
-    D_8015FD54 = 0x81;
-    setEventTimerState(&func_8000F9D4, &func_8001002C);
+    repControlSlot = 0x81;
+    setEventTimerState(&tickEventTimerCountdownStep, &initEventTimerReplay);
 }

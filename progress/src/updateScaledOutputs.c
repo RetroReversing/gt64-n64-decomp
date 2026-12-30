@@ -1,8 +1,8 @@
 f64 func_800301C4(f64, f64);
 s32 updateBlendedOutput(void *);
 s32 updateSmoothedOutput(void *);
-s32 func_8003112C(void *);
-s32 func_80033794(void *);
+s32 updateMotionChannel(void *);
+s32 computeScaledOutputWeights(void *);
 extern f64 D_800AB528;
 extern f64 D_800AB530;
 extern f64 D_800AB538;
@@ -25,6 +25,6 @@ extern void *gEventTimer;
     *(f64 *)((u8 *)obj + 0x1F0) = func_800301C4((f64) *(f32 *)((u8 *)*(void **)((u8 *)obj + 4) + 0x1C), scaledSq);
     updateBlendedOutput(obj);
     updateSmoothedOutput(obj);
-    func_80033794(obj);
-    func_8003112C(obj);
+    computeScaledOutputWeights(obj);
+    updateMotionChannel(obj);
 }

@@ -1,7 +1,7 @@
 #define F(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 void loadEventTimerLabel(void *);
-void func_8000D58C(s32, s32);
+void beginScreenFadeChunk(s32, s32);
 s32 guRandom(void);
 extern char D_8008E730[];
 extern void *gEventTimer;
@@ -11,7 +11,7 @@ extern u16 gEventSubtype;
 extern u16 gRankCount;
 extern u8 D_800E8877[];
 extern u8 D_800E8878[];
-void func_800114D0(void);
+void beginEventRoundLabel(void);
 extern s32 func_80011658;
 
 /* Sets up the next rank entry for the event timer: in mode 1 it picks an unused value at random, in mode 3 it offsets the stored entry by 8, then starts the entry's label and transition. */ void eventTimerSetupRankEntry(void) {
@@ -35,20 +35,20 @@ extern s32 func_80011658;
             }
         } while (j < 0);
         D_800E8877[filledCount] = rankValue;
-        func_8000D58C(0x10, rankValue);
+        beginScreenFadeChunk(0x10, rankValue);
         loadEventTimerLabel(D_8008E730);
         F(gEventTimer, s16 *, 0x76) = 0;
         F(gEventTimer, u8 *, 0x118) |= 0x80;
-        F(gEventTimer, void (**)(void), 0) = func_800114D0;
+        F(gEventTimer, void (**)(void), 0) = beginEventRoundLabel;
         return;
     }
     if ((gEventType == 1) && (gEventSubtype == 3)) {
         rankValue = D_800E8877[gRankCount] + 8;
-        func_8000D58C(0x10, rankValue);
+        beginScreenFadeChunk(0x10, rankValue);
         loadEventTimerLabel(D_8008E730);
         F(gEventTimer, s16 *, 0x76) = 0;
         F(gEventTimer, u8 *, 0x118) |= 0x80;
-        F(gEventTimer, void (**)(void), 0) = func_800114D0;
+        F(gEventTimer, void (**)(void), 0) = beginEventRoundLabel;
         return;
     }
     F(gEventTimer, s32 **, 0) = &func_80011658;

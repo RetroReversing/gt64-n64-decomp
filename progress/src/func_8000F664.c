@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
-extern M2C_UNK func_8000F6A4;
+extern M2C_UNK beginEventTimerLabelSlide;
 extern M2C_UNK eventTimerSetupTitle;
 
 void func_8000F664(void) {
     eventTimerAdd(&eventTimerSetupTitle, 0x4FF1, 1);
-    *gEventTimer = &func_8000F6A4;
+    *gEventTimer = &beginEventTimerLabelSlide;
 }

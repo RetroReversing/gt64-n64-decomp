@@ -12,16 +12,16 @@ typedef struct Node {
 } Node;
 
 extern Node *gEventTimer;
-extern Node *gTimerTarget;
+extern Node *eventTimerTarget;
 void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
 
 /* Per-frame gear panel callback: copies the selection from the target chain, updates the display id when it changes, then advances the sprite and inserts the draw entry. */ void eventTimerGearUpdate(void) {
     s32 value;
 
-    gTimerTarget = gEventTimer->next->next;
-    gTimerTarget = gTimerTarget->next;
-    value = gTimerTarget->selection_value;
+    eventTimerTarget = gEventTimer->next->next;
+    eventTimerTarget = eventTimerTarget->next;
+    value = eventTimerTarget->selection_value;
     if (value != gEventTimer->selected) {
         gEventTimer->selected = value;
         gEventTimer->display = gEventTimer->selected + 0x87;

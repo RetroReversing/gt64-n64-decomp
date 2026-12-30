@@ -25,8 +25,8 @@ typedef struct Options {
 extern UiState *gEventTimer;
 extern Options eventTimerBlinkColors;
 extern u16 gTextLanguage;
-extern DrawEntry gEventLabelTable[];
-extern f64 eventTimerCameraConfig[];
+extern DrawEntry gEventTimerLabels[];
+extern f64 gEventTimerCameraConfig[];
 void queueDrawRecord(void *, s32, s32, s32, s32);
 void buildCameraOutput(f64 *);
 
@@ -37,9 +37,9 @@ void tickEventTimerDisplay(void) {
 
     queueDrawRecord(&gEventTimer->draw, gEventTimer->draw.x, 0x62, 5, colors.values[blinkPhase]);
 
-    queueDrawRecord((gEventLabelTable + gTextLanguage)[255].image,
-                  (gEventLabelTable + gTextLanguage)[255].x,
-                  (gEventLabelTable + gTextLanguage)[255].y, 5, colors.values[blinkPhase]);
+    queueDrawRecord((gEventTimerLabels + gTextLanguage)[255].image,
+                  (gEventTimerLabels + gTextLanguage)[255].x,
+                  (gEventTimerLabels + gTextLanguage)[255].y, 5, colors.values[blinkPhase]);
     gEventTimer->scroll = gEventTimer->scroll + 0.5;
-    buildCameraOutput(eventTimerCameraConfig);
+    buildCameraOutput(gEventTimerCameraConfig);
 }

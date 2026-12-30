@@ -24,7 +24,7 @@ typedef struct OverlayState {
 } OverlayState;
 
 extern OverlayState *gEventTimer;
-extern OverlayState *gTimerTarget;
+extern OverlayState *eventTimerTarget;
 extern s16 gFadeMode;
 void func_801BEA28(void);
 
@@ -33,8 +33,8 @@ void func_801BE9D8(void) {
 
     if (gFadeMode == -4) {
         selection = &gEventTimer->selection;
-        gTimerTarget = gEventTimer->child;
-        gTimerTarget->table = selection->table;
+        eventTimerTarget = gEventTimer->child;
+        eventTimerTarget->table = selection->table;
         gEventTimer->callback = func_801BEA28;
     }
 }

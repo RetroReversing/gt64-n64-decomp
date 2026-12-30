@@ -33,7 +33,7 @@
 /* identical to func_802821E0 in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80012DA0 in F1 WORLD GRAND PRIX (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetEventMesg in F1 POLE POSITION 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000F180 in LT DUCK DODGERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to updateEventTimerTrackOffset in LT DUCK DODGERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043480 in Doom64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to lldiv in Diddy Kong Racing (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80028200 in DeadlyArts (local match library) (matched), with its names changed by decompdecomp */

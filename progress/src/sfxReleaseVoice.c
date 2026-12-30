@@ -13,7 +13,7 @@ typedef struct {
 } Ctl;
 
 extern Ctl gSfxVoices;
-s32 func_80045A1C(s32, s32);
+s32 setSfxVoiceState(s32, s32);
 
 /* Releases one voice from every playing sound effect slot. A slot whose last voice is released is cleared and its handle is stopped. Returns how many slots were playing. */ s16 sfxReleaseVoice(s16 voice) {
     u16 count = 0;
@@ -27,7 +27,7 @@ s32 func_80045A1C(s32, s32);
         gSfxVoices.f[index].word = 0;
         gSfxVoices.status[index] = 0;
         if (gSfxVoices.handles[index] != 0) {
-            func_80045A1C(gSfxVoices.handles[index], 0);
+            setSfxVoiceState(gSfxVoices.handles[index], 0);
             gSfxVoices.handles[index] = 0;
         }
     }

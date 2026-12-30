@@ -37,7 +37,7 @@ typedef struct SceneState {
 } SceneState;
 
 extern SceneState *gEventTimer;
-extern SceneState *gTimerTarget;
+extern SceneState *eventTimerTarget;
 extern s16 D_801653C0;
 
 void *getActorSlot(s16);
@@ -50,24 +50,24 @@ void recordEventTimerEntry(s32);
     ScenePayload *payload;
     SceneGroup *positionGroup;
 
-    gTimerTarget = gEventTimer->child;
-    childPayload = &gTimerTarget->payload;
+    eventTimerTarget = gEventTimer->child;
+    childPayload = &eventTimerTarget->payload;
     payload = &gEventTimer->payload;
-    gTimerTarget = gEventTimer->child->child;
-    positionGroup = getActorSlot((s16)gTimerTarget->index);
+    eventTimerTarget = gEventTimer->child->child;
+    positionGroup = getActorSlot((s16)eventTimerTarget->index);
 
     gEventTimer->position.x = positionGroup->positions[payload->selector].x;
     gEventTimer->position.y = positionGroup->positions[payload->selector].y;
     gEventTimer->position.z = positionGroup->positions[payload->selector].z;
 
-    gEventTimer->matrix = gTimerTarget->matrix;
+    gEventTimer->matrix = eventTimerTarget->matrix;
     if (gEventTimer->flags & 0x40) {
         childPayload->active_bits ^= 1U << payload->selector;
         gEventTimer->update = eventTimerFree;
     }
     if (D_801653C0 != 0) {
         eventTimerUpdateSprite(0);
-        recordEventTimerEntry(((u16)~gTimerTarget->index) & 3);
+        recordEventTimerEntry(((u16)~eventTimerTarget->index) & 3);
         return;
     }
     eventTimerUpdateSprite(0);

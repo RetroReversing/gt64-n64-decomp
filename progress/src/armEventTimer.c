@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern M2C_UNK tickEventTimer;
 extern M2C_UNK eventTimerIdle;
 
@@ -35,10 +35,10 @@ typedef struct {
     u8 m123;
 } Rec_func_8001D7D0_D_800DB5D4;
 
-void armEventTimer(void) {
-    gTimerTarget = M2C_FIELD((((Rec_func_8001D7D0_D_800DB5D0 *) gEventTimer)->mC), M2C_UNK **, 0xC);
+/* Arms the event timer on the current target: sets the countdown to 120, and starts tickEventTimer if the target's flag bits match the timer's, else eventTimerIdle. */ void armEventTimer(void) {
+    eventTimerTarget = M2C_FIELD((((Rec_func_8001D7D0_D_800DB5D0 *) gEventTimer)->mC), M2C_UNK **, 0xC);
     (((Rec_func_8001D7D0_D_800DB5D0 *) gEventTimer)->m1C) = 0x78;
-    if ((((Rec_func_8001D7D0_D_800DB5D4 *) gTimerTarget)->m123) & (((Rec_func_8001D7D0_D_800DB5D0 *) gEventTimer)->m22)) {
+    if ((((Rec_func_8001D7D0_D_800DB5D4 *) eventTimerTarget)->m123) & (((Rec_func_8001D7D0_D_800DB5D0 *) gEventTimer)->m22)) {
         (((Rec_func_8001D7D0_D_800DB5D0 *) gEventTimer)->m0) = &tickEventTimer;
         return;
     }

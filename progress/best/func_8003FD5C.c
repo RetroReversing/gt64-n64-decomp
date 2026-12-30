@@ -49,7 +49,7 @@ struct SceneObject {
 };
 
 extern SceneObject *gEventTimer;
-extern SceneObject *gTimerTarget;
+extern SceneObject *eventTimerTarget;
 extern s16 D_801653C0;
 extern f64 D_800AD4D0;
 extern f64 D_800AD4D8;
@@ -60,8 +60,8 @@ void *eventTimerAdd(s32, u32, s32);
 void eventTimerFree(void);
 void eventTimerAimAtTarget(void);
 void eventTimerStartFall(void);
-void func_80040844(void);
-void func_80040A84(void);
+void startEventTimerSpawn(void);
+void claimEventTimerSpawnSlot(void);
 void eventTimerSpawnPoint(void);
 void startEventTimerSlot(void);
 void func_800414AC(void);
@@ -75,11 +75,11 @@ void func_8003FD5C(void) {
     Mtx yRotation;
     Mtx xRotation;
 
-    gTimerTarget = gEventTimer->child;
-    flags = gTimerTarget->payload.parent.flags;
-    gTimerTarget->payload.parent.flags = 0;
+    eventTimerTarget = gEventTimer->child;
+    flags = eventTimerTarget->payload.parent.flags;
+    eventTimerTarget->payload.parent.flags = 0;
     scene = &gEventTimer->payload.scene;
-    scene->height = gTimerTarget->payload.parent.height;
+    scene->height = eventTimerTarget->payload.parent.height;
     if (flags & 0x80000000U) {
         gEventTimer->step = eventTimerFree;
         return;
@@ -90,8 +90,8 @@ void func_8003FD5C(void) {
         D_801653C0 = 0;
     }
 
-    guRotate(&yRotation, gTimerTarget->angleY, 0.0f, 1.0f, 0.0f);
-    guRotate(&xRotation, gTimerTarget->angleX, 1.0f, 0.0f, 0.0f);
+    guRotate(&yRotation, eventTimerTarget->angleY, 0.0f, 1.0f, 0.0f);
+    guRotate(&xRotation, eventTimerTarget->angleX, 1.0f, 0.0f, 0.0f);
     guMtxCatL(&xRotation, &yRotation, &scene->matrix);
 
     if ((flags & 0x04000000U) && scene->active6B == 0) {
@@ -125,7 +125,7 @@ void func_8003FD5C(void) {
                     if (scene->running68 & (1U << slot)) {
                         scene->requested67 &= ~(1U << slot);
                     } else {
-                        eventTimerAdd((s32)(u32)func_80040A84, 0x1804, 1);
+                        eventTimerAdd((s32)(u32)claimEventTimerSpawnSlot, 0x1804, 1);
                         threshold = D_800AD4D8;
                     }
                 }
@@ -134,7 +134,7 @@ void func_8003FD5C(void) {
 
         for (slot = 0; count > 0; slot++, count--) {
             if (scene->active6C + slot < 3) {
-                eventTimerAdd((s32)(u32)func_80040844, 0x1804, 1);
+                eventTimerAdd((s32)(u32)startEventTimerSpawn, 0x1804, 1);
             }
         }
     }

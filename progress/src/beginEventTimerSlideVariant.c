@@ -1,4 +1,4 @@
-extern void * gTimerTarget;
+extern void * eventTimerTarget;
 extern void * gEventTimer;
 extern u8 D_801C0CB8[];
 void runEventTimerCountdown(void);
@@ -15,12 +15,12 @@ void loadEventTimerLabel(void *); /* matched callee */
     void *temp_v0_2;
     void *temp_v0_3;
 
-    gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
     loadEventTimerLabel((void *)D_801C0CB8);
-    M2C_FIELD(gEventTimer, u16 *, 0x76) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x152);
+    M2C_FIELD(gEventTimer, u16 *, 0x76) = (u16) M2C_FIELD(eventTimerTarget, u16 *, 0x152);
     temp_v0 = gEventTimer;
     M2C_FIELD(temp_v0, u8 *, 0x118) = (u8) (M2C_FIELD(temp_v0, u8 *, 0x118) | 0x80);
-    temp_a0 = M2C_FIELD(gTimerTarget, s8 *, 0x151);
+    temp_a0 = M2C_FIELD(eventTimerTarget, s8 *, 0x151);
     if (temp_a0 == 1) {
         temp_v0_2 = gEventTimer;
         M2C_FIELD(temp_v0_2, f64 *, 0x40) = (f64) (M2C_FIELD(temp_v0_2, f64 *, 0x40) - 288.0);

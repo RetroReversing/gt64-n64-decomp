@@ -454,7 +454,7 @@ extern s32 osMotorStop(OSPfs *);
 extern s32 osMotorStart(OSPfs *);
 extern void     bcopy(const void *, void *, int);
 extern int      bcmp(const void *, const void *, int);
-extern void     func_80048EE0(void *, int);
+extern void     zeroMemory(void *, int);
 extern int		sprintf(char *s, const char *fmt, ...);
 extern void		osSyncPrintf(const char *fmt, ...);
 extern u32  __osGetCause(void);
@@ -536,7 +536,7 @@ OSPiHandle D_801A1170   ;
     D_801A1170.relDuration = (timingWord >> 0x14) & 0xf;
     D_801A1170.domain = 0 ;
     
-    func_80048EE0(&D_801A1170.transferInfo, sizeof(__OSTranxInfo));
+    zeroMemory(&D_801A1170.transferInfo, sizeof(__OSTranxInfo));
     savedIntMask = __osDisableInt();
     D_801A1170.next = gPiHandleList;
     gPiHandleList = &D_801A1170;

@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK *func_8003F3C4(s16);                        /* extern */
-extern void *gTimerTarget;
-extern M2C_UNK D_8011A618;
+extern void *eventTimerTarget;
+extern M2C_UNK gEventPhaseBlock;
 
 M2C_UNK *findTargetTrackEntry(void) {
     M2C_UNK *temp_v0;
 
-    temp_v0 = func_8003F3C4(M2C_FIELD(gTimerTarget, s16 *, 0x22));
+    temp_v0 = func_8003F3C4(M2C_FIELD(eventTimerTarget, s16 *, 0x22));
     if (temp_v0 == NULL) {
-        return &D_8011A618;
+        return &gEventPhaseBlock;
     }
     return temp_v0;
 }

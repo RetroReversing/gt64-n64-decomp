@@ -35,15 +35,15 @@ typedef struct State {
 } State;
 
 extern State *gEventTimer;
-extern Inner *gTimerTarget;
+extern Inner *eventTimerTarget;
 extern Parameters gEventTimerParams;
 void *eventTimerAdd(void (*)(void), u32, s32);
 void initEventBackground(void);
-void func_8001FBBC(void);
+void beginEventTimerTrackVariant(void);
 
 /* Second-stage init for the event timer: takes the target from the timer's inner state, resets the shared parameter block, queues the background setup task and moves on to the target update. */ void initEventTimerTarget(void) {
-    gTimerTarget = gEventTimer->inner;
-    gEventTimer->mode = gTimerTarget->mode;
+    eventTimerTarget = gEventTimer->inner;
+    gEventTimer->mode = eventTimerTarget->mode;
     eventTimerAdd(initEventBackground, 0x1810, 1);
     gEventTimer->number = 1;
     gEventTimer->speed = 0.0f;
@@ -56,6 +56,6 @@ void func_8001FBBC(void);
     gEventTimerParams.first = 8;
     gEventTimerParams.second = 8;
     gEventTimerParams.third = 6;
-    gEventTimer->setting = gTimerTarget->setting;
-    gEventTimer->next = func_8001FBBC;
+    gEventTimer->setting = eventTimerTarget->setting;
+    gEventTimer->next = beginEventTimerTrackVariant;
 }

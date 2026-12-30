@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK **gEventTimer;
-extern M2C_UNK func_80004080;
+extern M2C_UNK initEventTimerBoot;
 
 void func_80004068(void) {
-    *gEventTimer = &func_80004080;
+    *gEventTimer = &initEventTimerBoot;
 }

@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 gFadeMode;
-extern M2C_UNK func_80005708;
-extern M2C_UNK func_8003F440;
+extern M2C_UNK advanceEventTimerAfterSlide;
+extern M2C_UNK beginEventTimerDelay;
 
 void func_800056C0(void) {
     gFadeMode = 0;
-    eventTimerAdd(&func_8003F440, 0x4000, 1);
-    *gEventTimer = &func_80005708;
+    eventTimerAdd(&beginEventTimerDelay, 0x4000, 1);
+    *gEventTimer = &advanceEventTimerAfterSlide;
 }

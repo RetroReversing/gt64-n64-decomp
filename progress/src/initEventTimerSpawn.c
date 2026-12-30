@@ -1,12 +1,12 @@
 #define FLD(type, base, off) (*(type *)((u8 *)(base) + (off)))
 typedef struct { s32 words[0x10]; } Block64;
 extern u8 *gEventTimer;
-extern u8 *gTimerTarget;
+extern u8 *eventTimerTarget;
 /* Initialises the event timer for a spawned object: stores its position, copies the target's slot id and the 64-byte settings block, sets scale 1.0 and state 15, and marks the timer active. */ void initEventTimerSpawn(void *obj, s16 param, f64 posX, f64 posY, f64 posZ, Block64 *settings) {
     FLD(f64, obj, 8) = posX;
     FLD(f64, obj, 0x10) = posY;
     FLD(f64, obj, 0x18) = posZ;
-    FLD(u16, gEventTimer, 0x22) = FLD(u16, gTimerTarget, 0x22);
+    FLD(u16, gEventTimer, 0x22) = FLD(u16, eventTimerTarget, 0x22);
     FLD(f32, gEventTimer, 0x58) = 1.0f;
     FLD(s16, gEventTimer, 0x74) = 15;
     FLD(s32, gEventTimer, 0x1C) = 0;

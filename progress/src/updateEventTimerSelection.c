@@ -21,8 +21,8 @@ typedef struct SceneState {
 } SceneState;
 
 extern SceneState *gEventTimer;
-extern SceneState *gTimerTarget;
-extern u8 D_800E8839;
+extern SceneState *eventTimerTarget;
+extern u8 eventRegionCode;
 
 void updateEventTimerTransform(void);
 void eventTimerUpdateSprite(u8);
@@ -34,14 +34,14 @@ void updateRumbleSlot(s16);
     u16 first_index;
     u16 second_index;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     selection = &gEventTimer->selection;
-    if (!(gTimerTarget->flags_at_119 & 0x20)) {
+    if (!(eventTimerTarget->flags_at_119 & 0x20)) {
 
         updateEventTimerTransform();
-        first_index = (u16)((D_800E8839 == 0x31 ? 10 : 0) + selection->base_index);
-        second_index = (u16)((D_800E8839 == 0x31 ? 11 : 1) + selection->base_index);
-        if (gTimerTarget->flags_at_170 & 0x10) {
+        first_index = (u16)((eventRegionCode == 0x31 ? 10 : 0) + selection->base_index);
+        second_index = (u16)((eventRegionCode == 0x31 ? 11 : 1) + selection->base_index);
+        if (eventTimerTarget->flags_at_170 & 0x10) {
             if (second_index != selection->saved_index) {
                 gEventTimer->index_at_76 = second_index;
                 gEventTimer->flags_at_118 |= 0x80;
@@ -54,18 +54,18 @@ void updateRumbleSlot(s16);
                 selection->saved_index = first_index;
                     }
         }
-        if (gTimerTarget->flags_at_170 & 0x40) {
+        if (eventTimerTarget->flags_at_170 & 0x40) {
             u16 mask;
 
             eventTimerUpdateSprite(0);
-            mask = (u16)((~(u32)gTimerTarget->index_at_22) & 3U);
+            mask = (u16)((~(u32)eventTimerTarget->index_at_22) & 3U);
             recordEventTimerEntry(mask);
         } else {
             eventTimerUpdateSprite(0);
             recordEventTimerEntry(3);
         }
-        if (gTimerTarget->flags_at_170 & 3) {
-            updateRumbleSlot((s16)(gTimerTarget->index_at_22 - 1));
+        if (eventTimerTarget->flags_at_170 & 3) {
+            updateRumbleSlot((s16)(eventTimerTarget->index_at_22 - 1));
         }
     }
 }

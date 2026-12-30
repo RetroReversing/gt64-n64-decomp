@@ -16,11 +16,11 @@ extern u8 D_F0500[], D_129700[], D_801A2520[];
 extern u8 *D_800665B4[8];
 extern u8 *D_800665D4[4];
 extern SceneObject *gEventTimer;
-extern u8 *D_800E883C;
+extern u8 *eventNextRamAddr;
 extern s32 D_800E8840;
-extern s8 eventTimerSlideStep, D_800E8837, D_800E8839;
+extern s8 eventTimerSlideStep, D_800E8837, eventRegionCode;
 extern s16 gEventType, D_80114538, D_800DB244, D_80162668, D_8016266A;
-extern u16 D_800E8868, D_800E8872;
+extern u16 gRankLookupResult, D_800E8872;
 
 /* Sets the event type to 3, loads the track's ROM chunks and segments for the chosen mode, then switches the event timer to its setup states. */ void loadEventTimerTrack(void)
 {
@@ -33,16 +33,16 @@ extern u16 D_800E8868, D_800E8872;
     } else {
         trackMode = 6;
     }
-    D_800E8868 = trackMode;
+    gRankLookupResult = trackMode;
     loadEventSegment(5);
     dmaRomChunk((s32)D_F0500, D_801A2520, (s32)((u32)D_129700 - (u32)D_F0500));
 
-    D_800E883C = func_8000239C(trackMode - 1);
+    eventNextRamAddr = func_8000239C(trackMode - 1);
     trackMode = (trackMode - 1) & 0xFE;
-    D_800E883C = dmaRomChunk((s32)D_800665B4[trackMode], D_800665D4[trackMode / 2], D_800665B4[trackMode + 1] - D_800665B4[trackMode]);
+    eventNextRamAddr = dmaRomChunk((s32)D_800665B4[trackMode], D_800665D4[trackMode / 2], D_800665B4[trackMode + 1] - D_800665B4[trackMode]);
     func_80008FBC();
-    D_800E8839 = 0;
-    D_800E883C = dmaLevelSegments(D_800E883C, 1);
+    eventRegionCode = 0;
+    eventNextRamAddr = dmaLevelSegments(eventNextRamAddr, 1);
     D_800E8840 = 1;
     D_80162668 = 0x12;
     D_8016266A = 0x12;

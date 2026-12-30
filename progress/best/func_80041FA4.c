@@ -1,7 +1,7 @@
 typedef struct Node { struct Node *next; struct Node *prev; s32 val; s16 half; } Node;
-extern s32 func_80007944(void *, void *, s32);
-extern s32 func_800079C4(void *);
-extern s32 func_80044828(void);
+extern s32 pushListNodeLocked(void *, void *, s32);
+extern s32 removeListNodeLocked(void *);
+extern s32 sendPendingRumbleRequests(void);
 extern s32 func_80045A90(s32);
 extern s32 osRecvMesg(void *, s16 **, s32);
 extern u8 gSfxVoices[];
@@ -16,9 +16,9 @@ void func_80041FA4(void) {
 
     while (1) {
         do {
-            func_80007944(&sp48, gSfxVoices, 0);
+            pushListNodeLocked(&sp48, gSfxVoices, 0);
             osRecvMesg(gSfxVoices, &sp60, 1);
-            func_800079C4(&sp48);
+            removeListNodeLocked(&sp48);
         } while (*sp60 != 0x63);
         for (i = 0; i < 8; i = (i + 1) & 0xFFFF) {
             u8 *p = D_80167580 + i * 4;
@@ -38,6 +38,6 @@ void func_80041FA4(void) {
                 }
             }
         }
-        func_80044828();
+        sendPendingRumbleRequests();
     }
 }

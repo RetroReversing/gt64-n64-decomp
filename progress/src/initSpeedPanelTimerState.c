@@ -25,7 +25,7 @@ typedef struct {
     u16 unk80;
 } Rec_D_800DB5D4;
 extern Rec_D_800DB5D0 *gEventTimer;
-extern Rec_D_800DB5D4 *gTimerTarget;
+extern Rec_D_800DB5D4 *eventTimerTarget;
 extern s32 tickEventTimerSelection;
 
 /**
@@ -33,10 +33,10 @@ extern s32 tickEventTimerSelection;
  */
 void initSpeedPanelTimerState(void) {
     sprintf((u8 *) ((u8 *) gEventTimer + 0x26), "Speed Cnt3");
-    gTimerTarget = gEventTimer->unkC;
+    eventTimerTarget = gEventTimer->unkC;
     loadEventTimerLabel(&gSpeedPanelLabelInfo);
-    gEventTimer->unk50 = gTimerTarget->unk50;
-    gEventTimer->unk80 = (u16) (gEventTimer->unk80 + gTimerTarget->unk80 + 0x10);
+    gEventTimer->unk50 = eventTimerTarget->unk50;
+    gEventTimer->unk80 = (u16) (gEventTimer->unk80 + eventTimerTarget->unk80 + 0x10);
     gEventTimer->unk40 = 266.0;
     gEventTimer->unk120 = 3;
     gEventTimer->unk122 = 0xFFFF;

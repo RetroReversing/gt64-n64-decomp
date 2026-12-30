@@ -12,15 +12,15 @@ typedef struct Parent {
     u16 *selection_table; u16 selection;
 } Parent;
 extern Parent *gEventTimer;
-extern Child *gTimerTarget;
+extern Child *eventTimerTarget;
 void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
 /* Per-frame slide tick: places the timer's Y from the target's Y and the parent's base, then updates its current value from the selection table when the selection changes, then advances the sprite and draws. */ void eventTimerSlideTick(void) {
     s32 selectedIndex;
-    gTimerTarget = gEventTimer->child->child;
-    gEventTimer->y = (f64) gEventTimer->base_y - gTimerTarget->y;
-    gTimerTarget = gEventTimer->child;
-    selectedIndex = gTimerTarget->index - 1;
+    eventTimerTarget = gEventTimer->child->child;
+    gEventTimer->y = (f64) gEventTimer->base_y - eventTimerTarget->y;
+    eventTimerTarget = gEventTimer->child;
+    selectedIndex = eventTimerTarget->index - 1;
     if (selectedIndex != gEventTimer->selection) {
         u16 *entryPtr;
         gEventTimer->selection = selectedIndex;

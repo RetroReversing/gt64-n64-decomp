@@ -9,24 +9,24 @@ extern u8 gEventCountdown[4];
 void loadEventRecordData(u8 *src, s32 idx) {
     s32 i, j;
 
+    i = 0;
+loop1:
     {
-        s16 *p = gEventSlotIds;
-        s16 *end = p + 8;
-        do {
-            *p++ = *src++;
-        } while (p < end);
+        u8 v1 = *src++;
+        gEventSlotIds[i] = v1;
+    }
+    i++;
+    if (i < 8) goto loop1;
+    {
+        s32 n = 4;
+        for (i = 0; i < n; i++) {
+            u8 v2 = *src++;
+            D_8015FD80[i] = v2;
+        }
     }
     {
-        s16 *p = D_8015FD80;
-        s16 *end = (s16 *)((s32)p + 8);
-        do {
-            *p++ = *src++;
-        } while (p < end);
-    }
-    {
-        u8 *p = (u8 *)rankHistory;
-        i = 0;
-        j = 0;
+        u8 *p;
+        i = 0; j = 0; p = (u8 *)rankHistory;
         do {
 loop_inner:
             *p++ = *src++;
@@ -36,12 +36,15 @@ loop_inner:
             j = 0;
         } while (i < 8);
     }
-    { s32 n = 11;
-    for (i = 0; i < n; i++) {
-        gEventTimerControllerRows[idx][i] = *src++;
-    } }
+    {
+        s32 n = 11;
+        for (i = 0; i < n; i++) {
+            gEventTimerControllerRows[idx][i] = *src++;
+        }
+    }
     for (i = 0; i < 8; i++) {
-        D_8015FC78[i] = *src++;
+        u8 v5 = *src++;
+        D_8015FC78[i] = v5;
     }
     for (i = 0; i < 4; i++) {
         D_8015FD68[i] = *src++;

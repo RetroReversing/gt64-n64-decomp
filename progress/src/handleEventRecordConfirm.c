@@ -43,7 +43,7 @@ typedef struct {
 } RecTable;
 
 extern u16 gTextLanguage;
-extern SndTable gEventLabelTable;
+extern SndTable gEventTimerLabels;
 extern State *gEventTimer;
 extern u16 gEventPlayerRecordId[];
 extern RecTable gEventRecordTable;
@@ -56,7 +56,7 @@ extern RecTable gEventRecordTable;
 
     sub = &gEventTimer->sub;
     playerIdx = sub->m2;
-    queueDrawRecord(gEventLabelTable.x[gTextLanguage].a, gEventLabelTable.x[gTextLanguage].b, gEventLabelTable.x[gTextLanguage].c, 7, 3);
+    queueDrawRecord(gEventTimerLabels.x[gTextLanguage].a, gEventTimerLabels.x[gTextLanguage].b, gEventTimerLabels.x[gTextLanguage].c, 7, 3);
     confirmResult = pollEventConfirm(playerIdx, &gEventTimer->m14E);
     if (confirmResult > 0) {
         rec = &gEventRecordTable.rec[gEventTimer->m14A];

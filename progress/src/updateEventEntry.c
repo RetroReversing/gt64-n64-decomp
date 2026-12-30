@@ -39,7 +39,7 @@ extern f32 D_800AB240;
 extern f64 D_800AB248;
 extern f32 D_800AB250;
 
-void func_8002A59C(Entry *);
+void startEventTimerActor(Entry *);
 void initEventTimerActor(u8, f32);
 s32 func_80026DEC(Entry *, u16, s32);
 s32 func_800276E4(Entry *);
@@ -91,5 +91,5 @@ s32 guRandom(void);
         D_801626B0[entry->unk0A] &= ~bit;
         D_801626B0[entry->unk0C] |= bit;
     }
-    func_8002A59C(entry);
+    startEventTimerActor(entry);
 }

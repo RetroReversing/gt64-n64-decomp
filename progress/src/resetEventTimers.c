@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK eventTimerSetPhaseList(s32);                         /* extern */
-M2C_UNK func_80025530();                            /* extern */
+M2C_UNK loadTrackSegments();                            /* extern */
 M2C_UNK eventTimerSelectTrack(s32);                         /* extern */
-extern M2C_UNK eventTimerCameraConfig;
+extern M2C_UNK gEventTimerCameraConfig;
 extern M2C_UNK D_8008EA58;
 extern M2C_UNK D_8008EAB8;
 extern void *gEventTimer;
-extern u16 D_800E8868;
+extern u16 gRankLookupResult;
 extern M2C_UNK gPadInputMode;
 extern s16 gTimerCompletedMask;
 extern s16 gLeaderSlot;
 extern s16 gEventLapCount;
 extern s16 D_8015FC3A;
-extern s16 D_8015FD54;
+extern s16 repControlSlot;
 extern M2C_UNK D_8015FD58;
 extern s16 gRaceStage;
 extern s16 D_8015FD62;
@@ -56,24 +56,24 @@ extern M2C_UNK updateEventTimers;
         gEventTimers[timerIdx].unkC = 0;
         gEventTimers[timerIdx].unk0 = 0;
     }
-    eventTimerSelectTrack(D_800E8868 - 1);
+    eventTimerSelectTrack(gRankLookupResult - 1);
     gRaceStage = 0;
     D_8015FD62 = 0;
     gEventPhase = 0;
-    eventTimerSetPhaseList((s32) (D_800E8868 - 1) >> 1);
+    eventTimerSetPhaseList((s32) (gRankLookupResult - 1) >> 1);
     gLeaderSlot = 0;
-    func_80025530();
+    loadTrackSegments();
     gTimerCompletedMask = 0;
     eventTimerAdd(&initDemoCarTimer, 0x1010, 1);
     eventTimerAdd(&initDemoCarTimerSlot2, 0x1011, 1);
     eventTimerAdd(&updateEventTimers, 0x101F, 1);
     eventTimerAdd(&initEventTimerFixedCamera, 0x1200, 1);
-    D_8015FD54 = 0;
-    M2C_FIELD(&D_8015FD58, M2C_UNK **, 0) = &eventTimerCameraConfig;
-    M2C_FIELD(&D_8015FD58, M2C_UNK **, 4) = &eventTimerCameraConfig;
-    M2C_FIELD(&eventTimerCameraConfig, s16 *, 0x58) = 0xA;
-    M2C_FIELD(&eventTimerCameraConfig, s16 *, 0x5A) = 0xA;
-    M2C_FIELD(&eventTimerCameraConfig, s16 *, 0x5C) = 2;
+    repControlSlot = 0;
+    M2C_FIELD(&D_8015FD58, M2C_UNK **, 0) = &gEventTimerCameraConfig;
+    M2C_FIELD(&D_8015FD58, M2C_UNK **, 4) = &gEventTimerCameraConfig;
+    M2C_FIELD(&gEventTimerCameraConfig, s16 *, 0x58) = 0xA;
+    M2C_FIELD(&gEventTimerCameraConfig, s16 *, 0x5A) = 0xA;
+    M2C_FIELD(&gEventTimerCameraConfig, s16 *, 0x5C) = 2;
     M2C_FIELD(&D_8008EA58, s16 *, 0x58) = 8;
     M2C_FIELD(&D_8008EA58, s16 *, 0x5A) = 8;
     M2C_FIELD(&D_8008EA58, s16 *, 0x5C) = 2;

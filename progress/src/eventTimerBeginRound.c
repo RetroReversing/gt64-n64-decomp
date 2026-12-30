@@ -1,6 +1,6 @@
 extern s32 eventTimerAdd(void (*)(void), s32, s32);
 extern void eventTimerResetRaceState(void);
-extern void func_8001811C(void);
+extern void refreshEventTimerStatus(void);
 extern void eventTimerLoadAssetSet(s16);
 extern void eventTimerStartMusic(s16);
 extern void sfxStart(s32, s32, s32);
@@ -8,29 +8,29 @@ extern void resetSfxState(void);
 extern void resetEventTimerSlots(void);
 extern void sfxReleaseVoice(s16);
 extern void setRumbleMode(s32, s32);
-extern u8 eventTimerCameraConfig[];
+extern u8 gEventTimerCameraConfig[];
 extern u8 *gEventTimer;
-extern s32 gTimerTarget;
+extern s32 eventTimerTarget;
 extern void func_80016114(void);
 
 /* Starts a round: resets timer and race state, plays the start sfx and music, then enters the round's first state. */ void eventTimerBeginRound(void) {
     s32 roundIndex;
 
-    gTimerTarget = *(s32 *)(gEventTimer + 0xC);
+    eventTimerTarget = *(s32 *)(gEventTimer + 0xC);
     *(s32 *)(gEventTimer + 0x1C) = 0x30D40;
     roundIndex = *(u16 *)(gEventTimer + 0x22) - 1;
     sfxReleaseVoice(roundIndex);
     setRumbleMode(1, (s16)roundIndex);
     eventTimerResetRaceState();
-    *(s16 *)(eventTimerCameraConfig + 0x58) = 8;
-    *(s16 *)(eventTimerCameraConfig + 0x5A) = 5;
-    *(s16 *)(eventTimerCameraConfig + 0x5C) = 5;
+    *(s16 *)(gEventTimerCameraConfig + 0x58) = 8;
+    *(s16 *)(gEventTimerCameraConfig + 0x5A) = 5;
+    *(s16 *)(gEventTimerCameraConfig + 0x5C) = 5;
     resetSfxState();
     resetEventTimerSlots();
     sfxStart(4, 0xB, 0x80);
     eventTimerLoadAssetSet(7);
     eventTimerStartMusic(1);
     eventTimerAdd(func_80016114, 0x1F01, 1);
-    func_8001811C();
-    *(void (**)(void))(gEventTimer) = func_8001811C;
+    refreshEventTimerStatus();
+    *(void (**)(void))(gEventTimer) = refreshEventTimerStatus;
 }

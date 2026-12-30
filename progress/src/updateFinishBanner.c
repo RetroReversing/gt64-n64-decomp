@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK queueTextDraw(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32);
 s32 findTargetTrackEntry();
-M2C_UNK func_8001E7A4(void *);
+M2C_UNK updateEventTimerCameraTrack(void *);
 
 typedef struct EventTimerNode {
     u8 pad0[0xC];
@@ -39,22 +39,22 @@ typedef struct EventTimerNode {
 } EventTimerNode;
 
 extern EventTimerNode *gEventTimer;
-extern EventTimerNode *gTimerTarget;
+extern EventTimerNode *eventTimerTarget;
 extern u16 padButtonsPressed;
 
 /* Runs the finish sequence: draws the "FINISH!!" banner, copies the timing values into the
  * target, counts the finish timer down, and marks the grandchild target once it expires. */
 void updateFinishBanner(void) {
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     queueTextDraw("FINISH!!", 0x60, 0x94, 6, 3);
-    func_8001E7A4(gTimerTarget);
-    gTimerTarget->unk108 = findTargetTrackEntry();
-    gTimerTarget->unk10C = gEventTimer->unk64;
-    gTimerTarget->unk110 = gEventTimer->unk5C;
+    updateEventTimerCameraTrack(eventTimerTarget);
+    eventTimerTarget->unk108 = findTargetTrackEntry();
+    eventTimerTarget->unk10C = gEventTimer->unk64;
+    eventTimerTarget->unk110 = gEventTimer->unk5C;
     gEventTimer->timer -= 0x14D;
     if (gEventTimer->timer < 0x249F0 && (gEventTimer->timer < 0 || (padButtonsPressed & 0xC000))) {
-        gTimerTarget = gEventTimer->child->child;
-        gTimerTarget->unk122 |= gEventTimer->finishBit;
+        eventTimerTarget = gEventTimer->child->child;
+        eventTimerTarget->unk122 |= gEventTimer->finishBit;
         gEventTimer->timer = -1;
     }
 }

@@ -32,7 +32,7 @@ typedef struct ShadowGroup {
 } ShadowGroup;
 
 extern ShadowState *gEventTimer;
-extern ShadowState *gTimerTarget;
+extern ShadowState *eventTimerTarget;
 
 void *getActorSlot(s16);
 void guRotate(Mtx *, f32, f32, f32, f32);
@@ -51,21 +51,21 @@ void recordEventTimerEntry(u16);
 
     actorGroup = getActorSlot((s16)gEventTimer->index);
     timer = gEventTimer;
-    gTimerTarget = timer->child;
-    if ((gTimerTarget->flags & 0x30) == 0) {
-        timer->x = gTimerTarget->x;
+    eventTimerTarget = timer->child;
+    if ((eventTimerTarget->flags & 0x30) == 0) {
+        timer->x = eventTimerTarget->x;
         gEventTimer->y = (f64)actorGroup->height + 5.5;
-        gEventTimer->z = gTimerTarget->z;
+        gEventTimer->z = eventTimerTarget->z;
         guRotate(&rotationX, actorGroup->rotationX, 1.0f, 0.0f, 0.0f);
-        guRotate(&rotationY, gTimerTarget->angle, 0.0f, 1.0f, 0.0f);
+        guRotate(&rotationY, eventTimerTarget->angle, 0.0f, 1.0f, 0.0f);
         guRotate(&rotationZ, actorGroup->rotationZ, 0.0f, 0.0f, 1.0f);
         guMtxCatL(&rotationZ, &rotationY, &yz);
         guMtxCatL(&rotationX, &yz, &gEventTimer->matrix);
-        if ((gTimerTarget->renderFlags & 0x40) != 0) {
+        if ((eventTimerTarget->renderFlags & 0x40) != 0) {
             u16 mask;
 
             eventTimerUpdateSprite(0);
-            mask = (u16)((~(u32)gTimerTarget->index) & 3U);
+            mask = (u16)((~(u32)eventTimerTarget->index) & 3U);
             recordEventTimerEntry(mask);
             return;
         }

@@ -1,7 +1,7 @@
 typedef struct S1 { u8 pad0[0xC]; struct S1 *unkC; u8 pad10[0x30]; f64 unk40; f64 unk48; u8 pad50[0x24]; s16 unk74; u8 pad76[0xCA]; f64 unk140; } S1;
 typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; s32 unk10; u8 pad14[0xE]; u16 unk22; u8 unk26[0x1A]; f64 unk40; f64 unk48; f64 unk50; f32 unk58; f32 unk5C; f32 unk60; f32 unk64; u8 pad68[0xC]; s16 unk74; u16 unk76; u8 pad78[8]; u8 unk80; u8 pad81[2]; u8 unk83; u8 pad84[0x84]; void *unk108; u8 pad10C[0xC]; u8 unk118; u8 pad119[7]; s16 unk120; s16 unk122; f32 unk124; u16 *unk128; u16 unk12C; u8 pad12E[0x12]; f64 unk140; f64 unk148; u8 pad150; u8 unk151; s16 unk152; u8 pad154[2]; s16 unk156; u8 pad158[4]; s16 unk15C; s16 unk15E; s16 unk160; u8 pad162[2]; s32 unk164; } S0;
 extern S0 *gEventTimer;
-extern S1 *gTimerTarget;
+extern S1 *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
@@ -18,14 +18,14 @@ void queueDrawRecord(void *, s32, s32, s32, s32);
 /* Queues the event timer HUD draw records (three sprites at the target's vertical position) and moves the target's draw position down by 32 units for the next row. */ void eventTimerDrawHud(void) {
     s32 sprite;
 
-    gTimerTarget = gEventTimer->unkC;
+    eventTimerTarget = gEventTimer->unkC;
     if (hudOptionFlags & 4) {
         sprite = 3;
     } else {
         sprite = 4;
     }
-    queueDrawRecord((u8 *)gEventTimer + 0x160, 0xA8, gTimerTarget->unk48 - 10.0, 0, sprite);
-    queueDrawRecord((u8 *)gEventTimer + 0x130, 0xA8, gTimerTarget->unk48 + 8.0, 0, 0);
-    queueDrawRecord((u8 *)gEventTimer + 0x120, 0xD8, gTimerTarget->unk48, 7, 3);
-    gTimerTarget->unk48 += 32.0;
+    queueDrawRecord((u8 *)gEventTimer + 0x160, 0xA8, eventTimerTarget->unk48 - 10.0, 0, sprite);
+    queueDrawRecord((u8 *)gEventTimer + 0x130, 0xA8, eventTimerTarget->unk48 + 8.0, 0, 0);
+    queueDrawRecord((u8 *)gEventTimer + 0x120, 0xD8, eventTimerTarget->unk48, 7, 3);
+    eventTimerTarget->unk48 += 32.0;
 }

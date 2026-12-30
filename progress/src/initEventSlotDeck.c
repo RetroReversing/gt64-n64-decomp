@@ -2,7 +2,7 @@ typedef struct { void (*unk0)(void); u8 pad4[0x130]; s16 unk134; s16 unk136; u8 
 extern S0 *gEventTimer;
 extern s16 gEventSlotPool[];
 extern u16 gEventSlotIds[];
-extern s16 D_80162CAE;
+extern s16 gEventTimerSetupIndex;
 extern u16 eventTimerPendingSelection;
 extern s16 D_80162CB6;
 void drawEventSlot(s32);
@@ -26,7 +26,7 @@ void func_801A4A54(void);
     gEventSlotIds[5] = 0xFFFF;
     gEventSlotIds[6] = 0xFFFF;
     gEventSlotIds[7] = 0xFFFF;
-    gEventSlotPool[D_80162CAE] = -1;
+    gEventSlotPool[gEventTimerSetupIndex] = -1;
     for (slotIdx = 0; slotIdx < 7; slotIdx++) {
         drawEventSlot(slotIdx);
     }

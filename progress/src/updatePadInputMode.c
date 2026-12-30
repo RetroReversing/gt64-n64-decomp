@@ -9,7 +9,7 @@ typedef struct {
     u16 extra;
 } ControllerRecord;
 
-void func_80008128(s32);
+void updatePadButtonEdges(s32);
 
 typedef struct {
     u16 buttons;
@@ -31,7 +31,7 @@ void updatePadInputMode(void) {
     for (port = 0; port < 2; port++) {
         if ((gPadInputMode[port] == -1) || (gPadInputMode[port] == -2)) {
             gPadInput[port] = *gPhysicalPad[port];
-            func_80008128(port);
+            updatePadButtonEdges(port);
             if ((gPadInputMode[port] == -2) && (gReplayRemaining > 0)) {
                 gReplayCursor->buttons = gPadInput[port].frame.buttons & 0xFFF0;
                 gReplayCursor->stick_x = gPadInput[port].frame.stick_x;
@@ -53,12 +53,12 @@ void updatePadInputMode(void) {
                 gPadInput[port].frame.stick_x = 0;
                 gPadInput[port].frame.stick_y = 0;
             }
-            func_80008128(port);
+            updatePadButtonEdges(port);
         } else if (gPadInputMode[port] == 0) {
             gPadInput[port].frame.buttons = 0;
             gPadInput[port].frame.stick_x = 0;
             gPadInput[port].frame.stick_y = 0;
-            func_80008128(port);
+            updatePadButtonEdges(port);
         }
     }
 }

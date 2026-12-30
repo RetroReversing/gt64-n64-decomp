@@ -21,16 +21,16 @@ s32 loadEventTimerLabel();
 s32 sprintf();
 extern char D_8008F1A8[];
 extern u8 *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s32 eventTimerGearUpdate;
 
 /* Sets up the gear position panel: writes its label, copies the target's position and flags, and installs eventTimerGearUpdate as the timer's update callback. */ void initEventTimerGearPanel(void) {
     sprintf(gEventTimer + 0x26, "Gear Posi");
-    gTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
     loadEventTimerLabel(D_8008F1A8);
-    M2C_FIELD(gEventTimer, f64 *, 0x50) = M2C_FIELD(gTimerTarget, f64 *, 0x50);
+    M2C_FIELD(gEventTimer, f64 *, 0x50) = M2C_FIELD(eventTimerTarget, f64 *, 0x50);
 
-    M2C_FIELD(gEventTimer, u16 *, 0x80) += M2C_FIELD(gTimerTarget, u16 *, 0x80);
+    M2C_FIELD(gEventTimer, u16 *, 0x80) += M2C_FIELD(eventTimerTarget, u16 *, 0x80);
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x88;
     M2C_FIELD(gEventTimer, u8 *, 0x118) |= 0x80;
     M2C_FIELD(gEventTimer, u8 *, 0x120) = 0xFF;

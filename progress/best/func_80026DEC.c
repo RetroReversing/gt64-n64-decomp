@@ -47,7 +47,7 @@ typedef struct GameState {
 
 s32 func_80025EF0(MotionEntry *);
 f32 atan2Degrees(f64, f64);
-f32 func_80050070(f32);
+f32 sqrtf(f32);
 
 extern GameState *gEventTimer;
 extern f32 D_80162268[];
@@ -56,8 +56,6 @@ extern f32 D_80162700;
 void func_80026DEC(MotionEntry *arg0, s32 arg1) {
     Waypoint *waypoints;
     Waypoint *cur;
-    Waypoint *prev;
-    Waypoint *next;
     f64 dx;
     f64 dz;
     f64 dist;
@@ -133,25 +131,27 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
         if (arg0->state == 1) {
             cur = &waypoints[arg1];
             if (arg0->prevIdx >= 0) {
-                prev = &waypoints[arg0->prevIdx];
-                dx = cur->x - prev->x;
-                dz = cur->z - prev->z;
+                dx = cur->x - waypoints[arg0->prevIdx].x;
+                dz = cur->z - waypoints[arg0->prevIdx].z;
             } else {
                 dx = cur->x - arg0->targetX;
                 dz = cur->z - arg0->targetZ;
             }
             arg0->unk24 = atan2Degrees(dx, dz);
             if (!(arg0->flags & 2)) {
-                next = &waypoints[func_80025EF0(arg0)];
+                cur = &waypoints[func_80025EF0(arg0)];
             } else {
-                next = cur + 1;
+                cur = cur + 1;
             }
-            dx = next->x - arg0->targetX;
-            dz = next->z - arg0->targetZ;
+            dx = cur->x - arg0->targetX;
+            dz = cur->z - arg0->targetZ;
             ang2 = atan2Degrees(dx, dz);
             arg0->unk20 = ang2;
             arg0->state = 0;
-            if (ang2 != ang) {
+            if (ang2 == ang) {
+                return;
+            }
+            {
                 diff = ang2 - ang;
                 if (diff >= 180.0) {
                     diff -= 360.0;
@@ -162,9 +162,10 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
                 if (diff < 0.0f) {
                     diff = -diff;
                 }
-                arg0->unk78 = ((dx * dx) + (dz * dz)) * 0.0;
-                dist = func_80050070((dx * dx) + (dz * dz));
-                lim = func_80050070(1145.9 / (f32)(diff / dist)) * 0.28 * arg0->unk50 * D_80162700;
+                dist = (dx * dx) + (dz * dz);
+                arg0->unk78 = dist * 0.0f;
+                dist = sqrtf(dist);
+                lim = sqrtf(1145.9 / (f32)(diff / dist)) * 0.28 * arg0->unk50 * D_80162700;
                 if (arg0->maxVal < lim) {
                     lim = arg0->maxVal;
                 }

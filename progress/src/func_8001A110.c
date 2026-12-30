@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern void *gEventTimer;
-extern u16 D_8016090C;
-extern M2C_UNK func_8001A148;
+extern u16 gEventTimerEndFrame;
+extern M2C_UNK updateEventTimerDelay;
 
 void func_8001A110(void) {
     M2C_FIELD(gEventTimer, s8 *, 0x174) = 1;
-    M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) D_8016090C;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001A148;
+    M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) gEventTimerEndFrame;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerDelay;
 }

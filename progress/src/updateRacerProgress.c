@@ -3,15 +3,15 @@ typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 findTargetTrackEntry();
 M2C_UNK updateEventCamera(void);
-M2C_UNK func_8001E7A4(void *);
+M2C_UNK updateEventTimerCameraTrack(void *);
 s16 findNearestTrackPoint(u16 *);
 M2C_UNK updateTrackNeighbors(s32, s16);
 M2C_UNK updateTargetByKind(u16 *);
 extern u16 D_8008E8F0;
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern u16 padButtonsPressed[];
-extern s16 D_8015FD54;
+extern s16 repControlSlot;
 extern u8 hudDisplayFlags;
 extern u8 D_80160851;
 
@@ -41,15 +41,15 @@ typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char
             updateTargetByKind(racerState);
             ((__repair_record_D_800DB5D0*)gEventTimer)->field_160 = findNearestTrackPoint(racerState);
             if (((__repair_record_D_800DB5D0*)gEventTimer)->field_174 == 2) {
-                D_8015FD54 = (s16) racerIndex;
+                repControlSlot = (s16) racerIndex;
                 racerState = &D_8008E8F0;
             }
             *racerState = 3;
             ((__repair_record_D_800DB5D0*)gEventTimer)->field_120 = racerState;
-            func_8001E7A4(gTimerTarget);
-            M2C_FIELD(gTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
-            M2C_FIELD(gTimerTarget, f32 *, 0x10C) = (f32) ((__repair_record_D_800DB5D0*)gEventTimer)->field_64;
-            M2C_FIELD(gTimerTarget, f32 *, 0x110) = (f32) ((__repair_record_D_800DB5D0*)gEventTimer)->field_5C;
+            updateEventTimerCameraTrack(eventTimerTarget);
+            M2C_FIELD(eventTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
+            M2C_FIELD(eventTimerTarget, f32 *, 0x10C) = (f32) ((__repair_record_D_800DB5D0*)gEventTimer)->field_64;
+            M2C_FIELD(eventTimerTarget, f32 *, 0x110) = (f32) ((__repair_record_D_800DB5D0*)gEventTimer)->field_5C;
         }
         if (!(D_80160851 & ((__repair_record_D_800DB5D0*)gEventTimer)->field_22)) {
             if (!(hudDisplayFlags & 0x80)) {
@@ -80,7 +80,7 @@ typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char
         updateTrackNeighbors(temp_v0_4, ((__repair_record_D_800DB5D0*)gEventTimer)->field_15C);
         ((__repair_record_D_800DB5D0*)gEventTimer)->field_160 = (s16) sp24;
         ((__repair_record_D_800DB5D0*)gEventTimer)->field_15C = (s16) sp24;
-        M2C_FIELD(racerState, u16 *, 0x56) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
-        M2C_FIELD(gTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
+        M2C_FIELD(racerState, u16 *, 0x56) = (u16) M2C_FIELD(eventTimerTarget, u16 *, 0x16A);
+        M2C_FIELD(eventTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
     }
 }

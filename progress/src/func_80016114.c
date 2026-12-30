@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80043260(M2C_UNK);                     /* extern */
+M2C_UNK setSfxVoiceFade(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
-extern M2C_UNK func_80016158;
+extern M2C_UNK fadeEventTimerIn;
 
 void func_80016114(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x10;
-    func_80043260(0x10);
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80016158;
+    setSfxVoiceFade(0x10);
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &fadeEventTimerIn;
 }

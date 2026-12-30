@@ -23,17 +23,17 @@ typedef struct NaviSignTimer {
 } NaviSignTimer;
 
 extern NaviSignTimer *gEventTimer;
-extern NaviSignTarget *gTimerTarget;
+extern NaviSignTarget *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 
 /* Per-frame update for the NAVI SIGN timer. When the target's flags change, restarts the blink
  * sequence. While blinks remain, counts the blink timer down and flashes the sign on odd counts
  * once the target's completion bit is set. */
 void updateNaviSignTimer(void) {
-    gTimerTarget = gEventTimer->target;
-    if (gTimerTarget->flags != gEventTimer->seenFlags) {
-        gTimerTarget->flags = (u16) (gTimerTarget->flags & 0x7FFF);
-        gEventTimer->seenFlags = (u16) gTimerTarget->flags;
+    eventTimerTarget = gEventTimer->target;
+    if (eventTimerTarget->flags != gEventTimer->seenFlags) {
+        eventTimerTarget->flags = (u16) (eventTimerTarget->flags & 0x7FFF);
+        gEventTimer->seenFlags = (u16) eventTimerTarget->flags;
         gEventTimer->dirty = (u8) (gEventTimer->dirty | 0x80);
         gEventTimer->blinkTimer = 0;
         gEventTimer->blinkCount = 8U;

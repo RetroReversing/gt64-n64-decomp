@@ -16,10 +16,10 @@ M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
 extern void *gEventTimer;
 extern s16 D_800E87E2;
 extern M2C_UNK eventTimerHoldTick;
-extern M2C_UNK func_80004FCC;
+extern M2C_UNK loadEventTimerStage;
 
 void func_800048FC(void) {
     D_800E87E2 = 0;
-    setEventTimerState(&eventTimerHoldTick, &func_80004FCC);
+    setEventTimerState(&eventTimerHoldTick, &loadEventTimerStage);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
 }

@@ -15,7 +15,7 @@ s32 eventTimerCountdownDone(void);
 s16 sfxReleaseVoice(s16);
 s32 setRumbleMode(s32, s16);
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s16 gRaceLapCount;
 extern s16 D_8015FD18;
 extern void startEventTimerDisplay(void);
@@ -28,8 +28,8 @@ extern void initEventPathEntry(void);
     s32 splitIndex;
 
     if (eventTimerCountdownDone() != 0) {
-        M2C_FIELD(gTimerTarget, StateUpdate *, 0x14) = initEventPathEntry;
-        M2C_FIELD(gTimerTarget, u16 *, 0x20) |= 0x8000;
+        M2C_FIELD(eventTimerTarget, StateUpdate *, 0x14) = initEventPathEntry;
+        M2C_FIELD(eventTimerTarget, u16 *, 0x20) |= 0x8000;
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = eventTimerFinishPlayer;
     } else if (D_8015FD18 < 0) {
         if (eventTimerAdd(&startEventTimerDisplay, 0xFFF0, 1) != 0) {

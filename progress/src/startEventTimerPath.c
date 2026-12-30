@@ -62,7 +62,7 @@ extern f32 D_800AB268;
 
 void func_80026DEC(Entry *, s32);
 s32 func_800276E4(Entry *);
-void func_8002A59C(void *);
+void startEventTimerActor(void *);
 void advanceTimerTraversal(void);
 
 /* Starts the event timer's path traversal: fills its path entry from the track config, sets the start position, and hands over to advanceTimerTraversal. */ void startEventTimerPath(void) {
@@ -87,7 +87,7 @@ void advanceTimerTraversal(void);
     entry->threshold = D_800AB268;
     entry->type = 0x10;
     func_800276E4(entry);
-    func_8002A59C(entry);
+    startEventTimerActor(entry);
     gEventTimer->flags &= ~3U;
     gEventTimer->next = advanceTimerTraversal;
 }

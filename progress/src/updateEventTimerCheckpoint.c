@@ -28,7 +28,7 @@ s32 eventTimerFindSlot();                                /* extern */
 s16 updateLapCounter(s32);                         /* extern */
 void tickEventTimerLines(s16);                         /* extern */
 void drawLapTimeRows(s16);                         /* extern */
-M2C_UNK func_80014EA8(s32);                         /* extern */
+M2C_UNK recordEventRaceTime(s32);                         /* extern */
 M2C_UNK eventTimerRecordSplit();                            /* extern */
 M2C_UNK eventTimerLoadAssetSet(M2C_UNK);                     /* extern */
 s16 sfxStart(s16, s16, s16);   /* extern */
@@ -38,7 +38,7 @@ s32 setRumbleMode(u16, s16);                /* extern */
 extern u16 gTextLanguage;
 extern u8 D_80093850[];
 extern u8 *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern u16 D_8015FD72;
@@ -54,7 +54,7 @@ typedef struct { unsigned char pad_0[28]; int field_1C; unsigned char pad_20[2];
     u32 *splitTimes;
     s32 finishSlot;
 
-    gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
     slot = eventTimerFindSlot();
     if (slot >= 0) {
 gEventRecordTimes[slot] = (s32) ((__repair_record_gEventTimer*)gEventTimer)->field_130 / 10;
@@ -70,12 +70,12 @@ gEventRecordTimes[slot] = (s32) ((__repair_record_gEventTimer*)gEventTimer)->fie
             }
             splitTimes = (u32 *)(((__repair_record_gEventTimer*)gEventTimer)->field_148 + (slot * 4));
             D_80160440 = *splitTimes / 10U;
-            func_80014EA8(slot);
+            recordEventRaceTime(slot);
         }
     }
     if ((gRaceLapCount >= 0) && (((__repair_record_gEventTimer*)gEventTimer)->field_150 >= gRaceLapCount)) {
         eventTimerRecordSplit();
-        M2C_FIELD(M2C_FIELD(gTimerTarget, M2C_UNK **, 0xC), u8 *, 0x121) |= ((__repair_record_gEventTimer*)gEventTimer)->field_22;
+        M2C_FIELD(M2C_FIELD(eventTimerTarget, M2C_UNK **, 0xC), u8 *, 0x121) |= ((__repair_record_gEventTimer*)gEventTimer)->field_22;
         gTimerCompletedMask &= ~((__repair_record_gEventTimer*)gEventTimer)->field_22;
         ((__repair_record_gEventTimer*)gEventTimer)->field_1C = 0xEA60;
         ((__repair_record_gEventTimer*)gEventTimer)->field_164 = 180.0f;

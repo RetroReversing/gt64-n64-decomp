@@ -44,11 +44,11 @@ typedef struct ControlRow {
 } ControlRow;
 
 extern ControlState *gEventTimer;
-extern ControlChild *gTimerTarget;
+extern ControlChild *eventTimerTarget;
 extern s16 gEventType;
-extern ControlRow D_8015FDC8[2];
+extern ControlRow eventTimerRecords[2];
 
-void func_80021308(void);
+void tickEventTimerSettingsMenu(void);
 
 void func_800211D0(void) {
     ControlState *state;
@@ -56,9 +56,9 @@ void func_800211D0(void) {
     s32 index;
 
     state = gEventTimer;
-    gTimerTarget = state->child;
+    eventTimerTarget = state->child;
     record = &state->record;
-    state->index = gTimerTarget->index;
+    state->index = eventTimerTarget->index;
     state = gEventTimer;
     index = state->index - 1;
     if (index == 0) {
@@ -70,11 +70,11 @@ void func_800211D0(void) {
     } else {
         state->y = 128.0;
     }
-    record->first = D_8015FDC8[index].first;
-    record->second = D_8015FDC8[index].second;
-    record->third = D_8015FDC8[index].third;
+    record->first = eventTimerRecords[index].first;
+    record->second = eventTimerRecords[index].second;
+    record->third = eventTimerRecords[index].third;
     record->flags = 0;
-    record->current = gTimerTarget->data->current;
+    record->current = eventTimerTarget->data->current;
     if (record->current <= 0) {
         record->remaining = 9;
         record->previous = 0;
@@ -85,5 +85,5 @@ void func_800211D0(void) {
         gEventTimer->timer = 0;
     }
     record->mode = 0;
-    gEventTimer->next = func_80021308;
+    gEventTimer->next = tickEventTimerSettingsMenu;
 }

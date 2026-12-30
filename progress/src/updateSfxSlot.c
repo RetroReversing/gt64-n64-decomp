@@ -12,9 +12,9 @@ typedef struct {
 } Flags;
 extern s16 gEventType;
 extern Ctl gSfxVoices;
-s16 func_80042780(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
-s32 func_80045A1C(s32 arg0, s32 arg1);
-s32 func_80045AE4(s32 arg0, s32 arg1);
+s16 requestSfxVoice(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
+s32 setSfxVoiceState(s32 arg0, s32 arg1);
+s32 setVoiceVolumeByHandle(s32 arg0, s32 arg1);
 extern s16 D_80095A54[];
 extern s16 D_80095A64[];
 extern f64 D_800AD530;
@@ -41,7 +41,7 @@ void updateSfxSlot(f32 distance, s16 sfxGroup, s16 otherGroup) {
         }
         if (sfxGroup != *(s16 *)&gSfxVoices) {
             if (*(s32 *)((u8 *)&gSfxVoices + 0x5C) != 0) {
-                func_80045A1C(*(s32 *)((u8 *)&gSfxVoices + 0x5C), 0);
+                setSfxVoiceState(*(s32 *)((u8 *)&gSfxVoices + 0x5C), 0);
             }
             *(s16 *)((u8 *)&gSfxVoices + 0x3E) = 0;
             ((Flags *)((u8 *)&gSfxVoices + 0x2C))->bits = 0;
@@ -51,11 +51,11 @@ void updateSfxSlot(f32 distance, s16 sfxGroup, s16 otherGroup) {
         }
         handle = *(s32 *)((u8 *)&gSfxVoices + 0x5C);
         if (handle == 0) {
-            func_80042780(7, 4, D_80095A54[sfxGroup], 0x80);
+            requestSfxVoice(7, 4, D_80095A54[sfxGroup], 0x80);
             handle = D_8019A04C;
         }
         if (handle != 0) {
-            func_80045AE4(handle, volume);
+            setVoiceVolumeByHandle(handle, volume);
         }
     }
 }

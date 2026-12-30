@@ -1,7 +1,7 @@
 /* adapted from similar verified C in updateEventTimerCountdown (matched), with its names changed by decompdecomp */
 s32 queueDrawRecord();
 extern u16 gTextLanguage;
-extern char gEventLabelTable[];
+extern char gEventTimerLabels[];
 extern u16 gEventTimerStep;
 extern u8 *gEventTimer;
 extern s32 eventTimerIdleTick;
@@ -21,6 +21,6 @@ extern s32 eventTimerIdleTick;
     } else {
         timeLeft = 6;
     }
-    queueDrawRecord(*(s32 **)(gEventLabelTable + gTextLanguage * 8 + 0xBA0), *(s16 *)(gEventLabelTable + gTextLanguage * 8 + 0xBA4), *(s16 *)(gEventLabelTable + gTextLanguage * 8 + 0xBA6), 8, (s16) timeLeft);
+    queueDrawRecord(*(s32 **)(gEventTimerLabels + gTextLanguage * 8 + 0xBA0), *(s16 *)(gEventTimerLabels + gTextLanguage * 8 + 0xBA4), *(s16 *)(gEventTimerLabels + gTextLanguage * 8 + 0xBA6), 8, (s16) timeLeft);
     queueDrawRecord(gEventTimer + 0x120, 0xDC, 0x1C, 0, (s16) timeLeft);
 }

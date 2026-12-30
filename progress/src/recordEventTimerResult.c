@@ -3,7 +3,7 @@ typedef struct {
 } Block64;
 
 extern u8 *gEventTimer;
-extern u8 *gTimerTarget;
+extern u8 *eventTimerTarget;
 extern s16 D_801653C0;
 extern void eventTimerFree(void);
 
@@ -14,8 +14,8 @@ void recordEventTimerEntry();
 void recordEventTimerResult(void) {
     u8 *targetBlock;
 
-    gTimerTarget = *(u8 **)(gEventTimer + 0xC);
-    targetBlock = gTimerTarget + 0x120;
+    eventTimerTarget = *(u8 **)(gEventTimer + 0xC);
+    targetBlock = eventTimerTarget + 0x120;
 
     *(Block64 *)(gEventTimer + 0x88) = *(Block64 *)targetBlock;
     if (gEventTimer[0x118] & 0x40) {
@@ -24,7 +24,7 @@ void recordEventTimerResult(void) {
     }
     if (D_801653C0 != 0) {
         eventTimerUpdateSprite(0);
-        recordEventTimerEntry(((u16)~*(u16 *)(gTimerTarget + 0x22)) & 3);
+        recordEventTimerEntry(((u16)~*(u16 *)(eventTimerTarget + 0x22)) & 3);
         return;
     }
     eventTimerUpdateSprite(0);

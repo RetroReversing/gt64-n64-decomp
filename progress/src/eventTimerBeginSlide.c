@@ -23,19 +23,19 @@ typedef struct EventTimer {
 } EventTimer;
 
 extern EventTimer *gEventTimer;
-extern TrackNode *gTimerTarget;
+extern TrackNode *eventTimerTarget;
 void eventTimerSlideTick(void);
 
 /* Begins a slide to the next track position: copies the target's start position, works out the offset from the current position wrapped to the 288-unit loop, and switches the timer to the slide tick. */
 void eventTimerBeginSlide(void) {
-    gTimerTarget = gEventTimer->track;
-    gEventTimer->startPos = gTimerTarget->startPos;
-    gEventTimer->slideOffset = gEventTimer->pos - gTimerTarget->pos;
+    eventTimerTarget = gEventTimer->track;
+    gEventTimer->startPos = eventTimerTarget->startPos;
+    gEventTimer->slideOffset = gEventTimer->pos - eventTimerTarget->pos;
     if (gEventTimer->slideOffset < 0.0f) {
         gEventTimer->slideOffset += 288.0;
     }
-    gTimerTarget = gTimerTarget->next;
-    gEventTimer->slideOffset += gTimerTarget->offset;
+    eventTimerTarget = eventTimerTarget->next;
+    gEventTimer->slideOffset += eventTimerTarget->offset;
     gEventTimer->slideTimer = 0xFFFF;
     gEventTimer->tick = eventTimerSlideTick;
 }

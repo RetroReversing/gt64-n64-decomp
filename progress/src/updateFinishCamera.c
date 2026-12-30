@@ -28,7 +28,7 @@ extern f64 D_800AAC18;
 extern f64 D_800AAC20;
 extern f64 D_800AAC28;
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 
 typedef struct {
     char pad0[0xC];
@@ -89,28 +89,28 @@ typedef struct {
     void *trackEntry;
 
     queueTextDraw("FINISH!!", 0x60, 0x94, 6, 3);
-    gTimerTarget = (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->mC);
+    eventTimerTarget = (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->mC);
     cameraState = (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m120);
     if ((((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16E) >= 0) {
-        angleDeg = (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m164) + (((Rec_func_80015DB8_temp_t7 *) gTimerTarget)->m64);
+        angleDeg = (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m164) + (((Rec_func_80015DB8_temp_t7 *) eventTimerTarget)->m64);
         if (D_800AAC18 <= (f64) angleDeg) {
             angleDeg = (f32) ((f64) angleDeg - D_800AAC18);
         }
         angleDeg = (f32) ((f64) (angleDeg / 180.0f) * D_800AAC20);
         sinWave = sinRadians(angleDeg);
-        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m8) = (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m40) - (f64)((f32)(((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16C) * sinWave);
+        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m8) = (((Rec_func_80015DB8_D_800DB5D4 *) eventTimerTarget)->m40) - (f64)((f32)(((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16C) * sinWave);
 
         cosWave = cosRadians(angleDeg);
-        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m18) = (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m50) - (f64)((f32)(((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16C) * cosWave);
+        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m18) = (((Rec_func_80015DB8_D_800DB5D4 *) eventTimerTarget)->m50) - (f64)((f32)(((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16C) * cosWave);
         (((Rec_func_80015DB8_temp_s0 *) cameraState)->m10) = (f64) (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m168);
-        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m28) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m48);
-        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m20) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m40);
-        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m30) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m50);
+        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m28) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) eventTimerTarget)->m48);
+        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m20) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) eventTimerTarget)->m40);
+        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m30) = (f64) (((Rec_func_80015DB8_D_800DB5D4 *) eventTimerTarget)->m50);
         (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m164) = (f32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m164) + 4.0);
         (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16E) = (s16) (s32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16E) - 4.0);
         (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m168) = (f32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m168) + 1.0);
         (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16C) = (s16) (s32) ((f64) (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16C) + 2.0);
-        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m56) = (u16) (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m16A);
+        (((Rec_func_80015DB8_temp_s0 *) cameraState)->m56) = (u16) (((Rec_func_80015DB8_D_800DB5D4 *) eventTimerTarget)->m16A);
     }
     nearestPoint = findNearestTrackPoint(cameraState);
     updateTrackNeighbors(nearestPoint, (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m15C));
@@ -118,11 +118,11 @@ typedef struct {
     cameraOutput = buildCameraOutput(cameraState);
     (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m64) = (f32) ((f64) M2C_FIELD(cameraOutput, f32 *, 0xF0) + D_800AAC28);
     trackEntry = findTargetTrackEntry();
-    (((Rec_func_80015DB8_D_800DB5D4 *) gTimerTarget)->m108) = trackEntry;
+    (((Rec_func_80015DB8_D_800DB5D4 *) eventTimerTarget)->m108) = trackEntry;
     (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m1C) = (s32) ((u32)(((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m1C) - 0x14DU);
     if ((((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m1C) < 0) {
-        gTimerTarget = M2C_FIELD((((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->mC), M2C_UNK **, 0xC);
-        (((Rec_func_80015DB8_temp_t7_2 *) gTimerTarget)->m122) |= (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m22);
+        eventTimerTarget = M2C_FIELD((((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->mC), M2C_UNK **, 0xC);
+        (((Rec_func_80015DB8_temp_t7_2 *) eventTimerTarget)->m122) |= (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m22);
     }
 }
 

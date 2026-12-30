@@ -25,7 +25,7 @@ s32 eventTimerLapTick();                                /* extern */
 M2C_UNK sfxReleaseVoice(s16);                    /* extern */
 M2C_UNK setRumbleMode(M2C_UNK, s32);                /* extern */
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s16 gRaceLapCount;
 extern s16 D_8015FD18;
 extern M2C_UNK startEventTimerDisplay;
@@ -35,9 +35,9 @@ extern M2C_UNK func_80018408;
 
 /* Per-frame event race update: follows the camera, copies the target's value, and moves to the next state when the rank, timer, or checkpoint condition is met. */ void updateEventRaceState(void) {
 
-    gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
     updateEventCamera();
-    M2C_FIELD(gEventTimer, u16 *, 0x15A) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
+    M2C_FIELD(gEventTimer, u16 *, 0x15A) = (u16) M2C_FIELD(eventTimerTarget, u16 *, 0x16A);
     if (eventTimerLapTick() != 0) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventRankState;
     }

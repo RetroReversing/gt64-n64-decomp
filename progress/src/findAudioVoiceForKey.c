@@ -2,7 +2,7 @@ extern s32 *gAudioKeyRanks;
 extern s32 gAudioNumVoices;
 extern u8 *gAudioChannels;
 
-s32 func_8004744C(void *, s32, s32, s32, s32, f32, s32);
+s32 audioInitVoice(void *, s32, s32, s32, s32, f32, s32);
 
 /* Starts a voice for the given key: uses the first idle voice, otherwise steals the active voice with the lowest rank below the key's rank. */ s32 findAudioVoiceForKey(s32 keyIndex) {
     s32 pad34[1];
@@ -21,7 +21,7 @@ s32 func_8004744C(void *, s32, s32, s32, s32, f32, s32);
         do {
             voiceCount += 1;
             if (*(s32 *)(voice + 0x58) == 0) {
-                return func_8004744C(voice, keyIndex, 0x80, 0x80, keyRank, 0.0f, 0);
+                return audioInitVoice(voice, keyIndex, 0x80, 0x80, keyRank, 0.0f, 0);
             }
             if (*(u16 *)(voice + 0xBE) != 0) {
                 voiceRank = *(s32 *)(voice + 0x20);
@@ -34,7 +34,7 @@ s32 func_8004744C(void *, s32, s32, s32, s32, f32, s32);
         } while (voiceCount < gAudioNumVoices);
     }
     if (bestRank < keyRank) {
-        return func_8004744C(stealVoice, keyIndex, 0x80, 0x80, keyRank, 0.0f, 0);
+        return audioInitVoice(stealVoice, keyIndex, 0x80, 0x80, keyRank, 0.0f, 0);
     }
     return 0;
 }

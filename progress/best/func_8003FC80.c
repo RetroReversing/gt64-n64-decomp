@@ -12,9 +12,9 @@ typedef struct {
     u8 pad2[0x12C];
     s16 channel;
 } State;
-extern const u8 D_80093780[];
+extern const u8 gMotionSurfaceClass[];
 extern State *gEventTimer;
-extern Inner *gTimerTarget;
+extern Inner *eventTimerTarget;
 extern const s32 D_80094E18[];
 extern const u8 D_80094E30[];
 extern const s32 D_80094E38[];
@@ -22,17 +22,15 @@ typedef void (*StateUpdate)(void);
 extern void func_8003FD5C(void);
 
 void func_8003FC80(void) {
-    u16 temp_a0;
+    s32 temp_a0;
     u16 temp_t2;
-    u8 *temp_t1_2;
     u8 *temp_v1;
-    u8 temp_t1;
 
-    gTimerTarget = gEventTimer->inner;
-    gEventTimer->index = M2C_FIELD(gTimerTarget, u16 *, 0x22);
+    eventTimerTarget = gEventTimer->inner;
+    gEventTimer->index = M2C_FIELD(eventTimerTarget, u16 *, 0x22);
     temp_v1 = (u8 *)gEventTimer + 0x120;
-    temp_t1 = D_80093780[M2C_FIELD(gTimerTarget, s16 *, 0x74)];
-    temp_t2 = 0;
+    M2C_FIELD(temp_v1, s16 *, 0x4C) = gMotionSurfaceClass[M2C_FIELD(eventTimerTarget, s16 *, 0x74)];
+    temp_a0 = (M2C_FIELD(temp_v1, u16 *, 0x4C)) & 0xFFFF;
     M2C_FIELD(temp_v1, s8 *, 0x6B) = 0;
     M2C_FIELD(temp_v1, s8 *, 0x6A) = 0;
     M2C_FIELD(temp_v1, s8 *, 0x69) = 0;
@@ -43,15 +41,11 @@ void func_8003FC80(void) {
     M2C_FIELD(temp_v1, s8 *, 0x67) = 0;
     M2C_FIELD(temp_v1, s8 *, 0x65) = 0;
     M2C_FIELD(temp_v1, s8 *, 0x68) = 0;
-    M2C_FIELD(temp_v1, s16 *, 0x4C) = (s16) temp_t1;
-    temp_a0 = (u16)(s32)temp_t1;
     M2C_FIELD(temp_v1, void **, 0x40) = &D_80094E18[temp_a0];
     M2C_FIELD(temp_v1, void **, 0x44) = &D_80094E30[temp_a0];
     M2C_FIELD(temp_v1, void **, 0x48) = &D_80094E38[temp_a0];
-    do {
-        temp_t1_2 = &temp_v1[temp_t2];
-        temp_t2++;
-        M2C_FIELD(temp_t1_2, s8 *, 0x60) = 0;
-    } while (temp_t2 < 4);
+    for (temp_t2 = 0; temp_t2 < 4; temp_t2++) {
+        M2C_FIELD(&temp_v1[temp_t2], s8 *, 0x60) = 0;
+    }
     M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8003FD5C;
 }

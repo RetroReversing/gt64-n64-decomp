@@ -11,9 +11,9 @@ extern s16 eventOptionCursor;
 extern s16 eventOptionPos[];
 extern s32 eventMenuDoneCallback;
 extern u8 *gEventTimer;
-extern void func_801A5938(void);
+extern void initEventTimerSlides(void);
 extern void func_801A6118(void);
-extern void func_801A47BC(void);
+extern void startEventTimerExitSlide(void);
 s32 pollEventMenuInput(s32 arg0);
 void func_801A2610(void *arg0, u8 arg1);
 void moveMenuCursor(void *arg0, s32 arg1);
@@ -32,7 +32,7 @@ void moveMenuCursor(void *arg0, s32 arg1);
     inputResult = pollEventMenuInput(0);
     if (inputResult > 0) {
         if (eventOptionCursor == 4) {
-            eventMenuDoneCallback = (s32)func_801A5938;
+            eventMenuDoneCallback = (s32)initEventTimerSlides;
             *(s32 *)gEventTimer = (s32)func_801A6118;
             return;
         }
@@ -42,6 +42,6 @@ void moveMenuCursor(void *arg0, s32 arg1);
     if (inputResult < 0) {
         *(s16 *)(gEventTimer + 0x158) = 0x4600;
         *(s16 *)(gEventTimer + 0x15A) = 0x46FF;
-        *(s32 *)gEventTimer = (s32)func_801A47BC;
+        *(s32 *)gEventTimer = (s32)startEventTimerExitSlide;
     }
 }

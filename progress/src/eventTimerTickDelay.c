@@ -2,9 +2,9 @@ s32 sfxStart();
 s32 guRandom();
 extern void *gEventTimer;
 extern s32 D_800E8830;
-extern s16 D_8015FD50[];
-extern s32 func_8002C24C;
-extern s32 func_8002C300;
+extern s16 eventTimerFlags[];
+extern s32 eventTimerApplyFlags;
+extern s32 tickEventTimerBeepCountdown;
 
 /* Counts down the event timer's delay; when it expires, picks a new random delay and switches to the next state based on a flag bit. */ void eventTimerTickDelay(void) {
     s32 flagMask;
@@ -17,14 +17,14 @@ extern s32 func_8002C300;
     }
     *(s32 *)((s8 *)gEventTimer + 0x1C) = delay - 1;
     if (*(s32 *)((s8 *)gEventTimer + 0x1C) < 0) {
-        flagMask = D_8015FD50[*(u16 *)((s8 *)gEventTimer + 0x22)] & 0xC00;
+        flagMask = eventTimerFlags[*(u16 *)((s8 *)gEventTimer + 0x22)] & 0xC00;
         *(s32 *)((s8 *)gEventTimer + 0x1C) = (guRandom(delay) + D_800E8830) & 0x27FF;
         if (*(u16 *)((s8 *)gEventTimer + 0x122) & flagMask) {
             *(s32 *)((s8 *)gEventTimer + 0x1C) += 0x4E20;
-            *(s32 **)((s8 *)gEventTimer) = &func_8002C24C;
+            *(s32 **)((s8 *)gEventTimer) = &eventTimerApplyFlags;
         } else {
             *(s32 *)((s8 *)gEventTimer + 0x1C) += 0x9C40;
-            *(s32 **)((s8 *)gEventTimer) = &func_8002C300;
+            *(s32 **)((s8 *)gEventTimer) = &tickEventTimerBeepCountdown;
         }
     }
 }

@@ -18,10 +18,10 @@ void moveMenuCursor(s32, u8);
 s32 pollEventMenuInput(s32);
 void *eventTimerAdd(Callback, u32, s32);
 void eventTimerStartEntrySlide(void);
-void func_801A3AEC(void);
-void func_801A5174(void);
-void func_801A4070(void);
-void func_801A31FC(void);
+void setupEventYesNoPrompt(void);
+void beginEventConfirmSequence(void);
+void beginEventStartPrompt(void);
+void beginEventTimerEntryMenu(void);
 
 /* Two-option event menu update: shows the cursor, polls input, and on confirm or cancel moves gEventTimer to the next state. */ void updateEventYesNoMenu(void) {
     s32 choice;
@@ -39,15 +39,15 @@ void func_801A31FC(void);
         gEventTimer->cursor = 0x150;
         gEventTimer->status = 1;
         if (D_80162CA6 == 0) {
-            D_80162D20 = func_801A3AEC;
-            gEventTimer->callback = func_801A5174;
+            D_80162D20 = setupEventYesNoPrompt;
+            gEventTimer->callback = beginEventConfirmSequence;
         } else {
-            gEventMenuCallback = func_801A3AEC;
-            gEventTimer->callback = func_801A4070;
+            gEventMenuCallback = setupEventYesNoPrompt;
+            gEventTimer->callback = beginEventStartPrompt;
         }
     } else if (choice < 0) {
         gEventTimer->lower = 0x4400;
         gEventTimer->upper = 0x44FF;
-        gEventTimer->callback = func_801A31FC;
+        gEventTimer->callback = beginEventTimerEntryMenu;
     }
 }

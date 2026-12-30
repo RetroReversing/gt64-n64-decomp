@@ -7,10 +7,10 @@ extern LangTriple D_801C1980;
 extern u16 gTextLanguage;
 extern s16 gEventType;
 extern u8 D_801CB05C[];
-extern EventPanel eventTimerCameraConfig;
+extern EventPanel gEventTimerCameraConfig;
 void func_80048D54(void *, s32);
 void eventTimerAdd(void (*)(void), s32, s32);
-void func_801B7DE4(void);
+void startEventTimerMenu(void);
 void tickEventTimerDisplay(void);
 
 /* Sets up the event timer's on-screen label for the current event: picks the
@@ -32,14 +32,14 @@ void eventTimerInitLabels(void) {
     if (gTextLanguage == 2) {
         gEventTimer->unk130 = 0x38;
     }
-    eventTimerCameraConfig.unk0 = 3;
-    eventTimerCameraConfig.unk8 = 64.0;
-    eventTimerCameraConfig.unk20 = 64.0;
-    eventTimerCameraConfig.unk28 = 64.0;
-    eventTimerCameraConfig.unk10 = 96.0;
-    eventTimerCameraConfig.unk18 = 320.0;
-    eventTimerCameraConfig.unk30 = 0.0;
-    eventTimerAdd(func_801B7DE4, 0x4401, 1);
+    gEventTimerCameraConfig.unk0 = 3;
+    gEventTimerCameraConfig.unk8 = 64.0;
+    gEventTimerCameraConfig.unk20 = 64.0;
+    gEventTimerCameraConfig.unk28 = 64.0;
+    gEventTimerCameraConfig.unk10 = 96.0;
+    gEventTimerCameraConfig.unk18 = 320.0;
+    gEventTimerCameraConfig.unk30 = 0.0;
+    eventTimerAdd(startEventTimerMenu, 0x4401, 1);
     gEventTimer->unk0 = tickEventTimerDisplay;
     gEventTimer->unk1C = 0;
 }

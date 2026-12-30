@@ -1,18 +1,18 @@
 extern u8 *gEventTimer;
-extern u8 *gTimerTarget;
-extern u8 D_801C0BA8[];
+extern u8 *eventTimerTarget;
+extern u8 eventTimerConfirmLabel[];
 void loadEventTimerLabel(void *);
 void initEventTimerTargetSync(void);
 
-void eventTimerConfirmStep4(void) {
-    u8 *p;
+/* Confirm step 4: loads the confirm label, sets its display value to 0x7F, flags the timer as visible, copies the target's state byte, then starts target sync. */ void eventTimerConfirmStep4(void) {
+    u8 *timer;
 
-    loadEventTimerLabel(D_801C0BA8);
+    loadEventTimerLabel(eventTimerConfirmLabel);
     *(s16 *)(gEventTimer + 0x76) = 0x7F;
-    p = gEventTimer;
-    p[0x118] |= 0x80;
-    p = gEventTimer;
-    gTimerTarget = *(u8 **)(p + 0xC);
-    p[0x83] = gTimerTarget[0x83];
+    timer = gEventTimer;
+    timer[0x118] |= 0x80;
+    timer = gEventTimer;
+    eventTimerTarget = *(u8 **)(timer + 0xC);
+    timer[0x83] = eventTimerTarget[0x83];
     initEventTimerTargetSync();
 }

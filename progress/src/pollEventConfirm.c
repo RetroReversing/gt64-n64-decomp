@@ -1,6 +1,6 @@
 typedef struct { s32 a; s16 b; s16 c; } E;
 typedef struct { u8 pad0[0xD8]; E x[3]; E y[3]; } G;
-extern G gEventLabelTable;
+extern G gEventTimerLabels;
 extern u16 gTextLanguage;
 void stepMenuCursorHorizontal(s16 *, u8, u8);
 void queueDrawRecord(s32, s32, s32, s32, s32);
@@ -11,11 +11,11 @@ s32 pollEventMenuInput(s32);
 
     stepMenuCursorHorizontal(status, 1, eventIdx);
     if (*status != 0) {
-        queueDrawRecord(gEventLabelTable.x[gTextLanguage].a, gEventLabelTable.x[gTextLanguage].b, gEventLabelTable.x[gTextLanguage].c, 7, 3);
-        queueDrawRecord(gEventLabelTable.y[gTextLanguage].a, gEventLabelTable.y[gTextLanguage].b, gEventLabelTable.y[gTextLanguage].c, 7, 6);
+        queueDrawRecord(gEventTimerLabels.x[gTextLanguage].a, gEventTimerLabels.x[gTextLanguage].b, gEventTimerLabels.x[gTextLanguage].c, 7, 3);
+        queueDrawRecord(gEventTimerLabels.y[gTextLanguage].a, gEventTimerLabels.y[gTextLanguage].b, gEventTimerLabels.y[gTextLanguage].c, 7, 6);
     } else {
-        queueDrawRecord(gEventLabelTable.x[gTextLanguage].a, gEventLabelTable.x[gTextLanguage].b, gEventLabelTable.x[gTextLanguage].c, 7, 6);
-        queueDrawRecord(gEventLabelTable.y[gTextLanguage].a, gEventLabelTable.y[gTextLanguage].b, gEventLabelTable.y[gTextLanguage].c, 7, 3);
+        queueDrawRecord(gEventTimerLabels.x[gTextLanguage].a, gEventTimerLabels.x[gTextLanguage].b, gEventTimerLabels.x[gTextLanguage].c, 7, 6);
+        queueDrawRecord(gEventTimerLabels.y[gTextLanguage].a, gEventTimerLabels.y[gTextLanguage].b, gEventTimerLabels.y[gTextLanguage].c, 7, 3);
     }
     inputResult = pollEventMenuInput(eventIdx);
     if (inputResult > 0 || (inputResult < 0 && *status == 0)) {

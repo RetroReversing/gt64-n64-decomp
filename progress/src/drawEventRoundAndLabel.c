@@ -19,10 +19,10 @@ typedef struct LabelOwner {
 
 extern const LongLabelMap D_8008E744;
 extern const ShortLabelMap D_8008E74C;
-extern const LocalizedText gEventLabelTable[][3];
+extern const LocalizedText gEventTimerLabels[][3];
 extern LabelOwner *gEventTimer;
 extern u16 gEventSubtype;
-extern u16 D_800E8868;
+extern u16 gRankLookupResult;
 extern u16 gRankCount;
 extern u16 gTextLanguage;
 extern u16 gEventVariant;
@@ -57,16 +57,16 @@ void drawEventRoundAndLabel(void) {
             break;
         }
         queueTextDraw(
-            gEventLabelTable[((const u8 *)&longMap)[D_800E8868 - 1]][gTextLanguage].text,
-            gEventLabelTable[((const u8 *)&longMap)[D_800E8868 - 1]][gTextLanguage].x,
-            gEventLabelTable[((const u8 *)&longMap)[D_800E8868 - 1]][gTextLanguage].y,
+            gEventTimerLabels[((const u8 *)&longMap)[gRankLookupResult - 1]][gTextLanguage].text,
+            gEventTimerLabels[((const u8 *)&longMap)[gRankLookupResult - 1]][gTextLanguage].x,
+            gEventTimerLabels[((const u8 *)&longMap)[gRankLookupResult - 1]][gTextLanguage].y,
             19, 0
         );
     } else {
         shortMap = D_8008E74C;
         rowIndex = gEventVariant;
 
-        queueTextDraw(gEventLabelTable[35][gTextLanguage].text, gEventLabelTable[35][gTextLanguage].x, gEventLabelTable[35][gTextLanguage].y, 19, 0);
-        queueTextDraw(gEventLabelTable[shortMap.rows[rowIndex]][gTextLanguage].text, gEventLabelTable[shortMap.rows[rowIndex]][gTextLanguage].x, gEventLabelTable[shortMap.rows[rowIndex]][gTextLanguage].y, 19, 0);
+        queueTextDraw(gEventTimerLabels[35][gTextLanguage].text, gEventTimerLabels[35][gTextLanguage].x, gEventTimerLabels[35][gTextLanguage].y, 19, 0);
+        queueTextDraw(gEventTimerLabels[shortMap.rows[rowIndex]][gTextLanguage].text, gEventTimerLabels[shortMap.rows[rowIndex]][gTextLanguage].x, gEventTimerLabels[shortMap.rows[rowIndex]][gTextLanguage].y, 19, 0);
     }
 }

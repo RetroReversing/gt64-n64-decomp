@@ -26,14 +26,14 @@ M2C_UNK func_8002C998(s32);                         /* extern */
 M2C_UNK func_8003E1D4();                            /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *, s32, s16);       /* extern */
 extern M2C_UNK gEventTimers;
-extern M2C_UNK func_8001CC50;
+extern M2C_UNK eventTimerInitAiController;
 extern M2C_UNK setupEnemyMarkTimer;
 extern M2C_UNK func_8002C930;
 extern M2C_UNK func_8002C964;
-extern M2C_UNK func_800367A8;
-extern M2C_UNK func_80036840;
-extern M2C_UNK func_800368D8;
-extern M2C_UNK func_80036970;
+extern M2C_UNK initFrontLeftTireTimer;
+extern M2C_UNK initFrontTireEventTimer;
+extern M2C_UNK eventTimerInitTireMarker;
+extern M2C_UNK initRearLeftTireTimer;
 extern M2C_UNK initEventTimerShadow;
 extern M2C_UNK initTimerCarFromTarget;
 
@@ -55,15 +55,15 @@ extern M2C_UNK initTimerCarFromTarget;
  else {
         eventTimerAdd(&func_8002C964, callbackBase + 1, 1);
     }
-    eventTimerAdd(&func_800367A8, callbackBase + 2, 1);
-    eventTimerAdd(&func_80036840, callbackBase + 3, 1);
-    eventTimerAdd(&func_80036970, callbackBase + 4, 1);
-    eventTimerAdd(&func_800368D8, callbackBase + 5, 1);
+    eventTimerAdd(&initFrontLeftTireTimer, callbackBase + 2, 1);
+    eventTimerAdd(&initFrontTireEventTimer, callbackBase + 3, 1);
+    eventTimerAdd(&initRearLeftTireTimer, callbackBase + 4, 1);
+    eventTimerAdd(&eventTimerInitTireMarker, callbackBase + 5, 1);
     eventTimerAdd(&initTimerCarFromTarget, callbackBase + 6, 1);
     eventTimerAdd(&initEventTimerShadow, callbackBase + 7, 1);
     callbackBase = M2C_FIELD(gEventTimer, s32 *, 0x10);
     callbackBase &= 0xF;
-    eventTimerAdd(&func_8001CC50, callbackBase + 0x10E0, 1);
+    eventTimerAdd(&eventTimerInitAiController, callbackBase + 0x10E0, 1);
     if (gEventType != 0xA) {
         eventTimerAdd(&setupEnemyMarkTimer, carIndex + 0x17F0, 1);
     }

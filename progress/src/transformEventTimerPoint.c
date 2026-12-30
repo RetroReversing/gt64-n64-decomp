@@ -14,7 +14,7 @@ typedef struct SceneState {
 
 void guMtxXFML(Transform64 *, f32, f32, f32, f32 *, f32 *, f32 *);
 
-void transformEventTimerPoint(SceneState *dest, SceneState *src, f32 x, f32 y, f32 z) {
+/* Transforms a point (x, y, z) by the source object's matrix and stores its world position, offset from the source origin, in dest. */ void transformEventTimerPoint(SceneState *dest, SceneState *src, f32 x, f32 y, f32 z) {
     f32 offsetX;
     f32 offsetY;
     f32 offsetZ;

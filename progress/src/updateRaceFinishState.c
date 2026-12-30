@@ -17,11 +17,11 @@ typedef struct {
 } State;
 
 extern State *gEventTimer;
-extern Inner *gTimerTarget;
+extern Inner *eventTimerTarget;
 
-void updateRaceFinishState(void) {
-    gTimerTarget = gEventTimer->inner;
-    updateRacePosition(gEventTimer->index - 1, gTimerTarget->mode);
+/* Caches the event timer target, updates the race position with its mode, then draws the finish banner and lap rows. */ void updateRaceFinishState(void) {
+    eventTimerTarget = gEventTimer->inner;
+    updateRacePosition(gEventTimer->index - 1, eventTimerTarget->mode);
     drawFinishBanner();
     drawLapTimeRows(gEventTimer->channel);
 }

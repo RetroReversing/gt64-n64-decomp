@@ -68,90 +68,90 @@ extern f64 D_800AAD58;
 extern f32 D_800AAD60;
 extern f64 D_800AAD68;
 extern OwnerObj *gEventTimer;
-extern ChildObj *gTimerTarget;
+extern ChildObj *eventTimerTarget;
 extern CamState *D_8015FD58;
 extern ChildObj *D_801608E4;
 
 void func_8001EB28(void) {
+    RetObj *ret;
+    CamState *cam;
     Mtx spA8;
     Mtx sp68;
-    f32 sp5C;
-    f32 sp60;
     f32 sp64;
+    f32 sp60;
+    f32 sp5C;
     ChildObj *sp58;
-    s32 sp50;
     s32 track;
-    CamState *cam;
-    RetObj *ret;
+    s32 sp50;
 
-    gTimerTarget = gEventTimer->child->child;
+    eventTimerTarget = gEventTimer->child->child;
     cam = D_8015FD58;
     gEventTimer->cam = cam;
     sp50 = 0;
     gEventTimer->flags82 &= ~1;
-    if (gTimerTarget->flags & 0x8000) {
-        gTimerTarget->flags &= ~0x8000;
+    if (eventTimerTarget->flags & 0x8000) {
+        eventTimerTarget->flags &= ~0x8000;
         gEventTimer->field128 = 104.0f;
         ((f32 *)gEventTimer)[0x138 / 4] = 0.0f;
         gEventTimer->field124 = 0.5f;
         gEventTimer->flags82 |= 2;
-    } else if (gTimerTarget->flags & 0x4000) {
-        gTimerTarget->flags &= ~0x4000;
+    } else if (eventTimerTarget->flags & 0x4000) {
+        eventTimerTarget->flags &= ~0x4000;
         ((f32 *)gEventTimer)[0x138 / 4] = 0.0f;
         gEventTimer->field128 = 0.0f;
         gEventTimer->field124 = 1.0f;
         gEventTimer->flags82 |= 2;
     }
-    switch (gTimerTarget->flags & 0xFF) {
+    switch (eventTimerTarget->flags & 0xFF) {
     case 0:
-        gTimerTarget = gEventTimer->child;
-        guRotate(&spA8, gTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
+        eventTimerTarget = gEventTimer->child;
+        guRotate(&spA8, eventTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
         guMtxXFML(&spA8, 0.0f, 256.0f, 256.0f, &sp64, &sp60, &sp5C);
-        gEventTimer->x = gTimerTarget->x + sp64;
-        gEventTimer->y = gTimerTarget->y + sp60;
-        gEventTimer->z = gTimerTarget->z + sp5C;
-        guRotate(&sp68, gTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
+        gEventTimer->x = eventTimerTarget->x + sp64;
+        gEventTimer->y = eventTimerTarget->y + sp60;
+        gEventTimer->z = eventTimerTarget->z + sp5C;
+        guRotate(&sp68, eventTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
         guMtxXFML(&sp68, 0.0f, -256.0f, 64.0f, &sp64, &sp60, &sp5C);
         sp64 = sp64 + gEventTimer->x;
         sp60 = sp60 + gEventTimer->y;
         sp5C = sp5C + gEventTimer->z;
         break;
     case 1:
-        gTimerTarget = gEventTimer->child;
-        guRotate(&spA8, gTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
+        eventTimerTarget = gEventTimer->child;
+        guRotate(&spA8, eventTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
         guMtxXFML(&spA8, 0.0f, 16.0f, -200.0f, &sp64, &sp60, &sp5C);
-        gEventTimer->x = gTimerTarget->x + sp64;
-        gEventTimer->y = gTimerTarget->y + sp60;
-        gEventTimer->z = gTimerTarget->z + sp5C;
+        gEventTimer->x = eventTimerTarget->x + sp64;
+        gEventTimer->y = eventTimerTarget->y + sp60;
+        gEventTimer->z = eventTimerTarget->z + sp5C;
         sp64 = D_801608E4->x;
         sp60 = D_801608E4->y;
         sp5C = D_801608E4->z;
         break;
     case 2:
-        gTimerTarget = gEventTimer->child;
-        guMtxXFML(&gTimerTarget->mtx, 24.0f, 24.0f, 48.0f, &sp64, &sp60, &sp5C);
-        gEventTimer->x = gTimerTarget->x + sp64;
-        gEventTimer->y = gTimerTarget->y + sp60;
-        gEventTimer->z = gTimerTarget->z + sp5C;
-        sp64 = gTimerTarget->x;
-        sp60 = gTimerTarget->y + 56.0;
-        sp5C = gTimerTarget->z;
+        eventTimerTarget = gEventTimer->child;
+        guMtxXFML(&eventTimerTarget->mtx, 24.0f, 48.0f, 256.0f, &sp64, &sp60, &sp5C);
+        gEventTimer->x = eventTimerTarget->x + sp64;
+        gEventTimer->y = eventTimerTarget->y + sp60;
+        gEventTimer->z = eventTimerTarget->z + sp5C;
+        sp64 = eventTimerTarget->x;
+        sp60 = eventTimerTarget->y + 56.0;
+        sp5C = eventTimerTarget->z;
         break;
     case 3:
-        gTimerTarget = gEventTimer->child;
-        guRotate(&spA8, gTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
+        eventTimerTarget = gEventTimer->child;
+        guRotate(&spA8, eventTimerTarget->yaw, 0.0f, 1.0f, 0.0f);
         guMtxXFML(&spA8, 0.0f, 640.0f, -32.0f, &sp64, &sp60, &sp5C);
-        gEventTimer->x = gTimerTarget->x + sp64;
-        gEventTimer->y = gTimerTarget->y + sp60;
-        gEventTimer->z = gTimerTarget->z + sp5C;
-        sp64 = gTimerTarget->x;
-        sp60 = gTimerTarget->y;
-        sp5C = gTimerTarget->z;
+        gEventTimer->x = eventTimerTarget->x + sp64;
+        gEventTimer->y = eventTimerTarget->y + sp60;
+        gEventTimer->z = eventTimerTarget->z + sp5C;
+        sp64 = eventTimerTarget->x;
+        sp60 = eventTimerTarget->y;
+        sp5C = eventTimerTarget->z;
         break;
     case 4:
-        gTimerTarget = gEventTimer->child;
+        eventTimerTarget = gEventTimer->child;
         sp58 = D_801608E4;
-        guRotate(&spA8, (f32)(D_801608E4->yaw + D_800AAD48), 0.0f, 1.0f, 0.0f);
+        guRotate(&spA8, (f32)(sp58->yaw + D_800AAD48), 0.0f, 1.0f, 0.0f);
         guMtxXFML(&spA8, 72.0f, 40.0f, 196.0f, &sp64, &sp60, &sp5C);
         gEventTimer->x = sp58->x + sp64;
         gEventTimer->y = sp58->y + sp60;
@@ -162,7 +162,7 @@ void func_8001EB28(void) {
         sp5C = sp5C + sp58->z;
         break;
     case 5:
-        gTimerTarget = gEventTimer->child;
+        eventTimerTarget = gEventTimer->child;
         gEventTimer->x = D_800AAD50;
         gEventTimer->y = 48.0;
         gEventTimer->z = D_800AAD58;
@@ -171,13 +171,11 @@ void func_8001EB28(void) {
         sp5C = D_800AAD60;
         break;
     case 0xFF:
-        gTimerTarget = gEventTimer->child;
+        eventTimerTarget = gEventTimer->child;
         sp50 = 1;
-        gEventTimer->x = gTimerTarget->x;
-        gEventTimer->y = gTimerTarget->y;
-        gEventTimer->z = gTimerTarget->z;
-    default:
-        break;
+        gEventTimer->x = eventTimerTarget->x;
+        gEventTimer->y = eventTimerTarget->y;
+        gEventTimer->z = eventTimerTarget->z;
     }
     track = trackStepToNearest(gEventTimer->trackList, gEventTimer->x, gEventTimer->z);
     updateTrackNeighbors(track, gEventTimer->trackList[0x14]);
@@ -190,7 +188,7 @@ void func_8001EB28(void) {
         cam->lookY = sp60;
         cam->lookZ = sp5C;
         cam->track = track;
-        cam->field56 = gTimerTarget->field16A;
+        cam->field56 = eventTimerTarget->field16A;
         ret = buildCameraOutput(cam);
         gEventTimer->flags82 |= 1;
         gEventTimer->yaw = (f32)(ret->fieldF0 + D_800AAD68);

@@ -47,7 +47,7 @@ void guRotate(Mtx *, f32, f32, f32, f32);
 f32 sinRadians(f32);
 f32 cosRadians(f32);
 f32 atan2Degrees(f64, f64);
-f32 func_80050070(f32);
+f32 sqrtf(f32);
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 
 extern TrackInfo *gTrackPath;
@@ -59,12 +59,12 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
     f64 lx;
     f64 ly;
     f64 lz;
-    f32 sp12C;
+    f32 dist;
     f32 sp130;
-    f32 rz, rx, ry;
+    f32 sp12C;
+    f32 rx, ry, rz;
     f32 dx, dz;
     f32 angle;
-    f32 dist;
     f32 scale;
     Mtx mtx;
 
@@ -80,7 +80,7 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             dx = arg0->x - seg->x * 2;
             dz = arg0->z - seg->z * 2;
             angle = atan2Degrees(dx, dz);
-            dist = func_80050070(dx * dx + dz * dz);
+            dist = sqrtf(dx * dx + dz * dz);
             if (dist != 0.0f) {
                 scale = dist * sp12C;
             } else {
@@ -146,7 +146,7 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             }
             lx = arg0->x;
             lz = arg0->z;
-            ly = arg0->y + ext->y_off;
+            ly = ext->y_off + arg0->y;
             gEventTimer->x = arg1->px;
             gEventTimer->z = arg1->pz;
             gEventTimer->y = arg1->py;
@@ -161,7 +161,7 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             s16 end;
             lx = arg0->x;
             lz = arg0->z;
-            ly = arg0->y + ext->y_off;
+            ly = ext->y_off + arg0->y;
             rad = ext->f0;
             angDeg = atan2Degrees((f32)(arg0->x - seg->x * 2), (f32)(arg0->z - seg->z * 2)) + ext->f4;
             diff = (s32)angDeg - ext->unkC;
@@ -204,3 +204,4 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
     arg1->lz = lz;
     return seg->unkE;
 }
+

@@ -20,7 +20,7 @@ typedef struct {
 } Parent;
 
 extern Parent *gEventTimer;
-extern Child *gTimerTarget;
+extern Child *eventTimerTarget;
 extern s16 eventTimerPendingSelection;
 void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
@@ -31,8 +31,8 @@ void insertEventTimerDrawEntry(void);
 void applyEventTimerSelection(void) {
     s16 newSelection;
 
-    gTimerTarget = gEventTimer->child;
-    gEventTimer->y = (f64) gEventTimer->base_y - gTimerTarget->y;
+    eventTimerTarget = gEventTimer->child;
+    gEventTimer->y = (f64) gEventTimer->base_y - eventTimerTarget->y;
     newSelection = eventTimerPendingSelection;
     if (newSelection != gEventTimer->selection) {
         u16 *currentEntry;
@@ -42,7 +42,7 @@ void applyEventTimerSelection(void) {
         gEventTimer->current = *currentEntry;
         gEventTimer->flags |= 0x80;
     }
-    if (gTimerTarget->mode == 3) {
+    if (eventTimerTarget->mode == 3) {
         eventTimerUpdateSprite(1);
         insertEventTimerDrawEntry();
     }

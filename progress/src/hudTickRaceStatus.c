@@ -1,6 +1,6 @@
 extern u16 gTextLanguage;
 extern u8 *gEventTimer;
-extern u8 *gTimerTarget;
+extern u8 *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern s16 gLeaderLap;
@@ -10,7 +10,7 @@ void queueTextDraw(const char *, s32, s32, u16, s16);
 void queueDrawRecord(s32, s32, s32, u16, s16);
 void tickEventTimerLines(s16);
 s32 updateEventCamera(void);
-void func_80015728(void);
+void checkEventCheckpoint(void);
 void updateRacePosition(s32, s32);
 void formatRaceTime(s32, s32);
 s32 sprintf(char *, const char *, ...);
@@ -43,15 +43,15 @@ s32 hudTickRaceStatus(void) {
 
     finished = 0;
     updateEventCamera();
-    ((RaceTimer *) gEventTimer)->copiedProgress = ((RaceCar *) gTimerTarget)->trackProgress;
-    func_80015728();
+    ((RaceTimer *) gEventTimer)->copiedProgress = ((RaceCar *) eventTimerTarget)->trackProgress;
+    checkEventCheckpoint();
     if (((RaceTimer *) gEventTimer)->lap < gRaceLapCount) {
         struct {
             char time[16];
             char label[8];
         } buffers;
 
-        updateRacePosition(((RaceTimer *) gEventTimer)->racerSlot - 1, ((RaceCar *) gTimerTarget)->trackProgress);
+        updateRacePosition(((RaceTimer *) gEventTimer)->racerSlot - 1, ((RaceCar *) eventTimerTarget)->trackProgress);
         if (((RaceTimer *) gEventTimer)->rank == 1) {
             gLeaderLap = ((RaceTimer *) gEventTimer)->lap;
         }
@@ -94,7 +94,7 @@ s32 hudTickRaceStatus(void) {
     } else {
         void *owner;
 
-        owner = ((RaceCar *) gTimerTarget)->owner;
+        owner = ((RaceCar *) eventTimerTarget)->owner;
         *(u8 *) ((u8 *) owner + 0x121) |= ((RaceTimer *) gEventTimer)->racerSlot;
         gTimerCompletedMask &= ~((RaceTimer *) gEventTimer)->racerSlot;
         finished = 1;

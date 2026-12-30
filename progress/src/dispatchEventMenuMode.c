@@ -29,8 +29,8 @@ s32 pollEventMenuInput(s32);
 s32 addEventTimerRange(u16, u16);
 void func_801A4C74(void);
 void func_801A4DE4(void);
-void func_801A4FB0(void);
-void func_801A445C(void);
+void initEventTimerSlideMenu(void);
+void setupEventStartPrompt(void);
 
 /* Sets up the event menu for the chosen mode, then picks the next menu state; a negative status shows the fallback screen. */
 void dispatchEventMenuMode(void) {
@@ -64,13 +64,13 @@ void dispatchEventMenuMode(void) {
             gEventTimer->start = 0x4A00;
             gEventTimer->end = 0x4AFF;
             gEventTimer->fade = 255;
-            gEventTimer->next = func_801A4FB0;
+            gEventTimer->next = initEventTimerSlideMenu;
             break;
         }
     } else if (result < 0) {
         gEventTimer->start = 0x4A00;
         gEventTimer->end = 0x4AFF;
         addEventTimerRange(0x4A30, 0x4A3F);
-        gEventTimer->next = func_801A445C;
+        gEventTimer->next = setupEventStartPrompt;
     }
 }

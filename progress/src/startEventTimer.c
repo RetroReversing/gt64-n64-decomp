@@ -2,25 +2,25 @@ typedef struct { void (*unk0)(void); u8 pad4[0x1E]; u16 unk22; u8 pad24[0x1C]; f
 extern S0 *gEventTimer;
 extern u16 gEventPlayerRecordId;
 extern u16 gEventTimerFlags;
-extern u8 D_8011A5A0[];
+extern u8 gEventPhaseRgbBuffer[];
 extern u8 D_801C1580[];
 void eventTimerLoadAssetSet(s32);
 void eventTimerStartMusic(s32);
 void eventTimerAdd(void (*)(void), s32, s32);
-void func_8000C198(void *, void *, s32);
+void expandRgbBlocks(void *, void *, s32);
 void startEventFade(s32, s32, s32, s32);
-void func_801AD07C(void);
+void setupEventTimerLabelPlain(void);
 void initEventTimerLapLabel(void);
 void eventTimerInitLabel(void);
 void setupEventTimerStartState(void);
-void func_801B7A00(void);
-void func_801BBE60(void);
-void func_801BC010(void);
+void setupEventTimerDrawState(void);
+void queueEventMenuClose(void);
+void eventTimerEnterRankLabel(void);
 void updateEventLabelFrame(void);
 void func_801BC4E4(void);
 void func_801BC64C(void);
-void func_801BD234(void);
-void func_801BD464(void);
+void showEventTimerLabelText(void);
+void beginEventFinishScreen(void);
 
 /* Starts the event timer: sets up the display, registers its timed callbacks, resets the
  * position values and fades the screen in, then hands control to the main state. */
@@ -28,21 +28,21 @@ void startEventTimer(void) {
     eventTimerLoadAssetSet(4);
     eventTimerStartMusic(1);
     gEventTimer->unk74 = gEventPlayerRecordId;
-    eventTimerAdd(func_801BD464, 0x4800, 1);
-    eventTimerAdd(func_801AD07C, 0x4801, 1);
-    eventTimerAdd(func_801BD234, 0x4802, 1);
+    eventTimerAdd(beginEventFinishScreen, 0x4800, 1);
+    eventTimerAdd(setupEventTimerLabelPlain, 0x4801, 1);
+    eventTimerAdd(showEventTimerLabelText, 0x4802, 1);
     gEventTimer->unk22 = 1;
     gEventTimer->unk40 = 176.0;
     gEventTimer->unk48 = 84.0;
     eventTimerAdd(initEventTimerLapLabel, 0x4401, 1);
     eventTimerAdd(eventTimerInitLabel, 0x4402, 1);
     eventTimerAdd(setupEventTimerStartState, 0x4403, 1);
-    eventTimerAdd(func_801B7A00, 0x4404, 1);
+    eventTimerAdd(setupEventTimerDrawState, 0x4404, 1);
     eventTimerAdd(func_801BC4E4, 0x4411, 1);
     eventTimerAdd(func_801BC64C, 0x4411, 1);
-    eventTimerAdd(func_801BC010, 0x4420, 1);
+    eventTimerAdd(eventTimerEnterRankLabel, 0x4420, 1);
     eventTimerAdd(updateEventLabelFrame, 0x4420, 1);
     gEventTimer->unk120 = 0;
     startEventFade(0xFF, 0xFF, 0xFF, 0x10);
-    gEventTimer->unk0 = func_801BBE60;
+    gEventTimer->unk0 = queueEventMenuClose;
 }

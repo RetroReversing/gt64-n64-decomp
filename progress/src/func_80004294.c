@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8000BFE8();                            /* extern */
+M2C_UNK resetEventTimerCounters();                            /* extern */
 extern M2C_UNK **gEventTimer;
 extern s8 eventTimerSlideStep;
 extern M2C_UNK beginEventStage;
@@ -21,7 +21,7 @@ extern M2C_UNK beginEventStage;
 void func_80004294(void) {
     if (eventTimerSlideStep == -4) {
         eventTimerSlideStep = 0;
-        func_8000BFE8();
+        resetEventTimerCounters();
         addEventTimerRange(0x4000, 0x4FFF);
         *gEventTimer = &beginEventStage;
     }

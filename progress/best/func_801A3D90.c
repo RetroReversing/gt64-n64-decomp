@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 void moveMenuCursor(s32, u8); /* matched callee */
 extern char D_80162CA8[];
 extern u8 D_80162CE9;
-extern s32 func_801A31FC;
+extern s32 beginEventTimerEntryMenu;
 extern s32 func_801A3E24;
 
 void func_801A3D90(s32 arg0, s32 arg1, void *arg2) {
@@ -42,6 +42,6 @@ void func_801A3D90(s32 arg0, s32 arg1, void *arg2) {
         M2C_FIELD(arg2, s16 *, 0x154) = -1;
         M2C_FIELD(M2C_FIELD(arg1, s32 **, 0), s16 *, 0x158) = 0x4500;
         M2C_FIELD(M2C_FIELD(arg1, s32 **, 0), s16 *, 0x15A) = 0x45FF;
-        *M2C_FIELD(arg1, s32 ***, 0) = &func_801A31FC;
+        *M2C_FIELD(arg1, s32 ***, 0) = &beginEventTimerEntryMenu;
     }
 }

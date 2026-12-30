@@ -44,17 +44,17 @@ extern char D_801C9C2C[];
 extern char D_801C9C3C[];
 extern char D_801C9C4C[];
 
-extern u8 gEventLabelTable[];
+extern u8 gEventTimerLabels[];
 extern u16 gTextLanguage;
 extern NodeObj *gEventTimer;
-extern NodeObj *gTimerTarget;
+extern NodeObj *eventTimerTarget;
 extern s16 eventOptionCursor;
 extern u16 eventOptionPos;
 extern u16 D_8015FD8A;
 extern u16 D_8015FD8C;
 extern u16 gRaceFlagEnabled;
 
-#define TBL(idx) (*(const char **)(gEventLabelTable + (((idx) * 4 - (idx)) << 3) + (gTextLanguage << 3)))
+#define TBL(idx) (((LangEntry (*)[3])gEventTimerLabels)[idx][gTextLanguage].text)
 
 void func_801AACC0(void) {
     s32 baseX;
@@ -75,8 +75,8 @@ void func_801AACC0(void) {
     sp78 = D_801C0C40;
     sp68 = D_801C0C44;
 
-    gTimerTarget = gEventTimer->child;
-    baseX = gTimerTarget->baseX;
+    eventTimerTarget = gEventTimer->child;
+    baseX = eventTimerTarget->baseX;
     y = 0x48;
     for (i = 0; i < 5; i++) {
         alpha = ((i == eventOptionCursor) ? 0xFF : 0x60) & 0xFFFF;
@@ -94,11 +94,10 @@ void func_801AACC0(void) {
     alpha = (eventOptionCursor == 0) ? 0xFF : 0x80;
     x = baseX + 0xA8;
     for (i = 0; i < 4; i++, x += 0x18) {
-        p = sp68.s[i];
         if (i == eventOptionPos) {
-            queueTextEntry(p, x, 0x48, 3, 5, alpha);
+            queueTextEntry(sp68.s[i], x, 0x48, 3, 5, alpha);
         } else {
-            queueTextEntry(p, x, 0x50, 0, 0, alpha);
+            queueTextEntry(sp68.s[i], x, 0x50, 0, 0, alpha);
         }
     }
 
@@ -111,7 +110,7 @@ void func_801AACC0(void) {
     alpha = (eventOptionCursor == 2) ? 0xFF : 0x80;
     val = D_8015FD8C;
     if (val == 9) {
-        queueTextEntry(*(const char **)(gEventLabelTable + 0xED0 + gTextLanguage * 8), x, y, 3, 5, alpha);
+        queueTextEntry(*(const char **)(gEventTimerLabels + 0xED0 + gTextLanguage * 8), x, y, 3, 5, alpha);
     } else if (val < 9) {
         switch (gTextLanguage) {
         case 0:

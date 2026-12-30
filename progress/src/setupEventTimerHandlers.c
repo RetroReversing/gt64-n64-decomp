@@ -1,6 +1,6 @@
 extern void * gEventTimer;
-void func_801B29F8(void);
-void func_801AD07C(void);
+void startEventTimerLabelFrame(void);
+void setupEventTimerLabelPlain(void);
 void eventTimerSetupLabel(void);
 void beginEventTimerLabel(void);
 void beginEventTimerTarget(void);
@@ -19,8 +19,8 @@ M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 /* Event phase setup: registers the nine timer callbacks, clears the state fields, then moves gEventTimer to the next state. */ void setupEventTimerHandlers(void) {
-    eventTimerAdd(func_801B29F8, 0x6001, 0);
-    eventTimerAdd(func_801AD07C, 0x6002, 0);
+    eventTimerAdd(startEventTimerLabelFrame, 0x6001, 0);
+    eventTimerAdd(setupEventTimerLabelPlain, 0x6002, 0);
     eventTimerAdd(eventTimerSetupLabel, 0x6003, 0);
     eventTimerAdd(beginEventTimerLabel, 0x6003, 1);
     eventTimerAdd(beginEventTimerTarget, 0x6004, 1);

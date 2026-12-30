@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 M2C_UNK sfxStart(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s16 gEventType;
 extern M2C_UNK eventTimerTickCountdown;
 
 /* Enters the countdown state: steps the target's counter, picks the timer speed (96 or 24, or 128 while still counting), plays two sound effects and switches the callback to the countdown tick. */ void eventTimerEnterCountdown(void) {
-    gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
-    M2C_FIELD(gEventTimer, u16 *, 0x22) = (u16) (M2C_FIELD(gTimerTarget, u16 *, 0x22) - 1);
+    eventTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
+    M2C_FIELD(gEventTimer, u16 *, 0x22) = (u16) (M2C_FIELD(eventTimerTarget, u16 *, 0x22) - 1);
     if (M2C_FIELD(gEventTimer, u16 *, 0x22) == 0) {
         if (gEventType != 4) {
             M2C_FIELD(gEventTimer, f64 *, 0x48) = 96.0;

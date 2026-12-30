@@ -16,12 +16,12 @@ M2C_UNK updateLapCounter(M2C_UNK);                     /* extern */
 s32 findTargetTrackEntry();                                /* extern */
 M2C_UNK updateRacePosition(s32, u16);                    /* extern */
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern M2C_UNK func_8001CFC8;
 
 /* Per-tick lap progress for the event timer: updates the lap counter, marks a completed lap and sets the finish state, and updates race position. */ void tickEventTimerLapProgress(void) {
-    gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
     updateLapCounter(0);
     if (M2C_FIELD(gEventTimer, s16 *, 0x150) >= 0) {
         gTimerCompletedMask |= 1 << (M2C_FIELD(gEventTimer, u16 *, 0x22) + 0x1F);
@@ -31,6 +31,6 @@ extern M2C_UNK func_8001CFC8;
         M2C_FIELD(gEventTimer, s32 *, 0x134) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x134) + 0x14D);
         M2C_FIELD(gEventTimer, s32 *, 0x130) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x130) + 0x14D);
     }
-    updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(gTimerTarget, u16 *, 0x16A));
-    M2C_FIELD(gTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
+    updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(eventTimerTarget, u16 *, 0x16A));
+    M2C_FIELD(eventTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
 }

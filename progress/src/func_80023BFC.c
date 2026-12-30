@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK sfxStart(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern void *gEventTimer;
-extern M2C_UNK func_80023C48;
+extern M2C_UNK eventTimerTickLabel;
 
 void func_80023BFC(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x4E20;
     sfxStart(4, 0x27, 0x80);
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80023C48;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerTickLabel;
 }

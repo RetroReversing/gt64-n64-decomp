@@ -1,8 +1,8 @@
 typedef struct { u16 values[15]; } Table;
 extern Table enemyMarkIconTable;
-extern u8 D_8008F224[];
+extern u8 sEventMapMarkLabel[];
 extern u8 *gEventTimer;
-extern u8 *gTimerTarget;
+extern u8 *eventTimerTarget;
 extern u16 gEnemyMarkDisabled;
 void eventTimerFree(void);
 void placeEventTimerSprite(void);
@@ -13,9 +13,9 @@ int sprintf(char *, const char *, ...);
     if (!gEnemyMarkDisabled) {
         icons = enemyMarkIconTable;
         sprintf((char *)gEventTimer + 0x26, "ENEMY MARK");
-        gTimerTarget = *(u8 **)(gEventTimer + 0xc);
-        loadEventTimerLabel(D_8008F224);
-        *(u16 *)(gEventTimer + 0x76) = icons.values[*(s16 *)(gTimerTarget + 0x74)];
+        eventTimerTarget = *(u8 **)(gEventTimer + 0xc);
+        loadEventTimerLabel(sEventMapMarkLabel);
+        *(u16 *)(gEventTimer + 0x76) = icons.values[*(s16 *)(eventTimerTarget + 0x74)];
         gEventTimer[0x118] |= 0x80;
         *(void (**)(void))gEventTimer = placeEventTimerSprite;
         return;

@@ -1,7 +1,7 @@
 f32 atan2Degrees(f64, f64);
 f64 angleDeltaDeg(f64, f64);
 void *getActorSlot(s16);
-s32 func_8003A610(f64, f64, f64, f64);
+s32 classifyProximity2D(f64, f64, f64, f64);
 s32 getCrossingEdgeMask(void *, void *);
 void applyVehicleContactImpulse(void *, void *, f32);
 void resolveCarCollision(void *, void *, f32);
@@ -9,7 +9,7 @@ void func_8003B644(void *, void *, f32);
 void sfxStart(s32, s32, s32);
 void updateSfxSlot(f32, s16, s16);
 void startRumblePattern(s32, s16);
-extern u8 D_80093780[];
+extern u8 gMotionSurfaceClass[];
 extern u8 *gEventTimer;
 extern s16 gEventType;
 extern u8 *gEventTimers[];
@@ -46,11 +46,11 @@ void func_8003B930(u8 *arg0) {
                 dist = dz + dx;
                 if ((dist < best) || (best < 0.0)) {
                     best = dist;
-                    sp74[0] = D_80093780[*(s16 *)(other + 0x74)];
+                    sp74[0] = gMotionSurfaceClass[*(s16 *)(other + 0x74)];
                 }
             }
             if ((*(u8 *)(other + 0x168) != 0) &&
-                (func_8003A610(*(f64 *)(gEventTimer + 0x40), *(f64 *)(gEventTimer + 0x50),
+                (classifyProximity2D(*(f64 *)(gEventTimer + 0x40), *(f64 *)(gEventTimer + 0x50),
                                *(f64 *)(other + 0x40), *(f64 *)(other + 0x50)) == 0)) {
                 otherData = getActorSlot(*(u16 *)(other + 0x22));
                 if ((s16)getCrossingEdgeMask(arg0 + 0x2D8, otherData + 0x2D8) != 0) {

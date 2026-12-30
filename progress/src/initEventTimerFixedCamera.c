@@ -20,7 +20,7 @@ M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern u8 *gEventTimer;
 extern s32 D_8015FD5C;
-extern M2C_UNK func_8001F5C8;
+extern M2C_UNK updateEventTimerCameraFocus;
 extern M2C_UNK setupEventDemoBackground;
 
 /* Sets up the event timer for fixed camera mode: writes the FIXED CAMERA label, clears the camera offsets, and queues the demo background entry before the camera update takes over. */ void initEventTimerFixedCamera(void) {
@@ -34,5 +34,5 @@ extern M2C_UNK setupEventDemoBackground;
     M2C_FIELD(gEventTimer, s16 *, 0x80) = 0;
     M2C_FIELD(gEventTimer, s16 *, 0x134) = -1;
     M2C_FIELD(gEventTimer, s16 *, 0x136) = -1;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001F5C8;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerCameraFocus;
 }

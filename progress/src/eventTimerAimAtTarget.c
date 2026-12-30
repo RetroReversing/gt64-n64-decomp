@@ -46,7 +46,7 @@ typedef struct SceneState {
 } SceneState;
 
 extern SceneState *gEventTimer;
-extern SceneState *gTimerTarget;
+extern SceneState *eventTimerTarget;
 extern const FloatVector gEventTimerPointVectors[];
 
 void loadSignedTableVector(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
@@ -68,17 +68,17 @@ void eventTimerAimAtTarget(void) {
     ScenePayload *source;
     ScenePayload *dest;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     dest = &gEventTimer->payload;
-    source = &gTimerTarget->payload;
+    source = &eventTimerTarget->payload;
     selector = source->selectors[source->steps];
     dest->table.vectors = gEventTimerPointVectors;
     source->steps++;
-    gTimerTarget = gEventTimer->child->child;
+    eventTimerTarget = gEventTimer->child->child;
     loadSignedTableVector(&dest->table, selector, &x, &y, &z);
-    transformEventTimerPoint(gEventTimer, gTimerTarget, x, y, z);
-    guRotate(&y_matrix, (f32)(0.0 - (f64)gTimerTarget->y_rotation), 0.0f, 1.0f, 0.0f);
-    guRotate(&x_matrix, gTimerTarget->x_rotation, 1.0f, 0.0f, 0.0f);
+    transformEventTimerPoint(gEventTimer, eventTimerTarget, x, y, z);
+    guRotate(&y_matrix, (f32)(0.0 - (f64)eventTimerTarget->y_rotation), 0.0f, 1.0f, 0.0f);
+    guRotate(&x_matrix, eventTimerTarget->x_rotation, 1.0f, 0.0f, 0.0f);
     guMtxCatL(&x_matrix, &y_matrix, &combined);
     initEventTimerSpawn(dest, 0, (f64)x, (f64)y, (f64)z, &combined);
     gEventTimer->step = updateEventTimerFromTarget;

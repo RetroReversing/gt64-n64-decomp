@@ -48,7 +48,7 @@ typedef struct SceneState {
 } SceneState;
 
 extern SceneState *gEventTimer;
-extern SceneState *gTimerTarget;
+extern SceneState *eventTimerTarget;
 extern const FloatVector D_80094DD0[];
 
 void loadSignedTableVector(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
@@ -64,15 +64,15 @@ void updateEventTimerFall(void);
     f32 y;
     f32 z;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     dest = &gEventTimer->payload;
-    source = &gTimerTarget->payload;
+    source = &eventTimerTarget->payload;
     selector = *source->selector;
     dest->table.vectors = D_80094DD0;
     source->steps++;
-    gTimerTarget = gEventTimer->child->child;
+    eventTimerTarget = gEventTimer->child->child;
     loadSignedTableVector(&dest->table, selector, &x, &y, &z);
-    transformEventTimerPoint(gEventTimer, gTimerTarget, x, y, z);
-    initEventTimerSpawn(dest, 1, (f64)x, (f64)y, (f64)z, &gTimerTarget->transform.block);
+    transformEventTimerPoint(gEventTimer, eventTimerTarget, x, y, z);
+    initEventTimerSpawn(dest, 1, (f64)x, (f64)y, (f64)z, &eventTimerTarget->transform.block);
     gEventTimer->step = updateEventTimerFall;
 }

@@ -22,15 +22,15 @@ typedef void (*StateUpdate)(void);
 void *eventTimerAdd(StateUpdate, u32, s32);
 void updateRacePosition(s32, s32);
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern u32 carTimes[8];
 extern s16 carRanks[8];
 extern void eventTimerBeginRound(void);
 extern void startEventTimerCountdown(void);
 extern void initRaceFinishMachine(void);
-extern void func_800224CC(void);
-extern void func_80022548(void);
-extern void func_800225C4(void);
+extern void startEventTimerCountdownSetup(void);
+extern void startEventTimerRoundLabel(void);
+extern void eventTimerStartRoundSlide(void);
 extern void initEventPathEntry(void);
 
 /* Ranks the finished car against the others (ties go to the faster time), then sets the event timer's next state and camera from its rank. */ void updateEventRankState(void) {
@@ -38,8 +38,8 @@ extern void initEventPathEntry(void);
     s16 temp_v0;
     s32 var_v1;
 
-    gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
-    updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(gTimerTarget, u16 *, 0x16A));
+    eventTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
+    updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(eventTimerTarget, u16 *, 0x16A));
     for (var_v1 = 1; var_v1 < 8; var_v1++) {
         if ((carRanks[0] == carRanks[var_v1]) && (carRanks[var_v1] != -1) && (carTimes[var_v1] < carTimes[0])) {
             carRanks[0]++;
@@ -47,11 +47,11 @@ extern void initEventPathEntry(void);
     }
     if (carRanks[0] < 3) {
         if (carRanks[0] == 0) {
-            eventTimerAdd(func_800224CC, 0x1A01, 1);
+            eventTimerAdd(startEventTimerCountdownSetup, 0x1A01, 1);
         } else if (carRanks[0] == 1) {
-            eventTimerAdd(func_80022548, 0x1A02, 1);
+            eventTimerAdd(startEventTimerRoundLabel, 0x1A02, 1);
         } else if (carRanks[0] == 2) {
-            eventTimerAdd(func_800225C4, 0x1A03, 1);
+            eventTimerAdd(eventTimerStartRoundSlide, 0x1A03, 1);
         }
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = eventTimerBeginRound;
     } else if (carRanks[0] < 6) {
@@ -60,6 +60,6 @@ extern void initEventPathEntry(void);
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = initRaceFinishMachine;
     }
     updateEventCamera();
-    M2C_FIELD(gTimerTarget, StateUpdate *, 0x14) = initEventPathEntry;
-    M2C_FIELD(gTimerTarget, u16 *, 0x20) = (u16) (M2C_FIELD(gTimerTarget, u16 *, 0x20) | 0x8000);
+    M2C_FIELD(eventTimerTarget, StateUpdate *, 0x14) = initEventPathEntry;
+    M2C_FIELD(eventTimerTarget, u16 *, 0x20) = (u16) (M2C_FIELD(eventTimerTarget, u16 *, 0x20) | 0x8000);
 }

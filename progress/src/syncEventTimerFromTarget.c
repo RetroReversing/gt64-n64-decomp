@@ -15,17 +15,17 @@ typedef struct Obj {
 } Obj;
 
 extern Obj *gEventTimer;
-extern Obj *gTimerTarget;
+extern Obj *eventTimerTarget;
 void eventTimerUpdateSprite(s32, Obj **, s16);
 void recordEventTimerEntry(u16, Obj **);
 
 /* Copies the target's state into the event timer, resets the sprite when its kind changes, and draws and logs the entry while the kind is positive. */ void syncEventTimerFromTarget(void) {
     s16 newKind;
 
-    gTimerTarget = gEventTimer->unkC;
-    gEventTimer->unk64 = gTimerTarget->unk64;
-    gEventTimer->unk108 = gTimerTarget->unk108;
-    if (gEventTimer->unk74 != (newKind = gTimerTarget->unk74)) {
+    eventTimerTarget = gEventTimer->unkC;
+    gEventTimer->unk64 = eventTimerTarget->unk64;
+    gEventTimer->unk108 = eventTimerTarget->unk108;
+    if (gEventTimer->unk74 != (newKind = eventTimerTarget->unk74)) {
         gEventTimer->unk74 = newKind;
         gEventTimer->unk76 = 0;
         gEventTimer->unk118 |= 0x80;

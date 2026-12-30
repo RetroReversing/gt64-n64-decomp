@@ -9,14 +9,14 @@ M2C_UNK checkEepromHeader();
 M2C_UNK loadEventRecord(u16);
 M2C_UNK eepromSaveEventRecord(u16);
 M2C_UNK eepromSaveSlot(u16);
-M2C_UNK func_8000677C();
+M2C_UNK writeEepromRevMarker();
 s16 func_80006818();
 s16 scanControllerPak();
 s16 func_80006934();
-s16 func_80006974();
+s16 controllerPakCheckFile();
 s16 func_80006A34();
 s16 func_80006A88();
-s16 func_80006AD0();
+s16 writeControllerPakFile();
 s16 aitable_free();
 s16 func_80006B5C();
 extern u16 D_800E886C;
@@ -41,7 +41,7 @@ s16 dispatchAudioCommand(s16 *arg0) {
         eepromSaveSlot(D_800E886C);
         break;
     case 5:
-        func_8000677C();
+        writeEepromRevMarker();
         break;
     case 6:
         eepromWriteSaveImage();
@@ -56,7 +56,7 @@ s16 dispatchAudioCommand(s16 *arg0) {
         var_v1 = func_80006934();
         break;
     case 13:
-        var_v1 = func_80006974();
+        var_v1 = controllerPakCheckFile();
         break;
     case 14:
         var_v1 = func_80006A34();
@@ -65,7 +65,7 @@ s16 dispatchAudioCommand(s16 *arg0) {
         var_v1 = func_80006A88();
         break;
     case 16:
-        var_v1 = func_80006AD0();
+        var_v1 = writeControllerPakFile();
         break;
     case 17:
         var_v1 = aitable_free();

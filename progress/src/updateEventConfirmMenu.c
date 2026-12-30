@@ -26,11 +26,11 @@ s32 pollEventMenuInput(s32);
 MenuTask *eventTimerAdd(void (*)(void), s32, s32);
 void startEventSpritePhase2(void);
 void startEventSpritePhase(void);
-void func_801A9DB8(void);
-void func_801A9A84(void);
+void eventConfirmMenuTick(void);
+void tickEventCameraOffsets(void);
 
 /* Per-frame confirm step for the event menu: the cursor moves over the choice; confirm
- * starts the event sprite phases and switches to func_801A9DB8, cancel clears the flag. */
+ * starts the event sprite phases and switches to eventConfirmMenuTick, cancel clears the flag. */
 void updateEventConfirmMenu(void) {
     s32 result;
 
@@ -43,10 +43,10 @@ void updateEventConfirmMenu(void) {
         eventTimerAdd(startEventSpritePhase2, 0x4B81, 1);
         eventTimerAdd(startEventSpritePhase, 0x4B82, 1);
         gEventTimer->active = 1;
-        gEventTimer->update = func_801A9DB8;
+        gEventTimer->update = eventConfirmMenuTick;
     } else if (result < 0) {
         gEventMenuSel.flags |= 0x10;
         gEventMenuSel.flags &= 0xFFFE;
     }
-    func_801A9A84();
+    tickEventCameraOffsets();
 }

@@ -18,7 +18,7 @@ typedef struct {
     f64 unk20;
 } Rec_s0;
 extern Rec_D_800DB5D0 *gEventTimer;
-extern Rec_D_800DB5D4 *gTimerTarget;
+extern Rec_D_800DB5D4 *eventTimerTarget;
 void queueDrawRecord(void *arg0, s32 arg1, s32 arg2, u16 arg3, s16 arg4);
 void eventTimerUpdateSprite(u8 arg0);
 void insertEventTimerDrawEntry(void);
@@ -27,9 +27,9 @@ void insertEventTimerDrawEntry(void);
     s32 targetY;
     Rec_s0 *labelRecord;
 
-    gTimerTarget = gEventTimer->unkC;
+    eventTimerTarget = gEventTimer->unkC;
     labelRecord = (Rec_s0 *) ((u8 *) gEventTimer + 0x120);
-    targetY = (s32) gTimerTarget->unk40;
+    targetY = (s32) eventTimerTarget->unk40;
     gEventTimer->unk40 = (f64) targetY + labelRecord->unk20;
     queueDrawRecord(labelRecord, targetY + 0xA4, labelRecord->unk18, 7, 3);
     queueDrawRecord(labelRecord->unk10, targetY + 0xF4, labelRecord->unk18, 7, 3);

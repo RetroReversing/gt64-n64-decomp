@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 
 s32 addEventTimerRange(u16, u16); /* matched callee */
 void setEventTimerState(s32, s32);
-void func_8000BF00(s32); /* matched callee */
-void func_8000BFE8(void); /* matched callee */
+void setTrackNodes(s32); /* matched callee */
+void resetEventTimerCounters(void); /* matched callee */
 extern void *gEventTimer;
 extern s8 eventTimerSlideStep;
 extern s8 D_800E8836;
@@ -24,9 +24,9 @@ extern s16 gEventType;
 extern u16 gEventSubtype;
 extern u16 gRankCount;
 void eventTimerHoldTick(void);
-void func_80003D18(void);
+void selectEventTimerUpdate(void);
 void loadEventStage(void);
-void func_80005554(void);
+void selectEventRoundNextState(void);
 
 /* When the event state is -6, moves to the next round or stage: counts ranked finishes in race events, or remaps the event type and loads the next stage. */ void advanceEventRoundState(void) {
     if (eventTimerSlideStep == -6) {
@@ -36,19 +36,19 @@ void func_80005554(void);
                     gEventSubtype = 0;
                     gRankCount++;
                     if (gRankCount >= 7) {
-                        setEventTimerState((s32)eventTimerHoldTick, (s32)func_80005554);
+                        setEventTimerState((s32)eventTimerHoldTick, (s32)selectEventRoundNextState);
                         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
                     }
                 } else {
-                    setEventTimerState((s32)eventTimerHoldTick, (s32)func_80003D18);
+                    setEventTimerState((s32)eventTimerHoldTick, (s32)selectEventTimerUpdate);
                     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
                 }
             } else {
-                setEventTimerState((s32)eventTimerHoldTick, (s32)func_80003D18);
+                setEventTimerState((s32)eventTimerHoldTick, (s32)selectEventTimerUpdate);
                 M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
             }
-            func_8000BFE8();
-            func_8000BF00(0);
+            resetEventTimerCounters();
+            setTrackNodes(0);
             addEventTimerRange(0x4000, 0x5FFF);
             return;
         }
@@ -59,7 +59,7 @@ void func_80005554(void);
         } else if (gEventType == 5) {
             gEventType = 0xA;
         }
-        func_8000BFE8();
+        resetEventTimerCounters();
         addEventTimerRange(0x4000, 0x4FFF);
         setEventTimerState((s32)eventTimerHoldTick, (s32)loadEventStage);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;

@@ -24,10 +24,10 @@ void func_80026DEC(void *, u16);
 void func_800276E4(void *);
 void updateEventTimerControl(void *, s32);
 s32 getActorSlot(s16);
-void func_80029ED8(void);
+void eventTimerPathTick(void);
 
 /* Starts a racer's timer path: resets its path entry to the first waypoint, updates
- * steering and speed for it, then hands the timer over to func_80029ED8. */
+ * steering and speed for it, then hands the timer over to eventTimerPathTick. */
 void beginEventTimerPath(void) {
     EventPathEntry *entry;
 
@@ -44,5 +44,5 @@ void beginEventTimerPath(void) {
         entry->holdTicks = 0;
     }
     entry->holdLeft = 0;
-    gEventTimer->update = func_80029ED8;
+    gEventTimer->update = eventTimerPathTick;
 }

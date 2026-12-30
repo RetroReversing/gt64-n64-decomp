@@ -32,7 +32,7 @@ extern MotionControl *gEventTimer;
 extern TrackControl *gTrackPath;
 extern s16 D_8008E826;
 extern s16 gEventType;
-extern s16 D_8015FC3C;
+extern s16 gRaceEndLatch;
 
 void updateEventTimerMotion(void *);
 void applyEventTimerMode(void *, s32);
@@ -57,7 +57,7 @@ void updateEventTimerControl(MotionInput *input, MotionPhysics *physics) {
         applyEventTimerMode(physics, 0x20000004);
     } else if (gEventType >= 8 || gEventType == 5) {
         applyEventTimerMode(physics, 0x20000005);
-    } else if (D_8015FC3C == 0) {
+    } else if (gRaceEndLatch == 0) {
         if ((relDistance < 5 && relDistance >= -2) || upper < 5 || lower >= -2) {
             s32 modeCommand = 0x20000004;
 

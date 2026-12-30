@@ -58,7 +58,7 @@ struct SceneObject {
 };
 
 extern SceneObject *gEventTimer;
-extern SceneObject *gTimerTarget;
+extern SceneObject *eventTimerTarget;
 extern const Offset D_80092DF0[6][2];
 extern f64 D_800AD4E0;
 
@@ -86,8 +86,8 @@ void startEventTimerSlot(void) {
     u16 slot;
     u8 pending;
 
-    gTimerTarget = gEventTimer->header.links.child;
-    childPayload = &gTimerTarget->payload;
+    eventTimerTarget = gEventTimer->header.links.child;
+    childPayload = &eventTimerTarget->payload;
     pending = childPayload->child.pending;
     for (slot = 0; slot < 4; slot++) {
         u32 mask = 1U << slot;
@@ -124,11 +124,11 @@ void startEventTimerSlot(void) {
     }
     z = z - lift;
 
-    gTimerTarget = gEventTimer->header.links.child->header.links.child;
-    ownerPayload->owner.x = gTimerTarget->header.state.x;
-    ownerPayload->owner.y = gTimerTarget->header.state.y;
-    ownerPayload->owner.z = gTimerTarget->header.state.z;
-    transformEventTimerPoint(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
+    eventTimerTarget = gEventTimer->header.links.child->header.links.child;
+    ownerPayload->owner.x = eventTimerTarget->header.state.x;
+    ownerPayload->owner.y = eventTimerTarget->header.state.y;
+    ownerPayload->owner.z = eventTimerTarget->header.state.z;
+    transformEventTimerPoint(&gEventTimer->header.state, &eventTimerTarget->header.state, x, y, z);
     initEventTimerSpawn(ownerPayload, 7, (f64)x, (f64)y, (f64)z, &childPayload->child.block);
     gEventTimer->header.links.step = eventTimerUpdatePoint;
 }

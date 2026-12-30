@@ -2,11 +2,11 @@
 /* fitted from the matched look-alike updateEventMenuConfirm (80% similar) by autopilot; 380 with the settings that one is built with: ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul */
 extern void * gEventTimer;
 extern s32 gEventMenuCallback;
-extern u8 D_80162CAE[];
-void func_801A8304(void);
-void func_801A83A8(void);
+extern u8 gEventTimerSetupIndex[];
+void eventTimerBeginHighlight(void);
+void beginEventTimerHighlight(void);
 void updateEventChoiceMenu(void);
-void func_801A31FC(void);
+void beginEventTimerEntryMenu(void);
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
@@ -21,15 +21,15 @@ extern short gEventPlayerRecordId;
 /* Runs the event start prompt: a positive menu input starts the event timer and moves to the choice menu, a negative one returns to the previous menu. */ void updateEventStartPrompt(void) {
     s32 menuInput;
 
-    func_801A2610(D_80162CAE, 13);
+    func_801A2610(gEventTimerSetupIndex, 13);
     menuInput = pollEventMenuInput(0);
     if (menuInput > 0) {
 
-gEventPlayerRecordId = (*(short *) ((char *) &D_80162CAE + 0x0)) + 1;
+gEventPlayerRecordId = (*(short *) ((char *) &gEventTimerSetupIndex + 0x0)) + 1;
         M2C_FIELD(gEventTimer, s16 *, 0x160) = 0x1;
 
-eventTimerAdd(&func_801A8304, 0x48E0, 1);
-        eventTimerAdd(func_801A83A8, 0x48E1, 1);
+eventTimerAdd(&eventTimerBeginHighlight, 0x48E0, 1);
+        eventTimerAdd(beginEventTimerHighlight, 0x48E1, 1);
 
 
         M2C_FIELD(gEventTimer, s32 *, 0) = updateEventChoiceMenu;

@@ -25,7 +25,7 @@ void *getActorSlot(s16);
 void func_80032E7C(void *);
 s32 resetSceneGroup();
 extern char D_80093660[];
-extern char D_80093780[];
+extern char gMotionSurfaceClass[];
 extern void *gEventTimer;
 extern char gEventTimerControllerRows[];
 void func_8003FC80(void);
@@ -44,7 +44,7 @@ void func_8003E1D4(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x74) = (s16) sp20;
     M2C_FIELD(gEventTimer, s32 *, 0x170) = 0;
     M2C_FIELD(gEventTimer, s32 *, 0x170) |= 4;
-    temp_t9 = *(D_80093780 + M2C_FIELD(gEventTimer, s16 *, 0x74));
+    temp_t9 = *(gMotionSurfaceClass + M2C_FIELD(gEventTimer, s16 *, 0x74));
     __base_D_80093660 = D_80093660;
     M2C_FIELD(temp_v0, s32 **, 4) = (void *) ((temp_t9 * 0x30) + __base_D_80093660);
     M2C_FIELD(temp_v0, s32 **, 0) = gEventTimerControllerRows;

@@ -12,9 +12,9 @@ typedef struct {
 extern A801C152C D_801C152C;
 extern B801C1550 D_801C1550;
 extern S800DB5D0 *gEventTimer;
-extern S800DB5D4 *gTimerTarget;
+extern S800DB5D4 *eventTimerTarget;
 extern u16 gTextLanguage;
-extern E80093850 gEventLabelTable[][3];
+extern E80093850 gEventTimerLabels[][3];
 extern char D_801CAAEC[];
 extern char D_801CAAF4[];
 extern char D_801CAAFC[];
@@ -36,8 +36,8 @@ s32 sprintf(char *, const char *, ...);
     y = b.v[gEventTimer->unk22];
     rowEntry = gEventTimer->unk120;
     gEventTimer->unk48 = 0xD7 - y;
-    gTimerTarget = gEventTimer->unkC;
-    textColor = gTimerTarget->unk14A == gEventTimer->unk22 ? 0xFF : 0x60;
+    eventTimerTarget = gEventTimer->unkC;
+    textColor = eventTimerTarget->unk14A == gEventTimer->unk22 ? 0xFF : 0x60;
     switch (gTextLanguage) {
     case 0:
         sprintf(buf, D_801CAAEC, gEventTimer->unk22 + 1);
@@ -56,20 +56,20 @@ s32 sprintf(char *, const char *, ...);
         break;
     }
     if (rowEntry[0] == 0xFFFF) {
-        queueGlyphDraw(gEventLabelTable[20][gTextLanguage].str, x, y, 7, 3, textColor);
+        queueGlyphDraw(gEventTimerLabels[20][gTextLanguage].str, x, y, 7, 3, textColor);
         return;
     }
     queueGlyphDraw((s32) (rowEntry + 5), x, y, 7, 3, textColor);
     x += 0x20;
     gEventTimer->unk40 = x;
     x += 0x28;
-    queueGlyphDraw(gEventLabelTable[21][gTextLanguage].str, x, y, 7, 3, textColor);
+    queueGlyphDraw(gEventTimerLabels[21][gTextLanguage].str, x, y, 7, 3, textColor);
     x += 0x38;
     queueGlyphDraw(a.v[rowEntry[1]], x, y, 7, 3, textColor);
     if ((rowEntry[2] & 0x7F) < 3) {
-        queueGlyphDraw(gEventLabelTable[22][gTextLanguage].str, (s32) (gEventTimer->unk40 + 24.0), y + 8, 0, 3, textColor);
+        queueGlyphDraw(gEventTimerLabels[22][gTextLanguage].str, (s32) (gEventTimer->unk40 + 24.0), y + 8, 0, 3, textColor);
     } else {
-        queueGlyphDraw(gEventLabelTable[23][gTextLanguage].str, (s32) (gEventTimer->unk40 + 24.0), y + 8, 0, 6, textColor);
+        queueGlyphDraw(gEventTimerLabels[23][gTextLanguage].str, (s32) (gEventTimer->unk40 + 24.0), y + 8, 0, 6, textColor);
     }
     gEventTimer->unk85 = textColor;
     eventTimerUpdateSprite(1);

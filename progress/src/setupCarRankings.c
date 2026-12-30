@@ -13,10 +13,10 @@ extern u8 D_8015FC88[][8];
 extern u16 gEventVariant;
 extern u16 gRankCount;
 
-void func_801BD464(void);
-void func_801AD07C(void);
-void func_801BD348(void);
-void func_801B8F10(void);
+void beginEventFinishScreen(void);
+void setupEventTimerLabelPlain(void);
+void setupEventTimerLabelCallback(void);
+void prepareEventStandings(void);
 void func_801B8E18(void);
 extern int gEventTimer;
 /* Sets up the race start: applies the timer mode, ranks the eight cars by their times, and registers the race callbacks. */ void setupCarRankings(void) {
@@ -51,10 +51,10 @@ extern int gEventTimer;
         D_8015FC78[carIdx] = carRank;
         D_8015FC88[rankRow][carIdx] = carRank;
     }
-    eventTimerAdd((s32) func_801BD464, 0x4800, 1);
-    eventTimerAdd((s32) func_801AD07C, 0x4801, 1);
-    eventTimerAdd((s32) func_801BD348, 0x4802, 1);
-    eventTimerAdd((s32) func_801B8F10, 0x4810, 1);
+    eventTimerAdd((s32) beginEventFinishScreen, 0x4800, 1);
+    eventTimerAdd((s32) setupEventTimerLabelPlain, 0x4801, 1);
+    eventTimerAdd((s32) setupEventTimerLabelCallback, 0x4802, 1);
+    eventTimerAdd((s32) prepareEventStandings, 0x4810, 1);
     startEventFade(0xFF, 0xFF, 0xFF, 0x10);
     *(void (**)(void)) ((char *) gEventTimer + 0x0) = func_801B8E18;
 }

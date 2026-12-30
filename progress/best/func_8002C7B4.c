@@ -19,7 +19,7 @@ typedef struct {
 extern CarState *gEventTimer;
 extern s16 gEventType;
 extern u16 gEventSubtype;
-extern u16 D_800E8868;
+extern u16 gRankLookupResult;
 extern u16 D_800E886E;
 extern SpawnPoint *D_80091C68[];
 extern SpawnPoint *D_80091CD8[];
@@ -64,13 +64,13 @@ void func_8002C7B4(s32 arg0) {
         case 3:
             tbl = D_800922F8;
             t = (D_8015FC78[0] & 1) + 6;
-            idx = (D_8015FC78[idx] - D_8015FC78[0]) + t;
+            idx = (D_8015FC78[idx] - D_8015FC78[0]); idx += t;
             sp4 = tbl;
             break;
         }
         break;
     }
-    point = &sp4[((D_800E8868 - 1) & 0xFFFE) >> 1][idx];
+    point = &sp4[((gRankLookupResult - 1) & 0xFFFE) >> 1][idx];
     gEventTimer->x = point->x;
     gEventTimer->y = point->y;
     gEventTimer->z = point->z;

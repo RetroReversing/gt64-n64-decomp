@@ -27,12 +27,12 @@ extern RomRange D_800665B4[];
 extern u8 *D_800665D4[];
 extern SceneObject *gEventTimer;
 extern u32 D_800E8830;
-extern u8 *D_800E883C;
+extern u8 *eventNextRamAddr;
 extern s32 D_800E8840;
-extern s8 D_800E8834, eventTimerSlideStep, D_800E8837, D_800E8839;
+extern s8 D_800E8834, eventTimerSlideStep, D_800E8837, eventRegionCode;
 extern u16 gEventType;
 extern s16 D_80114538, D_800DB244, D_80162668, D_8016266A;
-extern s16 D_800E8868;
+extern s16 gRankLookupResult;
 extern u16 gEventPlayerRecordId[2], gEventSlotIds[8];
 extern SetupRecord gEventTimerControllerRows[2];
 extern s16 D_8015FDC4;
@@ -47,11 +47,11 @@ void initEventRound(void)
     D_800E8834 = 1;
     eventTimerSlideStep = 0;
     gEventType = 4;
-    D_800E8868 = 1;
+    gRankLookupResult = 1;
     dmaRomChunk((s32)D_F0500, D_801A2520, (s32)((u32)D_129700 - (u32)D_F0500));
     loadEventSegment(2);
-    D_800E883C = func_8000239C(0);
-    D_800E883C = dmaRomChunk(D_800665B4[0].begin, D_800665D4[0], (s32)((u32)D_800665B4[0].end - (u32)D_800665B4[0].begin));
+    eventNextRamAddr = func_8000239C(0);
+    eventNextRamAddr = dmaRomChunk(D_800665B4[0].begin, D_800665D4[0], (s32)((u32)D_800665B4[0].end - (u32)D_800665B4[0].begin));
 
     firstSlot = (s32)(guRandom() + D_800E8830);
     firstSlot &= 15;
@@ -81,8 +81,8 @@ void initEventRound(void)
     }
 
     func_80008FBC();
-    D_800E8839 = 0;
-    D_800E883C = dmaLevelSegments(D_800E883C, 2);
+    eventRegionCode = 0;
+    eventNextRamAddr = dmaLevelSegments(eventNextRamAddr, 2);
     D_800E8840 = 1;
     D_80162668 = 0x12;
     D_8016266A = 0x12;

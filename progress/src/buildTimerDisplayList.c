@@ -46,7 +46,7 @@ typedef struct {
 #define PKT(a, b) { Gfx *_g = gGfxDlPtr++; _g->words.w0 = (a); _g->words.w1 = (b); }
 
 void submitGfxTask(Task *, s32, s32, s32, s32);
-void func_80009174(void);
+void emitGfxSegmentSetup(void);
 
 extern u8 D_800F9FC8[];
 extern Gfx *gGfxDlPtr;
@@ -61,7 +61,7 @@ extern u8 D_8011A595;
     listNode = gfxTask->head;
     if (listNode != NULL) {
         gfxTask->dlStart = gGfxDlPtr;
-        func_80009174();
+        emitGfxSegmentSetup();
         do {
             if (*listNode->flags & 1) {
                 sub = listNode->sub;

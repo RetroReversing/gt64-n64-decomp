@@ -12,23 +12,23 @@ typedef struct Resource259FC {
 } Resource259FC;
 
 extern Transfer259FC gTrackSlots[];
-extern u8 *gTrackBuffers[];
+extern u8 *gFreeTrackBuffers[];
 extern u32 gTrackBufferNext;
 extern Resource259FC *gTrackResources;
-extern u32 D_80161F5C;
+extern u32 gTrackDataBase;
 void func_80001900(void *);
 
-void acquireTrackSegment(s32 index) {
+/* Gives a track segment slot a buffer from the ring and starts loading its data, or bumps its age if it is already loaded. */ void acquireTrackSegment(s32 index) {
     u8 *destination;
 
     if (gTrackSlots[index].age == 0) {
         gTrackSlots[index].length = gTrackResources[index].length;
         if (gTrackSlots[index].length != 0) {
-            destination = gTrackBuffers[gTrackBufferNext];
+            destination = gFreeTrackBuffers[gTrackBufferNext];
             gTrackBufferNext = (gTrackBufferNext + 1) & 0x7F;
             gTrackSlots[index].destination = destination;
             gTrackSlots[index].source = gTrackResources[index].source;
-            gTrackSlots[index].offset = gTrackResources[index].source - D_80161F5C;
+            gTrackSlots[index].offset = gTrackResources[index].source - gTrackDataBase;
             func_80001900(&gTrackSlots[index]);
             gTrackSlots[index].age++;
         }

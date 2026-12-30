@@ -17,10 +17,10 @@ s16 updateLapCounter(s32 notifySplit);
 s32 updateEventCamera(void);
 extern char gEventLabelIds[];
 extern u16 gTextLanguage;
-extern struct EventLabel gEventLabelTable[][3];
+extern struct EventLabel gEventTimerLabels[][3];
 extern u16 gEventLabelBlink;
 extern struct RaceEventTimer *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 void eventTimerUpdate(void);
 void eventTimerStartBlink(void);
 
@@ -30,10 +30,10 @@ void eventTimerStartBlink(void);
 void eventTimerLabelTick(void) {
     struct EventLabel *label;
 
-    gTimerTarget = gEventTimer->target;
+    eventTimerTarget = gEventTimer->target;
     updateLapCounter(0);
     if (gEventTimer->linesState < 0) {
-        label = &gEventLabelTable[gEventLabelIds[(gEventLabelBlink >> 6) & 1]][gTextLanguage];
+        label = &gEventTimerLabels[gEventLabelIds[(gEventLabelBlink >> 6) & 1]][gTextLanguage];
         queueTextDraw(label->text, label->x, label->y, 4, 6);
     } else {
         eventTimerAdd(eventTimerStartBlink, 0x1801, 1);

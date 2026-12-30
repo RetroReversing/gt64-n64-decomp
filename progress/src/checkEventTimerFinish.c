@@ -20,7 +20,7 @@ extern M2C_UNK D_801BD464;
 extern M2C_UNK D_801BE484;
 extern M2C_UNK D_801BEC00;
 extern M2C_UNK finishEventTimerRecords;
-extern M2C_UNK func_80005320;
+extern M2C_UNK startEventRoundTimer;
 
 /* For race and lap events, starts the finish sequence and its three timer entries when flags are set; otherwise it skips straight to the next state. */ void checkEventTimerFinish(void) {
     if ((gEventType == 2) || (gEventType == 3)) {
@@ -32,8 +32,8 @@ extern M2C_UNK func_80005320;
             M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &finishEventTimerRecords;
             return;
         }
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80005320;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &startEventRoundTimer;
         return;
     }
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80005320;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &startEventRoundTimer;
 }

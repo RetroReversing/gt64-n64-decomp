@@ -21,7 +21,7 @@ typedef struct ScoreScene {
 } ScoreScene;
 
 extern ScoreScene *gEventTimer;
-extern ScoreScene *gTimerTarget;
+extern ScoreScene *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern u32 carTimes;
 
@@ -42,7 +42,7 @@ void func_80018B90(void);
     s32 slot;
     u32 *scoreEntry;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     slot = updateLapCounter(1);
     if (slot >= 0) {
         scoreEntry = &gEventTimer->score_table[slot & 0x1F];
@@ -52,7 +52,7 @@ void func_80018B90(void);
     if (gEventTimer->pending > 0) {
         s32 index;
 
-        (gTimerTarget->child)->flags121 |= gEventTimer->index;
+        (eventTimerTarget->child)->flags121 |= gEventTimer->index;
         gTimerCompletedMask &= ~gEventTimer->index;
         gEventTimer->timer = 0xEA60;
         gEventTimer->angle = 180.0f;

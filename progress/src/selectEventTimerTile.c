@@ -18,7 +18,7 @@ typedef struct OverlayState {
 } OverlayState;
 
 extern OverlayState *gEventTimer;
-extern OverlayState *gTimerTarget;
+extern OverlayState *eventTimerTarget;
 extern s16 eventTimerPendingSelection;
 extern u16 gEventSlotIds[];
 extern u16 D_801C0798[];
@@ -33,11 +33,11 @@ void selectEventTimerTile(void) {
     u16 tile;
 
     state = gEventTimer;
-    gTimerTarget = state->child;
-    state->offsetX = (f64)state->startX - gTimerTarget->offsetX;
+    eventTimerTarget = state->child;
+    state->offsetX = (f64)state->startX - eventTimerTarget->offsetX;
     state = gEventTimer;
     selection = state->selection;
-    do { if (selection == gTimerTarget->childSelection) {
+    do { if (selection == eventTimerTarget->childSelection) {
         s16 index;
         state->opacity = 0xFF;
         index = eventTimerPendingSelection;

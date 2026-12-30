@@ -16,12 +16,12 @@ extern const ModeOrdering D_8008EE20;
 extern RaceDisplayState *gEventTimer;
 extern RaceDisplayState *gEventTimers[8];
 extern s16 gEventType;
-extern u16 D_800E8868;
+extern u16 gRankLookupResult;
 extern u16 gPadInputMode[4];
 extern u8 hudDisplayFlags;
 extern u8 D_80160851;
 extern s16 D_80160910;
-void func_80012CD8(void);
+void eventTimerClearInputAndFade(void);
 
 /* Ranks the two event timers by their coordinate, with the order flipped by the mode table,
  * and stores the result as this timer's ranking before moving it to its next state. */
@@ -41,7 +41,7 @@ void rankEventTimers(void) {
             RaceDisplayState *right = gEventTimers[1];
             order = D_8008EE20;
 
-            if (order.flags[D_800E8868 - 1] == 0) {
+            if (order.flags[gRankLookupResult - 1] == 0) {
                 if (right->coordinate < left->coordinate) {
                     timer->ranking = 1;
                 } else if (left->coordinate < right->coordinate) {
@@ -65,6 +65,6 @@ void rankEventTimers(void) {
         D_80160910 = timer->ranking;
         gPadInputMode[0] = 0;
         gPadInputMode[1] = 0;
-        timer->step = func_80012CD8;
+        timer->step = eventTimerClearInputAndFade;
     }
 }

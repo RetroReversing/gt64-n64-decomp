@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 
 extern s32 eventTimerStartBlink;
 extern u16 gTextLanguage;
-extern char gEventLabelTable[];
+extern char gEventTimerLabels[];
 extern struct RaceEventTimer *gEventTimer;
-extern s32 gTimerTarget;
+extern s32 eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern u8 gEventFlagMask;
@@ -44,11 +44,11 @@ void tickEventTimerRace(void) {
     struct EventLabel *label;
 
     *(u16 *)labelIds = D_8008EE34;
-    gTimerTarget = (s32) gEventTimer->target;
+    eventTimerTarget = (s32) gEventTimer->target;
     updateLapCounter(0);
     if (gEventTimer->linesState < 0) {
         gEventTimer->tickCount = gEventTimer->tickCount + 1;
-        label = (struct EventLabel *)((u8 *)gEventLabelTable + labelIds[(gEventTimer->tickCount >> 5) & 1] * 0x18 + gTextLanguage * 8);
+        label = (struct EventLabel *)((u8 *)gEventTimerLabels + labelIds[(gEventTimer->tickCount >> 5) & 1] * 0x18 + gTextLanguage * 8);
         queueTextDraw(label->text, label->x, label->y, 6, 1);
     } else {
         gTimerCompletedMask &= 0xDFFF;
@@ -62,7 +62,7 @@ void tickEventTimerRace(void) {
     if (gTimerCompletedMask & 0xFFF) {
         tickEventTimerLines(gEventTimer->linesState);
     }
-    updateRacePosition(gEventTimer->racerNum - 1, *(u16 *)((u8 *)gTimerTarget + 0x16A));
+    updateRacePosition(gEventTimer->racerNum - 1, *(u16 *)((u8 *)eventTimerTarget + 0x16A));
     tickEventCameraOrbit();
     if (gEventTimer->tickCount % 8) {
         return;

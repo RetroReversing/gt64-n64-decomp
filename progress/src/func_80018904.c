@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern s32 carTimes;
-extern M2C_UNK func_80018950;
+extern M2C_UNK updateEventTimerRunning;
 extern M2C_UNK func_80023334;
 
 void func_80018904(void) {
     carTimes = -1;
     eventTimerAdd(&func_80023334, 0x1801, 1);
-    *gEventTimer = &func_80018950;
+    *gEventTimer = &updateEventTimerRunning;
 }

@@ -30,7 +30,7 @@ extern void recordEventTimerEntry(u16);
 extern void eventTimerUpdateSprite(u8);
 extern void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
 extern SceneState *gEventTimer;
-extern SceneState *gTimerTarget;
+extern SceneState *eventTimerTarget;
 extern s16 D_801653C0;
 extern void eventTimerFree(void);
 
@@ -38,11 +38,11 @@ extern void eventTimerFree(void);
     ScenePayload *childPayload;
     ScenePayload *payload;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     payload = &gEventTimer->payload;
-    childPayload = &gTimerTarget->payload;
-    gTimerTarget = gEventTimer->child->child;
-    transformEventTimerPoint(gEventTimer, gTimerTarget, (f32)payload->x, (f32)payload->y, (f32)payload->z);
+    childPayload = &eventTimerTarget->payload;
+    eventTimerTarget = gEventTimer->child->child;
+    transformEventTimerPoint(gEventTimer, eventTimerTarget, (f32)payload->x, (f32)payload->y, (f32)payload->z);
     gEventTimer->transform = *(Transform64 *)childPayload;
     if (gEventTimer->flags & 0x40) {
         childPayload->count--;
@@ -50,7 +50,7 @@ extern void eventTimerFree(void);
     }
     if (D_801653C0 != 0) {
         eventTimerUpdateSprite(0);
-        recordEventTimerEntry(~gTimerTarget->index & 3);
+        recordEventTimerEntry(~eventTimerTarget->index & 3);
     } else {
         eventTimerUpdateSprite(0);
         recordEventTimerEntry(3);

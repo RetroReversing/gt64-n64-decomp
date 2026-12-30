@@ -1,0 +1,2 @@
+void idleEventTimerTick(void) {
+}

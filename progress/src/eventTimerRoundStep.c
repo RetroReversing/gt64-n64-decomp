@@ -17,7 +17,7 @@ typedef struct HudState {
 } HudState;
 
 extern HudState *gEventTimer;
-extern HudState *gTimerTarget;
+extern HudState *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 
 void *eventTimerAdd(Callback, u32, s32);
@@ -26,31 +26,31 @@ s32 eventTimerLapTick(void);
 void updateEventRaceState(void);
 void eventTimerBeginRound(void);
 void startEventTimerCountdown(void);
-void func_800224CC(void);
-void func_80022548(void);
-void func_800225C4(void);
+void startEventTimerCountdownSetup(void);
+void startEventTimerRoundLabel(void);
+void eventTimerStartRoundSlide(void);
 void setupEventTimerPathEntry(void);
 
 /* Per-frame round step: updates the camera and display; while the round runs it selects the next update callback from the race mode, and once this car is flagged completed it switches to the finished callback. */ /* Per-frame round step: updates the camera and display, and when the round is still running selects the next update callback from the race mode; otherwise marks the car completed. */ void eventTimerRoundStep(void) {
     s16 mode;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     updateEventCamera();
-    gEventTimer->display = gTimerTarget->linkId;
+    gEventTimer->display = eventTimerTarget->linkId;
     if (eventTimerLapTick() != 0) {
-        gTimerTarget->alternate = setupEventTimerPathEntry;
+        eventTimerTarget->alternate = setupEventTimerPathEntry;
         gTimerCompletedMask |= 0x4000;
         mode = gEventTimer->mode;
         if (mode < 4) {
             switch ((u32)mode) {
             case 1:
-                eventTimerAdd(func_800224CC, 0x1A01, 1);
+                eventTimerAdd(startEventTimerCountdownSetup, 0x1A01, 1);
                 break;
             case 2:
-                eventTimerAdd(func_80022548, 0x1A02, 1);
+                eventTimerAdd(startEventTimerRoundLabel, 0x1A02, 1);
                 break;
             case 3:
-                eventTimerAdd(func_800225C4, 0x1A03, 1);
+                eventTimerAdd(eventTimerStartRoundSlide, 0x1A03, 1);
                 break;
             }
             gEventTimer->update = eventTimerBeginRound;

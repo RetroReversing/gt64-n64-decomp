@@ -41,7 +41,7 @@ typedef struct ReplayState {
 } ReplayState;
 
 extern ReplayState *gEventTimer;
-extern ReplayChild *gTimerTarget;
+extern ReplayChild *eventTimerTarget;
 extern ReplayConfig D_8008E9B0;
 extern u8 D_8015FDF8[];
 extern u8 gEventTimerTexts[];
@@ -69,8 +69,8 @@ s32 sprintf(char *, const char *, ...);
     gEventTimer->flags = 0x2000;
 
     timer = gEventTimer;
-    gTimerTarget = timer->child;
-    timer->mode = gTimerTarget->mode;
+    eventTimerTarget = timer->child;
+    timer->mode = eventTimerTarget->mode;
     gEventTimer->channel = -1;
     timer = gEventTimer;
     timer->next_channel = timer->channel + 1;

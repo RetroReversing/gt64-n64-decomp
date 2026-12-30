@@ -5,7 +5,7 @@ typedef struct {
 extern u8 gEventTitleText[];
 extern u8 gEventTitleLabelInfo[];
 extern void *gEventTimer;
-extern void func_80010388(void);
+extern void fadeEventTimerLabelIn(void);
 s32 loadEventTimerLabel(void *);
 
 /* Sets up the event title: writes the "OP TITLE" name, loads the title label, bumps the label offset, and switches the timer to its title tick. */ void eventTimerSetupTitle(void) {
@@ -16,5 +16,5 @@ s32 loadEventTimerLabel(void *);
     *(u16 *)((u8 *)gEventTimer + 0x80) += 0x10;
     *(s16 *)((u8 *)gEventTimer + 0x76) = 0x73;
     *((u8 *)gEventTimer + 0x118) |= 0x80;
-    *(void **)gEventTimer = func_80010388;
+    *(void **)gEventTimer = fadeEventTimerLabelIn;
 }

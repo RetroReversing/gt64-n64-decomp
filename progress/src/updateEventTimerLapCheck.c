@@ -19,7 +19,7 @@ typedef struct HudState {
 } HudState;
 
 extern HudState *gEventTimer;
-extern HudState *gTimerTarget;
+extern HudState *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 
@@ -36,7 +36,7 @@ void func_8001A408(void);
 /* Per-frame event timer update: when the player reaches the lap target, marks the event finished, sets the finish timer and switches to the finish step; then draws progress clamped to zero. */ void updateEventTimerLapCheck(void) {
     s32 progress;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     if (updateLapCounter(0) >= 0) {
         eventTimerAdd(func_800227E4, 0x1801, 1);
     }
@@ -44,7 +44,7 @@ void func_8001A408(void);
         if (gEventTimer->progress >= gRaceLapCount) {
             s32 index;
 
-            (gTimerTarget->child)->finished |= gEventTimer->index;
+            (eventTimerTarget->child)->finished |= gEventTimer->index;
             gTimerCompletedMask &= ~gEventTimer->index;
             gEventTimer->timer = 60000;
             gEventTimer->heading = 180.0f;

@@ -18,18 +18,18 @@ struct State {
 };
 
 extern State *gEventTimer;
-extern State *gTimerTarget;
+extern State *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern void eventTimerResetRaceState(void);
-extern void func_80018FA8(void);
+extern void drawEventTimerLapHeader(void);
 extern s16 sfxReleaseVoice(s16);
 extern s32 setRumbleMode(s32, s16);
 
-/* Marks the player as finished: sets their bit on the other object, clears their completion bit, resets the delay (60000), heading, limit and value, resets the race state and installs func_80018FA8. */ void eventTimerFinishPlayer(void) {
+/* Marks the player as finished: sets their bit on the other object, clears their completion bit, resets the delay (60000), heading, limit and value, resets the race state and installs drawEventTimerLapHeader. */ void eventTimerFinishPlayer(void) {
     s32 index;
 
-    gTimerTarget = gEventTimer->other;
-    gTimerTarget->other->flags |= gEventTimer->player;
+    eventTimerTarget = gEventTimer->other;
+    eventTimerTarget->other->flags |= gEventTimer->player;
     gTimerCompletedMask &= ~gEventTimer->player;
     gEventTimer->delay = 0xEA60;
     gEventTimer->heading = 180.0f;
@@ -39,6 +39,6 @@ extern s32 setRumbleMode(s32, s16);
     sfxReleaseVoice(index);
     setRumbleMode(1, (s16)index);
     eventTimerResetRaceState();
-    func_80018FA8();
-    gEventTimer->update = func_80018FA8;
+    drawEventTimerLapHeader();
+    gEventTimer->update = drawEventTimerLapHeader;
 }

@@ -6,7 +6,7 @@ void queueTextDraw(const char *, s32, s32, u16, s16);
 s32 queueDrawRecord();
 s32 sprintf(char *, const char *, ...);
 extern u16 gTextLanguage;
-extern char gEventLabelTable[];
+extern char gEventTimerLabels[];
 extern void *gEventTimer;
 extern s32 hudOptionFlags;
 extern s16 gTimerCompletedMask;
@@ -36,8 +36,8 @@ else {
             labelY = baseY;
 
         }
-queueDrawRecord(M2C_FIELD((gTextLanguage * 8) + gEventLabelTable, s32 *, 0xA50),
-                      M2C_FIELD((gTextLanguage * 8) + gEventLabelTable, s16 *, 0xA54), baseY + 0x4C, 8, 3);
+queueDrawRecord(M2C_FIELD((gTextLanguage * 8) + gEventTimerLabels, s32 *, 0xA50),
+                      M2C_FIELD((gTextLanguage * 8) + gEventTimerLabels, s16 *, 0xA54), baseY + 0x4C, 8, 3);
         {
             s32 lap;
             lap = gLeaderLap + 1;
@@ -51,17 +51,17 @@ sprintf(lapText, D_800AA9D0, gRaceLapCount);
 
         queueTextDraw(lapText, 0x30, baseY + 0x54, 7, 6);
         if (hudOptionFlags & 0x20) {
-            queueTextDraw((const char *)M2C_FIELD((gTextLanguage * 8) + gEventLabelTable, s32 **, 0xAF8),
-                          M2C_FIELD((gTextLanguage * 8) + gEventLabelTable, s16 *, 0xAFC), labelY + labelX, 5, 9);
+            queueTextDraw((const char *)M2C_FIELD((gTextLanguage * 8) + gEventTimerLabels, s32 **, 0xAF8),
+                          M2C_FIELD((gTextLanguage * 8) + gEventTimerLabels, s16 *, 0xAFC), labelY + labelX, 5, 9);
         }
         if (gTimerCompletedMask & 3) {
             if (((__repair_record_D_800DB5D0*)gEventTimer)->field_162 == 1) {
-                queueTextDraw((const char *)M2C_FIELD((gTextLanguage * 8) + gEventLabelTable, s32 **, 0xB10),
-                              M2C_FIELD((gTextLanguage * 8) + gEventLabelTable, s16 *, 0xB14), labelY + 8, 6, 8);
+                queueTextDraw((const char *)M2C_FIELD((gTextLanguage * 8) + gEventTimerLabels, s32 **, 0xB10),
+                              M2C_FIELD((gTextLanguage * 8) + gEventTimerLabels, s16 *, 0xB14), labelY + 8, 6, 8);
             }
 else {
-                queueTextDraw((const char *)M2C_FIELD((gTextLanguage * 8) + gEventLabelTable, s32 **, 0xB28),
-                              M2C_FIELD((gTextLanguage * 8) + gEventLabelTable, s16 *, 0xB2C), labelY + 8, 6, 9);
+                queueTextDraw((const char *)M2C_FIELD((gTextLanguage * 8) + gEventTimerLabels, s32 **, 0xB28),
+                              M2C_FIELD((gTextLanguage * 8) + gEventTimerLabels, s16 *, 0xB2C), labelY + 8, 6, 9);
             }
         }
     }

@@ -1,8 +1,8 @@
 extern void * gEventTimer;
 extern s16 D_801CB102;
 void beginEventTimerSlideVariant(void);
-void func_801ABDF0(void);
-void func_801A3FFC(void);
+void updateEventMenuScreen(void);
+void queueEventTimerEntryMenu(void);
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
@@ -23,8 +23,8 @@ M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
     M2C_FIELD(gEventTimer, s32 *, 0x164) = 0x120;
     M2C_FIELD(gEventTimer, f64 *, 0x148) = 16.0;
     D_801CB102 = 0;
-    eventTimerAdd(func_801ABDF0, 0x4501, 1);
+    eventTimerAdd(updateEventMenuScreen, 0x4501, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x162) = 0;
-    M2C_FIELD(gEventTimer, s32 *, 0) = func_801A3FFC;
+    M2C_FIELD(gEventTimer, s32 *, 0) = queueEventTimerEntryMenu;
     startEventTimerEntryWait();
 }

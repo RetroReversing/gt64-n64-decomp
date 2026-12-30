@@ -24,7 +24,7 @@ typedef struct MenuMode1ABA98 {
 } MenuMode1ABA98;
 
 extern MenuState1ABA98 *gEventTimer;
-extern MenuState1ABA98 *gTimerTarget;
+extern MenuState1ABA98 *eventTimerTarget;
 extern u16 gTextLanguage;
 extern MenuHeading1ABA98 eventTimerNoLabels[];
 extern MenuHeading1ABA98 eventTimerYesLabels[];
@@ -49,8 +49,8 @@ void updateEventMenu(void) {
     s32 preview;
     s32 input;
 
-    gTimerTarget = gEventTimer->child;
-    x = gTimerTarget->x + 0x30;
+    eventTimerTarget = gEventTimer->child;
+    x = eventTimerTarget->x + 0x30;
     drawEventLabels(x, 0x40);
     x += 0x80;
     func_801A2610((s32)&gEventTimer->selection, 1);
@@ -69,12 +69,12 @@ void updateEventMenu(void) {
     }
     input = pollEventMenuInput(0);
     if (input > 0) {
-        gTimerTarget->response = 1;
+        eventTimerTarget->response = 1;
         timer = gEventTimer;
         D_800E886C = timer->selection + gEventMenuSel.index * 2;
         timer->update = drawEventTimerChoice;
     } else if (input < 0) {
-        gTimerTarget->response = -1;
+        eventTimerTarget->response = -1;
         gEventTimer->update = eventTimerPollMenu;
     }
     eventTimerUpdateSprite(1);

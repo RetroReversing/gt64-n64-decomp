@@ -1,15 +1,15 @@
 extern f64 D_800AB558;
 extern f64 D_800AB560;
 
-f64 wrapAngle360(f64 arg0) {
+/* Wraps an angle in degrees into the 0..360 range. */ f64 wrapAngle360(f64 angle) {
     f64 temp_fa1;
-    f64 temp_fv0;
-    f64 var_fv1;
+    f64 turnBase;
+    f64 wrapped;
 
-    temp_fv0 = (f64) ((s32) (arg0 * D_800AB558) * 0x168);
-    var_fv1 = arg0 - temp_fv0;
-    if (!(temp_fv0 <= arg0)) {
-        var_fv1 = D_800AB560 + var_fv1;
+    turnBase = (f64) ((s32) (angle * D_800AB558) * 0x168);
+    wrapped = angle - turnBase;
+    if (!(turnBase <= angle)) {
+        wrapped = D_800AB560 + wrapped;
     }
-    return var_fv1;
+    return wrapped;
 }

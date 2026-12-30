@@ -2,7 +2,7 @@ typedef struct { u8 pad0[0x164]; u8 *unk164; } S1;
 typedef struct { u8 pad0[0xC]; S1 *unkC; u8 pad10[0x110]; s16 unk120; } S0;
 typedef struct { void *a; s32 b; } E;
 extern S0 *gEventTimer;
-extern S1 *gTimerTarget;
+extern S1 *eventTimerTarget;
 extern u16 gTextLanguage;
 extern E eventTimerNoLabels[];
 extern E eventTimerYesLabels[];
@@ -14,8 +14,8 @@ void insertEventTimerDrawEntry(void);
 /* Draws the yes/no choice labels, highlighting whichever option is selected, then updates the sprite. */ void drawEventTimerChoice(void) {
     u8 *labelPos;
 
-    gTimerTarget = gEventTimer->unkC;
-    labelPos = gTimerTarget->unk164 + 0x30;
+    eventTimerTarget = gEventTimer->unkC;
+    labelPos = eventTimerTarget->unk164 + 0x30;
     drawEventLabels(labelPos, 0x40);
     labelPos += 0x80;
     queueTextEntry(eventTimerNoLabels[gTextLanguage].a, labelPos, 0x60, 3, 5, gEventTimer->unk120 == 0 ? 0xFF : 0x40);

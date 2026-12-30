@@ -1,7 +1,7 @@
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
 extern u8 *gEventTimer;
-extern u8 *gTimerTarget;
+extern u8 *eventTimerTarget;
 extern u8 gEventMenuSel[];
 extern u16 D_80162CE8;
 extern u16 D_801C0A10[];
@@ -17,18 +17,18 @@ void insertEventTimerDrawEntry(void);
     s32 cursor;
     u16 palette;
 
-    gTimerTarget = *(u8 **)(gEventTimer + 0xC);
-    drawEventLabels(*(s32 *)(gTimerTarget + 0x164) + 0x30, 0x40);
-    if (*(s16 *)(gTimerTarget + 0x160) != 0) {
+    eventTimerTarget = *(u8 **)(gEventTimer + 0xC);
+    drawEventLabels(*(s32 *)(eventTimerTarget + 0x164) + 0x30, 0x40);
+    if (*(s16 *)(eventTimerTarget + 0x160) != 0) {
         menuInput = pollEventMenuInput(0);
         if (menuInput != 0) {
             cursor = D_80162CE8;
             if (cursor == *(s16 *)(gEventMenuSel + 8)) {
-                *(s16 *)(gTimerTarget + 0x162) = -1;
+                *(s16 *)(eventTimerTarget + 0x162) = -1;
                 *(u32 *)gEventTimer = (u32)func_801ABA58;
             } else if (menuInput > 0) {
                 *(s16 *)(gEventTimer + 0x120) = 0;
-                *(s16 *)(gTimerTarget + 0x162) = 1;
+                *(s16 *)(eventTimerTarget + 0x162) = 1;
                 *(u32 *)gEventTimer = (u32)updateEventMenu;
             } else {
                 *(s16 *)(gEventMenuSel + 8) = cursor;

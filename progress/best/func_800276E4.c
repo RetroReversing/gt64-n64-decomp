@@ -1,213 +1,173 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    f64 x;
+    f64 z;
+} Vec2d;
 
-s32 func_80025EF0(void *); /* matched callee */
-f32 sinRadians(f32); /* matched callee */
-f32 cosRadians(f32); /* matched callee */
-f32 atan2Degrees();          /* extern */
-f32 func_80050070();                   /* extern */
-extern f64 D_800AB0E8;
-extern f64 D_800AB0F0;
-extern f64 D_800AB0F8;
-extern f64 D_800AB100;
-extern f64 D_800AB108;
+typedef struct {
+    u8 f00;
+    u8 f01;
+    u8 f02;
+    u8 pad03[7];
+    u16 f0A;
+    u16 f0C;
+    u8 pad0E[2];
+    Vec2d *pts;
+    u8 pad14[0xC];
+    f32 f20;
+    u8 pad24[4];
+    f32 f28;
+    u8 pad2C[4];
+    f64 f30;
+    f64 f38;
+    f64 f40;
+    u8 pad48[0xC];
+    f32 f54;
+    u8 pad58[0x1C];
+    f32 f74;
+    f32 f78;
+    f32 f7C;
+    u8 pad80[8];
+    f64 f88;
+    f64 f90;
+    f64 f98;
+    f64 fA0;
+} WaypointObj;
+
+typedef struct {
+    u8 pad00[0x40];
+    f64 x;
+    u8 pad48[8];
+    f64 z;
+    u8 pad58[0xC];
+    f32 yaw;
+    u8 pad68[0xF4];
+    f32 f15C;
+} CarState;
+
 extern f64 D_800AB110;
 extern f64 D_800AB118;
 extern f64 D_800AB120;
 extern f64 D_800AB128;
-extern void *gEventTimer;
+extern CarState *gEventTimer;
 
-typedef struct {
-    char pad0[0x40];
-    f64 m40;
-    char pad48[0x8];
-    f64 m50;
-    char pad58[0xC];
-    f32 m64;
-    char pad68[0xF4];
-    f32 m15C;
-} Rec_func_800276E4_D_800DB5D0;
-typedef struct {
-    f64 m0;
-    f64 m8;
-} Rec_func_800276E4_temp_a0;
+s32 func_80025EF0(WaypointObj *);
+f32 sinRadians(f32);
+f32 cosRadians(f32);
+f32 atan2Degrees(f64, f64);
+f32 func_80050070(f32);
 
-s32 func_800276E4(void *arg0) {
-    f32 sp54;
-    f32 sp50;
-    f32 sp4C;
-    f32 sp48;
-    s32 sp34;
-    f32 sp2C;
-    s32 sp28;
-    f32 temp_fa0;
-    f32 temp_fa0_2;
-    f32 temp_fs0_4;
-    f32 temp_ft0;
-    f32 temp_fv0;
-    f32 temp_fv0_3;
-    f32 var_fs0;
-    f32 var_ft5f;
-    f32 var_fv0;
-    f64 temp_fa1;
-    f64 temp_fa1_2;
-    f64 temp_fs0;
-    f64 temp_fs0_2;
-    f64 temp_fs0_3;
-    f64 temp_ft4;
-    f64 temp_ft5;
-    f64 temp_fv0_2;
-    f64 temp_fv1;
-    f64 temp_fv1_2;
-    f64 var_ft5;
-    f64 var_fv1;
-    s32 temp_a2;
-    s32 var_a1;
-    s32 var_v0;
-    u16 temp_v0_2;
-    u8 temp_v0;
-    void **temp_a0;
+s32 func_800276E4(WaypointObj *arg0) {
+    f64 deltaYaw;
+    f64 dz;
+    f64 distSq;
+    f64 dx;
+    f32 maxRate;
+    f32 absRate;
+    s32 ret;
+    s32 ang2;
+    f32 ang;
+    s32 ang1;
+    Vec2d *pt;
+    Vec2d *pts;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x28);
-    var_fs0 = temp_fv0;
-
-    if ((var_fs0 <= M2C_FIELD(arg0, f32 *, 0x74)) && !(M2C_FIELD(arg0, u8 *, 0) & 0x50)) {
-        var_fv1 = (f64) temp_fv0;
+    maxRate = arg0->f74;
+    absRate = arg0->f28;
+    if (absRate < 0.0f) {
+        absRate = -absRate;
     }
- else {
-        temp_ft5 = 2.0 * (f64) (M2C_FIELD(arg0, f32 *, 0x54) / func_80050070((f32) M2C_FIELD(arg0, f64 *, 0x30)));
-        if (temp_ft5 > 1.0) {
-            var_fv1 = (f64) M2C_FIELD(arg0, f32 *, 0x28);
-        }
- else {
-            var_fv1 = (f64) M2C_FIELD(arg0, f32 *, 0x28) * temp_ft5;
+    if ((absRate <= maxRate) && !(arg0->f00 & 0x50)) {
+        deltaYaw = arg0->f28;
+    } else {
+        distSq = arg0->f54 / func_80050070((f32)arg0->f30);
+        distSq *= 2.0;
+        if (distSq > 1.0) {
+            deltaYaw = arg0->f28;
+        } else {
+            deltaYaw = arg0->f28 * distSq;
         }
     }
-    (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64) = (f32) ((f64) (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64) + var_fv1);
-    var_fv0 = (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64);
-    if (var_fv0 < 0.0f) {
-        (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64) = (f32) ((f64) var_fv0 + D_800AB0E8);
-        var_fv0 = (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64);
+    gEventTimer->yaw += deltaYaw;
+    if (gEventTimer->yaw < 0.0f) {
+        gEventTimer->yaw += 360.0;
     }
-    temp_fv1 = (f64) var_fv0;
-    if (D_800AB0F0 < temp_fv1) {
-        (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64) = (f32) (temp_fv1 - D_800AB0F0);
-        var_fv0 = (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64);
+    if (360.0 < gEventTimer->yaw) {
+        gEventTimer->yaw -= 360.0;
     }
-    temp_fs0 = (f64) (sinRadians((f32) ((f64) (var_fv0 / 180.0f) * D_800AB0F8)) * M2C_FIELD(arg0, f32 *, 0x54));
-    temp_ft0 = cosRadians((f32) ((f64) ((((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m64) / 180.0f) * D_800AB100)) * M2C_FIELD(arg0, f32 *, 0x54);
-    (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40) = (f64) ((((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40) + temp_fs0);
+    dx = sinRadians((gEventTimer->yaw / 180.0f) * 3.141592653589793) * arg0->f54;
+    dz = cosRadians((gEventTimer->yaw / 180.0f) * 3.141592653589793) * arg0->f54;
+    gEventTimer->x += dx;
+    gEventTimer->z += dz;
 
-    sp34 = 0;
-    temp_fs0_2 = M2C_FIELD(arg0, f64 *, 0x38) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40);
-    temp_fa1 = M2C_BITWISE(f64, M2C_FIELD(arg0, f32 *, 0x44)) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m50);
-    temp_fa0 = M2C_FIELD(arg0, f32 *, 0x54);
-    temp_v0 = M2C_FIELD(arg0, u8 *, 8);
-    temp_ft4 = (temp_fs0_2 * temp_fs0_2) + (temp_fa1 * temp_fa1);
-    var_ft5 = temp_ft4;
-    var_ft5f = 0.0;
-    if (!(temp_v0 & 0xCE) && (temp_ft4 < D_800AB108)) {
-        var_ft5f = 0.0f;
-        var_ft5 = 0.0;
+    ret = 0;
+    dx = arg0->f38 - gEventTimer->x;
+    dz = arg0->f40 - gEventTimer->z;
+    distSq = (dx * dx) + (dz * dz);
+    deltaYaw = arg0->f54 * arg0->f54;
+    if (!(arg0->f01 & 0xCE) && (distSq < 3600.0)) {
+        distSq = 0.0f;
     }
-    if ((M2C_FIELD(arg0, f64 *, 0x30) < var_ft5) || (var_ft5 == 0.0) || (var_ft5 < (f64) (temp_fa0 * temp_fa0))) {
-        if (M2C_FIELD(arg0, u8 *, 2) != 0x30) {
-            if (!(temp_v0 & 0x80)) {
-                if (!(M2C_FIELD(arg0, u8 *, 0) & 0x50)) {
-                    M2C_FIELD(arg0, u8 *, 2) = 1U;
+    if ((arg0->f30 < distSq) || (distSq == 0.0f) || (distSq < deltaYaw)) {
+        if (arg0->f02 != 0x30) {
+            if (!(arg0->f01 & 0x80)) {
+                if (!(arg0->f00 & 0x50)) {
+                    arg0->f02 = 1;
                 }
-                M2C_FIELD(arg0, u16 *, 0xA) = (u16) M2C_FIELD(arg0, u16 *, 0xC);
-                temp_v0_2 = func_80025EF0(arg0);
-                M2C_FIELD(arg0, u16 *, 0xC) = temp_v0_2;
-                if (temp_v0_2 & 0xFFFF) {
-                    sp34 = 1;
+                arg0->f0A = arg0->f0C;
+                arg0->f0C = func_80025EF0(arg0);
+                if (arg0->f0C != 0) {
+                    ret = 1;
+                } else {
+                    ret = -1;
                 }
- else {
-                    sp34 = -1;
-                }
-                M2C_FIELD(arg0, u8 *, 1) = 0U;
-                M2C_FIELD(arg0, f32 *, 0x7C) = 0.0f;
+                arg0->f01 = 0;
+                arg0->f7C = 0.0f;
+            } else if (arg0->f01 & 2) {
+                arg0->f01 = 0x10;
+                arg0->f38 = arg0->f88;
+                arg0->f40 = arg0->f90;
+            } else if (arg0->f01 & 4) {
+                arg0->f01 &= ~4;
+                arg0->f38 = arg0->f88;
+                arg0->f40 = arg0->f90;
+                arg0->f88 = arg0->f98;
+                arg0->f90 = arg0->fA0;
+            } else {
+                arg0->f01 &= 0x40;
+                arg0->f38 = arg0->f88;
+                arg0->f40 = arg0->f90;
+                dx = arg0->f38 - gEventTimer->x;
+                dz = arg0->f40 - gEventTimer->z;
+                arg0->f20 = atan2Degrees(dx, dz);
+                arg0->f78 = ((dx * dx) + (dz * dz)) * 0.0f;
             }
- else if (temp_v0 & 2) {
-                M2C_FIELD(arg0, u8 *, 1) = 0x10U;
-                M2C_FIELD(arg0, f64 *, 0x38) = (f64) M2C_FIELD(arg0, f64 *, 0x90);
-
-                M2C_FIELD(arg0, f32 *, 0x44) = M2C_BITWISE(f32, M2C_FIELD(arg0, f64 *, 0x88));
-            }
- else if (temp_v0 & 4) {
-                M2C_FIELD(arg0, u8 *, 1) = (u8) (temp_v0 & 0x40);
-                M2C_FIELD(arg0, f64 *, 0x38) = (f64) M2C_FIELD(arg0, f64 *, 0x8C);
-                M2C_FIELD(arg0, f32 *, 0x40) = (f64) M2C_FIELD(arg0, f64 *, 0x88);
-                M2C_FIELD(arg0, f64 *, 0x38) = (f64) M2C_FIELD(arg0, f64 *, 0x90);
-
-                M2C_FIELD(arg0, f32 *, 0x94) = (f32) M2C_FIELD(arg0, f64 *, 0x98);
-            }
- else {
-                temp_fv0_2 = M2C_FIELD(arg0, f64 *, 0x8C);
-                temp_fv1_2 = M2C_FIELD(arg0, f64 *, 0x88);
-
-
-                M2C_FIELD(arg0, f32 *, 0x44) = temp_fv1_2;
-                temp_fa1_2 = temp_fv1_2 - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m50);
-                temp_fs0_3 = temp_fv0_2 - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40);
-                sp54 = M2C_BITWISE(f32, temp_fa1_2);
-                sp50 = 0.0;
-                M2C_FIELD(arg0, f32 *, 0x20) = atan2Degrees(temp_fs0_3, temp_fa1_2, &gEventTimer);
-                M2C_FIELD(arg0, f32 *, 0x78) = (f32) (((temp_fs0_3 * temp_fs0_3) + (M2C_BITWISE(f64, sp50) * M2C_BITWISE(f64, sp50))) * 0.0);
-            }
+        }
+    } else if ((distSq < arg0->f78) && !(arg0->f01 & 0xC1) && !(arg0->f00 & 0x50)) {
+        ang1 = (s32)((atan2Degrees(dx, dz) + D_800AB110) - arg0->f20);
+        if (ang1 >= 181) {
+            ang1 -= 360;
+        } else if (ang1 < -180) {
+            ang1 += 360;
+        }
+        ang2 = func_80025EF0(arg0);
+        pts = arg0->pts;
+        pt = (Vec2d *)((u8 *)pts + (ang2 << 4));
+        dx = pt->x;
+        deltaYaw = pt->z;
+        ang = atan2Degrees(dx - gEventTimer->x, deltaYaw - gEventTimer->z);
+        ang2 = (s32)((ang + D_800AB118) - arg0->f20);
+        if (ang2 >= 181) {
+            ang2 -= 360;
+        } else if (ang2 < -180) {
+            ang2 += 360;
+        }
+        if (((ang1 < 0) && (ang2 > 0)) || ((ang1 > 0) && (ang2 < 0)) || ((ang1 < 0) && (ang1 < ang2)) || ((ang1 > 0) && (ang2 < ang1))) {
+            arg0->f01 |= 1;
+            absRate = func_80050070((f32)distSq);
+            ang = (ang / 180.0f) * D_800AB120;
+            arg0->f38 = gEventTimer->x + (sinRadians(ang) * absRate);
+            arg0->f40 = gEventTimer->z + (cosRadians(ang) * absRate);
         }
     }
- else if ((var_ft5 < (f64) M2C_FIELD(arg0, f32 *, 0x78)) && !(temp_v0 & 0xC1) && !(M2C_FIELD(arg0, u8 *, 0) & 0x50)) {
-        sp48 = var_ft5f;
-        sp4C = M2C_BITWISE(f32, var_ft5);
-        var_a1 = (s32) (((f64) atan2Degrees(temp_fs0_2, temp_fa1, &gEventTimer) + D_800AB110) - (f64) M2C_FIELD(arg0, f32 *, 0x20));
-        if (var_a1 >= 0xB5) {
-            var_a1 -= 0x168;
-        }
- else if (var_a1 < -0xB4) {
-            var_a1 += 0x168;
-        }
-        sp28 = var_a1;
-        sp48 = var_ft5f;
-        sp4C = M2C_BITWISE(f32, var_ft5);
-        temp_a2 = M2C_FIELD(arg0, s32 *, 0x10);
-        temp_a0 = temp_a2 + (func_80025EF0(arg0) * 0x10);
-        temp_fv0_3 = atan2Degrees((((Rec_func_800276E4_temp_a0 *) temp_a0)->m0) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40), (((Rec_func_800276E4_temp_a0 *) temp_a0)->m8) - (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m50), temp_a0, temp_a2);
-        var_v0 = (s32) (((f64) temp_fv0_3 + D_800AB118) - (f64) M2C_FIELD(arg0, f32 *, 0x20));
-        if (var_v0 >= 0xB5) {
-            var_v0 -= 0x168;
-        }
- else if (var_v0 < -0xB4) {
-            var_v0 += 0x168;
-        }
-        if (((var_a1 < 0) && (var_v0 > 0)) || ((var_a1 > 0) && (var_v0 < 0)) || ((var_a1 < 0) && (var_a1 < var_v0)) || ((var_a1 > 0) && (var_v0 < var_a1))) {
-            M2C_FIELD(arg0, u8 *, 1) = (u8) (M2C_FIELD(arg0, u8 *, 1) | 1);
-            sp2C = temp_fv0_3;
-            temp_fs0_4 = func_80050070((f32) var_ft5, temp_fv0_3, var_a1);
-            temp_fa0_2 = (f32) ((f64) (temp_fv0_3 / 180.0f) * D_800AB120);
-            sp2C = temp_fa0_2;
-            M2C_FIELD(arg0, f32 *, 0x3C) = M2C_BITWISE(f32, ((f64) (sinRadians(temp_fa0_2) * temp_fs0_4) + (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m40)));
-
-            M2C_FIELD(arg0, f32 *, 0x40) = (f64) ((f64) (cosRadians(temp_fa0_2) * temp_fs0_4) + (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m50));
-        }
-    }
-    (((Rec_func_800276E4_D_800DB5D0 *) gEventTimer)->m15C) = (f32) ((f64) M2C_FIELD(arg0, f32 *, 0x54) * D_800AB128);
-    return sp34;
+    gEventTimer->f15C = arg0->f54 * D_800AB128;
+    return ret;
 }

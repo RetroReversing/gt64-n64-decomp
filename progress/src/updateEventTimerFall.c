@@ -30,7 +30,7 @@ typedef struct SceneState {
 } SceneState;
 
 extern SceneState *gEventTimer;
-extern SceneState *gTimerTarget;
+extern SceneState *eventTimerTarget;
 extern s16 D_801653C0;
 
 void eventTimerFree(void);
@@ -44,23 +44,23 @@ void updateEventTimerFall(void) {
     ScenePayload *childPayload;
     ScenePayload *payload;
 
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     payload = &gEventTimer->payload;
-    childPayload = &gTimerTarget->payload;
-    gTimerTarget = gEventTimer->child->child;
+    childPayload = &eventTimerTarget->payload;
+    eventTimerTarget = gEventTimer->child->child;
     gEventTimer->tick++;
     if ((s32)gEventTimer->tick >= 5) {
         payload->z -= (f64)childPayload->speed / 8.5;
     }
-    transformEventTimerPoint(gEventTimer, gTimerTarget, (f32)payload->x, (f32)payload->y, (f32)payload->z);
-    gEventTimer->transform = gTimerTarget->transform;
+    transformEventTimerPoint(gEventTimer, eventTimerTarget, (f32)payload->x, (f32)payload->y, (f32)payload->z);
+    gEventTimer->transform = eventTimerTarget->transform;
     if (gEventTimer->flags & 0x40) {
         childPayload->steps--;
         gEventTimer->step = eventTimerFree;
     }
     if (D_801653C0 != 0) {
         eventTimerUpdateSprite(0);
-        recordEventTimerEntry(((u16)~gTimerTarget->index) & 3);
+        recordEventTimerEntry(((u16)~eventTimerTarget->index) & 3);
         return;
     }
     eventTimerUpdateSprite(0);

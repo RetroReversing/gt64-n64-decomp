@@ -10,9 +10,9 @@ extern u16 D_801C07D0[];
 extern u8 D_801C178C[];
 void eventTimerAdd(void (*)(void), s32, s32);
 void loadEventTimerLabel(void *);
-void func_801BAF04(void);
-void func_801BAFB0(void);
-void func_801BB070(void);
+void eventTimerEnterDrawState(void);
+void setupEventTimerTarget(void);
+void setupEventTimerTargetDisplay(void);
 
 /* Sets up one car's event timer slot: stores its countdown and rank, adds its score, schedules
  * three timed callbacks, then loads the slot's display values. */
@@ -22,9 +22,9 @@ void setupEventCarSlot(s32 car) {
     gEventTimer->unk120 = gEventSlotIds[car] - 1;
     gEventTimer->unk122 = carRanks[car];
     gRankScores[car] += points.v[gEventTimer->unk122];
-    eventTimerAdd(func_801BAF04, gEventTimer->unk10 + 1, 1);
-    eventTimerAdd(func_801BAFB0, gEventTimer->unk10 + 2, 1);
-    eventTimerAdd(func_801BB070, gEventTimer->unk10 + 3, 1);
+    eventTimerAdd(eventTimerEnterDrawState, gEventTimer->unk10 + 1, 1);
+    eventTimerAdd(setupEventTimerTarget, gEventTimer->unk10 + 2, 1);
+    eventTimerAdd(setupEventTimerTargetDisplay, gEventTimer->unk10 + 3, 1);
     loadEventTimerLabel(D_801C178C);
     gEventTimer->unk48 = D_801C17A0[gEventTimer->unk122];
     gEventTimer->unk76 = D_801C07D0[gEventTimer->unk120];

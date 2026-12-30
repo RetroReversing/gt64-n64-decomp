@@ -28,10 +28,10 @@ typedef struct ReplayObject {
 
 extern ReplayTrigger *gTrackPath;
 extern ReplayObject *gEventTimer;
-extern ReplayObject *gTimerTarget;
+extern ReplayObject *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
-extern s16 D_8015FD50[2];
+extern s16 eventTimerFlags[2];
 
 s16 sfxReleaseVoice(s16);
 void *eventTimerAdd(ReplayCallback, u32, s32);
@@ -48,7 +48,7 @@ s32 eventTimerCheckpointHit(void) {
     s32 matched = 0;
 
     trigger = gTrackPath;
-    object = gTimerTarget;
+    object = eventTimerTarget;
     if (object->mode == trigger->mode) {
         x = trigger->x - object->x;
         z = trigger->z - object->z;
@@ -58,18 +58,18 @@ s32 eventTimerCheckpointHit(void) {
         if (x + z <= (f64)(radius * radius)) {
             sfxReleaseVoice((s16)(gEventTimer->index - 1));
             if (gRaceLapCount == 0x18) {
-                D_8015FD50[gEventTimer->index - 1] = 0;
+                eventTimerFlags[gEventTimer->index - 1] = 0;
                 eventTimerAdd(func_800211D0, 0x1400, 1);
-                object = gTimerTarget;
+                object = eventTimerTarget;
                 object->previous = object->update;
-                gTimerTarget->start = eventTimerStartPath;
-                object = gTimerTarget;
+                eventTimerTarget->start = eventTimerStartPath;
+                object = eventTimerTarget;
                 object->flags |= 0x8000;
             } else {
-                object = gTimerTarget;
+                object = eventTimerTarget;
                 object->previous = object->update;
-                gTimerTarget->start = startEventTimerPath;
-                object = gTimerTarget;
+                eventTimerTarget->start = startEventTimerPath;
+                object = eventTimerTarget;
                 object->flags |= 0x8000;
             }
             gTimerCompletedMask &= ~(1U << (gEventTimer->index - 1));

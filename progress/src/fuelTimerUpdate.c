@@ -16,7 +16,7 @@ typedef struct FuelState {
 } FuelState;
 
 extern FuelState *gEventTimer;
-extern FuelChild *gTimerTarget;
+extern FuelChild *eventTimerTarget;
 extern u16 gTextLanguage;
 extern const char D_800AAE38[];
 extern const char D_800AAE48[];
@@ -34,13 +34,13 @@ int sprintf(char *, const char *, ...);
     s32 level;
 
     state = gEventTimer;
-    gTimerTarget = state->child;
+    eventTimerTarget = state->child;
     state->timer -= 333U;
     state = gEventTimer;
     timer = (s32)state->timer;
     if (timer < 0) {
         sfxStop(4, 9);
-        gTimerTarget->flags |= 1;
+        eventTimerTarget->flags |= 1;
         gEventTimer->next = eventTimerFree;
         state = gEventTimer;
         timer = (s32)state->timer;
@@ -50,15 +50,15 @@ int sprintf(char *, const char *, ...);
     switch (gTextLanguage) {
     case 0:
         sprintf(buffer, D_800AAE38, level);
-        queueTextDraw(buffer, 100, (s32)(gTimerTarget->labelY + 48.0), 0, 3);
+        queueTextDraw(buffer, 100, (s32)(eventTimerTarget->labelY + 48.0), 0, 3);
         break;
     case 1:
         sprintf(buffer, D_800AAE48, level);
-        queueTextDraw(buffer, 100, (s32)(gTimerTarget->labelY + 48.0), 0, 3);
+        queueTextDraw(buffer, 100, (s32)(eventTimerTarget->labelY + 48.0), 0, 3);
         break;
     case 2:
         sprintf(buffer, D_800AAE54, level);
-        queueTextDraw(buffer, 100, (s32)(gTimerTarget->labelY + 48.0), 0, 3);
+        queueTextDraw(buffer, 100, (s32)(eventTimerTarget->labelY + 48.0), 0, 3);
         break;
     }
 }

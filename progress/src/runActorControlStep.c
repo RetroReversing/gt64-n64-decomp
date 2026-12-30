@@ -16,19 +16,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800358BC(void *, f32); /* matched callee */
+void setActorSpeed(void *, f32); /* matched callee */
 M2C_UNK readPadIntoInput(void *, s32, u16);            /* extern */
-void func_80035864(void *, f32);                /* extern */
-M2C_UNK func_80035CD4(void **);                     /* extern */
+void steerActorHeadings(void *, f32);                /* extern */
+M2C_UNK applyEventRecordStage(void **);                     /* extern */
 M2C_UNK updateEventLightSelection(void **);                     /* extern */
 
-void runActorControlStep(void **arg0, f32 arg1, f32 arg2, s32 arg3) {
-    if (arg3 >= 0) {
-        readPadIntoInput((s8 *) arg0 + 0x200, arg3, M2C_FIELD(*arg0, u16 *, 2));
+/* Runs one frame of actor control: reads the controller for the actor if a port is given, updates the event light selection, steers the headings, sets the speed, then applies the current event record stage. */ void runActorControlStep(void **actor, f32 speed, f32 turnStep, s32 port) {
+    if (port >= 0) {
+        readPadIntoInput((s8 *) actor + 0x200, port, M2C_FIELD(*actor, u16 *, 2));
     }
-    updateEventLightSelection(arg0);
-    func_80035864(arg0, arg2);
-    func_800358BC(arg0, arg1);
-    func_80035CD4(arg0);
+    updateEventLightSelection(actor);
+    steerActorHeadings(actor, turnStep);
+    setActorSpeed(actor, speed);
+    applyEventRecordStage(actor);
 }
 

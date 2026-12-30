@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 gTimerTarget;
+extern s32 eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 M2C_UNK * findTargetTrackEntry(void);
@@ -34,17 +34,14 @@ void armEventTimer(void);
 extern M2C_UNK func_800229D4;
 
 void func_8001D544(void) {
-    s32 temp_t0;
-    s16 temp_t0_2;
-    s32 temp_t1_2;
     s32 temp_v0;
-    s32 temp_v0_2;
-    void *temp_v0_3;
+    u32 temp_t0;
+    s32 temp_t1_2;
 
-    gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
-    M2C_FIELD(gEventTimer, u16 *, 0x15A) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
+    eventTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
+    M2C_FIELD(gEventTimer, u16 *, 0x15A) = (u16) M2C_FIELD(eventTimerTarget, u16 *, 0x16A);
     tickEventTimerLines(-1);
-    gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
     temp_v0 = eventTimerFindSlot();
     if (temp_v0 >= 0) {
         temp_t0 = temp_v0 + (M2C_FIELD(gEventTimer, s16 *, 0x150) * 3);
@@ -60,36 +57,36 @@ void func_8001D544(void) {
         }
     }
  else {
-        temp_v0_2 = updateLapCounter(1);
-        if (temp_v0_2 >= 0) {
-            if (temp_v0_2 >= 0) {
-                updateEventCarMotion(temp_v0_2 + 1, (M2C_FIELD(gEventTimer, u16 *, 0x22) * 0xA8) - 0xA8 + (s8 *)&gTimerPathEntries);
+        temp_v0 = updateLapCounter(1);
+        if (temp_v0 >= 0) {
+            if (temp_v0 >= 0) {
+                updateEventCarMotion(temp_v0 + 1, (M2C_FIELD(gEventTimer, u16 *, 0x22) * 0xA8) - 0xA8 + (s8 *)&gTimerPathEntries);
             }
-            temp_t0_2 = (temp_v0_2 * 3) + 2;
-            temp_t1_2 = M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120);
+            temp_t0 = (temp_v0 * 3) + 2;
+            temp_t1_2 = M2C_FIELD(((temp_t0 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120);
             if (temp_t1_2 == 0) {
-                M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
+                M2C_FIELD(((temp_t0 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
             }
  else {
-                M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&gSplitHistory), s32 *, 0) = temp_t1_2;
-                M2C_FIELD(((temp_t0_2 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
-                M2C_FIELD(gEventTimer, s16 *, 0x156) = temp_t0_2;
+                M2C_FIELD(((temp_t0 * 4) + (s8 *)&gSplitHistory), s32 *, 0) = temp_t1_2;
+                M2C_FIELD(((temp_t0 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
+                M2C_FIELD(gEventTimer, s16 *, 0x156) = temp_t0;
                 eventTimerAdd(&func_800229D4, 0x1801, 1);
             }
         }
     }
     if (M2C_FIELD(gEventTimer, s16 *, 0x150) < gRaceLapCount) {
-        updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(gTimerTarget, u16 *, 0x16A));
+        updateRacePosition(M2C_FIELD(gEventTimer, u16 *, 0x22) - 1, M2C_FIELD(eventTimerTarget, u16 *, 0x16A));
     }
  else {
-        M2C_FIELD((M2C_FIELD(gTimerTarget, M2C_UNK **, 0xC)), u8 *, 0x121) = (u8) (M2C_FIELD((M2C_FIELD(gTimerTarget, M2C_UNK **, 0xC)), u8 *, 0x121) | M2C_FIELD(gEventTimer, u16 *, 0x22));
+        M2C_FIELD((M2C_FIELD(eventTimerTarget, M2C_UNK **, 0xC)), u8 *, 0x121) = (u8) (M2C_FIELD((M2C_FIELD(eventTimerTarget, M2C_UNK **, 0xC)), u8 *, 0x121) | M2C_FIELD(gEventTimer, u16 *, 0x22));
         gTimerCompletedMask &= ~M2C_FIELD(gEventTimer, u16 *, 0x22);
         M2C_FIELD(gEventTimer, void (**)(void), 0) = armEventTimer;
     }
-    if (M2C_FIELD(M2C_FIELD(gTimerTarget, M2C_UNK **, 0xC), u8 *, 0x123) != 0) {
+    if (M2C_FIELD(M2C_FIELD(eventTimerTarget, M2C_UNK **, 0xC), u8 *, 0x123) != 0) {
         M2C_FIELD(gEventTimer, void (**)(void), 0) = armEventTimer;
     }
-    M2C_FIELD(gTimerTarget, s32 **, 0x108) = findTargetTrackEntry();
+    M2C_FIELD(eventTimerTarget, s32 **, 0x108) = findTargetTrackEntry();
 }
 
 

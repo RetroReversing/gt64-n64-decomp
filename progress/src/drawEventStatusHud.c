@@ -11,9 +11,9 @@ typedef struct {
     s16 x;
     s16 y;
 } MenuRecord;
-extern MenuRecord gEventLabelTable[][3];
+extern MenuRecord gEventTimerLabels[][3];
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s32 hudOptionFlags;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
@@ -23,7 +23,7 @@ extern s16 gLeaderLap;
     char text[8];
     s32 lapNum;
 
-    queueDrawRecord(gEventLabelTable[110][gTextLanguage].image, gEventLabelTable[110][gTextLanguage].x, gEventLabelTable[110][gTextLanguage].y, 8, 3);
+    queueDrawRecord(gEventTimerLabels[110][gTextLanguage].image, gEventTimerLabels[110][gTextLanguage].x, gEventTimerLabels[110][gTextLanguage].y, 8, 3);
     lapNum = gLeaderLap + 1;
     if (lapNum <= 0) {
         lapNum = 1;
@@ -33,21 +33,21 @@ extern s16 gLeaderLap;
     sprintf(text, D_800AA9DC, gRaceLapCount);
     queueTextDraw((s8 *)text, 0x30, 0xCC, 7, 6);
     if (hudOptionFlags & 0x20) {
-        queueTextDraw((s8 *)gEventLabelTable[117][gTextLanguage].image, gEventLabelTable[117][gTextLanguage].x, gEventLabelTable[117][gTextLanguage].y - 2, 5, 9);
+        queueTextDraw((s8 *)gEventTimerLabels[117][gTextLanguage].image, gEventTimerLabels[117][gTextLanguage].x, gEventTimerLabels[117][gTextLanguage].y - 2, 5, 9);
     }
     if (gTimerCompletedMask & 3) {
-        if ((gTimerTarget == M2C_FIELD(gEventTimer, void **, 0x19C)) || (M2C_FIELD(gEventTimer, u8 *, 0x174) == 0)) {
+        if ((eventTimerTarget == M2C_FIELD(gEventTimer, void **, 0x19C)) || (M2C_FIELD(gEventTimer, u8 *, 0x174) == 0)) {
             if (M2C_FIELD(gEventTimer, s16 *, 0x162) == 1) {
-                queueTextDraw((s8 *)gEventLabelTable[118][gTextLanguage].image, gEventLabelTable[118][gTextLanguage].x, 0x18, 6, 8);
+                queueTextDraw((s8 *)gEventTimerLabels[118][gTextLanguage].image, gEventTimerLabels[118][gTextLanguage].x, 0x18, 6, 8);
                 return;
             }
-            queueTextDraw((s8 *)gEventLabelTable[119][gTextLanguage].image, gEventLabelTable[119][gTextLanguage].x, 0x18, 6, 9);
+            queueTextDraw((s8 *)gEventTimerLabels[119][gTextLanguage].image, gEventTimerLabels[119][gTextLanguage].x, 0x18, 6, 9);
             return;
         }
         if (M2C_FIELD(gEventTimer, s16 *, 0x162) != 1) {
-            queueTextDraw((s8 *)gEventLabelTable[118][gTextLanguage].image, gEventLabelTable[118][gTextLanguage].x, 0x18, 6, 5);
+            queueTextDraw((s8 *)gEventTimerLabels[118][gTextLanguage].image, gEventTimerLabels[118][gTextLanguage].x, 0x18, 6, 5);
             return;
         }
-        queueTextDraw((s8 *)gEventLabelTable[118][gTextLanguage].image, gEventLabelTable[118][gTextLanguage].x, 0x18, 6, 9);
+        queueTextDraw((s8 *)gEventTimerLabels[118][gTextLanguage].image, gEventTimerLabels[118][gTextLanguage].x, 0x18, 6, 9);
     }
 }

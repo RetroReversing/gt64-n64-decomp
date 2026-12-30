@@ -14,9 +14,9 @@ typedef struct Node {
 extern Node *gEventTimer;
 extern Node gEventTimerListHead;
 extern u16 D_800E87E2;
-extern u16 D_800E87E4;
-extern u16 D_800E87E8[];
-extern u16 D_800E87F0[];
+extern u16 gEventTimerRangeCount;
+extern u16 gEventTimerRangeLow[];
+extern u16 gEventTimerRangeHigh[];
 extern s16 *D_800E87F8;
 extern u8 gPadSnapshot[];
 extern char D_800AA368[], D_800AA374[], D_800AA384[];
@@ -66,16 +66,16 @@ void func_80001280(void) {
         }
     }
 
-    if (D_800E87E4 != 0) {
+    if (gEventTimerRangeCount != 0) {
         gEventTimer = &gEventTimerListHead;
         while (END != (gEventTimer = gEventTimer->next)) {
-            for (i = 0; i < D_800E87E4; i++) {
-                if (gEventTimer->key >= D_800E87E8[i] && gEventTimer->key <= D_800E87F0[i]) {
+            for (i = 0; i < gEventTimerRangeCount; i++) {
+                if (gEventTimer->key >= gEventTimerRangeLow[i] && gEventTimer->key <= gEventTimerRangeHigh[i]) {
                     eventTimerFree();
                     break;
                 }
             }
         }
-        D_800E87E4 = 0;
+        gEventTimerRangeCount = 0;
     }
 }

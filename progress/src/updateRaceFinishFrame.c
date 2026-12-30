@@ -1,4 +1,4 @@
-/* identical to func_8001811C (matched), with its names changed by decompdecomp */
+/* identical to refreshEventTimerStatus (matched), with its names changed by decompdecomp */
 void updateRacePosition(s32, u16);
 void updateFinishCamera(void);
 void drawLapTimeRows(s16);
@@ -18,11 +18,11 @@ typedef struct {
 } State;
 
 extern State *gEventTimer;
-extern Inner *gTimerTarget;
+extern Inner *eventTimerTarget;
 
-void updateRaceFinishFrame(void) {
-    gTimerTarget = gEventTimer->inner;
-    updateRacePosition(gEventTimer->index - 1, gTimerTarget->mode);
+/* Per-frame update during the race finish: updates the racer's position, runs the finish camera, and draws the lap time rows for the timer's channel. */ void updateRaceFinishFrame(void) {
+    eventTimerTarget = gEventTimer->inner;
+    updateRacePosition(gEventTimer->index - 1, eventTimerTarget->mode);
     updateFinishCamera();
     drawLapTimeRows(gEventTimer->channel);
 }

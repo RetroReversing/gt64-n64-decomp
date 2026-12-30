@@ -23,7 +23,7 @@ typedef struct HudState {
 } HudState;
 
 extern HudState *gEventTimer;
-extern HudState *gTimerTarget;
+extern HudState *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern s16 gLeaderLap;
@@ -37,21 +37,21 @@ void func_8001CA20(void);
 void setupEventTimerPathEntry(void);
 
 /* Per-frame event timer update: records the leader's lap, ranks the car, and switches the timer's update callback when the car finishes its last lap or its trigger fires. Then draws the status HUD. */ void updateEventLapProgress(void) {
-    gTimerTarget = gEventTimer->child;
-    gEventTimer->display = gTimerTarget->linkId;
+    eventTimerTarget = gEventTimer->child;
+    gEventTimer->display = eventTimerTarget->linkId;
     updateLapCounter(0);
-    updateRacePosition(gEventTimer->index - 1, gTimerTarget->linkId);
+    updateRacePosition(gEventTimer->index - 1, eventTimerTarget->linkId);
     if (gEventTimer->mode == 1) {
         gLeaderLap = gEventTimer->progress;
     }
     if (gEventTimer->progress >= gRaceLapCount) {
-        gTimerTarget->child->completed |= gEventTimer->index;
+        eventTimerTarget->child->completed |= gEventTimer->index;
         gTimerCompletedMask |= 0x4000;
-        gTimerTarget->secondaryUpdate = setupEventTimerPathEntry;
+        eventTimerTarget->secondaryUpdate = setupEventTimerPathEntry;
         gEventTimer->update = func_8001CA20;
-    } else if (gTimerTarget->child->trigger != 0) {
+    } else if (eventTimerTarget->child->trigger != 0) {
         gTimerCompletedMask |= 0x4000;
-        gTimerTarget->secondaryUpdate = setupEventTimerPathEntry;
+        eventTimerTarget->secondaryUpdate = setupEventTimerPathEntry;
         gEventTimer->update = func_8001CA20;
     }
     {

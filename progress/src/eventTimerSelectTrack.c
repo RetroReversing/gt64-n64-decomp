@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 M2C_UNK loadEventTrackSettings();                            /* extern */
 extern M2C_UNK D_80091AF0;
 extern f32 D_80162700;
-extern f32 D_80162704;
+extern f32 eventTrackScaleA;
 extern s32 gTrackPath;
 
 void eventTimerSelectTrack(s32 arg0) {
     gTrackPath = *(&D_80091AF0 + arg0);
     loadEventTrackSettings();
-    D_80162704 = 1.0f;
+    eventTrackScaleA = 1.0f;
     D_80162700 = 1.0f;
 }

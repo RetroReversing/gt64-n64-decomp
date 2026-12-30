@@ -2,7 +2,7 @@ void queueTextDraw(const char *, s32, s32, u16, s16);
 void queueDrawRecord(s32, s16, s32, s32, s32);
 s32 sprintf(char *, const char *, ...);
 extern u16 gTextLanguage;
-extern u8 gEventLabelTable[];
+extern u8 gEventTimerLabels[];
 extern u8 *gEventTimer;
 extern u8 gControllerPakFileInfo[16][32];
 extern s32 gControllerPakFileResults[];
@@ -19,8 +19,8 @@ extern s32 hudOptionFlags;
     u8 ch;
 
     timerState = gEventTimer + 0x120;
-    queueDrawRecord(*(s32 *)(gEventLabelTable + gTextLanguage * 8 + 0x900), *(s16 *)(gEventLabelTable + gTextLanguage * 8 + 0x904), 0x18, 8, 3);
-    queueDrawRecord(*(s32 *)(gEventLabelTable + gTextLanguage * 8 + 0x918), *(s16 *)(gEventLabelTable + gTextLanguage * 8 + 0x91C), 0x18, 8, 3);
+    queueDrawRecord(*(s32 *)(gEventTimerLabels + gTextLanguage * 8 + 0x900), *(s16 *)(gEventTimerLabels + gTextLanguage * 8 + 0x904), 0x18, 8, 3);
+    queueDrawRecord(*(s32 *)(gEventTimerLabels + gTextLanguage * 8 + 0x918), *(s16 *)(gEventTimerLabels + gTextLanguage * 8 + 0x91C), 0x18, 8, 3);
 
     y = 0x22;
     for (row = 0; row < 16; row++) {

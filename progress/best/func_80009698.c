@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 f32 atan2Degrees(f64, f64);
 
 extern f64 D_800AA608;
@@ -43,7 +44,7 @@ extern Node D_8011A638;
 extern Node *gDrawListHead;
 
 void func_80009698(Obj *arg0, u16 arg1) {
-    s32 count;
+    int pad[2];
     
     f64 dx;
     f64 dy;
@@ -52,16 +53,15 @@ void func_80009698(Obj *arg0, u16 arg1) {
     Node *prev;
     Node *cur;
     u32 flags;
-    u16 m0;
+    s32 nodeFlags;
     f64 dz;
     f64 distXZ;
     f64 dySq;
     f64 distSq;
     f64 signedDistXZ;
 
-    count = arg1;
-    while (count > 0) {
-        m0 = gViewState->m0; if (m0 & arg0->m0) {
+    while (arg1 > 0) {
+        if (gViewState->m0 & arg0->m0) {
             dx = arg0->m18 - gViewState->mD8;
             dy = arg0->m20 - gViewState->mE0;
             dz = arg0->m28 - gViewState->mE8;
@@ -97,8 +97,8 @@ void func_80009698(Obj *arg0, u16 arg1) {
                 gDrawListHead->m20 = dz;
                 prev = &D_8011A638;
                 cur = D_8011A638.m10;
-                flags = gDrawListHead->m2;
-                if ((flags & 0x10) == 0) {
+                nodeFlags = gDrawListHead->m2;
+                if ((nodeFlags & 0x10) == 0) {
                     while (cur != NULL) {
                         if (distSq < cur->m8) {
                             break;
@@ -106,8 +106,9 @@ void func_80009698(Obj *arg0, u16 arg1) {
                         prev = cur;
                         cur = cur->m10;
                     }
-                } else {
-                    flags &= 0x10;
+                }
+ else {
+                    flags = nodeFlags & 0x10;
                     while (cur != NULL) {
                         if ((flags == cur->m2) && (distSq < cur->m8)) {
                             break;
@@ -121,7 +122,7 @@ void func_80009698(Obj *arg0, u16 arg1) {
                 gDrawListHead++;
             }
         }
-        count = (count - 1) & 0xFFFF;
+        arg1--;
         arg0++;
     }
 }

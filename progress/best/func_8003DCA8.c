@@ -61,17 +61,17 @@ void func_80032178(SceneGroup *, u16 *);
 void headingToVector(f64 *, f64 *, f64, f64);
 void buildEventTimerMatrix(void);
 void func_80032E7C(SceneGroup *);
-void func_80036310(SceneGroup *);
+void initEventRecordStart(SceneGroup *);
 void startSlotMode(s16, s16);
-void func_800435D4(s16);
-void func_8004464C(s16);
+void armAudioChannel(s16);
+void queueEventTimerRequest(s16);
 void *eventTimerAdd(void (*)(void), u32, s32);
 
-void func_80037950(void);
-void func_800367A8(void);
-void func_80036840(void);
-void func_80036970(void);
-void func_800368D8(void);
+void setupEventTimerSelection(void);
+void initFrontLeftTireTimer(void);
+void initFrontTireEventTimer(void);
+void initRearLeftTireTimer(void);
+void eventTimerInitTireMarker(void);
 void initTimerCarFromTarget(void);
 void initEventTimerShadow(void);
 void func_8003FC80(void);
@@ -80,18 +80,18 @@ void bindEventTimerActor(void);
 extern EventTimer *gEventTimer;
 extern s16 gEventType;
 extern u16 gEventSubtype;
-extern u8 D_80093780[];
+extern u8 gMotionSurfaceClass[];
 extern ConfigRow D_80093660[];
 extern u16 gEventTimerControllerRows[];
 
 void func_8003DCA8(void) {
     SceneGroup *group;
-    u16 idx;
     u8 tblIdx;
     u16 *row;
-    s32 base;
     Side *left;
     Side *right;
+    u16 idx;
+    s32 base;
 
     group = getActorSlot(gEventTimer->slot);
     left = &group->left;
@@ -110,7 +110,7 @@ void func_8003DCA8(void) {
         gEventTimer->flags |= 0x100;
     }
 
-    tblIdx = D_80093780[gEventTimer->f74];
+    tblIdx = gMotionSurfaceClass[gEventTimer->f74];
     row = (u16 *)((u8 *)gEventTimerControllerRows + (idx * 0x16));
     group->config = &D_80093660[tblIdx];
     group->row = row;
@@ -121,8 +121,8 @@ void func_8003DCA8(void) {
     func_80032178(group, row);
 
     group->f3B8 = gEventTimer->heading;
-    group->f3C8 = 0.0f;
     group->f3C0 = gEventTimer->heading;
+    group->f3C8 = 0.0f;
     group->f3CC = 0.0f;
     left->f40 = gEventTimer->heading;
     left->f48 = gEventTimer->heading;
@@ -143,19 +143,20 @@ void func_8003DCA8(void) {
 
     buildEventTimerMatrix();
     func_80032E7C(group);
-    func_80036310(group);
+    initEventRecordStart(group);
     startSlotMode(idx, group->f2D0.h.lo);
-    func_800435D4(idx);
-    func_8004464C(idx);
+    armAudioChannel(idx);
+    queueEventTimerRequest(idx);
 
     base = ((gEventTimer->id << 4) & 0xFFF) + 0x1000;
-    eventTimerAdd(func_80037950, base + 1, 1);
-    eventTimerAdd(func_800367A8, base + 2, 1);
-    eventTimerAdd(func_80036840, base + 3, 1);
-    eventTimerAdd(func_80036970, base + 4, 1);
-    eventTimerAdd(func_800368D8, base + 5, 1);
+    eventTimerAdd(setupEventTimerSelection, base + 1, 1);
+    eventTimerAdd(initFrontLeftTireTimer, base + 2, 1);
+    eventTimerAdd(initFrontTireEventTimer, base + 3, 1);
+    eventTimerAdd(initRearLeftTireTimer, base + 4, 1);
+    eventTimerAdd(eventTimerInitTireMarker, base + 5, 1);
     eventTimerAdd(initTimerCarFromTarget, base + 6, 1);
     eventTimerAdd(initEventTimerShadow, base + 7, 1);
     eventTimerAdd(func_8003FC80, base + 8, 1);
     eventTimerAdd(bindEventTimerActor, base + 9, 1);
 }
+

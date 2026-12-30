@@ -34,7 +34,7 @@ void navigateMenuCursor(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
 s32 drawEventOptionPrompt(void);
 void func_801B506C(void);
-void func_801B50F4(void);
+void updateEventResultMenu(void);
 void updateEventRecordMenu(void);
 void func_801B5748(void);
 
@@ -58,7 +58,7 @@ void updateEventRoundState(void) {
     if (result > 0) {
         if (gEventTimer->m148 == 8) {
             gEventTimer->m14A = 0;
-            gEventTimer->next = func_801B50F4;
+            gEventTimer->next = updateEventResultMenu;
         }
         if (gEventTimer->m148 == 9) {
             gEventTimer->m14A = 0;

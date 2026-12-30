@@ -31,10 +31,19 @@ struct RaceEventTimer {
     s32 tickCount;         /* 0x1C */
     u8 pad20[0x02];
     u16 racerNum;          /* 0x22: 1-based racer index */
-    u8 pad24[0x110];
+    u8 pad24[0x60];
+    u8 alpha;              /* 0x84: fade alpha, steps up by 2 to 0xFF */
+    u8 fadeOutAlpha;       /* 0x85: fade-out alpha, steps down by 8 */
+    u8 pad86[0xAE];
     s32 raceTime;          /* 0x134 */
     u8 pad138[0x18];
     s16 linesState;        /* 0x150 */
+    u8 pad152[0x12];
+    f32 angleLimitDeg;     /* 0x164: 180.0f, a full half-turn in degrees */
+    f32 speedScale;        /* 0x168: loaded from D_800AAC80 */
+    s16 frameLimit;        /* 0x16C: 0x3FD */
+    s16 timeoutTicks;      /* 0x16E: 20000 */
+    s16 enabled;           /* 0x170: set to 1 by initEventTimerDefaults */
 };
 
 /* One entry of the event label table, indexed [label][language]. */
@@ -42,6 +51,15 @@ struct EventLabel {
     const char *text;
     s16 x;
     s16 y;
+};
+
+/* One voice slot in gAudioChannels (stride 0x120). */
+struct AudioChannel {
+    u8 pad00[0x14];
+    s32 key;               /* 0x14: matched against the caller's key */
+    u8 pad18[0x9A];
+    s16 volume;            /* 0xB2: set by setAudioChannelsWithKey */
+    u8 padB4[0x6C];
 };
 
 /* One controller sample: buttons (N64 bit layout), analog stick X/Y, and a trailing word. */

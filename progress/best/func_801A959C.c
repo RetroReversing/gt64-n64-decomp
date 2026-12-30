@@ -46,16 +46,16 @@ extern Y3 D_801C0B64;
 extern char D_801C9BDC[];
 extern char D_801C9BE0[];
 
-extern u8 gEventLabelTable[];
+extern u8 gEventTimerLabels[];
 extern u16 gTextLanguage;
 extern NodeObj *gEventTimer;
-extern NodeObj *gTimerTarget;
+extern NodeObj *eventTimerTarget;
 extern s16 D_80162CAC;
 extern u16 D_8015FD80;
 extern u16 D_8015FD82;
 extern u16 D_8015FD84;
 
-#define ENTRY(idx) ((LabelEntry *)(gEventLabelTable + ((idx) * 0x18) + (gTextLanguage * 8)))
+#define ENTRY(idx) ((LabelEntry *)(gEventTimerLabels + ((idx) * 0x18) + (gTextLanguage * 8)))
 
 void func_801A959C(void) {
     Ids4 spA0;
@@ -79,8 +79,8 @@ void func_801A959C(void) {
     sp94 = D_801C0B40;
     sp84 = D_801C0B44;
 
-    gTimerTarget = gEventTimer->child;
-    baseX = gTimerTarget->baseX;
+    eventTimerTarget = gEventTimer->child;
+    baseX = eventTimerTarget->baseX;
     y = 0x48;
     for (i = 0; i < 4; i++) {
         alpha = (i == D_80162CAC) ? 0xFF : 0x60;

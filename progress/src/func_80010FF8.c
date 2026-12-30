@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK insertEventTimerDrawEntry();                            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
-extern M2C_UNK func_8001104C;
+extern M2C_UNK tickEventTimerDrainCountdown;
 
 void func_80010FF8(void) {
     if (M2C_FIELD(gEventTimer, s16 *, 0x120) != 0) {
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x4E20;
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001104C;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &tickEventTimerDrainCountdown;
     }
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();

@@ -5,10 +5,10 @@ typedef struct TaskOwner2E28 {
 } TaskOwner2E28;
 extern TaskOwner2E28 *gEventTimer;
 void *eventTimerAdd(s32, u32, s32);
-void func_801B29F8(void);
-void func_801AD07C(void);
+void startEventTimerLabelFrame(void);
+void setupEventTimerLabelPlain(void);
 void eventTimerSetupLabel(void);
-void func_801B2D68(void);
+void startEventTimerChildLabel(void);
 void queueHudRowDraws(void);
 void beginEventTimerTarget(void);
 void func_801B5F48(void);
@@ -18,10 +18,10 @@ void eventTimerQueueMenuItems(void);
 void queueEventRowDraws(void);
 
 /* Registers the event timer's fixed tasks, then the extra tasks for the current event mode (3 to 8). */ void registerEventTimerTasks(void) {
-    eventTimerAdd((s32)func_801B29F8, 0x6001, 0);
-    eventTimerAdd((s32)func_801AD07C, 0x6002, 0);
+    eventTimerAdd((s32)startEventTimerLabelFrame, 0x6001, 0);
+    eventTimerAdd((s32)setupEventTimerLabelPlain, 0x6002, 0);
     eventTimerAdd((s32)eventTimerSetupLabel, 0x6003, 0);
-    eventTimerAdd((s32)func_801B2D68, 0x6004, 1);
+    eventTimerAdd((s32)startEventTimerChildLabel, 0x6004, 1);
     switch (gEventTimer->mode) {
     case 3:
         eventTimerAdd((s32)queueHudRowDraws, 0x6010, 0);

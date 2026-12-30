@@ -1,6 +1,6 @@
 void resetSfxState(void);
 void stopAllRumble(void);
-s32 func_80045A1C(s32, s32);
+s32 setSfxVoiceState(s32, s32);
 
 typedef struct {
     u32 b0 : 1;
@@ -41,7 +41,7 @@ extern s16 D_8019A08A;
         if (voice->flags.b0) {
             handle = voice->unk70;
             if (handle != 0) {
-                func_80045A1C(handle, 0);
+                setSfxVoiceState(handle, 0);
                 voice->unk70 = 0;
                 voice->flags.b1 = 1;
             }

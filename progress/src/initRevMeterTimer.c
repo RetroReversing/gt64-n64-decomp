@@ -21,7 +21,7 @@ void loadEventTimerLabel(void *); /* matched callee */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern M2C_UNK revMeterLabel;
 extern u8 *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern M2C_UNK updateEventTimerAngle;
 
 /**
@@ -29,11 +29,11 @@ extern M2C_UNK updateEventTimerAngle;
  */
 void initRevMeterTimer(void) {
     sprintf(gEventTimer + 0x26, "Rev Meter");
-    gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
     loadEventTimerLabel(&revMeterLabel);
-    M2C_FIELD(gEventTimer, f64 *, 0x50) = M2C_FIELD(gTimerTarget, f64 *, 0x50);
+    M2C_FIELD(gEventTimer, f64 *, 0x50) = M2C_FIELD(eventTimerTarget, f64 *, 0x50);
 
-    M2C_FIELD(gEventTimer, u16 *, 0x80) += M2C_FIELD(gTimerTarget, u16 *, 0x80);
+    M2C_FIELD(gEventTimer, u16 *, 0x80) += M2C_FIELD(eventTimerTarget, u16 *, 0x80);
     M2C_FIELD(gEventTimer, u16 *, 0x80) += 0x10;
     M2C_FIELD(gEventTimer, u8 *, 0x82) |= 0x40;
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x86;

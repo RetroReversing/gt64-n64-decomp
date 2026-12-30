@@ -1,11 +1,9 @@
-/* its saved C fitted to the target by autopilot */
 #define FLD(p, t, o) (*(t *)((char *)(p) + (o)))
 
 extern f32 D_800AD5B0;
 extern s32 gAudioFrameRate;
 
 void func_800471C8(void *arg0) {
-    u16 t;
     s32 i;
     u8 *p;
     u8 e4;
@@ -27,9 +25,7 @@ loop:
     FLD(arg0, u16, 0xB6) = 0xFFFF;
     FLD(arg0, u8, 0xE3) = 0xFF;
     FLD(arg0, f32, 0x24) = D_800AD5B0;
-    t = (u16) (0x6000 / gAudioFrameRate);
-
-    FLD(arg0, s16, 0xB8) = t;
+    FLD(arg0, u16, 0xB8) = FLD(arg0, u16, 0xBA) = 0x6000 / gAudioFrameRate;
     FLD(arg0, s16, 0xBC) = 1;
     FLD(arg0, u8, 0xED) = 0;
     FLD(arg0, u8, 0xEE) = 0x7F;

@@ -36,9 +36,9 @@ typedef struct {
 } MenuLabel;
 
 extern const MenuPositions D_801C156C;
-extern const MenuLabel gEventLabelTable[98][3];
+extern const MenuLabel gEventTimerLabels[98][3];
 extern MenuOwner *gEventTimer;
-extern MenuChild *gTimerTarget;
+extern MenuChild *eventTimerTarget;
 extern u16 gTextLanguage;
 extern const char D_801CAB04[];
 extern const char D_801CAB0C[];
@@ -65,9 +65,9 @@ void eventTimerRowUpdate(void) {
     choice = &gEventTimer->choice;
     rowY = rowPositions.value[gEventTimer->index];
     gEventTimer->y = (f64)(0xD6 - rowY);
-    gTimerTarget = gEventTimer->child;
-    if (gTimerTarget->ownerIndex == (s32)gEventTimer->index) {
-        gTimerTarget->display = choice->selector;
+    eventTimerTarget = gEventTimer->child;
+    if (eventTimerTarget->ownerIndex == (s32)gEventTimer->index) {
+        eventTimerTarget->display = choice->selector;
         func_801B70F0(choice->payload);
         alpha = 0xFF;
     } else {
@@ -93,7 +93,7 @@ void eventTimerRowUpdate(void) {
     }
 
     if (choice->selector == 0xFFFF) {
-        queueGlyphDraw(gEventLabelTable[20][gTextLanguage].glyph, labelX, rowY, 7, 3, alpha);
+        queueGlyphDraw(gEventTimerLabels[20][gTextLanguage].glyph, labelX, rowY, 7, 3, alpha);
     } else {
         gEventTimer->x = (f64)(labelX + 0x36);
         gEventTimer->opacity = (u8)alpha;

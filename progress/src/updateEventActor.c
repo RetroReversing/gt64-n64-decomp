@@ -42,13 +42,13 @@ typedef struct EventActor {
     f64 lastSample;       /* 0x3B8 */
 } EventActor;
 
-M2C_UNK func_8002F900(void *);
+M2C_UNK updateEventActorSystems(void *);
 void *getActorSlot(s16);
 M2C_UNK updateEventActorRemaining(void *);
 M2C_UNK applyEventTimerMode(void *, M2C_UNK);
 M2C_UNK readPadIntoInput(void *, u16, u16);
 M2C_UNK carUpdateWheelForces(void *);
-M2C_UNK func_8003CEAC(void *);
+M2C_UNK updateActorVoiceRamp(void *);
 M2C_UNK func_80042CCC(s16, f32);
 M2C_UNK recordEventPlayerResult(s16, s16);
 extern EventTimer *gEventTimer;
@@ -71,9 +71,9 @@ void updateEventActor(void) {
     if (gTimerCompletedMask & (u16) gEventTimer->actorId) {
         gEventTimer->flags |= 0x400;
     }
-    func_8003CEAC(actor);
+    updateActorVoiceRamp(actor);
     carUpdateWheelForces(actor);
-    func_8002F900(actor);
+    updateEventActorSystems(actor);
     updateEventActorRemaining(actor);
     gEventTimer->lastValue = (f32) actor->lastSample;
     applyEventTimerMode(actor, 0x10000017);

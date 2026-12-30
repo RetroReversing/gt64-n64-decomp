@@ -11,10 +11,10 @@ extern MenuObject *gEventTimer;
 MenuObject *eventTimerAdd(void (*)(void), u32, s32);
 s32 eventTimerLoadAssetSet(s16);
 s32 eventTimerStartMusic(s16);
-void func_801AD164(void);
-void func_801AD07C(void);
-void func_801BD464(void);
-void func_801A2F2C(void);
+void beginEventTimerLabelSetup(void);
+void setupEventTimerLabelPlain(void);
+void beginEventFinishScreen(void);
+void eventTimerBeginSelectMenu(void);
 
 extern u16 D_800E8870, D_80162D78, D_80162CE8;
 extern u16 gEventMenuSel[16];
@@ -28,9 +28,9 @@ extern u8 gEventTimerValueTable[];
 
     eventTimerLoadAssetSet(2);
     eventTimerStartMusic(1);
-    eventTimerAdd(func_801AD164, 0x4001, 1);
-    eventTimerAdd(func_801AD07C, 0x4002, 1);
-    eventTimerAdd(func_801BD464, 0x4003, 0);
+    eventTimerAdd(beginEventTimerLabelSetup, 0x4001, 1);
+    eventTimerAdd(setupEventTimerLabelPlain, 0x4002, 1);
+    eventTimerAdd(beginEventFinishScreen, 0x4003, 0);
     if ((D_800E8870 == 0x1234) || (D_80162D78 == 0x1234)) {
         D_80162CE8 = 6U;
     } else {
@@ -74,5 +74,5 @@ extern u8 gEventTimerValueTable[];
     gEventTimer->visible = 0xFF;
     gEventTimer->step = 0;
     gEventTimerValueNext = gEventTimerValueTable;
-    gEventTimer->update = func_801A2F2C;
+    gEventTimer->update = eventTimerBeginSelectMenu;
 }

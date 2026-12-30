@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void queueDrawRecord(s32, s32, s32, u16, s16);
 extern u16 gTextLanguage;
-extern u8 gEventLabelTable[];
+extern u8 gEventTimerLabels[];
 extern void *gEventTimer;
 
 /* Queues a draw record for each event timer marker whose flag bits are set, spaced 12 units apart along the timer's time value. */ void drawEventTimerMarkers(void) {
@@ -34,41 +34,41 @@ extern void *gEventTimer;
 
     if (M2C_FIELD(gEventTimer, u16 *, 0x120) & 0x1100) {
         if (M2C_FIELD(gEventTimer, u16 *, 0x120) & 0x1000) {
-            markerEntry1 = (gTextLanguage * 8) + gEventLabelTable; queueDrawRecord(M2C_FIELD(markerEntry1, s32 *, 0), M2C_FIELD(markerEntry1, s16 *, 4), (s32) M2C_FIELD(gEventTimer, f64 *, 0x48), 0, 6);
+            markerEntry1 = (gTextLanguage * 8) + gEventTimerLabels; queueDrawRecord(M2C_FIELD(markerEntry1, s32 *, 0), M2C_FIELD(markerEntry1, s16 *, 4), (s32) M2C_FIELD(gEventTimer, f64 *, 0x48), 0, 6);
         } else {
-            markerEntry2 = (gTextLanguage * 8) + gEventLabelTable;
+            markerEntry2 = (gTextLanguage * 8) + gEventTimerLabels;
             queueDrawRecord(M2C_FIELD(markerEntry2, s32 *, 0x18), M2C_FIELD(markerEntry2, s16 *, 0x1C), (s32) M2C_FIELD(gEventTimer, f64 *, 0x48), 0, 3);
         }
     }
     if (M2C_FIELD(gEventTimer, u16 *, 0x120) & 0x2200) {
         if (M2C_FIELD(gEventTimer, u16 *, 0x120) & 0x2000) {
-            markerEntry3 = (gTextLanguage * 8) + gEventLabelTable;
+            markerEntry3 = (gTextLanguage * 8) + gEventTimerLabels;
             queueDrawRecord(M2C_FIELD(markerEntry3, s32 *, 0x30), M2C_FIELD(markerEntry3, s16 *, 0x34), (s32) (M2C_FIELD(gEventTimer, f64 *, 0x48) + 12.0), 0, 6);
         } else {
-            markerEntry4 = (gTextLanguage * 8) + gEventLabelTable;
+            markerEntry4 = (gTextLanguage * 8) + gEventTimerLabels;
             queueDrawRecord(M2C_FIELD(markerEntry4, s32 *, 0x48), M2C_FIELD(markerEntry4, s16 *, 0x4C), (s32) (M2C_FIELD(gEventTimer, f64 *, 0x48) + 12.0), 0, 3);
         }
     }
     if (M2C_FIELD(gEventTimer, u16 *, 0x120) & 0x4400) {
         if (M2C_FIELD(gEventTimer, u16 *, 0x120) & 0x4000) {
-            markerEntry5 = (gTextLanguage * 8) + gEventLabelTable;
+            markerEntry5 = (gTextLanguage * 8) + gEventTimerLabels;
             queueDrawRecord(M2C_FIELD(markerEntry5, s32 *, 0x60), M2C_FIELD(markerEntry5, s16 *, 0x64), (s32) (M2C_FIELD(gEventTimer, f64 *, 0x48) + 24.0), 0, 6);
         } else {
-            markerEntry6 = (gTextLanguage * 8) + gEventLabelTable;
+            markerEntry6 = (gTextLanguage * 8) + gEventTimerLabels;
             queueDrawRecord(M2C_FIELD(markerEntry6, s32 *, 0x78), M2C_FIELD(markerEntry6, s16 *, 0x7C), (s32) (M2C_FIELD(gEventTimer, f64 *, 0x48) + 24.0), 0, 3);
         }
     }
     if (M2C_FIELD(gEventTimer, u16 *, 0x120) & 0x8800) {
         if (M2C_FIELD(gEventTimer, u16 *, 0x120) & 0x8000) {
-            markerEntry7 = (gTextLanguage * 8) + gEventLabelTable;
+            markerEntry7 = (gTextLanguage * 8) + gEventTimerLabels;
             queueDrawRecord(M2C_FIELD(markerEntry7, s32 *, 0x90), M2C_FIELD(markerEntry7, s16 *, 0x94), (s32) (M2C_FIELD(gEventTimer, f64 *, 0x48) + 36.0), 0, 6);
         } else {
-            markerEntry8 = (gTextLanguage * 8) + gEventLabelTable;
+            markerEntry8 = (gTextLanguage * 8) + gEventTimerLabels;
             queueDrawRecord(M2C_FIELD(markerEntry8, s32 *, 0xA8), M2C_FIELD(markerEntry8, s16 *, 0xAC), (s32) (M2C_FIELD(gEventTimer, f64 *, 0x48) + 36.0), 0, 3);
         }
     }
     if ((M2C_FIELD(gEventTimer, u16 *, 0x120) & 2) && (M2C_FIELD(gEventTimer, u16 *, 0x120) & 1)) {
-        markerEntry9 = (gTextLanguage * 8) + gEventLabelTable;
+        markerEntry9 = (gTextLanguage * 8) + gEventTimerLabels;
         queueDrawRecord(M2C_FIELD(markerEntry9, s32 *, 0xC0), M2C_FIELD(markerEntry9, s16 *, 0xC4), (s32) (M2C_FIELD(gEventTimer, f64 *, 0x48) + 48.0), 0, 6);
     }
 }

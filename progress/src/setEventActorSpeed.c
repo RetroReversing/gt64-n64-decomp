@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8002FE10(f64 *, f64 *, s32, s32, s32); /* matched callee */
-void func_80033820(void *); /* matched callee */
+void updateMotionRange(void *); /* matched callee */
 extern f64 D_800AB6E8;
 extern f64 D_800AB6F0;
 extern void *gEventTimer;
@@ -43,5 +43,5 @@ extern void *gEventTimer;
         M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) | 0x02000000);
         M2C_FIELD(actor, s16 *, 0x178) = 2;
     }
-    func_80033820(actor);
+    updateMotionRange(actor);
 }

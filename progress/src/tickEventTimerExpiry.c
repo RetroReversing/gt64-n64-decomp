@@ -20,19 +20,19 @@ s32 drawEventTimerReadout();
 s32 drawEventTimerMarkers();
 s32 sfxStop();
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern char gTimerPathEntries[];
 extern s32 updateEventTimerDisplay;
 
 /* Counts the event timer down by 0x14D; when it runs out, flags the target's path entry, plays the timer sound and switches to the display update. Then draws the markers and readout. */ void tickEventTimerExpiry(void) {
     u8 *pathEntry;
 
-    gTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) -= 0x14D;
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
-        pathEntry = (M2C_FIELD(gTimerTarget, u16 *, 0x22) * 0xA8) - 0xA8 + gTimerPathEntries;
+        pathEntry = (M2C_FIELD(eventTimerTarget, u16 *, 0x22) * 0xA8) - 0xA8 + gTimerPathEntries;
         *pathEntry |= 1;
-        sfxStop(4, 0x15, &gTimerTarget);
+        sfxStop(4, 0x15, &eventTimerTarget);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0;
         M2C_FIELD(gEventTimer, s32 **, 0) = &updateEventTimerDisplay;
     }

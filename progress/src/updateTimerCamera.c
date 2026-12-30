@@ -7,7 +7,7 @@ s32 updateTrackNeighbors(s32, s16);
 extern f64 D_800AAC08;
 extern f64 D_800AAC10;
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 
 typedef struct TimerState {
     u8 pad00[0xC];
@@ -66,22 +66,22 @@ void updateTimerCamera(void) {
     void *groundSample;
     void *lookup;
 
-    gTimerTarget = ((TimerState *) gEventTimer)->owner;
-    heading = ((TimerState *) gEventTimer)->heading + ((TimerTarget *) gTimerTarget)->headingOffset;
+    eventTimerTarget = ((TimerState *) gEventTimer)->owner;
+    heading = ((TimerState *) gEventTimer)->heading + ((TimerTarget *) eventTimerTarget)->headingOffset;
     camera = ((TimerState *) gEventTimer)->camera;
     if (360.0 <= heading) {
         heading = (f32) (heading - 360.0);
     }
     heading = (f32) ((f64) (heading / 180.0f) * D_800AAC08);
     sinHeading = sinRadians(heading);
-    ((TimerCamera *) camera)->eyeX = ((TimerTarget *) gTimerTarget)->x - (f64) ((f32) (((TimerState *) gEventTimer)->distance) * sinHeading);
+    ((TimerCamera *) camera)->eyeX = ((TimerTarget *) eventTimerTarget)->x - (f64) ((f32) (((TimerState *) gEventTimer)->distance) * sinHeading);
 
     cosHeading = cosRadians(heading);
-    ((TimerCamera *) camera)->eyeZ = ((TimerTarget *) gTimerTarget)->z - (f64) ((f32) (((TimerState *) gEventTimer)->distance) * cosHeading);
+    ((TimerCamera *) camera)->eyeZ = ((TimerTarget *) eventTimerTarget)->z - (f64) ((f32) (((TimerState *) gEventTimer)->distance) * cosHeading);
     ((TimerCamera *) camera)->eyeY = (f64) (((TimerState *) gEventTimer)->cameraHeight);
-    ((TimerCamera *) camera)->lookY = (f64) (((TimerTarget *) gTimerTarget)->y);
-    ((TimerCamera *) camera)->lookX = (f64) (((TimerTarget *) gTimerTarget)->x);
-    ((TimerCamera *) camera)->lookZ = (f64) (((TimerTarget *) gTimerTarget)->z);
+    ((TimerCamera *) camera)->lookY = (f64) (((TimerTarget *) eventTimerTarget)->y);
+    ((TimerCamera *) camera)->lookX = (f64) (((TimerTarget *) eventTimerTarget)->x);
+    ((TimerCamera *) camera)->lookZ = (f64) (((TimerTarget *) eventTimerTarget)->z);
     ((TimerState *) gEventTimer)->heading = (f32) ((f64) (((TimerState *) gEventTimer)->heading) + 2.0);
     if ((((TimerState *) gEventTimer)->distance) < 0x400) {
         ((TimerState *) gEventTimer)->cameraHeight = (f32) ((f64) (((TimerState *) gEventTimer)->cameraHeight) + 2.0);
@@ -90,14 +90,14 @@ void updateTimerCamera(void) {
     trackPoint = findNearestTrackPoint(camera);
     updateTrackNeighbors(trackPoint, (((TimerState *) gEventTimer)->trackPoint));
     (((TimerState *) gEventTimer)->trackPoint) = (s16) trackPoint;
-    ((TimerCamera *) camera)->flags56 = (u16) (((TimerTarget *) gTimerTarget)->flags16A);
+    ((TimerCamera *) camera)->flags56 = (u16) (((TimerTarget *) eventTimerTarget)->flags16A);
     groundSample = buildCameraOutput(camera);
     ((TimerState *) gEventTimer)->lookHeight = (f32) ((f64) *(f32 *) ((s8 *) groundSample + 0xF0) + D_800AAC10);
     lookup = findTargetTrackEntry();
-    ((TimerTarget *) gTimerTarget)->lookup = lookup;
+    ((TimerTarget *) eventTimerTarget)->lookup = lookup;
     ((TimerState *) gEventTimer)->phaseTimer = (s32) ((u32) (((TimerState *) gEventTimer)->phaseTimer) - 0x14DU);
     if (((TimerState *) gEventTimer)->phaseTimer < 0) {
-        gTimerTarget = *(void **) ((s8 *) ((TimerState *) gEventTimer)->owner + 0xC);
-        ((TimerTarget *) gTimerTarget)->flags122 = (u8) (((TimerTarget *) gTimerTarget)->flags122 | ((TimerState *) gEventTimer)->flagsIn);
+        eventTimerTarget = *(void **) ((s8 *) ((TimerState *) gEventTimer)->owner + 0xC);
+        ((TimerTarget *) eventTimerTarget)->flags122 = (u8) (((TimerTarget *) eventTimerTarget)->flags122 | ((TimerState *) gEventTimer)->flagsIn);
     }
 }

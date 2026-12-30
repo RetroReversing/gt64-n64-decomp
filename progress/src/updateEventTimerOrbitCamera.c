@@ -52,7 +52,7 @@ void updateTrackNeighbors(s32, s16);
 
 
 extern EventState *gEventTimer;
-extern Target *gTimerTarget;
+extern Target *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern u8 gEventFlagMask;
 
@@ -66,7 +66,7 @@ void updateEventTimerOrbitCamera(void) {
     s32 trackPointIdx;
 
     if (gEventTimer->mode >= 0) {
-        gTimerTarget = gEventTimer->target;
+        eventTimerTarget = gEventTimer->target;
         camera = gEventTimer->camera;
         gEventTimer->timer -= 0x14D;
         switch (gEventTimer->mode) {
@@ -121,25 +121,25 @@ void updateEventTimerOrbitCamera(void) {
         if (gEventTimer->viewMode == 2) {
             angle = (f32)(360.0 - (f64)angle);
         }
-        angle += gTimerTarget->yaw;
+        angle += eventTimerTarget->yaw;
         if (360.0 <= (f64)angle) {
             angle = (f32)((f64)angle - 360.0);
         }
         angle = (f32)(((f64)(angle / 180.0f)) * 3.141592653589793);
         trigValue = sinRadians(angle);
-        camera->posX = gTimerTarget->x - (f64)((f32)(gEventTimer->dist + 0x145) * trigValue);
+        camera->posX = eventTimerTarget->x - (f64)((f32)(gEventTimer->dist + 0x145) * trigValue);
         trigValue = cosRadians(angle);
-        camera->posZ = gTimerTarget->z - (f64)((f32)(gEventTimer->dist + 0x145) * trigValue);
+        camera->posZ = eventTimerTarget->z - (f64)((f32)(gEventTimer->dist + 0x145) * trigValue);
         camera->posY = (f64)gEventTimer->height + 112.231802;
-        camera->targetX = gTimerTarget->x;
-        camera->targetZ = gTimerTarget->z;
+        camera->targetX = eventTimerTarget->x;
+        camera->targetZ = eventTimerTarget->z;
         camera->targetY = (f64)(gEventTimer->height + 106.0f);
         trackPointIdx = findNearestTrackPoint(camera);
         updateTrackNeighbors(trackPointIdx, gEventTimer->trackPoint);
         gEventTimer->trackPoint = trackPointIdx;
-        camera->field56 = gTimerTarget->field16A;
+        camera->field56 = eventTimerTarget->field16A;
         gEventTimer->field64 = (f32)((f64)*(f32 *)((u8 *)buildCameraOutput(camera) + 0xF0) + 90.0);
-        gTimerTarget->trackData = findTargetTrackEntry();
+        eventTimerTarget->trackData = findTargetTrackEntry();
         return;
     }
     updateEventCamera();

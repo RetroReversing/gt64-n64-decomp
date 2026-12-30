@@ -29,9 +29,9 @@ typedef struct {
     /* 0x150 */ s16 channel;
     /* 0x152 */ s16 unk152;                         /* inferred */
 } State;                                            /* size = 0x154 */
-extern u8 eventTimerCameraConfig[];
+extern u8 gEventTimerCameraConfig[];
 extern State *gEventTimer;
-extern Inner *gTimerTarget;
+extern Inner *eventTimerTarget;
 extern u16 D_800E886E;
 
 
@@ -46,27 +46,27 @@ extern M2C_UNK initEventBackground;
 
 /* Sets up the VIEW CONTROL event timer phase: writes its label, registers the three phase callbacks, and resets the camera state. */ void eventTimerSetupViewControl(void) {
     sprintf(&gEventTimer->pad2[2], "VIEW CONTROL");
-    gTimerTarget = gEventTimer->inner;
+    eventTimerTarget = gEventTimer->inner;
     eventTimerAdd(&setupConPaneEventTimer, 0x1410, 1);
     eventTimerAdd(&eventTimerSetupCarNavi, 0x1420, 1);
     eventTimerAdd(&initEventBackground, 0x1810, 1);
     gEventTimer->index = 1;
     M2C_FIELD(gEventTimer, f32 *, 0x64) = 0.0f;
-    M2C_FIELD(gEventTimer, u8 **, 0x120) = eventTimerCameraConfig;
+    M2C_FIELD(gEventTimer, u8 **, 0x120) = gEventTimerCameraConfig;
     M2C_FIELD(gEventTimer, f32 *, 0x128) = 0.0f;
     M2C_FIELD(gEventTimer, f32 *, 0x12C) = 0.0f;
     M2C_FIELD(gEventTimer, f32 *, 0x124) = 1.0f;
     M2C_FIELD(gEventTimer, s16 *, 0x80) = 0;
     if (D_800E886E != 0x1234) {
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x58) = 0xB;
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x5A) = 7;
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x5C) = 1;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x58) = 0xB;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5A) = 7;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5C) = 1;
     } else {
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x58) = 7;
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x5A) = 0xB;
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x5C) = 1;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x58) = 7;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5A) = 0xB;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5C) = 1;
     }
-    M2C_FIELD(gEventTimer, u16 *, 0x158) = (u16) gTimerTarget->mode;
+    M2C_FIELD(gEventTimer, u16 *, 0x158) = (u16) eventTimerTarget->mode;
     gEventTimer->channel = -1;
     gEventTimer->unk152 = gEventTimer->channel + 1;
     M2C_FIELD(gEventTimer, s16 *, 0x154) = -1;

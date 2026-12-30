@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 
 extern void *gEventTimer;
 extern u16 gLeaderSlot;
-extern M2C_UNK func_80012A78;
+extern M2C_UNK eventTimerTickFadeOut;
 
 void func_80012A40(void) {
     if (gLeaderSlot != 0) {
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 4;
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80012A78;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerTickFadeOut;
     }
 }

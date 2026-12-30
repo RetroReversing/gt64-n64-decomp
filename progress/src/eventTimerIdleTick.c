@@ -20,7 +20,7 @@ s32 queueDrawRecord();
 s32 formatRaceTime();
 s32 sfxStart();
 extern u16 gTextLanguage;
-extern char gEventLabelTable[];
+extern char gEventTimerLabels[];
 extern u8 *gEventTimer;
 extern u16 gEventTimerFlags;
 extern s32 eventRaceTime;
@@ -36,7 +36,7 @@ extern s32 drawEventTimerCountdown;
         sfxStart(4, 0x23, 0x80);
         M2C_FIELD(gEventTimer, s32 **, 0) = &drawEventTimerCountdown;
     }
-    labelEntry = (gTextLanguage * 8) + gEventLabelTable;
+    labelEntry = (gTextLanguage * 8) + gEventTimerLabels;
     queueDrawRecord(M2C_FIELD(labelEntry, s32 **, 0xBA0), M2C_FIELD(labelEntry, s16 *, 0xBA4), M2C_FIELD(labelEntry, s16 *, 0xBA6), 8, 3);
     queueDrawRecord(gEventTimer + 0x120, 0xDC, 0x1C, 0, 0);
 }

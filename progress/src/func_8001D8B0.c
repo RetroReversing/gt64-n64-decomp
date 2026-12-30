@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 findTargetTrackEntry();                                /* extern */
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern M2C_UNK updateEventTargetLap;
 
 void func_8001D8B0(void) {
-    gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
     if (gTimerCompletedMask != 0) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTargetLap;
     }
-    M2C_FIELD(gTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
+    M2C_FIELD(eventTimerTarget, s32 *, 0x108) = findTargetTrackEntry();
 }

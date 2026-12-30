@@ -6,8 +6,8 @@ typedef s32 M2C_UNK32;
 extern void *gEventTimer;
 void *eventTimerAdd(void (*callback)(void), u32 sortKey, s32 linkParent);
 void startEventFade(s32, s32, s32, s32);
-void func_801B29F8(void);
-void func_801AD07C(void);
+void startEventTimerLabelFrame(void);
+void setupEventTimerLabelPlain(void);
 void eventTimerSetupLabel(void);
 void beginEventTimerLabel(void);
 void initEventTimerTargetPanel(void);
@@ -34,8 +34,8 @@ typedef struct EventRoundTimer {
    (last checkpoint -1, 2 laps) and starts a white fade; the timer callback
    switches to the round update once the fade has finished. */
 void initEventRoundTimers(void) {
-    eventTimerAdd(func_801B29F8, 0x6001, 0);
-    eventTimerAdd(func_801AD07C, 0x6002, 0);
+    eventTimerAdd(startEventTimerLabelFrame, 0x6001, 0);
+    eventTimerAdd(setupEventTimerLabelPlain, 0x6002, 0);
     eventTimerAdd(eventTimerSetupLabel, 0x6003, 0);
     eventTimerAdd(beginEventTimerLabel, 0x6004, 1);
     eventTimerAdd(initEventTimerTargetPanel, 0x6005, 1);

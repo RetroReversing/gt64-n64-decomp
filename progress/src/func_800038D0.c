@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_8000BF00(M2C_UNK);                     /* extern */
+M2C_UNK setTrackNodes(M2C_UNK);                     /* extern */
 extern s16 D_800DB244;
 extern void *gEventTimer;
 extern M2C_UNK eventTimerHoldTick;
-extern M2C_UNK func_8000391C;
+extern M2C_UNK beginEventTimerLoad;
 
 void func_800038D0(void) {
     D_800DB244 = 0;
-    func_8000BF00(0);
-    setEventTimerState(&eventTimerHoldTick, &func_8000391C);
+    setTrackNodes(0);
+    setEventTimerState(&eventTimerHoldTick, &beginEventTimerLoad);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
 }

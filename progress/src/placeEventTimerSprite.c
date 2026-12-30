@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 void insertEventTimerDrawEntry(void);                            /* extern */
 void eventTimerUpdateSprite(u8);            /* extern */
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s16 eventTimerBaseX;
 extern s16 eventTimerBaseY;
 extern f32 eventTimerBaseZ;
@@ -30,9 +30,9 @@ void placeEventTimerSprite(void) {
     s16 offsetY;
     void *spriteObj;
 
-    gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
-    offsetX = eventTimerBaseX - (s16) (s32) (M2C_FIELD(gTimerTarget, f64 *, 0x40) / 500.0);
-    offsetY = eventTimerBaseY - (s16) (s32) (M2C_FIELD(gTimerTarget, f64 *, 0x50) / 500.0);
+    eventTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
+    offsetX = eventTimerBaseX - (s16) (s32) (M2C_FIELD(eventTimerTarget, f64 *, 0x40) / 500.0);
+    offsetY = eventTimerBaseY - (s16) (s32) (M2C_FIELD(eventTimerTarget, f64 *, 0x50) / 500.0);
     M2C_FIELD(gEventTimer, f32 *, 0x60) = (f32) eventTimerBaseZ;
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();

@@ -1,5 +1,5 @@
 extern u8 *gEventTimer;
-extern u8 *gTimerTarget;
+extern u8 *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern s16 D_8015FD16[];
@@ -19,14 +19,14 @@ extern void func_8001AEF8(void);
 /* Per-frame event timer update: refreshes the target, clears completed slots, and switches state when the run ends, is paused, or starts a countdown. */ void updateEventTimerRun(void) {
     s32 index;
 
-    gTimerTarget = *(u8 **)(gEventTimer + 0xC);
+    eventTimerTarget = *(u8 **)(gEventTimer + 0xC);
     updateEventCamera();
-    *(u16 *)(gEventTimer + 0x15A) = *(u16 *)(gTimerTarget + 0x16A);
-    if (*(u8 *)(*(u8 **)(gTimerTarget + 0xC) + 0x123) != 0) {
+    *(u16 *)(gEventTimer + 0x15A) = *(u16 *)(eventTimerTarget + 0x16A);
+    if (*(u8 *)(*(u8 **)(eventTimerTarget + 0xC) + 0x123) != 0) {
         gTimerCompletedMask &= ~*(u16 *)(gEventTimer + 0x22);
         *(StateUpdate *)gEventTimer = selectEventTimerState;
     } else if (hudDrawRaceStatus() != 0) {
-        *(*(u8 **)(gTimerTarget + 0xC) + 0x121) |= *(u16 *)(gEventTimer + 0x22);
+        *(*(u8 **)(eventTimerTarget + 0xC) + 0x121) |= *(u16 *)(gEventTimer + 0x22);
         gTimerCompletedMask &= ~*(u16 *)(gEventTimer + 0x22);
     } else if (D_8015FD16[*(u16 *)(gEventTimer + 0x22)] < 0) {
         if (eventTimerAdd(startEventTimerDisplay, 0xFFF0U, 1) != 0) {

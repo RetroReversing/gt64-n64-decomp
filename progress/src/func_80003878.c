@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_8000BFE8();                            /* extern */
-M2C_UNK func_80025340();                            /* extern */
+M2C_UNK resetEventTimerCounters();                            /* extern */
+M2C_UNK resetTrackSlots();                            /* extern */
 M2C_UNK stopEventMusic();                            /* extern */
 extern void *gEventTimer;
 extern s8 D_800E8837;
@@ -24,8 +24,8 @@ extern M2C_UNK func_800038D0;
 void func_80003878(void) {
     D_800E8837 = 0;
     stopEventMusic();
-    func_80025340();
-    func_8000BFE8();
+    resetTrackSlots();
+    resetEventTimerCounters();
     setEventTimerState(&eventTimerHoldTick, &func_800038D0);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 2;
 }

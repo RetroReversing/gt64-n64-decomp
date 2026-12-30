@@ -13,11 +13,11 @@ extern s16 gEventMenuOption;
 void moveMenuCursor(s16 *, u8);
 s32 pollEventMenuInput(s32);
 void *eventTimerAdd(void (*)(void), u32, s32);
-void func_801A34E8(void);
+void setupEventMenuInput(void);
 void eventTimerStartEntrySlide(void);
-void func_801A4070(void);
+void beginEventStartPrompt(void);
 void func_801A540C(void);
-void func_801A31FC(void);
+void beginEventTimerEntryMenu(void);
 
 /* Moves the event menu cursor and handles one poll: a confirm starts the chosen entry and sets the next state, a cancel returns to the previous menu. */ void handleEventMenuInput(void) {
     s32 inputResult;
@@ -27,12 +27,12 @@ void func_801A31FC(void);
     if (inputResult > 0) {
         gEventTimer->first = 0x4200;
         gEventTimer->last = 0x42FF;
-        gEventMenuCallback = func_801A34E8;
+        gEventMenuCallback = setupEventMenuInput;
         if (gEventMenuOption == 0) {
             eventTimerAdd(eventTimerStartEntrySlide, 0x4080, 1);
             gEventTimer->phase = 1;
             gEventTimer->duration = 0x13A;
-            gEventTimer->next = func_801A4070;
+            gEventTimer->next = beginEventStartPrompt;
         } else {
             gEventTimer->next = func_801A540C;
         }
@@ -41,6 +41,6 @@ void func_801A31FC(void);
     if (inputResult < 0) {
         gEventTimer->first = 0x4200;
         gEventTimer->last = 0x42FF;
-        gEventTimer->next = func_801A31FC;
+        gEventTimer->next = beginEventTimerEntryMenu;
     }
 }

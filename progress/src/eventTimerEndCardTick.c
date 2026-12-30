@@ -4,15 +4,15 @@ void queueTextDraw(void *, s32, s32, s32, s32);
 void sfxStart(s32, s32, s32);
 void eventTimerFree(void);
 extern u8 *gEventTimer;
-extern u8 *gTimerTarget;
+extern u8 *eventTimerTarget;
 
 /* Per-frame end-card tick: draws the two finishing labels in the order for the car's place, plays the chime on the first frame, and frees the timer after 0x60 frames. */ void eventTimerEndCardTick(void) {
     s32 flags;
     s32 placement;
 
     if (!(OFF(gEventTimer, s32, 0x1C) & 0x10)) {
-        gTimerTarget = OFF(gEventTimer, u8 *, 0xC);
-        placement = OFF(gTimerTarget, u16, 0x22);
+        eventTimerTarget = OFF(gEventTimer, u8 *, 0xC);
+        placement = OFF(eventTimerTarget, u16, 0x22);
         if (placement == 1) {
             queueTextDraw(gEventTimer + 0x120, 0x78, 0x30, 7, 8);
             queueTextDraw(gEventTimer + 0x130, 0x78, 0x98, 7, 6);

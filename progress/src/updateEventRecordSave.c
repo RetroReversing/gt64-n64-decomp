@@ -35,7 +35,7 @@ typedef struct {
 } MenuObj;
 
 extern MenuObj *gEventTimer;
-extern Table gEventLabelTable;
+extern Table gEventTimerLabels;
 extern u16 gTextLanguage;
 extern u16 gEventPlayerRecordId[];
 extern u8 gEventRecordTable[];
@@ -47,7 +47,7 @@ extern u8 L_801B50F4[];
 
 void queueDrawRecord(s32, s16, s16, s32, s32);
 s32 pollEventConfirm(s32, s16 *);
-u16 func_801B7044(u8 *, s32);
+u16 copyEventTimerControllerRow(u8 *, s32);
 s32 addEventTimerRange(u16, u16);
 
 /* Per-frame update for the event record save prompt: draws the labels, polls for confirm, writes the record on yes, and moves to the next state. */
@@ -58,7 +58,7 @@ void updateEventRecordSave(void) {
 
     sub = &gEventTimer->sub;
     eventIdx = sub->idx;
-    queueDrawRecord(gEventLabelTable.x[gTextLanguage].a, gEventLabelTable.x[gTextLanguage].b, gEventLabelTable.x[gTextLanguage].c, 7, 3);
+    queueDrawRecord(gEventTimerLabels.x[gTextLanguage].a, gEventTimerLabels.x[gTextLanguage].b, gEventTimerLabels.x[gTextLanguage].c, 7, 3);
     confirmResult = pollEventConfirm(eventIdx, &gEventTimer->sub.status);
     if (confirmResult > 0) {
         SaveRec *saveRec;
@@ -66,7 +66,7 @@ void updateEventRecordSave(void) {
         saveSub = &gEventTimer->sub;
         saveRec = (SaveRec *)(gEventRecordTable + (gEventTimer->sub.slot << 4) + 0x200);
         saveRec->id = gEventPlayerRecordId[eventIdx];
-        saveRec->sum = func_801B7044(saveRec->data, eventIdx);
+        saveRec->sum = copyEventTimerControllerRow(saveRec->data, eventIdx);
         saveRec->sum += saveRec->id;
         addEventTimerRange(0x5000, 0x5FFF);
         if (D_801CB420 != 0) {

@@ -8,7 +8,7 @@ typedef struct MenuState {
 typedef struct { s8 text[2]; } ShortLabel;
 
 extern MenuState *gEventTimer;
-extern MenuState *gTimerTarget;
+extern MenuState *eventTimerTarget;
 extern ShortLabel D_801C14A0;
 extern ShortLabel D_801C14A4;
 extern u16 D_801CB430[11];
@@ -28,8 +28,8 @@ void func_801B57EC(void) {
     s32 y;
     s32 primary;
 
-    gTimerTarget = gEventTimer->child;
-    if (gTimerTarget->visible > 0) {
+    eventTimerTarget = gEventTimer->child;
+    if (eventTimerTarget->visible > 0) {
         left = D_801C14A0;
         right = D_801C14A4;
         selection = D_801CB430 + 1;

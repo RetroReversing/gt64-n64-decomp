@@ -16,10 +16,10 @@ M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern s8 eventTimerSlideStep;
 extern M2C_UNK D_801BFC3C;
-extern M2C_UNK func_80002D4C;
+extern M2C_UNK eventTimerSlideDispatch;
 
 void func_80002D04(void) {
     eventTimerSlideStep = 0;
     eventTimerAdd(&D_801BFC3C, 0x10, 0);
-    *gEventTimer = &func_80002D4C;
+    *gEventTimer = &eventTimerSlideDispatch;
 }

@@ -19,8 +19,8 @@ typedef struct LevelEntry {
 } LevelEntry;
 
 extern State *gEventTimer;
-extern Inner *gTimerTarget;
-extern s16 D_8015FD50[];
+extern Inner *eventTimerTarget;
+extern s16 eventTimerFlags[];
 extern LevelEntry D_8015FDDA[];
 s16 sfxStart(s16, s16, s16);
 void fuelTimerUpdate(void);
@@ -28,10 +28,10 @@ void fuelTimerUpdate(void);
 /* Starts the fuel timer: loads its time and level for the current index from the tables (level 0 becomes 100), plays the start sound and installs fuelTimerUpdate. */ void fuelTimerStart(void) {
     s16 level;
 
-    gTimerTarget = gEventTimer->inner;
-    gEventTimer->timer = D_8015FD50[gTimerTarget->index] & 0xFF;
+    eventTimerTarget = gEventTimer->inner;
+    gEventTimer->timer = eventTimerFlags[eventTimerTarget->index] & 0xFF;
     gEventTimer->timer *= 50000;
-    gEventTimer->level = D_8015FDDA[gTimerTarget->index].value;
+    gEventTimer->level = D_8015FDDA[eventTimerTarget->index].value;
     level = (s16)gEventTimer->level;
     if (level == 0) {
         gEventTimer->level = 100;

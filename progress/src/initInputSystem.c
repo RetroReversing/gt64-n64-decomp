@@ -1,4 +1,4 @@
-extern char D_800F1330[];
+extern char eventTimerMsgQueue[];
 extern char D_800F1348[];
 extern char eepromQueue[];
 extern char D_800F1380[];
@@ -30,7 +30,7 @@ void osStartThread(void *);
     s32 port;
     u8 connectedMask;
 
-    osCreateMesgQueue(D_800F1330, D_800F1348, 8);
+    osCreateMesgQueue(eventTimerMsgQueue, D_800F1348, 8);
     osCreateMesgQueue(eepromQueue, D_800F1380, 1);
     osSetEventMesg(5, eepromQueue, D_800F1384);
     osContInit(eepromQueue, &connectedMask, (ContStatus *) D_800F1388);

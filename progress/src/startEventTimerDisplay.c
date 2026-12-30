@@ -25,11 +25,11 @@ typedef struct DrawOwner {
 } DrawOwner;
 
 extern DrawOwner *gEventTimer;
-extern DrawPlayer *gTimerTarget;
+extern DrawPlayer *eventTimerTarget;
 extern const TextCodes D_8008EE2C;
 extern const TextCodes D_8008EE30;
 extern u16 gTextLanguage;
-extern const LocalizedText gEventLabelTable[][3];
+extern const LocalizedText gEventTimerLabels[][3];
 extern u8 eventTimerPhase;
 extern s16 gEventType;
 extern u16 gEventSubtype;
@@ -48,12 +48,12 @@ void tickEventCountdown(void);
     s32 playerIndex;
     s32 y;
 
-    gTimerTarget = gEventTimer->player;
+    eventTimerTarget = gEventTimer->player;
     eventTimerPhase = 0xC;
-    D_80160910 = gTimerTarget->index ^ 3;
+    D_80160910 = eventTimerTarget->index ^ 3;
     gPadInputMode[0] = 0;
     gPadInputMode[1] = 0;
-    playerIndex = gTimerTarget->index - 1;
+    playerIndex = eventTimerTarget->index - 1;
     if (gEventType == 4) {
         if (playerIndex == 0) {
             y = 0x28;
@@ -65,16 +65,16 @@ void tickEventCountdown(void);
     }
 
     otherIndex = -1 - D_8015FD18[playerIndex];
-    queueTextDraw(gEventLabelTable[active_codes.bytes[playerIndex]][gTextLanguage].text,
-                  gEventLabelTable[active_codes.bytes[playerIndex]][gTextLanguage].x, y, 6, 3);
-    queueTextDraw(gEventLabelTable[other_codes.bytes[otherIndex]][gTextLanguage].text,
-                  gEventLabelTable[other_codes.bytes[otherIndex]][gTextLanguage].x, y + 0x14, 6, 3);
+    queueTextDraw(gEventTimerLabels[active_codes.bytes[playerIndex]][gTextLanguage].text,
+                  gEventTimerLabels[active_codes.bytes[playerIndex]][gTextLanguage].x, y, 6, 3);
+    queueTextDraw(gEventTimerLabels[other_codes.bytes[otherIndex]][gTextLanguage].text,
+                  gEventTimerLabels[other_codes.bytes[otherIndex]][gTextLanguage].x, y + 0x14, 6, 3);
     if (gEventSubtype == 3) {
-        queueTextDraw(gEventLabelTable[108][gTextLanguage].text,
-                      gEventLabelTable[108][gTextLanguage].x, y + 0x28, 6, 3);
+        queueTextDraw(gEventTimerLabels[108][gTextLanguage].text,
+                      gEventTimerLabels[108][gTextLanguage].x, y + 0x28, 6, 3);
     } else {
-        queueTextDraw(gEventLabelTable[116][gTextLanguage].text,
-                      gEventLabelTable[116][gTextLanguage].x, y + 0x30, 6, 3);
+        queueTextDraw(gEventTimerLabels[116][gTextLanguage].text,
+                      gEventTimerLabels[116][gTextLanguage].x, y + 0x30, 6, 3);
         gEventCountdown = 0;
         gEventTimer->pending = 1;
     }

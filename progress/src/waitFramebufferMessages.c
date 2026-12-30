@@ -15,8 +15,8 @@ extern OSMesgQueue D_800DB2FC;
 
 void *func_8004BF30(void);
 void *func_8004BF70(void);
-void func_80007944(WaitNode *, OSMesgQueue *, s16);
-void func_800079C4(WaitNode *);
+void pushListNodeLocked(WaitNode *, OSMesgQueue *, s16);
+void removeListNodeLocked(WaitNode *);
 s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
 
 /* Waits while the display still uses framebuffer (current or pending buffer): each pass
@@ -28,13 +28,13 @@ void waitFramebufferMessages(void *framebuffer, void *notification) {
 
     while (func_8004BF30() == framebuffer || func_8004BF70() == framebuffer) {
         if (func_8004BF30() == framebuffer) {
-            func_80007944(&waitNode, &D_800DB2FC, 0);
+            pushListNodeLocked(&waitNode, &D_800DB2FC, 0);
             osRecvMesg(&D_800DB2FC, &mesg, 1);
-            func_800079C4(&waitNode);
+            removeListNodeLocked(&waitNode);
         } else {
-            func_80007944(&waitNode, &D_800DB2FC, 0);
+            pushListNodeLocked(&waitNode, &D_800DB2FC, 0);
             osRecvMesg(&D_800DB2FC, &mesg, 1);
-            func_800079C4(&waitNode);
+            removeListNodeLocked(&waitNode);
         }
         waitCount++;
     }

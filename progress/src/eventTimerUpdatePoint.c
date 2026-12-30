@@ -22,7 +22,7 @@ typedef struct SceneState {
 } SceneState;
 
 extern SceneState *gEventTimer;
-extern SceneState *gTimerTarget;
+extern SceneState *eventTimerTarget;
 extern s16 D_801653C0;
 
 void eventTimerFree(void);
@@ -34,12 +34,12 @@ void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
     ScenePayload *targetPayload;
     ScenePayload *pointPayload;
 
-    gTimerTarget = gEventTimer->child;
-    targetPayload = &gTimerTarget->payload;
+    eventTimerTarget = gEventTimer->child;
+    targetPayload = &eventTimerTarget->payload;
     pointPayload = &gEventTimer->payload;
-    gTimerTarget = gEventTimer->child->child;
+    eventTimerTarget = gEventTimer->child->child;
     pointPayload->z -= 3.5;
-    transformEventTimerPoint(gEventTimer, gTimerTarget, (f32)pointPayload->x, (f32)pointPayload->y, (f32)pointPayload->z);
+    transformEventTimerPoint(gEventTimer, eventTimerTarget, (f32)pointPayload->x, (f32)pointPayload->y, (f32)pointPayload->z);
     if (gEventTimer->flags & 0x40) {
         targetPayload->flags ^= 1U << pointPayload->flag_index;
         gEventTimer->step = eventTimerFree;
@@ -49,7 +49,7 @@ void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
         u16 mask;
 
         eventTimerUpdateSprite(0);
-        mask = (u16)((~(u32)gTimerTarget->index) & 3U);
+        mask = (u16)((~(u32)eventTimerTarget->index) & 3U);
         recordEventTimerEntry(mask);
         return;
     }

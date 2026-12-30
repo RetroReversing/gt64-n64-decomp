@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8000BF00(M2C_UNK);                     /* extern */
-M2C_UNK func_8000BFE8();                            /* extern */
+M2C_UNK setTrackNodes(M2C_UNK);                     /* extern */
+M2C_UNK resetEventTimerCounters();                            /* extern */
 extern M2C_UNK **gEventTimer;
 extern M2C_UNK func_80004E38;
 
 void func_80004DF0(void) {
-    func_8000BFE8();
-    func_8000BF00(0);
+    resetEventTimerCounters();
+    setTrackNodes(0);
     addEventTimerRange(0x1000, 0x1FFF);
     *gEventTimer = &func_80004E38;
 }

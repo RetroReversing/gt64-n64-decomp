@@ -17,7 +17,7 @@ typedef struct MenuShortLabels1AB720 {
     u8 ids[4];
 } MenuShortLabels1AB720;
 
-extern MenuDrawLabel1AB720 gEventLabelTable[][3];
+extern MenuDrawLabel1AB720 gEventTimerLabels[][3];
 extern u16 gTextLanguage;
 extern u16 gEepromRevOn;
 extern u16 D_80162D78;
@@ -40,9 +40,9 @@ void queueTextDraw(s8 *, s32, s32, s16, s16);
         ? wideLabels.ids : shortLabels.ids;
     for (row = 0, labelIdPtr = labelIdList; row <= D_80162CE8; row++, labelIdPtr++, y += 0x18) {
         if (row == gEventMenuSel.selected) {
-            queueTextDraw(gEventLabelTable[*labelIdPtr][gTextLanguage].text, x, y - 0xC, 3, 6);
+            queueTextDraw(gEventTimerLabels[*labelIdPtr][gTextLanguage].text, x, y - 0xC, 3, 6);
         } else {
-            queueTextDraw(gEventLabelTable[*labelIdPtr][gTextLanguage].text, x, y - 0xC, 3, 9);
+            queueTextDraw(gEventTimerLabels[*labelIdPtr][gTextLanguage].text, x, y - 0xC, 3, 9);
         }
     }
 }

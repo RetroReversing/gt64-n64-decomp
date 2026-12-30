@@ -1,4 +1,4 @@
-extern s32 func_80001A6C(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 loadRomSegment(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void debugPrintf(void *, s32);
 extern s32 D_80066714[];
 extern s32 D_80066784[];
@@ -21,14 +21,14 @@ typedef struct { s32 w[12]; } Blk12;
     sp84 = *(Blk7 *)D_80066784;
     segmentIdx = segment;
     segment *= 4;
-    nextAddr = func_80001A6C(0, 0, spA0.w[segment], spA0.w[segment + 1] - spA0.w[segment], spA0.w[segment + 2], spA0.w[segment + 3] - spA0.w[segment + 2], 0, 0, sp84.w[segmentIdx]);
+    nextAddr = loadRomSegment(0, 0, spA0.w[segment], spA0.w[segment + 1] - spA0.w[segment], spA0.w[segment + 2], spA0.w[segment + 3] - spA0.w[segment + 2], 0, 0, sp84.w[segmentIdx]);
     if (&sp84.w[0] == &sp84.w[segmentIdx]) {
       Blk12 sp4C;
       s32 sp48;
           sp4C = *(Blk12 *)D_800667A0;
           sp48 = gTextLanguage * 4;
           debugPrintf(D_800AA3A0, nextAddr);
-          nextAddr = func_80001A6C(0, 0, sp4C.w[sp48], sp4C.w[sp48 + 1] - sp4C.w[sp48], sp4C.w[sp48 + 2], sp4C.w[sp48 + 3] - sp4C.w[sp48 + 2], 0, 0, nextAddr);
+          nextAddr = loadRomSegment(0, 0, sp4C.w[sp48], sp4C.w[sp48 + 1] - sp4C.w[sp48], sp4C.w[sp48 + 2], sp4C.w[sp48 + 3] - sp4C.w[sp48 + 2], 0, 0, nextAddr);
           debugPrintf(D_800AA3B0, nextAddr);
       }
     return nextAddr;

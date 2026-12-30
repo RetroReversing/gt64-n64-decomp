@@ -62,9 +62,9 @@ typedef struct {
 extern BackgroundOwner *gEventTimer;
 s16 eventBackgroundFrameY(f64);
 void guS2DInitBg(uObjBg *);
-void func_8000BF0C(void);
+void insertEventTimerEntry(void);
 
-/* Same background setup as setupEventBackground, then calls func_8000BF0C to refresh the display list. */ /* Fills gEventTimer's background sprite setup from its image descriptor (size, frame, palette, flip) and hands it to the 2D background init, or the scaled variant when the scale flag is set. */ void setupEventBackgroundWithRefresh(void) {
+/* Same background setup as setupEventBackground, then calls insertEventTimerEntry to refresh the display list. */ /* Fills gEventTimer's background sprite setup from its image descriptor (size, frame, palette, flip) and hands it to the 2D background init, or the scaled variant when the scale flag is set. */ void setupEventBackgroundWithRefresh(void) {
     s16 frameY;
 
     gEventTimer->setup90 = 0x30;
@@ -117,5 +117,5 @@ void func_8000BF0C(void);
     } else {
         guS2DInitBg(&gEventTimer->background);
     }
-    func_8000BF0C();
+    insertEventTimerEntry();
 }

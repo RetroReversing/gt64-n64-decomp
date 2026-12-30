@@ -5,9 +5,9 @@ typedef s32 M2C_UNK;
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #endif
 
-f32 func_80026324(s32, void *);
+f32 getNearbyActorSlotValue(s32, void *);
 s32 findNearbyEventTimer(void *);
-void func_80026870(void *, void *);
+void steerActorAlongTrack(void *, void *);
 extern f64 D_800AB0E0;
 extern void *gEventTimer;
 
@@ -31,7 +31,7 @@ extern void *gEventTimer;
                 if (M2C_FIELD(slot, s8 *, 4) < 0) {
                     nextValue = findNearbyEventTimer(slot);
                     if (nextValue != 0) {
-                        func_80026870(slot, (void *) nextValue);
+                        steerActorAlongTrack(slot, (void *) nextValue);
                         M2C_FIELD(slot, s8 *, 4) = 0;
                         M2C_FIELD(slot, s32 *, 0x80) = nextValue;
                     } else {
@@ -46,7 +46,7 @@ extern void *gEventTimer;
 block_10:
             if ((stateBits == 0) && (flags & 0x41)) {
                 if (!(M2C_FIELD(gEventTimer, u8 *, 0x119) & 0x20)) {
-                    sample = func_80026324(M2C_FIELD(slot, s32 *, 0x80), slot);
+                    sample = getNearbyActorSlotValue(M2C_FIELD(slot, s32 *, 0x80), slot);
                     if (sample != 0.0f) {
                         speed = M2C_FIELD(slot, f32 *, 0x70);
                         clampedSpeed = (f32) ((f64) speed * D_800AB0E0);

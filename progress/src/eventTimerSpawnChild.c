@@ -62,7 +62,7 @@ struct SceneObject {
 };
 
 extern SceneObject *gEventTimer;
-extern SceneObject *gTimerTarget;
+extern SceneObject *eventTimerTarget;
 extern const Offset D_80092DF0[6][2];
 extern f64 D_800AD4E8, D_800AD4F0, D_800AD4F8;
 
@@ -89,7 +89,7 @@ void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
     s16 scanned;
     u16 slot;
 
-    parentPayload = &gTimerTarget->payload;
+    parentPayload = &eventTimerTarget->payload;
     scanned = 0;
     slot = 3;
     do {
@@ -130,12 +130,12 @@ void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
     x = (f32)((f64)x + ((f64)(f32)remainder * D_800AD4F0 - 9.0));
     remainder = guRandom() % 1000;
     z = (f32)((f64)z + ((f64)(f32)remainder * D_800AD4F8 - 5.0));
-    gTimerTarget = gEventTimer->header.links.child->header.links.child;
+    eventTimerTarget = gEventTimer->header.links.child->header.links.child;
 
-    ownerPayload->owner.x = gTimerTarget->header.state.x;
-    ownerPayload->owner.y = gTimerTarget->header.state.y;
-    ownerPayload->owner.z = gTimerTarget->header.state.z;
-    transformEventTimerPoint(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
+    ownerPayload->owner.x = eventTimerTarget->header.state.x;
+    ownerPayload->owner.y = eventTimerTarget->header.state.y;
+    ownerPayload->owner.z = eventTimerTarget->header.state.z;
+    transformEventTimerPoint(&gEventTimer->header.state, &eventTimerTarget->header.state, x, y, z);
     initEventTimerSpawn(ownerPayload, mode, (f64)x, (f64)y, (f64)z, &parentPayload->child.block);
     gEventTimer->header.links.step = eventTimerFallStep;
 }

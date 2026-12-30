@@ -17,10 +17,10 @@ extern f32 m2c_fbits;
 #endif
 
 extern void *gEventTimer;
-extern M2C_UNK func_8000F4E8;
+extern M2C_UNK startEventTimerResetStep;
 
 void func_8000F4C0(void) {
     if (M2C_FIELD(gEventTimer, s16 *, 0x122) == -1) {
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8000F4E8;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &startEventTimerResetStep;
     }
 }

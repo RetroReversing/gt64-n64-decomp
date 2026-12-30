@@ -1,11 +1,11 @@
 typedef struct { s32 w[8]; } Blk32;
 extern Blk32 D_80066894;
 extern s16 gEventType;
-extern u16 D_800E8868;
+extern u16 gRankLookupResult;
 extern u16 D_800E886C;
 extern u16 D_800E886E;
 extern s16 D_800E892C;
-extern s32 D_800F1330;
+extern s32 eventTimerMsgQueue;
 extern s32 *gEventRecordBuf;
 extern s32 D_80162D88;
 extern void *gEventTimer;
@@ -23,13 +23,13 @@ void beginEventStage(void) {
 
     if ((gEventType == 2) || (gEventType == 3)) {
         sp20 = D_80066894;
-        D_800E886C = ((u16 *)&sp20)[D_800E8868 - 1];
+        D_800E886C = ((u16 *)&sp20)[gRankLookupResult - 1];
         if (D_800E886E == 0x1234) {
             D_800E886C += 6;
         }
         gEventRecordBuf = &D_80162D88;
         D_800E892C = 3;
-        osSendMesg(&D_800F1330, &D_800E892C, 1);
+        osSendMesg(&eventTimerMsgQueue, &D_800E892C, 1);
         *(void (**)(void))gEventTimer = func_80004408;
         return;
     }

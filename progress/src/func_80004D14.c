@@ -17,11 +17,11 @@ extern M2C_UNK **gEventTimer;
 extern s8 eventTimerSlideStep;
 extern s8 D_800E8836;
 extern M2C_UNK D_801B04A4;
-extern M2C_UNK func_80004D64;
+extern M2C_UNK finishEventSlideStep;
 
 void func_80004D14(void) {
     D_800E8836 = 0;
     eventTimerSlideStep = 0;
     eventTimerAdd(&D_801B04A4, 0x4000, 1);
-    *gEventTimer = &func_80004D64;
+    *gEventTimer = &finishEventSlideStep;
 }

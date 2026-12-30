@@ -6,11 +6,11 @@ s32 eventTimerFindSlot(void);
 s32 updateLapCounter(s32);
 void hudUpdateRaceTimeRow(s16);
 void drawLapTimeRows(s16);
-u32 func_80014EA8(s32);
+u32 recordEventRaceTime(s32);
 s32 updateEventCamera(void);
 void eventTimerSetSplit(s32, s32);
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern u16 D_8015FD72;
 extern u32 gEventRecordTimes[6];
 extern void func_800227E4(void);
@@ -19,7 +19,7 @@ extern void func_800227E4(void);
     s32 slot;
     u32 *elapsedPtr;
 
-    gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
     slot = eventTimerFindSlot();
     if (slot >= 0) {
         gEventRecordTimes[slot] = (s32) M2C_FIELD(gEventTimer, s32 *, 0x130) / 10;
@@ -33,7 +33,7 @@ extern void func_800227E4(void);
                 eventTimerAdd(func_800227E4, 0x1801U, 1);
             }
             gEventRecordTimes[2] = (u32) *elapsedPtr / 10U;
-            func_80014EA8(slot);
+            recordEventRaceTime(slot);
         }
     }
     hudUpdateRaceTimeRow((s16) (M2C_FIELD(gEventTimer, s16 *, 0x150) + 1));

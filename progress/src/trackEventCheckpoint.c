@@ -59,9 +59,9 @@ typedef struct {
     s16 unk158;
 } Rec_D_800DB5D4;
 extern f32 D_80162268[];
-extern Rec_D_80093850 gEventLabelTable[];
+extern Rec_D_80093850 gEventTimerLabels[];
 extern Rec_D_800DB5D0 *gEventTimer;
-extern Rec_D_800DB5D4 *gTimerTarget;
+extern Rec_D_800DB5D4 *eventTimerTarget;
 extern f64 D_800AADE8;
 extern f64 D_800AADF0;
 extern f64 D_800AADF8;
@@ -85,11 +85,11 @@ void trackEventCheckpoint(void) {
     s32 cursorFar;
     s16 prevCursorFar;
 
-    gTimerTarget = gEventTimer->unkC;
-    targetIdx = gTimerTarget->unk158;
-    gTimerTarget = gTimerTarget->unkC;
+    eventTimerTarget = gEventTimer->unkC;
+    targetIdx = eventTimerTarget->unk158;
+    eventTimerTarget = eventTimerTarget->unkC;
     relAngle = D_80162268[targetIdx];
-    relAngle = (f64) relAngle - ((f64) gTimerTarget->unk64 - 90.0);
+    relAngle = (f64) relAngle - ((f64) eventTimerTarget->unk64 - 90.0);
     if (D_800E886E == 0x1234) {
         relAngle += 180.0;
     }
@@ -162,7 +162,7 @@ void trackEventCheckpoint(void) {
             gEventTimer->unk12A = targetIdx;
         }
         if (gTimerCompletedMask & gEventTimer->unk22) {
-            queueDrawRecord(gEventLabelTable[gTextLanguage + 0x192].unk0, gEventLabelTable[gTextLanguage + 0x192].unk4, (s32) gEventTimer->unk48, 6, 4);
+            queueDrawRecord(gEventTimerLabels[gTextLanguage + 0x192].unk0, gEventTimerLabels[gTextLanguage + 0x192].unk4, (s32) gEventTimer->unk48, 6, 4);
             gEventTimer->unk1C -= gEventTimerStep;
             if (gEventTimer->unk1C <= 0) {
                 gEventTimer->unk1C = 0x2710;

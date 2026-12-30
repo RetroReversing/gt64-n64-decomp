@@ -22,7 +22,7 @@ typedef struct DrawState {
 } DrawState;
 
 extern SelectPair D_8008F320;
-extern DrawEntry gEventLabelTable[][3];
+extern DrawEntry gEventTimerLabels[][3];
 extern u16 gTextLanguage;
 typedef struct {
     void (*update)(void);
@@ -38,7 +38,7 @@ typedef struct {
     f32 y;
 } Rec_D_800DB5D4;
 extern Rec_D_800DB5D0 *gEventTimer;
-extern Rec_D_800DB5D4 *gTimerTarget;
+extern Rec_D_800DB5D4 *eventTimerTarget;
 
 void queueTextDraw(const char *, s32, s32, u16, s16);
 void eventTimerFree(void);
@@ -49,16 +49,16 @@ void updateEventLabelBlink(void) {
     s32 textY;
 
     labelPair = D_8008F320;
-    gTimerTarget = gEventTimer->child;
-    if ((f64) gTimerTarget->scale == 1.0) {
-        textY = (s32) (gTimerTarget->y + 80.0f);
+    eventTimerTarget = gEventTimer->child;
+    if ((f64) eventTimerTarget->scale == 1.0) {
+        textY = (s32) (eventTimerTarget->y + 80.0f);
     } else {
-        textY = (s32) (gTimerTarget->y + 64.0f);
+        textY = (s32) (eventTimerTarget->y + 64.0f);
     }
     gEventTimer->timer = (s32) ((u32) gEventTimer->timer - 1U);
     if (gEventTimer->timer < 0) {
         gEventTimer->update = eventTimerFree;
         return;
     }
-    queueTextDraw(gEventLabelTable[labelPair.bytes[(gEventTimer->timer >> 5) & 1]][gTextLanguage].label, gEventLabelTable[labelPair.bytes[(gEventTimer->timer >> 5) & 1]][gTextLanguage].x, textY, 6, 6);
+    queueTextDraw(gEventTimerLabels[labelPair.bytes[(gEventTimer->timer >> 5) & 1]][gTextLanguage].label, gEventTimerLabels[labelPair.bytes[(gEventTimer->timer >> 5) & 1]][gTextLanguage].x, textY, 6, 6);
 }

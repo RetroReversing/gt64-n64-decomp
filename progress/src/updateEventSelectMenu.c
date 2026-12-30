@@ -11,12 +11,12 @@ extern void (*gEventMenuNext)(void);
 
 void moveMenuCursor(void *, u8);
 s32 pollEventMenuInput(s32);
-void func_801A32A4(void);
-void func_801A3354(void);
-void func_801A359C(void);
-void func_801A364C(void);
-void func_801A3874(void);
-void func_801A3924(void);
+void eventTimerBeginInputMenu(void);
+void initEventSlideMenu(void);
+void enterEventTimerMenuConfirm(void);
+void enterEventTimerConfirmMenu(void);
+void openEventYesNoMenu(void);
+void openEventYesNoMenuSlide(void);
 void setupEventTimerEntry(void);
 void initEventTimerEntryWait(void);
 void func_801A6254(void);
@@ -34,16 +34,16 @@ void updateEventSelectMenu(void) {
         gEventTimer->menuParam15A = 0x41FF;
         switch (gEventMenuSel) {
         case 0:
-            gEventMenuNext = func_801A3354;
-            gEventTimer->callback = func_801A32A4;
+            gEventMenuNext = initEventSlideMenu;
+            gEventTimer->callback = eventTimerBeginInputMenu;
             break;
         case 1:
-            gEventMenuNext = func_801A364C;
-            gEventTimer->callback = func_801A359C;
+            gEventMenuNext = enterEventTimerConfirmMenu;
+            gEventTimer->callback = enterEventTimerMenuConfirm;
             break;
         case 2:
-            gEventMenuNext = func_801A3924;
-            gEventTimer->callback = func_801A3874;
+            gEventMenuNext = openEventYesNoMenuSlide;
+            gEventTimer->callback = openEventYesNoMenu;
             break;
         case 3:
             gEventTimer->callback = setupEventTimerEntry;

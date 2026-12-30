@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 void alClose(M2C_UNK *);
-void func_800079C4(void **); /* matched callee */
+void removeListNodeLocked(void **); /* matched callee */
 void func_80047CE0(s32); /* matched callee */
 void alSynStopVoice(M2C_UNK *, s32);             /* extern */
-M2C_UNK func_80007944(void **, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK pushListNodeLocked(void **, M2C_UNK *, M2C_UNK); /* extern */
 s32 queueAudioFrameTask(s32, s32);                        /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK **, M2C_UNK);    /* extern */
 extern u32 gAudioFrameCount;
 extern s32 D_800A8180;
-extern s8 D_8011A598;
+extern s8 gRomLoadLockCount;
 extern s32 gAudioNumVoices;
 extern s32 gAudioVoices;
 extern s16 D_8019C6D2;
@@ -47,14 +47,14 @@ extern void *gAudioChannels;
 
     done = 0;
     __repair_rows: {
-        func_80007944(queueBuf, &D_8019C8A0, 0);
+        pushListNodeLocked(queueBuf, &D_8019C8A0, 0);
         osRecvMesg(&D_8019C8A0, &msg, 1);
-        func_800079C4(queueBuf);
+        removeListNodeLocked(queueBuf);
         msgType = M2C_FIELD(msg, s16 *, 0);
         if (msgType != 0xA) {
             if (msgType != 0x60) {
                 if (msgType == 0x63) {
-                    if ((D_8011A598 > 0) && (D_8019C6D2 == 0)) {
+                    if ((gRomLoadLockCount > 0) && (D_8019C6D2 == 0)) {
                         D_8019C6D2 = 1;
                         channel = gAudioChannels;
                         voiceIdx = 0;

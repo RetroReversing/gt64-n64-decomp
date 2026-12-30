@@ -17,7 +17,7 @@ extern s16 D_801CB420;
 
 s32 checkRecordChecksum(MenuRecord *);
 void setupEventTimerHandlers(void);
-void func_801B3224(void);
+void postEventTimerRequest(void);
 
 void func_801B34B8(void) {
     MenuState *state;
@@ -40,6 +40,6 @@ void func_801B34B8(void) {
         state->update = setupEventTimerHandlers;
     } else if (mode < 0) {
         state = gEventTimer;
-        state->update = func_801B3224;
+        state->update = postEventTimerRequest;
     }
 }

@@ -89,7 +89,7 @@ s32 func_8003E610(Vertex2D *verts, CollisionPolyFull *poly, CollisionQuery *quer
                 outX = query->outX;
                 outZ = query->outZ;
                 denom = dx * qdz - dz * qdx;
-                if (dz * qdx != dx * qdz) {
+                if (dx * qdz != dz * qdx) {
                     f64 rx = v0x - outX;
                     f64 rz = v0z - outZ;
                     t = (rz * qdx - rx * qdz) / denom;

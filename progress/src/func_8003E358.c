@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 extern s16 gTextLanguage;
 extern M2C_UNK **gEventTimer;
 extern M2C_UNK *D_801653A4;
-extern M2C_UNK func_800028CC;
+extern M2C_UNK startEventTimerEnterSequence;
 
 void func_8003E358(void) {
-    D_801653A4 = &func_800028CC;
+    D_801653A4 = &startEventTimerEnterSequence;
     gTextLanguage = 0;
     *gEventTimer = D_801653A4;
 }

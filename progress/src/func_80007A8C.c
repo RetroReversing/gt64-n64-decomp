@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK **gEventTimer;
-extern s8 D_8011A598;
+extern s8 gRomLoadLockCount;
 extern M2C_UNK eventTimerFree;
 
 void func_80007A8C(void) {
-    D_8011A598 += 2;
+    gRomLoadLockCount += 2;
     *gEventTimer = &eventTimerFree;
 }

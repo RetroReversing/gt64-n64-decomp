@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D104(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK requestScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK resetSfxState();                            /* extern */
 extern void *gEventTimer;
 extern s8 D_800E8836;
 extern u16 padButtonsPressed;
-extern M2C_UNK func_80010910;
+extern M2C_UNK stepEventTimerFadeOut;
 
 /* Per-frame event countdown: the start button toggles a 5000-tick timer (stored at +0x120), which counts down each frame; when it runs out or the stop flag is set, it clears the sfx and hands the timer to the next state. */ void updateEventCountdown(void) {
     s32 countdown;
@@ -42,8 +42,8 @@ extern M2C_UNK func_80010910;
     }
     if ((D_800E8836 == -1) || (M2C_FIELD(gEventTimer, s32 *, 0x120) < 0)) {
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0xFF;
-        func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
+        requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
         resetSfxState();
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80010910;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &stepEventTimerFadeOut;
     }
 }

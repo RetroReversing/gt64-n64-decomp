@@ -4,20 +4,20 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern s32 * gEventTimer;
-void func_801BD464(void);
-void func_801AD07C(void);
-void func_801BD3A4(void);
-void func_801BA060(void);
-void func_801B9C4C(void);
+void beginEventFinishScreen(void);
+void setupEventTimerLabelPlain(void);
+void setupRankingTimerLabel(void);
+void setRankingTimerMode(void);
+void waitRankingFadeDone(void);
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-void initRankingScreen(void) {
-    eventTimerAdd(&func_801BD464, 0x4001, 1);
-    eventTimerAdd(&func_801AD07C, 0x4002, 1);
-    eventTimerAdd(&func_801BD3A4, 0x4800, 1);
-    eventTimerAdd(&func_801BA060, 0x4810, 1);
+/* Sets up the ranking screen: queues the finish-screen timer events, starts the fade, and leaves the timer waiting for that fade. */ void initRankingScreen(void) {
+    eventTimerAdd(&beginEventFinishScreen, 0x4001, 1);
+    eventTimerAdd(&setupEventTimerLabelPlain, 0x4002, 1);
+    eventTimerAdd(&setupRankingTimerLabel, 0x4800, 1);
+    eventTimerAdd(&setRankingTimerMode, 0x4810, 1);
     startEventFade(0xFF, 0xFF, 0xFF, 0x10);
-    *gEventTimer = &func_801B9C4C;
+    *gEventTimer = &waitRankingFadeDone;
 }

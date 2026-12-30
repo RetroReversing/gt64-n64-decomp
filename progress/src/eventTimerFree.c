@@ -24,18 +24,18 @@ extern u16 D_800E87E0;
 extern void *D_800E87FC;
 extern void *D_800E8800;
 
-void eventTimerFree(void) {
-    void *temp_a0;
-    void *temp_v0;
+/* Unlinks the current event timer from the active list and returns its slot to the free pool. */ void eventTimerFree(void) {
+    void *prevTimer;
+    void *nextTimer;
 
-    temp_v0 = M2C_FIELD(gEventTimer, M2C_UNK **, 8);
-    temp_a0 = M2C_FIELD(gEventTimer, M2C_UNK **, 4);
-    M2C_FIELD(temp_a0, M2C_UNK **, 8) = temp_v0;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = temp_a0;
+    nextTimer = M2C_FIELD(gEventTimer, M2C_UNK **, 8);
+    prevTimer = M2C_FIELD(gEventTimer, M2C_UNK **, 4);
+    M2C_FIELD(prevTimer, M2C_UNK **, 8) = nextTimer;
+    M2C_FIELD(nextTimer, M2C_UNK **, 4) = prevTimer;
     *D_800E87DC = gEventTimer;
     D_800E87DC += 1;
-    D_800E8800 = temp_v0;
-    D_800E87FC = temp_a0;
+    D_800E8800 = nextTimer;
+    D_800E87FC = prevTimer;
     if ((u32) &D_800E87D4 < (u32) D_800E87DC) {
         D_800E87DC = &gEventTimerPool;
     }

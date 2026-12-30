@@ -42,7 +42,7 @@ extern Entry gTimerPathEntries[];
 void func_80026DEC(Entry *, s32);
 void *getActorSlot(s16);
 void applyEventTimerMode(void *, s32);
-void func_80035CD4(void *);
+void applyEventRecordStage(void *);
 void func_8002D7B4(void);
 
 /* Starts the demo car on its track path entry, places its actor at the timer position, and moves the timer to the next state. */ void startDemoCarPath(void) {
@@ -66,6 +66,6 @@ void func_8002D7B4(void);
     gEventTimer->flags |= 0x80;
     applyEventTimerMode(group, 0x20000004);
     group->position = gEventTimer->position;
-    func_80035CD4(group);
+    applyEventRecordStage(group);
     gEventTimer->next = func_8002D7B4;
 }

@@ -12,7 +12,7 @@ typedef struct {
 } Rec_D_800DB5D4;
 extern u8 D_80160920[][2];
 extern Rec_D_800DB5D0 *gEventTimer;
-extern Rec_D_800DB5D4 *gTimerTarget;
+extern Rec_D_800DB5D4 *eventTimerTarget;
 extern u16 *D_80160918;
 extern u16 D_800E886E;
 
@@ -30,7 +30,7 @@ s32 eventTimerFindSlot(void) {
                 if (D_800E886E != 0x1234) {
                     var_t0 = D_80160918[i] - 1;
                 }
-                if (var_t0 == gEventTimer->unk158 && D_80160918[i] == gTimerTarget->unk16A) {
+                if (var_t0 == gEventTimer->unk158 && D_80160918[i] == eventTimerTarget->unk16A) {
                     D_80160920[row][i] = cur;
                     return i;
                 }

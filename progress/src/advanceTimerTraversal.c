@@ -32,7 +32,7 @@ extern TimerPathEntry gTimerPathEntries[];
 
 void func_80026DEC(TimerPathEntry *, s32);
 s32 func_800276E4(TimerPathEntry *);
-void func_8002A59C(void *);
+void startEventTimerActor(void *);
 s32 gameRandom(void);
 void initEventTimerActor(u8, f32);
 
@@ -84,5 +84,5 @@ void advanceTimerTraversal(void) {
         }
         gEventTimer->nextUpdate = gEventTimer->resumeUpdate;
     }
-    func_8002A59C(entry);
+    startEventTimerActor(entry);
 }

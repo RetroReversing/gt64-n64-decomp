@@ -2,7 +2,7 @@ extern u16 gTextLanguage;
 extern s8 eventTimerPhase;
 extern u8 *gEventTimer;
 extern u16 padButtonsPressed[];
-void func_8000D104(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void requestScreenFade(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_800431F4(void);
 s16 sfxStart(s16, s16, s16);
 void resetSfxState(void);
@@ -70,7 +70,7 @@ void func_80025240(void);
             M2C_FIELD(gEventTimer, void (**)(void), 0) = eventTimerFree;
         } else {
             resetSfxState();
-            func_8000D104(0xFF, 0xFF, 0xFF, 0x10);
+            requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
             M2C_FIELD(gEventTimer, void (**)(void), 0) = func_80025240;
         }
     }

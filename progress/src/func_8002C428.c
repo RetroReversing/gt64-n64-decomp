@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002BD54();                            /* extern */
+M2C_UNK eventTimerSetRandomGap();                            /* extern */
 extern void *gEventTimer;
 
 void func_8002C428(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x122) = 0x5500;
-    func_8002BD54();
+    eventTimerSetRandomGap();
 }

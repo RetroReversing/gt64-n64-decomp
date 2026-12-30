@@ -21,7 +21,7 @@ typedef struct LabelOwner {
 extern LabelOwner *gEventTimer;
 extern u32 hudOptionFlags;
 extern u16 gTextLanguage;
-extern const LocalizedText gEventLabelTable[][3];
+extern const LocalizedText gEventTimerLabels[][3];
 extern LabelSlot gEventTimerTexts[32];
 extern s16 D_8015FD48;
 extern s16 D_8015FD4A;
@@ -58,18 +58,18 @@ void queueTextDraw(const char *, s32, s32, u16, s16);
         break;
     }
     if (gEventTimer->label == D_8015FD48) {
-        queueTextDraw(gEventLabelTable[61][gTextLanguage].text,
-                      (s32)((f64)gEventLabelTable[61][gTextLanguage].x + gEventTimer->x),
+        queueTextDraw(gEventTimerLabels[61][gTextLanguage].text,
+                      (s32)((f64)gEventTimerLabels[61][gTextLanguage].x + gEventTimer->x),
                       (s32)(gEventTimer->y - 10.0),
                       0, (s16)color);
     } else if (gEventTimer->label == D_8015FD4A) {
-        queueTextDraw(gEventLabelTable[62][gTextLanguage].text,
-                      (s32)((f64)gEventLabelTable[62][gTextLanguage].x + gEventTimer->x),
+        queueTextDraw(gEventTimerLabels[62][gTextLanguage].text,
+                      (s32)((f64)gEventTimerLabels[62][gTextLanguage].x + gEventTimer->x),
                       (s32)(gEventTimer->y - 10.0),
                       0, (s16)color);
     } else if (gEventTimer->label == D_8015FD4C) {
-        queueTextDraw(gEventLabelTable[63][gTextLanguage].text,
-                      (s32)((f64)gEventLabelTable[63][gTextLanguage].x + gEventTimer->x),
+        queueTextDraw(gEventTimerLabels[63][gTextLanguage].text,
+                      (s32)((f64)gEventTimerLabels[63][gTextLanguage].x + gEventTimer->x),
                       (s32)(gEventTimer->y - 10.0),
                       0, (s16)color);
     }

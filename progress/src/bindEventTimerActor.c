@@ -1,7 +1,7 @@
 typedef void (*StateFunc)(void);
 
 extern u8 *gEventTimer;
-extern u8 *gTimerTarget;
+extern u8 *eventTimerTarget;
 extern s16 gEventType;
 extern char gRumbleStatus[];
 extern s16 eventTimerSlotMap[];
@@ -16,15 +16,15 @@ void bindEventTimerActor(void) {
     u16 targetIndex;
     void *actor;
 
-    gTimerTarget = *(u8 **)(gEventTimer + 0xC);
-    targetIndex = *(u16 *)(gTimerTarget + 0x22);
+    eventTimerTarget = *(u8 **)(gEventTimer + 0xC);
+    targetIndex = *(u16 *)(eventTimerTarget + 0x22);
     if ((s32)targetIndex >= 5 || gEventType == 8 || gEventType == 9 || gEventType == 0xA) {
         *(StateFunc *)gEventTimer = eventTimerFree;
         return;
     }
     *(s16 *)(gEventTimer + 0x22) = eventTimerSlotMap[targetIndex];
     slotPtr = (void **)(gEventTimer + 0x120);
-    actor = getActorSlot(*(s16 *)(gTimerTarget + 0x22));
+    actor = getActorSlot(*(s16 *)(eventTimerTarget + 0x22));
     *slotPtr = actor;
     *(s32 *)((u8 *)slotPtr + 4) = *(s32 *)((u8 *)actor + 0x3E8) + 0x18;
     gRumbleStatus[(u16)*(s16 *)(gEventTimer + 0x22) * 0x18] &= 0xFFF0;

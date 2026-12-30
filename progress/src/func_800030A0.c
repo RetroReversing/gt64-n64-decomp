@@ -17,11 +17,11 @@ M2C_UNK loadEventSegment(M2C_UNK);                     /* extern */
 extern M2C_UNK **gEventTimer;
 extern s8 eventTimerSlideStep;
 extern M2C_UNK func_800030F0;
-extern M2C_UNK func_80006C30;
+extern M2C_UNK startEventTimerEnterFade;
 
 void func_800030A0(void) {
     loadEventSegment(2);
     eventTimerSlideStep = 0;
-    eventTimerAdd(&func_80006C30, 0x10, 0);
+    eventTimerAdd(&startEventTimerEnterFade, 0x10, 0);
     *gEventTimer = &func_800030F0;
 }

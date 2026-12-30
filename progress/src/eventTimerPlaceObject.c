@@ -23,23 +23,23 @@ extern s32 D_800E8830;
 extern s16 D_8015FC3A;
 
 u32 guRandom(void);
-s32 func_80029BBC(RaceObject29F8C *);
+s32 eventTrackObjectAdvance(RaceObject29F8C *);
 void *getActorSlot(s16);
 void updateEventTimerControl(void *, void **);
-void func_8002A0CC(void);
+void updateEventPathApproach(void);
 
 /* Places the timer's path object: when its check passes, it resets the object and gives the timer a random delay from the difficulty table, then refreshes the object's actor slot. */ void eventTimerPlaceObject(void) {
     RaceObject29F8C *pathObject;
 
     pathObject = (RaceObject29F8C *)(gEventTimer->objectId * 0xA8 - 0xA8 + gTimerPathEntries);
-    if (func_80029BBC(pathObject) != 0) {
+    if (eventTrackObjectAdvance(pathObject) != 0) {
         RaceLimits29F8C difficultyTimes;
 
         difficultyTimes = D_80091BF8;
         pathObject->value54 = 0.0f;
         pathObject->value14 = (s32)((f64)difficultyTimes.value[D_8015FC3A]
             + (f64)(s32)((guRandom() + (u32)D_800E8830) & 0xF) * 5000.0);
-        gEventTimer->update = func_8002A0CC;
+        gEventTimer->update = updateEventPathApproach;
     }
     updateEventTimerControl(pathObject, getActorSlot((s16)gEventTimer->objectId));
 }

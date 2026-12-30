@@ -21,7 +21,7 @@ extern u8 *gEventTimer;
 extern u16 D_800E8884;
 extern s32 gControllerPakFileInfo;
 extern s32 hudOptionFlags;
-extern char D_800F1330[];
+extern char eventTimerMsgQueue[];
 extern u16 padButtonsPressed[];
 void eventTimerDrawResultList(s16);
 void queueDrawRecord(s32, s32, s32, u16, s16);
@@ -29,7 +29,7 @@ M2C_UNK osSendMesg(s8 *, u8 *, M2C_UNK);            /* extern */
 extern M2C_UNK D_800941B0;
 extern M2C_UNK D_800941C8;
 void updateEventMenuSelection(void);
-void func_80007304(void);
+void updateEventResultDisplay(void);
 
 /* Per-frame event menu: draws the two menu labels (highlighted while the option is active), then moves to the menu selection state on the start button or sends the confirm message on A. */ void eventTimerMenuTick(void) {
     s32 highlightFlag;
@@ -56,7 +56,7 @@ void func_80007304(void);
         menuOffset = M2C_FIELD(menuState, s16 *, 0x26) << 5;
         M2C_FIELD(menuState, M2C_UNK **, 0x20) = (void *) (menuOffset + (s8 *)&gControllerPakFileInfo);
         M2C_FIELD(menuState, s16 *, 0) = 0xC;
-        osSendMesg((s8 *)D_800F1330, menuState, 1);
-        *(void (**)(void))gEventTimer = func_80007304;
+        osSendMesg((s8 *)eventTimerMsgQueue, menuState, 1);
+        *(void (**)(void))gEventTimer = updateEventResultDisplay;
     }
 }

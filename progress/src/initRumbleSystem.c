@@ -78,9 +78,9 @@ extern s32 rumblePakResult[];
 extern OSPfs gRumblePaks[];
 typedef struct { u8 flags; u8 pad[0x17]; } RumbleStatus;
 extern RumbleStatus gRumbleStatus[];
-extern u8 rumbleSlotState[];
+extern u8 gRumbleSlotCount[];
 extern u8 rumbleQueueMsgs[];
-extern u8 rumbleReqBuf[];
+extern u8 gRumbleReqBuf[];
 extern s32 D_8019C588;
 extern s32 rumblePfsQueue;
 s32 setRumbleMotor(s32 arg0, s32 arg1);
@@ -102,10 +102,10 @@ typedef struct { u16 type; u8 status; u8 err; } CS;
     rumblePfsQueue = arg0;
     D_8019C588 = 0;
     osCreateMesgQueue(&gRumbleMsgQueue, (s32) rumbleQueueMsgs, 6);
-    osCreateThread(&rumbleThreadObj, 0x22, &rumbleThread, 0, rumbleReqBuf, arg3);
+    osCreateThread(&rumbleThreadObj, 0x22, &rumbleThread, 0, gRumbleReqBuf, arg3);
     osStartThread(&rumbleThreadObj);
     for (i = 0; i < 4; i++) {
-        rumbleSlotState[i] = 0;
+        gRumbleSlotCount[i] = 0;
         gRumbleStatus[i].flags &= 0xFFF0;
         rumblePakResult[i] = 1;
         if (((arg1 >> i) & 1) && (((arg2[i].type & 4) != 0)) && (arg2[i].status & 1) && ((temp_v0 = osPfsInitPak((OSMesgQueue *) arg0, &gRumblePaks[i], i), rumblePakResult[i] = temp_v0, (temp_v0 == 0xA)) || (temp_v0 == 0xB)) && ((motorRet = osMotorInit(arg0, &gRumblePaks[i], i)) == 0)) {

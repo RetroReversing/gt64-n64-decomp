@@ -9,7 +9,7 @@ void eventTimerSetupViewControl1(void);
 void updateEventActor(void);
 extern u8 *gEventTimer;
 extern char gEventTimerControllerRows[];
-extern char D_8015FDC8[];
+extern char eventTimerRecords[];
 extern void *gEventTimers;
 extern char D_800AA728[];
 
@@ -21,7 +21,7 @@ void eventTimerInitView(void)
     *(s16 *)(gEventTimer + 0x22) = 1;
     sprintf(gEventTimer + 0x26, D_800AA728);
     eventTimerAdd(&eventTimerSetupViewControl1, (*(s32 *)(gEventTimer + 0x10) & 0xF) + 0x10E0, 1);
-    *(Blk *)D_8015FDC8 = *(Blk *)gEventTimerControllerRows;
+    *(Blk *)eventTimerRecords = *(Blk *)gEventTimerControllerRows;
     gEventTimers = gEventTimer;
     func_8003DCA8();
     func_8002C998(0);

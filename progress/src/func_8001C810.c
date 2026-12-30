@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK drawEventStatusHud();                            /* extern */
 M2C_UNK func_8001C4A4();                            /* extern */
 extern void *gEventTimer;
-extern s32 gTimerTarget;
+extern s32 eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern M2C_UNK eventTimerUpdateLap;
 
 void func_8001C810(void) {
-    gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
     if (gTimerCompletedMask != 0) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerUpdateLap;
     }

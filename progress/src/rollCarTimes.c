@@ -4,7 +4,7 @@ typedef struct { f32 v[16]; } Tbl801C16D4;
 extern Tbl801C16D4 D_801C16D4;
 extern Tbl801C16D4 D_801C1714;
 extern s32 D_801C1670[];
-extern u16 D_800E8868;
+extern u16 gRankLookupResult;
 extern s32 carTimes[];
 extern u16 gEventSlotIds[];
 extern s16 D_8015FC3A;
@@ -25,7 +25,7 @@ void rollCarTimes(void) {
     s32 base;
 
     for (i = 1; i < 8; i++) {
-        base = D_801C1670[D_800E8868];
+        base = D_801C1670[gRankLookupResult];
 
         roll = guRandom() + D_800E8830;
         if (gEventPhase != 7) {

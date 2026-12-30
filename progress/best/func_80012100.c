@@ -39,22 +39,22 @@ typedef struct {
     u8 id;
     s32 ptr;
 } Ctl;
-extern s16 eventTimerCameraConfig[];
+extern s16 gEventTimerCameraConfig[];
 extern State *gEventTimer;
 extern s8 D_800E8837;
 extern s16 gEventType;
-extern u16 D_800E8868;
+extern u16 gRankLookupResult;
 extern u16 D_800E886E;
 extern s16 carRanks[8];
 extern s16 D_8015FD18;
 extern u16 gEventTimerFlags;
 extern u8 hudDisplayFlags;
-extern s16 D_80160852;
-void func_80025E44(s32 arg0);
+extern s16 repControlState;
+void selectEventTrackPath(s32 arg0);
 s32 eventTimerStartMusic(s16 arg0);
 M2C_UNK eventTimerAdd(); /* extern */
 void eventTimerSetPhaseList(s32);               /* extern */
-u32 func_80025530();                                /* extern */
+u32 loadTrackSegments();                                /* extern */
 M2C_UNK eventTimerLoadAssetSet(M2C_UNK);                     /* extern */
 M2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008E8F0;
@@ -71,7 +71,7 @@ extern M2C_UNK gPadInputMode;
 extern s16 gTimerCompletedMask;
 extern s16 gLeaderSlot;
 extern s16 gRaceFinishLatch;
-extern s16 D_8015FC3C;
+extern s16 gRaceEndLatch;
 extern s32 carTimes[8];
 extern s16 D_8015FC78[];
 extern s16 gBestLapSlot;
@@ -101,11 +101,11 @@ extern M2C_UNK initEventViewMachine;
 extern M2C_UNK initReplayMachine1;
 extern M2C_UNK initReplayMachineTimer;
 extern M2C_UNK initReplayMachine2;
-extern M2C_UNK func_8001E864;
+extern M2C_UNK initRepControlTimer;
 extern M2C_UNK func_800230AC;
 extern M2C_UNK func_800244E8;
-extern M2C_UNK func_80029474;
-extern M2C_UNK func_8002CE50;
+extern M2C_UNK checkEventTimerCollisions;
+extern M2C_UNK initRivalPathTimer;
 extern M2C_UNK func_8002CEC4;
 extern M2C_UNK func_8002CF18;
 extern M2C_UNK func_8002CF6C;
@@ -128,7 +128,7 @@ void func_80012100(void) {
     M2C_FIELD(&gPadInputMode, s16 *, 0) = 0;
     M2C_FIELD(&gPadInputMode, s16 *, 2) = 0;
     gRaceFinishLatch = 0;
-    D_8015FC3C = 0;
+    gRaceEndLatch = 0;
     gBestLapSlot = 0;
     gBestLapTime = 0x07FFFFFF;
     if (gEventType < 8) {
@@ -140,15 +140,15 @@ void func_80012100(void) {
 
 
     {
-        s32 n = D_800E8868;
+        s32 n = gRankLookupResult;
         gRaceStage = 0;
         D_8015FD62 = 0;
         eventTimerSetPhaseList((n - 1) >> 1);
     }
     if (D_800E886E != 0x1234) {
-        D_80160918 = *(M2C_UNK *)((s8 *)&D_8008EBB4 + (D_800E8868 * 4));
+        D_80160918 = *(M2C_UNK *)((s8 *)&D_8008EBB4 + (gRankLookupResult * 4));
     } else {
-        D_80160918 = *(M2C_UNK *)((s8 *)&D_8008EBEC + (D_800E8868 * 4));
+        D_80160918 = *(M2C_UNK *)((s8 *)&D_8008EBEC + (gRankLookupResult * 4));
     }
     {
         s32 i, j;
@@ -170,18 +170,21 @@ void func_80012100(void) {
             s32 *pc48 = carTimes;
             s16 *pc68 = carRanks;
             do {
-                *p8e0++ = 0;
-                *pc48++ = 0;
-                *pc68++ = -1;
+                p8e0++;
+                pc48++;
+                pc68++;
+                p8e0[-1] = 0;
+                pc48[-1] = 0;
+                pc68[-1] = -1;
             } while (pc68 < D_8015FC78);
         }
     }
     M2C_FIELD(&D_8015FD18, s16 *, 0) = 0;
     M2C_FIELD(&D_8015FD18, s16 *, 2) = 0;
-    func_80025E44(D_800E8868 - 1);
+    selectEventTrackPath(gRankLookupResult - 1);
     gLeaderSlot = 0;
-    sp18 = func_80025530();
-    D_80160852 = 0;
+    sp18 = loadTrackSegments();
+    repControlState = 0;
     {
         s32 i;
         {
@@ -207,7 +210,7 @@ void func_80012100(void) {
         gLapModeForward = 1;
         gLapModeReverse = 2;
     }
-    *eventTimerCameraConfig = 1;
+    *gEventTimerCameraConfig = 1;
     D_800E8838 = 0;
     switch (gEventType) {
     case 1:
@@ -227,7 +230,7 @@ void func_80012100(void) {
             eventTimerAdd(&func_8002D068, 0x1016, 1);
             eventTimerAdd(&func_8002D0BC, 0x1017, 1);
             D_801608D8 = 8;
-            eventTimerAdd(&func_80029474, 0x101E, 1);
+            eventTimerAdd(&checkEventTimerCollisions, 0x101E, 1);
             eventTimerAdd(&updateEventTimers, 0x101F, 1);
             eventTimerAdd(&func_800230AC, 0x1100, 1);
         }
@@ -254,7 +257,7 @@ void func_80012100(void) {
     case 5:
         eventTimerAdd(&updateEventTimerPhase, 0x1001, 0);
         eventTimerAdd(&setupMachineEventTimer, 0x1010, 1);
-        eventTimerAdd(&func_8002CE50, 0x1011, 1);
+        eventTimerAdd(&initRivalPathTimer, 0x1011, 1);
         D_800E8838 = 1;
         gEventTimer->pad2[0xFC] |= 1;
         D_801608D8 = 2;
@@ -312,7 +315,7 @@ void func_80012100(void) {
         M2C_FIELD(&D_8008E8F0, s16 *, 0x58) = 8;
         M2C_FIELD(&D_8008E8F0, s16 *, 0x5A) = 8;
         M2C_FIELD(&D_8008E8F0, s16 *, 0x5C) = 6;
-        eventTimerAdd(&func_8001E864, 0x1200, 1, 8);
+        eventTimerAdd(&initRepControlTimer, 0x1200, 1);
         break;
     case 10:
         D_800E8837 = 1;
@@ -320,7 +323,7 @@ void func_80012100(void) {
         eventTimerStartMusic(1);
         eventTimerAdd(&updateEventTimerPhase, 0x1001, 0);
         eventTimerAdd(&initReplayMachine1, 0x1010, 1);
-        eventTimerAdd(&func_8002CE50, 0x1011, 1);
+        eventTimerAdd(&initRivalPathTimer, 0x1011, 1);
         D_800E8838 = 1;
         gEventTimer->pad2[0xFC] |= 1;
         D_801608D8 = 2;

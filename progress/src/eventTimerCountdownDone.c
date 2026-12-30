@@ -20,14 +20,14 @@ M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 s32 updateLapCounter(M2C_UNK);                         /* extern */
 M2C_UNK updateEventCamera();                            /* extern */
 extern void *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern s32 gEventCountdown;
 extern M2C_UNK func_800227E4;
 
-s32 eventTimerCountdownDone(void) {
-    gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
+/* Checks whether the event countdown has finished: updates the camera and lap counter, queues the finish event, and returns 1 once the countdown reaches zero. */ s32 eventTimerCountdownDone(void) {
+    eventTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
     updateEventCamera();
-    M2C_FIELD(gEventTimer, u16 *, 0x15A) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
+    M2C_FIELD(gEventTimer, u16 *, 0x15A) = (u16) M2C_FIELD(eventTimerTarget, u16 *, 0x16A);
     if (updateLapCounter(1) >= 0) {
         eventTimerAdd(&func_800227E4, 0x1801, 1);
         if (gEventCountdown <= 0) {

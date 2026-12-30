@@ -16,7 +16,7 @@ typedef struct CameraView {
 typedef struct SceneState {
     SceneCallback update;
     u8 padding4[8];
-    struct SceneState *gTimerTarget;
+    struct SceneState *eventTimerTarget;
     u8 padding10[0x30];
     f64 x;
     f64 y;
@@ -38,7 +38,7 @@ typedef struct SceneState {
 } SceneState;
 
 extern SceneState *gEventTimer;
-extern SceneState *gTimerTarget;
+extern SceneState *eventTimerTarget;
 extern const s16 *D_8008F144[];
 extern const s8 *D_8008F164[];
 extern s8 D_800E8836;
@@ -47,10 +47,10 @@ extern f64 D_800AAD78;
 extern f64 D_800AAD80;
 
 void *eventTimerAdd(SceneCallback, u32, s32);
-void func_8001FEC4(void);
-void func_8001FFF0(void);
-void func_8001FE34(void);
-void func_8001E7A4(SceneState *);
+void startEventTimerLabelPhase(void);
+void setupEventTimerTargetSeeded(void);
+void refreshEventTimerCameraView(void);
+void updateEventTimerCameraTrack(SceneState *);
 CameraView *buildCameraOutput(CameraConfig *);
 void *findTargetTrackEntry(void);
 
@@ -64,35 +64,35 @@ void func_8001FC68(void) {
     s8 event;
 
     owner = gEventTimer;
-    gTimerTarget = owner->gTimerTarget;
+    eventTimerTarget = owner->eventTimerTarget;
     mode_table = D_8008F144[D_800E8872];
     event_table = D_8008F164[D_800E8872];
     index = owner->sequence;
-    if (gTimerTarget->mode == mode_table[index]) {
+    if (eventTimerTarget->mode == mode_table[index]) {
         owner->sequence = index + 1;
         event = event_table[index];
         config = owner->config;
         if (event >= 0) {
             if (event > 0) {
-                config->x = gTimerTarget->x;
-                config->z = gTimerTarget->z;
-                config->y = gTimerTarget->y;
+                config->x = eventTimerTarget->x;
+                config->z = eventTimerTarget->z;
+                config->y = eventTimerTarget->y;
             }
-            eventTimerAdd(func_8001FEC4, 0xF000, 1);
-            eventTimerAdd(func_8001FFF0, 0xF001, 1);
+            eventTimerAdd(startEventTimerLabelPhase, 0xF000, 1);
+            eventTimerAdd(setupEventTimerTargetSeeded, 0xF001, 1);
         } else {
             D_800E8836 = -1;
-            gEventTimer->update = func_8001FE34;
+            gEventTimer->update = refreshEventTimerCameraView;
         }
         view = buildCameraOutput(config);
         gEventTimer->heading = (f32)((f64)view->heading + D_800AAD78);
         gEventTimer->elevation = (f32)(360.0 - (f64)view->elevation);
     } else {
-        func_8001E7A4(gTimerTarget);
+        updateEventTimerCameraTrack(eventTimerTarget);
     }
-    gTimerTarget->render_info = findTargetTrackEntry();
-    gTimerTarget->published_heading = gEventTimer->heading;
-    gTimerTarget->published_elevation = gEventTimer->elevation;
+    eventTimerTarget->render_info = findTargetTrackEntry();
+    eventTimerTarget->published_heading = gEventTimer->heading;
+    eventTimerTarget->published_elevation = gEventTimer->elevation;
 }
 
 

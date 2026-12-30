@@ -21,11 +21,11 @@ extern f32 m2c_fbits;
 M2C_UNK osSendMesg(M2C_UNK, void *, M2C_UNK);       /* extern */
 
 extern char gEventRecordTable[];
-extern char D_800F1330[];
+extern char eventTimerMsgQueue[];
 extern char func_801B4164[];
-extern char func_801B2F94[];
-extern char func_801B3EF4[];
-extern char func_801B4064[];
+extern char beginEventTimerFade[];
+extern char sendEventTimerDataRequest[];
+extern char requestEventTimerSelect[];
 extern int gEventTimer;
 void func_801B3F60(int arg2, u8 *arg0, s32 **arg3) {
     s16 temp_v1;
@@ -39,28 +39,28 @@ void func_801B3F60(int arg2, u8 *arg0, s32 **arg3) {
         M2C_FIELD(arg0, s16 *, 0x0) = 0xF;
         M2C_FIELD(temp_a1, s32 *, 0x14) = 0;
         M2C_FIELD(temp_a1, s32 *, 0x18) = 0x200;
-        osSendMesg(&D_800F1330, temp_a1, 1);
+        osSendMesg(&eventTimerMsgQueue, temp_a1, 1);
 *(int *) ((char *) gEventTimer + 0x0) = &func_801B4164;
         return;
     }
     switch (temp_v1) {                              /* irregular */
     default:
         M2C_FIELD(arg0, s16 *, 0x14C) = 7;
-        **arg3 = &func_801B2F94;
+        **arg3 = &beginEventTimerFade;
         return;
     case -1:
         M2C_FIELD(arg0, s16 *, 0x14C) = 3;
-        **arg3 = &func_801B2F94;
+        **arg3 = &beginEventTimerFade;
         return;
     case -2:
-        M2C_FIELD(arg0, s32 *, 0) = &func_801B3EF4;
+        M2C_FIELD(arg0, s32 *, 0) = &sendEventTimerDataRequest;
         return;
     case -5:
         M2C_FIELD(arg0, s16 *, 0x14C) = 4;
-        **arg3 = &func_801B2F94;
+        **arg3 = &beginEventTimerFade;
         return;
     case -10:
-        M2C_FIELD(arg0, s32 *, 0) = &func_801B4064;
+        M2C_FIELD(arg0, s32 *, 0) = &requestEventTimerSelect;
         return;
     }
 }

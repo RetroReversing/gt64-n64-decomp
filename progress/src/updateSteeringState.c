@@ -28,7 +28,7 @@ typedef struct SteeringState {
     f64 current;
 } SteeringState;
 
-f64 func_8002FE4C(f64, f64, f64, f64, f64);
+f64 computeSteeringRatio(f64, f64, f64, f64, f64);
 f64 scaleOverDivisor(f64, f64);
 
 /* Eases the current steering value toward the stick target, zeroes near-dead values, then writes the left and right axis outputs. */
@@ -44,7 +44,7 @@ void updateSteeringState(SteeringState *state, f64 input) {
 
     left = &state->left;
     right = &state->right;
-    desired = func_8002FE4C(input, state->input->right, state->input->left, state->leftLimit, state->rightLimit);
+    desired = computeSteeringRatio(input, state->input->right, state->input->left, state->leftLimit, state->rightLimit);
     if (state->current < desired) {
         state->current += (desired - state->current) * 0.5;
     } else if (desired < state->current) {

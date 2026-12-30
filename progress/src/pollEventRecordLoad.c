@@ -22,15 +22,15 @@ typedef struct {
 
 extern SaveState *gEventTimer;
 extern u8 D_801CB320[];
-extern u8 D_800F1330[];
+extern u8 eventTimerMsgQueue[];
 s32 osSendMesg(void *, void *, s32);
 void setEventTimerState(s32, s32);
 void updateEventRecordAvailability(void);
-void func_801B2F94(void);
+void beginEventTimerFade(void);
 void func_801B506C(void);
-void func_801B48D8(void);
+void requestEventTimerRecordLoad(void);
 void func_801B4C70(void);
-void func_801B4A70(void);
+void startEventTimerStepRequest(void);
 
 /* Starts the event record load when idle, then advances the timer's callback on each completion code, showing an error for bad loads. */ void pollEventRecordLoad(void) {
     SaveMessage *message = &gEventTimer->request;
@@ -40,31 +40,31 @@ void func_801B4A70(void);
         message->command = 0xF;
         message->offset = 0x200;
         message->length = 0x100;
-        osSendMesg(D_800F1330, message, 1);
+        osSendMesg(eventTimerMsgQueue, message, 1);
         gEventTimer->callback = updateEventRecordAvailability;
     } else if (message->command < 0) {
         switch (message->command) {
         case -1:
             gEventTimer->error = 3;
-            setEventTimerState((s32)func_801B2F94, (s32)func_801B506C);
+            setEventTimerState((s32)beginEventTimerFade, (s32)func_801B506C);
             break;
         case -2:
-            gEventTimer->callback = func_801B48D8;
+            gEventTimer->callback = requestEventTimerRecordLoad;
             break;
         case -5:
             if (message->capacity < 0x300 || message->count >= 0x10) {
                 gEventTimer->error = 5;
-                setEventTimerState((s32)func_801B2F94, (s32)func_801B506C);
+                setEventTimerState((s32)beginEventTimerFade, (s32)func_801B506C);
             } else {
                 gEventTimer->callback = func_801B4C70;
             }
             break;
         case -10:
-            gEventTimer->callback = func_801B4A70;
+            gEventTimer->callback = startEventTimerStepRequest;
             break;
         default:
             gEventTimer->error = 7;
-            setEventTimerState((s32)func_801B2F94, (s32)func_801B506C);
+            setEventTimerState((s32)beginEventTimerFade, (s32)func_801B506C);
             break;
         }
     }

@@ -1,6 +1,6 @@
-void func_80000930(void);
-void func_800019B8(void);
-void func_800024A0(void);
+void initDebugSprite(void);
+void initRomDmaThread(void);
+void initServiceMesgQueues(void);
 void initSystemThreads(s32, u8);
 void func_800086E0(void);
 void debugDumpTaskList(void);
@@ -8,12 +8,12 @@ void osCreateMesgQueue(void *, s32, s32);
 s32 debugSpriteEditTick(void);
 s32 debugTcbViewTick(void);
 s32 func_80001280(void);
-s32 func_8000152C(void);
-s32 func_80007944(void *, void *, s32);
+s32 tickEventTimerList(void);
+s32 pushListNodeLocked(void *, void *, s32);
 s32 updatePadInput(void);
 s32 updatePadInputMode(void);
 s32 initInputSystem(void);
-s32 func_80008F10(void);
+s32 resetEventTimerBank(void);
 s32 initAudioSystem(void);
 s32 osRecvMesg(void *, s16 **, s32);
 s32 osSendMesg(void *, s16 *, s32);
@@ -68,15 +68,15 @@ extern u8 D_8011A595;
     initSystemThreads(2, 1U);
     D_800DB244 = 0;
     threadInfo.name = *(Name9 *)"Mainloop";
-    func_80007944(&threadInfo, &msgQueue, 1);
-    func_800019B8();
+    pushListNodeLocked(&threadInfo, &msgQueue, 1);
+    initRomDmaThread();
     D_800DB3D8 = 0;
     initAudioSystem();
     func_800086E0();
     initInputSystem();
     osCreateMesgQueue(&msgQueue, (s32)msgBuf, 8);
     osCreateMesgQueue(&D_800DB3E0, (s32)&D_800DB3F8, 1);
-    func_800024A0();
+    initServiceMesgQueues();
     D_800DB24C = 0xF0;
     eventTimerPhase = 0;
     D_800DB24E = 1;
@@ -100,16 +100,16 @@ extern u8 D_8011A595;
                     if (!(D_8011A595 & 0x80)) {
                         eventTimerBankIndex ^= 1;
                     }
-                    func_80008F10();
+                    resetEventTimerBank();
                     func_80001280();
                     if (gPadPressed & 0x1000) {
                         D_800DB24C = 4;
                         D_800DB418 = 0;
-                        func_80000930();
+                        initDebugSprite();
                     }
                     D_8011A595 = eventTimerBankIndex | 0x80;
                 } else {
-                    func_8000152C();
+                    tickEventTimerList();
                     D_8011A595 |= 0x80;
                 }
             } else {

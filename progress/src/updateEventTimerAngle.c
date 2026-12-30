@@ -25,15 +25,15 @@ typedef struct LinkedRecord {
     u8 pad10[0x150];
     f32 targetAngle;           /* 0x160 */
 } LinkedRecord;
-extern LinkedRecord *gTimerTarget;
+extern LinkedRecord *eventTimerTarget;
 
 /* Steps the event timer's angle toward the target record's angle, limiting the step
  * size, and refreshes the displayed angle and sprite. */
 void updateEventTimerAngle(void) {
-    gTimerTarget = ((TimerLinkRef *) gEventTimer->link)->target;
-    gTimerTarget = gTimerTarget->next;
-    if (gEventTimer->angle != gTimerTarget->targetAngle) {
-        gEventTimer->angleStep = gTimerTarget->targetAngle - gEventTimer->angle;
+    eventTimerTarget = ((TimerLinkRef *) gEventTimer->link)->target;
+    eventTimerTarget = eventTimerTarget->next;
+    if (gEventTimer->angle != eventTimerTarget->targetAngle) {
+        gEventTimer->angleStep = eventTimerTarget->targetAngle - gEventTimer->angle;
         if (gEventTimer->angleStep > 640.0) {
             gEventTimer->angleStep = 640.0f;
         }

@@ -8,7 +8,7 @@ typedef struct {
     u8 padC0[0x60];
 } Record;
 
-s32 func_8004744C(Record *, s32, s32, s32, s32, f32, u8);
+s32 audioInitVoice(Record *, s32, s32, s32, s32, f32, u8);
 extern s32 gAudioNumVoices;
 extern s32 *gAudioKeyRanks;
 extern Record *gAudioChannels;
@@ -32,7 +32,7 @@ extern Record *gAudioChannels;
             do {
                 i++;
                 if ((s32)entry->key == key) {
-                    return func_8004744C(entry, key, valueA, valueB, rank, amount, option);
+                    return audioInitVoice(entry, key, valueA, valueB, rank, amount, option);
                 }
                 entry++;
             } while (i < gAudioNumVoices);
@@ -45,7 +45,7 @@ extern Record *gAudioChannels;
         do {
             i++;
             if (entry->busy == 0) {
-                return func_8004744C(entry, key, valueA, valueB, rank, amount, option);
+                return audioInitVoice(entry, key, valueA, valueB, rank, amount, option);
             }
             if (entry->key != 0 && entry->rank < selected.rank) {
                 selected.rank = entry->rank;
@@ -55,7 +55,7 @@ extern Record *gAudioChannels;
         } while (i < gAudioNumVoices);
     }
     if (selected.rank < rank) {
-        return func_8004744C(selected.entry, key, valueA, valueB, rank, amount, option);
+        return audioInitVoice(selected.entry, key, valueA, valueB, rank, amount, option);
     }
     return 0;
 }

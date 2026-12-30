@@ -16,10 +16,10 @@ M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern s8 D_800EAB18;
 extern M2C_UNK func_800034A0;
-extern M2C_UNK func_80010F34;
+extern M2C_UNK initEventTimerLabel;
 
 void func_80003458(void) {
     D_800EAB18 = 0;
-    eventTimerAdd(&func_80010F34, 0x4000, 0);
+    eventTimerAdd(&initEventTimerLabel, 0x4000, 0);
     *gEventTimer = &func_800034A0;
 }

@@ -2,15 +2,15 @@ extern void *gEventTimer;
 void guRotate(void *, void *, f32, f32, f32);
 void guMtxCatL(void *, void *, void *);
 
-void buildEventTimerMatrix(void) {
-    f32 spE0[16];
-    f32 spA0[16];
-    f32 sp60[16];
-    f32 sp20[16];
+/* Builds the event timer's 4x4 transform at +0x88 from the X, Y and Z rotation matrices stored in the timer object. */ void buildEventTimerMatrix(void) {
+    f32 rotX[16];
+    f32 rotY[16];
+    f32 rotZ[16];
+    f32 rotYZ[16];
 
-    guRotate(spE0, *(void **)((s8 *)gEventTimer + 0x5C), 1.0f, 0.0f, 0.0f);
-    guRotate(spA0, *(void **)((s8 *)gEventTimer + 0x64), 0.0f, 1.0f, 0.0f);
-    guRotate(sp60, *(void **)((s8 *)gEventTimer + 0x60), 0.0f, 0.0f, 1.0f);
-    guMtxCatL(sp60, spA0, sp20);
-    guMtxCatL(spE0, sp20, (s8 *)gEventTimer + 0x88);
+    guRotate(rotX, *(void **)((s8 *)gEventTimer + 0x5C), 1.0f, 0.0f, 0.0f);
+    guRotate(rotY, *(void **)((s8 *)gEventTimer + 0x64), 0.0f, 1.0f, 0.0f);
+    guRotate(rotZ, *(void **)((s8 *)gEventTimer + 0x60), 0.0f, 0.0f, 1.0f);
+    guMtxCatL(rotZ, rotY, rotYZ);
+    guMtxCatL(rotX, rotYZ, (s8 *)gEventTimer + 0x88);
 }

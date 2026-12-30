@@ -25,15 +25,15 @@ typedef struct {
     u16 unk80;
 } Rec_D_800DB5D4;
 extern Rec_D_800DB5D0 *gEventTimer;
-extern Rec_D_800DB5D4 *gTimerTarget;
+extern Rec_D_800DB5D4 *eventTimerTarget;
 extern s32 tickEventTimerSelection;
 
 /* Sets up the "Speed Cnt2" panel on the event timer: writes its label, copies the lap target's Y and offset, places it at Y 258 and hands the timer to the next state. */ void initSpeedCnt2Panel(void) {
     sprintf((u8 *) ((u8 *) gEventTimer + 0x26), "Speed Cnt2");
-    gTimerTarget = gEventTimer->unkC;
+    eventTimerTarget = gEventTimer->unkC;
     loadEventTimerLabel(&gSpeedPanelLabelInfo);
-    gEventTimer->unk50 = gTimerTarget->unk50;
-    gEventTimer->unk80 = (u16) (gEventTimer->unk80 + gTimerTarget->unk80 + 0x10);
+    gEventTimer->unk50 = eventTimerTarget->unk50;
+    gEventTimer->unk80 = (u16) (gEventTimer->unk80 + eventTimerTarget->unk80 + 0x10);
     gEventTimer->unk40 = 258.0;
     gEventTimer->unk120 = 2;
     gEventTimer->unk122 = 0xFFFF;

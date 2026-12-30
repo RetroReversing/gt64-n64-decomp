@@ -18,7 +18,7 @@ typedef struct TransformState {
     f32 yaw;
 } TransformState;
 extern TransformState *gEventTimer;
-extern TransformState *gTimerTarget;
+extern TransformState *eventTimerTarget;
 void guRotate(Mtx *, f32, f32, f32, f32);
 void guMtxCatL(Mtx *, Mtx *, Mtx *);
 
@@ -26,12 +26,12 @@ void guMtxCatL(Mtx *, Mtx *, Mtx *);
 void syncTimerCarToTarget(void) {
     Mtx pitchMtx, yawMtx, rotMtx;
 
-    gTimerTarget = gEventTimer->child;
-    gEventTimer->x = gTimerTarget->x;
-    gEventTimer->y = gTimerTarget->y;
-    gEventTimer->z = gTimerTarget->z;
-    guRotate(&pitchMtx, gTimerTarget->pitch, 1.0f, 0.0f, 0.0f);
-    guRotate(&yawMtx, gTimerTarget->yaw, 0.0f, 0.0f, 1.0f);
+    eventTimerTarget = gEventTimer->child;
+    gEventTimer->x = eventTimerTarget->x;
+    gEventTimer->y = eventTimerTarget->y;
+    gEventTimer->z = eventTimerTarget->z;
+    guRotate(&pitchMtx, eventTimerTarget->pitch, 1.0f, 0.0f, 0.0f);
+    guRotate(&yawMtx, eventTimerTarget->yaw, 0.0f, 0.0f, 1.0f);
     guMtxCatL(&yawMtx, &pitchMtx, &rotMtx);
-    guMtxCatL(&rotMtx, &gTimerTarget->matrix, &gEventTimer->matrix);
+    guMtxCatL(&rotMtx, &eventTimerTarget->matrix, &gEventTimer->matrix);
 }

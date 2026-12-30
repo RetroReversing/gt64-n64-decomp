@@ -6,7 +6,7 @@ extern A801C1830 D_801C1830;
 extern B801C1840 D_801C1840;
 extern B801C1840 D_801C1860;
 extern S800DB5D0 *gEventTimer;
-extern E80093850 gEventLabelTable[][3];
+extern E80093850 gEventTimerLabels[][3];
 extern u16 gTextLanguage;
 extern s32 hudOptionFlags;
 extern s16 carRanks[];
@@ -26,8 +26,8 @@ void func_801BB314(void) {
     A801C1830 a = D_801C1830;
     B801C1840 b = D_801C1840;
     B801C1840 c = D_801C1860;
-    char buf[4];
     s32 i;
+    char buf[4];
     s32 j;
     s32 x;
     s32 n;
@@ -40,8 +40,8 @@ void func_801BB314(void) {
     s32 car;
 
     queueDrawRecord((s32)D_801CB024, 0x18, 0x50, 8, 3);
-    queueDrawRecord(gEventLabelTable[76][gTextLanguage].str, gEventLabelTable[76][gTextLanguage].x, gEventLabelTable[76][gTextLanguage].y, 8, 3);
-    queueDrawRecord(gEventLabelTable[77][gTextLanguage].str, gEventLabelTable[77][gTextLanguage].x, gEventLabelTable[77][gTextLanguage].y, 8, 3);
+    queueDrawRecord(gEventTimerLabels[76][gTextLanguage].str, gEventTimerLabels[76][gTextLanguage].x, gEventTimerLabels[76][gTextLanguage].y, 8, 3);
+    queueDrawRecord(gEventTimerLabels[77][gTextLanguage].str, gEventTimerLabels[77][gTextLanguage].x, gEventTimerLabels[77][gTextLanguage].y, 8, 3);
     name = &b.v[gEventTimer->unk140];
     x = 0xC0;
     for (i = 0; i < 6; i++) {
@@ -49,7 +49,7 @@ void func_801BB314(void) {
         x += 0xC;
         name++;
     }
-    queueDrawRecord(gEventLabelTable[78][gTextLanguage].str, x, 0x50, 8, 3);
+    queueDrawRecord(gEventTimerLabels[78][gTextLanguage].str, x, 0x50, 8, 3);
     color = hudOptionFlags & 8 ? 0xFF : 0x80;
     for (i = 0; i < 8; i++) {
         idx = gEventTimer->unk120[i];
@@ -61,10 +61,8 @@ void func_801BB314(void) {
         queueGlyphDraw(*name, 0x2C, *py, 0xC, 3, color);
         queueGlyphDraw(*name, 0x40, *py, 0xA, 3, color);
         n = gRankCount - gEventTimer->unk140;
-        scores = &rankHistory[i][gEventTimer->unk140];
-        if (n >= 7) {
-            n = 6;
-        }
+        n = (n >= 7) ? 6 : n;
+        scores = &rankHistory[0][0] + (i << 3) + gEventTimer->unk140;
         for (j = 0; j < n; j++) {
             value = *scores;
             if (value == 0) {

@@ -14,7 +14,7 @@ typedef struct GtObj {
 } GtObj;
 
 extern GtObj *gEventTimer;
-extern void *gTimerTarget;
+extern void *eventTimerTarget;
 extern u16 *gEventTimerValueNext;
 extern u16 gEventTimerValueTable[];
 extern void loadEventTimerLabel(void *arg0);
@@ -31,7 +31,7 @@ void armEventTimerTarget(void) {
     if (*gEventTimerValueNext == 0) {
         gEventTimerValueNext = gEventTimerValueTable;
     }
-    gTimerTarget = gEventTimer->unkC;
-    gEventTimer->unk124 = (f32)(*(f64 *)((u8 *)gTimerTarget + 0x140) + gEventTimer->unk40);
+    eventTimerTarget = gEventTimer->unkC;
+    gEventTimer->unk124 = (f32)(*(f64 *)((u8 *)eventTimerTarget + 0x140) + gEventTimer->unk40);
     gEventTimer->unk0 = (void *)tickEventTimerTarget;
 }

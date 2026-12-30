@@ -14,18 +14,18 @@ typedef struct {
     u8 pad[0x14];
 } Entry;
 extern Entry gRumbleStatus[];
-s32 setRumbleMode(u16 arg0, s16 arg1) {
-    Entry *p;
-    arg1 = D_800F1398[arg1];
-    p = &gRumbleStatus[arg1];
-    if ((p->u.w >> 0x1C) == 0) {
+/* Sets the rumble mode of a slot (looked up through D_800F1398) in gRumbleStatus; a nonzero mode also clears the pending pattern bytes and stops the motor. Returns 2 when the slot is not in use, else 0. */ s32 setRumbleMode(u16 mode, s16 slot) {
+    Entry *status;
+    slot = D_800F1398[slot];
+    status = &gRumbleStatus[slot];
+    if ((status->u.w >> 0x1C) == 0) {
         return 2;
     }
-    p->u.f.b = arg0;
-    if (arg0 != 0) {
-        p->u.f.b1 = 0;
-        p->u.f.b2 = 0;
-        setRumbleMotor(0, arg1);
+    status->u.f.b = mode;
+    if (mode != 0) {
+        status->u.f.b1 = 0;
+        status->u.f.b2 = 0;
+        setRumbleMotor(0, slot);
     }
     return 0;
 }

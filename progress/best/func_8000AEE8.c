@@ -1,490 +1,262 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void func_80009174(void); /* matched callee */
-M2C_UNK submitGfxTask(M2C_UNK, f32, void *, void *, M2C_UNK, M2C_UNK, s32); /* extern */
-extern u8 *gGfxDlPtr;
-extern M2C_UNK D_8011A560;
-extern M2C_UNK D_8011A560;
-extern M2C_UNK *D_80114590;
+typedef union {
+    struct {
+        u32 w0;
+        s32 w1;
+    } words;
+    s64 force_structure_alignment;
+} Gfx;
 
 typedef struct {
-    char pad0[0x68];
-    void *m68;
-    s32 m6C;
-    void *m70;
-} Rec_func_8000AEE8_arg0;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_2;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_3;
-typedef struct {
-    void *m0;
-    void *m4;
-} Rec_func_8000AEE8_spE4;
-typedef struct {
-    char pad0[0x58];
-    f32 m58;
-    char pad5C[0x22];
-    u8 m7E;
-    char pad7F[0x3];
-    u8 m82;
-    u8 m83;
-    u8 m84;
-    u8 m85;
-    char pad86[0x2];
-    void *m88;
-    void *m8C;
-} Rec_func_8000AEE8_temp_s1;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_4;
-typedef struct {
-    char pad0[0x4];
-    s32 m4;
-    s32 m8;
-} Rec_func_8000AEE8_temp_v0_2;
-typedef struct {
-    s32 m0;
-    char pad4[0x8];
-    s32 mC;
-    s32 m10;
-} Rec_func_8000AEE8_temp_v0_3;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_5;
-typedef struct {
-    s32 m0;
-    void *m4;
-} Rec_func_8000AEE8_temp_t0_6;
-typedef struct {
-    s32 m0;
-    void *m4;
-} Rec_func_8000AEE8_temp_t0_7;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_8;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_9;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_10;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_11;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_12;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_13;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_14;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_15;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_16;
-typedef struct {
-    u8 m0;
-    u8 m1;
-    char pad2[0x2];
-    void *m4;
-    char pad8[0x4];
-    s16 mC;
-    s16 mE;
-    char pad10[0x2];
-    u16 m12;
-    u8 m14;
-} Rec_func_8000AEE8_temp_t1;
-typedef struct {
-    s32 m0;
-    void *m4;
-} Rec_func_8000AEE8_temp_t0_17;
-typedef struct {
-    s32 m0;
-    void *m4;
-} Rec_func_8000AEE8_temp_t0_18;
-typedef struct {
-    u16 m0;
-    u16 m2;
-    s32 m4;
-} Rec_func_8000AEE8_var_a0_2;
-typedef struct {
-    s32 m0;
-    s32 m4;
-    s16 m8;
-    s16 mA;
-    s16 mC;
-    s16 mE;
-    s32 m10;
-    s32 m14;
-    s16 m18;
-    s16 m1A;
-    s16 m1C;
-    s16 m1E;
-    s16 m20;
-    s16 m22;
-    s16 m24;
-    s16 m26;
-    s16 m28;
-    s16 m2A;
-    s8 m2C;
-    u8 m2D;
-    s8 m2E;
-    s8 m2F;
-} Rec_func_8000AEE8_D_8011A590;
-typedef struct {
-    s32 m0;
-    void *m4;
-} Rec_func_8000AEE8_temp_t0_19;
-typedef struct {
-    s32 m0;
-    void *m4;
-} Rec_func_8000AEE8_temp_t0_20;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_21;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_8000AEE8_temp_t0_22;
+    s32 mode;
+    s32 ulx;
+    s32 uly;
+    s32 lrx;
+    s32 lry;
+} Scissor;
 
-void func_8000AEE8(void *arg0) {
-    u8 *spE4;
-    s16 spD6;
-    s16 spCE;
-    s16 spCA;
-    s32 sp5C;
-    s32 sp48;
-    M2C_UNK *temp_t7_4;
-    f32 temp_fa1;
-    f32 var_fv0;
-    f64 temp_fv1;
-    s16 temp_t7;
-    s16 temp_v0_5;
-    s16 var_a1;
-    s16 var_a2;
-    s16 var_s0;
-    s16 var_t4;
-    s32 temp_t6_3;
-    s32 temp_t7_2;
-    s32 temp_t9;
-    s32 var_a0;
-    s8 var_s2;
-    u16 temp_t7_3;
-    u16 temp_v0_6;
-    u8 temp_t6;
-    u8 temp_t6_2;
-    u8 temp_v0_4;
-    u8 var_a3;
-    u8 *temp_a1;
-    void *temp_s0;
-    u8 *temp_s1;
-    u8 *temp_t0;
-    u8 *temp_t0_10;
-    u8 *temp_t0_11;
-    u8 *temp_t0_12;
-    u8 *temp_t0_13;
-    u8 *temp_t0_14;
-    u8 *temp_t0_15;
-    u8 *temp_t0_16;
-    u8 *temp_t0_17;
-    u8 *temp_t0_18;
-    u8 *temp_t0_19;
-    u8 *temp_t0_20;
-    u8 *temp_t0_21;
-    u8 *temp_t0_22;
-    u8 *temp_t0_2;
-    u8 *temp_t0_3;
-    u8 *temp_t0_4;
-    u8 *temp_t0_5;
-    u8 *temp_t0_6;
-    u8 *temp_t0_7;
-    u8 *temp_t0_8;
-    u8 *temp_t0_9;
-    void *temp_t1;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    u8 *var_a0_2;
+typedef struct {
+    u16 w;
+    u16 h;
+    s32 img;
+} SubTile;
 
-    temp_s0 = (((Rec_func_8000AEE8_arg0 *) arg0)->m70);
-    if (temp_s0 != NULL) {
+typedef struct {
+    u8 cols;
+    u8 rows;
+    u8 pad2[2];
+    SubTile *tiles;
+    u8 pad8[4];
+    s16 ox;
+    s16 oy;
+    u8 pad10[2];
+    u16 pal;
+    u8 fmt;
+} SpriteDef;
 
-        func_80009174();
-        temp_t0 = gGfxDlPtr;
-        gGfxDlPtr = temp_t0 + 8;
-        (((Rec_func_8000AEE8_temp_t0 *) temp_t0)->m4) = 0x2000;
-        (((Rec_func_8000AEE8_temp_t0 *) temp_t0)->m0) = 0xBA000C02;
-        temp_t0_2 = gGfxDlPtr;
-        gGfxDlPtr = temp_t0_2 + 8;
-        (((Rec_func_8000AEE8_temp_t0_2 *) temp_t0_2)->m0) = 0xBA001402;
-        (((Rec_func_8000AEE8_temp_t0_2 *) temp_t0_2)->m4) = 0;
-        temp_t0_3 = gGfxDlPtr;
-        gGfxDlPtr = temp_t0_3 + 8;
-        (((Rec_func_8000AEE8_temp_t0_3 *) temp_t0_3)->m0) = 0xE7000000;
-        (((Rec_func_8000AEE8_temp_t0_3 *) temp_t0_3)->m4) = 0;
-        spE4 = temp_s0;
+typedef struct {
+    u8 pad00[0x58];
+    f32 scale;
+    u8 pad5C[0x22];
+    u8 flags7E;
+    u8 pad7F[3];
+    u8 flags82;
+    u8 palOff;
+    u8 colorA;
+    u8 colorR;
+    u8 pad86[2];
+    Scissor *scissor;
+    SpriteDef *sprite;
+} ObjInfo;
+
+typedef struct Node {
+    struct Node *next;
+    ObjInfo *info;
+} Node;
+
+typedef struct {
+    u8 pad00[0x68];
+    Gfx *dlStart;
+    s32 dlSize;
+    Node *head;
+} Task;
+
+typedef struct {
+    s32 w0;
+    s32 img;
+    s16 s0;
+    s16 s1;
+    s16 t1;
+    s16 t0;
+    s32 mask;
+    s32 img2;
+    s16 x;
+    s16 sx;
+    s16 imgW;
+    s16 pad1E;
+    s16 y;
+    s16 sy;
+    s16 imgH;
+    s16 pad26;
+    s16 tileW;
+    s16 tileH;
+    s8 type;
+    u8 siz;
+    s8 pal;
+    s8 flip;
+} SpriteCmd;
+
+#define PKT(a, b) { Gfx *_g = gGfxDlPtr++; _g->words.w0 = (a); _g->words.w1 = (b); }
+
+void emitGfxSegmentSetup(void);
+void submitGfxTask(void *, s32, s32, s32, s32);
+
+extern Gfx *gGfxDlPtr;
+extern SpriteCmd *D_8011A590;
+extern SpriteCmd D_80114590[512];
+
+void func_8000AEE8(Task *arg0) {
+    Node *node;
+    ObjInfo *info;
+    SpriteDef *spr;
+    SubTile *tile;
+    s16 baseX;
+    s16 curX;
+    s16 curY;
+    s16 stepX;
+    s16 stepY;
+    s16 colsLeft;
+    s16 rowsLeft;
+    u8 flags;
+    u8 blend;
+    s32 flip;
+    s32 scaleInv;
+    f32 scale;
+    f32 ftmp;
+
+    if (arg0->head != NULL) {
+        node = arg0->head;
+        gGfxDlPtr = arg0->dlStart;
+        emitGfxSegmentSetup();
+        PKT(0xBA000C02, 0x2000);
+        PKT(0xBA001402, 0);
+        PKT(0xE7000000, 0);
         do {
-            var_s2 = 0;
-            temp_s1 = (((Rec_func_8000AEE8_spE4 *) spE4)->m4);
-            var_a0 = 0x48;
-            temp_t9 = ((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m82) ^ ((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m7E) & 0x30)) & 0xFF;
-            temp_t1 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m8C);
-            if ((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m88) != NULL) {
-                temp_t0_4 = gGfxDlPtr;
-                gGfxDlPtr = temp_t0_4 + 8;
-                temp_v0_2 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m88);
-                (((Rec_func_8000AEE8_temp_t0_4 *) temp_t0_4)->m0) = (s32) ((((s32) ((f32) (((Rec_func_8000AEE8_temp_v0_2 *) temp_v0_2)->m4) * 4.0f) & 0xFFF) << 0xC) | 0xED000000 | ((s32) ((f32) (((Rec_func_8000AEE8_temp_v0_2 *) temp_v0_2)->m8) * 4.0f) & 0xFFF));
-                temp_v0_3 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m88);
-                (((Rec_func_8000AEE8_temp_t0_4 *) temp_t0_4)->m4) = (s32) ((((((Rec_func_8000AEE8_temp_v0_3 *) temp_v0_3)->m0) & 3) << 0x18) | (((s32) ((f32) (((Rec_func_8000AEE8_temp_v0_3 *) temp_v0_3)->mC) * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) (((Rec_func_8000AEE8_temp_v0_3 *) temp_v0_3)->m10) * 4.0f) & 0xFFF));
+            flip = 0;
+            info = node->info;
+            blend = 0x48;
+            flags = info->flags82;
+            flags ^= info->flags7E & 0x30;
+            spr = info->sprite;
+            if (info->scissor != NULL) {
+                PKT((((s32)((f32)info->scissor->ulx * 4.0f) & 0xFFF) << 12) | 0xED000000 | ((s32)((f32)info->scissor->uly * 4.0f) & 0xFFF),
+                    ((info->scissor->mode & 3) << 24) | (((s32)((f32)info->scissor->lrx * 4.0f) & 0xFFF) << 12) | ((s32)((f32)info->scissor->lry * 4.0f) & 0xFFF));
             }
-            temp_t0_5 = gGfxDlPtr;
-            gGfxDlPtr = temp_t0_5 + 8;
-            (((Rec_func_8000AEE8_temp_t0_5 *) temp_t0_5)->m4) = 0x8000;
-            (((Rec_func_8000AEE8_temp_t0_5 *) temp_t0_5)->m0) = 0xBA000E02;
-            if (!((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m82) & 1)) {
-                temp_t0_6 = gGfxDlPtr;
-                gGfxDlPtr = temp_t0_6 + 8;
-                (((Rec_func_8000AEE8_temp_t0_6 *) temp_t0_6)->m0) = 0xC1000017;
-                (((Rec_func_8000AEE8_temp_t0_6 *) temp_t0_6)->m4) = (void *) (spE4 + 0x10);
+            PKT(0xBA000E02, 0x8000);
+            if (!(info->flags82 & 1)) {
+                PKT(0xC1000017, (u32)((u8 *)node + 0x10));
+            } else {
+                PKT(0xC1000017, (u32)((u8 *)info + 0x90));
             }
- else {
-                temp_t0_7 = gGfxDlPtr;
-                gGfxDlPtr = temp_t0_7 + 8;
-                (((Rec_func_8000AEE8_temp_t0_7 *) temp_t0_7)->m4) = (void *) (temp_s1 + 0x90);
-                (((Rec_func_8000AEE8_temp_t0_7 *) temp_t0_7)->m0) = 0xC1000017;
-            }
-            sp5C = temp_t9;
-            if (temp_t9 & 0x80) {
-                temp_t0_8 = gGfxDlPtr;
-                gGfxDlPtr = temp_t0_8 + 8;
-                (((Rec_func_8000AEE8_temp_t0_8 *) temp_t0_8)->m0) = 0xB900031D;
-                (((Rec_func_8000AEE8_temp_t0_8 *) temp_t0_8)->m4) = 0x5041C8;
-                temp_t0_9 = gGfxDlPtr;
-                gGfxDlPtr = temp_t0_9 + 8;
-                (((Rec_func_8000AEE8_temp_t0_9 *) temp_t0_9)->m4) = 0xFF2FFFFF;
-                (((Rec_func_8000AEE8_temp_t0_9 *) temp_t0_9)->m0) = 0xFC119623;
-                if (sp5C & 8) {
-                    temp_t0_10 = gGfxDlPtr;
-                    gGfxDlPtr = temp_t0_10 + 8;
-                    (((Rec_func_8000AEE8_temp_t0_10 *) temp_t0_10)->m0) = 0xFA000000;
-                    temp_t6 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m85);
-                    var_a0 = 0xA;
-                    (((Rec_func_8000AEE8_temp_t0_10 *) temp_t0_10)->m4) = (s32) ((temp_t6 << 0x18) | (temp_t6 << 0x10) | (temp_t6 << 8) | (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m84));
+            if (flags & 0x80) {
+                PKT(0xB900031D, 0x5041C8);
+                PKT(0xFC119623, 0xFF2FFFFF);
+                if (flags & 8) {
+                    PKT(0xFA000000, (info->colorR << 24) | (info->colorR << 16) | (info->colorR << 8) | info->colorA);
+                } else {
+                    PKT(0xFA000000, info->colorA | ~0xFF);
                 }
- else {
-                    temp_t0_11 = gGfxDlPtr;
-                    gGfxDlPtr = temp_t0_11 + 8;
-                    (((Rec_func_8000AEE8_temp_t0_11 *) temp_t0_11)->m0) = 0xFA000000;
-                    (((Rec_func_8000AEE8_temp_t0_11 *) temp_t0_11)->m4) = (s32) ((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m84) | ~0xFF);
-
+                blend = 0xA;
+            } else {
+                PKT(0xB900031D, 0x0F0A4000);
+                PKT(0xFC119623, 0xFF2FFFFF);
+                if (flags & 8) {
+                    PKT(0xFA000000, (info->colorR << 24) | (info->colorR << 16) | (info->colorR << 8) | 0xFF);
+                } else {
+                    PKT(0xFA000000, -1);
                 }
             }
- else {
-                temp_t0_12 = gGfxDlPtr;
-                gGfxDlPtr = temp_t0_12 + 8;
-                (((Rec_func_8000AEE8_temp_t0_12 *) temp_t0_12)->m0) = 0xB900031D;
-                (((Rec_func_8000AEE8_temp_t0_12 *) temp_t0_12)->m4) = 0x0F0A4000;
-                temp_t0_13 = gGfxDlPtr;
-                gGfxDlPtr = temp_t0_13 + 8;
-                (((Rec_func_8000AEE8_temp_t0_13 *) temp_t0_13)->m4) = 0xFF2FFFFF;
-                (((Rec_func_8000AEE8_temp_t0_13 *) temp_t0_13)->m0) = 0xFC119623;
-                if (sp5C & 8) {
-                    temp_t0_14 = gGfxDlPtr;
-                    gGfxDlPtr = temp_t0_14 + 8;
-                    (((Rec_func_8000AEE8_temp_t0_14 *) temp_t0_14)->m0) = 0xFA000000;
-                    temp_t6_2 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m85);
-                    (((Rec_func_8000AEE8_temp_t0_14 *) temp_t0_14)->m4) = (s32) ((temp_t6_2 << 0x18) | (temp_t6_2 << 0x10) | (temp_t6_2 << 8) | 0xFF);
-                }
- else {
-                    temp_t0_15 = gGfxDlPtr;
-                    gGfxDlPtr = temp_t0_15 + 8;
-                    (((Rec_func_8000AEE8_temp_t0_15 *) temp_t0_15)->m4) = -1;
-                    (((Rec_func_8000AEE8_temp_t0_15 *) temp_t0_15)->m0) = 0xFA000000;
-                }
+            PKT(0xB1000000, blend);
+            scale = info->scale;
+            if (scale == 1.0) {
+                scaleInv = 0x400;
+            } else {
+                scaleInv = (u32)((1.0f / scale) * 1024.0f) & 0xFFFF;
             }
-            temp_t0_16 = gGfxDlPtr;
-            gGfxDlPtr = temp_t0_16 + 8;
-            (((Rec_func_8000AEE8_temp_t0_16 *) temp_t0_16)->m4) = var_a0;
-            (((Rec_func_8000AEE8_temp_t0_16 *) temp_t0_16)->m0) = 0xB1000000;
-            temp_fa1 = (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m58);
-            temp_fv1 = (f64) temp_fa1;
-            if (temp_fv1 == 1.0) {
-                var_s0 = 0x400;
+            baseX = -(spr->ox * 4);
+            curY = -(spr->oy * 4);
+            if (flags & 0x20) {
+                flip = 1;
+                baseX = -baseX;
             }
- else {
-                var_s0 = (s32) ((1.0f / temp_fa1) * 1024.0f) & 0xFFFF;
+            if (flags & 0x10) {
+                flip |= 0x10;
+                flip &= 0xFF;
+                curY = -curY;
             }
-            temp_t7 = -((((Rec_func_8000AEE8_temp_t1 *) temp_t1)->mC) * 4);
-
-            temp_t6_3 = sp5C & 0x20;
-            var_t4 = (((Rec_func_8000AEE8_temp_t1 *) temp_t1)->mE) * -4;
-            if (temp_t6_3 != 0) {
-                var_s2 = 1;
-                spD6 = -temp_t7;
+            if (!(info->flags82 & 1)) {
+                PKT(0x05170000, (u32)((u8 *)node + 0x28));
+            } else {
+                PKT(0x05170000, (u32)((u8 *)info + 0xA8));
             }
-            temp_t7_2 = sp5C & 0x10;
-            sp48 = temp_t7_2;
-            if (temp_t7_2 != 0) {
-
-                var_t4 *= -1;
-            }
-            if (!((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m82) & 1)) {
-                temp_t0_17 = gGfxDlPtr;
-                gGfxDlPtr = temp_t0_17 + 8;
-                (((Rec_func_8000AEE8_temp_t0_17 *) temp_t0_17)->m0) = 0x05170000;
-                (((Rec_func_8000AEE8_temp_t0_17 *) temp_t0_17)->m4) = (void *) (spE4 + 0x28);
-            }
- else {
-                temp_t0_18 = gGfxDlPtr;
-                gGfxDlPtr = temp_t0_18 + 8;
-                (((Rec_func_8000AEE8_temp_t0_18 *) temp_t0_18)->m4) = (void *) (temp_s1 + 0xA8);
-                (((Rec_func_8000AEE8_temp_t0_18 *) temp_t0_18)->m0) = 0x05170000;
-            }
-            temp_v0_4 = (((Rec_func_8000AEE8_temp_t1 *) temp_t1)->m1);
-            var_a0_2 = (((Rec_func_8000AEE8_temp_t1 *) temp_t1)->m4);
-            spCA = (s16) temp_v0_4;
-            if ((s32) temp_v0_4 > 0) {
+            rowsLeft = spr->rows;
+            tile = spr->tiles;
+            if (rowsLeft > 0) {
                 do {
-                    temp_v0_6 = (((Rec_func_8000AEE8_var_a0_2 *) var_a0_2)->m2);
-                    var_a2 = spD6;
-                    var_a3 = (((Rec_func_8000AEE8_temp_t1 *) temp_t1)->m0);
-                    if (temp_fv1 == 1.0) {
-                        spCE = temp_v0_6 * 4;
+                    curX = baseX;
+                    colsLeft = spr->cols;
+                    if (scale == 1.0) {
+                        stepY = tile->h * 4;
+                    } else {
+                        ftmp = tile->h;
+                        ftmp *= scale;
+                        stepY = (s32)ftmp * 4;
                     }
- else {
-                        spCE = (s32) ((f32) temp_v0_6 * temp_fa1) * 4;
+                    if (flags & 0x10) {
+                        curY -= stepY;
                     }
-                    if (sp48 != 0) {
-                        var_t4 -= spCE;
-                    }
-                    if ((s32) var_a3 > 0) {
+                    if (colsLeft > 0) {
                         do {
-                            if (temp_fv1 == 1.0) {
-                                var_a1 = (((Rec_func_8000AEE8_var_a0_2 *) var_a0_2)->m0) * 4;
+                            if (scale == 1.0) {
+                                stepX = tile->w * 4;
+                            } else {
+                                ftmp = tile->w;
+                                ftmp *= scale;
+                                stepX = (s32)ftmp * 4;
                             }
- else {
-                                temp_t7_3 = (((Rec_func_8000AEE8_var_a0_2 *) var_a0_2)->m0);
-                                var_fv0 = (f32) temp_t7_3;
-                                if ((s32) temp_t7_3 < 0) {
-                                    var_fv0 += 4294967296.0f;
-                                }
-                                var_a1 = (s32) (var_fv0 * temp_fa1) * 4;
+                            if (flags & 0x20) {
+                                curX -= stepX;
                             }
-                            if (temp_t6_3 != 0) {
-                                var_a2 -= var_a1;
+                            D_8011A590->w0 = 0xFC1034;
+                            D_8011A590->s0 = 0 >> (4 - spr->fmt);
+                            D_8011A590->t0 = 0;
+                            D_8011A590->mask = -1;
+                            D_8011A590->pad1E = 0;
+                            D_8011A590->pad26 = 0;
+                            D_8011A590->type = 2;
+                            D_8011A590->siz = spr->fmt;
+                            D_8011A590->pal = spr->pal + info->palOff;
+                            D_8011A590->flip = flip;
+                            D_8011A590->img = tile->img;
+                            D_8011A590->img2 = tile->img;
+                            D_8011A590->s1 = ((tile->w >> (4 - spr->fmt)) * 4) - 1;
+                            D_8011A590->t1 = (tile->h * 4) - 1;
+                            D_8011A590->sx = scaleInv;
+                            D_8011A590->sy = scaleInv;
+                            D_8011A590->imgW = tile->w << 5;
+                            D_8011A590->imgH = tile->h << 5;
+                            D_8011A590->tileW = tile->w >> (4 - spr->fmt);
+                            D_8011A590->tileH = 0 >> (4 - spr->fmt);
+                            if (flags & 0x40) {
+                                D_8011A590->x = curX;
+                                D_8011A590->y = curY;
+                                PKT(0xC200002F, (u32)D_8011A590);
+                            } else {
+                                D_8011A590->x = curX;
+                                D_8011A590->y = curY;
+                                PKT(0xC400002F, (u32)D_8011A590);
                             }
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m0) = 0xFC1034;
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m8) = (s16) (0 >> (4 - (((Rec_func_8000AEE8_temp_t1 *) temp_t1)->m14)));
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->mE) = 0;
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m10) = -1;
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m1E) = 0;
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m26) = 0;
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m2C) = 2;
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m2D) = (u8) (((Rec_func_8000AEE8_temp_t1 *) temp_t1)->m14);
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m2E) = (s8) ((((Rec_func_8000AEE8_temp_t1 *) temp_t1)->m12) + (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m83));
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m2F) = var_s2;
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m4) = (s32) (((Rec_func_8000AEE8_var_a0_2 *) var_a0_2)->m4);
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m14) = (s32) (((Rec_func_8000AEE8_var_a0_2 *) var_a0_2)->m4);
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->mA) = (s16) ((((s32) (((Rec_func_8000AEE8_var_a0_2 *) var_a0_2)->m0) >> (4 - (((Rec_func_8000AEE8_temp_t1 *) temp_t1)->m14))) * 4) - 1);
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->mC) = (s16) (((((Rec_func_8000AEE8_var_a0_2 *) var_a0_2)->m2) * 4) - 1);
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m1A) = var_s0;
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m22) = var_s0;
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m1C) = (s16) ((((Rec_func_8000AEE8_var_a0_2 *) var_a0_2)->m0) << 5);
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m24) = (s16) ((((Rec_func_8000AEE8_var_a0_2 *) var_a0_2)->m2) << 5);
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m28) = (s16) ((s32) (((Rec_func_8000AEE8_var_a0_2 *) var_a0_2)->m0) >> (4 - (((Rec_func_8000AEE8_temp_t1 *) temp_t1)->m14)));
-                            (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m2A) = (s16) (0 >> (4 - (((Rec_func_8000AEE8_temp_t1 *) temp_t1)->m14)));
-                            if (sp5C & 0x40) {
-                                (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m18) = var_a2;
-                                (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m20) = var_t4;
-                                temp_t0_19 = gGfxDlPtr;
-                                gGfxDlPtr = temp_t0_19 + 8;
-                                (((Rec_func_8000AEE8_temp_t0_19 *) temp_t0_19)->m0) = 0xC200002F;
-                                (((Rec_func_8000AEE8_temp_t0_19 *) temp_t0_19)->m4) = (M2C_UNK *) D_80114590;
+                            if (!(flags & 0x20)) {
+                                curX += stepX;
                             }
- else {
-                                (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m18) = var_a2;
-                                (((Rec_func_8000AEE8_D_8011A590 *) D_80114590)->m20) = var_t4;
-                                temp_t0_20 = gGfxDlPtr;
-                                gGfxDlPtr = temp_t0_20 + 8;
-                                (((Rec_func_8000AEE8_temp_t0_20 *) temp_t0_20)->m0) = 0xC400002F;
-                                (((Rec_func_8000AEE8_temp_t0_20 *) temp_t0_20)->m4) = (M2C_UNK *) D_80114590;
+                            tile++;
+                            D_8011A590++;
+                            if (D_8011A590 > &D_80114590[511]) {
+                                D_8011A590 = D_80114590;
                             }
-                            if (temp_t6_3 == 0) {
-                                var_a2 += var_a1;
-                            }
-                            var_a0_2 += 8;
-                            temp_t7_4 = D_80114590 + 0x30;
-                            D_80114590 = temp_t7_4;
-                            if ((u32) &D_8011A560 < (u32) temp_t7_4) {
-                                D_80114590 = &D_8011A560;
-                            }
-                            var_a3 = (u8) (s16) (var_a3 - 1);
-                        } while ((s32) var_a3 > 0);
+                            colsLeft--;
+                        } while (colsLeft > 0);
                     }
-                    temp_v0_5 = spCA - 1;
-                    if (sp48 == 0) {
-                        var_t4 += spCE;
+                    if (!(flags & 0x10)) {
+                        curY += stepY;
                     }
-                    spCA = temp_v0_5;
-                } while (temp_v0_5 > 0);
+                } while (--rowsLeft > 0);
             }
-            (((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m82) = (u8) ((((Rec_func_8000AEE8_temp_s1 *) temp_s1)->m82) | 2);
-            temp_v0 = (((Rec_func_8000AEE8_spE4 *) spE4)->m0);
-            spE4 = temp_v0;
-        } while (temp_v0 != NULL);
-        temp_t0_21 = gGfxDlPtr;
-        gGfxDlPtr = temp_t0_21 + 8;
-        (((Rec_func_8000AEE8_temp_t0_21 *) temp_t0_21)->m0) = 0xE9000000;
-        (((Rec_func_8000AEE8_temp_t0_21 *) temp_t0_21)->m4) = 0;
-        temp_t0_22 = gGfxDlPtr;
-        gGfxDlPtr = temp_t0_22 + 8;
-        (((Rec_func_8000AEE8_temp_t0_22 *) temp_t0_22)->m4) = 0;
-        (((Rec_func_8000AEE8_temp_t0_22 *) temp_t0_22)->m0) = 0xB8000000;
-        temp_a1 = (((Rec_func_8000AEE8_arg0 *) arg0)->m68);
-        (((Rec_func_8000AEE8_arg0 *) arg0)->m6C) = (s32) (((s32) (gGfxDlPtr - temp_a1) >> 3) * 8);
-        submitGfxTask(0, temp_fa1, arg0, 6, 1, 6, 1);
+            info->flags82 |= 2;
+            node = node->next;
+        } while (node != NULL);
+        PKT(0xE9000000, 0);
+        PKT(0xB8000000, 0);
+        arg0->dlSize = (gGfxDlPtr - arg0->dlStart) * sizeof(Gfx);
+        submitGfxTask(arg0, (s32)arg0->dlStart, 0, 6, 1);
     }
 }

@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK **gEventTimer;
-extern M2C_UNK func_8001FF7C;
+extern M2C_UNK fadeOutEventTimer;
 
 void func_8001FF64(void) {
-    *gEventTimer = &func_8001FF7C;
+    *gEventTimer = &fadeOutEventTimer;
 }

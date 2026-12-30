@@ -29,9 +29,9 @@ typedef struct {
     /* 0x150 */ s16 channel;
     /* 0x152 */ s16 unk152;                         /* inferred */
 } State;                                            /* size = 0x154 */
-extern u8 eventTimerCameraConfig[];
+extern u8 gEventTimerCameraConfig[];
 extern State *gEventTimer;
-extern Inner *gTimerTarget;
+extern Inner *eventTimerTarget;
 extern u16 D_800E886E;
 
 
@@ -49,24 +49,24 @@ extern M2C_UNK initEventBackground;
     eventTimerAdd(&initEventBackground, 0x1810, 1);
     gEventTimer->index = 1;
     M2C_FIELD(gEventTimer, f32 *, 0x64) = 0.0f;
-    M2C_FIELD(gEventTimer, u8 **, 0x120) = eventTimerCameraConfig;
+    M2C_FIELD(gEventTimer, u8 **, 0x120) = gEventTimerCameraConfig;
     M2C_FIELD(gEventTimer, f32 *, 0x128) = 0.0f;
     M2C_FIELD(gEventTimer, f32 *, 0x12C) = 0.0f;
     M2C_FIELD(gEventTimer, f32 *, 0x124) = 1.0f;
     M2C_FIELD(gEventTimer, s16 *, 0x80) = 0;
-    gTimerTarget = gEventTimer->inner;
-    M2C_FIELD(gEventTimer, u16 *, 0x158) = (u16) gTimerTarget->mode;
+    eventTimerTarget = gEventTimer->inner;
+    M2C_FIELD(gEventTimer, u16 *, 0x158) = (u16) eventTimerTarget->mode;
     gEventTimer->channel = -1;
     gEventTimer->unk152 = gEventTimer->channel + 1;
     M2C_FIELD(gEventTimer, s16 *, 0x154) = -1;
     if (D_800E886E != 0x1234) {
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x58) = 0xA;
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x5A) = 8;
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x5C) = 2;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x58) = 0xA;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5A) = 8;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5C) = 2;
     } else {
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x58) = 8;
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x5A) = 0xA;
-        M2C_FIELD(eventTimerCameraConfig, s16 *, 0x5C) = 1;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x58) = 8;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5A) = 0xA;
+        M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5C) = 1;
     }
     M2C_FIELD(gEventTimer, M2C_UNK **, 0x148) = &D_8015FDF8;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0x14C) = &gEventTimerTexts;

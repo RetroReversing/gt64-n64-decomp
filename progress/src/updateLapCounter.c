@@ -10,7 +10,7 @@ typedef struct EventTimer {
 } EventTimer;
 
 extern EventTimer *gEventTimer;
-extern EventTimer *gTimerTarget;
+extern EventTimer *eventTimerTarget;
 extern u16 gLapModeForward;
 extern u16 gLapModeReverse;
 
@@ -21,8 +21,8 @@ void recordLapSplit(s16);
 s16 updateLapCounter(s32 notifySplit) {
     s16 completedLap = -1;
 
-    if (gEventTimer->prior_mode != gTimerTarget->mode) {
-        if (gTimerTarget->mode == gLapModeForward && gEventTimer->prior_mode == gLapModeReverse) {
+    if (gEventTimer->prior_mode != eventTimerTarget->mode) {
+        if (eventTimerTarget->mode == gLapModeForward && gEventTimer->prior_mode == gLapModeReverse) {
             gEventTimer->counter++;
             if (gEventTimer->counter == gEventTimer->next) {
                 if (notifySplit != 0) {
@@ -32,10 +32,10 @@ s16 updateLapCounter(s32 notifySplit) {
                 gEventTimer->current = gEventTimer->next;
                 gEventTimer->next++;
             }
-        } else if (gEventTimer->prior_mode == gLapModeForward && gTimerTarget->mode == gLapModeReverse) {
+        } else if (gEventTimer->prior_mode == gLapModeForward && eventTimerTarget->mode == gLapModeReverse) {
             gEventTimer->counter--;
         }
-        gEventTimer->prior_mode = gTimerTarget->mode;
+        gEventTimer->prior_mode = eventTimerTarget->mode;
     }
     return completedLap;
 }

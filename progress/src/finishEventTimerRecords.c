@@ -1,6 +1,6 @@
 extern void *gEventTimer;
 extern s16 D_800E892C;
-extern u32 D_800F1330;
+extern u32 eventTimerMsgQueue;
 extern u16 gEventTimerFlags;
 extern char *gEventRecordBuf;
 extern char D_800AA3C0[];
@@ -11,7 +11,7 @@ extern char D_800AA3D0[];
 extern char D_800AA3D4[];
 s32 sprintf(char *, char *, void *);
 void osSendMesg(void *, void *, s32);
-void func_8000BFE8(void);
+void resetEventTimerCounters(void);
 void addEventTimerRange(s32, s32);
 void func_800052F8(void);
 
@@ -34,8 +34,8 @@ void func_800052F8(void);
             sprintf(gEventRecordBuf + 0x40, D_800AA3D4, (u8 *)gEventTimer + 0x1C);
         }
         D_800E892C = 4;
-        osSendMesg(&D_800F1330, &D_800E892C, 1);
-        func_8000BFE8();
+        osSendMesg(&eventTimerMsgQueue, &D_800E892C, 1);
+        resetEventTimerCounters();
         addEventTimerRange(0x4000, 0x5FFF);
         *(void **)gEventTimer = (void *)func_800052F8;
     }

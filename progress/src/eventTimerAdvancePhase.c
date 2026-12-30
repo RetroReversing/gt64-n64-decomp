@@ -19,9 +19,9 @@ extern u8 eventTimerPhase;
 extern M2C_UNK **gEventTimer;
 extern s8 D_800E8837;
 extern M2C_UNK eventTimerWaitForSlots;
-extern M2C_UNK func_80004A2C;
-extern M2C_UNK func_80004B6C;
-extern M2C_UNK func_80004C10;
+extern M2C_UNK initEventTimerSelectHandlers;
+extern M2C_UNK resetEventTimerRun;
+extern M2C_UNK chooseEventTimerNextHandler;
 
 void eventTimerAdvancePhase(void) {
     s32 phase;
@@ -42,13 +42,13 @@ void eventTimerAdvancePhase(void) {
         phaseAfterReset = eventTimerPhase & 0xF0;
         switch (phaseAfterReset) {                          /* irregular */
         case 0x20:
-            *gEventTimer = &func_80004A2C;
+            *gEventTimer = &initEventTimerSelectHandlers;
             return;
         case 0x80:
-            *gEventTimer = &func_80004B6C;
+            *gEventTimer = &resetEventTimerRun;
             return;
         case 0x40:
-            *gEventTimer = &func_80004C10;
+            *gEventTimer = &chooseEventTimerNextHandler;
             break;
         }
     }

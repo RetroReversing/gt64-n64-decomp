@@ -1,4 +1,3 @@
-
 extern u16 gEventSlotIds[8];
 extern u16 D_8015FD80[4];
 extern u8 rankHistory[8][8];
@@ -13,58 +12,61 @@ u16 func_801B6CFC(u8 *arg0, s32 arg1) {
     s32 i;
     s32 j;
     u16 v;
-    u8 b;
+    s32 n_4;
     s32 n_11;
+    u8 *row;
+    u8 *p;
+    u16 *q;
+    u8 *dst;
+    
+    u8 *countdown;
 
-    u8 *__row_D_8015FCC8;
-    static u8 gEventCountdown;
+    countdown = &gEventCountdown;
+    dst = arg0;
     sum = 0;
-    for (i = 0; i < 8; i++, arg0++) {
+    for (i = 0; i < 8; i++, dst++) {
         v = gEventSlotIds[i];
         sum += v;
-        *arg0 = v;
+        *dst = v;
     }
-    for (i = 0; i < 4; i++, arg0++) {
+    n_4 = 4;
+    for (i = 0; i < n_4; i++, dst++) {
         v = D_8015FD80[i];
         sum += v;
-        *arg0 = v;
+        *dst = v;
     }
     for (i = 0; i < 8; i++) {
+        row = rankHistory[i];
         for (j = 0; ; ) {
-            __row_D_8015FCC8 = rankHistory[i];
-            b = __row_D_8015FCC8[j];
-            *arg0++ = b;
-            j++;
-            sum += b;
-            if (j >= 8) break;
+            *dst++ = *row;
+            sum += *row++;
+            if (++j < 8) continue;
+            break;
         }
     }
     n_11 = 11;
     for (i = 0; i < n_11; i++) {
         v = gEventTimerControllerRows[arg1][i];
-        *arg0++ = v;
+        *dst++ = v;
         sum += v;
     }
-    for (i = 0; i < 8; i++, arg0++) {
-        v = D_8015FC78[i];
+    for (q = D_8015FC78; q < &D_8015FC78[8]; q++, dst++) {
+        v = *q;
         sum += v;
-        *arg0 = v;
+        *dst = v;
     }
-    for (i = 0; ; i++) {
-        if (i >= 4) {
-            break;
-        }
-        b = D_8015FD68[i];
-        *arg0++ = b;
-        sum += b;
+    for (p = D_8015FD68; p < &D_8015FD68[4]; p++) {
+        *dst++ = *p;
+        sum += *p;
     }
-    *arg0++ = gEventCountdown/* static */;
-    sum += gEventCountdown;
-    *arg0++ = D_8015FC41[0];
-    sum += D_8015FC41[0];
-    *arg0++ = D_8015FC41[1];
-    sum += D_8015FC41[1];
-    *arg0 = D_8015FC41[2];
-    sum += D_8015FC41[2];
+    *dst++ = (*countdown);
+    sum += (*countdown);
+    p = D_8015FC41;
+    *dst++ = *p;
+    sum += *p++;
+    *dst++ = *p;
+    sum += *p++;
+    *dst = *p;
+    sum += *p;
     return sum;
 }

@@ -16,12 +16,12 @@ M2C_UNK osSendMesg(M2C_UNK *, s16 *, M2C_UNK);   /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 D_800E886E;
 extern s16 D_800E892C;
-extern M2C_UNK D_800F1330;
+extern M2C_UNK eventTimerMsgQueue;
 extern M2C_UNK func_80005634;
 
 void func_800055DC(void) {
     D_800E886E = 0xFF;
     D_800E892C = 5;
-    osSendMesg(&D_800F1330, &D_800E892C, 1);
+    osSendMesg(&eventTimerMsgQueue, &D_800E892C, 1);
     *gEventTimer = &func_80005634;
 }

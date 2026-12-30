@@ -1,7 +1,7 @@
 void func_800047AC(void);
 s32 sumActiveSlotIds(void);
-void func_800047EC(void);
-void func_80004874(void);
+void finishEventTimerSlide(void);
+void resetEventTimerSystem(void);
 extern u8 eventTimerPhase;
 extern void (**gEventTimer)(void);
 extern s8 eventTimerSlideStep;
@@ -13,10 +13,10 @@ extern s16 gTimerCompletedMask;
 
     if (eventTimerSlideStep == -5) {
         eventTimerSlideStep = 0;
-        *gEventTimer = func_800047EC;
+        *gEventTimer = finishEventTimerSlide;
     } else if (eventTimerSlideStep == -0x32) {
         eventTimerSlideStep = 0;
-        *gEventTimer = func_80004874;
+        *gEventTimer = resetEventTimerSystem;
     } else if ((eventTimerPhase & 0xC) != 0xC) {
         eventTimerPhase = (u8)sumActiveSlotIds();
         completedSlots = (eventTimerPhase &= (D_800E8838 & gTimerCompletedMask));

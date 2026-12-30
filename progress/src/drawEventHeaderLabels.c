@@ -15,7 +15,7 @@ extern u16 gTextLanguage;
 extern struct {
     u8 pad00[0x7B0];
     LabelItem items[1];
-} gEventLabelTable;
+} gEventTimerLabels;
 extern Owner *gEventTimer;
 extern char D_801CB038[];
 extern char D_801CB03C[];
@@ -26,7 +26,7 @@ void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
 
 /* Queues the event header: the language label, the per-language title, the player name, and the marker sprite when one is set. */ void drawEventHeaderLabels(void) {
-    queueTextDraw(gEventLabelTable.items[gTextLanguage].text, gEventLabelTable.items[gTextLanguage].x, gEventLabelTable.items[gTextLanguage].y, 6, 6);
+    queueTextDraw(gEventTimerLabels.items[gTextLanguage].text, gEventTimerLabels.items[gTextLanguage].x, gEventTimerLabels.items[gTextLanguage].y, 6, 6);
     switch (gTextLanguage) {
     case 0:
         queueTextDraw(D_801CB038, 0x20, 0xA7, 0, 0);

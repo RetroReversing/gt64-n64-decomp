@@ -27,7 +27,7 @@ typedef struct EventTimerState {
 } EventTimerState;
 
 extern EventTimerState *gEventTimer;
-extern EventSprite *gTimerTarget;
+extern EventSprite *eventTimerTarget;
 extern u8 D_801C0C20[];
 
 void loadEventTimerLabel(void *);
@@ -35,15 +35,15 @@ void updateEventTimerVisibility(void);
 
 /* Second sprite phase start: same as startEventSpritePhase but with the second label record and flag value. */
 void startEventSpritePhase2(void) {
-    gTimerTarget = gEventTimer->child;
+    eventTimerTarget = gEventTimer->child;
     loadEventTimerLabel(D_801C0C20);
-    gEventTimer->x -= gTimerTarget->x;
+    gEventTimer->x -= eventTimerTarget->x;
     if (gEventTimer->x < 0.0) {
         gEventTimer->x += 288.0;
     }
-    gEventTimer->prevY = gTimerTarget->y;
-    gTimerTarget = gEventTimer->child->child;
-    gEventTimer->baseY = gTimerTarget->offset + gEventTimer->x;
+    gEventTimer->prevY = eventTimerTarget->y;
+    eventTimerTarget = gEventTimer->child->child;
+    gEventTimer->baseY = eventTimerTarget->offset + gEventTimer->x;
     gEventTimer->frame = 1;
     gEventTimer->timer = 0x175;
     gEventTimer->flags |= 0x80;

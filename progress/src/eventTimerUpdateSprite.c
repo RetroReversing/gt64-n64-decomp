@@ -25,7 +25,7 @@ typedef struct SpriteState {
 extern SpriteState *gEventTimer;
 extern AnimationFrame **D_8008E650[];
 
-void func_8000DA40(void);
+void updateEventTimerMatrix(void);
 void eventTimerSetTrackEntry(AnimationFrame *, u8);
 
 /* Advances the event timer's sprite one step: moves it when animate is set, switches to a new frame set when flagged, and steps the frame countdown. */
@@ -48,7 +48,7 @@ void eventTimerUpdateSprite(u8 animate) {
         sprite->x += (f64)sprite->dx;
         sprite = gEventTimer;
         sprite->y += (f64)sprite->dy;
-        func_8000DA40();
+        updateEventTimerMatrix();
         sprite = gEventTimer;
         flags = sprite->flags;
     }

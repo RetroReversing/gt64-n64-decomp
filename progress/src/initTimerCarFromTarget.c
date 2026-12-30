@@ -21,15 +21,15 @@ extern f32 m2c_fbits;
 s32 sprintf();
 extern char D_80093230[];
 extern u8 *gEventTimer;
-extern void *gTimerTarget;
-extern u8 D_800E8839;
+extern void *eventTimerTarget;
+extern u8 eventRegionCode;
 extern s32 eventTimerFree;
-extern s32 func_800380A0;
+extern s32 eventTimerRecordTargetState;
 
 /* Copies a target car's timer data into the event timer object when the target's slot is active, otherwise frees the timer callback. */ void initTimerCarFromTarget(void) {
-    gTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
-    sprintf(gEventTimer + 0x26, "WING", &gTimerTarget);
-    if (*(D_80093230 + M2C_FIELD(gTimerTarget, s16 *, 0x74)) != 0) {
+    eventTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
+    sprintf(gEventTimer + 0x26, "WING", &eventTimerTarget);
+    if (*(D_80093230 + M2C_FIELD(eventTimerTarget, s16 *, 0x74)) != 0) {
         M2C_FIELD(gEventTimer, f64 *, 0x40) = 0.0;
         M2C_FIELD(gEventTimer, f64 *, 0x48) = 0.0;
         M2C_FIELD(gEventTimer, f64 *, 0x50) = 0.0;
@@ -37,18 +37,18 @@ extern s32 func_800380A0;
         M2C_FIELD(gEventTimer, f32 *, 0x64) = 0.0f;
         M2C_FIELD(gEventTimer, f32 *, 0x60) = 0.0f;
         M2C_FIELD(gEventTimer, f32 *, 0x58) = 1.0f;
-        M2C_FIELD(gEventTimer, s16 *, 0x74) = (s16) M2C_FIELD(gTimerTarget, s16 *, 0x74);
-        M2C_FIELD(gEventTimer, u16 *, 0x22) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x22);
+        M2C_FIELD(gEventTimer, s16 *, 0x74) = (s16) M2C_FIELD(eventTimerTarget, s16 *, 0x74);
+        M2C_FIELD(gEventTimer, u16 *, 0x22) = (u16) M2C_FIELD(eventTimerTarget, u16 *, 0x22);
         M2C_FIELD(gEventTimer, u8 *, 0x80) = 0x20U;
         M2C_FIELD(gEventTimer, u8 *, 0x80) |= 0x40;
         M2C_FIELD(gEventTimer, s32 *, 0x108) = 0;
-        if (D_800E8839 == 0x31) {
+        if (eventRegionCode == 0x31) {
             M2C_FIELD(gEventTimer, s16 *, 0x76) = 16;
         } else {
             M2C_FIELD(gEventTimer, s16 *, 0x76) = 8;
         }
         M2C_FIELD(gEventTimer, u8 *, 0x118) |= 0x80;
-        M2C_FIELD(gEventTimer, s32 **, 0) = &func_800380A0;
+        M2C_FIELD(gEventTimer, s32 **, 0) = &eventTimerRecordTargetState;
         return;
     }
     M2C_FIELD(gEventTimer, s32 **, 0) = &eventTimerFree;

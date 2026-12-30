@@ -22,13 +22,13 @@ typedef struct {
 
 extern SaveState *gEventTimer;
 extern u8 gEventRecordTable[];
-extern u8 D_800F1330[];
+extern u8 eventTimerMsgQueue[];
 s32 osSendMesg(void *, void *, s32);
 void func_801B34B8(void);
-void func_801B2F94(void);
-void func_801B3224(void);
+void beginEventTimerFade(void);
+void postEventTimerRequest(void);
 void func_801B3588(void);
-void func_801B33C4(void);
+void sendEventTimerRequest(void);
 
 void func_801B3290(void) {
     SaveMessage *message = &gEventTimer->request;
@@ -38,31 +38,31 @@ void func_801B3290(void) {
         message->command = 0xF;
         message->offset = 0;
         message->length = 0x200;
-        osSendMesg(D_800F1330, message, 1);
+        osSendMesg(eventTimerMsgQueue, message, 1);
         gEventTimer->callback = func_801B34B8;
     } else if (message->command < 0) {
         switch (message->command) {
         case -1:
             gEventTimer->error = 3;
-            gEventTimer->callback = func_801B2F94;
+            gEventTimer->callback = beginEventTimerFade;
             break;
         case -2:
-            gEventTimer->callback = func_801B3224;
+            gEventTimer->callback = postEventTimerRequest;
             break;
         case -5:
             if (message->capacity < 0x300 || message->count >= 0x10) {
                 gEventTimer->error = 5;
-                gEventTimer->callback = func_801B2F94;
+                gEventTimer->callback = beginEventTimerFade;
             } else {
                 gEventTimer->callback = func_801B3588;
             }
             break;
         case -10:
-            gEventTimer->callback = func_801B33C4;
+            gEventTimer->callback = sendEventTimerRequest;
             break;
         default:
             gEventTimer->error = 7;
-            gEventTimer->callback = func_801B2F94;
+            gEventTimer->callback = beginEventTimerFade;
             break;
         }
     }

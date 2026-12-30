@@ -4,9 +4,9 @@ extern s8 D_800E8834;
 extern s8 eventTimerSlideStep;
 extern s16 gEventType;
 extern s16 D_80114538;
-extern u16 D_800E8868;
-extern s8 D_800E8839;
-extern s32 D_800E883C;
+extern u16 gRankLookupResult;
+extern s8 eventRegionCode;
+extern s32 eventNextRamAddr;
 extern s32 D_800665B4[];
 extern s32 D_800665D4[];
 extern void *gEventTimer;
@@ -31,24 +31,24 @@ void setEventTimerState(s32, s32);
     eventTimerSlideStep = 0;
     D_80114538 = 2;
     dmaRomChunk((void *)(s32)D_F0500, D_801A2520, (s32)(D_129700 - D_F0500));
-    func_8000239C(D_800E8868 - 1);
-    tableIndex = (s32)(D_800E8868 - 1) & 0xFE;
+    func_8000239C(gRankLookupResult - 1);
+    tableIndex = (s32)(gRankLookupResult - 1) & 0xFE;
     if (gEventType != 4 && gEventType != 9) {
         dmaResult = dmaRomChunk((void *)D_800665B4[tableIndex], (void *)D_800665D4[tableIndex / 2], D_800665B4[tableIndex + 1] - D_800665B4[tableIndex]);
-D_800E883C = dmaResult;
+eventNextRamAddr = dmaResult;
     }
  else {
         dmaResult = dmaRomChunk((void *)D_800665B4[tableIndex], (void *)D_800665D4[tableIndex / 2], D_800665B4[tableIndex + 1] - D_800665B4[tableIndex]);
-D_800E883C = dmaResult;
+eventNextRamAddr = dmaResult;
     }
 
     func_80008FBC();
     if (gEventType < 8) {
-        D_800E8839 = 0;
+        eventRegionCode = 0;
     } else {
-        D_800E8839 = 0;
+        eventRegionCode = 0;
     }
-    D_800E883C = loadStageSegments(D_800E883C);
+    eventNextRamAddr = loadStageSegments(eventNextRamAddr);
     func_80031B48(0);
     setRumbleMode(0, 0);
     setRumbleMode(0, 1);

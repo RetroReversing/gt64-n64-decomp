@@ -19,7 +19,7 @@ void alSynStopVoice(void *, void *);
 u8 *audioLoadVoiceEnvelope(void *, void *);
 void updateVoiceVolumeAndPan(void *, s32, s32);
 void audioUpdateVoicePitch(void *, s32);
-void func_80046858(void *);
+void updateAudioRampRecord(void *);
 
 /* Advances one audio voice's note stream: reads the next events, updates pitch, volume and FX mix, and starts or stops the synth voice as needed. */ void audioUpdateVoice(void *arg0, s32 arg1) {
     u8 *var_s0;
@@ -115,7 +115,7 @@ void func_80046858(void *);
             if (FLD(arg0, u8, 0xE8) == 0) {
                 FLD(arg0, u8, 0xF9) = 0;
                 FLD(arg0, u8, 0xFA) = FLD(arg0, u8, 0xF6);
-                func_80046858(arg0);
+                updateAudioRampRecord(arg0);
             }
             audioUpdateVoicePitch(arg0, arg1);
             updateVoiceVolumeAndPan(arg0, arg1, 0);

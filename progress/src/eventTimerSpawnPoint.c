@@ -73,7 +73,7 @@ struct SceneObject {
 };
 
 extern SceneObject *gEventTimer;
-extern SceneObject *gTimerTarget;
+extern SceneObject *eventTimerTarget;
 extern const Offset D_80092DF0[6][2];
 
 void eventTimerFree(void);
@@ -89,8 +89,8 @@ void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
     f32 x, y, z;
     Sel selector;
 
-    gTimerTarget = gEventTimer->header.links.child;
-    parentPayload = &gTimerTarget->payload;
+    eventTimerTarget = gEventTimer->header.links.child;
+    parentPayload = &eventTimerTarget->payload;
     scanned = 0;
     slot = 3;
     do {
@@ -109,7 +109,7 @@ void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
 
     ownerPayload = &gEventTimer->payload;
     parentPayload->child.active++;
-    gTimerTarget = gEventTimer->header.links.child->header.links.child;
+    eventTimerTarget = gEventTimer->header.links.child->header.links.child;
     selector = parentPayload->child.selectors[slot];
 
     x = D_80092DF0[selector.index][slot >> 1].x;
@@ -125,7 +125,7 @@ void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
         z = 0.0f - z;
     }
 
-    transformEventTimerPoint(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
+    transformEventTimerPoint(&gEventTimer->header.state, &eventTimerTarget->header.state, x, y, z);
     initEventTimerSpawn(ownerPayload, 4, 0.0, 0.0, 0.0, &parentPayload->child.block);
     gEventTimer->header.links.step = recordEventTimerResult;
 }

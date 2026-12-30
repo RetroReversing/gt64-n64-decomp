@@ -40,8 +40,8 @@ typedef struct BackgroundState {
 } BackgroundState;
 
 extern BackgroundState *gEventTimer;
-extern BackgroundChild *gTimerTarget;
-extern u16 D_800E8868;
+extern BackgroundChild *eventTimerTarget;
+extern u16 gRankLookupResult;
 extern BackgroundImage *D_8008F760[];
 extern const char D_800AAB70[];
 
@@ -54,18 +54,18 @@ void eventTimerSyncDisplay(void);
     BackgroundSettings *settings;
 
     sprintf(gEventTimer->name, D_800AAB70);
-    gTimerTarget = gEventTimer->child;
-    gEventTimer->index = gTimerTarget->index;
+    eventTimerTarget = gEventTimer->child;
+    gEventTimer->index = eventTimerTarget->index;
     gEventTimer->x = 0.0;
     gEventTimer->y = 0.0;
-    gEventTimer->height = gTimerTarget->height;
-    gEventTimer->scale = gTimerTarget->scale;
+    gEventTimer->height = eventTimerTarget->height;
+    gEventTimer->scale = eventTimerTarget->scale;
     gEventTimer->mode = 0;
     gEventTimer->flags = 0x90;
     gEventTimer->palette = 0xE;
-    settings = gTimerTarget->settings;
+    settings = eventTimerTarget->settings;
     gEventTimer->descriptor = settings->descriptor;
-    index = D_800E8868 - 1;
+    index = gRankLookupResult - 1;
     gEventTimer->image = D_8008F760[index >> 1];
     setupEventBackgroundWithRefresh();
     gEventTimer->flags |= 1;

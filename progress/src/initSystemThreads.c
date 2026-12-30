@@ -10,7 +10,7 @@ s32 osViSetYScale(f32);
 extern s32 osTvType;
 extern u8 D_800A82B0[];
 extern u8 D_800A8B70[];
-extern u8 D_800DB250[];
+extern u8 gNodeListHead[];
 extern u8 D_800DB254[];
 extern u8 D_800DB26C[];
 extern u8 D_800DB28C[];
@@ -33,11 +33,11 @@ extern void func_80007AC4(void);
 extern void func_80007C80(void);
 
 /* Boot-time setup: resets the shared state, creates the message queues, selects the VI mode for the TV type, hooks the event messages, and starts the three system threads. */ void initSystemThreads(s32 arg0, u8 viRetraceMode) {
-    *(s32 *)(D_800DB250 + 0) = 0;
-    *(s16 *)(D_800DB250 + 0x184) = 1;
-    *(s32 *)(D_800DB250 + 0x178) = 0;
-    *(s32 *)(D_800DB250 + 0x17C) = 0;
-    *(s32 *)(D_800DB250 + 0x180) = 0;
+    *(s32 *)(gNodeListHead + 0) = 0;
+    *(s16 *)(gNodeListHead + 0x184) = 1;
+    *(s32 *)(gNodeListHead + 0x178) = 0;
+    *(s32 *)(gNodeListHead + 0x17C) = 0;
+    *(s32 *)(gNodeListHead + 0x180) = 0;
     osCreateMesgQueue(D_800DB254, (s32) D_800DB26C, 8);
     osCreateMesgQueue(D_800DB28C, (s32) D_800DB2A4, 8);
     osCreateMesgQueue(D_800DB2C4, (s32) D_800DB2DC, 8);

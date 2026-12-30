@@ -7,7 +7,7 @@ typedef struct {
 } TrackNode;
 
 extern TrackNode *gTrackNodes;
-extern u16 gTrackLastIndex;
+extern u16 gTrackLastNodeIndex;
 
 /* Searches up to 7 track nodes forward and back from *nodeIndex for the one closest to (posX, posZ); updates *nodeIndex if it finds a closer one and returns the resulting index, or -1 when no track is loaded. */ s16 trackStepToNearest(s16 *nodeIndex, f64 posX, f64 posZ) {
     s16 nearest;
@@ -31,7 +31,7 @@ extern u16 gTrackLastIndex;
         bestDist = 4294967296.0;
         for (i = 0; i < 7; i++) {
             idx++;
-            if (idx > gTrackLastIndex) {
+            if (idx > gTrackLastNodeIndex) {
                 idx = 0;
             }
             dx = gTrackNodes[idx].x - posX;
@@ -46,7 +46,7 @@ extern u16 gTrackLastIndex;
         for (i = 0; i < 7; i++) {
             idx--;
             if (idx < 0) {
-                idx = gTrackLastIndex;
+                idx = gTrackLastNodeIndex;
             }
             dx = gTrackNodes[idx].x - posX;
             dz = gTrackNodes[idx].z - posZ;
@@ -59,8 +59,8 @@ extern u16 gTrackLastIndex;
         if (bestDist < curDist) {
             nearest += step;
             if (nearest < 0) {
-                nearest = gTrackLastIndex;
-            } else if (nearest > gTrackLastIndex) {
+                nearest = gTrackLastNodeIndex;
+            } else if (nearest > gTrackLastNodeIndex) {
                 nearest = 0;
             }
             *nodeIndex = nearest;

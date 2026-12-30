@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK drawEventMenuRows(M2C_UNK);                     /* extern */
 M2C_UNK eventTimerUpdateView();                            /* extern */
-M2C_UNK func_8001A084();                            /* extern */
+M2C_UNK selectEventTimerCameraMode();                            /* extern */
 extern void *gEventTimer;
-extern s32 gTimerTarget;
+extern s32 eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern M2C_UNK func_8001A3C8;
 
 void func_8001A1E0(void) {
-    gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
+    eventTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
     if (gTimerCompletedMask != 0) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001A3C8;
     }
-    func_8001A084();
+    selectEventTimerCameraMode();
     drawEventMenuRows(-1);
     eventTimerUpdateView();
 }

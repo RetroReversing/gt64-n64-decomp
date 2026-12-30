@@ -454,7 +454,7 @@ extern s32 osMotorStop(OSPfs *);
 extern s32 osMotorStart(OSPfs *);
 extern void     bcopy(const void *, void *, int);
 extern int      bcmp(const void *, const void *, int);
-extern void     func_80048EE0(void *, int);
+extern void     zeroMemory(void *, int);
 extern int		sprintf(char *s, const char *fmt, ...);
 extern void		osSyncPrintf(const char *fmt, ...);
 extern u32  __osGetCause(void);
@@ -520,7 +520,7 @@ OSPiHandle *D_801A1264;
     (*(vu32*)((u32)((0x04600000 + 0x2C))|0xA0000000) =(u32)( gCartRomHandle.pageSize)) ;
     (*(vu32*)((u32)((0x04600000 + 0x30))|0xA0000000) =(u32)( gCartRomHandle.relDuration)) ;
 
-    func_80048EE0(&gCartRomHandle.transferInfo, sizeof(__OSTranxInfo));
+    zeroMemory(&gCartRomHandle.transferInfo, sizeof(__OSTranxInfo));
     savedIntMask = __osDisableInt();
     gCartRomHandle.next = gPiHandleList;
     gPiHandleList = &gCartRomHandle;

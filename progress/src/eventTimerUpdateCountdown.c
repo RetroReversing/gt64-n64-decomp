@@ -23,7 +23,7 @@ extern u16 gEventTimerStep;
 extern s16 gTimerCompletedMask;
 extern u16 gPlayerFinishTimes[3];
 
-void func_80023884(void);
+void eventTimerCountdownAdvance(void);
 s16 sfxStart(s16, s16, s16);
 void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
@@ -49,7 +49,7 @@ void eventTimerUpdateCountdown(void) {
         gEventTimer->label = 0xCA;
         gEventTimer->flags |= 0x80;
         sfxStart(4, 0x20, 0x80);
-        gEventTimer->update = func_80023884;
+        gEventTimer->update = eventTimerCountdownAdvance;
     }
 
     eventTimerUpdateSprite(1);
