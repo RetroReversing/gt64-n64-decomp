@@ -15,5 +15,5 @@ The game's own code for collision, and why each function is listed. A reason is 
 | Address | Function | What it does | Why it's here | Based on |
 | --- | --- | --- | --- | --- |
 | `0x80029474` | [checkEventTimerCollisions](../progress/src/checkEventTimerCollisions.c "[[checkEventTimerCollisions]]") |  | Its name | Matched C |
-| `0x8003A6D8` | `segmentsIntersectXZ` |  | Its name | Not matched yet |
+| `0x8003A6D8` | [segmentsIntersectXZ](../progress/src/segmentsIntersectXZ.c "[[segmentsIntersectXZ]]") |  | Its name | Not matched yet |
 | `0x8003B360` | [resolveCarCollision](../progress/src/resolveCarCollision.c "[[resolveCarCollision]]") | Two cars touch at contactAngleDeg: each one loses speed to the other, the impulse is pushed back into both, and carA leans away from the hit. | Its name | Matched C |

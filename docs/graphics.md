@@ -132,8 +132,8 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x80041ACC` | [transformEventTimerPoint](../progress/src/transformEventTimerPoint.c "[[transformEventTimerPoint]]") |  | Calls guMtxXFML | Matched C |
 | `0x80047B20` | [queueAudioFrameTask](../progress/src/queueAudioFrameTask.c "[[queueAudioFrameTask]]") | Renders one audio frame into the given buffer (sized to the DMA headroom), queues it as a ucode task for the audio thread, and flips the double-buffered command list. | Its description | Matched C |
 | `0x8004B4A0` | [startDevMgrThread](../progress/src/startDevMgrThread.c "[[startDevMgrThread]]") | One-time setup of the device manager: creates its message queue and thread at the given priority, registers the VI and timer event messages, and raises the caller's priority while starting the thread. | Calls __osViInit | Matched C |
-| `0x8004C7E4` | [func\_8004C7E4](../src/main/func_8004C7E4.c "[[func_8004C7E4]]") |  | Calls guScaleF | Matched C |
-| `0x8004CD4C` | [func\_8004CD4C](../src/main/func_8004CD4C.c "[[func_8004CD4C]]") |  | Calls guRotateRPYF | Matched C |
+| `0x8004C7E4` | `func_8004C7E4` |  | Calls guScaleF | Matched C |
+| `0x8004CD4C` | `func_8004CD4C` |  | Calls guRotateRPYF | Matched C |
 | `0x8004D400` | `emitSpriteRenderState` |  | Its name | Not matched yet |
 | `0x8004F8F0` | [spResetRenderState](../src/main/spResetRenderState.c "[[spResetRenderState]]") | Resets the render state at the start of a frame: pipe sync, default modes, and the screen size, then advances the display list cursor. | Its name | Matched C |
 | `0x801A3CA8` | [eventTimerSetupEntrySlide](../progress/src/eventTimerSetupEntrySlide.c "[[eventTimerSetupEntrySlide]]") | Sets up the entry slide: resets the slide position and timers, queues the two slide tasks and the entry sprite task, then switches the timer to its tick. | Its description | Matched C |

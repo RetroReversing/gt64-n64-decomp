@@ -113,7 +113,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80050C44` | [alClose](../src/main/alClose.c "[[alClose]]") | naudio | Shuts down the audio library and its synthesizer. | Its name |
 | `0x80050C7C` | [alInit](../src/main/alInit.c "[[alInit]]") | naudio | Initialises the audio library and its synthesizer from a configuration. | Its name |
 | `0x80050D78` | `_timeToSamples` | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
-| `0x80050DD0` | [\_freePVoice](../src/main/_freePVoice.c "[[_freePVoice]]") | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
+| `0x80050DD0` | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
 | `0x80050E08` | [\_collectPVoices](../src/main/_collectPVoices.c "[[_collectPVoices]]") | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
 | `0x80050EB8` | `alAudioFrame` | naudio | Builds the audio command list for one frame of output samples; the game calls it every audio frame and passes the list to the RSP. | Its name |
 | `0x80051150` | `alSynNew` | libultra | Initialises the synthesizer driver: its voices, physical voice pool, buses and effects, from a configuration. | Its name |
