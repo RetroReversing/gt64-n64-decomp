@@ -1,151 +1,161 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad00[0xC];
+    f32 f0C;
+    f32 f10;
+    u8 pad14[0xC];
+    f32 f20;
+    f32 f24;
+    u8 pad28[0x8];
+} ConfigRow;
 
-extern u8 D_80093780[];
-extern u8 *gEventTimer;
-extern s16 gEventType;
-extern u16 D_800E884E;
-extern char gEventTimerControllerRows[];
-void func_80032178(void *arg0, void *arg1);
+typedef struct {
+    u8 pad00[0x18];
+    f64 f18;
+    u8 pad20[0x20];
+    f64 f40;
+    f64 f48;
+    u8 pad50[0x28];
+    f64 posX;
+    f64 posY;
+    f64 posZ;
+    u8 pad90[0x18];
+} Side;
+
+typedef struct {
+    u16 *row;
+    ConfigRow *config;
+    Side left;
+    Side right;
+    u8 pad158[0x178];
+    union { s32 w; struct { s16 hi; s16 lo; } h; } f2D0;
+    u16 idx;
+    u8 pad2D6[0xE2];
+    f64 f3B8;
+    f64 f3C0;
+    f32 f3C8;
+    f32 f3CC;
+} SceneGroup;
+
+typedef struct {
+    u8 pad00[0x10];
+    s32 id;
+    u8 pad14[0xE];
+    s16 slot;
+    u8 pad24[0x1C];
+    f64 x;
+    f64 y;
+    f64 z;
+    u8 pad58[0xC];
+    f32 heading;
+    u8 pad68[0xC];
+    s16 f74;
+    u8 pad76[0xFA];
+    s32 flags;
+} EventTimer;
+
+void *getActorSlot(s16);
+void resetSceneGroup(SceneGroup *);
+void resetEventTimerState(SceneGroup *);
+void resetPositionState(SceneGroup *, u16);
+void func_80032178(SceneGroup *, u16 *);
+void headingToVector(f64 *, f64 *, f64, f64);
 void buildEventTimerMatrix(void);
-void func_80036310(u8 *arg0);
-void resetEventTimerState(char *arg0);
-M2C_UNK eventTimerAdd(M2C_UNK *, s32, M2C_UNK);     /* extern */
-M2C_UNK headingToVector(void *, void *, M2C_UNK, f64, f32, f32); /* extern */
-void *getActorSlot(s16); /* matched callee */
-void func_80032E7C(void *); /* matched callee */
-M2C_UNK resetPositionState(s8 *, M2C_UNK, u16 *, s16 *); /* extern */
-M2C_UNK resetSceneGroup(s8 *, u16);                   /* extern */
-M2C_UNK startSlotMode(s16, s16);                    /* extern */
-M2C_UNK func_800435D4(s16);                         /* extern */
-M2C_UNK func_8004464C(s16);                         /* extern */
-extern M2C_UNK D_80093660;
-extern M2C_UNK func_800367A8;
-extern M2C_UNK func_80036840;
-extern M2C_UNK func_800368D8;
-extern M2C_UNK func_80036970;
-extern M2C_UNK initEventTimerShadow;
-extern M2C_UNK func_80037950;
-extern M2C_UNK initTimerCarFromTarget;
-extern M2C_UNK func_8003FC80;
-extern M2C_UNK bindEventTimerActor;
+void func_80032E7C(SceneGroup *);
+void func_80036310(SceneGroup *);
+void startSlotMode(s16, s16);
+void func_800435D4(s16);
+void func_8004464C(s16);
+void *eventTimerAdd(void (*)(void), u32, s32);
+
+void func_80037950(void);
+void func_800367A8(void);
+void func_80036840(void);
+void func_80036970(void);
+void func_800368D8(void);
+void initTimerCarFromTarget(void);
+void initEventTimerShadow(void);
+void func_8003FC80(void);
+void bindEventTimerActor(void);
+
+extern EventTimer *gEventTimer;
+extern s16 gEventType;
+extern u16 gEventSubtype;
+extern u8 D_80093780[];
+extern ConfigRow D_80093660[];
+extern u16 gEventTimerControllerRows[];
 
 void func_8003DCA8(void) {
-    s32 unksp2E;
-    void *sp40;
-    void *sp3C;
-    u16 sp3A;
-    s32 sp2C;
-    u16 *sp28;
-    s32 temp_s0;
-    s32 var_v1;
-    s32 var_v1_2;
-    s32 var_v1_3;
-    s8 *temp_v0;
-    u16 *temp_a2;
-    u16 temp_a1;
-    u16 temp_t8;
-    u8 temp_t8_2;
-    u8 *temp_t0;
-    u8 *temp_t1;
+    SceneGroup *group;
+    u16 idx;
+    u8 tblIdx;
+    u16 *row;
+    s32 base;
+    Side *left;
+    Side *right;
 
-    temp_v0 = getActorSlot(M2C_FIELD(gEventTimer, s16 *, 0x22));
-    temp_t0 = temp_v0 + 8;
-    temp_a1 = (u16) M2C_FIELD(gEventTimer, s16 *, 0x22);
-    temp_t1 = temp_v0 + 0xB0;
-    temp_t8 = temp_a1 - 1;
-    M2C_FIELD(temp_v0, u16 *, 0x2D4) = temp_t8;
-    sp3C = temp_t1;
-    sp40 = temp_t0;
-    sp3A = temp_t8;
-    resetSceneGroup(temp_v0, temp_a1);
-    resetEventTimerState(temp_v0);
+    group = getActorSlot(gEventTimer->slot);
+    left = &group->left;
+    right = &group->right;
+    idx = (u16)gEventTimer->slot - 1;
+    group->idx = idx;
+    resetSceneGroup(group);
+    resetEventTimerState(group);
 
-    if (sp3A == 0) {
-        var_v1 = 1;
+    gEventTimer->flags = 0;
+    gEventTimer->flags |= (!idx) ? 1 : 2;
+    gEventTimer->flags |= (gEventType == 4) ? 0x800 : 0;
+    if (gEventSubtype == 3) {
+        gEventTimer->flags |= 0x100;
+    } else if (((gEventSubtype == 2) || (gEventSubtype == 4)) && (gEventType == 1)) {
+        gEventTimer->flags |= 0x100;
     }
- else {
-        var_v1 = 2;
-    }
-    M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) | var_v1);
 
-    if (gEventType == 4) {
-        var_v1_2 = 0x800;
-    }
-    M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) | var_v1_2);
-    if (D_800E884E == 3) {
-        M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) | 0x100);
-    }
- else if (((D_800E884E == 2) || (D_800E884E == 4)) && (gEventType == 1)) {
-        M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) | 0x100);
-    }
-    temp_t8_2 = D_80093780[M2C_FIELD(gEventTimer, s16 *, 0x74)];
-    temp_a2 = (sp3A * 0x16) + gEventTimerControllerRows;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = (void *) ((temp_t8_2 * 0x30) + (s8 *)&D_80093660);
-    M2C_FIELD(temp_v0, u16 **, 0) = temp_a2;
-    M2C_FIELD(temp_v0, s32 *, 0x2D0) = (s32) temp_t8_2;
-    var_v1_3 = 0;
-    if (*temp_a2 == 0) {
-        var_v1_3 = 0x08000000;
-    }
-    M2C_FIELD(gEventTimer, s32 *, 0x2C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) | var_v1_3);
-    sp2C = (s32) sp3A;
-    sp3C = temp_t1;
-    sp40 = temp_t0;
-    sp28 = temp_a2;
-    resetPositionState(temp_v0, 0, temp_a2, &gEventType);
-    func_80032178(temp_v0, sp28);
-    M2C_FIELD(temp_v0, f64 *, 0x3B8) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
-    M2C_FIELD(temp_v0, f32 *, 0x3C8) = 0.0f;
-    M2C_FIELD(temp_v0, f64 *, 0x3C0) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
-    M2C_FIELD(temp_v0, f32 *, 0x3CC) = 0.0f;
-    M2C_FIELD(temp_t0, f64 *, 0x40) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
-    M2C_FIELD(temp_t0, f64 *, 0x48) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
-    M2C_FIELD(temp_t1, f64 *, 0x40) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
-    M2C_FIELD(temp_t1, f64 *, 0x48) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
-    headingToVector(temp_t0 + 0x78, temp_t0 + 0x88, 0.0, (f64) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), f32 *, 0x20), 0.0, M2C_BITWISE(f32, (f64) M2C_FIELD(gEventTimer, f32 *, 0x64)));
-    M2C_FIELD(temp_t0, f64 *, 0x78) = (f64) (M2C_FIELD(temp_t0, f64 *, 0x78) + M2C_FIELD(gEventTimer, f64 *, 0x40));
-    M2C_FIELD(temp_t0, f32 *, 0x80) = (f64) (M2C_BITWISE(f64, M2C_FIELD(temp_t0, f32 *, 0x80)) + M2C_FIELD(gEventTimer, f64 *, 0x48));
-    M2C_FIELD(temp_t0, f32 *, 0x88) = (f64) (M2C_BITWISE(f64, M2C_FIELD(temp_t0, f32 *, 0x8C)) + M2C_FIELD(gEventTimer, f64 *, 0x50));
-    M2C_FIELD(temp_t0, f64 *, 0x18) = (f64) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), f32 *, 0xC);
-    headingToVector(temp_t1 + 0x78, temp_t1 + 0x88, 0.0, (f64) -M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), f32 *, 0x24), 0.0, M2C_BITWISE(f32, (f64) M2C_FIELD(gEventTimer, f32 *, 0x64)));
-    M2C_FIELD(temp_t1, f64 *, 0x78) = (f64) (M2C_FIELD(temp_t1, f64 *, 0x78) + M2C_FIELD(gEventTimer, f64 *, 0x40));
-    M2C_FIELD(temp_t1, f32 *, 0x80) = (f64) (M2C_BITWISE(f64, M2C_FIELD(temp_t1, f32 *, 0x80)) + M2C_FIELD(gEventTimer, f64 *, 0x48));
-    M2C_FIELD(temp_t1, f32 *, 0x88) = (f64) (M2C_BITWISE(f64, M2C_FIELD(temp_t1, f32 *, 0x88)) + M2C_FIELD(gEventTimer, f64 *, 0x50));
-    M2C_FIELD(temp_t1, f32 *, 0x18) = M2C_BITWISE(f32, (f64) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 4), f32 *, 0x10));
+    tblIdx = D_80093780[gEventTimer->f74];
+    row = (u16 *)((u8 *)gEventTimerControllerRows + (idx * 0x16));
+    group->config = &D_80093660[tblIdx];
+    group->row = row;
+    group->f2D0.w = tblIdx;
+    gEventTimer->flags |= (*row == 0) ? 0x08000000 : 0;
+
+    resetPositionState(group, 0);
+    func_80032178(group, row);
+
+    group->f3B8 = gEventTimer->heading;
+    group->f3C8 = 0.0f;
+    group->f3C0 = gEventTimer->heading;
+    group->f3CC = 0.0f;
+    left->f40 = gEventTimer->heading;
+    left->f48 = gEventTimer->heading;
+    right->f40 = gEventTimer->heading;
+    right->f48 = gEventTimer->heading;
+
+    headingToVector(&left->posX, &left->posZ, (f64)group->config->f20, (f64)gEventTimer->heading);
+    left->posX += gEventTimer->x;
+    left->posY += gEventTimer->y;
+    left->posZ += gEventTimer->z;
+    left->f18 = (f64)group->config->f0C;
+
+    headingToVector(&right->posX, &right->posZ, (f64)-group->config->f24, (f64)gEventTimer->heading);
+    right->posX += gEventTimer->x;
+    right->posY += gEventTimer->y;
+    right->posZ += gEventTimer->z;
+    right->f18 = (f64)group->config->f10;
 
     buildEventTimerMatrix();
-    func_80032E7C(temp_v0);
-    func_80036310((u8 *) temp_v0);
-    sp28 = (u16 *) unksp2E;
-    startSlotMode(unksp2E, M2C_FIELD(temp_v0, s16 *, 0x2D2));
-    func_800435D4((s16) sp28);
-    func_8004464C((s16) sp28);
-    temp_s0 = ((M2C_FIELD(gEventTimer, s32 *, 0x10) * 0x10) & 0xFFF) + 0x1000;
-    eventTimerAdd(&func_80037950, temp_s0 + 1, 1);
-    eventTimerAdd(&func_800367A8, temp_s0 + 2, 1);
-    eventTimerAdd(&func_80036840, temp_s0 + 3, 1);
-    eventTimerAdd(&func_80036970, temp_s0 + 4, 1);
-    eventTimerAdd(&func_800368D8, temp_s0 + 5, 1);
-    eventTimerAdd(&initTimerCarFromTarget, temp_s0 + 6, 1);
-    eventTimerAdd(&initEventTimerShadow, temp_s0 + 7, 1);
-    eventTimerAdd(&func_8003FC80, temp_s0 + 8, 1);
-    eventTimerAdd(&bindEventTimerActor, temp_s0 + 9, 1);
+    func_80032E7C(group);
+    func_80036310(group);
+    startSlotMode(idx, group->f2D0.h.lo);
+    func_800435D4(idx);
+    func_8004464C(idx);
+
+    base = ((gEventTimer->id << 4) & 0xFFF) + 0x1000;
+    eventTimerAdd(func_80037950, base + 1, 1);
+    eventTimerAdd(func_800367A8, base + 2, 1);
+    eventTimerAdd(func_80036840, base + 3, 1);
+    eventTimerAdd(func_80036970, base + 4, 1);
+    eventTimerAdd(func_800368D8, base + 5, 1);
+    eventTimerAdd(initTimerCarFromTarget, base + 6, 1);
+    eventTimerAdd(initEventTimerShadow, base + 7, 1);
+    eventTimerAdd(func_8003FC80, base + 8, 1);
+    eventTimerAdd(bindEventTimerActor, base + 9, 1);
 }

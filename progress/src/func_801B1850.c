@@ -1,7 +1,7 @@
 extern u8 *gEventTimer;
 extern u8 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 typedef struct { s16 a[11]; } T;
 extern T gEventTimerControllerRows[];
 

@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000BFFC(void);                            /* extern */
+void insertEventTimerDrawEntry(void);                            /* extern */
 void eventTimerUpdateSprite(u8);            /* extern */
 extern void *gEventTimer;
 extern void *gTimerTarget;
@@ -35,10 +35,10 @@ void placeEventTimerSprite(void) {
     offsetY = eventTimerBaseY - (s16) (s32) (M2C_FIELD(gTimerTarget, f64 *, 0x50) / 500.0);
     M2C_FIELD(gEventTimer, f32 *, 0x60) = (f32) eventTimerBaseZ;
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
     eventTimerUpdateSprite(1);
     spriteObj = M2C_FIELD(gEventTimer, M2C_UNK **, 0x8C);
     M2C_FIELD(spriteObj, s16 *, 0xC) = offsetX;
     M2C_FIELD(spriteObj, s16 *, 0xE) = offsetY;
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

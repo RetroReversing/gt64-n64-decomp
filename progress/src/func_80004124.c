@@ -20,10 +20,10 @@ M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 D_800E8882;
 extern M2C_UNK D_801AE220;
-extern M2C_UNK func_8000416C;
+extern M2C_UNK updateEventTimerSlide;
 
 void func_80004124(void) {
     D_800E8882 = 0;
     eventTimerAdd(&D_801AE220, 0x4000, 1);
-    *gEventTimer = &func_8000416C;
+    *gEventTimer = &updateEventTimerSlide;
 }

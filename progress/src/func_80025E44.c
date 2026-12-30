@@ -1,4 +1,4 @@
-extern void func_80025D00(void);
+extern void loadEventTrackSettings(void);
 extern s32 D_80091A48;
 extern s32 D_80091A54;
 extern s32 D_80091AD0;
@@ -11,7 +11,7 @@ void func_80025E44(s32 arg0) {
     s32 temp_t8;
 
     gTrackPath = *((s32 *)((s8 *)&D_80091AD0 + (arg0 * 4)));
-    func_80025D00();
+    loadEventTrackSettings();
     temp_t8 = D_8015FC3A * 4;
     D_80162704 = *((f32 *)((s8 *)&D_80091A48 + temp_t8));
     D_80162708 = *((f32 *)((s8 *)&D_80091A54 + temp_t8));

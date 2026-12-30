@@ -10,7 +10,7 @@ extern s16 eventTimerBaseX;
 extern s16 eventTimerBaseY;
 extern f32 eventTimerBaseZ;
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 /* Per-frame update: turns the child's position and angle into the event timer's screen position, stores the offsets, and updates its sprite. */ void updateEventTimerScreenPos(void) {
     s16 x;
@@ -27,5 +27,5 @@ void func_8000BFFC(void);
     output = gEventTimer->output;
     output->x = x;
     output->y = y;
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

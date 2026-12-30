@@ -1,4 +1,4 @@
-s32 func_80028604();
+s32 updateEventTimerControl();
 s32 func_80029C84();
 s32 getActorSlot();
 extern void *gEventTimer;
@@ -20,5 +20,5 @@ extern s32 eventTimerUpdatePathEntry;
         }
         *(s32 **)gEventTimer = &eventTimerUpdatePathEntry;
     }
-    func_80028604((*(u16 *)((u8 *)gEventTimer + 0x22) * 0xA8) - 0xA8 + gTimerPathEntries, getActorSlot((s16) *(u16 *)((u8 *)gEventTimer + 0x22)));
+    updateEventTimerControl((*(u16 *)((u8 *)gEventTimer + 0x22) * 0xA8) - 0xA8 + gTimerPathEntries, getActorSlot((s16) *(u16 *)((u8 *)gEventTimer + 0x22)));
 }

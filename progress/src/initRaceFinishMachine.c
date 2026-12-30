@@ -1,7 +1,7 @@
 void eventTimerResetRaceState(void);
 s32 updateRaceFinishState();
 s32 sfxStart();
-s32 func_800434D8(s16);
+s32 sfxReleaseVoice(s16);
 s32 setRumbleMode(s32, s32);
 extern void *gEventTimer;
 extern s32 gTimerTarget;
@@ -17,7 +17,7 @@ extern s32 updateRaceFinishFrame;
     *(f32 *)((s8 *)gEventTimer + 0x168) = 64.0f;
     *(s16 *)((s8 *)gEventTimer + 0x16E) = 0x168;
     slot = *(u16 *)((s8 *)gEventTimer + 0x22) - 1;
-    func_800434D8(slot);
+    sfxReleaseVoice(slot);
     setRumbleMode(1, (s16)slot);
     eventTimerResetRaceState();
     sfxStart(4, 0xB, 0x80);

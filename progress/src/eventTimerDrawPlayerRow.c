@@ -21,7 +21,7 @@ extern char D_801CAAFC[];
 void queueTextEntry(void *, s32, s32, s32, s32, u16);
 void queueGlyphDraw(s32, s32, s32, s32, s32, u16);
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 s32 sprintf(char *, const char *, ...);
 
 /* Draws one player's row in the event timer HUD: the player number, then the row's label and value text in the current language, in a highlight color when this player is the active one. */ void eventTimerDrawPlayerRow(void) {
@@ -73,5 +73,5 @@ s32 sprintf(char *, const char *, ...);
     }
     gEventTimer->unk85 = textColor;
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

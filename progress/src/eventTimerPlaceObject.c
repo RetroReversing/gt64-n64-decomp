@@ -25,7 +25,7 @@ extern s16 D_8015FC3A;
 u32 guRandom(void);
 s32 func_80029BBC(RaceObject29F8C *);
 void *getActorSlot(s16);
-void func_80028604(void *, void **);
+void updateEventTimerControl(void *, void **);
 void func_8002A0CC(void);
 
 /* Places the timer's path object: when its check passes, it resets the object and gives the timer a random delay from the difficulty table, then refreshes the object's actor slot. */ void eventTimerPlaceObject(void) {
@@ -41,5 +41,5 @@ void func_8002A0CC(void);
             + (f64)(s32)((guRandom() + (u32)D_800E8830) & 0xF) * 5000.0);
         gEventTimer->update = func_8002A0CC;
     }
-    func_80028604(pathObject, getActorSlot((s16)gEventTimer->objectId));
+    updateEventTimerControl(pathObject, getActorSlot((s16)gEventTimer->objectId));
 }

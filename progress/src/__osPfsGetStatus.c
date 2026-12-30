@@ -24,7 +24,7 @@
 /* identical to __osPfsGetStatus in Fighter's Destiny (matched), with its names changed by decompdecomp */
 s32 __osSiRawStartDma(s32, void *);
 s32 __osPfsRequestData(s32);
-s32 func_80055D6C(u8 *, s32 *);
+s32 __osContGetInitData(u8 *, s32 *);
 s32 osRecvMesg(s32, s32 *, s32);
 extern u8 __osPfsPifRam[];
 
@@ -40,7 +40,7 @@ extern u8 __osPfsPifRam[];
     osRecvMesg(queue, &mesg, 1);
     dmaStatus = __osSiRawStartDma(0, __osPfsPifRam);
     osRecvMesg(queue, &mesg, 1);
-    func_80055D6C(&unusedByte, status);
+    __osContGetInitData(&unusedByte, status);
     if ((((u8 *)status)[channel * 4 + 2] & 1) && (((u8 *)status)[channel * 4 + 2] & 2)) {
         return 2;
     }

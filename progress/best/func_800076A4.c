@@ -16,7 +16,7 @@ void func_800078F0(s32);
 void func_8000BFE8(void);
 void initEventTimerList(void);
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK);
-M2C_UNK func_800423F0();
+M2C_UNK stopEventMusic();
 M2C_UNK resetSfxState();
 u64 osGetTime(void);
 M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);
@@ -55,7 +55,7 @@ loop_2:
                 func_80007860((s32) &D_800DB3C4);
             }
         } else {
-            func_800423F0();
+            stopEventMusic();
             resetSfxState();
             func_8000BFE8();
             eventTimerPhase = 0;

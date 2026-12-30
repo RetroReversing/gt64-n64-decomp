@@ -1,7 +1,7 @@
 extern EventTimer *gEventTimer;
 extern TimerTarget *gTimerTarget;
 extern u8 D_801C0CCC[];
-void func_801ACDA0(void);
+void stepEventTimerCountdown(void);
 void loadEventTimerLabel(void *);
 
 /* Starts the event timer's entry slide: loads its label, copies the target's unk156 and sets flag 0x80. The target's unk154 (+1 or -1) picks the slide side and the timer runs for 0x120 frames before the update callback takes over. */
@@ -28,5 +28,5 @@ void eventTimerStartEntrySlide(void) {
         gEventTimer->unk68 = -16.0f;
         gEventTimer->timeLeft = 0x120;
     }
-    gEventTimer->callback = func_801ACDA0;
+    gEventTimer->callback = stepEventTimerCountdown;
 }

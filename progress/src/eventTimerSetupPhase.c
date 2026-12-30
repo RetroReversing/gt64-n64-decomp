@@ -5,19 +5,19 @@ extern S1 *gTimerTarget;
 extern u8 D_801C9CA8[];
 void func_80048D54(void *, void *);
 void eventTimerAdd(void (*)(void), s32, s32);
-void func_801AD628(void);
-void func_801AD6F4(void);
-void func_801AD898(void);
-void func_801AD964(void);
+void startEventTimerTargetMove(void);
+void startEventTimerTargetMoveMode2(void);
+void initEventTimerTrackStart(void);
+void beginEventTimerTrackPoint(void);
 void func_801ADB0C(void);
-void func_801AD378(void);
+void syncEventTimerFromTarget(void);
 
 /* Sets up an event timer phase: registers the five phase callbacks at successive timer slots, copies the target racer's physics values into the event state, resets the motion fields, and installs the per-frame update callback. */ void eventTimerSetupPhase(void) {
     func_80048D54(gEventTimer->unk26, D_801C9CA8);
-    eventTimerAdd(func_801AD628, gEventTimer->unk10 + 2, 1);
-    eventTimerAdd(func_801AD6F4, gEventTimer->unk10 + 3, 1);
-    eventTimerAdd(func_801AD898, gEventTimer->unk10 + 4, 1);
-    eventTimerAdd(func_801AD964, gEventTimer->unk10 + 5, 1);
+    eventTimerAdd(startEventTimerTargetMove, gEventTimer->unk10 + 2, 1);
+    eventTimerAdd(startEventTimerTargetMoveMode2, gEventTimer->unk10 + 3, 1);
+    eventTimerAdd(initEventTimerTrackStart, gEventTimer->unk10 + 4, 1);
+    eventTimerAdd(beginEventTimerTrackPoint, gEventTimer->unk10 + 5, 1);
     eventTimerAdd(func_801ADB0C, gEventTimer->unk10 + 6, 1);
     gTimerTarget = gEventTimer->unkC;
     gEventTimer->unk40 = gTimerTarget->unk40;
@@ -33,5 +33,5 @@ void func_801AD378(void);
     gEventTimer->unk80 = 0;
     gEventTimer->unk76 = 0;
     gEventTimer->unk118 |= 0x80;
-    gEventTimer->unk0 = func_801AD378;
+    gEventTimer->unk0 = syncEventTimerFromTarget;
 }

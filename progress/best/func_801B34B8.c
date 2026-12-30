@@ -12,10 +12,10 @@ typedef struct MenuState {
 extern MenuState *gEventTimer;
 extern MenuRecord gEventRecordTable[4];
 extern MenuRecord D_801CB300[];
-extern u8 D_801CB428[4];
+extern u8 gEventRecordAvailable[4];
 extern s16 D_801CB420;
 
-s32 func_801B3138(MenuRecord *);
+s32 checkRecordChecksum(MenuRecord *);
 void setupEventTimerHandlers(void);
 void func_801B3224(void);
 
@@ -25,9 +25,9 @@ void func_801B34B8(void) {
     s32 mode = *selection;
 
     if (mode == 0) {
-        u8 *status = D_801CB428; MenuRecord *record = gEventRecordTable; do {
+        u8 *status = gEventRecordAvailable; MenuRecord *record = gEventRecordTable; do {
             if (record->id != 0xFFFF) {
-                *status = func_801B3138(record);
+                *status = checkRecordChecksum(record);
             } else {
                 *status = 1;
             }

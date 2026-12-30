@@ -6,7 +6,7 @@ void func_800086E0(void);
 void debugDumpTaskList(void);
 void osCreateMesgQueue(void *, s32, s32);
 s32 debugSpriteEditTick(void);
-s32 func_80000E18(void);
+s32 debugTcbViewTick(void);
 s32 func_80001280(void);
 s32 func_8000152C(void);
 s32 func_80007944(void *, void *, s32);
@@ -34,7 +34,7 @@ typedef struct {
 extern s32 D_800664F0;
 extern s32 D_800DB240;
 extern s16 D_800DB244;
-extern u16 D_800DB246;
+extern u16 gEventLabelBlink;
 extern u16 D_800DB248;
 extern u16 gEventTimerStep;
 extern u8 D_800DB24C;
@@ -85,7 +85,7 @@ extern u8 D_8011A595;
     if (D_800DB24E != 0) {
         do {
             osRecvMesg(&msgQueue, &msg, 1);
-            D_800DB246 += 1;
+            gEventLabelBlink += 1;
             D_800DB248 -= 1;
             D_800DB240 += 1;
             updatePadInput();
@@ -141,7 +141,7 @@ extern u8 D_8011A595;
                     D_800DB24C = 0xF0;
                     break;
                 case 1:
-                    func_80000E18();
+                    debugTcbViewTick();
                     break;
                 case 2:
                     debugSpriteEditTick();

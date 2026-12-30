@@ -3,7 +3,7 @@ typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; s32 unk10; u8 pad1
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
@@ -11,10 +11,10 @@ void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
-void func_800017B4(s32, s32);
+void addEventTimerRange(s32, s32);
 extern s16 gFadeMode;
 extern s16 D_801CB112;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 void drawEventMenu(void);
 void func_801AF070(void);
 void func_801AE520(void);
@@ -30,7 +30,7 @@ void func_801AEC00(void) {
             gEventTimer->unk0 = func_801AF070;
             break;
         case 1:
-            D_800E884E = 1;
+            gEventSubtype = 1;
             gEventTimer->unk0 = func_801AE520;
             break;
         case 2:

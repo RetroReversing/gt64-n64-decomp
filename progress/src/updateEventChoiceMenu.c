@@ -5,14 +5,14 @@ extern void *gEventTimer;
 void setEventTimerState(s32, s32);
 void func_801A2610(s32, u8);
 s32 pollEventMenuInput(s32);
-s32 func_800017B4(u16, u16);
+s32 addEventTimerRange(u16, u16);
 
 void func_801A4360(void);
 void initEventSlotDeck(void);
 void func_801A55AC(void);
 void func_801A445C(void);
 void func_801A4520(void);
-void func_801A4134(void);
+void updateEventStartPrompt(void);
 extern void (*D_80162D14)(void);
 /* Event choice menu state: on confirm stores the choice and moves to the next event state; on cancel returns to the previous prompt. */ void updateEventChoiceMenu(void) {
     s32 menuResult;
@@ -40,7 +40,7 @@ extern void (*D_80162D14)(void);
     }
     if (menuResult < 0) {
         *(s16 *)((s8 *)gEventTimer + 0x160) = 0;
-        func_800017B4(0x48E0, 0x48EF);
-        *(void (**)(void))gEventTimer = func_801A4134;
+        addEventTimerRange(0x48E0, 0x48EF);
+        *(void (**)(void))gEventTimer = updateEventStartPrompt;
     }
 }

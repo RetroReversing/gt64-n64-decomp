@@ -3,7 +3,7 @@ typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; s32 unk10; u8 pad1
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
@@ -11,7 +11,7 @@ void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
-void func_800017B4(s32, s32);
+void addEventTimerRange(s32, s32);
 extern u16 padButtonsPressed[];
 extern s8 eventTimerSlideStep;
 void sfxStart(s32, s32, s32);
@@ -33,8 +33,8 @@ void func_801BFC3C(void);
         } else {
             gEventTimer->unk0 = func_801BFC3C;
         }
-        func_800017B4(0x11, 0x1F);
+        addEventTimerRange(0x11, 0x1F);
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

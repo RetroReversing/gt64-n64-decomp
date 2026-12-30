@@ -7,7 +7,7 @@ extern s16 gFadeMode;
 extern s32 * gEventTimer;
 void updateEventTimerSequence(void);
 
-M2C_UNK func_8000BFFC();                            /* extern */
+M2C_UNK insertEventTimerDrawEntry();                            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 
 void func_801BE6FC(void) {
@@ -15,5 +15,5 @@ void func_801BE6FC(void) {
         *gEventTimer = &updateEventTimerSequence;
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

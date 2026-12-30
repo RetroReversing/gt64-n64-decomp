@@ -16,12 +16,12 @@ typedef struct Options {
 extern Options gEventMenuSel;
 extern s16 D_80162CE4;
 extern s16 gEventTimerControllerRows;
-extern MenuGraphics D_801C0520;
+extern MenuGraphics gEventTimerDescTable;
 extern MenuState *gEventTimer;
 
 void func_801A2610(s32, u8);
 s32 pollEventMenuInput(s32);
-s32 func_800017B4(u16, u16);
+s32 addEventTimerRange(u16, u16);
 void updateEventConfirmMenu(void);
 void func_801A9E78(void);
 void func_801A9A84(void);
@@ -38,8 +38,8 @@ void func_801A9DB8(void) {
         gEventTimer->update = func_801A9E78;
     }
     if (result < 0) {
-        gEventTimer->graphics = &D_801C0520;
-        func_800017B4(0x4B80, 0x4B8F);
+        gEventTimer->graphics = &gEventTimerDescTable;
+        addEventTimerRange(0x4B80, 0x4B8F);
         gEventTimer->update = updateEventConfirmMenu;
     }
     func_801A9A84();

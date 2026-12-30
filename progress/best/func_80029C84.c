@@ -21,7 +21,7 @@ extern f64 D_800AB1E8;
 extern f32 D_800AB1F0;
 extern void *gEventTimer;
 extern char D_801626B0[];
-extern void *D_80162750;
+extern void *eventTrackObjects;
 
 s32 func_80029C84(void *arg0) {
     s32 temp_v0;
@@ -38,13 +38,13 @@ s32 func_80029C84(void *arg0) {
     if (temp_v0 < 0) {
         D_801626B0[(*(u16 *)((s8 *)arg0 + 0xA))] &= ~(1 << temp_a2);
         (*(u16 *)((s8 *)arg0 + 0xA)) = 0xFFFFU;
-        temp_v0 = (u8)(*(u8 *)((*(s32 *)((s8 *)D_80162750 + 0x10)) + temp_a2));
+        temp_v0 = (u8)(*(u8 *)((*(s32 *)((s8 *)eventTrackObjects + 0x10)) + temp_a2));
 
         (*(u16 *)((s8 *)arg0 + 0xC)) = temp_v0;
         (*(f32 *)((s8 *)arg0 + 0x54)) = D_800AB1F0;
         (*(s8 *)((s8 *)arg0 + 1)) = 0;
-        (*(s32 *)((s8 *)arg0 + 0x10)) = (s32) (*(s32 *)((s8 *)D_80162750 + 0x14));
-        (*(u16 *)((s8 *)arg0 + 0xE)) = (u16) (*(u16 *)((s8 *)D_80162750 + 0x58));
+        (*(s32 *)((s8 *)arg0 + 0x10)) = (s32) (*(s32 *)((s8 *)eventTrackObjects + 0x14));
+        (*(u16 *)((s8 *)arg0 + 0xE)) = (u16) (*(u16 *)((s8 *)eventTrackObjects + 0x58));
         func_80026DEC(arg0, temp_v0 & 0xFFFF, temp_a2, D_801626B0);
         (*(f32 *)((s8 *)gEventTimer + 0x64)) = (f32) (*(f32 *)((s8 *)arg0 + 0x1C));
         return 1;

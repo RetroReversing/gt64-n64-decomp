@@ -9,7 +9,7 @@ extern void *eventTimerAdd(StateUpdate, u32, s32);
 extern void drawFuelRemainingHud(s32);
 extern s32 eventTimerCheckpointHit(void);
 extern s32 hudDrawRaceStatus(void);
-extern s16 func_800434D8(s16);
+extern s16 sfxReleaseVoice(s16);
 extern s32 setRumbleMode(s32, s16);
 extern void startEventTimerDisplay(void);
 extern void func_80018400(void);
@@ -34,7 +34,7 @@ extern void func_8001AEF8(void);
         }
     } else if (eventTimerCheckpointHit() != 0) {
         index = *(u16 *)(gEventTimer + 0x22) - 1;
-        func_800434D8(index);
+        sfxReleaseVoice(index);
         setRumbleMode(1, (s16)index);
         *(StateUpdate *)gEventTimer = func_8001AEF8;
     }

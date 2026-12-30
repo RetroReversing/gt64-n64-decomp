@@ -7,7 +7,7 @@ extern char D_8008E730[];
 extern void *gEventTimer;
 extern s32 D_800E8830;
 extern s16 gEventType;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern u16 gRankCount;
 extern u8 D_800E8877[];
 extern u8 D_800E8878[];
@@ -19,7 +19,7 @@ extern s32 func_80011658;
     s32 rankValue;
     s32 filledCount;
 
-    if ((gEventType == 1) && (D_800E884E == 1)) {
+    if ((gEventType == 1) && (gEventSubtype == 1)) {
         D_800E8877[gRankCount] = 0xFF;
         rankValue = (s32)(((u32)guRandom() + (u32)D_800E8830) & 7);
         rankValue %= 7;
@@ -42,7 +42,7 @@ extern s32 func_80011658;
         F(gEventTimer, void (**)(void), 0) = func_800114D0;
         return;
     }
-    if ((gEventType == 1) && (D_800E884E == 3)) {
+    if ((gEventType == 1) && (gEventSubtype == 3)) {
         rankValue = D_800E8877[gRankCount] + 8;
         func_8000D58C(0x10, rankValue);
         loadEventTimerLabel(D_8008E730);

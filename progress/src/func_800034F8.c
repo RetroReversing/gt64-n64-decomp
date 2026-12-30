@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern s8 D_800EAB18;
-extern M2C_UNK func_80003540;
+extern M2C_UNK eventTimerAwaitSlotsClear;
 extern M2C_UNK func_8000F420;
 
 void func_800034F8(void) {
     D_800EAB18 = 0;
     eventTimerAdd(&func_8000F420, 0x4000, 0);
-    *gEventTimer = &func_80003540;
+    *gEventTimer = &eventTimerAwaitSlotsClear;
 }

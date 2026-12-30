@@ -1,0 +1,36 @@
+void func_80026DEC(void **, s32);
+void updateEventTimerSlot(void *);
+s32 func_800276E4(void *);
+void func_80027DE0(void *);
+void updateEventTimerControl(void *, void **);
+void *getActorSlot(s16);
+extern void *gEventTimer;
+extern void *gTrackPath;
+extern char gTimerPathEntries[];
+typedef void (*StateCallback)(void);
+void beginEventTimerPath(void);
+
+/* Updates the path entry for the event timer's slot; when the track path reaches that entry's stage and its 0x20 flag is set, it moves the flag to bit 2 and switches the timer to the next state. */ void updateEventTimerPathEntry(void) {
+    void *slot;
+    s16 clearedFlags;
+    u8 flags;
+    void *pathEntry;
+
+    slot = getActorSlot(*(s16 *)((u8 *)gEventTimer + 0x22));
+    pathEntry = ((u16) *(s16 *)((u8 *)gEventTimer + 0x22) * 0xA8) - 0xA8 + gTimerPathEntries;
+    func_80027DE0(pathEntry);
+    func_80026DEC((void **)pathEntry, *(u16 *)((u8 *)pathEntry + 0xC));
+    updateEventTimerSlot(pathEntry);
+    if (func_800276E4(pathEntry) > 0) {
+        if (*(u16 *)((u8 *)gTrackPath + 0x18) == *(u16 *)((u8 *)pathEntry + 0xC)) {
+            flags = *(u8 *)pathEntry;
+            clearedFlags = flags & 0xFFDF;
+            if (flags & 0x20) {
+                *(volatile u8 *)pathEntry = (flags & 0xFFDF);
+                *(u8 *)pathEntry = (u8) (clearedFlags | 2);
+                *(StateCallback *)gEventTimer = beginEventTimerPath;
+            }
+        }
+    }
+    updateEventTimerControl(pathEntry, slot);
+}

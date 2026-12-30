@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000BFFC();                            /* extern */
+M2C_UNK insertEventTimerDrawEntry();                            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 fadeState;
@@ -23,5 +23,5 @@ void func_8001160C(void) {
         *gEventTimer = &func_80011658;
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

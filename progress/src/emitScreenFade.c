@@ -9,8 +9,8 @@ typedef struct {
 
 extern u8 D_8008E638[];
 extern Gfx *gfxCursor;
-extern Row18 D_8015F578[];
-extern Row18 D_8015F8C0[];
+extern Row18 gGridRenders[];
+extern Row18 gGridGeomB[];
 extern s16 fadeState;
 extern s32 fadeStep;
 extern s32 fadeAlpha;
@@ -56,7 +56,7 @@ void emitScreenFade(void) {
     PKT(0xB1000000, blendMode);
 
     for (tile = 0; tile < 35; tile++) {
-        PKT(0xC1000017, &D_8015F578[tile]);
-        PKT(0x03000000, &D_8015F8C0[tile]);
+        PKT(0xC1000017, &gGridRenders[tile]);
+        PKT(0x03000000, &gGridGeomB[tile]);
     }
 }

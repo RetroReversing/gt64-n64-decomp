@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
 extern M2C_UNK **gEventTimer;
 extern M2C_UNK func_80007438;
 
 void func_80007400(void) {
-    func_800017B4(0x11, 0x1F);
+    addEventTimerRange(0x11, 0x1F);
     *gEventTimer = &func_80007438;
 }

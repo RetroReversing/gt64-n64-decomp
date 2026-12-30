@@ -20,12 +20,12 @@ M2C_UNK loadEventTimerLabel(M2C_UNK *);                   /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern M2C_UNK D_8008F224;
 extern u8 *gEventTimer;
-extern u16 D_8015FD74;
+extern u16 gEnemyMarkDisabled;
 extern M2C_UNK eventTimerFree;
 extern M2C_UNK func_80022098;
 
 void func_800220C0(void) {
-    if (D_8015FD74 == 0) {
+    if (gEnemyMarkDisabled == 0) {
         sprintf(gEventTimer + 0x26, "MAP MARK");
         loadEventTimerLabel(&D_8008F224);
         M2C_FIELD(gEventTimer, u16 *, 0x80) = (u16) (M2C_FIELD(gEventTimer, u16 *, 0x80) + 1);

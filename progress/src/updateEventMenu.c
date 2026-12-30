@@ -37,7 +37,7 @@ void func_801A2610(s32, u8);
 void queueTextEntry(s8 *, s32, s32, s16, s16, u16);
 s32 pollEventMenuInput(s32);
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void drawEventTimerChoice(void);
 void eventTimerPollMenu(void);
 
@@ -78,5 +78,5 @@ void updateEventMenu(void) {
         gEventTimer->update = eventTimerPollMenu;
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

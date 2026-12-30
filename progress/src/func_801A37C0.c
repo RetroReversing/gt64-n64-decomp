@@ -4,12 +4,12 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void beginEventTimerSlideVariant(void);
 void func_801A70F4(void);
-void func_801A36E0(void);
+void updateEventMenuConfirm(void);
 void startEventTimerEntryWait(void);
 
 void func_801A37C0(void) {
@@ -20,6 +20,6 @@ void func_801A37C0(void) {
     *(f64 *)((u8 *)gEventTimer + 0x140) -= 288.0;
     *(f64 *)((u8 *)gEventTimer + 0x148) = -16.0;
     func_801A70F4();
-    gEventTimer->unk0 = func_801A36E0;
+    gEventTimer->unk0 = updateEventMenuConfirm;
     startEventTimerEntryWait();
 }

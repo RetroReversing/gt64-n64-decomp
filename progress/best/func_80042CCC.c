@@ -51,6 +51,7 @@ s32 func_80042CCC(s16 slot, f32 value) {
     u8 note;
     SubEntry *entry;
     f64 scaled;
+    f32 fstep;
 
     state = (State *)(gSfxVoices + (0x60 + slot * (s32)sizeof(State)));
     if (!state->b0) {
@@ -69,6 +70,7 @@ s32 func_80042CCC(s16 slot, f32 value) {
     scaled = ((dval - 200.0) * D_800AD520) / D_800AD528;
     step = (s16)scaled;
     state->step = step;
+    fstep = (f32)step;
 
     for (i = 0; i < 0x40; i++) {
         if (step >= state->setting->entries[i].key) {
@@ -76,11 +78,12 @@ s32 func_80042CCC(s16 slot, f32 value) {
         }
     }
 
-    state->b5 = (u8)(u32)(state->setting->unk04 * (f32)step + state->setting->unk00);
+    scaled -= (f64)step;
+    state->b5 = (u8)(u32)(state->setting->unk00 + state->setting->unk04 * fstep);
     entry = &state->setting->entries[i];
     state->freq = (f32)((f64)entry->baseFreq
                         + (f64)entry->slope * (f64)(s16)(step - entry->key)
-                        + (f64)entry->slope * (scaled - (f64)step));
+                        + (f64)entry->slope * scaled);
     note = entry->note[state->b2];
     if (state->b3 != note) {
         state->b3 = note;

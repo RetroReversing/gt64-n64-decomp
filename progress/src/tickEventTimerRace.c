@@ -15,14 +15,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 func_800239A4;
+extern s32 eventTimerStartBlink;
 extern u16 gTextLanguage;
 extern char gEventLabelTable[];
 extern struct RaceEventTimer *gEventTimer;
 extern s32 gTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
-extern u8 D_801626F2;
+extern u8 gEventFlagMask;
 extern float D_801626F4;
 M2C_UNK eventTimerAdd(s32 *, M2C_UNK, M2C_UNK);
 void queueTextDraw(const char *, s32, s32, u16, s16);
@@ -52,11 +52,11 @@ void tickEventTimerRace(void) {
         queueTextDraw(label->text, label->x, label->y, 6, 1);
     } else {
         gTimerCompletedMask &= 0xDFFF;
-        D_801626F2 &= 0xFFFE;
+        gEventFlagMask &= 0xFFFE;
         gTimerCompletedMask |= 1;
         carTimes[gEventTimer->racerNum - 1] = (s32) ((gEventTimer->raceTime / 10) & 0xFFFFFF);
         carTimes[gEventTimer->racerNum - 1] = (s32) ((u32) gRaceLapCount << 0x18);
-        eventTimerAdd(&func_800239A4, 0x1801, 1);
+        eventTimerAdd(&eventTimerStartBlink, 0x1801, 1);
         gEventTimer->update = updateEventRaceState;
     }
     if (gTimerCompletedMask & 0xFFF) {

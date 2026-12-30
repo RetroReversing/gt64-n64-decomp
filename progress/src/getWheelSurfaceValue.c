@@ -5,33 +5,33 @@ extern f32 D_80093598[];
 extern f32 D_800935A4[];
 extern f32 D_800935B0[];
 
-f32 getWheelSurfaceValue(u16 arg0, u16 arg1) {
+/* Looks up a per-surface wheel value (grip or drag multiplier) from the table for the given surface type. Unknown surface types use the default table. */ f32 getWheelSurfaceValue(u16 surfaceType, u16 index) {
     u16 temp_t6;
     s32 temp_t7;
-    f32 ret;
+    f32 value;
 
-    temp_t6 = arg0;
-    temp_t7 = arg1 & 0xFFFF;
+    temp_t6 = surfaceType;
+    temp_t7 = index & 0xFFFF;
 
     switch (temp_t6) {
     case 4:
-        ret = D_80093580[arg1];
+        value = D_80093580[index];
         break;
     case 2:
-        ret = D_8009358C[arg1];
+        value = D_8009358C[index];
         break;
     case 1:
-        ret = D_80093598[arg1];
+        value = D_80093598[index];
         break;
     case 5:
-        ret = D_800935A4[arg1];
+        value = D_800935A4[index];
         break;
     case 0:
-        ret = D_800935B0[arg1];
+        value = D_800935B0[index];
         break;
     default:
-        ret = D_800935B0[arg1];
+        value = D_800935B0[index];
         break;
     }
-    return ret;
+    return value;
 }

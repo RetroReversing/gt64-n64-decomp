@@ -5,7 +5,7 @@ typedef struct {
 } OverlayState;
 
 extern OverlayState *gEventTimer;
-extern u8 D_801CB428[4];
+extern u8 gEventRecordAvailable[4];
 extern s32 gEventRecordTable[192];
 extern s16 D_801CB420;
 void initEventRoundTimers(void);
@@ -16,8 +16,8 @@ void func_801B4C70(void) {
     const u8 *end;
     s32 *word;
     s32 enabled = 1;
-    end = D_801CB428 + 4;
-    flag = D_801CB428;
+    end = gEventRecordAvailable + 4;
+    flag = gEventRecordAvailable;
     do {
         *flag++ = enabled;
     } while (flag < end);

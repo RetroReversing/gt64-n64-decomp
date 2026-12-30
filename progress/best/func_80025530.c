@@ -33,9 +33,9 @@ extern s32 D_800E8840;
 extern u16 D_800E8868;
 extern s32 D_8011A62C;
 extern s16 D_8011A630;
-extern char D_80160950[];
-extern char D_80161D50[];
-extern s32 D_80161F50;
+extern char gTrackSlots[];
+extern char gTrackBuffers[];
+extern s32 gTrackBufferNext;
 extern u32 D_80161F54;
 extern s32 D_80161F5C;
 extern u16 D_80161F60;
@@ -81,7 +81,7 @@ s32 func_80025530(void) {
     temp_lo = D_800E8840 * (D_8016266A + D_8016266A + 1);
     var_s0 = 0;
     if (temp_lo != 0) {
-        var_v1 = D_80161D50;
+        var_v1 = gTrackBuffers;
         do {
             temp_v0_2 = D_800E883C;
             var_s0 += 1;
@@ -91,8 +91,8 @@ s32 func_80025530(void) {
         } while (var_s0 < temp_lo);
     }
     D_80161F54 = var_s0;
-    D_80161F50 = 0;
-    var_v0 = D_80160950;
+    gTrackBufferNext = 0;
+    var_v0 = gTrackSlots;
     do {
         var_v0 += 0x14;
         M2C_FIELD(var_v0, s32 *, -0x14) = -1;
@@ -100,7 +100,7 @@ s32 func_80025530(void) {
         M2C_FIELD(var_v0, s32 *, -0xC) = 0;
         M2C_FIELD(var_v0, s32 *, -8) = 0;
         M2C_FIELD(var_v0, s16 *, -4) = 0;
-    } while ((u32) var_v0 < (u32) &D_80161D50);
+    } while ((u32) var_v0 < (u32) &gTrackBuffers);
     var_s0_2 = (D_80161F60 - D_8016266A) + 1;
     var_v0_2 = &D_80161F68;
     if ((s32) D_80161F60 >= var_s0_2) {

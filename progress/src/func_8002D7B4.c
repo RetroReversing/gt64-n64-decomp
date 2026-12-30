@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK buildEventTimerMatrix();                            /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 gTimerCompletedMask;
-extern M2C_UNK func_80028520;
+extern M2C_UNK updateEventTimerPathEntry;
 
 void func_8002D7B4(void) {
     if (gTimerCompletedMask != 0) {
-        *gEventTimer = &func_80028520;
+        *gEventTimer = &updateEventTimerPathEntry;
     }
     buildEventTimerMatrix();
 }

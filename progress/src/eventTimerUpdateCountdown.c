@@ -26,7 +26,7 @@ extern u16 gPlayerFinishTimes[3];
 void func_80023884(void);
 s16 sfxStart(s16, s16, s16);
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 /* Runs the event countdown: shows 3/2/1 labels as seconds drop, counts elapsed frames, and when time runs out records the player's finish time and switches to the finished state. */
 void eventTimerUpdateCountdown(void) {
@@ -53,5 +53,5 @@ void eventTimerUpdateCountdown(void) {
     }
 
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

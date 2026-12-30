@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK queueDrawRecord(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_80043114();                            /* extern */
+M2C_UNK stopAllSfx();                            /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern u16 gTextLanguage;
 extern u8 *gEventTimer;
 extern s16 gEventType;
-extern u16 D_800E884E;
-extern u16 D_8015FD84;
+extern u16 gEventSubtype;
+extern u16 gEventVariant;
 extern M2C_UNK updateEventChoice;
 
 /* Lays out the event's on-screen labels for the current text language (record positions, the "That's" caption, and the timer offsets), then installs updateEventChoice as the next update callback. */ void setupEventLabels(void) {
@@ -52,7 +52,7 @@ extern M2C_UNK updateEventChoice;
     M2C_FIELD(gEventTimer, s16 *, 0x126) = (s16) (langOffset + 0x800);
     M2C_FIELD(gEventTimer, s16 *, 0x130) = 0;
     if (gEventType == 1) {
-        switch (D_800E884E) {                       /* switch 2; irregular */
+        switch (gEventSubtype) {                       /* switch 2; irregular */
         case 3:                                     /* switch 2 */
             M2C_FIELD(gEventTimer, s16 *, 0x120) = (s16) (langOffset + 0x200);
             break;
@@ -61,7 +61,7 @@ extern M2C_UNK updateEventChoice;
             M2C_FIELD(gEventTimer, s16 *, 0x120) = (s16) (langOffset + 0x100);
             break;
         case 1:                                     /* switch 2 */
-            switch (D_8015FD84) {                   /* switch 3; irregular */
+            switch (gEventVariant) {                   /* switch 3; irregular */
             case 0:                                 /* switch 3 */
             case 1:                                 /* switch 3 */
                 M2C_FIELD(gEventTimer, s16 *, 0x120) = (s16) (langOffset + 0x200);
@@ -88,6 +88,6 @@ extern M2C_UNK updateEventChoice;
         M2C_FIELD(gEventTimer, s16 *, 0x132) = 2;
         M2C_FIELD(gEventTimer, s16 *, 0x120) = (s16) (langOffset + 0x100);
     }
-    func_80043114();
+    stopAllSfx();
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventChoice;
 }

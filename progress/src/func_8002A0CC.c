@@ -1,4 +1,4 @@
-s32 func_80028604(void *, s32);
+s32 updateEventTimerControl(void *, s32);
 s32 getActorSlot(s16);
 extern void *gEventTimer;
 extern char gTimerPathEntries[];
@@ -12,5 +12,5 @@ void func_8002A0CC(void) {
     if (*(s32 *)((s8 *)temp_a2 + 0x14) <= 0) {
         *(s32 **)gEventTimer = &attachEventPathActor;
     }
-    func_80028604(temp_a2, getActorSlot(*(s16 *)((s8 *)gEventTimer + 0x22)));
+    updateEventTimerControl(temp_a2, getActorSlot(*(s16 *)((s8 *)gEventTimer + 0x22)));
 }

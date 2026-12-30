@@ -32,7 +32,7 @@ extern ConfigEntry D_801CB430;
 
 void navigateMenuCursor(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
-s32 func_801B2C8C(void);
+s32 drawEventOptionPrompt(void);
 void func_801B506C(void);
 void func_801B50F4(void);
 void updateEventRecordMenu(void);
@@ -74,7 +74,7 @@ void updateEventRoundState(void) {
             gEventTimer->m146 = 2;
             gEventTimer->m148 = 0xA;
         }
-    } else if (func_801B2C8C() != 0) {
+    } else if (drawEventOptionPrompt() != 0) {
         sub->u.idx ^= 1;
         gEventTimer->next = func_801B506C;
     }

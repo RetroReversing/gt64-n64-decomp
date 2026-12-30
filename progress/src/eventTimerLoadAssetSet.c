@@ -1,4 +1,4 @@
-void func_80042118(u8 *, u8 *, u32);
+void dmaRomToRam(u8 *, u8 *, u32);
 typedef struct {
     u8 *romStart;
     u32 romEnd;
@@ -27,8 +27,8 @@ s32 eventTimerLoadAssetSet(s16 arg0) {
     }
     if ((gLoadedAssetSet != 4) || (mode != 2)) {
         range = (TransferRange *)((u32)gAssetSetRanges + (u32)(mode - 1) * sizeof(TransferRange));
-        func_80042118(range->romStart, (u8 *)((u32)gAssetRamBuf + (u32)(s32)*(s16 *)((u32)musicSeqOffsets + (u32)mode * sizeof(s16)) * 4U), (u32)range->romEnd - (u32)range->romStart);
-        if (mode == 4) { func_80042118(D_00B3B3F0, &gAssetRamBuf[D_800958C2 * 4], (u32)D_00B3CFC0 - (u32)D_00B3B3F0); }
+        dmaRomToRam(range->romStart, (u8 *)((u32)gAssetRamBuf + (u32)(s32)*(s16 *)((u32)musicSeqOffsets + (u32)mode * sizeof(s16)) * 4U), (u32)range->romEnd - (u32)range->romStart);
+        if (mode == 4) { dmaRomToRam(D_00B3B3F0, &gAssetRamBuf[D_800958C2 * 4], (u32)D_00B3CFC0 - (u32)D_00B3B3F0); }
     }
     gLoadedAssetSet = mode;
     range = (TransferRange *)((u32)gAssetSetRanges + (u32)(mode - 1) * sizeof(TransferRange));

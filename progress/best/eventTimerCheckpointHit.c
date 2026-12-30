@@ -33,7 +33,7 @@ extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern s16 D_8015FD50[2];
 
-s16 func_800434D8(s16);
+s16 sfxReleaseVoice(s16);
 void *eventTimerAdd(ReplayCallback, u32, s32);
 void func_800211D0(void);
 void eventTimerStartPath(void);
@@ -56,7 +56,7 @@ s32 eventTimerCheckpointHit(void) {
         z *= z;
         radius = trigger->radius;
         if (x + z <= (f64)(radius * radius)) {
-            func_800434D8((s16)(gEventTimer->index - 1));
+            sfxReleaseVoice((s16)(gEventTimer->index - 1));
             if (gRaceLapCount == 0x18) {
                 D_8015FD50[gEventTimer->index - 1] = 0;
                 eventTimerAdd(func_800211D0, 0x1400, 1);

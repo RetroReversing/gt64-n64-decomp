@@ -5,10 +5,10 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 extern s16 D_800E87E2;
-void func_800017B4(s32, s32);
+void addEventTimerRange(s32, s32);
 void func_801B3C64(void);
 void func_801B3D38(void);
 
@@ -19,7 +19,7 @@ void func_801B3BFC(void) {
         gEventTimer->unk0 = func_801B3C64;
     } else if (*q < 0) {
         D_800E87E2 = 0;
-        func_800017B4(0x6001, 0x6FFF);
+        addEventTimerRange(0x6001, 0x6FFF);
         gEventTimer->unk0 = func_801B3D38;
     }
 }

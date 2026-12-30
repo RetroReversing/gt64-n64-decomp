@@ -18,7 +18,7 @@ typedef struct {
 
 extern CarState *gEventTimer;
 extern s16 gEventType;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern u16 D_800E8868;
 extern u16 D_800E886E;
 extern SpawnPoint *D_80091C68[];
@@ -54,7 +54,7 @@ void func_8002C7B4(s32 arg0) {
         sp4 = tbl;
         break;
     case 1:
-        switch (D_800E884E) {
+        switch (gEventSubtype) {
         case 1:
         case 2:
         case 4:

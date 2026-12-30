@@ -13,8 +13,8 @@ extern s16 D_800DB244;
 extern char D_801A2520[];
 extern char D_C7920[];
 extern char D_F0500[];
-extern s32 func_800018A8;
-extern s32 func_80005084;
+extern s32 eventTimerHoldTick;
+extern s32 checkEventTimerFinish;
 
 extern short D_80114538;
 void func_80004FCC(void) {
@@ -31,6 +31,6 @@ D_800E883C = loadEventSegment(6);
     }
 D_80114538 = 0;
     D_800DB244 = 0;
-    setEventTimerState(&func_800018A8, &func_80005084);
+    setEventTimerState(&eventTimerHoldTick, &checkEventTimerFinish);
     *(s32 *)((u8 *)gEventTimer + 0x1C) = 4;
 }

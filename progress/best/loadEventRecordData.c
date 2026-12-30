@@ -9,11 +9,19 @@ extern u8 gEventCountdown[4];
 void loadEventRecordData(u8 *src, s32 idx) {
     s32 i, j;
 
-    for (i = 0; i < 8; i++) {
-        gEventSlotIds[i] = *src++;
+    {
+        s16 *p = gEventSlotIds;
+        s16 *end = p + 8;
+        do {
+            *p++ = *src++;
+        } while (p < end);
     }
-    for (i = 0; i < 4; i++) {
-        D_8015FD80[i] = *src++;
+    {
+        s16 *p = D_8015FD80;
+        s16 *end = (s16 *)((s32)p + 8);
+        do {
+            *p++ = *src++;
+        } while (p < end);
     }
     {
         u8 *p = (u8 *)rankHistory;

@@ -612,7 +612,7 @@ s32 __osPfsReleasePages(OSPfs *pfs, __OSInode *inode, u8 start_page, u16 *sum, u
 s32 __osBlockSum(OSPfs *pfs, u8 page_no, u16 *sum, u8 bank);
 s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
 s32 __osContRamWrite(OSMesgQueue *mq, int channel, u16 address, u8 *buffer, int force);
-void func_8004C408(u8 *pattern, OSContStatus *data);
+void osContGetInitData(u8 *pattern, OSContStatus *data);
 void __osPackRequestData(u8 cmd);
 void __osPfsRequestData(u8 cmd);
 void __osPfsGetInitData(u8* pattern, OSContStatus* data);
@@ -662,13 +662,13 @@ s32 D_800A9390 = 0 ;
     osRecvMesg(mq, &dummy, 1 );
     ret = __osSiRawStartDma(0 , __osContPifRam.ramarray);
     osRecvMesg(mq, &dummy, 1 );
-    func_8004C408(bitpattern, data);
+    osContGetInitData(bitpattern, data);
     __osContLastCmd = 0 ;
     func_80054240();
     osCreateMesgQueue(&eepromMesgQueue, &eepromTimerMsg, 1);
     return ret;
 }
-void func_8004C408(u8* pattern, OSContStatus* data);
+void osContGetInitData(u8* pattern, OSContStatus* data);
 
 void __osPackRequestData(u8 cmd);
 

@@ -10,7 +10,7 @@ void headingToVector(f64 *, f64 *, f64, f64);
 f64 wrapAngle360(f64);
 f64 angleDeltaDeg(f64, f64);
 void updateCameraOrbit(f64, f64);
-void func_8003EE1C(void *);
+void updateTrackProbes(void *);
 /* Searches up to five heading steps for one where the camera track points clear the car, placing the camera there; otherwise it keeps the last heading and steers the target. Returns 90 when a clear heading is found. */ f32 findClearCameraHeading(f64 arg0, f64 arg1, s32 arg4, s32 arg5) {
     f64 temp_fa1, spC8, spC0, temp_fs1, var_fv1, var_fa0;
     f32 temp_fs4;
@@ -35,11 +35,11 @@ void func_8003EE1C(void *);
         headingToVector(&spC8, &spC0, D_80165380, arg0);
         F(D_801652E8[arg4], f64, 0x40) = D_801652F8[arg4] - (F(gEventTimer, f64, 0x40) - (F(D_801652E4, f64, 0x78) + spC8));
         F(D_801652E8[arg4], f64, 0x48) = D_80165348[arg4] - (F(gEventTimer, f64, 0x50) - (F(D_801652E4, f64, 0x88) + spC0));
-        func_8003EE1C(D_801652E8[arg4] + 0x68);
+        updateTrackProbes(D_801652E8[arg4] + 0x68);
         if (F(D_801652E8[arg4], f32, 0x24) < 0.0f) break;
         F(D_801652E8[arg5], f64, 0x40) = D_801652F8[arg5] - (F(gEventTimer, f64, 0x40) - (F(D_801652E4, f64, 0x78) + spC8));
         F(D_801652E8[arg5], f64, 0x48) = D_80165348[arg5] - (F(gEventTimer, f64, 0x50) - (F(D_801652E4, f64, 0x88) + spC0));
-        func_8003EE1C(D_801652E8[arg5] + 0x68);
+        updateTrackProbes(D_801652E8[arg5] + 0x68);
         if (F(D_801652E8[arg5], f32, 0x24) >= 0.0f) {
             headingToVector(&spC8, &spC0, D_80165388, arg0);
             F(D_801652E0, f64, 0x78) = F(D_801652E4, f64, 0x78) + spC8;

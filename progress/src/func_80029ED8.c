@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80028604();
+s32 updateEventTimerControl();
 s32 advanceTimerPathEntry();
 s32 getActorSlot();
 extern void *gEventTimer;
@@ -23,5 +23,5 @@ void func_80029ED8(void) {
     if (advanceTimerPathEntry((M2C_FIELD(gEventTimer, u16 *, 0x22) * 0xA8) - 0xA8 + gTimerPathEntries) != 0) {
         M2C_FIELD(gEventTimer, s32 **, 0) = &eventTimerPlaceObject;
     }
-    func_80028604((M2C_FIELD(gEventTimer, u16 *, 0x22) * 0xA8) - 0xA8 + gTimerPathEntries, getActorSlot((s16) M2C_FIELD(gEventTimer, u16 *, 0x22)));
+    updateEventTimerControl((M2C_FIELD(gEventTimer, u16 *, 0x22) * 0xA8) - 0xA8 + gTimerPathEntries, getActorSlot((s16) M2C_FIELD(gEventTimer, u16 *, 0x22)));
 }

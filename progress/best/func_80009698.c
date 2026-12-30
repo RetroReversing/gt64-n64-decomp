@@ -1,4 +1,3 @@
-
 f32 atan2Degrees(f64, f64);
 
 extern f64 D_800AA608;
@@ -98,7 +97,8 @@ void func_80009698(Obj *arg0, u16 arg1) {
                 gDrawListHead->m20 = dz;
                 prev = &D_8011A638;
                 cur = D_8011A638.m10;
-                if ((gDrawListHead->m2 & 0x10) == 0) {
+                flags = gDrawListHead->m2;
+                if ((flags & 0x10) == 0) {
                     while (cur != NULL) {
                         if (distSq < cur->m8) {
                             break;
@@ -107,7 +107,6 @@ void func_80009698(Obj *arg0, u16 arg1) {
                         cur = cur->m10;
                     }
                 } else {
-                    flags = gDrawListHead->m2;
                     flags &= 0x10;
                     while (cur != NULL) {
                         if ((flags == cur->m2) && (distSq < cur->m8)) {

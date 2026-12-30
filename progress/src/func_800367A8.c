@@ -20,7 +20,7 @@ M2C_UNK eventTimerSpawnMarker(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern u8 *gEventTimer;
 extern u8 D_800E8839;
-extern M2C_UNK func_80036A08;
+extern M2C_UNK syncEventTimerToTarget;
 
 void func_800367A8(void) {
     sprintf(gEventTimer + 0x26, "FL TIRE");
@@ -31,5 +31,5 @@ void func_800367A8(void) {
         M2C_FIELD(gEventTimer, s16 *, 0x76) = 4;
     }
     M2C_FIELD(gEventTimer, u8 *, 0x118) = (u8) (M2C_FIELD(gEventTimer, u8 *, 0x118) | 0x80);
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80036A08;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &syncEventTimerToTarget;
 }

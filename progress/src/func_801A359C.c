@@ -4,7 +4,7 @@ void eventTimerAdd(void (*)(void), s32, s32);
 void beginEventTimerSlideVariant(void);
 void func_801A70F4(void);
 void func_801A7170(void);
-void func_801A36E0(void);
+void updateEventMenuConfirm(void);
 void startEventTimerEntryWait(void);
 
 void func_801A359C(void) {
@@ -15,6 +15,6 @@ void func_801A359C(void) {
     gEventTimer->unk148 = 16.0;
     func_801A70F4();
     func_801A7170();
-    gEventTimer->unk0 = func_801A36E0;
+    gEventTimer->unk0 = updateEventMenuConfirm;
     startEventTimerEntryWait();
 }

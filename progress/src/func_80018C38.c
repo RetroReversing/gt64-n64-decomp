@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern void *gEventTimer;
-extern M2C_UNK func_80018C5C;
+extern M2C_UNK eventTimerLabelTick;
 
 void func_80018C38(void) {
     M2C_FIELD(gEventTimer, s8 *, 0x172) = 0;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80018C5C;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerLabelTick;
 }

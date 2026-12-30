@@ -1,5 +1,5 @@
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void func_80023944(void);
 
 extern f32 D_800AADE0;
@@ -20,5 +20,5 @@ void func_80023884(void) {
         *(void **)gEventTimer = (void *) func_80023944;
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

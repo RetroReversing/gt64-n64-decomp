@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
 extern M2C_UNK **gEventTimer;
 extern s8 eventTimerSlideStep;
 extern s16 carRanks;
@@ -25,7 +25,7 @@ extern M2C_UNK func_8000597C;
 
 void func_80005708(void) {
     if (eventTimerSlideStep == -8) {
-        func_800017B4(0x4000, 0x4FFF);
+        addEventTimerRange(0x4000, 0x4FFF);
         if (carRanks == 0) {
             *gEventTimer = &loadEventTimerTrack;
             return;

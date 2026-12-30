@@ -19,17 +19,17 @@ extern s32 D_800935BC[];
 extern s32 D_800935CC[];
 extern void *gEventTimer;
 
-void markWheelSurface(u16 arg0, u16 arg1) {
+/* Sets this wheel's surface bit in the vehicle state for surface types 2 and 4; other surface types leave the state unchanged. */ void markWheelSurface(u16 wheel, u16 surfaceType) {
     u16 kind;
 
-    kind = arg1;
+    kind = surfaceType;
     switch (kind) {
     case 4:
-        *(s32 *)((s8 *)gEventTimer + 0x174) |= D_800935BC[arg0];
+        *(s32 *)((s8 *)gEventTimer + 0x174) |= D_800935BC[wheel];
         *(s32 *)((s8 *)gEventTimer + 0x170) |= 0x10000;
         return;
     case 2:
-        *(s32 *)((s8 *)gEventTimer + 0x174) |= D_800935CC[arg0];
+        *(s32 *)((s8 *)gEventTimer + 0x174) |= D_800935CC[wheel];
         *(s32 *)((s8 *)gEventTimer + 0x170) |= 0x10000;
         return;
     case 0:

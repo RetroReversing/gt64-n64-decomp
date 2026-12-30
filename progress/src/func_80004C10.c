@@ -15,20 +15,20 @@ typedef s32 M2C_UNK32;
 extern s16 D_800DB244;
 extern M2C_UNK **gEventTimer;
 extern u16 D_800E87E2;
-extern u16 D_800E884E;
-extern u16 D_8015FD84;
+extern u16 gEventSubtype;
+extern u16 gEventVariant;
 extern M2C_UNK func_80004CA0;
 extern M2C_UNK func_80004E88;
 extern M2C_UNK func_80004F24;
 
 void func_80004C10(void) {
     D_800DB244 = 0;
-    if (D_800E884E != 1) {
-        if (D_800E884E == 3) {
+    if (gEventSubtype != 1) {
+        if (gEventSubtype == 3) {
             *gEventTimer = &func_80004F24;
         }
     } else {
-        if (D_8015FD84 == 2) {
+        if (gEventVariant == 2) {
             D_800E87E2 |= 2;
             *gEventTimer = &func_80004CA0;
             return;

@@ -33,7 +33,7 @@ extern MenuTextEntry D_80094198[];
 extern u16 D_800E8884;
 extern u8 D_800E8885;
 extern u16 padButtonsPressed[];
-extern s32 D_800EADA8[];
+extern s32 gControllerPakFileResults[];
 
 /* Per-frame update for the event menu: runs the menu selection, draws the two menu labels while the display flag is set, and switches the menu's step when the matching button bits are pressed. */ void updateEventMenuSelection(void) {
     MenuPayload *payload = &gEventTimer->payload;
@@ -47,7 +47,7 @@ extern s32 D_800EADA8[];
         queueDrawRecord(D_80094198[gTextLanguage].text, 0x58, 0xD6, 0, 0);
     }
 
-    if ((padButtonsPressed[D_800E8884] & 0x8000) && (D_800EADA8[selection->index] == 0)) {
+    if ((padButtonsPressed[D_800E8884] & 0x8000) && (gControllerPakFileResults[selection->index] == 0)) {
         gEventTimer->step = eventTimerMenuTick;
     }
     if (padButtonsPressed[D_800E8884] & 0x5000) {

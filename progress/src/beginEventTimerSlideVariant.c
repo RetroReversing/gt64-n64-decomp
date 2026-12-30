@@ -1,7 +1,7 @@
 extern void * gTimerTarget;
 extern void * gEventTimer;
 extern u8 D_801C0CB8[];
-void func_801ACA3C(void);
+void runEventTimerCountdown(void);
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
@@ -32,5 +32,5 @@ void loadEventTimerLabel(void *); /* matched callee */
         M2C_FIELD(gEventTimer, f32 *, 0x68) = -16.0f;
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x120;
     }
-    M2C_FIELD(gEventTimer, s32 *, 0) = func_801ACA3C;
+    M2C_FIELD(gEventTimer, s32 *, 0) = runEventTimerCountdown;
 }

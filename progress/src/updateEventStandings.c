@@ -12,7 +12,7 @@ void stepMenuCursorHorizontal(void *, u8, u8);
 void drawEventTimerStandings(s32, s32, s32);
 void sfxStart(s32, s32, s32);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void func_801B1658(void);
 void func_801B1708(void);
 
@@ -53,5 +53,5 @@ void func_801B1708(void);
         }
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

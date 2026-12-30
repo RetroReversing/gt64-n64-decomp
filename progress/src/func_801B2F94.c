@@ -6,12 +6,12 @@ typedef s32 M2C_UNK32;
 extern void * gEventTimer;
 void func_801B2FEC(void);
 
-M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK registerEventTimerTasks();                            /* extern */
 
 void func_801B2F94(void) {
     registerEventTimerTasks();
     M2C_FIELD(gEventTimer, s16 *, 0x148) = 0xA;
-    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+    startEventFade(0xFF, 0xFF, 0xFF, 0x10);
     M2C_FIELD(gEventTimer, s32 *, 0) = &func_801B2FEC;
 }

@@ -1,0 +1,26 @@
+u32 guRandom(void);
+extern s32 D_800E8830;
+extern s16 gEventType;
+extern s16 gRaceLapCount;
+extern u8 gEventSlotValues[];
+
+/* Rolls a random 4-bit value for an event slot (retrying until its low three bits are set) and stores it in gEventSlotValues unless the race is on lap 24; for event type 1 it only rolls, and for other types it returns the stored value. */ s32 rollEventSlotValue(s32 slot) {
+    s32 value;
+
+    if ((gEventType < 8) && (gEventType != 1)) {
+        do {
+            value = (guRandom() + (u32)D_800E8830) & 0xF;
+
+        } while (!(value & 7));
+        if (gRaceLapCount != 0x18) {
+            *(gEventSlotValues + slot) = value & 0xFF;
+        }
+    } else if (gEventType == 1) {
+        do {
+            value = (guRandom() + (u32)D_800E8830) & 0xF;
+        } while (!(value & 7));
+    } else {
+        value = *(gEventSlotValues + slot);
+    }
+    return value;
+}

@@ -26,7 +26,7 @@ s16 gEventSlotPool[14];
 
 void moveMenuCursor(s16 *, u8);
 s32 pollEventMenuInput(s32);
-s32 func_800017B4(u16, u16);
+s32 addEventTimerRange(u16, u16);
 void func_801A4C74(void);
 void func_801A4DE4(void);
 void func_801A4FB0(void);
@@ -70,7 +70,7 @@ void dispatchEventMenuMode(void) {
     } else if (result < 0) {
         gEventTimer->start = 0x4A00;
         gEventTimer->end = 0x4AFF;
-        func_800017B4(0x4A30, 0x4A3F);
+        addEventTimerRange(0x4A30, 0x4A3F);
         gEventTimer->next = func_801A445C;
     }
 }

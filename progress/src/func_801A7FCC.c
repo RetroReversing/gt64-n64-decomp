@@ -5,14 +5,14 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
-extern u16 D_801CB100;
+extern u16 gEventTimerRowOffset;
 
 void func_801A7FCC(void) {
     gTimerTarget = gEventTimer->unkC;
     gEventTimer->unk40 = gEventTimer->unk124 - gTimerTarget->unk40;
-    ((u8 *)gEventTimer)[0x83] = D_801CB100;
+    ((u8 *)gEventTimer)[0x83] = gEventTimerRowOffset;
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

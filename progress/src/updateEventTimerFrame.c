@@ -12,7 +12,7 @@ void eventTimerSetSplit(s32, s32);
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern u16 D_8015FD72;
-extern u32 eventTimerRecordTimes[6];
+extern u32 gEventRecordTimes[6];
 extern void func_800227E4(void);
 
 /* Per-frame event timer update: records the current lap or split time and refreshes the HUD rows and camera. */ void updateEventTimerFrame(void) {
@@ -22,7 +22,7 @@ extern void func_800227E4(void);
     gTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
     slot = eventTimerFindSlot();
     if (slot >= 0) {
-        eventTimerRecordTimes[slot] = (s32) M2C_FIELD(gEventTimer, s32 *, 0x130) / 10;
+        gEventRecordTimes[slot] = (s32) M2C_FIELD(gEventTimer, s32 *, 0x130) / 10;
         eventTimerSetSplit(slot, (s32) M2C_FIELD(gEventTimer, s32 *, 0x130) / 10);
     } else {
         slot = updateLapCounter(1);
@@ -32,7 +32,7 @@ extern void func_800227E4(void);
             if (D_8015FD72 != 0) {
                 eventTimerAdd(func_800227E4, 0x1801U, 1);
             }
-            eventTimerRecordTimes[2] = (u32) *elapsedPtr / 10U;
+            gEventRecordTimes[2] = (u32) *elapsedPtr / 10U;
             func_80014EA8(slot);
         }
     }

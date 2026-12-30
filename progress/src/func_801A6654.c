@@ -6,7 +6,7 @@ typedef s32 M2C_UNK32;
 extern void * gEventTimer;
 extern u8 D_8000172C[];
 
-M2C_UNK func_8000BFFC();                            /* extern */
+M2C_UNK insertEventTimerDrawEntry();                            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 
 void func_801A6654(void) {
@@ -17,5 +17,5 @@ void func_801A6654(void) {
         M2C_FIELD(temp_v0, s32 *, 0) = &D_8000172C;
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

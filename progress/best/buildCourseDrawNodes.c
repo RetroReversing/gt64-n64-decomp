@@ -35,7 +35,7 @@ extern f64 D_800AA630;
 extern f64 D_800AA638;
 extern f64 D_800AA640;
 
-void func_8000A280(void *);
+void addCourseDrawNode(void *);
 
 void buildCourseDrawNodes(CourseMarker *markers) {
     f32 phase;
@@ -58,7 +58,7 @@ void buildCourseDrawNodes(CourseMarker *markers) {
     }
     phaseWide = (f64)phase;
     initial = gViewState->marker;
-    func_8000A280(&markers[initial]);
+    addCourseDrawNode(&markers[initial]);
 
     if (D_800AA638 < phaseWide) {
         limit = gViewState->backwardNear;
@@ -73,7 +73,7 @@ void buildCourseDrawNodes(CourseMarker *markers) {
             if (cursor < 0) {
                 cursor = gTrackLastIndex;
             }
-            func_8000A280(&markers[cursor]);
+            addCourseDrawNode(&markers[cursor]);
             count++;
             cursor--;
         } while (count != limit);
@@ -92,7 +92,7 @@ void buildCourseDrawNodes(CourseMarker *markers) {
             if ((u16)gTrackLastIndex < cursor) {
                 cursor = 0;
             }
-            func_8000A280(&markers[cursor]);
+            addCourseDrawNode(&markers[cursor]);
             count++;
             cursor++;
         } while (count != limit);

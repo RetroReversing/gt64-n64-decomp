@@ -10,7 +10,7 @@ typedef struct {
 extern u8 D_8008E608[];
 extern u8 D_8008E620[];
 extern Gfx *gfxCursor;
-extern Row18 D_8015F230[];
+extern Row18 gGridGeomA[];
 extern s16 gFadeMode;
 extern s32 gFadeStep;
 extern s32 gFadeColorR;
@@ -60,6 +60,6 @@ extern s32 gFadeAlpha;
     PKT(0xC1000017, D_8008E620);
 
     for (i = 0; i < 35; i++) {
-        PKT(0x03000000, &D_8015F230[i]);
+        PKT(0x03000000, &gGridGeomA[i]);
     }
 }

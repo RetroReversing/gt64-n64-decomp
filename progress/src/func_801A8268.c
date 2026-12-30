@@ -5,10 +5,10 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 extern u8 D_801C0528[];
-extern u8 D_801C0520[];
+extern u8 gEventTimerDescTable[];
 extern s16 D_80162CAE;
 extern u8 eventTimerCameraConfig[];
 void buildCameraOutput(void *);
@@ -18,7 +18,7 @@ void func_801A8268(void) {
     if (gTimerTarget->unk160 != 0) {
         gEventTimer->unk108 = D_801C0528;
     } else {
-        gEventTimer->unk108 = D_801C0520;
+        gEventTimer->unk108 = gEventTimerDescTable;
     }
     gEventTimer->unk74 = D_80162CAE + 1;
     gEventTimer->unk64 += 0.5;

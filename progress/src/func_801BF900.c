@@ -8,7 +8,7 @@ extern s8 eventTimerSlideStep;
 extern s32 * gEventTimer;
 extern u8 D_8000172C[];
 
-M2C_UNK func_8000BFFC();                            /* extern */
+M2C_UNK insertEventTimerDrawEntry();                            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 
 void func_801BF900(void) {
@@ -17,5 +17,5 @@ void func_801BF900(void) {
         *gEventTimer = &D_8000172C;
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

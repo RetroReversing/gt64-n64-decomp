@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800423F0();                            /* extern */
+M2C_UNK stopEventMusic();                            /* extern */
 M2C_UNK resetSfxState();                            /* extern */
 M2C_UNK resetEventTimerSlots();                            /* extern */
 extern u8 eventTimerPhase;
@@ -36,7 +36,7 @@ void eventTimerAdvancePhase(void) {
     }
     if (phase != 0) {
         D_800E8837 = 0;
-        func_800423F0();
+        stopEventMusic();
         resetEventTimerSlots();
         resetSfxState();
         phaseAfterReset = eventTimerPhase & 0xF0;

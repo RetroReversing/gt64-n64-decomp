@@ -11,7 +11,7 @@ typedef struct {
 extern ScreenState *gEventTimer;
 extern TextEntry gEventLabelTable[];
 extern u16 gTextLanguage;
-extern u16 D_800E8870;
+extern u16 gEepromRevOn;
 extern ScreenPair D_801C0CB0;
 extern u8 D_800F1330[];
 extern u8 D_801C9C7C[];
@@ -40,7 +40,7 @@ void updateSettingsScreen(void) {
     } else if (r != 0) {
         gEventTimer->state = func_801ABDF0;
     }
-    if (D_800E8870 == 0x1234) {
+    if (gEepromRevOn == 0x1234) {
         if (gTextLanguage == 2) {
             queueDrawRecord(D_801C9C7C, 0x60, 0x50, 7, 3);
             queueDrawRecord(D_801C9C90, 0x4C, 0x64, 7, 3);

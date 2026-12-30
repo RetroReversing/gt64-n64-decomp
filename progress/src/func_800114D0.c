@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8000BFFC();                            /* extern */
+M2C_UNK insertEventTimerDrawEntry();                            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 M2C_UNK sfxStart(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern void *gEventTimer;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern s16 gFadeMode;
 extern s16 fadeState;
 extern M2C_UNK func_80011590;
@@ -28,7 +28,7 @@ void func_800114D0(void) {
         gFadeMode = 0;
         fadeState = gFadeMode;
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0xB4;
-        if (D_800E884E == 1) {
+        if (gEventSubtype == 1) {
             sfxStart(4, 0xC, 0x80);
         } else {
             sfxStart(4, 0xC, 0x80);
@@ -36,6 +36,6 @@ void func_800114D0(void) {
         eventTimerAdd(&drawEventRoundAndLabel, 0x4010, 1);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80011590;
         eventTimerUpdateSprite(1);
-        func_8000BFFC();
+        insertEventTimerDrawEntry();
     }
 }

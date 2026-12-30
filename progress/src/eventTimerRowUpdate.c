@@ -49,7 +49,7 @@ void func_801B70F0(const u8 *);
 void queueTextEntry(const char *, s32, s32, u16, s16, u16);
 void queueGlyphDraw(s32, s32, s32, u16, s16, u16);
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 /* Draws one row of the event timer menu: places it, shows the chosen value
  * for the active row, and draws the numbered label or the choice text. */
@@ -98,6 +98,6 @@ void eventTimerRowUpdate(void) {
         gEventTimer->x = (f64)(labelX + 0x36);
         gEventTimer->opacity = (u8)alpha;
         eventTimerUpdateSprite(1);
-        func_8000BFFC();
+        insertEventTimerDrawEntry();
     }
 }

@@ -2,7 +2,7 @@
 void randomizeEventTimers(void);
 void rollCarTimes(void);
 void *eventTimerAdd(s32, u32, s32);
-void func_8000D0B8(s32 a, s32 b, s32 c, s32 d);
+void startEventFade(s32 a, s32 b, s32 c, s32 d);
 s32 eventTimerLoadAssetSet(s32 a);
 s32 eventTimerStartMusic(s32 a);
 
@@ -10,7 +10,7 @@ extern u16 carRanks[];
 extern u16 D_8015FC78[];
 extern u32 carTimes[];
 extern u8 D_8015FC88[][8];
-extern u16 D_8015FD84;
+extern u16 gEventVariant;
 extern u16 gRankCount;
 
 void func_801BD464(void);
@@ -28,7 +28,7 @@ extern int gEventTimer;
 
     eventTimerLoadAssetSet(4);
     eventTimerStartMusic(1);
-    switch (D_8015FD84) {
+    switch (gEventVariant) {
     case 0:
         randomizeEventTimers();
         break;
@@ -55,6 +55,6 @@ extern int gEventTimer;
     eventTimerAdd((s32) func_801AD07C, 0x4801, 1);
     eventTimerAdd((s32) func_801BD348, 0x4802, 1);
     eventTimerAdd((s32) func_801B8F10, 0x4810, 1);
-    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+    startEventFade(0xFF, 0xFF, 0xFF, 0x10);
     *(void (**)(void)) ((char *) gEventTimer + 0x0) = func_801B8E18;
 }

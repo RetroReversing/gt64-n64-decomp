@@ -34,7 +34,7 @@ typedef struct {
 extern MotionOwner *gEventTimer;
 extern s16 gTimerCompletedMask;
 extern s16 D_8015FC78[];
-extern TrackConfig *D_80162750;
+extern TrackConfig *eventTrackObjects;
 extern MotionEntry gTimerPathEntries[];
 extern f32 D_801626F4;
 
@@ -52,14 +52,14 @@ void updateEventTimerActor(void);
         pathIdx = (D_8015FC78[gEventTimer->player - 1] - D_8015FC78[0]) + pathIdx;
 
         if ((pathIdx & 1) == 0) {
-            pathEntry->data = D_80162750->evenData;
+            pathEntry->data = eventTrackObjects->evenData;
         } else {
-            pathEntry->data = D_80162750->oddData;
+            pathEntry->data = eventTrackObjects->oddData;
         }
         pathEntry->length = 0x80;
         pathEntry->from = 0xFFFF;
 
-        pathEntry->to = D_80162750->choices[pathIdx];
+        pathEntry->to = eventTrackObjects->choices[pathIdx];
         pathEntry->x = gEventTimer->x;
         pathEntry->z = gEventTimer->z;
         pathEntry->flags |= 0x40;

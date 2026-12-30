@@ -8,12 +8,12 @@ extern s8 eventTimerSlideStep;
 extern s32 * gEventTimer;
 extern u8 D_8000172C[];
 
-M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
 
 void func_801BD8FC(void) {
     if (gFadeMode == -4) {
         eventTimerSlideStep = -7;
-        func_800017B4(0x4000, 0x4FFF);
+        addEventTimerRange(0x4000, 0x4FFF);
         *gEventTimer = &D_8000172C;
     }
 }

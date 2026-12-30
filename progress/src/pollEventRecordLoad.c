@@ -25,7 +25,7 @@ extern u8 D_801CB320[];
 extern u8 D_800F1330[];
 s32 osSendMesg(void *, void *, s32);
 void setEventTimerState(s32, s32);
-void func_801B4B90(void);
+void updateEventRecordAvailability(void);
 void func_801B2F94(void);
 void func_801B506C(void);
 void func_801B48D8(void);
@@ -41,7 +41,7 @@ void func_801B4A70(void);
         message->offset = 0x200;
         message->length = 0x100;
         osSendMesg(D_800F1330, message, 1);
-        gEventTimer->callback = func_801B4B90;
+        gEventTimer->callback = updateEventRecordAvailability;
     } else if (message->command < 0) {
         switch (message->command) {
         case -1:

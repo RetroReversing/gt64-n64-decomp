@@ -64,7 +64,7 @@ extern f64 D_800AB9E8, D_800AB9F0;
 f64 wrapAngle360(f64);
 f64 angleDeltaDeg(f64, f64);
 void headingToVector(f64 *, f64 *, f64, f64);
-void func_8003EE1C(void *);
+void updateTrackProbes(void *);
 typedef struct CameraDisplacements {
     f64 finalZ;
     f64 loopZ;
@@ -88,10 +88,10 @@ typedef struct CameraDisplacements {
         headingToVector(&orbitOffsets.loopX, &orbitOffsets.loopZ, D_80165378 + orbitDist, angle);
         ((Rec_item1 *) D_801652E8[0])->unk40 = D_801652F8[0] - (gEventTimer->unk40 - (D_801652E0->unk78 + orbitOffsets.loopX));
         ((Rec_item1 *) D_801652E8[0])->unk48 = D_80165348[0] - (gEventTimer->unk50 - (D_801652E0->unk88 + orbitOffsets.loopZ));
-        func_8003EE1C((u8 *) ((u8 *) (Rec_item1 *) D_801652E8[0] + 0x68));
+        updateTrackProbes((u8 *) ((u8 *) (Rec_item1 *) D_801652E8[0] + 0x68));
         ((Rec_item2 *) D_801652E8[1])->unk40 = D_801652F8[1] - (gEventTimer->unk40 - (D_801652E0->unk78 + orbitOffsets.loopX));
         ((Rec_item2 *) D_801652E8[1])->unk48 = D_80165348[1] - (gEventTimer->unk50 - (D_801652E0->unk88 + orbitOffsets.loopZ));
-        func_8003EE1C((u8 *) ((u8 *) (Rec_item2 *) D_801652E8[1] + 0x68));
+        updateTrackProbes((u8 *) ((u8 *) (Rec_item2 *) D_801652E8[1] + 0x68));
         if (((Rec_item1 *) D_801652E8[0])->unk24 < 0.0f) {
             blockedMask = 1;
         }

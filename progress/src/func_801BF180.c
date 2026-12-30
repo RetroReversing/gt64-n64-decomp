@@ -2,7 +2,7 @@
 typedef struct { void (*unk0)(void); u8 pad4[0x81]; u8 unk85; u8 pad86[0x9A]; s16 unk120[4]; } S;
 extern S *gEventTimer;
 void func_80043260(s32 arg0);
-void func_800423F0(void);
+void stopEventMusic(void);
 void resetSfxState(void);
 
 void func_801BF214(void);
@@ -16,7 +16,7 @@ void func_801BF180(void) {
     if (var_s0 <= 0) {
         var_s0 = 0;
         resetSfxState();
-        func_800423F0();
+        stopEventMusic();
 
         eventTimerSlideStep = -8;
         gEventTimer->unk0 = func_801BF214;

@@ -1,5 +1,5 @@
 s32 eventTimerAdd();
-s32 func_8002B358();
+s32 drawEventTimerReadout();
 extern u8 *gEventTimer;
 extern s32 gTimerTarget;
 extern s16 D_8015FD50[];
@@ -8,7 +8,7 @@ extern s32 func_8002C428;
 extern s32 func_8002C454;
 extern s32 fuelTimerStart;
 
-/* Per-frame countdown: subtracts 0x14D from the timer; on expiry it clears the state flags, registers two callbacks, starts the fuel timer if the table asks for it, and installs func_8002BAC4. Otherwise it runs func_8002B358. */ void eventTimerTickCountdown(void) {
+/* Per-frame countdown: subtracts 0x14D from the timer; on expiry it clears the state flags, registers two callbacks, starts the fuel timer if the table asks for it, and installs func_8002BAC4. Otherwise it runs drawEventTimerReadout. */ void eventTimerTickCountdown(void) {
     gTimerTarget = *(s32 *)(gEventTimer + 0xC);
     *(s32 *)(gEventTimer + 0x1C) -= 0x14D;
     if (*(s32 *)(gEventTimer + 0x1C) <= 0) {
@@ -23,5 +23,5 @@ extern s32 fuelTimerStart;
         }
         *(s32 *)gEventTimer = (s32) &func_8002BAC4;
     }
-    func_8002B358();
+    drawEventTimerReadout();
 }

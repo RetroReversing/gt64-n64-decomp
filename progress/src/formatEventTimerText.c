@@ -3,7 +3,7 @@ typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; s32 unk10; u8 pad1
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
@@ -11,8 +11,8 @@ void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
-void func_800017B4(s32, s32);
-extern s32 D_8015FD34;
+void addEventTimerRange(s32, s32);
+extern s32 gEventRecordSplit1;
 extern s16 D_8015FD4A;
 extern u16 gTextLanguage;
 void formatRaceTime(s32, void *);
@@ -26,7 +26,7 @@ extern u8 D_801CAE70[];
 void eventTimerDrawHud(void);
 
 /* Writes the race time and the lap/split label into the timer's text buffers, choosing the label strings for the current language, then switches the per-frame callback to eventTimerDrawHud. */ void formatEventTimerText(void) {
-    formatRaceTime(D_8015FD34, (u8 *)gEventTimer + 0x120);
+    formatRaceTime(gEventRecordSplit1, (u8 *)gEventTimer + 0x120);
     switch (gTextLanguage) {
     case 0:
         func_80048D54((u8 *)gEventTimer + 0x130, D_801CAE30, D_8015FD4A + 1);

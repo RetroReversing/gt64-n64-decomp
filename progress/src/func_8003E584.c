@@ -1,7 +1,7 @@
 extern u16 gTextLanguage[];
 extern u8 *gEventTimer;
 
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerUpdateSprite(s32);
 
 void func_8003E584(void) {
@@ -15,5 +15,5 @@ void func_8003E584(void) {
         }
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

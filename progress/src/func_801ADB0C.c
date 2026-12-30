@@ -1,6 +1,6 @@
 extern u8 *gEventTimer;
 extern char D_801C9CE4[];
-void func_801ADA30(void);
+void recordEventTimerTrackEntry(void);
 
 s32 sprintf(char *, const char *, ...);
 
@@ -15,5 +15,5 @@ void func_801ADB0C(void) {
     *(f32 *)(gEventTimer + 0x58) = 1.0f;
     *(u8 *)(gEventTimer + 0x80) = 0xC0;
     *(s16 *)(gEventTimer + 0x74) = -1;
-    *(u32 *)gEventTimer = (u32)func_801ADA30;
+    *(u32 *)gEventTimer = (u32)recordEventTimerTrackEntry;
 }

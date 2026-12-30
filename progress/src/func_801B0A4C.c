@@ -3,12 +3,12 @@ typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; u8 pad10[0xC]; s32
 extern S0 *gEventTimer;
 extern s8 eventTimerSlideStep;
 extern s8 D_800E8836;
-s32 func_800017B4(u16, u16);
+s32 addEventTimerRange(u16, u16);
 void eventTimerFree(void);
 
 void func_801B0A4C(void) {
     D_800E8836 = -2;
     eventTimerSlideStep = -3;
-    func_800017B4(0x4000, 0x4FFF);
+    addEventTimerRange(0x4000, 0x4FFF);
     gEventTimer->unk0 = eventTimerFree;
 }

@@ -36,7 +36,7 @@ extern f64 D_800AAC78;
 extern void *gEventTimer;
 extern void *gTimerTarget;
 extern s16 gTimerCompletedMask;
-extern u8 D_801626F2;
+extern u8 gEventFlagMask;
 
 /* Advances the event-timer camera sequence (wait, ramp in, swing settle) and recomputes the orbiting camera; otherwise falls back to eventTimerIdle-style update. */ void tickEventCameraOrbit(void) {
     f32 orbitAngle;
@@ -87,7 +87,7 @@ extern u8 D_801626F2;
                 M2C_FIELD(gEventTimer, f32 *, 0x164) = 0.0f;
                 gTimerCompletedMask &= 0xDFFF;
                 M2C_FIELD(gEventTimer, s16 *, 0x170) = -1;
-                D_801626F2 &= 0xFFFE;
+                gEventFlagMask &= 0xFFFE;
                 }
             break;
         }

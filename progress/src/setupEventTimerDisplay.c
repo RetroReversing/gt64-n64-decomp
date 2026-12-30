@@ -16,7 +16,7 @@ typedef struct MenuState22174 {
 
 extern MenuState22174 *gEventTimer;
 extern u16 D_800E8868;
-extern u16 D_8015FD74;
+extern u16 gEnemyMarkDisabled;
 extern u16 D_8008F26A[];
 extern MenuCoords22174 D_8008F27C;
 extern MenuCoords22174 D_8008F284;
@@ -32,7 +32,7 @@ void updateEventTimerScreenPos(void);
     MenuCoords22174 xCoords;
     MenuCoords22174 yCoords;
 
-    if (!D_8015FD74) {
+    if (!gEnemyMarkDisabled) {
         xCoords = D_8008F27C;
         yCoords = D_8008F284;
 

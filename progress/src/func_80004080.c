@@ -13,7 +13,7 @@ extern s16 D_80114538;
 extern char D_801A2520[];
 extern char D_C7920[];
 extern char D_F0500[];
-extern s32 func_800018A8;
+extern s32 eventTimerHoldTick;
 extern s32 func_80004124;
 
 void func_80004080(void) {
@@ -29,6 +29,6 @@ void func_80004080(void) {
     }
     D_80114538 = 0;
 resetEventTimerSlots();
-    setEventTimerState(&func_800018A8, &func_80004124);
+    setEventTimerState(&eventTimerHoldTick, &func_80004124);
     *(s32 *)((u8 *)gEventTimer + 0x1C) = 4;
 }

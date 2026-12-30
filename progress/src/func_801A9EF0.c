@@ -4,7 +4,7 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 extern f64 D_801C0468[];
 void buildCameraOutput(f64 *);

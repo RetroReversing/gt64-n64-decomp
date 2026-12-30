@@ -5,26 +5,26 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 typedef struct { s16 a[4]; } T;
 extern T D_801C05B0;
 extern s16 gEventType;
-extern s16 D_8015FC38;
+extern s16 gEventLapCount;
 extern s16 D_8015FC3A;
 extern u16 D_8015FD80[];
 extern s8 eventTimerSlideStep;
 void func_8000BFE8(void);
-void func_800017B4(s32, s32);
+void addEventTimerRange(s32, s32);
 
 void func_801A61B8(void) {
     T v = D_801C05B0;
 
     gEventType = 1;
-    D_8015FC38 = v.a[D_8015FD80[1]];
+    gEventLapCount = v.a[D_8015FD80[1]];
     D_8015FC3A = D_8015FD80[0];
     eventTimerSlideStep = 2;
     func_8000BFE8();
-    func_800017B4(0x4000, 0x4FFF);
+    addEventTimerRange(0x4000, 0x4FFF);
     gEventTimer->unk0 = D_8000172C;
 }

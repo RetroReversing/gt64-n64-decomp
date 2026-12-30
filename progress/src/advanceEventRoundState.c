@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800017B4(u16, u16); /* matched callee */
+s32 addEventTimerRange(u16, u16); /* matched callee */
 void setEventTimerState(s32, s32);
 void func_8000BF00(s32); /* matched callee */
 void func_8000BFE8(void); /* matched callee */
@@ -21,9 +21,9 @@ extern void *gEventTimer;
 extern s8 eventTimerSlideStep;
 extern s8 D_800E8836;
 extern s16 gEventType;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern u16 gRankCount;
-void func_800018A8(void);
+void eventTimerHoldTick(void);
 void func_80003D18(void);
 void loadEventStage(void);
 void func_80005554(void);
@@ -32,24 +32,24 @@ void func_80005554(void);
     if (eventTimerSlideStep == -6) {
         if (D_800E8836 != -3) {
             if (gEventType == 1) {
-                if (D_800E884E == 3) {
-                    D_800E884E = 0;
+                if (gEventSubtype == 3) {
+                    gEventSubtype = 0;
                     gRankCount++;
                     if (gRankCount >= 7) {
-                        setEventTimerState((s32)func_800018A8, (s32)func_80005554);
+                        setEventTimerState((s32)eventTimerHoldTick, (s32)func_80005554);
                         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
                     }
                 } else {
-                    setEventTimerState((s32)func_800018A8, (s32)func_80003D18);
+                    setEventTimerState((s32)eventTimerHoldTick, (s32)func_80003D18);
                     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
                 }
             } else {
-                setEventTimerState((s32)func_800018A8, (s32)func_80003D18);
+                setEventTimerState((s32)eventTimerHoldTick, (s32)func_80003D18);
                 M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
             }
             func_8000BFE8();
             func_8000BF00(0);
-            func_800017B4(0x4000, 0x5FFF);
+            addEventTimerRange(0x4000, 0x5FFF);
             return;
         }
         if (gEventType == 2) {
@@ -60,8 +60,8 @@ void func_80005554(void);
             gEventType = 0xA;
         }
         func_8000BFE8();
-        func_800017B4(0x4000, 0x4FFF);
-        setEventTimerState((s32)func_800018A8, (s32)loadEventStage);
+        addEventTimerRange(0x4000, 0x4FFF);
+        setEventTimerState((s32)eventTimerHoldTick, (s32)loadEventStage);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
     }
 }

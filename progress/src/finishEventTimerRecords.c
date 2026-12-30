@@ -12,7 +12,7 @@ extern char D_800AA3D4[];
 s32 sprintf(char *, char *, void *);
 void osSendMesg(void *, void *, s32);
 void func_8000BFE8(void);
-void func_800017B4(s32, s32);
+void addEventTimerRange(s32, s32);
 void func_800052F8(void);
 
 /* Writes the event's result strings into the record buffer, signals the message queue, and moves the timer to its next state. */ void finishEventTimerRecords(void) {
@@ -36,7 +36,7 @@ void func_800052F8(void);
         D_800E892C = 4;
         osSendMesg(&D_800F1330, &D_800E892C, 1);
         func_8000BFE8();
-        func_800017B4(0x4000, 0x5FFF);
+        addEventTimerRange(0x4000, 0x5FFF);
         *(void **)gEventTimer = (void *)func_800052F8;
     }
 }

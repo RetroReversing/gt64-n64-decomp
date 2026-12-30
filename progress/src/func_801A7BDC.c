@@ -21,7 +21,7 @@ extern Parent *gEventTimer;
 extern Child *gTimerTarget;
 extern s16 D_80162CAE;
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 void func_801A7BDC(void) {
     s16 selected;
@@ -38,6 +38,6 @@ void func_801A7BDC(void) {
         gEventTimer->flags |= 0x80;
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }
 

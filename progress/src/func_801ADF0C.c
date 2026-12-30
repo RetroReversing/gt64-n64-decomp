@@ -8,10 +8,10 @@ extern u16 gTextLanguage;
 extern MenuRecord gEventLabelTable[][3];
 void queueDrawRecord(s32, s32, s32, s16, s16);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 void func_801ADF0C(void) {
     queueDrawRecord(gEventLabelTable[39][gTextLanguage].image, gEventLabelTable[39][gTextLanguage].x, gEventLabelTable[39][gTextLanguage].y, 8, 3);
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

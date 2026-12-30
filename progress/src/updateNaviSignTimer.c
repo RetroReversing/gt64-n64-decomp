@@ -1,4 +1,4 @@
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerUpdateSprite(u8);
 extern u16 gEventTimerStep;
 
@@ -46,7 +46,7 @@ void updateNaviSignTimer(void) {
         }
         if ((gEventTimer->blinkCount & 1) && (gTimerCompletedMask & gEventTimer->completeBit)) {
             eventTimerUpdateSprite(1);
-            func_8000BFFC();
+            insertEventTimerDrawEntry();
         }
     }
 }

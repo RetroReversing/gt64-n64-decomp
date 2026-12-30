@@ -11,7 +11,7 @@ extern s32 D_80162D88;
 extern void *gEventTimer;
 s32 setEventTimerState(s32 *, s32 *);
 s32 osSendMesg(s32 *, s16 *, s32);
-extern s32 func_800018A8;
+extern s32 eventTimerHoldTick;
 extern void func_80004408(void);
 extern s32 loadEventStage;
 
@@ -33,6 +33,6 @@ void beginEventStage(void) {
         *(void (**)(void))gEventTimer = func_80004408;
         return;
     }
-    setEventTimerState(&func_800018A8, &loadEventStage);
+    setEventTimerState(&eventTimerHoldTick, &loadEventStage);
     ((s32 *)gEventTimer)[7] = 8;
 }

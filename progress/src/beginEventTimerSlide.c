@@ -3,7 +3,7 @@ typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; s32 unk10; u8 pad1
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
@@ -11,12 +11,12 @@ void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
-void func_800017B4(s32, s32);
+void addEventTimerRange(s32, s32);
 extern u8 D_801C0CB8[];
 void loadEventTimerLabel(void *);
-void func_801ACA3C(void);
+void runEventTimerCountdown(void);
 
-/* Loads the target's slide direction, then moves the timer 288 units left (-1) or right (+1) with a 16-unit step and hands over to func_801ACA3C. */ void beginEventTimerSlide(void) {
+/* Loads the target's slide direction, then moves the timer 288 units left (-1) or right (+1) with a 16-unit step and hands over to runEventTimerCountdown. */ void beginEventTimerSlide(void) {
     s32 c;
 
     gTimerTarget = gEventTimer->unkC;
@@ -33,5 +33,5 @@ void func_801ACA3C(void);
         gEventTimer->unk68 = -16.0f;
         gEventTimer->unk1C = 0x120;
     }
-    gEventTimer->unk0 = func_801ACA3C;
+    gEventTimer->unk0 = runEventTimerCountdown;
 }

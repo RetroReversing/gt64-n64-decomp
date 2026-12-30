@@ -51,10 +51,10 @@ f64 updateRumbleState(f64, u16);
 void func_8003837C(Car *, s16);
 void updateWobbleOutputs(Car *, s16, f32);
 void updateCameraOrbit(f64, f64);
-void func_80038C00(f64, f64);
+void nudgeCameraAwayFromWalls(f64, f64);
 f32 findClearCameraHeading(f64, f64, s32, s32);
 f32 findClearCameraHeadingBehind(f64, f64, s32, s32);
-void func_80044018(s32, s16);
+void startRumblePattern(s32, s16);
 
 extern f64 D_800ABA68;
 extern f64 D_800ABAB0;
@@ -119,7 +119,7 @@ void func_80039AA4(Car *arg0) {
         arg0->f39C = 0.0f;
         arg0->f3A0 = 0.0f;
         arg0->f180 = 0.0;
-        func_80044018(1, arg0->f2D4);
+        startRumblePattern(1, arg0->f2D4);
         switch (mask) {
         case 3:
             t = (f64)sp40 * D_800ABAB0;
@@ -129,7 +129,7 @@ void func_80039AA4(Car *arg0) {
             break;
         case 12:
             t = (f64)sp40 * D_800ABAB8;
-            func_80038C00(sp44, t < 0.0f ? -t : t);
+            nudgeCameraAwayFromWalls(sp44, t < 0.0f ? -t : t);
             func_8002E0A0(D_801652E0->f78, D_801652E0->f88, D_80165390->f3B8, -D_80165378);
             sp3C = 90.0f;
             break;

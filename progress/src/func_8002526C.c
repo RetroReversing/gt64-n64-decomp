@@ -1,7 +1,7 @@
 extern u8 eventTimerPhase;
 extern void *gEventTimer;
 extern s16 gEventType;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern void eventTimerFree(void);
 
 void func_8002526C(void) {
@@ -11,7 +11,7 @@ void func_8002526C(void) {
     switch (temp_v0) {
     case 1:
         if (gEventType == 1) {
-            s32 value = D_800E884E;
+            s32 value = gEventSubtype;
             if ((value == 1) || (value == 3)) {
                 eventTimerPhase |= 0x40;
             } else {

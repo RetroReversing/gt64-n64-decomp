@@ -17,7 +17,7 @@ typedef struct {
 extern __OSEventState D_801A0FF0[];
 extern OSThread *__osRunQueue;
 OSThread *__osPopThread(OSThread **queue);
-void func_80051C4C(OSThread **queue, OSThread *t);
+void enqueueThread(OSThread **queue, OSThread *t);
 
 /* Delivers the LEO event message (event slot 8) into its message queue if there is room, and wakes the first thread waiting to send to that queue. */
 void __osLeoResume(void)
@@ -34,6 +34,6 @@ void __osLeoResume(void)
     msgQueue->msg[slot] = eventState->msg;
     msgQueue->validCount++;
     if (msgQueue->mtqueue->next != NULL) {
-        func_80051C4C(&__osRunQueue, __osPopThread(&msgQueue->mtqueue));
+        enqueueThread(&__osRunQueue, __osPopThread(&msgQueue->mtqueue));
     }
 }

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 void osSpTaskStartGo(s32); /* matched callee */
 void osViSwapBuffer(s32); /* matched callee */
-M2C_UNK func_80007E60(s32, void *);                 /* extern */
+M2C_UNK waitFramebufferMessages(s32, void *);                 /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK **, M2C_UNK);    /* extern */
 M2C_UNK osSpTaskLoad(void *);                       /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
@@ -43,7 +43,7 @@ loop_1:
     do {
         osRecvMesg(&D_800F1320, &D_8011A598, 1);
         if ((M2C_FIELD(D_8011A598, s32 *, 0x5C) != 0) || (temp_v0 = M2C_FIELD(D_8011A598, s32 *, 0x1C), var_t2 = temp_v0 & 0xC0000000, ((temp_v0 & 1) != 0))) {
-            func_80007E60(M2C_FIELD(D_8011A598, s32 *, 0x20), D_8011A598 + 4);
+            waitFramebufferMessages(M2C_FIELD(D_8011A598, s32 *, 0x20), D_8011A598 + 4);
             if (M2C_FIELD(&D_800DB250, s32 *, 0x178) != 0) {
                 M2C_FIELD(&D_800DB250, M2C_UNK **, 0x180) = (void *) D_8011A598;
                 M2C_FIELD(&D_800DB250, M2C_UNK **, 0x180) = NULL;

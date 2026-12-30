@@ -6,19 +6,19 @@ typedef s32 M2C_UNK32;
 extern void * gEventTimer;
 void func_801B0C48(void);
 void func_801AD07C(void);
-void func_801AE014(void);
-void func_801B19DC(void);
+void setupEventTypeLabel(void);
+void setupEventTimerMenu(void);
 void func_801B1010(void);
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 void func_801B0F70(void) {
     eventTimerAdd(&func_801B0C48, 0x4802, 0);
     eventTimerAdd(&func_801AD07C, 0x4803, 0);
-    eventTimerAdd(&func_801AE014, 0x4804, 1);
-    eventTimerAdd(&func_801B19DC, 0x4810, 1);
+    eventTimerAdd(&setupEventTypeLabel, 0x4804, 1);
+    eventTimerAdd(&setupEventTimerMenu, 0x4810, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 0xFF;
-    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+    startEventFade(0xFF, 0xFF, 0xFF, 0x10);
     M2C_FIELD(gEventTimer, s32 *, 0) = &func_801B1010;
 }

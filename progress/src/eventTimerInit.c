@@ -3,7 +3,7 @@ typedef struct { s32 v[5]; } A;
 typedef struct { s32 v[4]; } B;
 extern S0 *gEventTimer;
 extern u16 gEventPlayerRecordId;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern s32 gEventCountdown;
 extern u16 gTextLanguage;
 extern A D_801C0F14[];
@@ -12,7 +12,7 @@ extern A D_801C0F80[];
 extern B D_801C0FBC[];
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
-void func_8000D0B8(s32, s32, s32, s32);
+void startEventFade(s32, s32, s32, s32);
 void func_801ADBF8(void);
 void func_801ADC18(void);
 void func_801ADC74(void);
@@ -20,14 +20,14 @@ void initEventTimerDisplay(void);
 void func_801ADDD0(void);
 void func_801ADDE8(void);
 void initEventTimerForType(void);
-void func_801AE014(void);
+void setupEventTypeLabel(void);
 void func_801AE0F0(void);
 void func_801AE654(void);
 void eventMenuCursorStep(void);
 void eventMenuInputUpdate(void);
 void updateEventActionMenu(void);
 void updateEventPromptMenu(void);
-void func_801B0B44(void);
+void initEventTimerFromTarget(void);
 
 /* Sets up the event timer: registers its callbacks, picks the text and the next state from the language and the flags, and shows the timer. */ void eventTimerInit(void) {
     gEventTimer->unk74 = gEventPlayerRecordId;
@@ -38,15 +38,15 @@ void func_801B0B44(void);
     eventTimerAdd(initEventTimerDisplay, 0x4013, 1);
     eventTimerAdd(func_801ADDD0, 0x4014, 1);
     eventTimerAdd(func_801ADDE8, 0x4015, 1);
-    eventTimerAdd(func_801AE014, 0x4016, 1);
+    eventTimerAdd(setupEventTypeLabel, 0x4016, 1);
     eventTimerAdd(initEventTimerForType, 0x4017, 1);
     eventTimerAdd(func_801AE0F0, 0x4020, 1);
-    eventTimerAdd(func_801B0B44, 0x4080, 1);
-    if (D_800E884E < 3 && gEventCountdown > 0) {
+    eventTimerAdd(initEventTimerFromTarget, 0x4080, 1);
+    if (gEventSubtype < 3 && gEventCountdown > 0) {
         gEventTimer->unk122 = 4;
         gEventTimer->unk124 = &D_801C0F14[gTextLanguage];
         setEventTimerState(func_801AE654, eventMenuCursorStep);
-    } else if (D_800E884E < 3) {
+    } else if (gEventSubtype < 3) {
         gEventTimer->unk122 = 3;
         gEventTimer->unk124 = &D_801C0F50[gTextLanguage];
         setEventTimerState(func_801AE654, eventMenuInputUpdate);
@@ -60,5 +60,5 @@ void func_801B0B44(void);
         setEventTimerState(func_801AE654, updateEventPromptMenu);
     }
     gEventTimer->unk120 = 1;
-    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+    startEventFade(0xFF, 0xFF, 0xFF, 0x10);
 }

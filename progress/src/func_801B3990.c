@@ -22,7 +22,7 @@ typedef struct {
 
 extern MenuState *gEventTimer;
 extern MenuRecord gEventRecordTable[];
-extern u8 D_801CB428[4];
+extern u8 gEventRecordAvailable[4];
 extern s16 D_800E87E2;
 void *eventTimerAdd(Callback, u32, s32);
 void func_801BE484(void);
@@ -33,7 +33,7 @@ void func_801B3990(void) {
     s16 index = state->selected;
     MenuRecord *entry = &gEventRecordTable[state->selected];
 
-    if (D_801CB428[index] != 0) {
+    if (gEventRecordAvailable[index] != 0) {
         state->time = -1;
     } else {
         state->time = *(__unaligned s32 *)&entry->ta;

@@ -10,7 +10,7 @@ void func_801A2610(void *, u8);
 void moveMenuCursor(void *, u8);
 s32 pollEventMenuInput(s32);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void func_801BE950(void);
 
 /* Runs the name-entry cursor for the timer record: moves the letter grid cursor, selects or deletes letters from the player 0 buttons, and updates the cursor display. */ void updateEventTimerSequence(void) {
@@ -45,5 +45,5 @@ void func_801BE950(void);
     gEventTimer->unk48 = D_801CB466 - entry->unk2 * 0x1A;
     entry->unk8[entry->unk4] = D_801C9040[gTextLanguage][entry->unk2][entry->unk0];
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

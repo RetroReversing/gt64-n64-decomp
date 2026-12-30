@@ -5,13 +5,13 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern s16 gFadeMode;
 extern s32 * gEventTimer;
-void func_801AFD98(void);
+void updateEventMenuTick(void);
 
 M2C_UNK drawEventMenu();                            /* extern */
 
 void func_801AFD58(void) {
     drawEventMenu();
     if (gFadeMode == 0) {
-        *gEventTimer = &func_801AFD98;
+        *gEventTimer = &updateEventMenuTick;
     }
 }

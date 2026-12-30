@@ -21,7 +21,7 @@ M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern s16 eventTimerCameraConfig;
 extern u8 *gEventTimer;
 extern s32 D_8015FD58;
-extern M2C_UNK func_8001EA58;
+extern M2C_UNK beginEventTimerTrackTracking;
 extern M2C_UNK setupEventDemoBackground;
 
 void func_8001E99C(void) {
@@ -34,5 +34,5 @@ void func_8001E99C(void) {
     M2C_FIELD(gEventTimer, f32 *, 0x138) = 0.0f;
     M2C_FIELD(gEventTimer, f32 *, 0x124) = 1.0f;
     M2C_FIELD(gEventTimer, s16 *, 0x80) = 0;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001EA58;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &beginEventTimerTrackTracking;
 }

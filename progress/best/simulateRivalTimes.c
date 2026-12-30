@@ -7,13 +7,13 @@ extern s16 D_8015FC3A;
 extern u32 D_801C175C[];
 extern u16 D_800E8868;
 extern s16 gRaceLapCount;
-extern s16 D_8015FC38;
+extern s16 gEventLapCount;
 extern s32 D_800E8830;
 extern u8 D_8015FD68[];
 extern u16 gEventPhase;
-extern u32 D_8015FD24;
-extern s16 D_8015FD20;
-extern s16 D_8015FD1E;
+extern u32 gBestLapTime;
+extern s16 gBestLapOwner;
+extern s16 gBestLapSlot;
 extern f64 D_801CB098;
 s32 guRandom(void);
 
@@ -38,7 +38,7 @@ void simulateRivalTimes(void) {
             j = gRaceLapCount - (j >> 24);
         }
         D_8015FC4C[i] &= 0xFFFFFF;
-        if (j < D_8015FC38) {
+        if (j < gEventLapCount) {
         do {
             f32 rate_l = rate;
             t = (s32)((u32)guRandom() + (u32)D_800E8830);
@@ -47,7 +47,7 @@ void simulateRivalTimes(void) {
             } else {
                 r = rate_l - (f32) (t & 3) / 100.0;
             }
-            if (D_8015FC38 == 0x18) {
+            if (gEventLapCount == 0x18) {
                 if (D_8015FD68[j >> 3] == 7) {
                     r *= k;
                 }
@@ -59,13 +59,13 @@ void simulateRivalTimes(void) {
                 v += 3000;
             }
             D_8015FC4C[i] += v;
-            if (v < D_8015FD24) {
-                D_8015FD24 = v;
-                D_8015FD20 = car;
-                D_8015FD1E = j;
+            if (v < gBestLapTime) {
+                gBestLapTime = v;
+                gBestLapOwner = car;
+                gBestLapSlot = j;
             }
             j++;
-        } while (j < D_8015FC38);
+        } while (j < gEventLapCount);
         }
     }
 }

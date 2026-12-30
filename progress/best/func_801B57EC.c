@@ -17,7 +17,7 @@ extern s32 D_801C11A4[6];
 void queueTextDraw(const char *, s32, s32, u16, s16);
 void drawEventMenuItems(s32, s32, s32, s32, s32, u16);
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 void func_801B57EC(void) {
     ShortLabel left;
@@ -53,6 +53,6 @@ void func_801B57EC(void) {
         }
 
         eventTimerUpdateSprite(1);
-        func_8000BFFC();
+        insertEventTimerDrawEntry();
     }
 }

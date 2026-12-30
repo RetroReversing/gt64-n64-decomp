@@ -10,7 +10,7 @@ extern u8 updateEventMenu[];
 void drawEventLabels(s32 a, s32 b);
 s32 pollEventMenuInput(s32 a);
 void eventTimerUpdateSprite(s32 a);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 /* Event menu state update: draws the labels, polls menu input to confirm or switch state, and refreshes the selected entry's palette and sprite. */ void eventTimerPollMenu(void) {
     s32 menuInput;
@@ -42,6 +42,6 @@ void func_8000BFFC(void);
             *(u8 *)(gEventTimer + 0x118) |= 0x80;
         }
         eventTimerUpdateSprite(1);
-        func_8000BFFC();
+        insertEventTimerDrawEntry();
     }
 }

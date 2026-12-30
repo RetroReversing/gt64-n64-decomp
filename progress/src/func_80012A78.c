@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8000D550(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
 extern s16 *D_8015FC08;
@@ -27,7 +27,7 @@ void func_80012A78(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - 1);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) < 0) {
         if (gFadeMode == -4) {
-            func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+            startEventFade(0xFF, 0xFF, 0xFF, 0x10);
             D_8015FC08 = &gFadeMode;
         } else {
             func_8000D550(0x10);

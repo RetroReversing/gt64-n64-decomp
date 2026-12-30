@@ -17,10 +17,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void moveMenuCursor();
+void moveMenuCursor(s32, u8); /* matched callee */
 extern char D_80162CA8[];
-extern char D_801A3E24[];
-extern char func_801A31FC[];
+extern u8 D_80162CE9;
+extern s32 func_801A31FC;
+extern s32 func_801A3E24;
+
 void func_801A3D90(s32 arg0, s32 arg1, void *arg2) {
     s32 unset_v1;
     s16 temp_v0;
@@ -28,18 +30,18 @@ void func_801A3D90(s32 arg0, s32 arg1, void *arg2) {
     temp_v0 = M2C_FIELD(arg2, s16 *, 0x162);
     if (temp_v0 == 0) {
         M2C_FIELD(arg2, s16 *, 0x160) = 1;
-        moveMenuCursor(&D_80162CA8, *(u8 *)0x80162CE9);
+        moveMenuCursor((s32) &D_80162CA8, D_80162CE9);
         return;
     }
     if (temp_v0 > 0) {
         M2C_FIELD(arg2, s16 *, 0x162) = 0;
-        *(s32 *)*(s32 *)unset_v1 = &D_801A3E24;
+        *M2C_FIELD(arg1, s32 ***, 0) = &func_801A3E24;
         return;
     }
     if (temp_v0 < 0) {
         M2C_FIELD(arg2, s16 *, 0x154) = -1;
-        M2C_FIELD(*(s32 *)unset_v1, s16 *, 0x158) = 0x4500;
-        M2C_FIELD(*(s32 *)unset_v1, s16 *, 0x15A) = 0x45FF;
-        *(s32 *)*(s32 *)unset_v1 = &func_801A31FC;
+        M2C_FIELD(M2C_FIELD(arg1, s32 **, 0), s16 *, 0x158) = 0x4500;
+        M2C_FIELD(M2C_FIELD(arg1, s32 **, 0), s16 *, 0x15A) = 0x45FF;
+        *M2C_FIELD(arg1, s32 ***, 0) = &func_801A31FC;
     }
 }

@@ -34,7 +34,7 @@ typedef struct Owner {
     s16 type;
 } Owner;
 
-s32 func_80028FEC(s32);
+s32 rollEventSlotValue(s32);
 int guRandom(void);
 extern u16 D_8008EC10[];
 extern f32 D_800919C0[];
@@ -48,7 +48,7 @@ extern Owner *gEventTimer;
 extern s32 D_800E8830;
 extern s16 gEventType;
 extern u16 D_800E8868;
-extern s16 D_8015FC38;
+extern s16 gEventLapCount;
 extern s16 D_8015FC3A;
 extern s16 D_8015FC78[];
 extern u16 gEventPhase;
@@ -86,7 +86,7 @@ void func_8002C998(s32 index) {
         entry->factor = factor;
     }
  else {
-        factor = unity + (f32)((f64)func_80028FEC(0) * 0.001);
+        factor = unity + (f32)((f64)rollEventSlotValue(0) * 0.001);
         entry->factor = factor;
     }
     displacement = D_800919D4[gEventTimer->type] * factor;
@@ -103,7 +103,7 @@ void func_8002C998(s32 index) {
 *(s8 *) ((u8 *) entry + 0x5) = 1;
 
     }
-    if (D_8015FC38 == 0x18) {
+    if (gEventLapCount == 0x18) {
         u32 random = guRandom() + (u32)D_800E8830;
         entry->option = D_80092300[D_8015FC3A * 64 + D_800E8868 * 8 + (s32)(random & 7U)];
     }

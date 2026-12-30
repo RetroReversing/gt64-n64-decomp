@@ -1,8 +1,8 @@
 extern u8 *gEventTimer;
 extern u8 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
-extern s32 D_8015FD30;
+void insertEventTimerDrawEntry(void);
+extern s32 eventRaceTime;
 extern u16 gTextLanguage;
 extern s16 D_8015FD48;
 void formatRaceTime(s32, void *);
@@ -16,7 +16,7 @@ extern u8 D_801CAE20[];
 void eventTimerDrawHud(void);
 
 /* Formats the race time into the timer's text buffer, picks the label strings for the current language, then switches the timer's draw callback to eventTimerDrawHud. */ void eventTimerRefreshText(void) {
-    formatRaceTime(D_8015FD30, gEventTimer + 0x120);
+    formatRaceTime(eventRaceTime, gEventTimer + 0x120);
     switch (gTextLanguage) {
     case 0:
         func_80048D54(gEventTimer + 0x130, D_801CADE4, D_8015FD48 + 1);

@@ -15,17 +15,17 @@ typedef s32 M2C_UNK32;
 M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8000BFE8();                            /* extern */
 M2C_UNK func_80025340();                            /* extern */
-M2C_UNK func_800423F0();                            /* extern */
+M2C_UNK stopEventMusic();                            /* extern */
 extern void *gEventTimer;
 extern s8 D_800E8837;
-extern M2C_UNK func_800018A8;
+extern M2C_UNK eventTimerHoldTick;
 extern M2C_UNK func_80003700;
 
 void func_800036A8(void) {
     D_800E8837 = 0;
-    func_800423F0();
+    stopEventMusic();
     func_80025340();
     func_8000BFE8();
-    setEventTimerState(&func_800018A8, &func_80003700);
+    setEventTimerState(&eventTimerHoldTick, &func_80003700);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 2;
 }

@@ -40,7 +40,7 @@ extern char D_801CB0B8[], D_801C902C[];
 void func_801AD07C(void), func_801BE2FC(void), func_801BE358(void), func_801BE3B4(void), func_801BE428(void), func_801BEA30(void), func_801BE6FC(void);
 void *eventTimerAdd(void (*)(void), s32, s32);
 void loadEventTimerLabel(void *);
-void func_8000D0B8(s32, s32, s32, s32);
+void startEventFade(s32, s32, s32, s32);
 s32 sprintf(char *, const char *, ...);
 
 void func_801BE484(void) {
@@ -95,6 +95,6 @@ void func_801BE484(void) {
     gEventTimer->sprite = 0xE5;
     gEventTimer->flags |= 0x80;
     eventTimerAdd(func_801BEA30, 0x5020, 1);
-    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+    startEventFade(0xFF, 0xFF, 0xFF, 0x10);
     gEventTimer->update = func_801BE6FC;
 }

@@ -1,7 +1,7 @@
 /* its saved C fitted to the target by autopilot */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 typedef s32 M2C_UNK;
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 extern void eventTimerUpdateSprite(u8);
 extern void *gEventTimer;
 extern s16 gEventType;
@@ -64,5 +64,5 @@ block_7:
     (((Rec_func_80023584_D_800DB5D0 *) gEventTimer)->m122) = (s16) ((((Rec_func_80023584_D_800DB5D0 *) gEventTimer)->m122) + 1);
 eventTimerUpdateSprite(1);
 
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

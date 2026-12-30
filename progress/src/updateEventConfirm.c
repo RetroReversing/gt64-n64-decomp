@@ -40,7 +40,7 @@ extern EventRecord gEventRecordTable[];
 extern RankPoints gRankPoints;
 extern u16 gEventPlayerRecordId;
 extern u16 gRankCount;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern u16 D_800E886E;
 extern u8 rankHistory[8][8];
 extern u16 gRankScores[8];
@@ -70,7 +70,7 @@ void updateEventConfirm(void) {
         rec = &gEventRecordTable[gEventTimer->recordIndex];
         gEventPlayerRecordId = rec->unk0;
         gRankCount = rec->rankCount;
-        D_800E884E = rec->unk4;
+        gEventSubtype = rec->unk4;
         D_800E886E = rec->unk6;
         loadEventRecordData(rec->payload, 0);
         points = gRankPoints;

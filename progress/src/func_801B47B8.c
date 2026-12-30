@@ -9,12 +9,12 @@ extern s16 D_80162D7A;
 extern s32 * gEventTimer;
 extern u8 D_8000172C[];
 
-M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
 
 void func_801B47B8(void) {
     if (gFadeMode == -4) {
         D_80162D7C = -D_80162D7A;
-        func_800017B4(0x6000, 0x6FFF);
+        addEventTimerRange(0x6000, 0x6FFF);
         *gEventTimer = &D_8000172C;
     }
 }

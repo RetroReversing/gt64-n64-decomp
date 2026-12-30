@@ -13,7 +13,7 @@ extern void *gEventTimer;
 extern char D_F0500[];
 extern char D_129700[];
 extern char D_801A2520[];
-void func_800018A8(void);
+void eventTimerHoldTick(void);
 void func_800045E8(void);
 s32 dmaRomChunk(void *, void *, s32);
 s32 func_8000239C(s32);
@@ -52,7 +52,7 @@ D_800E883C = dmaResult;
     func_80031B48(0);
     setRumbleMode(0, 0);
     setRumbleMode(0, 1);
-    setEventTimerState((s32)func_800018A8, (s32)func_800045E8);
+    setEventTimerState((s32)eventTimerHoldTick, (s32)func_800045E8);
     *(s32 *)((u8 *)gEventTimer + 0x1C) = 8;
 }
 

@@ -5,13 +5,13 @@ typedef s32 M2C_UNK;
 #endif
 
 M2C_UNK eepromWriteSaveImage();
-M2C_UNK func_80005DF0();
+M2C_UNK checkEepromHeader();
 M2C_UNK loadEventRecord(u16);
-M2C_UNK func_80006094(u16);
+M2C_UNK eepromSaveEventRecord(u16);
 M2C_UNK eepromSaveSlot(u16);
 M2C_UNK func_8000677C();
 s16 func_80006818();
-s16 func_80006864();
+s16 scanControllerPak();
 s16 func_80006934();
 s16 func_80006974();
 s16 func_80006A34();
@@ -29,13 +29,13 @@ s16 dispatchAudioCommand(s16 *arg0) {
     var_v1 = 0;
     switch (*arg0) {
     case 1:
-        func_80005DF0();
+        checkEepromHeader();
         break;
     case 3:
         loadEventRecord(D_800E886C);
         break;
     case 4:
-        func_80006094(D_800E886C);
+        eepromSaveEventRecord(D_800E886C);
         break;
     case 2:
         eepromSaveSlot(D_800E886C);
@@ -50,7 +50,7 @@ s16 dispatchAudioCommand(s16 *arg0) {
         var_v1 = func_80006818();
         break;
     case 11:
-        var_v1 = func_80006864();
+        var_v1 = scanControllerPak();
         break;
     case 12:
         var_v1 = func_80006934();

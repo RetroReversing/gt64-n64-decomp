@@ -1,176 +1,125 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 b[4];
+} Ids4;
 
-M2C_UNK queueTextEntry(s32, s32, s16, M2C_UNK, s32, s32); /* extern */
-M2C_UNK queueGlyphDraw(s32, s32, s32, M2C_UNK, s32, s32); /* extern */
+typedef struct {
+    u8 b[3];
+} Ids3;
+
+typedef struct {
+    u8 b[2];
+} Ids2;
+
+typedef struct {
+    const char *s[4];
+} Str4;
+
+typedef struct {
+    s16 y[3];
+} Y3;
+
+typedef struct {
+    const char *text;
+    s16 x;
+    s16 y;
+} LabelEntry;
+
+typedef struct {
+    u8 pad00[0xC];
+    void *child;
+    u8 pad10[0x154];
+    s32 baseX;
+} NodeObj;
+
+void queueTextEntry(const char *text, s32 x, s32 y, u16 layer, s16 color, u16 alpha);
+void queueGlyphDraw(const char *text, s32 x, s32 y, u16 layer, s16 color, u16 alpha);
+
+extern Ids4 D_801C0B34;
+extern Ids3 D_801C0B38;
+extern Ids2 D_801C0B3C;
+extern Ids2 D_801C0B40;
+extern Str4 D_801C0B44;
+extern Y3 D_801C0B54;
+extern Y3 D_801C0B5C;
+extern Y3 D_801C0B64;
 
 extern char D_801C9BDC[];
 extern char D_801C9BE0[];
-extern int gTimerTarget;
-extern int gEventTimer;
+
+extern u8 gEventLabelTable[];
+extern u16 gTextLanguage;
+extern NodeObj *gEventTimer;
+extern NodeObj *gTimerTarget;
+extern s16 D_80162CAC;
+extern u16 D_8015FD80;
+extern u16 D_8015FD82;
+extern u16 D_8015FD84;
+
+#define ENTRY(idx) ((LabelEntry *)(gEventLabelTable + ((idx) * 0x18) + (gTextLanguage * 8)))
+
 void func_801A959C(void) {
-    s32 sp78[16];
-    s16 sp70[16];
-    s32 sp68[16];
-    u8 sp[256];
-    s32 spA0;
-    u8 sp9C;
-    u16 sp98;
-    u16 sp94;
-    s32 sp84;
-    s32 sp5C;
-    s32 *var_s0;
-    u8 *var_s6;
-    s32 temp_s2;
-    s32 temp_s3;
-    s32 temp_s5;
-    s32 temp_s5_2;
-    s32 temp_s7;
-    s32 var_at;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_s1_3;
-    s32 var_s2;
-    s32 var_s3_2;
-    s32 var_s4;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v0_4;
-    u16 temp_s0;
-    u16 temp_s0_2;
-    u16 temp_s0_3;
-    u8 *var_s3;
-    void *temp_t8;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_3;
+    Ids4 spA0;
+    Ids3 sp9C;
+    Ids2 sp98;
+    Ids2 sp94;
+    Str4 sp84;
+    Y3 sp78;
+    Y3 sp70;
+    Y3 sp68;
+    s32 baseX;
+    s32 i;
+    s32 y;
+    s32 x;
+    u16 alpha;
+    LabelEntry *e;
 
-    spA0 = *(s32 *)0x801C0B34;
+    spA0 = D_801C0B34;
+    sp9C = D_801C0B38;
+    sp98 = D_801C0B3C;
+    sp94 = D_801C0B40;
+    sp84 = D_801C0B44;
 
-    sp98 = *(u16 *)0x801C0B3C;
-    sp94 = *(u16 *)0x801C0B40;
+    gTimerTarget = gEventTimer->child;
+    baseX = gTimerTarget->baseX;
+    y = 0x48;
+    for (i = 0; i < 4; i++) {
+        alpha = (i == D_80162CAC) ? 0xFF : 0x60;
+        queueGlyphDraw(ENTRY(spA0.b[i])->text, baseX + 0x20, y, 4, 9, alpha);
+        if ((gTextLanguage != 0) && (spA0.b[i] == 0x8A)) {
+            e = ENTRY(0xB0);
+            y += 0x10;
+            queueGlyphDraw(e->text, e->x + baseX + 9, y, 4, 0x10, alpha);
+            queueGlyphDraw(D_801C9BDC, baseX + 0x78, y - 8, 4, 0x20, alpha);
+        } else if (i < 3) {
+            queueGlyphDraw(D_801C9BE0, baseX + 0x78, y, 4, 9, alpha);
+        }
+        y += 0x20;
+    }
 
+    x = 0x90;
+    alpha = (D_80162CAC == 0) ? 0xFF : 0x80;
+    for (i = 0; i < 3; i++, x += 0x30) {
+        sp78 = D_801C0B54;
+        e = ENTRY(sp9C.b[i]);
+        if (i == D_8015FD80) {
+            queueTextEntry(e->text, e->x + baseX + x - 8, sp78.y[gTextLanguage], 3, 5, alpha);
+        } else {
+            queueTextEntry(e->text, e->x + baseX + x - 8, sp78.y[gTextLanguage] + 6, 0, 0, alpha);
+        }
+    }
 
-    M2C_FIELD(&sp84, s32 *, 0xC) = (s32) M2C_FIELD((void *)0x801C0B44, s32 *, 0xC);
+    alpha = (D_80162CAC == 1) ? 0xFF : 0x80;
+    x = baseX + 0x80;
+    for (i = 0; i < 4; i++, x += 0x20) {
+        sp70 = D_801C0B5C;
+        if (i == D_8015FD82) {
+            queueTextEntry(sp84.s[i], x, sp70.y[gTextLanguage], 3, 5, alpha);
+        } else {
+            queueTextEntry(sp84.s[i], x, sp70.y[gTextLanguage] + 6, 0, 0, alpha);
+        }
+    }
 
-
-    temp_t8 = M2C_FIELD(*(void **)0x800DB5D0, M2C_UNK **, 0xC);
-gTimerTarget = temp_t8;
-    temp_s7 = M2C_FIELD(temp_t8, s32 *, 0x164);
-    var_s4 = 0x20;
-    sp5C = temp_s7 + 0x48;
-    var_s1 = 0;
-    var_s6 = &spA0;
-    do {
-        if (var_s1 == *(s16 *)0x80162CAC) {
-            var_v0 = 0xFF;
-        }
- else {
-            var_v0 = 0x60;
-        }
-        temp_s2 = var_v0 & 0xFFFF;
-        queueGlyphDraw(*(s32 *)((*var_s6 * 0x18) + 0x80093850 + (*(u16 *)0x80093790 * 8)), sp5C, var_s4, 4, 9, temp_s2);
-        temp_s0 = *(u16 *)0x80093790;
-        var_at = var_s1 < 3;
-        if (temp_s0 != 0) {
-            if (*var_s6 == 0x8A) {
-                temp_v0 = (temp_s0 * 8) + 0x80093850;
-                temp_s3 = var_s4 + 0x10;
-                queueGlyphDraw(M2C_FIELD(temp_v0, s32 *, 0x1080), M2C_FIELD(temp_v0, s16 *, 0x1084) + temp_s7 + 0x9, temp_s3, 4, 16, temp_s2);
-                queueGlyphDraw(&D_801C9BDC, temp_s7 + 0x78, var_s4 + 8, 4, 32, temp_s2);
-                var_s4 = temp_s3;
-            }
- else {
-                var_at = var_s1 < 3;
-                goto block_8;
-            }
-        }
- else {
-block_8:
-            if (var_at != 0) {
-                queueGlyphDraw(&D_801C9BE0, temp_s7 + 0x78, var_s4, 4, 9, temp_s2);
-            }
-        }
-        var_s1 += 1;
-        var_s6 += 1;
-        var_s4 += 0x20;
-    } while (var_s1 < 4);
-    var_s2 = 0x90;
-    var_s1_2 = 0;
-    if (*(s16 *)0x80162CAC == 0) {
-        var_v0_2 = 0xFF;
-    }
- else {
-        var_v0_2 = 0x80;
-    }
-    var_s3 = &sp9C;
-    temp_s5 = var_v0_2 & 0xFFFF;
-    do {
-        M2C_FIELD(&sp78[0], s32 *, 0) = (s32) M2C_FIELD((void *)0x801C0B54, s32 *, 0);
-        M2C_FIELD(&sp78[0], u16 *, 4) = (u16) M2C_FIELD((void *)0x801C0B54, u16 *, 4);
-        temp_s0_2 = *(u16 *)0x80093790;
-        if (var_s1_2 == *(u16 *)0x8015FD80) {
-            temp_v0_2 = (*var_s3 * 0x18) + 0x80093850 + (temp_s0_2 * 8);
-            queueTextEntry(M2C_FIELD(temp_v0_2, s32 *, 0), (M2C_FIELD(temp_v0_2, s16 *, 4) + temp_s7 + var_s2) - 8, (&sp78[0])[temp_s0_2], 3, 5, temp_s5);
-        }
- else {
-            temp_v0_3 = (*var_s3 * 0x18) + 0x80093850 + (temp_s0_2 * 2);
-            queueTextEntry(M2C_FIELD(temp_v0_3, s32 *, 0), (M2C_FIELD(temp_v0_3, s16 *, 4) + temp_s7 + var_s2) - 8, (&sp78[0])[temp_s0_2] + 6, 0, 0, temp_s5);
-        }
-        var_s1_2 += 1;
-        var_s3 += 1;
-        var_s2 += 0x30;
-    } while (var_s1_2 < 3);
-    var_s1_3 = 0;
-    if (*(s16 *)0x80162CAC == 1) {
-        var_v0_3 = 0xFF;
-    }
- else {
-        var_v0_3 = 0x80;
-    }
-    temp_s5_2 = var_v0_3 & 0xFFFF;
-    var_s0 = &sp84;
-    var_s3_2 = temp_s7 + 0x80;
-    do {
-        M2C_FIELD(&sp70[0], s32 *, 0) = (s32) M2C_FIELD((void *)0x801C0B5C, s32 *, 0);
-        M2C_FIELD(&sp70[0], u16 *, 4) = (u16) M2C_FIELD((void *)0x801C0B5C, u16 *, 4);
-        if (var_s1_3 == *(u16 *)0x8015FD82) {
-            queueTextEntry(*var_s0, var_s3_2, (&sp70[0])[*(u16 *)0x80093790], 3, 5, temp_s5_2);
-        }
- else {
-            queueTextEntry(*var_s0, var_s3_2, (&sp70[0])[*(u16 *)0x80093790] + 6, 0, 0, temp_s5_2);
-        }
-        var_s1_3 += 1;
-        var_s0 += 1;
-        var_s3_2 += 0x20;
-    } while (var_s1_3 < 4);
-    if (*(s16 *)0x80162CAC == 2) {
-        var_v0_4 = 0xFF;
-    }
- else {
-        var_v0_4 = 0xB64;
-    }
-    M2C_FIELD(&sp68[0], s32 *, 0) = (s32) M2C_FIELD((void *)0x801C0B64, s32 *, 0);
-    M2C_FIELD(&sp68[0], u16 *, 4) = (u16) M2C_FIELD((void *)0x801C0B64, u16 *, 4);
-    temp_s0_3 = *(u16 *)0x80093790;
-    queueTextEntry(*(s32 *)((M2C_FIELD((sp + *(u16 *)0x8015FD84), u8 *, 0x98) * 0x18) + 0x80093850 + (temp_s0_3 * 8)), temp_s7 + 0x88, (&sp68[0])[temp_s0_3], 3, 5, var_v0_4);
+    alpha = (D_80162CAC == 2) ? 0xFF : 0x80;
+    sp68 = D_801C0B64;
+    queueTextEntry(ENTRY(sp98.b[D_8015FD84])->text, baseX + 0x88, sp68.y[gTextLanguage], 3, 5, alpha);
 }

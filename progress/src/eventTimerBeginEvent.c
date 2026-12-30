@@ -18,7 +18,7 @@ extern SceneObject *gEventTimer;
 extern s8 D_800E8837;
 extern u16 D_800E8868;
 extern s16 gPadInputMode[4];
-extern s16 gTimerCompletedMask, D_8015FC32, D_8015FC38, D_8015FC3A;
+extern s16 gTimerCompletedMask, gLeaderSlot, gEventLapCount, D_8015FC3A;
 extern s16 gRaceStage, D_8015FD62, gEventPhase;
 extern Vehicle *gEventTimers[8];
 
@@ -26,7 +26,7 @@ extern Vehicle *gEventTimers[8];
 {
     s32 slot;
 
-    D_8015FC38 = -1;
+    gEventLapCount = -1;
     D_8015FC3A = 1;
     gPadInputMode[0] = 0;
     gPadInputMode[1] = 0;
@@ -38,7 +38,7 @@ extern Vehicle *gEventTimers[8];
     D_8015FD62 = 0;
     gEventPhase = 0;
     eventTimerSetPhaseList((D_800E8868 - 1) >> 1);
-    D_8015FC32 = 0;
+    gLeaderSlot = 0;
     func_80025530();
     gTimerCompletedMask = 0;
     eventTimerAdd(initEndDemoCar, 0x1010, 1);

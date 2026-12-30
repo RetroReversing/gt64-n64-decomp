@@ -66,16 +66,16 @@ typedef struct { s32 a, b, c, d; } Quad;
 extern s8 D_800E8838;
 extern M2C_UNK *gReplayCursor;
 extern s32 gReplayRemaining;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern M2C_UNK gPadInputMode;
 extern s16 gTimerCompletedMask;
-extern s16 D_8015FC32;
-extern s16 D_8015FC36;
+extern s16 gLeaderSlot;
+extern s16 gRaceFinishLatch;
 extern s16 D_8015FC3C;
 extern s32 carTimes[8];
 extern s16 D_8015FC78[];
-extern s16 D_8015FD1E;
-extern s32 D_8015FD24;
+extern s16 gBestLapSlot;
+extern s32 gBestLapTime;
 extern s16 D_8015FD48;
 extern s16 D_8015FD4A;
 extern s16 D_8015FD4C;
@@ -127,10 +127,10 @@ void func_80012100(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x124) = 0;
     M2C_FIELD(&gPadInputMode, s16 *, 0) = 0;
     M2C_FIELD(&gPadInputMode, s16 *, 2) = 0;
-    D_8015FC36 = 0;
+    gRaceFinishLatch = 0;
     D_8015FC3C = 0;
-    D_8015FD1E = 0;
-    D_8015FD24 = 0x07FFFFFF;
+    gBestLapSlot = 0;
+    gBestLapTime = 0x07FFFFFF;
     if (gEventType < 8) {
         D_8015FD48 = -1;
         D_8015FD4A = D_8015FD48;
@@ -179,7 +179,7 @@ void func_80012100(void) {
     M2C_FIELD(&D_8015FD18, s16 *, 0) = 0;
     M2C_FIELD(&D_8015FD18, s16 *, 2) = 0;
     func_80025E44(D_800E8868 - 1);
-    D_8015FC32 = 0;
+    gLeaderSlot = 0;
     sp18 = func_80025530();
     D_80160852 = 0;
     {
@@ -212,7 +212,7 @@ void func_80012100(void) {
     switch (gEventType) {
     case 1:
         eventTimerAdd(&updateEventTimerPhase, 0x1001, 0);
-        if ((D_800E884E == 2) || (D_800E884E == 4) || (D_800E884E == 1)) {
+        if ((gEventSubtype == 2) || (gEventSubtype == 4) || (gEventSubtype == 1)) {
             eventTimerAdd(&setupMachineEventTimer, 0x1010, 1);
             eventTimerAdd(&updateEventTimers, 0x101F, 1);
         }

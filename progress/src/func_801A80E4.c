@@ -5,10 +5,10 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 extern s16 D_80162CAE;
-extern u8 D_801C0520[];
+extern u8 gEventTimerDescTable[];
 void eventTimerAdd(void (*)(void), s32, s32);
 void eventTimerSetupPhase(void);
 void func_801A81A0(void);
@@ -21,6 +21,6 @@ void func_801A80E4(void) {
     gEventTimer->unk50 = 0.0;
     gEventTimer->unk22 = 3;
     eventTimerAdd(eventTimerSetupPhase, gEventTimer->unk10 + 1, 1);
-    gEventTimer->unk108 = D_801C0520;
+    gEventTimer->unk108 = gEventTimerDescTable;
     gEventTimer->unk0 = func_801A81A0;
 }

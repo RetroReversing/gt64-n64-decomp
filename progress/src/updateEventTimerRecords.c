@@ -21,7 +21,7 @@ extern Rec_D_800DB5D0 *gEventTimer;
 extern Rec_D_800DB5D4 *gTimerTarget;
 void queueDrawRecord(void *arg0, s32 arg1, s32 arg2, u16 arg3, s16 arg4);
 void eventTimerUpdateSprite(u8 arg0);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 /* Places the event timer at the lap target's Y plus the label offset, queues its two label records, and refreshes the timer sprite while it is visible (unk76 not 0xFFFF). */ void updateEventTimerRecords(void) {
     s32 targetY;
@@ -35,6 +35,6 @@ void func_8000BFFC(void);
     queueDrawRecord(labelRecord->unk10, targetY + 0xF4, labelRecord->unk18, 7, 3);
     if (gEventTimer->unk76 != 0xFFFF) {
         eventTimerUpdateSprite(1);
-        func_8000BFFC();
+        insertEventTimerDrawEntry();
     }
 }

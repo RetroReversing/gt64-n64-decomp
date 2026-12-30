@@ -38,7 +38,7 @@ extern State *gEventTimer;
 extern Child *gTimerTarget;
 void func_801BF638(u16, E *);
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void func_801BF3EC(void);
 
 void func_801BF33C(void) {
@@ -60,5 +60,5 @@ void func_801BF33C(void) {
     }
     func_801BF638(details->value, details->meta->data);
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

@@ -3,7 +3,7 @@ typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; s32 unk10; u8 pad1
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
@@ -11,14 +11,14 @@ void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
-void func_800017B4(s32, s32);
+void addEventTimerRange(s32, s32);
 typedef struct { s32 a[3]; } T;
 extern T D_801C1658;
 extern u16 gTextLanguage;
 void func_80048D54(void *, s32, ...);
-void func_801B7288(void);
+void drawEventTimerText(void);
 
-/* Sets up the event timer's lap label: links the target timer, copies its timing values with a small offset, formats the label text for the current language and switches the callback to func_801B7288. */ void eventTimerInitLabel(void) {
+/* Sets up the event timer's lap label: links the target timer, copies its timing values with a small offset, formats the label text for the current language and switches the callback to drawEventTimerText. */ void eventTimerInitLabel(void) {
     T labelTable = D_801C1658;
 
     gTimerTarget = gEventTimer->unkC;
@@ -27,5 +27,5 @@ void func_801B7288(void);
     gEventTimer->unk40 = gTimerTarget->unk40;
     gEventTimer->unk48 = gTimerTarget->unk48 + 32.0;
     func_80048D54((u8 *)gEventTimer + 0x130, labelTable.a[gTextLanguage]);
-    gEventTimer->unk0 = func_801B7288;
+    gEventTimer->unk0 = drawEventTimerText;
 }

@@ -3,7 +3,7 @@ typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; s32 unk10; u8 pad1
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
@@ -11,12 +11,12 @@ void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
-void func_800017B4(s32, s32);
-extern u16 D_801CB100;
+void addEventTimerRange(s32, s32);
+extern u16 gEventTimerRowOffset;
 extern s16 D_80162CAE;
 extern u16 D_800E8852;
 void eventTimerRegisterHandlers(void);
-void func_801A4134(void);
+void updateEventStartPrompt(void);
 
 void func_801A445C(void) {
     gEventTimer->unk160 = 0;
@@ -24,10 +24,10 @@ void func_801A445C(void) {
     eventTimerAdd(beginEventTimerSlide, 0x4080, 1);
     gEventTimer->unk152 = 0x111;
     gEventTimer->unk151 = 0xFF;
-    D_801CB100 = 0;
+    gEventTimerRowOffset = 0;
     gEventTimer->unk140 -= 288.0;
     gEventTimer->unk148 = -16.0;
     gEventTimer->unk15E = -0xE;
-    gEventTimer->unk0 = func_801A4134;
+    gEventTimer->unk0 = updateEventStartPrompt;
     startEventTimerEntryWait();
 }

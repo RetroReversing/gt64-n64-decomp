@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 
 extern s32 **gEventTimer;
 void *getActorSlot(s16);
-void func_8003EE1C(void *);
+void updateTrackProbes(void *);
 typedef long Mtx_t[4][4];
 typedef union {
     Mtx_t m;
@@ -166,6 +166,6 @@ typedef struct {
         ((Rec_bf_7 *) D_801652E8[i])->val = markerVal;
         ((Rec_item1 *) D_801652E8[i])->unk40 = (f64) D_801652F8[i];
         ((Rec_item1 *) D_801652E8[i])->unk48 = (f64) D_80165348[i];
-        func_8003EE1C((u8 *) D_801652E8[i] + 0x68);
+        updateTrackProbes((u8 *) D_801652E8[i] + 0x68);
     }
 }

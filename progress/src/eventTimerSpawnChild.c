@@ -67,12 +67,12 @@ extern const Offset D_80092DF0[6][2];
 extern f64 D_800AD4E8, D_800AD4F0, D_800AD4F8;
 
 void eventTimerFree(void);
-void func_80041888(void);
+void eventTimerFallStep(void);
 s32 guRandom(void);
 void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
 void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
 
-/* Claims the lowest free child slot (bit in *requested) on the target, returns the timer to eventTimerFree if no slot or the target is full, otherwise places the child at a randomised offset from its slot template and sets its step to func_80041888. */ void eventTimerSpawnChild(s16 mode, u32 *requested) {
+/* Claims the lowest free child slot (bit in *requested) on the target, returns the timer to eventTimerFree if no slot or the target is full, otherwise places the child at a randomised offset from its slot template and sets its step to eventTimerFallStep. */ void eventTimerSpawnChild(s16 mode, u32 *requested) {
     s32 remainder;
     f32 x;
     f32 y;
@@ -137,5 +137,5 @@ void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
     ownerPayload->owner.z = gTimerTarget->header.state.z;
     transformEventTimerPoint(&gEventTimer->header.state, &gTimerTarget->header.state, x, y, z);
     initEventTimerSpawn(ownerPayload, mode, (f64)x, (f64)y, (f64)z, &parentPayload->child.block);
-    gEventTimer->header.links.step = func_80041888;
+    gEventTimer->header.links.step = eventTimerFallStep;
 }

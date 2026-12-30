@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 s32 initControllerPakSlot(s16, s32 *);                      /* extern */
 s32 osPfsReadWriteFile(s32, s32, M2C_UNK, s32, s32, s32); /* extern */
-extern s32 D_800EABA0;
+extern s32 gControllerPakPfs;
 
 s32 func_80006AD0(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = initControllerPakSlot(M2C_FIELD(arg0, s16 *, 2), &D_800EABA0);
+    temp_v0 = initControllerPakSlot(M2C_FIELD(arg0, s16 *, 2), &gControllerPakPfs);
     if (temp_v0 != 0) {
         return temp_v0;
     }
-    return osPfsReadWriteFile(D_800EABA0, M2C_FIELD(arg0, s32 *, 0x10), 1, M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C));
+    return osPfsReadWriteFile(gControllerPakPfs, M2C_FIELD(arg0, s32 *, 0x10), 1, M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C));
 }

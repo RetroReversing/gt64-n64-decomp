@@ -41,20 +41,20 @@ typedef struct Scene {
 } Scene;
 
 extern Scene *gEventTimer;
-void func_8003EE1C(void *);
+void updateTrackProbes(void *);
 
-void setActorRenderMode(Owner *owner, u32 mask) {
+/* Sets the actor's render mode bits, copies the event timer's range into its render state, and records the current and previous timer pages. */ void setActorRenderMode(Owner *owner, u32 mode) {
     RenderState *state = owner->state;
 
     state->flags.word &= 0x9FFFFFFF;
-    state->flags.word |= mask;
-    if (mask == 0x60000000) {
+    state->flags.word |= mode;
+    if (mode == 0x60000000) {
         state->flags.packed.selector = gEventTimer->index;
     }
 
     state->first = gEventTimer->first;
     state->second = gEventTimer->second;
-    func_8003EE1C(&state->entries);
+    updateTrackProbes(&state->entries);
     gEventTimer->previous = gEventTimer->current;
     gEventTimer->current = state->flags.word & 0x3FFU;
 }

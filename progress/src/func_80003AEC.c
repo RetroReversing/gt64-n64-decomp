@@ -23,7 +23,7 @@ extern s16 D_80114538;
 extern char D_801A2520[];
 extern char D_C7920[];
 extern char D_F0500[];
-extern s32 func_800018A8;
+extern s32 eventTimerHoldTick;
 extern s32 func_80003B74;
 
 void func_80003AEC(void) {
@@ -32,6 +32,6 @@ void func_80003AEC(void) {
     dmaRomChunk((s32) D_C7920, D_801A2520, D_F0500 - D_C7920);
     D_800E883C = loadEventSegment(0);
     D_80114538 = 0;
-    setEventTimerState(&func_800018A8, &func_80003B74);
+    setEventTimerState(&eventTimerHoldTick, &func_80003B74);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 2;
 }

@@ -4,7 +4,7 @@ typedef struct { void *unk0; u8 pad4[8]; S1 *unkC; u8 pad10[0x30]; f64 unk40; u8
 extern S0 *gEventTimer;
 extern void *eventTimerAdd(s32, u32, s32);
 extern void eventTimerUpdateSprite(u8);
-extern void func_8000BFFC(void);
+extern void insertEventTimerDrawEntry(void);
 extern void func_801BF958(void);
 extern void func_801BFA10(void);
 extern void updateEventSlideChoice(void);
@@ -17,5 +17,5 @@ void func_801BFE50(void) {
     gEventTimer->unk120 = 0;
     gEventTimer->unk0 = (void *)updateEventSlideChoice;
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

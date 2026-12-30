@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 extern u16 gTextLanguage;
 extern u8 *gEventTimer;
 extern u16 D_800E8884;
-extern s32 D_800EABA8;
+extern s32 gControllerPakFileInfo;
 extern s32 hudOptionFlags;
 extern char D_800F1330[];
 extern u16 padButtonsPressed[];
@@ -54,7 +54,7 @@ void func_80007304(void);
     if (buttons & 0x4000) {
         int menuOffset;
         menuOffset = M2C_FIELD(menuState, s16 *, 0x26) << 5;
-        M2C_FIELD(menuState, M2C_UNK **, 0x20) = (void *) (menuOffset + (s8 *)&D_800EABA8);
+        M2C_FIELD(menuState, M2C_UNK **, 0x20) = (void *) (menuOffset + (s8 *)&gControllerPakFileInfo);
         M2C_FIELD(menuState, s16 *, 0) = 0xC;
         osSendMesg((s8 *)D_800F1330, menuState, 1);
         *(void (**)(void))gEventTimer = func_80007304;

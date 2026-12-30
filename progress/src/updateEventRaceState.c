@@ -21,8 +21,8 @@ s32 updateEventCamera(void); /* matched callee */
 s32 eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK drawFuelRemainingHud(M2C_UNK);                     /* extern */
 s32 eventTimerCheckpointHit(void);                       /* extern */
-s32 func_800173EC();                                /* extern */
-M2C_UNK func_800434D8(s16);                    /* extern */
+s32 eventTimerLapTick();                                /* extern */
+M2C_UNK sfxReleaseVoice(s16);                    /* extern */
 M2C_UNK setRumbleMode(M2C_UNK, s32);                /* extern */
 extern void *gEventTimer;
 extern void *gTimerTarget;
@@ -38,7 +38,7 @@ extern M2C_UNK func_80018408;
     gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
     updateEventCamera();
     M2C_FIELD(gEventTimer, u16 *, 0x15A) = (u16) M2C_FIELD(gTimerTarget, u16 *, 0x16A);
-    if (func_800173EC() != 0) {
+    if (eventTimerLapTick() != 0) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventRankState;
     }
  else if (D_8015FD18 < 0) {
@@ -49,7 +49,7 @@ extern M2C_UNK func_80018408;
  else if (eventTimerCheckpointHit() != 0) {
         s32 checkpointIndex;
         checkpointIndex = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
-        func_800434D8(checkpointIndex);
+        sfxReleaseVoice(checkpointIndex);
         setRumbleMode(1, (s16)checkpointIndex);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80018408;
     }

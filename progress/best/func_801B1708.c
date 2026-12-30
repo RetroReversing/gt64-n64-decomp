@@ -1,7 +1,6 @@
 typedef void (*Callback)(void);
 
-typedef union {
-    u32 words[20];
+typedef struct {
     u16 values[40];
 } MenuTemplates;
 
@@ -27,44 +26,39 @@ extern MenuState *gEventTimer;
 extern u16 D_800E8868;
 void updateEventStandings(void);
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 void func_801B1708(void) {
-    MenuState *state;
-    MenuEntry *entry;
     MenuTemplates templates;
     u16 *end;
-    u16 value;
     s32 index;
+    u16 value;
 
     templates = D_801C11EC;
-    state = gEventTimer;
-    index = state->activeEntry - 1;
-    entry = &gEventTimerControllerRows[index];
-    entry->values[3] = 0;
-    state->base = 0;
+    index = gEventTimer->activeEntry - 1;
+    gEventTimerControllerRows[index].values[3] = 0;
+    gEventTimer->base = 0;
 
-    end = (u16 *)((u8 *)templates.values + D_800E8868 * 0xA);
-    value = end[-5];
-    state = gEventTimer;
-    state->templateValues[0] = entry->values[4] = value;
-    value = end[-4];
-    state = gEventTimer;
-    state->templateValues[1] = entry->values[5] = value;
-    value = end[-3];
-    state = gEventTimer;
-    state->templateValues[2] = entry->values[6] = value;
+    end = templates.values + D_800E8868 * 5;
+    { u16 *m = end;
+    value = m[-5];
+    gEventTimerControllerRows[index].values[4] = value;
+    gEventTimer->templateValues[0] = value;
+    value = m[-4];
+    gEventTimerControllerRows[index].values[5] = value;
+    gEventTimer->templateValues[1] = value;
+    value = m[-3];
+    }
+    gEventTimerControllerRows[index].values[6] = value;
+    gEventTimer->templateValues[2] = value;
     value = end[-2];
-    state = gEventTimer;
-    state->templateValues[3] = entry->values[7] = value;
+    gEventTimerControllerRows[index].values[7] = value;
+    gEventTimer->templateValues[3] = value;
     value = *--end;
-    state = gEventTimer;
-    state->templateValues[4] = entry->values[8] = value;
-    state = gEventTimer;
-    entry->values[9] = 0;
-    state->tail = 0;
-    state = gEventTimer;
-    state->callback = updateEventStandings;
+    gEventTimerControllerRows[index].values[8] = value;
+    gEventTimer->templateValues[4] = value;
+    gEventTimer->tail = gEventTimerControllerRows[index].values[9] = 0;
+    gEventTimer->callback = updateEventStandings;
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

@@ -21,7 +21,7 @@ s32 eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK drawFuelRemainingHud(M2C_UNK);                     /* extern */
 s32 eventTimerCheckpointHit(void);                       /* extern */
 s32 hudTickRaceStatus();                                /* extern */
-M2C_UNK func_800434D8(s16);                    /* extern */
+M2C_UNK sfxReleaseVoice(s16);                    /* extern */
 M2C_UNK setRumbleMode(M2C_UNK, s32);                /* extern */
 extern void *gEventTimer;
 extern void *gTimerTarget;
@@ -31,13 +31,13 @@ extern M2C_UNK startEventTimerDisplay;
 extern M2C_UNK D_80018280;
 extern M2C_UNK selectEventTimerState;
 extern M2C_UNK func_8001B668;
-extern M2C_UNK func_80028CD8;
+extern M2C_UNK initEventPathEntry;
 
 /* Per-frame race tick: chooses the event timer's next state from race status, checkpoints and lap count, and sets up the lap-count hook at the final lap. */ void eventTimerRaceTick(void) {
 
     gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
     if (hudTickRaceStatus() != 0) {
-        M2C_FIELD(gTimerTarget, M2C_UNK **, 0x14) = &func_80028CD8;
+        M2C_FIELD(gTimerTarget, M2C_UNK **, 0x14) = &initEventPathEntry;
         M2C_FIELD(gTimerTarget, u16 *, 0x20) = (u16) (M2C_FIELD(gTimerTarget, u16 *, 0x20) | 0x8000);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &selectEventTimerState;
     }
@@ -52,7 +52,7 @@ extern M2C_UNK func_80028CD8;
  else if (eventTimerCheckpointHit() != 0) {
         s32 index;
         index = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
-        func_800434D8(index);
+        sfxReleaseVoice(index);
         setRumbleMode(1, (s16)index);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001B668;
     }

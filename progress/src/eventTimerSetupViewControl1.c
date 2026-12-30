@@ -23,7 +23,7 @@ extern u8 *gEventTimer;
 extern void *gTimerTarget;
 extern M2C_UNK D_8015FDF8;
 extern M2C_UNK gEventTimerTexts;
-extern M2C_UNK func_80013DC4;
+extern M2C_UNK eventTimerSelectMode;
 extern M2C_UNK setupConPaneEventTimer;
 extern M2C_UNK eventTimerSetupCarNavi;
 extern M2C_UNK initEventBackground;
@@ -51,5 +51,5 @@ extern M2C_UNK initEventBackground;
     M2C_FIELD(gEventTimer, s16 *, 0x154) = -1;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0x148) = &D_8015FDF8;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0x14C) = &gEventTimerTexts;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80013DC4;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerSelectMode;
 }

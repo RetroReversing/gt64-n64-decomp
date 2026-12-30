@@ -5,7 +5,7 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 extern A D_801C13D0;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 /**
  * Syncs event timer level from its target
@@ -20,6 +20,6 @@ void eventTimerRefreshTarget(void) {
     }
     if (gEventTimer->unk76 != 0xFFFF) {
         eventTimerUpdateSprite(1);
-        func_8000BFFC();
+        insertEventTimerDrawEntry();
     }
 }

@@ -22,10 +22,10 @@ extern s16 gTimerCompletedMask;
 
 void *eventTimerAdd(Callback, u32, s32);
 s32 updateEventCamera(void);
-s32 func_800173EC(void);
+s32 eventTimerLapTick(void);
 void updateEventRaceState(void);
 void eventTimerBeginRound(void);
-void func_8001817C(void);
+void startEventTimerCountdown(void);
 void func_800224CC(void);
 void func_80022548(void);
 void func_800225C4(void);
@@ -37,7 +37,7 @@ void setupEventTimerPathEntry(void);
     gTimerTarget = gEventTimer->child;
     updateEventCamera();
     gEventTimer->display = gTimerTarget->linkId;
-    if (func_800173EC() != 0) {
+    if (eventTimerLapTick() != 0) {
         gTimerTarget->alternate = setupEventTimerPathEntry;
         gTimerCompletedMask |= 0x4000;
         mode = gEventTimer->mode;
@@ -56,7 +56,7 @@ void setupEventTimerPathEntry(void);
             gEventTimer->update = eventTimerBeginRound;
             return;
         }
-        gEventTimer->update = func_8001817C;
+        gEventTimer->update = startEventTimerCountdown;
         return;
     }
     {

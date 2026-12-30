@@ -23,7 +23,7 @@ typedef struct ResultState {
 extern ResultState *gEventTimer;
 extern ResultChild *gTimerTarget;
 extern s16 gEventType;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern u8 D_8015FDF8[][128];
 extern char D_8015FE78[];
 extern char D_80160650[];
@@ -47,7 +47,7 @@ void func_8001D8B0(void);
     case 1:
         index = gTimerTarget->index - 1;
         gEventTimer->result = (s8 *) &D_8015FDF8[index];
-        if (D_800E884E == 3) {
+        if (gEventSubtype == 3) {
             gEventTimer->next = tickEventTimerLapProgress;
         }
         break;

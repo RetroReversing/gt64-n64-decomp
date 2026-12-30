@@ -1,51 +1,47 @@
-typedef struct { u16 id; s8 lo; s8 hi; u16 val; } Entry;
-typedef struct { u16 w0; s8 lo; s8 hi; u16 w2; } Rec;
-typedef struct { u8 b[4]; } Bytes4;
-
 extern void *gPhysicalPad[];
-extern Rec gPadSnapshot[];
+extern PadInput gPadSnapshot[];
 extern u16 gPadHeld[];
 extern u16 gPadRepeatButtons[];
 extern s16 gPadRepeatTimer[];
-extern s16 padButtonsPressed[];
-extern s16 D_800F141C[];
-extern u16 menuPadPressed[];
-extern u16 gPadPressed[];
 extern s32 gPadCount;
-extern Rec D_800F1404[];
+extern s16 padButtonsPressed[];
+extern u16 menuPadPressed[];
 
+/* Per-frame pad update. For each connected pad: copies the sample into gPadSnapshot with
+ * stick-to-D-pad bits added, finds newly pressed buttons, and runs menu auto-repeat (first
+ * repeat after 0x20 frames, then every 8). Pads 2 and 3 are cleared. */
 void updatePadInput(void) {
     s32 i;
-    u16 flags;
+    u16 buttons;
 
     for (i = 0; i < gPadCount; i++) {
-        Entry *ent;
-        flags = 0;
-        ent = (Entry *)gPhysicalPad[i];
-        if (ent->lo >= 0x11) {
-            flags = 0x100;
+        PadInput *input;
+        buttons = 0;
+        input = (PadInput *)gPhysicalPad[i];
+        if (input->stickX >= 0x11) {
+            buttons = 0x100;
         }
-        if (ent->lo < -0x10) {
-            flags |= 0x200;
+        if (input->stickX < -0x10) {
+            buttons |= 0x200;
         }
-        if (ent->hi >= 0x11) {
-            flags |= 0x800;
+        if (input->stickY >= 0x11) {
+            buttons |= 0x800;
         }
-        if (ent->hi < -0x10) {
-            flags |= 0x400;
+        if (input->stickY < -0x10) {
+            buttons |= 0x400;
         }
 
-        gPadSnapshot[i] = *(Rec *)ent;
-        gPadSnapshot[i].w0 |= flags;
+        gPadSnapshot[i] = *input;
+        gPadSnapshot[i].buttons |= buttons;
 
-        flags = flags | ent->id;
-        padButtonsPressed[i] = ~gPadHeld[i] & flags;
-        gPadHeld[i] = flags;
+        buttons = buttons | input->buttons;
+        padButtonsPressed[i] = ~gPadHeld[i] & buttons;
+        gPadHeld[i] = buttons;
         menuPadPressed[i] = 0;
-        if (flags) {
-            if (flags != gPadRepeatButtons[i]) {
-                menuPadPressed[i] = (gPadRepeatButtons[i] & flags) ^ flags;
-                gPadRepeatButtons[i] = flags;
+        if (buttons) {
+            if (buttons != gPadRepeatButtons[i]) {
+                menuPadPressed[i] = (gPadRepeatButtons[i] & buttons) ^ buttons;
+                gPadRepeatButtons[i] = buttons;
                 gPadRepeatTimer[i] = 0x20;
             } else if (gPadRepeatTimer[i]-- < 0) {
                 menuPadPressed[i] = gPadRepeatButtons[i];
@@ -58,7 +54,7 @@ void updatePadInput(void) {
     }
 
     for (i = 2; i < 4; i++) {
-        gPadSnapshot[i].w0 = 0;
+        gPadSnapshot[i].buttons = 0;
         menuPadPressed[i] = 0;
         padButtonsPressed[i] = 0;
     }

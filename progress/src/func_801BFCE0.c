@@ -3,12 +3,12 @@ typedef struct { void *unk0; u8 pad4[8]; S1 *unkC; u8 pad10[0x30]; f64 unk40; u8
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 extern u16 padButtonsPressed;
 extern u8 eventTimerSlideStep;
 void moveMenuCursor(void *, s32);
-void func_800017B4(s32, s32);
+void addEventTimerRange(s32, s32);
 void func_801BFD9C(void);
 void func_801BFE50(void);
 void eventTimerFree(void);
@@ -24,8 +24,8 @@ void func_801BFCE0(void) {
             eventTimerSlideStep = 0xA;
             gEventTimer->unk0 = eventTimerFree;
         }
-        func_800017B4(0x11, 0x1F);
+        addEventTimerRange(0x11, 0x1F);
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

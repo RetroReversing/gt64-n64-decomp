@@ -4,11 +4,11 @@ extern u8 D_801C0630[];
 extern u8 D_801C0644[];
 extern u8 D_801C0658[];
 Obj *eventTimerAdd(void (*)(void), s32, s32);
-void func_801A64EC(void);
+void armEventTimerTarget(void);
 
 void func_801A6D88(void) {
-    eventTimerAdd(func_801A64EC, 0x4010, 1)->unk120 = D_801C0630;
-    eventTimerAdd(func_801A64EC, 0x4011, 1)->unk120 = D_801C0644;
-    eventTimerAdd(func_801A64EC, 0x4012, 1)->unk120 = D_801C0658;
+    eventTimerAdd(armEventTimerTarget, 0x4010, 1)->unk120 = D_801C0630;
+    eventTimerAdd(armEventTimerTarget, 0x4011, 1)->unk120 = D_801C0644;
+    eventTimerAdd(armEventTimerTarget, 0x4012, 1)->unk120 = D_801C0658;
     gEventTimer[0x150] = 0;
 }

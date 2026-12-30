@@ -4,8 +4,8 @@ s32 sprintf(char *, const char *, ...);
 extern u16 gTextLanguage;
 extern u8 gEventLabelTable[];
 extern u8 *gEventTimer;
-extern u8 D_800EABA8[16][32];
-extern s32 D_800EADA8[];
+extern u8 gControllerPakFileInfo[16][32];
+extern s32 gControllerPakFileResults[];
 extern s32 hudOptionFlags;
 
 /* Draws the event result header and the 16-row results table (highlighting highlightRow or a flagged row), then the remaining-pages line in the current language. */ void eventTimerDrawResultList(s16 highlightRow) {
@@ -42,28 +42,28 @@ extern s32 hudOptionFlags;
         sprintf(label, "%2d:", row + 1);
         queueTextDraw(label, 0x38, y, 0, (s16)rowStyle);
 
-        if (D_800EADA8[row] == 0) {
+        if (gControllerPakFileResults[row] == 0) {
             out = label;
             for (col = 0; col < 0x10; col++) {
-                ch = D_800EABA8[row][col + 0xE];
+                ch = gControllerPakFileInfo[row][col + 0xE];
                 *out = ch;
                 if (ch == 0) {
                     break;
                 }
                 out++;
             }
-            if (D_800EABA8[row][0xA] != 0) {
+            if (gControllerPakFileInfo[row][0xA] != 0) {
                 *out++ = '<';
             }
             for (col = 0; col < 4; col++) {
-                ch = D_800EABA8[row][col + 0xA];
+                ch = gControllerPakFileInfo[row][col + 0xA];
                 *out++ = ch;
                 if (ch == 0) {
                     break;
                 }
             }
             queueTextDraw(label, 0x58, y, 2, (s16)rowStyle);
-            sprintf(label, "%d", (u32)*(u32 *)D_800EABA8[row] >> 8);
+            sprintf(label, "%d", (u32)*(u32 *)gControllerPakFileInfo[row] >> 8);
             queueTextDraw(label, 0xF8, y, 0, (s16)rowStyle);
         }
         y += 10;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawEventMenuRows(M2C_UNK);                     /* extern */
-M2C_UNK func_80019FB0();                            /* extern */
+M2C_UNK eventTimerUpdateView();                            /* extern */
 M2C_UNK func_8001A084();                            /* extern */
 extern void *gEventTimer;
 extern s32 gTimerTarget;
@@ -31,5 +31,5 @@ void func_8001A148(void) {
     }
     func_8001A084();
     drawEventMenuRows(-1);
-    func_80019FB0();
+    eventTimerUpdateView();
 }

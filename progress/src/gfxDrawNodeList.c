@@ -46,7 +46,7 @@ extern Mtx D_80114540;
 extern Mtx *D_8011A62C;
 extern u16 D_8011A630;
 extern Mtx *D_8012AF48;
-extern SegEntry D_80160950[];
+extern SegEntry gTrackSlots[];
 
 /* Emits the display list for a linked list of nodes: a segment switch when the segment changes, then one transform and draw per sub-entry. */ void gfxDrawNodeList(Node *node) {
     s32 unused0;
@@ -61,7 +61,7 @@ extern SegEntry D_80160950[];
     prevSeg = -1;
     while (node != NULL) {
         if (prevSeg != node->seg) {
-            void *vaddr = (void *)(D_80160950[node->seg].base - D_80160950[node->seg].offset);
+            void *vaddr = (void *)(gTrackSlots[node->seg].base - gTrackSlots[node->seg].offset);
             prevSeg = node->seg;
             gfx = gGfxDlPtr++;
             gfx->w0 = 0xBC002C06;

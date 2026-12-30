@@ -22,13 +22,13 @@ M2C_UNK updateEventCamera();                            /* extern */
 extern void *gEventTimer;
 extern s32 gTimerTarget;
 extern M2C_UNK updateEventTimerFrame;
-extern M2C_UNK func_800239A4;
+extern M2C_UNK eventTimerStartBlink;
 
 void func_80019C90(void) {
     gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
     updateLapCounter(0);
     if (M2C_FIELD(gEventTimer, s16 *, 0x150) >= 0) {
-        eventTimerAdd(&func_800239A4, 0x1801, 1);
+        eventTimerAdd(&eventTimerStartBlink, 0x1801, 1);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerFrame;
     }
     updateEventCamera();

@@ -23,8 +23,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK pfsLoadPackHeader(s32);                         /* extern */
-extern s32 D_800EABA0;
+extern s32 gControllerPakPfs;
 
 void aitable_free(void) {
-    pfsLoadPackHeader(D_800EABA0);
+    pfsLoadPackHeader(gControllerPakPfs);
 }

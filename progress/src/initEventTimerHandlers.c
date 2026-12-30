@@ -5,10 +5,10 @@ void func_801ADBF8(void);
 void initEventTimerDisplay(void);
 void func_801ADDD0(void);
 void func_801ADDE8(void);
-void func_801AE014(void);
+void setupEventTypeLabel(void);
 void func_801ADF68(void);
 void func_801AE0F0(void);
-void func_801B0B44(void);
+void initEventTimerFromTarget(void);
 extern u8 D_801C0FEC[];
 void func_801AF57C(void);
 typedef s32 M2C_UNK;
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(e,t,o) (*(t)((s8 *)(e) + (o)))
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 /* Sets up the event timer's initial state and registers its per-stage handler callbacks, then installs the main update callback. */ void initEventTimerHandlers(void) {
     M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) gEventPlayerRecordId;
@@ -27,13 +27,13 @@ M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
     eventTimerAdd(initEventTimerDisplay, 0x4013, 1);
     eventTimerAdd(func_801ADDD0, 0x4014, 1);
     eventTimerAdd(func_801ADDE8, 0x4015, 1);
-    eventTimerAdd(func_801AE014, 0x4016, 1);
+    eventTimerAdd(setupEventTypeLabel, 0x4016, 1);
     eventTimerAdd(func_801ADF68, 0x4018, 1);
     eventTimerAdd(func_801AE0F0, 0x4020, 1);
-    eventTimerAdd(func_801B0B44, 0x4080, 1);
+    eventTimerAdd(initEventTimerFromTarget, 0x4080, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 2;
     M2C_FIELD(gEventTimer, s16 *, 0x122) = 4;
     M2C_FIELD(gEventTimer, s32 *, 0x124) = (s32) ((gTextLanguage * 0x14) + D_801C0FEC);
-    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+    startEventFade(0xFF, 0xFF, 0xFF, 0x10);
     M2C_FIELD(gEventTimer, s32 *, 0) = func_801AF57C;
 }

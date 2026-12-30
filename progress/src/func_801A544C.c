@@ -11,15 +11,15 @@ void func_801B3ED0(void);
 void func_801A54D8(void);
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_800017B4(u16, u16);                    /* extern */
+M2C_UNK addEventTimerRange(u16, u16);                    /* extern */
 
 void func_801A544C(void) {
     void *temp_v0;
 
     if (gFadeMode == -4) {
-        func_800017B4(0x4080U, 0x4081U);
+        addEventTimerRange(0x4080U, 0x4081U);
         temp_v0 = gEventTimer;
-        func_800017B4(M2C_FIELD(temp_v0, u16 *, 0x158), M2C_FIELD(temp_v0, u16 *, 0x15A));
+        addEventTimerRange(M2C_FIELD(temp_v0, u16 *, 0x158), M2C_FIELD(temp_v0, u16 *, 0x15A));
         D_80162D7A = 2;
         D_80162D7C = 0;
         eventTimerAdd(&func_801B3ED0, 0x6000, 1);

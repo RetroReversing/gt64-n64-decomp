@@ -5,7 +5,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern void * gEventTimer;
 extern void * gTimerTarget;
-extern s16 D_80162CB4;
+extern s16 eventTimerPendingSelection;
 extern u8 eventTimerCameraConfig[];
 
 M2C_UNK buildCameraOutput(M2C_UNK);                     /* extern */
@@ -16,7 +16,7 @@ void func_801A94E4(void) {
 
     temp_v0 = gEventTimer;
     gTimerTarget = M2C_FIELD(temp_v0, M2C_UNK **, 0xC);
-    M2C_FIELD(temp_v0, s16 *, 0x74) = (s16) (D_80162CB4 + 1);
+    M2C_FIELD(temp_v0, s16 *, 0x74) = (s16) (eventTimerPendingSelection + 1);
     if (M2C_FIELD(gTimerTarget, s16 *, 0x160) == 3) {
         buildCameraOutput(&eventTimerCameraConfig);
         temp_v0_2 = gEventTimer;

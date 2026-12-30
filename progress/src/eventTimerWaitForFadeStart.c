@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 gFadeMode;
-extern u16 D_8015FC32;
+extern u16 gLeaderSlot;
 extern M2C_UNK func_80010790;
 
 void eventTimerWaitForFadeStart(void) {
-    if (D_8015FC32 != 0) {
+    if (gLeaderSlot != 0) {
         gFadeMode = 0;
-        func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+        startEventFade(0xFF, 0xFF, 0xFF, 0x10);
         *gEventTimer = &func_80010790;
     }
 }

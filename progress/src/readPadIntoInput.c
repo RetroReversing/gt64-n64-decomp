@@ -30,7 +30,7 @@ extern u8 *gEventTimer;
 extern s16 gEventType;
 extern u8 gPadInput[];
 extern s16 gTimerCompletedMask;
-extern u8 D_801626F2;
+extern u8 gEventFlagMask;
 
 /* Converts controller port's buttons and stick into the InputState: button flags, a smoothed steering angle, and the drive state machine. */ void readPadIntoInput(InputState *input, s32 port, s32 steerIndex) {
     CtrlPad *pad = (CtrlPad *)(gPadInput + port * 6);
@@ -82,7 +82,7 @@ extern u8 D_801626F2;
     input->steer += input->steerDiff * D_80092BA0[steerIndex];
     input->steer = clampToBound(input->steer, ABS(steer));
 
-    if (!(D_801626F2 & 1)) {
+    if (!(gEventFlagMask & 1)) {
         if (pad->buttons & 8) {
             if (input->state & 0x8000) {
                 input->state = 1;

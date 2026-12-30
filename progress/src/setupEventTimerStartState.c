@@ -3,7 +3,7 @@ typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; s32 unk10; u8 pad1
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
@@ -11,12 +11,12 @@ void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
-void func_800017B4(s32, s32);
+void addEventTimerRange(s32, s32);
 typedef struct { s32 a[3]; } T;
 extern T gEventTextIdByLanguage;
 extern u16 gTextLanguage;
 void func_80048D54(void *, s32, ...);
-void func_801B7288(void);
+void drawEventTimerText(void);
 
 /* Sets up the event timer's start state for the current target: copies the target's position and phase, sets the start text for the current language, then moves to the state that follows. */
 void setupEventTimerStartState(void) {
@@ -28,5 +28,5 @@ void setupEventTimerStartState(void) {
     gEventTimer->unk40 = gTimerTarget->unk40;
     gEventTimer->unk48 = gTimerTarget->unk48 + 64.0;
     func_80048D54((u8 *)gEventTimer + 0x130, langTable.a[gTextLanguage]);
-    gEventTimer->unk0 = func_801B7288;
+    gEventTimer->unk0 = drawEventTimerText;
 }

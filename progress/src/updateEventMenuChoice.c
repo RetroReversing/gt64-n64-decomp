@@ -3,7 +3,7 @@ typedef struct { s16 unk0; u8 pad2[4]; s16 unk6; u8 pad8[0xA]; s16 unk12; } Q;
 extern S0 *gEventTimer;
 extern Q gEventMenuSel;
 extern u8 D_80162CB2[];
-extern u16 D_800E8870;
+extern u16 gEepromRevOn;
 extern u16 D_80162D78;
 extern void (*eventMenuDoneCallback)(void);
 extern void (*D_80162D14)(void);
@@ -18,7 +18,7 @@ void updateEventMenuChoice(void) {
     s32 n;
     s32 r;
 
-    if (gEventMenuSel.unk0 == 1 && (D_800E8870 == 0x1234 || D_80162D78 == 0x1234)) {
+    if (gEventMenuSel.unk0 == 1 && (gEepromRevOn == 0x1234 || D_80162D78 == 0x1234)) {
         n = 0xB;
     } else {
         n = 5;

@@ -21,7 +21,7 @@ void func_80043BD0(void); /* matched callee */
 s32 eepromWriteBlocks(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 s32 osEepromProbe(M2C_UNK *);                       /* extern */
 extern M2C_UNK D_800668D4;
-extern s16 D_800E8870;
+extern s16 gEepromRevOn;
 extern M2C_UNK eepromQueue;
 
 s32 func_8000677C(void) {
@@ -40,6 +40,6 @@ s32 func_8000677C(void) {
     if (sp18 == 8) {
         return 1;
     }
-    D_800E8870 = 0x1234;
+    gEepromRevOn = 0x1234;
     return 0;
 }

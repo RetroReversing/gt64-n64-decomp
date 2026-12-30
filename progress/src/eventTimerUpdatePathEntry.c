@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 
 s32 func_80026DEC(void *, u16);
 s32 func_800276E4();
-s32 func_80028604();
+s32 updateEventTimerControl();
 s32 getActorSlot();
 extern f64 D_800AB200;
 extern f64 D_800AB208;
 extern void *gEventTimer;
 extern u8 D_801626B0[];
 extern char gTimerPathEntries[];
-extern s32 func_8002A4B8;
+extern s32 initEventTimerPathEntry;
 
 /* Advances one player's timer path entry: ramps speed up to a minimum, runs steering, and moves the entry's path bit between its current and next segment. */ void eventTimerUpdatePathEntry(void) {
     void *entry;
@@ -40,10 +40,10 @@ extern s32 func_8002A4B8;
     func_80026DEC(entry, M2C_FIELD(entry, u16 *, 0xC));
     if (func_800276E4(entry) < 0) {
         D_801626B0[M2C_FIELD(entry, u16 *, 0xA)] &= ~playerBit;
-        M2C_FIELD(gEventTimer, s32 **, 0) = &func_8002A4B8;
+        M2C_FIELD(gEventTimer, s32 **, 0) = &initEventTimerPathEntry;
     } else {
         D_801626B0[M2C_FIELD(entry, u16 *, 0xA)] &= ~playerBit;
         D_801626B0[M2C_FIELD(entry, u16 *, 0xC)] |= playerBit;
     }
-    func_80028604(entry, getActorSlot(M2C_FIELD(gEventTimer, s16 *, 0x22)));
+    updateEventTimerControl(entry, getActorSlot(M2C_FIELD(gEventTimer, s16 *, 0x22)));
 }

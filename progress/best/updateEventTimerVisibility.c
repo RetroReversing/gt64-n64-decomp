@@ -9,9 +9,9 @@ typedef struct Node {
 } Node;
 extern Node *gEventTimer, *gTimerTarget;
 extern s16 D_80162CE4[];
-extern u16 D_800DB246;
+extern u16 gEventLabelBlink;
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void updateEventTimerVisibility(void) {
     s32 index;
     gTimerTarget = gEventTimer->child->child;
@@ -19,11 +19,11 @@ void updateEventTimerVisibility(void) {
     gTimerTarget = gEventTimer->child;
     index = gTimerTarget->index - 1;
     if (D_80162CE4[index] == gEventTimer->selection &&
-        (gTimerTarget->state == 1 || (D_800DB246 & 2))) {
+        (gTimerTarget->state == 1 || (gEventLabelBlink & 2))) {
         gEventTimer->visible = 1;
     } else {
         gEventTimer->visible = 0;
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

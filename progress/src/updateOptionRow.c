@@ -28,7 +28,7 @@ void drawEventTimerMenu(s32 arg0, s32 arg1);
 void updateEventTimerMenu(void);
 void queueDrawRecord(s32, s32, s32, s32, s32);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 /* Draws the selection row for the current menu item and handles its value step. */
 void updateOptionRow(void) {
@@ -81,6 +81,6 @@ void updateOptionRow(void) {
     }
     if (gEventTimer->selectedId != 0xFFFF) {
         eventTimerUpdateSprite(1);
-        func_8000BFFC();
+        insertEventTimerDrawEntry();
     }
 }

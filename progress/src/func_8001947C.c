@@ -18,13 +18,13 @@ extern void *gEventTimer;
 extern s32 gTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
-extern u8 D_801626F2;
+extern u8 gEventFlagMask;
 extern M2C_UNK updateEventTimerCheckpoint;
 
 void func_8001947C(void) {
     gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
     if (gTimerCompletedMask != 0) {
-        D_801626F2 &= 0xFFFE;
+        gEventFlagMask &= 0xFFFE;
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerCheckpoint;
     }
     drawLapTimeRows(gRaceLapCount);

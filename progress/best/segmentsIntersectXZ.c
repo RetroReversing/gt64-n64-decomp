@@ -1,7 +1,7 @@
 typedef struct { f64 x, y, z; } Point3;
 
 s32 segmentsIntersectXZ(void *arg0, void *arg1, void *arg2, void *arg3) {
-    Point3 *a = arg0, *b = arg1, *c = arg2, *d = arg3;
+    Point3 *a = arg2, *b = arg3, *c = arg0, *d = arg1;
     f64 cx = c->x;
     f64 az = a->z;
     f64 ax = a->x;

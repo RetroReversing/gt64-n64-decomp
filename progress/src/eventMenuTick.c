@@ -12,12 +12,12 @@ extern s32 eventMenuDoneCallback;
 extern u8 *gEventTimer;
 extern void func_801A3354(void);
 extern void func_801A6118(void);
-extern void func_801A4ED0(void);
+extern void setupEventMenuEntry(void);
 s32 pollEventMenuInput(s32 arg0);
 void func_801A2610(void *arg0, u8 arg1);
 void moveMenuCursor(void *arg0, s32 arg1);
 
-/* Per-frame event menu tick: moves the cursor, updates the item under it, and reads input. Confirming on the last item hands off to func_801A3354 and func_801A6118. Cancelling switches to func_801A4ED0. */ void eventMenuTick(void) {
+/* Per-frame event menu tick: moves the cursor, updates the item under it, and reads input. Confirming on the last item hands off to func_801A3354 and func_801A6118. Cancelling switches to setupEventMenuEntry. */ void eventMenuTick(void) {
     s32 buf[6];
     s32 cursor;
     s32 pollResult;
@@ -41,6 +41,6 @@ void moveMenuCursor(void *arg0, s32 arg1);
     if (pollResult < 0) {
         *(s16 *)(gEventTimer + 0x158) = 0x4600;
         *(s16 *)(gEventTimer + 0x15A) = 0x46FF;
-        *(s32 *)gEventTimer = (s32)func_801A4ED0;
+        *(s32 *)gEventTimer = (s32)setupEventMenuEntry;
     }
 }

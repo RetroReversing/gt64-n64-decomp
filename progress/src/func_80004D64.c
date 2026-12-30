@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8000BFE8(void); /* matched callee */
-M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
 extern void *gEventTimer;
 extern s8 eventTimerSlideStep;
 extern s8 D_800E8836;
-extern M2C_UNK func_800018A8;
+extern M2C_UNK eventTimerHoldTick;
 extern M2C_UNK func_80004DF0;
 extern M2C_UNK func_80004E88;
 
@@ -30,12 +30,12 @@ void func_80004D64(void) {
     if (eventTimerSlideStep == -3) {
         eventTimerSlideStep = 0;
         func_8000BFE8();
-        func_800017B4(0x4000, 0x4FFF);
+        addEventTimerRange(0x4000, 0x4FFF);
         if (D_800E8836 == -1) {
             M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80004DF0;
             return;
         }
-        setEventTimerState(&func_800018A8, &func_80004E88);
+        setEventTimerState(&eventTimerHoldTick, &func_80004E88);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 4;
     }
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK **gEventTimer;
 extern s8 D_800E8834;
-extern u16 D_800E8870;
+extern u16 gEepromRevOn;
 extern s16 D_800E8874;
 extern s16 gFadeMode;
 extern s16 carRanks;
@@ -27,7 +27,7 @@ void func_80005554(void) {
     gFadeMode = 0;
     if (carRanks < 3) {
         D_800E8874 = carRanks;
-        if (D_800E8870 != 0x1234) {
+        if (gEepromRevOn != 0x1234) {
             *gEventTimer = &func_800055DC;
             return;
         }

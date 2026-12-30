@@ -1,8 +1,8 @@
 extern void *gEventTimer;
 extern s8 eventTimerSlideStep;
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerUpdateSprite(s32);
-void func_800423F0(void);
+void stopEventMusic(void);
 void resetSfxState(void);
 void func_80043260(s32);
 void func_800432AC(s32, s32);
@@ -14,7 +14,7 @@ void func_8003F6C4(void) {
     var_s0 = ((u8 *)gEventTimer)[0x84] - 1;
     if (var_s0 <= 0) {
         var_s0 = 0;
-        func_800423F0();
+        stopEventMusic();
         resetSfxState();
         eventTimerSlideStep = -8;
         *(void **)gEventTimer = func_8003F764;
@@ -24,5 +24,5 @@ void func_8003F6C4(void) {
     }
     ((u8 *)gEventTimer)[0x84] = (u8)var_s0;
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

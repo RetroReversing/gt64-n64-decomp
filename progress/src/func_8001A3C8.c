@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80019FB0();                            /* extern */
+M2C_UNK eventTimerUpdateView();                            /* extern */
 M2C_UNK func_8001A084();                            /* extern */
 M2C_UNK updateEventTimerLapCheck();                            /* extern */
 extern void *gEventTimer;
@@ -22,5 +22,5 @@ void func_8001A3C8(void) {
     gTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
     func_8001A084();
     updateEventTimerLapCheck();
-    func_80019FB0();
+    eventTimerUpdateView();
 }

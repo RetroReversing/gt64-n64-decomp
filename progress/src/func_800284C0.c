@@ -20,14 +20,14 @@ s32 getActorSlot(s16);                             /* extern */
 M2C_UNK applyEventTimerMode(s32, M2C_UNK);                /* extern */
 extern void *gEventTimer;
 extern s16 gTimerCompletedMask;
-extern M2C_UNK func_80028520;
+extern M2C_UNK updateEventTimerPathEntry;
 
 void func_800284C0(void) {
     s32 temp_a0;
 
     temp_a0 = getActorSlot(M2C_FIELD(gEventTimer, s16 *, 0x22));
     if (gTimerCompletedMask & 0xFF) {
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80028520;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerPathEntry;
     }
     applyEventTimerMode(temp_a0, 0x20000004);
 }

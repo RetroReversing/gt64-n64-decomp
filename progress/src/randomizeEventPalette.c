@@ -10,7 +10,7 @@ extern S44 D_80066810;
 extern S64 D_80066854;
 extern void **gEventTimer;
 extern s16 gEventType;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern s32 D_800E8830;
 extern u8 D_8015FD68[4];
 extern u16 D_8015FD82;
@@ -35,7 +35,7 @@ void randomizeEventPalette(void) {
     table64 = D_80066854;
 
     if (gEventType == 1) {
-        if (D_800E884E == 0) {
+        if (gEventSubtype == 0) {
             off = (u32)guRandom() + (u32)D_800E8830;
             if (D_8015FD82 == 3) {
                 off = (s32)table64.b[off & 0x3F]; off *= 4;

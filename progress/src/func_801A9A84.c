@@ -1,7 +1,7 @@
 extern u8 *gEventTimer;
 extern u8 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 extern f64 D_801C0408[];
 void buildCameraOutput(f64 *);
 

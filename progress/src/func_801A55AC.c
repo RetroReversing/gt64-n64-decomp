@@ -5,26 +5,26 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-extern u16 D_801CB100;
+extern u16 gEventTimerRowOffset;
 extern s16 gEventMenuSel[];
 extern u16 gEventPlayerRecordId;
-void func_800017B4(s32, s32);
+void addEventTimerRange(s32, s32);
 void beginEventTimerSlide(void);
-void func_801A5654(void);
+void eventTimerEntryWaitTick(void);
 
 void func_801A55AC(void) {
     gEventTimer->unk160 = 0;
     eventTimerAdd(beginEventTimerSlide, 0x4080, 1);
     gEventTimer->unk152 = 0x112;
     gEventTimer->unk151 = 1;
-    D_801CB100 = 0xFFF3;
+    gEventTimerRowOffset = 0xFFF3;
     gEventMenuSel[7] = 0;
     if (gEventPlayerRecordId == 1) {
         gEventMenuSel[7] = 1;
     }
-    func_800017B4(0x48E0, 0x48EF);
-    gEventTimer->unk0 = func_801A5654;
+    addEventTimerRange(0x48E0, 0x48EF);
+    gEventTimer->unk0 = eventTimerEntryWaitTick;
 }

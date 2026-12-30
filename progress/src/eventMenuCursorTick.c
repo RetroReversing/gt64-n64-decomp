@@ -9,7 +9,7 @@ extern void *gEventTimer;
 extern s16 eventMenuCursor;
 extern s32 eventMenuDoneCallback;
 extern s16 D_8015FD90[];
-extern void func_801A5BC4(void);
+extern void initEventTimerMenuEntries(void);
 extern void func_801A6118(void);
 extern void func_801A47BC(void);
 
@@ -31,7 +31,7 @@ void moveMenuCursor(s32, s32);
     input = pollEventMenuInput(0);
     if (input > 0) {
         if (eventMenuCursor == 3) {
-            eventMenuDoneCallback = (s32)func_801A5BC4;
+            eventMenuDoneCallback = (s32)initEventTimerMenuEntries;
             *(s32 *)gEventTimer = (s32)func_801A6118;
             return;
         }

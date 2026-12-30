@@ -22,13 +22,13 @@ extern f32 m2c_fbits;
 struct Obj { void *f0; void *f4; void *f8; void *fC; };
 extern struct Obj *gEventTimer;
 extern s16 gTimerCompletedMask;
-extern u8 D_801626F2;
+extern u8 gEventFlagMask;
 extern float D_801626F4;
 extern char gTimerPathEntries[];
 void runActorControlStep(void **arg0, f32 arg1, f32 arg2, s32 arg3);
 void func_80026DEC(void *, u16);                 /* extern */
 void func_800276E4(void *);                      /* extern */
-void func_80028604(void *, void **);             /* extern */
+void updateEventTimerControl(void *, void **);             /* extern */
 void *getActorSlot(s16); /* matched callee */
 void applyEventActorJitter(void *, f32);
 void initEventTimerActor(u8, f32);
@@ -46,7 +46,7 @@ actor = getActorSlot(*(short *) ((char *) gEventTimer + 0x22));
     M2C_FIELD(pathEntry, f32 *, 0x54) = (f32) D_801626F4;
     func_80026DEC(pathEntry, M2C_FIELD(pathEntry, u16 *, 0xC));
     func_800276E4(pathEntry);
-    func_80028604(pathEntry, actor);
+    updateEventTimerControl(pathEntry, actor);
     timerIndex = (u16) M2C_FIELD(gEventTimer, s16 *, 0x22);
     isCompleted = ((s16) gTimerCompletedMask >> (timerIndex - 1)) & 1;
     if (isCompleted != 0) {
@@ -66,7 +66,7 @@ actor = getActorSlot(*(short *) ((char *) gEventTimer + 0x22));
         M2C_FIELD(actor, f64 *, 0x3C0) = (f64) M2C_FIELD(gEventTimer, f32 *, 0x64);
         sp28 = isCompleted;
         applyEventActorJitter(actor, M2C_FIELD(pathEntry, f32 *, 0x54));
-        if (!(D_801626F2 & 1)) {
+        if (!(gEventFlagMask & 1)) {
             sp28 = isCompleted;
             runActorControlStep(actor, (f32) M2C_FIELD(actor, f64 *, 0x3B8), (f32) M2C_FIELD(actor, f64 *, 0x3C0), (u16) M2C_FIELD(gEventTimer, s16 *, 0x22) - 1);
         }

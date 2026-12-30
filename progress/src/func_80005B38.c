@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8000BF00(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
-extern M2C_UNK func_800018A8;
+extern M2C_UNK eventTimerHoldTick;
 extern M2C_UNK resetEventState;
 
 void func_80005B38(void) {
     func_8000BF00(0);
-    setEventTimerState(&func_800018A8, &resetEventState);
+    setEventTimerState(&eventTimerHoldTick, &resetEventState);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 4;
 }

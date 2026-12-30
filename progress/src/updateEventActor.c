@@ -50,7 +50,7 @@ M2C_UNK readPadIntoInput(void *, u16, u16);
 M2C_UNK carUpdateWheelForces(void *);
 M2C_UNK func_8003CEAC(void *);
 M2C_UNK func_80042CCC(s16, f32);
-M2C_UNK func_80043650(s16, s16);
+M2C_UNK recordEventPlayerResult(s16, s16);
 extern EventTimer *gEventTimer;
 extern s16 gTimerCompletedMask;
 
@@ -78,5 +78,5 @@ void updateEventActor(void) {
     gEventTimer->lastValue = (f32) actor->lastSample;
     applyEventTimerMode(actor, 0x10000017);
     func_80042CCC((s16) carIndex, (f32) actor->trackDist);
-    func_80043650((s16) carIndex, gEventTimer->pendingMode);
+    recordEventPlayerResult((s16) carIndex, gEventTimer->pendingMode);
 }

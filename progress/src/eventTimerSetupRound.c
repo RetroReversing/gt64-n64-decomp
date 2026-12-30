@@ -8,14 +8,14 @@ void eventTimerLoadAssetSet(s32);
 void eventTimerStartMusic(s32);
 void eventTimerAdd(void (*)(void), s32, s32);
 void func_8000C198(void *, void *, s32);
-void func_8000D0B8(s32, s32, s32, s32);
+void startEventFade(s32, s32, s32, s32);
 void func_801AD07C(void);
 void eventTimerRefreshText(void);
 void formatEventTimerText(void);
 void eventTimerPrepareHud(void);
 void func_801BBB84(void);
 void func_801BC010(void);
-void func_801BC084(void);
+void updateEventLabelFrame(void);
 void func_801BC4E4(void);
 void func_801BC728(void);
 void func_801BD290(void);
@@ -43,9 +43,9 @@ void eventTimerSetupRound(void) {
     }
     eventTimerAdd(func_801BC4E4, 0x4411, 1);
     eventTimerAdd(func_801BC010, 0x4420, 1);
-    eventTimerAdd(func_801BC084, 0x4421, 1);
+    eventTimerAdd(updateEventLabelFrame, 0x4421, 1);
     eventTimerAdd(func_801BC728, 0x4740, 1);
     func_8000C198(D_8011A5A0, D_801C1580, 1);
-    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+    startEventFade(0xFF, 0xFF, 0xFF, 0x10);
     gEventTimer->unk0 = func_801BBB84;
 }

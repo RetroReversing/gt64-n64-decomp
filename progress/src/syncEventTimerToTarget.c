@@ -1,0 +1,29 @@
+f32 func_800363FC(f32);
+void recordEventTimerEntry();
+void eventTimerUpdateSprite(u8);
+f32 func_800363B0(f32, f32);
+void updateEventTimerPose(void);
+void func_8003654C(void);
+extern u8 *gEventTimer;
+extern void *gTimerTarget;
+
+/* Copies the target's values into the event timer pose each frame, unless the target is flagged 0x30, then updates the sprite and records a timer entry for the target's slot. */ void syncEventTimerToTarget(void) {
+    void *pose;
+
+    gTimerTarget = *(void **)((u8 *)gEventTimer + 0xC);
+    pose = gEventTimer + 0x120;
+    if (!(*(u8 *)((u8 *)gTimerTarget + 0x119) & 0x30)) {
+        *(f32 *)((u8 *)pose + 0x18) = func_800363FC(*(f32 *)((u8 *)gTimerTarget + 0x150));
+        *(f32 *)((u8 *)pose + 0x14) = func_800363B0(*(f32 *)((u8 *)pose + 0x14), *(f32 *)((u8 *)gTimerTarget + 0x154));
+        updateEventTimerPose();
+        func_8003654C();
+        if (*(s32 *)((u8 *)gTimerTarget + 0x170) & 0x40) {
+            eventTimerUpdateSprite(0);
+            recordEventTimerEntry(((u16)(~*(u16 *)((u8 *)gTimerTarget + 0x22))) & 3);
+        } else {
+            eventTimerUpdateSprite(0);
+            recordEventTimerEntry(3);
+        }
+    }
+}
+

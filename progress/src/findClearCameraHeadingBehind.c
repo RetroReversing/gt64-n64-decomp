@@ -9,8 +9,8 @@ f32 atan2Degrees(f64, f64);
 void headingToVector(f64 *, f64 *, f64, f64);
 f64 wrapAngle360(f64);
 f64 angleDeltaDeg(f64, f64);
-void func_80038C00(f64, f64);
-void func_8003EE1C(void *);
+void nudgeCameraAwayFromWalls(f64, f64);
+void updateTrackProbes(void *);
 
 /* Sweeps the camera heading behind the player in steps until a view with no obstruction is found, then places the camera there and returns the heading it used. */
 f32 findClearCameraHeadingBehind(f64 startHeading, f64 headingStep, s32 ownIdx, s32 otherIdx) {
@@ -35,16 +35,16 @@ f32 findClearCameraHeadingBehind(f64 startHeading, f64 headingStep, s32 ownIdx, 
         headingToVector(&offsetX, &offsetZ, D_80165378, startHeading);
         F(D_801652E8[ownIdx], f64, 0x40) = D_801652F8[ownIdx] - (F(gEventTimer, f64, 0x40) - (F(D_801652E0, f64, 0x78) + offsetX));
         F(D_801652E8[ownIdx], f64, 0x48) = D_80165348[ownIdx] - (F(gEventTimer, f64, 0x50) - (F(D_801652E0, f64, 0x88) + offsetZ));
-        func_8003EE1C(D_801652E8[ownIdx] + 0x68);
+        updateTrackProbes(D_801652E8[ownIdx] + 0x68);
         if (F(D_801652E8[ownIdx], f32, 0x24) < 0.0f) break;
         F(D_801652E8[otherIdx], f64, 0x40) = D_801652F8[otherIdx] - (F(gEventTimer, f64, 0x40) - (F(D_801652E0, f64, 0x78) + offsetX));
         F(D_801652E8[otherIdx], f64, 0x48) = D_80165348[otherIdx] - (F(gEventTimer, f64, 0x50) - (F(D_801652E0, f64, 0x88) + offsetZ));
-        func_8003EE1C(D_801652E8[otherIdx] + 0x68);
+        updateTrackProbes(D_801652E8[otherIdx] + 0x68);
         if (F(D_801652E8[otherIdx], f32, 0x24) >= 0.0f) {
             headingToVector(&offsetX, &offsetZ, D_80165388, startHeading);
             F(D_801652E4, f64, 0x78) = F(D_801652E0, f64, 0x78) + offsetX;
             F(D_801652E4, f64, 0x88) = F(D_801652E0, f64, 0x88) + offsetZ;
-            func_80038C00(wrapAngle360(startHeading + 180.0), 42.0);
+            nudgeCameraAwayFromWalls(wrapAngle360(startHeading + 180.0), 42.0);
             return 90.0f;
         }
     }

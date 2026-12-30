@@ -1,38 +1,69 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-extern s32 *gEventTimer;
-extern u8 gEventRecordTable[];
-extern char D_801C1518[];
-extern void loadEventTimerLabel(void *);
+typedef struct {
+    u16 h0;
+    u16 h2;
+    u16 h4;
+    u16 h6;
+    u16 pad8;
+    u8 bA;
+    u8 bB;
+    u8 bC;
+    u8 bD;
+    u8 padE[2];
+    u8 data[0x68];
+} Record;
 
-extern char eventTimerDrawPlayerRow[];
-void func_801B63A0(u8 *arg0, s32 **arg1) {
-    u8 *v0;
-    u8 *v1;
-    u8 *sp1C;
-    u16 t9;
-    s32 **a1;
+typedef struct {
+    u16 h0;
+    u16 h2;
+    u16 h4;
+    u16 h6;
+    u16 pad8;
+    u8 bA;
+    u8 bB;
+    u8 bC;
+    u8 bD;
+    u8 padE[2];
+    u8 *ptr;
+} Choice;
 
-    v0 = gEventRecordTable + *(u16 *)(arg0 + 0x22) * 0x78;
-    v1 = arg0 + 0x10;
-    t9 = *(u16 *)v0;
-    *(u16 *)v1 = t9;
-    *(u16 *)(v1 + 2) = *(u16 *)(v0 + 2);
-    *(u16 *)(v1 + 4) = *(u16 *)(v0 + 6);
+typedef struct {
+    void (*callback)(void);
+    u8 pad4[0x1E];
+    u16 index;
+    u8 pad24[0x52];
+    u16 display;
+    u8 pad78[0xA0];
+    u8 flags;
+    u8 pad119[7];
+    Choice choice;
+} DisplayState;
 
-    *(u8 *)(v1 + 0xA) = *(u8 *)(v0 + 0xB);
-    *(u8 *)(v1 + 0xB) = *(u8 *)(v0 + 0xC);
-    *(u8 *)(v1 + 0xC) = *(u8 *)(v0 + 0xD);
-    *(u8 **)(v1 + 0x10) = v0 + 0x120;
+extern DisplayState *gEventTimer;
+extern Record gEventRecordTable[];
+extern u16 D_801C07EA[];
+extern u8 D_801C1518[];
+void loadEventTimerLabel(void *);
+void eventTimerDrawPlayerRow(void);
 
-    a1 = arg1;
-    if (t9 != 0xFFFF) {
-        sp1C = v1;
+void func_801B63A0(void) {
+    Choice *c;
+    Record *r;
+
+    c = &gEventTimer->choice;
+    r = &gEventRecordTable[gEventTimer->index];
+    c->h0 = r->h0;
+    c->h2 = r->h2;
+    c->h4 = r->h4;
+    c->h6 = r->h6;
+    c->bA = r->bA;
+    c->bB = r->bB;
+    c->bC = r->bC;
+    c->bD = r->bD;
+    c->ptr = r->data;
+    if (c->h0 != 0xFFFF) {
         loadEventTimerLabel(D_801C1518);
-        v1 = sp1C;
-        a1 = (s32 **)gEventTimer;
-        *(u16 *)((u8 *)*gEventTimer + 0x76) = *(u16 *)(0x801C07EA + *(u16 *)v1 * 2);
-        *((u8 *)*gEventTimer + 0x118) |= 0x80;
+        gEventTimer->display = D_801C07EA[c->h0];
+        gEventTimer->flags |= 0x80;
     }
-    **a1 = &eventTimerDrawPlayerRow;
+    gEventTimer->callback = eventTimerDrawPlayerRow;
 }

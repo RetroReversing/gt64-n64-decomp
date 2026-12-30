@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(e,t,o) (*(t)((s8 *)(e) + (o)))
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 /* Sets up the event timer's menu: starts the four menu tasks, the countdown numbers, and the per-language text, then points the state at the menu tick. */ void eventTimerSetupMenu(void) {
     M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) gEventPlayerRecordId;
@@ -26,6 +26,6 @@ M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 5;
     M2C_FIELD(gEventTimer, s16 *, 0x122) = 2;
     M2C_FIELD(gEventTimer, s32 *, 0x124) = (s32) ((gTextLanguage * 0xC) + D_801C10DC);
-    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+    startEventFade(0xFF, 0xFF, 0xFF, 0x10);
     M2C_FIELD(gEventTimer, s32 *, 0) = func_801B05CC;
 }

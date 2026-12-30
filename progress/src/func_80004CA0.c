@@ -21,7 +21,7 @@ extern void *gEventTimer;
 extern s8 D_800E8839;
 extern s32 D_800E883C;
 extern s16 D_80114538;
-extern M2C_UNK func_800018A8;
+extern M2C_UNK eventTimerHoldTick;
 extern M2C_UNK func_80004D14;
 
 void func_80004CA0(void) {
@@ -31,6 +31,6 @@ void func_80004CA0(void) {
     dmaBootSegments(D_800E883C);
     D_80114538 = 0;
     eventTimerPhase = 0;
-    setEventTimerState(&func_800018A8, &func_80004D14);
+    setEventTimerState(&eventTimerHoldTick, &func_80004D14);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 4;
 }

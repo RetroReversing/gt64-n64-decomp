@@ -5,13 +5,13 @@ typedef s32 M2C_UNK32;
 
 extern void *gEventTimer;
 void *eventTimerAdd(void (*callback)(void), u32 sortKey, s32 linkParent);
-void func_8000D0B8(s32, s32, s32, s32);
+void startEventFade(s32, s32, s32, s32);
 void func_801B29F8(void);
 void func_801AD07C(void);
-void func_801B2A54(void);
-void func_801B5A6C(void);
-void func_801B5BA0(void);
-void func_801B5CD4(void);
+void eventTimerSetupLabel(void);
+void beginEventTimerLabel(void);
+void initEventTimerTargetPanel(void);
+void beginEventTimerTarget(void);
 void func_801B69F4(void);
 void func_801B6A1C(void);
 void func_801B6A48(void);
@@ -36,10 +36,10 @@ typedef struct EventRoundTimer {
 void initEventRoundTimers(void) {
     eventTimerAdd(func_801B29F8, 0x6001, 0);
     eventTimerAdd(func_801AD07C, 0x6002, 0);
-    eventTimerAdd(func_801B2A54, 0x6003, 0);
-    eventTimerAdd(func_801B5A6C, 0x6004, 1);
-    eventTimerAdd(func_801B5BA0, 0x6005, 1);
-    eventTimerAdd(func_801B5CD4, 0x6006, 1);
+    eventTimerAdd(eventTimerSetupLabel, 0x6003, 0);
+    eventTimerAdd(beginEventTimerLabel, 0x6004, 1);
+    eventTimerAdd(initEventTimerTargetPanel, 0x6005, 1);
+    eventTimerAdd(beginEventTimerTarget, 0x6006, 1);
     eventTimerAdd(func_801B69F4, 0x6011, 1);
     eventTimerAdd(func_801B6A1C, 0x6012, 1);
     eventTimerAdd(func_801B6A48, 0x6013, 1);
@@ -48,6 +48,6 @@ void initEventRoundTimers(void) {
     EVENT_TIMER->checkpointIndex = 0;
     EVENT_TIMER->lastCheckpoint = -1;
     EVENT_TIMER->lapCount = 2;
-    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+    startEventFade(0xFF, 0xFF, 0xFF, 0x10);
     EVENT_TIMER->update = startRoundAfterFade;
 }

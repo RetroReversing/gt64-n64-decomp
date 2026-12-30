@@ -16,7 +16,7 @@ void func_801BAD0C(void);
 void func_801B9E10(void);
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 /* Starts the event's fade-in: registers its nine update tasks, begins a white fade, and sets the timer to wait for the fade to finish. */ void initEventFadeInTasks(void) {
     eventTimerAdd(&func_801BD400, 0x4800, 0);
@@ -28,6 +28,6 @@ M2C_UNK func_8000D0B8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
     eventTimerAdd(&func_801BACA4, 0x4860, 1);
     eventTimerAdd(&func_801BACD8, 0x4870, 1);
     eventTimerAdd(&func_801BAD0C, 0x4880, 1);
-    func_8000D0B8(0xFF, 0xFF, 0xFF, 0x10);
+    startEventFade(0xFF, 0xFF, 0xFF, 0x10);
     *gEventTimer = &func_801B9E10;
 }

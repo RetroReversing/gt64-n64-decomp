@@ -24,9 +24,9 @@ extern M2C_UNK gSpeedPanelLabelInfo;
 extern u8 *gEventTimer;
 extern void *gTimerTarget;
 extern M2C_UNK updateEventTimerDigits;
-extern M2C_UNK func_80020EA4;
-extern M2C_UNK func_80020F80;
-extern M2C_UNK func_8002105C;
+extern M2C_UNK eventTimerSetupSpeedCount;
+extern M2C_UNK initSpeedCnt2Panel;
+extern M2C_UNK initSpeedPanelTimerState;
 
 /* Sets up the speed panel on the event timer: writes its label, copies the target's values, registers its three update callbacks and switches the timer to the digit update. */ void setupSpeedPanelEventTimer(void) {
     sprintf(gEventTimer + 0x26, "Speed Panel");
@@ -35,9 +35,9 @@ extern M2C_UNK func_8002105C;
     M2C_FIELD(gEventTimer, f64 *, 0x50) = M2C_FIELD(gTimerTarget, f64 *, 0x50);
 
     M2C_FIELD(gEventTimer, u16 *, 0x80) += M2C_FIELD(gTimerTarget, u16 *, 0x80);
-    eventTimerAdd(&func_80020EA4, 0x1424, 1);
-    eventTimerAdd(&func_80020F80, 0x1425, 1);
-    eventTimerAdd(&func_8002105C, 0x1426, 1);
+    eventTimerAdd(&eventTimerSetupSpeedCount, 0x1424, 1);
+    eventTimerAdd(&initSpeedCnt2Panel, 0x1425, 1);
+    eventTimerAdd(&initSpeedPanelTimerState, 0x1426, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x99;
     M2C_FIELD(gEventTimer, u8 *, 0x118) |= 0x80;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerDigits;

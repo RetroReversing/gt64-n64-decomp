@@ -32,7 +32,7 @@ extern u16 gTextLanguage;
 extern const LocalizedText gEventLabelTable[][3];
 extern u8 eventTimerPhase;
 extern s16 gEventType;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern u16 gPadInputMode[4];
 extern s32 gEventCountdown;
 extern s16 D_8015FD18[2];
@@ -69,7 +69,7 @@ void tickEventCountdown(void);
                   gEventLabelTable[active_codes.bytes[playerIndex]][gTextLanguage].x, y, 6, 3);
     queueTextDraw(gEventLabelTable[other_codes.bytes[otherIndex]][gTextLanguage].text,
                   gEventLabelTable[other_codes.bytes[otherIndex]][gTextLanguage].x, y + 0x14, 6, 3);
-    if (D_800E884E == 3) {
+    if (gEventSubtype == 3) {
         queueTextDraw(gEventLabelTable[108][gTextLanguage].text,
                       gEventLabelTable[108][gTextLanguage].x, y + 0x28, 6, 3);
     } else {

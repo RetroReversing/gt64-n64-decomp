@@ -18,7 +18,7 @@ void func_801A364C(void);
 void func_801A3874(void);
 void func_801A3924(void);
 void setupEventTimerEntry(void);
-void func_801A3F28(void);
+void initEventTimerEntryWait(void);
 void func_801A6254(void);
 
 /* Runs the event select menu: moves the selection with the pad, then on confirm
@@ -49,7 +49,7 @@ void updateEventSelectMenu(void) {
             gEventTimer->callback = setupEventTimerEntry;
             break;
         case 4:
-            gEventTimer->callback = func_801A3F28;
+            gEventTimer->callback = initEventTimerEntryWait;
             break;
         }
     } else if (sel < 0) {

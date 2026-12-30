@@ -15,30 +15,30 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK __osDequeueThread(s32, void *);             /* extern */
-M2C_UNK func_80051B4C(void **);                     /* extern */
-M2C_UNK func_80051C4C(s32, void *);                 /* extern */
+M2C_UNK dispatchRunQueue(void **);                     /* extern */
+M2C_UNK enqueueThread(s32, void *);                 /* extern */
 s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
 extern void *__osRunQueue;
 extern void *__osRunningThread;
 
-void osSetThreadPri(void *arg0, s32 arg1) {
-    register s32 temp_s0;
+/* Changes a thread's priority (NULL means the running thread) with interrupts off; if the thread is queued it is re-queued, and if the new priority beats the running thread the scheduler is asked to switch. */ void osSetThreadPri(void *thread, s32 priority) {
+    register s32 savedInt;
 
-    temp_s0 = __osDisableInt();
-    if (arg0 == NULL) {
-        arg0 = __osRunningThread;
+    savedInt = __osDisableInt();
+    if (thread == NULL) {
+        thread = __osRunningThread;
     }
-    if (M2C_FIELD(arg0, s32 *, 4) != arg1) {
-        M2C_FIELD(arg0, s32 *, 4) = arg1;
-        if ((arg0 != __osRunningThread) && (M2C_FIELD(arg0, u16 *, 0x10) != 1)) {
-            __osDequeueThread(M2C_FIELD(arg0, s32 *, 8), arg0);
-            func_80051C4C(M2C_FIELD(arg0, s32 *, 8), arg0);
+    if (M2C_FIELD(thread, s32 *, 4) != priority) {
+        M2C_FIELD(thread, s32 *, 4) = priority;
+        if ((thread != __osRunningThread) && (M2C_FIELD(thread, u16 *, 0x10) != 1)) {
+            __osDequeueThread(M2C_FIELD(thread, s32 *, 8), thread);
+            enqueueThread(M2C_FIELD(thread, s32 *, 8), thread);
         }
         if (M2C_FIELD(__osRunningThread, s32 *, 4) < M2C_FIELD(__osRunQueue, s32 *, 4)) {
             M2C_FIELD(__osRunningThread, s16 *, 0x10) = 2;
-            func_80051B4C(&__osRunQueue);
+            dispatchRunQueue(&__osRunQueue);
         }
     }
-    __osRestoreInt(temp_s0);
+    __osRestoreInt(savedInt);
 }

@@ -9,7 +9,7 @@ extern E eventTimerYesLabels[];
 void drawEventLabels(void *, s32);
 void queueTextEntry(void *, void *, s32, s32, s32, s32);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 /* Draws the yes/no choice labels, highlighting whichever option is selected, then updates the sprite. */ void drawEventTimerChoice(void) {
     u8 *labelPos;
@@ -21,5 +21,5 @@ void func_8000BFFC(void);
     queueTextEntry(eventTimerNoLabels[gTextLanguage].a, labelPos, 0x60, 3, 5, gEventTimer->unk120 == 0 ? 0xFF : 0x40);
     queueTextEntry(eventTimerYesLabels[gTextLanguage].a, labelPos + 0x40, 0x60, 3, 5, gEventTimer->unk120 ? 0xFF : 0x40);
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

@@ -12,31 +12,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8000BF00(M2C_UNK);                     /* extern */
 M2C_UNK func_8000BFE8();                            /* extern */
-M2C_UNK func_800423F0();                            /* extern */
+M2C_UNK stopEventMusic();                            /* extern */
 M2C_UNK resetSfxState();                            /* extern */
 M2C_UNK resetEventTimerSlots();                            /* extern */
 extern s16 D_800DB244;
 extern void *gEventTimer;
 extern s8 eventTimerSlideStep;
 extern s8 D_800E8837;
-extern M2C_UNK func_800018A8;
+extern M2C_UNK eventTimerHoldTick;
 extern M2C_UNK func_80004FCC;
 
 void func_800047EC(void) {
     if (eventTimerSlideStep == -5) {
         D_800E8837 = 0;
-        func_800423F0();
+        stopEventMusic();
         resetEventTimerSlots();
         resetSfxState();
         D_800DB244 = 0;
         func_8000BFE8();
         func_8000BF00(0);
-        func_800017B4(0x1000, 0x1FFF);
-        setEventTimerState(&func_800018A8, &func_80004FCC);
+        addEventTimerRange(0x1000, 0x1FFF);
+        setEventTimerState(&eventTimerHoldTick, &func_80004FCC);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
     }
 }

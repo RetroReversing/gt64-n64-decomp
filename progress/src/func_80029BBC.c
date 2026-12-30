@@ -24,7 +24,7 @@ typedef struct {
     f32 unk54;
 } Rec_arg0;
 extern Rec_D_800DB5D0 *gEventTimer;
-extern Rec_D_80162750 *D_80162750;
+extern Rec_D_80162750 *eventTrackObjects;
 
 s32 func_80029BBC(Rec_arg0 *arg0) {
     f64 temp_fv0;
@@ -38,8 +38,8 @@ s32 func_80029BBC(Rec_arg0 *arg0) {
         arg0->unkA = 0xFFFF;
         arg0->unkC = 0;
         arg0->unk1 = 0;
-        arg0->unk10 = D_80162750->unk34[gEventTimer->unk22];
-        arg0->unkE = D_80162750->unk5A;
+        arg0->unk10 = eventTrackObjects->unk34[gEventTimer->unk22];
+        arg0->unkE = eventTrackObjects->unk5A;
         return 1;
     }
     return 0;

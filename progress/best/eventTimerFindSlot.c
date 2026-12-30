@@ -1,63 +1,42 @@
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-extern void *gEventTimer;
-extern void *gTimerTarget;
+typedef struct {
+    u8 pad0[0x22];
+    u16 unk22;
+    u8 pad24[0x130];
+    s16 unk154;
+    u8 pad156[2];
+    s16 unk158;
+} Rec_D_800DB5D0;
+typedef struct {
+    u8 pad0[0x16A];
+    u16 unk16A;
+} Rec_D_800DB5D4;
+extern u8 D_80160920[][2];
+extern Rec_D_800DB5D0 *gEventTimer;
+extern Rec_D_800DB5D4 *gTimerTarget;
+extern u16 *D_80160918;
 extern u16 D_800E886E;
-extern s32 D_80160918;
-extern u8 D_80160920[];
 
 s32 eventTimerFindSlot(void) {
-    s16 temp_v1;
-    s32 temp_a1;
-    s32 var_a0;
+    s32 i;
     s32 var_t0;
-    s32 var_t6;
-    u16 temp_a3;
-    u8 *temp_v1_2;
+    s32 row;
+    s16 cur;
 
-    temp_v1 = M2C_FIELD(gEventTimer, s16 *, 0x154);
-    var_a0 = 0;
-    if (temp_v1 >= 0) {
-        temp_a1 = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
-        var_t6 = temp_a1 * 2;
-loop_2:
-        temp_v1_2 = D_80160920 + var_t6 + var_a0;
-        if (((u8)temp_v1) != *temp_v1_2) {
-            temp_a3 = *(u16 *)(D_80160918 + (var_a0 * 2));
-            var_t0 = (*(u16 *)(D_80160918 + (var_a0 * 2))) + 1;
-            if (D_800E886E != 0x1234) {
-                var_t0 = temp_a3 - 1;
+    cur = gEventTimer->unk154;
+    if (cur >= 0) {
+        for (i = 0, row = gEventTimer->unk22 - 1; i != 2; i++) {
+            if (D_80160920[row][i] != cur) {
+                var_t0 = D_80160918[i] + 1;
+                if (D_800E886E != 0x1234) {
+                    var_t0 = D_80160918[i] - 1;
+                }
+                if (var_t0 == gEventTimer->unk158 && D_80160918[i] == gTimerTarget->unk16A) {
+                    D_80160920[row][i] = cur;
+                    return i;
+                }
             }
-            if ((var_t0 == M2C_FIELD(gEventTimer, s16 *, 0x158)) && (temp_a3 == M2C_FIELD(gTimerTarget, u16 *, 0x16A))) {
-                *temp_v1_2 = (u8) temp_v1;
-                return var_a0;
-            }
-            goto block_8;
+            row = gEventTimer->unk22 - 1;
         }
-block_8:
-        var_a0 += 1;
-        var_t6 = temp_a1 * 2;
-        if (var_a0 == 2) {
-            goto block_9;
-        }
-        goto loop_2;
     }
-block_9:
     return -1;
 }

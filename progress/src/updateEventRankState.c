@@ -26,12 +26,12 @@ extern void *gTimerTarget;
 extern u32 carTimes[8];
 extern s16 carRanks[8];
 extern void eventTimerBeginRound(void);
-extern void func_8001817C(void);
+extern void startEventTimerCountdown(void);
 extern void initRaceFinishMachine(void);
 extern void func_800224CC(void);
 extern void func_80022548(void);
 extern void func_800225C4(void);
-extern void func_80028CD8(void);
+extern void initEventPathEntry(void);
 
 /* Ranks the finished car against the others (ties go to the faster time), then sets the event timer's next state and camera from its rank. */ void updateEventRankState(void) {
     s16 *var_a0;
@@ -55,11 +55,11 @@ extern void func_80028CD8(void);
         }
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = eventTimerBeginRound;
     } else if (carRanks[0] < 6) {
-        M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8001817C;
+        M2C_FIELD(gEventTimer, StateUpdate *, 0) = startEventTimerCountdown;
     } else {
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = initRaceFinishMachine;
     }
     updateEventCamera();
-    M2C_FIELD(gTimerTarget, StateUpdate *, 0x14) = func_80028CD8;
+    M2C_FIELD(gTimerTarget, StateUpdate *, 0x14) = initEventPathEntry;
     M2C_FIELD(gTimerTarget, u16 *, 0x20) = (u16) (M2C_FIELD(gTimerTarget, u16 *, 0x20) | 0x8000);
 }

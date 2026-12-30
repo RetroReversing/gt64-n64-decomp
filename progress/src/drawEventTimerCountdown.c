@@ -4,23 +4,23 @@ extern u16 gTextLanguage;
 extern char gEventLabelTable[];
 extern u16 gEventTimerStep;
 extern u8 *gEventTimer;
-extern s32 func_80021ADC;
+extern s32 eventTimerIdleTick;
 
-void drawEventTimerCountdown(void) {
-    s32 v1;
+/* Counts the event timer down by its step, ends the countdown at zero, and draws the timer label and value. */ void drawEventTimerCountdown(void) {
+    s32 timeLeft;
 
     *(s32 *)(gEventTimer + 0x1C) -= gEventTimerStep;
-    v1 = *(s32 *)(gEventTimer + 0x1C);
-    if (v1 <= 0) {
+    timeLeft = *(s32 *)(gEventTimer + 0x1C);
+    if (timeLeft <= 0) {
         *(s32 *)(gEventTimer + 0x1C) = 0;
-        *(s32 **)gEventTimer = &func_80021ADC;
-        v1 = *(s32 *)(gEventTimer + 0x1C);
+        *(s32 **)gEventTimer = &eventTimerIdleTick;
+        timeLeft = *(s32 *)(gEventTimer + 0x1C);
     }
-    if (v1 & 0x1000) {
-        v1 = 0;
+    if (timeLeft & 0x1000) {
+        timeLeft = 0;
     } else {
-        v1 = 6;
+        timeLeft = 6;
     }
-    queueDrawRecord(*(s32 **)(gEventLabelTable + gTextLanguage * 8 + 0xBA0), *(s16 *)(gEventLabelTable + gTextLanguage * 8 + 0xBA4), *(s16 *)(gEventLabelTable + gTextLanguage * 8 + 0xBA6), 8, (s16) v1);
-    queueDrawRecord(gEventTimer + 0x120, 0xDC, 0x1C, 0, (s16) v1);
+    queueDrawRecord(*(s32 **)(gEventLabelTable + gTextLanguage * 8 + 0xBA0), *(s16 *)(gEventLabelTable + gTextLanguage * 8 + 0xBA4), *(s16 *)(gEventLabelTable + gTextLanguage * 8 + 0xBA6), 8, (s16) timeLeft);
+    queueDrawRecord(gEventTimer + 0x120, 0xDC, 0x1C, 0, (s16) timeLeft);
 }

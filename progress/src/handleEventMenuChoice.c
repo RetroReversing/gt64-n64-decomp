@@ -2,7 +2,7 @@ typedef void (*Callback0260)(void);
 extern void *gEventTimer;
 extern s16 gFadeMode;
 extern s16 eventMenuChoice;
-extern u16 D_800E884E;
+extern u16 gEventSubtype;
 extern void drawEventMenu(void);
 extern void func_801B0344(void);
 extern void func_801AE520(void);
@@ -20,7 +20,7 @@ extern void setEventTimerState(s32, s32);
             *(s32 *)gEventTimer = (s32)func_801B0344;
             break;
         case 1:
-            D_800E884E = 3;
+            gEventSubtype = 3;
             *(s32 *)gEventTimer = (s32)func_801AE520;
             break;
         case 2:

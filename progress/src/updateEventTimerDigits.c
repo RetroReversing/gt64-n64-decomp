@@ -3,7 +3,7 @@
 extern void *gEventTimer;
 extern void *gTimerTarget;
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 /* Splits the current event time (in hundredths, taken from the target's 0x15C float) into hundreds, tens and ones digits for the timer display, then refreshes the display. */ void updateEventTimerDigits(void) {
     void *b;
@@ -18,5 +18,5 @@ void func_8000BFFC(void);
     *(u16 *)((u8 *)gEventTimer + 0x120) = *(u16 *)((u8 *)gEventTimer + 0x120) - *(u16 *)((u8 *)gEventTimer + 0x124) * 10;
     *(u16 *)((u8 *)gEventTimer + 0x126) = *(u16 *)((u8 *)gEventTimer + 0x120);
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

@@ -5,7 +5,7 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 extern u16 padButtonsPressed[];
 void drawEventTimerStandings(s32, s32, s32);
@@ -21,5 +21,5 @@ void func_801B1658(void) {
         gEventTimer->unk0 = updateEventStandings;
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

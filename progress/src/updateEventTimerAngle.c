@@ -1,4 +1,4 @@
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerUpdateSprite(u8);
 extern f64 D_800AAD98;
 extern f64 D_800AADA0;
@@ -44,5 +44,5 @@ void updateEventTimerAngle(void) {
     }
     gEventTimer->displayAngle = (f32) (((f64) gEventTimer->angle * D_800AAD98) / D_800AADA0);
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

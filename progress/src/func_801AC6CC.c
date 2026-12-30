@@ -9,7 +9,7 @@ typedef struct {
     s16 y;
 } MenuDraw;
 extern MenuOwner *gEventTimer;
-extern u16 D_800E8870;
+extern u16 gEepromRevOn;
 extern u16 D_80162D78;
 extern u16 D_80162CE8;
 extern s16 D_80162CA8;
@@ -23,7 +23,7 @@ void func_801AC6CC(void) {
     MenuDraw *entry;
 
     if (owner->selection == 0) {
-        D_800E8870 = 0;
+        gEepromRevOn = 0;
         if (D_80162D78 != 0x1234) {
             D_80162CA8 = D_80162CE8 = 3;
         }

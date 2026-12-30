@@ -4,19 +4,19 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 extern s16 D_80162CB0;
-extern u16 D_800DB246;
+extern u16 gEventLabelBlink;
 
 void func_801A844C(void) {
     gTimerTarget = gEventTimer->unkC;
     gEventTimer->unk40 = gEventTimer->unk124 - gTimerTarget->unk40;
-    if (gEventTimer->unk120 == D_80162CB0 && (gTimerTarget->unk160 == 1 || (D_800DB246 & 2))) {
+    if (gEventTimer->unk120 == D_80162CB0 && (gTimerTarget->unk160 == 1 || (gEventLabelBlink & 2))) {
         gEventTimer->unk83 = 1;
     } else {
         gEventTimer->unk83 = 0;
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateEventTimerOrbitCamera();                            /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 gTimerCompletedMask;
-extern u8 D_801626F2;
+extern u8 gEventFlagMask;
 extern M2C_UNK updateEventTimerRun;
 
 void func_8001A514(void) {
     if (gTimerCompletedMask != 0) {
-        D_801626F2 &= 0xFFFE;
+        gEventFlagMask &= 0xFFFE;
         *gEventTimer = &updateEventTimerRun;
     }
     updateEventTimerOrbitCamera();

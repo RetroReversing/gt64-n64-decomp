@@ -13,7 +13,7 @@ typedef struct {
 extern MenuState *gEventTimer;
 extern s16 gEventType;
 extern u16 menuPadPressed[];
-extern s16 D_8015FC38;
+extern s16 gEventLapCount;
 extern s16 gRaceLapCount;
 extern u16 gTextLanguage;
 extern struct { char *s; s32 pad; } D_80093E50[];
@@ -45,7 +45,7 @@ s32 sprintf(char *, const char *, ...);
     } else {
         buttons = menuPadPressed[gEventTimer->slot];
     }
-    if (D_8015FC38 >= 4) {
+    if (gEventLapCount >= 4) {
         if ((buttons & 0x400) && (gEventTimer->idx < gEventTimer->max)) {
             sfxStart(4, 2, 0x80);
             gEventTimer->idx++;
@@ -78,7 +78,7 @@ s32 sprintf(char *, const char *, ...);
         text += 0x10;
         lineY += 0x18;
     } while (lineIdx != 3);
-    if ((rowIdx < D_8015FC38) && (gEventTimer->blink & 0x10)) {
+    if ((rowIdx < gEventLapCount) && (gEventTimer->blink & 0x10)) {
         queueDrawRecord(D_801CADE0, (s32)((gEventTimer->x + 56.0) - 5.0), lineY - 6, 0, 0);
     }
     lineY += 8;

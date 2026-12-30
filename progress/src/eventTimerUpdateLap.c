@@ -10,7 +10,7 @@ void updateRacePosition(s32, s32);
 s32 eventTimerCheckpointHit(void);
 void drawEventStatusHud(void);
 void func_8001C4A4(void);
-s16 func_800434D8(s16);
+s16 sfxReleaseVoice(s16);
 s32 setRumbleMode(s32, s16);
 extern void *gEventTimer;
 extern void *gTimerTarget;
@@ -19,7 +19,7 @@ extern s16 gRaceLapCount;
 extern s16 gLeaderLap;
 extern void func_8001CA20(void);
 extern void func_8001CA6C(void);
-extern void func_80028CD8(void);
+extern void initEventPathEntry(void);
 
 /* Per-frame update for an event timer that tracks a racer's laps: records the
  * leader's lap, and when the racer finishes the race (or has a pending state
@@ -37,7 +37,7 @@ void eventTimerUpdateLap(void) {
     if (M2C_FIELD(gEventTimer, s16 *, 0x150) >= gRaceLapCount) {
         M2C_FIELD(M2C_FIELD(gTimerTarget, void **, 0xC), u8 *, 0x121) |= M2C_FIELD(gEventTimer, u16 *, 0x22);
         gTimerCompletedMask &= ~M2C_FIELD(gEventTimer, u16 *, 0x22);
-        M2C_FIELD(gTimerTarget, StateUpdate *, 0x14) = func_80028CD8;
+        M2C_FIELD(gTimerTarget, StateUpdate *, 0x14) = initEventPathEntry;
         M2C_FIELD(gTimerTarget, u16 *, 0x20) |= 0x8000;
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8001CA20;
     } else if (M2C_FIELD(M2C_FIELD(gTimerTarget, void **, 0xC), u8 *, 0x123) != 0) {
@@ -45,7 +45,7 @@ void eventTimerUpdateLap(void) {
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8001CA20;
     } else if (eventTimerCheckpointHit() != 0) {
         index = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
-        func_800434D8(index);
+        sfxReleaseVoice(index);
         setRumbleMode(1, (s16)index);
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8001CA6C;
     }

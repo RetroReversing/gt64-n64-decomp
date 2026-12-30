@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 s32 initControllerPakSlot(s16, s32 *);                      /* extern */
 s32 osPfsFreeBlocks(s32, u8 *);                     /* extern */
-extern s32 D_800EABA0;
+extern s32 gControllerPakPfs;
 
 s32 func_80006818(u8 *arg0) {
     s32 temp_v0;
 
-    temp_v0 = initControllerPakSlot(M2C_FIELD(arg0, s16 *, 2), &D_800EABA0);
+    temp_v0 = initControllerPakSlot(M2C_FIELD(arg0, s16 *, 2), &gControllerPakPfs);
     if (temp_v0 != 0) {
         return temp_v0;
     }
-    return osPfsFreeBlocks(D_800EABA0, arg0 + 4);
+    return osPfsFreeBlocks(gControllerPakPfs, arg0 + 4);
 }

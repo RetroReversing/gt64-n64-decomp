@@ -8,7 +8,7 @@
 /* identical to __osSetGlobalIntMask in TOP GEAR RALLY (matched), with its names changed by decompdecomp */
 /* identical to __osSetGlobalIntMask in CASTLEVANIA2 (matched), with its names changed by decompdecomp */
 /* identical to __osSetGlobalIntMask in Wipeout 64 (matched), with its names changed by decompdecomp */
-/* identical to func_80025D00 in WCWvs.NWO:World Tour (matched), with its names changed by decompdecomp */
+/* identical to loadEventTrackSettings in WCWvs.NWO:World Tour (matched), with its names changed by decompdecomp */
 /* identical to func_8005AE80 in Wetrix (matched), with its names changed by decompdecomp */
 /* identical to __osSetGlobalIntMask in OLYMPIC HOCKEY (matched), with its names changed by decompdecomp */
 /* identical to func_8010E8B8 in NBA JAM 2000 (matched), with its names changed by decompdecomp */

@@ -32,9 +32,9 @@ void func_8000907C(void);
 void clearRenderBuffers(void);
 void func_80009370(void);
 void buildGfxTask(void);
-void func_8000AA98(void *);
+void buildTimerDisplayList(void *);
 void func_8000AEE8(void *);
-void func_8000C680(void);
+void initGridLayouts(void);
 void buildEventTextGfxTask(void *);
 s32 osRecvMesg(void *, s16 **, s32);
 void osViBlack(s32);
@@ -58,7 +58,7 @@ extern GfxTask D_800F5BF0;
 extern u8 *D_800F5C58;
 extern GfxTask D_800F5C68[];
 extern GfxTask D_800F5D60;
-extern GfxTask D_800F5DD8[];
+extern GfxTask gDrawFrames[];
 extern u8 D_800F5EC8[];
 extern u8 D_800F5FC8[];
 extern u8 D_800FAFC8[];
@@ -132,13 +132,13 @@ void func_80008858(void) {
         D_800F5C68[gGfxTaskIndex].bufSize = 0x800;
         func_800087E8(&D_800F5C68[gGfxTaskIndex]);
 
-        sprintf(D_800F5DD8[gGfxTaskIndex].name, D_800AA4E4, gGfxTaskIndex);
-        D_800F5DD8[gGfxTaskIndex].index = 0;
-        D_800F5DD8[gGfxTaskIndex].unk70 = 0;
-        D_800F5DD8[gGfxTaskIndex].unk74 = 0;
-        D_800F5DD8[gGfxTaskIndex].buf = &D_800F5FC8[gGfxTaskIndex * 0x2000];
-        D_800F5DD8[gGfxTaskIndex].bufSize = 0x2000;
-        func_800087E8(&D_800F5DD8[gGfxTaskIndex]);
+        sprintf(gDrawFrames[gGfxTaskIndex].name, D_800AA4E4, gGfxTaskIndex);
+        gDrawFrames[gGfxTaskIndex].index = 0;
+        gDrawFrames[gGfxTaskIndex].unk70 = 0;
+        gDrawFrames[gGfxTaskIndex].unk74 = 0;
+        gDrawFrames[gGfxTaskIndex].buf = &D_800F5FC8[gGfxTaskIndex * 0x2000];
+        gDrawFrames[gGfxTaskIndex].bufSize = 0x2000;
+        func_800087E8(&gDrawFrames[gGfxTaskIndex]);
     }
     gGfxTaskIndex = 0;
 
@@ -163,7 +163,7 @@ void func_80008858(void) {
     gFogColor[3] = 0xFF;
     gFogRange = 0x3E4;
     func_8004C7E4((s32)D_80114540, 1.0f, 1.0f, 1.0f);
-    func_8000C680();
+    initGridLayouts();
     func_80008FBC();
     osWritebackDCacheAll();
 
@@ -185,7 +185,7 @@ void func_80008858(void) {
                 g[1] = 0;
                 g[0] = 0xB8000000;
                 submitGfxTask(&D_800F5BF0, (s32)D_800F5C58, ((s32)(gGfxDlPtr - D_800F5C58) >> 3) * 8, 1, 0);
-                func_8000AA98(&D_800F5D60);
+                buildTimerDisplayList(&D_800F5D60);
                 gGfxDlPtr = &D_800FBFC8[D_8011A597 * 0xA000];
                 D_8012AF48 = &D_8011EA48[D_8011A597 * 0x6280];
                 D_8011EA40 = &D_8011BA40[D_8011A597 * 0x1800];
@@ -203,7 +203,7 @@ void func_80008858(void) {
                         D_80110910 = (u32)cameraPool;
                     }
                 }
-                func_8000AEE8(&D_800F5DD8[D_8011A595]);
+                func_8000AEE8(&gDrawFrames[D_8011A595]);
                 buildEventTextGfxTask(&D_800F5C68[D_8011A595]);
                 D_8011A596 ^= 1;
             }

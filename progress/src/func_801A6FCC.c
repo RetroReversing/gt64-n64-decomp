@@ -4,7 +4,7 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 extern u8 D_801C9B34[];
 extern u8 D_801C0608[];
 void func_80048D54(void *, void *);

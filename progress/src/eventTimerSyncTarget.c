@@ -6,7 +6,7 @@ typedef s32 M2C_UNK;
 
 M2C_UNK setupEventBackground(void);
 M2C_UNK func_8000EB84();
-f64 func_800245E0(void *);
+f64 eventTimerHeightOffset(void *);
 extern void *gEventTimer;
 extern void *gTimerTarget;
 
@@ -30,6 +30,6 @@ extern void *gTimerTarget;
     }
     M2C_FIELD(gEventTimer, f32 *, 0x64) = M2C_FIELD(gTimerTarget, f32 *, 0x64);
     M2C_FIELD(gEventTimer, f64 *, 0x40) = (f32) (-(M2C_FIELD(gEventTimer, f32 *, 0x64) * 576.0f) / 90.0f);
-    M2C_FIELD(gEventTimer, f64 *, 0x48) = (func_800245E0(targetPhase));
+    M2C_FIELD(gEventTimer, f64 *, 0x48) = (eventTimerHeightOffset(targetPhase));
     func_8000EB84();
 }

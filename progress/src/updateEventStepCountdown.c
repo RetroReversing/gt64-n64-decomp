@@ -40,7 +40,7 @@ extern State *gEventTimer;
 extern Child *gTimerTarget;
 void func_801BF638(u16, E *);
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void func_801BF59C(void);
 void eventTimerFree(void);
 
@@ -64,5 +64,5 @@ void updateEventStepCountdown(void) {
     stepValue = details->value;
     func_801BF638((u16)stepValue, details->meta->data);
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

@@ -1,7 +1,7 @@
 /* adapted from similar verified C in func_8003F550 (matched), with its names changed by decompdecomp */
 extern void *gEventTimer;
 extern void func_8003FBB4(void);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerUpdateSprite(int);
 
 void func_8003FB4C(void) {
@@ -16,5 +16,5 @@ void func_8003FB4C(void) {
     }
     *((u8 *)gEventTimer + 0x84) = (u8)var_v0;
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

@@ -1,4 +1,4 @@
-s32 func_80028FEC(s32);
+s32 rollEventSlotValue(s32);
 s32 guRandom(void);
 extern f32 D_800919D4[];
 extern f32 D_80091A60[];
@@ -11,7 +11,7 @@ extern f64 D_800AB1A8;
 extern void *gTimerTarget;
 extern s32 D_800E8830;
 extern u16 D_800E8868;
-extern s16 D_8015FC38;
+extern s16 gEventLapCount;
 extern s16 gRaceStage;
 extern f32 D_801626F8;
 extern f32 D_801626FC;
@@ -53,7 +53,7 @@ typedef struct {
     s16 cnt;
     s32 motionBits;
 
-    motionBits = func_80028FEC(slot);
+    motionBits = rollEventSlotValue(slot);
     if (motionBits & 8) {
         if (D_801626FC <= car->f48) {
             motionBits &= 7;
@@ -65,7 +65,7 @@ typedef struct {
         }
     }
     scale = car->f48;
-    if (D_8015FC38 == 0x18) {
+    if (gEventLapCount == 0x18) {
         spB8 = *(Spb *) &D_80091B10;
         sp38 = *(Tbl *) &D_80091B30;
         cnt = car->cnt;

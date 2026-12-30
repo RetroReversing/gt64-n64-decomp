@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern f32 D_800AAC80;
 extern void *gEventTimer;
-extern u8 D_801626F2;
+extern u8 gEventFlagMask;
 
 void func_80016BFC(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x170) = 1;
@@ -22,5 +22,5 @@ void func_80016BFC(void) {
     M2C_FIELD(gEventTimer, f32 *, 0x164) = 180.0f;
     M2C_FIELD(gEventTimer, s16 *, 0x16C) = 0x3FD;
     M2C_FIELD(gEventTimer, f32 *, 0x168) = (f32) D_800AAC80;
-    D_801626F2 |= 1;
+    gEventFlagMask |= 1;
 }

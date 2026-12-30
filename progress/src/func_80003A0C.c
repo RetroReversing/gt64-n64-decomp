@@ -12,7 +12,7 @@ extern s16 D_80114538;
 extern char D_801A2520[];
 extern char D_C7920[];
 extern char D_F0500[];
-extern s32 func_800018A8;
+extern s32 eventTimerHoldTick;
 extern s32 func_80003AAC;
 
 void func_80003A0C(void) {
@@ -27,6 +27,6 @@ void func_80003A0C(void) {
         dmaBootSegments(t);
     }
     D_80114538 = 0;
-    setEventTimerState(&func_800018A8, &func_80003AAC);
+    setEventTimerState(&eventTimerHoldTick, &func_80003AAC);
     *(s32 *)((u8 *)gEventTimer + 0x1C) = 2;
 }

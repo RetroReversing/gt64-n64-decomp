@@ -3,7 +3,7 @@ typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; s32 unk10; u8 pad1
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void setEventTimerState(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
@@ -11,14 +11,14 @@ void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
-void func_800017B4(s32, s32);
+void addEventTimerRange(s32, s32);
 extern s16 gEventMenuSel[];
 extern s16 D_80162CAE;
 extern u16 gEventPlayerRecordId[];
 extern void (*D_80162D14)(void);
 void func_801A2610(void *, s32);
 s32 pollEventMenuInput(s32);
-void func_801A57B4(void);
+void initEventTimerSlideEntry(void);
 void eventTimerCountdownTick(void);
 void func_801A43AC(void);
 
@@ -39,7 +39,7 @@ void eventMenuSelectStep(void) {
         gEventTimer->unk15E = 0xE;
         gEventTimer->unk158 = 0x4800;
         gEventTimer->unk15A = 0x48FF;
-        D_80162D14 = func_801A57B4;
+        D_80162D14 = initEventTimerSlideEntry;
         gEventTimer->unk0 = eventTimerCountdownTick;
     } else if (input < 0) {
         gEventTimer->unk0 = func_801A43AC;

@@ -48,7 +48,7 @@ extern u8 gEventTimerTexts[];
 extern const char D_800AA818[];
 
 void initEventBackground(void);
-void func_80013DC4(void);
+void eventTimerSelectMode(void);
 void *eventTimerAdd(ReplayCallback, u32, s32);
 s32 sprintf(char *, const char *, ...);
 
@@ -81,5 +81,5 @@ s32 sprintf(char *, const char *, ...);
     D_8008E950.default_c = 2;
     gEventTimer->setting_a = D_8015FDF8;
     gEventTimer->setting_b = gEventTimerTexts;
-    gEventTimer->update = func_80013DC4;
+    gEventTimer->update = eventTimerSelectMode;
 }

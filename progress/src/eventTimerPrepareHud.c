@@ -1,5 +1,5 @@
 extern u8 *gEventTimer;
-extern s32 D_8015FD38;
+extern s32 gEventRecordSplit2;
 extern s16 D_8015FD4C;
 extern u16 gTextLanguage;
 extern u8 D_801CAE80[];
@@ -13,7 +13,7 @@ void formatRaceTime(s32, void *);
 void sprintf();
 
 /* Formats the race time into the HUD buffer, writes the localised lap label and value strings for the current language, then switches the timer update to eventTimerDrawHud. */ void eventTimerPrepareHud(void) {
-    formatRaceTime(D_8015FD38, gEventTimer + 0x120);
+    formatRaceTime(gEventRecordSplit2, gEventTimer + 0x120);
     switch (gTextLanguage) {
     case 0:
         sprintf(gEventTimer + 0x130, D_801CAE80, D_8015FD4C + 1);

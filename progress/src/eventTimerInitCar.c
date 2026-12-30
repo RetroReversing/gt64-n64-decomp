@@ -27,7 +27,7 @@ M2C_UNK func_8003E1D4();                            /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *, s32, s16);       /* extern */
 extern M2C_UNK gEventTimers;
 extern M2C_UNK func_8001CC50;
-extern M2C_UNK func_80021F84;
+extern M2C_UNK setupEnemyMarkTimer;
 extern M2C_UNK func_8002C930;
 extern M2C_UNK func_8002C964;
 extern M2C_UNK func_800367A8;
@@ -65,7 +65,7 @@ extern M2C_UNK initTimerCarFromTarget;
     callbackBase &= 0xF;
     eventTimerAdd(&func_8001CC50, callbackBase + 0x10E0, 1);
     if (gEventType != 0xA) {
-        eventTimerAdd(&func_80021F84, carIndex + 0x17F0, 1);
+        eventTimerAdd(&setupEnemyMarkTimer, carIndex + 0x17F0, 1);
     }
     sprintf((s8 *)gEventTimer + 0x26, "ENEMY CAR%d-%d", carIndex, (s16) M2C_FIELD(gEventTimer, u16 *, 0x74));
 }

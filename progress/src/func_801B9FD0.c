@@ -7,11 +7,11 @@ extern s16 gFadeMode;
 extern s32 * gEventTimer;
 void func_801BA018(void);
 
-M2C_UNK func_800017B4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
 
 void func_801B9FD0(void) {
     if (gFadeMode == -4) {
-        func_800017B4(0x4800, 0x4FFF);
+        addEventTimerRange(0x4800, 0x4FFF);
         *gEventTimer = &func_801BA018;
     }
 }

@@ -3,12 +3,12 @@ f64 angleDeltaDeg(f64, f64);
 void *getActorSlot(s16);
 s32 func_8003A610(f64, f64, f64, f64);
 s32 getCrossingEdgeMask(void *, void *);
-void func_8003AF70(void *, void *, f32);
+void applyVehicleContactImpulse(void *, void *, f32);
 void resolveCarCollision(void *, void *, f32);
 void func_8003B644(void *, void *, f32);
 void sfxStart(s32, s32, s32);
 void updateSfxSlot(f32, s16, s16);
-void func_80044018(s32, s16);
+void startRumblePattern(s32, s16);
 extern u8 D_80093780[];
 extern u8 *gEventTimer;
 extern s16 gEventType;
@@ -60,12 +60,12 @@ void func_8003B930(u8 *arg0) {
                     } else {
                         *(s32 *)(gEventTimer + 0x170) = flags | 0x200000;
                     }
-                    func_80044018(1, (s16)(*(u16 *)(gEventTimer + 0x22) - 1));
+                    startRumblePattern(1, (s16)(*(u16 *)(gEventTimer + 0x22) - 1));
                     angle = (f32)(f64)atan2Degrees(*(f64 *)(other + 0x120) - *(f64 *)(gEventTimer + 0x120),
                                           *(f64 *)(other + 0x130) - *(f64 *)(gEventTimer + 0x130));
                     diff = (f32)angleDeltaDeg(*(f64 *)(arg0 + 0x3C0), (f64)angle);
                     if ((diff < 60.0f) && (diff > -60.0f)) {
-                        func_8003AF70(arg0, otherData, angle);
+                        applyVehicleContactImpulse(arg0, otherData, angle);
                     } else {
                         if ((diff > 60.0f) & (diff < 180.0f)) {
                             resolveCarCollision(arg0, otherData, angle);

@@ -48,7 +48,7 @@ extern u8 L_801B50F4[];
 void queueDrawRecord(s32, s16, s16, s32, s32);
 s32 pollEventConfirm(s32, s16 *);
 u16 func_801B7044(u8 *, s32);
-s32 func_800017B4(u16, u16);
+s32 addEventTimerRange(u16, u16);
 
 /* Per-frame update for the event record save prompt: draws the labels, polls for confirm, writes the record on yes, and moves to the next state. */
 void updateEventRecordSave(void) {
@@ -68,7 +68,7 @@ void updateEventRecordSave(void) {
         saveRec->id = gEventPlayerRecordId[eventIdx];
         saveRec->sum = func_801B7044(saveRec->data, eventIdx);
         saveRec->sum += saveRec->id;
-        func_800017B4(0x5000, 0x5FFF);
+        addEventTimerRange(0x5000, 0x5FFF);
         if (D_801CB420 != 0) {
             saveSub->offset = 0;
             saveSub->size = 0x300;

@@ -5,7 +5,7 @@ extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 extern u16 gEventTimerStep;
 void func_801BF638(u16, s32);
@@ -23,5 +23,5 @@ void func_801BF59C(void) {
         gEventTimer->unk0 = func_801BF21C;
     }
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

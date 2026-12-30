@@ -53,7 +53,7 @@ typedef struct Owner {
 } Owner;
 
 extern Owner *gEventTimer;
-extern TrackConfig *D_80162750;
+extern TrackConfig *eventTrackObjects;
 extern InitialConfig *gTrackPath;
 extern Entry gTimerPathEntries[];
 extern f64 D_800AB258;
@@ -72,8 +72,8 @@ void advanceTimerTraversal(void);
     entry->from = 0xFFFF;
     entry->to = gTrackPath->to;
     entry->active = 0;
-    entry->data = D_80162750->data;
-    entry->length = D_80162750->length;
+    entry->data = eventTrackObjects->data;
+    entry->length = eventTrackObjects->length;
     gEventTimer->x = gTrackPath->x;
     gEventTimer->y = gTrackPath->y;
     entry->type = 0x40;

@@ -1,5 +1,5 @@
 extern u8 *gEventTimer;
-extern u8 D_801CB428[];
+extern u8 gEventRecordAvailable[];
 void navigateMenuCursor(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
 void handleEventRecordConfirm(void);
@@ -12,7 +12,7 @@ void updateEventRecordMenu(void) {
     navigateMenuCursor((s16 *)(gEventTimer + 0x14A), 3, p[3]);
     res = pollEventMenuInput(*(u16 *)(p + 2));
     if (res > 0) {
-        if (D_801CB428[*(s16 *)(gEventTimer + 0x14A)] == 0) {
+        if (gEventRecordAvailable[*(s16 *)(gEventTimer + 0x14A)] == 0) {
             *(s16 *)(gEventTimer + 0x14E) = 0;
             *(void **)gEventTimer = handleEventRecordConfirm;
         }

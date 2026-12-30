@@ -1,7 +1,7 @@
 extern void * gEventTimer;
-extern s16 D_801CB100;
+extern s16 gEventTimerRowOffset;
 void beginEventTimerSlide(void);
-void func_801A4134(void);
+void updateEventStartPrompt(void);
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
@@ -17,7 +17,7 @@ void func_801A4070(void) {
 
     M2C_FIELD(gEventTimer, s16 *, 0x160) = 0;
     eventTimerRegisterHandlers();
-    D_801CB100 = 0;
+    gEventTimerRowOffset = 0;
     eventTimerAdd(beginEventTimerSlide, 0x4080, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x152) = 0x111;
     M2C_FIELD(gEventTimer, s8 *, 0x151) = 1;
@@ -25,6 +25,6 @@ void func_801A4070(void) {
     M2C_FIELD(temp_v0, f64 *, 0x140) = (f64) (M2C_FIELD(temp_v0, f64 *, 0x140) + 288.0);
     M2C_FIELD(gEventTimer, f64 *, 0x148) = 16.0;
     M2C_FIELD(gEventTimer, s16 *, 0x15E) = -0xE;
-    M2C_FIELD(gEventTimer, s32 *, 0) = func_801A4134;
+    M2C_FIELD(gEventTimer, s32 *, 0) = updateEventStartPrompt;
     startEventTimerEntryWait();
 }

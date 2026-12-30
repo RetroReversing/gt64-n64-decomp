@@ -9,43 +9,29 @@ extern void func_800409CC(void);
 
 void func_80040844(void) {
     u8 *sp34;
-    s32 temp_a0;
-    s32 var_v0;
-    u16 var_v1;
-    u8 temp_a1;
-    u8 temp_v0;
+    u16 slot;
+    u8 mask;
+    u8 count;
     u8 *temp_a2;
     u8 *temp_t0;
-    u8 *temp_t3;
-    u8 *temp_t6;
 
-    temp_t6 = *(u8 **)(gEventTimer + 0xC);
+    gTimerTarget = *(u8 **)(gEventTimer + 0xC);
     sp34 = gEventTimer + 0x120;
-    gTimerTarget = temp_t6;
-    temp_a2 = temp_t6 + 0x120;
-    temp_a1 = *(u8 *)(temp_a2 + 0x66);
-    var_v1 = 0;
-    var_v0 = 0;
-loop_1:
-    temp_a0 = 1 << var_v0;
-    if (temp_a1 & temp_a0) {
-        *(u8 *)(temp_a2 + 0x66) = (u8)(temp_a1 ^ temp_a0);
-    }
- else {
-        var_v0 = (var_v1 + 1) & 0xFFFF;
-        var_v1 = var_v0;
-        if (var_v0 < 8) {
-            goto loop_1;
+    temp_a2 = gTimerTarget + 0x120;
+    mask = *(u8 *)(temp_a2 + 0x66);
+    for (slot = 0; slot < 8; slot++) {
+        if (mask & (1 << slot)) {
+            *(u8 *)(temp_a2 + 0x66) = mask ^ (1 << slot);
+            break;
         }
     }
-    if ((var_v0 == 4) || (temp_v0 = *(u8 *)(temp_a2 + 0x6C), ((s32)temp_v0 < 3) == 0)) {
+    if ((slot == 4) || ((count = *(u8 *)(temp_a2 + 0x6C)) >= 3)) {
         *(void (**)(void))gEventTimer = eventTimerFree;
         return;
     }
-    *(u8 *)(temp_a2 + 0x6C) = (u8)(temp_v0 + 1);
-    temp_t3 = *(u8 **)(*(u8 **)(gEventTimer + 0xC) + 0xC);
-    gTimerTarget = temp_t3;
-    temp_t0 = (u8 *)getActorSlot(*(s16 *)(temp_t3 + 0x22)) + (var_v1 * 0x18);
+    *(u8 *)(temp_a2 + 0x6C) = count + 1;
+    gTimerTarget = *(u8 **)(*(u8 **)(gEventTimer + 0xC) + 0xC);
+    temp_t0 = (u8 *)getActorSlot(*(s16 *)(gTimerTarget + 0x22)) + (slot * 0x18);
     *(f64 *)(gEventTimer + 0x40) = *(f64 *)(temp_t0 + 0x2D8);
     *(f64 *)(gEventTimer + 0x48) = *(f64 *)(temp_t0 + 0x2E0);
     *(f64 *)(gEventTimer + 0x50) = *(f64 *)(temp_t0 + 0x2E8);

@@ -10,13 +10,13 @@ extern void *gTimerTarget;
 extern s32 D_800E8830;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
-extern s16 D_8015FC36;
+extern s16 gRaceFinishLatch;
 extern s32 D_8015FC44[];
 extern s32 carTimes[];
 extern s16 D_8015FC66[];
-extern s16 D_8015FD1E;
-extern s16 D_8015FD20;
-extern u32 D_8015FD24;
+extern s16 gBestLapSlot;
+extern s16 gBestLapOwner;
+extern u32 gBestLapTime;
 extern s16 gLeaderLap;
 extern void *gTrackPath;
 extern u8 gTimerPathEntries[];
@@ -52,12 +52,12 @@ void func_8001CFC8(void) {
             ((s32 *)FLD(GS, void *, 0x148))[n] = FLD(GS, s32, 0x130);
             q = FLD(GS, s32, 0x130) / 10;
             FLD(GS, s32, 0x130) -= q * 10;
-            if ((u32)q < D_8015FD24) {
-                D_8015FD1E = n;
-                D_8015FD24 = q;
-                D_8015FD20 = FLD(PS, s16, 0x74);
+            if ((u32)q < gBestLapTime) {
+                gBestLapSlot = n;
+                gBestLapTime = q;
+                gBestLapOwner = FLD(PS, s16, 0x74);
             }
-            if (D_8015FC36 != 0) {
+            if (gRaceFinishLatch != 0) {
                 sp28 = 1;
             }
             updateEventCarMotion(n, SLOT(FLD(GS, u16, 0x22)));
@@ -92,7 +92,7 @@ void func_8001CFC8(void) {
         FLD(FLD(PS, void *, 0xC), u8, 0x121) |= q;
         upd1 = gTimerCompletedMask;
         gTimerCompletedMask = upd1 & ~q;
-        D_8015FC36 = -1;
+        gRaceFinishLatch = -1;
         FLD(FLD(PS, void *, 0xC), u16, 0x124) += 1;
         D_8015FC66[FLD(GS, u16, 0x22)] = FLD(GS, s16, 0x162) - 1;
         FLD(GS, void *, 0) = func_8001D47C;

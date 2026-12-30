@@ -3,14 +3,14 @@ typedef struct MenuState {
 } MenuState;
 
 extern MenuState *gEventTimer;
-extern u8 D_801CB428[4];
+extern u8 gEventRecordAvailable[4];
 extern u32 gEventRecordTable[192];
 extern s16 D_801CB420;
 void setupEventTimerHandlers(void);
 
 void func_801B3588(void) {
-    u8 *limit = D_801CB428 + 4;
-    u8 *status = D_801CB428;
+    u8 *limit = gEventRecordAvailable + 4;
+    u8 *status = gEventRecordAvailable;
     u32 *words;
     s32 i;
     s32 enabled = 1;

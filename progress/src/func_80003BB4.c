@@ -6,12 +6,12 @@ extern int func_80003D18;
 extern int func_80005AD4;
 
 void func_8000BFE8(void);
-void func_800017B4(int, int);
+void addEventTimerRange(int, int);
 
 void func_80003BB4(void) {
     if (eventTimerSlideStep == 2) {
         func_8000BFE8();
-        func_800017B4(0x4000, 0x4FFF);
+        addEventTimerRange(0x4000, 0x4FFF);
         if (gEventType != 6) {
             *gEventTimer = &func_80003D18;
         } else {

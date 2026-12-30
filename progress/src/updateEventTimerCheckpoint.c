@@ -33,7 +33,7 @@ M2C_UNK eventTimerRecordSplit();                            /* extern */
 M2C_UNK eventTimerLoadAssetSet(M2C_UNK);                     /* extern */
 s16 sfxStart(s16, s16, s16);   /* extern */
 M2C_UNK resetSfxState();                            /* extern */
-s16 func_800434D8(s16);       /* extern */
+s16 sfxReleaseVoice(s16);       /* extern */
 s32 setRumbleMode(u16, s16);                /* extern */
 extern u16 gTextLanguage;
 extern u8 D_80093850[];
@@ -42,7 +42,7 @@ extern void *gTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern u16 D_8015FD72;
-extern s32 eventTimerRecordTimes[];
+extern s32 gEventRecordTimes[];
 extern u32 D_80160440;
 void func_80016114(void);
 void drawFinishScreen(void);
@@ -57,7 +57,7 @@ typedef struct { unsigned char pad_0[28]; int field_1C; unsigned char pad_20[2];
     gTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
     slot = eventTimerFindSlot();
     if (slot >= 0) {
-eventTimerRecordTimes[slot] = (s32) ((__repair_record_gEventTimer*)gEventTimer)->field_130 / 10;
+gEventRecordTimes[slot] = (s32) ((__repair_record_gEventTimer*)gEventTimer)->field_130 / 10;
         slot += ((__repair_record_gEventTimer*)gEventTimer)->field_150 * 3;
         eventTimerSetSplit(slot, (s32) ((__repair_record_gEventTimer*)gEventTimer)->field_134 / 10);
     }
@@ -82,7 +82,7 @@ eventTimerRecordTimes[slot] = (s32) ((__repair_record_gEventTimer*)gEventTimer)-
         ((__repair_record_gEventTimer*)gEventTimer)->field_16C = 0x40;
         ((__repair_record_gEventTimer*)gEventTimer)->field_168 = 64.0f;
         finishSlot = ((__repair_record_gEventTimer*)gEventTimer)->field_22 - 1;
-        func_800434D8(finishSlot);
+        sfxReleaseVoice(finishSlot);
         setRumbleMode(1, finishSlot);
         eventTimerResetRaceState();
         resetSfxState();

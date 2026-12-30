@@ -22,7 +22,7 @@ extern HudState *gEventTimer;
 extern HudSelection *gTimerTarget;
 
 void eventTimerUpdateSprite(u8);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 void func_801AE16C(void) {
     SampleTable table;
@@ -33,5 +33,5 @@ void func_801AE16C(void) {
     index = gTimerTarget->selection - eventMenuCursors[gTimerTarget->group];
     gEventTimer->result = (f64)(u32)table.entries[index];
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }

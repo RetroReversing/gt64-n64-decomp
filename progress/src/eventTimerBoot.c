@@ -14,7 +14,7 @@ extern u8 D_F0500[];
 extern s32 gPadCount;
 extern void (**gEventTimer)(void);
 extern u8 D_800AA3B4[];
-extern u16 D_800E8870;
+extern u16 gEepromRevOn;
 extern u16 D_800E8880;
 extern s16 D_800E8884;
 extern u8 D_800E88B0[];
@@ -57,6 +57,6 @@ void eventTimerBoot(void) {
             *gEventTimer = func_8000311C;
         }
     }
-    debugPrintf(D_800AA3B4, D_800E8870);
+    debugPrintf(D_800AA3B4, gEepromRevOn);
 }
 

@@ -9,7 +9,7 @@ u8 *dmaLevelSegments(u8 *, s32);
 s32 loadEventSegment(s32);
 void func_80008FBC(void);
 void setEventTimerState(s32, s32);
-void func_800018A8(void);
+void eventTimerHoldTick(void);
 void func_800058D4(void);
 
 extern u8 D_F0500[], D_129700[], D_801A2520[];
@@ -49,7 +49,7 @@ extern u16 D_800E8868, D_800E8872;
     D_80114538 = 0;
     D_800DB244 = 1;
     D_800E8837 = 1;
-    setEventTimerState((s32)func_800018A8, (s32)func_800058D4);
+    setEventTimerState((s32)eventTimerHoldTick, (s32)func_800058D4);
     gEventTimer->timer = 0x10;
 }
 

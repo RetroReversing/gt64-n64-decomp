@@ -11,7 +11,7 @@ void func_80027DE0(void *);
 extern f32 D_800AB1C8;
 extern void *gEventTimer;
 extern u8 D_80162670[];
-extern u8 *D_80162750;
+extern u8 *eventTrackObjects;
 extern u8 *gTrackPath;
 
 s32 func_800276E4(void *);
@@ -24,13 +24,13 @@ s32 func_800276E4(void *);
     func_80026DEC(entry, M2C_FIELD(entry, u16 *, 0xC));
     advanced = func_800276E4(entry);
     if (advanced > 0) {
-        if (M2C_FIELD(entry, u16 *, 0xC) == (M2C_FIELD(D_80162750, u8 **, 0xC)[playerIdx] + 1)) {
+        if (M2C_FIELD(entry, u16 *, 0xC) == (M2C_FIELD(eventTrackObjects, u8 **, 0xC)[playerIdx] + 1)) {
             D_80162670[M2C_FIELD(entry, u16 *, 0xA)] &= ~(1u << playerIdx);
             M2C_FIELD(entry, u16 *, 0xA) = 0xFFFF;
             M2C_FIELD(entry, u16 *, 0xC) = 0;
             M2C_FIELD(entry, u8 *, 1) = 0;
-            M2C_FIELD(entry, void **, 0x10) = ((void **)(D_80162750 + 0x18))[playerIdx];
-            M2C_FIELD(entry, u16 *, 0xE) = M2C_FIELD(D_80162750, u16 *, 0x5A);
+            M2C_FIELD(entry, void **, 0x10) = ((void **)(eventTrackObjects + 0x18))[playerIdx];
+            M2C_FIELD(entry, u16 *, 0xE) = M2C_FIELD(eventTrackObjects, u16 *, 0x5A);
             return 1;
         }
         D_80162670[M2C_FIELD(entry, u16 *, 0xA)] &= ~(1u << playerIdx);

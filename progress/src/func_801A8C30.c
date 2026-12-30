@@ -3,7 +3,7 @@ typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; u8 pad10[0x30]; f6
 extern S0 *gEventTimer;
 extern S1 *gTimerTarget;
 void eventTimerUpdateSprite(s32);
-void func_8000BFFC(void);
+void insertEventTimerDrawEntry(void);
 
 void func_801A8C30(void) {
     gTimerTarget = gEventTimer->unkC;
@@ -11,5 +11,5 @@ void func_801A8C30(void) {
     gEventTimer->unk82 = gTimerTarget->unk82;
     gEventTimer->unk85 = gTimerTarget->unk85;
     eventTimerUpdateSprite(1);
-    func_8000BFFC();
+    insertEventTimerDrawEntry();
 }
