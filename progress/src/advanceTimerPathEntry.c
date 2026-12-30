@@ -8,7 +8,7 @@ typedef s32 M2C_UNK;
 
 void steerEventTrackActor(void **, s32);
 void updateCarPathProgress(void *);
-extern f32 D_800AB1C8;
+extern f32 kTimerPathProgressResetF32;
 extern void *gEventTimer;
 extern u8 gEventPathPlayerBits[];
 extern u8 *eventTrackObjects;
@@ -40,7 +40,7 @@ s32 steerEventTimerCarToWaypoint(void *);
             M2C_FIELD(entry, u8 *, 0) |= 0x10;
             M2C_FIELD(entry, f32 *, 0x68) = 4.0f;
 
-            M2C_FIELD(entry, f32 *, 0x70) = D_800AB1C8;
+            M2C_FIELD(entry, f32 *, 0x70) = kTimerPathProgressResetF32;
             M2C_FIELD(entry, u8 *, 0x2) = 16;
         }
     }

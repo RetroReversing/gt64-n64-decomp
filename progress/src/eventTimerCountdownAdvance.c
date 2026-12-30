@@ -2,7 +2,7 @@ void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void tickEventTimerFreeDelay(void);
 
-extern f32 D_800AADE0;
+extern f32 kEventTimerFallbackSpeed;
 extern u16 gEventTimerStep;
 extern void *gEventTimer;
 extern void *eventTimerTarget;
@@ -14,7 +14,7 @@ extern void *eventTimerTarget;
         if ((f64) *(f32 *)((s8 *)eventTimerTarget + 0x124) == 1.0) {
             *(f32 *)((s8 *)gEventTimer + 0x6C) = 8.0f;
         } else {
-            *(f32 *)((s8 *)gEventTimer + 0x6C) = D_800AADE0;
+            *(f32 *)((s8 *)gEventTimer + 0x6C) = kEventTimerFallbackSpeed;
         }
         *(s32 *)((s8 *)gEventTimer + 0x1C) = 0x1E;
         *(void **)gEventTimer = (void *) tickEventTimerFreeDelay;

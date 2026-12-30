@@ -8,7 +8,7 @@ void updateEventActor(void);
 extern u8 *gEventTimer;
 extern char gEventMachineSettings[];
 extern char gEventTimerSettings[];
-extern void *D_801608E4;
+extern void *gEventTimerRoot;
 extern char sMachine2EventTimerLabel[];
 
 /* Sets up the event view machine's timer: writes its label, queues setupEventViewControl with a sort key from the timer, copies the 22-byte settings block, starts the actor setup, then hands the timer to updateEventActor. */ /* Sets up the event view machine's timer: writes its label, queues setupEventViewControl with a sort key from the timer, copies the 26-byte settings block, starts the actor setup, then hands the timer to updateEventActor. */ void initEventViewMachine(void)
@@ -17,7 +17,7 @@ extern char sMachine2EventTimerLabel[];
     sprintf(gEventTimer + 0x26, sMachine2EventTimerLabel);
     eventTimerAdd(&setupEventViewControl, (*(s32 *)(gEventTimer + 0x10) & 0xF) + 0x10E0, 1);
     *(Blk *)gEventTimerSettings = *(Blk *)gEventMachineSettings;
-    D_801608E4 = gEventTimer;
+    gEventTimerRoot = gEventTimer;
     initEventTimerRaceGroup();
     initTimerPathEntry(1);
     *(void **)gEventTimer = (void *)updateEventActor;

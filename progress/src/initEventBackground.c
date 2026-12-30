@@ -43,7 +43,7 @@ extern BackgroundState *gEventTimer;
 extern BackgroundChild *eventTimerTarget;
 extern u16 gRankLookupResult;
 extern BackgroundImage *eventBackgroundImageTable[];
-extern const char D_800AAB70[];
+extern const char sEventBackgroundName[];
 
 int sprintf(char *, const char *, ...);
 void setupEventBackgroundWithRefresh(void);
@@ -53,7 +53,7 @@ void eventTimerSyncDisplay(void);
     s32 index;
     BackgroundSettings *settings;
 
-    sprintf(gEventTimer->name, D_800AAB70);
+    sprintf(gEventTimer->name, sEventBackgroundName);
     eventTimerTarget = gEventTimer->child;
     gEventTimer->index = eventTimerTarget->index;
     gEventTimer->x = 0.0;

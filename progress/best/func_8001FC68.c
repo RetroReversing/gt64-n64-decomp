@@ -43,8 +43,8 @@ extern const s16 *eventTimerModeTables[];
 extern const s8 *eventTimerEventTables[];
 extern s8 eventRoundCounter;
 extern u16 eventTimerRouteIndex;
-extern f64 D_800AAD78;
-extern f64 D_800AAD80;
+extern f64 kCamHeadingOffset90;
+extern f64 kEventCameraDegrees360Double;
 
 void *eventTimerAdd(SceneCallback, u32, s32);
 void startEventTimerLabelPhase(void);
@@ -85,7 +85,7 @@ void func_8001FC68(void) {
             gEventTimer->update = refreshEventTimerCameraView;
         }
         view = buildCameraOutput(config);
-        gEventTimer->heading = (f32)((f64)view->heading + D_800AAD78);
+        gEventTimer->heading = (f32)((f64)view->heading + kCamHeadingOffset90);
         gEventTimer->elevation = (f32)(360.0 - (f64)view->elevation);
     } else {
         updateEventTimerCameraTrack(eventTimerTarget);

@@ -24,9 +24,9 @@ f32 cosRadians(f32); /* matched callee */
 void *buildCameraOutput(void *);                        /* extern */
 void queueTextDraw(const char *, s32, s32, u16, s16); /* extern */
 M2C_UNK updateTrackNeighbors(s32, s16);                    /* extern */
-extern f64 D_800AAC18;
-extern f64 D_800AAC20;
-extern f64 D_800AAC28;
+extern f64 kAngleWrap360;
+extern f64 kPiForFinishCamRadians;
+extern f64 kFinishCameraOffsetPos90;
 extern void *gEventTimer;
 extern void *eventTimerTarget;
 
@@ -93,10 +93,10 @@ typedef struct {
     cameraState = (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m120);
     if ((((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16E) >= 0) {
         angleDeg = (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m164) + (((Rec_func_80015DB8_temp_t7 *) eventTimerTarget)->m64);
-        if (D_800AAC18 <= (f64) angleDeg) {
-            angleDeg = (f32) ((f64) angleDeg - D_800AAC18);
+        if (kAngleWrap360 <= (f64) angleDeg) {
+            angleDeg = (f32) ((f64) angleDeg - kAngleWrap360);
         }
-        angleDeg = (f32) ((f64) (angleDeg / 180.0f) * D_800AAC20);
+        angleDeg = (f32) ((f64) (angleDeg / 180.0f) * kPiForFinishCamRadians);
         sinWave = sinRadians(angleDeg);
         (((Rec_func_80015DB8_temp_s0 *) cameraState)->m8) = (((Rec_func_80015DB8_D_800DB5D4 *) eventTimerTarget)->m40) - (f64)((f32)(((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m16C) * sinWave);
 
@@ -116,7 +116,7 @@ typedef struct {
     updateTrackNeighbors(nearestPoint, (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m15C));
     (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m15C) = (s16) nearestPoint;
     cameraOutput = buildCameraOutput(cameraState);
-    (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m64) = (f32) ((f64) M2C_FIELD(cameraOutput, f32 *, 0xF0) + D_800AAC28);
+    (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m64) = (f32) ((f64) M2C_FIELD(cameraOutput, f32 *, 0xF0) + kFinishCameraOffsetPos90);
     trackEntry = findTargetTrackEntry();
     (((Rec_func_80015DB8_D_800DB5D4 *) eventTimerTarget)->m108) = trackEntry;
     (((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m1C) = (s32) ((u32)(((Rec_func_80015DB8_D_800DB5D0 *) gEventTimer)->m1C) - 0x14DU);

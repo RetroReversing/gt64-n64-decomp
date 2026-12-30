@@ -8,7 +8,7 @@ typedef s32 M2C_UNK;
 f32 getNearbyActorSlotValue(s32, void *);
 s32 findNearbyEventTimer(void *);
 void steerActorAlongTrack(void *, void *);
-extern f64 D_800AB0E0;
+extern f64 kSlotSpeedClampFactorF64;
 extern void *gEventTimer;
 
 /* Per-frame update of one event timer slot: counts down, fetches the next value, and eases its speed toward the target. */ void updateEventTimerSlot(void *slot) {
@@ -49,7 +49,7 @@ block_10:
                     sample = getNearbyActorSlotValue(M2C_FIELD(slot, s32 *, 0x80), slot);
                     if (sample != 0.0f) {
                         speed = M2C_FIELD(slot, f32 *, 0x70);
-                        clampedSpeed = (f32) ((f64) speed * D_800AB0E0);
+                        clampedSpeed = (f32) ((f64) speed * kSlotSpeedClampFactorF64);
                         if (sample < speed) {
                             if (sample < M2C_FIELD(slot, f32 *, 0x54)) {
                                 if (sample < clampedSpeed) {

@@ -3,8 +3,8 @@
 void queueTextDraw(s8 *, s32, s32, s16, s16);
 void queueDrawRecord(s32, s32, s32, u16, s16);
 s32 sprintf(char *, const char *, ...);
-extern const char D_800AA9D8[];
-extern const char D_800AA9DC[];
+extern const char sEventLapNumFormat2Digit[];
+extern const char sLapTotalFormatEventStatus[];
 extern u16 gTextLanguage;
 typedef struct {
     s32 image;
@@ -28,9 +28,9 @@ extern s16 gLeaderLap;
     if (lapNum <= 0) {
         lapNum = 1;
     }
-    sprintf(text, D_800AA9D8, lapNum);
+    sprintf(text, sEventLapNumFormat2Digit, lapNum);
     queueTextDraw((s8 *)text, 0x20, 0xCC, 7, 3);
-    sprintf(text, D_800AA9DC, gRaceLapCount);
+    sprintf(text, sLapTotalFormatEventStatus, gRaceLapCount);
     queueTextDraw((s8 *)text, 0x30, 0xCC, 7, 6);
     if (hudOptionFlags & 0x20) {
         queueTextDraw((s8 *)gEventTimerLabels[117][gTextLanguage].image, gEventTimerLabels[117][gTextLanguage].x, gEventTimerLabels[117][gTextLanguage].y - 2, 5, 9);

@@ -30,13 +30,13 @@ typedef struct GameState {
 
 f32 cosRadians(f32);
 extern f32 eventPhaseScaleTable[];
-extern f64 D_800AB130;
-extern f64 D_800AB138;
-extern f64 D_800AB140;
+extern f64 kPathSegmentDecayF64;
+extern f64 kPiRadiansConvF64;
+extern f64 kCarSpeedBleedStepF64;
 extern f64 D_800AB148;
-extern f64 D_800AB150;
-extern f64 D_800AB158;
-extern f64 D_800AB160;
+extern f64 kCarCounterCapF64;
+extern f64 kCarCounterStepF64;
+extern f64 kCarSpeedDecayMulF64;
 extern f64 D_800AB168;
 extern GameState *gEventTimer;
 extern s16 gRaceStage;
@@ -96,13 +96,13 @@ extern s16 gEventTransitionFlag;
             loopCount = 4;
             while (remainingDist > 50.0) {
                 remainingDist -= 50.0;
-                accel *= D_800AB130;
+                accel *= kPathSegmentDecayF64;
                 if (--loopCount <= 0) {
                     remainingDist *= stepScale;
                     break;
                 }
             }
-            car->unk54 += cosRadians((remainingDist / 180.0f) * D_800AB138) * accel * (car->unk7C * 10.0 + 1.0);
+            car->unk54 += cosRadians((remainingDist / 180.0f) * kPiRadiansConvF64) * accel * (car->unk7C * 10.0 + 1.0);
         } else if (car->unk18 > 0) {
             car->unk18 -= 0x14D;
             if (car->unk18 < 0) {
@@ -110,7 +110,7 @@ extern s16 gEventTransitionFlag;
             }
         }
         if (progressLimit < car->unk54) {
-            car->unk54 -= D_800AB140;
+            car->unk54 -= kCarSpeedBleedStepF64;
         }
     }
 
@@ -120,10 +120,10 @@ extern s16 gEventTransitionFlag;
         car->unk54 -= (f32)(0.024200000000000003 * pendingTicks);
     }
     if ((gEventTimer->unk119) & 8) {
-        if (car->unk18 < D_800AB150) {
-            car->unk18 = car->unk18 + D_800AB158;
+        if (car->unk18 < kCarCounterCapF64) {
+            car->unk18 = car->unk18 + kCarCounterStepF64;
         }
-        car->unk54 *= D_800AB160;
+        car->unk54 *= kCarSpeedDecayMulF64;
         if (car->unk54 <= 33.84615384615385) {
             car->unk18 = 0;
         }

@@ -14,15 +14,15 @@ void sfxStop(s32, s32);
 f32 sinRadians(f32);
 f32 cosRadians(f32);
 
-extern f64 D_800AB3C0;
-extern f64 D_800AB3C8;
-extern f64 D_800AB3D0;
-extern f64 D_800AB3D8;
-extern f64 D_800AB3E0;
-extern f64 D_800AB3E8;
-extern f64 D_800AB3F0;
-extern f64 D_800AB3F8;
-extern f64 D_800AB400;
+extern f64 kSteerInputClampLimitF64;
+extern f64 kSteerTurnGain;
+extern f64 kFlaggedTurnScaleF64;
+extern f64 kSteerYawSmallLimitF64;
+extern f64 kYawCurveInputScaleF64;
+extern f64 kSteerAnglePiF64;
+extern f64 kYawBoostStrengthF64;
+extern f64 kSteerYawLargeGainF64;
+extern f64 kCounterSteerSineDivisorF64;
 extern f64 D_800AB408;
 extern f64 D_800AB410;
 extern f64 D_800AB418;
@@ -128,7 +128,7 @@ void func_8002E574(u8 *arg0) {
     sp5C = arg0 + 0xB0;
     ratio = (0.0f == f) ? 0.0 : (FLD(sp60, f64, 0x18) / (f64)f);
 
-    val = clampToBound((f64)ratio * FLD(arg0, f64, 0x198) + (f64)FLD(arg0, f32, 0x3CC), D_800AB3C0);
+    val = clampToBound((f64)ratio * FLD(arg0, f64, 0x198) + (f64)FLD(arg0, f32, 0x3CC), kSteerInputClampLimitF64);
     clamped = val;
     absVal = (val < 0.0) ? -val : val;
     if (sp118 < absVal) {
@@ -139,25 +139,25 @@ void func_8002E574(u8 *arg0) {
         }
     }
 
-    turn = clamped * D_800AB3C8;
+    turn = clamped * kSteerTurnGain;
     if (FLD(gEventTimer, s32, 0x170) & 0x200) {
-        turn *= D_800AB3D0;
+        turn *= kFlaggedTurnScaleF64;
     }
 
     tmp = FLD(arg0, f64, 0x158);
-    if ((tmp < 0.0 ? -tmp : tmp) <= D_800AB3D8) {
+    if ((tmp < 0.0 ? -tmp : tmp) <= kSteerYawSmallLimitF64) {
         absYaw = (tmp < 0.0) ? -tmp : tmp;
-        c = 1.0f - cosRadians((f32)((f64)((f32)(absYaw * D_800AB3E0) / 180.0f) * D_800AB3E8));
-        turn *= (f64)(f32)((f64)(f32)((f64)c * D_800AB3F0) + 1.0);
+        c = 1.0f - cosRadians((f32)((f64)((f32)(absYaw * kYawCurveInputScaleF64) / 180.0f) * kSteerAnglePiF64));
+        turn *= (f64)(f32)((f64)(f32)((f64)c * kYawBoostStrengthF64) + 1.0);
     } else {
-        turn *= D_800AB3F8;
+        turn *= kSteerYawLargeGainF64;
     }
 
     if ((turn < 0.0 ? -turn : turn) <= 30.0) {
         if ((turn < 0.0) && (spF0_1 > 0.0f)) {
             turnScaled = (f64)spF0_1 * 30.0;
             absTurn = (turnScaled < 0.0) ? -turnScaled : turnScaled;
-            turn -= turn * (f64)sinRadians((f32)((absTurn / D_800AB400) * D_800AB408));
+            turn -= turn * (f64)sinRadians((f32)((absTurn / kCounterSteerSineDivisorF64) * D_800AB408));
         } else if ((0.0 < turn) && (spF0_1 < 0.0f)) {
             turnScaled = (f64)spF0_1 * 30.0;
             absTurn = (turnScaled < 0.0) ? -turnScaled : turnScaled;

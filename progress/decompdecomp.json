@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798654725.199342,
- "revision": 3846,
+ "saved_at": 1798657954.748559,
+ "revision": 3866,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -13380,8 +13380,7 @@
     "-non_shared",
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
-   ],
-   "timeout": 20
+   ]
   }
  },
  "instructions": "",
@@ -13966,7 +13965,8 @@
   "main": {
    "vram": 2147484752,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/boot/main.c"
   },
   "bootThreadEntry": {
    "vram": 2147484840,
@@ -14886,7 +14886,8 @@
   "func_800083F8": {
    "vram": 2147517432,
    "matched_by": "manual-c2c0ca5907c74f0e",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_800083F8.c"
   },
   "initInputSystem": {
    "vram": 2147517696,
@@ -15075,8 +15076,8 @@
   },
   "func_8000C8F0": {
    "vram": 2147535088,
-   "best_score": 85,
-   "best_by": "manual-ddff7ab1f0644058"
+   "best_score": 65,
+   "best_by": "manual-bb9df13ed2284710"
   },
   "buildEventTextGfxTask": {
    "vram": 2147535516,
@@ -15775,8 +15776,8 @@
   },
   "eventTimerFindSlot": {
    "vram": 2147566660,
-   "best_score": 535,
-   "best_by": "manual-81c98312dffc488f"
+   "matched_by": "manual-3c34b2dffb2d4f7d",
+   "readable": false
   },
   "updateLapCounter": {
    "vram": 2147566884,
@@ -17355,8 +17356,9 @@
   },
   "func_8002C7B4": {
    "vram": 2147665844,
-   "best_score": 485,
-   "best_by": "manual-11b56c6fba564694"
+   "matched_by": "manual-eb9f0f7b13dd4a50",
+   "readable": false,
+   "build": "src/main/func_8002C7B4.c"
   },
   "beginEventTimerSelection": {
    "vram": 2147666224,
@@ -18270,8 +18272,8 @@
   },
   "func_8003B930": {
    "vram": 2147727664,
-   "best_score": 25,
-   "best_by": "manual-9431724dd2c74984"
+   "matched_by": "manual-5e254043b45549f0",
+   "readable": false
   },
   "updateObjectQuad": {
    "vram": 2147728684,
@@ -18540,8 +18542,8 @@
   },
   "func_8003FC80": {
    "vram": 2147744896,
-   "best_score": 30,
-   "best_by": "manual-608726bfc6164a55"
+   "matched_by": "manual-2c89843d086b4a72",
+   "readable": false
   },
   "func_8003FD5C": {
    "vram": 2147745116,
@@ -18651,7 +18653,8 @@
   "func_80041FA4": {
    "vram": 2147753892,
    "matched_by": "manual-7119e7dab3464617",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_80041FA4.c"
   },
   "dmaRomToRam": {
    "vram": 2147754264,
@@ -18871,7 +18874,8 @@
   "func_80044910": {
    "vram": 2147764496,
    "matched_by": "manual-98711ef95bfc4286",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_80044910.c"
   },
   "audioParseByteParam": {
    "vram": 2147764556,
@@ -19201,7 +19205,8 @@
   "exp2Approx": {
    "vram": 2147773936,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/math/exp2Approx.c"
   },
   "relocateSampleBank": {
    "vram": 2147774328,
@@ -19211,7 +19216,8 @@
   "musRandomRange": {
    "vram": 2147774664,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/musRandomRange.c"
   },
   "resetAudioVoiceState": {
    "vram": 2147774920,
@@ -19261,7 +19267,8 @@
   "initAudioDmaList": {
    "vram": 2147778244,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/initAudioDmaList.c"
   },
   "audioDmaReclaimBuffers": {
    "vram": 2147778300,
@@ -19291,7 +19298,8 @@
   "osCreateMesgQueue": {
    "vram": 2147780320,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/thread/osCreateMesgQueue.c"
   },
   "debugPrintfStub": {
    "vram": 2147781024,
@@ -19361,7 +19369,8 @@
   "proutSprintf": {
    "vram": 2147781936,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libc/proutSprintf.c"
   },
   "sprintf": {
    "vram": 2147781972,
@@ -19401,7 +19410,8 @@
   "__osPfsReleasePages": {
    "vram": 2147785344,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/__osPfsReleasePages.c"
   },
   "__osBlockSum": {
    "vram": 2147785912,
@@ -19411,17 +19421,20 @@
   "__osClearPage": {
    "vram": 2147788376,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/__osClearPage.c"
   },
   "__osPfsGetNextPage": {
    "vram": 2147788576,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/__osPfsGetNextPage.c"
   },
   "osPfsReadWriteFile": {
    "vram": 2147788828,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/osPfsReadWriteFile.c"
   },
   "pfsLoadPackHeader": {
    "vram": 2147789856,
@@ -19431,12 +19444,14 @@
   "osMotorStop": {
    "vram": 2147790464,
    "matched_by": "manual-c17ea974ae914dce",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/osMotorStop.c"
   },
   "osMotorStart": {
    "vram": 2147790824,
    "matched_by": "manual-1dc9b0da49f242c9",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/osMotorStart.c"
   },
   "_MakeMotorData": {
    "vram": 2147791188,
@@ -19446,7 +19461,8 @@
   "osMotorInit": {
    "vram": 2147791568,
    "matched_by": "claude-haiku-179",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/osMotorInit.c"
   },
   "startDevMgrThread": {
    "vram": 2147792032,
@@ -19456,7 +19472,8 @@
   "func_8004B630": {
    "vram": 2147792432,
    "matched_by": "manual-fbe256e8f10b4f2d",
-   "readable": false
+   "readable": false,
+   "build": "src/main/func_8004B630.c"
   },
   "osViSetYScale": {
    "vram": 2147792896,
@@ -19486,27 +19503,32 @@
   "osSpTaskYield": {
    "vram": 2147793744,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/sp/osSpTaskYield.c"
   },
   "osSpTaskYielded": {
    "vram": 2147793776,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/sp/osSpTaskYielded.c"
   },
   "_VirtualToPhysicalTask": {
    "vram": 2147793904,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/sp/_VirtualToPhysicalTask.c"
   },
   "osSpTaskStartGo": {
    "vram": 2147794588,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/sp/osSpTaskStartGo.c"
   },
   "osViSwapBuffer": {
    "vram": 2147794656,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/vi/osViSwapBuffer.c"
   },
   "osViGetNextFramebuffer": {
    "vram": 2147794736,
@@ -19521,17 +19543,20 @@
   "osContStartReadData": {
    "vram": 2147794864,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/cont/osContStartReadData.c"
   },
   "__osPackReadData": {
    "vram": 2147795228,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/cont/__osPackReadData.c"
   },
   "osContInit": {
    "vram": 2147795472,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/cont/osContInit.c"
   },
   "osContGetInitData": {
    "vram": 2147795976,
@@ -19546,7 +19571,8 @@
   "guScaleF": {
    "vram": 2147796880,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/math/guScaleF.c"
   },
   "mtxSetScale": {
    "vram": 2147796964,
@@ -19556,12 +19582,14 @@
   "osVirtualToPhysical": {
    "vram": 2147797040,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/thread/osVirtualToPhysical.c"
   },
   "guTranslateF": {
    "vram": 2147797168,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/math/guTranslateF.c"
   },
   "guTranslate": {
    "vram": 2147797240,
@@ -19621,27 +19649,32 @@
   "memcpy": {
    "vram": 2147799904,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libc/memcpy.c"
   },
   "strlen": {
    "vram": 2147799948,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libc/strlen.c"
   },
   "strchr": {
    "vram": 2147799988,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libc/strchr.c"
   },
   "emitSpriteRenderState": {
    "vram": 2147800064,
    "matched_by": "manual-cc46b4514d6e4dd7",
-   "readable": true
+   "readable": true,
+   "build": "src/display/emitSpriteRenderState.c"
   },
   "spResetRenderState": {
    "vram": 2147809520,
    "matched_by": "claude-haiku-178",
-   "readable": true
+   "readable": true,
+   "build": "src/timer/display/spResetRenderState.c"
   },
   "setScreenViewport": {
    "vram": 2147809820,
@@ -19706,12 +19739,14 @@
   "osPfsInitPak": {
    "vram": 2147811728,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/osPfsInitPak.c"
   },
   "alHeapInit": {
    "vram": 2147812352,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alHeapInit.c"
   },
   "alHeapDBAlloc": {
    "vram": 2147812416,
@@ -19721,7 +19756,8 @@
   "alSynAddPlayer": {
    "vram": 2147812512,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alSynAddPlayer.c"
   },
   "alSynAllocVoice": {
    "vram": 2147812824,
@@ -19761,32 +19797,38 @@
   "osAiSetFrequency": {
    "vram": 2147814032,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/vi/osAiSetFrequency.c"
   },
   "alUnlink": {
    "vram": 2147814384,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alUnlink.c"
   },
   "alLink": {
    "vram": 2147814432,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alLink.c"
   },
   "alClose": {
    "vram": 2147814468,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alClose.c"
   },
   "alInit": {
    "vram": 2147814524,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alInit.c"
   },
   "aiSetNextBuffer": {
    "vram": 2147814576,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/ai/aiSetNextBuffer.c"
   },
   "aiReadLength": {
    "vram": 2147814752,
@@ -19811,7 +19853,8 @@
   "_collectPVoices": {
    "vram": 2147814920,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/_collectPVoices.c"
   },
   "pushAlGlobalsListNode": {
    "vram": 2147815016,
@@ -19841,17 +19884,20 @@
   "osSiRawReadIo": {
    "vram": 2147816576,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/si/osSiRawReadIo.c"
   },
   "osSiRawWriteIo": {
    "vram": 2147816656,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/si/osSiRawWriteIo.c"
   },
   "osPiRawReadIo": {
    "vram": 2147819280,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pi/osPiRawReadIo.c"
   },
   "__osDequeueThread": {
    "vram": 2147819440,
@@ -19861,12 +19907,14 @@
   "osCartRomInit": {
    "vram": 2147819504,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pi/osCartRomInit.c"
   },
   "initCartRomHandle": {
    "vram": 2147819744,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pi/initCartRomHandle.c"
   },
   "__osPiCreateAccessQueue": {
    "vram": 2147820000,
@@ -19891,12 +19939,14 @@
   "osSetThreadPri": {
    "vram": 2147820224,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/thread/osSetThreadPri.c"
   },
   "osPiRawStartDma": {
    "vram": 2147820448,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pi/osPiRawStartDma.c"
   },
   "osEPiRawStartDma": {
    "vram": 2147820672,
@@ -19931,7 +19981,8 @@
   "__osPackEepWriteData": {
    "vram": 2147827252,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/eeprom/__osPackEepWriteData.c"
   },
   "__osEepStatus": {
    "vram": 2147827520,
@@ -19961,7 +20012,8 @@
   "__osPackEepReadData": {
    "vram": 2147829076,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/__osPackEepReadData.c"
   },
   "__osSumcalc": {
    "vram": 2147829344,
@@ -19986,17 +20038,20 @@
   "__osPackRamReadData": {
    "vram": 2147833308,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/__osPackRamReadData.c"
   },
   "__osPackRamWriteData": {
    "vram": 2147834196,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/__osPackRamWriteData.c"
   },
   "__osPfsRequestData": {
    "vram": 2147834992,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/__osPfsRequestData.c"
   },
   "__osContGetInitData": {
    "vram": 2147835244,
@@ -20006,7 +20061,8 @@
   "__osSiRawStartDma": {
    "vram": 2147835456,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/si/__osSiRawStartDma.c"
   },
   "__osContAddressCrc": {
    "vram": 2147835632,
@@ -20046,12 +20102,14 @@
   "setRspPcIfHalted": {
    "vram": 2147838064,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/sp/setRspPcIfHalted.c"
   },
   "__osSpRawStartDma": {
    "vram": 2147838128,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/sp/__osSpRawStartDma.c"
   },
   "spIsBusy": {
    "vram": 2147838272,
@@ -20061,22 +20119,26 @@
   "guMtxF2L": {
    "vram": 2147838320,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/math/guMtxF2L.c"
   },
   "guMtxIdentF": {
    "vram": 2147838576,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/math/guMtxIdentF.c"
   },
   "guMtxIdent": {
    "vram": 2147838712,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/math/guMtxIdent.c"
   },
   "guMtxL2F": {
    "vram": 2147838760,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/math/guMtxL2F.c"
   },
   "guNormalize": {
    "vram": 2147839136,
@@ -20101,12 +20163,14 @@
   "osPiGetCmdQueue": {
    "vram": 2147840160,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pi/osPiGetCmdQueue.c"
   },
   "__osPfsGetStatus": {
    "vram": 2147840208,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pfs/__osPfsGetStatus.c"
   },
   "alClearWord": {
    "vram": 2147843136,
@@ -20121,32 +20185,38 @@
   "alSaveNew": {
    "vram": 2147843200,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alSaveNew.c"
   },
   "alMainBusNew": {
    "vram": 2147843268,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alMainBusNew.c"
   },
   "alAuxBusNew": {
    "vram": 2147843352,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alAuxBusNew.c"
   },
   "alResampleNew": {
    "vram": 2147843436,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alResampleNew.c"
   },
   "alLoadNew": {
    "vram": 2147843572,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alLoadNew.c"
   },
   "alEnvmixerNew": {
    "vram": 2147843740,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alEnvmixerNew.c"
   },
   "func_80057F40": {
    "vram": 2147843904,
@@ -20171,7 +20241,8 @@
   "emitLoadFilterCmds": {
    "vram": 2147847056,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/emitLoadFilterCmds.c"
   },
   "alResampleParam": {
    "vram": 2147848544,
@@ -20181,17 +20252,20 @@
   "_ldexpf": {
    "vram": 2147849312,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/math/_ldexpf.c"
   },
   "_frexpf": {
    "vram": 2147849352,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/math/_frexpf.c"
   },
   "envMixerCalcRate": {
    "vram": 2147849812,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/envMixerCalcRate.c"
   },
   "envmixerPullFilter": {
    "vram": 2147850276,
@@ -20226,37 +20300,44 @@
   "leoSendAsicCommand": {
    "vram": 2147854692,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/leo/leoSendAsicCommand.c"
   },
   "__osLeoResume": {
    "vram": 2147854924,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/leo/__osLeoResume.c"
   },
   "osDestroyThread": {
    "vram": 2147855168,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/thread/osDestroyThread.c"
   },
   "__osResetGlobalIntMask": {
    "vram": 2147855424,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/thread/__osResetGlobalIntMask.c"
   },
   "osPiRawWriteIo": {
    "vram": 2147855520,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pi/osPiRawWriteIo.c"
   },
   "readPiWord": {
    "vram": 2147855600,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/pi/readPiWord.c"
   },
   "__osSetGlobalIntMask": {
    "vram": 2147855680,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/libultra/thread/__osSetGlobalIntMask.c"
   },
   "osYieldThread": {
    "vram": 2147855760,
@@ -20301,7 +20382,8 @@
   "alCopy": {
    "vram": 2147862464,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/audio/alCopy.c"
   },
   "lldiv": {
    "vram": 2147862592,
@@ -22640,8 +22722,8 @@
   },
   "func_801B6CFC": {
    "vram": 2149281020,
-   "best_score": 790,
-   "best_by": "manual-3bd398c8d2de4a66"
+   "best_score": 375,
+   "best_by": "manual-73175276683d4cc9"
   },
   "loadEventRecordData": {
    "vram": 2149281516,
@@ -46330,6 +46412,186 @@
    "kind": "string"
   },
   {
+   "name": "sHudLapFormat_Lang0",
+   "address": 2148182368,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sLapCountFormatSlashLeft",
+   "address": 2148182376,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sHudLapFormat_Lang1",
+   "address": 2148182384,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sRaceLapTotalFormat",
+   "address": 2148182392,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sHudPrefixLFormat2Digit",
+   "address": 2148182400,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sLapTotalFormatCase2",
+   "address": 2148182408,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sRankLabelFormat",
+   "address": 2148182416,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "sRankOutOfTwoTextTick",
+   "address": 2148182420,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "sLapMarkerGlyphTick",
+   "address": 2148182424,
+   "size": 2,
+   "kind": "string"
+  },
+  {
+   "name": "sRaceLapCurrentFormat_Lang0",
+   "address": 2148182428,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sHudLapTotalFormatTick_Lang0",
+   "address": 2148182436,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sLapCurrentFormatLang1",
+   "address": 2148182444,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sHudLapTotalFormatTick_Lang1",
+   "address": 2148182452,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sRaceLapCurrentFormat_Lang2",
+   "address": 2148182460,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sLapTotalFormatLang2",
+   "address": 2148182468,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sRaceLapNumberFormat",
+   "address": 2148182476,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "sLapTotalFormatHud",
+   "address": 2148182480,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sEventLapNumFormat2Digit",
+   "address": 2148182488,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "sLapTotalFormatEventStatus",
+   "address": 2148182492,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sAiControllerNameFormat",
+   "address": 2148182500,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "sRepControlLabel",
+   "address": 2148182516,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "sDemoViewControlLabel",
+   "address": 2148182528,
+   "size": 18,
+   "kind": "string"
+  },
+  {
+   "name": "sFixedCameraLabel",
+   "address": 2148182548,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "sConPaneViewName",
+   "address": 2148182564,
+   "size": 8,
+   "kind": "string"
+  },
+  {
+   "name": "sRevMeterLabel",
+   "address": 2148182572,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "sGearPosiLabel",
+   "address": 2148182584,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "sSpeedPanelLabel",
+   "address": 2148182596,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "sSpeedCount1Label",
+   "address": 2148182608,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "sSpeedCnt2Label",
+   "address": 2148182620,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "sSpeedCnt3Label",
+   "address": 2148182632,
+   "size": 11,
+   "kind": "string"
+  },
+  {
    "name": "gTimeFormat",
    "address": 2148182704,
    "size": 14,
@@ -46339,6 +46601,24 @@
    "name": "gBlankTimeText",
    "address": 2148182720,
    "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "sEnemyMarkLabel",
+   "address": 2148182732,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "sEventMapMarkText",
+   "address": 2148182744,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sMapLabel",
+   "address": 2148182756,
+   "size": 4,
    "kind": "string"
   },
   {
@@ -46366,15 +46646,1227 @@
    "kind": "string"
   },
   {
+   "name": "sLapSignBoardLabel",
+   "address": 2148182788,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "sLapsToGoFormat",
+   "address": 2148182804,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "sSplitSlot0LabelFmt",
+   "address": 2148182844,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sSplitTimeEmptyText",
+   "address": 2148182852,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "sSplitSlot1LabelFmt",
+   "address": 2148182864,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sCarNaviLabel",
+   "address": 2148182872,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sEventTimerNaviSignName",
+   "address": 2148182884,
+   "size": 10,
+   "kind": "string"
+  },
+  {
+   "name": "sEventBackgroundName",
+   "address": 2148182896,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "sDemoBackgroundLabel",
+   "address": 2148182908,
+   "size": 11,
+   "kind": "string"
+  },
+  {
+   "name": "sEventThatsCaption",
+   "address": 2148182920,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "kRacerProgressSentinel",
+   "address": 2148182928,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "sEventCameraOffset",
+   "address": 2148183016,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCameraOffsetPos90",
+   "address": 2148183024,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "sEventCameraLimitF64",
+   "address": 2148183032,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kFullCircleDegrees",
+   "address": 2148183040,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPiDouble",
+   "address": 2148183048,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTimerCameraLookHeightOffset",
+   "address": 2148183056,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kAngleWrap360",
+   "address": 2148183064,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPiForFinishCamRadians",
+   "address": 2148183072,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kFinishCameraOffsetPos90",
+   "address": 2148183080,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "kEventTimerSpeedScale",
    "address": 2148183088,
    "size": 8,
    "kind": "data"
   },
   {
+   "name": "sEventCameraOrbitFactor",
+   "address": 2148183096,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kHalfTurnDegreesDouble",
+   "address": 2148183104,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventPiDouble",
+   "address": 2148183112,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCameraOrbitStepB",
+   "address": 2148183120,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitSwingSettleThreshold",
+   "address": 2148183128,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitAngleWrap360",
+   "address": 2148183136,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventPiDoubleCopy",
+   "address": 2148183144,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitEyeHeightBase",
+   "address": 2148183152,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitLookHeightOffset",
+   "address": 2148183160,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTimerDefaultSpeedScale",
+   "address": 2148183168,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitHalfTurnDegrees",
+   "address": 2148183184,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitPiDouble",
+   "address": 2148183192,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitHeightDecayStep",
+   "address": 2148183200,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitSettleThresholdDouble",
+   "address": 2148183208,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitHalfTurnDegreesCopy",
+   "address": 2148183216,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitRadianPi",
+   "address": 2148183224,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitHeightDecayStepCopy",
+   "address": 2148183232,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitSettleAngleLimit",
+   "address": 2148183240,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitFullTurnDegrees",
+   "address": 2148183248,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitAngleWrap360Copy",
+   "address": 2148183256,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitEyeHeightBaseCopy",
+   "address": 2148183272,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitLookHeightOffsetCopy",
+   "address": 2148183280,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kOrbitPiDoubleCopy",
+   "address": 2148183288,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPiDoubleFuncDB58",
+   "address": 2148183296,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPiDoubleRodataCopy",
+   "address": 2148183320,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kCameraTrackHeightOffset",
+   "address": 2148183328,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCameraNinetyDouble",
+   "address": 2148183336,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCamYawOffset",
+   "address": 2148183368,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTimerYawBias",
+   "address": 2148183408,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kCamHeadingOffset90",
+   "address": 2148183416,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCameraDegrees360Double",
+   "address": 2148183424,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kCamHeadingOffsetRefresh90",
+   "address": 2148183432,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCameraFullTurnDegrees",
+   "address": 2148183440,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerDisplayScaleNum",
+   "address": 2148183448,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventAngleDivisor10000",
+   "address": 2148183456,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSpeedCountStartX",
+   "address": 2148183464,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerSpeedCnt2PanelY",
+   "address": 2148183472,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gMillisPerMinute",
    "address": 2148183488,
    "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTimerSpriteWorldScale",
+   "address": 2148183496,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTimerScreenScale500",
+   "address": 2148183504,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTimerHalfTurnDouble",
+   "address": 2148183512,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTimerFallbackSpeed",
+   "address": 2148183520,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTimerHeadingOffset90",
+   "address": 2148183528,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTrackCheckpointHalfTurnDouble",
+   "address": 2148183536,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTrackHeadingFullTurn",
+   "address": 2148183544,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTimerFullTurnDouble360",
+   "address": 2148183552,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTrackCheckpointNearZoneLimit",
+   "address": 2148183560,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventHeightPiDouble",
+   "address": 2148183568,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "sEventTimerReadoutFormat",
+   "address": 2148183584,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "kEventTimerClockFormat",
+   "address": 2148183596,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sFuelGasLevelFormat",
+   "address": 2148183608,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "sLevelLabelFormat",
+   "address": 2148183624,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "sFuelLevelFormat",
+   "address": 2148183636,
+   "size": 17,
+   "kind": "string"
+  },
+  {
+   "name": "sEnemyCarLabelFormat",
+   "address": 2148183656,
+   "size": 15,
+   "kind": "string"
+  },
+  {
+   "name": "sDemoCarLabel",
+   "address": 2148183672,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "kDemoCarTimerLabel",
+   "address": 2148183684,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sEndDemoCarLabel",
+   "address": 2148183696,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "kEventCarMotionThresholdLap24",
+   "address": 2148183712,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCarMotionLimitLap24",
+   "address": 2148183716,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCarMotionThresholdDefault",
+   "address": 2148183720,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCarMotionLimitDefault",
+   "address": 2148183724,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kEventNearbyCarDistSqLimit",
+   "address": 2148183728,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyCarHalfTurnDouble",
+   "address": 2148183744,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kFullCircleDegreesF64",
+   "address": 2148183752,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNegativeHalfTurnDegrees",
+   "address": 2148183760,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyCarFullTurnDouble",
+   "address": 2148183768,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyCarHalfTurnDoubleB",
+   "address": 2148183776,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kFullCircleDegreesF64Dup",
+   "address": 2148183784,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNegativeHalfTurnDegreesAlt",
+   "address": 2148183792,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kFullCircleDegreesF64C",
+   "address": 2148183800,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kQuarterTurnDegreesF64",
+   "address": 2148183808,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNegativeQuarterTurnDegrees",
+   "address": 2148183816,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPiF64",
+   "address": 2148183824,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyCarClosePerpDistSq",
+   "address": 2148183832,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyCarDistanceLimitF64",
+   "address": 2148183840,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyCarSqLimit2500F64",
+   "address": 2148183848,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyActorSqDistOffsetF64",
+   "address": 2148183856,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kHalfTurnDegreesWrapHigh",
+   "address": 2148183864,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kHeadingFullTurnDegreesF64",
+   "address": 2148183872,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNegHalfTurnDegreesWrapLow",
+   "address": 2148183880,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kHeadingFullTurnDegreesWrapUpF64",
+   "address": 2148183888,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kHalfTurnDegreesAngDiffHigh",
+   "address": 2148183896,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kAngleDiffFullTurnF64",
+   "address": 2148183904,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNegHalfTurnDegreesDiffLowF64",
+   "address": 2148183912,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kAngleDiffFullTurnUpF64",
+   "address": 2148183920,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kHeadingConeHalfAngleF64",
+   "address": 2148183928,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kHeadingConeNegHalfAngleF64",
+   "address": 2148183936,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPiRadiansCopyF64",
+   "address": 2148183944,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyActorPerpSqLimitF64",
+   "address": 2148183952,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyActorPerpSqLimitPosSideF64",
+   "address": 2148183960,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyActorPerpSqLimitNegF64",
+   "address": 2148183968,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyActorPerpSqLimit2500F64",
+   "address": 2148183976,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNearbyActorPerpSqLimitZeroHeadingF64",
+   "address": 2148183984,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTrackSteerAngleStepF64",
+   "address": 2148184000,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSteerTrack1Field7CF32",
+   "address": 2148184008,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSteerTrackTimerField7CF32",
+   "address": 2148184032,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kFullTurnDegreesF64",
+   "address": 2148184056,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kHalfTurnDegreesEventF64",
+   "address": 2148184064,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kFullTurnDegreesAltF64",
+   "address": 2148184072,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTrackCaptureHeadingF64",
+   "address": 2148184080,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNegFortyFiveDegreesF64",
+   "address": 2148184088,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNegHalfTurnDegreesEventF64",
+   "address": 2148184096,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kFullTurnDegreesEventF64",
+   "address": 2148184104,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kHalfTurnDegreesAltF64",
+   "address": 2148184112,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gQuarterTurnDegreesF64",
+   "address": 2148184136,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNegNinetyDegreesF64",
+   "address": 2148184144,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTurnInUnk70F32",
+   "address": 2148184152,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kTurnAroundInitialUnk68F32",
+   "address": 2148184156,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gFullCircleDegreesAltF64",
+   "address": 2148184160,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kHalfTurnDegreesAlt2F64",
+   "address": 2148184168,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTurnRateCoeffF64",
+   "address": 2148184192,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gPiF64",
+   "address": 2148184200,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gFullCircleDegreesAlt2F64",
+   "address": 2148184208,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gSteerTurnConstsF64",
+   "address": 2148184216,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gFullCircleDegreesAlt3F64",
+   "address": 2148184240,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gHalfTurnDegreesAlt3F64",
+   "address": 2148184248,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kNegHalfTurnDegreesF64",
+   "address": 2148184256,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kCornerLimitNumeratorF64",
+   "address": 2148184264,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTurnLimitScaleF64",
+   "address": 2148184272,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSlotSpeedClampFactorF64",
+   "address": 2148184288,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kFullCircleDegreesAlt4F64",
+   "address": 2148184304,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPiLiteralF64",
+   "address": 2148184312,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPiCopyF64",
+   "address": 2148184320,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kWaypointArriveDistSqF64",
+   "address": 2148184328,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kAngleBiasEpsilonF64",
+   "address": 2148184336,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSteerAngleBiasF64",
+   "address": 2148184344,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPiDegToRadF64",
+   "address": 2148184352,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kWaypointSpeedScaleF64",
+   "address": 2148184360,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPathSegmentDecayF64",
+   "address": 2148184368,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPiRadiansConvF64",
+   "address": 2148184376,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kCarSpeedBleedStepF64",
+   "address": 2148184384,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kCarCounterCapF64",
+   "address": 2148184400,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kCarCounterStepF64",
+   "address": 2148184408,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kCarSpeedDecayMulF64",
+   "address": 2148184416,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTimerLateralScaleF64",
+   "address": 2148184432,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gEventSpeedScale",
+   "address": 2148184456,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCarMotionStepF64",
+   "address": 2148184464,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCarMotionRiseF64",
+   "address": 2148184472,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCarFactorThresholdF64",
+   "address": 2148184480,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventCarLowFactorCutoffF64",
+   "address": 2148184488,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSeparateObjectPiF64",
+   "address": 2148184512,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTimerPathProgressResetF32",
+   "address": 2148184520,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTrackProgressLimitF64",
+   "address": 2148184528,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTrackProgressStepF64",
+   "address": 2148184536,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventPathSpeedThresholdF64",
+   "address": 2148184544,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventPathSpeedAccelF64",
+   "address": 2148184552,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kPathRacerStartSpeedF32",
+   "address": 2148184560,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventDelayRandomStepF64",
+   "address": 2148184568,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventPathProgressFloorF64",
+   "address": 2148184576,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventPathSpeed54StepF64",
+   "address": 2148184584,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventTimerPathRateScaleF64",
+   "address": 2148184592,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventPathRateScaleF64",
+   "address": 2148184600,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventPathStartThresholdF32",
+   "address": 2148184608,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventEntryRateMinF64",
+   "address": 2148184616,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventRateRampStepF64",
+   "address": 2148184624,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventEntryMinRateF64",
+   "address": 2148184632,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventEntryMinRateF32",
+   "address": 2148184640,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventEntryMaxRateF64",
+   "address": 2148184648,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventEntryRateMaxF32",
+   "address": 2148184656,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kStartPathRateScaleF64",
+   "address": 2148184664,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventPathRateMulF64",
+   "address": 2148184672,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventPathEntryThresholdF32",
+   "address": 2148184680,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTimerEntryRateMinF64",
+   "address": 2148184688,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTimerRateRampStepF64",
+   "address": 2148184696,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTimerMinRateF64",
+   "address": 2148184704,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTimerEntryRateMinF32",
+   "address": 2148184712,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTimerMaxRateF64",
+   "address": 2148184720,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTimerMaxRateResetF64",
+   "address": 2148184728,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kEventPathNumerator90F64",
+   "address": 2148184736,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kTimerPathNumerator90F64",
+   "address": 2148184784,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kEventRollScaleF64",
+   "address": 2148184792,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kDemoCarPathInitScale",
+   "address": 2148184800,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kDemoCarPathStepF32",
+   "address": 2148184804,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kDemoCarInitRateF32",
+   "address": 2148184808,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kDemoCarPathRefDistanceF32",
+   "address": 2148184812,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kDemoCarPathNumerator90F64",
+   "address": 2148184816,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kDemoCarSlot2PathScaleF32",
+   "address": 2148184824,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kDemoCarPathLengthF32",
+   "address": 2148184828,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kDemoCarSlot2StartScaleF32",
+   "address": 2148184832,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kDemoCarSlot2InitRateF32",
+   "address": 2148184836,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kEndDemoCarStartScaleF32",
+   "address": 2148184848,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kEndDemoCarPathLengthF32",
+   "address": 2148184852,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kEndDemoCarPathNumerator90F64",
+   "address": 2148184856,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -46402,8 +47894,80 @@
    "kind": "data"
   },
   {
+   "name": "kTargetSpeedTuningBaseF64",
+   "address": 2148184896,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kHalfTurnDegreesF64",
+   "address": 2148184904,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kBoostCurvePiF64",
+   "address": 2148184912,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kBoostCosineAmplitudeF64",
+   "address": 2148184920,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kBoostSpeedFactorSixthF64",
+   "address": 2148184928,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kBoostZeroThresholdF64",
+   "address": 2148184936,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "kTiltCorrectionLimitDegF64",
+   "address": 2148184944,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTiltCorrectionPiF64",
+   "address": 2148184952,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kTiltCorrectionNegativeGainF64",
+   "address": 2148184968,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kRampAngleLimitDegF64",
+   "address": 2148184976,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kRampAngleLimitDeg",
+   "address": 2148184984,
+   "size": 8,
+   "kind": "data"
+  },
+  {
    "name": "gRampOverflowSlope",
    "address": 2148184992,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kCosineRampPiF64",
+   "address": 2148185000,
    "size": 8,
    "kind": "data"
   },
@@ -46416,6 +47980,60 @@
   {
    "name": "gRampGain",
    "address": 2148185016,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSteerInputClampLimitF64",
+   "address": 2148185024,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSteerTurnGain",
+   "address": 2148185032,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kFlaggedTurnScaleF64",
+   "address": 2148185040,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSteerYawSmallLimitF64",
+   "address": 2148185048,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kYawCurveInputScaleF64",
+   "address": 2148185056,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSteerAnglePiF64",
+   "address": 2148185064,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kYawBoostStrengthF64",
+   "address": 2148185072,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kSteerYawLargeGainF64",
+   "address": 2148185080,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "kCounterSteerSineDivisorF64",
+   "address": 2148185088,
    "size": 8,
    "kind": "data"
   },
@@ -47797,6 +49415,12 @@
    "name": "gEventTimers",
    "address": 2148927712,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventTimerRoot",
+   "address": 2148927716,
+   "size": 28,
    "kind": "bss"
   },
   {
@@ -53479,23 +55103,23 @@
   },
   {
    "address": 2148080744,
-   "type": "SpawnPoint *[4]",
-   "source": "agent"
+   "type": "SpawnPoint *[]",
+   "source": "match"
   },
   {
    "address": 2148080856,
-   "type": "SpawnPoint *[4]",
-   "source": "agent"
+   "type": "SpawnPoint *[]",
+   "source": "match"
   },
   {
    "address": 2148081064,
-   "type": "void *[4]",
-   "source": "agent"
+   "type": "SpawnPoint *[]",
+   "source": "match"
   },
   {
    "address": 2148082424,
-   "type": "SpawnPoint *[2]",
-   "source": "agent"
+   "type": "SpawnPoint *[]",
+   "source": "match"
   },
   {
    "address": 2148082432,
@@ -53769,7 +55393,7 @@
   },
   {
    "address": 2148087680,
-   "type": "u8[]",
+   "type": "const u8[]",
    "source": "match"
   },
   {
@@ -53899,18 +55523,18 @@
   },
   {
    "address": 2148093464,
-   "type": "s32[6]",
-   "source": "agent"
+   "type": "const s32[]",
+   "source": "match"
   },
   {
    "address": 2148093488,
-   "type": "u8[8]",
-   "source": "agent"
+   "type": "const u8[]",
+   "source": "match"
   },
   {
    "address": 2148093496,
-   "type": "u8[6][4]",
-   "source": "agent"
+   "type": "const s32[]",
+   "source": "match"
   },
   {
    "address": 2148094488,
@@ -54774,48 +56398,333 @@
   },
   {
    "address": 2148182012,
-   "type": "const char[]",
-   "source": "match"
+   "type": "const char[14]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182028,
+   "type": "const char[12]",
+   "source": "agent"
   },
   {
    "address": 2148182040,
-   "type": "const char[]",
-   "source": "match"
+   "type": "const char[12]",
+   "source": "agent"
   },
   {
    "address": 2148182052,
-   "type": "const char[]",
-   "source": "match"
+   "type": "const char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182064,
+   "type": "char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182076,
+   "type": "char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182088,
+   "type": "char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182100,
+   "type": "char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182108,
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182116,
+   "type": "char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182124,
+   "type": "char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182136,
+   "type": "char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182148,
+   "type": "const char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182168,
+   "type": "const char[7]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182176,
+   "type": "char[7]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182184,
+   "type": "const char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182196,
+   "type": "const char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182208,
+   "type": "const char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182220,
+   "type": "const char[4]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182228,
+   "type": "const char[4]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182232,
+   "type": "const char[4]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182236,
+   "type": "const char[4]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182240,
+   "type": "const char[4]",
+   "source": "agent"
   },
   {
    "address": 2148182244,
-   "type": "char[]",
-   "source": "match"
+   "type": "const char[19]",
+   "source": "agent"
   },
   {
    "address": 2148182264,
-   "type": "char[]",
-   "source": "match"
+   "type": "char[13]",
+   "source": "agent"
   },
   {
    "address": 2148182280,
-   "type": "char[]",
-   "source": "match"
+   "type": "const char[16]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182296,
+   "type": "const char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182308,
+   "type": "const char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182320,
+   "type": "const char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182332,
+   "type": "char[3]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182336,
+   "type": "const char[3]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182340,
+   "type": "const char[2]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182344,
+   "type": "char[4]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182348,
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182356,
+   "type": "const char[3]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182360,
+   "type": "const char[3]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182368,
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182376,
+   "type": "char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182384,
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182392,
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182400,
+   "type": "char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182408,
+   "type": "char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182416,
+   "type": "const char[3]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182420,
+   "type": "const char[3]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182424,
+   "type": "const char[2]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182428,
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182436,
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182444,
+   "type": "char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182452,
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182460,
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182468,
+   "type": "char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182476,
+   "type": "char[4]",
+   "source": "agent"
   },
   {
    "address": 2148182480,
-   "type": "char[]",
-   "source": "match"
+   "type": "const char[6]",
+   "source": "agent"
   },
   {
    "address": 2148182488,
-   "type": "const char[]",
-   "source": "match"
+   "type": "const char[4]",
+   "source": "agent"
   },
   {
    "address": 2148182492,
-   "type": "const char[]",
-   "source": "match"
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182500,
+   "type": "const char[16]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182516,
+   "type": "const char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182528,
+   "type": "char[18]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182548,
+   "type": "const char[13]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182564,
+   "type": "char[8]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182572,
+   "type": "const char[10]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182584,
+   "type": "const char[10]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182596,
+   "type": "const char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182608,
+   "type": "const char[11]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182620,
+   "type": "const char[11]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182632,
+   "type": "const char[11]",
+   "source": "agent"
   },
   {
    "address": 2148182704,
@@ -54828,9 +56737,19 @@
    "source": "match"
   },
   {
+   "address": 2148182732,
+   "type": "const char[11]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182744,
+   "type": "const char[9]",
+   "source": "agent"
+  },
+  {
    "address": 2148182756,
-   "type": "char[]",
-   "source": "match"
+   "type": "const char[4]",
+   "source": "agent"
   },
   {
    "address": 2148182760,
@@ -54853,54 +56772,104 @@
    "source": "match"
   },
   {
+   "address": 2148182788,
+   "type": "const char[14]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182804,
+   "type": "const char[14]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182844,
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182852,
+   "type": "const char[10]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182864,
+   "type": "const char[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182872,
+   "type": "const char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182884,
+   "type": "const char[10]",
+   "source": "agent"
+  },
+  {
    "address": 2148182896,
-   "type": "const char[]",
-   "source": "match"
+   "type": "const char[12]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182908,
+   "type": "const char[11]",
+   "source": "agent"
+  },
+  {
+   "address": 2148182920,
+   "type": "const char[7]",
+   "source": "agent"
   },
   {
    "address": 2148182928,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183016,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183024,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183032,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148183040,
+   "type": "f64",
+   "source": "agent"
   },
   {
    "address": 2148183048,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183056,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183064,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183072,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183080,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183088,
@@ -54910,97 +56879,187 @@
   {
    "address": 2148183096,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183104,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183112,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183120,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183128,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183136,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183144,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183152,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183160,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183168,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148183184,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183192,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183200,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183208,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183216,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183224,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183232,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183240,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183248,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183256,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183272,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183280,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183288,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183296,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183320,
+   "type": "f64",
+   "source": "agent"
   },
   {
    "address": 2148183328,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183336,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148183368,
+   "type": "f64",
+   "source": "agent"
   },
   {
    "address": 2148183408,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148183416,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183424,
+   "type": "f64",
+   "source": "agent"
   },
   {
    "address": 2148183432,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183440,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183448,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183456,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183464,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183472,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183488,
@@ -55008,209 +57067,469 @@
    "source": "match"
   },
   {
+   "address": 2148183496,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183504,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183512,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
    "address": 2148183520,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183528,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183536,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183544,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183552,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183560,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183568,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148183584,
+   "type": "const char[9]",
+   "source": "agent"
+  },
+  {
+   "address": 2148183596,
+   "type": "const char[9]",
+   "source": "agent"
   },
   {
    "address": 2148183608,
-   "type": "const char[]",
-   "source": "match"
+   "type": "const char[15]",
+   "source": "agent"
   },
   {
    "address": 2148183624,
-   "type": "const char[]",
-   "source": "match"
+   "type": "const char[12]",
+   "source": "agent"
   },
   {
    "address": 2148183636,
-   "type": "const char[]",
-   "source": "match"
+   "type": "const char[17]",
+   "source": "agent"
+  },
+  {
+   "address": 2148183656,
+   "type": "const char[15]",
+   "source": "agent"
+  },
+  {
+   "address": 2148183672,
+   "type": "const char[9]",
+   "source": "agent"
   },
   {
    "address": 2148183684,
-   "type": "const char[]",
-   "source": "match"
+   "type": "const char[9]",
+   "source": "agent"
   },
   {
    "address": 2148183696,
-   "type": "const char[]",
-   "source": "match"
+   "type": "const char[13]",
+   "source": "agent"
   },
   {
    "address": 2148183712,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183716,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183720,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183724,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148183728,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183744,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183752,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183760,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183768,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183776,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183784,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183792,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183800,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183808,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183816,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183824,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183832,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183840,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148183848,
+   "type": "f64",
+   "source": "agent"
   },
   {
    "address": 2148183856,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183864,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183872,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183880,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183888,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183896,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183904,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183912,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183920,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183928,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183936,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183944,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183952,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183960,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183968,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183976,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148183984,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148184000,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184008,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148184032,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148184056,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184064,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184072,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184080,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184088,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184096,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184104,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184112,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184136,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184144,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184152,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148184156,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148184160,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184168,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184192,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184200,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184208,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184216,
+   "type": "f64[3]",
+   "source": "agent"
+  },
+  {
+   "address": 2148184240,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184248,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184256,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184264,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184272,
+   "type": "f64",
+   "source": "agent"
   },
   {
    "address": 2148184288,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148184304,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184312,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184320,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184328,
+   "type": "f64",
+   "source": "agent"
   },
   {
    "address": 2148184336,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184344,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184352,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184360,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184368,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184376,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184384,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184392,
@@ -55220,17 +57539,17 @@
   {
    "address": 2148184400,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184408,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184416,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184424,
@@ -55240,187 +57559,247 @@
   {
    "address": 2148184432,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184456,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184464,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184472,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184480,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184488,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184512,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184520,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184528,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184536,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184544,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184552,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184560,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148184568,
+   "type": "f64",
+   "source": "agent"
   },
   {
    "address": 2148184576,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184584,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184592,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184600,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184608,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184616,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184624,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184632,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184640,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184648,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184656,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184664,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184672,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184680,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148184688,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184696,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184704,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184712,
+   "type": "f32",
+   "source": "agent"
+  },
+  {
+   "address": 2148184720,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184728,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184736,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184784,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148184792,
+   "type": "f64",
+   "source": "agent"
   },
   {
    "address": 2148184800,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184804,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184808,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184812,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184816,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184824,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184828,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184832,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184836,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148184848,
+   "type": "f32",
+   "source": "agent"
   },
   {
    "address": 2148184852,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148184856,
+   "type": "f64",
+   "source": "agent"
   },
   {
    "address": 2148184864,
@@ -55445,42 +57824,42 @@
   {
    "address": 2148184896,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184904,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184912,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184920,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184928,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184936,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184944,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184952,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184960,
@@ -55490,17 +57869,17 @@
   {
    "address": 2148184968,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184976,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184984,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148184992,
@@ -55510,7 +57889,7 @@
   {
    "address": 2148185000,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148185008,
@@ -55521,6 +57900,51 @@
    "address": 2148185016,
    "type": "f64",
    "source": "match"
+  },
+  {
+   "address": 2148185024,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148185032,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148185040,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148185048,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148185056,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148185064,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148185072,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148185080,
+   "type": "f64",
+   "source": "agent"
+  },
+  {
+   "address": 2148185088,
+   "type": "f64",
+   "source": "agent"
   },
   {
    "address": 2148185384,
@@ -56534,12 +58958,12 @@
   },
   {
    "address": 2148382160,
-   "type": "GameState *",
+   "type": "State *",
    "source": "match"
   },
   {
    "address": 2148382164,
-   "type": "MenuState *",
+   "type": "Inner *",
    "source": "match"
   },
   {
@@ -56705,7 +59129,7 @@
   {
    "address": 2148436078,
    "type": "u16",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2148436080,
@@ -57389,7 +59813,7 @@
   },
   {
    "address": 2148924536,
-   "type": "s16[8]",
+   "type": "s16[]",
    "source": "match"
   },
   {
@@ -57674,13 +60098,13 @@
   },
   {
    "address": 2148927712,
-   "type": "s32[8]",
+   "type": "u8 *[]",
    "source": "match"
   },
   {
    "address": 2148927716,
    "type": "DemoRoot *",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148927744,
@@ -57729,13 +60153,13 @@
   },
   {
    "address": 2148927768,
-   "type": "u16[2]",
-   "source": "agent"
+   "type": "u16 *",
+   "source": "match"
   },
   {
    "address": 2148927776,
-   "type": "u8[8][2]",
-   "source": "agent"
+   "type": "u8[][2]",
+   "source": "match"
   },
   {
    "address": 2148927792,
@@ -60300,6 +62724,1466 @@
    "polished": true
   },
   {
+   "address": 2148182012,
+   "description": "Read-only title string \"VIEW CONTROL2\" (13 chars plus NUL, 14 bytes). setupEventViewControl writes it with sprintf into the event timer's name field at gEventTimer+0x26. It is the second-view variant of sViewControlTitle (\"VIEW CONTROL\"). Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182028,
+   "description": "Read-only title string \"REP CONTROL\" (11 characters plus NUL). Used by eventTimerSetupRepControl as the heading of the replay-control screen. Fixed display text; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182040,
+   "description": "Read-only title string \"REP CONTROL\" (11 chars plus NUL, 12 bytes). initReplayControl passes it to sprintf to set gEventTimer->title for the replay-control event-timer entry. It is a byte-identical copy of sReplayControlTitle (0x800AA824) and sRepControlTitle (0x800AA80C), kept as separate copies by the ROM's data layout. Any of the three can be used for this text. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182052,
+   "description": "Read-only title string \"REP CONTROL\" (11 characters plus NUL), the replay-mode heading. eventTimerInitReplayControl copies it into gEventTimer->title with sprintf. Fixed display text; never changes at runtime. Identical text to sRepControlTitle (used by eventTimerSetupRepControl), so the two are duplicate copies of the same label from different code paths.",
+   "polished": true
+  },
+  {
+   "address": 2148182064,
+   "description": "Read-only printf format for one lap's split label when gTextLanguage == 0 (bytes \"^%-2d:%s\", 8 chars plus NUL). recordLapSplit fills it with sprintf: %-2d is the lap number (1-based) and %s is the formatted split time from formatRaceTime. The leading '^' is a font glyph code for the lap word. It is the split-time version of sLapLabelFormat_Lang0, which uses a blank time placeholder. Sibling formats for languages 1 and 2 are at 0x800AA83C and 0x800AA848. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182076,
+   "description": "Read-only printf format \"k%-2d:%s\" (8 characters plus NUL) for one lap's split label when gTextLanguage == 1. Arguments are the lap number (1-based, left-justified in 2 columns) and the formatted lap time string. Written into the event timer's label slot by recordLapSplit. Sibling of sLapSplitFormat_Lang0 (\"^%-2d:%s\", gTextLanguage == 0) and the language-2 variant (\"l%-2d:%s\"). Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182088,
+   "description": "Read-only printf format \"l%-2d:%s\" (8 characters plus NUL) for one lap's split label when gTextLanguage == 2. Fields: a language-2 marker glyph 'l', the lap number left-padded to 2 columns, a colon, then a string argument holding the split time. Used by recordLapSplit. Counterpart of sLapSplitFormat_Lang0 (\"^%-2d:%s\") and sFmtLapSplitLabel (\"k%-2d:%s\", language 1). Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182100,
+   "description": "Read-only printf format for the final total race time label when gTextLanguage == 0 (bytes \"_ :%s\", 5 chars plus NUL). recordLapSplit writes it into the slot after the last lap, with %s as the formatted total time. The leading '_' is a font glyph code for the total word. It has the same text as the language-1 copy at 0x800AA85C, and both are used for total time. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182108,
+   "description": "Read-only printf format \"_ :%s\" (5 characters plus NUL) for the final total race-time label written by recordLapSplit into the slot after the last lap, used when gTextLanguage == 1. The '_' glyph stands in for a lap number, so only the formatted total time shows. Byte-identical to sTotalTimeFormat_Lang0 at 0x800AA854 (the language-0 copy). Fixed text; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182116,
+   "description": "Read-only printf format \"j :%s\" (5 chars plus NUL, 6 bytes) for the final-lap total race time label when gTextLanguage == 2. recordLapSplit writes it into the slot after the last lap, with %s as the formatted total time. The leading 'j' is a font glyph code for the total word. Languages 0 and 1 use \"_ :%s\" (sTotalTimeFormat_Lang0 at 0x800AA854). Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182124,
+   "description": "Read-only printf format \"^%-2d:%s\" (8 characters plus NUL) for a language-0 lap split line on the event timer's live display. Same text as sLapSplitFormat_Lang0 but a separate copy, used by tickEventTimerLines. Fields: '^' marker glyph, lap number left-padded to 2 columns, colon, then the split time string. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182136,
+   "description": "Read-only printf format \"k%-2d:%s\" (8 characters plus NUL) for a language-1 lap split line on the event timer's live display, used by tickEventTimerLines. Fields: 'k' marker glyph, lap number left-padded to 2 columns, colon, then the split time string. Language-1 counterpart of sLapSplitTickerFormat_Lang0. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182148,
+   "description": "Read-only printf format \"l%-2d:%s\" (8 characters plus NUL) for one language-2 lap split line on the event-timer ticker, filled with the lap number and formatted split time by tickEventTimerLines. Same layout as sLapSplitFormat_Lang2 but used on the ticker display rather than the stored lap label. Counterpart of sLapSplitTickerFormat_Lang0 (\"^%-2d:%s\"). Fixed text; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182168,
+   "description": "Read-only printf format string \"k%-2d:\" (6 characters plus NUL terminator) used as the rank prefix of a race-time HUD row in language 1. hudUpdateRaceTimeRow passes the race position as the %d argument, writes the result into the scratch buffer at gEventTimer+0x138, then appends the formatted race time. Sibling formats: language 0 \"^%-2d:\" and language 2 \"l%-2d:\" (the language 2 one is sRaceRankFormat_Lang2). Fixed text, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182176,
+   "description": "Read-only printf format \"l%-2d:\" (6 characters plus NUL) for the rank prefix of a race-time HUD row when gTextLanguage == 2. The argument is the racer's rank, left-justified in 2 columns. hudUpdateRaceTimeRow formats it into the scratch text buffer at gEventTimer+0x138 before appending the time. Language 0 and 1 use \"^%-2d:\" and \"k%-2d:\". Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182184,
+   "description": "Read-only printf format string \"^%-2d:%s\" (8 characters plus NUL) for an event-timer row label when gTextLanguage == 0. The arguments are the 1-based row number (left-justified in 2 columns) and the formatted time string. eventTimerTickRow writes the result into the row label slot at gEventTimer+0x14C. Same text as sLapSplitFormat_Lang0 and sLapSplitTickerFormat_Lang0 (separate copies). Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182196,
+   "description": "Read-only printf format \"k%-2d:%s\" (8 characters plus NUL) used by eventTimerTickRow to write one event-timer row label for language 1: a 1-based row number left-justified in 2 columns, then the formatted time string. Language 0 and 2 use sibling formats \"^%-2d:%s\" and \"l%-2d:%s\". Never written at runtime; selected by gTextLanguage.",
+   "polished": true
+  },
+  {
+   "address": 2148182208,
+   "description": "Read-only printf format \"l%-2d:%s\" (8 characters plus NUL) for a language-2 timer row label. eventTimerTickRow formats the countdown or race time into gEventTimer+0x138, then writes this label (1-based row number in 2 columns, then the time) into the row buffer at gEventTimer+0x14C. It is the language-2 counterpart of sEventTimerRowFormat_Lang1 and has duplicate copies used by other functions. Fixed text; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182220,
+   "description": "Fixed 4-byte string \"---\" (three dashes plus NUL), the placeholder label for the first (best) event record row. recordEventRaceTime copies it into gEventRecordBuf with sprintf when a new best race time is recorded, so the first record row shows \"---\" in the event record list. Sibling placeholders sEventRecordRow2Placeholder (D_800AA8D0) and sEventRecordRow3Placeholder (D_800AA8D4) cover rows 2 and 3. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182228,
+   "description": "Read-only 3-dash placeholder string \"---\" (3 characters plus NUL). recordEventRaceTime passes it to sprintf as the text for a record-table entry, so an empty record shows as dashes. Used as a printf format with no arguments. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182232,
+   "description": "Fixed 4-byte string \"---\" (three dashes plus NUL), a placeholder label written into the event record buffer at offset 0x30 by eventTimerRecordSplit. The split time itself is stored in the word at offset 0x34 just before the label is copied. Used as the displayed label for a split row whose name is not yet filled in. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182236,
+   "description": "Fixed 4-byte string \"---\" (three dashes plus NUL), a placeholder label written into the split-time field of the event record buffer (gEventRecordBuf + 0x38). eventTimerRecordSplit passes it to sprintf when a split is recorded, showing \"---\" in place of a split value. Fixed text; never changes at runtime. Sits near the other \"---\" placeholders (sEventRecordRow1Placeholder, sEventRecordDashes); the exact row it belongs to is inferred from the sprintf call.",
+   "polished": true
+  },
+  {
+   "address": 2148182240,
+   "description": "Read-only 3-dash placeholder string \"---\" (3 characters plus NUL), the split-row text shown when a split has no time. eventTimerRecordSplit passes it to sprintf as the text for the split entry at gEventRecordBuf+0x40. Byte-identical to sEventRecordDashes at 0x800AA8D4. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182244,
+   "description": "printf format \"GAS REMAINING %2db\" (18 characters plus NUL) for the fuel-remaining HUD text. drawFuelRemainingHud fills %2d with the current fuel amount (an integer, right-justified in 2 columns) and draws the result at screen x=112. The trailing 'b' is a literal unit character in the string. Used only in display case 0 of the HUD option flags. Fixed text, never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182264,
+   "description": "printf-style format string \"ESSENCE %2db\" (13 bytes incl. NUL) used by drawFuelRemainingHud. The %2d is filled with the remaining fuel amount (integer, right-aligned to 2 digits), producing the fuel label drawn on the HUD. Read-only; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182280,
+   "description": "Read-only printf format \"RESTBENZIN %2db\" (German for \"remaining fuel\", then a right-aligned 2-digit amount and \"b\") used by drawFuelRemainingHud for one language case of the fuel HUD. The function sprintf's the current fuelAmount into a text buffer and draws it at fixed screen position (112, y + 8). Fixed text; never changes at runtime. The \"_Lang2\" suffix is inferred from the switch case that uses it and may need adjusting against the other language strings.",
+   "polished": true
+  },
+  {
+   "address": 2148182296,
+   "description": "Fixed 9-byte string \"FINISH!!\" (8 characters plus NUL), the text drawn by drawFinishBanner when a run or race is completed. Read-only; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182308,
+   "description": "Fixed 9-byte string \"FINISH!!\" (8 characters plus NUL), the text shown in the finish banner by updateFinishBanner when the player completes a race. Read-only constant; never written at runtime. Duplicate of sFinishBannerText at 0x800AA918 (same text, separate copy in the data).",
+   "polished": true
+  },
+  {
+   "address": 2148182320,
+   "description": "Read-only 9-byte string \"FINISH!!\" (8 characters plus NUL), a separate compiler-emitted copy of the same text as sFinishBannerText. updateFinishCamera passes it to queueTextDraw each frame during the finish screen, drawing the FINISH banner at a fixed screen position. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182332,
+   "description": "Bare printf format \"%d\" (2 characters plus NUL) used by eventTimerLapTick to print an integer, most likely a lap or tick count, into a text buffer. Read-only constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182336,
+   "description": "Fixed 3-byte string \"/8\" (slash, 8, NUL). eventTimerLapTick passes it to queueDrawRecord right after the racer's rank number, so the HUD reads \"rank/8\" for the 8-car field (the arrays carTimes[8] and carRanks[8] are sized for 8 racers). Read-only; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182340,
+   "description": "One-character string \"o\" (plus NUL), a fixed HUD glyph drawn at screen position (0xF8, 0x1C) by eventTimerLapTick on every tick, next to the lap readout. Read-only; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182344,
+   "description": "Bare printf format \"%2d\" (3 characters plus NUL) used by eventTimerLapTick to print an integer right-aligned in two columns, for example a lap or tick count on the timer HUD. Read-only constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182348,
+   "description": "printf format \"/%-2d\" (5 characters plus NUL) for the total lap count readout. eventTimerLapTick fills %-2d with gRaceLapCount (the number of laps in the race, left-justified in 2 columns) and draws it after the current lap number at screen (0x30, 0xCC), so it shows as \"/3 \" style text. Fixed text, never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182356,
+   "description": "Bare printf format \"%d\" (2 characters plus NUL). hudDrawRaceStatus passes it to sprintf with the player's race rank (1 = first place) to build the rank text. Read-only constant; never written at runtime. A separate compiler-emitted copy of the same text is sIntFormatPercentD.",
+   "polished": true
+  },
+  {
+   "address": 2148182360,
+   "description": "Read-only 3-byte string \"/2\" (slash, '2', NUL). hudDrawRaceStatus draws it right after the player's rank number in the two-player race HUD, so it reads as the \"out of two\" denominator (the two-player counterpart of sRankOutOfEightText \"/8\"). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182368,
+   "description": "Read-only printf format \"^ %2d\" (caret, space, right-aligned 2-digit number, plus NUL) for the current lap readout in the race HUD, used when gTextLanguage == 0. hudDrawRaceStatus passes lapOrColor + 1 (the 1-based current lap, from the racer's lap counter) and draws the text at (0x18, hudY+96) in color 3. Its sibling formats for languages 1 and 2 are the next entries in the table. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182376,
+   "description": "printf format \"/%-2d\" (5 characters plus NUL) used by hudDrawRaceStatus to print the race's total lap count (gRaceLapCount) as a left-aligned \"/N\" readout next to the current lap. Read-only constant; same text as sLapTotalFormat in eventTimerLapTick, kept as a separate compiler-emitted copy.",
+   "polished": true
+  },
+  {
+   "address": 2148182384,
+   "description": "Read-only printf format \"k %2d\" (letter k, space, right-aligned 2-digit number, plus NUL) for the current lap readout in the race HUD when gTextLanguage == 1. Same role as sHudLapFormat_Lang0: hudDrawRaceStatus passes lapOrColor + 1 (1-based current lap) and draws it at (0x18, hudY+96) in color 3. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182392,
+   "description": "Read-only printf format \"/%-2d\" (slash, left-aligned 2-wide integer, plus NUL). hudDrawRaceStatus sprintf's gRaceLapCount through it to draw the race's total lap count after the current lap in the race HUD, drawn at (0x46, hudY + 96). Same text as sLapTotalFormat used by eventTimerLapTick. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182400,
+   "description": "Printf format \"l %2d\" (letter l, space, right-aligned 2-digit integer, NUL). hudDrawRaceStatus case 2 sprintfs (lapOrColor + 1), a 1-based index, through it to build the HUD label for that state. The \"l\" prefix is probably a localized abbreviation but is not confirmed. Read-only; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182408,
+   "description": "printf format \"/%-2d\" (5 characters plus NUL), the total lap count readout (\"/N\") that hudDrawRaceStatus prints in its case-2 branch from gRaceLapCount. Read-only constant, a duplicate of sLapCountFormatSlashLeft and sRaceLapTotalFormat kept as a separate compiler-emitted copy.",
+   "polished": true
+  },
+  {
+   "address": 2148182416,
+   "description": "Read-only printf format string \"%d\" (bare integer plus NUL), a duplicate of sRankFormatPercentD. hudTickRaceStatus passes it to sprintf with the racer's 1-based place (RaceTimer rank field) to build the race HUD position label in buffers.label. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182420,
+   "description": "Read-only 3-byte string \"/2\" (slash, '2', NUL), a second copy of sRankOutOfTwoText. hudTickRaceStatus (the two-player race HUD's per-frame path) draws it at (0x100, 0x20) right after the rank label, as the \"out of two\" denominator. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182424,
+   "description": "Read-only 2-byte string \"o\" (one character plus NUL), a fixed HUD glyph. hudTickRaceStatus draws it at screen position (0xF2, 0x18) in the two-player race HUD's per-frame update path, a near-duplicate of sLapMarkerGlyph at a slightly different position. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182428,
+   "description": "Read-only printf format \"^ %2d\" (a font glyph \"^\", space, right-aligned 2-digit integer, plus NUL) for the current-lap readout in the race HUD, used only when gTextLanguage is 0. hudTickRaceStatus passes it lap+1 (the 1-based current lap) and draws it at the left of the top row. Languages 1 and 2 use the sibling formats instead. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182436,
+   "description": "Read-only printf format \"/%-2d\" (slash, left-aligned 2-wide integer, NUL) for the race HUD's total lap count. hudTickRaceStatus uses it only in the gTextLanguage == 0 branch, sprintfs gRaceLapCount through it, and draws the result at (0x40, 0x18) in color 6 right after the current-lap readout. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182444,
+   "description": "printf format \"k %2d\" (localized lap-word abbreviation \"k\", space, right-aligned 2-digit integer, plus NUL) for the race HUD current-lap label when gTextLanguage == 1. hudTickRaceStatus passes lap + 1 (1-based current lap). Read-only; never changes. Companion of sLapTotalFormatLang1 (D_800AA9B4) for the total lap count; the language 0 and 2 variants are sRaceLapCurrentFormat_Lang0 and D_800AA9BC.",
+   "polished": true
+  },
+  {
+   "address": 2148182452,
+   "description": "Read-only printf format \"/%-2d\" (slash, left-aligned 2-wide integer, NUL) for the race HUD's total lap count. It is the non-English (language != 0) counterpart of sHudLapTotalFormatTick_Lang0, used by hudTickRaceStatus alongside sLapCurrentFormatLang1. hudTickRaceStatus sprintfs gRaceLapCount through it and draws the result at (0x46, 0x18) in color 6. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182460,
+   "description": "Read-only printf format \"l %2d\" (letter l, space, right-aligned 2-digit integer, plus NUL) for the current-lap readout in the race HUD when gTextLanguage is 2. hudTickRaceStatus passes lap+1 (1-based current lap) and draws it at (0x18, 0x18) in color 3. Sibling of the language-0 and language-1 lap formats. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182468,
+   "description": "printf format string \"/%-2d\" (slash, left-aligned 2-wide integer, NUL) used by hudTickRaceStatus to draw the total lap count (gRaceLapCount) on the race HUD when gTextLanguage == 2. Read-only; never changes. Companion of sLapCurrentFormatLang1 (0x800AA9AC) and the language 0/1 total-lap formats.",
+   "polished": true
+  },
+  {
+   "address": 2148182476,
+   "description": "Read-only printf format \"%2d\" (right-aligned 2-digit integer plus NUL) used by drawRaceLapHud to format the current-lap number (gLeaderLap + 1, clamped to at least 1) for the race lap HUD. Constant; never changes at runtime. Note: hudTickRaceStatus writes the same \"%2d\" inline in some builds, so this pool entry may be a bare shared string in the original.",
+   "polished": true
+  },
+  {
+   "address": 2148182480,
+   "description": "Read-only printf format \"/%-2d\" (slash, left-aligned 2-wide integer, NUL) for the total lap count. drawRaceLapHud sprintfs gRaceLapCount through it into lapText and draws it at (0x20, baseY + 0x54) in color 3. It is one of several identical \"/%-2d\" copies used by the different race HUD code paths. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182488,
+   "description": "Read-only printf format \"%2d\" (right-aligned 2-digit integer, plus NUL) for the current lap number in the event status HUD. drawEventStatusHud sprintf's lapNum into a text buffer and draws it at (0x20, 0xCC) in color 3, just before the total lap count (sLapTotalFormatHud). Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182492,
+   "description": "Read-only printf format \"/%-2d\" (slash, left-aligned 2-wide integer, plus NUL) for the total lap count readout (\"/N\") in the event status HUD. drawEventStatusHud passes gRaceLapCount and draws it at x=0x30, y=0xCC. Same text as the race-HUD total-lap formats (sHudLapTotalFormatTick_Lang0 and related); constant, never changes.",
+   "polished": true
+  },
+  {
+   "address": 2148182500,
+   "description": "Read-only printf format \"AI CONTROLLER%d\" (15 characters plus NUL). eventTimerInitAiController formats it with an AI-controller index to build that AI slot's display or debug name. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182516,
+   "description": "Read-only 12-byte string \"REP CONTROL\" (11 characters plus NUL), a fixed text label that initRepControlTimer sets up for the replay (\"rep\") control timer. Constant; never written at runtime. Exact draw position not confirmed.",
+   "polished": true
+  },
+  {
+   "address": 2148182528,
+   "description": "Read-only 18-byte string \"DEMO VIEW CONTROL\" (17 characters plus NUL), the on-screen label for the demo camera-view mode. beginDemoViewControl copies it into the event timer's label buffer (gEventTimer + 0x26) when the demo view mode starts. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182548,
+   "description": "Read-only 13-byte string \"FIXED CAMERA\" (12 characters plus NUL), a fixed text label set up by initEventTimerFixedCamera. It marks the event timer's fixed-camera mode (a non-chasing camera view) for the on-screen label. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182564,
+   "description": "Read-only 8-byte string \"ConPane\" (7 characters plus NUL), the name of the \"ConPane\" event-timer view. setupConPaneEventTimer copies it into the event timer struct at offset 0x26 (its label field) before adding the sub-timers. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182572,
+   "description": "Read-only 10-byte string \"Rev Meter\" (9 characters plus NUL), a fixed text label that initRevMeterTimer sets up for the engine rev-meter timer/HUD element. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182584,
+   "description": "Read-only 10-byte string \"Gear Posi\" (9 characters plus NUL) exactly as stored; the ROM bytes end at \"Posi\" with a NUL, so it is a short caption, not a cut-off read. initEventTimerGearPanel uses it as the caption for the gear/position panel. The next label, \"Speed Panel\", is at 0x800AAA44 after two padding bytes. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182596,
+   "description": "Read-only 12-byte string \"Speed Panel\" (11 characters plus NUL), a fixed caption that setupSpeedPanelEventTimer uses for the speed panel's event-timer element. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182608,
+   "description": "Read-only 11-byte string \"Speed Cnt1\" (10 characters plus NUL), a fixed text label for the first speed-count event-timer view. eventTimerSetupSpeedCount uses it when setting up the speed-count display. Constant; never changes at runtime. Exact usage inferred from the label text and the function name; the match's other label pools (sRevMeterLabel, sGearPositionLabel) follow the same pattern.",
+   "polished": true
+  },
+  {
+   "address": 2148182620,
+   "description": "Read-only 11-byte text label \"Speed Cnt2\" (10 characters plus NUL). Used as the caption for the second speed-counter panel, set up by initSpeedCnt2Panel. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182632,
+   "description": "Read-only 11-byte string \"Speed Cnt3\" (10 characters plus NUL), a fixed label for the third speed counter in the event timer. Sibling of sSpeedCnt2Label (0x800AAA5C). initSpeedPanelTimerState sets it up when the speed panel state is initialized. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182732,
+   "description": "Read-only 11-byte string \"ENEMY MARK\" (10 characters plus NUL), the fixed text label for the enemy-marker event-timer element. setupEnemyMarkTimer uses it during setup. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182744,
+   "description": "Read-only 9-byte text \"MAP MARK\" (8 characters plus NUL), the event-timer caption copied into the event timer's text buffer by initEventTimerMapMark when enemy marks are enabled. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182756,
+   "description": "Read-only 4-byte string \"MAP\" (3 characters plus NUL). setupEventTimerDisplay copies it into the event timer's text26 buffer via sprintf (no arguments), labeling the map/minimap element of the event-timer display. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182788,
+   "description": "Read-only 14-byte string \"LAP SIGN BORD\" (13 characters plus NUL), the fixed caption of the lap sign board HUD element. lapSignUpdate draws it when it renders the lap sign. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182804,
+   "description": "Read-only printf format \"%d LAPS TO GO\" (13 characters plus NUL). lapSignUpdate fills in the remaining-lap count with it for the lap sign text. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182844,
+   "description": "Read-only printf format string \"%d<-:\" (5 characters plus NUL, 6 bytes). updateSplitTimerDisplay fills it with the negated split tag to build the label for the first split-time message slot, e.g. \"3<-:\" for the first on-screen split message. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182852,
+   "description": "Read-only 10-byte placeholder \" 0'00\\\"000\" (leading space, then minutes'seconds\"milliseconds dummy digits, plus NUL). updateSplitTimerDisplay copies it into a split-message slot's time text when a split entry has a zero time, so the HUD shows an empty-looking time instead of a formatted one. Constant; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182864,
+   "description": "Read-only printf format \"->%d:\" (5 characters plus NUL). updateSplitTimerDisplay fills it with the negated split tag to build the label for the second split-time message slot (drawn lower on screen). Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182872,
+   "description": "Read-only 9-byte caption \"CAR NAVI\" (8 characters plus NUL) for the car navigation (navi) event-timer element. eventTimerSetupCarNavi uses it as the panel's label. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182884,
+   "description": "Read-only display name \"NAVI SIGN\" (9 characters plus NUL, 10 bytes). eventTimerInitNaviSign sprintf-copies it into the event timer's name field (gEventTimer + 0x26) when the navi sign event timer is set up. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182896,
+   "description": "Read-only 12-byte string \"Back Ground\" (11 characters plus NUL). initEventBackground copies it into the name buffer of the event timer object (gEventTimer->name) via sprintf, labelling the event background entry. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182908,
+   "description": "Read-only 11-byte text \"Demo BackG\" (10 characters plus NUL), a fixed label used by setupEventDemoBackground for the event demo's background. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182920,
+   "description": "Read-only 7-byte string \"That's\" (6 characters plus NUL), the lead-in caption of the event message. setupEventLabels sprintf-copies it into the event timer object at offset 0x26 before laying out the on-screen labels. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148182928,
+   "description": "Read-only f64 constant 2147483647.0 (0x7FFFFFFF as a double). setupEventTimerForType writes it into gRacerProgress[slot].d for all 8 racer slots at event setup, as a \"no value yet\" sentinel meaning the racer's progress/time is unset. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183016,
+   "description": "Read-only f64 constant 90.0. updateEventCamera adds it to the event camera output's f32 value at offset 0xF0 and stores the float sum in the event timer object at offset 0x64, so it is a fixed additive offset for the event camera height/position value. Units not confirmed from callers. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183024,
+   "description": "Read-only f64 constant 90.0, the same value as sEventCameraOffset but a separate copy used for a different target. updateEventCamera adds it to the saved camera output's f32 at offset 0xF0 to compute the event target's f32 at offset 0x10C, a fixed position offset. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183032,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00). updateEventCamera computes the difference between this value and the camera output's f32 at offset 0xF4 and stores it as a float in the event target at offset 0x110, so it is a fixed reference value for the event camera's second axis. Units not confirmed. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183040,
+   "description": "Read-only f64 constant 360.0, one full turn in degrees (bytes 40 76 80 00 00 00 00 00). updateTimerCamera uses it to wrap the timer camera's heading back into [0, 360) before converting to radians. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183048,
+   "description": "Read-only f64 constant pi (3.14159265358979, bytes 40 09 21 FB 54 44 2D 18). updateTimerCamera uses it to convert a heading in degrees to radians: heading = (heading / 180.0f) * pi, then sinRadians(heading). Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183056,
+   "description": "Read-only f64 constant 90.0 (bytes 40 56 80 00 00 00 00 00). updateTimerCamera adds it to the camera output's f32 at offset 0xF0 and stores the sum as the lookHeight field of the timer state, a fixed height offset for the timer camera's look point. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183064,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00), one full turn in degrees. updateFinishCamera wraps an accumulated angle back into range: if angle >= 360.0 it subtracts 360.0. Never changes at runtime. Same value as kFullCircleDegrees (0x800AAC00), which updateTimerCamera uses; the two are separate copies in the data pool.",
+   "polished": true
+  },
+  {
+   "address": 2148183072,
+   "description": "Read-only f64 constant pi (3.14159265358979, bytes 40 09 21 FB 54 44 2D 18). updateFinishCamera multiplies angleDeg/180 by it to convert the finish camera's sway angle into radians before the sine lookup. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183080,
+   "description": "Read-only f64 constant 90.0. updateFinishCamera adds it to the camera output's float at +0xF0 when writing the event timer's float at +0x64 (a fixed camera position offset for the finish view). Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183096,
+   "description": "Read-only f64 constant 0.8 (bytes 3F E9 99 99 99 99 99 9A). tickEventCameraOrbit uses it as a scale factor in the event camera orbit math. Its exact role is not confirmed from callers. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183104,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00), half a turn in degrees. tickEventCameraOrbit divides a degree angle by it (double precision) before multiplying by pi to get radians for sinRadians. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183112,
+   "description": "Read-only f64 constant pi (3.14159265358979, bytes 40 09 21 FB 54 44 2D 18). tickEventCameraOrbit uses it for the orbit angle math. It is a separate copy of the same value as kPiDouble at 0x800AAC08. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183120,
+   "description": "Read-only f64 constant 0.4 (bytes 3F D9 99 99 99 99 99 9A), one of the orbit tuning constants used by tickEventCameraOrbit alongside sEventCameraOrbitFactor (0.8). Its exact role in the orbit step is not confirmed. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183128,
+   "description": "Read-only f64 constant 0.01 (bytes 3F 84 7A E1 47 AE 14 7B). tickEventCameraOrbit's settle phase compares the camera orbit swing amplitude (gEventTimer +0x164) against it; once below, the swing is zeroed, the orbit-phase byte at +0x170 is set to -1, and bit 0x0001 is cleared from gEventFlagMask. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183136,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00), one full turn in degrees. tickEventCameraOrbit wraps the orbit angle back into range: if the angle is >= 360.0 it subtracts 360.0. Never written at runtime. Same value as kFullCircleDegrees and kAngleWrap360, held as a separate pool copy.",
+   "polished": true
+  },
+  {
+   "address": 2148183144,
+   "description": "Read-only f64 constant holding pi (3.141592653589793, bytes 40 09 21 FB 54 44 2D 18). A second copy of kEventPiDouble at 0x800AAC48, most likely emitted by the compiler as a literal-pool entry for the pi used in tickEventCameraOrbit's camera orbit math. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148183152,
+   "description": "Read-only f64 constant 112.231802 (bytes 40 5C 0E D5 D8 0E 49 6F), occupying 8 bytes at 0x800AAC70; the splitter shows it as two 4-byte pieces, with D_800AAC74 as its tail. tickEventCameraOrbit adds it to the orbit height to set the camera eye Y. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183160,
+   "description": "Read-only f64 constant 90.0 (bytes 40 56 80 00 00 00 00 00), 8 bytes at 0x800AAC78. tickEventCameraOrbit adds it to the built camera output's f32 at offset 0xF0 and stores the result as the orbit look height on the event timer. Never written at runtime. Same value as other 90.0 pool copies (kTimerCameraLookHeightOffset, kEventCameraOffsetPos90).",
+   "polished": true
+  },
+  {
+   "address": 2148183168,
+   "description": "Read-only f32 constant (about 60.06, raw bytes 42 70 3D 80) used as the default speed scale for the race event timer. initEventTimerDefaults copies it into the event timer struct at offset 0x168 (speedScale). It sits in rodata beside other f64 constants and is never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183184,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00), one half turn in degrees. updateEventTimerOrbitCamera uses it to convert the orbit angle from degrees to radians and in the swing-decay math. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148183192,
+   "description": "Read-only f64 constant holding pi (3.141592653589793, bytes 40 09 21 FB 54 44 2D 18). A third literal-pool copy of the pi value (alongside kEventPiDouble and kEventPiDoubleCopy), used by updateEventTimerOrbitCamera's degrees-to-radians conversions. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148183200,
+   "description": "Read-only f64 constant 0.4 (bytes 3F D9 99 99 99 99 99 9A), 8 bytes at 0x800AACA0. In the orbit camera's settle phases, updateEventTimerOrbitCamera subtracts it from the event timer's height each frame, clamped at 0. Never written at runtime. Duplicate of kEventCameraOrbitStepB (0x800AAC50).",
+   "polished": true
+  },
+  {
+   "address": 2148183208,
+   "description": "Read-only f64 constant 0.01 (bytes 3F 84 7A E1 47 AE 14 7B). updateEventTimerOrbitCamera's settle phases compare the swing angle against it; when the angle drops below 0.01 the orbit is finished, the completion bit is cleared and the mode is set to -1. Never written at runtime. This is a duplicate of kOrbitSwingSettleThreshold (0x800AAC58), so the two can be merged when convenient.",
+   "polished": true
+  },
+  {
+   "address": 2148183216,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00), one half turn in degrees. A second literal-pool copy of kOrbitHalfTurnDegrees (0x800AAC90), used by updateEventTimerOrbitCamera's angle conversions. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148183224,
+   "description": "Read-only f64 constant pi (3.141592653589793, bytes 40 09 21 FB 54 44 2D 18). updateEventTimerOrbitCamera multiplies (degrees / 180) by it to convert the orbit angle to radians for sinRadians/cosRadians. Never written at runtime. One of several pi copies in the data pool.",
+   "polished": true
+  },
+  {
+   "address": 2148183232,
+   "description": "Read-only f64 constant 0.4 (bytes 3F D9 99 99 99 99 99 9A), 8 bytes at 0x800AACC0. A second rodata copy of the same value as kOrbitHeightDecayStep (0x800AACA0), used by the orbit camera's settle phases in updateEventTimerOrbitCamera. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148183240,
+   "description": "Read-only f64 constant 0.01 (bytes 3F 84 7A E1 47 AE 14 7B). A separate pool copy of the orbit settle threshold: updateEventTimerOrbitCamera ends the settle phase when the swing angle falls below it. Never written at runtime. Same value as kOrbitSettleThresholdDouble and kOrbitSwingSettleThreshold.",
+   "polished": true
+  },
+  {
+   "address": 2148183248,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00), one full turn in degrees. updateEventTimerOrbitCamera uses it to mirror the orbit angle when viewMode is 2 and to wrap the yaw-plus-angle sum back into 0..360. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148183256,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00), one full turn in degrees. A second literal-pool copy of kOrbitAngleWrap360 (0x800AAC60), used by updateEventTimerOrbitCamera to wrap the orbit yaw. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148183272,
+   "description": "Read-only f64 constant 112.231802 (bytes 40 5C 0E D5 D8 0E 49 6F), 8 bytes at 0x800AACE8. A second rodata copy of kOrbitEyeHeightBase (0x800AAC70), added to the orbit height for the camera eye Y in updateEventTimerOrbitCamera. The splitter shows only the first 4 bytes as a separate piece. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148183280,
+   "description": "Read-only f64 constant 90.0 (bytes 40 56 80 00 00 00 00 00), 8 bytes at 0x800AACF0. A second rodata copy of kOrbitLookHeightOffset (0x800AAC78), added to the camera output's f32 at offset 0xF0 for the orbit look height in updateEventTimerOrbitCamera. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148183288,
+   "description": "Read-only f64 constant holding pi (3.141592653589793, bytes 40 09 21 FB 54 44 2D 18). Another literal-pool copy of the pi value (same as kEventPiDouble and kOrbitPiDouble), used by func_8001DB58's angle math. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148183296,
+   "description": "Read-only f64 constant pi (3.141592653589793, bytes 40 09 21 FB 54 44 2D 18). It is another copy of the pi constant used by func_8001DB58 (not yet matched), so it is not game state. Never written at runtime. It can be merged with the other pi copies (kOrbitPiDouble, kOrbitRadianPi, kEventPiDoubleCopy) once func_8001DB58 is matched.",
+   "polished": true
+  },
+  {
+   "address": 2148183320,
+   "description": "Read-only f64 constant holding pi (3.141592653589793, bytes 40 09 21 FB 54 44 2D 18). Part of a run of repeated pi literals in rodata that func_8001DB58 loads as doubles. Never written at runtime, and it does not change. Same value as kOrbitPiDoubleCopy at 0x800AACF8.",
+   "polished": true
+  },
+  {
+   "address": 2148183328,
+   "description": "Read-only f64 constant 90.0 (bytes 40 56 80 00 00 00 00 00). updateEventTimerCameraTrack adds it to the camera output value at offset 0xF0 and stores the result in the event timer's field at 0x64. It has the same value as kOrbitLookHeightOffset. It is never written at runtime and is not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148183336,
+   "description": "Read-only f64 constant 90.0 (high word 40 76 80 00 at this address; the full double is 40 56 80 00 00 00 00 00 when read from its 8-byte start, matching kOrbitLookHeightOffsetCopy). Used once by updateEventTimerCameraTrack, which stores 90.0 minus the camera's f32 value at offset 0xF4 into the event timer at offset 0x5C. Never written at runtime. The meaning of the 90.0 offset is unconfirmed, so treat it as an angle-like limit, not a verified one.",
+   "polished": true
+  },
+  {
+   "address": 2148183368,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00; the 4-byte piece D_800AAD4C holds its low word). In func_8001EB28, case 4 of the event-timer camera setup, it is added to the yaw of gEventTimerRoot (degrees) before building the rotation matrix, so the camera sits behind the root object. Never changes.",
+   "polished": true
+  },
+  {
+   "address": 2148183408,
+   "description": "Constant f64 90.0 (0x4056800000000000) in rodata. Added to the heading returned by buildCameraOutput to set gEventTimer's yaw (f32 at 0x64) in updateEventTimerCameraFocus and func_8001EB28. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183416,
+   "description": "Read-only f64 constant 90.0 (bytes 40 56 80 00 00 00 00 00). func_8001FC68 adds it to the camera heading returned by buildCameraOutput (degrees), turning the raw camera angle into the displayed heading. Never written at runtime. kEventTimerYawBias at 0x800AAD70 holds the same 90.0 value.",
+   "polished": true
+  },
+  {
+   "address": 2148183424,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00). func_8001FC68 uses it as a full-turn angle: elevation = 360.0 minus the camera's elevation value at offset 0xF4. updateEventTimerCameraTrack uses a second copy at D_800AAD28. The recorded symbol is 4 bytes, but the value is 8 bytes and spans this address and D_800AAD84. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183432,
+   "description": "Read-only f64 constant 90.0 (bytes 40 56 80 00 00 00 00 00), a duplicate of the other 90.0 constants in this rodata block. In refreshEventTimerCameraView it is added to the camera heading returned by buildCameraOutput (degrees). Never changes.",
+   "polished": true
+  },
+  {
+   "address": 2148183440,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00), a second copy of kEventCameraDegrees360Double. Its low word is at 0x800AAD94. refreshEventTimerCameraView sets gEventTimer's elevation (f32 at 0x5C) to 360.0 minus the camera output's elevation (offset 0xF4). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183448,
+   "description": "Constant 280.0 (double). Numerator of the fixed ratio that converts the event timer's internal angle (gEventTimer->angle) into gEventTimer->displayAngle: displayAngle = angle * 280.0 / 10000.0 (see eventTimerDisplayScaleDen / D_800AADA0). Read-only; never changes at runtime. Used by updateEventTimerAngle.",
+   "polished": true
+  },
+  {
+   "address": 2148183456,
+   "description": "Read-only f64 constant 10000.0 (bytes 40 C3 88 00 00 00 00 00). updateEventTimerAngle divides by it when it computes gEventTimer->displayAngle = angle * D_800AAD98 / 10000.0. D_800AAD98 is an f64 constant 280.0, so the displayed angle is angle * 280 / 10000. The angle units are inferred (likely fixed-point hundredths of a degree), not confirmed. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183464,
+   "description": "Read-only f64 constant 250.0 (bytes 40 6f 40 00 00 00 00 00). eventTimerSetupSpeedCount writes it into the event timer's position field (offset 0x40, the 250-unit position of the speed-panel counter). Never changes.",
+   "polished": true
+  },
+  {
+   "address": 2148183472,
+   "description": "Constant 258.0 (double, 8 bytes at 0x800AADB0; the low word at D_800AADB4 is its second half and is all zeros). Screen Y position in pixels where initSpeedCnt2Panel places the \"Speed Cnt2\" panel on the event timer (stored into gEventTimer->unk40). Read-only; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183496,
+   "description": "Read-only f64 constant 500.0 (bytes 40 7f 40 00 00 00 00 00 at 0x800AADC8). placeEventTimerSprite divides the target's world X and Z positions by it to get the sprite's pixel offset from eventTimerBaseX/Y. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183504,
+   "description": "Read-only f64 constant 500.0 (bytes 40 7f 40 00 00 00 00 00). updateEventTimerScreenPos divides the child object's world X and Z by it to convert world units into the event timer's screen-grid offsets (then adds the origin). Never changes.",
+   "polished": true
+  },
+  {
+   "address": 2148183512,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00). updateEventTimerScreenPos adds it to the child's baseAngle (degrees) to set the event timer's angle, a half-turn offset. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183520,
+   "description": "Read-only f32 constant 4.16 (bytes 40 85 1e b8). eventTimerCountdownAdvance copies it into the event timer's speed (f32 at timer+0x6C) when the target's f32 at +0x124 is not 1.0; when it is 1.0 the speed is 8.0 instead. Never written at runtime. The trailing 4 bytes of the 8-byte slot are zero padding.",
+   "polished": true
+  },
+  {
+   "address": 2148183528,
+   "description": "Read-only f64 constant 90.0 (bytes 40 56 80 00 00 00 00 00 at 0x800AADE8). Degree offset subtracted from the target's heading value (eventTimerTarget->unk64) in trackEventCheckpoint when computing the car's angle relative to the next checkpoint. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183536,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00). trackEventCheckpoint adds it to the relative heading angle (degrees) when eventTimerVariantFlag is 0x1234, a half-turn flip for that variant. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183544,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00), another copy of the full-turn constant. trackEventCheckpoint uses it to wrap the relative track heading (relAngle) back into the 0..360 range. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183552,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00), a full turn in degrees. Used in trackEventCheckpoint (matched); the exact arithmetic there was not inspected, so treat the use as a degrees wrap or full-turn value. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183560,
+   "description": "Read-only f64 constant 180.0 degrees (bytes 40 66 80 00 00 00 00 00 at 0x800AAE08). Upper limit of the \"near\" checkpoint zone in trackEventCheckpoint: when the car's relative heading to the next checkpoint is between 0 and this value, the near-zone checkpoint ring is updated; otherwise the far-zone branch runs (alarm countdown). Same numeric value as kTrackCheckpointHalfTurnDouble at 0x800AADF0 but used for a different purpose. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183568,
+   "description": "Read-only f64 constant pi (3.141592653589793, bytes 40 09 21 fb 54 44 2d 18), a separate copy from kPiDouble at 0x800AAC08. eventTimerHeightOffset multiplies a normalized angle (atan2 result divided by 180) by it to convert to radians before calling sinRadians. The following 8 bytes are zero padding in the 16-byte slot. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183584,
+   "description": "Read-only printf format string \"%2d\\\"%03d\" (8 characters plus NUL) used by drawEventTimerReadout to print the event timer as a 2-digit whole value, a quote mark separator, then a zero-padded 3-digit value. Likely seconds and thousandths/fraction of a second; exact units not confirmed. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183596,
+   "description": "Read-only printf format string \"%2d\\\"%03d\" (8 chars plus NUL), a second copy of sEventTimerReadoutFormat at 0x800AAE20. updateEventTimerDisplay renders the on-screen event clock as whole seconds (timer value / 10000), a double-quote separator, then a three-digit fraction (remaining value / 10 from the running counter at gEventTimer+0x130). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183608,
+   "description": "Read-only printf format \"GAS LEVEL %3db\" (14 characters plus NUL) used by fuelTimerUpdate to build the fuel/gas readout text: \"GAS LEVEL\" followed by the level as a right-aligned 3-character number and a trailing 'b'. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183624,
+   "description": "Read-only printf format string \"NIVEAU %3db\" (French for \"level\", 11 characters plus NUL). fuelTimerUpdate passes it to sprintf with the current level number, right-aligning the number in 3 columns and appending a literal 'b'. Used to build the level label text drawn on screen by queueTextDraw. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183636,
+   "description": "Read-only printf format \"BENZINSTAND %3db\" (German for fuel level, then a 3-character right-aligned number and \"b\"). fuelTimerUpdate passes it to sprintf with the current fuel level as the case 2 text in the HUD. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183656,
+   "description": "Read-only printf format string \"ENEMY CAR%d-%d\" (14 characters plus NUL). eventTimerInitCar uses it to build an enemy car's label text, filling two integers into the %d slots (the exact meaning of each argument is not confirmed; likely car number and a sub-index). Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183672,
+   "description": "Read-only text label \"DEMO CAR\" (8 characters plus NUL), the caption for the demo car's timer panel set up by initDemoCarTimer. Constant; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183684,
+   "description": "Read-only label string \"DEMO CAR\" (8 chars plus NUL). initDemoCarTimerSlot2 copies it into the event timer's label buffer (gEventTimer->label) via sprintf when setting up timer slot 2 for the demo car, so the on-screen timer shows which car it tracks. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183696,
+   "description": "Read-only fixed label text \"END DEMO CAR\" (12 characters plus NUL). initEndDemoCar copies it into gEventTimer->label via sprintf with no format arguments, so it is the on-screen name shown for the end-of-game demo car. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183712,
+   "description": "Read-only f32 constant 1.03 (bytes 3f 83 d7 0a). loadEventTrackSettings copies it into gEventCarMotionThreshold when gEventLapCount is 0x18 (24); the paired value at 0x800AAEA4 is copied into gEventCarMotionLimit. Units of the car motion threshold are not confirmed. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183716,
+   "description": "Read-only f32 constant (bytes 3f 78 51 ec, about 0.97). loadEventTrackSettings copies it into gEventCarMotionLimit when gEventLapCount is 24 (0x18). For other lap counts the code uses kEventCarMotionLimit's sibling pair D_800AAEAC instead. Units are the game's car-motion scale; it is a fixed tuning value and never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183720,
+   "description": "Read-only f32 constant 1.02 (bytes 3f 82 8f 5c). Default value copied into gEventCarMotionThreshold by loadEventTrackSettings for events whose lap count is not 24 (the 24-lap case uses kEventCarMotionThresholdLap24). Its paired limit is kEventCarMotionLimitDefault. Never written at runtime. Units of the car-motion threshold are not confirmed.",
+   "polished": true
+  },
+  {
+   "address": 2148183724,
+   "description": "Read-only f32 constant 0.98 (bytes 3f 7a e1 48). loadEventTrackSettings copies it into gEventCarMotionLimit for event track settings when gEventLapCount is not 0x18 (the default path; the threshold for that path is at 0x800AAEA8). Units not confirmed. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183728,
+   "description": "Read-only f64 constant 490000.0 (700 squared, bytes 41 1d e8 40 00 00 00 00). classifyNearbyCar subtracts it from the squared XZ distance between another car and the event timer's car; a positive result means the other car is beyond 700 units and the closing-speed-based range check applies. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183744,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00), half a turn in degrees. classifyNearbyCar uses it as the wraparound threshold for heading and bearing differences: values above +180 or below -180 get 360 added or subtracted. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183752,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00), a full circle in degrees. classifyNearbyCar uses it to wrap heading and bearing differences back into the -180..+180 range. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183760,
+   "description": "Read-only f64 constant -180.0 (bytes c0 66 80 00 00 00 00 00), the negative half-turn bound in degrees. It is the lower-side counterpart of kNearbyCarHalfTurnDouble (+180.0). classifyNearbyCar uses the \u00b1180 bounds to wrap heading and bearing differences into -180..180. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183768,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00), a full turn in degrees. classifyNearbyCar adds or subtracts it to wrap heading and bearing differences back into -180..180. Same value as kFullCircleDegreesF64 at 0x800AAEC8, so the two may be duplicate constants the compiler emitted separately. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183776,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00), half a turn in degrees. Second copy of the same value as kNearbyCarHalfTurnDouble at 0x800AAEC0, emitted as a separate literal for classifyNearbyCar's heading and bearing wrap-around comparisons. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183784,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00), a full circle in degrees. This is a duplicate copy of the same value stored at 0x800AAEC8 (kFullCircleDegreesF64) and 0x800AAED8 (kNearbyCarFullTurnDouble), which the compiler emitted as separate literals. Never changes at runtime. Only one copy is needed for a given use site.",
+   "polished": true
+  },
+  {
+   "address": 2148183792,
+   "description": "Read-only f64 constant -180.0 (bytes c0 66 80 00 00 00 00 00), a duplicate of the value at 0x800AAED0 (kNegativeHalfTurnDegrees). classifyNearbyCar uses it as the lower \u00b1180 wrap bound for heading and bearing differences. The compiler emitted it as a separate literal. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183800,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00): one full circle in degrees. It is a duplicate copy of the same literal as kNearbyCarFullTurnDouble (0x800AAED8) and kFullCircleDegreesF64Dup (0x800AAEE8). Used by classifyNearbyCar for angle wrap-around. Never written at runtime, so its value never changes.",
+   "polished": true
+  },
+  {
+   "address": 2148183808,
+   "description": "Read-only f64 constant 90.0 (bytes 40 56 80 00 00 00 00 00): a quarter turn in degrees. classifyNearbyCar uses it as the front/back cutoff: another car is rejected when its bearing from the event timer's car is more than +90 or less than -90 degrees off that car's heading. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183816,
+   "description": "Read-only f64 constant -90.0 (bytes c0 56 80 00 00 00 00 00), the negative quarter-turn bound in degrees. classifyNearbyCar rejects a bearing difference outside \u00b190 degrees (the other car is not in front of or behind the event timer's car). Matches the code's \"bearingDiffD < -90.0\" check. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183824,
+   "description": "Read-only f64 constant pi (3.141592653589793, bytes 40 09 21 fb 54 44 2d 18). Used by classifyNearbyCar to convert a bearing difference in degrees to radians before calling sinRadians. Never changes.",
+   "polished": true
+  },
+  {
+   "address": 2148183832,
+   "description": "Read-only f64 constant 1225.0 (bytes 40 93 24 00 00 00 00 00), which is 35 squared. classifyNearbyCar compares the squared sideways offset (sin of bearing squared times squared distance) against it to decide whether a car is close enough to count as nearby. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183840,
+   "description": "Read-only f64 constant 1225.0 (bytes 40 93 24 00 00 00 00 00), which is 35 squared. In classifyNearbyCar it is the cutoff for sin(bearing)^2 * distSq: when that is below 1225 (perpendicular offset under 35 units) and the heading gap is nonzero, the car counts as nearby (returns 0x40). Same value as kNearbyCarClosePerpDistSq at 0x800AAF18, which is a duplicate literal. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183848,
+   "description": "Read-only f64 constant 2500.0 (bytes 40 a3 88 00 00 00 00 00), which is 50 squared. In classifyNearbyCar, a car with zero heading difference whose squared sideways offset (sin\u00b2 of bearing times squared distance) is below this value returns the 0x60 category. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183856,
+   "description": "Read-only f64 constant 250000.0 (bytes 41 0e 84 80 00 00 00 00), which is 500 squared. getNearbyActorSlotValue subtracts it from a squared distance (distSq - this), then divides by a squared reach value and returns 0 if the ratio exceeds 9.0. So it is a squared-distance offset in the nearby-actor falloff calculation. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183864,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00), half a turn in degrees. getNearbyActorSlotValue compares a relative heading against it (relHeading > 180) and subtracts a full turn (D_800AAF40, 360) to wrap angles back into -180..180. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183872,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00): one full turn in degrees. getNearbyActorSlotValue uses it to wrap a relative heading into the -180..180 range: it is subtracted when the heading exceeds +180 (kHalfTurnDegreesWrapHigh) and added when it is below -180 (D_800AAF48). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183880,
+   "description": "Read-only f64 constant -180.0 (bytes c0 66 80 00 00 00 00 00), the lower half-turn bound in degrees. getNearbyActorSlotValue tests a relative heading against it (relHeading < -180) and adds a full turn (360, a separate copy at 0x800AAF50) to wrap the angle back into -180..180. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183888,
+   "description": "Read-only f64 constant 360.0, a duplicate of kHeadingFullTurnDegreesF64 (0x800AAF40) stored separately by the compiler. In getNearbyActorSlotValue it is the amount added to a relative heading that falls below -180 degrees (kNegHalfTurnDegreesWrapLow), wrapping it back into -180..180. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183896,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00). getNearbyActorSlotValue compares an angle difference against it (angDiff > 180) and subtracts a full turn (360, at 0x800AAF60) to wrap it. Same value as kHalfTurnDegreesWrapHigh at 0x800AAF38, a duplicate literal. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183904,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00): one full turn in degrees. getNearbyActorSlotValue subtracts it from an angle difference (angDiffD) when that difference exceeds D_800AAF58, and adds it when the difference is below D_800AAF68, wrapping it into a single-turn range. This is a second wrap path separate from the heading wrap in kHeadingFullTurnDegreesF64. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183912,
+   "description": "Read-only f64 constant -180.0, a duplicate of kNegHalfTurnDegreesWrapLow (0x800AAF48) stored separately by the compiler. In getNearbyActorSlotValue it is the lower bound for the angle-difference value angDiffD: when angDiffD falls below it, kAngleDiffFullTurn-style wrap adds a full turn (D_800AAF70) to bring it back into range. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183920,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00): one full turn in degrees. In getNearbyActorSlotValue it is added to an angle difference (angDiffD) when that difference is below D_800AAF68, the negative bound, so the result wraps back into range. It is the add-direction counterpart of kAngleDiffFullTurnF64 at 0x800AAF60. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183928,
+   "description": "Read-only f64 constant 45.0 (bytes 40 46 80 00 00 00 00 00), in degrees. Upper bound of the heading cone in getNearbyActorSlotValue: if the angle difference is above this (or below the matching negative bound at 0x800AAF80, presumably -45), the function returns 0.0 and the actor is not counted. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183936,
+   "description": "Read-only f64 constant -45.0 (bytes c0 46 80 00 00 00 00 00), in degrees: the negative (left) edge of a +/-45 degree heading cone, paired with kHeadingConeHalfAngleF64 (+45.0). getNearbyActorSlotValue returns 0.0 when the angle difference falls outside [-45, +45], so only actors roughly in front of the reference heading contribute. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183944,
+   "description": "Read-only f64 constant pi, 3.141592653589793 (bytes 40 09 21 fb 54 44 2d 18). A second copy of kPiF64 (0x800AAF10). getNearbyActorSlotValue uses it to convert an angle difference in degrees to radians: it multiplies (angDiff / 180) by this value, then passes the result to sinRadians. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183952,
+   "description": "Read-only f64 constant 625.0, which is 25 squared (about 25 world units). In getNearbyActorSlotValue, when relHeading is positive, an actor counts only if its squared perpendicular distance (perpDistSq) is below this value. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183960,
+   "description": "Read-only f64 constant 2500.0 (squared units, i.e. 50 units of perpendicular distance). Used by getNearbyActorSlotValue as the second-tier threshold on perpDistSq when the actor is on the positive-angle side (relHeading > 0 and angDiff > 0) and the first limit (kNearbyActorPerpSqLimitF64) was not met. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183968,
+   "description": "Read-only f64 constant 625.0, which is 25 squared (about 25 world units); a duplicate of kNearbyActorPerpSqLimitF64 (0x800AAF90). In getNearbyActorSlotValue, when relHeading is negative, an actor counts only if its squared perpendicular distance (perpDistSq) is below this value. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183976,
+   "description": "Read-only f64 constant 2500.0 (squared units, i.e. 50 units of perpendicular distance). Used by getNearbyActorSlotValue as the second-tier threshold on perpDistSq when the actor is on the negative-angle side (relHeading < 0 and angDiff < 0) and the first negative-side limit (kNearbyActorPerpSqLimitNegF64) was not met. Same value as kNearbyCarSqLimit2500F64. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148183984,
+   "description": "Read-only f64 constant 2500.0, which is 50 squared (50 world units of perpendicular distance). In getNearbyActorSlotValue it is the squared perpendicular-distance limit used in the branch where relHeading is exactly zero: an actor counts only if perpDistSq is below this value. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184000,
+   "description": "Read-only f64 constant 45.0 (degrees), a literal pool value used by steerActorAlongTrack. For track-type entries of +1 or -1 the actor's track type is multiplied by this to get a 45-degree side-steer offset that is added to the actor's heading (angle) to aim its look-ahead point. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184008,
+   "description": "Read-only f32 constant 0.1, followed by 4 bytes of zero padding (next constant at 0x800AAFD0). steerActorAlongTrack writes it to actor->field7C for track types -1 and 1; the -2/2 case uses 0.15 instead. Never changes at runtime. The exact role of field7C (look-ahead or ease factor) is inferred, not confirmed.",
+   "polished": true
+  },
+  {
+   "address": 2148184032,
+   "description": "Read-only f32 constant 0.02. steerActorAlongTrack writes it to actor->field7C in the track-mode -128 case (the one that steers toward the event timer's yaw and position), while the -1/1 case uses 0.1 and the -2/2 case uses 0.15. field7C is an inferred per-mode steering factor, not confirmed. Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184056,
+   "description": "Read-only f64 constant 360.0 (bytes 40 76 80 00 00 00 00 00), a literal pool value for one full turn in degrees. steerEventTrackActor adds or subtracts it to wrap heading and angle differences into the -180..180 range. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184064,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00), a literal pool value for half a turn in degrees. Verified against steerEventTrackActor, which compares heading and bearing against +/-180.0 and adds or subtracts 360.0 to wrap them. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184072,
+   "description": "Read-only f64 constant 360.0 degrees (bytes 40 76 80 00 00 00 00 00), a full turn. It is one of several identical literal pool copies of 360.0 (also at 0x800AAFF8 and 0x800AB028) used by steerEventTrackActor to wrap heading differences into -180..180. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184080,
+   "description": "Read-only f64 constant 45.0 degrees (bytes 40 46 80 00 00 00 00 00). In steerEventTrackActor, when an actor is in turn-in state 0x30 and its heading error to the track heading is strictly within +/-45 degrees, the actor switches to track-following state 1 and clears flag 0x04. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184088,
+   "description": "Read-only f64 constant -45.0 degrees (bytes c0 46 80 00 00 00 00 00). It is the lower bound of the heading window in steerEventTrackActor: when the turn-in heading error is strictly between -45 and +45 degrees, the actor switches to track-following state 1. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184096,
+   "description": "Read-only f64 constant -180.0 (degrees, negative half a turn). Used by steerEventTrackActor as the lower bound when wrapping a heading difference into -180..180 (heading < -180 gets +360). Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184104,
+   "description": "Read-only f64 constant 360.0 (degrees, one full turn). Used by steerEventTrackActor to add or subtract a full turn when wrapping heading differences back into -180..180. Same value as kFullTurnDegreesF64 (0x800AAFF8). Never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184112,
+   "description": "Read-only f64 constant 180.0 degrees (bytes 40 66 80 00 00 00 00 00), a second copy of the same value as kHalfTurnDegreesEventF64 at 0x800AB000. Both are literal pool entries used for the half-turn wrap in steerEventTrackActor. Keep both values in sync if either is ever retyped. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184136,
+   "description": "Read-only double constant 0x4056800000000000 = 90.0 degrees (a quarter turn). steerEventTrackActor compares heading against +/-90 to decide when an actor must reverse into a new track segment. Never written at runtime; compiler literal-pool data.",
+   "polished": true
+  },
+  {
+   "address": 2148184144,
+   "description": "Read-only f64 constant -90.0 (bytes c0 56 80 00 00 00 00 00), a heading angle in degrees. Used by steerEventTrackActor as the lower bound of the 'turned too far from track heading' test (heading > 90 or heading < -90), which starts the turn-around state (0x30). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184152,
+   "description": "Read-only f32 constant 9.065934 (bytes 41 11 0e 11), a literal pool value. steerEventTrackActor copies it into the actor's unk70 field when an actor enters turn-in state 0x30. unk70 is later used as a speed limit (lim) by the corner-deceleration logic, so the exact meaning is still unconfirmed. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184156,
+   "description": "Read-only f32 constant 4.84 (bytes 40 9a e1 48). steerEventTrackActor copies it into actor->unk68 (the deceleration value field) when it starts a turn-around (state 0x30) after the actor's heading is more than 90 degrees off the track. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184160,
+   "description": "Read-only f64 constant 360.0 degrees (bytes 40 76 80 00 00 00 00 00), one full turn. A second literal-pool copy of the full-turn value at 0x800AB008. steerEventTrackActor loads it when wrapping heading differences. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184168,
+   "description": "Read-only double constant 0x4066800000000000 = 180.0 degrees (half a turn), a third literal-pool copy alongside 0x800AB000 and 0x800AB030. steerEventTrackActor uses it for the +/-180 heading-wrap comparisons. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184192,
+   "description": "Read-only f64 constant 0.045 (bytes 3f a7 0a 3d 70 a3 d7 0a). It is the turn-rate coefficient in the formula steerEventTrackActor uses for actor->unk74: 360 / (spd*spd*0.045*2*pi) * 1.4, where spd is actor speed scaled by 1/(11/36.4). The matched steerEventTrackActor embeds this value as an inline literal rather than reading this global, so no runtime reader was found in matched code. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184200,
+   "description": "Read-only double constant 0x400921FB54442D18 = pi (3.141592653589793). steerEventTrackActor uses it in the turn-rate formula that converts actor speed into degrees per unit of travel. Never written at runtime; compiler literal-pool data.",
+   "polished": true
+  },
+  {
+   "address": 2148184208,
+   "description": "Read-only double constant 0x4076800000000000 = 360.0 degrees, a third copy of the full-turn value (with 0x800AB008 and 0x800AB060). steerEventTrackActor uses it to wrap heading differences. Never written at runtime; compiler literal-pool data.",
+   "polished": true
+  },
+  {
+   "address": 2148184216,
+   "description": "Read-only table of three f64 constants used by steerEventTrackActor. Element 0 = 1.4 (0x3FF6666666666666), the scale applied to the turn-rate value stored in actor->unk74. Elements 1 and 2 = 360.0 (0x4076800000000000), the full-circle degree value used to wrap heading differences into -180..180. Verified by reading all 24 bytes. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184240,
+   "description": "Read-only double constant 0x4076800000000000 = 360.0 degrees, a fourth copy of the full-turn value (with 0x800AB008, 0x800AB060 and 0x800AB090). steerEventTrackActor uses it to wrap heading differences. Never written at runtime; compiler literal-pool data.",
+   "polished": true
+  },
+  {
+   "address": 2148184248,
+   "description": "Read-only double constant 0x4066800000000000 = 180.0 degrees (half a turn), another literal-pool copy of the value also at 0x800AB068. steerEventTrackActor uses it for the +/-180 heading-wrap comparisons. Never written at runtime; not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184256,
+   "description": "Read-only f64 constant -180.0 (bytes c0 66 80 00 00 00 00 00), a heading angle in degrees. steerEventTrackActor uses it as the lower bound of the wrap test on heading differences: if heading < -180.0 it adds 360.0. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184264,
+   "description": "Read-only f64 literal-pool constant 1145.9 (bytes 40 91 e7 99 99 99 99 9a). steerEventTrackActor uses it as the numerator in the corner speed limit: lim = sqrt(1145.9 / diff) * 0.28 * actor->unk50 * gEventTrackScaleBase, where diff is the heading change divided by segment length. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184272,
+   "description": "Read-only f64 constant 0.28 (bytes 3f d1 eb 85 1e b8 51 ec). It is the scale factor in steerEventTrackActor's turn speed-limit formula: lim = sqrt(1145.9 / angle) * 0.28 * actor->unk50 * gEventTrackScaleBase, which caps actor speed before a corner. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184288,
+   "description": "Read-only f64 constant 0.8 (bytes 3f e9 99 99 99 99 99 9a). updateEventTimerSlot multiplies the slot's f32 speed field (slot offset 0x70) by this to get clampedSpeed, i.e. it limits the speed to 80% of the slot value before comparing it with the sample. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184304,
+   "description": "Read-only f64 constant 360.0 degrees (bytes 40 76 80 00 00 00 00 00), one full turn. This is another literal-pool copy of the same full-turn value as the other kFullCircleDegrees/gFullCircleDegreesAlt globals. steerEventTimerCarToWaypoint uses it for heading wrap-around. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184312,
+   "description": "Read-only f64 constant pi = 3.141592653589793 (bytes 40 09 21 fb 54 44 2d 18). A second compiler literal-pool copy of gPiF64, read by steerEventTimerCarToWaypoint for angle and turn-rate math. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184320,
+   "description": "Read-only f64 constant pi = 3.141592653589793 (bytes 40 09 21 fb 54 44 2d 18). Another literal-pool copy of gPiF64, used by steerEventTimerCarToWaypoint in its radian/degree and trig math. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184328,
+   "description": "Read-only f64 literal-pool constant 3600.0 (bytes 40 ac 20 00 00 00 00 00). steerEventTimerCarToWaypoint compares the squared distance from the car to its waypoint against it (distSq < 3600.0, i.e. 60 units) and snaps distSq to zero for non-special waypoints, so the car counts as arrived. Never written at runtime; compiler literal-pool data.",
+   "polished": true
+  },
+  {
+   "address": 2148184336,
+   "description": "Read-only f64 literal-pool constant 0.01 (bytes 3f 84 7a e1 47 ae 14 7b), in degrees. steerEventTimerCarToWaypoint adds it to atan2Degrees(dx, dz) before subtracting waypoint->f20 and truncating to s32 for the ang1 waypoint-crossing test. Its twin D_800AB118 holds the same 0.01 and is used the same way for ang2. The bias nudges the truncation so an angle sitting exactly on an integer boundary is not cut short. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184344,
+   "description": "Read-only f64 constant 0.01 degrees (bytes 3f 84 7a e1 47 ae 14 7b). steerEventTimerCarToWaypoint adds it to a computed heading in degrees before truncating to s32, nudging the angle comparison that decides whether the car must steer toward a waypoint. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184352,
+   "description": "Read-only f64 constant pi = 3.141592653589793 (bytes 40 09 21 fb 54 44 2d 18). steerEventTimerCarToWaypoint uses it for degree-to-radian conversion: ang = (ang / 180.0f) * this value, before calling sinRadians. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184360,
+   "description": "Read-only f64 constant 1.1 (bytes 3f f1 99 99 99 99 99 9a). steerEventTimerCarToWaypoint multiplies the waypoint's f32 field at offset 0x54 by this and stores the result into the event timer state at offset 0x15C, so it scales a waypoint speed up by 10%. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184368,
+   "description": "Read-only f64 constant 0.65 (bytes 3F E4 CC CC CC CC CC CD). In updateCarPathProgress, each 50-unit slice of a car's remaining path distance multiplies the speed factor by this value, so the effective speed falls off over the next few segments. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184376,
+   "description": "Read-only f64 constant pi = 3.141592653589793 (bytes 40 09 21 fb 54 44 2d 18), another literal-pool copy of gPiF64. updateCarPathProgress uses it to convert a degree value to radians before cosRadians: cosRadians((remainingDist / 180.0f) * pi). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184384,
+   "description": "Read-only f64 literal-pool constant, about 0.01199 (bytes 3f 88 c7 e2 82 40 b7 81). In updateCarPathProgress, when the car's progress limit is below car->unk54 (the car's speed value), this amount is subtracted from unk54 each step, so the car loses speed gradually rather than snapping down. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184400,
+   "description": "Read-only f64 constant 5000.0 (bytes 40 b3 88 00 00 00 00 00). In updateCarPathProgress it is the upper limit for Car.unk18, a per-car counter that decays by 0x14D each frame. When timer flag bit 8 (gEventTimer->unk119 & 8) is set, the counter is raised by D_800AB158 (kCarCounterStepF64) only while it is still below this cap. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184408,
+   "description": "Read-only f64 constant 500.0 (bytes 40 7F 40 00 00 00 00 00). When timer flag bit 8 is set, updateCarPathProgress adds it to Car.unk18 (the per-car counter capped by kCarCounterCapF64 = 5000) while that counter is below the cap. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184416,
+   "description": "Read-only f64 literal-pool constant 0.88 (bytes 3f ec 28 f5 c2 8f 5c 29). In updateCarPathProgress, the car's speed value (car->unk54) is multiplied by this each step while the car is in its slow-down branch, so speed decays geometrically (about 12% per step) before being compared with the 33.846 threshold. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184432,
+   "description": "Read-only f64 constant 1.1 (bytes 3F F1 99 99 99 99 99 9A). In updateEventTimerMotion, the car's unk54 value is multiplied by this factor before being stored as f32 into the two lateral event-timer fields at offsets 0x154 and 0x158 of gEventTimer. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184456,
+   "description": "Read-only double constant 1.1 (bytes 3FF199999999999A). It is a tuning multiplier for event path speed: initEventPathEntry computes pathEntry->speed54 = (gEventTimer->f15C * 0.385) * gEventSpeedScale. Never written at runtime; change it only to retune event path movement speed.",
+   "polished": true
+  },
+  {
+   "address": 2148184464,
+   "description": "Read-only f64 literal-pool constant, exactly 0.002 (bytes 3F 60 62 4D D2 F1 A9 FC). updateEventCarMotion multiplies the masked motion bits (0 to 7) by this value and subtracts the product from car->f48 (per-car position/motion value), shifting it by a small fixed step per unit of motion. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184472,
+   "description": "Read-only f64 constant 0.002 (bytes 3F 60 62 4D D2 F1 A9 FC), compiler literal-pool data, not game state. In updateEventCarMotion, when a rolled motion value has bit 8 clear and the car's forward offset f48 is at or below gEventCarMotionThreshold, the roll is multiplied by this and added to f48, so the car accelerates forward. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184480,
+   "description": "Read-only f64 literal-pool constant, exactly 0.94 (bytes 3F EE 14 7A E1 47 AE 14). updateEventCarMotion uses it as the upper limit for the scaled car factor: when the factor is at or below 0.94 and the slot index is under 0x15, the lookup index is reset to 0. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184488,
+   "description": "Read-only f64 literal-pool constant, exactly 0.9 (bytes 3F EC CC CC CC CC CC CD). In updateEventCarMotion, when the car's scaled factor is at or below this value, or the slot is 0x14, the lookup index is set to 1 (the alternate branch); it is the lower cutoff paired with kEventCarFactorThresholdF64 (0.94). Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184512,
+   "description": "Read-only f64 constant holding pi (bytes 40 09 21 FB 54 44 2D 18, about 3.14159265358979). separateObjectPair reads it in its angle math alongside cosRadians. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184520,
+   "description": "Read-only f32 literal-pool constant, about 34.69 (bytes 42 0A C4 EC). advanceTimerPathEntry copies it into the path entry's progress field at offset 0x70 when it advances the entry, and sets the entry's state byte at offset 0x2 to 16 in the same step. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184528,
+   "description": "Read-only f64 constant, about 12.7 (bytes 40 29 62 76 27 62 76 28). It is the progress threshold for event track objects in eventTrackObjectAdvance: when obj->unk54 (the object's track progress) is above this value, the function subtracts the step constant D_800AB1D8 (0.2) from it each frame, pulling progress back toward the limit. Never written at runtime; a tuning constant for the track length.",
+   "polished": true
+  },
+  {
+   "address": 2148184536,
+   "description": "Read-only f64 constant 0.2 (bytes 3F C9 99 99 99 99 99 9A). In eventTrackObjectAdvance, when the object's track progress (obj->unk54) exceeds kEventTrackProgressLimitF64, this amount is subtracted from it each frame. Never written at runtime; tuning constant for event track progress pull-back.",
+   "polished": true
+  },
+  {
+   "address": 2148184544,
+   "description": "Read-only f64 literal-pool constant, about 34.7 (bytes 40 41 58 9D 89 D8 9D 8A). updateEventPathRacer compares an event path entry's speed against it: while speed is below this value, the racer's speed is increased by kEventPathSpeedStepF64 (the D_800AB1E8 constant). Acts as the speed ceiling for that acceleration step. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184552,
+   "description": "Read-only f64 constant, value 0.4. updateEventPathRacer adds it to an event-path racer's speed (EventPathEntry.speed) once per update while speed is below the cap in D_800AB1E0, so it is the per-tick speed acceleration. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184560,
+   "description": "Read-only f32 literal-pool constant, about 34.69 (bytes 42 0A C4 EC; same value as kTimerPathProgressResetF32). updateEventPathRacer copies it into a new racer path entry's speed field when that entry is initialised at a player's start node. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184568,
+   "description": "Read-only f64 constant 5000.0 (bytes 40 B3 88 00 00 00 00 00). In eventTimerPlaceObject, a random value 0..15 is multiplied by this and added to the difficulty's base delay (eventDifficultyBaseDelays[gEventDifficulty]) to produce the next event timer delay written to the timer's value14. Never written at runtime; it is a tuning constant for the random delay spacing.",
+   "polished": true
+  },
+  {
+   "address": 2148184576,
+   "description": "Read-only 64-bit float constant (bit pattern 0x4041589D89D89D8A, about 34.69). It is the minimum value for an event path entry's progress field (offset 0x54). In eventTimerUpdatePathEntry, while progress is below this floor, the per-frame step kEventPathSpeed54StepF64 (0.4) is added to it, so progress ramps up to the floor. Never written at runtime; a tuning constant for the event path race.",
+   "polished": true
+  },
+  {
+   "address": 2148184584,
+   "description": "Read-only f64 constant 0.4 (bytes 3F D9 99 99 99 99 99 9A). eventTimerUpdatePathEntry adds it to the entry's speed54 field (offset 0x54) on each update while speed54 is below the limit in D_800AB200. Same value as kEventPathSpeedAccelF64 but used in a different function. Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184592,
+   "description": "Read-only f64 constant, value 0.385 (bytes 3F D8 A3 D7 0A 3D 70 A4). eventTimerStartPath multiplies the event timer's rate by this and by kEventTimerPathRateMulF64 (D_800AB218) to get the path entry's rate, so it is the first scale factor for the timer's path speed. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184600,
+   "description": "Read-only f64 constant 1.1 (bytes 3F F1 99 99 99 99 99 9A), the same value as gEventSpeedScale. In eventTimerStartPath, a path entry's rate is set to gEventTimer->rate * D_800AB210 * this value (a tuning multiplier for event path rate). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184608,
+   "description": "Read-only f32 literal-pool constant, about 34.69 (bytes 42 0A C4 EC; same value as kTimerPathProgressResetF32). eventTimerStartPath copies it into the new path entry's threshold field (the entry is also set to factor 4.0 and type 0x10). Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184616,
+   "description": "Read-only f64 constant, bit pattern 0x4041589D89D89D8A (about 34.6923). It is the minimum value for an event timer path entry's rate field (f32 at entry offset 0x54). In updateEventEntry a rate below this floor is raised by 0.4 each tick; otherwise the rate gets a small random jitter and is clamped to the range [34.69, 36.69]. Same value as kEventPathSpeedThresholdF64 (0x800AB1E0) and kEventPathProgressFloorF64. Never written at runtime; tuning constant.",
+   "polished": true
+  },
+  {
+   "address": 2148184624,
+   "description": "Read-only f64 constant 0.4 (bytes 3F D9 99 99 99 99 99 9A). In updateEventEntry, while an entry's rate (f32 at offset 0x58 of the entry, the path-entry rate field) is below the minimum of about 34.69 (kEventPathProgressFloorF64 neighbor value D_800AB228), this step is added to the rate each tick to ramp it up. Never written at runtime; tuning constant for event entry speed ramp.",
+   "polished": true
+  },
+  {
+   "address": 2148184632,
+   "description": "Read-only f64 constant, about 34.6923 (bytes 40 41 58 9D 89 D8 9D 8A). updateEventEntry uses it as the lower bound for an event entry's rate: below it the rate is nudged up by 0.4 each tick, and after the jitter step it is clamped back up to this value (the upper clamp in code is about 36.69). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184640,
+   "description": "Read-only f32 literal-pool constant, about 34.69 (bytes 42 0A C4 EC). It is the lower bound for an event entry's rate field: updateEventEntry nudges rate up by 0.4 while it is below this value, and otherwise clamps the jittered rate so it does not fall below it (and caps it near 36.69). Never written at runtime; compiler literal-pool data, not game state.",
+   "polished": true
+  },
+  {
+   "address": 2148184648,
+   "description": "Read-only f64 literal-pool constant, approximately 36.69 (bytes 40 42 58 9D 89 D8 9D 8A). It is the upper clamp for an event entry's rate in updateEventEntry: after the jittered nudge, a rate above this is set to about 36.69. The lower clamp is kEventEntryMinRateF32 (about 34.69). Never written at runtime; tuning constant for the event entry rate range.",
+   "polished": true
+  },
+  {
+   "address": 2148184656,
+   "description": "Read-only 32-bit float constant (bytes 42 12 C4 EC, about 36.6923). It is the upper clamp for an event timer path entry's rate (f32 at entry offset 0x54). In updateEventEntry, after the random jitter is applied, a rate above 36.69 is set to this value. The matching lower clamp is kEventEntryRateMinF64 (about 34.69). Never written at runtime; a tuning constant.",
+   "polished": true
+  },
+  {
+   "address": 2148184664,
+   "description": "Read-only f64 constant 0.385 (bytes 3F D8 A3 D7 0A 3D 70 A4). startEventTimerPath multiplies the event timer's rate by this and by kStartPathRateMulF64 (D_800AB260) to set a new path entry's rate. Same value as kEventTimerPathRateScaleF64 (0x800AB210), used here in a different function. Never written at runtime; tuning constant.",
+   "polished": true
+  },
+  {
+   "address": 2148184672,
+   "description": "Read-only f64 constant, value 1.1 (bytes 3F F1 99 99 99 99 99 9A). startEventTimerPath multiplies the event timer's rate by this and by kEventTimerPathRateScaleF64 (0.385) to set the path entry's rate. Same value as kEventPathRateScaleF64 (D_800AB218), so the two may be the same tuning constant. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184680,
+   "description": "Read-only f32 constant, about 34.69 (bytes 42 0A C4 EC). startEventTimerPath copies it into the new path entry's threshold field. It has the same value as other speed/progress constants in this event code, but it is a separate rodata copy. Never written at runtime; it is a tuning constant for the event path start threshold.",
+   "polished": true
+  },
+  {
+   "address": 2148184688,
+   "description": "Read-only 64-bit float constant (bit pattern 0x4041589D89D89D8A, about 34.6923). It is the lower bound for an event timer path entry's rate (f32 at entry offset 0x54). In advanceTimerTraversal, a rate below this value is ramped up by 0.4 per tick. Otherwise the rate gets a small random jitter and is clamped to [34.69, 36.69] (upper bound kEventEntryRateMaxF32). This is a duplicate of kEventEntryRateMinF64 (updateEventEntry's copy of the same floor), emitted separately by the compiler. Never writ",
+   "polished": true
+  },
+  {
+   "address": 2148184696,
+   "description": "Read-only 64-bit float constant 0.4 (bytes 3F D9 99 99 99 99 99 9A). In advanceTimerTraversal, while an event timer path entry's rate (f32 at entry offset 0x54) is below the floor kTimerEntryRateMinF64 (about 34.69), this value is added to the rate each tick, ramping the rate up to the floor. Above the floor, the rate instead gets a random jitter. Never written at runtime; a tuning constant.",
+   "polished": true
+  },
+  {
+   "address": 2148184704,
+   "description": "Read-only f64 constant, about 34.6923 (bytes 40 41 58 9D 89 D8 9D 8A), the same value as kEventEntryMinRateF64 (D_800AB238). advanceTimerTraversal uses this minimum-rate threshold: below it the path entry's rate is raised by 0.4 per tick, and after the jitter step it is clamped back up to it. Never written at runtime. The candidate source currently uses the literal value, so this may be a duplicate copy in rodata.",
+   "polished": true
+  },
+  {
+   "address": 2148184712,
+   "description": "Read-only 32-bit float constant (bytes 42 0A C4 EC, about 34.6923). It is the f32 form of the minimum event timer path entry rate (f32 at entry offset 0x54). In advanceTimerTraversal, a rate that falls below the floor is snapped to this value. It is the same number as kTimerEntryRateMinF64 in f32 form. The 4 bytes after it (00 00 00 00) are padding in an 8-byte slot. Never written at runtime; a tuning constant.",
+   "polished": true
+  },
+  {
+   "address": 2148184720,
+   "description": "Read-only 64-bit float constant (bit pattern 0x4042589D89D89D8A, about 36.6923). It is the upper clamp for an event timer path entry's rate (f32 at entry offset 0x54). In advanceTimerTraversal, after the random jitter is applied, a rate above this value is set to about 36.69 (f32 form kEventEntryRateMaxF32). The lower clamp is kTimerEntryRateMinF64 (about 34.69). Never written at runtime; a tuning constant.",
+   "polished": true
+  },
+  {
+   "address": 2148184728,
+   "description": "Read-only 64-bit float constant, about 36.69230652 (bytes 42 12 C4 EC 00 00 00 00). It is the single-precision value 36.69230652f widened to f64, so it is not exactly the same as kTimerMaxRateF64 at 0x800AB290 (36.6923076923...). advanceTimerTraversal writes it back into a timer path entry's rate when a random jitter pushes the rate above the max (36.69 bound). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184736,
+   "description": "Read-only 64-bit float literal 90.0 (bytes 40 56 80 00 00 00 00 00). It is the numerator in setupEventTimerPathEntry: entry->value64 = 90.0 / (base58 - 200.0), where base58 is the per-track reference distance. The split shows its low word as the 4-byte piece D_800AB2A4 (all zeros). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184784,
+   "description": "Read-only 64-bit float literal 90.0 (bytes 40 56 80 00 00 00 00 00). It is the numerator in initTimerPathEntry when computing an event timer path entry's reciprocal: entry->reciprocal = 90.0 / (speed - 200.0). It is the same value as kEventPathNumerator90F64 (0x800AB2A0), used for a different path setup. The whole 8-byte value spans this address and the 4-byte piece D_800AB2D4 (low word). Never written at runtime; a constant.",
+   "polished": true
+  },
+  {
+   "address": 2148184792,
+   "description": "Read-only f64 constant 0.001 (bytes 3F 50 62 4D D2 F1 A9 FC). initTimerPathEntry multiplies the event slot roll (rollEventSlotValue(0)) by it and adds the result to a unity base to get entry->factor, so the path speed jitter stays within about +/-0.1%-scale. Constant ROM data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184800,
+   "description": "Read-only f32 constant 1.1 (bytes 3F 8C CC CD). initDemoCarTimer copies it into three consecutive float fields of the demo car's gTimerPathEntries slot (offsets 0x48, 0x4C, 0x50: first48, first4C, factor50), which are the path entry's initial scale/factor values. Written only from this constant during demo timer setup; never changes at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184804,
+   "description": "Read-only f32 constant 0.4f (0x3ECCCCCD). initDemoCarTimer writes it to two float fields of gTimerPathEntries (offsets 0x5C and 0x60), the demo car's path entry, during setup. Its f64 twin kTimerRateRampStepF64 (0x800AB278) is used by advanceTimerTraversal. Likely a per-step rate-ramp value. Never written at runtime; the value is fixed.",
+   "polished": true
+  },
+  {
+   "address": 2148184808,
+   "description": "Read-only 32-bit float constant (bytes 42 8A 76 27, about 69.2308). In initDemoCarTimer, it is the starting rate (f32 at path entry offset 0x54) for the demo car's timer path entry. It is copied in during setup and never written at runtime; a tuning constant. Its neighbours in this block (kDemoCarPathInitScale, kDemoCarPathStepF32, D_800AB2EC) set the other path entry fields.",
+   "polished": true
+  },
+  {
+   "address": 2148184812,
+   "description": "Read-only f32 constant 103.07692f (0x42CE2762). initDemoCarTimer stores it at offset 0x58 of gTimerPathEntries, the demo car's path entry. That field is a per-track reference distance. The same initialization derives the path numerator from it as 90.0 / (value - 200.0), using the f64 constant at 0x800AB2F0. Never written at runtime; the value is fixed.",
+   "polished": true
+  },
+  {
+   "address": 2148184816,
+   "description": "Read-only 64-bit float literal 90.0 (8 bytes starting here, 40 56 80 00 00 00 00 00). The split shows the high word at this address and the zero low word as D_800AB2F4. initDemoCarTimer uses it as the numerator in the demo car's path entry: field 0x64 = 90.0 / (kDemoCarPathRefDistanceF32 - 200.0). Same value as kEventPathNumerator90F64 and kTimerPathNumerator90F64. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184824,
+   "description": "Read-only 32-bit float constant, about 1.1045 (bytes 3F 8D 60 42). initDemoCarTimerSlot2 copies it into the X, Y and Z path-scale fields (offsets 0x48, 0x4C, 0x50) of the second demo car's path entry, gTimerPathEntries[1]. It is the slot-2 counterpart of kDemoCarPathInitScale (1.1f) used by the first demo car. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184828,
+   "description": "Read-only f32 constant 103.07692 (0x42CE2762), the same value as kDemoCarPathRefDistanceF32 at 0x800AB2EC (a duplicate literal-pool copy). initDemoCarTimerSlot2 copies it into the path entry's q58 field as the demo car path length; it also feeds the 90 / (length - 200) term that sets q64. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184832,
+   "description": "Read-only f32 constant 0.4 (bytes 3E CC CC CD). initDemoCarTimerSlot2 assigns it to startScale and uses it as the initial scale value for the second demo car's timer path. Fixed ROM data, never written at runtime. Companion of kDemoCarSlot2PathScaleF32 and kDemoCarPathInitScale.",
+   "polished": true
+  },
+  {
+   "address": 2148184836,
+   "description": "Read-only f32 constant 51.53846f (0x424E2762). initDemoCarTimerSlot2 stores it at offset 0x54 of gTimerPathEntries[1], the second demo car's path entry. It is the slot-2 counterpart of kDemoCarInitRateF32 (69.23077f, the first car's value at the same offset). Likely a per-car initial rate or speed. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184848,
+   "description": "Read-only 32-bit float constant 0.4 (bytes 3E CC CC CD). initEndDemoCar uses it as the start-scale value for the end-of-demo car's path entry, written to offsets 0x5C and 0x60 of gTimerPathEntries. It has the same value as kDemoCarPathStepF32 and kTimerRateRampStepF64 but is a separate ROM literal. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184852,
+   "description": "Read-only f32 constant 98.07692 (bytes 42 C4 27 62). initEndDemoCar stores it at offset 0x58 (q58) of the end-of-demo car's path entry as the path length. That value also feeds the 90.0 / (length - 200) term that sets q64. Same role as kDemoCarPathLengthF32 for the other demo cars, with a different value. Fixed ROM data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184856,
+   "description": "High word of the read-only f64 literal 90.0 (bytes 40 56 80 00 00 00 00 00 at 0x800AB318; the low word is the 4-byte piece D_800AB31C). initEndDemoCar uses this numerator in its path-entry setup, computing 90.0 / (reference distance - 200.0) for gTimerPathEntries. Same role as kTimerPathNumerator90F64. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184896,
+   "description": "Read-only f64 constant 9.8 (bytes 40 23 99 99 99 99 99 9A). calcTargetSpeed passes it as the range argument to scaleByTuningQuarter, along with the player's f32 tuning field at offset 0x1AC. scaleByTuningQuarter computes (1.08 * tuning * range / 9.6) / 4, so the result is then multiplied by the player's f64 field at 0x188 to get the target speed. Units are not established; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184904,
+   "description": "Read-only f64 constant 180.0 (bytes 40 66 80 00 00 00 00 00), the number of degrees in a half turn. updateBoostState divides the boost-state angle value by it, then multiplies by the pi constant (D_800AB350) to convert degrees to radians before calling cosRadians. Fixed ROM data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184912,
+   "description": "Read-only f64 constant pi, 3.14159265358979 (bytes 40 09 21 FB 54 44 2D 18). updateBoostState multiplies the boost-state ratio (value / D_800AB348) by it before taking cosRadians, then scales the result by D_800AB358. It is the half-cycle factor of the boost curve. Never written at runtime. A separate ROM copy of pi also exists as kPiF64 at 0x800AAF10.",
+   "polished": true
+  },
+  {
+   "address": 2148184920,
+   "description": "Read-only f64 constant 0.2 (bytes 3F C9 99 99 99 99 99 9A). updateBoostState multiplies the cosine of the boost angle by it and adds the result to the boost-state value at offset 0x188 each frame, so it sets the size of the cosine-driven boost increment. Fixed ROM data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184928,
+   "description": "Read-only f64 constant 1/6 (about 0.1666667; bytes 3F C5 55 55 55 55 55 55). updateBoostState multiplies the f64 boost/speed field at player offset 0x188 by it on one path, scaling that value down to one sixth. The units of field 0x188 are not established. Fixed ROM data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184936,
+   "description": "High word of the read-only f64 constant 0.01 (bytes 3F 84 7A E1 47 AE 14 7B at 0x800AB368; this 4-byte piece is the high word, and the low word is D_800AB36C). updateBoostState compares the boost value against it and sets the boost to 0.0 when it falls below. Acts as a floor that snaps tiny boost values to zero. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184944,
+   "description": "Read-only f64 constant 90.0 (bytes 40 56 80 00 00 00 00 00). applyTiltCorrection clamps its tilt angle, in degrees, to this value when the computed correction exceeds it. It is a quarter-turn limit on tilt. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184952,
+   "description": "Read-only f64 constant pi, 3.14159265358979 (bytes 40 09 21 FB 54 44 2D 18). It is a duplicate of kBoostCurvePiF64 in its own literal-pool slot. applyTiltCorrection uses it to convert a tilt correction in degrees to radians: sinRadians((correction / 180) * pi). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184968,
+   "description": "Read-only f64 constant 2.4 (bytes 40 03 99 99 99 99 99 9A). applyTiltCorrection uses it as the tilt-correction gain when the value is zero or negative: value += sin(tilt) * 2.4. The positive-value branch uses the neighboring constant at 0x800AB380 (about 2.05625) with the opposite sign. Fixed ROM data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184976,
+   "description": "Read-only f64 constant 90.0 (bytes 40 56 80 00 00 00 00 00), the angle limit in degrees for cosineRampValue. Angles beyond 90 degrees (after the 1.5x scale) are clamped to 90 and the excess is handled by a linear overflow term. Same value as kTiltCorrectionLimitDegF64 at 0x800AB370; the two are duplicate constants. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148184984,
+   "description": "Read-only f64 constant 90.0 (bytes 40 56 80 00 00 00 00 00), the ramp angle limit in degrees for cosineRampValue. After the input is scaled by 1.5, magnitudes above 90 are clamped to 90 and the excess (|angle| - 90) is multiplied by gRampOverflowSlope. Duplicate of kRampAngleLimitDegF64 at 0x800AB390. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148185000,
+   "description": "Read-only f64 constant pi, 3.14159265358979 (bytes 40 09 21 FB 54 44 2D 18). cosineRampValue uses it to convert an angle to radians before taking the cosine. Separate copy of pi from the other pi constants (kBoostCurvePiF64, kTiltCorrectionPiF64). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148185024,
+   "description": "Read-only f64 constant 45.0 (bytes 40 46 80 00 00 00 00 00). In func_8002E574 (the per-frame vehicle steering update), it is the symmetric clamp bound passed to clampToBound for the first steering value, which combines the input ratio and a steering offset. The same value appears again at 0x800AB428 for the second steering clamp. Units are probably degrees, based on how the value is used with angle helpers, but that is not confirmed. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148185032,
+   "description": "Read-only f64 constant, approximately 1.54 (bytes 3F F8 A3 D7 0A 3D 70 A4). In func_8002E574 the clamped steering command is multiplied by it to produce the turn rate fed into advanceArcSegment. It is never written at runtime; it is a tuning constant that scales steering input to turn rate.",
+   "polished": true
+  },
+  {
+   "address": 2148185040,
+   "description": "Read-only f64 constant 1.1 (bytes 3F F1 99 99 99 99 99 9A). In func_8002E574, the computed turn amount is multiplied by this value only when bit 0x200 of the event-timer flags word (gEventTimer+0x170) is set, boosting steering turn in that flagged state. Never written at runtime. Exact meaning of bit 0x200 not yet confirmed.",
+   "polished": true
+  },
+  {
+   "address": 2148185048,
+   "description": "Read-only f64 constant 300.0 (bytes 40 72 C0 00 00 00 00 00). In func_8002E574 it is the upper bound on the magnitude of the yaw-like value stored at arg0+0x158. Below it, turn is scaled by a cosine-based damping factor. At or above it, turn is multiplied by the fixed factor kSteerYawLargeGainF64 (D_800AB3F8). The meaning of the 0x158 field is not yet confirmed, but it is probably a heading or slip angle in degrees. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148185056,
+   "description": "Read-only f64 constant 0.3 (bytes 3F D3 33 33 33 33 33 33). In func_8002E574, the absolute yaw value (arg0+0x158) is multiplied by it, divided by 180, and multiplied by pi (D_800AB3E8) to form the argument of the cosine in the turn-boost curve. It is a tuning constant and is never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148185064,
+   "description": "Read-only f64 constant pi, 3.14159265358979 (bytes 40 09 21 FB 54 44 2D 18). In func_8002E574 it converts degrees to radians for a cosine damping term: (degrees / 180) * pi. Another copy of the pi constant (see kTiltCorrectionPiF64 at 0x800AB378). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148185072,
+   "description": "Read-only f64 constant 0.35 (bytes 3F D6 66 66 66 66 66 66). In func_8002E574 the turn amount is multiplied by (1 + c * 0.35), where c is a cosine-based yaw curve term; this sets how strongly large yaw boosts steering turn. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148185080,
+   "description": "Read-only f64 constant 1.35 (bytes 3F F5 99 99 99 99 99 9A). In func_8002E574, when the yaw-like value at arg0+0x158 has magnitude at or above kSteerYawSmallLimitF64 (300), the computed turn amount is multiplied by this fixed gain instead of the cosine-based damping factor. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148185088,
+   "description": "Read-only f64 constant 184.0 (bytes 40 66 80 00 00 00 00 00). In func_8002E574, when the turn command is small (|turn| <= 30) and steering opposes the sign of the lateral input (spF0_1), the magnitude |spF0_1 * 30| is divided by this value and multiplied by pi (kSteerAnglePiF64) to form the sine argument that reduces the turn. It is a tuning constant and is never written at runtime.",
+   "polished": true
+  },
+  {
    "address": 2148194464,
    "description": "Constant float returned by the sine and cosine helpers (cosRadians, sinRadians) when the input angle is NaN or out of range. Its stored bit pattern is 0x7F810000, which is a quiet-signaling NaN, so the trig functions return a NaN for bad input instead of a number. Read-only; never written at runtime.",
    "polished": true
@@ -60637,6 +64521,11 @@
   {
    "address": 2148927704,
    "description": "Number of racers in the current event (u8, up to 8). setupEventTimerForType sets it to 8 for a full field. updateRacePosition uses it as the loop bound for ranking (it also writes it into the timer's rank field), and resolveEventTimerOverlaps loops over it to check timer overlaps. The table it counts is D_80160858 (8 entries), and gEventTimers follows at +8. Changes only at event setup.",
+   "polished": true
+  },
+  {
+   "address": 2148927716,
+   "description": "Pointer (4 bytes, bss) to the event timer root object, the same object as gEventTimer. Setup routines (initDemoCarTimerSlot2, initEventViewMachine, initReplayMachine2) store gEventTimer into it when an event or replay machine starts. updateEventTimerFollowCamera uses it as the camera focus object when the timer's mode at 0x162 is 2 or higher, reading its world position at 0x40/0x48/0x50. Changes only at event setup. Note: some files declare it as void * rather than DemoRoot *; the type here is t",
    "polished": true
   },
   {

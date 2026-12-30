@@ -32,12 +32,12 @@ extern Entry gTimerPathEntries[];
 extern u8 gEventPathPlayerMask[];
 extern s32 gEventRandomSalt;
 
-extern f64 D_800AB228;
-extern f64 D_800AB230;
-extern f64 D_800AB238;
-extern f32 D_800AB240;
-extern f64 D_800AB248;
-extern f32 D_800AB250;
+extern f64 kEventEntryRateMinF64;
+extern f64 kEventRateRampStepF64;
+extern f64 kEventEntryMinRateF64;
+extern f32 kEventEntryMinRateF32;
+extern f64 kEventEntryMaxRateF64;
+extern f32 kEventEntryRateMaxF32;
 
 void startEventTimerActor(Entry *);
 void initEventTimerActor(u8, f32);

@@ -40,7 +40,7 @@ struct RaceEventTimer {
     s16 linesState;        /* 0x150 */
     u8 pad152[0x12];
     f32 angleLimitDeg;     /* 0x164: 180.0f, a full half-turn in degrees */
-    f32 speedScale;        /* 0x168: loaded from D_800AAC80 */
+    f32 speedScale;        /* 0x168: loaded from kEventTimerDefaultSpeedScale */
     s16 frameLimit;        /* 0x16C: 0x3FD */
     s16 timeoutTicks;      /* 0x16E: 20000 */
     s16 enabled;           /* 0x170: set to 1 by initEventTimerDefaults */

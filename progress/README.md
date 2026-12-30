@@ -14,8 +14,8 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 - **Compiler:** ido-5.3
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Completion:** 1,807 / 1,837 functions (98.4%) match byte for byte.
-- **Left:** 30 functions, 30 with an attempt saved.
+- **Completion:** 1,811 / 1,837 functions (98.6%) match byte for byte.
+- **Left:** 26 functions, 26 with an attempt saved.
 - **Set aside:** 155 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 

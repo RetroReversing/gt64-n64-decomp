@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void *eventTimerAdd(void (*)(void), u32, s32); /* extern */
 s32 sprintf(char *, const char *, ...);                 /* extern */
-extern const char D_800AA7FC[];
+extern const char sViewControl2Title[];
 typedef struct { s16 index; u8 gap[0x56]; s16 x; s16 y; u16 z; } View;
 extern View gEventViewControl;
 extern u8 *gEventTimer;
@@ -31,7 +31,7 @@ void eventTimerSetupCarNavi(void);
 void initEventBackground(void);
 
 /* Sets up the event timer's camera view control: writes the VIEW CONTROL label, registers its update tasks, and resets the view and replay state. */ void setupEventViewControl(void) {
-    sprintf((char *)gEventTimer + 0x26, D_800AA7FC);
+    sprintf((char *)gEventTimer + 0x26, sViewControl2Title);
     eventTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
     eventTimerAdd(setupConPaneEventTimer, 0x1410, 1);
     eventTimerAdd(eventTimerSetupCarNavi, 0x1420, 1);

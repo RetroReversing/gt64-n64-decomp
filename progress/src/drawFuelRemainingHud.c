@@ -2,9 +2,9 @@ extern u8 *eventTimerTarget;
 extern u16 gTextLanguage;
 extern u8 gEventTimerLabels[];
 extern s32 hudOptionFlags;
-extern char D_800AA8E4[];
-extern char D_800AA8F8[];
-extern char D_800AA908[];
+extern char sFuelRemainingFormat[];
+extern char sFuelHudFormatEssence[];
+extern char sFuelRemainingFormat_Lang2[];
 void queueDrawRecord(s32, s16, s32, s32, s32);
 void queueTextDraw(char *, s32, s32, s32, s32);
 int sprintf(char *, const char *, ...);
@@ -19,15 +19,15 @@ int sprintf(char *, const char *, ...);
             queueDrawRecord(*(s32 *) (gEventTimerLabels + gTextLanguage * 8 + 0xA98), *(s16 *) (gEventTimerLabels + gTextLanguage * 8 + 0xA9C), y, 0, 1);
             switch (gTextLanguage) {
             case 0:
-                sprintf(text, D_800AA8E4, fuelAmount);
+                sprintf(text, sFuelRemainingFormat, fuelAmount);
                 queueTextDraw(text, 112, y + 8, 0, 0);
                 break;
             case 1:
-                sprintf(text, D_800AA8F8, fuelAmount);
+                sprintf(text, sFuelHudFormatEssence, fuelAmount);
                 queueTextDraw(text, 112, y + 8, 0, 0);
                 break;
             case 2:
-                sprintf(text, D_800AA908, fuelAmount);
+                sprintf(text, sFuelRemainingFormat_Lang2, fuelAmount);
                 queueTextDraw(text, 112, y + 8, 0, 0);
                 break;
             }

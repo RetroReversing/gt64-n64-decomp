@@ -20,7 +20,7 @@ extern u16 gEnemyMarkDisabled;
 extern u16 eventTimerRankOptionIds[];
 extern MenuCoords22174 eventTimerMarkXCoords;
 extern MenuCoords22174 eventTimerScreenYCoords;
-extern char D_800AAAE4[];
+extern char sMapLabel[];
 extern u8 eventTimerLabelTemplate[];
 
 void loadEventTimerLabel(void *);
@@ -36,7 +36,7 @@ void updateEventTimerScreenPos(void);
         xCoords = eventTimerMarkXCoords;
         yCoords = eventTimerScreenYCoords;
 
-        sprintf(gEventTimer->text26, D_800AAAE4);
+        sprintf(gEventTimer->text26, sMapLabel);
         loadEventTimerLabel(eventTimerLabelTemplate);
         gEventTimer->coord120 = xCoords.value[((gRankLookupResult - 1) & 0xE) >> 1];
         gEventTimer->coord122 = yCoords.value[((gRankLookupResult - 1) & 0xE) >> 1];

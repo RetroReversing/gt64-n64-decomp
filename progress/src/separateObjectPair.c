@@ -1,7 +1,7 @@
 f32 atan2Degrees(f64, f64);
 f32 sinRadians(f32);
 f32 cosRadians(f32);
-extern f64 D_800AB1C0;
+extern f64 kSeparateObjectPiF64;
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 

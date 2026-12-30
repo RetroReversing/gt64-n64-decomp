@@ -4,10 +4,10 @@ extern f32 gEventTypeHorizontalScale[];
 extern f32 eventPhaseScaleTable[];
 extern s32 eventFinalLapRankScaleTable;
 extern s32 eventCarMotionCurve;
-extern f64 D_800AB190;
-extern f64 D_800AB198;
-extern f64 D_800AB1A0;
-extern f64 D_800AB1A8;
+extern f64 kEventCarMotionStepF64;
+extern f64 kEventCarMotionRiseF64;
+extern f64 kEventCarFactorThresholdF64;
+extern f64 kEventCarLowFactorCutoffF64;
 extern void *eventTimerTarget;
 extern s32 gEventRandomSalt;
 extern u16 gRankLookupResult;
@@ -57,11 +57,11 @@ typedef struct {
     if (motionBits & 8) {
         if (gEventCarMotionLimit <= car->f48) {
             motionBits &= 7;
-            car->f48 = (f32) ((f64) car->f48 - ((f64) (f32) (motionBits) * D_800AB190));
+            car->f48 = (f32) ((f64) car->f48 - ((f64) (f32) (motionBits) * kEventCarMotionStepF64));
         }
     } else {
         if (car->f48 <= gEventCarMotionThreshold) {
-            car->f48 = (f32) ((f64) car->f48 + ((f64) (f32) motionBits * D_800AB198));
+            car->f48 = (f32) ((f64) car->f48 + ((f64) (f32) motionBits * kEventCarMotionRiseF64));
         }
     }
     scale = car->f48;
@@ -79,9 +79,9 @@ typedef struct {
         if (cnt < 0xF) {
             car->cnt = cnt + 1;
         }
-        if ((f64) factor <= D_800AB1A0 && slot < 0x15) {
+        if ((f64) factor <= kEventCarFactorThresholdF64 && slot < 0x15) {
             lookupIndex = 0;
-            if ((f64) factor <= D_800AB1A8 || slot == 0x14) {
+            if ((f64) factor <= kEventCarLowFactorCutoffF64 || slot == 0x14) {
                 lookupIndex = 1;
                 car->flags |= 0x20;
             } else if (((u32)guRandom() + (u32)gEventRandomSalt) & 2U) {

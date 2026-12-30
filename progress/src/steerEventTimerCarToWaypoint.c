@@ -44,10 +44,10 @@ typedef struct {
     f32 f15C;
 } CarState;
 
-extern f64 D_800AB110;
-extern f64 D_800AB118;
-extern f64 D_800AB120;
-extern f64 D_800AB128;
+extern f64 kAngleBiasEpsilonF64;
+extern f64 kSteerAngleBiasF64;
+extern f64 kPiDegToRadF64;
+extern f64 kWaypointSpeedScaleF64;
 extern CarState *gEventTimer;
 
 s32 nextEventTrackIndex(WaypointObj *);
@@ -142,7 +142,7 @@ f32 func_80050070(f32);
             }
         }
     } else if ((distSq < waypoint->f78) && !(waypoint->f01 & 0xC1) && !(waypoint->f00 & 0x50)) {
-        ang1 = (s32)((atan2Degrees(dx, dz) + D_800AB110) - waypoint->f20);
+        ang1 = (s32)((atan2Degrees(dx, dz) + kAngleBiasEpsilonF64) - waypoint->f20);
         if (ang1 >= 181) {
             ang1 -= 360;
         } else if (ang1 < -180) {
@@ -156,7 +156,7 @@ f32 func_80050070(f32);
         dx -= gEventTimer->x;
         dz -= gEventTimer->z;
         ang = atan2Degrees(dx, dz);
-        ang2 = (s32)((ang + D_800AB118) - waypoint->f20);
+        ang2 = (s32)((ang + kSteerAngleBiasF64) - waypoint->f20);
         if (ang2 >= 181) {
             ang2 -= 360;
         } else if (ang2 < -180) {
@@ -165,11 +165,11 @@ f32 func_80050070(f32);
         if (((ang1 < 0) && (ang2 > 0)) || ((ang1 > 0) && (ang2 < 0)) || ((ang1 < 0) && (ang1 < ang2)) || ((ang1 > 0) && (ang2 < ang1))) {
             waypoint->f01 |= 1;
             absRate = func_80050070((f32)distSq);
-            ang = (ang / 180.0f) * D_800AB120;
+            ang = (ang / 180.0f) * kPiDegToRadF64;
             waypoint->f38 = gEventTimer->x + (sinRadians(ang) * absRate);
             waypoint->f40 = gEventTimer->z + (cosRadians(ang) * absRate);
         }
     }
-    gEventTimer->f15C = waypoint->f54 * D_800AB128;
+    gEventTimer->f15C = waypoint->f54 * kWaypointSpeedScaleF64;
     return result;
 }

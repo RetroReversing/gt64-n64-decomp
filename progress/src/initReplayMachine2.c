@@ -8,7 +8,7 @@ void updateEventActor(void);
 extern u8 *gEventTimer;
 extern char gEventMachineSettings[];
 extern char gEventTimerSettings[];
-extern void *D_801608E4;
+extern void *gEventTimerRoot;
 extern char sReplayMachine2Name[];
 
 /* Sets up the second replay machine's event timer: writes its label, queues the replay control panel with a sort key from the timer, copies the 22-byte settings block, starts the actor setup and path entry, then hands the timer to updateEventActor. */
@@ -18,7 +18,7 @@ void initReplayMachine2(void)
     sprintf(gEventTimer + 0x26, sReplayMachine2Name);
     eventTimerAdd(&eventTimerInitReplayControl, (*(s32 *)(gEventTimer + 0x10) & 0xF) + 0x10E0, 1);
     *(Blk *)gEventTimerSettings = *(Blk *)gEventMachineSettings;
-    D_801608E4 = gEventTimer;
+    gEventTimerRoot = gEventTimer;
     initEventTimerRaceGroup();
     initTimerPathEntry(1);
     *(void **)gEventTimer = (void *)updateEventActor;

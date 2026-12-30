@@ -40,14 +40,14 @@ void *eventTimerAdd(Callback, u32, s32);     /* extern */
 void func_8002C7B4(s32);                     /* extern */
 void initDemoCarTimerScene(void);                         /* extern */
 s32 sprintf(char *, const char *, ...);                 /* extern */
-extern const char D_800AAE84[];
-extern f32 D_800AB2F8;
-extern f32 D_800AB2FC;
-extern f32 D_800AB300;
-extern f32 D_800AB304;
+extern const char kDemoCarTimerLabel[];
+extern f32 kDemoCarSlot2PathScaleF32;
+extern f32 kDemoCarPathLengthF32;
+extern f32 kDemoCarSlot2StartScaleF32;
+extern f32 kDemoCarSlot2InitRateF32;
 extern DemoRoot *gEventTimer;
 extern u16 defaultRivalCarId;
-extern DemoRoot *D_801608E4;
+extern DemoRoot *gEventTimerRoot;
 extern DemoCar gTimerPathEntries[2];
 void bindEventTimerTargetTrack(void);
 void initEventTimerSelectionUpdate(void);
@@ -65,14 +65,14 @@ void initTimerCarFromTarget(void);
     f32 pathLength;
     f32 startScale;
 
-    sprintf(gEventTimer->label, D_800AAE84);
+    sprintf(gEventTimer->label, kDemoCarTimerLabel);
     gEventTimer->number = 2;
-    D_801608E4 = gEventTimer;
+    gEventTimerRoot = gEventTimer;
     gEventTimer->configuration = defaultRivalCarId;
     func_8002C7B4(1);
-    pathScale = D_800AB2F8;
-    pathLength = D_800AB2FC;
-    startScale = D_800AB300;
+    pathScale = kDemoCarSlot2PathScaleF32;
+    pathLength = kDemoCarPathLengthF32;
+    startScale = kDemoCarSlot2StartScaleF32;
     gEventTimer->reset = 0;
     gEventTimer->flags = 0;
     gTimerPathEntries[1].flags = 0;
@@ -80,7 +80,7 @@ void initTimerCarFromTarget(void);
     gTimerPathEntries[1].q48 = pathScale;
     gTimerPathEntries[1].q4C = pathScale;
     gTimerPathEntries[1].q50 = pathScale;
-    gTimerPathEntries[1].q54 = D_800AB304;
+    gTimerPathEntries[1].q54 = kDemoCarSlot2InitRateF32;
     gTimerPathEntries[1].enabled = 0;
     gTimerPathEntries[1].q58 = pathLength;
     gTimerPathEntries[1].q60 = startScale;

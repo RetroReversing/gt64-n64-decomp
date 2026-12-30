@@ -20,7 +20,6 @@ void func_8003B930(u8 *arg0) {
     u8 *other;
     u8 *otherData;
     s32 sp74[1];
-    s32 upd1;
     s16 i;
     s32 flags;
 
@@ -30,8 +29,8 @@ void func_8003B930(u8 *arg0) {
     for (i = 0; i < 8; i++) {
         if (gEventTimers[i] != NULL) {
             other = gEventTimers[i];
-            if (*(u16 *)(gEventTimer + 0x22) != *(u16 *)(other + 0x22)) {
-            if (*(s32 *)(other + 0x170) & 4) {
+            if (*(u16 *)(gEventTimer + 0x22) != *(u16 *)(gEventTimers[i] + 0x22)) {
+            if (*(s32 *)(gEventTimers[i] + 0x170) & 4) {
                 if (*(f64 *)(gEventTimer + 0x40) < *(f64 *)(other + 0x40)) {
                     dx = -(*(f64 *)(gEventTimer + 0x40) - *(f64 *)(other + 0x40));
                 } else {
@@ -73,9 +72,7 @@ void func_8003B930(u8 *arg0) {
                             }
                     }
                 } else {
-                    upd1 = *(s32 *)(gEventTimer + 0x170);
-                    upd1 &= ~0x200000;
-                    *(s32 *)(gEventTimer + 0x170) = upd1;
+                    *(s32 *)(gEventTimer + 0x170) &= ~0x200000;
                 }
             }
             }

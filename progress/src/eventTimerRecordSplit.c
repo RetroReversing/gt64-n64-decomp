@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sprintf(char *, const char *, ...);
-extern char D_800AA8D8[], D_800AA8DC[], D_800AA8E0[];
+extern char sEventSplitRowPlaceholder[], sEventSplitRecordPlaceholder[], sEventSplitDashes[];
 extern void *gEventTimer;
 extern u16 gEventTimerFlags;
 extern u32 gSplitBestTime;
@@ -53,20 +53,20 @@ u32 eventTimerRecordSplit(void) {
         M2C_FIELD(gEventRecordBuf, s32 *, 0x3C) = (s32) M2C_FIELD(gEventRecordBuf, s32 *, 0x34);
         M2C_FIELD(gEventRecordBuf, s32 *, 0x38) = (s32) M2C_FIELD(gEventRecordBuf, s32 *, 0x30);
         M2C_FIELD(gEventRecordBuf, s32 *, 0x34) = (s32) (timerBits | now);
-        sprintf((char *)gEventRecordBuf + 0x30, D_800AA8D8);
+        sprintf((char *)gEventRecordBuf + 0x30, sEventSplitRowPlaceholder);
     }
  else if ((now < (u32) gSplitSecondTime) || (gSplitSecondTime == 0)) {
         gSplitSecondTime = now;
         M2C_FIELD(gEventRecordBuf, s32 *, 0x44) = (s32) M2C_FIELD(gEventRecordBuf, s32 *, 0x3C);
         M2C_FIELD(gEventRecordBuf, s32 *, 0x40) = (s32) M2C_FIELD(gEventRecordBuf, s32 *, 0x38);
         M2C_FIELD(gEventRecordBuf, s32 *, 0x3C) = (s32) (timerBits | now);
-        sprintf((char *)gEventRecordBuf + 0x38, D_800AA8DC);
+        sprintf((char *)gEventRecordBuf + 0x38, sEventSplitRecordPlaceholder);
         gEventTimerFlags |= 0x200;
     }
  else if ((now < (u32) gSplitThirdTime) || (gSplitThirdTime == 0)) {
         gSplitThirdTime = now;
         M2C_FIELD(gEventRecordBuf, s32 *, 0x44) = (s32) (timerBits | now);
-        sprintf((char *)gEventRecordBuf + 0x40, D_800AA8E0);
+        sprintf((char *)gEventRecordBuf + 0x40, sEventSplitDashes);
         gEventTimerFlags |= 0x800;
     }
     return now;

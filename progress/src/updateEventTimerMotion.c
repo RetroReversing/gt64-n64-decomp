@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_800AB170;
+extern f64 kEventTimerLateralScaleF64;
 extern void *gEventTimer;
 
 /* Copies the vehicle's speed and steering values into the event timer, clamping the speed

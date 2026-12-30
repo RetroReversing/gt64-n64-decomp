@@ -21,27 +21,27 @@ s32 eventTimerFindSlot(void) {
     s32 val;
     s32 var_t0;
     s32 row;
-    s16 cur;
+    Rec_D_800DB5D0 *et;
 
-    cur = gEventTimer->unk154;
-    i = 0;
-    if (cur >= 0) {
-        for (row = gEventTimer->unk22 - 1; i != 2; i++) {
-            if (gEventTimerSlotTags[row][i] != cur) {
-                cur = (u8)cur;
+    et = gEventTimer;
+    if (et->unk154 >= 0) {
+        for (i = 0, row = et->unk22 - 1; i != 2; i++) {
+            u32 cur2 = et->unk154;
+            if (gEventTimerSlotTags[row][i] != (u8)cur2) {
                 val = gEventLaneTargetPair[i];
                 if (eventTimerVariantFlag != 0x1234) {
                     var_t0 = val - 1;
                 } else {
                     var_t0 = val + 1;
                 }
-                if (var_t0 == gEventTimer->unk158 && val == eventTimerTarget->unk16A) {
-                    gEventTimerSlotTags[row][i] = cur;
+                if (var_t0 == et->unk158 && val == eventTimerTarget->unk16A) {
+                    gEventTimerSlotTags[row][i] = cur2;
                     return i;
                 }
             }
-            row = gEventTimer->unk22 - 1;
+            row = et->unk22 - 1;
         }
     }
     return -1;
 }
+

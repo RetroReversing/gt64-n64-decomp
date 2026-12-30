@@ -57,7 +57,7 @@ extern u16 D_8008EC0E[];
 extern f32 gTrackBaseDistances[];
 extern f32 gEventPathBase60Table[];
 extern f32 eventPhaseScaleTable[];
-extern f64 D_800AB188;
+extern f64 gEventSpeedScale;
 extern u16 gEventPhase;
 
 /* Sets up this event timer's path entry from the track path: resets its state, copies the track data, and derives its speed and scale values from the phase and the timer's track table. */ void initEventPathEntry(void) {
@@ -89,7 +89,7 @@ extern u16 gEventPhase;
     pathEntry->factor50 = unitScale * phaseScale;
     adjustedBase = (f64)pathEntry->base58 - 200.0;
     pathEntry->value64 = 90.0 / (f64)adjustedBase;
-    pathEntry->speed54 = (f32)(((f64)gEventTimer->f15C * 0.385) * D_800AB188);
+    pathEntry->speed54 = (f32)(((f64)gEventTimer->f15C * 0.385) * gEventSpeedScale);
     pathEntry->kind = 1;
     steerEventTrackActor(pathEntry, 0);
     if (pathEntry->kind == 0) {

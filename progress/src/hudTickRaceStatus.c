@@ -4,8 +4,8 @@ extern u8 *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern s16 gLeaderLap;
-extern char D_800AA990[], D_800AA994[], D_800AA998[], D_800AA9BC[], D_800AA9C4[];
-extern char D_800AA9AC[], D_800AA9B4[], D_800AA99C[], D_800AA9A4[];
+extern char sRankLabelFormat[], sRankOutOfTwoTextTick[], sLapMarkerGlyphTick[], sRaceLapCurrentFormat_Lang2[], sLapTotalFormatLang2[];
+extern char sLapCurrentFormatLang1[], sHudLapTotalFormatTick_Lang1[], sRaceLapCurrentFormat_Lang0[], sHudLapTotalFormatTick_Lang0[];
 void queueTextDraw(const char *, s32, s32, u16, s16);
 void queueDrawRecord(s32, s32, s32, u16, s16);
 void tickEventTimerLines(s16);
@@ -55,15 +55,15 @@ s32 hudTickRaceStatus(void) {
         if (((RaceTimer *) gEventTimer)->rank == 1) {
             gLeaderLap = ((RaceTimer *) gEventTimer)->lap;
         }
-        sprintf(buffers.label, D_800AA990, ((RaceTimer *) gEventTimer)->rank);
+        sprintf(buffers.label, sRankLabelFormat, ((RaceTimer *) gEventTimer)->rank);
         if (((RaceTimer *) gEventTimer)->rank == 1) {
             lapOrColor = 8;
         } else {
             lapOrColor = 9;
         }
         queueTextDraw(buffers.label, 0xF8, 0x20, 3, lapOrColor);
-        queueDrawRecord((s32) D_800AA994, 0x100, 0x20, 3, 9);
-        queueDrawRecord((s32) D_800AA998, 0xF2, 0x18, 0, 0);
+        queueDrawRecord((s32) sRankOutOfTwoTextTick, 0x100, 0x20, 3, 9);
+        queueDrawRecord((s32) sLapMarkerGlyphTick, 0xF2, 0x18, 0, 0);
         lapOrColor = ((RaceTimer *) gEventTimer)->lap;
         if (lapOrColor < 0) {
             lapOrColor = 0;
@@ -71,21 +71,21 @@ s32 hudTickRaceStatus(void) {
         tickEventTimerLines(-1);
         switch (gTextLanguage) {
         case 0:
-            sprintf(buffers.label, D_800AA99C, lapOrColor + 1);
+            sprintf(buffers.label, sRaceLapCurrentFormat_Lang0, lapOrColor + 1);
             queueTextDraw(buffers.label, 0x18, 0x18, 0, 3);
-            sprintf(buffers.label, D_800AA9A4, gRaceLapCount);
+            sprintf(buffers.label, sHudLapTotalFormatTick_Lang0, gRaceLapCount);
             queueTextDraw(buffers.label, 0x40, 0x18, 0, 6);
             break;
         case 1:
-            sprintf(buffers.label, D_800AA9AC, lapOrColor + 1);
+            sprintf(buffers.label, sLapCurrentFormatLang1, lapOrColor + 1);
             queueTextDraw(buffers.label, 0x18, 0x18, 0, 3);
-            sprintf(buffers.label, D_800AA9B4, gRaceLapCount);
+            sprintf(buffers.label, sHudLapTotalFormatTick_Lang1, gRaceLapCount);
             queueTextDraw(buffers.label, 0x46, 0x18, 0, 6);
             break;
         case 2:
-            sprintf(buffers.label, D_800AA9BC, lapOrColor + 1);
+            sprintf(buffers.label, sRaceLapCurrentFormat_Lang2, lapOrColor + 1);
             queueTextDraw(buffers.label, 0x18, 0x18, 0, 3);
-            sprintf(buffers.label, D_800AA9C4, gRaceLapCount);
+            sprintf(buffers.label, sLapTotalFormatLang2, gRaceLapCount);
             queueTextDraw(buffers.label, 0x4C, 0x18, 0, 6);
             break;
         }

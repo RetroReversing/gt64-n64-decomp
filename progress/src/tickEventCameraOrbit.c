@@ -24,15 +24,15 @@ f32 sinRadians(f32); /* matched callee */
 f32 cosRadians(f32); /* matched callee */
 void *buildCameraOutput(void *);                        /* extern */
 M2C_UNK updateTrackNeighbors(s32, s16);                    /* extern */
-extern f64 D_800AAC38;
-extern f64 D_800AAC40;
-extern f64 D_800AAC48;
-extern f64 D_800AAC50;
-extern f64 D_800AAC58;
-extern f64 D_800AAC60;
-extern f64 D_800AAC68;
-extern f64 D_800AAC70;
-extern f64 D_800AAC78;
+extern f64 sEventCameraOrbitFactor;
+extern f64 kHalfTurnDegreesDouble;
+extern f64 kEventPiDouble;
+extern f64 kEventCameraOrbitStepB;
+extern f64 kOrbitSwingSettleThreshold;
+extern f64 kOrbitAngleWrap360;
+extern f64 kEventPiDoubleCopy;
+extern f64 kOrbitEyeHeightBase;
+extern f64 kOrbitLookHeightOffset;
 extern void *gEventTimer;
 extern void *eventTimerTarget;
 extern s16 gTimerCompletedMask;

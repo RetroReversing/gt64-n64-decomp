@@ -34,7 +34,7 @@ extern s16 D_8008E946;
 extern void *gEventTimer;
 extern void *eventTimerTarget;
 extern u16 padButtonsPressed;
-extern void *D_801608E4;
+extern void *gEventTimerRoot;
 
 /* Per-frame event timer camera: when the camera flag at 0x174 is set, follows the track toward the target; otherwise runs the free camera and tracks the nearest track point. */ void updateEventTimerFollowCamera(void) {
     void *focus;
@@ -53,7 +53,7 @@ extern void *D_801608E4;
         M2C_FIELD(gEventTimer, s16 *, 0x19A) = (s16) (followTimer - 1);
         focus = M2C_FIELD(gEventTimer, M2C_UNK **, 0x19C);
     } else {
-        focus = D_801608E4;
+        focus = gEventTimerRoot;
         if (M2C_FIELD(gEventTimer, s16 *, 0x162) < 2) {
             focus = eventTimerTarget;
         }

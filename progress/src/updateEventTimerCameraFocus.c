@@ -13,7 +13,7 @@ f32 sqrtf(f32);
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 extern u8 gEventTrackNodeSettings[];
 extern u16 gEventTrackNodeMaxIndex;
-extern f64 D_800AAD70;
+extern f64 kEventTimerYawBias;
 extern u8 *gEventTimer;
 extern void *eventTimerTarget;
 extern u16 repControlSlot;
@@ -102,7 +102,7 @@ extern f64 D_80160940;
         M2C_FIELD(cameraState, f64 *, 0x10) = M2C_FIELD(gEventTimer, f64 *, 0x48);
         M2C_FIELD(cameraState, f64 *, 0x18) = M2C_FIELD(gEventTimer, f64 *, 0x50);
         M2C_FIELD(cameraState, s16 *, 0x54) = nodeIdx;
-        M2C_FIELD(gEventTimer, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(buildCameraOutput(cameraState), f32 *, 0xF0) + D_800AAD70);
+        M2C_FIELD(gEventTimer, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(buildCameraOutput(cameraState), f32 *, 0xF0) + kEventTimerYawBias);
         M2C_FIELD(gEventTimer, u8 *, 0x82) |= 1;
     }
 }

@@ -1,7 +1,7 @@
 s32 steerEventTrackActor();
 s32 steerEventTimerCarToWaypoint();
-extern f64 D_800AB1D0;
-extern f64 D_800AB1D8;
+extern f64 kEventTrackProgressLimitF64;
+extern f64 kEventTrackProgressStepF64;
 typedef struct {
     u8 pad0[0x22];
     u16 unk22;
@@ -30,8 +30,8 @@ extern Rec_D_80162750 *eventTrackObjects;
     f64 progress;
 
     progress = obj->unk54;
-    if (D_800AB1D0 < progress) {
-        obj->unk54 = progress - D_800AB1D8;
+    if (kEventTrackProgressLimitF64 < progress) {
+        obj->unk54 = progress - kEventTrackProgressStepF64;
     }
     steerEventTrackActor((void *) obj, obj->unkC);
     if (steerEventTimerCarToWaypoint((void *) obj) < 0) {

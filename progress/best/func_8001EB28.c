@@ -65,7 +65,7 @@ void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 extern OwnerObj *gEventTimer;
 extern ChildObj *eventTimerTarget;
 extern CamState *gEventTimerSharedTrack;
-extern ChildObj *D_801608E4;
+extern ChildObj *gEventTimerRoot;
 
 void func_8001EB28(void) {
     RetObj *ret;
@@ -118,9 +118,9 @@ void func_8001EB28(void) {
         gEventTimer->x = eventTimerTarget->x + sp64;
         gEventTimer->y = eventTimerTarget->y + sp60;
         gEventTimer->z = eventTimerTarget->z + sp5C;
-        sp64 = D_801608E4->x;
-        sp60 = D_801608E4->y;
-        sp5C = D_801608E4->z;
+        sp64 = gEventTimerRoot->x;
+        sp60 = gEventTimerRoot->y;
+        sp5C = gEventTimerRoot->z;
         break;
     case 2:
         eventTimerTarget = gEventTimer->child;
@@ -145,7 +145,7 @@ void func_8001EB28(void) {
         break;
     case 4:
         eventTimerTarget = gEventTimer->child;
-        sp58 = D_801608E4;
+        sp58 = gEventTimerRoot;
         guRotate(&spA8, (f32)(sp58->yaw + 180.0), 0.0f, 1.0f, 0.0f);
         guMtxXFML(&spA8, 72.0f, 40.0f, 196.0f, &sp64, &sp60, &sp5C);
         gEventTimer->x = sp58->x + sp64;

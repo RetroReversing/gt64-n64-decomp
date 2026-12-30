@@ -60,7 +60,7 @@ M2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008E8F0;
 extern M2C_UNK gEventLaneTargetPairTable;
 extern M2C_UNK gEventLaneTargetPairAltTable;
-extern f64 D_800AAB90;
+extern f64 kRacerProgressSentinel;
 typedef struct { s16 a; u8 pad[6]; f64 d; } Entry16;
 typedef struct { s32 a, b, c, d; } Quad;
 extern u8 eventTimerSlotMask;

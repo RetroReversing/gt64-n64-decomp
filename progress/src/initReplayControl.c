@@ -45,7 +45,7 @@ extern ReplayChild *eventTimerTarget;
 extern ReplayConfig gEventTimerConfig;
 extern u8 gEventTimerResultText[];
 extern u8 gEventTimerTexts[];
-extern const char D_800AA818[];
+extern const char sReplayControlTitle2[];
 
 void initEventBackground(void);
 void eventTimerSelectMode(void);
@@ -56,7 +56,7 @@ s32 sprintf(char *, const char *, ...);
     ReplayState *state;
     u16 index;
 
-    sprintf(gEventTimer->title, D_800AA818);
+    sprintf(gEventTimer->title, sReplayControlTitle2);
     eventTimerAdd(initEventBackground, 0x1810, 1);
     index = 1;
     gEventTimer->index = index;

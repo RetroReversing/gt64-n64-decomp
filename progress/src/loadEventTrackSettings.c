@@ -8,10 +8,10 @@ typedef struct TrackScales {
 
 extern const TrackObjects *eventTrackObjectTables[4];
 extern const TrackScales eventTrackScales;
-extern f32 D_800AAEA0;
-extern f32 D_800AAEA4;
-extern f32 D_800AAEA8;
-extern f32 D_800AAEAC;
+extern f32 kEventCarMotionThresholdLap24;
+extern f32 kEventCarMotionLimitLap24;
+extern f32 kEventCarMotionThresholdDefault;
+extern f32 kEventCarMotionLimitDefault;
 extern s16 gEventLapCount;
 extern ByteGroup gEventPathPlayerBits[16];
 extern ByteGroup gEventPathPlayerMask[8];
@@ -44,11 +44,11 @@ extern const TrackObjects *eventTrackObjects;
     eventTimerActorActive = 0;
     gEventFlagMask = 1;
     if (gEventLapCount == 0x18) {
-        gEventCarMotionThreshold = D_800AAEA0;
-        gEventCarMotionLimit = D_800AAEA4;
+        gEventCarMotionThreshold = kEventCarMotionThresholdLap24;
+        gEventCarMotionLimit = kEventCarMotionLimitLap24;
     } else {
-        gEventCarMotionThreshold = D_800AAEA8;
-        gEventCarMotionLimit = D_800AAEAC;
+        gEventCarMotionThreshold = kEventCarMotionThresholdDefault;
+        gEventCarMotionLimit = kEventCarMotionLimitDefault;
     }
     {
         TrackScales scales = eventTrackScales;

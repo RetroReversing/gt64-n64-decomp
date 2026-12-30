@@ -1,6 +1,6 @@
 f32 atan2Degrees(f64, f64);
 f32 sinRadians(f32);
-extern f64 D_800AAE10;
+extern f64 kEventHeightPiDouble;
 
 typedef struct {
     u8 pad[8];
@@ -16,7 +16,7 @@ typedef struct {
     f64 horizDistSq = (points->x1 - points->x2) * (points->x1 - points->x2) + (points->z1 - points->z2) * (points->z1 - points->z2);
     f64 heightOffset = (points->y1 - points->y2) * (points->y1 - points->y2);
     if (horizDistSq != 0.0) {
-        heightOffset = sinRadians((f32)((f64)(atan2Degrees(heightOffset, horizDistSq) / 180.0f) * D_800AAE10)) * 240.0f;
+        heightOffset = sinRadians((f32)((f64)(atan2Degrees(heightOffset, horizDistSq) / 180.0f) * kEventHeightPiDouble)) * 240.0f;
     } else {
         heightOffset = 0.0;
     }

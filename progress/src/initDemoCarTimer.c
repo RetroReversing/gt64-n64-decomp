@@ -22,11 +22,11 @@ M2C_UNK eventTimerAdd(M2C_UNK *, s32, M2C_UNK);     /* extern */
 M2C_UNK func_8002C7B4(M2C_UNK);                     /* extern */
 M2C_UNK initDemoCarTimerScene();                            /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
-extern f32 D_800AB2E0;
-extern f32 D_800AB2E4;
-extern f32 D_800AB2E8;
-extern f32 D_800AB2EC;
-extern f64 D_800AB2F0;
+extern f32 kDemoCarPathInitScale;
+extern f32 kDemoCarPathStepF32;
+extern f32 kDemoCarInitRateF32;
+extern f32 kDemoCarPathRefDistanceF32;
+extern f64 kDemoCarPathNumerator90F64;
 extern u8 *gEventTimer;
 extern u16 gEventPlayerRecordId;
 extern void *gEventTimers;
@@ -65,7 +65,7 @@ extern M2C_UNK initTimerCarFromTarget;
     M2C_FIELD(&gTimerPathEntries, f32 *, 0x5C) = 0.4f;
 
 M2C_FIELD(&gTimerPathEntries, s32 *, 0x18) = 0;
-    M2C_FIELD(&gTimerPathEntries, f32 *, 0x64) = (f32) (D_800AB2F0 / ((f64) M2C_FIELD(&gTimerPathEntries, f32 *, 0x58) - 200.0));
+    M2C_FIELD(&gTimerPathEntries, f32 *, 0x64) = (f32) (kDemoCarPathNumerator90F64 / ((f64) M2C_FIELD(&gTimerPathEntries, f32 *, 0x58) - 200.0));
 *(float *) ((char *) &gTimerPathEntries + 0x70) = 0.0f;
 M2C_FIELD(&gTimerPathEntries, f32 *, 0x6C) = 1.0f;
     initDemoCarTimerScene();

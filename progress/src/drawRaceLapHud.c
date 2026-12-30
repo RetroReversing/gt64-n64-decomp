@@ -14,7 +14,7 @@ extern s16 gRaceLapCount;
 extern u8 hudDisplayFlags;
 extern s16 gLeaderLap;
 
-extern char D_800AA9D0[];
+extern char sLapTotalFormatHud[];
 typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char pad_24[264]; float field_12C; unsigned char pad_130[50]; short field_162; } __repair_record_D_800DB5D0;
 /* Draws the race lap HUD: current lap over total laps, the lap marker sprite, and the
  * position label once the timer has completed. */
@@ -47,7 +47,7 @@ queueDrawRecord(M2C_FIELD((gTextLanguage * 8) + gEventTimerLabels, s32 *, 0xA50)
             sprintf(lapText, "%2d", lap);
         }
         queueTextDraw(lapText, 0x20, baseY + 0x54, 7, 3);
-sprintf(lapText, D_800AA9D0, gRaceLapCount);
+sprintf(lapText, sLapTotalFormatHud, gRaceLapCount);
 
         queueTextDraw(lapText, 0x30, baseY + 0x54, 7, 6);
         if (hudOptionFlags & 0x20) {

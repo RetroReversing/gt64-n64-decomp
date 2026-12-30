@@ -48,14 +48,15 @@ void func_8000C8F0(const char *text, s32 fontIndex, s16 textureIndex) {
 
         do {
             s32 character = *cursor;
-            u16 index;
+            s32 index;
 
             if (character == 0 || character == '\n') {
                 *out = glyphs[0];
                 out->width = -1;
                 break;
             }
-            index = (u16)(character - font->firstChar);
+            index = character - font->firstChar;
+            index &= 0xFFFF;
             remaining--;
             count++;
             *out = glyphs[index];

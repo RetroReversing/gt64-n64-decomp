@@ -1795,6 +1795,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:914e529b687f738dab176d1c320b579a774f6ca6a7da429ab1c069f3e2df8305"
  },
  {
+  "function": "func_8004B630",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3889 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 11646 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739956.532038,
+  "score_before": 11646,
+  "score_after": 3889,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+ },
+ {
   "function": "osMotorInit",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3567 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 7295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9408,6 +9417,15 @@
   "score_before": 5293,
   "score_after": 5293,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f16e66bb8c4b0ff901db1a02353391b90f8f671cbcb1167c287cade1a1eb6423"
+ },
+ {
+  "function": "func_8004B630",
+  "text": "Stalled at 6882 (39%) under ido-7.1 -O1 -mips2 (-O2 default scores 11646, frame 0x70, so -O2 is wrong). Tried: the m2c draft verbatim (6892), exact m2c prototypes (6892), and locals reordered to ascending stack order sp24, sp2C, sp30, sp34 (6882). Remaining gaps: target frame is 0x38 with arg0 spilled at 0x38, sp24 at 0x24, sp2C at 0x2c, sp30 at 0x30, sp34 at 0x34, s0 at 0x18, ra at 0x1c. Ours is frame 0x40 and does not keep temp_s0 in $s0 across the loop. The target's dispatch is beq 0xD to the handler, then beq 0xE to __osTimerInterrupt, else loop. Ours is bne 0xD. Next step: read the target instructions at .L8004B7C0 and the loop tail to see why the target keeps the message type in $s0, then try declaring temp_s0 as a wider or later-scoped local.",
+  "by": "claude-haiku-179",
+  "created_at": 1798050126.631496,
+  "score_before": 11646,
+  "score_after": 11646,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
  },
  {
   "function": "updateEventTimerFall",
@@ -22488,6 +22506,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c3c8fe52e9164255b2ed5214505dbd1fc69475db703d46f5a908003935cb1e70"
  },
  {
+  "function": "func_8004B630",
+  "text": "Profile probe: the attempt kept under another profile scores 3839 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 11646 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288518.684051,
+  "score_before": 11646,
+  "score_after": 3839,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+ },
+ {
   "function": "ratioToLevel",
   "text": "Profile probe: this saved C scores 500 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 3170 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25678,6 +25705,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7fea5bd1bf46d6251fdc435b156fd779f06f00284b2d574a6e0b454f38be2e9a"
  },
  {
+  "function": "func_8004B630",
+  "text": "Profile probe: the attempt kept under another profile scores 3839 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 9564 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305001.517741,
+  "score_before": 9564,
+  "score_after": 3839,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+ },
+ {
   "function": "fuelTimerUpdate",
   "text": "Profile probe: this saved C scores 801 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5895 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28156,6 +28192,15 @@
   "score_before": 4327,
   "score_after": 3347,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6f8566137895da2de5d6f57f5de8fd8ec102ffc87145a282d0fffebec67f5094"
+ },
+ {
+  "function": "func_8004B630",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3889 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), the saved C scores 9151 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329092.945666,
+  "score_before": 9151,
+  "score_after": 3889,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
  },
  {
   "function": "updateEventTimerProgress",
@@ -34957,6 +35002,14 @@
   "created_at": 1798382372.565991,
   "score_before": 421,
   "score_after": 421
+ },
+ {
+  "function": "func_8004B630",
+  "text": "Native-backed VI worker C diagnostic: restores blocking receive from manager +0xC, event halfword 0xD/0xE dispatch, context period +2 and nonblocking queue/message +0x10/+0x14, base counter wrap and 64-bit clock carry. Creator 8004B4A0 establishes private queue and both static event records, initializes contexts before launch via 80056070. Clock pair corroborated by 80052B50 and 800489E0. Active IDO 5.3 -O2 -mips1 incumbent 9151, typed explicit high/low 12644, u64 carrier 13094. Diagnostic IDO 5.3 -O1 -mips2 incumbent 9941, explicit high/low 1739, u64 2096, same other active flags plus -woff 649,838,712. At 1739 the primary residual is frame 0x40 versus 0x38 and clock carry/reset staging. The matched context getter currently declares s32, so check explicit word-to-context conversion before any reviewed save. Installed dispatch rule yielded zero children. No profile or canonical change.",
+  "by": "manual-70f68584c6a54632",
+  "created_at": 1798382457.29337,
+  "score_before": 9151,
+  "score_after": 9151
  },
  {
   "function": "eventTimerSlotTick",
@@ -49160,6 +49213,14 @@
   "score_after": 380
  },
  {
+  "function": "func_8004B630",
+  "text": "gt64-he-1128: HUGE BREAKTHROUGH 9151 -> 400 (-8751 pts, 118/118 real instructions 100.000% BYTE-IDENTICAL, ZERO regalloc/stack/opcode/operand/order/extra diffs \u2014 LITERALLY ONLY the 4 dead-epilogue nops at 0x8004B7D0..0x8004B7DC)! Saved clean C to /tmp/ddoutbox/gt64__func_8004B630__400.c (NOT saved in app because incumbent profile is ido-5.3 -O2 -mips1, whereas true libultra profile is `ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul`). Key exact-match details: (1) extern u64 __osCurrentTime; with `__osCurrentTime = count;` and `__osCurrentTime = __osCurrentTime + count;` (NOT +=, which took &__osCurrentTime and bumped frame -0x38 -> -0x40: 2096 -> 405); (2) declare `DevMgr *dm;` before `u16 *msg;` (fixes all 5 0x2c/0x30 stack offsets: 405 -> 400); (3) switch (*msg) with case 13/14 (for(;;), default: break/continue, return; all tie 400; if/else 1649; case 14 first 720; -g3 ties 400).",
+  "by": "manual-15cae6a6d9b7496b",
+  "created_at": 1798652307.300798,
+  "score_before": 9151,
+  "score_after": 9151
+ },
+ {
   "function": "func_801A4C80",
   "text": "gt64-he-1134: Clean check at 20 (87/89 byte-identical, only addiu $a1, $zero, 6 vs addiu $a0, $a0, 0x134 swapped across jal moveMenuCursor; no save). Tested 37 variants (arg0 types/struct/ptrs, copy-propagated locals p/n/static/const, moveMenuCursor prototypes, casts, commutes, function-local static gEventTimer) plus 5 flag checks (-Wo,-loopunroll,0, -O3 -mips1, -O1/-O2 -mips2, ido-5.3-tables4), all >= 20: 31 variants and -lu0/-O3/tables4 tie 20; regressions: proto_ret_s32 (105), move_static_6 (300), move_use_gEventTimer (400), arg0_is_s16 (495), move_func_local_static_gEventTimer (1890), -O2 -mips2 (2420), -O1 -mips2 (9407).",
   "by": "manual-ab2a5120c64e414a",
@@ -49480,64 +49541,259 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:e7d7cd8e7dfa155a2019075e0d6ac2f39ee2094db3cd5c7d2e9cd913fee019ac:713ca083684b4e62bc2a3011d2366c639bf99019e540a51e29414cd19c0bf4fb"
  },
  {
-  "function": "func_8004B630",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3889 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 11646 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739956.532038,
-  "score_before": 11646,
-  "score_after": 3889,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+  "function": "func_8003B930",
+  "text": "gt64-he-1164: Clean check at 25 (250/255 byte-identical, 5 pure regalloc rows in tail upd1 block; no save). Tested 16 `u32 temp = v;` live-range-preserving variants (u01..u16): u03/u05/u06/u09/u10/u14/u15 tie 25; u01/u02/u04/u07/u08/u11/u12/u13/u16=175.",
+  "by": "manual-ecfb671b3b2b4e98",
+  "created_at": 1798654241.306301,
+  "score_before": 25,
+  "score_after": 25
  },
  {
-  "function": "func_8004B630",
-  "text": "Stalled at 6882 (39%) under ido-7.1 -O1 -mips2 (-O2 default scores 11646, frame 0x70, so -O2 is wrong). Tried: the m2c draft verbatim (6892), exact m2c prototypes (6892), and locals reordered to ascending stack order sp24, sp2C, sp30, sp34 (6882). Remaining gaps: target frame is 0x38 with arg0 spilled at 0x38, sp24 at 0x24, sp2C at 0x2c, sp30 at 0x30, sp34 at 0x34, s0 at 0x18, ra at 0x1c. Ours is frame 0x40 and does not keep temp_s0 in $s0 across the loop. The target's dispatch is beq 0xD to the handler, then beq 0xE to __osTimerInterrupt, else loop. Ours is bne 0xD. Next step: read the target instructions at .L8004B7C0 and the loop tail to see why the target keeps the message type in $s0, then try declaring temp_s0 as a wider or later-scoped local.",
-  "by": "claude-haiku-179",
-  "created_at": 1798050126.631496,
-  "score_before": 11646,
-  "score_after": 11646,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+  "function": "func_801B34B8",
+  "text": "gt64-neon-193: Major passes.py discovery at 25 (no save; also applies to twin func_801B4164). Compared against matched twin updateEventRecordAvailability: (1) using array write `gEventRecordAvailable[slot] = ...` (NOT `*status = ...`, which kills gEventTimer on the else path even via struct FlagByte*!) in a top-tested `for` loop merges top+bottom *gEventTimer into 5 uses (prio 2.5 -> $v0, p -> $v1), COMPLETELY fixing all 5 $v0<->$v1 rows! (2) With `for (slot=0; slot<4; slot++)` (p2_twin_for, 360), uopt LFTR picks gEventRecordAvailable (stride 1) as $s0 over gEventRecordTable (stride 120, $s1). (3) With `MenuRecord *end = &gEventRecordTable[4]; slot = 0; for (record = gEventRecordTable; record != end; record++, slot++)` (x7_for_end_var, 45), $v0/$v1/$a0/$s0/$s1/$s2 are ALL 100% exact, leaving ONLY $s3<->$s4 (local end prio 3.67 vs const 1 prio 5.0). Next: find how to make uopt LFTR pick gEventRecordTable over gEventRecordAvailable without a local `end`.",
+  "by": "manual-b444ed8589ae47ae",
+  "created_at": 1798654298.562373,
+  "score_before": 25,
+  "score_after": 25
  },
  {
-  "function": "func_8004B630",
-  "text": "Profile probe: the attempt kept under another profile scores 3839 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 11646 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288518.684051,
-  "score_before": 11646,
-  "score_after": 3839,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+  "function": "func_80011D94",
+  "text": "gt64-he-1165: tested 27 `u32 temp = v;` / n / t / p / postinc variants on func_80011D94 (best 40, 78/78 exact insns, 8 regalloc rows: n->$a0/p->$a2 vs n->$v1/p->$a0). Ruled out: u32_t_copy (55), t_s32/s16/switch_p0_direct/switch_star_p_direct (80), u32_n_and_p_inline (125), n_s16 (235), u32_n_copy_both/n_copy_from_u32_e_idx (275), u32_n_postinc/e_idx_s32_cast (285), u32_n_postinc_2 (300), t_deref_postinc_minus1 (455), t_u32/u32_t_in_switch_no_t_local (520), p_as_s8 (820). Stayed 40: n_u32/s32, u32_n_copy/copy_idx, u32_t_postinc, u32_p_offset, s32_n_and_u32_p_copy, e_idx_u32_cast, decl_p_n_t/t_p_n, n_s32_and_flag_after_p.",
+  "by": "manual-dc811686bc4c462b",
+  "created_at": 1798654321.781334,
+  "score_before": 40,
+  "score_after": 40
  },
  {
-  "function": "func_8004B630",
-  "text": "Profile probe: the attempt kept under another profile scores 3839 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 9564 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305001.517741,
-  "score_before": 9564,
-  "score_after": 3839,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+  "function": "func_8000AEE8",
+  "text": "gt64-he-1166: Clean check at 20 (638/642 byte-identical, 4 blend $a0 vs $a2 rows; no save). Ruled out 20 blend live-range/type/order variants (b01..b20): u32/u16/s16/reg/after_flags/after_spr/before_info/decl_after_flip/decl_at_bottom/pkt_cast_u32 all tie 20; copy_u32/copy_s32/copy_at_pkt/decl_before_flags=26, decl_at_top=36, in_do_block=40, u8=46, before_flip=275, 10_at_start=570, in_else_48=825.",
+  "by": "manual-3b5c370146ca42f6",
+  "created_at": 1798654437.672911,
+  "score_before": 20,
+  "score_after": 20
  },
  {
-  "function": "func_8004B630",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3889 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), the saved C scores 9151 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798329092.945666,
-  "score_before": 9151,
-  "score_after": 3889,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+  "function": "func_80009698",
+  "text": "gt64-he-1168: Clean check at 60 (246/258 byte-identical, 12 pure regalloc rows; no save). Ruled out 20 `u32 temp = v;` and loop-depth variants (u01..u06, l01..l14): flags_copy_u32/after_and, w1/w2/both for_loops, w2_nested_if, outer for/dowhile, w1/w2 dowhile all tie 60; nodeFlags copy u32/s32/fn_scope=85, cur_copy=300, while1_continue=350/620, if_ne_continue=745, while_cond=1200/1675, outer_while1_continue=1925.",
+  "by": "manual-d6eb07387d2844f7",
+  "created_at": 1798654583.225852,
+  "score_before": 60,
+  "score_after": 60
  },
  {
-  "function": "func_8004B630",
-  "text": "Native-backed VI worker C diagnostic: restores blocking receive from manager +0xC, event halfword 0xD/0xE dispatch, context period +2 and nonblocking queue/message +0x10/+0x14, base counter wrap and 64-bit clock carry. Creator 8004B4A0 establishes private queue and both static event records, initializes contexts before launch via 80056070. Clock pair corroborated by 80052B50 and 800489E0. Active IDO 5.3 -O2 -mips1 incumbent 9151, typed explicit high/low 12644, u64 carrier 13094. Diagnostic IDO 5.3 -O1 -mips2 incumbent 9941, explicit high/low 1739, u64 2096, same other active flags plus -woff 649,838,712. At 1739 the primary residual is frame 0x40 versus 0x38 and clock carry/reset staging. The matched context getter currently declares s32, so check explicit word-to-context conversion before any reviewed save. Installed dispatch rule yielded zero children. No profile or canonical change.",
-  "by": "manual-70f68584c6a54632",
-  "created_at": 1798382457.29337,
-  "score_before": 9151,
-  "score_after": 9151
+  "function": "func_801B6CFC",
+  "text": "Improved 790 -> 380 (-410 pts, 96.9% match, 124/124 EXACT instructions, 0 extra/missing/opcode/stack diffs, sum in $v1 100% exact across all 7 loops!). Two structural fixes: (1) Loop 3: moved `j = 0;` before `row = rankHistory[i];` and wrote `*dst = *row; row++; dst++; sum += row[-1];` (eliminates synthetic `u8 *r`, nails Loop 3 100% structurally including both branch targets `0x90`/`0x8c` and `move $a1, $zero` delay slot, 790 -> 725); (2) Tail: replaced manual 4-byte unroll + `countdown` local with clean `p = &gEventCountdown; for (i = 0; i < 4; i++) { *dst++ = *p; sum += *p++; }` (IDO unrolls it with exact `addiu $v0, 2` and `addiu $a3, 3`, 725 -> 380, and snaps `sum` into exact `$v1`!). Remaining 380 pts is purely `dst` colored #1 into `$v0` (priority 78.71, size 7) instead of `$a3`.",
+  "by": "manual-3f15e8d6426c4ded",
+  "created_at": 1798654617.845098,
+  "score_before": 790,
+  "score_after": 380,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:e7d7cd8e7dfa155a2019075e0d6ac2f39ee2094db3cd5c7d2e9cd913fee019ac:699752646fc24294d5eb8dc8383408e51dc539d032d42c9d94148af64a9e031e"
  },
  {
-  "function": "func_8004B630",
-  "text": "gt64-he-1128: HUGE BREAKTHROUGH 9151 -> 400 (-8751 pts, 118/118 real instructions 100.000% BYTE-IDENTICAL, ZERO regalloc/stack/opcode/operand/order/extra diffs \u2014 LITERALLY ONLY the 4 dead-epilogue nops at 0x8004B7D0..0x8004B7DC)! Saved clean C to /tmp/ddoutbox/gt64__func_8004B630__400.c (NOT saved in app because incumbent profile is ido-5.3 -O2 -mips1, whereas true libultra profile is `ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul`). Key exact-match details: (1) extern u64 __osCurrentTime; with `__osCurrentTime = count;` and `__osCurrentTime = __osCurrentTime + count;` (NOT +=, which took &__osCurrentTime and bumped frame -0x38 -> -0x40: 2096 -> 405); (2) declare `DevMgr *dm;` before `u16 *msg;` (fixes all 5 0x2c/0x30 stack offsets: 405 -> 400); (3) switch (*msg) with case 13/14 (for(;;), default: break/continue, return; all tie 400; if/else 1649; case 14 first 720; -g3 ties 400).",
-  "by": "manual-15cae6a6d9b7496b",
-  "created_at": 1798652307.300798,
-  "score_before": 9151,
-  "score_after": 9151
+  "function": "func_8003FD5C",
+  "text": "gt64-he-1167: tested 23 active6B / firstSelectors[0..3] / `u32 temp = v;` variants on func_8003FD5C (best 40, 323/331 byte-identical, 8 regalloc rows: lb/bltz $t9/$t1/$t3/$t5 vs $t8/$t0/$t2/$t4). Ruled out: active6B_s8 (240), firstSel_0_no_ne0/cast_s32/all_s32_cast (550), active6B_eq_0_first/firstSel_0_u32_local/s32_local (555), active6B_local_inside_flags_if (565), active6B_ne_0_eq_0 (615), active6B_local_u32/s32/u8_used (860), firstSel_loop_4 (4255). Stayed 40: active6B_not/nested_if_fixed/cast_s32/u32/deref_u8, flags_ne_0_and_active6B, guMtxCatL_u32_tmp_before_if, flags_s32_mask_0x04000000.",
+  "by": "manual-477a9ade172f445a",
+  "created_at": 1798654652.0492811,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_8000C8F0",
+  "text": "gt64-he-1169: tested 23 `u32 temp = v;` / loop-depth variants on func_8000C8F0 (best 85, 107/107 exact insns, 17 regalloc rows: initial->$a1/cursor->$a0 vs $a0/$a1). Ruled out: loop_while (185), drop_do_while0_clean (215), char_s8 (280), char_u8/u16/remaining_u32/u32_cursor_postinc (285), char_cmp_commute (475), u32_cursor_postinc_clean (500), width_s32 (540), drop_initial (1780). Stayed 85: char_u32/s16, swap_cursor_out_decl, initial_u32_cast, loop_while_1/continue, index_u32/s32, count_u32, decl_initial_after_count, u32_rem_copy.",
+  "by": "manual-42a21794c2bf4a38",
+  "created_at": 1798654724.1967402,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_8001FC68",
+  "text": "gt64-he-1170: Clean check at 40 (8 pure regalloc rows; no save). Ruled out 16 `u32 temp = v;` and control-flow variants (u01..u16): idx_copy_before_ev, mode/event_table_copy_u32, owner_copy_u32, ev_before_mode_table tie 40; table_idx_mode_before_ev=60, target_copy_u32=215, route_copy_u32=225, idx_plus_1_after_ev=315, event_copy_u32=545, idx_inc_compound=600, idx_copy_u32/s32/after=740/740/780, if_ne_flip=945, early_ret=2530.",
+  "by": "manual-d5655e3f5d9c43d6",
+  "created_at": 1798654760.804255,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_801B6CFC",
+  "text": "Improved 380 -> 375 (124/124 exact insns, 0 extra/missing/opcode/stack diffs, sum in $v1 100% exact across all 7 loops) by writing `*dst++ = *row; row++; sum += row[-1];` in Loop 3. uopt color proof: in this leaf function, only `dst` (priority 78.71, size 7) and `sum` (priority 47.75, size 8) are colored in Phase 1 (global multi-loop webs), while all other 19 webs are colored in first-appearance order. Because `dst` is colored #1, it takes `$v0` (`arg0` direct takes `$a0`, score 400); target has `move $a3, $a0` (`dst` in `$a3`), which requires `dst` to be colored after `$v0/$v1/$a0/$a1/$a2`.",
+  "by": "manual-73175276683d4cc9",
+  "created_at": 1798654858.031992,
+  "score_before": 380,
+  "score_after": 375,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:e7d7cd8e7dfa155a2019075e0d6ac2f39ee2094db3cd5c7d2e9cd913fee019ac:699752646fc24294d5eb8dc8383408e51dc539d032d42c9d94148af64a9e031e"
+ },
+ {
+  "function": "func_801B0404",
+  "text": "gt64-he-1172: Clean check at 85 (17 pure regalloc rows; no save). Ruled out 16 additional `u32 temp = v;`/deref/macro variants (u01..u16; 50 total with gt64-he-1147): s32_copy_v/mid, 10000_first, u32_ret_copy, s32/u32_g_deref, macro_mod tie 85; v_no_init_split=285, volatile_g=350, u32_copy_v/mid/600000=1020, u32_copy_both=1960, u32_q1/q2=2345/3025, inline_mod_helper=3975.",
+  "by": "manual-4be19dbbc5b54169",
+  "created_at": 1798654890.051759,
+  "score_before": 85,
+  "score_after": 85
+ },
+ {
+  "function": "func_8001EB28",
+  "text": "gt64-he-1171: tested 12 `u32 temp = v;` & loop-depth variants on func_8001EB28 (best 60, 612/613 byte-identical, only sll $t6, $v0, 2 delay-slot). Ruled out: s32_flag_wrap_clean (144), switch_u32_field (260), u32_flag_wrap_clean (344), u32_flag_wrap_no_mask (499), if_8000_else_if_4000_u32 (1044), switch_if_flags_cast_u8_s32 (1995), switch_if_flags_cast_s8 (2190), if_ff_before_switch (7405). Stayed 60: do_while0_switch, while1_switch_break, while1_func, u32_switch_0x100_mask.",
+  "by": "manual-4e0ad09a840e47fe",
+  "created_at": 1798654890.107556,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_801B4164",
+  "text": "gt64-neon-197: Major passes.py breakthrough (best remains 25, no save; applies to twin func_801B34B8 too). (1) r1_j_sep (`j = 0; for (slot = 0; slot < 4; slot++, j++)` with `gEventRecordTable[slot]` and `gEventRecordAvailable[j]`) scores 30 with 48/52 byte-identical and 100% EXACT REGISTERS across the ENTIRE function ($v0=gEventTimer prio 2.5, $v1=p prio 2.0, $a0=phase, $s0=gEventRecordTable, $s1=gEventRecordAvailable, $s2=0xFFFF, $s3=gEventRecordTable+480 via LFTR prio 5.0, $s4=1, $t6/$t7/$t8 exact, no D_801CB300 extern needed!). Why: the top-tested `for` zero-trip edge + non-aliasing direct global array store `gEventRecordAvailable[j]` merges top+bottom *gEventTimer into 5 uses (prio 2.5 > p prio 2.0), and separating `j` forces uopt LFTR to pick gEventRecordTable over gEventRecordAvailable. ONLY remaining diff in r1_j_sep (4 rows): preheader emits `la $s0, gEventRecordTable` before `la $s1, gEventRecordAvailable` (loop-body first-use order), whereas target emits `la $s1` first (in bnez delay slot). (2) q1_for_slot_status_ptr (`u8 *status = gEventRecordAvailable; for (slot = 0; slot < 4; slot++)`) scores 50 with 100% exact preheader+loop (la $s1 first + LFTR $s3), but `*status = ...` (even FlagByte* or MenuState * const) aliases gEventTimer in IDO 5.3 -O2. (3) Ruled out 30+ variants (p1..p10, q1..q10, r1..r7, s1..s8, t1..t5, u1..u6, v1..v6, w1, ido-7.1).",
+  "by": "manual-ca56a64b66ab4c79",
+  "created_at": 1798655015.814544,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_8002C7B4",
+  "text": "MATCHED (485 -> 140 -> 0, 95/95 byte-identical + jtbl_800AB2A8, rev 6bdd3ec66f96a3adb0fe). Removed synthetic tbl/idx locals, wrote `sp4 += ((gRankLookupResult - 1) & 0xFFFE) >> 1; point = &(*sp4)[arg0];` so uopt colors sp4 to $v0 (priority > 0) while home-spilling to 4($sp) across the uninitialized default path and placing arg0 in $a1, and combined `arg0 = (gEventSlotVariant[arg0] - gEventSlotVariant[0]) + t;`.",
+  "by": "manual-eb9f0f7b13dd4a50",
+  "created_at": 1798655163.90546,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:e7d7cd8e7dfa155a2019075e0d6ac2f39ee2094db3cd5c7d2e9cd913fee019ac:78e04510ced09c39fc816318f710e715a528857e21d4dca09019e98e03040167"
+ },
+ {
+  "function": "eventTimerFindSlot",
+  "text": "gt64-he-1173: SAVED 535 -> 505 (-30 pts, -275 total from 780! rev a2ebefd25e9d239099ee, attempt 395137005001). The `u32 temp = v;` breakthrough hit: replacing `cur = (u8)cur;` with `u32 cur2 = cur;` inside the `for` loop (`u32_cur_in_for`) eliminated ALL extra/missing/operand/reordered diffs and hit exact `move $a2, $v0` in the `bltz` delay slot and exact `sb $a2`. Remaining: 21 regalloc, 2 different (missing `andi $t8, $a2, 0xff` before `beq` + `$v0/$v1` swap). Also tested `u32_cur_in_if` (520), `while1_continue_*` (1085-1465), `cur2_s32/s16` (780), `cur2_u16/u8` (1077), `cur2_u8_cmp` (874).",
+  "by": "manual-2e685346aba44b34",
+  "created_at": 1798655316.6921852,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:e7d7cd8e7dfa155a2019075e0d6ac2f39ee2094db3cd5c7d2e9cd913fee019ac:b82059d0fa2884d18039c951527cb49bda13716e7362223a0eabbc58707fd513"
+ },
+ {
+  "function": "func_80009698",
+  "text": "Exhausted at score 60 (246/258 byte-identical, 12 pure regalloc rows at L100..L125). passes.py color/ugen proof: best.c needs s32 nodeFlags -> u32 flags to emit `move $v1, $a1` (`cvt((nodeFlags & 16)) -> $v1`), which puts `lhu` in `$v1` instead of `$t0`. Using `u16 flags = gDrawListHead->m2 & 0x10;` nails BOTH `lhu $t0` and `lhu $t2` (as1 peepholes u16 `and $t1, 0xffff`), but drops `cvt -> $v1` (score 280-290). Target also skips `$t3` between `lhu $t2, 2($v0); bne $v1, $t2` and `lw $t4, ($s0)`. Ruled out all combinations of nodeFlags/flags types (u16/s16/u32/s32), casts, curFlags local, and dropping nodeFlags/flags.",
+  "by": "manual-36ed6067a2c94c04",
+  "created_at": 1798655416.617726,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_8000AEE8",
+  "text": "gt64-neon-200: Crisp passes.py color proof at 20 (638/642 byte-identical, 4 blend $a0 vs $a2 rows; no save). Five separate PKT block-locals `Gfx *_g` inside blend live range (L130 scissor, L141 combine, L143 primcolor, L150 combine, L152 primcolor) all have priority 30 (3 uses * 10 / 1 block) vs blend (~3). In all five blocks, $v0 is occupied (info->scissor at L130, L140 _g at L141, info->colorR at L143, L149 _g at L150, info->colorR at L152) and $v1 is occupied by gSpriteCmdWritePtr (prio 2071), so uopt colors all five _g locals to $a0 BEFORE blend (even though as1 later eliminates `move $a0, $t0` into $t0), forcing blend into $a2. Combining L140+L141 & L149+L150 (`p1_combine_g`, 40) shrinks frame -0xe8->-0xe0 (proving target has the same count of _g slots); dropping _g (`p2_no_g_4pkts` 6414, `p3_no_g_all` 24816), sharing _g (`p4_shared_g` 3278), `_g + 1` (`p5_g_plus_1` 3125), `-g3` (2605), `-O3` (20), `ido-7.1` (4520), `-Wo,-Olimit,2000` (20) all ruled out.",
+  "by": "manual-996ec3554d1a4dc3",
+  "created_at": 1798655433.441401,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "eventTimerFindSlot",
+  "text": "gt64-he-1174: SAVED 505 -> 450 (-55 pts, -330 total from 780! rev cc7b8570795d28ecc68f, attempt 395137005003). Adding `Rec_D_800DB5D0 *et = gEventTimer;` and replacing `gEventTimer->` with `et->` snapped ALL registers $v0/$v1/$a0/$a1/$a2/$a3/$s0/$s1 to EXACT target! Remaining: 10 regalloc, 2 different \u2014 literally ONLY missing `andi $t8, $a2, 0xff` right after `lbu $t9, ($v1)` before `beq $t8, $t9, 0xc0` (and `sll $t7, $a0, 1` in its delay slot). Ruled out cur2_u8_cmp/and_ff_cmp (834), cur2_eq_u8_cur_in_for (650), cur2_u8_in_if_body (1059).",
+  "by": "manual-068cd3044c9c447c",
+  "created_at": 1798655542.901194,
+  "score_before": 505,
+  "score_after": 450,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:e7d7cd8e7dfa155a2019075e0d6ac2f39ee2094db3cd5c7d2e9cd913fee019ac:b82059d0fa2884d18039c951527cb49bda13716e7362223a0eabbc58707fd513"
+ },
+ {
+  "function": "func_8001EB28",
+  "text": "Exhausted at score 60 (612/613 byte-identical). passes.py ugen confirms ugen emits the exact 2-level switch dispatch (`blt $2, 6, $34; beq $2, 255, $43; b $44; $34: bgeu $2, 6, $44; sll $14, $2, 2; lw $14, $35($14); j $14`). as1 places `addiu $at, 0xff` in `bnez` delay slot and `sll $t6, $v0, 2` in `beqz` delay slot (whereas target has `sll $t6, $v0, 2` in `bnez` delay slot and `lui $at` in `beqz` delay slot). Ruled out: ido-5.3-tables4, ido-7.1, -O3, -Wo,-loopunroll,0, u8/u32/s32/u16 casts, local mode, default:/break, splitting into if(<6)/switch/else if(==0xFF), and reordering case 0xFF.",
+  "by": "manual-57a5860005414e63",
+  "created_at": 1798655627.503605,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_801A4C80",
+  "text": "gt64-neon-203: Crisp passes.py color/ugen proof at 20 (87/89 byte-identical; no save). Even in a 5-insn stub `void func_801A4C80(s32 arg0) { moveMenuCursor(arg0 + 0x134, 6); }`, ugen emits `move $6,$4; addu $4,$6,308; li $5,6; jal moveMenuCursor` (and with an unused 2nd param `s32 arg1`, ugen emits the EXACT same `addu $4,$6,308; li $5,6; jal` order \u2014 as1 only flips them because `sw $5,28($sp)` creates a WAR edge on $5!). Without `sw $5`, as1 collapses `move $6,$4; addu $4,$6,308` -> `addiu $a0,$a0,0x134` (depth 0), ties `li $5,6` (depth 0), and puts `li $5,6` in the jal delay slot. Confirmed across `arg0 += 0x134`, inline `+=`, `u8 n=6`, comma `(n=6, arg0+0x134)`, varargs `moveMenuCursor(s32, ...)`, `u16` arg1, `-g3`, and `ido-7.1 -g3`.",
+  "by": "manual-39a918c3e697449a",
+  "created_at": 1798655720.03036,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "eventTimerFindSlot",
+  "text": "gt64-he-1175: tested 22 comparison/cast/deref variants on eventTimerFindSlot (best 450, all $v0/$v1/$a0/$a1/$a2/$a3/$s0/$s1 exact). Every explicit (u8) mask on cur/cur2 inside the if jumps to 834 (deref_u8_slot_and_u8_cur2, u8_b_cur/cur2_in_for, cur2_cast_u16/u8_s32_cmp, cur2_if_cur_and_ff_s16), slot_s8 (645), xor/sub/ne_0 (684), slot_val_local_u8_no_cast/u32_cur2 (470), slot_val_local_u8/u32_and_u8_cur (844), cur2_s16_and_u8_cmp_deref (1042), cur2_eq_cur2_and_ff_after_cmp (1059), cur2_if_cur_and_ff_store_cur2 (1162), cur_eq_cur2_and_ff_in_for (1690). Stayed 450: cur2_lhs_commute, deref_u8_slot, slot_s32_type_bad, slot_u8_cast_u32_cmp_cur2.",
+  "by": "manual-5bfd6c5d90c747b5",
+  "created_at": 1798655753.2064419,
+  "score_before": 450,
+  "score_after": 450
+ },
+ {
+  "function": "func_8003B930",
+  "text": "MATCHED (25 -> 160 -> 120 -> 0, 255/255 byte-identical, rev df4186fa85221b3d5251). Dropped synthetic `upd1` (`*(s32 *)(gEventTimer + 0x170) &= ~0x200000;`) to fix all 5 tail regalloc diffs, and read `gEventTimers[i]` directly for `+0x22` and `+0x170` (keeping `other = gEventTimers[i];` before the `+0x22` check) so `gEventTimers[i]` outranks `gEventTimer` for `$v0` while `gEventTimer` takes `$v1`.",
+  "by": "manual-5e254043b45549f0",
+  "created_at": 1798655882.338186,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:29ca0b2b4234c5b6ddfbeade7a3be710befb766af597bc3156fdc33566b19eda:d9b8f0edd84b54e0693e4a3b2175e1e9c8c7b406ce9d28b4c0a3c69e52e7150d"
+ },
+ {
+  "function": "func_8003FC80",
+  "text": "MATCHED (30 -> 115 -> 20 -> 0, 55/55 byte-identical, rev 1510cd021bb1a2f2e02f). Removed synthetic `& 0xFFFF` (`u16 temp_a0` reloaded from `u16 * 0x4C` gives exact `lbu $t1`, `andi $a0, $t1, 0xffff`, `sh $t1`) and chained `M2C_FIELD(temp_v1, u8 *, 0x65) = M2C_FIELD(temp_v1, u8 *, 0x68) = 0;` so ugen emits a dead `lbu $t2` (peepholed by as1) advancing the $t-ring by +1 to exact `$t3`.",
+  "by": "manual-2c89843d086b4a72",
+  "created_at": 1798656180.282229,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:29ca0b2b4234c5b6ddfbeade7a3be710befb766af597bc3156fdc33566b19eda:9265b7262764da097ceed5f45ec46990617c7a46e79464bede3f81c1ef8f0360"
+ },
+ {
+  "function": "func_8001DB58",
+  "text": "gt64-he-1178: Clean check at 240 (739/787 byte-identical, 99.6% match, 48 pure regalloc rows; no save). Tested 34 compiling `s32 idx = -1 - seg->flags;` and chained-assignment (`a = b = val;`) variants (func_8003FC80 breakthrough), all >= 240. Key findings: (1) `idx_minus_1_flags` scores 255 (51 regalloc rows, flipping `lhu $t6/$t7` to `lhu $t5/$t6` at row 4); (2) func_8001DB58 has NO u16/u8 stores anywhere (only f32/f64 writes), and the only chained-assignment candidates are scalar/return/field assigns, none of which beat 240. Ties at 240: chain_while_assign_min_max, chain_idx_in_case_only_s16_flags. Notable regressions: base_chain_return_unkE (243), idx_chain_ext/idx_chain_flags_u16 (247), idx_minus_1_flags/chain_case1_py_ly/chain_case2_arg1_px_eq_gEvent/chain_base_neg_flags_c89/chain_idx_s32_and_while_for/chain_case3_diff_u16/chain_arg1_px_pz_py_in_if_chain/idx_chain_case3_diff_s16_cast (255), idx_chain_return_unkE (258), chain_case3_diff_chain (260), base_chain_case1_py_s16 (296), chain_u16_segIdx_eq_min_only/max_only (395).",
+  "by": "manual-ec6c07d6ff4643fe",
+  "created_at": 1798656343.511449,
+  "score_before": 240,
+  "score_after": 240
+ },
+ {
+  "function": "func_80011D94",
+  "text": "gt64-neon-207: passes.py color check on d55.c (direct gEventPaletteSet[n]/[n+1], score 55, exact relative order n<$v1, t<$a0, &gEventPaletteSet[n]<$a1 vs target $a0/$a1/$a2). Confirmed uopt colors in descending priority (e=3, n=3, t=2, &986[n]=2, cvt(t)=2, cvt(*&986[n])=2, &gEventTimer=1.25, const 4=0.5). Tested 8 +1-shift probes on d55.c (k1_timer_then_e 785, k2_e_then_idxptr 55, k3_u16_raw_then_s32_n 255, k4_u32_n_from_u16 85, k5_u8_n_no_s32_t 95, k6_switch_direct 95, k7_e_from_struct_timer 785, k8_n_postinc 245); none beat 40. Confirmed leaf uopt lock at 40 (no save).",
+  "by": "manual-49705e0ed79242a2",
+  "created_at": 1798656417.17987,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_8003FD5C",
+  "text": "gt64-he-1176: Clean check at 40 (323/331 byte-identical, 8 pure -1 $t-ring rows on firstSelectors[0..3]; no save). Ruled out 26 chained-assign/firstSelectors/active6B variants (c01..c20, w01..w06): useChild_ternary, active6B_not/cast_u8/deref_u8/nested_if, useChild u16 all tie 40; w05=45, rev_chain_67_66=60, height_copy=70, useChild_chain_1=140, active6B_s8=240, split_66_67=510, firstSel_no_ne0/0_only/cast_s32=550, s8_local/6B_before=555, ptr_local=685, if_0x80000000_s32=735, height_chain=775, 6B_ne0_parens=810, useChild_u16_cast=955, flags_after_scene=985, flags_zero_chain=1315, mtx_cat_after=1620, firstSel_loop_4=4255.",
+  "by": "manual-9a2e426615654d7d",
+  "created_at": 1798656447.517855,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_80009698",
+  "text": "gt64-he-1177: tested 15 chained-assignment variants (from func_8003FC80 30->0) on func_80009698 (best 60, 246/258 byte-identical). Ruled out: chain_head_m10_cur (70), chain_m2_nodeFlags_and_keep (140, shifted lbu 4($s1) to $v1), chain_m0_m2 (155, shifted lh 2($s1) to $v1), chain_nodeFlags_eq_flags_eq_m2 (265), chain_flags_eq_nodeFlags_and_10 / chain_nodeFlags_eq_m2_and_10_if (290), chain_m8_distSq (790), chain_m2_nodeFlags/flags (1090), chain_m2_u16_temp (1100), chain_nodeFlags_eq_m2_eq_m4_after (1510), chain_m2_u8_temp (1690), chain_m18_dx (1880). Stayed 60: chain_prev_cur, chain_prev_eq_cur.",
+  "by": "manual-25e6fcdf038c48f4",
+  "created_at": 1798656592.123552,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "eventTimerCheckpointHit",
+  "text": "gt64-neon-210: passes.py color proof at 45 (9 pure FP regalloc rows; no save). On f1_distsq_r2d_no_rad (980), uopt shows f64 has weight 2/use and f32 has weight 1/use (x=6, z=6, r2d=4, *trigger=3), proving target 5 FP regs ($f0=distSq prio 8, $f2=dx prio 6, $f12=dz prio 6, $f14=r2d prio 4, $f16=radius prio 3) require distSq NOT to be forward-substituted by uopt. Tested 15 probes (f1..f7, g1..g6, -g3 1190, ido-7.1 1170, ido-7.1 -g3 1380): every single-block distSq = x*x; distSq += z*z; (including register f64, commuted add, inline += in if, f32 r2) is forward-substituted by uopt into (x*x)+(z*z) (980-1010), while f7_no_rad_local_best_shape ties 45.",
+  "by": "manual-880bbc19b83d4fa2",
+  "created_at": 1798656749.40688,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "func_8000C8F0",
+  "text": "gt64-neon-211: SAVED 85 -> 65 (-20 pts, 94/107 byte-identical, 13 pure regalloc rows left). Changing `u16 index; index = (u16)(character - font->firstChar);` to `s32 index; index = character - font->firstChar; index &= 0xFFFF;` raised index priority 20 -> 40 (above index*16 prio 30), snapping ALL 4 index ($v0) and index*16 ($v1) rows to 100% exact! Remaining 13 rows: (1) 7 rows from single $a0<->$a1 swap between character (prio 20, 4 uses/2 blks -> $a0, target $a1) and cursor (prio 15.5, 1 outside + 3 inside / 2 blks -> $a1, target $a0) \u2014 fixing cursor->$a0 also auto-fixes initial->$a1; (2) 6 tail ugen temp-ring rows (artifact of existing do{}while(0)). Tested u8 *text direct (405), text[count] (285), initial[count] (1040), for/while/if-ne/nofence (165-2365).",
+  "by": "manual-bb9df13ed2284710",
+  "created_at": 1798657042.559712,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:29ca0b2b4234c5b6ddfbeade7a3be710befb766af597bc3156fdc33566b19eda:33a80c0f50192cb8fa19232b8086e8fa534b49e814e32c448d2d90912721fecd"
+ },
+ {
+  "function": "func_8000C8F0",
+  "text": "gt64-neon-213: Follow-up passes.py check at 65 (no save). Tested 14 cursor/character priority probes on top of 65: c2_star_cursor_pp_end/d2_goto_two_ifs/d4_while_1_rem_break tie 65; c1_star_cursor_pp_idx/c4_cursor_pp_before_idx/c5_star_cursor_idx_no_local (70 \u2014 notably *cursor fixes `bne $t4, $a0` operand order!), d6_cursor_before_out_and_glyphs (80), c8_u8_char_star_cursor_pp (145), c6_c1_nofence (210), c7_char_after_if_nl (230), d3_switch_star_cursor (430), d1_switch_char (465), c3_char_star_cursor_pp (480). Confirmed target cursor has exact 4 uses (1 outside + 3 inside = 31/2 = 15.5) vs character 4 uses inside (40/2 = 20.0); none of the clean CFG/cursor shapes raise cursor above 20 or expand character size to 3.",
+  "by": "manual-c1897e789c5e407a",
+  "created_at": 1798657250.521841,
+  "score_before": 65,
+  "score_after": 65
+ },
+ {
+  "function": "func_801B0404",
+  "text": "gt64-neon-212: Clean check at 85 (40/40 exact insns, 17 pure +1 regalloc rows: target $v0/$v1/$a0 vs candidate $v1/$a0/$a1; no save). Airtight passes.py --passes color,ugen proof: in a single-block leaf function returning s32 in $v0, IDO 5.3 uopt marks $v0 as interfering with every web live in the exit block, so web 1 (value), web 2 (600000), and web 3 (10000) all skip $v0 -> $v1/$a0/$a1. Even `value -= ...; return value;` keeps value in $v1 and adds `move $v0, $v1` (285); splitting blocks with `if (1)` / `do {} while (0)` (65) only frees $v0 for `600000` (which dies before the exit block), never for `value` (live at return). Ruled out 40 additional variants (assign_return, sub_assign_ret, two_vars_ret/assign_ret, void_ret_in_expr, comma_ret, single_expr, div_local_reuse/ret, goto_ret, inline_two_step/both/body/void_arg, knr, ret_s16/u16/voidp/f32, ptr_global, struct_global, neg_mul_add, g_twice, div_macro, for/while1): all clean C >= 85.",
+  "by": "manual-f1b590e633884881",
+  "created_at": 1798657321.977696,
+  "score_before": 85,
+  "score_after": 85
  }
 ]

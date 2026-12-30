@@ -19,9 +19,7 @@ u16 func_801B6CFC(u8 *arg0, s32 arg1) {
     u16 *q;
     u8 *dst;
     
-    u8 *countdown;
 
-    countdown = &gEventCountdown;
     dst = arg0;
     sum = 0;
     for (i = 0; i < 8; i++, dst++) {
@@ -37,11 +35,12 @@ u16 func_801B6CFC(u8 *arg0, s32 arg1) {
         *dst = v;
     }
     for (i = 0; i < 8; i++) {
+        j = 0;
         row = rankHistory[i];
-        for (j = 0; ; ) {
-            u8 *r = row++;
-            *dst++ = *r;
-            sum += *r;
+        for (; ; ) {
+            *dst++ = *row;
+            row++;
+            sum += row[-1];
             if (++j < 8) continue;
             break;
         }
@@ -61,14 +60,11 @@ u16 func_801B6CFC(u8 *arg0, s32 arg1) {
         *dst++ = *p;
         sum += *p;
     }
-    *dst++ = (*countdown);
-    sum += (*countdown);
-    p = D_8015FC41;
-    *dst++ = *p;
-    sum += *p++;
-    *dst++ = *p;
-    sum += *p++;
-    *dst = *p;
-    sum += *p;
+    p = &gEventCountdown;
+    for (i = 0; i < 4; i++) {
+        *dst++ = *p;
+        sum += *p++;
+    }
     return sum;
 }
+

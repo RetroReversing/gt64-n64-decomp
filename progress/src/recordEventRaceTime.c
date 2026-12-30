@@ -5,7 +5,7 @@ extern s16 gRecentRunSlot0, eventRecordSlotSecond, gEventRecentRecordOldest;
 extern u16 gEventTimerFlags;
 extern u32 gEventRecordTimes[];
 extern u32 *gEventRecordBuf;
-extern char D_800AA8CC[], D_800AA8D0[], D_800AA8D4[];
+extern char sEventRecordRow1Placeholder[], D_800AA8D0[], sEventRecordDashes[];
 void copyEventRecordTimesToSplits(void);
 void *eventTimerAdd(s32, u32, s32);
 s32 sprintf(char *, const char *, ...);
@@ -38,7 +38,7 @@ u32 recordEventRaceTime(s32 slot) {
         gEventRecordBuf[3] = gEventRecordBuf[1];
         gEventRecordBuf[2] = gEventRecordBuf[0];
         gEventRecordBuf[1] = timerHigh | raceTime;
-        sprintf((char *)gEventRecordBuf, D_800AA8CC);
+        sprintf((char *)gEventRecordBuf, sEventRecordRow1Placeholder);
         flags = (gEventTimerFlags << 2) & 0xF00;
         if (gEventTimerFlags & 4) {
             flags |= 0x100;
@@ -59,7 +59,7 @@ u32 recordEventRaceTime(s32 slot) {
         gEventRecentRecordOldest = slot;
         gEventRecordSplit2 = raceTime;
         gEventRecordBuf[5] = timerHigh | raceTime;
-        sprintf((char *)(gEventRecordBuf + 4), D_800AA8D4);
+        sprintf((char *)(gEventRecordBuf + 4), sEventRecordDashes);
         gEventTimerFlags |= 0x400;
     }
     return raceTime;

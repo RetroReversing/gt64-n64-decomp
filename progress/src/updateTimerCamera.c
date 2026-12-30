@@ -4,8 +4,8 @@ f32 sinRadians(f32);
 f32 cosRadians(f32);
 void *buildCameraOutput(void *);
 s32 updateTrackNeighbors(s32, s16);
-extern f64 D_800AAC08;
-extern f64 D_800AAC10;
+extern f64 kPiDouble;
+extern f64 kTimerCameraLookHeightOffset;
 extern void *gEventTimer;
 extern void *eventTimerTarget;
 
@@ -72,7 +72,7 @@ void updateTimerCamera(void) {
     if (360.0 <= heading) {
         heading = (f32) (heading - 360.0);
     }
-    heading = (f32) ((f64) (heading / 180.0f) * D_800AAC08);
+    heading = (f32) ((f64) (heading / 180.0f) * kPiDouble);
     sinHeading = sinRadians(heading);
     ((TimerCamera *) camera)->eyeX = ((TimerTarget *) eventTimerTarget)->x - (f64) ((f32) (((TimerState *) gEventTimer)->distance) * sinHeading);
 
@@ -92,7 +92,7 @@ void updateTimerCamera(void) {
     (((TimerState *) gEventTimer)->trackPoint) = (s16) trackPoint;
     ((TimerCamera *) camera)->flags56 = (u16) (((TimerTarget *) eventTimerTarget)->flags16A);
     groundSample = buildCameraOutput(camera);
-    ((TimerState *) gEventTimer)->lookHeight = (f32) ((f64) *(f32 *) ((s8 *) groundSample + 0xF0) + D_800AAC10);
+    ((TimerState *) gEventTimer)->lookHeight = (f32) ((f64) *(f32 *) ((s8 *) groundSample + 0xF0) + kTimerCameraLookHeightOffset);
     lookup = findTargetTrackEntry();
     ((TimerTarget *) eventTimerTarget)->lookup = lookup;
     ((TimerState *) gEventTimer)->phaseTimer = (s32) ((u32) (((TimerState *) gEventTimer)->phaseTimer) - 0x14DU);
