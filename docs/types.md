@@ -14,7 +14,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 
 | Layout | Fields | At least | Read in two ways | Used by |
 | --- | --- | --- | --- | --- |
-| `S_debugSpriteObj` | 132 | 436 bytes | 31 | 576: [gameMainLoop](../progress/src/gameMainLoop.c "[[gameMainLoop]]"), [func\_80000930](../src/main/func_80000930.c "[[func_80000930]]"), [debugSpriteEditTick](../progress/src/debugSpriteEditTick.c "[[debugSpriteEditTick]]"), [initEventTimerList](../progress/src/initEventTimerList.c "[[initEventTimerList]]"), `func_80001280`, … |
+| `S_debugSpriteObj` | 132 | 436 bytes | 31 | 576: [gameMainLoop](../progress/src/gameMainLoop.c "[[gameMainLoop]]"), `func_80000930`, [debugSpriteEditTick](../progress/src/debugSpriteEditTick.c "[[debugSpriteEditTick]]"), [initEventTimerList](../progress/src/initEventTimerList.c "[[initEventTimerList]]"), `func_80001280`, … |
 | `S_eventTimerCameraConfig` | 78 | 1,004 bytes | 15 | 146: [recordEventTimerEntry](../progress/src/recordEventTimerEntry.c "[[recordEventTimerEntry]]"), [func\_8000F8A4](../src/main/func_8000F8A4.c "[[func_8000F8A4]]"), [resetEventTimers](../progress/src/resetEventTimers.c "[[resetEventTimers]]"), [func\_8001008C](../src/main/func_8001008C.c "[[func_8001008C]]"), `func_80010188`, … |
 | `S_func_80028604_arg1` | 159 | 1,004 bytes | 0 | 58: [updateEventTimerActor](../progress/src/updateEventTimerActor.c "[[updateEventTimerActor]]"), [eventTimerStartPathActor](../progress/src/eventTimerStartPathActor.c "[[eventTimerStartPathActor]]"), `func_8002A59C`, [startDemoCarPath](../progress/src/startDemoCarPath.c "[[startDemoCarPath]]"), `func_8002D800`, … |
 | `S_gTimerCompletedMask` | 2 | 290 bytes | 0 | 49: [resetEventTimers](../progress/src/resetEventTimers.c "[[resetEventTimers]]"), [eventTimerBeginEvent](../progress/src/eventTimerBeginEvent.c "[[eventTimerBeginEvent]]"), [func\_800107C8](../src/main/func_800107C8.c "[[func_800107C8]]"), `func_80012100`, `eventTimerCheckpointHit`, … |
@@ -26,24 +26,24 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_gAudioSynth` | 19 | 76 bytes | 0 | 18: [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]"), `_allocatePVoice`, `alSynAllocVoice`, `alSynStopVoice`, `alSynSetFXMix`, … |
 | `S_gSfxVoices` | 29 | 122 bytes | 2 | 17: [initAudioSystem](../progress/src/initAudioSystem.c "[[initAudioSystem]]"), `func_80041FA4`, [eventTimerStartMusic](../progress/src/eventTimerStartMusic.c "[[eventTimerStartMusic]]"), [sfxStart](../progress/src/sfxStart.c "[[sfxStart]]"), `func_80042780`, … |
 | `S_func_8002CDDC_ret` | 15 | 56 bytes | 0 | 15: [updateRacePosition](../progress/src/updateRacePosition.c "[[updateRacePosition]]"), `eventTimerCheckpointHit`, `func_8001CFC8`, `func_8001DB58`, [buildTrackHeadings](../progress/src/buildTrackHeadings.c "[[buildTrackHeadings]]"), … |
-| `S_D_800F5FC8` | 22 | 88 bytes | 0 | 15: `func_80008858`, [func\_8000907C](../src/main/func_8000907C.c "[[func_8000907C]]"), [gfxSetupSceneState](../progress/src/gfxSetupSceneState.c "[[gfxSetupSceneState]]"), [func\_80009174](../src/main/func_80009174.c "[[func_80009174]]"), [clearRenderBuffers](../progress/src/clearRenderBuffers.c "[[clearRenderBuffers]]"), … |
+| `S_D_800F5FC8` | 22 | 88 bytes | 0 | 15: `func_80008858`, `func_8000907C`, [gfxSetupSceneState](../progress/src/gfxSetupSceneState.c "[[gfxSetupSceneState]]"), [func\_80009174](../src/main/func_80009174.c "[[func_80009174]]"), [clearRenderBuffers](../progress/src/clearRenderBuffers.c "[[clearRenderBuffers]]"), … |
 | `S_eventTimerPhase` | 2 | 2 bytes | 0 | 12: [gameMainLoop](../progress/src/gameMainLoop.c "[[gameMainLoop]]"), [func\_80004874](../src/main/func_80004874.c "[[func_80004874]]"), [func\_80004A2C](../src/main/func_80004A2C.c "[[func_80004A2C]]"), [func\_80004B6C](../src/main/func_80004B6C.c "[[func_80004B6C]]"), [func\_80004CA0](../src/main/func_80004CA0.c "[[func_80004CA0]]"), … |
 | `S_gEventTimers` | 2 | 8 bytes | 0 | 11: [rankEventTimers](../progress/src/rankEventTimers.c "[[rankEventTimers]]"), [setupMachineEventTimer](../progress/src/setupMachineEventTimer.c "[[setupMachineEventTimer]]"), [eventTimerInitView](../progress/src/eventTimerInitView.c "[[eventTimerInitView]]"), [initReplayMachine1](../progress/src/initReplayMachine1.c "[[initReplayMachine1]]"), `func_8001F5C8`, … |
 | `S_D_800A9C90` | 12 | 52 bytes | 0 | 11: `func_8004B630`, `osViSetYScale`, `osViSetMode`, `osViBlack`, `osViSetEvent`, … |
 | `S___osDequeueThread_arg1` | 60 | 432 bytes | 0 | 10: `osStartThread`, `osRecvMesg`, `osSendMesg`, `func_80051520`, `__osDequeueThread`, … |
-| `S_gSplitHistory` | 11 | 300 bytes | 0 | 9: `func_80012100`, [func\_80014E68](../src/main/func_80014E68.c "[[func_80014E68]]"), [eventTimerRecordSplit](../progress/src/eventTimerRecordSplit.c "[[eventTimerRecordSplit]]"), [func\_80015698](../src/main/func_80015698.c "[[func_80015698]]"), [eventTimerSetSplit](../progress/src/eventTimerSetSplit.c "[[eventTimerSetSplit]]"), … |
+| `S_gSplitHistory` | 11 | 300 bytes | 0 | 9: `func_80012100`, [func\_80014E68](../src/main/func_80014E68.c "[[func_80014E68]]"), [eventTimerRecordSplit](../progress/src/eventTimerRecordSplit.c "[[eventTimerRecordSplit]]"), `func_80015698`, [eventTimerSetSplit](../progress/src/eventTimerSetSplit.c "[[eventTimerSetSplit]]"), … |
 | `S_D_80093660` | 11 | 48 bytes | 0 | 9: [updateSteeringState](../progress/src/updateSteeringState.c "[[updateSteeringState]]"), `func_8002E574`, [updateBlendedOutput](../progress/src/updateBlendedOutput.c "[[updateBlendedOutput]]"), [updateSmoothedOutput](../progress/src/updateSmoothedOutput.c "[[updateSmoothedOutput]]"), `func_800305D4`, … |
 | `S_padButtonsPressed` | 4 | 8 bytes | 0 | 9: [sumActiveSlotIds](../progress/src/sumActiveSlotIds.c "[[sumActiveSlotIds]]"), [updateEventMenuSelection](../progress/src/updateEventMenuSelection.c "[[updateEventMenuSelection]]"), [eventTimerMenuTick](../progress/src/eventTimerMenuTick.c "[[eventTimerMenuTick]]"), [updateFinishBanner](../progress/src/updateFinishBanner.c "[[updateFinishBanner]]"), [func\_8001A084](../src/main/func_8001A084.c "[[func_8001A084]]"), … |
 | `S_D_800E8888` | 4 | 36 bytes | 0 | 9: [func\_800029F8](../src/main/func_800029F8.c "[[func_800029F8]]"), [eventTimerPickNextState](../progress/src/eventTimerPickNextState.c "[[eventTimerPickNextState]]"), [func\_80002C30](../src/main/func_80002C30.c "[[func_80002C30]]"), [func\_80002C80](../src/main/func_80002C80.c "[[func_80002C80]]"), [func\_80002DB8](../src/main/func_80002DB8.c "[[func_80002DB8]]"), … |
-| `S_gGfxTasks` | 22 | 1,072 bytes | 0 | 8: [func\_800087E8](../src/main/func_800087E8.c "[[func_800087E8]]"), `func_80008858`, [func\_80008F10](../src/main/func_80008F10.c "[[func_80008F10]]"), `func_80009370`, [buildGfxTask](../progress/src/buildGfxTask.c "[[buildGfxTask]]"), … |
+| `S_gGfxTasks` | 22 | 1,072 bytes | 0 | 8: [func\_800087E8](../src/main/func_800087E8.c "[[func_800087E8]]"), `func_80008858`, `func_80008F10`, `func_80009370`, [buildGfxTask](../progress/src/buildGfxTask.c "[[buildGfxTask]]"), … |
 | `S_gRumbleStatus` | 8 | 24 bytes | 1 | 8: [rumbleThread](../progress/src/rumbleThread.c "[[rumbleThread]]"), [setRumbleMotor](../progress/src/setRumbleMotor.c "[[setRumbleMotor]]"), [initRumbleSystem](../progress/src/initRumbleSystem.c "[[initRumbleSystem]]"), [updateRumbleSlot](../progress/src/updateRumbleSlot.c "[[updateRumbleSlot]]"), [bindEventTimerActor](../progress/src/bindEventTimerActor.c "[[bindEventTimerActor]]"), … |
-| `S_D_800DB250` | 7 | 390 bytes | 0 | 8: [initSystemThreads](../progress/src/initSystemThreads.c "[[initSystemThreads]]"), `func_800076A4`, [func\_80007860](../src/main/func_80007860.c "[[func_80007860]]"), [func\_800078F0](../src/main/func_800078F0.c "[[func_800078F0]]"), [func\_80007944](../src/main/func_80007944.c "[[func_80007944]]"), … |
+| `S_D_800DB250` | 7 | 390 bytes | 0 | 8: [initSystemThreads](../progress/src/initSystemThreads.c "[[initSystemThreads]]"), `func_800076A4`, `func_80007860`, [func\_800078F0](../src/main/func_800078F0.c "[[func_800078F0]]"), [func\_80007944](../src/main/func_80007944.c "[[func_80007944]]"), … |
 | `S_alSynAllocVoice_arg1` | 6 | 28 bytes | 0 | 7: `alSynAllocVoice`, `alSynStopVoice`, `alSynSetFXMix`, `alSynStartVoice`, `alSynSetVol`, … |
 | `S_D_8015FD18` | 2 | 4 bytes | 0 | 7: [func\_80004874](../src/main/func_80004874.c "[[func_80004874]]"), [func\_80004F24](../src/main/func_80004F24.c "[[func_80004F24]]"), `func_80012100`, [startEventTimerDisplay](../progress/src/startEventTimerDisplay.c "[[startEventTimerDisplay]]"), [updateEventRaceState](../progress/src/updateEventRaceState.c "[[updateEventRaceState]]"), … |
 | `S_D_8008E180` | 26 | 68 bytes | 0 | 6: `func_8000C8F0`, `spDraw`, [func\_8004FA40](../src/main/func_8004FA40.c "[[func_8004FA40]]"), [func\_8004FA60](../src/main/func_8004FA60.c "[[func_8004FA60]]"), `func_8004FA80`, … |
 | `S_gEventPlayerRecordId` | 2 | 4 bytes | 0 | 6: [loadStageSegments](../progress/src/loadStageSegments.c "[[loadStageSegments]]"), [initEventRound](../progress/src/initEventRound.c "[[initEventRound]]"), [func\_8002CDDC](../src/main/func_8002CDDC.c "[[func_8002CDDC]]"), [initDemoCarTimer](../progress/src/initDemoCarTimer.c "[[initDemoCarTimer]]"), [initEndDemoCar](../progress/src/initEndDemoCar.c "[[initEndDemoCar]]"), … |
 | `S_D_00067828` | 44 | 258 bytes | 2 | 5: `func_80009698`, [buildCourseDrawNodes](../progress/src/buildCourseDrawNodes.c "[[buildCourseDrawNodes]]"), [gfxEmitViewState](../progress/src/gfxEmitViewState.c "[[gfxEmitViewState]]"), `func_8000AEE8`, [buildCameraOutput](../progress/src/buildCameraOutput.c "[[buildCameraOutput]]") |
-| `S_gEventRecords` | 33 | 162 bytes | 0 | 5: [updateObjectSegment](../progress/src/updateObjectSegment.c "[[updateObjectSegment]]"), [updateObjectBox](../progress/src/updateObjectBox.c "[[updateObjectBox]]"), [updateObjectTopPoints](../progress/src/updateObjectTopPoints.c "[[updateObjectTopPoints]]"), [saveEventRecord](../progress/src/saveEventRecord.c "[[saveEventRecord]]"), [func\_800355E4](../src/main/func_800355E4.c "[[func_800355E4]]") |
+| `S_gEventRecords` | 33 | 162 bytes | 0 | 5: [updateObjectSegment](../progress/src/updateObjectSegment.c "[[updateObjectSegment]]"), [updateObjectBox](../progress/src/updateObjectBox.c "[[updateObjectBox]]"), [updateObjectTopPoints](../progress/src/updateObjectTopPoints.c "[[updateObjectTopPoints]]"), [saveEventRecord](../progress/src/saveEventRecord.c "[[saveEventRecord]]"), `func_800355E4` |
 | `S_gPadInputMode` | 2 | 4 bytes | 0 | 5: [resetEventTimers](../progress/src/resetEventTimers.c "[[resetEventTimers]]"), [eventTimerBeginEvent](../progress/src/eventTimerBeginEvent.c "[[eventTimerBeginEvent]]"), `func_80012100`, [rankEventTimers](../progress/src/rankEventTimers.c "[[rankEventTimers]]"), [startEventTimerDisplay](../progress/src/startEventTimerDisplay.c "[[startEventTimerDisplay]]") |
 | `S_D_8011A638` | 10 | 60 bytes | 0 | 5: `func_80009370`, `func_80009698`, [drawActorPart](../progress/src/drawActorPart.c "[[drawActorPart]]"), [buildCourseDrawNodes](../progress/src/buildCourseDrawNodes.c "[[buildCourseDrawNodes]]"), [gfxDrawNodeList](../progress/src/gfxDrawNodeList.c "[[gfxDrawNodeList]]") |
 | `S_gEventSlotIds` | 4 | 8 bytes | 0 | 5: [dmaLevelSegments](../progress/src/dmaLevelSegments.c "[[dmaLevelSegments]]"), [loadStageSegments](../progress/src/loadStageSegments.c "[[loadStageSegments]]"), [initEventRound](../progress/src/initEventRound.c "[[initEventRound]]"), [eventTimerInitCar](../progress/src/eventTimerInitCar.c "[[eventTimerInitCar]]"), [func\_8002CDDC](../src/main/func_8002CDDC.c "[[func_8002CDDC]]") |
@@ -57,19 +57,19 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_eventTextQueue` | 7 | 18 bytes | 0 | 4: [queueTextDraw](../progress/src/queueTextDraw.c "[[queueTextDraw]]"), [queueTextEntry](../progress/src/queueTextEntry.c "[[queueTextEntry]]"), [queueDrawRecord](../progress/src/queueDrawRecord.c "[[queueDrawRecord]]"), [queueGlyphDraw](../progress/src/queueGlyphDraw.c "[[queueGlyphDraw]]") |
 | `S_D_80165388` | 2 | 8 bytes | 0 | 4: [updateCameraOrbit](../progress/src/updateCameraOrbit.c "[[updateCameraOrbit]]"), [findClearCameraHeading](../progress/src/findClearCameraHeading.c "[[findClearCameraHeading]]"), [findClearCameraHeadingBehind](../progress/src/findClearCameraHeadingBehind.c "[[findClearCameraHeadingBehind]]"), [func\_80039AA4](../progress/src/func_80039AA4.c "[[func_80039AA4]]") |
 | `S_func_80009698_arg0` | 18 | 120 bytes | 2 | 4: [func\_8000244C](../src/main/func_8000244C.c "[[func_8000244C]]"), `func_80009698`, [drawActorPart](../progress/src/drawActorPart.c "[[drawActorPart]]"), [gfxDrawNodeList](../progress/src/gfxDrawNodeList.c "[[gfxDrawNodeList]]") |
-| `S_eventTimerBanks` | 16 | 7,690 bytes | 0 | 4: `func_80008858`, [func\_80008F10](../src/main/func_80008F10.c "[[func_80008F10]]"), `func_80009370`, [recordEventTimerEntry](../progress/src/recordEventTimerEntry.c "[[recordEventTimerEntry]]") |
+| `S_eventTimerBanks` | 16 | 7,690 bytes | 0 | 4: `func_80008858`, `func_80008F10`, `func_80009370`, [recordEventTimerEntry](../progress/src/recordEventTimerEntry.c "[[recordEventTimerEntry]]") |
 | `S_D_800A82B0` | 13 | 60 bytes | 0 | 4: `osViSetMode`, `osViSetSpecialFeatures`, `__osViInit`, [osViSwapContext](../progress/src/osViSwapContext.c "[[osViSwapContext]]") |
 | `S_func_80050E68_arg0` | 10 | 28 bytes | 0 | 4: [func\_80050E68](../src/main/func_80050E68.c "[[func_80050E68]]"), `__allocParam`, `alSynNew`, `alEnvmixerPull` |
 | `S_eepromTimer` | 8 | 32 bytes | 0 | 4: `__osTimerServicesInit`, `__osTimerInterrupt`, `__osInsertTimer`, `osSetTimer` |
 | `S__saveBuffer_arg0` | 6 | 37 bytes | 0 | 4: `_saveBuffer`, `_loadBuffer`, `_loadOutputBuffer`, `alFxPull` |
 | `S_audioSeqLoad_arg0` | 5 | 20 bytes | 0 | 4: [func\_80044CF8](../progress/src/func_80044CF8.c "[[func_80044CF8]]"), [audioSeqLoad](../progress/src/audioSeqLoad.c "[[audioSeqLoad]]"), [audioUpdateVoice](../progress/src/audioUpdateVoice.c "[[audioUpdateVoice]]"), [allocAudioVoice](../progress/src/allocAudioVoice.c "[[allocAudioVoice]]") |
-| `S_func_80007944_arg0` | 4 | 14 bytes | 0 | 4: [func\_80007860](../src/main/func_80007860.c "[[func_80007860]]"), [func\_800078F0](../src/main/func_800078F0.c "[[func_800078F0]]"), [func\_80007944](../src/main/func_80007944.c "[[func_80007944]]"), [func\_800079C4](../src/main/func_800079C4.c "[[func_800079C4]]") |
+| `S_func_80007944_arg0` | 4 | 14 bytes | 0 | 4: `func_80007860`, [func\_800078F0](../src/main/func_800078F0.c "[[func_800078F0]]"), [func\_80007944](../src/main/func_80007944.c "[[func_80007944]]"), [func\_800079C4](../src/main/func_800079C4.c "[[func_800079C4]]") |
 | `S_gFogColor` | 4 | 4 bytes | 1 | 4: `func_80008858`, `func_80009370`, [buildGfxTask](../progress/src/buildGfxTask.c "[[buildGfxTask]]"), [applyEventPhaseDisplay](../progress/src/applyEventPhaseDisplay.c "[[applyEventPhaseDisplay]]") |
 | `S_gGfxSegDescs` | 3 | 12 bytes | 0 | 4: [registerGfxSeg](../progress/src/registerGfxSeg.c "[[registerGfxSeg]]"), [func\_8000903C](../src/main/func_8000903C.c "[[func_8000903C]]"), `func_80009370`, [buildGfxTask](../progress/src/buildGfxTask.c "[[buildGfxTask]]") |
 | `S_D_80092DF0` | 3 | 12 bytes | 0 | 4: [eventTimerSpawnMarker](../progress/src/eventTimerSpawnMarker.c "[[eventTimerSpawnMarker]]"), [eventTimerSpawnPoint](../progress/src/eventTimerSpawnPoint.c "[[eventTimerSpawnPoint]]"), [startEventTimerSlot](../progress/src/startEventTimerSlot.c "[[startEventTimerSlot]]"), [eventTimerSpawnChild](../progress/src/eventTimerSpawnChild.c "[[eventTimerSpawnChild]]") |
 | `S_gAudioDmaState` | 3 | 12 bytes | 0 | 4: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]"), [audioDmaGetBuffer](../progress/src/audioDmaGetBuffer.c "[[audioDmaGetBuffer]]"), [initAudioDmaList](../src/main/initAudioDmaList.c "[[initAudioDmaList]]"), [audioDmaReclaimBuffers](../progress/src/audioDmaReclaimBuffers.c "[[audioDmaReclaimBuffers]]") |
 | `S_D_80162D88` | 19 | 144 bytes | 0 | 3: [loadEventRecord](../progress/src/loadEventRecord.c "[[loadEventRecord]]"), `func_80014EA8`, [eventTimerRecordSplit](../progress/src/eventTimerRecordSplit.c "[[eventTimerRecordSplit]]") |
-| `S_gPadInput` | 7 | 10 bytes | 0 | 3: [func\_80012CD8](../src/main/func_80012CD8.c "[[func_80012CD8]]"), [func\_80012D84](../src/main/func_80012D84.c "[[func_80012D84]]"), [readPadIntoInput](../progress/src/readPadIntoInput.c "[[readPadIntoInput]]") |
+| `S_gPadInput` | 7 | 10 bytes | 0 | 3: `func_80012CD8`, [func\_80012D84](../src/main/func_80012D84.c "[[func_80012D84]]"), [readPadIntoInput](../progress/src/readPadIntoInput.c "[[readPadIntoInput]]") |
 | `S_func_8000A280_arg0` | 10 | 44 bytes | 0 | 3: [func\_8000244C](../src/main/func_8000244C.c "[[func_8000244C]]"), `func_80020140`, [trackStepToNearest](../progress/src/trackStepToNearest.c "[[trackStepToNearest]]") |
 | `S_setActorRenderMode_ret` | 7 | 72 bytes | 0 | 3: [setActorRenderMode](../progress/src/setActorRenderMode.c "[[setActorRenderMode]]"), [applyEventTimerMode](../progress/src/applyEventTimerMode.c "[[applyEventTimerMode]]"), [steerTowardReference](../progress/src/steerTowardReference.c "[[steerTowardReference]]") |
 | `S_gPadSnapshot` | 5 | 16 bytes | 0 | 3: [debugSpriteEditTick](../progress/src/debugSpriteEditTick.c "[[debugSpriteEditTick]]"), `func_80001280`, [func\_80033484](../src/main/func_80033484.c "[[func_80033484]]") |
@@ -82,7 +82,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_8015FD68` | 4 | 4 bytes | 0 | 3: [randomizeEventPalette](../progress/src/randomizeEventPalette.c "[[randomizeEventPalette]]"), [updateEventTimerPhase](../progress/src/updateEventTimerPhase.c "[[updateEventTimerPhase]]"), `func_80011D94` |
 | `S_gAudioPlayer` | 4 | 20 bytes | 0 | 3: [audioInit](../progress/src/audioInit.c "[[audioInit]]"), [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]"), `alAudioFrame` |
 | `S___osPfsPifRam` | 3 | 42 bytes | 0 | 3: [\_\_osPackRamReadData](../src/main/__osPackRamReadData.c "[[__osPackRamReadData]]"), [\_\_osPackRamWriteData](../src/main/__osPackRamWriteData.c "[[__osPackRamWriteData]]"), [\_\_osPfsRequestData](../src/main/__osPfsRequestData.c "[[__osPfsRequestData]]") |
-| `S_cameraPoolCursors` | 2 | 8 bytes | 0 | 3: `func_80008858`, [func\_80008F10](../src/main/func_80008F10.c "[[func_80008F10]]"), [buildCameraOutput](../progress/src/buildCameraOutput.c "[[buildCameraOutput]]") |
+| `S_cameraPoolCursors` | 2 | 8 bytes | 0 | 3: `func_80008858`, `func_80008F10`, [buildCameraOutput](../progress/src/buildCameraOutput.c "[[buildCameraOutput]]") |
 | `S___osContPifRam` | 2 | 9 bytes | 0 | 3: [osContStartReadData](../src/main/osContStartReadData.c "[[osContStartReadData]]"), [\_\_osPackReadData](../src/main/__osPackReadData.c "[[__osPackReadData]]"), `__osPackRequestData` |
 | `S_func_8003E610_arg2` | 17 | 72 bytes | 0 | 2: `func_8003E610`, `func_8003F110` |
 | `S_D_80162670` | 4 | 4 bytes | 0 | 2: [advanceTimerPathEntry](../progress/src/advanceTimerPathEntry.c "[[advanceTimerPathEntry]]"), [attachEventPathActor](../progress/src/attachEventPathActor.c "[[attachEventPathActor]]") |
@@ -100,16 +100,16 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_alAuxBusNew_arg0` | 3 | 32 bytes | 0 | 2: [alAuxBusNew](../src/main/alAuxBusNew.c "[[alAuxBusNew]]"), [func\_8005A0C0](../src/main/func_8005A0C0.c "[[func_8005A0C0]]") |
 | `S_gEventTimerPool` | 2 | 8 bytes | 0 | 2: [initEventTimerList](../progress/src/initEventTimerList.c "[[initEventTimerList]]"), [eventTimerFree](../progress/src/eventTimerFree.c "[[eventTimerFree]]") |
 | `S_D_800F1310` | 2 | 8 bytes | 0 | 2: `func_800076A4`, `func_80007C80` |
-| `S_D_80110918` | 2 | 8 bytes | 0 | 2: `func_80008858`, [func\_80008F10](../src/main/func_80008F10.c "[[func_80008F10]]") |
+| `S_D_80110918` | 2 | 8 bytes | 0 | 2: `func_80008858`, `func_80008F10` |
 | `S_rumbleReqBuf` | 2 | 8 bytes | 0 | 2: [setRumbleMotor](../progress/src/setRumbleMotor.c "[[setRumbleMotor]]"), `func_80044828` |
 | `S_gAudioBufs` | 2 | 12 bytes | 0 | 2: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]"), [queueAudioFrameTask](../progress/src/queueAudioFrameTask.c "[[queueAudioFrameTask]]") |
 | `S___osSumcalc_arg0` | 2 | 2 bytes | 0 | 2: `__osSumcalc`, `__osPfsRWInode` |
 | `S_gDrawEntryPool` | 16 | 64 bytes | 1 | 1: `func_8000BF0C` |
-| `S_gPadPressEdge` | 2 | 4 bytes | 0 | 1: [func\_80012CD8](../src/main/func_80012CD8.c "[[func_80012CD8]]") |
-| `S_gPadRepeated` | 2 | 4 bytes | 0 | 1: [func\_80012CD8](../src/main/func_80012CD8.c "[[func_80012CD8]]") |
+| `S_gPadPressEdge` | 2 | 4 bytes | 0 | 1: `func_80012CD8` |
+| `S_gPadRepeated` | 2 | 4 bytes | 0 | 1: `func_80012CD8` |
 | `S_spDraw_ret` | 82 | 328 bytes | 0 | 1: `spDraw` |
 | `S_unpackSaveRecord_arg1` | 41 | 144 bytes | 0 | 1: [unpackSaveRecord](../progress/src/unpackSaveRecord.c "[[unpackSaveRecord]]") |
-| `S_func_8003D600_arg0` | 40 | 168 bytes | 0 | 1: [func\_8003D600](../src/main/func_8003D600.c "[[func_8003D600]]") |
+| `S_func_8003D600_arg0` | 40 | 168 bytes | 0 | 1: `func_8003D600` |
 | `S_packEventRecord_arg0` | 35 | 140 bytes | 0 | 1: [packEventRecord](../progress/src/packEventRecord.c "[[packEventRecord]]") |
 | `S_type3046` | 35 | 976 bytes | 0 | 1: [initEventTimerActor](../progress/src/initEventTimerActor.c "[[initEventTimerActor]]") |
 | `S_saveEventRecord_arg0` | 33 | 162 bytes | 0 | 1: [saveEventRecord](../progress/src/saveEventRecord.c "[[saveEventRecord]]") |
@@ -168,8 +168,8 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_8008DFF0` | 6 | 18 bytes | 0 | 1: `func_8000C8F0` |
 | `S_loadEventTimerLabel_arg0` | 6 | 20 bytes | 0 | 1: [loadEventTimerLabel](../progress/src/loadEventTimerLabel.c "[[loadEventTimerLabel]]") |
 | `S_readPadIntoInput_arg0` | 6 | 20 bytes | 0 | 1: [readPadIntoInput](../progress/src/readPadIntoInput.c "[[readPadIntoInput]]") |
-| `S_func_800355E4_arg0` | 6 | 24 bytes | 0 | 1: [func\_800355E4](../src/main/func_800355E4.c "[[func_800355E4]]") |
-| `S_func_8003654C_ret` | 6 | 752 bytes | 0 | 1: [func\_8003654C](../src/main/func_8003654C.c "[[func_8003654C]]") |
+| `S_func_800355E4_arg0` | 6 | 24 bytes | 0 | 1: `func_800355E4` |
+| `S_func_8003654C_ret` | 6 | 752 bytes | 0 | 1: `func_8003654C` |
 | `S_updateObjectQuad_arg0` | 6 | 744 bytes | 0 | 1: `updateObjectQuad` |
 | `S_type3183` | 6 | 752 bytes | 0 | 1: `func_80040844` |
 | `S_type3191` | 6 | 752 bytes | 0 | 1: [updateEventTimerFollower](../progress/src/updateEventTimerFollower.c "[[updateEventTimerFollower]]") |
@@ -198,7 +198,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80057F40_arg0` | 5 | 48 bytes | 0 | 1: `func_80057F40` |
 | `S_alLoadParam_arg2` | 5 | 20 bytes | 0 | 1: `alLoadParam` |
 | `S_alResampleParam_arg0` | 5 | 52 bytes | 0 | 1: `alResampleParam` |
-| `S_func_801BF638_arg1` | 5 | 84 bytes | 0 | 1: [func\_801BF638](../src/code_801BF638/func_801BF638.c "[[func_801BF638]]") |
+| `S_func_801BF638_arg1` | 5 | 84 bytes | 0 | 1: `func_801BF638` |
 | `S_func_80006A88_arg0` | 4 | 32 bytes | 0 | 1: [func\_80006A88](../src/main/func_80006A88.c "[[func_80006A88]]") |
 | `S_findNearestTrackPoint_arg0` | 4 | 32 bytes | 0 | 1: [findNearestTrackPoint](../progress/src/findNearestTrackPoint.c "[[findNearestTrackPoint]]") |
 | `S_func_8003054C_arg1` | 4 | 48 bytes | 0 | 1: [func\_8003054C](../src/main/func_8003054C.c "[[func_8003054C]]") |
@@ -294,7 +294,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_800AA640` | 2 | 8 bytes | 0 | 1: [buildCourseDrawNodes](../progress/src/buildCourseDrawNodes.c "[[buildCourseDrawNodes]]") |
 | `S_headingOffsetDeg` | 2 | 8 bytes | 0 | 1: [buildCameraOutput](../progress/src/buildCameraOutput.c "[[buildCameraOutput]]") |
 | `S_elevationOffsetDeg` | 2 | 8 bytes | 0 | 1: [buildCameraOutput](../progress/src/buildCameraOutput.c "[[buildCameraOutput]]") |
-| `S_D_8011A618` | 2 | 8 bytes | 0 | 1: [func\_8000C184](../src/main/func_8000C184.c "[[func_8000C184]]") |
+| `S_D_8011A618` | 2 | 8 bytes | 0 | 1: `func_8000C184` |
 | `S_D_800AA658` | 2 | 8 bytes | 0 | 1: [atan2Degrees](../progress/src/atan2Degrees.c "[[atan2Degrees]]") |
 | `S_D_800AA660` | 2 | 8 bytes | 0 | 1: [atan2Degrees](../progress/src/atan2Degrees.c "[[atan2Degrees]]") |
 | `S_D_800AA668` | 2 | 8 bytes | 0 | 1: [atan2Degrees](../progress/src/atan2Degrees.c "[[atan2Degrees]]") |
@@ -338,8 +338,8 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_800AAD70` | 2 | 8 bytes | 0 | 1: `func_8001F5C8` |
 | `S_type1597` | 2 | 248 bytes | 0 | 1: `func_8001FC68` |
 | `S_D_800AAD78` | 2 | 8 bytes | 0 | 1: `func_8001FC68` |
-| `S_type1603` | 2 | 248 bytes | 0 | 1: [func\_8001FE34](../src/main/func_8001FE34.c "[[func_8001FE34]]") |
-| `S_D_800AAD88` | 2 | 8 bytes | 0 | 1: [func\_8001FE34](../src/main/func_8001FE34.c "[[func_8001FE34]]") |
+| `S_type1603` | 2 | 248 bytes | 0 | 1: `func_8001FE34` |
+| `S_D_800AAD88` | 2 | 8 bytes | 0 | 1: `func_8001FE34` |
 | `S_D_800AAD98` | 2 | 8 bytes | 0 | 1: [updateEventTimerAngle](../progress/src/updateEventTimerAngle.c "[[updateEventTimerAngle]]") |
 | `S_D_800AADA0` | 2 | 8 bytes | 0 | 1: [updateEventTimerAngle](../progress/src/updateEventTimerAngle.c "[[updateEventTimerAngle]]") |
 | `S_gMillisPerMinute` | 2 | 8 bytes | 0 | 1: [formatTimeMs](../progress/src/formatTimeMs.c "[[formatTimeMs]]") |
