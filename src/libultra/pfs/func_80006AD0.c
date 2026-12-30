@@ -1,0 +1,34 @@
+#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#line 1 "func.c"
+/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 initControllerPakSlot(s16, s32 *);                      /* extern */
+s32 osPfsReadWriteFile(s32, s32, M2C_UNK, s32, s32, s32); /* extern */
+extern s32 gControllerPakPfs;
+
+/* Opens the controller pak slot named in the request, then writes the requested file to it; returns the error code if the slot can't be opened. */ s32 func_80006AD0(void *request) {
+    s32 slotError;
+
+    slotError = initControllerPakSlot(M2C_FIELD(request, s16 *, 2), &gControllerPakPfs);
+    if (slotError != 0) {
+        return slotError;
+    }
+    return osPfsReadWriteFile(gControllerPakPfs, M2C_FIELD(request, s32 *, 0x10), 1, M2C_FIELD(request, s32 *, 0x14), M2C_FIELD(request, s32 *, 0x18), M2C_FIELD(request, s32 *, 0x1C));
+}
+

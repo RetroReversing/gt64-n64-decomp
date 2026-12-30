@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_7c01c817098e0f44779c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 /* identical to func_80099524 in GOLDEN NUGGET 64 (matched), with its names changed by decompdecomp */
 /* identical to func_8008D124 in I S S 64 (matched), with its names changed by decompdecomp */
@@ -28,7 +28,7 @@
 /* identical to func_800294F4 in DeadlyArts (matched), with its names changed by decompdecomp */
 /* identical to func_8000DB00 in SPIDERMAN (matched), with its names changed by decompdecomp */
 /* identical to func_8008ECC4 in OLYMPIC HOCKEY (matched), with its names changed by decompdecomp */
-/* identical to func_8004AC20 in THPS3 (matched), with its names changed by decompdecomp */
+/* identical to pfsLoadPackHeader in THPS3 (matched), with its names changed by decompdecomp */
 /* identical to func_80068F44 in ROBOTRON-64 (matched), with its names changed by decompdecomp */
 /* identical to func_80269D04 in TOP GEAR RALLY (matched), with its names changed by decompdecomp */
 /* identical to func_8011C1D0 in WWF: Attitude (matched), with its names changed by decompdecomp */
@@ -46,63 +46,63 @@ s32 __osRepairPackId(void *, void *, void *);
 s32 __osCheckPackId(void *, void *);
 s32 __osPfsSelectBank(void *);
 
-s32 func_8004AC20(u8 *arg0) {
-    s32 sp64;
-    u16 sp62;
-    u16 sp60;
-    u8 sp40[0x20];
-    u8 sp20[0x20];
-    s32 sp1C;
-    u8 *sp18;
+/* Reads the pack's ID block, repairs it if the checksums or bank flags are bad, and copies the header into the pfs state. */ s32 func_8004AC20(u8 *pfs) {
+    s32 i;
+    u16 checksum;
+    u16 invChecksum;
+    u8 idBlock[0x20];
+    u8 repairedBlock[0x20];
+    s32 ret;
+    u8 *block;
 
-    if (arg0[0x65] != 0) {
-        arg0[0x65] = 0;
-        sp1C = __osPfsSelectBank(arg0);
-        if (sp1C != 0) {
-            return sp1C;
+    if (pfs[0x65] != 0) {
+        pfs[0x65] = 0;
+        ret = __osPfsSelectBank(pfs);
+        if (ret != 0) {
+            return ret;
         }
     }
-    sp1C = __osContRamRead(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 1, sp40);
-    if (sp1C != 0) {
-        return sp1C;
+    ret = __osContRamRead(*(s32 *)(pfs + 4), *(s32 *)(pfs + 8), 1, idBlock);
+    if (ret != 0) {
+        return ret;
     }
-    __osIdCheckSum(sp40, &sp62, &sp60);
-    sp18 = sp40;
-    if (*(u16 *)(sp40 + 0x1C) != sp62 || *(u16 *)(sp40 + 0x1E) != sp60) {
-        sp1C = __osCheckPackId(arg0, sp18);
-        if (sp1C == 0xA) {
-            sp1C = __osRepairPackId(arg0, sp18, sp20);
-            if (sp1C != 0) {
-                return sp1C;
+    __osIdCheckSum(idBlock, &checksum, &invChecksum);
+    block = idBlock;
+    if (*(u16 *)(idBlock + 0x1C) != checksum || *(u16 *)(idBlock + 0x1E) != invChecksum) {
+        ret = __osCheckPackId(pfs, block);
+        if (ret == 0xA) {
+            ret = __osRepairPackId(pfs, block, repairedBlock);
+            if (ret != 0) {
+                return ret;
             }
-            sp18 = sp20;
-        } else if (sp1C != 0) {
-            return sp1C;
+            block = repairedBlock;
+        } else if (ret != 0) {
+            return ret;
         }
     }
-    if (!(*(u16 *)(sp18 + 0x18) & 1)) {
-        sp1C = __osRepairPackId(arg0, sp18, sp20);
-        if (sp1C != 0) {
-            return sp1C;
+    if (!(*(u16 *)(block + 0x18) & 1)) {
+        ret = __osRepairPackId(pfs, block, repairedBlock);
+        if (ret != 0) {
+            return ret;
         }
-        sp18 = sp20;
-        if (!(*(u16 *)(sp18 + 0x18) & 1)) {
+        block = repairedBlock;
+        if (!(*(u16 *)(block + 0x18) & 1)) {
             return 0xB;
         }
     }
-    for (sp64 = 0; sp64 < 0x20; sp64++) {
-        arg0[0xC + sp64] = sp18[sp64];
+    for (i = 0; i < 0x20; i++) {
+        pfs[0xC + i] = block[i];
     }
-    *(s32 *)(arg0 + 0x4C) = sp18[0x1B];
-    arg0[0x64] = sp18[0x1A];
-    *(s32 *)(arg0 + 0x60) = arg0[0x64] * 2 + 3;
-    *(s32 *)(arg0 + 0x50) = 0x10;
-    *(s32 *)(arg0 + 0x54) = 8;
-    *(s32 *)(arg0 + 0x58) = arg0[0x64] * 8 + 8;
-    *(s32 *)(arg0 + 0x5C) = arg0[0x64] * 8 + *(s32 *)(arg0 + 0x58);
-    sp1C = __osContRamRead(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), 7, arg0 + 0x2C);
-    if (sp1C != 0) {
-        return sp1C;
+    *(s32 *)(pfs + 0x4C) = block[0x1B];
+    pfs[0x64] = block[0x1A];
+    *(s32 *)(pfs + 0x60) = pfs[0x64] * 2 + 3;
+    *(s32 *)(pfs + 0x50) = 0x10;
+    *(s32 *)(pfs + 0x54) = 8;
+    *(s32 *)(pfs + 0x58) = pfs[0x64] * 8 + 8;
+    *(s32 *)(pfs + 0x5C) = pfs[0x64] * 8 + *(s32 *)(pfs + 0x58);
+    ret = __osContRamRead(*(s32 *)(pfs + 4), *(s32 *)(pfs + 8), 7, pfs + 0x2C);
+    if (ret != 0) {
+        return ret;
     }
     return 0;
 }
