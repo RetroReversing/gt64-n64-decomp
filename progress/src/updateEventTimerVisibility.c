@@ -18,7 +18,7 @@ void updateEventTimerVisibility(void) {
     gEventTimer->y = gEventTimer->base - eventTimerTarget->y;
     eventTimerTarget = gEventTimer->child;
     index = eventTimerTarget->index - 1;
-    if (D_80162CE4[index] == gEventTimer->selection &&
+    if (D_80162CE4[index] == *(u16 *)&gEventTimer->selection &&
         (eventTimerTarget->state == 1 || (gEventLabelBlink & 2))) {
         gEventTimer->visible = 1;
     } else {

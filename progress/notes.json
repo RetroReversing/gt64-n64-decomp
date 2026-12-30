@@ -15286,15 +15286,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d9ec2cc973c8766373d903e5904942b6cb701d301909b1574a3454ddfbd0c47f"
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "Not matched. Saved best 3475 under the project default profile. The target is -mips1 (nops after loads, lwc1 pairs instead of ldc1). Under ido-5.3 and ido-7.1 with '-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712' the same source scores 1730 (diagnostic only). Replacing D_80162CE4[idx] with the m2c form *(s16*)((u8*)(((idx-1)*2)+0x80160000)+0x2CE4) scores 1585 under ido-5.3 -mips1 (trial 5d88fca3f7c82fa2953c, via compiler_experiments patch). Source used: extern void *D_800DB5D0, D_800DB5D4; f64 store to 0x40 from (f64)f32@0x124 - f64@temp_t7+0x40; the if-chain on D_800DB246 & 2 and s8 store at 0x83; func_8000DEA8(1, D_800DB5D0) then func_8000BFFC. Remaining diff is register allocation (target keeps temp_v0 in $v0, we use $v1; t6/t7 chain order) and the position of the D_800DB5D4 address load. Next step: under -mips1, swap temp_v0 and temp_t9 roles or reload D_800DB5D0 into a fresh variable before the second block, then compiler_experiments the patch.",
-  "by": "claude-haiku-178",
-  "created_at": 1798097181.00431,
-  "score_before": 3975,
-  "score_after": 3475,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
- },
- {
   "function": "runEventTimerCountdown",
   "text": "Not matched. Saved best 2970 under the default profile. The target is -mips1: the (s32) cast of a double is cfc1/ctc1 round-to-zero around cvt.w.d, and the 16.0 double store is built from mtc1 of 0x40300000 (lui at,0x4030) into two swc1 words, not sdc1 from rodata. Source used: extern void *D_800DB5D0/D_800DB5D4; D_800DB5D0->unk1C = (s32)((f64)unk1C - 16.0); if (unk1C <= 0) { unk40 (f64) = 16.0; unk68 = 0.0f; temp = unkC; D_800DB5D4 = temp; temp->unk151 = 0; unk0 = 0x801ACB0C; } func_8000DEA8(1); func_8000BFFC(). Under ido-5.3 and ido-7.1 with '-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712' the same revision scores 1685 (diagnostic; trials 8cdf57759f16b530280b and 7295cc1ead2a0ed6e922). Remaining diffs: regalloc ($v1 vs $a0 as the D_800DB5D0 holder; target keeps the pointer in $v1 for the later stores), the 16.0 double written by two swc1 from mtc1 instead of sdc1, and the order of the D_800DB5D4 address load. Next step: under -mips1, write the 16.0 store as two 32-bit words (hi 0x40300000, lo 0) or keep the pointer in a local named like the later one, then compiler_experiments the patch.",
   "by": "claude-haiku-178",
@@ -16745,15 +16736,6 @@
   "score_before": 2755,
   "score_after": 145,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c71f6df0fad3f51adb6847a849a24215b0bf936645fac0116d75abc8b36cfc4"
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "Profile probe: this saved C scores 1725 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127435.658643,
-  "score_before": 3465,
-  "score_after": 1725,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
  },
  {
   "function": "func_801B4164",
@@ -21474,15 +21456,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b85121a0f9059b619d472b4e07e9b04c216968587b2f7821ee6cee601331fe20"
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "Profile probe: this saved C scores 1870 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288416.114292,
-  "score_before": 3295,
-  "score_after": 1870,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
- },
- {
   "function": "initEventTimerPathEntry",
   "text": "Profile probe: the attempt kept under another profile scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 1305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24002,15 +23975,6 @@
   "score_before": 875,
   "score_after": 160,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63e27930f6da1c83c18db46dbf14430b94dff0cdb52db8bf083d8a640d68ff88"
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "Profile probe: this saved C scores 805 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304607.77506,
-  "score_before": 2395,
-  "score_after": 805,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
  },
  {
   "function": "stopAllSfx",
@@ -29010,15 +28974,6 @@
   "score_after": 317
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "Saved 805\u219230 by reconstructing target: grandchild y subtraction, then direct child index/state, indexed signed table, visible byte 0x83 and condition (state==1 || flag&2). Local s32 index=child->index-1 preserves target addiu. Remaining six register differences; swapping equality operands leaves score 30. Target layout supported by matched siblings; saved draft was materially wrong.",
-  "by": "manual-0c413cce3b7d4349",
-  "created_at": 1798336754.302253,
-  "score_before": 485,
-  "score_after": 30,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
- },
- {
   "function": "updateEventRankState",
   "text": "Reconfirmed saved 50 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Diff is still exactly four preheader instruction positions and two equality operand swaps. Target low halves/loop index order is values a1, rank address t0, cursor a0, index v1. Candidate order is cursor a0, index v1, values a1, rank address t0. Independent and comma-grouped assignments of all three witnessed pointer locals scored 2235 with the tested orders, with individual array/rank pointer controls 370/1850 and for-preheader variants 2230. A real carried rank reloaded after its store scored 1505 (1625 via explicit rank pointer). Reversing existing initializations, signed/unsigned word comparisons and halfword-to-word lifetime controls stayed 50. Explicit unsigned halfword comparisons scored 780. Cursor/index initialized in declarations scored 732/457. IDO5.3 -g3 scored 490 on the saved source and the explicit word comparison. No source or profile change. The remaining question is which original loop shape places the hoisted address completions in the other order while preserving the already aligned high-half and loop operations.",
   "by": "manual-c54794495a0041f6",
@@ -29034,14 +28989,6 @@
   "score_before": 82,
   "score_after": 57,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66bbf3bcbaee5d7fac4848f86dacd6ba5fa627cc9bf84f9fd5e43008ccd8603b"
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "Rechecked saved 30 at IDO 5.3 -O2 -mips1. The six rows are the loop-free indexed signed table compare: target scales the index in t0, builds/loads the table in t1, reads the unsigned owner selection into t2, and branches bne t1,t2; baseline uses t1/t2/t0 and bne t0,t2. The verified u8 helper input, reversed equality, typed/byte-stride pointer and staged pointer, alternate unsigned equality, and sized/struct array hold 30. Inlining the index gives 485. A standalone selection scores 70, table value 85, both staged 90, staged bool 50, difference/XOR 40, split decrement 105, staged double 45 and -g3 860. Keep the incoming child index u16, signed offset subtraction, lh table element and lhu selection, and avoid repeating these shapes. Assignment to the child global and the visibility gate otherwise match.",
-  "by": "manual-ed610dd8dd95460c",
-  "created_at": 1798337249.782792,
-  "score_before": 30,
-  "score_after": 30
  },
  {
   "function": "syncEventTimerToTarget",
@@ -35977,22 +35924,6 @@
   "score_after": 4987
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "R193 active IDO 5.3 -O2 -mips1 canonical 30 verified. Matched unsigned-byte renderer ABI (u8) and explicit mismatch-hide / flag-hide joins each score 30 with emitted instructions identical to canonical. Direct short-circuit visibility expression assignment 1780, two-result ternary assignment 925. All source variants preserve conditional reads, one visibility store and both renderer calls. Indexed table provenance remains open. No source or profile save.",
-  "by": "manual-07e6b825403d449e",
-  "created_at": 1798387288.416288,
-  "score_before": 30,
-  "score_after": 30
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-07e6b825403d449e",
-  "created_at": 1798387288.52532,
-  "score_before": 30,
-  "score_after": 30
- },
- {
   "function": "advanceTimerPathEntry",
   "text": "R183 active IDO 5.3 -O2 -mips1 canonical 22 reverified. Splitting the native owner lhu snapshot and signed-word decrement into separate statements, or making finish_scale a branch-local initialized const f32 between the same physical writes, each ties 22 and has unchanged two spill/four register rows. Naming the actual late configuration pointer and native index-times-four offset inside the completion branch scores 217 alone and combined, changing 43 register rows. Pointer load remains after byte reset, and halfword at config +0x5A still uses the independent reread after path publication. All 92 instructions and original effective access types retained. No source/profile change.",
   "by": "manual-0858f1f7f1044ad2",
@@ -39185,15 +39116,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca4c2cf7f57e4bb30ebafb66703ef225fd551a836833cbaea570d1e6b80a89f4"
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "R299 active IDO 5.3 -O2 -mips1 ABI-only source-fidelity revision. Declare matched renderer func_8000DEA8 exactly as void(u8). Native JAL passes a0=1 in the delay slot, uses no return and follows with the same draw call. Both sources score 30 with identical 52 linked rows and word digest 573bb1c97044b544. Existing child-index and D_80162CE4 backing/type assumptions remain inherited. No profile change.\n(The best attempt is now C that does what the game does, score 30: the lower-scoring C before it doesn't.)",
-  "by": "manual-91d16c0e3b3844c6",
-  "created_at": 1798531992.007922,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
- },
- {
   "function": "func_800076A4",
   "text": "Reviewed linked fidelity correction under active IDO 5.3 -O2 -mips1, score 1540 to 1560. All 108 compiled words identical except address materialization at 80007774/80007778, now resolving to the native initialized RAM notification token at 800DB3C6 instead of callback 80007A3C. Native keeps 80007A3C at allocator and sends 800DB3C6 separately to 800078F0(s32); matched helper forwards the same one-word message unchanged. Candidate startup still emits halfword 0x60 to the linked RAM address. Other initializer, timer and shared scheduler declarations remain inherited, with no profile change. Preserve the prior source and scored attempts. No runtime or hardware operation.\n(The best attempt is now C that does what the game does, score 1560: the lower-scoring C before it doesn't.)",
   "by": "manual-fa9d14d037ce44a3",
@@ -40619,15 +40541,6 @@
   "score_before": 3248,
   "score_after": 27,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d9b8f0edd84b54e0693e4a3b2175e1e9c8c7b406ce9d28b4c0a3c69e52e7150d"
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "Already at score 30 (52/52 opcodes exact, only a 3-reg cycle $t0/$t1/$t2 on D_80162CE4[index] == D_800DB5D0->selection under ido-5.3 -O3). Tried (all stayed 30 or worse): flip == (30), drop index (485), index u32/s16/u16 (30/410/170), index ptr (765), val/sel locals (85/70), nested if (230), if_neq (355), state_cond_rev (1155), D_80162CE4 u16/const/ptr/struct (225/30/505/30), sel s16 (225), node_index s16 (230), visible s8 (250), D_800DB246 s16 (230), state u16 (230), local y f64 (45), node_ptr_local (115), register index (30), ternary_vis (30), prove_chain all (88/89 children, no improvement).",
-  "by": "manual-23b49f7ea7344ea3",
-  "created_at": 1798556716.772962,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
  },
  {
   "function": "func_80027DE0",
@@ -45401,14 +45314,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:2896277d6678ad56a1b3553baff07cc3a9644b6bc83505655e5df6a85900930c"
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "Confirmed saved best 30 (6 pure regalloc rows only: $t0/$t1/$t2 rotation across lui $t1,0x8016, lhu $t2,0x120($v0), sll $t0,$a0,1, addu $t1,$t1,$t0, lh $t1,0x2ce4($t1), bne $t1,$t2,0xac). Tested flip_eq (30), flip_eq_s16_sel (225), no_index (485), u8/u16/s16 index (170/170/410), sel_local (70/85), u8*/s16* ptr (30), s32 cast (30), nested_if (230), ptr_arith_index (485), -g3 (860), ido-7.1 (30). Pure Neon/permuter candidate.",
-  "by": "manual-f4ed723871ec4ba6",
-  "created_at": 1798594955.469677,
-  "score_before": 30,
-  "score_after": 30
- },
- {
   "function": "func_8003FD5C",
   "text": "gt64-he-703: Confirmed saved best 40 (rev 63b8d799172f5cdd1863, 331/331 exact insns, 99.8% match, ONLY 8 regalloc diffs in rows 65-93: $t8->$t9, $t0->$t1, $t2->$t3, $t4->$t5 on the 4 `if ((scene->firstSelectors[i] >= 0) != 0)` checks). All rows BEFORE 65 (including row 58 `sll $t6, $s3, 4`) and AFTER 93 (including row 97 `sll $t6, $s3, 4`) are 100.0% EXACT. Ruled out: (1) dropping `!= 0` on all 4 checks (550, 110 regalloc diffs, shifts row 58 $t6->$t2); (2) `((flags & 0x04000000U) != 0) && (scene->active6B == 0)` (40, identical diff); (3) rolling into a 4-iter `for (slot = 0; slot < 4; slot++)` loop (4255, 312 insns); (4) splitting `&&` into nested `if` (40, identical diff).",
   "by": "manual-d5e3036c5ace4e12",
@@ -47054,14 +46959,6 @@
   "score_after": 25
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "gt64-he-892: Clean check on updateEventTimerVisibility (30, 46/52 byte-identical, 6 pure regalloc rows: $t0/$t1/$t2 cycle on D_80162CE4[index] == gEventTimer->selection). Ruled out 15 variants: flip_eq, idx_u32, O3_base, O3_flip (all 30 tie); idx_u16 (170); sel_s16, tbl_u16, flip_sel_s16, cast_s16_sel (225); local_sel (352); idx_s16 (410); inline_idx / inline_flip (485); inline_flip_s16 (680); nested_if (1515).",
-  "by": "manual-f886b05d73624637",
-  "created_at": 1798603645.72336,
-  "score_before": 30,
-  "score_after": 30
- },
- {
   "function": "func_80001280",
   "text": "gt64-he-891 clean check at 25 (166/171 byte-exact, only 5 regalloc rows on D_800E87E2/tmp: $v1/$t7 vs $t7/$v0). Ruled out 13 additional variants beyond gt64-he-701: eq_0, zero_eq, one_and, tmp_s32, shift_cast_u16, tmp_cast_s32_rhs, decl_tmp_shift, mask_cast_s32, neg_continue (all 25); mask_u32 (220); mask_after_tmp/mask_after_shift (245); mask_before_tmp (255). Confirmed IDO 5.3 regalloc tie.",
   "by": "manual-6b78041761564744",
@@ -47705,14 +47602,6 @@
   "score_after": 50
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "gt64-he-972: Clean check at 30 (46/52 byte-identical, 6 pure regalloc rows on $t0/$t1/$t2 cycle for D_80162CE4[index] == gEventTimer->selection; no save). Ruled out 14 fresh variants (a1..a14): -Wo,-loopunroll,0 O2/O3 (30), index_sub_1_two_stmts (105), gEventLabelBlink_s16 (230), and 10 30-ties (sep_extern_order1, index_s32_cast, y_f64_cast_base, sel_u32_cast, tbl_s32_cast, index_neg1_plus, blink_ne_0, state_eq_1_flip, index_arr_commute, d_80162ce4_const).",
-  "by": "manual-157cb2b88a4145f5",
-  "created_at": 1798607899.204176,
-  "score_before": 30,
-  "score_after": 30
- },
- {
   "function": "func_801B4164",
   "text": "gt64-he-975: Clean check on func_801B4164 (25, 47/52 byte-identical, exact -0x30 frame, ONLY 5 pure $v0<->$v1 regalloc rows: TARGET gEventTimer=$v0/&selection=$v1 vs YOURS $v1/$v0). Ruled out 13 fresh variants beyond he-929's 28: no_unroll (-Wo,-loopunroll,0), status_inc_before_rec, same_line_inc, d420_u16, crc_ret_u8, crc_ret_s16, ternary_status, d420_after_state_assign (all 25 tie); state_cb_after_d420_same_line (85); record_lt_d300 (325); for_idx_4_no_unroll (360); for_loop_ptr_no_unroll (490); mode_check_inverted (1150).",
   "by": "manual-12020fef2f714b27",
@@ -48289,14 +48178,6 @@
   "score_after": 45
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "gt64-he-1061: Full 18-point compiler flag matrix on updateEventTimerVisibility (stays at 30, 46/52 byte-identical). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000, -Wo,-loopunroll,0), ido-5.3-tables4 -O2/-O3 -mips1, and ido-7.1 -O2/-O3 -mips1 all tie 30; -O2 -mips1 -g3 = 860; -O2/-O3 -mips2 = 2110; -O1 -mips1 = 2147; -O2 -mips2 -g3 = 2485; -O1 -mips2 = 2847; without -non_shared = 3391.",
-  "by": "manual-7cbc3460e76f4d7f",
-  "created_at": 1798633793.06333,
-  "score_before": 30,
-  "score_after": 30
- },
- {
   "function": "func_8002C7B4",
   "text": "gt64-neon-158: Confirmed leaf-uopt floor at 485 (no save). passes.py uopt confirms idx = arg0 is #1 in first-appearance order -> $v0 (blocking $v0 from sp4/tbl), whereas dropping idx (t3_tbl_arg0=565, t1_clean_arg0=1500) loses move $a1,$a0 and leaves sp4 in memory with ugen $t temps rather than $v0. Also ruled out: ternary case 2/3/8 (k1_tern_arg0=1500, k2_tern_idx=980), sp4=NULL init (2475), ev=gEventType before idx (550), sp4=tbl after switch (1000), 1-field struct sp4 (485).",
   "by": "manual-2deb1c749e434248",
@@ -48741,5 +48622,124 @@
   "created_at": 1798632318.739117,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "Not matched. Saved best 3475 under the project default profile. The target is -mips1 (nops after loads, lwc1 pairs instead of ldc1). Under ido-5.3 and ido-7.1 with '-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712' the same source scores 1730 (diagnostic only). Replacing D_80162CE4[idx] with the m2c form *(s16*)((u8*)(((idx-1)*2)+0x80160000)+0x2CE4) scores 1585 under ido-5.3 -mips1 (trial 5d88fca3f7c82fa2953c, via compiler_experiments patch). Source used: extern void *D_800DB5D0, D_800DB5D4; f64 store to 0x40 from (f64)f32@0x124 - f64@temp_t7+0x40; the if-chain on D_800DB246 & 2 and s8 store at 0x83; func_8000DEA8(1, D_800DB5D0) then func_8000BFFC. Remaining diff is register allocation (target keeps temp_v0 in $v0, we use $v1; t6/t7 chain order) and the position of the D_800DB5D4 address load. Next step: under -mips1, swap temp_v0 and temp_t9 roles or reload D_800DB5D0 into a fresh variable before the second block, then compiler_experiments the patch.",
+  "by": "claude-haiku-178",
+  "created_at": 1798097181.00431,
+  "score_before": 3975,
+  "score_after": 3475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "Profile probe: this saved C scores 1725 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127435.658643,
+  "score_before": 3465,
+  "score_after": 1725,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "Profile probe: this saved C scores 1870 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288416.114292,
+  "score_before": 3295,
+  "score_after": 1870,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "Profile probe: this saved C scores 805 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304607.77506,
+  "score_before": 2395,
+  "score_after": 805,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "Saved 805\u219230 by reconstructing target: grandchild y subtraction, then direct child index/state, indexed signed table, visible byte 0x83 and condition (state==1 || flag&2). Local s32 index=child->index-1 preserves target addiu. Remaining six register differences; swapping equality operands leaves score 30. Target layout supported by matched siblings; saved draft was materially wrong.",
+  "by": "manual-0c413cce3b7d4349",
+  "created_at": 1798336754.302253,
+  "score_before": 485,
+  "score_after": 30,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "Rechecked saved 30 at IDO 5.3 -O2 -mips1. The six rows are the loop-free indexed signed table compare: target scales the index in t0, builds/loads the table in t1, reads the unsigned owner selection into t2, and branches bne t1,t2; baseline uses t1/t2/t0 and bne t0,t2. The verified u8 helper input, reversed equality, typed/byte-stride pointer and staged pointer, alternate unsigned equality, and sized/struct array hold 30. Inlining the index gives 485. A standalone selection scores 70, table value 85, both staged 90, staged bool 50, difference/XOR 40, split decrement 105, staged double 45 and -g3 860. Keep the incoming child index u16, signed offset subtraction, lh table element and lhu selection, and avoid repeating these shapes. Assignment to the child global and the visibility gate otherwise match.",
+  "by": "manual-ed610dd8dd95460c",
+  "created_at": 1798337249.782792,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "R193 active IDO 5.3 -O2 -mips1 canonical 30 verified. Matched unsigned-byte renderer ABI (u8) and explicit mismatch-hide / flag-hide joins each score 30 with emitted instructions identical to canonical. Direct short-circuit visibility expression assignment 1780, two-result ternary assignment 925. All source variants preserve conditional reads, one visibility store and both renderer calls. Indexed table provenance remains open. No source or profile save.",
+  "by": "manual-07e6b825403d449e",
+  "created_at": 1798387288.416288,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-07e6b825403d449e",
+  "created_at": 1798387288.52532,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "R299 active IDO 5.3 -O2 -mips1 ABI-only source-fidelity revision. Declare matched renderer func_8000DEA8 exactly as void(u8). Native JAL passes a0=1 in the delay slot, uses no return and follows with the same draw call. Both sources score 30 with identical 52 linked rows and word digest 573bb1c97044b544. Existing child-index and D_80162CE4 backing/type assumptions remain inherited. No profile change.\n(The best attempt is now C that does what the game does, score 30: the lower-scoring C before it doesn't.)",
+  "by": "manual-91d16c0e3b3844c6",
+  "created_at": 1798531992.007922,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "Already at score 30 (52/52 opcodes exact, only a 3-reg cycle $t0/$t1/$t2 on D_80162CE4[index] == D_800DB5D0->selection under ido-5.3 -O3). Tried (all stayed 30 or worse): flip == (30), drop index (485), index u32/s16/u16 (30/410/170), index ptr (765), val/sel locals (85/70), nested if (230), if_neq (355), state_cond_rev (1155), D_80162CE4 u16/const/ptr/struct (225/30/505/30), sel s16 (225), node_index s16 (230), visible s8 (250), D_800DB246 s16 (230), state u16 (230), local y f64 (45), node_ptr_local (115), register index (30), ternary_vis (30), prove_chain all (88/89 children, no improvement).",
+  "by": "manual-23b49f7ea7344ea3",
+  "created_at": 1798556716.772962,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "Confirmed saved best 30 (6 pure regalloc rows only: $t0/$t1/$t2 rotation across lui $t1,0x8016, lhu $t2,0x120($v0), sll $t0,$a0,1, addu $t1,$t1,$t0, lh $t1,0x2ce4($t1), bne $t1,$t2,0xac). Tested flip_eq (30), flip_eq_s16_sel (225), no_index (485), u8/u16/s16 index (170/170/410), sel_local (70/85), u8*/s16* ptr (30), s32 cast (30), nested_if (230), ptr_arith_index (485), -g3 (860), ido-7.1 (30). Pure Neon/permuter candidate.",
+  "by": "manual-f4ed723871ec4ba6",
+  "created_at": 1798594955.469677,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "gt64-he-892: Clean check on updateEventTimerVisibility (30, 46/52 byte-identical, 6 pure regalloc rows: $t0/$t1/$t2 cycle on D_80162CE4[index] == gEventTimer->selection). Ruled out 15 variants: flip_eq, idx_u32, O3_base, O3_flip (all 30 tie); idx_u16 (170); sel_s16, tbl_u16, flip_sel_s16, cast_s16_sel (225); local_sel (352); idx_s16 (410); inline_idx / inline_flip (485); inline_flip_s16 (680); nested_if (1515).",
+  "by": "manual-f886b05d73624637",
+  "created_at": 1798603645.72336,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "gt64-he-972: Clean check at 30 (46/52 byte-identical, 6 pure regalloc rows on $t0/$t1/$t2 cycle for D_80162CE4[index] == gEventTimer->selection; no save). Ruled out 14 fresh variants (a1..a14): -Wo,-loopunroll,0 O2/O3 (30), index_sub_1_two_stmts (105), gEventLabelBlink_s16 (230), and 10 30-ties (sep_extern_order1, index_s32_cast, y_f64_cast_base, sel_u32_cast, tbl_s32_cast, index_neg1_plus, blink_ne_0, state_eq_1_flip, index_arr_commute, d_80162ce4_const).",
+  "by": "manual-157cb2b88a4145f5",
+  "created_at": 1798607899.204176,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "gt64-he-1061: Full 18-point compiler flag matrix on updateEventTimerVisibility (stays at 30, 46/52 byte-identical). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000, -Wo,-loopunroll,0), ido-5.3-tables4 -O2/-O3 -mips1, and ido-7.1 -O2/-O3 -mips1 all tie 30; -O2 -mips1 -g3 = 860; -O2/-O3 -mips2 = 2110; -O1 -mips1 = 2147; -O2 -mips2 -g3 = 2485; -O1 -mips2 = 2847; without -non_shared = 3391.",
+  "by": "manual-7cbc3460e76f4d7f",
+  "created_at": 1798633793.06333,
+  "score_before": 30,
+  "score_after": 30
  }
 ]
