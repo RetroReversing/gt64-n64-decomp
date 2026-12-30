@@ -30,8 +30,8 @@ extern s32 gAudioNumVoices;
 extern s32 gAudioVoices;
 extern s16 gAudioPausedForRomLoad;
 extern s32 D_8019C6E0[];
-extern M2C_UNK D_8019C8A0;
-extern M2C_UNK D_8019C8D8;
+extern M2C_UNK gAudioPollMesgQueue;
+extern M2C_UNK gAudioDmaMesgQueue;
 extern M2C_UNK gAudioSynth;
 extern void *gAudioChannels;
 
@@ -47,8 +47,8 @@ extern void *gAudioChannels;
 
     done = 0;
     __repair_rows: {
-        pushListNodeLocked(queueBuf, &D_8019C8A0, 0);
-        osRecvMesg(&D_8019C8A0, &msg, 1);
+        pushListNodeLocked(queueBuf, &gAudioPollMesgQueue, 0);
+        osRecvMesg(&gAudioPollMesgQueue, &msg, 1);
         removeListNodeLocked(queueBuf);
         msgType = M2C_FIELD(msg, s16 *, 0);
         if (msgType != 0xA) {
@@ -68,7 +68,7 @@ extern void *gAudioChannels;
                             } while (voiceIdx < gAudioNumVoices);
                         }
                     } else if ((gAudioPausedForRomLoad == 0) && (queueAudioFrameTask(D_8019C6E0[gAudioFrameCount % 3U], D_800A8180) != 0)) {
-                        osRecvMesg(&D_8019C8D8, &msg, 1);
+                        osRecvMesg(&gAudioDmaMesgQueue, &msg, 1);
                         audioClearDmaPending(M2C_FIELD(msg, s32 *, 4));
                         D_800A8180 = M2C_FIELD(msg, s32 *, 4);
                     }

@@ -4,7 +4,7 @@ void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 extern s32 eventRaceTime;
 extern u16 gTextLanguage;
-extern s16 D_8015FD48;
+extern s16 gRecentRunSlot0;
 void formatRaceTime(s32, void *);
 void func_80048D54(void *, void *, ...);
 extern u8 D_801CADE4[];
@@ -19,15 +19,15 @@ void eventTimerDrawHud(void);
     formatRaceTime(eventRaceTime, gEventTimer + 0x120);
     switch (gTextLanguage) {
     case 0:
-        func_80048D54(gEventTimer + 0x130, D_801CADE4, D_8015FD48 + 1);
+        func_80048D54(gEventTimer + 0x130, D_801CADE4, gRecentRunSlot0 + 1);
         func_80048D54(gEventTimer + 0x160, D_801CADEC);
         break;
     case 1:
-        func_80048D54(gEventTimer + 0x130, D_801CADFC, D_8015FD48 + 1);
+        func_80048D54(gEventTimer + 0x130, D_801CADFC, gRecentRunSlot0 + 1);
         func_80048D54(gEventTimer + 0x160, D_801CAE08);
         break;
     case 2:
-        func_80048D54(gEventTimer + 0x130, D_801CAE18, D_8015FD48 + 1);
+        func_80048D54(gEventTimer + 0x130, D_801CAE18, gRecentRunSlot0 + 1);
         func_80048D54(gEventTimer + 0x160, D_801CAE20);
         break;
     }

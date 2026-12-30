@@ -10,7 +10,7 @@ void func_80026DEC(void **, s32);
 void func_80027DE0(void *);
 extern f32 D_800AB1C8;
 extern void *gEventTimer;
-extern u8 D_80162670[];
+extern u8 gEventPathPlayerBits[];
 extern u8 *eventTrackObjects;
 extern u8 *gTrackPath;
 
@@ -25,7 +25,7 @@ s32 steerEventTimerCarToWaypoint(void *);
     advanced = steerEventTimerCarToWaypoint(entry);
     if (advanced > 0) {
         if (M2C_FIELD(entry, u16 *, 0xC) == (M2C_FIELD(eventTrackObjects, u8 **, 0xC)[playerIdx] + 1)) {
-            D_80162670[M2C_FIELD(entry, u16 *, 0xA)] &= ~(1u << playerIdx);
+            gEventPathPlayerBits[M2C_FIELD(entry, u16 *, 0xA)] &= ~(1u << playerIdx);
             M2C_FIELD(entry, u16 *, 0xA) = 0xFFFF;
             M2C_FIELD(entry, u16 *, 0xC) = 0;
             M2C_FIELD(entry, u8 *, 1) = 0;
@@ -33,8 +33,8 @@ s32 steerEventTimerCarToWaypoint(void *);
             M2C_FIELD(entry, u16 *, 0xE) = M2C_FIELD(eventTrackObjects, u16 *, 0x5A);
             return 1;
         }
-        D_80162670[M2C_FIELD(entry, u16 *, 0xA)] &= ~(1u << playerIdx);
-        D_80162670[M2C_FIELD(entry, u16 *, 0xC)] |= (1u << playerIdx);
+        gEventPathPlayerBits[M2C_FIELD(entry, u16 *, 0xA)] &= ~(1u << playerIdx);
+        gEventPathPlayerBits[M2C_FIELD(entry, u16 *, 0xC)] |= (1u << playerIdx);
         if (M2C_FIELD(gTrackPath, u8 *, 0x1C) == M2C_FIELD(entry, u16 *, 0xC)) {
             M2C_FIELD(entry, u8 *, 0) &= 0xFFFD;
             M2C_FIELD(entry, u8 *, 0) |= 0x10;

@@ -20,7 +20,7 @@ extern u8 *eventNextRamAddr;
 extern s32 gEventLoadSetCount;
 extern s8 eventTimerSlideStep, eventTimerActive, eventRegionCode;
 extern s16 gEventType, D_80114538, gEventPendingFlags, gTrackSegRangeA, gTrackNeighborCountB;
-extern u16 gRankLookupResult, D_800E8872;
+extern u16 gRankLookupResult, eventTimerRouteIndex;
 
 /* Sets the event type to 3, loads the track's ROM chunks and segments for the chosen mode, then switches the event timer to its setup states. */ void loadEventTimerTrack(void)
 {
@@ -28,7 +28,7 @@ extern u16 gRankLookupResult, D_800E8872;
 
     eventTimerSlideStep = 0;
     gEventType = 3;
-    if (D_800E8872 == 0) {
+    if (eventTimerRouteIndex == 0) {
         trackMode = 2;
     } else {
         trackMode = 6;

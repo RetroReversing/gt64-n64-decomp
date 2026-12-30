@@ -19,8 +19,8 @@ extern u16 gEventTimerStage;
 extern s16 gEventTimerPadIndex;
 extern u8 eventTimerRequestData[];
 extern u16 gPadSnapshot[];
-extern u8 D_80066500[];
-extern u8 D_80066510[];
+extern u8 gEventTimerRequestTag[];
+extern u8 gEventRequestIdBytes[];
 
 /**
  * Event timer boot step
@@ -37,10 +37,10 @@ void eventTimerBoot(void) {
         *(s16 *)(eventTimerRequestData + 8) = 0x3637;
         *(u32 *)(eventTimerRequestData + 4) = 0x4E474345;
         for (i = 0; i < 4; i++) {
-            eventTimerRequestData[0xA + i] = D_80066510[i];
+            eventTimerRequestData[0xA + i] = gEventRequestIdBytes[i];
         }
         for (i = 0; i < 16; i++) {
-            eventTimerRequestData[0xE + i] = D_80066500[i];
+            eventTimerRequestData[0xE + i] = gEventTimerRequestTag[i];
         }
         if (gEventTimerStage != 0) {
             if (gPadSnapshot[0] & 0x1000) {

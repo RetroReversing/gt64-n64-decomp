@@ -24,14 +24,14 @@ M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK **, M2C_UNK);    /* extern */
 M2C_UNK osSpTaskLoad(void *);                       /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
 extern M2C_UNK gNodeListHead;
-extern M2C_UNK D_800DB28C;
-extern M2C_UNK D_800DB2C4;
+extern M2C_UNK gSpTaskMesgQueue;
+extern M2C_UNK gDpTaskMesgQueue;
 extern M2C_UNK gFramebufferMesgQueue;
 extern M2C_UNK D_800F1320;
 extern s32 D_800F1310;
 extern s32 D_800F1314;
 extern u8 *gRomLoadLockCount;
-extern s8 D_800DB36C;
+extern s8 gGfxTaskMesgQueue;
 
 void func_80007C80(void) {
     void *sp44;
@@ -52,14 +52,14 @@ loop_1:
             M2C_FIELD(&gNodeListHead, M2C_UNK **, 0x17C) = (void *) gRomLoadLockCount;
             osSpTaskLoad(gRomLoadLockCount + 0x28);
             osSpTaskStartGo((s32) (gRomLoadLockCount + 0x28));
-            osRecvMesg(&D_800DB28C, NULL, 1);
+            osRecvMesg(&gSpTaskMesgQueue, NULL, 1);
             M2C_FIELD(&gNodeListHead, M2C_UNK **, 0x17C) = NULL;
-            osRecvMesg(&D_800DB2C4, NULL, 1);
+            osRecvMesg(&gDpTaskMesgQueue, NULL, 1);
             var_t2 = M2C_FIELD(gRomLoadLockCount, s32 *, 0x1C) & 0xC0000000;
         }
         if (var_t2 == 0xC0000000) {
             osViSwapBuffer(M2C_FIELD(gRomLoadLockCount, s32 *, 0x20));
-            D_800DB36C += 1;
+            gGfxTaskMesgQueue += 1;
             D_800F1314 = 0;
             D_800F1310 = 0;
         }

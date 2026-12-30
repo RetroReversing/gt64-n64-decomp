@@ -13,7 +13,7 @@ void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
 void addEventTimerRange(s32, s32);
 extern s32 gEventRecordSplit1;
-extern s16 D_8015FD4A;
+extern s16 eventRecordSlotSecond;
 extern u16 gTextLanguage;
 void formatRaceTime(s32, void *);
 void func_80048D54(void *, void *, ...);
@@ -29,15 +29,15 @@ void eventTimerDrawHud(void);
     formatRaceTime(gEventRecordSplit1, (u8 *)gEventTimer + 0x120);
     switch (gTextLanguage) {
     case 0:
-        func_80048D54((u8 *)gEventTimer + 0x130, D_801CAE30, D_8015FD4A + 1);
+        func_80048D54((u8 *)gEventTimer + 0x130, D_801CAE30, eventRecordSlotSecond + 1);
         func_80048D54((u8 *)gEventTimer + 0x160, D_801CAE38);
         break;
     case 1:
-        func_80048D54((u8 *)gEventTimer + 0x130, D_801CAE48, D_8015FD4A + 1);
+        func_80048D54((u8 *)gEventTimer + 0x130, D_801CAE48, eventRecordSlotSecond + 1);
         func_80048D54((u8 *)gEventTimer + 0x160, D_801CAE54);
         break;
     case 2:
-        func_80048D54((u8 *)gEventTimer + 0x130, D_801CAE68, D_8015FD4A + 1);
+        func_80048D54((u8 *)gEventTimer + 0x130, D_801CAE68, eventRecordSlotSecond + 1);
         func_80048D54((u8 *)gEventTimer + 0x160, D_801CAE70);
         break;
     }

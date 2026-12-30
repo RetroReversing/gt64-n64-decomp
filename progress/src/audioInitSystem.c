@@ -44,13 +44,13 @@ void osStartThread(void *);
 extern s32 D_800A817C;
 extern AudioBufs gAudioBufs;
 extern u8 D_8019C6F0[];
-extern u8 D_8019C8A0[];
+extern u8 gAudioPollMesgQueue[];
 extern u8 D_8019C8B8[];
-extern u8 D_8019C8D8[];
+extern u8 gAudioDmaMesgQueue[];
 extern u8 D_8019C8F0[];
 extern s32 gAudioSynth;
 extern u8 gAudioDmaState;
-extern s32 D_8019E96C;
+extern s32 gAudioMinFrameSamples;
 extern u32 gAudioSamplesPerFrame;
 extern s32 D_8019E974;
 extern s32 gAudioCmdListSize;
@@ -86,7 +86,7 @@ void audioInitSystem(s32 mode, AudioSynConfig *synConfig, s32 threadPri, AudioIn
     if (gAudioSamplesPerFrame & 0xF) {
         gAudioSamplesPerFrame = (gAudioSamplesPerFrame & ~0xF) + 0x10;
     }
-    D_8019E96C = gAudioSamplesPerFrame - 0x10;
+    gAudioMinFrameSamples = gAudioSamplesPerFrame - 0x10;
     D_8019E974 = gAudioSamplesPerFrame + 0x100;
 
     alInit((s32)&gAudioSynth, synConfig);
@@ -110,8 +110,8 @@ void audioInitSystem(s32 mode, AudioSynConfig *synConfig, s32 threadPri, AudioIn
         gAudioBufs.tasks[i]->data = alHeapDBAlloc(0, 0, synConfig->heap, 1, D_8019E974 * 4U);
     }
 
-    osCreateMesgQueue(D_8019C8D8, (s32)D_8019C8F0, 8);
-    osCreateMesgQueue(D_8019C8A0, (s32)D_8019C8B8, 8);
+    osCreateMesgQueue(gAudioDmaMesgQueue, (s32)D_8019C8F0, 8);
+    osCreateMesgQueue(gAudioPollMesgQueue, (s32)D_8019C8B8, 8);
     osCreateMesgQueue(gAudioDmaQueue, (s32)gAudioDmaMesgPtrs, (numDmaBufs << 1));
 
     if (D_800A817C == 0) {

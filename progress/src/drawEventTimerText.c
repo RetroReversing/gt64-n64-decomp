@@ -23,9 +23,9 @@ extern u32 hudOptionFlags;
 extern u16 gTextLanguage;
 extern const LocalizedText gEventTimerLabels[][3];
 extern LabelSlot gEventTimerTexts[32];
-extern s16 D_8015FD48;
-extern s16 D_8015FD4A;
-extern s16 D_8015FD4C;
+extern s16 gRecentRunSlot0;
+extern s16 eventRecordSlotSecond;
+extern s16 gEventRecentRecordOldest;
 
 void queueDrawRecord(s32, s32, s32, u16, s16);
 void queueTextDraw(const char *, s32, s32, u16, s16);
@@ -57,17 +57,17 @@ void queueTextDraw(const char *, s32, s32, u16, s16);
                         0, 0);
         break;
     }
-    if (gEventTimer->label == D_8015FD48) {
+    if (gEventTimer->label == gRecentRunSlot0) {
         queueTextDraw(gEventTimerLabels[61][gTextLanguage].text,
                       (s32)((f64)gEventTimerLabels[61][gTextLanguage].x + gEventTimer->x),
                       (s32)(gEventTimer->y - 10.0),
                       0, (s16)color);
-    } else if (gEventTimer->label == D_8015FD4A) {
+    } else if (gEventTimer->label == eventRecordSlotSecond) {
         queueTextDraw(gEventTimerLabels[62][gTextLanguage].text,
                       (s32)((f64)gEventTimerLabels[62][gTextLanguage].x + gEventTimer->x),
                       (s32)(gEventTimer->y - 10.0),
                       0, (s16)color);
-    } else if (gEventTimer->label == D_8015FD4C) {
+    } else if (gEventTimer->label == gEventRecentRecordOldest) {
         queueTextDraw(gEventTimerLabels[63][gTextLanguage].text,
                       (s32)((f64)gEventTimerLabels[63][gTextLanguage].x + gEventTimer->x),
                       (s32)(gEventTimer->y - 10.0),

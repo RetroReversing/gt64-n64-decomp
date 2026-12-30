@@ -84,10 +84,10 @@ extern s32 gAudioNumVoices;
 extern VoiceEntry *gAudioVoices;
 extern s32 gMusicTrackStart;
 extern s32 gMusicTrackEnd;
-extern s32 D_8019C6A8;
+extern s32 gAudioSampleBankPtr;
 extern s32 gAudioKeyRanks;
 extern s32 gAudioFrameRate;
-extern s32 D_8019C6BC;
+extern s32 gNextAudioId;
 extern s32 musRandomSeed;
 extern s32 gAudioTickCount;
 extern s16 gForceCenterPan;
@@ -105,7 +105,7 @@ s32 audioInit(AudioInitConfig *cfg) {
     gAudioNumVoices = cfg->numVoices;
     gMusicTrackStart = cfg->m1C;
     gMusicTrackEnd = cfg->m20;
-    D_8019C6A8 = cfg->m24;
+    gAudioSampleBankPtr = cfg->m24;
     gAudioKeyRanks = cfg->m28;
     gForceCenterPan = 0;
     gAudioPausedForRomLoad = 0;
@@ -138,7 +138,7 @@ s32 audioInit(AudioInitConfig *cfg) {
     setAudioVolumeScales(3, 0x7FFF);
 
     gAudioTickCount = 0;
-    D_8019C6BC = 1;
+    gNextAudioId = 1;
     musRandomSeed = 0x12345678;
     gAudioPlayer.next = 0;
     gAudioPlayer.handler = audioUpdate;

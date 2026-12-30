@@ -19,8 +19,8 @@ extern s16 gEventType;
 extern u16 gRankLookupResult;
 extern u16 gPadInputMode[4];
 extern u8 hudDisplayFlags;
-extern u8 D_80160851;
-extern s16 D_80160910;
+extern u8 eventTimerSavedHudFlags;
+extern s16 gEventTimerRanking;
 void eventTimerClearInputAndFade(void);
 
 /* Ranks the two event timers by their coordinate, with the order flipped by the mode table,
@@ -30,7 +30,7 @@ void rankEventTimers(void) {
     u8 active;
 
     if (gEventType == 9) {
-        hudDisplayFlags = D_80160851;
+        hudDisplayFlags = eventTimerSavedHudFlags;
     }
     timer = gEventTimer;
     active = timer->active;
@@ -62,7 +62,7 @@ void rankEventTimers(void) {
             timer->ranking = active;
         }
         timer = gEventTimer;
-        D_80160910 = timer->ranking;
+        gEventTimerRanking = timer->ranking;
         gPadInputMode[0] = 0;
         gPadInputMode[1] = 0;
         timer->step = eventTimerClearInputAndFade;

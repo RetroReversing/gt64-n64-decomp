@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK **gEventTimer;
 extern s8 eventTimerState;
 extern u16 gEepromRevOn;
-extern s16 D_800E8874;
+extern s16 gEventRoundRankIndex;
 extern s16 gFadeMode;
 extern s16 carRanks;
 extern M2C_UNK requestEventTimerRoundReset;
@@ -26,7 +26,7 @@ extern M2C_UNK loadEventTimerSegment;
     eventTimerState = 8;
     gFadeMode = 0;
     if (carRanks < 3) {
-        D_800E8874 = carRanks;
+        gEventRoundRankIndex = carRanks;
         if (gEepromRevOn != 0x1234) {
             *gEventTimer = &requestEventTimerRoundReset;
             return;

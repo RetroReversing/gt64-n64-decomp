@@ -76,9 +76,9 @@ extern Wheel *gCarWheelPtrs[4];
 extern f64 D_80165318;
 extern f64 D_80165340;
 extern f64 D_80165368;
-extern s16 D_80165370[4];
-extern f64 D_80165378;
-extern f64 D_80165380;
+extern s16 gWheelHeadingDeg[4];
+extern f64 gCarOffsetRadius;
+extern f64 gCarProbeRadius;
 extern f64 gCameraBaseRadius;
 extern Car *gCurrentCar;
 
@@ -99,8 +99,8 @@ extern Car *gCurrentCar;
     gCarPosBlock = (Car *)((u8 *)gCurrentCar + 8);
     gCameraOrbitState = (u8 *)gCurrentCar + 0xB0;
     sp3C = 0.0f;
-    D_80165378 = gCurrentCar->hdr->f20;
-    D_80165380 = gCurrentCar->hdr->f24;
+    gCarOffsetRadius = gCurrentCar->hdr->f20;
+    gCarProbeRadius = gCurrentCar->hdr->f24;
     gCameraBaseRadius = gCurrentCar->hdr->f28;
     airWheelMask = 0;
     D_80165318 = gEventTimer->f40;
@@ -112,7 +112,7 @@ extern Car *gCurrentCar;
         if (wheelAngle >= 0.0f) {
             airWheelMask |= 1 << i;
         }
-        D_80165370[i] = (s16)wrapAngle360(360.0 - wheelAngle);
+        gWheelHeadingDeg[i] = (s16)wrapAngle360(360.0 - wheelAngle);
     }
 
     if (airWheelMask != 0) {
@@ -124,54 +124,54 @@ extern Car *gCurrentCar;
         case 3:
             t = (f64)carSpeedF * D_800ABAB0;
             updateCameraOrbit(sp44, t < 0.0f ? -t : t);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             sp3C = 90.0f;
             break;
         case 12:
             t = (f64)carSpeedF * D_800ABAB8;
             nudgeCameraAwayFromWalls(sp44, t < 0.0f ? -t : t);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             sp3C = 90.0f;
             break;
         case 11:
             sp3C = findClearCameraHeading(sp44, D_800ABAC0, 0, 1);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 1:
             sp3C = findClearCameraHeading(sp44, D_800ABAC8, 0, 1);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 9:
             sp3C = findClearCameraHeading(sp44, D_800ABAD0, 0, 1);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 13:
             sp3C = findClearCameraHeadingBehind(sp44, D_800ABAD8, 3, 2);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 8:
             sp3C = findClearCameraHeadingBehind(sp44, D_800ABAE0, 3, 2);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 7:
             sp3C = findClearCameraHeading(sp44, D_800ABAE8, 1, 0);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 2:
             sp3C = findClearCameraHeading(sp44, D_800ABAF0, 1, 0);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 6:
             sp3C = findClearCameraHeading(sp44, D_800ABAF8, 1, 0);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 14:
             sp3C = findClearCameraHeadingBehind(sp44, D_800ABB00, 2, 3);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 4:
             sp3C = findClearCameraHeadingBehind(sp44, D_800ABB08, 2, 3);
-            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -D_80165378);
+            setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 5:
         case 10:

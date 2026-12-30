@@ -1,7 +1,7 @@
 extern void *gEventTimer;
 extern s16 gEventType[];
 extern u32 eventRaceTime, gEventRecordSplit1, gEventRecordSplit2;
-extern s16 D_8015FD48, D_8015FD4A, D_8015FD4C;
+extern s16 gRecentRunSlot0, eventRecordSlotSecond, gEventRecentRecordOldest;
 extern u16 gEventTimerFlags;
 extern u32 gEventRecordTimes[];
 extern u32 *gEventRecordBuf;
@@ -27,9 +27,9 @@ u32 recordEventRaceTime(s32 slot) {
         gEventRecordSplit2 = gEventRecordSplit1;
         gEventRecordSplit1 = eventRaceTime;
         eventRaceTime = raceTime;
-        D_8015FD4C = D_8015FD4A;
-        D_8015FD4A = D_8015FD48;
-        D_8015FD48 = slot;
+        gEventRecentRecordOldest = eventRecordSlotSecond;
+        eventRecordSlotSecond = gRecentRunSlot0;
+        gRecentRunSlot0 = slot;
         gEventRecordBuf[0x60 / 4] = gEventRecordTimes[3];
         gEventRecordBuf[0x64 / 4] = gEventRecordTimes[4];
 
@@ -47,8 +47,8 @@ u32 recordEventRaceTime(s32 slot) {
     } else if (raceTime < gEventRecordSplit1 || gEventRecordSplit1 == 0) {
         gEventRecordSplit2 = gEventRecordSplit1;
         gEventRecordSplit1 = raceTime;
-        D_8015FD4C = D_8015FD4A;
-        D_8015FD4A = slot;
+        gEventRecentRecordOldest = eventRecordSlotSecond;
+        eventRecordSlotSecond = slot;
         gEventRecordBuf[5] = gEventRecordBuf[3];
         gEventRecordBuf[4] = gEventRecordBuf[2];
         gEventRecordBuf[3] = timerHigh | raceTime;
@@ -56,7 +56,7 @@ u32 recordEventRaceTime(s32 slot) {
         flags2 = (gEventTimerFlags << 2) & 0xF00;
         gEventTimerFlags = (gEventTimerFlags & 0xFF) | flags2 | 0x100;
     } else if (raceTime < gEventRecordSplit2 || gEventRecordSplit2 == 0) {
-        D_8015FD4C = slot;
+        gEventRecentRecordOldest = slot;
         gEventRecordSplit2 = raceTime;
         gEventRecordBuf[5] = timerHigh | raceTime;
         sprintf((char *)(gEventRecordBuf + 4), D_800AA8D4);

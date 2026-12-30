@@ -34,7 +34,7 @@ extern Inner *eventTimerTarget;
 extern u16 gRankLookupResult;
 void setupEventBackgroundWithRefresh(void);        /* extern */
 M2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8008F760;
+extern M2C_UNK eventBackgroundImageTable;
 extern M2C_UNK eventTimerSyncTarget;
 
 /* Event phase setup for the demo background: copies the target's transform and picks its display table entry. */ void setupEventDemoBackground(void) {
@@ -54,7 +54,7 @@ extern M2C_UNK eventTimerSyncTarget;
     targetSub = M2C_FIELD(eventTimerTarget, M2C_UNK **, 0x120);
     M2C_FIELD(gEventTimer, s32 *, 0x84) = (s32) M2C_FIELD(targetSub, s32 *, 0x50);
     tableIndex = gRankLookupResult - 1;
-    M2C_FIELD(gEventTimer, s32 *, 0x88) = (s32) *(M2C_UNK *)((s8 *)&D_8008F760 + ((tableIndex >> 1) * 4));
+    M2C_FIELD(gEventTimer, s32 *, 0x88) = (s32) *(M2C_UNK *)((s8 *)&eventBackgroundImageTable + ((tableIndex >> 1) * 4));
     setupEventBackgroundWithRefresh();
     M2C_FIELD(gEventTimer, s32 *, 0xA4) = 0;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerSyncTarget;

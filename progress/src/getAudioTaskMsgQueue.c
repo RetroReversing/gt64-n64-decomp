@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800DB334;
+extern M2C_UNK gAudioTaskMsgQueue;
 
-/* Returns the static 24-byte message queue (D_800DB334) that audio tasks are sent to. */ M2C_UNK *getAudioTaskMsgQueue(void) {
-    return &D_800DB334;
+/* Returns the static 24-byte message queue (gAudioTaskMsgQueue) that audio tasks are sent to. */ M2C_UNK *getAudioTaskMsgQueue(void) {
+    return &gAudioTaskMsgQueue;
 }

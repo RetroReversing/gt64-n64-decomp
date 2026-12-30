@@ -1,6 +1,6 @@
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 s32 retainTrackSegment();
-extern char D_80161F68[];
+extern char gTrackSegmentSlots[];
 extern u16 gTrackSegRangeA;
 extern u16 gTrackNeighborCountB;
 
@@ -8,7 +8,7 @@ extern u16 gTrackNeighborCountB;
     s32 i;
     char *entry;
 
-    entry = (arg0 * 2) + D_80161F68;
+    entry = (arg0 * 2) + gTrackSegmentSlots;
     i = 0;
     if ((gTrackSegRangeA + gTrackNeighborCountB + 1) > 0) {
         do {

@@ -5,7 +5,7 @@ extern du D_800AD6A8;
 extern du D_800AD6B0;
 extern du D_800AD6B8;
 extern fu D_800AD6C0;
-extern f32 D_800AD8A0;
+extern f32 trigNanResult;
 #define P D_800AD680
 #define rpi D_800AD6A8
 #define pihi D_800AD6B0
@@ -53,7 +53,7 @@ f32 sinRadians(f32 angle) {
         return -(f32)value;
     }
     if (angle != angle) {
-        return D_800AD8A0;
+        return trigNanResult;
     }
     return zero.f;
 }

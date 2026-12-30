@@ -7,7 +7,7 @@ typedef struct Header {
 } Header;
 void func_800471C8(void *);
 s32 allocAudioVoice(void *, s32);
-extern s32 D_8019C6BC;
+extern s32 gNextAudioId;
 extern s32 gAudioChannels;
 
 /* Loads an audio sequence bank: fixes up its pointers if they are still offsets, then sets up one audio channel per entry and returns the new sequence id. */ s32 audioSeqLoad(Header *bank) {
@@ -18,7 +18,7 @@ extern s32 gAudioChannels;
     u8 *obj;
     s32 *p;
 
-    seq = D_8019C6BC++;
+    seq = gNextAudioId++;
     count = bank->count;
     if ((u32) bank->p1 < 0x400U) {
         p = (s32 *) &bank->p1;

@@ -33,7 +33,7 @@ typedef struct {
 extern u8 *gEventTimer;
 extern s32 eventRaceTime, gEventRecordSplit1, gEventRecordSplit2;
 extern s32 gSplitBestTime, gSplitSecondTime, gSplitThirdTime;
-extern s16 D_8015FD48, D_8015FD4A, D_8015FD4C;
+extern s16 gRecentRunSlot0, eventRecordSlotSecond, gEventRecentRecordOldest;
 extern Rec gSplitHistory[];
 extern u8 gEventRecordTimes[];
 extern s32 D_8016044C;
@@ -61,9 +61,9 @@ void loadEventRecordTimes(void) {
     eventRaceTime = gEventRecordBuf->m04 & 0xFFFFFF;
     gEventRecordSplit1 = gEventRecordBuf->m0C & 0xFFFFFF;
     gEventRecordSplit2 = gEventRecordBuf->m14 & 0xFFFFFF;
-    D_8015FD4C = -1;
-    D_8015FD4A = D_8015FD4C;
-    D_8015FD48 = D_8015FD4A;
+    gEventRecentRecordOldest = -1;
+    eventRecordSlotSecond = gEventRecentRecordOldest;
+    gRecentRunSlot0 = eventRecordSlotSecond;
     eventTimerAdd(showEventRecordTime, 0x1901, 1);
     eventTimerAdd(formatEventTimerBestSplit, 0x1902, 1);
     *(s32 *)(gEventTimer + 0x1C) = 0x7530;

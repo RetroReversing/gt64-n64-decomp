@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 s32 osSendMesg();
 s32 osWritebackDCacheAll();
 extern char D_80066924[];
-extern char D_800DB36C[];
-extern u8 D_8011A596;
+extern char gGfxTaskMesgQueue[];
+extern u8 gDrawFrameBufferIndex;
 extern char D_803B5000[];
 
 /* Fills in a graphics task at task: the two addresses come from the table entry for
-   bufferIndex, the output area is the frame buffer for the current slot (D_8011A596),
-   then the cache is written back and the task is sent to the queue at D_800DB36C. */
+   bufferIndex, the output area is the frame buffer for the current slot (gDrawFrameBufferIndex),
+   then the cache is written back and the task is sent to the queue at gGfxTaskMesgQueue. */
 void submitGfxTask(void *task, s32 x, s32 y, s32 bufferIndex, s32 flags) {
     void *temp_v0;
 
@@ -33,8 +33,8 @@ void submitGfxTask(void *task, s32 x, s32 y, s32 bufferIndex, s32 flags) {
     (*(s32 *)((s8 *)task + 0x3C)) = 0x1000;
     (*(s32 *)((s8 *)task + 0x40)) = (s32) (*(s32 *)((s8 *)temp_v0 + 4));
     (*(s32 *)((s8 *)task + 0x44)) = 0x800;
-    (*(void **)((s8 *)task + 0x20)) = (void *) ((D_8011A596 * 0x25800) + D_803B5000);
+    (*(void **)((s8 *)task + 0x20)) = (void *) ((gDrawFrameBufferIndex * 0x25800) + D_803B5000);
     (*(s32 *)((s8 *)task + 0x1C)) = flags;
     osWritebackDCacheAll();
-    osSendMesg(D_800DB36C, task, 1);
+    osSendMesg(gGfxTaskMesgQueue, task, 1);
 }

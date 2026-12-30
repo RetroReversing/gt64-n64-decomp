@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
-extern s16 D_8008E82C;
+extern s16 eventTimerDefaultMode;
 extern void *gEventTimer;
 extern s16 repControlSlot;
 extern M2C_UNK tickEventTimerCountdownStep;
@@ -24,6 +24,6 @@ void resetEventTimerDefaults(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x120) = 0x17318;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0xFF;
     repControlSlot = 0x80;
-    D_8008E82C = 6;
+    eventTimerDefaultMode = 6;
     setEventTimerCallback(&tickEventTimerCountdownStep, &startEventTimerDefaultState);
 }

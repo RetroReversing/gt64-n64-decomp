@@ -13,7 +13,7 @@ extern s16 gPadRepeatTimer[];
 extern s16 padButtonsPressed[];
 extern s16 menuPadPressed[];
 extern s8 *gPhysicalPad[];
-extern u8 D_800F13A0[][6];
+extern u8 gRawPadData[][6];
 extern Output gPadSnapshot[];
 extern s32 gPadCount;
 extern char D_800F1458[];
@@ -38,7 +38,7 @@ void osStartThread(void *);
     for (port = 0; port != 4; port++) {
         if ((connectedMask & (1 << port)) && !(D_800F1388[port].errnum & 8)) {
             gPadPortMap[gPadCount] = port;
-            gPhysicalPad[gPadCount] = (s8 *) &D_800F13A0[port];
+            gPhysicalPad[gPadCount] = (s8 *) &gRawPadData[port];
             gPadHeld[gPadCount] = 0;
             gPadRepeatButtons[gPadCount] = 0;
             gPadRepeatTimer[gPadCount] = 0;

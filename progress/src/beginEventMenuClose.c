@@ -4,7 +4,7 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern s16 gEventType;
-extern u16 D_80160910;
+extern u16 gEventTimerRanking;
 extern void * gEventTimer;
 void onEventMenuCloseTimer(void);
 void beginEventTimerSlideOut(void);
@@ -18,7 +18,7 @@ s32 func_801BB790(s32);                             /* extern */
 
     slot = 0;
     if (gEventType != 5) {
-        slot = D_80160910 - 1;
+        slot = gEventTimerRanking - 1;
         if (slot == 2) {
             slot = 0;
         }

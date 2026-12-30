@@ -54,8 +54,8 @@ f32 atan2Degrees(f64, f64);
 f32 sqrtf(f32);
 
 extern GameState *gEventTimer;
-extern f32 D_80162268[];
-extern f32 D_80162700;
+extern f32 gTrackHeadingTable[];
+extern f32 gEventTrackScaleBase;
 
 void func_80026DEC(MotionEntry *arg0, s32 arg1) {
     f32 heading;
@@ -71,7 +71,7 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
     f32 rem;
 
     if (arg0->state == 0x30) {
-        heading = D_80162268[gEventTimer->idx] - gEventTimer->heading;
+        heading = gTrackHeadingTable[gEventTimer->idx] - gEventTimer->heading;
         if (heading < 0.0f) {
             heading += 360.0;
         } else if (heading > 180.0) {
@@ -85,7 +85,7 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
             arg0->flags &= ~4;
         }
     } else if (arg0->state != 0x40) {
-        heading = D_80162268[gEventTimer->idx] - gEventTimer->heading;
+        heading = gTrackHeadingTable[gEventTimer->idx] - gEventTimer->heading;
         if (heading < -180.0) {
             heading += 360.0;
         } else if (heading > 180.0) {
@@ -169,7 +169,7 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
                 arg0->unk78 = dist * 0.0f;
                 dist = sqrtf(dist);
                 diff = diff / dist;
-                lim = sqrtf(1145.9 / diff) * 0.28 * arg0->unk50 * D_80162700;
+                lim = sqrtf(1145.9 / diff) * 0.28 * arg0->unk50 * gEventTrackScaleBase;
                 if (arg0->maxVal < lim) {
                     lim = arg0->maxVal;
                 }

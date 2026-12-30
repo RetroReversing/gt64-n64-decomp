@@ -42,10 +42,10 @@ extern void guMtxCatL(Mtx *m, Mtx *n, Mtx *res);
 extern void guTranslate(Mtx *m, s32 x, s32 y, s32 z);
 
 extern Gfx *gGfxDlPtr;
-extern Mtx D_80114540;
-extern Mtx *D_8011A62C;
-extern u16 D_8011A630;
-extern Mtx *D_8012AF48;
+extern Mtx gDrawNodeRootMtx;
+extern Mtx *gPrebakedMtxBase;
+extern u16 gPrebakedMtxMode;
+extern Mtx *gMtxWriteCursor;
 extern SegEntry gTrackSlots[];
 
 /* Emits the display list for a linked list of nodes: a segment switch when the segment changes, then one transform and draw per sub-entry. */ void gfxDrawNodeList(Node *node) {
@@ -69,29 +69,29 @@ extern SegEntry gTrackSlots[];
         }
         entry = node->entries;
         guTranslate(&nodeMtx, node->x, node->y, node->z);
-        guMtxCatL(&D_80114540, &nodeMtx, &nodeMtx);
-        if (D_8011A630 == 0xFF) {
-            nodeMtxPtr = &D_8011A62C[node->mtxIdx];
+        guMtxCatL(&gDrawNodeRootMtx, &nodeMtx, &nodeMtx);
+        if (gPrebakedMtxMode == 0xFF) {
+            nodeMtxPtr = &gPrebakedMtxBase[node->mtxIdx];
         }
         while (entry->dl != 0) {
-            if (D_8011A630 == 0xFF) {
-                guMtxCatL(nodeMtxPtr, &nodeMtx, D_8012AF48);
+            if (gPrebakedMtxMode == 0xFF) {
+                guMtxCatL(nodeMtxPtr, &nodeMtx, gMtxWriteCursor);
                 nodeMtxPtr++;
             } else {
-                guTranslate(D_8012AF48, entry->x, entry->y, entry->z);
+                guTranslate(gMtxWriteCursor, entry->x, entry->y, entry->z);
                 setRotationMatrixRPY(&rotMtx, entry->rx, entry->ry, entry->rz);
-                guMtxCatL(D_8012AF48, &nodeMtx, D_8012AF48);
-                guMtxCatL(&rotMtx, D_8012AF48, D_8012AF48);
-                guMtxCatL(D_8012AF48, &D_80114540, D_8012AF48);
+                guMtxCatL(gMtxWriteCursor, &nodeMtx, gMtxWriteCursor);
+                guMtxCatL(&rotMtx, gMtxWriteCursor, gMtxWriteCursor);
+                guMtxCatL(gMtxWriteCursor, &gDrawNodeRootMtx, gMtxWriteCursor);
             }
             gfx = gGfxDlPtr++;
             gfx->w0 = 0x01020040;
-            gfx->w1 = (u32)D_8012AF48 + 0x80000000;
+            gfx->w1 = (u32)gMtxWriteCursor + 0x80000000;
             gfx = gGfxDlPtr++;
             gfx->w0 = 0x06000000;
             gfx->w1 = entry->dl;
             entry++;
-            D_8012AF48++;
+            gMtxWriteCursor++;
         }
         node = node->next;
     }

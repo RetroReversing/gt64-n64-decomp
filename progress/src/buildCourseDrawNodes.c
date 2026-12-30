@@ -26,10 +26,10 @@ typedef struct CourseView {
 } CourseView;
 
 extern CourseView *gViewState;
-extern DrawNode D_8011A638[128];
+extern DrawNode gDrawListHeadNode[128];
 extern DrawNode *gDrawListHead;
 extern s16 gTrackLastNodeIndex;
-extern f32 D_80162268[];
+extern f32 gTrackHeadingTable[];
 
 void addCourseDrawNode(void *);
 
@@ -41,11 +41,11 @@ void addCourseDrawNode(void *);
     f32 headingDelta;
     f64 deltaWide;
 
-    gDrawListHead = D_8011A638;
+    gDrawListHead = gDrawListHeadNode;
     gDrawListHead->tag = 0;
     gDrawListHead->next = 0;
 
-    headingDelta = D_80162268[gViewState->headingIndex] - gViewState->heading;
+    headingDelta = gTrackHeadingTable[gViewState->headingIndex] - gViewState->heading;
     if (headingDelta < 0.0f) {
         headingDelta += 360.0;
     }

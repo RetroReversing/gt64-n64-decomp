@@ -6,8 +6,8 @@ void initEventTimerRaceGroup(void);
 void eventTimerInitReplayControl(void);
 void updateEventActor(void);
 extern u8 *gEventTimer;
-extern char D_8015FDAE[];
-extern char D_8015FDDE[];
+extern char gEventMachineSettings[];
+extern char gEventTimerSettings[];
 extern void *D_801608E4;
 extern char D_800AA760[];
 
@@ -17,7 +17,7 @@ void initReplayMachine2(void)
     *(s16 *)(gEventTimer + 0x22) = 2;
     sprintf(gEventTimer + 0x26, D_800AA760);
     eventTimerAdd(&eventTimerInitReplayControl, (*(s32 *)(gEventTimer + 0x10) & 0xF) + 0x10E0, 1);
-    *(Blk *)D_8015FDDE = *(Blk *)D_8015FDAE;
+    *(Blk *)gEventTimerSettings = *(Blk *)gEventMachineSettings;
     D_801608E4 = gEventTimer;
     initEventTimerRaceGroup();
     initTimerPathEntry(1);

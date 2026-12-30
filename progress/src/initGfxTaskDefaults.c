@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_8005CAA0[];
+extern char gRspUcodeData[];
 extern char D_800CF230[];
 extern char D_800D3230[];
 extern char D_800D3240[];
@@ -27,7 +27,7 @@ extern s32 func_8005C9D0;
     M2C_FIELD(task, s32 *, 0x28) = 1;
     M2C_FIELD(task, s32 *, 0x2C) = 6;
     M2C_FIELD(task, s32 **, 0x30) = &func_8005C9D0;
-    M2C_FIELD(task, s32 *, 0x34) = (s32) (D_8005CAA0 - (s32) &func_8005C9D0);
+    M2C_FIELD(task, s32 *, 0x34) = (s32) (gRspUcodeData - (s32) &func_8005C9D0);
     M2C_FIELD(task, s32 **, 0x48) = D_800D3240;
     M2C_FIELD(task, s32 *, 0x4C) = 0x10000;
     M2C_FIELD(task, s32 **, 0x50) = D_800CF230;

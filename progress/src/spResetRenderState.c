@@ -1,4 +1,4 @@
-extern s16 D_800A93A4;
+extern s16 gSpriteRenderFlags;
 extern s32 screenWidth;
 extern s32 screenHeight;
 extern s32 screenOriginX;
@@ -12,7 +12,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
     Gfx *gfx;
 
     gfx = (Gfx *)(*gfxCursor);
-    D_800A93A4 = 0;
+    gSpriteRenderFlags = 0;
     screenOriginX = 0;
     screenOriginY = 0;
     screenWidth = 0x140;

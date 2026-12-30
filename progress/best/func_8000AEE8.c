@@ -91,8 +91,8 @@ void emitGfxSegmentSetup(void);
 void submitGfxTask(void *, s32, s32, s32, s32);
 
 extern Gfx *gGfxDlPtr;
-extern SpriteCmd *D_8011A590;
-extern SpriteCmd D_80114590[512];
+extern SpriteCmd *gSpriteCmdWritePtr;
+extern SpriteCmd gSpriteCmdRing[512];
 
 void func_8000AEE8(Task *arg0) {
     Node *node;
@@ -205,42 +205,42 @@ void func_8000AEE8(Task *arg0) {
                             if (flags & 0x20) {
                                 curX -= stepX;
                             }
-                            D_8011A590->w0 = 0xFC1034;
-                            D_8011A590->s0 = 0 >> (4 - spr->fmt);
-                            D_8011A590->t0 = 0;
-                            D_8011A590->mask = -1;
-                            D_8011A590->pad1E = 0;
-                            D_8011A590->pad26 = 0;
-                            D_8011A590->type = 2;
-                            D_8011A590->siz = spr->fmt;
-                            D_8011A590->pal = spr->pal + info->palOff;
-                            D_8011A590->flip = flip;
-                            D_8011A590->img = tile->img;
-                            D_8011A590->img2 = tile->img;
-                            D_8011A590->s1 = ((tile->w >> (4 - spr->fmt)) * 4) - 1;
-                            D_8011A590->t1 = (tile->h * 4) - 1;
-                            D_8011A590->sx = scaleInv;
-                            D_8011A590->sy = scaleInv;
-                            D_8011A590->imgW = tile->w << 5;
-                            D_8011A590->imgH = tile->h << 5;
-                            D_8011A590->tileW = tile->w >> (4 - spr->fmt);
-                            D_8011A590->tileH = 0 >> (4 - spr->fmt);
+                            gSpriteCmdWritePtr->w0 = 0xFC1034;
+                            gSpriteCmdWritePtr->s0 = 0 >> (4 - spr->fmt);
+                            gSpriteCmdWritePtr->t0 = 0;
+                            gSpriteCmdWritePtr->mask = -1;
+                            gSpriteCmdWritePtr->pad1E = 0;
+                            gSpriteCmdWritePtr->pad26 = 0;
+                            gSpriteCmdWritePtr->type = 2;
+                            gSpriteCmdWritePtr->siz = spr->fmt;
+                            gSpriteCmdWritePtr->pal = spr->pal + info->palOff;
+                            gSpriteCmdWritePtr->flip = flip;
+                            gSpriteCmdWritePtr->img = tile->img;
+                            gSpriteCmdWritePtr->img2 = tile->img;
+                            gSpriteCmdWritePtr->s1 = ((tile->w >> (4 - spr->fmt)) * 4) - 1;
+                            gSpriteCmdWritePtr->t1 = (tile->h * 4) - 1;
+                            gSpriteCmdWritePtr->sx = scaleInv;
+                            gSpriteCmdWritePtr->sy = scaleInv;
+                            gSpriteCmdWritePtr->imgW = tile->w << 5;
+                            gSpriteCmdWritePtr->imgH = tile->h << 5;
+                            gSpriteCmdWritePtr->tileW = tile->w >> (4 - spr->fmt);
+                            gSpriteCmdWritePtr->tileH = 0 >> (4 - spr->fmt);
                             if (flags & 0x40) {
-                                D_8011A590->x = curX;
-                                D_8011A590->y = curY;
-                                PKT(0xC200002F, (u32)D_8011A590);
+                                gSpriteCmdWritePtr->x = curX;
+                                gSpriteCmdWritePtr->y = curY;
+                                PKT(0xC200002F, (u32)gSpriteCmdWritePtr);
                             } else {
-                                D_8011A590->x = curX;
-                                D_8011A590->y = curY;
-                                PKT(0xC400002F, (u32)D_8011A590);
+                                gSpriteCmdWritePtr->x = curX;
+                                gSpriteCmdWritePtr->y = curY;
+                                PKT(0xC400002F, (u32)gSpriteCmdWritePtr);
                             }
                             if (!(flags & 0x20)) {
                                 curX += stepX;
                             }
                             tile++;
-                            D_8011A590++;
-                            if (D_8011A590 > &D_80114590[511]) {
-                                D_8011A590 = D_80114590;
+                            gSpriteCmdWritePtr++;
+                            if (gSpriteCmdWritePtr > &gSpriteCmdRing[511]) {
+                                gSpriteCmdWritePtr = gSpriteCmdRing;
                             }
                             colsLeft--;
                         } while (colsLeft > 0);

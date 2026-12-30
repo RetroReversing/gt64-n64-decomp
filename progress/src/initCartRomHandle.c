@@ -504,7 +504,7 @@ extern void		__osSyncPutChars(int, int, const char *);
 extern int		__osAtomicDec(unsigned int *p);
 extern u32             __osRdbSend(u8 *buf, u32 size, u32 type);
 OSPiHandle gCartRomHandle   ;
-OSPiHandle *D_801A1264;
+OSPiHandle *gCartRomHandlePtr;
 /* Sets up the cart ROM PI handle (domain 1): stores its timing and mode, writes the latency, pulse, page size and release values to the PI registers, clears its transfer info, then links it at the head of the PI handle list. */ OSPiHandle *initCartRomHandle(void) {
     u32 savedIntMask;
 
@@ -524,7 +524,7 @@ OSPiHandle *D_801A1264;
     savedIntMask = __osDisableInt();
     gCartRomHandle.next = gPiHandleList;
     gPiHandleList = &gCartRomHandle;
-    D_801A1264 = &gCartRomHandle;
+    gCartRomHandlePtr = &gCartRomHandle;
     __osRestoreInt(savedIntMask);
     return &gCartRomHandle;
 }

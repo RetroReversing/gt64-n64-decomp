@@ -41,9 +41,9 @@ extern u8 *gEventTimer;
 extern void *eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
-extern u16 D_8015FD72;
+extern u16 gEventSplitLabelEnabled;
 extern s32 gEventRecordTimes[];
-extern u32 D_80160440;
+extern u32 gLastCheckpointSplit;
 void beginEventTimerFadeIn(void);
 void drawFinishScreen(void);
 void armEventTimerLabelUpdate(void);
@@ -65,11 +65,11 @@ gEventRecordTimes[slot] = (s32) ((__repair_record_gEventTimer*)gEventTimer)->fie
         slot = updateLapCounter(1);
         if (slot >= 0) {
             eventTimerSetSplit((slot * 3) + 2, (s32) ((__repair_record_gEventTimer*)gEventTimer)->field_134 / 10);
-            if (D_8015FD72 != 0) {
+            if (gEventSplitLabelEnabled != 0) {
                 eventTimerAdd(armEventTimerLabelUpdate, 0x1801, 1);
             }
             splitTimes = (u32 *)(((__repair_record_gEventTimer*)gEventTimer)->field_148 + (slot * 4));
-            D_80160440 = *splitTimes / 10U;
+            gLastCheckpointSplit = *splitTimes / 10U;
             recordEventRaceTime(slot);
         }
     }

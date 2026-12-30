@@ -5,7 +5,7 @@ void wakeRumbleThread(void);
 s32 eepromWriteBlocks(OSMesgQueue *, u8, u8 *, s32);
 
 extern s32 eepromPackedBuf[32];
-extern u8 D_800668C0[20];
+extern u8 gEepromHeaderString[20];
 extern OSMesgQueue eepromQueue;
 
 /* Clears the packed save buffer, writes it to EEPROM in twelve 0x78-byte pages, then writes the 16-byte "GTINIT REV-OFF" header block; returns 1 if any write reports failure, else 0. */ s32 eepromWriteSaveImage(void) {
@@ -35,7 +35,7 @@ extern OSMesgQueue eepromQueue;
     }
 
     waitForRumbleMessage();
-    finalStatus = eepromWriteBlocks(&eepromQueue, 0xF0, D_800668C0, 0x10);
+    finalStatus = eepromWriteBlocks(&eepromQueue, 0xF0, gEepromHeaderString, 0x10);
     wakeRumbleThread();
     if (finalStatus == 8) {
         return 1;

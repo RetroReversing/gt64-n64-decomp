@@ -42,7 +42,7 @@ extern SceneState *eventTimerTarget;
 extern const s16 *D_8008F144[];
 extern const s8 *D_8008F164[];
 extern s8 eventRoundCounter;
-extern u16 D_800E8872;
+extern u16 eventTimerRouteIndex;
 extern f64 D_800AAD78;
 extern f64 D_800AAD80;
 
@@ -65,8 +65,8 @@ void func_8001FC68(void) {
 
     owner = gEventTimer;
     eventTimerTarget = owner->eventTimerTarget;
-    mode_table = D_8008F144[D_800E8872];
-    event_table = D_8008F164[D_800E8872];
+    mode_table = D_8008F144[eventTimerRouteIndex];
+    event_table = D_8008F164[eventTimerRouteIndex];
     index = owner->sequence;
     if (eventTimerTarget->mode == mode_table[index]) {
         owner->sequence = index + 1;

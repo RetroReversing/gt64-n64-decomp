@@ -23,10 +23,10 @@ typedef char CheckLabelSize[(sizeof(ObjectLabel) == 10) ? 1 : -1];
 
 extern Object gEventTimerListHead[128];
 extern Object *gEventTimerPool[128];
-extern Object **D_800E87D8;
-extern Object **D_800E87DC;
+extern Object **gEventTimerPoolCursor;
+extern Object **gEventTimerFreeTop;
 extern const ObjectLabel D_800AA350[1], D_800AA35C[1];
-extern u16 D_800E87E0, gEventTimerStateFlags, gEventTimerRangeCount;
+extern u16 gEventTimerCount, gEventTimerStateFlags, gEventTimerRangeCount;
 void eventTimerNoopUpdate(void);
 
 /* Sets up the event timer list: fills gEventTimerPool with the 128 timer slots, then links the list head and tail sentinels. */ void initEventTimerList(void)
@@ -34,10 +34,10 @@ void eventTimerNoopUpdate(void);
     s32 slotIdx;
     Object *timerSlot;
 
-    D_800E87DC = gEventTimerPool;
+    gEventTimerFreeTop = gEventTimerPool;
     timerSlot = gEventTimerListHead;
     for (slotIdx = 0; slotIdx < 128; slotIdx++) {
-        *D_800E87DC++ = timerSlot++;
+        *gEventTimerFreeTop++ = timerSlot++;
     }
 
     gEventTimerListHead[0].next = &gEventTimerListHead[1];
@@ -51,9 +51,9 @@ void eventTimerNoopUpdate(void);
     gEventTimerListHead[1].update = eventTimerNoopUpdate;
     gEventTimerListHead[1].label = D_800AA35C[0];
 
-    D_800E87DC = gEventTimerPool;
-    D_800E87D8 = D_800E87DC + 2;
+    gEventTimerFreeTop = gEventTimerPool;
+    gEventTimerPoolCursor = gEventTimerFreeTop + 2;
     gEventTimerStateFlags = 0;
     gEventTimerRangeCount = 0;
-    D_800E87E0 = 2;
+    gEventTimerCount = 2;
 }

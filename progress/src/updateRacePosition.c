@@ -30,11 +30,11 @@ typedef struct {
     u16 wrapIndex;
 } Track;
 
-extern ProgressEntry D_80160858[8];
+extern ProgressEntry gRacerProgress[8];
 extern RankOwner *gEventTimer;
 extern VehiclePosition *eventTimerTarget;
 extern Track *gTrackPath;
-extern u8 D_801608D8;
+extern u8 gEventRacerCount;
 
 /* Updates one racer's entry in the progress table (sort key and distance to the target), then sets the event timer's rank by counting racers ahead of it. */
 void updateRacePosition(s32 index, s32 trackIndex) {
@@ -44,12 +44,12 @@ void updateRacePosition(s32 index, s32 trackIndex) {
     f64 dz;
     TrackPoint *trackPoints;
 
-    D_80160858[index].key = ((u32) trackIndex - 2u) & 0x1FF;
+    gRacerProgress[index].key = ((u32) trackIndex - 2u) & 0x1FF;
     channel = gEventTimer->channel;
     if (channel >= 0x20) {
         channel = 0x1F;
     }
-    D_80160858[index].key |= channel << 10;
+    gRacerProgress[index].key |= channel << 10;
     if (trackIndex == gTrackPath->wrapIndex) {
         trackIndex = 0;
     }
@@ -58,14 +58,14 @@ void updateRacePosition(s32 index, s32 trackIndex) {
     dz = trackPoints[trackIndex].z * 2;
     dx -= eventTimerTarget->x;
     dz -= eventTimerTarget->z;
-    D_80160858[index].distance = dx * dx + dz * dz;
-    gEventTimer->rank = D_801608D8;
-    for (otherIndex = 0; otherIndex < D_801608D8; otherIndex++) {
+    gRacerProgress[index].distance = dx * dx + dz * dz;
+    gEventTimer->rank = gEventRacerCount;
+    for (otherIndex = 0; otherIndex < gEventRacerCount; otherIndex++) {
         if (otherIndex != index) {
-            if (D_80160858[index].key >= D_80160858[otherIndex].key) {
-                if (D_80160858[index].key > D_80160858[otherIndex].key) {
+            if (gRacerProgress[index].key >= gRacerProgress[otherIndex].key) {
+                if (gRacerProgress[index].key > gRacerProgress[otherIndex].key) {
                     gEventTimer->rank--;
-                } else if (D_80160858[index].distance <= D_80160858[otherIndex].distance) {
+                } else if (gRacerProgress[index].distance <= gRacerProgress[otherIndex].distance) {
                     gEventTimer->rank--;
                 }
             }

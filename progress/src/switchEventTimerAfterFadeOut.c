@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK **gEventTimer;
-extern s16 *D_8015FC08;
+extern s16 *gFadeCounterPtr;
 extern M2C_UNK func_80012B54;
 
-/* Once the value at D_8015FC08 has counted down to zero, switches the timer's update callback to func_80012B54. */ void switchEventTimerAfterFadeOut(void) {
-    if (*D_8015FC08 == 0) {
+/* Once the value at gFadeCounterPtr has counted down to zero, switches the timer's update callback to func_80012B54. */ void switchEventTimerAfterFadeOut(void) {
+    if (*gFadeCounterPtr == 0) {
         *gEventTimer = &func_80012B54;
     }
 }

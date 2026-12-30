@@ -25,7 +25,7 @@ s16 func_8001DB58(void *, M2C_UNK *);               /* extern */
 void updateTrackNeighbors(s32, s32); /* matched callee */
 void updateTargetByKind(void *);          /* extern */
 extern M2C_UNK gEventTimerCameraConfig;
-extern u16 D_8008E826;
+extern u16 gEventTimerRefDistance;
 extern M2C_UNK D_8008E8F0;
 typedef struct { f64 x; f64 y; f64 z; } Vec3d;
 Vec3d D_8008E910 = { 0.0, 0.0, 0.0 };
@@ -72,7 +72,7 @@ extern void *D_801608E4;
         nearestPoint = findNearestTrackPoint(&gEventTimerCameraConfig);
         updateTrackNeighbors(nearestPoint, M2C_FIELD(gEventTimer, s16 *, 0x160));
         M2C_FIELD(gEventTimer, s16 *, 0x160) = (s16) nearestPoint;
-        D_8008E826 = M2C_FIELD(eventTimerTarget, u16 *, 0x16A);
+        gEventTimerRefDistance = M2C_FIELD(eventTimerTarget, u16 *, 0x16A);
         return;
     }
     M2C_FIELD(gEventTimer, M2C_UNK **, 0x120) = &gEventTimerCameraConfig;

@@ -9,15 +9,15 @@ u64 osGetTime(void);
 s32 osRecvMesg(void *, s32 *, s32);
 extern s8 eventTimerPhase;
 extern u8 gNodeListHead[];
-extern s32 D_800DB254;
+extern s32 gSystemMesgQueue;
 extern s16 D_800DB3C4;
 extern s16 D_800DB3C6;
 extern void startEventHoldFade(void);
-extern void (*D_800E8810)(void);
+extern void (*gEventTimerIdleObject)(void);
 extern u32 gEventRandomSalt;
 extern u64 D_800F1310;
 extern u32 hudOptionFlags;
-extern u16 D_800F131C;
+extern u16 gEventTimerStepAccum;
 extern void noopEventTimerHook(void);
 
 void func_800076A4(void) {
@@ -28,10 +28,10 @@ void func_800076A4(void) {
     *(s16 *)(gNodeListHead + 0x176) = 0x60;
     D_800F1310 = 0;
     while (1) {
-        osRecvMesg(&D_800DB254, &sp5C, 1);
+        osRecvMesg(&gSystemMesgQueue, &sp5C, 1);
         hudOptionFlags++;
         gEventRandomSalt += hudOptionFlags;
-        D_800F131C += 0xA6;
+        gEventTimerStepAccum += 0xA6;
         if (sp5C != 0x60) {
             if (sp5C == 0x63) {
                 broadcastEventMessage((s32)&D_800DB3C4);
@@ -41,7 +41,7 @@ void func_800076A4(void) {
             resetSfxState();
             resetEventTimerCounters();
             eventTimerPhase = 0;
-            D_800E8810 = noopEventTimerHook;
+            gEventTimerIdleObject = noopEventTimerHook;
             initEventTimerList();
             eventTimerAdd(startEventHoldFade, 1, 0);
             sendMessageToNodeList(&D_800DB3C6);

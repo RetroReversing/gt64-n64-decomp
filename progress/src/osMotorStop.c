@@ -22,7 +22,7 @@ void pfsUnlockMesgQueue(void);
 s32 osRecvMesg(void *, void *, s32);
 extern s8 __osContLastCmd;
 extern char __osPfsPifRam[];
-extern char D_8019FB90[];
+extern char gRumbleStopCmdBlocks[];
 
 s32 osMotorStop(OSPfs *pfs) {
     s32 i;
@@ -33,7 +33,7 @@ s32 osMotorStop(OSPfs *pfs) {
     pifByte = __osPfsPifRam;
     pfsLockMesgQueue();
     __osContLastCmd = 3;
-    __osSiRawStartDma(1, (pfs->channel << 6) + D_8019FB90);
+    __osSiRawStartDma(1, (pfs->channel << 6) + gRumbleStopCmdBlocks);
     osRecvMesg(pfs->queue, 0, 1);
     result = __osSiRawStartDma(0, __osPfsPifRam);
     osRecvMesg(pfs->queue, 0, 1);

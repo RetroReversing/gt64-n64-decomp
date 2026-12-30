@@ -4648,6 +4648,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c96a86da0fc6125da533796148d93ebe0615b9a9aa0bb4f7f788fe734d6884f"
  },
  {
+  "function": "func_800211D0",
+  "text": "Profile probe: this saved C scores 1845 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950060.521929,
+  "score_before": 2910,
+  "score_after": 1845,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
+ },
+ {
   "function": "checkEepromHeader",
   "text": "Profile probe: this saved C scores 2056 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (its code does not show which MIPS instruction set built it), 2556 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -4916,6 +4925,15 @@
   "score_before": 2810,
   "score_after": 2070,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c3891ac5410ee498290cff8bf71300e20dc63d9d6e248620e9b911c55a53c0d0"
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "Profile probe: this saved C scores 4875 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 5845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950073.558092,
+  "score_before": 5845,
+  "score_after": 4875,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
  },
  {
   "function": "updateEventTimerMotion",
@@ -5654,6 +5672,15 @@
   "score_before": 3477,
   "score_after": 1292,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Profile probe: this saved C scores 7758 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 14317 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950113.7591732,
+  "score_before": 14317,
+  "score_after": 7758,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
  },
  {
   "function": "updateEventPhaseSelector",
@@ -9797,6 +9824,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6c96a86da0fc6125da533796148d93ebe0615b9a9aa0bb4f7f788fe734d6884f"
  },
  {
+  "function": "func_800211D0",
+  "text": "Best 2910 (62.6%): typed u8* version; the 0x16-stride table D_8015FDC8 is indexed as temp_a0*0x16. Remaining diff: the target reloads the struct base from D_800DB5D0 twice (lw $v1 after the D_800DB5D4 store) and keeps the sh-value in $t8; mine uses $v0/$t6 and a different temp order; the 0.0/3.375f/2.875f/3.5f float stores match in shape. Next step: keep `temp_t6` as the pointer loaded from D_800DB5D0+0xC before the 0x22 copy, and emit the D_800DB5D4 store after the 0x22 short store.\nu8* typed rewrite of m2c draft\n2910 (62.6%)",
+  "by": "claude-haiku-178",
+  "created_at": 1798051078.520632,
+  "score_before": 2910,
+  "score_after": 2910,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
+ },
+ {
   "function": "eventTimerMenuTick",
   "text": "Best 2545 (67.7%): u8* temp_s0 loaded from D_800DB5D0 once, used for the 0x146 read, then `temp_s0 += 0x120` after the func_80006D34 call (target puts addiu s0 in the jal delay slot); the two func_8000CF80 calls read D_80093790 via &D_800941B0 + idx*8; D_800F1410[D_800E8884] is lhu-indexed. Remaining diff: the target computes the -1 - x argument (addiu t7,-1) before the sll/sra, and schedules the D_800F1318 load before the s0 add; mine interleaves. Frame 0x28 with s0 saved at 0x20 matches. Next step: move the `(s16)` argument computation into a local s16 declared before the call so the sll/sra pair is emitted in the same order.",
   "by": "claude-haiku-178",
@@ -10058,6 +10094,15 @@
   "created_at": 1798051687.275318,
   "score_before": 3485,
   "score_after": 3485
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "early return with local d per path; worse: d hoisted (5070), if/else (6220), double d in zero path (5265)\nbest 4485; divisor in a2 not a3; mask built before branch",
+  "by": "claude-haiku-179",
+  "created_at": 1798051709.809242,
+  "score_before": 5845,
+  "score_after": 4485,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
  },
  {
   "function": "initEventTimerList",
@@ -10712,6 +10757,15 @@
   "score_before": 3822,
   "score_after": 2265,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e36956f06bcc606cfbd0c6b64ef19807a8dff722cf232cc8bbd59e50110cbb8a"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Tried a plain f64 rewrite (cross-product denominator, offset vars, t/u quotients, combined range test). Scored 13667 at project flags (-mips2). Under -O2 -mips1 via compiler_experiments on revision 5f107f6cc162e2f2230f it scores 7407 (ido-7.1 and ido-5.3 agree), so the target is -mips1. Target frame is -0xd0 with about 18 double spills; candidate frame is -0x38, so spill/temporary structure is the main gap. Next step (untested): under -O2 -mips1, try the m2c draft's structure (products stored to named temporaries, t and u computed in separate statements) via compiler_experiments patches and compare frame size first.",
+  "by": "claude-haiku-179",
+  "created_at": 1798053649.574347,
+  "score_before": 14317,
+  "score_after": 13667,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
  },
  {
   "function": "updateEventPhaseSelector",
@@ -15268,6 +15322,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d9ec2cc973c8766373d903e5904942b6cb701d301909b1574a3454ddfbd0c47f"
  },
  {
+  "function": "updateEventTimerVisibility",
+  "text": "Not matched. Saved best 3475 under the project default profile. The target is -mips1 (nops after loads, lwc1 pairs instead of ldc1). Under ido-5.3 and ido-7.1 with '-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712' the same source scores 1730 (diagnostic only). Replacing D_80162CE4[idx] with the m2c form *(s16*)((u8*)(((idx-1)*2)+0x80160000)+0x2CE4) scores 1585 under ido-5.3 -mips1 (trial 5d88fca3f7c82fa2953c, via compiler_experiments patch). Source used: extern void *D_800DB5D0, D_800DB5D4; f64 store to 0x40 from (f64)f32@0x124 - f64@temp_t7+0x40; the if-chain on D_800DB246 & 2 and s8 store at 0x83; func_8000DEA8(1, D_800DB5D0) then func_8000BFFC. Remaining diff is register allocation (target keeps temp_v0 in $v0, we use $v1; t6/t7 chain order) and the position of the D_800DB5D4 address load. Next step: under -mips1, swap temp_v0 and temp_t9 roles or reload D_800DB5D0 into a fresh variable before the second block, then compiler_experiments the patch.",
+  "by": "claude-haiku-178",
+  "created_at": 1798097181.00431,
+  "score_before": 3975,
+  "score_after": 3475,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
   "function": "runEventTimerCountdown",
   "text": "Not matched. Saved best 2970 under the default profile. The target is -mips1: the (s32) cast of a double is cfc1/ctc1 round-to-zero around cvt.w.d, and the 16.0 double store is built from mtc1 of 0x40300000 (lui at,0x4030) into two swc1 words, not sdc1 from rodata. Source used: extern void *D_800DB5D0/D_800DB5D4; D_800DB5D0->unk1C = (s32)((f64)unk1C - 16.0); if (unk1C <= 0) { unk40 (f64) = 16.0; unk68 = 0.0f; temp = unkC; D_800DB5D4 = temp; temp->unk151 = 0; unk0 = 0x801ACB0C; } func_8000DEA8(1); func_8000BFFC(). Under ido-5.3 and ido-7.1 with '-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712' the same revision scores 1685 (diagnostic; trials 8cdf57759f16b530280b and 7295cc1ead2a0ed6e922). Remaining diffs: regalloc ($v1 vs $a0 as the D_800DB5D0 holder; target keeps the pointer in $v1 for the later stores), the 16.0 double written by two swc1 from mtc1 instead of sdc1, and the order of the D_800DB5D4 address load. Next step: under -mips1, write the 16.0 store as two 32-bit words (hi 0x40300000, lo 0) or keep the pointer in a local named like the later one, then compiler_experiments the patch.",
   "by": "claude-haiku-178",
@@ -16720,6 +16783,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:2c71f6df0fad3f51adb6847a849a24215b0bf936645fac0116d75abc8b36cfc4"
  },
  {
+  "function": "updateEventTimerVisibility",
+  "text": "Profile probe: this saved C scores 1725 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127435.658643,
+  "score_before": 3465,
+  "score_after": 1725,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
   "function": "func_801B4164",
   "text": "Profile probe: this saved C scores 2475 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3025 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -17537,6 +17609,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f93d3a2aaf0f770f6a5c6714f5aa81fb6b35d09f8088c146a41676aac7e44734"
  },
  {
+  "function": "func_800211D0",
+  "text": "Profile probe: this saved C scores 1845 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127475.464326,
+  "score_before": 2910,
+  "score_after": 1845,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
+ },
+ {
   "function": "updateLapCounter",
   "text": "Profile probe: this saved C scores 2969 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4383 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -17787,6 +17868,15 @@
   "score_before": 10190,
   "score_after": 3461,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8fdf4726337eb4c915ac918cc9da3437cd72d75378cd3ed591d8d37d1e9fba59"
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "Profile probe: this saved C scores 860 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127486.685486,
+  "score_before": 4485,
+  "score_after": 860,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
  },
  {
   "function": "eventTimerSetJitter",
@@ -18462,6 +18552,15 @@
   "score_before": 2265,
   "score_after": 1730,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e36956f06bcc606cfbd0c6b64ef19807a8dff722cf232cc8bbd59e50110cbb8a"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Profile probe: this saved C scores 7407 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 13667 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127532.095674,
+  "score_before": 13667,
+  "score_after": 7407,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
  },
  {
   "function": "atan2Degrees",
@@ -21429,6 +21528,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:b85121a0f9059b619d472b4e07e9b04c216968587b2f7821ee6cee601331fe20"
  },
  {
+  "function": "updateEventTimerVisibility",
+  "text": "Profile probe: this saved C scores 1870 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288416.114292,
+  "score_before": 3295,
+  "score_after": 1870,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
   "function": "initEventTimerPathEntry",
   "text": "Profile probe: the attempt kept under another profile scores 100 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (600 functions of this project were built with it), the saved C scores 1305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -21884,6 +21992,15 @@
   "score_before": 2775,
   "score_after": 400,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:babd02c95b5decbfaaab590f70b7e119fb6c7c23895f28a570465e1ee19efba2"
+ },
+ {
+  "function": "func_800211D0",
+  "text": "Profile probe: this saved C scores 1845 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288462.007253,
+  "score_before": 2910,
+  "score_after": 1845,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
  },
  {
   "function": "loadEventTimerControllerRow",
@@ -22495,6 +22612,15 @@
   "score_before": 5636,
   "score_after": 3745,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4143866c474ed052a2193cb3c436321bdb5a8023f589747c983f97e3d253e941"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Profile probe: the attempt kept under another profile scores 6347 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 13667 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288529.139306,
+  "score_before": 13667,
+  "score_after": 6347,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
  },
  {
   "function": "updateEventPhaseSelector",
@@ -23941,6 +24067,15 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:63e27930f6da1c83c18db46dbf14430b94dff0cdb52db8bf083d8a640d68ff88"
  },
  {
+  "function": "updateEventTimerVisibility",
+  "text": "Profile probe: this saved C scores 805 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304607.77506,
+  "score_before": 2395,
+  "score_after": 805,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
   "function": "stopAllSfx",
   "text": "Profile probe: this saved C scores 190 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (604 functions of this project were built with it), 1245 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24623,6 +24758,15 @@
   "score_before": 4260,
   "score_after": 2637,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:55a5663cfadaaece2f84d8fda4fcbab9ff4254fde7c3030f1b61fc4706e630b5"
+ },
+ {
+  "function": "func_800211D0",
+  "text": "Profile probe: this saved C scores 1165 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798304736.1877792,
+  "score_before": 1905,
+  "score_after": 1165,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
  },
  {
   "function": "updateEventTimerTarget",
@@ -28639,6 +28783,15 @@
   "score_after": 0
  },
  {
+  "function": "recordSplitTime",
+  "text": "Saved 860 -> 705 by stored_temp_reread: immediately read p[0] after storing masked division instead of a local; no intervening side effects. Remaining differences largely div-by-10 denominator register a3 target vs a2 candidate, scheduling and one missing instruction. proof hit 400 cap with 343 children unjudged.",
+  "by": "manual-bbdfc21d4f4844a8",
+  "created_at": 1798334152.111975,
+  "score_before": 860,
+  "score_after": 705,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
+ },
+ {
   "function": "sfxVoiceStateById",
   "text": "Retained 140 alternate reproduced under IDO 7.1 -O2 -mips1. Bounded repair pass (220 judged) produced score 130 with byte_pointer_sum_staged: `entry = (void *)(i * 4 + (s32)D_80199FF0)` instead of `entry = D_80199FF0 + i * 4`. Diagnostic only: the signed pointer-to-integer arithmetic is not established C-equivalent and must not be submitted as faithful progress. The 140 source and profile are retained in the prior compiler experiment; compiler pass dump tooling supports GCC-family only, not IDO. 107 step-two children remained unjudged.",
   "by": "manual-d9d8624ef10e4606",
@@ -28929,6 +29082,15 @@
   "score_after": 317
  },
  {
+  "function": "updateEventTimerVisibility",
+  "text": "Saved 805\u219230 by reconstructing target: grandchild y subtraction, then direct child index/state, indexed signed table, visible byte 0x83 and condition (state==1 || flag&2). Local s32 index=child->index-1 preserves target addiu. Remaining six register differences; swapping equality operands leaves score 30. Target layout supported by matched siblings; saved draft was materially wrong.",
+  "by": "manual-0c413cce3b7d4349",
+  "created_at": 1798336754.302253,
+  "score_before": 485,
+  "score_after": 30,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+ },
+ {
   "function": "updateEventRankState",
   "text": "Reconfirmed saved 50 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Diff is still exactly four preheader instruction positions and two equality operand swaps. Target low halves/loop index order is values a1, rank address t0, cursor a0, index v1. Candidate order is cursor a0, index v1, values a1, rank address t0. Independent and comma-grouped assignments of all three witnessed pointer locals scored 2235 with the tested orders, with individual array/rank pointer controls 370/1850 and for-preheader variants 2230. A real carried rank reloaded after its store scored 1505 (1625 via explicit rank pointer). Reversing existing initializations, signed/unsigned word comparisons and halfword-to-word lifetime controls stayed 50. Explicit unsigned halfword comparisons scored 780. Cursor/index initialized in declarations scored 732/457. IDO5.3 -g3 scored 490 on the saved source and the explicit word comparison. No source or profile change. The remaining question is which original loop shape places the hoisted address completions in the other order while preserving the already aligned high-half and loop operations.",
   "by": "manual-c54794495a0041f6",
@@ -28946,6 +29108,14 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:66bbf3bcbaee5d7fac4848f86dacd6ba5fa627cc9bf84f9fd5e43008ccd8603b"
  },
  {
+  "function": "updateEventTimerVisibility",
+  "text": "Rechecked saved 30 at IDO 5.3 -O2 -mips1. The six rows are the loop-free indexed signed table compare: target scales the index in t0, builds/loads the table in t1, reads the unsigned owner selection into t2, and branches bne t1,t2; baseline uses t1/t2/t0 and bne t0,t2. The verified u8 helper input, reversed equality, typed/byte-stride pointer and staged pointer, alternate unsigned equality, and sized/struct array hold 30. Inlining the index gives 485. A standalone selection scores 70, table value 85, both staged 90, staged bool 50, difference/XOR 40, split decrement 105, staged double 45 and -g3 860. Keep the incoming child index u16, signed offset subtraction, lh table element and lhu selection, and avoid repeating these shapes. Assignment to the child global and the visibility gate otherwise match.",
+  "by": "manual-ed610dd8dd95460c",
+  "created_at": 1798337249.782792,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
   "function": "syncEventTimerToTarget",
   "text": "App retained alternate diagnostic dead33fa5165a1e820f0 at score 10 under IDO 7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Active historical score remains 677. Recovered alternate 382: remove dead sp1C copy, declare the actual float and void helper signatures, and use direct publication/readback of D_800DB5D4. Target frame 0x20 and live 0x1c pointer home now exact. Existing ido_register_base_global_forward also took the proper-prototype local-child variant from 395 to 10. The only remaining differences are target not t4,a0 before jal 8000BB70 and andi a0,t4,3 in its slot; candidate reuses a0 for the complement. This two-row shape also occurs in 80036AEC and 800380A0, with different target temporary registers. Explicit float result locals tied 10; s16 draw formal scored 405 from added sign extension. Explicit 32-bit mode locals shared by both branches tied 10 if narrowed in the assignment, or scored 15 if holding the raw complement. Explicit XOR controls score 410 or higher. IDO5.3 best 15 with the raw complement local, shifting the same tail to v0. The 10-point stored source uses the promoted draw argument form for range 0\u20133; retrieving the compiler trial gives the exact source. No profile applied.",
   "by": "manual-04aa70b4f1b446ae",
@@ -28960,6 +29130,15 @@
   "created_at": 1798337267.068856,
   "score_before": 868,
   "score_after": 868
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "Verified score 20 from 705 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. All 88 instructions present. Four register rows remain in the nonzero arm. The low word is t8 in target and t7 in candidate, quotient is t7 and a2, and delta is a2 and t8. Compare the and, mflo, subu, and and rows.\n\nThe improvement keeps the signed divides and word and byte stores. Convert the zero-arm signed quotient to unsigned before applying the unsigned 24-bit mask. For the nonzero arm, put the mask before the signed-byte load and the quotient in C after the byte load. Controls scored 550 before the unsigned zero-arm cast, 35 with the cast and previous order, and 20 with the cast and revised order. The union alone scored 705 and using a word byte temporary or changing block scopes did not close the residual allocation. A separate delta and writing to the masked local both tied at 20. Reusing the test input or quotient scored 70 and an inline division 195. No other optimization level improved the baseline. No inline assembly or register bindings.",
+  "by": "manual-ccd7b4587b2544fa",
+  "created_at": 1798337404.424087,
+  "score_before": 705,
+  "score_after": 20,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
  },
  {
   "function": "rampEventTimerStep",
@@ -29201,6 +29380,14 @@
   "score_after": 2360
  },
  {
+  "function": "func_800211D0",
+  "text": "All-family proof 1020 to 960 via moving temp_v0 pointer computation before global D_800DB5D4 write, then 925 via do-while(0) store fence; not submitted due artificial scaffold. 1369 of 1535 children unjudged at cap. Profile unchanged. Reproduce by applying far_statement_moves and copy_use_fence to saved source.",
+  "by": "manual-2c6509c5eac1400d",
+  "created_at": 1798339562.637631,
+  "score_before": 1020,
+  "score_after": 1020
+ },
+ {
   "function": "resetEventTimerToTrackPoint",
   "text": "App saved 485\u2192160 at active IDO 5.3 -O2 -mips1, attempt 395136999615. All 65 instructions present. Typed vector and state layouts reproduce native halfword selector, two 12-byte vector positions, float inputs, double outputs and repeated current-state pointer reloads. Use the u8 parameter directly and assign the pointer-table entry to a base local before adding the one-bit vector index. Volatile qualification did not help and is absent from saved C.\n\nDirect combined table/vector index scored 410 and an explicit mutable pointer step 195. Separate base-pointer and vector locals scored 160. Equivalent byte-offset or reordered addition expressions stayed at 160, and moving the scale read around those staged assignments also tied at 160. Caching the global pointer address worsened. Remaining compiler differences are the coefficient address high half no longer in the guard delay slot, t8 versus t9 for the vector offset and commuted pointer-addition registers, and a cascading one-register shift in repeated state-pointer loads. There are no absent operations or memory effects.",
   "by": "manual-d97801b180e94093",
@@ -29355,6 +29542,15 @@
   "created_at": 1798340978.553081,
   "score_before": 2600,
   "score_after": 2600
+ },
+ {
+  "function": "func_800211D0",
+  "text": "Saved 1020\u2192290 under current IDO 5.3 -O2 -mips1, attempt 395136999649. Typed embedded record and 0x16 lookup row, restored omitted source row+6 to embedded+2 halfword transfer and complete f64 constants 96/24/128 at owner+0x48. Current copied from nested child+0x165 then signed halfword read before the branch, preserving target load/store order. All 78 instructions present; 58 register-only rows. Initial owner v1 vs v0, published child t6 vs v1, embedded pointer v0 vs a0, index a0 vs a1 rotate later temporaries. Moving same-state record declaration, forwarding from global child, widening current and explicit index decrement each tie 290. Raw child-slot 1445, early clear 680, direct global record formulations 985/1010 and positive guard 935. No profile change or artificial fence.",
+  "by": "manual-5015e87590564d1f",
+  "created_at": 1798340982.964593,
+  "score_before": 1020,
+  "score_after": 290,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
  },
  {
   "function": "applyEventTimerMenuTemplate",
@@ -30637,6 +30833,15 @@
   "score_after": 1615
  },
  {
+  "function": "segmentsIntersectXZ",
+  "text": "Saved 5967 to 3570 by reconstructing target full-f64 point x/z differences, two determinant products, both quotient computations and all four 0..1 comparisons; previous draft used partial f32 stack bit patterns and omitted comparisons. Void* parameters preserve caller declaration. Target 120 vs candidate 111 instructions; remaining FP register/local-home/control-flow differences. IDO 5.3 -O2 -mips1 profile unchanged.",
+  "by": "manual-1c97d1bacf1a436d",
+  "created_at": 1798350163.346309,
+  "score_before": 5967,
+  "score_after": 3570,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
   "function": "func_801B3290",
   "text": "Faithful typed dispatch diagnostic 60c52877b0304e65a589 scores 2319 under IDO 5.3 -O2 -mips1, tied in IDO 7.1 -O2 -mips1. The command lives at owner+0x120 with signed status +0, signed thresholds +4/+0xC, outgoing offset +0x14, length +0x18 and buffer +0x1C. Positive status exits. Negative paths use incoming a3 owner slot only when writing error callback, whereas success reads global owner slot after queue send. Correct typed/raw nesting and legacy four-parameter frame controls tied; aggregate diagnostic 3255; MIPS II 2564. Historical lower 1945 source uses wrong argument/command bases and omits buffer. Main residual is caller frame preservation, plus callback relocation scheduling and branch arrangement. No active candidate/profile change.",
   "by": "manual-b7b50bde52684a76",
@@ -30969,6 +31174,14 @@
   "created_at": 1798352420.420532,
   "score_before": 257,
   "score_after": 257
+ },
+ {
+  "function": "func_800211D0",
+  "text": "Existing typed_record_loops from saved 290 yielded diagnostic 135, combining published-child readback, direct typed row loads and ordinary local rereads. Not submitted: inherited row index is u16 child index minus one; zero yields -1 and no full domain or array extent has been proven. Data unit D_8015FDC8 is split by interior symbol at +0x12; target row stride 0x16 with halfwords +6/+8/+A. Matched 80021308 also forms index\u22121 but does not establish bounds. Source retained /tmp/gt64-800211D0-diagnostic.c.",
+  "by": "manual-8e0c5f78239940df",
+  "created_at": 1798352424.494717,
+  "score_before": 290,
+  "score_after": 290
  },
  {
   "function": "func_801A3D90",
@@ -31743,6 +31956,14 @@
   "score_after": 4
  },
  {
+  "function": "func_800211D0",
+  "text": "Ordinary replay UI/control-record initialization. IDO 5.3 -O2 -mips1 native-width u32 address projections tie prior 135 diagnostic using either typed row or individual absolute halfword loads at +6/+8/+A. Literal zero-flag-before-third-store source 575 and projected halfword array 760. Use integer address arithmetic from D_8015FDC8 and multiply (u32)index by 0x16u to preserve native modulo address calculation without walking across declared C arrays. 8001653C creates this callback via 800015C0 with third arg 1, which links old owner into the new object's +0xC. Matched setup pair 80012F18/80013014 initializes owner indices 1 and 2 and copies 22 bytes at D_8015FDC8/D_8015FDDE respectively. The sibling setup callbacks 80013730/80013898 also write one-based indices. This corroborates the two record addresses but does not establish the full incoming domain across all six trigger-side callers. No source or compiler-profile change. The historical best 290 reproduces at O3 and scores 1500 with active O2.",
+  "by": "manual-b9ec76e2d35e4fc6",
+  "created_at": 1798355885.184545,
+  "score_before": 290,
+  "score_after": 290
+ },
+ {
   "function": "eepromSaveSlot",
   "text": "Native scope is ordinary EEPROM persistence. 80048FB0 issues EEPROM write command 0x05 via the block routine. Sole caller loads the slot with lhu. Buffer is exactly 128 bytes; full behavior is probe under lock, clear 8 rows of 4 words, then two 120-byte writes each bracketed by acquire/release and set separate result bits iff status equals 8. Official IDO 5.3 -O2 -mips1 candidate 2464\u21921852 (attempt 395136999946) uses a typed row cursor, explicit bounded backward branch, unsigned slot arithmetic, and distinct final status. All native loop instructions match. Straight do/while or indexed groups caused fourfold unrolling. Remains stack 0x30 vs 0x28, native stack homes probe sp+0x2c/result sp+0x28 and one saved register reused for slot, block and second status. Candidate uses two saved registers. Flat and typed row forms tie. No profile change or artificial padding.",
   "by": "manual-29a08193b02b4386",
@@ -31889,6 +32110,14 @@
   "created_at": 1798356375.946177,
   "score_before": 11462,
   "score_after": 11462
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "Changing the masked 24-bit low local from s32 to u32, with equivalent masked modular subtraction and same store order, scores 985 under IDO 5.3 O2 mips1 vs saved 20. No save.",
+  "by": "manual-26b7e143e320483a",
+  "created_at": 1798356404.442592,
+  "score_before": 20,
+  "score_after": 20
  },
  {
   "function": "updateRaceLapState",
@@ -32089,6 +32318,14 @@
   "score_before": 930,
   "score_after": 605,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Active IDO 5.3 -O2 -mips1 3570 unchanged. Moving first lower bound ahead of second division at source level ties exactly: the scheduler already performs native c.le.d before second div.d. Fully staged directed X/Z differences, determinant products and ordered f64 bounds score 5584, explicit tail on that rewritten source 5229, and explicit zero/one bound flags 5954. Preserve native comparison of individual determinant products before either ratio, then 0<=t, t<=1, 0<=u, u<=1 with all four comparisons. Untested isolated integer-tail controls on saved source are a branch returning 1/0 from the combined integer flags or a zero-initialized pending return set to 1 only on successful flags. Actual 3570 tail is final AND into v0 then SLTU and move; native ANDs into t2 and branches before setting v0. No profile or source change.",
+  "by": "manual-06b831b341a645bf",
+  "created_at": 1798357202.714119,
+  "score_before": 3570,
+  "score_after": 3570
  },
  {
   "function": "romDmaLoop",
@@ -32353,6 +32590,15 @@
   "score_after": 20
  },
  {
+  "function": "segmentsIntersectXZ",
+  "text": "Ordinary four-point line intersection: saved 3570 historical to 3060, attempt 395136999964 under active IDO 5.3 O2 MIPS I; old source rechecks 3610 at O2. Replaced only final boolean return with `if (c1 & c2 & c3 & c4) return 1; return 0;`, retaining all four FP comparisons and original evaluation/order. Zero-initialized pending-result form scored 3327. Target 120 instructions vs candidate 114; residual FP loads, registers and scheduling. No profile change.",
+  "by": "manual-0278d8fa93e64ebd",
+  "created_at": 1798358397.712846,
+  "score_before": 3570,
+  "score_after": 3060,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
   "function": "buildTrackHeadings",
   "text": "Distinct active IDO 5.3 -O2 -mips1 follow-up. Early edge_count<=0 guard (after entry FP loads and scaling) ties 1323. Separate closing f32 X/Z product locals then native Z-before-X f64 promotion and original f64 subtraction nesting score 2590. Nesting the promoted products in angle arguments scores 3536; preheader source pointer capture and first-X load before count 3813. Kept prior six verified linked counts 161/193/165/217/167/163 and confirmed BSS 0x3FC = 255 output floats, 8-byte point stride and matched angle helper f32(f64,f64). No source or profile change.",
   "by": "manual-16a4b4f44dec4196",
@@ -32601,6 +32847,15 @@
   "score_after": 2865
  },
  {
+  "function": "func_800211D0",
+  "text": "R103 verified 290\u2192135, attempt 395136999977, IDO 5.3 -O2 -mips1. 8001653C is the sole linked creator; 800015C0 arg2=1 attaches the previous owner at new state+0xC. All six 8001653C caller routes were verified in R96\u2013R102 from the six 13DC4 publishers with immutable indices 1 and 2. The child index copied to the new owner and decremented is thus 0 or 1. Producer 80012F18 copies 22 bytes to D_8015FDC8 and 80013014 copies 22 to D_8015FDDE, exactly adjacent; FDDA is an interior address in first producer copy. Verified a genuine ControlRow[2] with +6/+8/+A halfword fields and reused previously diagnostic child-publication readback/direct row access. Declaring [2] in prior source and capturing current in a genuine local each tie 135. Staging third value before the independent flag clear and third store scored 575. The canonical C preserves all values and side effects; linked assembly even aligns all 78 instructions, with 27 register rows starting at the initial owner v1/v0 choice. No profile change.",
+  "by": "manual-c8a030f2a99147e8",
+  "created_at": 1798370491.040425,
+  "score_before": 290,
+  "score_after": 135,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
+ },
+ {
   "function": "resetEventRecordTable",
   "text": "A real u8 (*)[4] handle, invoking sizeof to form the one-past bound, preserves the two 0x801D LUI destination differences (10). Scoping that handle and the byte-fill loop together also scores 10. Typed-array for header scores 30; initializing the start before end scores 45. All four byte writes, 192 word writes, halfword publish and callback are preserved. Active IDO 5.3 -O2 -mips1. No saved source or profile change.",
   "by": "manual-7dba6472364c4b38",
@@ -32746,6 +33001,14 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6f1f5bf17887e8b62092c72ca727b3645dc9d47b08ceb74d102efa4aaa7b3f4c"
  },
  {
+  "function": "recordSplitTime",
+  "text": "R106 active IDO 5.3 -O2 -mips1 fresh 20. Native initializer 80012100 clears parallel words at D_801601F8 and +0x120 until first cursor reaches D_80160318, proving adjacent 72-word primary/comparison banks. Declare extern PackedTime D_801601F8[2][72], use p=&D_801601F8[0][arg0], and replace p[72] with D_801601F8[1][arg0]; score remains 20, eliminates cross-subarray pointer arithmetic. Named two-bank struct equally 20, signed long divisor literal 20, separate comparison pointer 750, separate linked D_80160318[72] address 1430. Both divides and all word/byte stores retained. Sole named caller 800173EC only passes nonnegative result=progress*3+slot after mode checks, and D_8015FC34 is initialized from D_8015FC38 on this route; complete runtime upper bound remains unproved. No promotion, no profile change.",
+  "by": "manual-6790529265434029",
+  "created_at": 1798371873.302346,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
   "function": "eepromWriteSaveImage",
   "text": "Changing page address carrier var_s1 from s32 to u8 retains its existing modulo-256 updates and u8 call argument but scores 575 vs saved 165 on IDO 5.3 O2 mips1; no save. Setup clean_rewrite_structure reported 150; review semantics and recheck before considering it.",
   "by": "manual-90904cfaff53406a",
@@ -32859,6 +33122,14 @@
   "created_at": 1798372730.622209,
   "score_before": 385,
   "score_after": 385
+ },
+ {
+  "function": "func_800211D0",
+  "text": "IDO 5.3 -O2 -mips1: declaration order index, record, state (same operations as canonical) ties score 135 with the same 27 register differences, including initial owner v1/v0. No save or profile change.",
+  "by": "manual-accad51d348c4bae",
+  "created_at": 1798372798.204858,
+  "score_before": 135,
+  "score_after": 135
  },
  {
   "function": "formatTimingRecord",
@@ -33608,6 +33879,14 @@
   "created_at": 1798377383.813839,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "func_800211D0",
+  "text": "Active IDO 5.3 O2 mips1: a genuine const ControlRow pointer assigned after the position branch and used for all three halfword reads ties canonical 135, retaining the identical 27 register rows. Sol2 prior early-pointer control also tied 135. Verified index remains 0/1; no save or profile change.",
+  "by": "manual-fdc9259a8f074526",
+  "created_at": 1798377442.996773,
+  "score_before": 135,
+  "score_after": 135
  },
  {
   "function": "updateEventTimerMenu",
@@ -35017,6 +35296,22 @@
   "score_after": 12786
  },
  {
+  "function": "func_800211D0",
+  "text": "R171 active IDO 5.3 -O2 -mips1 canonical 135 reverified. Explicit captured child publication followed by local child-index load before embedded record pointer and existing fresh owner reread scores 770. Signed current readback with separate s16 remaining = 10-current before the branch ties 135. Combined 770. Full six-route creator proof and 0/1 row index are in R103. Input current is u8; the signed subtraction range -245..10 fits s16, and native store/readback and nonpositive and positive stores remain ordered in the source. No save or profile change.",
+  "by": "manual-902c457b9e294e97",
+  "created_at": 1798383854.689899,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_800211D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-902c457b9e294e97",
+  "created_at": 1798383854.810271,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
   "function": "func_80042CCC",
   "text": "Native 80042CF4 moves incoming a1 float bits into f12 and 80042D20 widens that value to f64 for range checks. Existing O32 signature (s16,f32) is compatible, but draft instead widens uninitialized var_fa0. Isolated /tmp/gt64-80042CCC-arg.c substitutes arg1 only, scores 9193 under IDO 5.3 -O2 -mips1 vs recorded 8647 (profile unverified). Target frame 0x50 candidate 0x98. No save pending generic handle/index and FP-domain review; no musical data touched.",
   "by": "manual-9a805c011ff04e44",
@@ -35120,6 +35415,14 @@
   "created_at": 1798384264.112902,
   "score_before": 10892,
   "score_after": 10892
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "R152 bounded diagnostic, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 20 freshly repeated. Native 80012100 zeroes two complete 72-word banks, so the aggregate D_801601F8[2][72] is the actual storage and ties 20. Explicit unsigned modulo tag stores tie 20 too. Target reads tag as signed byte and stores the physical first byte (high-order byte on big endian), with negated tag or increment, signed division by 10 and low-24 elapsed subtraction; the signed tick quotient minus low24 is representable throughout. Early elapsed capture scores 50, with explicit tag arithmetic 1125. Remaining four rows in nonzero arm are and/mflo/subu/and register allocation. Sole caller 800173EC passes 3*current plus 0/1 or 3*oldCurrent plus 2, gated by nonnegative index. Its finish test bypasses the call when FC34 >= 0 and current >= FC34. With limit 0..24, first route reaches at most 70. Second route 80014524 writes current from next and increments next; eight constructor/reset entry points initialize current=-1 and next=current+1. If no halfword wrap/aliased mutation and the same nonnegative limit applies, post-call finish gate yields old <=22, so index <=68. Negative FC34, upper limit and indirect mutation closure are still open, so there is no unconditional consumer bound. No source or compiler profile saved.",
+  "by": "manual-db646596732047a3",
+  "created_at": 1798384268.470535,
+  "score_before": 20,
+  "score_after": 20
  },
  {
   "function": "func_800471C8",
@@ -35716,6 +36019,22 @@
   "score_after": 2
  },
  {
+  "function": "recordSplitTime",
+  "text": "R190 active IDO 5.3 -O2 -mips1 reverified canonical and two-bank [2][72] reference at 20. Four token-identical physical layouts on bank-typed source (join low mask with tag load, join tag with signed divide, join divide with word store, or split final mask from subtraction) all emit instructions identical to both references. Native two divisions, four ordered word/byte stores on nonzero path and low-mask effects preserved. Caller upper bound remains open. No source or profile save.",
+  "by": "manual-2fbc9595d23d49f1",
+  "created_at": 1798386935.579829,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-2fbc9595d23d49f1",
+  "created_at": 1798386935.669425,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
   "function": "eventTimerSpawnMarker",
   "text": "R360 active IDO 5.3 -O2 -mips1 baseline 115; swapping only the genuine PlacementGroup* and Placement* declarations (no access or initializer changes) scores 121, adding six stack rows. No save/profile change.",
   "by": "manual-cdf159cdfa5241cf",
@@ -35803,6 +36122,22 @@
   "created_at": 1798387226.497003,
   "score_before": 4987,
   "score_after": 4987
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "R193 active IDO 5.3 -O2 -mips1 canonical 30 verified. Matched unsigned-byte renderer ABI (u8) and explicit mismatch-hide / flag-hide joins each score 30 with emitted instructions identical to canonical. Direct short-circuit visibility expression assignment 1780, two-result ternary assignment 925. All source variants preserve conditional reads, one visibility store and both renderer calls. Indexed table provenance remains open. No source or profile save.",
+  "by": "manual-07e6b825403d449e",
+  "created_at": 1798387288.416288,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-07e6b825403d449e",
+  "created_at": 1798387288.52532,
+  "score_before": 30,
+  "score_after": 30
  },
  {
   "function": "advanceTimerPathEntry",
@@ -36390,6 +36725,14 @@
   "created_at": 1798389438.473382,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "func_800211D0",
+  "text": "R214 reuses dead s32 row index for the positive-arm remaining=10-current calculation after final row lookup (/tmp/gt64-terra2-800211D0-index-reuse.c). Current is u8 and range fits s32/s16, original reads/stores unchanged. IDO5.3 O2 MIPS1 430 vs verified 135; 34 register rows plus 2 reorder, one extra/missing. No save/profile change.",
+  "by": "manual-180b8eb0af334f95",
+  "created_at": 1798389480.235928,
+  "score_before": 135,
+  "score_after": 135
  },
  {
   "function": "updateEventLightSelection",
@@ -37162,6 +37505,14 @@
   "score_before": 904,
   "score_after": 697,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "R204 active IDO 5.3 -O2 -mips1 canonical and true [2][72] table reference score 20, same four GPR rows. Explicit unsigned final delta after signed quotient-low, then mask low 24 bits, scores 985. Signed subtraction range is safe for every signed tick and 24-bit low word. New mapped bound evidence: 13DC4 linked mode table places 17A04\u219217D5C/1845C\u2192173EC only in mode 1/submode 3, where FC34 copies FC38. 801A61B8 supplies 3/6/12/24 from audited option 0..3. Two mapped FC38=-1 writes trace to mode 4 (0313C\u2192034F8\u21920FA24) and mode 3 (05774\u2192058D4\u219210614), whose routes are distinct. 69-body direct-call closure of eight 17A04 callback handlers found only 14524 writing owner progress +0x150/+0x152. Constructors start at \u22121/0; successful 14524 returns old and assigns current=next before incrementing next. 173EC finish guard bypasses the table consumer at current >= FC34 and returns 1 so 17D5C/1845C leave the active handler. On mapped no-alias routes this bounds first index to <=70 and second to <=68 before nonnegative guard. Indirect writers/lifecycle alias closure remains limited. No canonical or profile change.",
+  "by": "manual-7f1270caeb2a4e55",
+  "created_at": 1798393953.208573,
+  "score_before": 20,
+  "score_after": 20
  },
  {
   "function": "initRumbleSystem",
@@ -38485,6 +38836,14 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7da2abe3e61a48589f432a939ab4c70817af9c3da61449c9f62e5604e5a0a7"
  },
  {
+  "function": "recordSplitTime",
+  "text": "R279 active IDO 5.3 -O2 -mips1 typed two-bank reference and one actual s32 low24 mask local shared over both nonzero-arm ANDs each score 20, complete raw diff reports identical. Both already retain mask in native t0, with four unrelated input-low/quotient/delta allocation rows. Signed quotient-minus-low range provably representable, both divides and all ordered word/tag stores unchanged. Native 12100 initializes both 72-entry banks. Direct FC34 writes in mapped main all belong to 13DC4 and known normal caller path supports indices <=70/68; indirect mutation/lifecycle closure not established. No save or compiler profile change. Evidence /tmp/gt64-8001728C-r279.yfzCAs.",
+  "by": "manual-acf6ba79328a44f8",
+  "created_at": 1798523610.611756,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
   "function": "drawEventMenuRows",
   "text": "Declaration fidelity correction on active IDO 5.3 -O2 -mips1. Fourth argument type now u16, the actual fourth formal in canonical matched func_8000CD84(const char *, s32, s32, u16, s16). Both draw sites pass literal 0. The earlier official probe c15658c44d858f16bf29 tied 240. Fresh linked execution-free judge proves byte-identical 240-byte candidate code (SHA-256 fe89549439816f096978b80f13af9116d3b6394e1e73b7f103ea68d77ecc7136), same baseline and control score 240 and full normalized rows. Existing loop and register differences remain. Existing owner and row producer contract stays in force: three initialized 16-byte rows from the 512-byte backing region, 0/16/32 offsets, matched draw signatures and same draw order. The three native callers pass either -1 or the signed selected row. Format and text stay symbolic. No incoming ABI, profile or shared-source declarations changed.\n(The best attempt is now C that does what the game does, score 240: the lower-scoring C before it doesn't.)",
   "by": "manual-6ab7aef56f2041a8",
@@ -38987,6 +39346,15 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:ca4c2cf7f57e4bb30ebafb66703ef225fd551a836833cbaea570d1e6b80a89f4"
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "R299 active IDO 5.3 -O2 -mips1 ABI-only source-fidelity revision. Declare matched renderer func_8000DEA8 exactly as void(u8). Native JAL passes a0=1 in the delay slot, uses no return and follows with the same draw call. Both sources score 30 with identical 52 linked rows and word digest 573bb1c97044b544. Existing child-index and D_80162CE4 backing/type assumptions remain inherited. No profile change.\n(The best attempt is now C that does what the game does, score 30: the lower-scoring C before it doesn't.)",
+  "by": "manual-91d16c0e3b3844c6",
+  "created_at": 1798531992.007922,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
  },
  {
   "function": "func_800076A4",
@@ -40169,6 +40537,14 @@
   "score_after": 245
  },
  {
+  "function": "func_800211D0",
+  "text": "Still 135 (78/78 exact insns, 0 stack/opcode/operand/order/extra/missing diffs \u2014 pure 27-row $v0/$v1 swap on state vs record and &D_8015FDC8[index]). Tried 28 targeted edits (all 135 or worse): record_before_D_800DB5D4, index_before_record, record_from_D_800DB5D0 (425), same_line child/rec/idx, state_init_at_decl, drop_second_state_assign (1875), record_init_at_decl (355), register hints, drop_state_local (180), drop_record_local (4695), index types u32/s16/u16, swap extern decls, row_ptr_after_if, flip_y_branch (355), flip_index_branch (745), swap_rem_prev_neg (145)/pos (575), addr_of_next, index_cast s16/u16, D_8015FDC8_cast_addr, -g3 (950). Also ran prove_chain.py --families all --max-judged 400 (no child improved on 135).",
+  "by": "manual-33fe9be68e3b4747",
+  "created_at": 1798553897.263727,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
   "function": "func_801B3290",
   "text": "BOUNDARY / SPLIT BUG \u2014 unmatchable as split at 0x801B3290 (SAME systemic pattern as func_801B3F60 / 0x801B3F54!).\n\nProof:\n1. func_801B3224 stores callback address `0x801B3284` (NOT `0x801B3290`):\n     lui $t8, 0x801B\n     addiu $t8, $t8, 0x3284\n     sw $t8, 0x0($t9)\n2. resolve_addresses shows `0x801B3284`, `0x801B3288`, `0x801B328C` are `unknown` (12 bytes = 3 instructions directly before func_801B3290 at 0x801B3290).\n3. func_801B3290 enters at 0x801B3290 with BOTH `$a0 = D_800DB5D0` AND `$a3 = &D_800DB5D0` already live! The `bnez $v1, 0x60` path skips `lui $a3, 0x800E; addiu $a3, $a3, -0x4A30` and executes `lw $t3, 0x0($a3)` / `lw $t6, 0x0($a3)` / `lw $t2, 0x0($a3)` without ever loading `$a3`.\n4. Those 3 missing prologue instructions at 0x801B3284..0x801B328C are:\n     lui $a3, %hi(D_800DB5D0)\n     addiu $a3, $a3, %lo(D_800DB5D0)\n     lw $a0, 0x0($a3)\n5. Systemic cause: splat cut both func_801B3290 (real start 0x801B3284) and func_801B3F60 (real start 0x801B3F54) at `addiu $sp, $sp, -0x18`, dropping the 3 instructions before it. Once re-split at 0x801B3284 (320 bytes), `void func_801B3284(void)` is the exact brother of matched `func_801B4928`.",
   "by": "manual-b2cd86debe784ec6",
@@ -40406,6 +40782,15 @@
   "score_before": 3248,
   "score_after": 27,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:d9b8f0edd84b54e0693e4a3b2175e1e9c8c7b406ce9d28b4c0a3c69e52e7150d"
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "Already at score 30 (52/52 opcodes exact, only a 3-reg cycle $t0/$t1/$t2 on D_80162CE4[index] == D_800DB5D0->selection under ido-5.3 -O3). Tried (all stayed 30 or worse): flip == (30), drop index (485), index u32/s16/u16 (30/410/170), index ptr (765), val/sel locals (85/70), nested if (230), if_neq (355), state_cond_rev (1155), D_80162CE4 u16/const/ptr/struct (225/30/505/30), sel s16 (225), node_index s16 (230), visible s8 (250), D_800DB246 s16 (230), state u16 (230), local y f64 (45), node_ptr_local (115), register index (30), ternary_vis (30), prove_chain all (88/89 children, no improvement).",
+  "by": "manual-23b49f7ea7344ea3",
+  "created_at": 1798556716.772962,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
  },
  {
   "function": "func_80027DE0",
@@ -42233,6 +42618,15 @@
   "score_after": 120
  },
  {
+  "function": "loadEventRecordData",
+  "text": "HUGE drop 12935 -> 845 (-12,090 pts, 93.4% match, pure clean M2C-free C)! Only 1 extra insn (lui $v0, %hi(D_8015FD84+4) vs addiu $a1, $a3, 8 in loop 2) + regalloc/5 operand/2 reorder.",
+  "by": "manual-0345a2083bb947fc",
+  "created_at": 1798571293.975538,
+  "score_before": 12935,
+  "score_after": 845,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
+ },
+ {
   "function": "func_801B3290",
   "text": "77/77 target instructions match v2_void_twin.c identically (1945 -> 600, adapted from matched twin func_801B4928). Only diff is 3 leading instructions emitted by IDO (lui $a3, %hi(gEventTimer); addiu $a3, $a3, %lo(gEventTimer); lw $a0, ($a3)) \u2014 segment code_801B3290 starts at 0x801B3290, 12 bytes after 0x801B3284 (or predecessor leaves gEventTimer in $a0/$a3). Do NOT add bogus parameters to eliminate those 3 insns.",
   "by": "manual-d7f7392d3ff94332",
@@ -43555,6 +43949,15 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bbf6e8943fb15e109641deabcb116f55a5649685feef843c97a6c6117f22ddf"
  },
  {
+  "function": "recordSplitTime",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-64d8555197f84035",
+  "created_at": 1798573168.593893,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
+ },
+ {
   "function": "loadTrackSegments",
   "text": "Five real bugs in saved 6061 best.c (ido-5.3 -O2 -mips1): (1) missing extern s32 *D_80161F58 = temp_v0->f04, dmaRomChunk uses D_80161F58[0] and [1]; (2) missing extern u16 D_80162668 (best.c duplicated D_8016266A); (3) D_80161D50 loop var_v1 stride is 4 (not 0x10) and stores temp_v0_2 (not 0); (4) D_80160950 loop var_v0 stride is 0x14 bytes (not 0x50); (5) D_80161F68 loop uses s32 var_s0_2 = (D_80161F60 - D_80162668) + 1 and increments both var_s0_2 += 1 and var_v0_2 += 2. Also change s16 var_s0_3/var_s2_2 to s32 and replace pad[20] with Mtx sp98/sp58 (fixed2.c reached 6352 faithfully vs broken 6061 baseline; did not overwrite saved best).",
   "by": "manual-7acf26d8e0aa4125",
@@ -44255,6 +44658,15 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:e45e53278eb6ef9ce4a896bd470250a973c120e59db7fb77411dbf0f633aafc9"
  },
  {
+  "function": "segmentsIntersectXZ",
+  "text": "gt64-he-587 (ido-5.3 -O3): improved saved best 3060 -> 3040 by swapping segments (a=arg2, b=arg3, c=arg0, d=arg1). Also verified exact target load order from rows [13]-[30]: c->x (4($a2)), d->x (4($a3)), a->z (0x14($a0)), b->z (0x14($a1)), sub.d (d->x - c->x), a->x (4($a0)), b->x (4($a1)), c->z (0x14($a2)), d->z (0x14($a3)). Note: writing dx/dz/bx/bz as separate f64 locals matched those exact load addresses but shrank frame from -0xd0 to -0x98 (5239); keep Point3 *a=arg0.. style that preserves -0xd0 frame and target lwc1 $f7, 0x40($sp) spills.",
+  "by": "manual-0855863cc52e407b",
+  "created_at": 1798588425.287104,
+  "score_before": 3060,
+  "score_after": 3040,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
   "function": "initGridLayouts",
   "text": "Renamed the function to initGridLayouts and its globals (gGridInputs, gGridConfig, gGridGeomA, gGridRenders, gGridGeomB); the matched C still uses g/r/inp/x/y/i/j/width locals. Every polish or make_readable attempt since then failed with 'compiler context changed (configuration)', including comment-only. Next: retry the comment-only polish once the configuration settles, then rename locals.",
   "by": "claude-haiku-301",
@@ -44322,6 +44734,15 @@
   "created_at": 1798589070.051755,
   "score_before": 3359,
   "score_after": 3359
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "Clean zero-scaffolding drop 380 -> 60 (74/86 insns byte-identical, 0 opcode/operand/stack/reordered/missing/extra diffs \u2014 ALL of Loops 3, 4, 5, 6, 7 plus entry move $a2,$a1 and Loop 2 lui $t6,0x8016 are 100% exact). Decisive wins: (1) Loop 1 for (p = gEventSlotIds; p < gEventSlotIds + 8; p++) with per-loop u8 v1 = *src++ (puts end in $a1 and moves move $a2,$a1 to row 0); (2) Loop 2 explicit goto backedge with u8 v2 = *src++ (puts lui $t6,0x8016 in $t6, snapping all downstream $t7..$t5 temps in Loops 3-7 into exact match); (3) Loop 3 same-line i = 0; j = 0; p = (u8 *)rankHistory; (fixes $v0/$v1/$a1 and addiu $a1,-0x338 scheduling); (4) Loop 5 per-loop u8 v5 = *src++ (100% exact). Only 12 regalloc rows remain: Loop 1 $v0/$v1 swap (p vs v1, 6 rows) and Loop 2 p=$v0/end=$v1/v2=$a1 vs target p=$a3/end=$a1/v2=$v0 (6 rows).",
+  "by": "manual-1729f30ecb90475b",
+  "created_at": 1798589283.902707,
+  "score_before": 380,
+  "score_after": 60,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
  },
  {
   "function": "func_8000AEE8",
@@ -44575,6 +44996,15 @@
   "score_after": 1040
  },
  {
+  "function": "loadEventRecordData",
+  "text": "Saved clean 60 -> 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/missing/extra diffs, ZERO scaffolding). Decisive edits: (1) Loop 1 i = 0; loop1: { u8 v1 = *src++; gEventSlotIds[i] = v1; } i++; if (i < 8) goto loop1; makes ALL of Loop 1 100% byte-identical ($v0=v1, $v1=p1, $a1=end1); (2) Loop 2 s32 n = 4; for (i = 0; i < n; i++) { u8 v2 = *src++; D_8015FD80[i] = v2; } fixes v2 -> $v0 exact. Only 9 pure regalloc rows remain \u2014 a 3-way ($a1,$a2,$a3) rotation between Loop 2 p2 ($a1 vs target $a3), Loop 2 end2 ($a2 vs target $a1), and idx ($a3 vs target $a2). uopt diagnosis (leaf function, first-appearance order): end1 is constant gEventSlotIds+8 so it colors last (#18), n=4 takes $v1 (#5), v2 takes $v0 (#6), p2 takes $a1 (#7), cg1(n)=end2 takes $a2 (#8), pushing idx (#12) to $a3. Need end2 ($a1) and idx ($a2) to color before p2 ($a3) without changing Loop 1s lui/addiu -0x7798.",
+  "by": "manual-e37a2b09b1334484",
+  "created_at": 1798592348.932176,
+  "score_before": 60,
+  "score_after": 45,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
+ },
+ {
   "function": "drawEventTimerRankTable",
   "text": "2318 -> 2315 (91.9% match, 287 vs 286 insns, exact -0xe8 frame, 0 stack diffs, saved rev 8e53e1203927c1496355). Key win: moving `char buf[4];` after `s32 i;` hits exact `buf` at `0x90` (with `c`=`0x98`, `b`=`0xB8`, `a`=`0xD8`, all 4 stack objects exact!). Remaining diffs: outer-loop register allocation ($s1 vs $s2 for gEventLabelTable, $fp vs $s1 for i, $s3 vs $t9 for gEventTimer->unk140) and spill slot order (`0x60`/`0x54`/`0x4c` vs `0x54`/`0x50`/`0x64`). Ruled out: `s32 start = gEventTimer->unk140;` (3554, spills start to 0x64), `char buf[4];` after `s32 car;` (2318, buf at 0x68), `char buf[5];` (2523, -0xf0 frame).",
   "by": "manual-bbeff1323bc043d6",
@@ -44600,6 +45030,15 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:df808e5359893c1324522987dee248beb4f35b280593510b551c02b9bb7bee5d"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "gt64-he-646: Saved 3040 -> 2387 -> 2332 (-708 pts, 80.5% match, attempt 395137002514, rev 4863499ff440baa2f941). Exact -0xd0 frame; target 120 insns vs 114. Reordered locals to ax, cz, cx, az and diffs to dxA, dz, dx, dzA, plus p = dz * dxA; q = dx * dzA;. Exact target load order after prologue is: 4($a2)/($a2) [a->x], 4($a3)/($a3) [b->x], 0x14($a0)/0x10($a0) [c->z], 0x14($a1)/0x10($a1) [d->z], then sub.d b->x-a->x, then 4($a0), 4($a1), 0x14($a2), 0x14($a3). Remaining: ours loads 4($a0) before 0x14($a2) and misses 4x lwc1 $f7, 0x40($sp) reload of dxA. Ruled out: divisor=p-q (2669), swapping first/second (3060-3115), && (6262), removing c1..c4 (2334).",
+  "by": "manual-4f8e9eecf54949d6",
+  "created_at": 1798592512.796161,
+  "score_before": 3040,
+  "score_after": 2332,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
  },
  {
   "function": "func_8002C7B4",
@@ -44910,6 +45349,14 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:bee061262715258040924ccc81ed203ca068a8a2b5cc71e74f1c55d18a3d6c66"
  },
  {
+  "function": "segmentsIntersectXZ",
+  "text": "gt64-he-674: Held at 1767 (exact -0xd0 frame, first 31 insns exact; 29 regalloc, 7 missing, 6 operand, 3 extra, 2 reordered, 2 different, 2 stack). Verified exact statement order ax, dxA, cz, dz, p, cx, dx, az, dzA, q: swapping p/q operands all tie 1767, moving p/q after diffs regresses to 2322, c-first regresses to 2885. Remaining gap starts after sub.d dxA: ours computes sub.d dz early and spills ax to 0x80($sp) instead of target spilling dx to 0x40($sp) (4x lwc1 $f7, 0x40($sp)) and dzA to 0x48($sp).",
+  "by": "manual-5f174177f9a341d4",
+  "created_at": 1798593860.056865,
+  "score_before": 1767,
+  "score_after": 1767
+ },
+ {
   "function": "updateEventTimerCameraFocus",
   "text": "Dropped 1590 -> 1143 -> 917 (-673 pts, 97.1% match, 323/323 EXACT insns, 0 missing/extra/reordered/different opcodes, only 1 operand diff, rev 620aac689bbdedde4e47, attempt 395137002831). Three clean edits: (1) removed fake temp_t3 local and checked M2C_FIELD(var_v0, u16 *, 0x10) directly in do-while (eliminated move $a0,$v0 opcode diff, 1590->1143); (2) changed u16 temp_a1 to s32 temp_a1; (3) moved s32 sp38[16] before sp7C/sp80/sp84. Remaining: -0xc8 vs -0xb0 frame (24 bytes = sp84[6] array vs scalar sp84 + angle/scale, though replacing sp84[6] directly jumped to ~3827 because of register promotion) and $v1/$a1 swap on D_8008EE38/temp_a1 + mul.s $f2,$f0,$f8 vs $f8,$f0.",
   "by": "manual-4fde4066ff264d88",
@@ -45049,6 +45496,15 @@
   "score_after": 485
  },
  {
+  "function": "segmentsIntersectXZ",
+  "text": "gt64-he-685: Saved 1767 -> 1752 (-15 pts, 85.3% match, attempt 395137002919, rev d5e227f90d7b8e239f2d, exact -0xd0 frame). Inlined divisor = dx * dzA - dz * dxA; instead of q - p; (regalloc 29 -> 26, and bottom-half sub.d $f2, mul.d $f8, sub.d $f12, sub.d $f0, sub.d $f4, div.d $f14, mul.d $f6, mul.d $f10 now match target registers). Ruled out: writing cx,dx,az,dzA,p block before ax,dxA,cz,dz,q (2885), swapping p/q blocks (3105), inline_if_eq (5992), div_inline_no_pq_var (2601), no_div_var_inline (5337), cand_bx_ax (2272), cand_if_ne (2272). Remaining gap: target spills dx (d->x-c->x) to 0x40($sp) (4x lwc1 $f7, 0x40($sp)) and dzA (b->z-a->z) to 0x48($sp) instead of ax to 0x80($sp).",
+  "by": "manual-4259283f994647d3",
+  "created_at": 1798594405.295382,
+  "score_before": 1767,
+  "score_after": 1752,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
   "function": "func_80026DEC",
   "text": "Confirmed saved best 6401 (exact -0x68 frame, ONLY 1 opcode diff). Key root cause at diff lines 196-208: TARGET emits a fresh lwc1 of 360.0 from D_800AB090 (before div.d $f8,$f6,$f4; mul.d $f6,$f8,$f10 with 1.4 at D_800AB098), whereas our code reuses 360.0 from $f18 (D_800AB060) which shifts the .rodata pool by 8 bytes (putting 1.4 low word 66 66 66 66 at D_800AB090). Tested denom_f64 (6415), mul_1_4_first (6401), d_360_f32 (9599), 2.0 (7026), spd<60.0f (6906), if>=60.0 (7296). Also note: cur=&waypoints[arg1] commutes addu $v1,$a2,$t3 vs $t3,$a2.",
   "by": "manual-bb1e3cdf24294362",
@@ -45134,6 +45590,15 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f871946b0e5d03f8972a366e8a705f256785ff63b24143161e831f5a94241fed"
  },
  {
+  "function": "segmentsIntersectXZ",
+  "text": "gt64-he-697: Held at 1752 (rev d5e227f90d7b8e239f2d, exact -0xd0 frame, 85.3% match, 120 vs 115 insns). Ruled out: (1) logical `&&` instead of `c1 & c2 & c3 & c4` (5617, frame -0xc0, 106 insns \u2014 bitwise `&` is definitely real); (2) declaring `cx, dx, az, dzA, q` before `ax, dxA, cz, dz, p` (1752, shifted ax spill 0x80 -> 0xa8); (3) swapping `first` and `second` (1782, swaps div.d $f14/$f16).",
+  "by": "manual-043e3335d8ab470d",
+  "created_at": 1798594795.566363,
+  "score_before": 1752,
+  "score_after": 1752,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
   "function": "steerActorAlongTrack",
   "text": "Dropped 6615 -> 6550 (81.3% match, exact -0xa0 frame, 351 target vs 353 candidate insns, rev 7a2d8a5cc41d6d4f379b, attempt 395137003026). Changed arg0->distSq = d1 * 0.0f; to arg0->distSq = (dx * dx + dz * dz) * 0.0; (prevents IDO from folding * 0.0f to swc1 $zero). Note: restoring sp64 after sp60/sp5C in case -2/2 scored 6771 (6706 with * 0.0). Remaining: sp60 stays on stack at 0x60($sp) vs $f22/0x94($sp) and top-of-function int temp rotation (type=$a3, mode=$v0 vs type=$v0, mode=$a2).",
   "by": "manual-c7a4091bf41e4c03",
@@ -45177,6 +45642,22 @@
   "score_before": 917,
   "score_after": 701,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:2896277d6678ad56a1b3553baff07cc3a9644b6bc83505655e5df6a85900930c"
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "gt64-he-700: Held at 20 (4 pure regalloc rows: and $t8/$t7, mflo $t7/$a2, subu $a2/$t8, and $t9,$a2/$t8,$t0). Ruled out 22 variants: swap_c_low/inline_low/if_else/decl_low_quot_c/local_diff/neg_low_plus_quot/s32_mask_cast/arrow_not_idx0 (all 20), quot_before/between_low_c (35), local_d77 (85), inline_quotient/inline_both (195), swap_sb_p72 (350), c2_temp (355), u32 low/quot/sub (985), quot_in_if (1675), reuse_quot_in_p72 (2055).",
+  "by": "manual-4f039debe63f4512",
+  "created_at": 1798594922.106944,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "Confirmed saved best 30 (6 pure regalloc rows only: $t0/$t1/$t2 rotation across lui $t1,0x8016, lhu $t2,0x120($v0), sll $t0,$a0,1, addu $t1,$t1,$t0, lh $t1,0x2ce4($t1), bne $t1,$t2,0xac). Tested flip_eq (30), flip_eq_s16_sel (225), no_index (485), u8/u16/s16 index (170/170/410), sel_local (70/85), u8*/s16* ptr (30), s32 cast (30), nested_if (230), ptr_arith_index (485), -g3 (860), ido-7.1 (30). Pure Neon/permuter candidate.",
+  "by": "manual-f4ed723871ec4ba6",
+  "created_at": 1798594955.469677,
+  "score_before": 30,
+  "score_after": 30
  },
  {
   "function": "func_8003FD5C",
@@ -45937,6 +46418,22 @@
   "created_at": 1798598734.05311,
   "score_before": 60,
   "score_after": 60
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Clean check at 1752 (exact -0xd0 frame, 85.3% match, 120 vs 115 insns). Swept 12 variants: orig_p_q_swap, swap_pq_mul, swap_both_mul_div, c1_4_as_regs, zero_f_1_f, reg_dx_dzA all 1752; swap_args_0_2/swap_args_0_2_div 1762, swap_pq_cmp 1982, no_pq_locals 2601, nat_q_first 2880, nat_c_b_inline 5990. Remaining gap: target spills dx to 0x40($sp) (4x lwc1 $f7,0x40($sp)) and dzA to 0x48($sp) instead of ax to 0x80($sp).",
+  "by": "manual-11ff48a68aca48bf",
+  "created_at": 1798598861.522473,
+  "score_before": 1752,
+  "score_after": 1752
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clean check across 12 variants at 1752 (exact -0xd0 frame); no improvement.",
+  "by": "manual-11ff48a68aca48bf",
+  "created_at": 1798598862.840011,
+  "score_before": 1752,
+  "score_after": 1752
  },
  {
   "function": "drawEventTimerTargetMenu",
@@ -46731,6 +47228,14 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:cb6f2d8e3c5ec05056bae2eff67f775327e592f54fe8652bb496161e840f2c67"
  },
  {
+  "function": "loadEventRecordData",
+  "text": "gt64-he-879: Clean check at 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2; no save). Swept 22 variants: e8_n_s16/e12_while_n/e13_dowhile_n/e14_u16_tables/g1_shared_n_func/g4_idx_u32/g5_i_before_n4/g8_n_const_4 (all 45 tie); e7_no_v2 (145); g7_local_k_idx (210); g3_idx_u16 (340); g6_shared_n_8_4_11 (410); e9_n_u16 (505); g2_idx_s16 (640); e1_no_n/e5_goto_n (675); e4_end_before_p (690); e6_goto_p (790); e10_p2_func_scope (845); e2_ptr_for/e3_ptr_end/e11_end_idx_arr (980).",
+  "by": "manual-4a9ebbeaf9574d36",
+  "created_at": 1798603093.860541,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
   "function": "resetEventRecordTable",
   "text": "gt64-he-882 clean check at 10 (only first two identical-immediate lui destinations swapped: target lui $v1; lui $v0; addiu $v0; addiu $v1 vs ours lui $v0; lui $v1). Ruled out 12 additional variants: end_not_const, enabled_after_ptrs, end_as_addr_of_4, flag_as_addr_of_0, for_end_gt_flag, sep_inc, flag_init_decl, flag_ptr_first_decl (all 10); for_flag_end_first (30); enabled_u8/enabled_s16 (175); for_flag_ne_end (1680). Confirmed IDO 5.3 scheduler tie (same as twin func_801B3588).",
   "by": "manual-5a0fbcd4343a4355",
@@ -46808,6 +47313,14 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:493ac3b50eda18a06f3549184c8e04682d8c792cf8d269a8e303f4f3392196cf"
  },
  {
+  "function": "recordSplitTime",
+  "text": "gt64-he-886 clean check at 20 (4 pure regalloc rows: 3-cycle $t8/$t7/$a2 vs $t7/$a2/$t8 on low, quotient, quotient-low). Ruled out 17 additional variants beyond gt64-he-700: reg_p/v/d/c/low/quot, c_s32, decl_quot_low, decl_all_rev (all 20); reuse_v_for_low/quot_minus_eq_low/quot_masked_sub (70); c_char (500); mask_u_both (535); mask_u_final/mask_u_low (985); p_plus_72 (1150). Confirmed IDO 5.3 regalloc tie.",
+  "by": "manual-53037ea83f234ccc",
+  "created_at": 1798603453.831163,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
   "function": "func_801A4C80",
   "text": "gt64-he-887: Clean check on func_801A4C80 (20, 87/89 byte-identical). Only diff is the two moveMenuCursor arg setups swapped across the jal delay slot (target: addiu $a1,$zero,6; jal moveMenuCursor; addiu $a0,$a0,0x134; yours: addiu $a0,$a0,0x134; jal moveMenuCursor; addiu $a1,$zero,6). Ruled out 23 variants (all 20 tie unless noted): arg0_u8p, arg0_voidp, arg0_s16p, arg0_u32, arg0_struct, mmc_s32, mmc_u16, mmc_s16, mmc_s8, mmc_voidp, mmc_s16p, O3_base, mmc_s16p_s32, arg0_struct_mmc_s16p, arg0_struct_mmc_s16p_s32, n_6_var, ptr_var, no_proto, arg0_copy, inline_arg0_6_cast; int_ret_proto (105), O2_mips2 (2420), O1_base (13342).",
   "by": "manual-6c7e4620aa5d4b2d",
@@ -46822,6 +47335,14 @@
   "created_at": 1798603565.115587,
   "score_before": 25,
   "score_after": 25
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "gt64-he-892: Clean check on updateEventTimerVisibility (30, 46/52 byte-identical, 6 pure regalloc rows: $t0/$t1/$t2 cycle on D_80162CE4[index] == gEventTimer->selection). Ruled out 15 variants: flip_eq, idx_u32, O3_base, O3_flip (all 30 tie); idx_u16 (170); sel_s16, tbl_u16, flip_sel_s16, cast_s16_sel (225); local_sel (352); idx_s16 (410); inline_idx / inline_flip (485); inline_flip_s16 (680); nested_if (1515).",
+  "by": "manual-f886b05d73624637",
+  "created_at": 1798603645.72336,
+  "score_before": 30,
+  "score_after": 30
  },
  {
   "function": "func_80001280",
@@ -46872,6 +47393,15 @@
   "score_after": 40
  },
  {
+  "function": "segmentsIntersectXZ",
+  "text": "MATCHED 1752 -> 1599 -> 87 -> 47 -> 45 -> 0 (120/120 byte-identical, exact -0xd0 frame, zero scaffolding, rev 54a30b1a44ee8e32313d, report_repair #395136992665).",
+  "by": "manual-6375c9f31c814dc1",
+  "created_at": 1798603984.006542,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
   "function": "func_8001DB58",
   "text": "gt64-neon-117: MASSIVE BREAKTHROUGH 3020 -> 2620 -> 557 -> 405 -> 388 -> 348 -> 293 (-2727 pts, 99.6% match, 787/787 EXACT insns, 726/787 BYTE-IDENTICAL, rev 610051193b352da1d7ee, attempt 395137004433, ZERO opcode / ZERO operand / ZERO branch target / ZERO reordered / ZERO extra / ZERO missing / ZERO .rodata warnings, ZERO scaffolding/pads!).\n\nDecisive edits:\n1. Case 3: computed `dx = lx - seg->x * 2; dz = lz - seg->z * 2; angDeg = atan2Degrees(dx, dz) + ext->f4;` -> eliminated the LAST opcode diff, ALL extra/missing insns, and BOTH `.rodata+0x10/+0x18` warnings (3020 -> 557, -2463 pts!).\n2. Moved `s32 flags = seg->flags; TrackExtra *ext = &gTrackPath->extras[-1 - flags];` into `else { ... }` (exact `ext = 0xc8($sp)`) + case 2 `f32 sdx, sdz, cdx, cdz, t;` before `f64 x1, z1, x2, z2, px, pz; f32 w;` -> EVERY SINGLE case 2 stack slot (`0xc8..0x78`) 100% exact!\n3. Case 3: reused `angRad` for `a1`, reordered `f32 angDeg; s16 diff; f32 rad; f32 angRad; s16 span; s16 end;` + `f32 dx1, dz1, dx2, dz2, a2;` -> dropped stack diffs 72 -> 3 (ONLY `a2` at `0x44` vs `0x48` remains!).\n4. Commuted `ly = arg0->y + ext->y_off;` in cases 2 & 3 -> 348 -> 293 (58 regalloc + 3 stack). Note: `if (seg->flags >= 0)` branch (rows 32..171) is 100.0% byte-identical!\n\nOnly 61 rows remain in all 787 insns: 58 pure regalloc (starting with `$t6/$t7` at row 8 and `-1 - flags` in `$v1` vs `$t5` at row 29, which cascades a +2 `$t`-ring shift through cases 1-2) + 3 stack rows on `a2` (`0x44` vs `0x48`).",
   "by": "manual-694058ab73aa4305",
@@ -46905,12 +47435,29 @@
   "score_after": 130
  },
  {
+  "function": "segmentsIntersectXZ",
+  "text": "Candidate b4d3eff015885a83085b is already readable with the right names. polish_function and make_readable both fail with 'compiler context changed ... configuration' on every try. Retry later, or polish with the comment only.",
+  "by": "claude-haiku-293",
+  "created_at": 1798604193.822984,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
   "function": "emitSpriteRenderState",
   "text": "gt64-he-901 clean check at 120 (45/45 exact insns, 0 regalloc diffs, only 2 reordered pairs: ori $t7,0x8000 vs move $v1,$v0 and move $v1,$v0 vs andi $t0,$a2,1 / beqz 0x0a vs 0x0b). Ruled out 13 additional variants beyond gt64-he-716: p1_one_line (120, 7->6 rendered positions), reuse_next_in_if2 (135), p2_split (140), p1_w1_one_line (145), p1_w1_before_w0 (155), p2_w1_before_w0 (180), macro_w1_first (200), both_w1_first (215), p1_emit/p1_p2_emit (225), p3_one_line_assign (370), if_else_cursor (390), p1_w1_if_cursor (425). Confirmed IDO 5.3 scheduler tie.",
   "by": "manual-a56809fe603f4954",
   "created_at": 1798604229.310714,
   "score_before": 120,
   "score_after": 120
+ },
+ {
+  "function": "func_800211D0",
+  "text": "gt64-he-903: Clean check at 135 (78/78 exact insns, pure 27-row $v0/$v1 swap). Ruled out 9 additional variants: y_float_lits/cur_lt_1/next_amp/rec_flags_u16/O3/ido71_O2 (all 135), event_type_u16 (335), rec_before_state_assign (355), cur_gt_0 (825).",
+  "by": "manual-b8f3af4233664cb4",
+  "created_at": 1798604261.057416,
+  "score_before": 135,
+  "score_after": 135
  },
  {
   "function": "updateObjectQuad",
@@ -47191,6 +47738,14 @@
   "score_after": 130
  },
  {
+  "function": "loadEventRecordData",
+  "text": "gt64-he-936: Clean check at 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2; no save). Swept 19 fresh variants: h03_row11_struct, h04_idx_u32_param, h07_v2_func_scope, h08_v2_u32, h09_v2_s32, h10_src_idx_l2, h13_unsized_fd80, h14_l2_comma_init, h16_n_func_scope_4_11, h19_decl_j_i (all 45 tie); h01_row_before_l2, h02_row_top, h17_k_idx_top (210); h06_idx_u16_param (340); h05_idx_s16_param (640); h11_l2_goto_with_n, h15_l2_i_first_ptr, h18_l2_dowhile_4 (675); h12_l2_s16p_n4 (990).",
+  "by": "manual-36ce29145efb48c3",
+  "created_at": 1798606164.548887,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
   "function": "steerEventTimerCarToWaypoint",
   "text": "MATCHED 0 (447/447 byte-identical, rev 0876c7ab2e0fdf23b1a3, case_id 395136992669)! Decisive clean C fix: dx = pt->x; dz = pt->z; dx -= gEventTimer->x; dz -= gEventTimer->z; ang = atan2Degrees(dx, dz); (put pt->z in $f14/$f15 instead of $f2/$f3).",
   "by": "manual-332ceeb73f424ed4",
@@ -47214,6 +47769,14 @@
   "created_at": 1798606306.948489,
   "score_before": 30,
   "score_after": 30
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "gt64-he-940: Tested -Wo,-loopunroll,0 (both -O2 and -O3) with best.c and pure indexed for loops (no save). All strongly regress vs baseline 45: best_o2_lu0/o3_lu0=1905, best_no_n_o2_lu0/o3_lu0=2745, pure_for_o2_lu0/o3_lu0=4955, pure_for_ptr_o2_lu0=4965.",
+  "by": "manual-4295853d4ecd4d0e",
+  "created_at": 1798606354.111363,
+  "score_before": 45,
+  "score_after": 45
  },
  {
   "function": "func_801B6CFC",
@@ -47411,6 +47974,14 @@
   "score_after": 45
  },
  {
+  "function": "recordSplitTime",
+  "text": "gt64-he-965: Clean check at 20 (4 pure regalloc rows: 3-cycle $t8/$t7/$a2 vs $t7/$a2/$t8 on low/quotient/quotient-low; no save). Swept 14 fresh variants: r01_lu0 (-Wo,-loopunroll,0), r02_arg0_u32, r05_timer_struct, r09_mask_local, r10_2d_with_mask, r11_c_before_d, r13_low_before_d, r14_union_s32_byte (all 20 tie); r07_quot_subeq_low 70, r08_inline_quot_low_expr 195, r12_low_from_p 235, r04_arg0_u16 670, r03_arg0_s16 775, r06_no_d_local 1280.",
+  "by": "manual-26985a2d33464b16",
+  "created_at": 1798607572.292293,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
   "function": "func_8002E574",
   "text": "gt64-neon-129: Clean passes.py diagnosis at 3357 (no better score found, nothing saved). Identified the exact 12B sitting above sp60(0x58)/sp5C(0x54): cfe allocates local -328 at 0x60..0x67 (8B f64 ternary temp, 24 uses, after 4B pad at 0x68 below c@0x6c) and local -332 at 0x5c (4B f32 ternary temp, 30 uses), pushing uopt spills sp60/sp5C to 0x58/0x54. Also tested all 8 joint combinations of the 5 remaining non-regalloc fixes (spF0_0=0.0f, dropping f=FLD at L209/L266, 0x3CC=0.0f, spC8=0.0f, f==0.0f): all flip $f20/$f21=0.0 vs $f18=0.0f (7232..24137) because spC8=0.0 is needed to keep double 0.0 in $f20/$f21. Also ruled out sp60/sp5C at bottom of decls (3357), absSp150 if/else (3357), 0.5*diff (3367), maxSp150 commute (3357), and 80.0f (3877).",
   "by": "manual-05037ddd4f1d439f",
@@ -47457,6 +48028,14 @@
   "created_at": 1798607897.962331,
   "score_before": 50,
   "score_after": 50
+ },
+ {
+  "function": "updateEventTimerVisibility",
+  "text": "gt64-he-972: Clean check at 30 (46/52 byte-identical, 6 pure regalloc rows on $t0/$t1/$t2 cycle for D_80162CE4[index] == gEventTimer->selection; no save). Ruled out 14 fresh variants (a1..a14): -Wo,-loopunroll,0 O2/O3 (30), index_sub_1_two_stmts (105), gEventLabelBlink_s16 (230), and 10 30-ties (sep_extern_order1, index_s32_cast, y_f64_cast_base, sel_u32_cast, tbl_s32_cast, index_neg1_plus, blink_ne_0, state_eq_1_flip, index_arr_commute, d_80162ce4_const).",
+  "by": "manual-157cb2b88a4145f5",
+  "created_at": 1798607899.204176,
+  "score_before": 30,
+  "score_after": 30
  },
  {
   "function": "func_801B4164",
@@ -47555,6 +48134,14 @@
   "score_after": 20
  },
  {
+  "function": "func_800211D0",
+  "text": "gt64-he-990: Clean check on func_800211D0 (135, 78/78 exact insns, ONLY 27 pure $v0<->$v1 regalloc rows: TARGET state=$v1/record=$v0/&eventTimerRecords[index]=$v1 vs YOURS $v0/$v1/$v0). Ruled out 15 fresh variants beyond he-903's 9 and 33fe9be68e3b4747's 28: no_unroll (-Wo,-loopunroll,0), idx_eq0_not, cur_blk_s32, cur_blk_s16, rec_row_ptr_blk, rec_row_ptr_arith, rec_cur_as_s16_cast, rec_cur_as_u8_cast, state_child_u16_idx_cast, records_const_extern, state_record_void_ptr (all 135 tie); rec_third_second_first (155); idx_eq0_eq1 (335); rec_flags_before_third (390); cur_blk_u16 (1630).",
+  "by": "manual-cf4c4f26219f41e9",
+  "created_at": 1798608568.476736,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
   "function": "func_8000EF54",
   "text": "gt64-he-985: Saved clean 440 -> 425 (-15 pts, 96.9% match, exact 139/139 insns, exact -0x18 frame, 0 opcode/operand/stack/extra/missing diffs, regalloc 36 -> 21, rev d73755106ac7e58f00be, attempt 395137004899). Decisive C89 promotion edit: if ((span >= limit) != 0) \u2014 fixes blez $v1,0xec, sll $t9,$v1,2, and sh $t9,0xb6($v0) to exact! Note: q06_span_gt_0_ne0 scored 390 but introduced slt+beqz vs blez (not saved). Also swept 30 other variants (all >=425): z02_lt_eq0/z03/z04/z06/z07/z09/z10/z11/z12/z14/z15/z16 all 425 tie; q01/q02/q04/q05/q08/q09/q11/q12/q14/q15/q16 440; q03 480; z13 535; q13 565; q10 710; z05 775; z08 795; z01 800. Remaining diff: row 44 sll $t7,$t8,2 hoisted vs row 52 sll $t8,$t8,2 delay slot, and +3 $t-ring shift at row 94 (sll $t3 vs $t0).",
   "by": "manual-e4a6bf1722c042a9",
@@ -47617,6 +48204,14 @@
   "text": "gt64-he-999: Clean check at 45 (13/13 exact insns, 9 pure regalloc rows: target &gEventTimer=$v1/p=$v0 vs ours &gEventTimer=$a0/p=$v1; no save). Swept 8 fresh variants (all 45 tie): p01_lu0 (-Wo,-loopunroll,0), p02_blk_ret_before_cb, p03_blk_cb_after_ret_calc, p04_g_void_ptr, p05_p_u16_cast_stores, p06_blk_clear_pair, p07_g_as_fnptr_ptr, p08_g_struct_fn_only.",
   "by": "manual-31718e27ad1e47d4",
   "created_at": 1798608998.486282,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "gt64-he-1000: Clean check on loadEventRecordData (45, 77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2: TARGET end2=$a1/idx=$a2/p2=$a3 vs YOURS $a2/$a3/$a1). Ruled out 17 fresh variants beyond he-936/he-940/he-879: l2_n_gt_i, l2_preinc, l2_pluseq1, l2_src_cast_u8, l2_fd80_struct, l2_fd80_u16, l2_fd80_2d, l3_rank_addr00, l4_row_ptr_blk, l2_v2_blk_cast_s16 (all 45 tie); l4_ne0 (105); l3_ne0 (140); l2_n_and_v2_decl_order (145); l1_ne0/l2_ne0 (155); l2_i_blk_s32 (350); l2_n_u32 (785).",
+  "by": "manual-64c6d014625f4db6",
+  "created_at": 1798609053.513417,
   "score_before": 45,
   "score_after": 45
  },
@@ -47792,6 +48387,14 @@
   "score_after": 60
  },
  {
+  "function": "func_800211D0",
+  "text": "gt64-he-1028: Full 18-point compiler flag matrix on func_800211D0 (stays at 135, 78/78 exact insns, 27 pure $v0<->$v1 rows). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000, -Wo,-loopunroll,0), ido-5.3-tables4 -O2/-O3 -mips1, and ido-7.1 -O2/-O3 -mips1 all tie 135; -O2 -mips1 -g3 = 950; -O2/-O3 -mips2 = 1790; -O2 -mips2 -g3 = 1970; without -non_shared = 3070; -O1 -mips1 = 11050; -O1 -mips2 = 11850.",
+  "by": "manual-b46487e09ac24c87",
+  "created_at": 1798631973.312661,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
   "function": "func_8001FC68",
   "text": "gt64-he-1031: Full 18-point compiler flag matrix on func_8001FC68 (stays at 40, 107/115 byte-exact, exact -0x28 frame). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000, -Wo,-loopunroll,0) and ido-5.3-tables4 -O2/-O3 -mips1 all tie 40; ido-7.1 -O2/-O3 -mips1 = 225; -O2 -mips1 -g3 = 800; -O2/-O3 -mips2 = 4725; ido-7.1 -O2 -mips2 = 5265; -O2 -mips2 -g3 = 5520; without -non_shared = 7812; -O1 -mips1 = 12116; -O1 -mips2 = 13142.",
   "by": "manual-a01bc22e3da84ab1",
@@ -47841,6 +48444,14 @@
   "score_after": 20
  },
  {
+  "function": "recordSplitTime",
+  "text": "gt64-he-1035: Full 18-point compiler flag matrix on best.c (no save, none beat 20): ido-5.3 O2/O3 mips1 (and -g3, -Wo,-loopunroll,0, -Wo,-Olimit,2000), ido-5.3-tables4 (O2/-g3), and ido-7.1 (O2/-g3)=20; -G 8=1345; -shared=1740; -mips2 (O2/O3, +/- -g3)=1835.",
+  "by": "manual-9a5c3ebe95fb49ad",
+  "created_at": 1798632318.739117,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
   "function": "func_801B34B8",
   "text": "gt64-he-1038: Full 18-point compiler flag matrix on func_801B34B8 (stays at 25, 47/52 byte-identical). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000, -Wo,-loopunroll,0), ido-5.3-tables4 -O2/-O3 -mips1, and ido-7.1 -O2/-O3 -mips1 all tie 25; -O2/-O3 -mips2 = 585; -O2 -mips1 -g3 = 705; -O2 -mips2 -g3 = 1630; without -non_shared = 4005; -O1 -mips2 = 4251; -O1 -mips1 = 4527.",
   "by": "manual-18265827449e4042",
@@ -47872,6 +48483,14 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:1f8b3e9bdb07923acc33f2c6f39669a0e6d6c7985d58d5602d2b13e53c011d07:23af312fc818d571ae76fe3405e51b6efad2aeca8fa57b09386dc4f6b4ed7f7c"
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "gt64-he-1045: Full 18-point compiler flag matrix on loadEventRecordData (stays at 45, 77/86 byte-identical). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000), ido-5.3-tables4 -O2/-O3 -mips1, and ido-7.1 -O2/-O3 -mips1 all tie 45; -O2/-O3 -mips2 = 625; -O2 -mips1 -g3 = 1755; -O2 -mips1 -Wo,-loopunroll,0 = 1905; -O2 -mips2 -g3 = 2360; without -non_shared = 5205; -O1 -mips2 = 16875; -O1 -mips1 = 18535.",
+  "by": "manual-e0ea4bf4562c4ad2",
+  "created_at": 1798632746.389993,
+  "score_before": 45,
+  "score_after": 45
  },
  {
   "function": "func_801B57EC",
@@ -48019,6 +48638,14 @@
   "score_after": 45
  },
  {
+  "function": "updateEventTimerVisibility",
+  "text": "gt64-he-1061: Full 18-point compiler flag matrix on updateEventTimerVisibility (stays at 30, 46/52 byte-identical). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000, -Wo,-loopunroll,0), ido-5.3-tables4 -O2/-O3 -mips1, and ido-7.1 -O2/-O3 -mips1 all tie 30; -O2 -mips1 -g3 = 860; -O2/-O3 -mips2 = 2110; -O1 -mips1 = 2147; -O2 -mips2 -g3 = 2485; -O1 -mips2 = 2847; without -non_shared = 3391.",
+  "by": "manual-7cbc3460e76f4d7f",
+  "created_at": 1798633793.06333,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
   "function": "func_8002C7B4",
   "text": "gt64-neon-158: Confirmed leaf-uopt floor at 485 (no save). passes.py uopt confirms idx = arg0 is #1 in first-appearance order -> $v0 (blocking $v0 from sp4/tbl), whereas dropping idx (t3_tbl_arg0=565, t1_clean_arg0=1500) loses move $a1,$a0 and leaves sp4 in memory with ugen $t temps rather than $v0. Also ruled out: ternary case 2/3/8 (k1_tern_arg0=1500, k2_tern_idx=980), sp4=NULL init (2475), ev=gEventType before idx (550), sp4=tbl after switch (1000), 1-field struct sp4 (485).",
   "by": "manual-2deb1c749e434248",
@@ -48116,631 +48743,92 @@
   "score_after": 25
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "Profile probe: this saved C scores 7758 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 14317 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950113.7591732,
-  "score_before": 14317,
-  "score_after": 7758,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+  "function": "func_80042CCC",
+  "text": "gt64-he-1075: Clean check at 480 (222/222 exact insns, exact -0x50 frame, 0 opcode/stack/operand/order/extra/missing, 96 pure regalloc rows; no save). Tested 56 cast-precedence, <</*, u16/s16, FP, and bitfield variants, all >= 480: slot_sizeof_no_cast/slot_cast_s32_mul/slot_cast_prod/slot_0x1c/slot_0x60_paren_out/slot_array_idx/gSfxVoices_struct_arr, b5_u8_only/b5_u32_no_u8/b5_no_cast, dval_cast_f64/dval_param_assign_in_if, i_u16_step_cmp/i_u8_cmp_cast/i_loop_s32_cast/i_loop_u16_cast, note_u8_cast_out/note_u16_local, step_cast_s32_then_s16, b0_u16_not_u32, if_b0_eq_0 (all 480 tie); note_s32_local (484); slot_shift_0x1c (650); gSfxVoices_shift_slot (655); freq_s16_no_cast/freq_s16_paren_key (670); b0_bitfield_s32/b2_bitfield_s32 (680); slot_u16_param (770); step_u16_cast_in_scaled (775); i_u16_cmp_cast/b1_bitfield_s32/b5_bitfield_s32 (870); scaled_div_reorder (925); slot_s32_param (980); current_dval_cast (1000); step_s16_cast_in_fstep (1005); step_fstep_in_scaled (1045); b3_bitfield_s32 (1070); scaled_f32_cast_dval (1080); scaled_div_first (1085); freq_s16_step_minus_key/freq_s16_step_minus_s16key (1180); i_s16_cmp_cast (1200); step_f32_in_scaled (1250); freq_base_f32_add (1365); step_from_state_step (1470); freq_f32_mul_cast (1545); b5_fstep_cast_inside (1670); b5_f64_mul (1685); scaled_sub_cast_f32 (1885); entries_ptr_u32_mul/entries_ptr_shift (2070); freq_s16_cast_f64_diff (2465); b5_s32_cast (3900); step_cast_u16_then_s16 (4175).",
+  "by": "manual-3174cb6e2fd446fb",
+  "created_at": 1798640384.600205,
+  "score_before": 480,
+  "score_after": 480
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "Tried a plain f64 rewrite (cross-product denominator, offset vars, t/u quotients, combined range test). Scored 13667 at project flags (-mips2). Under -O2 -mips1 via compiler_experiments on revision 5f107f6cc162e2f2230f it scores 7407 (ido-7.1 and ido-5.3 agree), so the target is -mips1. Target frame is -0xd0 with about 18 double spills; candidate frame is -0x38, so spill/temporary structure is the main gap. Next step (untested): under -O2 -mips1, try the m2c draft's structure (products stored to named temporaries, t and u computed in separate statements) via compiler_experiments patches and compare frame size first.",
-  "by": "claude-haiku-179",
-  "created_at": 1798053649.574347,
-  "score_before": 14317,
-  "score_after": 13667,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+  "function": "func_800305D4",
+  "text": "gt64-he-1076: Clean check at 1425 (98.0% match, exact -0x110 frame, 0 opcode/stack diffs, 726 insns; no save). Swept 20 fresh cast-precedence / 0.0f<->0.0 / s16<->u16 variants: c01_lu0, c02_sin_cast_neg_f64, c03_sin_cast_neg_arg0_f32ptr, c09_store_no_s32_cast, c10_calc_no_s32_cast, c11_d92590_s16_idx (all 1425 tie); c04_sin_cast_3rd_arg_proto 1525, c17/c18 1825, c12..c15 1862..1870, c06 1875, c19 2060, c05 2185, c07/c08 2635, c16 2940, c20 4065.",
+  "by": "manual-ea1713ec17e345e5",
+  "created_at": 1798640488.466397,
+  "score_before": 1425,
+  "score_after": 1425
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "Profile probe: this saved C scores 7407 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 13667 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127532.095674,
-  "score_before": 13667,
-  "score_after": 7407,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+  "function": "func_8001DB58",
+  "text": "gt64-he-1077: Clean check at 275 (732/787 byte-identical, 99.6%, exact -0x158 frame, 0 stack/opcode/operand/order diffs; no save). 33 while/cast/decl/indexing/flag variants ruled out (all 275, 334, 415-8957). Flags: ido-5.3 O2 mips1, lu0, tables4=275; ido-7.1=1585; -g3=2160; -O3=5052. Confirmed `lhu $t6/$t7` -> `addiu $t5,-1` vs `$t7/$t5` -> `$t7,-1` ring shift starts at the very top `while` loop.",
+  "by": "manual-6124a2be87be4b0c",
+  "created_at": 1798640573.355622,
+  "score_before": 275,
+  "score_after": 275
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "Profile probe: the attempt kept under another profile scores 6347 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 13667 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288529.139306,
-  "score_before": 13667,
-  "score_after": 6347,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+  "function": "func_8003FD5C",
+  "text": "gt64-neon-164: Confirmed ugen pre-lb $t-ring lock at 40 (no save). Ruled out 12 fresh probes beyond neon-82/he-980/he-949/he-893: for (slot=0;slot<4;slot++) without -loopunroll,0 (t1_for4=4255, t2_for4_s32=4115 \u2014 IDO 5.3 -O2 does not unroll it), 0 != (x >= 0) (40), plain >= 0 without != 0 (550), nested if (40), (x >= 0) == 1 (3185), and pre-lb phase shifts + plain check 3: (active6B != 0) == 0 (105, 0 regalloc diffs across all 331 insns, only 1 extra sltu $t8,$zero,$t7), (active6B > 0) == 0 (105), !(active6B != 0) (550), (active6B != 0) != 1 (500), flags != 0 (550/610).",
+  "by": "manual-05e8e67cb7084fb7",
+  "created_at": 1798640622.26489,
+  "score_before": 40,
+  "score_after": 40
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "Saved 5967 to 3570 by reconstructing target full-f64 point x/z differences, two determinant products, both quotient computations and all four 0..1 comparisons; previous draft used partial f32 stack bit patterns and omitted comparisons. Void* parameters preserve caller declaration. Target 120 vs candidate 111 instructions; remaining FP register/local-home/control-flow differences. IDO 5.3 -O2 -mips1 profile unchanged.",
-  "by": "manual-1c97d1bacf1a436d",
-  "created_at": 1798350163.346309,
-  "score_before": 5967,
-  "score_after": 3570,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+  "function": "func_80001280",
+  "text": "gt64-he-1078: Clean check at 15 (168/171 byte-identical, exact -0x30 frame, only 3 rows left: [18] lui $v1, [20] lhu $v1, [23] srav $t1, $v1, $t9 vs $v0 on flags = gEventTimerStateFlags; no save). Tested 64+ compiling variants and 4 flag spot-checks, all >= 15: ties at 15 include extern_s16_flags, flags_cast_u16/s32/u32, flags_cast_u16/s32_in_if, flags_eq_0, flags_1_and, flags_shift_u16_mask, flags_declared_in_block, flags_neg_if_continue, flags_local_before_while, flags_decl_after_start/same_line, flags_s32_assign_in_cond, flags_ptr_deref/or_0/plus_0/bitfield_cast/arr_extern/u16_macro, flags_shift_s32_outer, flags_shift_u32_key_local, flags_s32_key_mask_cast, flags_and_cast_u16_after, flags_node_next_first, flags_pad_swap, flags_key_unsigned_cmp, flags_gt_0_flip, flags_double_assign, flags_s32_temp_cast_b, flags_node_key_in_u16_cast, flags_loop2_cond_flip, flags_range_cond_flip, flags_b_cast_s16_flags, and flags -Wo,-loopunroll,0 / -Wo,-Olimit,2000 / -O3 / ido-5.3-tables4. Notable regressions: flags_decl_top/flags_decl_top_and_order (17), flags_inline_no_local/flags_u16_temp_ptr (160), flags_cast_u32_in_if (210), flags_shift_then_mask_s32/flags_lt_1 (215), flags_tmp_before_flags/flags_tmp_s32_before_flags (245), flags_shift_tmp_local (255), flags_and_ffff/flags_ne_1 (315), flags_shift_u16_cast (320), flags_volatile/flags_is_u16_rhs_expr (405), flags_i_loop_neq (515), flags_s16 (610), flags_before_if_1_lsh (695), flags_local_u16_temp_result (830), flags_shift_before_flags (835), flags_shift_u16_local (845), init_swap_head_d800 (965), flags_is_s16_in_if (1050), flags_s32 (1215), flags_u32 (1410), flags_in_do_while (4377).",
+  "by": "manual-48d5ed2980cd4590",
+  "created_at": 1798640635.225242,
+  "score_before": 15,
+  "score_after": 15
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "Active IDO 5.3 -O2 -mips1 3570 unchanged. Moving first lower bound ahead of second division at source level ties exactly: the scheduler already performs native c.le.d before second div.d. Fully staged directed X/Z differences, determinant products and ordered f64 bounds score 5584, explicit tail on that rewritten source 5229, and explicit zero/one bound flags 5954. Preserve native comparison of individual determinant products before either ratio, then 0<=t, t<=1, 0<=u, u<=1 with all four comparisons. Untested isolated integer-tail controls on saved source are a branch returning 1/0 from the combined integer flags or a zero-initialized pending return set to 1 only on successful flags. Actual 3570 tail is final AND into v0 then SLTU and move; native ANDs into t2 and branches before setting v0. No profile or source change.",
-  "by": "manual-06b831b341a645bf",
-  "created_at": 1798357202.714119,
-  "score_before": 3570,
-  "score_after": 3570
+  "function": "func_801B6CFC",
+  "text": "gt64-he-1082: Clean check at 960 (0 opcode/operand/stack diffs, 5 loops; no save). Tested 37 cast-precedence, <</*, and u16/s16 type variants, all >= 960 (consistent with gt64-neon-160's uopt priority proof): ties at 960 include n_4_u16/n_4_s16/n_11_s16, v_u32/v_s32, sum_cast_u16_all/sum_cast_s16_all/sum_plus_cast_u16_v, dst_assign_cast_u8, loop4_ptr_mul_22/loop4_ptr_shift, loop1_cast_v/loop1_u8_v, loop5_u16_ptr_arith/loop6_u8_ptr_arith, tail_cast_u8_p, loop3_row_sum_cast/loop6_sum_cast/loop3_j_inc_separately, return_u16_cast/sum_init_u16_cast. Regressions: tail_cast_u16_add (965), n_11_u16 (1165), j_u16 (1175), j_s16 (1290), loop3_j_lt_8_cast (1330), arg1_u16 (1400), arg1_s16 (1490), sum_plus_cast_u8_v (1585), v_s16/v_u8 (1740), loop4_cast_arg1 (2060), sum_s16 (4100), i_u16 (5340), i_j_u16 (5345), i_s16 (5680), i_j_s16 (5940).",
+  "by": "manual-4e9dc3a8a80d4d91",
+  "created_at": 1798640879.009481,
+  "score_before": 960,
+  "score_after": 960
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "Ordinary four-point line intersection: saved 3570 historical to 3060, attempt 395136999964 under active IDO 5.3 O2 MIPS I; old source rechecks 3610 at O2. Replaced only final boolean return with `if (c1 & c2 & c3 & c4) return 1; return 0;`, retaining all four FP comparisons and original evaluation/order. Zero-initialized pending-result form scored 3327. Target 120 instructions vs candidate 114; residual FP loads, registers and scheduling. No profile change.",
-  "by": "manual-0278d8fa93e64ebd",
-  "created_at": 1798358397.712846,
-  "score_before": 3570,
-  "score_after": 3060,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+  "function": "func_8000C8F0",
+  "text": "gt64-he-1080: Clean check at 85 (107/107 exact insns, 99.2%, 17 pure regalloc rows; no save). Swept 40 C variants (v01..v20, w01..w20) + 5 IDO flag variants. Ties at 85: v02_nl_eq_char, v11_idx_s32, v12_idx_nocast, w01_shl5_paren, w12_swap_rem_cnt, w16_tex_arr32, w19_nonconst_font, -Wo,-loopunroll,0, -O3, -Wo,-Olimit,2000. Key regressions: stripping do{...}while(0) wrapper 215, (u16)character-font->firstChar 235, (s16)character-font->firstChar 235, u8 character 285, u16 textureIndex 280, (s16)(textureIndex<<5) 325, s32 width 540, u16 width 580, s16 count 905, u16 count 1570, for/while loops 875..2130, -g3 905.",
+  "by": "manual-6920bd1194774aa7",
+  "created_at": 1798640929.581708,
+  "score_before": 85,
+  "score_after": 85
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "gt64-he-587 (ido-5.3 -O3): improved saved best 3060 -> 3040 by swapping segments (a=arg2, b=arg3, c=arg0, d=arg1). Also verified exact target load order from rows [13]-[30]: c->x (4($a2)), d->x (4($a3)), a->z (0x14($a0)), b->z (0x14($a1)), sub.d (d->x - c->x), a->x (4($a0)), b->x (4($a1)), c->z (0x14($a2)), d->z (0x14($a3)). Note: writing dx/dz/bx/bz as separate f64 locals matched those exact load addresses but shrank frame from -0xd0 to -0x98 (5239); keep Point3 *a=arg0.. style that preserves -0xd0 frame and target lwc1 $f7, 0x40($sp) spills.",
-  "by": "manual-0855863cc52e407b",
-  "created_at": 1798588425.287104,
-  "score_before": 3060,
-  "score_after": 3040,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "gt64-he-646: Saved 3040 -> 2387 -> 2332 (-708 pts, 80.5% match, attempt 395137002514, rev 4863499ff440baa2f941). Exact -0xd0 frame; target 120 insns vs 114. Reordered locals to ax, cz, cx, az and diffs to dxA, dz, dx, dzA, plus p = dz * dxA; q = dx * dzA;. Exact target load order after prologue is: 4($a2)/($a2) [a->x], 4($a3)/($a3) [b->x], 0x14($a0)/0x10($a0) [c->z], 0x14($a1)/0x10($a1) [d->z], then sub.d b->x-a->x, then 4($a0), 4($a1), 0x14($a2), 0x14($a3). Remaining: ours loads 4($a0) before 0x14($a2) and misses 4x lwc1 $f7, 0x40($sp) reload of dxA. Ruled out: divisor=p-q (2669), swapping first/second (3060-3115), && (6262), removing c1..c4 (2334).",
-  "by": "manual-4f8e9eecf54949d6",
-  "created_at": 1798592512.796161,
-  "score_before": 3040,
-  "score_after": 2332,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "gt64-he-674: Held at 1767 (exact -0xd0 frame, first 31 insns exact; 29 regalloc, 7 missing, 6 operand, 3 extra, 2 reordered, 2 different, 2 stack). Verified exact statement order ax, dxA, cz, dz, p, cx, dx, az, dzA, q: swapping p/q operands all tie 1767, moving p/q after diffs regresses to 2322, c-first regresses to 2885. Remaining gap starts after sub.d dxA: ours computes sub.d dz early and spills ax to 0x80($sp) instead of target spilling dx to 0x40($sp) (4x lwc1 $f7, 0x40($sp)) and dzA to 0x48($sp).",
-  "by": "manual-5f174177f9a341d4",
-  "created_at": 1798593860.056865,
-  "score_before": 1767,
-  "score_after": 1767
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "gt64-he-685: Saved 1767 -> 1752 (-15 pts, 85.3% match, attempt 395137002919, rev d5e227f90d7b8e239f2d, exact -0xd0 frame). Inlined divisor = dx * dzA - dz * dxA; instead of q - p; (regalloc 29 -> 26, and bottom-half sub.d $f2, mul.d $f8, sub.d $f12, sub.d $f0, sub.d $f4, div.d $f14, mul.d $f6, mul.d $f10 now match target registers). Ruled out: writing cx,dx,az,dzA,p block before ax,dxA,cz,dz,q (2885), swapping p/q blocks (3105), inline_if_eq (5992), div_inline_no_pq_var (2601), no_div_var_inline (5337), cand_bx_ax (2272), cand_if_ne (2272). Remaining gap: target spills dx (d->x-c->x) to 0x40($sp) (4x lwc1 $f7, 0x40($sp)) and dzA (b->z-a->z) to 0x48($sp) instead of ax to 0x80($sp).",
-  "by": "manual-4259283f994647d3",
-  "created_at": 1798594405.295382,
-  "score_before": 1767,
-  "score_after": 1752,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "gt64-he-697: Held at 1752 (rev d5e227f90d7b8e239f2d, exact -0xd0 frame, 85.3% match, 120 vs 115 insns). Ruled out: (1) logical `&&` instead of `c1 & c2 & c3 & c4` (5617, frame -0xc0, 106 insns \u2014 bitwise `&` is definitely real); (2) declaring `cx, dx, az, dzA, q` before `ax, dxA, cz, dz, p` (1752, shifted ax spill 0x80 -> 0xa8); (3) swapping `first` and `second` (1782, swaps div.d $f14/$f16).",
-  "by": "manual-043e3335d8ab470d",
-  "created_at": 1798594795.566363,
-  "score_before": 1752,
-  "score_after": 1752,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "Clean check at 1752 (exact -0xd0 frame, 85.3% match, 120 vs 115 insns). Swept 12 variants: orig_p_q_swap, swap_pq_mul, swap_both_mul_div, c1_4_as_regs, zero_f_1_f, reg_dx_dzA all 1752; swap_args_0_2/swap_args_0_2_div 1762, swap_pq_cmp 1982, no_pq_locals 2601, nat_q_first 2880, nat_c_b_inline 5990. Remaining gap: target spills dx to 0x40($sp) (4x lwc1 $f7,0x40($sp)) and dzA to 0x48($sp) instead of ax to 0x80($sp).",
-  "by": "manual-11ff48a68aca48bf",
-  "created_at": 1798598861.522473,
-  "score_before": 1752,
-  "score_after": 1752
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Clean check across 12 variants at 1752 (exact -0xd0 frame); no improvement.",
-  "by": "manual-11ff48a68aca48bf",
-  "created_at": 1798598862.840011,
-  "score_before": 1752,
-  "score_after": 1752
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "MATCHED 1752 -> 1599 -> 87 -> 47 -> 45 -> 0 (120/120 byte-identical, exact -0xd0 frame, zero scaffolding, rev 54a30b1a44ee8e32313d, report_repair #395136992665).",
-  "by": "manual-6375c9f31c814dc1",
-  "created_at": 1798603984.006542,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "Candidate b4d3eff015885a83085b is already readable with the right names. polish_function and make_readable both fail with 'compiler context changed ... configuration' on every try. Retry later, or polish with the comment only.",
-  "by": "claude-haiku-293",
-  "created_at": 1798604193.822984,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
-  "function": "loadEventRecordData",
-  "text": "HUGE drop 12935 -> 845 (-12,090 pts, 93.4% match, pure clean M2C-free C)! Only 1 extra insn (lui $v0, %hi(D_8015FD84+4) vs addiu $a1, $a3, 8 in loop 2) + regalloc/5 operand/2 reorder.",
-  "by": "manual-0345a2083bb947fc",
-  "created_at": 1798571293.975538,
-  "score_before": 12935,
-  "score_after": 845,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
- },
- {
-  "function": "loadEventRecordData",
-  "text": "Clean zero-scaffolding drop 380 -> 60 (74/86 insns byte-identical, 0 opcode/operand/stack/reordered/missing/extra diffs \u2014 ALL of Loops 3, 4, 5, 6, 7 plus entry move $a2,$a1 and Loop 2 lui $t6,0x8016 are 100% exact). Decisive wins: (1) Loop 1 for (p = gEventSlotIds; p < gEventSlotIds + 8; p++) with per-loop u8 v1 = *src++ (puts end in $a1 and moves move $a2,$a1 to row 0); (2) Loop 2 explicit goto backedge with u8 v2 = *src++ (puts lui $t6,0x8016 in $t6, snapping all downstream $t7..$t5 temps in Loops 3-7 into exact match); (3) Loop 3 same-line i = 0; j = 0; p = (u8 *)rankHistory; (fixes $v0/$v1/$a1 and addiu $a1,-0x338 scheduling); (4) Loop 5 per-loop u8 v5 = *src++ (100% exact). Only 12 regalloc rows remain: Loop 1 $v0/$v1 swap (p vs v1, 6 rows) and Loop 2 p=$v0/end=$v1/v2=$a1 vs target p=$a3/end=$a1/v2=$v0 (6 rows).",
-  "by": "manual-1729f30ecb90475b",
-  "created_at": 1798589283.902707,
-  "score_before": 380,
-  "score_after": 60,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
- },
- {
-  "function": "loadEventRecordData",
-  "text": "Saved clean 60 -> 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/missing/extra diffs, ZERO scaffolding). Decisive edits: (1) Loop 1 i = 0; loop1: { u8 v1 = *src++; gEventSlotIds[i] = v1; } i++; if (i < 8) goto loop1; makes ALL of Loop 1 100% byte-identical ($v0=v1, $v1=p1, $a1=end1); (2) Loop 2 s32 n = 4; for (i = 0; i < n; i++) { u8 v2 = *src++; D_8015FD80[i] = v2; } fixes v2 -> $v0 exact. Only 9 pure regalloc rows remain \u2014 a 3-way ($a1,$a2,$a3) rotation between Loop 2 p2 ($a1 vs target $a3), Loop 2 end2 ($a2 vs target $a1), and idx ($a3 vs target $a2). uopt diagnosis (leaf function, first-appearance order): end1 is constant gEventSlotIds+8 so it colors last (#18), n=4 takes $v1 (#5), v2 takes $v0 (#6), p2 takes $a1 (#7), cg1(n)=end2 takes $a2 (#8), pushing idx (#12) to $a3. Need end2 ($a1) and idx ($a2) to color before p2 ($a3) without changing Loop 1s lui/addiu -0x7798.",
-  "by": "manual-e37a2b09b1334484",
-  "created_at": 1798592348.932176,
-  "score_before": 60,
-  "score_after": 45,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
- },
- {
-  "function": "loadEventRecordData",
-  "text": "gt64-he-879: Clean check at 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2; no save). Swept 22 variants: e8_n_s16/e12_while_n/e13_dowhile_n/e14_u16_tables/g1_shared_n_func/g4_idx_u32/g5_i_before_n4/g8_n_const_4 (all 45 tie); e7_no_v2 (145); g7_local_k_idx (210); g3_idx_u16 (340); g6_shared_n_8_4_11 (410); e9_n_u16 (505); g2_idx_s16 (640); e1_no_n/e5_goto_n (675); e4_end_before_p (690); e6_goto_p (790); e10_p2_func_scope (845); e2_ptr_for/e3_ptr_end/e11_end_idx_arr (980).",
-  "by": "manual-4a9ebbeaf9574d36",
-  "created_at": 1798603093.860541,
-  "score_before": 45,
-  "score_after": 45
- },
- {
-  "function": "loadEventRecordData",
-  "text": "gt64-he-936: Clean check at 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2; no save). Swept 19 fresh variants: h03_row11_struct, h04_idx_u32_param, h07_v2_func_scope, h08_v2_u32, h09_v2_s32, h10_src_idx_l2, h13_unsized_fd80, h14_l2_comma_init, h16_n_func_scope_4_11, h19_decl_j_i (all 45 tie); h01_row_before_l2, h02_row_top, h17_k_idx_top (210); h06_idx_u16_param (340); h05_idx_s16_param (640); h11_l2_goto_with_n, h15_l2_i_first_ptr, h18_l2_dowhile_4 (675); h12_l2_s16p_n4 (990).",
-  "by": "manual-36ce29145efb48c3",
-  "created_at": 1798606164.548887,
-  "score_before": 45,
-  "score_after": 45
- },
- {
-  "function": "loadEventRecordData",
-  "text": "gt64-he-940: Tested -Wo,-loopunroll,0 (both -O2 and -O3) with best.c and pure indexed for loops (no save). All strongly regress vs baseline 45: best_o2_lu0/o3_lu0=1905, best_no_n_o2_lu0/o3_lu0=2745, pure_for_o2_lu0/o3_lu0=4955, pure_for_ptr_o2_lu0=4965.",
-  "by": "manual-4295853d4ecd4d0e",
-  "created_at": 1798606354.111363,
-  "score_before": 45,
-  "score_after": 45
- },
- {
-  "function": "loadEventRecordData",
-  "text": "gt64-he-1000: Clean check on loadEventRecordData (45, 77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2: TARGET end2=$a1/idx=$a2/p2=$a3 vs YOURS $a2/$a3/$a1). Ruled out 17 fresh variants beyond he-936/he-940/he-879: l2_n_gt_i, l2_preinc, l2_pluseq1, l2_src_cast_u8, l2_fd80_struct, l2_fd80_u16, l2_fd80_2d, l3_rank_addr00, l4_row_ptr_blk, l2_v2_blk_cast_s16 (all 45 tie); l4_ne0 (105); l3_ne0 (140); l2_n_and_v2_decl_order (145); l1_ne0/l2_ne0 (155); l2_i_blk_s32 (350); l2_n_u32 (785).",
-  "by": "manual-64c6d014625f4db6",
-  "created_at": 1798609053.513417,
-  "score_before": 45,
-  "score_after": 45
- },
- {
-  "function": "loadEventRecordData",
-  "text": "gt64-he-1045: Full 18-point compiler flag matrix on loadEventRecordData (stays at 45, 77/86 byte-identical). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000), ido-5.3-tables4 -O2/-O3 -mips1, and ido-7.1 -O2/-O3 -mips1 all tie 45; -O2/-O3 -mips2 = 625; -O2 -mips1 -g3 = 1755; -O2 -mips1 -Wo,-loopunroll,0 = 1905; -O2 -mips2 -g3 = 2360; without -non_shared = 5205; -O1 -mips2 = 16875; -O1 -mips1 = 18535.",
-  "by": "manual-e0ea4bf4562c4ad2",
-  "created_at": 1798632746.389993,
-  "score_before": 45,
-  "score_after": 45
- },
- {
-  "function": "recordSplitTime",
-  "text": "Profile probe: this saved C scores 4875 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 5845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950073.558092,
-  "score_before": 5845,
-  "score_after": 4875,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
- },
- {
-  "function": "recordSplitTime",
-  "text": "early return with local d per path; worse: d hoisted (5070), if/else (6220), double d in zero path (5265)\nbest 4485; divisor in a2 not a3; mask built before branch",
-  "by": "claude-haiku-179",
-  "created_at": 1798051709.809242,
-  "score_before": 5845,
-  "score_after": 4485,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
- },
- {
-  "function": "recordSplitTime",
-  "text": "Profile probe: this saved C scores 860 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127486.685486,
-  "score_before": 4485,
-  "score_after": 860,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
- },
- {
-  "function": "recordSplitTime",
-  "text": "Saved 860 -> 705 by stored_temp_reread: immediately read p[0] after storing masked division instead of a local; no intervening side effects. Remaining differences largely div-by-10 denominator register a3 target vs a2 candidate, scheduling and one missing instruction. proof hit 400 cap with 343 children unjudged.",
-  "by": "manual-bbdfc21d4f4844a8",
-  "created_at": 1798334152.111975,
-  "score_before": 860,
-  "score_after": 705,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
- },
- {
-  "function": "recordSplitTime",
-  "text": "Verified score 20 from 705 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. All 88 instructions present. Four register rows remain in the nonzero arm. The low word is t8 in target and t7 in candidate, quotient is t7 and a2, and delta is a2 and t8. Compare the and, mflo, subu, and and rows.\n\nThe improvement keeps the signed divides and word and byte stores. Convert the zero-arm signed quotient to unsigned before applying the unsigned 24-bit mask. For the nonzero arm, put the mask before the signed-byte load and the quotient in C after the byte load. Controls scored 550 before the unsigned zero-arm cast, 35 with the cast and previous order, and 20 with the cast and revised order. The union alone scored 705 and using a word byte temporary or changing block scopes did not close the residual allocation. A separate delta and writing to the masked local both tied at 20. Reusing the test input or quotient scored 70 and an inline division 195. No other optimization level improved the baseline. No inline assembly or register bindings.",
-  "by": "manual-ccd7b4587b2544fa",
-  "created_at": 1798337404.424087,
-  "score_before": 705,
-  "score_after": 20,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
- },
- {
-  "function": "recordSplitTime",
-  "text": "Changing the masked 24-bit low local from s32 to u32, with equivalent masked modular subtraction and same store order, scores 985 under IDO 5.3 O2 mips1 vs saved 20. No save.",
-  "by": "manual-26b7e143e320483a",
-  "created_at": 1798356404.442592,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "R106 active IDO 5.3 -O2 -mips1 fresh 20. Native initializer 80012100 clears parallel words at D_801601F8 and +0x120 until first cursor reaches D_80160318, proving adjacent 72-word primary/comparison banks. Declare extern PackedTime D_801601F8[2][72], use p=&D_801601F8[0][arg0], and replace p[72] with D_801601F8[1][arg0]; score remains 20, eliminates cross-subarray pointer arithmetic. Named two-bank struct equally 20, signed long divisor literal 20, separate comparison pointer 750, separate linked D_80160318[72] address 1430. Both divides and all word/byte stores retained. Sole named caller 800173EC only passes nonnegative result=progress*3+slot after mode checks, and D_8015FC34 is initialized from D_8015FC38 on this route; complete runtime upper bound remains unproved. No promotion, no profile change.",
-  "by": "manual-6790529265434029",
-  "created_at": 1798371873.302346,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "R152 bounded diagnostic, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 20 freshly repeated. Native 80012100 zeroes two complete 72-word banks, so the aggregate D_801601F8[2][72] is the actual storage and ties 20. Explicit unsigned modulo tag stores tie 20 too. Target reads tag as signed byte and stores the physical first byte (high-order byte on big endian), with negated tag or increment, signed division by 10 and low-24 elapsed subtraction; the signed tick quotient minus low24 is representable throughout. Early elapsed capture scores 50, with explicit tag arithmetic 1125. Remaining four rows in nonzero arm are and/mflo/subu/and register allocation. Sole caller 800173EC passes 3*current plus 0/1 or 3*oldCurrent plus 2, gated by nonnegative index. Its finish test bypasses the call when FC34 >= 0 and current >= FC34. With limit 0..24, first route reaches at most 70. Second route 80014524 writes current from next and increments next; eight constructor/reset entry points initialize current=-1 and next=current+1. If no halfword wrap/aliased mutation and the same nonnegative limit applies, post-call finish gate yields old <=22, so index <=68. Negative FC34, upper limit and indirect mutation closure are still open, so there is no unconditional consumer bound. No source or compiler profile saved.",
-  "by": "manual-db646596732047a3",
-  "created_at": 1798384268.470535,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "R190 active IDO 5.3 -O2 -mips1 reverified canonical and two-bank [2][72] reference at 20. Four token-identical physical layouts on bank-typed source (join low mask with tag load, join tag with signed divide, join divide with word store, or split final mask from subtraction) all emit instructions identical to both references. Native two divisions, four ordered word/byte stores on nonzero path and low-mask effects preserved. Caller upper bound remains open. No source or profile save.",
-  "by": "manual-2fbc9595d23d49f1",
-  "created_at": 1798386935.579829,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-2fbc9595d23d49f1",
-  "created_at": 1798386935.669425,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "R204 active IDO 5.3 -O2 -mips1 canonical and true [2][72] table reference score 20, same four GPR rows. Explicit unsigned final delta after signed quotient-low, then mask low 24 bits, scores 985. Signed subtraction range is safe for every signed tick and 24-bit low word. New mapped bound evidence: 13DC4 linked mode table places 17A04\u219217D5C/1845C\u2192173EC only in mode 1/submode 3, where FC34 copies FC38. 801A61B8 supplies 3/6/12/24 from audited option 0..3. Two mapped FC38=-1 writes trace to mode 4 (0313C\u2192034F8\u21920FA24) and mode 3 (05774\u2192058D4\u219210614), whose routes are distinct. 69-body direct-call closure of eight 17A04 callback handlers found only 14524 writing owner progress +0x150/+0x152. Constructors start at \u22121/0; successful 14524 returns old and assigns current=next before incrementing next. 173EC finish guard bypasses the table consumer at current >= FC34 and returns 1 so 17D5C/1845C leave the active handler. On mapped no-alias routes this bounds first index to <=70 and second to <=68 before nonnegative guard. Indirect writers/lifecycle alias closure remains limited. No canonical or profile change.",
-  "by": "manual-7f1270caeb2a4e55",
-  "created_at": 1798393953.208573,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "R279 active IDO 5.3 -O2 -mips1 typed two-bank reference and one actual s32 low24 mask local shared over both nonzero-arm ANDs each score 20, complete raw diff reports identical. Both already retain mask in native t0, with four unrelated input-low/quotient/delta allocation rows. Signed quotient-minus-low range provably representable, both divides and all ordered word/tag stores unchanged. Native 12100 initializes both 72-entry banks. Direct FC34 writes in mapped main all belong to 13DC4 and known normal caller path supports indices <=70/68; indirect mutation/lifecycle closure not established. No save or compiler profile change. Evidence /tmp/gt64-8001728C-r279.yfzCAs.",
-  "by": "manual-acf6ba79328a44f8",
-  "created_at": 1798523610.611756,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-64d8555197f84035",
-  "created_at": 1798573168.593893,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
- },
- {
-  "function": "recordSplitTime",
-  "text": "gt64-he-700: Held at 20 (4 pure regalloc rows: and $t8/$t7, mflo $t7/$a2, subu $a2/$t8, and $t9,$a2/$t8,$t0). Ruled out 22 variants: swap_c_low/inline_low/if_else/decl_low_quot_c/local_diff/neg_low_plus_quot/s32_mask_cast/arrow_not_idx0 (all 20), quot_before/between_low_c (35), local_d77 (85), inline_quotient/inline_both (195), swap_sb_p72 (350), c2_temp (355), u32 low/quot/sub (985), quot_in_if (1675), reuse_quot_in_p72 (2055).",
-  "by": "manual-4f039debe63f4512",
-  "created_at": 1798594922.106944,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "gt64-he-886 clean check at 20 (4 pure regalloc rows: 3-cycle $t8/$t7/$a2 vs $t7/$a2/$t8 on low, quotient, quotient-low). Ruled out 17 additional variants beyond gt64-he-700: reg_p/v/d/c/low/quot, c_s32, decl_quot_low, decl_all_rev (all 20); reuse_v_for_low/quot_minus_eq_low/quot_masked_sub (70); c_char (500); mask_u_both (535); mask_u_final/mask_u_low (985); p_plus_72 (1150). Confirmed IDO 5.3 regalloc tie.",
-  "by": "manual-53037ea83f234ccc",
-  "created_at": 1798603453.831163,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "gt64-he-965: Clean check at 20 (4 pure regalloc rows: 3-cycle $t8/$t7/$a2 vs $t7/$a2/$t8 on low/quotient/quotient-low; no save). Swept 14 fresh variants: r01_lu0 (-Wo,-loopunroll,0), r02_arg0_u32, r05_timer_struct, r09_mask_local, r10_2d_with_mask, r11_c_before_d, r13_low_before_d, r14_union_s32_byte (all 20 tie); r07_quot_subeq_low 70, r08_inline_quot_low_expr 195, r12_low_from_p 235, r04_arg0_u16 670, r03_arg0_s16 775, r06_no_d_local 1280.",
-  "by": "manual-26985a2d33464b16",
-  "created_at": 1798607572.292293,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "gt64-he-1035: Full 18-point compiler flag matrix on best.c (no save, none beat 20): ido-5.3 O2/O3 mips1 (and -g3, -Wo,-loopunroll,0, -Wo,-Olimit,2000), ido-5.3-tables4 (O2/-g3), and ido-7.1 (O2/-g3)=20; -G 8=1345; -shared=1740; -mips2 (O2/O3, +/- -g3)=1835.",
-  "by": "manual-9a5c3ebe95fb49ad",
-  "created_at": 1798632318.739117,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "Not matched. Saved best 3475 under the project default profile. The target is -mips1 (nops after loads, lwc1 pairs instead of ldc1). Under ido-5.3 and ido-7.1 with '-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712' the same source scores 1730 (diagnostic only). Replacing D_80162CE4[idx] with the m2c form *(s16*)((u8*)(((idx-1)*2)+0x80160000)+0x2CE4) scores 1585 under ido-5.3 -mips1 (trial 5d88fca3f7c82fa2953c, via compiler_experiments patch). Source used: extern void *D_800DB5D0, D_800DB5D4; f64 store to 0x40 from (f64)f32@0x124 - f64@temp_t7+0x40; the if-chain on D_800DB246 & 2 and s8 store at 0x83; func_8000DEA8(1, D_800DB5D0) then func_8000BFFC. Remaining diff is register allocation (target keeps temp_v0 in $v0, we use $v1; t6/t7 chain order) and the position of the D_800DB5D4 address load. Next step: under -mips1, swap temp_v0 and temp_t9 roles or reload D_800DB5D0 into a fresh variable before the second block, then compiler_experiments the patch.",
-  "by": "claude-haiku-178",
-  "created_at": 1798097181.00431,
-  "score_before": 3975,
-  "score_after": 3475,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "Profile probe: this saved C scores 1725 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127435.658643,
-  "score_before": 3465,
-  "score_after": 1725,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "Profile probe: this saved C scores 1870 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 3295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288416.114292,
-  "score_before": 3295,
-  "score_after": 1870,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "Profile probe: this saved C scores 805 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2395 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304607.77506,
-  "score_before": 2395,
-  "score_after": 805,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "Saved 805\u219230 by reconstructing target: grandchild y subtraction, then direct child index/state, indexed signed table, visible byte 0x83 and condition (state==1 || flag&2). Local s32 index=child->index-1 preserves target addiu. Remaining six register differences; swapping equality operands leaves score 30. Target layout supported by matched siblings; saved draft was materially wrong.",
-  "by": "manual-0c413cce3b7d4349",
-  "created_at": 1798336754.302253,
+  "function": "func_8002C7B4",
+  "text": "gt64-he-1081: Clean check at 485 (95/95 exact insns, jtbl_800AB2A8 exact, diff is idx in $a1 vs $v0 & sp4/tbl in $v0 vs $v1; no save). Ruled out 42 variants (v01..v23, c01..c15, f01..f04): confirmed `tbl` local (no_tbl=980), `>> 1` (div2=2030), `!= 0x1234` (==/ternary=705), `s32 t` (s16/u16=1470/1125), `s32 idx` (s16/u16=1710/1570). Flags: ido-5.3 O2, lu0, ido-7.1=485; -g3=960; ido-5.3-tables4=2270.",
+  "by": "manual-05f313d32f4e4d9c",
+  "created_at": 1798640971.177831,
   "score_before": 485,
-  "score_after": 30,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
+  "score_after": 485
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "Rechecked saved 30 at IDO 5.3 -O2 -mips1. The six rows are the loop-free indexed signed table compare: target scales the index in t0, builds/loads the table in t1, reads the unsigned owner selection into t2, and branches bne t1,t2; baseline uses t1/t2/t0 and bne t0,t2. The verified u8 helper input, reversed equality, typed/byte-stride pointer and staged pointer, alternate unsigned equality, and sized/struct array hold 30. Inlining the index gives 485. A standalone selection scores 70, table value 85, both staged 90, staged bool 50, difference/XOR 40, split decrement 105, staged double 45 and -g3 860. Keep the incoming child index u16, signed offset subtraction, lh table element and lhu selection, and avoid repeating these shapes. Assignment to the child global and the visibility gate otherwise match.",
-  "by": "manual-ed610dd8dd95460c",
-  "created_at": 1798337249.782792,
-  "score_before": 30,
-  "score_after": 30
+  "function": "func_801B34B8",
+  "text": "gt64-neon-165: passes.py uopt proof at 25 (no save; also applies to twin func_801B4164). Exact cause of the 5 $v0<->$v1 rows: selection (local -8, prio 2.0, 2 uses/1 blk) takes $v0, forcing *954 (gEventTimer, prio 1.5, 3 uses/2 blks) into $v1. Proved exact trade-off: (1) state = gEventTimer at top with &state->selection (z3/a1/a2/a5=260) fixes $v0/$v1 (state prio 2.5->$v0), but uopt folds &state->selection into lh 0x120($v0); (2) selection = &gEventTimer->selection; state = gEventTimer; (a4=45) raises *954 to prio 3.0->$v0 and selection->$v1, but state takes $a0 pushing mode to $a1. Also ruled out: z1_deref_sel (25), z2_deref_nostate (50), z4/z6 (600/610), z5 (290), a3_both (45), prove_chain.py (80 judged, 25).",
+  "by": "manual-1eddb6f327a748be",
+  "created_at": 1798641024.797405,
+  "score_before": 25,
+  "score_after": 25
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "R193 active IDO 5.3 -O2 -mips1 canonical 30 verified. Matched unsigned-byte renderer ABI (u8) and explicit mismatch-hide / flag-hide joins each score 30 with emitted instructions identical to canonical. Direct short-circuit visibility expression assignment 1780, two-result ternary assignment 925. All source variants preserve conditional reads, one visibility store and both renderer calls. Indexed table provenance remains open. No source or profile save.",
-  "by": "manual-07e6b825403d449e",
-  "created_at": 1798387288.416288,
-  "score_before": 30,
-  "score_after": 30
+  "function": "func_80009698",
+  "text": "gt64-he-1074: tested 41 cast-precedence/nodeFlags/flags/loop variants on func_80009698 (best 60, 246/258 byte-identical, 12 pure regalloc rows starting at lhu $t0, 2($a2) vs $v1). direct_m2_no_local/flags_before_if/drop_both_decls (355), direct_m2_flags_else/not_if/drop_nodeFlags_decl/flags_assign_m4/0x10U (265), nodeFlags_u32/flags_s32 (290), nodeFlags_s16 (255), flags_u16 (260), flags_s16 (265), arg1_while_ne_0/plain (455), arg1_dec_cast/compound (910), head_store_order/gViewState_m0_commute (70). Stayed 60: nodeFlags_u16, nodeFlags_u16_decl, cur_m2_cast_s32, cur_m2_commute, cast_u16_m2, cast_s32_nodeFlags_and, flags_decl_swap, arg1_while_ge_1, m2_assign_m4, if_and_not_eq0, head_postinc_split, do_while_outer.",
+  "by": "manual-51536baeeae344e0",
+  "created_at": 1798641057.8481002,
+  "score_before": 60,
+  "score_after": 60
  },
  {
-  "function": "updateEventTimerVisibility",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-07e6b825403d449e",
-  "created_at": 1798387288.52532,
-  "score_before": 30,
-  "score_after": 30
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "R299 active IDO 5.3 -O2 -mips1 ABI-only source-fidelity revision. Declare matched renderer func_8000DEA8 exactly as void(u8). Native JAL passes a0=1 in the delay slot, uses no return and follows with the same draw call. Both sources score 30 with identical 52 linked rows and word digest 573bb1c97044b544. Existing child-index and D_80162CE4 backing/type assumptions remain inherited. No profile change.\n(The best attempt is now C that does what the game does, score 30: the lower-scoring C before it doesn't.)",
-  "by": "manual-91d16c0e3b3844c6",
-  "created_at": 1798531992.007922,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "Already at score 30 (52/52 opcodes exact, only a 3-reg cycle $t0/$t1/$t2 on D_80162CE4[index] == D_800DB5D0->selection under ido-5.3 -O3). Tried (all stayed 30 or worse): flip == (30), drop index (485), index u32/s16/u16 (30/410/170), index ptr (765), val/sel locals (85/70), nested if (230), if_neq (355), state_cond_rev (1155), D_80162CE4 u16/const/ptr/struct (225/30/505/30), sel s16 (225), node_index s16 (230), visible s8 (250), D_800DB246 s16 (230), state u16 (230), local y f64 (45), node_ptr_local (115), register index (30), ternary_vis (30), prove_chain all (88/89 children, no improvement).",
-  "by": "manual-23b49f7ea7344ea3",
-  "created_at": 1798556716.772962,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4479f53ff69053b264332e3dae1d89cf4fa8a87edc961bb1c87be171e0e8181a"
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "Confirmed saved best 30 (6 pure regalloc rows only: $t0/$t1/$t2 rotation across lui $t1,0x8016, lhu $t2,0x120($v0), sll $t0,$a0,1, addu $t1,$t1,$t0, lh $t1,0x2ce4($t1), bne $t1,$t2,0xac). Tested flip_eq (30), flip_eq_s16_sel (225), no_index (485), u8/u16/s16 index (170/170/410), sel_local (70/85), u8*/s16* ptr (30), s32 cast (30), nested_if (230), ptr_arith_index (485), -g3 (860), ido-7.1 (30). Pure Neon/permuter candidate.",
-  "by": "manual-f4ed723871ec4ba6",
-  "created_at": 1798594955.469677,
-  "score_before": 30,
-  "score_after": 30
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "gt64-he-892: Clean check on updateEventTimerVisibility (30, 46/52 byte-identical, 6 pure regalloc rows: $t0/$t1/$t2 cycle on D_80162CE4[index] == gEventTimer->selection). Ruled out 15 variants: flip_eq, idx_u32, O3_base, O3_flip (all 30 tie); idx_u16 (170); sel_s16, tbl_u16, flip_sel_s16, cast_s16_sel (225); local_sel (352); idx_s16 (410); inline_idx / inline_flip (485); inline_flip_s16 (680); nested_if (1515).",
-  "by": "manual-f886b05d73624637",
-  "created_at": 1798603645.72336,
-  "score_before": 30,
-  "score_after": 30
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "gt64-he-972: Clean check at 30 (46/52 byte-identical, 6 pure regalloc rows on $t0/$t1/$t2 cycle for D_80162CE4[index] == gEventTimer->selection; no save). Ruled out 14 fresh variants (a1..a14): -Wo,-loopunroll,0 O2/O3 (30), index_sub_1_two_stmts (105), gEventLabelBlink_s16 (230), and 10 30-ties (sep_extern_order1, index_s32_cast, y_f64_cast_base, sel_u32_cast, tbl_s32_cast, index_neg1_plus, blink_ne_0, state_eq_1_flip, index_arr_commute, d_80162ce4_const).",
-  "by": "manual-157cb2b88a4145f5",
-  "created_at": 1798607899.204176,
-  "score_before": 30,
-  "score_after": 30
- },
- {
-  "function": "updateEventTimerVisibility",
-  "text": "gt64-he-1061: Full 18-point compiler flag matrix on updateEventTimerVisibility (stays at 30, 46/52 byte-identical). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000, -Wo,-loopunroll,0), ido-5.3-tables4 -O2/-O3 -mips1, and ido-7.1 -O2/-O3 -mips1 all tie 30; -O2 -mips1 -g3 = 860; -O2/-O3 -mips2 = 2110; -O1 -mips1 = 2147; -O2 -mips2 -g3 = 2485; -O1 -mips2 = 2847; without -non_shared = 3391.",
-  "by": "manual-7cbc3460e76f4d7f",
-  "created_at": 1798633793.06333,
-  "score_before": 30,
-  "score_after": 30
- },
- {
-  "function": "func_800211D0",
-  "text": "Profile probe: this saved C scores 1845 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (8 of its 12 nearest matched neighbours were built with it), 2910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950060.521929,
-  "score_before": 2910,
-  "score_after": 1845,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
- },
- {
-  "function": "func_800211D0",
-  "text": "Best 2910 (62.6%): typed u8* version; the 0x16-stride table D_8015FDC8 is indexed as temp_a0*0x16. Remaining diff: the target reloads the struct base from D_800DB5D0 twice (lw $v1 after the D_800DB5D4 store) and keeps the sh-value in $t8; mine uses $v0/$t6 and a different temp order; the 0.0/3.375f/2.875f/3.5f float stores match in shape. Next step: keep `temp_t6` as the pointer loaded from D_800DB5D0+0xC before the 0x22 copy, and emit the D_800DB5D4 store after the 0x22 short store.\nu8* typed rewrite of m2c draft\n2910 (62.6%)",
-  "by": "claude-haiku-178",
-  "created_at": 1798051078.520632,
-  "score_before": 2910,
-  "score_after": 2910,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
- },
- {
-  "function": "func_800211D0",
-  "text": "Profile probe: this saved C scores 1845 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 2910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127475.464326,
-  "score_before": 2910,
-  "score_after": 1845,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
- },
- {
-  "function": "func_800211D0",
-  "text": "Profile probe: this saved C scores 1845 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 2910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288462.007253,
-  "score_before": 2910,
-  "score_after": 1845,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
- },
- {
-  "function": "func_800211D0",
-  "text": "Profile probe: this saved C scores 1165 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 1905 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798304736.1877792,
-  "score_before": 1905,
-  "score_after": 1165,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
- },
- {
-  "function": "func_800211D0",
-  "text": "All-family proof 1020 to 960 via moving temp_v0 pointer computation before global D_800DB5D4 write, then 925 via do-while(0) store fence; not submitted due artificial scaffold. 1369 of 1535 children unjudged at cap. Profile unchanged. Reproduce by applying far_statement_moves and copy_use_fence to saved source.",
-  "by": "manual-2c6509c5eac1400d",
-  "created_at": 1798339562.637631,
-  "score_before": 1020,
-  "score_after": 1020
- },
- {
-  "function": "func_800211D0",
-  "text": "Saved 1020\u2192290 under current IDO 5.3 -O2 -mips1, attempt 395136999649. Typed embedded record and 0x16 lookup row, restored omitted source row+6 to embedded+2 halfword transfer and complete f64 constants 96/24/128 at owner+0x48. Current copied from nested child+0x165 then signed halfword read before the branch, preserving target load/store order. All 78 instructions present; 58 register-only rows. Initial owner v1 vs v0, published child t6 vs v1, embedded pointer v0 vs a0, index a0 vs a1 rotate later temporaries. Moving same-state record declaration, forwarding from global child, widening current and explicit index decrement each tie 290. Raw child-slot 1445, early clear 680, direct global record formulations 985/1010 and positive guard 935. No profile change or artificial fence.",
-  "by": "manual-5015e87590564d1f",
-  "created_at": 1798340982.964593,
-  "score_before": 1020,
-  "score_after": 290,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
- },
- {
-  "function": "func_800211D0",
-  "text": "Existing typed_record_loops from saved 290 yielded diagnostic 135, combining published-child readback, direct typed row loads and ordinary local rereads. Not submitted: inherited row index is u16 child index minus one; zero yields -1 and no full domain or array extent has been proven. Data unit D_8015FDC8 is split by interior symbol at +0x12; target row stride 0x16 with halfwords +6/+8/+A. Matched 80021308 also forms index\u22121 but does not establish bounds. Source retained /tmp/gt64-800211D0-diagnostic.c.",
-  "by": "manual-8e0c5f78239940df",
-  "created_at": 1798352424.494717,
-  "score_before": 290,
-  "score_after": 290
- },
- {
-  "function": "func_800211D0",
-  "text": "Ordinary replay UI/control-record initialization. IDO 5.3 -O2 -mips1 native-width u32 address projections tie prior 135 diagnostic using either typed row or individual absolute halfword loads at +6/+8/+A. Literal zero-flag-before-third-store source 575 and projected halfword array 760. Use integer address arithmetic from D_8015FDC8 and multiply (u32)index by 0x16u to preserve native modulo address calculation without walking across declared C arrays. 8001653C creates this callback via 800015C0 with third arg 1, which links old owner into the new object's +0xC. Matched setup pair 80012F18/80013014 initializes owner indices 1 and 2 and copies 22 bytes at D_8015FDC8/D_8015FDDE respectively. The sibling setup callbacks 80013730/80013898 also write one-based indices. This corroborates the two record addresses but does not establish the full incoming domain across all six trigger-side callers. No source or compiler-profile change. The historical best 290 reproduces at O3 and scores 1500 with active O2.",
-  "by": "manual-b9ec76e2d35e4fc6",
-  "created_at": 1798355885.184545,
-  "score_before": 290,
-  "score_after": 290
- },
- {
-  "function": "func_800211D0",
-  "text": "R103 verified 290\u2192135, attempt 395136999977, IDO 5.3 -O2 -mips1. 8001653C is the sole linked creator; 800015C0 arg2=1 attaches the previous owner at new state+0xC. All six 8001653C caller routes were verified in R96\u2013R102 from the six 13DC4 publishers with immutable indices 1 and 2. The child index copied to the new owner and decremented is thus 0 or 1. Producer 80012F18 copies 22 bytes to D_8015FDC8 and 80013014 copies 22 to D_8015FDDE, exactly adjacent; FDDA is an interior address in first producer copy. Verified a genuine ControlRow[2] with +6/+8/+A halfword fields and reused previously diagnostic child-publication readback/direct row access. Declaring [2] in prior source and capturing current in a genuine local each tie 135. Staging third value before the independent flag clear and third store scored 575. The canonical C preserves all values and side effects; linked assembly even aligns all 78 instructions, with 27 register rows starting at the initial owner v1/v0 choice. No profile change.",
-  "by": "manual-c8a030f2a99147e8",
-  "created_at": 1798370491.040425,
-  "score_before": 290,
-  "score_after": 135,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:addc2e714d38e4d4682ed3d22de0e2233a12d312233e399f5c2a704e6dd6d99c"
- },
- {
-  "function": "func_800211D0",
-  "text": "IDO 5.3 -O2 -mips1: declaration order index, record, state (same operations as canonical) ties score 135 with the same 27 register differences, including initial owner v1/v0. No save or profile change.",
-  "by": "manual-accad51d348c4bae",
-  "created_at": 1798372798.204858,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "func_800211D0",
-  "text": "Active IDO 5.3 O2 mips1: a genuine const ControlRow pointer assigned after the position branch and used for all three halfword reads ties canonical 135, retaining the identical 27 register rows. Sol2 prior early-pointer control also tied 135. Verified index remains 0/1; no save or profile change.",
-  "by": "manual-fdc9259a8f074526",
-  "created_at": 1798377442.996773,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "func_800211D0",
-  "text": "R171 active IDO 5.3 -O2 -mips1 canonical 135 reverified. Explicit captured child publication followed by local child-index load before embedded record pointer and existing fresh owner reread scores 770. Signed current readback with separate s16 remaining = 10-current before the branch ties 135. Combined 770. Full six-route creator proof and 0/1 row index are in R103. Input current is u8; the signed subtraction range -245..10 fits s16, and native store/readback and nonpositive and positive stores remain ordered in the source. No save or profile change.",
-  "by": "manual-902c457b9e294e97",
-  "created_at": 1798383854.689899,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "func_800211D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-902c457b9e294e97",
-  "created_at": 1798383854.810271,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "func_800211D0",
-  "text": "R214 reuses dead s32 row index for the positive-arm remaining=10-current calculation after final row lookup (/tmp/gt64-terra2-800211D0-index-reuse.c). Current is u8 and range fits s32/s16, original reads/stores unchanged. IDO5.3 O2 MIPS1 430 vs verified 135; 34 register rows plus 2 reorder, one extra/missing. No save/profile change.",
-  "by": "manual-180b8eb0af334f95",
-  "created_at": 1798389480.235928,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "func_800211D0",
-  "text": "Still 135 (78/78 exact insns, 0 stack/opcode/operand/order/extra/missing diffs \u2014 pure 27-row $v0/$v1 swap on state vs record and &D_8015FDC8[index]). Tried 28 targeted edits (all 135 or worse): record_before_D_800DB5D4, index_before_record, record_from_D_800DB5D0 (425), same_line child/rec/idx, state_init_at_decl, drop_second_state_assign (1875), record_init_at_decl (355), register hints, drop_state_local (180), drop_record_local (4695), index types u32/s16/u16, swap extern decls, row_ptr_after_if, flip_y_branch (355), flip_index_branch (745), swap_rem_prev_neg (145)/pos (575), addr_of_next, index_cast s16/u16, D_8015FDC8_cast_addr, -g3 (950). Also ran prove_chain.py --families all --max-judged 400 (no child improved on 135).",
-  "by": "manual-33fe9be68e3b4747",
-  "created_at": 1798553897.263727,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "func_800211D0",
-  "text": "gt64-he-903: Clean check at 135 (78/78 exact insns, pure 27-row $v0/$v1 swap). Ruled out 9 additional variants: y_float_lits/cur_lt_1/next_amp/rec_flags_u16/O3/ido71_O2 (all 135), event_type_u16 (335), rec_before_state_assign (355), cur_gt_0 (825).",
-  "by": "manual-b8f3af4233664cb4",
-  "created_at": 1798604261.057416,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "func_800211D0",
-  "text": "gt64-he-990: Clean check on func_800211D0 (135, 78/78 exact insns, ONLY 27 pure $v0<->$v1 regalloc rows: TARGET state=$v1/record=$v0/&eventTimerRecords[index]=$v1 vs YOURS $v0/$v1/$v0). Ruled out 15 fresh variants beyond he-903's 9 and 33fe9be68e3b4747's 28: no_unroll (-Wo,-loopunroll,0), idx_eq0_not, cur_blk_s32, cur_blk_s16, rec_row_ptr_blk, rec_row_ptr_arith, rec_cur_as_s16_cast, rec_cur_as_u8_cast, state_child_u16_idx_cast, records_const_extern, state_record_void_ptr (all 135 tie); rec_third_second_first (155); idx_eq0_eq1 (335); rec_flags_before_third (390); cur_blk_u16 (1630).",
-  "by": "manual-cf4c4f26219f41e9",
-  "created_at": 1798608568.476736,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "func_800211D0",
-  "text": "gt64-he-1028: Full 18-point compiler flag matrix on func_800211D0 (stays at 135, 78/78 exact insns, 27 pure $v0<->$v1 rows). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000, -Wo,-loopunroll,0), ido-5.3-tables4 -O2/-O3 -mips1, and ido-7.1 -O2/-O3 -mips1 all tie 135; -O2 -mips1 -g3 = 950; -O2/-O3 -mips2 = 1790; -O2 -mips2 -g3 = 1970; without -non_shared = 3070; -O1 -mips1 = 11050; -O1 -mips2 = 11850.",
-  "by": "manual-b46487e09ac24c87",
-  "created_at": 1798631973.312661,
-  "score_before": 135,
-  "score_after": 135
+  "function": "func_801B57EC",
+  "text": "gt64-he-1085: Clean check at 60 (84/86 byte-identical, single reordered pair lhu $a2, ($s2) vs lw $a1, ($s0); no save). Tested 41 compiling local-pointer (T *p = globalArr), cast-precedence, proto, volatile, and struct variants, all >= 60: ties at 60 include local_ptr_row_arr_c89, local_ptr_sel_arr_c89, sel_arr_struct_wrap, row_only_local, row_u32_ptr, row_s32_cast_call, row_volatile_arr, sel_s32_cast, sel_u16_cast, sel_row_proto_u16_param2/u32_param2/no_args, sel_before_y_decl, sel_row_volatile_row/sel, sel_init_u16_0_plus, row_init_addr_0, end_init_addr_6. Regressions: local_ptr_both_arr_c89 (64), loop_sel_in_end_var (70), sel_ptr_u16_inc_after (140), draw_call_row_inc_after_sel (150), sel_row_proto_s16_param2/sel_local_cast_s16_in_call/row_s16_cast_call (200), sel_only_local/sel_s32_only_local/loop_sel_first_ptr_post_local/draw_call_sel_assign_in_arg/sel_only_top_decl_local/sel_s32_top_decl_local (210), sel_then_row_local/sel_s32_then_row_local/row_top_decl_local_cast_sel (214), sel_ptr_inc_before_row (270), row_then_sel_local/sel_and_row_local_swap_assign (284), sel_row_proto_u16_param1/row_u16_cast_call (350), sel_volatile_ptr (385), local_ptr_loop_init_sel_first (590), idx_p_sel_ptr_row (1229).",
+  "by": "manual-f466c707c5de4f37",
+  "created_at": 1798641083.561537,
+  "score_before": 60,
+  "score_after": 60
  },
  {
   "function": "func_800211D0",
@@ -48749,5 +48837,175 @@
   "created_at": 1798641108.7072918,
   "score_before": 135,
   "score_after": 135
+ },
+ {
+  "function": "func_8001D544",
+  "text": "gt64-he-1087: Clean check at 10 (161/163 byte-identical; no save). Tested 20 local-pointer (timer/target/hist/entry) & combined nomask variants (p01..p08, q01..q04, r01..r02, s01..s06): ALL local pointers strongly regress (timer=3720/3710, target=670, hist=1558/1593, entry=540/590); s01_l42_u16_temp_mask=25, s02_l42_s32_temp_mask=415, s05_temp_v0_reuse_slot=12, s06_nm_rev_decl=402.",
+  "by": "manual-f38de53473c543d5",
+  "created_at": 1798641250.003349,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_801B4164",
+  "text": "gt64-he-1089: Clean check at 25 (47/52 byte-identical, 5 pure $v0<->$v1 rows; no save). Tested 55+ variants on top of the gt64-neon-165 clue (selection = &gEventTimer->selection; state = gEventTimer; mode = *selection;). Key register-map finding: (1) best.c (25): gEventTimer->$v1, selection->$v0, mode->$a0; (2) clue_state_in_else_only (45): exact selection->$v1, but pushes gEventTimer->$a0, mode->$a1; (3) ce_state_in_if_is_global (40): exact selection->$v1 and mode->$a0, but pushes gEventTimer->$a1 and reloads if-branch into $t8 (target keeps gEventTimer->$v0, selection->$v1, mode->$a0, sendEventTimerDataRequest->$t8). No clean edit beat 25: clue_state_after_sel/clue_mode_inline/clue_mode_s16/clue_mode_s32_first/second/clue_sel_state_mode_init/clue_state_before_sel_assign/clue_mode_after_sel_init_block/clue_mode_not_mode/clue_mode_0_eq/clue_state_ptr_no_local_if/clue_state_direct_global_else/clue_use_state_for_sel_after/clue_mode_assign_in_if/clue_s32_mode_assign_in_else all 25; clue_mode_no_reuse_in_else/clue_mode_in_if_only 35; ce_state_in_if_is_global/ceg_sel_in_if_only_no_mode/ceg_s16_sel_from_state_cast/ceg_state_cast/ceg_sel_as_u8_plus 40; clue_state_in_else_only and 19 ce_* variants 45; clue_state_direct_global_if/both 50; ce_loop_do_while_var_order 75; clue_mode_u16 230; clue_state_sel_from_state 260; clue_mode_eq_0_cast_s16 265; ceg_mode_s32_and_sel_s16_ptr_offset 290; clue_state_in_if_and_else/only 472; ce_mode_ptr_diff 607; clue_sel_u16_ptr 665; ce_if_sel_gt_0_return 775; clue_mode_lt_0_first 1150.",
+  "by": "manual-4b74188ffecb40d4",
+  "created_at": 1798641334.996582,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "eventTimerFindSlot",
+  "text": "gt64-he-1084: SAVED 780 -> 595 (-185 pts, rev 425f44543a27ec66f313, attempt 395137004943)! Clean 1-line fix: added `cur = (u8)cur;` inside `if (cur >= 0) {`. Now 7 regalloc, 2 reordered, 1 different, 1 extra (only andi hoisted above loop + move $v1, $t6 instead of move $a2, $v1 / andi inside loop). Tried cur_u8_after_for (610), arr_s8 (790/975), arr_u8_ptr_1d_cur_u8 (595), cur_u8_do_while (595), cur_u8_var_t0_ternary (595), cur_u8_flag_eq_1234_swap (815), cur_u8_cmp_u8 (942), cur_u8_u16 (1122).",
+  "by": "manual-dd4773c656874f09",
+  "created_at": 1798641352.737041,
+  "score_before": 780,
+  "score_after": 595,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:1f8b3e9bdb07923acc33f2c6f39669a0e6d6c7985d58d5602d2b13e53c011d07:b82059d0fa2884d18039c951527cb49bda13716e7362223a0eabbc58707fd513"
+ },
+ {
+  "function": "func_80044910",
+  "text": "gt64-he-1086: Clean check at 15 (3 pure $v0<->$v1 rows: lbu/andi/move). Swept 43 C variants (a00..a25, b01..b10, c01..c08) + 4 IDO flag variants (-g3 175, -O1 2055, -O3 15, -mips2 15). Local ptr alias u8 *ptr=p regresses 15->150; v=*p++ regresses 15->125; combined expressions 45..555; s16 v 840; s32/u32 v 295; s32/u32 temp 405; local lo 335..395; v+=*p 215; store in if/else 430..920; all other faithful shapes tie 15.",
+  "by": "manual-aa36f53f8ae74a05",
+  "created_at": 1798641375.323976,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "eventTimerCheckpointHit",
+  "text": "gt64-neon-168: passes.py uopt x-ray at 45 (no save). In best.c, uopt colors x->$f0 (prio 10, 5 uses/1 blk), z->$f2 (prio 10, 5 uses/1 blk), radius->$f12 (prio 3, 3 uses/1 blk). Target uses 5 FP live ranges ($f0=distSq, $f2=dx, $f12=dz, $f14=r2d, $f16=radius), with mul.d $f0,$f2,$f2 + add.d $f0,$f0,$f18 + c.le.d $f0,$f14, but single-block distSq = x*x; distSq += z*z; (t1/t4/t6, f1..f5 = 980) is forward-substituted by uopt into (x*x)+(z*z), hoisting lwc1 0x20($v1) above sub.d. Declined prove_chain fence_statement_deep (40) as scaffolding.",
+  "by": "manual-d287a7690c5b4831",
+  "created_at": 1798641422.276945,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "func_8003B930",
+  "text": "gt64-he-1090: Clean check at 25 (250/255 byte-identical, only lw $t7/$v0, and $t8/$t7, sw $t8/$t7, sll/sra $t9/$t8 in else branch; no save). Tested 20 local-pointer & else-branch variants (e01..e10, p01..p06, c01..c04): reuse_flags, block_local, u32, mask_const, timers_arr_ptr, struct_field all tie 25; direct &= ~0x200000 / assign / timer_ptr_local_else=160; s32p=625/635; timer_ptr_top=2680; flags_if=855.",
+  "by": "manual-5fddbec2f0924838",
+  "created_at": 1798641467.572174,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "func_8003F110",
+  "text": "gt64-he-1091: Clean check at 30 (167/173 byte-identical, exact 173/173 insns, exact -0x48 frame, 6 pure $t1<->$t2 rows; no save). Tested 33 local-pointer (T *p = global), cast-precedence, and combined/reordered expression variants, all >= 30: ties at 30 include local_ptr_slot_entry, local_ptr_slot_entry_top, local_ptr_rank_tbl, slot_entry_val_cast_s16/u16, slot_entry_idx_cast_u32/s32, flags0_assign_with_u8_cast/cast_u32/0x1e_right, slot_entry_ptr_offset_deref, subitem_f3_u16, item48_b3_6_u16, subdata_items_void_ptr, slot_entry_extern_s16_ptr/u16_arr. Regressions: unk14_val_local_f32 (40), slot_entry_val_local_s16 (65), unk14_and_10_swap (70), local_ptr_sub_unk14/local_ptr_items_unk14 (80), item48_b3_6_s32 (225), local_ptr_d80094c80 (250), local_ptr_arg0_sub_loop (330), slot_entry_idx_cast_u16/arg1_b3_6_as_u8 (335), flags0_assign_and_f_shift (430), flags0_assign_mask_first (440), flags0_assign_combined_mask (585), local_ptr_slot_entry_ptr_add (685), flags0_assign_s16_xor (835), flags0_assign_subitem_bitfield_cast (940), unk14_after_slot_entry (1330).",
+  "by": "manual-e7f07f545163448a",
+  "created_at": 1798641495.876314,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_80001280",
+  "text": "gt64-he-1094: Clean check at 15 (168/171 byte-identical, 3 pure $v1<->$v0 rows on flags = gEventTimerStateFlags; no save). Tested 27 cast-dereference variants inspired by updateEventTimerVisibility (*(u16 *)&...), all >= 15: ties at 15 include flags_deref_u16/s16/addr_plus0/extern_u8/s32/u32/void/local_u16_ptr, key_deref_u32/offset/in_if_and_loop3, key_deref_u32_and_flags_u16/offset_and_flags, gPad_no_cast_deref, gEventTimer_deref_in_while, range_deref_u16, node_flags_deref_u16/and_state, node_alt_deref_u32, node_key_in_loop3_deref. Regressions: flags_deref_u16_inline/and_key_deref_u32_inline (160), key_deref_s32 (315), key_deref_u16_hi/lo (370), flags_deref_u16_volatile_inline (405), flags_deref_u16_in_if (864).",
+  "by": "manual-db64170223254805",
+  "created_at": 1798641615.357887,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "func_8000AEE8",
+  "text": "gt64-he-1093: Clean check at 20 (638/642 byte-identical, exact -0xe8 frame, only 4 blend $a0 vs $a2 rows; no save). Swept 24 fresh local-ptr/combined/self-narrowing/blend variants: v01_local_cmd 6989, v02_flags_comb 1335, v03_flags_comb_flip 1750, v05/v06_blend_in_else 825, v08_blend_first 275, v11_blend_u8/s8 46, v12_blend_0a_top 570, v13_blend_decl_first 36, v17_pkt_u8_blend 1085, v20_blend_ternary 2685; v04/v07/v09/v10/v11_{s16,u16,u32}/v14/v15/v16/v18/v19 all tie 20.",
+  "by": "manual-154d710af8004ba6",
+  "created_at": 1798641620.769599,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_8001D544",
+  "text": "gt64-he-1095: Clean check at 10 (161/163 byte-identical; no save). Tested 16 *(u16 *)&field, struct, and (&field)[0] variants (u01..u16) on line 42 & lines 41/44: every masked variant ties 10, every unmasked variant hits 400, s16 read masked=205.",
+  "by": "manual-75db06942421407f",
+  "created_at": 1798641676.496311,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "eventTimerFindSlot",
+  "text": "gt64-he-1092: SAVED 595 -> 535 (-60 pts, -245 total from 780! rev 1eb69d78e70fceb8463c, attempt 395137004945). Moving `cur = (u8)cur;` inside `if (D_80160920[row][i] != cur) {` keeps `andi` right after `lbu` inside the loop with `sll $t7, $a0, 1` in the `beq` delay slot! Remaining: 7 regalloc, 4 operand, 2 reordered, 1 different, 1 missing, 1 extra (`move $v1, $t9` and `addiu $t2..$s0` order).",
+  "by": "manual-81c98312dffc488f",
+  "created_at": 1798641769.0277,
+  "score_before": 595,
+  "score_after": 535,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:1f8b3e9bdb07923acc33f2c6f39669a0e6d6c7985d58d5602d2b13e53c011d07:b82059d0fa2884d18039c951527cb49bda13716e7362223a0eabbc58707fd513"
+ },
+ {
+  "function": "func_80026DEC",
+  "text": "gt64-he-1096: Clean check at 110 (444/466 byte-identical, exact -0x68 frame, 22 pure $v0<->$v1 rows on cur/prev; no save). Tested 30 compiling *(T *)&... cast-dereference and local-pointer variants, all >= 110: ties at 110 include wp_deref_ptr, prev_deref_s16/in_if_only/in_idx_only, cur_x/z/xz_deref_f64, prev_pt_deref_f64, target_xz_deref_f64, state/flags/subflags_deref_u8, et_idx_deref_u16/heading_deref_f32/pos_deref_f64/flags_deref_s32, cur_is_void_or_cast_add, cur_next_is_plus_1_eq/pts_arg1_p1, prev_s16_to_s32_cast, arg1_cast_u32_cur, cur_use_in_else_targetXZ, cur_prev_use_cast_deref_cur_first/prev_first. Regressions: cur_decl_before_wp (116), local_ptr_prev_wp (130), cur_from_arg1_before_if_prev (148), local_ptr_pts_base (157), waypoints_pts_no_arr (1644), local_ptr_et (5355).",
+  "by": "manual-46f3967b62394214",
+  "created_at": 1798641883.697412,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_8003FC80",
+  "text": "gt64-he-1097: Clean check at 30 (49/55 byte-identical, 6 pure regalloc rows: $t1/$a0/$t2 around gMotionSurfaceClass & temp_a0; no save). Swept 25 compiling *(T *)&... and local-pointer variants: v01_deref_s16_tbl, v02_deref_0x4c, v04_deref_0x74, v05_deref_d_addrs, v10_a0_u32, v14_a0_at_d18, v16_ptr_arith_cls, v18_decl_a0_t2, v19_decl_v1_first all tie 30; v03/v13/v15/v20/v21 115, v10_a0_u16 130, v23_d_stores_first 210, v10_a0_u8 275, v09_local_ds/v22_d_ptr_add/v24_a0_direct 430, v10_a0_s16 620, v12_a0_s16_read 710, v08_local_target 995, v17_channel_field 1200, w02_local_timer 3200.",
+  "by": "manual-223037b6ce5145f1",
+  "created_at": 1798641939.126084,
+  "score_before": 30,
+  "score_after": 30
+ },
+ {
+  "function": "func_80009698",
+  "text": "gt64-he-1098: Clean check at 60 (246/258 byte-identical, 12 pure regalloc rows starting at lhu $t0/$v1, 2($a2); no save). Ruled out 18 *(T *)&field and T *p = global variants (d01..d14, p01..p04): *(u16 *)&head->m2, cur->m2, both, nodeFlags u16, flags_block_local, cur->m2==flags, head_node_ptr all tie 60; s16=255, inline_cond=265, nodeFlags_u32/flags_s32=290, flags_u16=260, p02=85, view_ptr=2055, head_ptr=2745.",
+  "by": "manual-c235d12450744895",
+  "created_at": 1798641947.429611,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_8001EB28",
+  "text": "gt64-he-1100: Clean check at 60 (612/613 byte-identical, sole sll $t6, $v0, 2 delay-slot in beqz $at, 0x848 vs bnez $at, 0x17c; no save). Tested 33 *(T *)&... cast-dereference and switch variants, all >= 60: ties at 60 include sw_deref_s32, sw_cast_u8/s32, sw_and_0xff_first, sw_case_ff_break, sw_flags_deref_in_if/all, sw_flags_deref_u8_flags82, sw_child_deref, sw_f128_deref/f124_deref, sw_local_et_deref, sw_track_step_deref. Regressions: sw_local_mode_s32 (144), sw_cast_u32/sw_0xff_u_cast/sw_flags_u32_field (260), sw_local_mode_u32 (344), sw_local_mode_u8 (989), sw_default_break/sw_case_5_no_break_no (1790), sw_cast_u16 (1995), sw_cast_s8 (2190), sw_cast_s16 (2350), sw_deref_u8_1f/off (2685), sw_deref_u8_1f_and_ff/off_and_ff (2785), sw_deref_u32 (2985), sw_deref_u16_off/s16_off (2990), sw_case_ff_first (6150), sw_if_ff_outside (7405).",
+  "by": "manual-29df24e7092e45d4",
+  "created_at": 1798641993.375593,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "eventTimerFindSlot",
+  "text": "gt64-he-1099: tested 21 curByte/cast/loop variants on eventTimerFindSlot (best 535). All worse or tied: curByte_in_if_unused/store (780), cur_eq_s8/u16 (1175), cur_eq_and_ff/and_eq_ff (950), cur_eq_u8_deref (3131), cur_eq_u8_unk154 (1307), cur_eq_u8_if_val_first (1565), i_init_in_for (540), row_before_if_cur (615), i_s16 (735), i_u16 (845), cur_s16_and_ff_in_if_no_cur_assign (815), if_val_eq_target_first (2118), early_return_cur_lt_0 (12710), u8_cur_in_if_no_assign_if_eq_continue (560). Stayed 535: cur_eq_u8_cast_s16/s32, swap_gET_eventTimerTarget_order, swap_slot_tags_pair_order, if_nested_var_t0.",
+  "by": "manual-7a650dee61d74de7",
+  "created_at": 1798642026.408962,
+  "score_before": 535,
+  "score_after": 535
+ },
+ {
+  "function": "func_8002E574",
+  "text": "gt64-he-1102: Clean check at 2977 (no save; 16 *(T *)&field/struct/width variants). d01..d04 *(T *)&..., s02_spF0_struct, s03_half_struct_ptr, e02_spF0_0_0f_cast_d all tie 2977 (sp60=0x58); w01_sp198_f32_only=4867 (moves sp60 0x58->0x5c); w02..w07=4347-9647 (sp60=0x58); s01_spF0_array=7682; e01_ratio1_0f_cast_d=4097.",
+  "by": "manual-69e99a36619042e0",
+  "created_at": 1798650950.993634,
+  "score_before": 2977,
+  "score_after": 2977
+ },
+ {
+  "function": "func_80042CCC",
+  "text": "gt64-he-1101: Clean check at 480 (222/222 exact insns, exact -0x50 frame, 96 pure regalloc rows cascading from $t0/$v1 & $f12/$f14 at entry; no save). Swept 22 *(T *)&.../local-pointer/f64-clamp variants: v02/v03/v08_local_voices/v09_deref_cur/v12/v16/v19..v22 all tie 480; v18_decl_scaled_first 483, v17_decl_dval_last 487, v01_no_dval 652, v10_step_s16 970, v15_else_if 1015, v07_scaled_val 1080, v04_val_lt_200 1090, v05_200f_cmp 1095, v13_dval_f32 1453, v06/v14 1665, v11_step_u16 2935.",
+  "by": "manual-314b1ecff4bb43a3",
+  "created_at": 1798650972.937897,
+  "score_before": 480,
+  "score_after": 480
+ },
+ {
+  "function": "func_8001DB58",
+  "text": "gt64-he-1106: Clean check at 275 (732/787 byte-identical, exact -0x158 frame, 0 stack/opcode/operand/order diffs, 55 pure regalloc rows; no save). Tested 35 *(T *)&... cast-dereference and while/case2/case3 variants, all >= 275: ties at 275 include segIdx_deref_u16, seg_min/max/minmax_deref_u16, while_swap_cmps, while_seg_max_arg0_swap, while_for_loop, seg_flags_deref_s16/all_s16/u16_gt0, seg_flags_neg_minus_1, ext_type/unkC/unkE_deref_s16, ext_f0_deref_f32, seg_y_deref_f32, seg_local_trackinfo, seg_gEventTimer_deref, seg_unkE_deref. Regressions: ext_f4_deref_f32/case2_dist_swap_x1px/case2_dist_swap_z2pz (280), case2_dist_swap_all_sub (295), ext_yoff_deref_s16 (330), case3_seg_mul_2_first (345), while_local_segIdx (425), seg_flags_deref_in_idx (435), while_local_segIdx_s32 (475), seg_flags_direct_ext (489), while_swap_order (595), seg_flags_sub_cast_u16 (710), case3_dx_dz_swap_sub (920), case2_dist_swap_xz (1885), seg_x_deref_f32 (2015), seg_z_deref_f32 (2550).",
+  "by": "manual-39f5d5eeacc54d5c",
+  "created_at": 1798651011.011949,
+  "score_before": 275,
+  "score_after": 275
+ },
+ {
+  "function": "func_8000AEE8",
+  "text": "gt64-he-1104: tested 29 *(T *)&... cast-deref and blend/flags type/order variants on func_8000AEE8 (best 20, 638/642 byte-identical, 4 blend $a0 vs $a2 rows). *(s32/u32 *)&blend forces stack home (2625), *(u8 *)&flags forces stack home (9052), blend u8/s8 (46), blend_before_flags_decl (26), flags u16 (170), flags s32/u32 (2658), flags s16 (3592), flags s8 (3787), blend_cast_u8_pkt (1085), blend_assign_in_else (275). Stayed 20: u16/s16/u32 blend, colorR/flags82/flags7E deref, blend_register, blend_init_after_spr/flags, blend_cast_pkt, blend_s32_const_0x48.",
+  "by": "manual-e0fd697c6f1a467f",
+  "created_at": 1798651125.665631,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_800305D4",
+  "text": "gt64-he-1109: Clean check at 1425 (exact -0x110 frame, 0 opcode/stack diffs, 87 regalloc / 5 operand / 4 missing / 2 reordered / 1 extra; no save). Tested 29 compiling sp100/spA0/spD0/cast-deref/commute variants, all >= 1425: ties at 1425 include spA0_fld_sp100_via_spF8_cmp, spD0_cmp_swap, spE0_cmp_swap, arg0_4th_param_s32, arg1_f64_ptr_20, sp48_sub_arg2_commute, sp100_sp48_inline, sp100_and_spA0_ternary. Notable regressions: sp40_commute (1435), sp100_decl_as_f64_after_sp108 (1477), spF0_deref_arg1_68 (1505), sp108_commute (1725), sp40_fld20_mul (1729), spD0_neg_sp100_fld (1885), sp48_fld_only_and_spD0_sp100 (1983), sp48_fld20_sq (2283), spA0_pos_fld_neg_sp100 (2445), spA0_neg_fld_pos_sp100 (2545), sp48_and_sp40_fld20 (2583), spD0_use_sp100 (2680), spD0_cond_fld20 (2957), spA0_use_fld20/spA0_and_spD0_fld20 (3540), spA0_deref_f64 (3580), spD0_deref_f64 (3690), sp100_store_after_spF8 (3770), spA0_cond_lt_sp100_fld (3835), sp100_volatile (4903). Note: signatures.py also flagged sinDegreesScaled taking 3 args in matched C.",
+  "by": "manual-60db8a2f69dc4a9c",
+  "created_at": 1798651158.197546,
+  "score_before": 1425,
+  "score_after": 1425
  }
 ]

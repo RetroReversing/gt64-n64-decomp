@@ -1,8 +1,8 @@
 s32 _MakeMotorData();
 s32 __osContRamRead();
 s32 __osContRamWrite();
-extern char D_8019FB90[];
-extern char D_8019FC90[];
+extern char gRumbleStopCmdBlocks[];
+extern char gMotorStartCmdBuf[];
 extern char D_8019FD90[];
 extern char D_8019FDB0[];
 
@@ -39,7 +39,7 @@ extern char D_8019FDB0[];
         D_8019FDB0[i] = 1;
         D_8019FD90[i] = 0;
     }
-    _MakeMotorData(channel, 0x600, D_8019FDB0, (channel << 6) + D_8019FC90);
-    _MakeMotorData(channel, 0x600, D_8019FD90, (channel << 6) + D_8019FB90);
+    _MakeMotorData(channel, 0x600, D_8019FDB0, (channel << 6) + gMotorStartCmdBuf);
+    _MakeMotorData(channel, 0x600, D_8019FD90, (channel << 6) + gRumbleStopCmdBlocks);
     return 0;
 }

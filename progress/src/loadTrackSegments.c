@@ -49,8 +49,8 @@ extern TrackEntry D_80091900[];
 extern s32 eventNextRamAddr;
 extern s32 gEventLoadSetCount;
 extern u16 gRankLookupResult;
-extern s32 D_8011A62C;
-extern s16 D_8011A630;
+extern s32 gPrebakedMtxBase;
+extern s16 gPrebakedMtxMode;
 extern TrackSlot gTrackSlots[];
 extern s32 gFreeTrackBuffers[];
 extern s32 gTrackBufferNext;
@@ -59,7 +59,7 @@ extern s32 *gTrackResources;
 extern s32 gTrackDataBase;
 extern u16 D_80161F60;
 extern TrackNode *D_80161F64;
-extern s16 D_80161F68[];
+extern s16 gTrackSegmentSlots[];
 extern u16 gTrackSegRangeA;
 extern u16 gTrackNeighborCountB;
 
@@ -103,7 +103,7 @@ extern u16 gTrackNeighborCountB;
         slot->unk10 = 0;
     }
 
-    p = D_80161F68;
+    p = gTrackSegmentSlots;
     for (i = (D_80161F60 - pre) + 1; i <= D_80161F60; i++) {
         *p++ = i;
     }
@@ -135,7 +135,7 @@ extern u16 gTrackNeighborCountB;
     if ((u32)(0x38F800 - ((u32)eventNextRamAddr & 0xFFFFFF)) >= (u32)(totalMtx << 6)) {
         node = D_80161F64;
         totalMtx = 0;
-        D_8011A62C = eventNextRamAddr;
+        gPrebakedMtxBase = eventNextRamAddr;
         mtx = (Mtx *)eventNextRamAddr;
         mtxSetScale(&scaleMtx, 1.0f, 1.0f, 1.0f);
         if (node->subs != 0) {
@@ -156,10 +156,10 @@ extern u16 gTrackNeighborCountB;
                 node++;
             } while (node->subs != 0);
         }
-        D_8011A630 = 0xFF;
+        gPrebakedMtxMode = 0xFF;
         eventNextRamAddr = (s32)mtx;
     } else {
-        D_8011A630 = 0;
+        gPrebakedMtxMode = 0;
     }
 
     buildTrackHeadings();

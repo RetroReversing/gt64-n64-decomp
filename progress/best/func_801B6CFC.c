@@ -3,7 +3,7 @@ extern u16 D_8015FD80[4];
 extern u8 rankHistory[8][8];
 extern u16 gEventTimerControllerRows[][11];
 extern u16 gEventSlotVariant[8];
-extern u8 D_8015FD68[4];
+extern u8 gEventPaletteSet[4];
 extern u8 gEventCountdown;
 extern u8 D_8015FC41[3];
 
@@ -55,7 +55,7 @@ u16 func_801B6CFC(u8 *arg0, s32 arg1) {
         sum += v;
         *dst = v;
     }
-    for (p = D_8015FD68; p < &D_8015FD68[4]; p++) {
+    for (p = gEventPaletteSet; p < &gEventPaletteSet[4]; p++) {
         *dst++ = *p;
         sum += *p;
     }

@@ -1,7 +1,7 @@
 extern s32 eventTrackObjectAdvance(void *);
 extern void startEventTimerActor(void *);
 extern u8 *gEventTimer;
-extern s16 D_801626F0;
+extern s16 eventTimerActorActive;
 extern u8 gTimerPathEntries[];
 extern s32 eventTimerPathEntryTick;
 
@@ -16,7 +16,7 @@ void advanceEventTimerPathEntry(void) {
     entry = gTimerPathEntries + entryIndex * 0xA8;
     if (eventTrackObjectAdvance(entry) != 0) {
         *(f32 *)(entry + 0x54) = 0.0f;
-        D_801626F0 = 0;
+        eventTimerActorActive = 0;
         *(f32 *)(gEventTimer + 0x154) = 0.0f;
         *(f32 *)(gEventTimer + 0x158) = 0.0f;
         *(s32 *)gEventTimer = (s32)&eventTimerPathEntryTick;

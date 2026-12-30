@@ -39,11 +39,11 @@ void guRotate(Mtx *arg0, f32 a1, f32 a2, f32 a3, f32 a4);
 u32 osVirtualToPhysical(void *vaddr);
 void guMtxCatL(Mtx *, Mtx *, Mtx *);
 void guTranslate(Mtx *, f32, f32, f32);
-extern u32 D_8006695C[];
+extern u32 gLightBankIndex[];
 extern f32 D_800AA620;
-extern void *D_80110050[];
-extern void *D_80110090[];
-extern Mtx *D_8011EA40;
+extern void *gSegmentRamAddrs[];
+extern void *gLevelSegmentDmaAddrs[];
+extern Mtx *gActorMtxScratch;
 
 /* Draws one part of an actor: binds its textures and light data, builds its transform, and pushes its display list. */ void drawActorPart(Actor *actor) {
     Part *part;
@@ -64,10 +64,10 @@ extern Mtx *D_8011EA40;
     if (part->idx > 0 && part->idx < 0xF) {
         texGfx = gGfxDlPtr++;
         texGfx->words.w0 = 0xBC001406;
-        texGfx->words.w1 = osVirtualToPhysical(D_80110050[part->idx]);
+        texGfx->words.w1 = osVirtualToPhysical(gSegmentRamAddrs[part->idx]);
         texGfx2 = gGfxDlPtr++;
         texGfx2->words.w0 = 0xBC002406;
-        texGfx2->words.w1 = osVirtualToPhysical(D_80110090[part->idx]);
+        texGfx2->words.w1 = osVirtualToPhysical(gLevelSegmentDmaAddrs[part->idx]);
     }
     light = part->light;
     if (light != NULL) {
@@ -86,24 +86,24 @@ extern Mtx *D_8011EA40;
             lightReg += 2;
         } while (lightCount > 0);
         PKT((((u32)(lightReg & 0xFF)) << 0x10) | 0x03000000 | 0x10, lightData);
-        PKT(0xBC000002, (D_8006695C[lightTotal] << 5) + 0x80000020U);
+        PKT(0xBC000002, (gLightBankIndex[lightTotal] << 5) + 0x80000020U);
     }
-    guTranslate(D_8011EA40, actor->x, actor->y, actor->z);
+    guTranslate(gActorMtxScratch, actor->x, actor->y, actor->z);
     if (!(part->flags & 0x20)) {
         guRotate(&rotMtx, part->rz, 0.0f, 0.0f, D_800AA620);
         guRotate(&tmpMtx, part->rx, 1.0f, 0.0f, 0.0f);
         guMtxCatL(&rotMtx, &tmpMtx, &rotMtx);
         guRotate(&tmpMtx, part->ry, 0.0f, 1.0f, 0.0f);
         guMtxCatL(&rotMtx, &tmpMtx, &rotMtx);
-        guMtxCatL(&rotMtx, D_8011EA40, D_8011EA40);
+        guMtxCatL(&rotMtx, gActorMtxScratch, gActorMtxScratch);
     } else {
-        guMtxCatL((Mtx *)&part->rx, D_8011EA40, D_8011EA40);
+        guMtxCatL((Mtx *)&part->rx, gActorMtxScratch, gActorMtxScratch);
     }
     matGfx = gGfxDlPtr++;
     matGfx->words.w0 = 0x01020040;
-    matGfx->words.w1 = (u32)D_8011EA40 + 0x80000000U;
+    matGfx->words.w1 = (u32)gActorMtxScratch + 0x80000000U;
     dlGfx = gGfxDlPtr++;
     dlGfx->words.w0 = 0x06000000;
     dlGfx->words.w1 = part->dl;
-    D_8011EA40 += 1;
+    gActorMtxScratch += 1;
 }

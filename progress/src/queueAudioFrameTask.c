@@ -27,11 +27,11 @@ typedef struct { s32 w[6]; } AmQ;
 typedef struct { s32 w[0x6C]; } AmThread;
 typedef struct { AmCmd *ACMDList[2]; AmInfo *audioInfo[3]; s32 pad14; AmThread thread; AmQ audioFrameMsgQ; void *audioFrameMsgBuf[8]; AmQ audioReplyMsgQ; void *audioReplyMsgBuf[8]; s32 g[20]; } AMAudioMgr;
 extern AMAudioMgr gAudioBufs;
-extern u32 D_8019E96C;
+extern u32 gAudioMinFrameSamples;
 extern u32 gAudioSamplesPerFrame;
 extern u32 D_800A8178;
 extern u8 func_8005C9D0[];
-extern u8 D_8005CAA0[];
+extern u8 gRspUcodeData[];
 extern s32 func_8005CAA0(void);
 extern u8 D_800C3070[];
 s32 osSendMesg(AmQ *, void *, s32);
@@ -56,8 +56,8 @@ u32 queueAudioFrameTask(AmInfo *frameInfo, AmInfo *prevInfo) {
         aiSetNextBuffer(prevInfo->data, prevInfo->frameSamples << 2);
     samplesLeft = aiReadLength() >> 2;
     frameInfo->frameSamples = (gAudioSamplesPerFrame - samplesLeft + 0x100) & ~0xF;
-    if (frameInfo->frameSamples < D_8019E96C)
-        frameInfo->frameSamples = D_8019E96C;
+    if (frameInfo->frameSamples < gAudioMinFrameSamples)
+        frameInfo->frameSamples = gAudioMinFrameSamples;
     cmdEnd = alAudioFrame(gAudioBufs.ACMDList[D_800A8178], &cmdBytes, outPhys, frameInfo->frameSamples);
     if (cmdBytes == 0)
         return 0;
@@ -70,7 +70,7 @@ u32 queueAudioFrameTask(AmInfo *frameInfo, AmInfo *prevInfo) {
     task->t.data_size = (cmdEnd - gAudioBufs.ACMDList[D_800A8178]) * sizeof(AmCmd);
     task->t.type = 2;
     task->t.ucode_boot = (u64 *) func_8005C9D0;
-    task->t.ucode_boot_size = ((s32) D_8005CAA0 - (s32) func_8005C9D0);
+    task->t.ucode_boot_size = ((s32) gRspUcodeData - (s32) func_8005C9D0);
     task->t.flags = 0;
     task->t.ucode = (u64 *) func_8005CAA0;
     task->t.ucode_data = (u64 *) D_800C3070;

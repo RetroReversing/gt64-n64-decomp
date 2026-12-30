@@ -11,7 +11,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gDPSetDepthImage(pkt, i) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xFE, 24, 8); _g->words.w1 = (unsigned int)(i); }
 #define gDPSetColorImage(pkt, f, s, w, i) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12); _g->words.w1 = (unsigned int)(i); }
 extern Gfx *gGfxDlPtr;
-extern u8 D_8011A596;
+extern u8 gDrawFrameBufferIndex;
 extern char D_803B5000[];
 
 /* Appends display-list commands that clear the depth buffer and the current color buffer page (the frame buffer for the next frame) to the given fill color. */ void clearRenderBuffers(void) {
@@ -22,7 +22,7 @@ extern char D_803B5000[];
     gDPSetFillColor(gGfxDlPtr++, 0xFFFCFFFC);
     gDPFillRectangle(gGfxDlPtr++, 0, 0, 319, 239);
     gDPPipeSync(gGfxDlPtr++);
-    gDPSetColorImage(gGfxDlPtr++, 0, 2, 320, osVirtualToPhysical((void *)((u32)D_803B5000 + (u32)D_8011A596 * 0x25800U)));
+    gDPSetColorImage(gGfxDlPtr++, 0, 2, 320, osVirtualToPhysical((void *)((u32)D_803B5000 + (u32)gDrawFrameBufferIndex * 0x25800U)));
     gDPSetFillColor(gGfxDlPtr++, 0x10001);
     gDPFillRectangle(gGfxDlPtr++, 0, 0, 319, 239);
     gDPPipeSync(gGfxDlPtr++);

@@ -65,7 +65,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK __osLeoResume();                            /* extern */
 extern s32 __osGlobalIntMask;
-extern s32 D_801A1264;
+extern s32 gCartRomHandlePtr;
 extern volatile s32 D_A4600010;
 extern volatile s32 D_A5000510;
 
@@ -73,7 +73,7 @@ extern volatile s32 D_A5000510;
     void *leoBlock;
     volatile s32 piStatus;
 
-    leoBlock = D_801A1264 + 0x14;
+    leoBlock = gCartRomHandlePtr + 0x14;
     piStatus = ((struct { s32 a; } *)((volatile s32 *)0xA4600010))->a;
     if (piStatus & 3) {
         do {

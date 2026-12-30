@@ -41,8 +41,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_801A12D8;
+extern M2C_UNK gPfsLockQueue;
 
 /* Releases the PFS lock by posting an empty message to its message queue. */ void pfsUnlockMesgQueue(void) {
-    osSendMesg(&D_801A12D8, 0, 0);
+    osSendMesg(&gPfsLockQueue, 0, 0);
 }

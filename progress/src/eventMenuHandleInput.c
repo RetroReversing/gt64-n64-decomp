@@ -16,7 +16,7 @@ M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK stepMenuCursorPad1(M2C_UNK, M2C_UNK);            /* extern */
 s32 pollEventMenuInput(M2C_UNK);                         /* extern */
 
-extern short D_8015FDAE;
+extern short gEventMachineSettings;
 extern char gEventTimerDescTable[];
 /* Polls the event menu for input. A positive result latches the selection and moves the timer to its confirm callback; a negative result opens the description sprite menu. */ void eventMenuHandleInput(void) {
     s32 temp_v0;
@@ -30,7 +30,7 @@ extern char gEventTimerDescTable[];
 *(short *) ((char *) &gEventMenuSel + 0x18) = (*(short *) ((char *) &gEventMenuSel + 0x18)) | 2;
 
 
-D_8015FDAE = *(short *) ((char *) &D_80162CE6 + 0x0);
+gEventMachineSettings = *(short *) ((char *) &D_80162CE6 + 0x0);
         M2C_FIELD(gEventTimer, s16 *, 0x160) = 0x2;
         M2C_FIELD(gEventTimer, s32 *, 0) = cancelEventMenuConfirm;
     } else if (temp_v0 < 0) {

@@ -59,7 +59,7 @@ extern Rec_D_80165390 *gCurrentCar;
 extern Scene *gCarWheelPtrs[];
 extern f64 gWheelRefX[];
 extern f64 gWheelRelZ[];
-extern f64 D_80165378, gCameraBaseRadius;
+extern f64 gCarOffsetRadius, gCameraBaseRadius;
 extern f64 D_800AB9E8, D_800AB9F0;
 f64 wrapAngle360(f64);
 f64 angleDeltaDeg(f64, f64);
@@ -85,7 +85,7 @@ typedef struct CameraDisplacements {
         orbitDist += orbitStep;
         blockedMask = 0;
         gCameraOrbitState->unk60 *= 0.8;
-        headingToVector(&orbitOffsets.loopX, &orbitOffsets.loopZ, D_80165378 + orbitDist, angle);
+        headingToVector(&orbitOffsets.loopX, &orbitOffsets.loopZ, gCarOffsetRadius + orbitDist, angle);
         ((Rec_item1 *) gCarWheelPtrs[0])->unk40 = gWheelRefX[0] - (gEventTimer->unk40 - (gCarPosBlock->unk78 + orbitOffsets.loopX));
         ((Rec_item1 *) gCarWheelPtrs[0])->unk48 = gWheelRelZ[0] - (gEventTimer->unk50 - (gCarPosBlock->unk88 + orbitOffsets.loopZ));
         updateTrackProbes((u8 *) ((u8 *) (Rec_item1 *) gCarWheelPtrs[0] + 0x68));

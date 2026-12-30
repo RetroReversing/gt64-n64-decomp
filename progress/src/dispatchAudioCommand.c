@@ -19,7 +19,7 @@ s16 runControllerPakFileRequest();
 s16 writeControllerPakFile();
 s16 reloadControllerPakHeader();
 s16 initRumblePakFromCommand();
-extern u16 D_800E886C;
+extern u16 gEventRecordId;
 
 /* Dispatches an audio command by its code: runs the matching handler and returns its status
  * (0 for commands that have no result). */
@@ -32,13 +32,13 @@ s16 dispatchAudioCommand(s16 *arg0) {
         checkEepromHeader();
         break;
     case 3:
-        loadEventRecord(D_800E886C);
+        loadEventRecord(gEventRecordId);
         break;
     case 4:
-        eepromSaveEventRecord(D_800E886C);
+        eepromSaveEventRecord(gEventRecordId);
         break;
     case 2:
-        eepromSaveSlot(D_800E886C);
+        eepromSaveSlot(gEventRecordId);
         break;
     case 5:
         writeEepromRevMarker();

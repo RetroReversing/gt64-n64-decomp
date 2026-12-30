@@ -47,7 +47,7 @@ typedef struct Node {
     u8 m85;
 } Node;
 
-extern u8 D_800DB418;
+extern u8 gDebugViewMode;
 extern Node gEventTimerListHead;
 extern u16 gPadPressed;
 
@@ -55,23 +55,23 @@ extern u16 gPadPressed;
  * current object's fields are printed again whenever the selection changes. */
 void debugTcbViewTick(void) {
     static Node *viewNode;
-    if (D_800DB418 == 0) {
+    if (gDebugViewMode == 0) {
         viewNode = &gEventTimerListHead;
-        D_800DB418 = 2;
+        gDebugViewMode = 2;
     } else if ((gPadPressed & 0x10) || (gPadPressed & 0x20)) {
         if (gPadPressed & 0x10) {
             if (viewNode->prev != (Node *)0xFFFF) {
                 viewNode = viewNode->prev;
-                D_800DB418 = 2;
+                gDebugViewMode = 2;
             }
         } else {
             if (viewNode->next != (Node *)0xFFFF) {
                 viewNode = viewNode->next;
-                D_800DB418 = 2;
+                gDebugViewMode = 2;
             }
         }
     }
-    if (D_800DB418 == 2) {
+    if (gDebugViewMode == 2) {
         debugPrintf(D_800AA180, 0x1B, 0x5B, 0x48, 0x1B, 0x5B, 0x4A);
         debugPrintf(D_800AA190);
         debugPrintf(D_800AA1B4, viewNode->m26);
@@ -89,6 +89,6 @@ void debugTcbViewTick(void) {
         debugPrintf(D_800AA2E8, viewNode->m80);
         debugPrintf(D_800AA300, viewNode->m82, viewNode->m83, viewNode->m84, viewNode->m85);
         debugPrintf(D_800AA324, viewNode->m38);
-        D_800DB418 = 1;
+        gDebugViewMode = 1;
     }
 }

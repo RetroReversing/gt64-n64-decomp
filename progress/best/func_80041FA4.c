@@ -5,7 +5,7 @@ extern s32 sendPendingRumbleRequests(void);
 extern s32 countAudioVoicesByHandle(s32);
 extern s32 osRecvMesg(void *, s16 **, s32);
 extern u8 gSfxVoices[];
-extern u8 D_80167580[];
+extern u8 gAudioMesgQueue[];
 
 void func_80041FA4(void) {
     s32 pad;
@@ -21,8 +21,8 @@ void func_80041FA4(void) {
             removeListNodeLocked(&sp48);
         } while (*sp60 != 0x63);
         for (i = 0; i < 8; i = (i + 1) & 0xFFFF) {
-            u8 *p = D_80167580 + i * 4;
-            u8 *q = D_80167580 + i * 2;
+            u8 *p = gAudioMesgQueue + i * 4;
+            u8 *q = gAudioMesgQueue + i * 2;
             if (((*(u32 *)(p + 0x10) << 21) >> 22) != 0) {
                 if (*(s32 *)(p + 0x40) == 0) {
                     *(u16 *)(p + 0x12) &= 0xF801;

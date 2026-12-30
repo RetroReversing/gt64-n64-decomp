@@ -5,7 +5,7 @@ void resetEventTimerSystem(void);
 extern u8 eventTimerPhase;
 extern void (**gEventTimer)(void);
 extern s8 eventTimerSlideStep;
-extern u8 D_800E8838;
+extern u8 eventTimerSlotMask;
 extern s16 gTimerCompletedMask;
 
 /* Waits for the event timer's active slots to finish; when some have completed, moves the timer on to the next handler. */ void eventTimerWaitForSlots(void) {
@@ -19,7 +19,7 @@ extern s16 gTimerCompletedMask;
         *gEventTimer = resetEventTimerSystem;
     } else if ((eventTimerPhase & 0xC) != 0xC) {
         eventTimerPhase = (u8)sumActiveSlotIds();
-        completedSlots = (eventTimerPhase &= (D_800E8838 & gTimerCompletedMask));
+        completedSlots = (eventTimerPhase &= (eventTimerSlotMask & gTimerCompletedMask));
         if (completedSlots != 0) {
             if (completedSlots == 3) {
                 eventTimerPhase = 1;

@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 s32 stepMotionMode();
 s32 unwindMotionMode();
-extern char D_80093158[];
+extern char gMotionSpeedRanges[];
 
 /* Steps the motion while its speed sits at or above the range's low bound, and unwinds it when the speed falls inside the range's high bound. */ void updateMotionRange(void *motion) {
     f64 speed;
     void *range;
 
-    range = (M2C_FIELD(motion, s32 *, 0x2D0) * 8) + D_80093158;
+    range = (M2C_FIELD(motion, s32 *, 0x2D0) * 8) + gMotionSpeedRanges;
     speed = M2C_FIELD(motion, f64 *, 0x100);
     if ((f64) M2C_FIELD(range, f32 *, 0) <= speed) {
         stepMotionMode();

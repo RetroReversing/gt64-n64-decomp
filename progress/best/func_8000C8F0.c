@@ -29,13 +29,13 @@ typedef struct {
 } TextSprite;
 
 extern const Font D_8008DFF0[];
-extern TextSprite *D_8013F620;
+extern TextSprite *gEventTextCurrentSprite;
 unsigned int strlen(const char *);
 
 /* Glyph records are copied before the output advances. */
 void func_8000C8F0(const char *text, s32 fontIndex, s16 textureIndex) {
     s32 remaining = (s32)strlen(text);
-    Glyph *initial = D_8013F620->glyphs;
+    Glyph *initial = gEventTextCurrentSprite->glyphs;
     s16 width = 0;
     s32 count = 0;
     const Font *font;
@@ -66,11 +66,11 @@ void func_8000C8F0(const char *text, s32 fontIndex, s16 textureIndex) {
         } while (remaining != 0);
     }
 
-    D_8013F620->width = width;
+    gEventTextCurrentSprite->width = width;
     font = &D_8008DFF0[fontIndex];
-    D_8013F620->height = font->lineHeight;
-    D_8013F620->parameter2C = font->parameter0E;
-    D_8013F620->parameter2E = font->parameter10; } while (0);
-    D_8013F620->texture = font->texture + textureIndex * 0x20;
-    D_8013F620->glyphCount = count;
+    gEventTextCurrentSprite->height = font->lineHeight;
+    gEventTextCurrentSprite->parameter2C = font->parameter0E;
+    gEventTextCurrentSprite->parameter2E = font->parameter10; } while (0);
+    gEventTextCurrentSprite->texture = font->texture + textureIndex * 0x20;
+    gEventTextCurrentSprite->glyphCount = count;
 }

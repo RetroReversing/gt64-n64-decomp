@@ -36,7 +36,7 @@ extern s32 D_80095530;
 extern s32 D_80095580;
 extern s32 gNodeListHead;
 extern s32 D_801653D0;
-extern s32 D_80167580;
+extern s32 gAudioMesgQueue;
 extern s32 D_80167598;
 extern s32 gDmaMsgQueue;
 extern s32 D_801675D0;
@@ -54,7 +54,7 @@ extern s32 func_80041FA4;
     s32 i;
     s32 initParams[17];
 
-    osCreateMesgQueue(&D_80167580, (s32) &D_80167598, 8);
+    osCreateMesgQueue(&gAudioMesgQueue, (s32) &D_80167598, 8);
     osCreateMesgQueue(&gDmaMsgQueue, (s32) &D_801675D0, 1);
     dmaRomToRam((u8 *)&D_92B700, (u8 *)&D_80196850, (u32)((u8 *)&D_92EEA0 - (u8 *)&D_92B700));
     initParams[0] = 0x11;
@@ -102,7 +102,7 @@ extern s32 func_80041FA4;
     setAudioVolumeScales(1, 0x7FFF);
     setMusicTrackRange((s32) &gMusicTrackRangeStart, (s32) &D_800953F8);
     eventTimerLoadAssetSet(1);
-    osCreateThread(&D_801653D0, 0x28, &func_80041FA4, 0, &D_80167580, 0x46);
+    osCreateThread(&D_801653D0, 0x28, &func_80041FA4, 0, &gAudioMesgQueue, 0x46);
     osStartThread(&D_801653D0);
     return (s16) result;
 }

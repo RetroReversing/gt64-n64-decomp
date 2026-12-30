@@ -11,7 +11,7 @@ s32 updateEventCamera(void);
 void eventTimerSetSplit(s32, s32);
 extern void *gEventTimer;
 extern void *eventTimerTarget;
-extern u16 D_8015FD72;
+extern u16 gEventSplitLabelEnabled;
 extern u32 gEventRecordTimes[6];
 extern void armEventTimerLabelUpdate(void);
 
@@ -29,7 +29,7 @@ extern void armEventTimerLabelUpdate(void);
         if (slot >= 0) {
             elapsedPtr = M2C_FIELD(gEventTimer, u32 **, 0x148) + (slot & 0x1F);
             eventTimerSetSplit(2, (s32) ((u32) *elapsedPtr / 10U));
-            if (D_8015FD72 != 0) {
+            if (gEventSplitLabelEnabled != 0) {
                 eventTimerAdd(armEventTimerLabelUpdate, 0x1801U, 1);
             }
             gEventRecordTimes[2] = (u32) *elapsedPtr / 10U;

@@ -30,7 +30,7 @@ typedef struct MotionPhysics {
 
 extern MotionControl *gEventTimer;
 extern TrackControl *gTrackPath;
-extern s16 D_8008E826;
+extern s16 gEventTimerRefDistance;
 extern s16 gEventType;
 extern s16 gRaceEndLatch;
 
@@ -41,7 +41,7 @@ void runActorControlStep(void **, f32, f32, s32);
 /* Picks the event timer's control mode from the distance to the track path, applies it,
  * then updates the motion and passes the speed and target angle to the actor step. */
 void updateEventTimerControl(MotionInput *input, MotionPhysics *physics) {
-    s32 upper = D_8008E826;
+    s32 upper = gEventTimerRefDistance;
     s32 relDistance = gEventTimer->distance;
     s32 lower;
     u32 flags;

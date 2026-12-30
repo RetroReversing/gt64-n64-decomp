@@ -52,7 +52,7 @@ extern f64 D_800AD6F8;
 extern f64 D_800AD700;
 extern f64 D_800AD708;
 extern f32 D_800AD710;
-extern f32 D_800AD8A0;
+extern f32 trigNanResult;
 /* Returns the cosine of an angle in radians: reduces the angle to a quarter-period, evaluates a polynomial, and returns NaN-safe results for out-of-range inputs. */ f32 cosRadians(f32 angle)
 {
   f32 absAngle;
@@ -104,7 +104,7 @@ extern f32 D_800AD8A0;
   }
   if (angle != angle)
   {
-    return D_800AD8A0;
+    return trigNanResult;
   }
   return D_800AD710;
 }

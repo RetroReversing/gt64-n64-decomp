@@ -26,7 +26,7 @@ extern void *gCameraOrbitState;
 extern u8 *gCarWheelPtrs[4];
 extern f64 gWheelRefX[4];
 extern f64 gWheelRelZ[4];
-extern f64 D_80165380;
+extern f64 gCarProbeRadius;
 extern f64 gCameraBaseRadius;
 extern void *gCurrentCar;
 
@@ -47,7 +47,7 @@ extern void *gCurrentCar;
         dist += arg1;
         hitMask = 0;
         M2C_FIELD(gCameraOrbitState, f64 *, 0x60) = (f64) (M2C_FIELD(gCameraOrbitState, f64 *, 0x60) * decay);
-        headingToVector(&offX, &offZ, D_80165380 + dist, arg0);
+        headingToVector(&offX, &offZ, gCarProbeRadius + dist, arg0);
         M2C_FIELD(gCarWheelPtrs[3], f64 *, 0x40) = (f64) (gWheelRefX[3] - (M2C_FIELD(gEventTimer, f64 *, 0x40) - (M2C_FIELD(gCameraOrbitState, f64 *, 0x78) + offX)));
         M2C_FIELD(gCarWheelPtrs[3], f64 *, 0x48) = (f64) (gWheelRelZ[3] - (M2C_FIELD(gEventTimer, f64 *, 0x50) - (M2C_FIELD(gCameraOrbitState, f64 *, 0x88) + offZ)));
         updateTrackProbes((s8 *)gCarWheelPtrs[3] + 0x68);

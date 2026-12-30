@@ -18,7 +18,7 @@ M2C_UNK loadTrackSegments();                            /* extern */
 M2C_UNK eventTimerSelectTrack(s32);                         /* extern */
 extern M2C_UNK gEventTimerCameraConfig;
 extern M2C_UNK D_8008EA58;
-extern M2C_UNK D_8008EAB8;
+extern M2C_UNK gEventTimerDefaults;
 extern void *gEventTimer;
 extern u16 gRankLookupResult;
 extern M2C_UNK gPadInputMode;
@@ -77,9 +77,9 @@ extern M2C_UNK updateEventTimers;
     M2C_FIELD(&D_8008EA58, s16 *, 0x58) = 8;
     M2C_FIELD(&D_8008EA58, s16 *, 0x5A) = 8;
     M2C_FIELD(&D_8008EA58, s16 *, 0x5C) = 2;
-    M2C_FIELD(&D_8008EAB8, s16 *, 0x58) = 8;
-    M2C_FIELD(&D_8008EAB8, s16 *, 0x5A) = 8;
-    M2C_FIELD(&D_8008EAB8, s16 *, 0x5C) = 6;
+    M2C_FIELD(&gEventTimerDefaults, s16 *, 0x58) = 8;
+    M2C_FIELD(&gEventTimerDefaults, s16 *, 0x5A) = 8;
+    M2C_FIELD(&gEventTimerDefaults, s16 *, 0x5C) = 6;
     gTimerCompletedMask = 0xFF;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &resetEventTimerUpdate;

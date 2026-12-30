@@ -1,12 +1,12 @@
 extern u32 dmaRomChunk(s32, s32, s32);
 extern s32 registerGfxSeg(s32, s32);
-extern u16 D_80066604[];
+extern u16 gEventSegBundleKind[];
 extern u32 D_80066624[];
-extern u32 D_8006669C[];
+extern u32 dmaSegmentRomRanges[];
 extern u8 eventRegionCode;
 extern u16 gEventSlotIds[];
-extern s32 D_80110050[];
-extern s32 D_80110090[];
+extern s32 gSegmentRamAddrs[];
+extern s32 gLevelSegmentDmaAddrs[];
 
 extern s32 D_008339D0;
 extern s32 D_00847AB0;
@@ -35,7 +35,7 @@ extern s32 D_865430;
     if (eventRegionCode != 0x31) {
         for (i = 0; i < segCount; i++) {
             segId = gEventSlotIds[i];
-            if (D_80066604[segId] == 1) {
+            if (gEventSegBundleKind[segId] == 1) {
                 registerGfxSeg(2, cursor); cursor = dmaRomChunk((s32)&D_00847AB0, cursor, (s32)&D_855BF0 - (s32)&D_00847AB0);
                 registerGfxSeg(6, cursor); cursor = dmaRomChunk((s32)&D_00855BF0, cursor, (s32)&D_857470 - (s32)&D_00855BF0);
                 break;
@@ -43,7 +43,7 @@ extern s32 D_865430;
         }
         for (i = 0; i < segCount; i++) {
             segId = gEventSlotIds[i];
-            if (D_80066604[segId] == 2) {
+            if (gEventSegBundleKind[segId] == 2) {
                 registerGfxSeg(3, cursor); cursor = dmaRomChunk((s32)&D_00857470, cursor, (s32)&D_85DAE0 - (s32)&D_00857470);
                 registerGfxSeg(7, cursor); cursor = dmaRomChunk((s32)&D_0085DAE0, cursor, (s32)&D_85ED20 - (s32)&D_0085DAE0);
                 break;
@@ -51,7 +51,7 @@ extern s32 D_865430;
         }
         for (i = 0; i < segCount; i++) {
             segId = gEventSlotIds[i];
-            if (D_80066604[segId] == 3) {
+            if (gEventSegBundleKind[segId] == 3) {
                 registerGfxSeg(4, cursor); cursor = dmaRomChunk((s32)&D_0085ED20, cursor, (s32)&D_864090 - (s32)&D_0085ED20);
                 registerGfxSeg(8, cursor); cursor = dmaRomChunk((s32)&D_00864090, cursor, (s32)&D_865430 - (s32)&D_00864090);
                 break;
@@ -62,10 +62,10 @@ extern s32 D_865430;
     for (i = 0; i < segCount; i++) {
         segId = gEventSlotIds[i];
         if (segId != 0 && !((doneMask >> segId) & 1)) {
-            D_80110050[segId] = cursor;
+            gSegmentRamAddrs[segId] = cursor;
             cursor = dmaRomChunk(D_80066624[segId * 2], cursor, D_80066624[segId * 2 + 1] - D_80066624[segId * 2]);
-            D_80110090[segId] = cursor;
-            cursor = dmaRomChunk(D_8006669C[segId * 2], cursor, D_8006669C[segId * 2 + 1] - D_8006669C[segId * 2]);
+            gLevelSegmentDmaAddrs[segId] = cursor;
+            cursor = dmaRomChunk(dmaSegmentRomRanges[segId * 2], cursor, dmaSegmentRomRanges[segId * 2 + 1] - dmaSegmentRomRanges[segId * 2]);
             doneMask |= 1 << segId;
         }
     }

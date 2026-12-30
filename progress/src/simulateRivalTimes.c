@@ -1,7 +1,7 @@
 /* its saved C fitted to the target by autopilot */
 extern s32 rivalLapTimes[];
 extern u16 rivalCarIds[];
-extern f32 D_800919D4[];
+extern f32 gEventTypeHorizontalScale[];
 extern f32 D_80091A48[];
 extern s16 gEventDifficulty;
 extern u32 D_801C175C[];
@@ -9,7 +9,7 @@ extern u16 gRankLookupResult;
 extern s16 gRaceLapCount;
 extern s16 gEventLapCount;
 extern s32 gEventRandomSalt;
-extern u8 D_8015FD68[];
+extern u8 gEventPaletteSet[];
 extern u16 gEventPhase;
 extern u32 gBestLapTime;
 extern s16 gBestLapOwner;
@@ -28,7 +28,7 @@ s32 guRandom(void);
 
     for (rival = 0; rival < 7; rival++) {
         carId = rivalCarIds[rival];
-        carPace = D_800919D4[carId];
+        carPace = gEventTypeHorizontalScale[carId];
         carPace *= D_80091A48[gEventDifficulty];
         trackBaseTime = D_801C175C[gRankLookupResult];
         lapIndex = rivalLapTimes[rival] & 0xFF000000;
@@ -47,7 +47,7 @@ s32 guRandom(void);
                 pace = rate_l - (f32) (roll & 3) / 100.0;
             }
             if (gEventLapCount == 0x18) {
-                if (D_8015FD68[lapIndex >> 3] == 7) {
+                if (gEventPaletteSet[lapIndex >> 3] == 7) {
                     pace *= 0.96;
                 }
             } else if (gEventPhase == 7) {

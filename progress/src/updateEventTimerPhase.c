@@ -5,7 +5,7 @@ extern s16 gEventLapCount;
 extern s16 gRaceStage;
 extern u16 gEventPhase;
 extern s16 gEventType;
-extern u8 D_8015FD68;
+extern u8 gEventPaletteSet;
 extern u8 D_8015FD6B;
 extern s32 gEventPhaseList;
 extern void eventTimerFree(void);
@@ -21,25 +21,25 @@ void updateEventTimerPhase(void) {
             eventSub[0] = 0;
             eventSub[6] = 0;
             if (gEventSubtype == 3) {
-                gEventPhase = D_8015FD68;
+                gEventPhase = gEventPaletteSet;
                 *(void (**)(void))gEventTimer = func_80011D94;
             } else if (gEventSubtype == 2 || gEventSubtype == 1) {
                 gEventPhase = D_8015FD6B;
                 *(void (**)(void))gEventTimer = updateEventPhaseSelector;
             } else if (gEventSubtype == 4) {
-                gEventPhase = D_8015FD68;
+                gEventPhase = gEventPaletteSet;
                 *(void (**)(void))gEventTimer = updateEventPhaseSelector;
             }
         } else {
             if (gEventSubtype == 2 || gEventSubtype == 1) {
                 gEventPhase = D_8015FD6B;
             } else {
-                gEventPhase = D_8015FD68;
+                gEventPhase = gEventPaletteSet;
             }
             *(void (**)(void))gEventTimer = updateEventPhaseSelector;
         }
     } else if (gEventType == 4 || gEventType == 5) {
-        gEventPhase = D_8015FD68;
+        gEventPhase = gEventPaletteSet;
         if (gEventLapCount == 0x18) {
             *(void (**)(void))gEventTimer = func_80011D94;
         } else {

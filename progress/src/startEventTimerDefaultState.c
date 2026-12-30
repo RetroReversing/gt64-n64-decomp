@@ -13,20 +13,20 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
-extern s16 D_8008E82C;
-extern M2C_UNK D_8008EAB8;
+extern s16 eventTimerDefaultMode;
+extern M2C_UNK gEventTimerDefaults;
 extern void *gEventTimer;
 extern s16 repControlSlot;
-extern M2C_UNK *D_8015FD5C;
+extern M2C_UNK *gEventCameraState;
 extern M2C_UNK tickEventTimerCountdownStep;
 extern M2C_UNK beginEventTimerLongCountdown;
 
-/* Sets the event timer's default state: resets its counters and flags, points the shared target at D_8008EAB8, and hands over to setEventTimerCallback with tickEventTimerCountdownStep and beginEventTimerLongCountdown. */ void startEventTimerDefaultState(void) {
+/* Sets the event timer's default state: resets its counters and flags, points the shared target at gEventTimerDefaults, and hands over to setEventTimerCallback with tickEventTimerCountdownStep and beginEventTimerLongCountdown. */ void startEventTimerDefaultState(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x120) = 0x19A28;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 3;
     repControlSlot = 0;
-    D_8008E82C = 2;
+    eventTimerDefaultMode = 2;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) | 0x2000);
-    D_8015FD5C = &D_8008EAB8;
+    gEventCameraState = &gEventTimerDefaults;
     setEventTimerCallback(&tickEventTimerCountdownStep, &beginEventTimerLongCountdown);
 }

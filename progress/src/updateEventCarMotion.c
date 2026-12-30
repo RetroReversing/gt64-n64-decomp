@@ -1,6 +1,6 @@
 s32 rollEventSlotValue(s32);
 s32 guRandom(void);
-extern f32 D_800919D4[];
+extern f32 gEventTypeHorizontalScale[];
 extern f32 eventPhaseScaleTable[];
 extern s32 D_80091B10;
 extern s32 D_80091B30;
@@ -13,8 +13,8 @@ extern s32 gEventRandomSalt;
 extern u16 gRankLookupResult;
 extern s16 gEventLapCount;
 extern s16 gRaceStage;
-extern f32 D_801626F8;
-extern f32 D_801626FC;
+extern f32 gEventCarMotionThreshold;
+extern f32 gEventCarMotionLimit;
 extern f32 eventTrackScaleA;
 extern f32 eventTrackScaleB;
 
@@ -55,12 +55,12 @@ typedef struct {
 
     motionBits = rollEventSlotValue(slot);
     if (motionBits & 8) {
-        if (D_801626FC <= car->f48) {
+        if (gEventCarMotionLimit <= car->f48) {
             motionBits &= 7;
             car->f48 = (f32) ((f64) car->f48 - ((f64) (f32) (motionBits) * D_800AB190));
         }
     } else {
-        if (car->f48 <= D_801626F8) {
+        if (car->f48 <= gEventCarMotionThreshold) {
             car->f48 = (f32) ((f64) car->f48 + ((f64) (f32) motionBits * D_800AB198));
         }
     }
@@ -96,7 +96,7 @@ typedef struct {
             }
         }
     }
-    car->f4C = D_800919D4[*(s16 *) ((u8 *) eventTimerTarget + 0x74)] * scale * eventTrackScaleA;
+    car->f4C = gEventTypeHorizontalScale[*(s16 *) ((u8 *) eventTimerTarget + 0x74)] * scale * eventTrackScaleA;
     tableIndex = car->kind;
     tableIndex = (tableIndex << 3) + gRaceStage;
     scale = eventPhaseScaleTable[tableIndex];

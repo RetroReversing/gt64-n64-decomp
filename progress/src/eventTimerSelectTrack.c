@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK loadEventTrackSettings();                            /* extern */
 extern M2C_UNK eventTrackPathTable;
-extern f32 D_80162700;
+extern f32 gEventTrackScaleBase;
 extern f32 eventTrackScaleA;
 extern s32 gTrackPath;
 
@@ -26,5 +26,5 @@ extern s32 gTrackPath;
     gTrackPath = *(&eventTrackPathTable + trackIndex);
     loadEventTrackSettings();
     eventTrackScaleA = 1.0f;
-    D_80162700 = 1.0f;
+    gEventTrackScaleBase = 1.0f;
 }

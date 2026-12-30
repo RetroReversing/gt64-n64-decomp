@@ -42,7 +42,7 @@ extern u16 gEventSlotIds[8];
 extern s32 carTimes[8];
 extern const char *D_801C1610[];
 extern const char *D_801C15F8[];
-extern u16 D_8008EC10[];
+extern u16 gEventTimerShapeIndex[];
 
 extern char D_801CAED0[];
 extern char D_801CAEDC[];
@@ -117,7 +117,7 @@ extern char D_801CAF14[];
                 queueGlyphDraw(gEventTimerLabels.dash[gTextLanguage].str, gEventTimerLabels.dash[gTextLanguage].x, rows.y[rowIndex], 0, 3, alpha);
             }
             queueGlyphDraw(D_801C1610[slotId], 0xA0, rows.y[rowIndex] + 0xA, 0xA, 3, alpha);
-            slotId = D_8008EC10[slotId];
+            slotId = gEventTimerShapeIndex[slotId];
             queueGlyphDraw(D_801C15F8[slotId], 0xA0, rows.y[rowIndex], 0xB, 3, alpha);
                 }
         alpha = 0xFF;

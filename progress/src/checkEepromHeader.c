@@ -4,8 +4,8 @@ void wakeRumbleThread(void);
 typedef struct OSMesgQueue_s OSMesgQueue;
 s32 osEepromProbe(OSMesgQueue *);
 s32 osEepromLongRead(OSMesgQueue *, u8, u8 *, s32);
-extern u8 D_800668C0[20];
-extern u8 D_800668DC[20];
+extern u8 gEepromHeaderString[20];
+extern u8 gEepromHeaderStringRevOn[20];
 extern s16 gEepromRevOn;
 extern u8 gEepromHeader[16];
 extern s16 gEepromInitMismatch;
@@ -34,7 +34,7 @@ s32 checkEepromHeader(void) {
     if (sp1C == 8) {
         return 1;
     }
-    var_v1 = D_800668DC;
+    var_v1 = gEepromHeaderStringRevOn;
     var_v0_2 = gEepromHeader + 8;
     var_a0 = 0;
     do {
@@ -52,7 +52,7 @@ s32 checkEepromHeader(void) {
     }
     var_a0 = 0;
     gEepromInitMismatch = 0;
-    var_v1_2 = D_800668C0;
+    var_v1_2 = gEepromHeaderString;
     var_v0_2 = gEepromHeader;
     do {
         if (*var_v1_2 != *var_v0_2) {

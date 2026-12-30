@@ -36,7 +36,7 @@ extern u16 gEventSubtype;
 extern u16 gPadInputMode[4];
 extern s32 gEventCountdown;
 extern s16 gEventTimerPhaseCountdown[2];
-extern s16 D_80160910;
+extern s16 gEventTimerRanking;
 
 void queueTextDraw(const char *, s32, s32, s16, s16);
 void tickEventCountdown(void);
@@ -50,7 +50,7 @@ void tickEventCountdown(void);
 
     eventTimerTarget = gEventTimer->player;
     eventTimerPhase = 0xC;
-    D_80160910 = eventTimerTarget->index ^ 3;
+    gEventTimerRanking = eventTimerTarget->index ^ 3;
     gPadInputMode[0] = 0;
     gPadInputMode[1] = 0;
     playerIndex = eventTimerTarget->index - 1;

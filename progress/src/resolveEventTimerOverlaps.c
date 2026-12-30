@@ -3,10 +3,10 @@ f32 sinRadians(f32);
 f32 cosRadians(f32);
 f32 circleOverlapDepth(f64, f64, f64, f64, f32);
 void separateObjectPair(void *, void *, f32);
-extern u16 D_8008EC10[];
+extern u16 gEventTimerShapeIndex[];
 extern u8 D_80091BB0[];
-extern s32 D_800DB240;
-extern u8 D_801608D8;
+extern s32 gEventFrameCounter;
+extern u8 gEventRacerCount;
 extern void *gEventTimers[];
 extern void *gTrackPath;
 
@@ -42,19 +42,19 @@ void resolveEventTimerOverlaps(void) {
     u8 *timerB;
 
     otherStart = 1;
-    for (i = 0; i < (s32) D_801608D8; i++) {
-        if ((i == 0) || (((i ^ D_800DB240) & 1) == 1)) {
+    for (i = 0; i < (s32) gEventRacerCount; i++) {
+        if ((i == 0) || (((i ^ gEventFrameCounter) & 1) == 1)) {
             timerA = gEventTimers[i];
             if (M2C_FIELD(timerA, u8 *, 0x119) & 0x40) {
                 trackPosA = M2C_FIELD(timerA, u16 *, 0x16A);
-                shapeIdx = D_8008EC10[M2C_FIELD(timerA, s16 *, 0x74)];
+                shapeIdx = gEventTimerShapeIndex[M2C_FIELD(timerA, s16 *, 0x74)];
                 shapeA = D_80091BB0 + shapeIdx * 0xC;
                 needRecalc = 1;
                 radiusA = M2C_FIELD(shapeA, f32 *, 0);
                 if (i == 0) {
                     otherStart = 0;
                 }
-                for (; otherStart < (s32) D_801608D8; otherStart++) {
+                for (; otherStart < (s32) gEventRacerCount; otherStart++) {
                     if (needRecalc != 0) {
                         needRecalc = 0;
                         headingA = (f32) ((f64) (M2C_FIELD(timerA, f32 *, 0x64) / 180.0f) * 3.141592653589793);
@@ -70,7 +70,7 @@ void resolveEventTimerOverlaps(void) {
                             trackDelta += M2C_FIELD(gTrackPath, u16 *, 0x16);
                         }
                         if ((M2C_FIELD(timerB, u8 *, 0x119) & 0x40) && (trackDelta >= -1) && (trackDelta < 2)) {
-                            shapeIdx = D_8008EC10[M2C_FIELD(timerB, s16 *, 0x74)];
+                            shapeIdx = gEventTimerShapeIndex[M2C_FIELD(timerB, s16 *, 0x74)];
                             shapeB = &D_80091BB0[shapeIdx * 0xC];
                             radiusB = M2C_FIELD(shapeB, f32 *, 0);
                             extentB = M2C_FIELD(shapeB, f32 *, 4) - radiusB;

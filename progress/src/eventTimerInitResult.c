@@ -25,8 +25,8 @@ extern ResultChild *eventTimerTarget;
 extern s16 gEventType;
 extern u16 gEventSubtype;
 extern u8 gEventTimerResultText[][128];
-extern char D_8015FE78[];
-extern char D_80160650[];
+extern char gEventTimerLapResultBuf[];
+extern char gEventLapLabels[];
 
 void buildEventLapLabels(void);
 void tickEventTimerLapProgress(void);
@@ -52,8 +52,8 @@ void initEventTargetTracking(void);
         }
         break;
     case 5:
-        gEventTimer->result = D_8015FE78;
-        gEventTimer->labels = D_80160650;
+        gEventTimer->result = gEventTimerLapResultBuf;
+        gEventTimer->labels = gEventLapLabels;
         buildEventLapLabels();
         gEventTimer->next = loadEventTimerTargetState;
         break;

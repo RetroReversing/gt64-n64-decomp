@@ -1,6 +1,6 @@
 void acquireTrackSegment(s32);
 void releaseTrackSegment(s32);
-extern u16 D_80161F68[384];
+extern u16 gTrackSegmentSlots[384];
 extern u16 gTrackSegRangeA;
 extern u16 gTrackNeighborCountB;
 
@@ -16,30 +16,30 @@ void updateTrackNeighbors(s32 nextSet, s32 prevSet) {
     u16 *next;
 
     if (nextSet != prevSet) {
-        prev = &D_80161F68[prevSet];
-        next = &D_80161F68[nextSet];
+        prev = &gTrackSegmentSlots[prevSet];
+        next = &gTrackSegmentSlots[nextSet];
         for (i = 0; i < gTrackSegRangeA + gTrackNeighborCountB + 1; i++) {
             prevId = *prev++;
             nextId = *next++;
             flags[prevId] = 0;
             flags[nextId] = 0;
         }
-        prev = &D_80161F68[prevSet];
-        next = &D_80161F68[nextSet];
+        prev = &gTrackSegmentSlots[prevSet];
+        next = &gTrackSegmentSlots[nextSet];
         for (i = 0; i < gTrackSegRangeA + gTrackNeighborCountB + 1; i++) {
             prevId = *prev++;
             nextId = *next++;
             flags[prevId] += 2;
             flags[nextId] += 1;
         }
-        prev = &D_80161F68[prevSet];
+        prev = &gTrackSegmentSlots[prevSet];
         for (i = 0; i < gTrackSegRangeA + gTrackNeighborCountB + 1; i++) {
             prevId = *prev++;
             if (flags[prevId] == 2) {
                 releaseTrackSegment(prevId);
             }
         }
-        next = &D_80161F68[nextSet];
+        next = &gTrackSegmentSlots[nextSet];
         for (i = 0; i < gTrackSegRangeA + gTrackNeighborCountB + 1; i++) {
             nextId = *next++;
             if (flags[nextId] == 1) {

@@ -1,6 +1,6 @@
 extern u8 *gEventTimer;
 extern s32 gEventRecordSplit2;
-extern s16 D_8015FD4C;
+extern s16 gEventRecentRecordOldest;
 extern u16 gTextLanguage;
 extern u8 D_801CAE80[];
 extern u8 D_801CAE88[];
@@ -16,15 +16,15 @@ void sprintf();
     formatRaceTime(gEventRecordSplit2, gEventTimer + 0x120);
     switch (gTextLanguage) {
     case 0:
-        sprintf(gEventTimer + 0x130, D_801CAE80, D_8015FD4C + 1);
+        sprintf(gEventTimer + 0x130, D_801CAE80, gEventRecentRecordOldest + 1);
         sprintf(gEventTimer + 0x160, D_801CAE88);
         break;
     case 1:
-        sprintf(gEventTimer + 0x130, D_801CAE98, D_8015FD4C + 1);
+        sprintf(gEventTimer + 0x130, D_801CAE98, gEventRecentRecordOldest + 1);
         sprintf(gEventTimer + 0x160, D_801CAEA4);
         break;
     case 2:
-        sprintf(gEventTimer + 0x130, D_801CAEB8, D_8015FD4C + 1);
+        sprintf(gEventTimer + 0x130, D_801CAEB8, gEventRecentRecordOldest + 1);
         sprintf(gEventTimer + 0x160, D_801CAEC0);
         break;
     }

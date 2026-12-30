@@ -28,7 +28,7 @@ extern u8 gEventTimerActiveBank;
 extern u16 eventTextQueueCount[];
 extern TextEntry eventTextQueue[][256];
 extern TextSprite D_8008E180[];
-extern TextSprite *D_8013F620;
+extern TextSprite *gEventTextCurrentSprite;
 extern RenderCommand *gfxCursor;
 extern s16 gFadeMode;
 extern s16 fadeState;
@@ -80,10 +80,10 @@ void submitGfxTask(void *, s32, s32, s32, s32);
             TextEntry *entry;
 
             entry = eventTextQueue[bank];
-            sprite = D_8013F620 = &D_8008E180[bank];
+            sprite = gEventTextCurrentSprite = &D_8008E180[bank];
             sprite->cursor = sprite->displayList;
             spResetRenderState(&gfxCursor);
-            clearEventTextFlags(D_8013F620, 1);
+            clearEventTextFlags(gEventTextCurrentSprite, 1);
             setScreenViewport(0x10, 0x130, 0x10, 0xE0);
 
             while (count > 0) {
@@ -91,11 +91,11 @@ void submitGfxTask(void *, s32, s32, s32, s32);
                 u32 listAddress;
 
                 func_8000C8F0(entry->text, entry->font, entry->texture);
-                setEventTextOrigin(D_8013F620, entry->x, entry->y);
+                setEventTextOrigin(gEventTextCurrentSprite, entry->x, entry->y);
                 intensity = (u8)entry->intensity;
-                func_8004FA80(D_8013F620, intensity, intensity, intensity, 0xFF);
-                spScale(D_8013F620, 1.0f, 1.0f);
-                listAddress = (u32)spDraw(D_8013F620) + 0x80000000u;
+                func_8004FA80(gEventTextCurrentSprite, intensity, intensity, intensity, 0xFF);
+                spScale(gEventTextCurrentSprite, 1.0f, 1.0f);
+                listAddress = (u32)spDraw(gEventTextCurrentSprite) + 0x80000000u;
                 packet_5 = gfxCursor++;
                 packet_5->word1 = listAddress;
                 packet_5->word0 = 0x06000000;

@@ -40,7 +40,7 @@ typedef struct Node {
 } Node;
 
 extern View *gViewState;
-extern Node D_8011A638;
+extern Node gDrawListHeadNode;
 extern Node *gDrawListHead;
 
 void func_80009698(Obj *arg0, u16 arg1) {
@@ -95,8 +95,8 @@ void func_80009698(Obj *arg0, u16 arg1) {
                 gDrawListHead->m18 = dx;
                 gDrawListHead->m1C = dy;
                 gDrawListHead->m20 = dz;
-                prev = &D_8011A638;
-                cur = D_8011A638.m10;
+                prev = &gDrawListHeadNode;
+                cur = gDrawListHeadNode.m10;
                 nodeFlags = gDrawListHead->m2;
                 if ((nodeFlags & 0x10) == 0) {
                     while (cur != NULL) {

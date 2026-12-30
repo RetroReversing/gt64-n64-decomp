@@ -35,7 +35,7 @@ extern InputState gPadSnapshot;
 extern SpriteObj debugSpriteObj;
 extern SpriteObj *gEventTimer;
 extern u16 gPadPressed;
-extern u16 D_800F141C;
+extern u16 gDebugPadButtons;
 
 /* Debug sprite editor tick: moves (x/z), rotates, scales the sprite and toggles its alpha mode from pad input, then prints the values and draws. */ void debugSpriteEditTick(void) {
     debugPrintf(&D_800AA0FC, 0x1BU, 0x5B, 0x48, 0x1B, 0x5B, 0x4A);
@@ -75,17 +75,17 @@ extern u16 D_800F141C;
     if ((f64)gEventTimer->angle < 0.0) {
         gEventTimer->angle = (f32)((f64)gEventTimer->angle + 360.0);
     }
-    if (D_800F141C & 0xF) {
-        if (D_800F141C & 8) {
+    if (gDebugPadButtons & 0xF) {
+        if (gDebugPadButtons & 8) {
             gEventTimer->sprite++;
         }
-        if (D_800F141C & 4) {
+        if (gDebugPadButtons & 4) {
             gEventTimer->sprite--;
         }
-        if (D_800F141C & 2) {
+        if (gDebugPadButtons & 2) {
             gEventTimer->sprite += 0x10;
         }
-        if (D_800F141C & 1) {
+        if (gDebugPadButtons & 1) {
             gEventTimer->sprite -= 0x10;
         }
         if ((s16)gEventTimer->sprite < 0) {

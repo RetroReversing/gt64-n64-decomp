@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK startFadeTransition(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
-extern s16 *D_8015FC08;
+extern s16 *gFadeCounterPtr;
 extern s16 gFadeMode;
 extern M2C_UNK switchEventTimerAfterFadeOut;
 
@@ -28,10 +28,10 @@ extern M2C_UNK switchEventTimerAfterFadeOut;
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) < 0) {
         if (gFadeMode == -4) {
             startEventFade(0xFF, 0xFF, 0xFF, 0x10);
-            D_8015FC08 = &gFadeMode;
+            gFadeCounterPtr = &gFadeMode;
         } else {
             startFadeTransition(0x10);
-            D_8015FC08 = &gFadeMode;
+            gFadeCounterPtr = &gFadeMode;
         }
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &switchEventTimerAfterFadeOut;
     }

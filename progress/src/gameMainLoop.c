@@ -31,8 +31,8 @@ typedef struct {
     u32 w[6];
 } MesgQueue;
 
-extern s32 D_800664F0;
-extern s32 D_800DB240;
+extern s32 gMainLoopFrameCount;
+extern s32 gEventFrameCounter;
 extern s16 gEventPendingFlags;
 extern u16 gEventLabelBlink;
 extern u16 D_800DB248;
@@ -43,14 +43,14 @@ extern u8 D_800DB24E;
 extern s16 gEventTimerPan;
 extern s32 D_800DB3E0;
 extern s32 D_800DB3F8;
-extern u8 D_800DB418;
+extern u8 gDebugViewMode;
 extern s32 (**gEventTimer)(void);
-extern s32 (*D_800E8810)(void);
+extern s32 (*gEventTimerIdleObject)(void);
 extern s32 hudOptionFlags;
-extern u16 D_800F131C;
+extern u16 gEventTimerStepAccum;
 extern u16 gPadPressed;
-extern u16 D_800F141C;
-extern s32 D_800F57D8;
+extern u16 gDebugPadButtons;
+extern s32 gFrameReplyMesgQueue;
 extern u8 eventTimerBankIndex;
 extern u8 gEventTimerActiveBank;
 
@@ -61,10 +61,10 @@ extern u8 gEventTimerActiveBank;
     MesgQueue msgQueue;
     s32 msgBuf[8];
 
-    static s32 D_800664F0;
+    static s32 gMainLoopFrameCount;
     hudOptionFlags = 0;
     msg = NULL;
-    D_800DB240 = 0;
+    gEventFrameCounter = 0;
     initSystemThreads(2, 1U);
     gEventPendingFlags = 0;
     threadInfo.name = *(Name9 *)"Mainloop";
@@ -87,13 +87,13 @@ extern u8 gEventTimerActiveBank;
             osRecvMesg(&msgQueue, &msg, 1);
             gEventLabelBlink += 1;
             D_800DB248 -= 1;
-            D_800DB240 += 1;
+            gEventFrameCounter += 1;
             updatePadInput();
-            gEventTimerStep = D_800F131C;
-            D_800F131C = 0;
-            if ((D_800DB24C == 0xF0) || ((D_800DB24C != 0xF0) && (D_800F141C & 0x2000))) {
-                D_800DB418 = 2;
-                gEventTimer = &D_800E8810;
+            gEventTimerStep = gEventTimerStepAccum;
+            gEventTimerStepAccum = 0;
+            if ((D_800DB24C == 0xF0) || ((D_800DB24C != 0xF0) && (gDebugPadButtons & 0x2000))) {
+                gDebugViewMode = 2;
+                gEventTimer = &gEventTimerIdleObject;
                 (*gEventTimer)();
                 if ((eventTimerPhase & 0xC) != 0xC) {
                     updatePadInputMode();
@@ -104,7 +104,7 @@ extern u8 gEventTimerActiveBank;
                     func_80001280();
                     if (gPadPressed & 0x1000) {
                         D_800DB24C = 4;
-                        D_800DB418 = 0;
+                        gDebugViewMode = 0;
                         initDebugSprite();
                     }
                     gEventTimerActiveBank = eventTimerBankIndex | 0x80;
@@ -149,9 +149,9 @@ extern u8 gEventTimerActiveBank;
                     break;
                 }
             }
-            D_800664F0/* static */ += 1;
+            gMainLoopFrameCount/* static */ += 1;
             reply = *msg;
-            osSendMesg(&D_800F57D8, &reply, 1);
+            osSendMesg(&gFrameReplyMesgQueue, &reply, 1);
         } while (D_800DB24E != 0);
     }
 }

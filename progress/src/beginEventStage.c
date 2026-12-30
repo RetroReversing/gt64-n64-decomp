@@ -1,8 +1,8 @@
 typedef struct { s32 w[8]; } Blk32;
-extern Blk32 D_80066894;
+extern Blk32 gEventRecordIdByRank;
 extern s16 gEventType;
 extern u16 gRankLookupResult;
-extern u16 D_800E886C;
+extern u16 gEventRecordId;
 extern u16 eventTimerVariantFlag;
 extern s16 eventTimerSlideBusy;
 extern s32 eventTimerMsgQueue;
@@ -22,10 +22,10 @@ void beginEventStage(void) {
     Blk32 sp20;
 
     if ((gEventType == 2) || (gEventType == 3)) {
-        sp20 = D_80066894;
-        D_800E886C = ((u16 *)&sp20)[gRankLookupResult - 1];
+        sp20 = gEventRecordIdByRank;
+        gEventRecordId = ((u16 *)&sp20)[gRankLookupResult - 1];
         if (eventTimerVariantFlag == 0x1234) {
-            D_800E886C += 6;
+            gEventRecordId += 6;
         }
         gEventRecordBuf = &D_80162D88;
         eventTimerSlideBusy = 3;

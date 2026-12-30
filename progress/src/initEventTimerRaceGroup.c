@@ -81,7 +81,7 @@ extern EventTimer *gEventTimer;
 extern s16 gEventType;
 extern u16 gEventSubtype;
 extern u8 gMotionSurfaceClass[];
-extern ConfigRow D_80093660[];
+extern ConfigRow gEventTimerConfigRows[];
 extern u16 gEventTimerControllerRows[][11];
 
 /* Sets up the race group and its left/right tire-side positions for the current event timer, then registers the timer's sub-timers. */ void initEventTimerRaceGroup(void) {
@@ -109,7 +109,7 @@ extern u16 gEventTimerControllerRows[][11];
     }
 
     group->f2D0.w = gMotionSurfaceClass[gEventTimer->f74];
-    group->config = &D_80093660[group->f2D0.w];
+    group->config = &gEventTimerConfigRows[group->f2D0.w];
     group->row = gEventTimerControllerRows[idx];
     gEventTimer->flags |= (*gEventTimerControllerRows[idx] == 0) ? 0x08000000 : 0;
 

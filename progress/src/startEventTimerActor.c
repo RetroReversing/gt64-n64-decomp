@@ -19,7 +19,7 @@ M2C_UNK applyEventActorJitter(void *, f32);                 /* extern */
 M2C_UNK applyEventTimerMode(void *, M2C_UNK);             /* extern */
 M2C_UNK setupEventTimerActor(void *, s32);                 /* extern */
 extern void *gEventTimer;
-extern s16 D_801626F0;
+extern s16 eventTimerActorActive;
 
 /* Looks up the event timer's actor slot, sets its mode, speed and jitter from the motion record, and starts its motion. */ void startEventTimerActor(void *motion) {
     void *actor;
@@ -28,7 +28,7 @@ extern s16 D_801626F0;
     applyEventTimerMode(actor, 0x10000004);
     setEventActorSpeed(actor, M2C_FIELD(motion, f32 *, 0x54));
     applyEventActorJitter(actor, M2C_FIELD(motion, f32 *, 0x54));
-    D_801626F0 = 1;
+    eventTimerActorActive = 1;
     setupEventTimerActor(actor, M2C_FIELD(gEventTimer, s32 *, 0x64));
     updateEventTimerMotion(motion);
     M2C_FIELD(actor, f64 *, 0x1E8) = (f64) M2C_FIELD(motion, f32 *, 0x54);

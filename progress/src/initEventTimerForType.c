@@ -6,7 +6,7 @@ extern u8 *gEventTimer;
 
 extern s16 gEventType;
 extern u16 gEventSubtype;
-extern u8 D_8015FD68;
+extern u8 gEventPaletteSet;
 extern u8 D_8015FD6B;
 /* Sets up the event timer's label and sprite for the current event type, then points the timer's per-frame callback at its first state. */ void initEventTimerForType(void) {
     int spriteIdAlt;
@@ -19,12 +19,12 @@ extern u8 D_8015FD6B;
         if ((gEventSubtype < 3)) {
             spriteId = ((s32)(D_8015FD6B + 1) >> 2) + 0x82;
         } else {
-            spriteId = ((s32)(D_8015FD68 + 1) >> 2) + 0x82;
+            spriteId = ((s32)(gEventPaletteSet + 1) >> 2) + 0x82;
         }
         *(s16 *)(gEventTimer + 0x76) = spriteId;
         *(u8 *)(gEventTimer + 0x118) |= 0x80;
     } else if ((eventType == 4) || (eventType == 5)) {
-        spriteIdAlt = ((s32)(D_8015FD68 + 1) >> 2) + 0x82;
+        spriteIdAlt = ((s32)(gEventPaletteSet + 1) >> 2) + 0x82;
         *(s16 *)(gEventTimer + 0x76) = spriteIdAlt;
         *(u8 *)(gEventTimer + 0x118) |= 0x80;
     }

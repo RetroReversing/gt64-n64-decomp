@@ -5,8 +5,8 @@ typedef struct {
     s32 unk4;
 } Rec_D_8006662C;
 extern s32 D_80110054[];
-extern Rec_D_8006662C D_8006662C[];
-extern s32 D_8006669C;
+extern Rec_D_8006662C gBootSegmentRomRanges[];
+extern s32 dmaSegmentRomRanges;
 extern u8 eventRegionCode;
 extern s32 D_847AB0;
 extern s32 D_855BF0;
@@ -25,6 +25,6 @@ extern s32 D_864090;
     }
     for (i = 0; i != 0xE; i++) {
         D_80110054[i] = arg0;
-        arg0 = dmaRomChunk((void *) D_8006662C[i].unk0, arg0, D_8006662C[i].unk4 - D_8006662C[i].unk0);
+        arg0 = dmaRomChunk((void *) gBootSegmentRomRanges[i].unk0, arg0, gBootSegmentRomRanges[i].unk4 - gBootSegmentRomRanges[i].unk0);
     }
 }

@@ -58,7 +58,7 @@ typedef struct {
     u8 pad68[0xF0];
     s16 unk158;
 } Rec_D_800DB5D4;
-extern f32 D_80162268[];
+extern f32 gTrackHeadingTable[];
 extern Rec_D_80093850 gEventTimerLabels[];
 extern Rec_D_800DB5D0 *gEventTimer;
 extern Rec_D_800DB5D4 *eventTimerTarget;
@@ -88,7 +88,7 @@ void trackEventCheckpoint(void) {
     eventTimerTarget = gEventTimer->unkC;
     targetIdx = eventTimerTarget->unk158;
     eventTimerTarget = eventTimerTarget->unkC;
-    relAngle = D_80162268[targetIdx];
+    relAngle = gTrackHeadingTable[targetIdx];
     relAngle = (f64) relAngle - ((f64) eventTimerTarget->unk64 - 90.0);
     if (eventTimerVariantFlag == 0x1234) {
         relAngle += 180.0;

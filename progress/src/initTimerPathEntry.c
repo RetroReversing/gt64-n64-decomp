@@ -35,9 +35,9 @@ typedef struct Owner {
 
 s32 rollEventSlotValue(s32);
 int guRandom(void);
-extern u16 D_8008EC10[];
+extern u16 gEventTimerShapeIndex[];
 extern f32 gTrackBaseDistances[];
-extern f32 D_800919D4[];
+extern f32 gEventTypeHorizontalScale[];
 extern f32 gEventPathBase60Table[];
 extern f32 D_80091A28[];
 extern f32 eventPhaseScaleTable;
@@ -70,7 +70,7 @@ extern Entry gTimerPathEntries[];
     entry->type = 1;
     entry->rate = 0.0f;
     entry->threshold = 0.0;
-    typeIndex = D_8008EC10[type];
+    typeIndex = gEventTimerShapeIndex[type];
     factor = eventTrackScaleA;
     displacement = gTrackBaseDistances[typeIndex];
     entry->speed = displacement * factor;
@@ -90,7 +90,7 @@ extern Entry gTimerPathEntries[];
         factor += (f32)((f64)rollEventSlotValue(0) * 0.001);
         entry->factor = factor;
     }
-    entry->horizontal = D_800919D4[gEventTimer->type] * factor * eventTrackScaleA;
+    entry->horizontal = gEventTypeHorizontalScale[gEventTimer->type] * factor * eventTrackScaleA;
     entry->option = 0;
     entry->ready = 1;
     if (gEventPhase != 7) {

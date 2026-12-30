@@ -13,7 +13,7 @@ extern void *eventTimerTarget;
 extern u16 padButtonsPressed[];
 extern s16 repControlSlot;
 extern u8 hudDisplayFlags;
-extern u8 D_80160851;
+extern u8 eventTimerSavedHudFlags;
 
 typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char pad_24[56]; float field_5C; unsigned char pad_60[4]; float field_64; unsigned char pad_68[184]; void * field_120; unsigned char pad_124[56]; short field_15C; unsigned char pad_15E[2]; short field_160; unsigned char pad_162[18]; unsigned char field_174; unsigned char pad_175[39]; void * field_19C; } __repair_record_D_800DB5D0;
 /* Per-frame progress update for one racer: finds its nearest track point and camera state, handles the pad-driven lane/state changes, and tracks the racer's position on the course. */ void updateRacerProgress(void) {
@@ -51,22 +51,22 @@ typedef struct { unsigned char pad_0[34]; unsigned short field_22; unsigned char
             M2C_FIELD(eventTimerTarget, f32 *, 0x10C) = (f32) ((__repair_record_D_800DB5D0*)gEventTimer)->field_64;
             M2C_FIELD(eventTimerTarget, f32 *, 0x110) = (f32) ((__repair_record_D_800DB5D0*)gEventTimer)->field_5C;
         }
-        if (!(D_80160851 & ((__repair_record_D_800DB5D0*)gEventTimer)->field_22)) {
+        if (!(eventTimerSavedHudFlags & ((__repair_record_D_800DB5D0*)gEventTimer)->field_22)) {
             if (!(hudDisplayFlags & 0x80)) {
                 padBits = padButtonsPressed[racerIndex];
                 if (padBits & 0xD) {
                     ((__repair_record_D_800DB5D0*)gEventTimer)->field_174 = 0U;
-                    D_80160851 &= ((__repair_record_D_800DB5D0*)gEventTimer)->field_22;
+                    eventTimerSavedHudFlags &= ((__repair_record_D_800DB5D0*)gEventTimer)->field_22;
                 }
  else if (padBits & 2) {
                     temp_v0_3 = ((__repair_record_D_800DB5D0*)gEventTimer)->field_174;
                     if ((!temp_v0_3) || (temp_v0_3 == 2)) {
                         ((__repair_record_D_800DB5D0*)gEventTimer)->field_174 = 1U;
-                        D_80160851 &= ((__repair_record_D_800DB5D0*)gEventTimer)->field_22;
+                        eventTimerSavedHudFlags &= ((__repair_record_D_800DB5D0*)gEventTimer)->field_22;
                     }
  else if (temp_v0_3 == 1) {
                         ((__repair_record_D_800DB5D0*)gEventTimer)->field_174 = 2U;
-                        D_80160851 |= ((__repair_record_D_800DB5D0*)gEventTimer)->field_22 ^ 3;
+                        eventTimerSavedHudFlags |= ((__repair_record_D_800DB5D0*)gEventTimer)->field_22 ^ 3;
                     }
                 }
             }

@@ -36,7 +36,7 @@ void setRankSlotFromLookup(SceneGroup *);
 void resetSceneGroup(SceneGroup *);
 void func_8003FC80(void);
 
-extern ConfigRow D_80093660[];
+extern ConfigRow gEventTimerConfigRows[];
 extern u8 gMotionSurfaceClass[];
 extern EventTimer *gEventTimer;
 extern u16 gEventTimerControllerRows[];
@@ -55,7 +55,7 @@ extern u16 gEventTimerControllerRows[];
     gEventTimer->flags = 0;
     gEventTimer->flags |= 4;
     sceneGroup->f2D0 = gMotionSurfaceClass[gEventTimer->f74];
-    sceneGroup->config = &D_80093660[sceneGroup->f2D0];
+    sceneGroup->config = &gEventTimerConfigRows[sceneGroup->f2D0];
     sceneGroup->row = gEventTimerControllerRows;
 
     sceneGroup->f3B8 = gEventTimer->heading;

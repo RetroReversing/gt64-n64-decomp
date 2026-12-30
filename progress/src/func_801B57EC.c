@@ -22,10 +22,9 @@ void insertEventTimerDrawEntry(void);
 void func_801B57EC(void) {
     ShortLabel left;
     ShortLabel right;
-    s32 *row;
-    s32 *end;
     u16 *selection;
     s32 y;
+    s32 i;
     s32 primary;
 
     eventTimerTarget = gEventTimer->child;
@@ -44,12 +43,9 @@ void func_801B57EC(void) {
         }
 
         y = 0x48;
-        end = D_801C11A4 + 6;
-        for (row = D_801C11A4; ; ) {
-            drawEventMenuItems(0, *row, *selection++, 0xD0, y, 0xFF);
-            row++;
+        for (i = 0; i < 6; i++) {
+            drawEventMenuItems(0, D_801C11A4[i], *selection++, 0xD0, y, 0xFF);
             y += 0x10;
-            if (row == end) break;
         }
 
         eventTimerUpdateSprite(1);

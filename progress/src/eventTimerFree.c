@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 extern void *gEventTimer;
 extern void *gEventTimerPool;
 extern M2C_UNK D_800E87D4;
-extern void **D_800E87DC;
-extern u16 D_800E87E0;
+extern void **gEventTimerFreeTop;
+extern u16 gEventTimerCount;
 extern void *D_800E87FC;
 extern void *D_800E8800;
 
@@ -32,12 +32,12 @@ extern void *D_800E8800;
     prevTimer = M2C_FIELD(gEventTimer, M2C_UNK **, 4);
     M2C_FIELD(prevTimer, M2C_UNK **, 8) = nextTimer;
     M2C_FIELD(nextTimer, M2C_UNK **, 4) = prevTimer;
-    *D_800E87DC = gEventTimer;
-    D_800E87DC += 1;
+    *gEventTimerFreeTop = gEventTimer;
+    gEventTimerFreeTop += 1;
     D_800E8800 = nextTimer;
     D_800E87FC = prevTimer;
-    if ((u32) &D_800E87D4 < (u32) D_800E87DC) {
-        D_800E87DC = &gEventTimerPool;
+    if ((u32) &D_800E87D4 < (u32) gEventTimerFreeTop) {
+        gEventTimerFreeTop = &gEventTimerPool;
     }
-    D_800E87E0 -= 1;
+    gEventTimerCount -= 1;
 }

@@ -8,7 +8,7 @@ typedef struct Ent {
 } Ent;
 
 extern u8 *gEventTimer;
-extern u8 D_8015FD68[];
+extern u8 gEventPaletteSet[];
 extern char D_8008EE00[];
 extern char D_8008EE08[];
 extern char D_8008EE10[];
@@ -25,7 +25,7 @@ void func_80011D94(void) {
     n = e->idx;
     e->flag = 0xFFFF;
     e->idx = n + 1;
-    p = D_8015FD68 + n;
+    p = gEventPaletteSet + n;
     *(void (**)(void))gEventTimer = tickEventTimerCallback;
     t = p[0];
     switch (t) {

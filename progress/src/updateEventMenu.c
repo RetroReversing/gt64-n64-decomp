@@ -30,7 +30,7 @@ extern MenuHeading1ABA98 eventTimerNoLabels[];
 extern MenuHeading1ABA98 eventTimerYesLabels[];
 extern MenuMode1ABA98 gEventMenuSel;
 extern u16 D_801C09F8[];
-extern s16 D_800E886C;
+extern s16 gEventRecordId;
 
 void drawEventLabels(s32, s32);
 void stepEventMenuCursor(s32, u8);
@@ -71,7 +71,7 @@ void updateEventMenu(void) {
     if (input > 0) {
         eventTimerTarget->response = 1;
         timer = gEventTimer;
-        D_800E886C = timer->selection + gEventMenuSel.index * 2;
+        gEventRecordId = timer->selection + gEventMenuSel.index * 2;
         timer->update = drawEventTimerChoice;
     } else if (input < 0) {
         eventTimerTarget->response = -1;

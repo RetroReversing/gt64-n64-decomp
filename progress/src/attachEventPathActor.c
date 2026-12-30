@@ -13,7 +13,7 @@ typedef struct {
 extern Rec_D_800DB5D0 *gEventTimer;
 extern Rec_D_80162750 *eventTrackObjects;
 extern char gTimerPathEntries[];
-extern u8 D_80162670[];
+extern u8 gEventPathPlayerBits[];
 extern u8 gEventPathPlayerMask[];
 
 void *getActorSlot(s16 arg0);
@@ -29,7 +29,7 @@ void updateEventPathRaceFlag(void);
 
     s32 end;
     for (i = eventTrackObjects->unkC[pathIndex - 1] - 4, end = eventTrackObjects->unk10[pathIndex - 1]; i < end; i++) {
-        maskA |= D_80162670[i];
+        maskA |= gEventPathPlayerBits[i];
         maskB |= gEventPathPlayerMask[i];
     }
     if (!(maskA & (0xFFU << pathIndex)) && !(maskB & ((1U << (pathIndex - 1)) - 1U))) {

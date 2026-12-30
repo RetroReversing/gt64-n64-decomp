@@ -20,9 +20,9 @@ extern f32 m2c_fbits;
 extern u8 eventTimerBankIndex;
 extern u8 gEventTimerActiveBank;
 void resetEventTextBank(s32 arg0);
-extern M2C_UNK D_800F5C68;
+extern M2C_UNK gEventTextGfxTasks;
 extern M2C_UNK gDrawFrames;
-extern M2C_UNK D_80110918;
+extern M2C_UNK gEventTimerSavedCameraCursors;
 extern M2C_UNK cameraPoolCursors;
 extern M2C_UNK eventTimerBanks;
 
@@ -39,7 +39,7 @@ extern M2C_UNK eventTimerBanks;
     cursorOffset = bankIndex * 4;
     cursorSlot = (char *) (&cameraPoolCursors) + cursorOffset;
     *(int *)cursorSlot = *(int *)((char *)&cameraPoolCursors + ((gEventTimerActiveBank & -129) * 4));
-    *(int *)(cursorOffset + (char *)&D_80110918) = *(int *)cursorSlot;
-    resetEventTextBank((s32)(bankOffset + (char *)&D_800F5C68));
+    *(int *)(cursorOffset + (char *)&gEventTimerSavedCameraCursors) = *(int *)cursorSlot;
+    resetEventTextBank((s32)(bankOffset + (char *)&gEventTextGfxTasks));
 
 }

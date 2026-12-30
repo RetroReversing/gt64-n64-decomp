@@ -14,7 +14,7 @@ extern s16 gEventType;
 extern u16 gEventPlayerRecordId[2];
 extern u16 gRankScores[8];
 extern u16 gEventSlotIds[8];
-extern s16 gRankLookupResult, gRankCount, D_800E886C, eventTimerVariantFlag;
+extern s16 gRankLookupResult, gRankCount, gEventRecordId, eventTimerVariantFlag;
 extern s16 gFadeMode, gScreenMode, gEventPhase;
 
 /* Resets the event state globals and the event timer list to their boot values. */ void resetEventState(void)
@@ -36,7 +36,7 @@ extern s16 gFadeMode, gScreenMode, gEventPhase;
 
     gRankLookupResult = 1;
     gRankCount = 1;
-    D_800E886C = 0;
+    gEventRecordId = 0;
     eventTimerVariantFlag = 0;
     gFadeMode = 0;
     gScreenMode = 0;

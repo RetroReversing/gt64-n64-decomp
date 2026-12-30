@@ -1,7 +1,7 @@
 extern s32 loadRomSegment(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void debugPrintf(void *, s32);
-extern s32 D_80066714[];
-extern s32 D_80066784[];
+extern s32 gEventSegmentRomTable[];
+extern s32 gEventSegLoadAddrs[];
 extern s32 D_800667A0[];
 extern u16 gTextLanguage;
 extern s32 D_800AA3A0[];
@@ -17,8 +17,8 @@ typedef struct { s32 w[12]; } Blk12;
     s32 segmentIdx;
     s32 nextAddr;
 
-    spA0 = *(Blk28 *)D_80066714;
-    sp84 = *(Blk7 *)D_80066784;
+    spA0 = *(Blk28 *)gEventSegmentRomTable;
+    sp84 = *(Blk7 *)gEventSegLoadAddrs;
     segmentIdx = segment;
     segment *= 4;
     nextAddr = loadRomSegment(0, 0, spA0.w[segment], spA0.w[segment + 1] - spA0.w[segment], spA0.w[segment + 2], spA0.w[segment + 3] - spA0.w[segment + 2], 0, 0, sp84.w[segmentIdx]);

@@ -1,13 +1,13 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 extern s32 **gEventTimer;
-extern void **D_800E87DC;
-extern u16 D_800E87E0;
+extern void **gEventTimerFreeTop;
+extern u16 gEventTimerCount;
 s32 sprintf(char *, const char *, ...);
 extern u8 gEventTimerListHead[];
 extern void *gEventTimerPool;
 extern u8 D_800E87D4[];
-extern void **D_800E87D8;
+extern void **gEventTimerPoolCursor;
 
 /* Takes a free event timer from gEventTimerPool, clears its fields, and inserts it into the list sorted by sortKey; returns NULL if the pool is empty. */ void *eventTimerAdd(s32 callback, u32 sortKey, s32 linkParent) {
     u8 *timer;
@@ -17,12 +17,12 @@ extern void **D_800E87D8;
     s32 *statePtr;
     u16 i;
 
-    if (D_800E87D8 == D_800E87DC) {
+    if (gEventTimerPoolCursor == gEventTimerFreeTop) {
         return NULL;
     }
-    timer = *D_800E87D8;
-    if ((u32) (++D_800E87D8) > (u32) D_800E87D4) {
-        D_800E87D8 = &gEventTimerPool;
+    timer = *gEventTimerPoolCursor;
+    if ((u32) (++gEventTimerPoolCursor) > (u32) D_800E87D4) {
+        gEventTimerPoolCursor = &gEventTimerPool;
     }
     prevTimer = gEventTimerListHead;
     M2C_FIELD(timer, s32 *, 0) = callback;
@@ -59,6 +59,6 @@ extern void **D_800E87D8;
     for (i = 0; i < 0x20U; i++) {
         *statePtr++ = 0;
     }
-    D_800E87E0 += 1;
+    gEventTimerCount += 1;
     return timer;
 }

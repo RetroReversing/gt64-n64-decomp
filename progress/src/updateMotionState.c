@@ -31,7 +31,7 @@ typedef struct {
     f32 m4;
 } Rec_D_80093158;
 
-extern Rec_D_80093158 D_80093158[];
+extern Rec_D_80093158 gMotionSpeedRanges[];
 extern Rec_D_800DB5D0 *gEventTimer;
 extern f64 D_800AB7B0;
 extern f64 D_800AB7B8;
@@ -96,7 +96,7 @@ void updateMotionState(Obj *motion) {
             gEventTimer->m170 |= 0x01000000;
         }
     }
-    limit = &D_80093158[motion->unk2D0];
+    limit = &gMotionSpeedRanges[motion->unk2D0];
     if (limit->m0 <= speed) {
         if (gEventTimer->m170 & 0x02000000) {
             stepMotionMode(motion);

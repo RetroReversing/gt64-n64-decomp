@@ -9,7 +9,7 @@ s32 osContGetReadData(void *);
 s32 osRecvMesg(void *, s16 **, s32);
 extern u8 eventTimerMsgQueue[];
 extern u8 eepromQueue[];
-extern u8 D_800F13A0[];
+extern u8 gRawPadData[];
 
 void func_800083F8(void) {
     u8 sp70[0x18];
@@ -25,7 +25,7 @@ void func_800083F8(void) {
         waitForRumbleMessage();
         osContStartReadData(eepromQueue);
         osRecvMesg(eepromQueue, NULL, 1);
-        osContGetReadData(D_800F13A0);
+        osContGetReadData(gRawPadData);
         wakeRumbleThread();
         if (osRecvMesg(eventTimerMsgQueue, &sp34, 0) == -1) {
             continue;

@@ -45,7 +45,7 @@ extern u32 D_8015FC48[8];
 extern s32 D_801CB450;
 extern const char *D_801C1610[];
 extern const char *D_801C15F8[];
-extern u16 D_8008EC10[];
+extern u16 gEventTimerShapeIndex[];
 extern u16 D_800E8850;
 extern u16 gBestLapOwner;
 extern u32 D_8015FD24;
@@ -162,7 +162,7 @@ void drawEventTimerResults(void) {
                 }
             }
             queueGlyphDraw(D_801C1610[slotId], 0xA0, rows.y[rowIndex] + 0xA, 0xA, color, alpha);
-            slotId = D_8008EC10[slotId];
+            slotId = gEventTimerShapeIndex[slotId];
             queueGlyphDraw(D_801C15F8[slotId], 0xA0, rows.y[rowIndex], 0xB, color, alpha);
         }
         alpha = 0xFF;
@@ -180,7 +180,7 @@ void drawEventTimerResults(void) {
     queueTextEntry(buf, 0x50, 0xCC, 0, 3, alpha);
     slotId = gBestLapOwner;
     queueGlyphDraw(D_801C1610[slotId], 0x34, 0xCE, 0xC, 3, alpha);
-    slotId = D_8008EC10[slotId];
+    slotId = gEventTimerShapeIndex[slotId];
     queueGlyphDraw(D_801C15F8[slotId], 0xA0, 0xCC, 0xB, 3, alpha);
     switch (gTextLanguage) {
     case 0:

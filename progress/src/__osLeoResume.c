@@ -14,7 +14,7 @@ typedef struct {
     OSMesgQueue *messageQueue;
     OSMesg msg;
 } __OSEventState;
-extern __OSEventState D_801A0FF0[];
+extern __OSEventState __osEventStateTable[];
 extern OSThread *__osRunQueue;
 OSThread *__osPopThread(OSThread **queue);
 void enqueueThread(OSThread **queue, OSThread *t);
@@ -26,7 +26,7 @@ void __osLeoResume(void)
     OSMesgQueue *msgQueue;
     s32 slot;
 
-    eventState = &D_801A0FF0[8];
+    eventState = &__osEventStateTable[8];
     msgQueue = eventState->messageQueue;
     if (msgQueue == NULL || msgQueue->validCount >= msgQueue->msgCount)
         return;

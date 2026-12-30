@@ -1,8 +1,8 @@
 #define F(p,t,o) (*(t *)((u8 *)(p) + (o)))
 extern u8 *gEventTimer, *gCarPosBlock, *gCameraOrbitState, *gCurrentCar;
 extern u8 *gCarWheelPtrs[];
-extern f64 gWheelRefX[], gWheelRelZ[], D_80165380, gCameraBaseRadius;
-extern s16 D_80165370[];
+extern f64 gWheelRefX[], gWheelRelZ[], gCarProbeRadius, gCameraBaseRadius;
+extern s16 gWheelHeadingDeg[];
 extern f64 D_800ABA08, D_800ABA10, D_800ABA18, D_800ABA20, D_800ABA28;
 f32 cosRadians(f32);
 f32 atan2Degrees(f64, f64);
@@ -15,7 +15,7 @@ void updateTrackProbes(void *);
     f64 temp_fa1, spC8, spC0, temp_fs1, var_fv1, var_fa0;
     f32 temp_fs4;
     s16 var_s3;
-    temp_fs1 = wrapAngle360((f64)(D_80165370[arg4] + 0xB4));
+    temp_fs1 = wrapAngle360((f64)(gWheelHeadingDeg[arg4] + 0xB4));
     temp_fa1 = (f64)atan2Degrees(F(gCarWheelPtrs[arg4], f64, 0x40) - F(gCarWheelPtrs[arg4], f64, 0x50), F(gCarWheelPtrs[arg4], f64, 0x48) - F(gCarWheelPtrs[arg4], f64, 0x60));
     if (angleDeltaDeg(temp_fs1, temp_fa1) < 0.0) var_fv1 = -angleDeltaDeg(temp_fs1, temp_fa1);
     else var_fv1 = angleDeltaDeg(temp_fs1, temp_fa1);
@@ -32,7 +32,7 @@ void updateTrackProbes(void *);
         scaleOwner = gCameraOrbitState;
         F(scaleOwner, f64, 0x60) *= (9.0 + (f64)wave) * 0.1;
         arg0 += arg1;
-        headingToVector(&spC8, &spC0, D_80165380, arg0);
+        headingToVector(&spC8, &spC0, gCarProbeRadius, arg0);
         F(gCarWheelPtrs[arg4], f64, 0x40) = gWheelRefX[arg4] - (F(gEventTimer, f64, 0x40) - (F(gCameraOrbitState, f64, 0x78) + spC8));
         F(gCarWheelPtrs[arg4], f64, 0x48) = gWheelRelZ[arg4] - (F(gEventTimer, f64, 0x50) - (F(gCameraOrbitState, f64, 0x88) + spC0));
         updateTrackProbes(gCarWheelPtrs[arg4] + 0x68);

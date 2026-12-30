@@ -9,7 +9,7 @@ extern s32 carTimes[];
 extern u16 gEventSlotIds[];
 extern s16 gEventDifficulty;
 extern u16 gEventPhase;
-extern f32 D_800919D4[];
+extern f32 gEventTypeHorizontalScale[];
 extern f32 D_80091A48[];
 extern s32 gEventRandomSalt;
 u32 guRandom(void);
@@ -36,7 +36,7 @@ else {
         }
         factor *= D_80091A48[gEventDifficulty];
         if (factor != 0.0f) {
-            factor *= D_800919D4[gEventSlotIds[i]];
+            factor *= gEventTypeHorizontalScale[gEventSlotIds[i]];
             if (gEventPhase == 7) {
                 factor *= slowFactor;
             }

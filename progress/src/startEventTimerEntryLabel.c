@@ -20,13 +20,13 @@ M2C_UNK loadEventTimerLabel(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80094D08;
 extern M2C_UNK D_80094D50;
 extern void *gEventTimer;
-extern u16 D_800E8874;
+extern u16 gEventRoundRankIndex;
 extern M2C_UNK tickEventTimerLabelFadeIn;
 
 /* Starts the entry label: loads it, clears the alpha field, picks the position from a table by the current index, sets the flag bit, and installs the update callback. */ void startEventTimerEntryLabel(void) {
     loadEventTimerLabel(&D_80094D50);
     M2C_FIELD(gEventTimer, s8 *, 0x84) = 0;
-    M2C_FIELD(gEventTimer, s16 *, 0x76) = (s16) *(&D_80094D08 + D_800E8874);
+    M2C_FIELD(gEventTimer, s16 *, 0x76) = (s16) *(&D_80094D08 + gEventRoundRankIndex);
     M2C_FIELD(gEventTimer, u8 *, 0x118) = (u8) (M2C_FIELD(gEventTimer, u8 *, 0x118) | 0x80);
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &tickEventTimerLabelFadeIn;
 }

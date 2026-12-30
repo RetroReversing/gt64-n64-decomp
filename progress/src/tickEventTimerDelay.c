@@ -21,18 +21,18 @@ extern M2C_UNK D_80094D00;
 extern M2C_UNK D_80094D14;
 extern u16 gEventTimerStep;
 extern void *gEventTimer;
-extern u16 D_800E8872;
+extern u16 eventTimerRouteIndex;
 extern M2C_UNK tickEventTimerFadeIn;
 
 /* Counts down the event timer's delay by gEventTimerStep each frame; when it reaches zero,
-   loads the label, clears the flag at 0x84, sets the 0x76 value from the table for D_800E8872,
+   loads the label, clears the flag at 0x84, sets the 0x76 value from the table for eventTimerRouteIndex,
    sets the 0x80 bit at 0x118, and makes tickEventTimerFadeIn the next callback. */
 void tickEventTimerDelay(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - gEventTimerStep);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
         loadEventTimerLabel(&D_80094D14);
         M2C_FIELD(gEventTimer, s8 *, 0x84) = 0;
-        M2C_FIELD(gEventTimer, s16 *, 0x76) = (s16) *(&D_80094D00 + D_800E8872);
+        M2C_FIELD(gEventTimer, s16 *, 0x76) = (s16) *(&D_80094D00 + eventTimerRouteIndex);
         M2C_FIELD(gEventTimer, u8 *, 0x118) = (u8) (M2C_FIELD(gEventTimer, u8 *, 0x118) | 0x80);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &tickEventTimerFadeIn;
     }
