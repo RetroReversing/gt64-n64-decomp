@@ -9,7 +9,7 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | Segment | In the file | In memory | Size | Overlay slot | Functions | Matched |
 | --- | --- | --- | --- | --- | --- | --- |
 | `entry` | `0x00001000` | `0x80000400` | 80 bytes |  | 0 | 0 |
-| `main` | `0x00001050` | `0x80000450` | 813,264 bytes |  | 1,341: [main](../src/main/main.c "[[main]]"), `func_800004A8`, [gameMainLoop](../progress/src/gameMainLoop.c "[[gameMainLoop]]"), `func_80000930`, [debugSpriteEditTick](../progress/src/debugSpriteEditTick.c "[[debugSpriteEditTick]]"), … | 1,121 |
+| `main` | `0x00001050` | `0x80000450` | 813,264 bytes |  | 1,341: [main](../src/boot/main.c "[[main]]"), `func_800004A8`, [gameMainLoop](../progress/src/gameMainLoop.c "[[gameMainLoop]]"), `func_80000930`, [debugSpriteEditTick](../progress/src/debugSpriteEditTick.c "[[debugSpriteEditTick]]"), … | 1,121 |
 | `code_801A2520` | `0x000C7920` | `0x801A2520` | 240 bytes | `runtime_overlap_000C7350` | 1: [stepMenuCursorHorizontal](../progress/src/stepMenuCursorHorizontal.c "[[stepMenuCursorHorizontal]]") | 1 |
 | `code_801A2610` | `0x000C7A10` | `0x801A2610` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801A2610` | 1 |
 | `code_801A263C` | `0x000C7A3C` | `0x801A263C` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801A263C` | 1 |

@@ -8,8 +8,8 @@ Code for sound and music that came with the console's SDK or another library.
 
 | Library | Version | Functions | Code | Recognised by |
 | --- | --- | --- | --- | --- |
-| naudio |  | 28: [alHeapInit](../src/main/alHeapInit.c "[[alHeapInit]]"), `_allocatePVoice`, [alLink](../src/main/alLink.c "[[alLink]]"), [alClose](../src/main/alClose.c "[[alClose]]"), [alInit](../src/main/alInit.c "[[alInit]]"), … | 9,952 bytes | Its functions |
-| libultra |  | 12: [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]"), `alSynAllocVoice`, `alSynStopVoice`, `alSynSetFXMix`, `alSynStartVoice`, … | 2,548 bytes | Its functions |
+| naudio |  | 28: [alHeapInit](../src/audio/alHeapInit.c "[[alHeapInit]]"), `_allocatePVoice`, [alLink](../src/audio/alLink.c "[[alLink]]"), [alClose](../src/audio/alClose.c "[[alClose]]"), [alInit](../src/audio/alInit.c "[[alInit]]"), … | 9,952 bytes | Its functions |
+| libultra |  | 12: [alSynAddPlayer](../src/audio/alSynAddPlayer.c "[[alSynAddPlayer]]"), `alSynAllocVoice`, `alSynStopVoice`, `alSynSetFXMix`, `alSynStartVoice`, … | 2,548 bytes | Its functions |
 | libultra C library | libultra 2.0I | 8: `alHeapDBAlloc`, `func_80057C50`, `alMainBusPull`, `alRaw16Pull`, `alEnvmixerParam`, … | 1,992 bytes | Its functions |
 
 ## Formats
@@ -70,17 +70,17 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80046C60` | [audioAdvanceRunStream](../progress/src/audioAdvanceRunStream.c "[[audioAdvanceRunStream]]") | Advances a run-length coded stream until its position reaches endPos. Each step moves pos by 0x100; when a run ends, the next run is read from data. A byte below 0x80 is a single value, a byte with the high bit set starts a longer run (1 or 2 length bytes follow). | Its name | Matched C |
 | `0x80046D28` | [audioAdvanceRleStream](../progress/src/audioAdvanceRleStream.c "[[audioAdvanceRleStream]]") | Advances a run-length encoded audio stream until its position reaches the limit, reading the next run header whenever the current run is used up. | Its name | Matched C |
 | `0x80046F78` | [relocateSampleBank](../progress/src/relocateSampleBank.c "[[relocateSampleBank]]") | Relocates a sample bank loaded at a new address: rebases each unrelocated sample's wave and loop pointers, then writes the caches back. | Filed in audio | Matched C |
-| `0x800470C8` | [musRandomRange](../src/main/musRandomRange.c "[[musRandomRange]]") | Returns a pseudo-random integer in \[0, range): steps the shift-register seed eight times, then scales its value in \[0, 1) by range. | Its name | Matched C |
+| `0x800470C8` | [musRandomRange](../src/audio/musRandomRange.c "[[musRandomRange]]") | Returns a pseudo-random integer in \[0, range): steps the shift-register seed eight times, then scales its value in \[0, 1) by range. | Its name | Matched C |
 | `0x800472B4` | [allocAudioVoice](../progress/src/allocAudioVoice.c "[[allocAudioVoice]]") | Picks a voice channel for a new sound: a free voice if one exists, otherwise an idle voice not owned by this bank, otherwise the voice already playing this sample, else a modulo fallback. | Its name | Matched C |
 | `0x800474F0` | [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]") | Sets up the audio system: output rate, DMA buffer pool, message queues, the synth's command-list and task buffers, then starts the audio thread (created only on the first call). | Its name | Matched C |
 | `0x800478CC` | [audioPollMessages](../progress/src/audioPollMessages.c "[[audioPollMessages]]") | Drains audio thread messages: stops all voices on stop requests and forwards the rest to the sound driver. | Its name | Matched C |
 | `0x80047B20` | [queueAudioFrameTask](../progress/src/queueAudioFrameTask.c "[[queueAudioFrameTask]]") | Renders one audio frame into the given buffer (sized to the DMA headroom), queues it as a ucode task for the audio thread, and flips the double-buffered command list. | Its name | Matched C |
 | `0x80047D20` | [audioDmaGetBuffer](../progress/src/audioDmaGetBuffer.c "[[audioDmaGetBuffer]]") | Returns the physical address for a len-byte audio sample range starting at addr. Reuses a cached DMA buffer that already holds the range, or takes a free one, moves it to the front of the used list and starts a PI DMA to fill it. | Its name | Matched C |
-| `0x80047EC4` | [initAudioDmaList](../src/main/initAudioDmaList.c "[[initAudioDmaList]]") |  | Its name | Matched C |
+| `0x80047EC4` | [initAudioDmaList](../src/audio/initAudioDmaList.c "[[initAudioDmaList]]") |  | Its name | Matched C |
 | `0x80047EFC` | [audioDmaReclaimBuffers](../progress/src/audioDmaReclaimBuffers.c "[[audioDmaReclaimBuffers]]") | Once per audio frame: drains the pending DMA completion messages, moves every buffer whose last use is older than the current frame back onto the free list, and advances the frame counter. | Its name | Matched C |
-| `0x80050CB0` | [aiSetNextBuffer](../src/main/aiSetNextBuffer.c "[[aiSetNextBuffer]]") |  | Calls func_80057C50 | Matched C |
-| `0x80058B90` | [emitLoadFilterCmds](../src/main/emitLoadFilterCmds.c "[[emitLoadFilterCmds]]") | Appends the RSP audio commands that DMA an ADPCM filter's state and coefficient table into DMEM, then advances the command list. | Filed in audio | Matched C |
-| `0x80059654` | [envMixerCalcRate](../src/main/envMixerCalcRate.c "[[envMixerCalcRate]]") | Computes the per-sample envelope rate that ramps volume to target over count samples. Returns the integer part and stores the 16-bit fraction in ratel. | Filed in audio | Matched C |
+| `0x80050CB0` | [aiSetNextBuffer](../src/libultra/ai/aiSetNextBuffer.c "[[aiSetNextBuffer]]") |  | Calls func_80057C50 | Matched C |
+| `0x80058B90` | [emitLoadFilterCmds](../src/audio/emitLoadFilterCmds.c "[[emitLoadFilterCmds]]") | Appends the RSP audio commands that DMA an ADPCM filter's state and coefficient table into DMEM, then advances the command list. | Filed in audio | Matched C |
+| `0x80059654` | [envMixerCalcRate](../src/audio/envMixerCalcRate.c "[[envMixerCalcRate]]") | Computes the per-sample envelope rate that ramps volume to target over count samples. Returns the integer part and stores the 16-bit fraction in ratel. | Filed in audio | Matched C |
 | `0x801A2520` | [stepMenuCursorHorizontal](../progress/src/stepMenuCursorHorizontal.c "[[stepMenuCursorHorizontal]]") | Steps a menu cursor left or right on the pad, wrapping at the ends, and plays the menu sound when it moves. | Its description | Matched C |
 | `0x801A2668` | [navigateMenuCursor](../progress/src/navigateMenuCursor.c "[[navigateMenuCursor]]") | Moves a menu cursor up or down on D-pad press (0x800 up, 0x400 down), wrapping at the ends when there are at least two items, and plays a tick sfx when it moves. | Its description | Matched C |
 | `0x801A28E0` | [tickEventTransition](../progress/src/tickEventTransition.c "[[tickEventTransition]]") | Per-frame step of an event transition: moves the timer by its speed, fades the level byte toward 0 or 255 by its step, and at zero snaps to the end value, plays the end sound and switches to the next handler. | Its description | Matched C |
@@ -96,9 +96,9 @@ The game's own code for sound and music, and why each function is listed. A reas
 
 | Address | Function | Library | What it does | Recognised by |
 | --- | --- | --- | --- | --- |
-| `0x80050400` | [alHeapInit](../src/main/alHeapInit.c "[[alHeapInit]]") | naudio | Initialises an audio heap over a block of memory. | Its name |
+| `0x80050400` | [alHeapInit](../src/audio/alHeapInit.c "[[alHeapInit]]") | naudio | Initialises an audio heap over a block of memory. | Its name |
 | `0x80050440` | `alHeapDBAlloc` | libultra C library | Allocates memory from an audio heap, recording the caller's file and line in debug builds. | Exact bytes |
-| `0x800504A0` | [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]") | libultra | Adds a client player (sequence or sound player) to the synthesizer's list of players called each audio frame. | Its name |
+| `0x800504A0` | [alSynAddPlayer](../src/audio/alSynAddPlayer.c "[[alSynAddPlayer]]") | libultra | Adds a client player (sequence or sound player) to the synthesizer's list of players called each audio frame. | Its name |
 | `0x800504F0` | `_allocatePVoice` | naudio | Synthesizer helper: takes a physical voice from the free list (or steals a lower-priority one); returns success. | Its name |
 | `0x800505D8` | `alSynAllocVoice` | libultra | Allocates a physical voice for a player, stealing a lower-priority one if needed; returns true on success. | Its name |
 | `0x80050720` | `alSynStopVoice` | libultra | Stops a synthesizer voice. | Its name |
@@ -107,23 +107,23 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x800508D0` | `alSynSetVol` | libultra | Ramps a synthesizer voice's volume to a target over a given time. | Its name |
 | `0x80050970` | `alSynSetPan` | libultra | Sets the stereo pan of a synthesizer voice. | Its name |
 | `0x80050A00` | `alSynSetPitch` | libultra | Sets the pitch ratio of a synthesizer voice. | Its name |
-| `0x80050A90` | [osAiSetFrequency](../src/main/osAiSetFrequency.c "[[osAiSetFrequency]]") | libultra | Sets the audio DAC output frequency, returning the rate actually used. | Its name |
-| `0x80050BF0` | [alUnlink](../src/main/alUnlink.c "[[alUnlink]]") | libultra | Removes an element from the audio library's doubly linked list. | Its name |
-| `0x80050C20` | [alLink](../src/main/alLink.c "[[alLink]]") | naudio | Inserts an element into a doubly linked list after another. | Its name |
-| `0x80050C44` | [alClose](../src/main/alClose.c "[[alClose]]") | naudio | Shuts down the audio library and its synthesizer. | Its name |
-| `0x80050C7C` | [alInit](../src/main/alInit.c "[[alInit]]") | naudio | Initialises the audio library and its synthesizer from a configuration. | Its name |
+| `0x80050A90` | [osAiSetFrequency](../src/libultra/vi/osAiSetFrequency.c "[[osAiSetFrequency]]") | libultra | Sets the audio DAC output frequency, returning the rate actually used. | Its name |
+| `0x80050BF0` | [alUnlink](../src/audio/alUnlink.c "[[alUnlink]]") | libultra | Removes an element from the audio library's doubly linked list. | Its name |
+| `0x80050C20` | [alLink](../src/audio/alLink.c "[[alLink]]") | naudio | Inserts an element into a doubly linked list after another. | Its name |
+| `0x80050C44` | [alClose](../src/audio/alClose.c "[[alClose]]") | naudio | Shuts down the audio library and its synthesizer. | Its name |
+| `0x80050C7C` | [alInit](../src/audio/alInit.c "[[alInit]]") | naudio | Initialises the audio library and its synthesizer from a configuration. | Its name |
 | `0x80050D78` | `_timeToSamples` | naudio | Helper: converts microseconds to an output sample count, rounded to the frame granularity. | Its name |
 | `0x80050DD0` | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
-| `0x80050E08` | [\_collectPVoices](../src/main/_collectPVoices.c "[[_collectPVoices]]") | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
+| `0x80050E08` | [\_collectPVoices](../src/audio/_collectPVoices.c "[[_collectPVoices]]") | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
 | `0x80050EB8` | `alAudioFrame` | naudio | Builds the audio command list for one frame of output samples; the game calls it every audio frame and passes the list to the RSP. | Its name |
 | `0x80051150` | `alSynNew` | libultra | Initialises the synthesizer driver: its voices, physical voice pool, buses and effects, from a configuration. | Its name |
 | `0x80057C50` | `func_80057C50` | libultra C library |  | Exact bytes |
-| `0x80057C80` | [alSaveNew](../src/main/alSaveNew.c "[[alSaveNew]]") | naudio | Initialises the save stage, which writes the final mix to the output buffer. | Its name |
-| `0x80057CC4` | [alMainBusNew](../src/main/alMainBusNew.c "[[alMainBusNew]]") | naudio | Initialises the main bus, which mixes dry voices and effect returns. | Its name |
-| `0x80057D18` | [alAuxBusNew](../src/main/alAuxBusNew.c "[[alAuxBusNew]]") | naudio | Initialises an auxiliary bus that sums voices before the effects. | Its name |
-| `0x80057D6C` | [alResampleNew](../src/main/alResampleNew.c "[[alResampleNew]]") | naudio | Initialises a resampler, which changes a voice's pitch. | Its name |
-| `0x80057DF4` | [alLoadNew](../src/main/alLoadNew.c "[[alLoadNew]]") | naudio | Initialises a sample loader for ADPCM or raw samples. | Its name |
-| `0x80057E9C` | [alEnvmixerNew](../src/main/alEnvmixerNew.c "[[alEnvmixerNew]]") | naudio | Initialises an envelope mixer, which applies volume envelopes and pan to a voice. | Its name |
+| `0x80057C80` | [alSaveNew](../src/audio/alSaveNew.c "[[alSaveNew]]") | naudio | Initialises the save stage, which writes the final mix to the output buffer. | Its name |
+| `0x80057CC4` | [alMainBusNew](../src/audio/alMainBusNew.c "[[alMainBusNew]]") | naudio | Initialises the main bus, which mixes dry voices and effect returns. | Its name |
+| `0x80057D18` | [alAuxBusNew](../src/audio/alAuxBusNew.c "[[alAuxBusNew]]") | naudio | Initialises an auxiliary bus that sums voices before the effects. | Its name |
+| `0x80057D6C` | [alResampleNew](../src/audio/alResampleNew.c "[[alResampleNew]]") | naudio | Initialises a resampler, which changes a voice's pitch. | Its name |
+| `0x80057DF4` | [alLoadNew](../src/audio/alLoadNew.c "[[alLoadNew]]") | naudio | Initialises a sample loader for ADPCM or raw samples. | Its name |
+| `0x80057E9C` | [alEnvmixerNew](../src/audio/alEnvmixerNew.c "[[alEnvmixerNew]]") | naudio | Initialises an envelope mixer, which applies volume envelopes and pan to a voice. | Its name |
 | `0x80057FE0` | `alFxNew` | naudio | Initialises an effects unit (reverb, chorus, flange, echo) from a configuration. | Its name |
 | `0x80058420` | `alSynAllocFX` | libultra | Allocates an effects (reverb) bus on the synthesizer with the given configuration. | Its name |
 | `0x800584F0` | `alMainBusPull` | libultra C library | Main bus pull: mixes its sources into the main output buffer. | Exact bytes |
@@ -143,4 +143,4 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8005BFE4` | `_loadOutputBuffer` | naudio | Effect helper: emits commands that load a delay tap into DMEM, resampling it when the tap is modulated. | Its name |
 | `0x8005C208` | `alFxParamHdl` | naudio | Sets a parameter of one section of an effects unit, such as a delay or gain. | Its name |
 | `0x8005C47C` | `alFxPull` | naudio | Effects unit pull: emits commands to run the delay lines and filters and produce the wet output. | Its name |
-| `0x8005C7C0` | [alCopy](../src/main/alCopy.c "[[alCopy]]") | naudio | Copies a number of bytes from one buffer to another; a simple audio library helper. | Its name |
+| `0x8005C7C0` | [alCopy](../src/audio/alCopy.c "[[alCopy]]") | naudio | Copies a number of bytes from one buffer to another; a simple audio library helper. | Its name |

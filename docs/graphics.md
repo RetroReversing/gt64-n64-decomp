@@ -8,7 +8,7 @@ Code for graphics that came with the console's SDK or another library.
 
 | Library | Version | Functions | Code | Recognised by |
 | --- | --- | --- | --- | --- |
-| libultra |  | 24: `osViSetYScale`, `osViSetMode`, `osViBlack`, `osViSetEvent`, [osViSwapBuffer](../src/main/osViSwapBuffer.c "[[osViSwapBuffer]]"), … | 7,884 bytes | Its functions |
+| libultra |  | 24: `osViSetYScale`, `osViSetMode`, `osViBlack`, `osViSetEvent`, [osViSwapBuffer](../src/libultra/vi/osViSwapBuffer.c "[[osViSwapBuffer]]"), … | 7,884 bytes | Its functions |
 | libultra C library | libultra 2.0I | 1: `guS2DInitBg` | 372 bytes | Its functions |
 | libultra handwritten assembly | libultra 2.0I | 1: `guMtxXFMF` | 160 bytes | Its functions |
 | libultra handwritten assembly | libultra 2.0I–2.0J | 1: `guMtxCatF` | 360 bytes | Its functions |
@@ -134,8 +134,8 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8004B4A0` | [startDevMgrThread](../progress/src/startDevMgrThread.c "[[startDevMgrThread]]") | One-time setup of the device manager: creates its message queue and thread at the given priority, registers the VI and timer event messages, and raises the caller's priority while starting the thread. | Calls __osViInit | Matched C |
 | `0x8004C7E4` | `func_8004C7E4` |  | Calls guScaleF | Matched C |
 | `0x8004CD4C` | `func_8004CD4C` |  | Calls guRotateRPYF | Matched C |
-| `0x8004D400` | [emitSpriteRenderState](../progress/src/emitSpriteRenderState.c "[[emitSpriteRenderState]]") |  | Its name | Not matched yet |
-| `0x8004F8F0` | [spResetRenderState](../src/main/spResetRenderState.c "[[spResetRenderState]]") | Resets the render state at the start of a frame: pipe sync, default modes, and the screen size, then advances the display list cursor. | Its name | Matched C |
+| `0x8004D400` | [emitSpriteRenderState](../src/display/emitSpriteRenderState.c "[[emitSpriteRenderState]]") |  | Its name | Not matched yet |
+| `0x8004F8F0` | [spResetRenderState](../src/timer/display/spResetRenderState.c "[[spResetRenderState]]") | Resets the render state at the start of a frame: pipe sync, default modes, and the screen size, then advances the display list cursor. | Its name | Matched C |
 | `0x801A3CA8` | [eventTimerSetupEntrySlide](../progress/src/eventTimerSetupEntrySlide.c "[[eventTimerSetupEntrySlide]]") | Sets up the entry slide: resets the slide position and timers, queues the two slide tasks and the entry sprite task, then switches the timer to its tick. | Its description | Matched C |
 | `0x801A4680` | [updateEventMenuChoice](../progress/src/updateEventMenuChoice.c "[[updateEventMenuChoice]]") | Per-frame event menu update: draws the options, polls input, and on confirm or cancel moves gEventTimer to the next state. | Its description | Matched C |
 | `0x801A4864` | [drawEventSlot](../progress/src/drawEventSlot.c "[[drawEventSlot]]") |  | Its name | Matched C |
@@ -214,10 +214,10 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8004B8C0` | `osViSetMode` | libultra | Sets the VI mode (resolution, colour depth, interlacing) applied at the next retrace. | Its name |
 | `0x8004B930` | `osViBlack` | libultra | Blanks the screen (or restores it) from the next retrace. | Its name |
 | `0x8004B9A0` | `osViSetEvent` | libultra | Sets the message queue, message and retrace count the VI manager sends retrace notifications with. | Its name |
-| `0x8004BEE0` | [osViSwapBuffer](../src/main/osViSwapBuffer.c "[[osViSwapBuffer]]") | libultra | Requests that the VI display the given framebuffer from the next retrace. | Its name |
+| `0x8004BEE0` | [osViSwapBuffer](../src/libultra/vi/osViSwapBuffer.c "[[osViSwapBuffer]]") | libultra | Requests that the VI display the given framebuffer from the next retrace. | Its name |
 | `0x8004C5D0` | `osViSetSpecialFeatures` | libultra | Turns VI features on or off: gamma, gamma dither, divot filtering and dither filtering. | Its name |
-| `0x8004C790` | [guScaleF](../src/main/guScaleF.c "[[guScaleF]]") | libultra | Builds a floating-point scale matrix. | Its name |
-| `0x8004C8B0` | [guTranslateF](../src/main/guTranslateF.c "[[guTranslateF]]") | libultra | Builds a floating-point translation matrix. | Its name |
+| `0x8004C790` | [guScaleF](../src/math/guScaleF.c "[[guScaleF]]") | libultra | Builds a floating-point scale matrix. | Its name |
+| `0x8004C8B0` | [guTranslateF](../src/math/guTranslateF.c "[[guTranslateF]]") | libultra | Builds a floating-point translation matrix. | Its name |
 | `0x8004C8F8` | `guTranslate` | libultra | Builds a fixed-point translation matrix. | Its name |
 | `0x8004C950` | `guRotateF` | libultra | Builds a floating-point rotation matrix about an arbitrary axis. | Its name |
 | `0x8004CAE4` | [guRotate](../progress/src/guRotate.c "[[guRotate]]") | libultra | Builds a fixed-point rotation matrix about an arbitrary axis. | Its name |
@@ -231,9 +231,9 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8004EB84` | `spDraw` | libultra | Builds the display list that draws a sprite and returns a pointer to it (Sprite library). | Its name |
 | `0x8004FBC0` | `guS2DInitBg` | libultra C library | Initialises an S2DEX background structure for scalable backgrounds. | Exact bytes |
 | `0x80056070` | `__osViInit` | libultra | Initialises the video interface's contexts and default mode. | Its name |
-| `0x80056A70` | [guMtxIdentF](../src/main/guMtxIdentF.c "[[guMtxIdentF]]") | libultra | Sets a floating-point matrix to the identity. | Its name |
-| `0x80056AF8` | [guMtxIdent](../src/main/guMtxIdent.c "[[guMtxIdent]]") | libultra | Sets a fixed-point matrix to the identity. | Its name |
-| `0x80056B28` | [guMtxL2F](../src/main/guMtxL2F.c "[[guMtxL2F]]") | libultra | Converts a fixed-point Mtx to a floating-point matrix. | Its name |
+| `0x80056A70` | [guMtxIdentF](../src/math/guMtxIdentF.c "[[guMtxIdentF]]") | libultra | Sets a floating-point matrix to the identity. | Its name |
+| `0x80056AF8` | [guMtxIdent](../src/math/guMtxIdent.c "[[guMtxIdent]]") | libultra | Sets a fixed-point matrix to the identity. | Its name |
+| `0x80056B28` | [guMtxL2F](../src/math/guMtxL2F.c "[[guMtxL2F]]") | libultra | Converts a fixed-point Mtx to a floating-point matrix. | Its name |
 | `0x80056CA0` | `guNormalize` | libultra | Normalises a 3D vector in place to unit length. | Its name |
 | `0x80056D30` | `guMtxXFMF` | libultra handwritten assembly | Transforms a point by a floating-point matrix. | Exact bytes |
 | `0x80056DD0` | `guMtxCatF` | libultra handwritten assembly | Multiplies two floating-point 4x4 matrices. | Exact bytes |

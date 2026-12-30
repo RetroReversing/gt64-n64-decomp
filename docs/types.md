@@ -21,15 +21,15 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_gTimerPathEntries` | 58 | 284 bytes | 0 | 31: `func_8001CFC8`, `func_80026324`, [findNearbyEventTimer](../progress/src/findNearbyEventTimer.c "[[findNearbyEventTimer]]"), `func_80026870`, [updateEventTimerSlot](../progress/src/updateEventTimerSlot.c "[[updateEventTimerSlot]]"), … |
 | `S_func_800448F0_arg0` | 83 | 287 bytes | 0 | 26: `func_800448F0`, [audioLoadVoiceEnvelope](../progress/src/audioLoadVoiceEnvelope.c "[[audioLoadVoiceEnvelope]]"), `func_80044CF8`, [audioInit](../progress/src/audioInit.c "[[audioInit]]"), [audioSeqLoad](../progress/src/audioSeqLoad.c "[[audioSeqLoad]]"), … |
 | `S_gEventTimerControllerRows` | 11 | 22 bytes | 0 | 24: [setupMachineEventTimer](../progress/src/setupMachineEventTimer.c "[[setupMachineEventTimer]]"), [eventTimerInitView](../progress/src/eventTimerInitView.c "[[eventTimerInitView]]"), [initReplayMachine1](../progress/src/initReplayMachine1.c "[[initReplayMachine1]]"), `func_8001901C`, `func_800211D0`, … |
-| `S_gRumblePaks` | 13 | 102 bytes | 0 | 23: `osPfsFreeBlocks`, `osPfsNumFiles`, `osPfsFileState`, `osPfsDeleteFile`, [\_\_osPfsReleasePages](../src/main/__osPfsReleasePages.c "[[__osPfsReleasePages]]"), … |
+| `S_gRumblePaks` | 13 | 102 bytes | 0 | 23: `osPfsFreeBlocks`, `osPfsNumFiles`, `osPfsFileState`, `osPfsDeleteFile`, [\_\_osPfsReleasePages](../src/libultra/pfs/__osPfsReleasePages.c "[[__osPfsReleasePages]]"), … |
 | `S_gEventLabelTable` | 73 | 3,222 bytes | 0 | 20: [eventTimerDrawResultList](../progress/src/eventTimerDrawResultList.c "[[eventTimerDrawResultList]]"), `func_80007304`, `func_8000F704`, `func_8001059C`, `func_80011178`, … |
-| `S_gAudioSynth` | 19 | 76 bytes | 0 | 18: [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]"), `_allocatePVoice`, `alSynAllocVoice`, `alSynStopVoice`, `alSynSetFXMix`, … |
-| `S_gSfxVoices` | 29 | 122 bytes | 2 | 17: [initAudioSystem](../progress/src/initAudioSystem.c "[[initAudioSystem]]"), [func\_80041FA4](../progress/src/func_80041FA4.c "[[func_80041FA4]]"), [eventTimerStartMusic](../progress/src/eventTimerStartMusic.c "[[eventTimerStartMusic]]"), [sfxStart](../progress/src/sfxStart.c "[[sfxStart]]"), `func_80042780`, … |
+| `S_gAudioSynth` | 19 | 76 bytes | 0 | 18: [alSynAddPlayer](../src/audio/alSynAddPlayer.c "[[alSynAddPlayer]]"), `_allocatePVoice`, `alSynAllocVoice`, `alSynStopVoice`, `alSynSetFXMix`, … |
+| `S_gSfxVoices` | 29 | 122 bytes | 2 | 17: [initAudioSystem](../progress/src/initAudioSystem.c "[[initAudioSystem]]"), [func\_80041FA4](../src/main/func_80041FA4.c "[[func_80041FA4]]"), [eventTimerStartMusic](../progress/src/eventTimerStartMusic.c "[[eventTimerStartMusic]]"), [sfxStart](../progress/src/sfxStart.c "[[sfxStart]]"), `func_80042780`, … |
 | `S_func_8002CDDC_ret` | 15 | 56 bytes | 0 | 15: [updateRacePosition](../progress/src/updateRacePosition.c "[[updateRacePosition]]"), `eventTimerCheckpointHit`, `func_8001CFC8`, `func_8001DB58`, [buildTrackHeadings](../progress/src/buildTrackHeadings.c "[[buildTrackHeadings]]"), … |
 | `S_D_800F5FC8` | 22 | 88 bytes | 0 | 15: `func_80008858`, `func_8000907C`, [gfxSetupSceneState](../progress/src/gfxSetupSceneState.c "[[gfxSetupSceneState]]"), `func_80009174`, [clearRenderBuffers](../progress/src/clearRenderBuffers.c "[[clearRenderBuffers]]"), … |
 | `S_eventTimerPhase` | 2 | 2 bytes | 0 | 12: [gameMainLoop](../progress/src/gameMainLoop.c "[[gameMainLoop]]"), `func_80004874`, `func_80004A2C`, `func_80004B6C`, `func_80004CA0`, … |
 | `S_gEventTimers` | 2 | 8 bytes | 0 | 11: [rankEventTimers](../progress/src/rankEventTimers.c "[[rankEventTimers]]"), [setupMachineEventTimer](../progress/src/setupMachineEventTimer.c "[[setupMachineEventTimer]]"), [eventTimerInitView](../progress/src/eventTimerInitView.c "[[eventTimerInitView]]"), [initReplayMachine1](../progress/src/initReplayMachine1.c "[[initReplayMachine1]]"), `func_8001F5C8`, … |
-| `S_D_800A9C90` | 12 | 52 bytes | 0 | 11: [func\_8004B630](../progress/src/func_8004B630.c "[[func_8004B630]]"), `osViSetYScale`, `osViSetMode`, `osViBlack`, `osViSetEvent`, … |
+| `S_D_800A9C90` | 12 | 52 bytes | 0 | 11: [func\_8004B630](../src/main/func_8004B630.c "[[func_8004B630]]"), `osViSetYScale`, `osViSetMode`, `osViBlack`, `osViSetEvent`, … |
 | `S___osDequeueThread_arg1` | 60 | 432 bytes | 0 | 10: `osStartThread`, `osRecvMesg`, `osSendMesg`, `func_80051520`, `__osDequeueThread`, … |
 | `S_gSplitHistory` | 11 | 300 bytes | 0 | 9: `func_80012100`, `func_80014E68`, [eventTimerRecordSplit](../progress/src/eventTimerRecordSplit.c "[[eventTimerRecordSplit]]"), `func_80015698`, [eventTimerSetSplit](../progress/src/eventTimerSetSplit.c "[[eventTimerSetSplit]]"), … |
 | `S_D_80093660` | 11 | 48 bytes | 0 | 9: [updateSteeringState](../progress/src/updateSteeringState.c "[[updateSteeringState]]"), `func_8002E574`, [updateBlendedOutput](../progress/src/updateBlendedOutput.c "[[updateBlendedOutput]]"), [updateSmoothedOutput](../progress/src/updateSmoothedOutput.c "[[updateSmoothedOutput]]"), `func_800305D4`, … |
@@ -49,8 +49,8 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_gEventSlotIds` | 4 | 8 bytes | 0 | 5: [dmaLevelSegments](../progress/src/dmaLevelSegments.c "[[dmaLevelSegments]]"), [loadStageSegments](../progress/src/loadStageSegments.c "[[loadStageSegments]]"), [initEventRound](../progress/src/initEventRound.c "[[initEventRound]]"), [eventTimerInitCar](../progress/src/eventTimerInitCar.c "[[eventTimerInitCar]]"), `func_8002CDDC` |
 | `S_D_801652E8` | 4 | 16 bytes | 0 | 5: [placeTrackMarkers](../progress/src/placeTrackMarkers.c "[[placeTrackMarkers]]"), [updateCameraOrbit](../progress/src/updateCameraOrbit.c "[[updateCameraOrbit]]"), [findClearCameraHeading](../progress/src/findClearCameraHeading.c "[[findClearCameraHeading]]"), [findClearCameraHeadingBehind](../progress/src/findClearCameraHeadingBehind.c "[[findClearCameraHeadingBehind]]"), `func_80039AA4` |
 | `S_D_8015FD58` | 2 | 8 bytes | 0 | 5: [resetEventTimers](../progress/src/resetEventTimers.c "[[resetEventTimers]]"), `func_8000FDA0`, `func_8000FF58`, `func_8001E99C`, `func_8001EB28` |
-| `S_D_801A1170` | 20 | 96 bytes | 0 | 5: [osCartRomInit](../src/main/osCartRomInit.c "[[osCartRomInit]]"), [initCartRomHandle](../src/main/initCartRomHandle.c "[[initCartRomHandle]]"), `osEPiRawStartDma`, `__osLeoInterrupt`, [leoSendAsicCommand](../src/main/leoSendAsicCommand.c "[[leoSendAsicCommand]]") |
-| `S___osEepPifRam` | 3 | 14 bytes | 0 | 5: `eepromWriteBlock`, [\_\_osPackEepWriteData](../src/main/__osPackEepWriteData.c "[[__osPackEepWriteData]]"), `__osEepStatus`, [osEepromReadBlock](../progress/src/osEepromReadBlock.c "[[osEepromReadBlock]]"), [\_\_osPackEepReadData](../src/main/__osPackEepReadData.c "[[__osPackEepReadData]]") |
+| `S_D_801A1170` | 20 | 96 bytes | 0 | 5: [osCartRomInit](../src/libultra/pi/osCartRomInit.c "[[osCartRomInit]]"), [initCartRomHandle](../src/libultra/pi/initCartRomHandle.c "[[initCartRomHandle]]"), `osEPiRawStartDma`, `__osLeoInterrupt`, [leoSendAsicCommand](../src/libultra/leo/leoSendAsicCommand.c "[[leoSendAsicCommand]]") |
+| `S___osEepPifRam` | 3 | 14 bytes | 0 | 5: `eepromWriteBlock`, [\_\_osPackEepWriteData](../src/libultra/eeprom/__osPackEepWriteData.c "[[__osPackEepWriteData]]"), `__osEepStatus`, [osEepromReadBlock](../progress/src/osEepromReadBlock.c "[[osEepromReadBlock]]"), [\_\_osPackEepReadData](../src/libultra/pfs/__osPackEepReadData.c "[[__osPackEepReadData]]") |
 | `S_gEventRecordTimes` | 6 | 24 bytes | 0 | 4: `func_80014E68`, `func_80014EA8`, [updateEventTimerCheckpoint](../progress/src/updateEventTimerCheckpoint.c "[[updateEventTimerCheckpoint]]"), [updateEventTimerFrame](../progress/src/updateEventTimerFrame.c "[[updateEventTimerFrame]]") |
 | `S_D_801652F8` | 8 | 32 bytes | 0 | 4: [placeTrackMarkers](../progress/src/placeTrackMarkers.c "[[placeTrackMarkers]]"), [updateCameraOrbit](../progress/src/updateCameraOrbit.c "[[updateCameraOrbit]]"), [findClearCameraHeading](../progress/src/findClearCameraHeading.c "[[findClearCameraHeading]]"), [findClearCameraHeadingBehind](../progress/src/findClearCameraHeadingBehind.c "[[findClearCameraHeadingBehind]]") |
 | `S_D_80165348` | 8 | 32 bytes | 0 | 4: [placeTrackMarkers](../progress/src/placeTrackMarkers.c "[[placeTrackMarkers]]"), [updateCameraOrbit](../progress/src/updateCameraOrbit.c "[[updateCameraOrbit]]"), [findClearCameraHeading](../progress/src/findClearCameraHeading.c "[[findClearCameraHeading]]"), [findClearCameraHeadingBehind](../progress/src/findClearCameraHeadingBehind.c "[[findClearCameraHeadingBehind]]") |
@@ -67,7 +67,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_gFogColor` | 4 | 4 bytes | 1 | 4: `func_80008858`, `func_80009370`, [buildGfxTask](../progress/src/buildGfxTask.c "[[buildGfxTask]]"), [applyEventPhaseDisplay](../progress/src/applyEventPhaseDisplay.c "[[applyEventPhaseDisplay]]") |
 | `S_gGfxSegDescs` | 3 | 12 bytes | 0 | 4: [registerGfxSeg](../progress/src/registerGfxSeg.c "[[registerGfxSeg]]"), `func_8000903C`, `func_80009370`, [buildGfxTask](../progress/src/buildGfxTask.c "[[buildGfxTask]]") |
 | `S_D_80092DF0` | 3 | 12 bytes | 0 | 4: [eventTimerSpawnMarker](../progress/src/eventTimerSpawnMarker.c "[[eventTimerSpawnMarker]]"), [eventTimerSpawnPoint](../progress/src/eventTimerSpawnPoint.c "[[eventTimerSpawnPoint]]"), [startEventTimerSlot](../progress/src/startEventTimerSlot.c "[[startEventTimerSlot]]"), [eventTimerSpawnChild](../progress/src/eventTimerSpawnChild.c "[[eventTimerSpawnChild]]") |
-| `S_gAudioDmaState` | 3 | 12 bytes | 0 | 4: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]"), [audioDmaGetBuffer](../progress/src/audioDmaGetBuffer.c "[[audioDmaGetBuffer]]"), [initAudioDmaList](../src/main/initAudioDmaList.c "[[initAudioDmaList]]"), [audioDmaReclaimBuffers](../progress/src/audioDmaReclaimBuffers.c "[[audioDmaReclaimBuffers]]") |
+| `S_gAudioDmaState` | 3 | 12 bytes | 0 | 4: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]"), [audioDmaGetBuffer](../progress/src/audioDmaGetBuffer.c "[[audioDmaGetBuffer]]"), [initAudioDmaList](../src/audio/initAudioDmaList.c "[[initAudioDmaList]]"), [audioDmaReclaimBuffers](../progress/src/audioDmaReclaimBuffers.c "[[audioDmaReclaimBuffers]]") |
 | `S_D_80162D88` | 19 | 144 bytes | 0 | 3: [loadEventRecord](../progress/src/loadEventRecord.c "[[loadEventRecord]]"), `func_80014EA8`, [eventTimerRecordSplit](../progress/src/eventTimerRecordSplit.c "[[eventTimerRecordSplit]]") |
 | `S_gPadInput` | 7 | 10 bytes | 0 | 3: `func_80012CD8`, `func_80012D84`, [readPadIntoInput](../progress/src/readPadIntoInput.c "[[readPadIntoInput]]") |
 | `S_func_8000A280_arg0` | 10 | 44 bytes | 0 | 3: `func_8000244C`, `func_80020140`, [trackStepToNearest](../progress/src/trackStepToNearest.c "[[trackStepToNearest]]") |
@@ -78,26 +78,26 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8005BB70_arg0` | 11 | 40 bytes | 0 | 3: `func_8005BB70`, `_loadOutputBuffer`, `alFxPull` |
 | `S_audioInitSystem_arg1` | 7 | 36 bytes | 0 | 3: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]"), `alSynNew`, `alFxNew` |
 | `S_gAudioDmaState_4` | 5 | 20 bytes | 0 | 3: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]"), [audioDmaGetBuffer](../progress/src/audioDmaGetBuffer.c "[[audioDmaGetBuffer]]"), [audioDmaReclaimBuffers](../progress/src/audioDmaReclaimBuffers.c "[[audioDmaReclaimBuffers]]") |
-| `S_alSaveNew_arg0` | 5 | 28 bytes | 0 | 3: `alAudioFrame`, [alSaveNew](../src/main/alSaveNew.c "[[alSaveNew]]"), `alSaveParam` |
+| `S_alSaveNew_arg0` | 5 | 28 bytes | 0 | 3: `alAudioFrame`, [alSaveNew](../src/audio/alSaveNew.c "[[alSaveNew]]"), `alSaveParam` |
 | `S_D_8015FD68` | 4 | 4 bytes | 0 | 3: [randomizeEventPalette](../progress/src/randomizeEventPalette.c "[[randomizeEventPalette]]"), [updateEventTimerPhase](../progress/src/updateEventTimerPhase.c "[[updateEventTimerPhase]]"), `func_80011D94` |
-| `S_gAudioPlayer` | 4 | 20 bytes | 0 | 3: [audioInit](../progress/src/audioInit.c "[[audioInit]]"), [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]"), `alAudioFrame` |
-| `S___osPfsPifRam` | 3 | 42 bytes | 0 | 3: [\_\_osPackRamReadData](../src/main/__osPackRamReadData.c "[[__osPackRamReadData]]"), [\_\_osPackRamWriteData](../src/main/__osPackRamWriteData.c "[[__osPackRamWriteData]]"), [\_\_osPfsRequestData](../src/main/__osPfsRequestData.c "[[__osPfsRequestData]]") |
+| `S_gAudioPlayer` | 4 | 20 bytes | 0 | 3: [audioInit](../progress/src/audioInit.c "[[audioInit]]"), [alSynAddPlayer](../src/audio/alSynAddPlayer.c "[[alSynAddPlayer]]"), `alAudioFrame` |
+| `S___osPfsPifRam` | 3 | 42 bytes | 0 | 3: [\_\_osPackRamReadData](../src/libultra/pfs/__osPackRamReadData.c "[[__osPackRamReadData]]"), [\_\_osPackRamWriteData](../src/libultra/pfs/__osPackRamWriteData.c "[[__osPackRamWriteData]]"), [\_\_osPfsRequestData](../src/libultra/pfs/__osPfsRequestData.c "[[__osPfsRequestData]]") |
 | `S_cameraPoolCursors` | 2 | 8 bytes | 0 | 3: `func_80008858`, `func_80008F10`, [buildCameraOutput](../progress/src/buildCameraOutput.c "[[buildCameraOutput]]") |
-| `S___osContPifRam` | 2 | 9 bytes | 0 | 3: [osContStartReadData](../src/main/osContStartReadData.c "[[osContStartReadData]]"), [\_\_osPackReadData](../src/main/__osPackReadData.c "[[__osPackReadData]]"), `__osPackRequestData` |
+| `S___osContPifRam` | 2 | 9 bytes | 0 | 3: [osContStartReadData](../src/libultra/cont/osContStartReadData.c "[[osContStartReadData]]"), [\_\_osPackReadData](../src/libultra/cont/__osPackReadData.c "[[__osPackReadData]]"), `__osPackRequestData` |
 | `S_func_8003E610_arg2` | 17 | 72 bytes | 0 | 2: `func_8003E610`, `func_8003F110` |
 | `S_D_80162670` | 4 | 4 bytes | 0 | 2: [advanceTimerPathEntry](../progress/src/advanceTimerPathEntry.c "[[advanceTimerPathEntry]]"), [attachEventPathActor](../progress/src/attachEventPathActor.c "[[attachEventPathActor]]") |
 | `S_D_800665B4` | 2 | 8 bytes | 0 | 2: [initEventRound](../progress/src/initEventRound.c "[[initEventRound]]"), [loadEventStage](../progress/src/loadEventStage.c "[[loadEventStage]]") |
 | `S_D_80165380` | 2 | 8 bytes | 0 | 2: [findClearCameraHeading](../progress/src/findClearCameraHeading.c "[[findClearCameraHeading]]"), `func_80039AA4` |
-| `S_osCreateThread_arg0` | 18 | 304 bytes | 0 | 2: `osCreateThread`, [osDestroyThread](../src/main/osDestroyThread.c "[[osDestroyThread]]") |
-| `S_gSpTaskCopy` | 12 | 64 bytes | 0 | 2: [\_VirtualToPhysicalTask](../src/main/_VirtualToPhysicalTask.c "[[_VirtualToPhysicalTask]]"), `osSpTaskLoad` |
+| `S_osCreateThread_arg0` | 18 | 304 bytes | 0 | 2: `osCreateThread`, [osDestroyThread](../src/libultra/thread/osDestroyThread.c "[[osDestroyThread]]") |
+| `S_gSpTaskCopy` | 12 | 64 bytes | 0 | 2: [\_VirtualToPhysicalTask](../src/libultra/sp/_VirtualToPhysicalTask.c "[[_VirtualToPhysicalTask]]"), `osSpTaskLoad` |
 | `S_func_80026324_arg0` | 5 | 88 bytes | 0 | 2: `func_80026324`, `func_80026870` |
 | `S_gControllerPakFileInfo` | 5 | 15 bytes | 0 | 2: [eventTimerDrawResultList](../progress/src/eventTimerDrawResultList.c "[[eventTimerDrawResultList]]"), `osPfsFileState` |
 | `S_eepromPackedBuf` | 4 | 16 bytes | 0 | 2: [eepromWriteSaveImage](../progress/src/eepromWriteSaveImage.c "[[eepromWriteSaveImage]]"), [eepromSaveSlot](../progress/src/eepromSaveSlot.c "[[eepromSaveSlot]]") |
-| `S_D_801A0FF0` | 4 | 72 bytes | 0 | 2: `osSetEventMesg`, [\_\_osLeoResume](../src/main/__osLeoResume.c "[[__osLeoResume]]") |
-| `S_gAudioHeap` | 4 | 16 bytes | 0 | 2: [audioInit](../progress/src/audioInit.c "[[audioInit]]"), [alHeapInit](../src/main/alHeapInit.c "[[alHeapInit]]") |
+| `S_D_801A0FF0` | 4 | 72 bytes | 0 | 2: `osSetEventMesg`, [\_\_osLeoResume](../src/libultra/leo/__osLeoResume.c "[[__osLeoResume]]") |
+| `S_gAudioHeap` | 4 | 16 bytes | 0 | 2: [audioInit](../progress/src/audioInit.c "[[audioInit]]"), [alHeapInit](../src/audio/alHeapInit.c "[[alHeapInit]]") |
 | `S_D_800F1388` | 3 | 4 bytes | 0 | 2: [initInputSystem](../progress/src/initInputSystem.c "[[initInputSystem]]"), [initRumbleSystem](../progress/src/initRumbleSystem.c "[[initRumbleSystem]]") |
-| `S_alMainBusNew_arg0` | 3 | 32 bytes | 0 | 2: [alMainBusNew](../src/main/alMainBusNew.c "[[alMainBusNew]]"), `func_800584C0` |
-| `S_alAuxBusNew_arg0` | 3 | 32 bytes | 0 | 2: [alAuxBusNew](../src/main/alAuxBusNew.c "[[alAuxBusNew]]"), `func_8005A0C0` |
+| `S_alMainBusNew_arg0` | 3 | 32 bytes | 0 | 2: [alMainBusNew](../src/audio/alMainBusNew.c "[[alMainBusNew]]"), `func_800584C0` |
+| `S_alAuxBusNew_arg0` | 3 | 32 bytes | 0 | 2: [alAuxBusNew](../src/audio/alAuxBusNew.c "[[alAuxBusNew]]"), `func_8005A0C0` |
 | `S_gEventTimerPool` | 2 | 8 bytes | 0 | 2: [initEventTimerList](../progress/src/initEventTimerList.c "[[initEventTimerList]]"), [eventTimerFree](../progress/src/eventTimerFree.c "[[eventTimerFree]]") |
 | `S_D_800F1310` | 2 | 8 bytes | 0 | 2: `func_800076A4`, [func\_80007C80](../progress/src/func_80007C80.c "[[func_80007C80]]") |
 | `S_D_80110918` | 2 | 8 bytes | 0 | 2: `func_80008858`, `func_80008F10` |
@@ -121,7 +121,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_queueAudioFrameTask_arg0` | 21 | 96 bytes | 0 | 1: [queueAudioFrameTask](../progress/src/queueAudioFrameTask.c "[[queueAudioFrameTask]]") |
 | `S_alEnvmixerPull_arg0` | 19 | 68 bytes | 0 | 1: `alEnvmixerPull` |
 | `S_func_800305D4_arg1` | 18 | 120 bytes | 0 | 1: `func_800305D4` |
-| `S_alEnvmixerNew_arg0` | 18 | 76 bytes | 0 | 1: [alEnvmixerNew](../src/main/alEnvmixerNew.c "[[alEnvmixerNew]]") |
+| `S_alEnvmixerNew_arg0` | 18 | 76 bytes | 0 | 1: [alEnvmixerNew](../src/audio/alEnvmixerNew.c "[[alEnvmixerNew]]") |
 | `S_audioInit_arg0` | 17 | 68 bytes | 0 | 1: [audioInit](../progress/src/audioInit.c "[[audioInit]]") |
 | `S_guLookAtF_arg0` | 16 | 64 bytes | 0 | 1: `guLookAtF` |
 | `S_func_80044D8C_arg0` | 15 | 280 bytes | 0 | 1: `func_80044D8C` |
@@ -155,7 +155,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80093638` | 8 | 32 bytes | 0 | 1: `func_8003CF70` |
 | `S_func_8003E610_arg1` | 8 | 32 bytes | 0 | 1: `func_8003E610` |
 | `S_type3310` | 8 | 24 bytes | 0 | 1: [updateRumbleSlot](../progress/src/updateRumbleSlot.c "[[updateRumbleSlot]]") |
-| `S_alResampleNew_arg0` | 8 | 52 bytes | 0 | 1: [alResampleNew](../src/main/alResampleNew.c "[[alResampleNew]]") |
+| `S_alResampleNew_arg0` | 8 | 52 bytes | 0 | 1: [alResampleNew](../src/audio/alResampleNew.c "[[alResampleNew]]") |
 | `S_alRaw16Pull_arg0` | 8 | 72 bytes | 0 | 1: `alRaw16Pull` |
 | `S_func_801B4814_arg0` | 8 | 18 bytes | 0 | 1: `func_801B4814` |
 | `S_func_8001DB58_arg0` | 7 | 364 bytes | 0 | 1: `func_8001DB58` |
@@ -176,11 +176,11 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_transformEventTimerPoint_arg1` | 6 | 88 bytes | 0 | 1: [transformEventTimerPoint](../progress/src/transformEventTimerPoint.c "[[transformEventTimerPoint]]") |
 | `S_transformEventTimerPoint_arg0` | 6 | 88 bytes | 0 | 1: [transformEventTimerPoint](../progress/src/transformEventTimerPoint.c "[[transformEventTimerPoint]]") |
 | `S_func_80044F44_arg1` | 6 | 6 bytes | 0 | 1: `func_80044F44` |
-| `S_osCreateMesgQueue_arg0` | 6 | 24 bytes | 0 | 1: [osCreateMesgQueue](../src/main/osCreateMesgQueue.c "[[osCreateMesgQueue]]") |
+| `S_osCreateMesgQueue_arg0` | 6 | 24 bytes | 0 | 1: [osCreateMesgQueue](../src/libultra/thread/osCreateMesgQueue.c "[[osCreateMesgQueue]]") |
 | `S_D_801A1370` | 6 | 288 bytes | 0 | 1: `func_80051520` |
 | `S___osRepairPackId_arg1` | 6 | 28 bytes | 0 | 1: `__osRepairPackId` |
 | `S___osPfsRWInode_arg0` | 6 | 102 bytes | 0 | 1: `__osPfsRWInode` |
-| `S_alLoadNew_arg0` | 6 | 72 bytes | 0 | 1: [alLoadNew](../src/main/alLoadNew.c "[[alLoadNew]]") |
+| `S_alLoadNew_arg0` | 6 | 72 bytes | 0 | 1: [alLoadNew](../src/audio/alLoadNew.c "[[alLoadNew]]") |
 | `S_alEnvmixerParam_arg0` | 6 | 76 bytes | 0 | 1: `alEnvmixerParam` |
 | `S_func_8005BB50_arg0` | 6 | 20 bytes | 0 | 1: `func_8005BB50` |
 | `S__filterBuffer_arg3` | 6 | 24 bytes | 0 | 1: `_filterBuffer` |
@@ -216,7 +216,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_gAssetSetRanges` | 4 | 16 bytes | 0 | 1: [eventTimerLoadAssetSet](../progress/src/eventTimerLoadAssetSet.c "[[eventTimerLoadAssetSet]]") |
 | `S_gSfxTable` | 4 | 4 bytes | 0 | 1: [startSfxVoice](../progress/src/startSfxVoice.c "[[startSfxVoice]]") |
 | `S_osContGetReadData_arg0` | 4 | 5 bytes | 0 | 1: `osContGetReadData` |
-| `S_guScaleF_arg0` | 4 | 64 bytes | 0 | 1: [guScaleF](../src/main/guScaleF.c "[[guScaleF]]") |
+| `S_guScaleF_arg0` | 4 | 64 bytes | 0 | 1: [guScaleF](../src/math/guScaleF.c "[[guScaleF]]") |
 | `S_D_800AD680` | 4 | 40 bytes | 0 | 1: [sinRadians](../progress/src/sinRadians.c "[[sinRadians]]") |
 | `S_D_800AD6D0` | 4 | 40 bytes | 0 | 1: [cosRadians](../progress/src/cosRadians.c "[[cosRadians]]") |
 | `S_type4036` | 4 | 20 bytes | 0 | 1: `alSynAllocVoice` |
@@ -224,7 +224,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type4068` | 4 | 16 bytes | 0 | 1: `alSynSetPan` |
 | `S_type4073` | 4 | 16 bytes | 0 | 1: `alSynSetPitch` |
 | `S___osCheckId_arg0` | 4 | 102 bytes | 0 | 1: `__osCheckId` |
-| `S_guMtxIdentF_arg0` | 4 | 16 bytes | 0 | 1: [guMtxIdentF](../src/main/guMtxIdentF.c "[[guMtxIdentF]]") |
+| `S_guMtxIdentF_arg0` | 4 | 16 bytes | 0 | 1: [guMtxIdentF](../src/math/guMtxIdentF.c "[[guMtxIdentF]]") |
 | `S_guMtxCatF_arg1` | 4 | 48 bytes | 0 | 1: `guMtxCatF` |
 | `S_guMtxCatF_arg0` | 4 | 16 bytes | 0 | 1: `guMtxCatF` |
 | `S_type4629` | 4 | 16 bytes | 0 | 1: `_loadOutputBuffer` |
@@ -256,7 +256,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_audioInitSystem_arg3` | 3 | 12 bytes | 0 | 1: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]") |
 | `S_gAudioBufs_8` | 3 | 120 bytes | 0 | 1: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]") |
 | `S__MakeMotorData_arg3` | 3 | 64 bytes | 0 | 1: `_MakeMotorData` |
-| `S_guTranslateF_arg0` | 3 | 60 bytes | 0 | 1: [guTranslateF](../src/main/guTranslateF.c "[[guTranslateF]]") |
+| `S_guTranslateF_arg0` | 3 | 60 bytes | 0 | 1: [guTranslateF](../src/math/guTranslateF.c "[[guTranslateF]]") |
 | `S_alHeapDBAlloc_arg2` | 3 | 12 bytes | 0 | 1: `alHeapDBAlloc` |
 | `S_alSynAllocVoice_arg2` | 3 | 5 bytes | 0 | 1: `alSynAllocVoice` |
 | `S_type4037` | 3 | 10 bytes | 0 | 1: `alSynAllocVoice` |
