@@ -13353,6 +13353,21 @@
     "-woff",
     "649,838,712"
    ]
+  },
+  "242392:2147722968": {
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips1",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "function": "segmentsIntersectXZ",
+   "vram": 2147722968
   }
  },
  "instructions": "",
@@ -13929,7 +13944,8 @@
   "local_source_395136993183": "common_local_source_395136993183.h",
   "local_source_395136993184": "common_local_source_395136993184.h",
   "local_source_395136993186": "common_local_source_395136993186.h",
-  "local_source_395136993187": "common_local_source_395136993187.h"
+  "local_source_395136993187": "common_local_source_395136993187.h",
+  "main": "common_main.h"
  },
  "functions": {
   "main": {
@@ -18200,7 +18216,7 @@
   "segmentsIntersectXZ": {
    "vram": 2147722968,
    "matched_by": "manual-6375c9f31c814dc1",
-   "readable": true
+   "readable": false
   },
   "getCrossingEdgeMask": {
    "vram": 2147723448,

@@ -5674,15 +5674,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:0ccf20a66185e8f8bb3913c4ff295abbeda031824b022871b9d522e554de0c68"
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "Profile probe: this saved C scores 7758 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 14317 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950113.7591732,
-  "score_before": 14317,
-  "score_after": 7758,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
   "function": "updateEventPhaseSelector",
   "text": "Profile probe: this saved C scores 3390 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (9 of its 12 nearest matched neighbours were built with it), 5070 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10757,15 +10748,6 @@
   "score_before": 3822,
   "score_after": 2265,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e36956f06bcc606cfbd0c6b64ef19807a8dff722cf232cc8bbd59e50110cbb8a"
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "Tried a plain f64 rewrite (cross-product denominator, offset vars, t/u quotients, combined range test). Scored 13667 at project flags (-mips2). Under -O2 -mips1 via compiler_experiments on revision 5f107f6cc162e2f2230f it scores 7407 (ido-7.1 and ido-5.3 agree), so the target is -mips1. Target frame is -0xd0 with about 18 double spills; candidate frame is -0x38, so spill/temporary structure is the main gap. Next step (untested): under -O2 -mips1, try the m2c draft's structure (products stored to named temporaries, t and u computed in separate statements) via compiler_experiments patches and compare frame size first.",
-  "by": "claude-haiku-179",
-  "created_at": 1798053649.574347,
-  "score_before": 14317,
-  "score_after": 13667,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
  },
  {
   "function": "updateEventPhaseSelector",
@@ -18554,15 +18536,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:e36956f06bcc606cfbd0c6b64ef19807a8dff722cf232cc8bbd59e50110cbb8a"
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "Profile probe: this saved C scores 7407 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 13667 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127532.095674,
-  "score_before": 13667,
-  "score_after": 7407,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
   "function": "atan2Degrees",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3874 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 11801 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22612,15 +22585,6 @@
   "score_before": 5636,
   "score_after": 3745,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:4143866c474ed052a2193cb3c436321bdb5a8023f589747c983f97e3d253e941"
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "Profile probe: the attempt kept under another profile scores 6347 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 13667 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288529.139306,
-  "score_before": 13667,
-  "score_after": 6347,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
  },
  {
   "function": "updateEventPhaseSelector",
@@ -30833,15 +30797,6 @@
   "score_after": 1615
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "Saved 5967 to 3570 by reconstructing target full-f64 point x/z differences, two determinant products, both quotient computations and all four 0..1 comparisons; previous draft used partial f32 stack bit patterns and omitted comparisons. Void* parameters preserve caller declaration. Target 120 vs candidate 111 instructions; remaining FP register/local-home/control-flow differences. IDO 5.3 -O2 -mips1 profile unchanged.",
-  "by": "manual-1c97d1bacf1a436d",
-  "created_at": 1798350163.346309,
-  "score_before": 5967,
-  "score_after": 3570,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
   "function": "func_801B3290",
   "text": "Faithful typed dispatch diagnostic 60c52877b0304e65a589 scores 2319 under IDO 5.3 -O2 -mips1, tied in IDO 7.1 -O2 -mips1. The command lives at owner+0x120 with signed status +0, signed thresholds +4/+0xC, outgoing offset +0x14, length +0x18 and buffer +0x1C. Positive status exits. Negative paths use incoming a3 owner slot only when writing error callback, whereas success reads global owner slot after queue send. Correct typed/raw nesting and legacy four-parameter frame controls tied; aggregate diagnostic 3255; MIPS II 2564. Historical lower 1945 source uses wrong argument/command bases and omits buffer. Main residual is caller frame preservation, plus callback relocation scheduling and branch arrangement. No active candidate/profile change.",
   "by": "manual-b7b50bde52684a76",
@@ -32320,14 +32275,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:db30b4537be3b25df02e2eeacca58bed862cb9032856291f161909eca4b63e7c"
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "Active IDO 5.3 -O2 -mips1 3570 unchanged. Moving first lower bound ahead of second division at source level ties exactly: the scheduler already performs native c.le.d before second div.d. Fully staged directed X/Z differences, determinant products and ordered f64 bounds score 5584, explicit tail on that rewritten source 5229, and explicit zero/one bound flags 5954. Preserve native comparison of individual determinant products before either ratio, then 0<=t, t<=1, 0<=u, u<=1 with all four comparisons. Untested isolated integer-tail controls on saved source are a branch returning 1/0 from the combined integer flags or a zero-initialized pending return set to 1 only on successful flags. Actual 3570 tail is final AND into v0 then SLTU and move; native ANDs into t2 and branches before setting v0. No profile or source change.",
-  "by": "manual-06b831b341a645bf",
-  "created_at": 1798357202.714119,
-  "score_before": 3570,
-  "score_after": 3570
- },
- {
   "function": "romDmaLoop",
   "text": "R91 fresh baseline 300 at IDO 5.3 -O2 -mips1, with three extra unreachable nops just before the register reloads. 800019B8 passes exact entry as osCreateThread callback with NULL argument; correct entry declaration is void func_8000192C(void *), despite incoming register unused. Receive is SDK osRecvMesg with opaque message and blocking mode; matched 80042118 takes three message fields in ROM +4, RAM +0, u32 length +8 order. Preserve positive signed wait guard. Typed goto, for (;;), while (1), do/while (1), and a single loop with continue all score 310. All leave the unreachable nops and add the unused incoming a0 home at sp+0x30 with the proper callback formal. No source/profile changes and did not examine message payloads.",
   "by": "manual-e782fe9f4a1546a7",
@@ -32588,15 +32535,6 @@
   "created_at": 1798358346.987515,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "Ordinary four-point line intersection: saved 3570 historical to 3060, attempt 395136999964 under active IDO 5.3 O2 MIPS I; old source rechecks 3610 at O2. Replaced only final boolean return with `if (c1 & c2 & c3 & c4) return 1; return 0;`, retaining all four FP comparisons and original evaluation/order. Zero-initialized pending-result form scored 3327. Target 120 instructions vs candidate 114; residual FP loads, registers and scheduling. No profile change.",
-  "by": "manual-0278d8fa93e64ebd",
-  "created_at": 1798358397.712846,
-  "score_before": 3570,
-  "score_after": 3060,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
  },
  {
   "function": "buildTrackHeadings",
@@ -44658,15 +44596,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:e45e53278eb6ef9ce4a896bd470250a973c120e59db7fb77411dbf0f633aafc9"
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "gt64-he-587 (ido-5.3 -O3): improved saved best 3060 -> 3040 by swapping segments (a=arg2, b=arg3, c=arg0, d=arg1). Also verified exact target load order from rows [13]-[30]: c->x (4($a2)), d->x (4($a3)), a->z (0x14($a0)), b->z (0x14($a1)), sub.d (d->x - c->x), a->x (4($a0)), b->x (4($a1)), c->z (0x14($a2)), d->z (0x14($a3)). Note: writing dx/dz/bx/bz as separate f64 locals matched those exact load addresses but shrank frame from -0xd0 to -0x98 (5239); keep Point3 *a=arg0.. style that preserves -0xd0 frame and target lwc1 $f7, 0x40($sp) spills.",
-  "by": "manual-0855863cc52e407b",
-  "created_at": 1798588425.287104,
-  "score_before": 3060,
-  "score_after": 3040,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
   "function": "initGridLayouts",
   "text": "Renamed the function to initGridLayouts and its globals (gGridInputs, gGridConfig, gGridGeomA, gGridRenders, gGridGeomB); the matched C still uses g/r/inp/x/y/i/j/width locals. Every polish or make_readable attempt since then failed with 'compiler context changed (configuration)', including comment-only. Next: retry the comment-only polish once the configuration settles, then rename locals.",
   "by": "claude-haiku-301",
@@ -45032,15 +44961,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:df808e5359893c1324522987dee248beb4f35b280593510b551c02b9bb7bee5d"
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "gt64-he-646: Saved 3040 -> 2387 -> 2332 (-708 pts, 80.5% match, attempt 395137002514, rev 4863499ff440baa2f941). Exact -0xd0 frame; target 120 insns vs 114. Reordered locals to ax, cz, cx, az and diffs to dxA, dz, dx, dzA, plus p = dz * dxA; q = dx * dzA;. Exact target load order after prologue is: 4($a2)/($a2) [a->x], 4($a3)/($a3) [b->x], 0x14($a0)/0x10($a0) [c->z], 0x14($a1)/0x10($a1) [d->z], then sub.d b->x-a->x, then 4($a0), 4($a1), 0x14($a2), 0x14($a3). Remaining: ours loads 4($a0) before 0x14($a2) and misses 4x lwc1 $f7, 0x40($sp) reload of dxA. Ruled out: divisor=p-q (2669), swapping first/second (3060-3115), && (6262), removing c1..c4 (2334).",
-  "by": "manual-4f8e9eecf54949d6",
-  "created_at": 1798592512.796161,
-  "score_before": 3040,
-  "score_after": 2332,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
   "function": "func_8002C7B4",
   "text": "Diagnostic handoff at 485 (no better score saved). compiler_experiments on rev 4e652e1c12937d3f4476: ido-5.3 -O2/-O3 -mips1 and ido-7.1 -O2/-O3 -mips1 all tie at 485 (-g3=960, -mips2=3575). prove_chain.py (200 judged) found no improvement on 485. passes.py diagnosis: two coupled leaf-uopt puzzles remain: (1) target emits move $a1, $a0 in the switch delay slot (idx/arg0 in $a1), whereas idx = arg0 at function entry colors idx as #1 -> $v0 (485) and using arg0 directly keeps arg0 in $a0 (565); (2) target uses $v0 for ALL five accesses to 4($sp) (sw $v0, 4($sp) in all 4 switch arms + lw $v0, 4($sp); addu $v0, $v0, $t7 after switch), whereas candidate spills sp4 via ugen temps $t9/$t0/$t4/$t5 except in case 2/3/8 ($v1). Tested: v_arg0 (565), v_arg0_sp4 (1105), clean no-tbl/no-idx (1500), sp4_after_switch (1000), volatile sp4 (980/1105), u32 sp4 (485), type_local (550), idx_s16/u16/arg0_s16 (1510-1710).",
   "by": "manual-e977043ba47440bf",
@@ -45349,14 +45269,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:bee061262715258040924ccc81ed203ca068a8a2b5cc71e74f1c55d18a3d6c66"
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "gt64-he-674: Held at 1767 (exact -0xd0 frame, first 31 insns exact; 29 regalloc, 7 missing, 6 operand, 3 extra, 2 reordered, 2 different, 2 stack). Verified exact statement order ax, dxA, cz, dz, p, cx, dx, az, dzA, q: swapping p/q operands all tie 1767, moving p/q after diffs regresses to 2322, c-first regresses to 2885. Remaining gap starts after sub.d dxA: ours computes sub.d dz early and spills ax to 0x80($sp) instead of target spilling dx to 0x40($sp) (4x lwc1 $f7, 0x40($sp)) and dzA to 0x48($sp).",
-  "by": "manual-5f174177f9a341d4",
-  "created_at": 1798593860.056865,
-  "score_before": 1767,
-  "score_after": 1767
- },
- {
   "function": "updateEventTimerCameraFocus",
   "text": "Dropped 1590 -> 1143 -> 917 (-673 pts, 97.1% match, 323/323 EXACT insns, 0 missing/extra/reordered/different opcodes, only 1 operand diff, rev 620aac689bbdedde4e47, attempt 395137002831). Three clean edits: (1) removed fake temp_t3 local and checked M2C_FIELD(var_v0, u16 *, 0x10) directly in do-while (eliminated move $a0,$v0 opcode diff, 1590->1143); (2) changed u16 temp_a1 to s32 temp_a1; (3) moved s32 sp38[16] before sp7C/sp80/sp84. Remaining: -0xc8 vs -0xb0 frame (24 bytes = sp84[6] array vs scalar sp84 + angle/scale, though replacing sp84[6] directly jumped to ~3827 because of register promotion) and $v1/$a1 swap on D_8008EE38/temp_a1 + mul.s $f2,$f0,$f8 vs $f8,$f0.",
   "by": "manual-4fde4066ff264d88",
@@ -45496,15 +45408,6 @@
   "score_after": 485
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "gt64-he-685: Saved 1767 -> 1752 (-15 pts, 85.3% match, attempt 395137002919, rev d5e227f90d7b8e239f2d, exact -0xd0 frame). Inlined divisor = dx * dzA - dz * dxA; instead of q - p; (regalloc 29 -> 26, and bottom-half sub.d $f2, mul.d $f8, sub.d $f12, sub.d $f0, sub.d $f4, div.d $f14, mul.d $f6, mul.d $f10 now match target registers). Ruled out: writing cx,dx,az,dzA,p block before ax,dxA,cz,dz,q (2885), swapping p/q blocks (3105), inline_if_eq (5992), div_inline_no_pq_var (2601), no_div_var_inline (5337), cand_bx_ax (2272), cand_if_ne (2272). Remaining gap: target spills dx (d->x-c->x) to 0x40($sp) (4x lwc1 $f7, 0x40($sp)) and dzA (b->z-a->z) to 0x48($sp) instead of ax to 0x80($sp).",
-  "by": "manual-4259283f994647d3",
-  "created_at": 1798594405.295382,
-  "score_before": 1767,
-  "score_after": 1752,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
   "function": "func_80026DEC",
   "text": "Confirmed saved best 6401 (exact -0x68 frame, ONLY 1 opcode diff). Key root cause at diff lines 196-208: TARGET emits a fresh lwc1 of 360.0 from D_800AB090 (before div.d $f8,$f6,$f4; mul.d $f6,$f8,$f10 with 1.4 at D_800AB098), whereas our code reuses 360.0 from $f18 (D_800AB060) which shifts the .rodata pool by 8 bytes (putting 1.4 low word 66 66 66 66 at D_800AB090). Tested denom_f64 (6415), mul_1_4_first (6401), d_360_f32 (9599), 2.0 (7026), spd<60.0f (6906), if>=60.0 (7296). Also note: cur=&waypoints[arg1] commutes addu $v1,$a2,$t3 vs $t3,$a2.",
   "by": "manual-bb1e3cdf24294362",
@@ -45588,15 +45491,6 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f871946b0e5d03f8972a366e8a705f256785ff63b24143161e831f5a94241fed"
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "gt64-he-697: Held at 1752 (rev d5e227f90d7b8e239f2d, exact -0xd0 frame, 85.3% match, 120 vs 115 insns). Ruled out: (1) logical `&&` instead of `c1 & c2 & c3 & c4` (5617, frame -0xc0, 106 insns \u2014 bitwise `&` is definitely real); (2) declaring `cx, dx, az, dzA, q` before `ax, dxA, cz, dz, p` (1752, shifted ax spill 0x80 -> 0xa8); (3) swapping `first` and `second` (1782, swaps div.d $f14/$f16).",
-  "by": "manual-043e3335d8ab470d",
-  "created_at": 1798594795.566363,
-  "score_before": 1752,
-  "score_after": 1752,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
  },
  {
   "function": "steerActorAlongTrack",
@@ -46418,22 +46312,6 @@
   "created_at": 1798598734.05311,
   "score_before": 60,
   "score_after": 60
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "Clean check at 1752 (exact -0xd0 frame, 85.3% match, 120 vs 115 insns). Swept 12 variants: orig_p_q_swap, swap_pq_mul, swap_both_mul_div, c1_4_as_regs, zero_f_1_f, reg_dx_dzA all 1752; swap_args_0_2/swap_args_0_2_div 1762, swap_pq_cmp 1982, no_pq_locals 2601, nat_q_first 2880, nat_c_b_inline 5990. Remaining gap: target spills dx to 0x40($sp) (4x lwc1 $f7,0x40($sp)) and dzA to 0x48($sp) instead of ax to 0x80($sp).",
-  "by": "manual-11ff48a68aca48bf",
-  "created_at": 1798598861.522473,
-  "score_before": 1752,
-  "score_after": 1752
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Clean check across 12 variants at 1752 (exact -0xd0 frame); no improvement.",
-  "by": "manual-11ff48a68aca48bf",
-  "created_at": 1798598862.840011,
-  "score_before": 1752,
-  "score_after": 1752
  },
  {
   "function": "drawEventTimerTargetMenu",
@@ -47393,15 +47271,6 @@
   "score_after": 40
  },
  {
-  "function": "segmentsIntersectXZ",
-  "text": "MATCHED 1752 -> 1599 -> 87 -> 47 -> 45 -> 0 (120/120 byte-identical, exact -0xd0 frame, zero scaffolding, rev 54a30b1a44ee8e32313d, report_repair #395136992665).",
-  "by": "manual-6375c9f31c814dc1",
-  "created_at": 1798603984.006542,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
- },
- {
   "function": "func_8001DB58",
   "text": "gt64-neon-117: MASSIVE BREAKTHROUGH 3020 -> 2620 -> 557 -> 405 -> 388 -> 348 -> 293 (-2727 pts, 99.6% match, 787/787 EXACT insns, 726/787 BYTE-IDENTICAL, rev 610051193b352da1d7ee, attempt 395137004433, ZERO opcode / ZERO operand / ZERO branch target / ZERO reordered / ZERO extra / ZERO missing / ZERO .rodata warnings, ZERO scaffolding/pads!).\n\nDecisive edits:\n1. Case 3: computed `dx = lx - seg->x * 2; dz = lz - seg->z * 2; angDeg = atan2Degrees(dx, dz) + ext->f4;` -> eliminated the LAST opcode diff, ALL extra/missing insns, and BOTH `.rodata+0x10/+0x18` warnings (3020 -> 557, -2463 pts!).\n2. Moved `s32 flags = seg->flags; TrackExtra *ext = &gTrackPath->extras[-1 - flags];` into `else { ... }` (exact `ext = 0xc8($sp)`) + case 2 `f32 sdx, sdz, cdx, cdz, t;` before `f64 x1, z1, x2, z2, px, pz; f32 w;` -> EVERY SINGLE case 2 stack slot (`0xc8..0x78`) 100% exact!\n3. Case 3: reused `angRad` for `a1`, reordered `f32 angDeg; s16 diff; f32 rad; f32 angRad; s16 span; s16 end;` + `f32 dx1, dz1, dx2, dz2, a2;` -> dropped stack diffs 72 -> 3 (ONLY `a2` at `0x44` vs `0x48` remains!).\n4. Commuted `ly = arg0->y + ext->y_off;` in cases 2 & 3 -> 348 -> 293 (58 regalloc + 3 stack). Note: `if (seg->flags >= 0)` branch (rows 32..171) is 100.0% byte-identical!\n\nOnly 61 rows remain in all 787 insns: 58 pure regalloc (starting with `$t6/$t7` at row 8 and `-1 - flags` in `$v1` vs `$t5` at row 29, which cascades a +2 `$t`-ring shift through cases 1-2) + 3 stack rows on `a2` (`0x44` vs `0x48`).",
   "by": "manual-694058ab73aa4305",
@@ -47433,15 +47302,6 @@
   "created_at": 1798604102.616266,
   "score_before": 130,
   "score_after": 130
- },
- {
-  "function": "segmentsIntersectXZ",
-  "text": "Candidate b4d3eff015885a83085b is already readable with the right names. polish_function and make_readable both fail with 'compiler context changed ... configuration' on every try. Retry later, or polish with the comment only.",
-  "by": "claude-haiku-293",
-  "created_at": 1798604193.822984,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
  },
  {
   "function": "emitSpriteRenderState",
@@ -48741,5 +48601,145 @@
   "created_at": 1798640311.678614,
   "score_before": 25,
   "score_after": 25
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Profile probe: this saved C scores 7758 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 14317 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950113.7591732,
+  "score_before": 14317,
+  "score_after": 7758,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Tried a plain f64 rewrite (cross-product denominator, offset vars, t/u quotients, combined range test). Scored 13667 at project flags (-mips2). Under -O2 -mips1 via compiler_experiments on revision 5f107f6cc162e2f2230f it scores 7407 (ido-7.1 and ido-5.3 agree), so the target is -mips1. Target frame is -0xd0 with about 18 double spills; candidate frame is -0x38, so spill/temporary structure is the main gap. Next step (untested): under -O2 -mips1, try the m2c draft's structure (products stored to named temporaries, t and u computed in separate statements) via compiler_experiments patches and compare frame size first.",
+  "by": "claude-haiku-179",
+  "created_at": 1798053649.574347,
+  "score_before": 14317,
+  "score_after": 13667,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Profile probe: this saved C scores 7407 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 13667 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127532.095674,
+  "score_before": 13667,
+  "score_after": 7407,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Profile probe: the attempt kept under another profile scores 6347 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), the saved C scores 13667 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288529.139306,
+  "score_before": 13667,
+  "score_after": 6347,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Saved 5967 to 3570 by reconstructing target full-f64 point x/z differences, two determinant products, both quotient computations and all four 0..1 comparisons; previous draft used partial f32 stack bit patterns and omitted comparisons. Void* parameters preserve caller declaration. Target 120 vs candidate 111 instructions; remaining FP register/local-home/control-flow differences. IDO 5.3 -O2 -mips1 profile unchanged.",
+  "by": "manual-1c97d1bacf1a436d",
+  "created_at": 1798350163.346309,
+  "score_before": 5967,
+  "score_after": 3570,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Active IDO 5.3 -O2 -mips1 3570 unchanged. Moving first lower bound ahead of second division at source level ties exactly: the scheduler already performs native c.le.d before second div.d. Fully staged directed X/Z differences, determinant products and ordered f64 bounds score 5584, explicit tail on that rewritten source 5229, and explicit zero/one bound flags 5954. Preserve native comparison of individual determinant products before either ratio, then 0<=t, t<=1, 0<=u, u<=1 with all four comparisons. Untested isolated integer-tail controls on saved source are a branch returning 1/0 from the combined integer flags or a zero-initialized pending return set to 1 only on successful flags. Actual 3570 tail is final AND into v0 then SLTU and move; native ANDs into t2 and branches before setting v0. No profile or source change.",
+  "by": "manual-06b831b341a645bf",
+  "created_at": 1798357202.714119,
+  "score_before": 3570,
+  "score_after": 3570
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Ordinary four-point line intersection: saved 3570 historical to 3060, attempt 395136999964 under active IDO 5.3 O2 MIPS I; old source rechecks 3610 at O2. Replaced only final boolean return with `if (c1 & c2 & c3 & c4) return 1; return 0;`, retaining all four FP comparisons and original evaluation/order. Zero-initialized pending-result form scored 3327. Target 120 instructions vs candidate 114; residual FP loads, registers and scheduling. No profile change.",
+  "by": "manual-0278d8fa93e64ebd",
+  "created_at": 1798358397.712846,
+  "score_before": 3570,
+  "score_after": 3060,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "gt64-he-587 (ido-5.3 -O3): improved saved best 3060 -> 3040 by swapping segments (a=arg2, b=arg3, c=arg0, d=arg1). Also verified exact target load order from rows [13]-[30]: c->x (4($a2)), d->x (4($a3)), a->z (0x14($a0)), b->z (0x14($a1)), sub.d (d->x - c->x), a->x (4($a0)), b->x (4($a1)), c->z (0x14($a2)), d->z (0x14($a3)). Note: writing dx/dz/bx/bz as separate f64 locals matched those exact load addresses but shrank frame from -0xd0 to -0x98 (5239); keep Point3 *a=arg0.. style that preserves -0xd0 frame and target lwc1 $f7, 0x40($sp) spills.",
+  "by": "manual-0855863cc52e407b",
+  "created_at": 1798588425.287104,
+  "score_before": 3060,
+  "score_after": 3040,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "gt64-he-646: Saved 3040 -> 2387 -> 2332 (-708 pts, 80.5% match, attempt 395137002514, rev 4863499ff440baa2f941). Exact -0xd0 frame; target 120 insns vs 114. Reordered locals to ax, cz, cx, az and diffs to dxA, dz, dx, dzA, plus p = dz * dxA; q = dx * dzA;. Exact target load order after prologue is: 4($a2)/($a2) [a->x], 4($a3)/($a3) [b->x], 0x14($a0)/0x10($a0) [c->z], 0x14($a1)/0x10($a1) [d->z], then sub.d b->x-a->x, then 4($a0), 4($a1), 0x14($a2), 0x14($a3). Remaining: ours loads 4($a0) before 0x14($a2) and misses 4x lwc1 $f7, 0x40($sp) reload of dxA. Ruled out: divisor=p-q (2669), swapping first/second (3060-3115), && (6262), removing c1..c4 (2334).",
+  "by": "manual-4f8e9eecf54949d6",
+  "created_at": 1798592512.796161,
+  "score_before": 3040,
+  "score_after": 2332,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "gt64-he-674: Held at 1767 (exact -0xd0 frame, first 31 insns exact; 29 regalloc, 7 missing, 6 operand, 3 extra, 2 reordered, 2 different, 2 stack). Verified exact statement order ax, dxA, cz, dz, p, cx, dx, az, dzA, q: swapping p/q operands all tie 1767, moving p/q after diffs regresses to 2322, c-first regresses to 2885. Remaining gap starts after sub.d dxA: ours computes sub.d dz early and spills ax to 0x80($sp) instead of target spilling dx to 0x40($sp) (4x lwc1 $f7, 0x40($sp)) and dzA to 0x48($sp).",
+  "by": "manual-5f174177f9a341d4",
+  "created_at": 1798593860.056865,
+  "score_before": 1767,
+  "score_after": 1767
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "gt64-he-685: Saved 1767 -> 1752 (-15 pts, 85.3% match, attempt 395137002919, rev d5e227f90d7b8e239f2d, exact -0xd0 frame). Inlined divisor = dx * dzA - dz * dxA; instead of q - p; (regalloc 29 -> 26, and bottom-half sub.d $f2, mul.d $f8, sub.d $f12, sub.d $f0, sub.d $f4, div.d $f14, mul.d $f6, mul.d $f10 now match target registers). Ruled out: writing cx,dx,az,dzA,p block before ax,dxA,cz,dz,q (2885), swapping p/q blocks (3105), inline_if_eq (5992), div_inline_no_pq_var (2601), no_div_var_inline (5337), cand_bx_ax (2272), cand_if_ne (2272). Remaining gap: target spills dx (d->x-c->x) to 0x40($sp) (4x lwc1 $f7, 0x40($sp)) and dzA (b->z-a->z) to 0x48($sp) instead of ax to 0x80($sp).",
+  "by": "manual-4259283f994647d3",
+  "created_at": 1798594405.295382,
+  "score_before": 1767,
+  "score_after": 1752,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "gt64-he-697: Held at 1752 (rev d5e227f90d7b8e239f2d, exact -0xd0 frame, 85.3% match, 120 vs 115 insns). Ruled out: (1) logical `&&` instead of `c1 & c2 & c3 & c4` (5617, frame -0xc0, 106 insns \u2014 bitwise `&` is definitely real); (2) declaring `cx, dx, az, dzA, q` before `ax, dxA, cz, dz, p` (1752, shifted ax spill 0x80 -> 0xa8); (3) swapping `first` and `second` (1782, swaps div.d $f14/$f16).",
+  "by": "manual-043e3335d8ab470d",
+  "created_at": 1798594795.566363,
+  "score_before": 1752,
+  "score_after": 1752,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Clean check at 1752 (exact -0xd0 frame, 85.3% match, 120 vs 115 insns). Swept 12 variants: orig_p_q_swap, swap_pq_mul, swap_both_mul_div, c1_4_as_regs, zero_f_1_f, reg_dx_dzA all 1752; swap_args_0_2/swap_args_0_2_div 1762, swap_pq_cmp 1982, no_pq_locals 2601, nat_q_first 2880, nat_c_b_inline 5990. Remaining gap: target spills dx to 0x40($sp) (4x lwc1 $f7,0x40($sp)) and dzA to 0x48($sp) instead of ax to 0x80($sp).",
+  "by": "manual-11ff48a68aca48bf",
+  "created_at": 1798598861.522473,
+  "score_before": 1752,
+  "score_after": 1752
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clean check across 12 variants at 1752 (exact -0xd0 frame); no improvement.",
+  "by": "manual-11ff48a68aca48bf",
+  "created_at": 1798598862.840011,
+  "score_before": 1752,
+  "score_after": 1752
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "MATCHED 1752 -> 1599 -> 87 -> 47 -> 45 -> 0 (120/120 byte-identical, exact -0xd0 frame, zero scaffolding, rev 54a30b1a44ee8e32313d, report_repair #395136992665).",
+  "by": "manual-6375c9f31c814dc1",
+  "created_at": 1798603984.006542,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "segmentsIntersectXZ",
+  "text": "Candidate b4d3eff015885a83085b is already readable with the right names. polish_function and make_readable both fail with 'compiler context changed ... configuration' on every try. Retry later, or polish with the comment only.",
+  "by": "claude-haiku-293",
+  "created_at": 1798604193.822984,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
  }
 ]

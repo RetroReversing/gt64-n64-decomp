@@ -1,14 +1,14 @@
 typedef struct { f64 x, y, z; } Point3;
 
-/* Returns 1 if segment A (segAStart-segAEnd) crosses segment B in the XZ plane, 0 if they are parallel or do not cross. */ s32 segmentsIntersectXZ(Point3 *segAStart, Point3 *segAEnd, Point3 *segBStart, Point3 *segBEnd) {
-    f64 ax = segAStart->x;
-    f64 az = segAStart->z;
-    f64 cx = segBStart->x;
-    f64 bx = segAEnd->x;
-    f64 cz = segBStart->z;
-    f64 bz = segAEnd->z;
-    f64 dx_ = segBEnd->x;
-    f64 dz_ = segBEnd->z;
+s32 segmentsIntersectXZ(Point3 *a, Point3 *b, Point3 *c, Point3 *d) {
+    f64 ax = a->x;
+    f64 az = a->z;
+    f64 cx = c->x;
+    f64 bx = b->x;
+    f64 cz = c->z;
+    f64 bz = b->z;
+    f64 dx_ = d->x;
+    f64 dz_ = d->z;
     f64 p = (bx - ax) * (dz_ - cz);
     f64 q = (bz - az) * (dx_ - cx);
     f64 divisor;

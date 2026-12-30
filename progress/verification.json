@@ -58176,10 +58176,10 @@
     "platform": "n64",
     "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
    },
-   "symbols_sha256": "2ac53be59e1ae832ba3dbc0e0f2fc477371aae5ba1f52474a049c704fa185c7d",
-   "recorded_at": 1798604461.391052,
-   "attempt_id": 395137004478,
-   "source_sha256": "d1709b62c8be58e26c12ff4d757f7ec44a710e9761861fcbf49f1cd13691f788",
+   "symbols_sha256": "82353c2cd406d62a7c424b71bab6621316cad9a12b44db1f4d94e6b7c32f85a2",
+   "recorded_at": 1798603975.214027,
+   "attempt_id": 395137004431,
+   "source_sha256": "54a30b1a44ee8e32313d598c832456b83effb0d52f7a68e46edc727c74898d05",
    "header_sha256": "2453734595c8bb66341cc2a7c6275e766d3ccf4f57c212a503564420f60f5485",
    "context_version": 571,
    "compiler": {
@@ -58217,7 +58217,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "settings_source": "compile invocation snapshot",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -58226,6 +58226,22 @@
      "region": "North America",
      "byte_order": "z64"
     },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
     "context_unit": "",
     "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
     "context_sha256": "2453734595c8bb66341cc2a7c6275e766d3ccf4f57c212a503564420f60f5485"
@@ -128020,7 +128036,8 @@
   "54c5dee404b599e348d9a5a4231eba6e3d27cf4446e418fd8728746004428a14": "extern struct EventLabel gEventTimerLabels[];\nextern u16 gTextLanguage;\nextern void queueDrawRecord(s32 glyph, s32 x, s32 y, u16 layer, s16 color);\n\n/* Queues event label 252 for the current text language at its stored position, on layer 0 with colour 0. */\nvoid queueEventTimerLanguageLabel(void) {\n    queueDrawRecord((s32)(gEventTimerLabels + gTextLanguage)[252].text,\n                    (gEventTimerLabels + gTextLanguage)[252].x,\n                    (gEventTimerLabels + gTextLanguage)[252].y, 0, 0);\n}\n",
   "1d6017db49d2b3e6e6cea5c35a548e741cfdd89075a77db3e46af6a74df9be12": "typedef struct BCC60Owner {\n    void (*callback)(void);\n    u8 pad04[0x0C];\n    u32 priority;\n    u8 pad14[0x0E];\n    u16 slot;\n    u8 pad24[0x1C];\n    f64 x;\n    f64 y;\n    f64 z;\n    u8 pad58[0x1C];\n    u16 kind;\n    u8 pad76[0x92];\n    void *resource;\n} BCC60Owner;\nextern BCC60Owner *gEventTimer;\nextern u16 gEventPlayerRecordId;\nextern u8 D_801C1950[];\nvoid *eventTimerAdd(s32, u32, s32);\nvoid func_801BCBDC(void);\nvoid eventTimerSetupPhase(void);\nvoid eventTimerInitLabels(void);\n\n/* Sets up the event timer's slot, kind, position and resource, queues its setup tasks, and hands the timer to eventTimerInitLabels. */ void initEventTimerState(void) {\n    gEventTimer->slot = 1;\n    gEventTimer->kind = gEventPlayerRecordId;\n    gEventTimer->x = 0.0;\n    gEventTimer->y = 0.0;\n    gEventTimer->z = 0.0;\n    gEventTimer->resource = D_801C1950;\n    eventTimerAdd((s32)func_801BCBDC, 0x4100, 1);\n    eventTimerAdd((s32)eventTimerSetupPhase, gEventTimer->priority + 1U, 1);\n    gEventTimer->callback = eventTimerInitLabels;\n}\n",
   "5c9858e17c79e0c32327a0fa34df2b7ce25d73bf90fb63df4ea0203175d9a2fa": "typedef struct BCC60Owner {\n    void (*callback)(void);\n    u8 pad04[0x0C];\n    u32 priority;\n    u8 pad14[0x0E];\n    u16 slot;\n    u8 pad24[0x1C];\n    f64 x;\n    f64 y;\n    f64 z;\n    u8 pad58[0x1C];\n    u16 kind;\n    u8 pad76[0x92];\n    void *resource;\n} BCC60Owner;\nextern BCC60Owner *gEventTimer;\nextern u16 D_800E8852;\nextern u8 D_801C1950[];\nvoid *eventTimerAdd(s32, u32, s32);\nvoid initEventTimerLabelSlot(void);\nvoid eventTimerSetupPhase(void);\nvoid eventTimerInitLabels(void);\n\n/* Starts event timer setup: clears the timer's position, sets its slot and kind, points it at the resource table, and queues the label-slot and phase setup callbacks. */ void beginEventTimerSetup(void) {\n    gEventTimer->slot = 2;\n    gEventTimer->kind = D_800E8852;\n    gEventTimer->x = 0.0;\n    gEventTimer->y = 0.0;\n    gEventTimer->z = 0.0;\n    gEventTimer->resource = D_801C1950;\n    eventTimerAdd((s32)initEventTimerLabelSlot, 0x4100, 1);\n    eventTimerAdd((s32)eventTimerSetupPhase, gEventTimer->priority + 1U, 1);\n    gEventTimer->callback = eventTimerInitLabels;\n}\n",
-  "ba31242f9211dd3a3fb510ee757163f9b3d58b68a2a97f3fe27c76a3686c793b": "extern void (**gEventTimer)(void);\nextern s16 gEventType;\nvoid sendEventTimerDataRequest(void);\n\n/* Selects event type 1 and makes the event timer's update callback sendEventTimerDataRequest. */\ns32 beginEventTypeOne(void) {\n    gEventType = 1;\n    *gEventTimer = sendEventTimerDataRequest;\n}"
+  "ba31242f9211dd3a3fb510ee757163f9b3d58b68a2a97f3fe27c76a3686c793b": "extern void (**gEventTimer)(void);\nextern s16 gEventType;\nvoid sendEventTimerDataRequest(void);\n\n/* Selects event type 1 and makes the event timer's update callback sendEventTimerDataRequest. */\ns32 beginEventTypeOne(void) {\n    gEventType = 1;\n    *gEventTimer = sendEventTimerDataRequest;\n}",
+  "54a30b1a44ee8e32313d598c832456b83effb0d52f7a68e46edc727c74898d05": "typedef struct { f64 x, y, z; } Point3;\n\ns32 segmentsIntersectXZ(Point3 *a, Point3 *b, Point3 *c, Point3 *d) {\n    f64 ax = a->x;\n    f64 az = a->z;\n    f64 cx = c->x;\n    f64 bx = b->x;\n    f64 cz = c->z;\n    f64 bz = b->z;\n    f64 dx_ = d->x;\n    f64 dz_ = d->z;\n    f64 p = (bx - ax) * (dz_ - cz);\n    f64 q = (bz - az) * (dx_ - cx);\n    f64 divisor;\n    f64 first, second;\n\n    divisor = p - q;\n    if (p == q) return 0;\n    first = ((az - cz) * (dx_ - cx) - (ax - cx) * (dz_ - cz)) / divisor;\n    second = ((az - cz) * (bx - ax) - (ax - cx) * (bz - az)) / divisor;\n    if ((first >= 0.0) & (first <= 1.0) & (second >= 0.0) & (second <= 1.0)) return 1;\n    return 0;\n}\n"
  },
  "headers": {
   "2453734595c8bb66341cc2a7c6275e766d3ccf4f57c212a503564420f60f5485": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Race event timer object (gEventTimer). Offsets are from the race and timer code. */\nstruct RaceEventTimer {\n    void (*update)(void);  /* 0x00: per-frame state callback */\n    u8 pad04[0x08];\n    void *target;          /* 0x0C: race target object */\n    u8 pad10[0x0C];\n    s32 tickCount;         /* 0x1C */\n    u8 pad20[0x02];\n    u16 racerNum;          /* 0x22: 1-based racer index */\n    u8 pad24[0x60];\n    u8 alpha;              /* 0x84: fade alpha, steps up by 2 to 0xFF */\n    u8 fadeOutAlpha;       /* 0x85: fade-out alpha, steps down by 8 */\n    u8 pad86[0xAE];\n    s32 raceTime;          /* 0x134 */\n    u8 pad138[0x18];\n    s16 linesState;        /* 0x150 */\n    u8 pad152[0x12];\n    f32 angleLimitDeg;     /* 0x164: 180.0f, a full half-turn in degrees */\n    f32 speedScale;        /* 0x168: loaded from D_800AAC80 */\n    s16 frameLimit;        /* 0x16C: 0x3FD */\n    s16 timeoutTicks;      /* 0x16E: 20000 */\n    s16 enabled;           /* 0x170: set to 1 by initEventTimerDefaults */\n};\n\n/* One entry of the event label table, indexed [label][language]. */\nstruct EventLabel {\n    const char *text;\n    s16 x;\n    s16 y;\n};\n\n/* One voice slot in gAudioChannels (stride 0x120). */\nstruct AudioChannel {\n    u8 pad00[0x14];\n    s32 key;               /* 0x14: matched against the caller's key */\n    u8 pad18[0x9A];\n    s16 volume;            /* 0xB2: set by setAudioChannelsWithKey */\n    u8 padB4[0x6C];\n};\n\n/* One controller sample: buttons (N64 bit layout), analog stick X/Y, and a trailing word. */\ntypedef struct PadInput {\n    u16 buttons;  /* 0x00: button mask; stick-to-D-pad bits are added to a copy */\n    s8 stickX;    /* 0x02: analog X, negative is left */\n    s8 stickY;    /* 0x03: analog Y, negative is down */\n    u16 extra;    /* 0x04 */\n} PadInput;\n",
