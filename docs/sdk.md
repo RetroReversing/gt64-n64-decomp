@@ -11,7 +11,7 @@ Code that came with the console's SDK or another library, not written for this g
 | libultra |  | 98: `osInitialize`, `osCreateThread`, `osStartThread`, `osCreatePiManager`, [osCreateMesgQueue](../src/main/osCreateMesgQueue.c "[[osCreateMesgQueue]]"), … | 33,108 bytes |
 | naudio |  | 28: [alHeapInit](../src/main/alHeapInit.c "[[alHeapInit]]"), `_allocatePVoice`, [alLink](../src/main/alLink.c "[[alLink]]"), [alClose](../src/main/alClose.c "[[alClose]]"), [alInit](../src/main/alInit.c "[[alInit]]"), … | 9,952 bytes |
 | libultra C library | libultra 2.0I | 27: `__ull_rshift`, `func_80048B14`, `__ll_div`, `__ll_mul`, `__ull_divremi`, … | 4,116 bytes |
-| libc |  | 10: [proutSprintf](../src/main/proutSprintf.c "[[proutSprintf]]"), [memcpy](../src/main/memcpy.c "[[memcpy]]"), [strlen](../src/main/strlen.c "[[strlen]]"), [strchr](../src/main/strchr.c "[[strchr]]"), [\_Putfld](../src/main/_Putfld.c "[[_Putfld]]"), … | 5,756 bytes |
+| libc |  | 10: [proutSprintf](../src/main/proutSprintf.c "[[proutSprintf]]"), [memcpy](../src/main/memcpy.c "[[memcpy]]"), [strlen](../src/main/strlen.c "[[strlen]]"), [strchr](../src/main/strchr.c "[[strchr]]"), `_Putfld`, … | 5,756 bytes |
 | libultra handwritten assembly | libultra 2.0I–2.0L | 8: `func_80051450`, `func_80051460`, `func_80051470`, `func_80051EB0`, `__osRestoreInt`, … | 368 bytes |
 | decompals/ultralib e24c836796df |  | 5: `sprintf`, `guRandom`, `func_8004D4B4`, `corrupted_init`, `corrupted` | 6,896 bytes |
 | libultra handwritten assembly | libultra 2.0I | 5: `func_80048EE0`, `enqueueThread`, `__osDisableInt`, `func_80056560`, `guMtxXFMF` | 1,192 bytes |
@@ -153,7 +153,7 @@ None recognised.
 | `0x80052BDC` | `__osTimerInterrupt` | `__osTimerInterrupt` | libultra | Handles the timer interrupt: fires expired timers and schedules the next. | Its name |
 | `0x80052D54` | `__osSetTimerIntr` | `__osSetTimerIntr` | libultra | Programs the CPU compare register for the next timer interrupt. | Its name |
 | `0x80052DC8` | `__osInsertTimer` | `__osInsertTimer` | libultra | Inserts a timer into the timer list sorted by expiry and returns its time. | Its name |
-| `0x80052F50` | [\_Putfld](../src/main/_Putfld.c "[[_Putfld]]") | `_Putfld` | libc | Formats one printf conversion field (integer, float, string, character or pointer) into the output buffer. | Its name |
+| `0x80052F50` | `_Putfld` | `_Putfld` | libc | Formats one printf conversion field (integer, float, string, character or pointer) into the output buffer. | Its name |
 | `0x800535C0` | `_Printf` | `_Printf` | libc | The core formatter behind sprintf and osSyncPrintf: parses the format string and passes output through a callback. | Its name |
 | `0x80053C10` | `eepromWriteBlock` | `osEepromWrite` | libultra C library |  | Exact bytes |
 | `0x80053F40` | `__osEepStatus` | `__osEepStatus` | libultra | Queries the EEPROM's presence and type through the joybus. | Its name |
