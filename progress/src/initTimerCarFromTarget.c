@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 sprintf();
-extern char D_80093230[];
+extern char gEventTargetFlagTable[];
 extern u8 *gEventTimer;
 extern void *eventTimerTarget;
 extern u8 eventRegionCode;
@@ -29,7 +29,7 @@ extern s32 eventTimerRecordTargetState;
 /* Copies a target car's timer data into the event timer object when the target's slot is active, otherwise frees the timer callback. */ void initTimerCarFromTarget(void) {
     eventTimerTarget = M2C_FIELD(gEventTimer, s32 **, 0xC);
     sprintf(gEventTimer + 0x26, "WING", &eventTimerTarget);
-    if (*(D_80093230 + M2C_FIELD(eventTimerTarget, s16 *, 0x74)) != 0) {
+    if (*(gEventTargetFlagTable + M2C_FIELD(eventTimerTarget, s16 *, 0x74)) != 0) {
         M2C_FIELD(gEventTimer, f64 *, 0x40) = 0.0;
         M2C_FIELD(gEventTimer, f64 *, 0x48) = 0.0;
         M2C_FIELD(gEventTimer, f64 *, 0x50) = 0.0;

@@ -45,7 +45,7 @@ void guMtxCatL(Mtx *, Mtx *, Mtx *);
 void guTranslate(Mtx *, f32, f32, f32);
 void osWritebackDCacheAll(void);
 
-extern TrackEntry D_80091900[];
+extern TrackEntry trackEntryTable[];
 extern s32 eventNextRamAddr;
 extern s32 gEventLoadSetCount;
 extern u16 gRankLookupResult;
@@ -78,11 +78,11 @@ extern u16 gTrackNeighborCountB;
     s32 totalMtx;
     Mtx *mtx;
 
-    gTrackResources = D_80091900[gRankLookupResult].res;
-    D_80161F60 = D_80091900[gRankLookupResult].count;
-    bufSize = D_80091900[gRankLookupResult].bufSize;
-    gTrackDataBase = D_80091900[gRankLookupResult].dataBase;
-    D_80161F64 = D_80091900[gRankLookupResult].nodes;
+    gTrackResources = trackEntryTable[gRankLookupResult].res;
+    D_80161F60 = trackEntryTable[gRankLookupResult].count;
+    bufSize = trackEntryTable[gRankLookupResult].bufSize;
+    gTrackDataBase = trackEntryTable[gRankLookupResult].dataBase;
+    D_80161F64 = trackEntryTable[gRankLookupResult].nodes;
     registerGfxSeg(0xA, eventNextRamAddr);
     eventNextRamAddr = dmaRomChunk(gTrackResources[0], eventNextRamAddr, gTrackResources[1]);
 

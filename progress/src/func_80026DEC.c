@@ -59,7 +59,6 @@ extern f32 gEventTrackScaleBase;
 
 void func_80026DEC(MotionEntry *arg0, s32 arg1) {
     f32 heading;
-    s32 wpsz = sizeof(Waypoint);
     f32 spd;
     WaypointList *waypoints;
     Waypoint *cur;
@@ -70,6 +69,7 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
     f32 ang;
     f32 lim;
     f32 rem;
+    f32 decel;
 
     if (arg0->state == 0x30) {
         heading = gTrackHeadingTable[gEventTimer->idx] - gEventTimer->heading;
@@ -107,7 +107,7 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
     if (arg0->state != 0x30) {
         waypoints = arg0->waypoints;
         if (!(arg0->subFlags & 0xC1)) {
-            cur = (Waypoint *)((u8 *)waypoints->pts + arg1 * wpsz);
+            cur = &waypoints->pts[arg1];
             arg0->targetX = cur->x;
             arg0->targetZ = cur->z;
         }
@@ -133,7 +133,7 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
         }
 
         if (arg0->state == 1) {
-            cur = (Waypoint *)((u8 *)waypoints->pts + arg1 * wpsz);
+            cur = &waypoints->pts[arg1];
             if (arg0->prevIdx >= 0) {
                 dx = cur->x - waypoints->pts[arg0->prevIdx].x;
                 dz = cur->z - waypoints->pts[arg0->prevIdx].z;
@@ -143,12 +143,12 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
             }
             arg0->unk24 = atan2Degrees(dx, dz);
             if (!(arg0->flags & 2)) {
-                cur = &waypoints->pts[nextEventTrackIndex(arg0)];
+                arg1 = nextEventTrackIndex(arg0);
             } else {
-                cur = cur + 1;
+                arg1++;
             }
-            dx = cur->x - arg0->targetX;
-            dz = cur->z - arg0->targetZ;
+            dx = waypoints->pts[arg1].x - arg0->targetX;
+            dz = waypoints->pts[arg1].z - arg0->targetZ;
             heading = atan2Degrees(dx, dz);
             arg0->unk20 = heading;
             arg0->state = 0;
@@ -178,8 +178,9 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
                 arg0->unk70 = lim;
                 if (rem > 0.0f) {
                     arg0->state = 0x10;
-                    arg0->unk68 = (rem / arg0->unk6C) * arg0->speed;
-                    if (arg0->unk68 > 0.048400000000000006) {
+                    decel = (rem / arg0->unk6C) * arg0->speed;
+                    arg0->unk68 = decel;
+                    if (decel > 0.048400000000000006) {
                         gEventTimer->flags |= 0x10;
                     } else {
                         gEventTimer->flags &= ~0x10;

@@ -73,7 +73,7 @@ void audioMemset(u8 *, u8, u32);
 void *alHeapDBAlloc(u8 *, s32, ALHeap *, s32, s32);
 s32 alSynAllocVoice(void *, VoiceEntry *, ALVoiceConfig *);
 s32 relocateSampleBank(s32, s32);
-s32 func_800471C8(ChanEntry *);
+s32 resetAudioVoiceState(ChanEntry *);
 s32 audioInitSystem(s32, ALSynConfig *, s32, OutConfig *, s32, s32, s32);
 void audioUpdate(void);
 
@@ -147,7 +147,7 @@ s32 audioInit(AudioInitConfig *cfg) {
 
     for (i = 0; i < gAudioNumVoices; i++) {
         gAudioChannels[i].flag = 0;
-        func_800471C8(&gAudioChannels[i]);
+        resetAudioVoiceState(&gAudioChannels[i]);
         voiceCfg.unityPitch = 0;
         voiceCfg.priority = cfg->outputRate;
         voiceCfg.fxBus = 0;

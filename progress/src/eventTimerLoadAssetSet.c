@@ -7,7 +7,7 @@ typedef struct {
 } TransferRange;
 extern TransferRange gAssetSetRanges[];
 extern s16 musicSeqOffsets[];
-extern s16 D_800958C2;
+extern s16 assetSet4ExtraBufSlot;
 extern u8 gAssetRamBuf[0x53C0];
 extern u16 gLoadedAssetSet;
 extern s32 gAssetMetadata0;
@@ -28,7 +28,7 @@ s32 eventTimerLoadAssetSet(s16 arg0) {
     if ((gLoadedAssetSet != 4) || (mode != 2)) {
         range = (TransferRange *)((u32)gAssetSetRanges + (u32)(mode - 1) * sizeof(TransferRange));
         dmaRomToRam(range->romStart, (u8 *)((u32)gAssetRamBuf + (u32)(s32)*(s16 *)((u32)musicSeqOffsets + (u32)mode * sizeof(s16)) * 4U), (u32)range->romEnd - (u32)range->romStart);
-        if (mode == 4) { dmaRomToRam(D_00B3B3F0, &gAssetRamBuf[D_800958C2 * 4], (u32)D_00B3CFC0 - (u32)D_00B3B3F0); }
+        if (mode == 4) { dmaRomToRam(D_00B3B3F0, &gAssetRamBuf[assetSet4ExtraBufSlot * 4], (u32)D_00B3CFC0 - (u32)D_00B3B3F0); }
     }
     gLoadedAssetSet = mode;
     range = (TransferRange *)((u32)gAssetSetRanges + (u32)(mode - 1) * sizeof(TransferRange));

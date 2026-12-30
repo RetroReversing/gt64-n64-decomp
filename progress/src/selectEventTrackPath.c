@@ -1,6 +1,6 @@
 extern void loadEventTrackSettings(void);
-extern s32 D_80091A48;
-extern s32 D_80091A54;
+extern s32 eventTrackScaleATable;
+extern s32 eventTrackScaleBTable;
 extern s32 eventTrackPaths;
 extern s16 gEventDifficulty;
 extern f32 eventTrackScaleA;
@@ -13,6 +13,6 @@ extern s32 gTrackPath;
     gTrackPath = *((s32 *)((s8 *)&eventTrackPaths + (trackIndex * 4)));
     loadEventTrackSettings();
     scaleOffset = gEventDifficulty * 4;
-    eventTrackScaleA = *((f32 *)((s8 *)&D_80091A48 + scaleOffset));
-    eventTrackScaleB = *((f32 *)((s8 *)&D_80091A54 + scaleOffset));
+    eventTrackScaleA = *((f32 *)((s8 *)&eventTrackScaleATable + scaleOffset));
+    eventTrackScaleB = *((f32 *)((s8 *)&eventTrackScaleBTable + scaleOffset));
 }

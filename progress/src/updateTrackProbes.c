@@ -44,7 +44,7 @@ typedef struct {
 } ProbeList;
 
 extern s16 gTrackProbeSlotEntry[];
-extern s16 D_800949B0[2][139];
+extern s16 gTrackProbeSearchOffsets[2][139];
 s32 probeTrackPoly(s32, Section *, Probe *);
 
 /* Moves each track probe to the nearest section it now overlaps, searching outward from its current section, and updates the probe's normal and flags. */
@@ -63,7 +63,7 @@ void updateTrackProbes(ProbeList *probeList) {
             continue;
         }
         for (stepIdx = 0; stepIdx < 139; stepIdx++) {
-            stepOffset = &D_800949B0[dir][stepIdx];
+            stepOffset = &gTrackProbeSearchOffsets[dir][stepIdx];
             if (*stepOffset >= 0) {
                 nextSecIdx = (probe->secIdx + *stepOffset) % probeList->track->secCount;
             } else {

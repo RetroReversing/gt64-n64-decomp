@@ -50,15 +50,16 @@ extern ControlRow eventTimerRecords[2];
 
 void tickEventTimerSettingsMenu(void);
 
+/* Enters the event timer settings menu for the selected child: picks the row's layout, loads its record values from the table, and sets the menu's first update callback. */
 void enterEventTimerSettingsMenu(void) {
     ControlRecord *record;
-    s32 index;
+    s32 rowIndex;
 
     record = &gEventTimer->record;
     eventTimerTarget = gEventTimer->child;
     gEventTimer->index = eventTimerTarget->index;
-    index = gEventTimer->index - 1;
-    if (index == 0) {
+    rowIndex = gEventTimer->index - 1;
+    if (rowIndex == 0) {
         if (gEventType != 4) {
             gEventTimer->y = 96.0;
         } else {
@@ -67,9 +68,9 @@ void enterEventTimerSettingsMenu(void) {
     } else {
         gEventTimer->y = 128.0;
     }
-    record->first = eventTimerRecords[index].first;
-    record->second = eventTimerRecords[index].second;
-    record->third = eventTimerRecords[index].third;
+    record->first = eventTimerRecords[rowIndex].first;
+    record->second = eventTimerRecords[rowIndex].second;
+    record->third = eventTimerRecords[rowIndex].third;
     record->flags = 0;
     record->current = eventTimerTarget->data->current;
     if (record->current <= 0) {

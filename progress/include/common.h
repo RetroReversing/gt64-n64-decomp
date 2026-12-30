@@ -101,3 +101,14 @@ struct RaceTarget {
     u8 pad10[0x112];
     u8 racerFlags;             /* 0x122 */
 };
+
+/* One 20-byte event timer label entry, read by loadEventTimerLabel. */
+struct EventTimerLabel {
+    s32 textId;            /* 0x00: text id; 0x10 is remapped by gTextLanguage */
+    f32 x;                 /* 0x04: screen X, 144.0f in the ROM entries */
+    f32 y;                 /* 0x08: screen Y */
+    u16 flags;             /* 0x0C */
+    u8 unk0E;              /* 0x0E: 0x80 in the ROM entries */
+    u8 pad0F;
+    s32 value;             /* 0x10 */
+};

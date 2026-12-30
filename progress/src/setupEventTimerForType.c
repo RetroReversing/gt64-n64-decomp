@@ -101,7 +101,7 @@ extern M2C_UNK initReplayMachine1;
 extern M2C_UNK initReplayMachineTimer;
 extern M2C_UNK initReplayMachine2;
 extern M2C_UNK initRepControlTimer;
-extern M2C_UNK func_800230AC;
+extern M2C_UNK beginSplitTimerDisplay;
 extern M2C_UNK setupEventTimerLabelHold;
 extern M2C_UNK checkEventTimerCollisions;
 extern M2C_UNK initRivalPathTimer;
@@ -214,7 +214,7 @@ extern M2C_UNK updateEventTimers;
             gEventRacerCount = 8;
             eventTimerAdd(&checkEventTimerCollisions, 0x101E, 1);
             eventTimerAdd(&updateEventTimers, 0x101F, 1);
-            eventTimerAdd(&func_800230AC, 0x1100, 1);
+            eventTimerAdd(&beginSplitTimerDisplay, 0x1100, 1);
         }
         eventTimerSlotMask = 1;
         gEventTimer->pad2[0xFC] |= 1;

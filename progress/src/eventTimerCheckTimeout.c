@@ -27,7 +27,7 @@ typedef struct {
     s32 w[9];
 } Blk36;
 
-extern Blk36 D_8008F2F4;
+extern Blk36 eventTimerRoundDurations;
 
 /* Checks whether the event timer has run out; on timeout it resets the timer, adds the round's extra time and arms the countdown callback. Then it advances the frame counter, updates the sprite and queues the draw entry. */ void eventTimerCheckTimeout(void) {
     s32 roundOffset;
@@ -38,7 +38,7 @@ extern Blk36 D_8008F2F4;
         (((Rec_func_80023584_D_800DB5D0 *) gEventTimer)->m48) = 0.0;
         (((Rec_func_80023584_D_800DB5D0 *) gEventTimer)->m6C) = 0.0f;
         if (gEventType == 4) {
-            durationTable = D_8008F2F4;
+            durationTable = eventTimerRoundDurations;
             roundOffset = D_8015FD8C - 9;
             if (roundOffset != 0) {
                 if ((((Rec_func_80023584_D_800DB5D0 *) gEventTimer)->m22) == 1) {

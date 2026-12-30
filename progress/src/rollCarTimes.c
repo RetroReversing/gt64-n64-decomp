@@ -10,7 +10,7 @@ extern u16 gEventSlotIds[];
 extern s16 gEventDifficulty;
 extern u16 gEventPhase;
 extern f32 gEventTypeHorizontalScale[];
-extern f32 D_80091A48[];
+extern f32 eventTrackScaleATable[];
 extern s32 gEventRandomSalt;
 u32 guRandom(void);
 
@@ -34,7 +34,7 @@ void rollCarTimes(void) {
 else {
             factor = tableB.v[roll & 0xF];
         }
-        factor *= D_80091A48[gEventDifficulty];
+        factor *= eventTrackScaleATable[gEventDifficulty];
         if (factor != 0.0f) {
             factor *= gEventTypeHorizontalScale[gEventSlotIds[i]];
             if (gEventPhase == 7) {

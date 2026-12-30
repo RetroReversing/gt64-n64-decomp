@@ -11,7 +11,7 @@ extern MenuState *gEventTimer;
 extern MenuState *eventTimerTarget;
 extern ShortLabel D_801C14A0;
 extern ShortLabel D_801C14A4;
-extern u16 D_801CB430[11];
+extern u16 gEventRowValues[11];
 extern s32 D_801C11A4[6];
 
 void queueTextDraw(const char *, s32, s32, u16, s16);
@@ -19,33 +19,34 @@ void drawEventMenuItems(s32, s32, s32, s32, s32, u16);
 void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
 
+/* Draws the target panel's two short labels (colour depends on the primary selection flag) and its six menu rows, then queues the panel sprite. Does nothing unless the target is visible. */
 void drawEventTimerTargetPanel(void) {
-    ShortLabel left;
-    ShortLabel right;
+    ShortLabel leftLabel;
+    ShortLabel rightLabel;
     u16 *selection;
-    s32 y;
-    s32 i;
+    s32 rowY;
+    s32 row;
     s32 primary;
 
     eventTimerTarget = gEventTimer->child;
     if (eventTimerTarget->visible > 0) {
-        left = D_801C14A0;
-        right = D_801C14A4;
-        selection = D_801CB430 + 1;
+        leftLabel = D_801C14A0;
+        rightLabel = D_801C14A4;
+        selection = gEventRowValues + 1;
 
-        primary = D_801CB430[0] == 0;
+        primary = gEventRowValues[0] == 0;
         if (primary) {
-            queueTextDraw((const char *)left.text, 0xD0, 0x38, 0xD, 3);
-            queueTextDraw((const char *)right.text, 0xF0, 0x38, 0xD, 2);
+            queueTextDraw((const char *)leftLabel.text, 0xD0, 0x38, 0xD, 3);
+            queueTextDraw((const char *)rightLabel.text, 0xF0, 0x38, 0xD, 2);
         } else {
-            queueTextDraw((const char *)left.text, 0xD0, 0x38, 0xD, 2);
-            queueTextDraw((const char *)right.text, 0xF0, 0x38, 0xD, 3);
+            queueTextDraw((const char *)leftLabel.text, 0xD0, 0x38, 0xD, 2);
+            queueTextDraw((const char *)rightLabel.text, 0xF0, 0x38, 0xD, 3);
         }
 
-        y = 0x48;
-        for (i = 0; i < 6; i++) {
-            drawEventMenuItems(0, D_801C11A4[i], *selection++, 0xD0, y, 0xFF);
-            y += 0x10;
+        rowY = 0x48;
+        for (row = 0; row < 6; row++) {
+            drawEventMenuItems(0, D_801C11A4[row], *selection++, 0xD0, rowY, 0xFF);
+            rowY += 0x10;
         }
 
         eventTimerUpdateSprite(1);

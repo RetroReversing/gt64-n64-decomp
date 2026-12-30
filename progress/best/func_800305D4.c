@@ -12,7 +12,7 @@ f64 calcMotionSpeed(f64, s32, s32);
 void sfxStart(s32, s32, s32);
 void sfxStop(s32, s32);
 
-extern f64 D_80092590[];
+extern f64 gDecelClassScale[];
 extern void *gEventTimer;
 
 f64 func_800305D4(void *arg0, void *arg1, f64 arg2) {
@@ -119,7 +119,7 @@ f64 func_800305D4(void *arg0, void *arg1, f64 arg2) {
 
     if (spA0 != 0.0) {
         f64 dec;
-        dec = FLD(arg0, f64, 0x188) * D_80092590[FLD(FLD(arg0, void *, 0x0), u16, 0x4)];
+        dec = FLD(arg0, f64, 0x188) * gDecelClassScale[FLD(FLD(arg0, void *, 0x0), u16, 0x4)];
         FLD(arg1, f64, 0x68) = 0.0f;
         d = 0.0f;
         if (0.0 < FLD(arg1, f64, 0x60)) {

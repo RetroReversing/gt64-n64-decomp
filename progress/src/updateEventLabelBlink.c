@@ -21,7 +21,7 @@ typedef struct DrawState {
     f32 y;
 } DrawState;
 
-extern SelectPair D_8008F320;
+extern SelectPair eventTimerBlinkLabelIds;
 extern DrawEntry gEventTimerLabels[][3];
 extern u16 gTextLanguage;
 typedef struct {
@@ -48,7 +48,7 @@ void updateEventLabelBlink(void) {
     SelectPair labelPair;
     s32 textY;
 
-    labelPair = D_8008F320;
+    labelPair = eventTimerBlinkLabelIds;
     eventTimerTarget = gEventTimer->child;
     if ((f64) eventTimerTarget->scale == 1.0) {
         textY = (s32) (eventTimerTarget->y + 80.0f);

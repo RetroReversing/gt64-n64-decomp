@@ -37,13 +37,13 @@ typedef struct {
 
 f32 atan2Degrees(f64, f64);
 s16 sfxStart(s16, s16, s16);
-extern Vec4d D_80093618;
-extern Vec4d D_80093638;
+extern Vec4d gChassisTiltZeroInitA;
+extern Vec4d gChassisTiltZeroB;
 extern Owner *gEventTimer;
 
 /* Computes chassis pitch/roll and average height from four suspension nodes, applies a pitch-jump alarm, and damps node velocities. */ void updateChassisTilt(Obj *obj) {
-    Vec4d a = D_80093618;
-    Vec4d b = D_80093638;
+    Vec4d a = gChassisTiltZeroInitA;
+    Vec4d b = gChassisTiltZeroB;
     f64 avg;
     f64 x = obj->hdr->x;
     f64 y = obj->hdr->y;

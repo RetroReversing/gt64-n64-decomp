@@ -1,4 +1,4 @@
-extern u32 D_80093240[];
+extern u32 gWheelContactFlagTable[];
 extern u8 *gEventTimer;
 
 /* Above speed 30, sets the flags for the wheel-contact mask in the event timer's status word. */ void setWheelMaskFlagsIfFast(u8 *car, s16 wheelMask) {
@@ -12,6 +12,6 @@ extern u8 *gEventTimer;
         absSpeed = speed;
     }
     if (absSpeed >= 30.0) {
-        *(u32 *)(gEventTimer + 0x174) |= D_80093240[wheelMask];
+        *(u32 *)(gEventTimer + 0x174) |= gWheelContactFlagTable[wheelMask];
     }
 }

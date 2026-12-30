@@ -11,7 +11,7 @@ typedef struct {
 } Str10;
 
 typedef struct GfxTask {
-    s32 status;     /* 0x00 */
+    u32 status;     /* 0x00 */
     char name[16];  /* 0x04 */
     s32 index;      /* 0x14 */
     s32 type;       /* 0x18 */
@@ -101,13 +101,13 @@ void gfxThreadEntry(void) {
     osCreateMesgQueue(&gFrameReplyMesgQueue, (s32)&D_800F57F0, 0x10);
     *(Str8 *)D_800F57CE = *(Str8 *)D_800AA4A0;
     osViSetSpecialFeatures(0x42);
-    *(Str9 *)D_800F5BF0.name = *(Str9 *)D_800AA4A8;
+    *(Str9 *)gGfxTasks[8].name = *(Str9 *)D_800AA4A8;
     gGfxTasks[8].index = 8;
     gGfxTasks[8].status = -1;
     gGfxTasks[8].type = 0;
     gGfxTasks[8].buf = D_800F5EC8;
     gGfxTasks[8].bufSize = 0x100;
-    initGfxTaskDefaults(&D_800F5BF0);
+    initGfxTaskDefaults(&gGfxTasks[8]);
 
     for (gGfxTaskIndex = 0; gGfxTaskIndex < 8; gGfxTaskIndex++) {
         sprintf(gGfxTasks[gGfxTaskIndex].name, D_800AA4B4, gGfxTaskIndex);
@@ -173,8 +173,7 @@ void gfxThreadEntry(void) {
             if ((*sp60 == 0x63) && (gEventTimerActiveBank & 0x80) && (gRomLoadLockCount <= 0) && (gRomLoadLockCount >= 0)) {
                 gEventTimerActiveBank &= ~0x80;
                 gRomLoadLockCount--;
-                p800F5C58 = D_800F5C58;
-                gGfxDlPtr = p800F5C58;
+                gGfxDlPtr = gGfxTasks[8].buf;
                 emitEventTimerGfxSetup();
                 clearRenderBuffers();
                 g_1 = (u32 *)gGfxDlPtr;
@@ -185,8 +184,8 @@ void gfxThreadEntry(void) {
                 gGfxDlPtr += 8;
                 g_2[1] = 0;
                 g_2[0] = 0xB8000000;
-                p800F5C58 = D_800F5C58;
-                submitGfxTask(&D_800F5BF0, (s32)p800F5C58, ((s32)(gGfxDlPtr - p800F5C58) >> 3) * 8, 1, 0);
+                p800F5C58 = gGfxTasks[8].buf;
+                submitGfxTask(&gGfxTasks[8], (s32)p800F5C58, ((s32)(gGfxDlPtr - p800F5C58) >> 3) * 8, 1, 0);
                 buildTimerDisplayList(&D_800F5D60);
                 gGfxDlPtr = &D_800FBFC8[D_8011A597 * 0xA000];
                 gMtxWriteCursor = &D_8011EA48[D_8011A597 * 0x6280];

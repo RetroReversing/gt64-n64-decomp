@@ -21,7 +21,7 @@ typedef struct {
 f32 sinRadians(f32);
 f64 clampToBound(f64, f64);
 
-extern f32 D_80092BA0[];
+extern f32 gSteerSmoothRate[];
 extern f64 D_800AB750;
 extern f64 D_800AB758;
 extern f64 D_800AB760;
@@ -79,7 +79,7 @@ extern u8 gEventFlagMask;
     if (steer >= 0.0f) { mag = ABS(steer); steer = -mag; } else { mag = ABS(steer); steer = mag; }
 
     input->steerDiff = steer - input->steer;
-    input->steer += input->steerDiff * D_80092BA0[steerIndex];
+    input->steer += input->steerDiff * gSteerSmoothRate[steerIndex];
     input->steer = clampToBound(input->steer, ABS(steer));
 
     if (!(gEventFlagMask & 1)) {

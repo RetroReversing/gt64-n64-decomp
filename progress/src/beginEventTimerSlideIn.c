@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK loadEventTimerLabel(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80094D28;
+extern M2C_UNK gEventTimerSlideInLabelInit;
 extern void *gEventTimer;
 extern M2C_UNK tickEventTimerSlideIn;
 
 /* Loads the event timer label, clears its alpha, sets its slide-in position and flags the timer, then hands over to tickEventTimerSlideIn. */ void beginEventTimerSlideIn(void) {
-    loadEventTimerLabel(&D_80094D28);
+    loadEventTimerLabel(&gEventTimerSlideInLabelInit);
     M2C_FIELD(gEventTimer, s8 *, 0x84) = 0;
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x177;
     M2C_FIELD(gEventTimer, u8 *, 0x118) = (u8) (M2C_FIELD(gEventTimer, u8 *, 0x118) | 0x80);

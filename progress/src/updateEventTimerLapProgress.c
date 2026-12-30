@@ -26,7 +26,7 @@ s16 updateLapCounter(s32);
 s32 findTargetTrackEntry(void);
 void updateRacePosition(s32, s32);
 void updateEventCarMotion(s32, void *);
-void func_8001CE30(s32);
+void recordEventSplitTime(s32);
 s32 guRandom(void);
 void updateEventTimerTargetRace(void);
 
@@ -73,7 +73,7 @@ void updateEventTimerTargetRace(void);
             gLeaderLap = FLD(GS, s16, 0x150);
         }
         if (slot >= 0) {
-            func_8001CE30(slot);
+            recordEventSplitTime(slot);
         }
         if (finishing != 0) {
             p = SLOT(FLD(PS, u16, 0x22));

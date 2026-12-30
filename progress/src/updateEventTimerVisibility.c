@@ -12,6 +12,8 @@ extern s16 D_80162CE4[];
 extern u16 gEventLabelBlink;
 void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
+
+/* Positions the event timer's label under its target, shows it when the target's slot matches the selection and the target is in its active state or the label is blinking on, then redraws the sprite. */
 void updateEventTimerVisibility(void) {
     s32 index;
     eventTimerTarget = gEventTimer->child->child;

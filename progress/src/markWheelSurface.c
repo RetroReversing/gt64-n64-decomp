@@ -15,8 +15,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 /* its saved C fitted to the target by autopilot */
-extern s32 D_800935BC[];
-extern s32 D_800935CC[];
+extern s32 gWheelSurfaceFlagBits[];
+extern s32 gWheelSurfaceBit_Type2[];
 extern void *gEventTimer;
 
 /* Sets this wheel's surface bit in the vehicle state for surface types 2 and 4; other surface types leave the state unchanged. */ void markWheelSurface(u16 wheel, u16 surfaceType) {
@@ -25,11 +25,11 @@ extern void *gEventTimer;
     kind = surfaceType;
     switch (kind) {
     case 4:
-        *(s32 *)((s8 *)gEventTimer + 0x174) |= D_800935BC[wheel];
+        *(s32 *)((s8 *)gEventTimer + 0x174) |= gWheelSurfaceFlagBits[wheel];
         *(s32 *)((s8 *)gEventTimer + 0x170) |= 0x10000;
         return;
     case 2:
-        *(s32 *)((s8 *)gEventTimer + 0x174) |= D_800935CC[wheel];
+        *(s32 *)((s8 *)gEventTimer + 0x174) |= gWheelSurfaceBit_Type2[wheel];
         *(s32 *)((s8 *)gEventTimer + 0x170) |= 0x10000;
         return;
     case 0:

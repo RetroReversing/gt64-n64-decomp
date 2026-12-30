@@ -13,7 +13,7 @@ typedef struct {
 } SceneObject;
 
 u8 *dmaRomChunk(s32, u8 *, s32);
-u8 *func_8000239C(s32);
+u8 *loadEventRomChunks(s32);
 u8 *dmaLevelSegments(u8 *, s32);
 s32 loadEventSegment(s32);
 void resetGfxSegDescs(void);
@@ -50,7 +50,7 @@ void initEventRound(void)
     gRankLookupResult = 1;
     dmaRomChunk((s32)D_F0500, D_801A2520, (s32)((u32)D_129700 - (u32)D_F0500));
     loadEventSegment(2);
-    eventNextRamAddr = func_8000239C(0);
+    eventNextRamAddr = loadEventRomChunks(0);
     eventNextRamAddr = dmaRomChunk(gEventRomRanges[0].begin, gEventRomDestTable[0], (s32)((u32)gEventRomRanges[0].end - (u32)gEventRomRanges[0].begin));
 
     firstSlot = (s32)(guRandom() + gEventRandomSalt);

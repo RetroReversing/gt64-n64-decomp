@@ -6,8 +6,8 @@ typedef struct TrackScales {
     f32 values[8];
 } TrackScales;
 
-extern const TrackObjects *D_80091AA0[4];
-extern const TrackScales D_80091AB0;
+extern const TrackObjects *eventTrackObjectTables[4];
+extern const TrackScales eventTrackScales;
 extern f32 D_800AAEA0;
 extern f32 D_800AAEA4;
 extern f32 D_800AAEA8;
@@ -23,7 +23,7 @@ extern f32 gEventTrackScaleBase;
 extern const TrackObjects *eventTrackObjects;
 
 /* Selects the event track: sets its object table, clears the per-lane counters, and loads the track's scale values, using the later pair when the lap count is 24. */ void loadEventTrackSettings(s32 trackIndex) {
-    eventTrackObjects = D_80091AA0[trackIndex >> 1];
+    eventTrackObjects = eventTrackObjectTables[trackIndex >> 1];
     {
         s32 i = 0;
         for (;;) {
@@ -51,7 +51,7 @@ extern const TrackObjects *eventTrackObjects;
         gEventCarMotionLimit = D_800AAEAC;
     }
     {
-        TrackScales scales = D_80091AB0;
+        TrackScales scales = eventTrackScales;
         gEventTrackScaleBase = scales.values[trackIndex];
     }
 }

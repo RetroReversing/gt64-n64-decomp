@@ -18,7 +18,7 @@ typedef struct CategoryCounts {
     u16 values[5];
 } CategoryCounts;
 
-extern CategoryCounts D_8009360C;
+extern CategoryCounts gCategoryCountsTemplate;
 extern SceneState *gEventTimer;
 
 f32 applyWheelSlipJitter(s32, f32);
@@ -26,7 +26,7 @@ f32 applyWheelSlipJitter(s32, f32);
 /* Tallies the four entries of a scene group by their category bits, applies wheel slip jitter to each, then sets the most common category in the event timer's flags when at least one entry is categorized. */
 /* Tallies the four entries of a scene group by category bits, applies wheel slip jitter to each, then ORs the top category's count (low 3 bits) into the event timer's flags unless every entry is in the default category. */ void updateSceneGroupCategories(SceneGroup *group, u16 enabled) {
     s32 entryIndex = 0;
-    CategoryCounts categoryCounts = D_8009360C;
+    CategoryCounts categoryCounts = gCategoryCountsTemplate;
     u16 bestCategory;
     Entry *entry;
 

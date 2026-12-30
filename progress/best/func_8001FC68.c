@@ -39,8 +39,8 @@ typedef struct SceneState {
 
 extern SceneState *gEventTimer;
 extern SceneState *eventTimerTarget;
-extern const s16 *D_8008F144[];
-extern const s8 *D_8008F164[];
+extern const s16 *eventTimerModeTables[];
+extern const s8 *eventTimerEventTables[];
 extern s8 eventRoundCounter;
 extern u16 eventTimerRouteIndex;
 extern f64 D_800AAD78;
@@ -65,8 +65,8 @@ void func_8001FC68(void) {
 
     owner = gEventTimer;
     eventTimerTarget = owner->eventTimerTarget;
-    mode_table = D_8008F144[eventTimerRouteIndex];
-    event_table = D_8008F164[eventTimerRouteIndex];
+    mode_table = eventTimerModeTables[eventTimerRouteIndex];
+    event_table = eventTimerEventTables[eventTimerRouteIndex];
     index = owner->sequence;
     if (eventTimerTarget->mode == mode_table[index]) {
         owner->sequence = index + 1;

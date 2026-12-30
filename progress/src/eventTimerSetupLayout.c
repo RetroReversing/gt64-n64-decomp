@@ -28,7 +28,7 @@ typedef struct EventTimerObj {
     u8 flags;
 } EventTimerObj;
 
-extern char D_8008F2E0[];
+extern char eventTimerTopLabelTemplate[];
 extern EventTimerObj *gEventTimer;
 extern TimerTarget *eventTimerTarget;
 void func_80023584(void);
@@ -38,7 +38,7 @@ s32 loadEventTimerLabel();
 /* Sets up the event timer's on-screen layout from its target: a fixed spot when the target is at phase 1, otherwise an offset spot with a speed. */
 void eventTimerSetupLayout(void) {
     eventTimerTarget = gEventTimer->target;
-    loadEventTimerLabel(D_8008F2E0, &eventTimerTarget);
+    loadEventTimerLabel(eventTimerTopLabelTemplate, &eventTimerTarget);
     if ((f64)eventTimerTarget->phase == 1.0) {
         gEventTimer->posX = 160.0;
         gEventTimer->posY = 96.0;

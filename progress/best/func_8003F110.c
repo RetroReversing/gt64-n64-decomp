@@ -56,7 +56,7 @@ typedef struct {
 
 s32 probeTrackPoly(s32, void *, void *);
 extern Entry8 D_80094C80[];
-extern SubData *D_80094CBC[];
+extern SubData *gRankSubDataTable[];
 extern s16 gTrackProbeSlotEntry[16];
 extern u16 gRankLookupResult;
 extern void *eventRecordTable;
@@ -69,7 +69,7 @@ void func_8003F110(ObjArg0 *arg0, Item48 *arg1, s16 arg2, s16 arg3) {
     void *p;
 
     arg0->count = arg2;
-    arg0->sub = D_80094CBC[gRankLookupResult];
+    arg0->sub = gRankSubDataTable[gRankLookupResult];
     arg0->items = arg1;
     eventRecordTable = &D_80094C80[gRankLookupResult - 1];
     i = 0;

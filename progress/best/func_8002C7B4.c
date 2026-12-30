@@ -21,10 +21,10 @@ extern s16 gEventType;
 extern u16 gEventSubtype;
 extern u16 gRankLookupResult;
 extern u16 eventTimerVariantFlag;
-extern SpawnPoint *D_80091C68[];
-extern SpawnPoint *D_80091CD8[];
-extern SpawnPoint *D_80091DA8[];
-extern SpawnPoint *D_800922F8[];
+extern SpawnPoint *gStartGridRowsNormal[];
+extern SpawnPoint *gEventSpawnRowsAlt[];
+extern SpawnPoint *eventSpawnRowsTypes4To10[];
+extern SpawnPoint *gStartGridRowsSpecial[];
 extern s16 gEventSlotVariant[];
 
 void func_8002C7B4(s32 arg0) {
@@ -40,9 +40,9 @@ void func_8002C7B4(s32 arg0) {
     case 3:
     case 8:
         if (eventTimerVariantFlag != 0x1234) {
-            tbl = D_80091C68;
+            tbl = gStartGridRowsNormal;
         } else {
-            tbl = D_80091CD8;
+            tbl = gEventSpawnRowsAlt;
         }
         sp4 = tbl;
         break;
@@ -50,7 +50,7 @@ void func_8002C7B4(s32 arg0) {
     case 5:
     case 9:
     case 10:
-        tbl = D_80091DA8;
+        tbl = eventSpawnRowsTypes4To10;
         sp4 = tbl;
         break;
     case 1:
@@ -58,11 +58,11 @@ void func_8002C7B4(s32 arg0) {
         case 1:
         case 2:
         case 4:
-            tbl = D_80091C68;
+            tbl = gStartGridRowsNormal;
             sp4 = tbl;
             break;
         case 3:
-            tbl = D_800922F8;
+            tbl = gStartGridRowsSpecial;
             t = (gEventSlotVariant[0] & 1) + 6;
             idx = (gEventSlotVariant[idx] - gEventSlotVariant[0]); idx += t;
             sp4 = tbl;

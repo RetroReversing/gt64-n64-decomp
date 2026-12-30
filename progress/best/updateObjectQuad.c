@@ -32,7 +32,7 @@ typedef struct RenderState3BD2C {
     u8 visible;
 } RenderState3BD2C;
 
-extern ModelQuad3BD2C D_80093380[];
+extern ModelQuad3BD2C gObjectQuadModels[];
 extern RenderState3BD2C *gEventTimer;
 void guRotate(Mtx *, f32, f32, f32, f32);
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
@@ -48,7 +48,7 @@ void updateObjectQuad(RenderObject3BD2C *object, u8 mode) {
         s32 offset;
 
         guRotate(&matrix, gEventTimer->yaw, 0.0f, 1.0f, 0.0f);
-        for (offset = 0, src = D_80093380[meshIndex].vertices, dst = entry->vertices;
+        for (offset = 0, src = gObjectQuadModels[meshIndex].vertices, dst = entry->vertices;
              offset != sizeof(ModelQuad3BD2C);
              offset += sizeof(ModelVertex3BD2C), src++, dst++) {
             guMtxXFML(&matrix, src->x, src->y, src->z, &x, &y, &z);

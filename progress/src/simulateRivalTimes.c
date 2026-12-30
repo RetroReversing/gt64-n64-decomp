@@ -2,7 +2,7 @@
 extern s32 rivalLapTimes[];
 extern u16 rivalCarIds[];
 extern f32 gEventTypeHorizontalScale[];
-extern f32 D_80091A48[];
+extern f32 eventTrackScaleATable[];
 extern s16 gEventDifficulty;
 extern u32 D_801C175C[];
 extern u16 gRankLookupResult;
@@ -29,7 +29,7 @@ s32 guRandom(void);
     for (rival = 0; rival < 7; rival++) {
         carId = rivalCarIds[rival];
         carPace = gEventTypeHorizontalScale[carId];
-        carPace *= D_80091A48[gEventDifficulty];
+        carPace *= eventTrackScaleATable[gEventDifficulty];
         trackBaseTime = D_801C175C[gRankLookupResult];
         lapIndex = rivalLapTimes[rival] & 0xFF000000;
         if (lapIndex != 0) {

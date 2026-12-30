@@ -28,7 +28,7 @@ typedef struct {
 extern MenuState *gEventTimer;
 extern u16 gEventPlayerRecordId[];
 extern ConfigEntry gEventTimerControllerRows[];
-extern ConfigEntry D_801CB430;
+extern ConfigEntry gEventRowValues;
 
 void navigateMenuCursor(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
@@ -45,7 +45,7 @@ void updateEventRoundState(void) {
     s32 result;
 
     gEventTimer->m74 = gEventPlayerRecordId[sub->u.idx];
-    D_801CB430 = gEventTimerControllerRows[sub->u.idx];
+    gEventRowValues = gEventTimerControllerRows[sub->u.idx];
     navigateMenuCursor(&gEventTimer->m146, 2, sub->u.b.flag);
     if (gEventTimer->m146 == 0) {
         gEventTimer->m148 = 8;

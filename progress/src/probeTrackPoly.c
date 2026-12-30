@@ -46,7 +46,7 @@ typedef struct CollisionQuery {
 } CollisionQuery;
 
 f32 atan2Degrees(f64, f64);
-extern f64 D_80094990[];
+extern f64 trackVertexWrapOffsets[];
 
 /* Tests the query point against one collision polygon. Returns 0 if the point is clear of the polygon, 1 if it is outside its edges, and 2 if it is inside or hits an edge, in which case it sets the output point and the angle of that edge. */ s32 probeTrackPoly(Vertex2D *verts, CollisionPolyFull *poly, CollisionQuery *query) {
     f64 cross;
@@ -70,16 +70,16 @@ extern f64 D_80094990[];
     s32 i;
     s32 outside;
 
-    v1x = (f64)verts[poly->verts[0].index].x + D_80094990[poly->verts[0].xwrap];
-    v1z = (f64)verts[poly->verts[0].index].z + D_80094990[poly->verts[0].zwrap];
+    v1x = (f64)verts[poly->verts[0].index].x + trackVertexWrapOffsets[poly->verts[0].xwrap];
+    v1z = (f64)verts[poly->verts[0].index].z + trackVertexWrapOffsets[poly->verts[0].zwrap];
 
     outside = 0;
     for (i = 0; i < (s32)(*(s32 *)poly & 0xF); i++) {
         v0x = v1x;
         v0z = v1z;
         ref1.raw = poly->verts[(i + 1) % (s32)(*(s32 *)poly & 0xF)].raw;
-        v1x = (f64)verts[ref1.index].x + D_80094990[ref1.xwrap];
-        v1z = (f64)verts[ref1.index].z + D_80094990[ref1.zwrap];
+        v1x = (f64)verts[ref1.index].x + trackVertexWrapOffsets[ref1.xwrap];
+        v1z = (f64)verts[ref1.index].z + trackVertexWrapOffsets[ref1.zwrap];
 
         dx = v1x - v0x;
         dz = v1z - v0z;
@@ -133,10 +133,10 @@ extern f64 D_80094990[];
             if (poly->edgeFlags & (0x10 << i)) {
                 ref0.raw = poly->verts[i].raw;
                 ref1.raw = poly->verts[(i + 1) % (s32)(*(s32 *)poly & 0xF)].raw;
-                v0x = (f64)verts[ref0.index].x + D_80094990[ref0.xwrap];
-                v0z = (f64)verts[ref0.index].z + D_80094990[ref0.zwrap];
-                v1x = (f64)verts[ref1.index].x + D_80094990[ref1.xwrap];
-                v1z = (f64)verts[ref1.index].z + D_80094990[ref1.zwrap];
+                v0x = (f64)verts[ref0.index].x + trackVertexWrapOffsets[ref0.xwrap];
+                v0z = (f64)verts[ref0.index].z + trackVertexWrapOffsets[ref0.zwrap];
+                v1x = (f64)verts[ref1.index].x + trackVertexWrapOffsets[ref1.xwrap];
+                v1z = (f64)verts[ref1.index].z + trackVertexWrapOffsets[ref1.zwrap];
 
                 ex = query->x - v0x;
                 ez = query->z - v0z;

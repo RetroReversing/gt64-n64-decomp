@@ -2,8 +2,8 @@ s32 rollEventSlotValue(s32);
 s32 guRandom(void);
 extern f32 gEventTypeHorizontalScale[];
 extern f32 eventPhaseScaleTable[];
-extern s32 D_80091B10;
-extern s32 D_80091B30;
+extern s32 eventFinalLapRankScaleTable;
+extern s32 eventCarMotionCurve;
 extern f64 D_800AB190;
 extern f64 D_800AB198;
 extern f64 D_800AB1A0;
@@ -66,8 +66,8 @@ typedef struct {
     }
     scale = car->f48;
     if (gEventLapCount == 0x18) {
-        spB8 = *(Spb *) &D_80091B10;
-        sp38 = *(Tbl *) &D_80091B30;
+        spB8 = *(Spb *) &eventFinalLapRankScaleTable;
+        sp38 = *(Tbl *) &eventCarMotionCurve;
         cnt = car->cnt;
         factor = spB8.f[gRankLookupResult - 1] * (f32) cnt * eventTrackScaleB;
         if (factor > 0.0f && (f64) factor < 1.0) {

@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800471C8();                            /* extern */
+M2C_UNK resetAudioVoiceState();                            /* extern */
 extern s32 gAudioSampleBankPtr[];
 extern s32 gNextAudioId;
 
 /* Initialises an audio voice: assigns it the next serial id and fills its fields from the given table entry. */ s32 audioInitVoice(void *voice, s32 tableIdx, s32 arg2, s32 arg3, s32 arg4, f32 volume, u8 arg6) {
     s32 tableEntry;
 
-    func_800471C8();
+    resetAudioVoiceState();
     M2C_FIELD(voice, s32 *, 0x14) = (s32) gNextAudioId;
     gNextAudioId += 1;
     M2C_FIELD(voice, s16 *, 0xBE) = (s16) tableIdx;

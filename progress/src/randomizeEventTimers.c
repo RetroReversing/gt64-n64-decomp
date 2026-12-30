@@ -8,7 +8,7 @@ extern u16 rivalCarIds[];
 extern s16 gEventDifficulty;
 extern u16 gEventPhase;
 extern f32 D_800919D8[];
-extern f32 D_80091A48[];
+extern f32 eventTrackScaleATable[];
 extern s32 gEventRandomSalt;
 u32 guRandom(void);
 
@@ -26,7 +26,7 @@ void randomizeEventTimers(void) {
     for (i = 0; i < 7; i++) {
         roll = guRandom() + gEventRandomSalt;
         factor = D_800919D8[rivalCarIds[i] - 1];
-        factor *= D_80091A48[gEventDifficulty];
+        factor *= eventTrackScaleATable[gEventDifficulty];
         if (gEventPhase != 7) {
             factor *= factors.v[roll & 0xF];
         } else {

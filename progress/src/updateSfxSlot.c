@@ -15,8 +15,8 @@ extern Ctl gSfxVoices;
 s16 requestSfxVoice(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 s32 setSfxVoiceState(s32 arg0, s32 arg1);
 s32 setVoiceVolumeByHandle(s32 arg0, s32 arg1);
-extern s16 D_80095A54[];
-extern s16 D_80095A64[];
+extern s16 sfxGroupSoundIds[];
+extern s16 sfxGroupClassTable[];
 extern f64 D_800AD530;
 extern f64 D_800AD538;
 extern s32 D_8019A04C;
@@ -36,7 +36,7 @@ void updateSfxSlot(f32 distance, s16 sfxGroup, s16 otherGroup) {
         } else {
             volume = 0;
         }
-        if (D_80095A64[sfxGroup] == D_80095A64[otherGroup]) {
+        if (sfxGroupClassTable[sfxGroup] == sfxGroupClassTable[otherGroup]) {
             sfxGroup = 6;
         }
         if (sfxGroup != *(s16 *)&gSfxVoices) {
@@ -51,7 +51,7 @@ void updateSfxSlot(f32 distance, s16 sfxGroup, s16 otherGroup) {
         }
         handle = *(s32 *)((u8 *)&gSfxVoices + 0x5C);
         if (handle == 0) {
-            requestSfxVoice(7, 4, D_80095A54[sfxGroup], 0x80);
+            requestSfxVoice(7, 4, sfxGroupSoundIds[sfxGroup], 0x80);
             handle = D_8019A04C;
         }
         if (handle != 0) {

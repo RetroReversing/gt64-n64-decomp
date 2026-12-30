@@ -49,7 +49,7 @@ typedef struct SceneState {
 
 extern SceneState *gEventTimer;
 extern SceneState *eventTimerTarget;
-extern const FloatVector D_80094DD0[];
+extern const FloatVector eventTimerFallOffsetVectors[];
 
 void loadSignedTableVector(VectorTable *, VectorSelector, f32 *, f32 *, f32 *);
 void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
@@ -68,7 +68,7 @@ void updateEventTimerFall(void);
     dest = &gEventTimer->payload;
     source = &eventTimerTarget->payload;
     selector = *source->selector;
-    dest->table.vectors = D_80094DD0;
+    dest->table.vectors = eventTimerFallOffsetVectors;
     source->steps++;
     eventTimerTarget = gEventTimer->child->child;
     loadSignedTableVector(&dest->table, selector, &x, &y, &z);

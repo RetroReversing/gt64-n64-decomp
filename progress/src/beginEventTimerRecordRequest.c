@@ -9,7 +9,8 @@ extern u8 *gEventTimer;
 extern u8 eventTimerRequestData[];
 extern void requestEventTimerRecordLoad(void);
 
-void func_801B48A4(void) {
+/* Starts a record load: clears the request state at gEventTimer+0x120, points it at the request buffer, and switches the timer's update callback to requestEventTimerRecordLoad. */
+void beginEventTimerRecordRequest(void) {
     Ent *e = (Ent *)(gEventTimer + 0x120);
 
     e->unk02 = 0;

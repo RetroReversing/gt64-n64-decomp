@@ -1,5 +1,5 @@
-extern f32 D_80092470[];
-extern f32 D_80092510;
+extern f32 gCurveFactorTable[];
+extern f32 gCurveSaturatedFactor;
 extern f64 lerpPeriodic(f64, f64, f64, f64);
 
 /* Scales a value by a curve factor: interpolates between table entries for values under 400, otherwise uses the table's last value. */ f64 scaleByCurveTable(f64 scale, f64 value) {
@@ -11,12 +11,12 @@ extern f64 lerpPeriodic(f64, f64, f64, f64);
 
     segment = (s32)(value / 10.0);
     if (segment < 40) {
-        pair = D_80092470 + segment;
+        pair = gCurveFactorTable + segment;
         from = pair[0];
         to = pair[1];
         curveFactor = lerpPeriodic(from, to, value, 10.0f);
     } else {
-        curveFactor = D_80092510;
+        curveFactor = gCurveSaturatedFactor;
     }
     return scale * curveFactor;
 }

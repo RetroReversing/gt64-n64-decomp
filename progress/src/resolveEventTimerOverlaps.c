@@ -4,7 +4,7 @@ f32 cosRadians(f32);
 f32 circleOverlapDepth(f64, f64, f64, f64, f32);
 void separateObjectPair(void *, void *, f32);
 extern u16 gEventTimerShapeIndex[];
-extern u8 D_80091BB0[];
+extern u8 gEventTimerShapeTable[];
 extern s32 gEventFrameCounter;
 extern u8 gEventRacerCount;
 extern void *gEventTimers[];
@@ -48,7 +48,7 @@ void resolveEventTimerOverlaps(void) {
             if (M2C_FIELD(timerA, u8 *, 0x119) & 0x40) {
                 trackPosA = M2C_FIELD(timerA, u16 *, 0x16A);
                 shapeIdx = gEventTimerShapeIndex[M2C_FIELD(timerA, s16 *, 0x74)];
-                shapeA = D_80091BB0 + shapeIdx * 0xC;
+                shapeA = gEventTimerShapeTable + shapeIdx * 0xC;
                 needRecalc = 1;
                 radiusA = M2C_FIELD(shapeA, f32 *, 0);
                 if (i == 0) {
@@ -71,7 +71,7 @@ void resolveEventTimerOverlaps(void) {
                         }
                         if ((M2C_FIELD(timerB, u8 *, 0x119) & 0x40) && (trackDelta >= -1) && (trackDelta < 2)) {
                             shapeIdx = gEventTimerShapeIndex[M2C_FIELD(timerB, s16 *, 0x74)];
-                            shapeB = &D_80091BB0[shapeIdx * 0xC];
+                            shapeB = &gEventTimerShapeTable[shapeIdx * 0xC];
                             radiusB = M2C_FIELD(shapeB, f32 *, 0);
                             extentB = M2C_FIELD(shapeB, f32 *, 4) - radiusB;
                             extentBBack = M2C_FIELD(shapeB, f32 *, 8) - radiusB;

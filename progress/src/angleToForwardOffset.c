@@ -6,7 +6,7 @@ typedef struct Mat4d2F96C {
     f64 values[4][4];
 } Mat4d2F96C;
 
-extern Vec4d2F96C D_800923D0;
+extern Vec4d2F96C gHomogeneousOriginPoint;
 extern Vec4d2F96C D_800923F0;
 extern f64 D_800AB540;
 extern f64 D_800AB548;
@@ -19,7 +19,7 @@ void angleToForwardOffset(f64 *outOffsetX, f64 *outOffsetZ, f64 forwardDist, f64
     Vec4d2F96C forwardVec;
     Vec4d2F96C rotatedVec;
 
-    forwardVec = D_800923D0;
+    forwardVec = gHomogeneousOriginPoint;
     rotatedVec = D_800923F0;
     buildYawMatrix((f32)((angleDeg / D_800AB540) * D_800AB548), &rotation);
     forwardVec.z = forwardDist;

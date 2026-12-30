@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 insertEventTimerDrawEntry();
 s32 eventTimerUpdateSprite();
 s32 loadEventTimerLabel();
-extern char D_8008F16C[];
+extern char gEventTimerLabelSpec[];
 extern s8 eventTimerPhase;
 extern void *gEventTimer;
 extern s32 setEventTimerFadeOutStep;
@@ -23,7 +23,7 @@ extern s32 setEventTimerFadeOutStep;
 /* Starts the event timer label phase: sets the phase and a 50000-tick countdown, loads the label, then switches the state to setEventTimerFadeOutStep. */ void startEventTimerLabelPhase(void) {
     eventTimerPhase = 0xC;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0xC350;
-    loadEventTimerLabel(D_8008F16C);
+    loadEventTimerLabel(gEventTimerLabelSpec);
     M2C_FIELD(gEventTimer, s8 *, 0x85) = 0;
     M2C_FIELD(gEventTimer, u8 *, 0x84) = 0x80;
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x76;

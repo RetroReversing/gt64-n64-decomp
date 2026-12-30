@@ -21,7 +21,7 @@ typedef struct {
 } SlotState;
 
 s32 func_80042CCC(s16, f32);
-extern Setting D_80095A0C[];
+extern Setting gSlotModeSettings[];
 extern u8 eventTimerActive;
 extern s16 gEventType;
 extern u8 gSfxVoices[];
@@ -47,7 +47,7 @@ s32 startSlotMode(s16 slot, s16 mode) {
     state->b2 = 0;
     state->mask = 0x1FF;
     state->mode = mode;
-    state->setting = &D_80095A0C[mode];
+    state->setting = &gSlotModeSettings[mode];
     state->count = 0;
     state->phase = 0;
     state->b5 = 0;

@@ -6,16 +6,16 @@ typedef struct {
 
 f32 cosRadians(f32);
 f32 sinRadians(f32);
-extern f64 D_80092640;
+extern f64 gYawRotationMatrix;
 extern f64 D_80092680;
-extern f64 D_80092650;
+extern f64 gYawMatrixNegSin;
 
 /* Fills dest with a 4x4 rotation about the Y axis for the given angle in radians, staging it through scratch. */ s32 buildYawMatrix(s32 dest, f32 radians, s32 scratch) {
-    do { D_80092640 = (f64) cosRadians(radians); } while (0);
-    D_80092650 = (f64) -sinRadians(radians);
+    do { gYawRotationMatrix = (f64) cosRadians(radians); } while (0);
+    gYawMatrixNegSin = (f64) -sinRadians(radians);
     D_80092680 = (f64) sinRadians(radians);
-    *(f64 *)((s8 *)&(*(Block80 *) &D_80092640) + 0x50) = (f64) cosRadians(radians);
-    *(Block80 *)scratch = (*(Block80 *) &D_80092640);
+    *(f64 *)((s8 *)&(*(Block80 *) &gYawRotationMatrix) + 0x50) = (f64) cosRadians(radians);
+    *(Block80 *)scratch = (*(Block80 *) &gYawRotationMatrix);
     *(Block80 *)dest = *(Block80 *)scratch;
     return dest;
 }

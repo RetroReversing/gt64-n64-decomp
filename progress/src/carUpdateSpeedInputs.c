@@ -1,7 +1,7 @@
 extern s16 gRaceStage;
 f32 getWheelSurfaceValue(u16, u16);
-extern f32 D_80093510[][3];
-extern f32 D_8009354C[][3];
+extern f32 gClassSpeedScaleTableA[][3];
+extern f32 gClassSpeedScaleTableB[][3];
 
 typedef struct {
     u8 pad00[0x6];
@@ -40,13 +40,13 @@ void carUpdateSpeedInputs(Car *car) {
 
     if (spec->f14 == 0) {
         if (gRaceStage >= 3) {
-            scale = D_80093510[idx][0];
+            scale = gClassSpeedScaleTableA[idx][0];
         } else {
             scale = 1.0f;
         }
     } else if (spec->f14 == 1) {
         if (gRaceStage < 3) {
-            scale = D_8009354C[idx][0];
+            scale = gClassSpeedScaleTableB[idx][0];
         } else {
             scale = 1.0f;
         }

@@ -39,10 +39,10 @@ extern u16 gEventTimerShapeIndex[];
 extern f32 gTrackBaseDistances[];
 extern f32 gEventTypeHorizontalScale[];
 extern f32 gEventPathBase60Table[];
-extern f32 D_80091A28[];
+extern f32 eventPathFactorTable[];
 extern f32 eventPhaseScaleTable;
-extern f32 D_80091A9C;
-extern u8 D_80092300[];
+extern f32 eventTimerAltPathScale;
+extern u8 gEventOptionTable[];
 extern Owner *gEventTimer;
 extern s32 gEventRandomSalt;
 extern s16 gEventType;
@@ -83,7 +83,7 @@ extern Entry gTimerPathEntries[];
         s16 temp;
         temp = gEventSlotVariant[index];
         factor = unity;
-        factor *= D_80091A28[temp];
+        factor *= eventPathFactorTable[temp];
         entry->factor = factor;
     } else {
         factor = unity;
@@ -97,12 +97,12 @@ extern Entry gTimerPathEntries[];
         factor *= eventPhaseScaleTable;
         entry->mode = 0;
     } else {
-        factor *= D_80091A9C;
+        factor *= eventTimerAltPathScale;
         *(s8 *)((u8 *)entry + 0x5) = 1;
     }
     if (gEventLapCount == 0x18) {
         u32 random = (guRandom() + (u32)gEventRandomSalt) & 7U;
-        entry->option = D_80092300[gEventDifficulty * 64 + gRankLookupResult * 8 + (s32)random];
+        entry->option = gEventOptionTable[gEventDifficulty * 64 + gRankLookupResult * 8 + (s32)random];
     }
     entry->counter = 0;
     entry->verticalOutput = entry->vertical * factor;

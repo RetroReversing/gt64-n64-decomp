@@ -26,7 +26,7 @@ extern u16 padButtonsPressed[];
 void eventTimerDrawResultList(s16);
 void queueDrawRecord(s32, s32, s32, u16, s16);
 M2C_UNK osSendMesg(s8 *, u8 *, M2C_UNK);            /* extern */
-extern M2C_UNK D_800941B0;
+extern M2C_UNK gEventMenuLabelTextA;
 extern M2C_UNK D_800941C8;
 void updateEventMenuSelection(void);
 void updateEventResultDisplay(void);
@@ -44,7 +44,7 @@ void updateEventResultDisplay(void);
     } else {
         highlightFlag = 1;
     }
-    queueDrawRecord(*(M2C_UNK *)((s8 *)&D_800941B0 + (gTextLanguage * 8)), 0x58, 0xCC, 0, highlightFlag);
+    queueDrawRecord(*(M2C_UNK *)((s8 *)&gEventMenuLabelTextA + (gTextLanguage * 8)), 0x58, 0xCC, 0, highlightFlag);
     queueDrawRecord(*(M2C_UNK *)((s8 *)&D_800941C8 + (gTextLanguage * 8)), 0x58, 0xD6, 0, 0);
     buttons = padButtonsPressed[gEventTimerPadIndex];
     if (buttons & 0x8000) {

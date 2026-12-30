@@ -7,6 +7,7 @@ extern u16 gSpriteRenderFlags;
 
 #define GBI(cursor, first, second) { RenderCommand *_g = (cursor)++; _g->word0 = (first); _g->word1 = (second); }
 
+/* Appends the base sprite render-state display list commands to *output. Bit 0 and bit 1 of gSpriteRenderFlags each add one optional command, then the list is closed. Advances *output past the new commands. */
 void emitSpriteRenderState(RenderCommand **output) {
     RenderCommand *cursor = *output;
 

@@ -17,7 +17,7 @@ typedef struct {
 
 extern State *gEventTimer;
 extern Inner *eventTimerTarget;
-extern u8 D_8008F180[];
+extern u8 gEventTimerTargetLabel[];
 
 void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(u8);
@@ -27,7 +27,7 @@ void stepEventTimerAlpha(void);
 /* Starts the event timer's target display: loads its label, resets the stage, sets the mode from the target's seed value, marks the display dirty, and redraws the sprite and draw entry. */ void setupEventTimerTargetSeeded(void) {
     s32 mode;
 
-    loadEventTimerLabel(D_8008F180);
+    loadEventTimerLabel(gEventTimerTargetLabel);
     gEventTimer->stage = 0;
     eventTimerTarget = gEventTimer->inner;
     mode = eventTimerTarget->seed + 0x168;

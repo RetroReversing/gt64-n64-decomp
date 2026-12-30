@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798651740.848111,
- "revision": 3831,
+ "saved_at": 1798652990.631347,
+ "revision": 3838,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -13340,7 +13340,7 @@
   },
   "294344:2147774920": {
    "vram": 2147774920,
-   "function": "func_800471C8",
+   "function": "resetAudioVoiceState",
    "toolchain": "ido-5.3",
    "flags": [
     "-O2",
@@ -14067,10 +14067,10 @@
    "matched_by": "manual-910c78f9d83c4fcd",
    "readable": true
   },
-  "func_8000239C": {
+  "loadEventRomChunks": {
    "vram": 2147492764,
    "matched_by": "manual-f7b2e30a87d64463",
-   "readable": false
+   "readable": true
   },
   "scanTrackNodeLists": {
    "vram": 2147492940,
@@ -14844,8 +14844,8 @@
   },
   "func_80007C80": {
    "vram": 2147515520,
-   "best_score": 3597,
-   "best_by": "autopilot"
+   "best_score": 550,
+   "best_by": "manual-53c03d7992644894"
   },
   "waitFramebufferMessages": {
    "vram": 2147516000,
@@ -14894,8 +14894,8 @@
   },
   "gfxThreadEntry": {
    "vram": 2147518552,
-   "best_score": 4605,
-   "best_by": "manual-f48ee52327244a5f"
+   "best_score": 1065,
+   "best_by": "manual-733b21cc14c3476e"
   },
   "resetEventTimerBank": {
    "vram": 2147520272,
@@ -16372,10 +16372,10 @@
    "matched_by": "manual-2549e9ae564b4410",
    "readable": true
   },
-  "func_8001CE30": {
+  "recordEventSplitTime": {
    "vram": 2147601968,
    "matched_by": "manual-e2fe81400239447a",
-   "readable": false
+   "readable": true
   },
   "tickEventTimerLapProgress": {
    "vram": 2147602128,
@@ -16444,8 +16444,8 @@
   },
   "func_8001DB58": {
    "vram": 2147605336,
-   "best_score": 275,
-   "best_by": "manual-62864937e25c401d"
+   "best_score": 240,
+   "best_by": "manual-a1617f7b99734e55"
   },
   "updateEventTimerCameraTrack": {
    "vram": 2147608484,
@@ -16630,7 +16630,7 @@
   "enterEventTimerSettingsMenu": {
    "vram": 2147619280,
    "matched_by": "manual-6f60388520ee4eba",
-   "readable": false
+   "readable": true
   },
   "tickEventTimerSettingsMenu": {
    "vram": 2147619592,
@@ -16787,10 +16787,10 @@
    "matched_by": "claude-haiku-179",
    "readable": true
   },
-  "func_800230AC": {
+  "beginSplitTimerDisplay": {
    "vram": 2147627180,
    "matched_by": "manual-80785e4eb4e14d92",
-   "readable": false
+   "readable": true
   },
   "updateSplitTimerDisplay": {
    "vram": 2147627232,
@@ -17024,8 +17024,8 @@
   },
   "func_80026DEC": {
    "vram": 2147642860,
-   "best_score": 64,
-   "best_by": "manual-174ea5b872584723"
+   "matched_by": "manual-886c43f2dd38405c",
+   "readable": false
   },
   "updateEventTimerSlot": {
    "vram": 2147644724,
@@ -19197,10 +19197,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_800471C8": {
+  "resetAudioVoiceState": {
    "vram": 2147774920,
    "matched_by": "manual-a17dc115bf874937",
-   "readable": false
+   "readable": true
   },
   "allocAudioVoice": {
    "vram": 2147775156,
@@ -19620,7 +19620,7 @@
   "emitSpriteRenderState": {
    "vram": 2147800064,
    "matched_by": "manual-cc46b4514d6e4dd7",
-   "readable": false
+   "readable": true
   },
   "spResetRenderState": {
    "vram": 2147809520,
@@ -21360,7 +21360,7 @@
   "updateEventTimerVisibility": {
    "vram": 2149231556,
    "matched_by": "manual-c085001024fe4f3d",
-   "readable": false
+   "readable": true
   },
   "queueEventTimerSlideEntry": {
    "vram": 2149231764,
@@ -22367,10 +22367,10 @@
    "matched_by": "manual-c13de679d645456d",
    "readable": true
   },
-  "func_801B48A4": {
+  "beginEventTimerRecordRequest": {
    "vram": 2149271716,
    "matched_by": "manual-1e41cf0912454311",
-   "readable": false
+   "readable": true
   },
   "requestEventTimerRecordLoad": {
    "vram": 2149271768,
@@ -22495,7 +22495,7 @@
   "drawEventTimerTargetPanel": {
    "vram": 2149275628,
    "matched_by": "manual-6f712736cf304007",
-   "readable": false
+   "readable": true
   },
   "updateActiveEventTimerTarget": {
    "vram": 2149275980,
@@ -22642,10 +22642,10 @@
    "matched_by": "manual-d72fbe743bef414e",
    "readable": true
   },
-  "func_801B70F0": {
+  "copyEventTimerRowValues": {
    "vram": 2149282032,
    "matched_by": "manual-39a45c899655422c",
-   "readable": false
+   "readable": true
   },
   "eventTimerDrawFrame": {
    "vram": 2149282080,
@@ -23709,7 +23709,7 @@
   "audioAdvanceRunStream": "local_source_395136992279",
   "audioAdvanceRleStream": "local_source_395136992280",
   "relocateSampleBank": "local_source_395136992282",
-  "func_800471C8": "local_source_395136992284",
+  "resetAudioVoiceState": "local_source_395136992284",
   "allocAudioVoice": "local_source_395136992285",
   "audioInitSystem": "local_source_395136992288",
   "audioPollMessages": "local_source_395136992289",
@@ -24267,7 +24267,7 @@
    "status": "open"
   },
   {
-   "name": "func_8000239C",
+   "name": "loadEventRomChunks",
    "vram": 2147492764,
    "size": 176,
    "status": "open"
@@ -27051,7 +27051,7 @@
    "status": "open"
   },
   {
-   "name": "func_8001CE30",
+   "name": "recordEventSplitTime",
    "vram": 2147601968,
    "size": 160,
    "status": "open"
@@ -27549,7 +27549,7 @@
    "status": "open"
   },
   {
-   "name": "func_800230AC",
+   "name": "beginSplitTimerDisplay",
    "vram": 2147627180,
    "size": 52,
    "status": "open"
@@ -30441,7 +30441,7 @@
    "status": "open"
   },
   {
-   "name": "func_800471C8",
+   "name": "resetAudioVoiceState",
    "vram": 2147774920,
    "size": 236,
    "status": "open"
@@ -34653,7 +34653,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B48A4",
+   "name": "beginEventTimerRecordRequest",
    "vram": 2149271716,
    "size": 52,
    "status": "open"
@@ -34983,7 +34983,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B70F0",
+   "name": "copyEventTimerRowValues",
    "vram": 2149282032,
    "size": 44,
    "status": "open"
@@ -36236,6 +36236,12 @@
    "name": "loadEventSegment",
    "address": 2147492288,
    "size": 476,
+   "kind": "func"
+  },
+  {
+   "name": "loadEventRomChunks",
+   "address": 2147492764,
+   "size": 176,
    "kind": "func"
   },
   {
@@ -38951,6 +38957,12 @@
    "kind": "func"
   },
   {
+   "name": "recordEventSplitTime",
+   "address": 2147601968,
+   "size": 160,
+   "kind": "func"
+  },
+  {
    "name": "tickEventTimerLapProgress",
    "address": 2147602128,
    "size": 248,
@@ -39416,6 +39428,12 @@
    "name": "lapSignDraw",
    "address": 2147626964,
    "size": 216,
+   "kind": "func"
+  },
+  {
+   "name": "beginSplitTimerDisplay",
+   "address": 2147627180,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -42239,6 +42257,12 @@
    "kind": "func"
   },
   {
+   "name": "resetAudioVoiceState",
+   "address": 2147774920,
+   "size": 236,
+   "kind": "func"
+  },
+  {
    "name": "allocAudioVoice",
    "address": 2147775156,
    "size": 352,
@@ -44267,8 +44291,44 @@
    "kind": "string"
   },
   {
+   "name": "gEventTrackNodeMaxIndex",
+   "address": 2148068938,
+   "size": 722,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerModeTables",
+   "address": 2148069700,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerEventTables",
+   "address": 2148069732,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerLabelSpec",
+   "address": 2148069740,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerTargetLabel",
+   "address": 2148069760,
+   "size": 20,
+   "kind": "data"
+  },
+  {
    "name": "revMeterLabel",
    "address": 2148069780,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gEventGearPanelLabel",
+   "address": 2148069800,
    "size": 20,
    "kind": "data"
   },
@@ -44279,8 +44339,32 @@
    "kind": "data"
   },
   {
+   "name": "eventTimerValueNames",
+   "address": 2148069840,
+   "size": 40,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerChoiceGlyphs",
+   "address": 2148069880,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerRowLabelIds",
+   "address": 2148069900,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "sEventMapMarkLabel",
    "address": 2148069924,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerLabelTemplate",
+   "address": 2148069944,
    "size": 20,
    "kind": "data"
   },
@@ -44291,9 +44375,99 @@
    "kind": "data"
   },
   {
+   "name": "eventTimerRankOptionIds",
+   "address": 2148069994,
+   "size": 18,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerMarkXCoords",
+   "address": 2148070012,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerScreenYCoords",
+   "address": 2148070020,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerCountdownLabelTemplate",
+   "address": 2148070028,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerRoundLabelParams",
+   "address": 2148070048,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerRoundSlideLabel",
+   "address": 2148070068,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerFadeInLabelTemplate",
+   "address": 2148070088,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerBlinkPair",
+   "address": 2148070108,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerTopLabelTemplate",
+   "address": 2148070112,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerRoundDurations",
+   "address": 2148070132,
+   "size": 36,
+   "kind": "data"
+  },
+  {
    "name": "gCountdownLabelIds",
    "address": 2148070168,
    "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerBlinkLabelIds",
+   "address": 2148070176,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerRankWords",
+   "address": 2148071124,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerCarNaviRankPtrs",
+   "address": 2148071156,
+   "size": 34,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerNaviCheckpointLimits",
+   "address": 2148071190,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerRankIdTable",
+   "address": 2148071206,
+   "size": 18,
    "kind": "data"
   },
   {
@@ -44315,6 +44489,12 @@
    "kind": "data"
   },
   {
+   "name": "trackEntryTable",
+   "address": 2148079872,
+   "size": 192,
+   "kind": "data"
+  },
+  {
    "name": "gTrackBaseDistances",
    "address": 2148080064,
    "size": 20,
@@ -44333,9 +44513,45 @@
    "kind": "data"
   },
   {
+   "name": "eventPathFactorTable",
+   "address": 2148080168,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "eventTrackScaleATable",
+   "address": 2148080200,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "eventTrackScaleBTable",
+   "address": 2148080212,
+   "size": 12,
+   "kind": "data"
+  },
+  {
    "name": "eventPhaseScaleTable",
    "address": 2148080224,
    "size": 60,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerAltPathScale",
+   "address": 2148080284,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "eventTrackObjectTables",
+   "address": 2148080288,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "eventTrackScales",
+   "address": 2148080304,
+   "size": 32,
    "kind": "data"
   },
   {
@@ -44348,6 +44564,96 @@
    "name": "eventTrackPathTable",
    "address": 2148080368,
    "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "eventFinalLapRankScaleTable",
+   "address": 2148080400,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "eventCarMotionCurve",
+   "address": 2148080432,
+   "size": 128,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerShapeTable",
+   "address": 2148080560,
+   "size": 72,
+   "kind": "data"
+  },
+  {
+   "name": "eventDifficultyBaseDelays",
+   "address": 2148080632,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gStartGridRowsNormal",
+   "address": 2148080744,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gEventSpawnRowsAlt",
+   "address": 2148080856,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "eventSpawnRowsTypes4To10",
+   "address": 2148081064,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gStartGridRowsSpecial",
+   "address": 2148082424,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gEventOptionTable",
+   "address": 2148082432,
+   "size": 208,
+   "kind": "data"
+  },
+  {
+   "name": "gHomogeneousOriginPoint",
+   "address": 2148082640,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gCurveFactorTable",
+   "address": 2148082800,
+   "size": 160,
+   "kind": "data"
+  },
+  {
+   "name": "gCurveSaturatedFactor",
+   "address": 2148082960,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gBlendFactorTable",
+   "address": 2148082968,
+   "size": 60,
+   "kind": "data"
+  },
+  {
+   "name": "gBlendGainTable",
+   "address": 2148083028,
+   "size": 60,
+   "kind": "data"
+  },
+  {
+   "name": "gDecelClassScale",
+   "address": 2148083088,
+   "size": 48,
    "kind": "data"
   },
   {
@@ -44375,15 +44681,75 @@
    "kind": "data"
   },
   {
+   "name": "gYawRotationMatrix",
+   "address": 2148083264,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gYawMatrixNegSin",
+   "address": 2148083280,
+   "size": 48,
+   "kind": "data"
+  },
+  {
+   "name": "gLastRotCos",
+   "address": 2148083392,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gRotMatrixSin",
+   "address": 2148083400,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gRotationNegSin",
+   "address": 2148083424,
+   "size": 224,
+   "kind": "data"
+  },
+  {
    "name": "gameRandomState",
    "address": 2148083648,
    "size": 16,
    "kind": "data"
   },
   {
+   "name": "gTrackTables",
+   "address": 2148084576,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "gSteerSmoothRate",
+   "address": 2148084640,
+   "size": 32,
+   "kind": "data"
+  },
+  {
    "name": "slewProfiles",
    "address": 2148084672,
    "size": 320,
+   "kind": "data"
+  },
+  {
+   "name": "gEventLightPositions",
+   "address": 2148084992,
+   "size": 60,
+   "kind": "data"
+  },
+  {
+   "name": "gEventLightPathPoints",
+   "address": 2148085052,
+   "size": 72,
+   "kind": "data"
+  },
+  {
+   "name": "gEventStatePositions",
+   "address": 2148085124,
+   "size": 108,
    "kind": "data"
   },
   {
@@ -44417,6 +44783,48 @@
    "kind": "data"
   },
   {
+   "name": "gSignedCurveTable",
+   "address": 2148086152,
+   "size": 160,
+   "kind": "data"
+  },
+  {
+   "name": "gCurveTailValue",
+   "address": 2148086312,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTargetFlagTable",
+   "address": 2148086320,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gWheelContactFlagTable",
+   "address": 2148086336,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "gWobbleScaleRows",
+   "address": 2148086400,
+   "size": 256,
+   "kind": "data"
+  },
+  {
+   "name": "gObjectQuadModels",
+   "address": 2148086656,
+   "size": 288,
+   "kind": "data"
+  },
+  {
+   "name": "gStartPosCoordTable",
+   "address": 2148086944,
+   "size": 40,
+   "kind": "data"
+  },
+  {
    "name": "steerScaleTable",
    "address": 2148086984,
    "size": 64,
@@ -44426,6 +44834,78 @@
    "name": "carScaleTable",
    "address": 2148087048,
    "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gClassSpeedScaleTableA",
+   "address": 2148087056,
+   "size": 56,
+   "kind": "data"
+  },
+  {
+   "name": "gClassSpeedScaleTableB",
+   "address": 2148087116,
+   "size": 52,
+   "kind": "data"
+  },
+  {
+   "name": "gSurfaceGripSurf4",
+   "address": 2148087168,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gWheelSurfaceValues_Type2",
+   "address": 2148087180,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gWheelSurfaceValues_Type1",
+   "address": 2148087192,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gSurfaceGripSurf5",
+   "address": 2148087204,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gSurfaceDefaultValues",
+   "address": 2148087216,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gWheelSurfaceFlagBits",
+   "address": 2148087228,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gWheelSurfaceBit_Type2",
+   "address": 2148087244,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "gCategoryCountsTemplate",
+   "address": 2148087308,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gChassisTiltZeroInitA",
+   "address": 2148087320,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gChassisTiltZeroB",
+   "address": 2148087352,
+   "size": 40,
    "kind": "data"
   },
   {
@@ -44447,15 +44927,63 @@
    "kind": "data"
   },
   {
+   "name": "gEventTimerFadeLabelInit",
+   "address": 2148087712,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerFadeLabelEntry",
+   "address": 2148087732,
+   "size": 20,
+   "kind": "data"
+  },
+  {
    "name": "eventTimerLabelFadeData",
    "address": 2148087752,
    "size": 20,
    "kind": "data"
   },
   {
+   "name": "gEventTimerLabelFadeRecB",
+   "address": 2148087772,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerLabelFadeAltData",
+   "address": 2148087792,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerDelayedFadeLabelInit",
+   "address": 2148087812,
+   "size": 28,
+   "kind": "data"
+  },
+  {
    "name": "gEventTimerLabels",
    "address": 2148087888,
    "size": 2352,
+   "kind": "data"
+  },
+  {
+   "name": "gEventMenuLabelA_Text",
+   "address": 2148090240,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "eventMenuDeletePromptTable",
+   "address": 2148090264,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "gEventMenuLabelTextA",
+   "address": 2148090288,
+   "size": 24,
    "kind": "data"
   },
   {
@@ -44471,8 +44999,68 @@
    "kind": "data"
   },
   {
+   "name": "trackVertexWrapOffsets",
+   "address": 2148092304,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gTrackProbeSearchOffsets",
+   "address": 2148092336,
+   "size": 560,
+   "kind": "data"
+  },
+  {
+   "name": "gTrackTableEntries",
+   "address": 2148093016,
+   "size": 40,
+   "kind": "data"
+  },
+  {
+   "name": "gRankSubDataTable",
+   "address": 2148093116,
+   "size": 36,
+   "kind": "data"
+  },
+  {
    "name": "gTrackProbeSlotEntry",
    "address": 2148093152,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerRouteLabelIds",
+   "address": 2148093184,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gEventRoundRankLabelIds",
+   "address": 2148093192,
+   "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerDelayLabelEntry",
+   "address": 2148093204,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerSlideInLabelInit",
+   "address": 2148093224,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerEntryLabelData",
+   "address": 2148093244,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerEntryLabel",
+   "address": 2148093264,
    "size": 32,
    "kind": "data"
   },
@@ -44480,6 +45068,42 @@
    "name": "gEventTimerPointVectors",
    "address": 2148093296,
    "size": 96,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerFallOffsetVectors",
+   "address": 2148093392,
+   "size": 72,
+   "kind": "data"
+  },
+  {
+   "name": "gSurfaceClassPackedA",
+   "address": 2148093464,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "motionSurfaceClassSubIndex",
+   "address": 2148093488,
+   "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gSurfaceClassCodeTableB",
+   "address": 2148093496,
+   "size": 24,
+   "kind": "data"
+  },
+  {
+   "name": "audioInitRecordPtrTable",
+   "address": 2148094488,
+   "size": 200,
+   "kind": "data"
+  },
+  {
+   "name": "gAudioInitLevelTable",
+   "address": 2148094688,
+   "size": 200,
    "kind": "data"
   },
   {
@@ -44501,9 +45125,33 @@
    "kind": "data"
   },
   {
+   "name": "assetSet4ExtraBufSlot",
+   "address": 2148096194,
+   "size": 14,
+   "kind": "data"
+  },
+  {
    "name": "gSfxTable",
    "address": 2148096208,
    "size": 1,
+   "kind": "data"
+  },
+  {
+   "name": "gSlotModeSettings",
+   "address": 2148096524,
+   "size": 72,
+   "kind": "data"
+  },
+  {
+   "name": "sfxGroupSoundIds",
+   "address": 2148096596,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "sfxGroupClassTable",
+   "address": 2148096612,
+   "size": 12,
    "kind": "data"
   },
   {
@@ -49541,6 +50189,12 @@
    "kind": "func"
   },
   {
+   "name": "beginEventTimerRecordRequest",
+   "address": 2149271716,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "requestEventTimerRecordLoad",
    "address": 2149271768,
    "size": 80,
@@ -49850,6 +50504,12 @@
    "name": "copyEventControllerRow",
    "address": 2149281956,
    "size": 76,
+   "kind": "func"
+  },
+  {
+   "name": "copyEventTimerRowValues",
+   "address": 2149282032,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -51179,6 +51839,12 @@
    "kind": "data"
   },
   {
+   "name": "gEventRowValues",
+   "address": 2149364784,
+   "size": 22,
+   "kind": "data"
+  },
+  {
    "name": "bestTime",
    "address": 2149364816,
    "size": 4,
@@ -51247,13 +51913,13 @@
   },
   {
    "address": 2147902804,
-   "type": "s32[16]",
-   "source": "agent"
+   "type": "s32[]",
+   "source": "match"
   },
   {
    "address": 2147902868,
-   "type": "s32[8]",
-   "source": "agent"
+   "type": "s32[]",
+   "source": "match"
   },
   {
    "address": 2147902900,
@@ -51603,17 +52269,27 @@
   {
    "address": 2148068938,
    "type": "u16",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148069700,
+   "type": "const s16 *[2]",
+   "source": "agent"
+  },
+  {
+   "address": 2148069732,
+   "type": "const s8 *[2]",
+   "source": "agent"
   },
   {
    "address": 2148069740,
-   "type": "char[]",
-   "source": "match"
+   "type": "u8[20]",
+   "source": "agent"
   },
   {
    "address": 2148069760,
-   "type": "u8[]",
-   "source": "match"
+   "type": "u8[20]",
+   "source": "agent"
   },
   {
    "address": 2148069780,
@@ -51622,8 +52298,8 @@
   },
   {
    "address": 2148069800,
-   "type": "char[]",
-   "source": "match"
+   "type": "u8[20]",
+   "source": "agent"
   },
   {
    "address": 2148069820,
@@ -51632,18 +52308,18 @@
   },
   {
    "address": 2148069840,
-   "type": "s32[]",
-   "source": "match"
+   "type": "const char *[10]",
+   "source": "agent"
   },
   {
    "address": 2148069880,
-   "type": "s32[]",
-   "source": "match"
+   "type": "s32[5]",
+   "source": "agent"
   },
   {
    "address": 2148069900,
-   "type": "Arr4",
-   "source": "match"
+   "type": "u8[4]",
+   "source": "agent"
   },
   {
    "address": 2148069924,
@@ -51652,8 +52328,8 @@
   },
   {
    "address": 2148069944,
-   "type": "u8[]",
-   "source": "match"
+   "type": "u8[20]",
+   "source": "agent"
   },
   {
    "address": 2148069964,
@@ -51662,8 +52338,8 @@
   },
   {
    "address": 2148069994,
-   "type": "u16[]",
-   "source": "match"
+   "type": "u16[9]",
+   "source": "agent"
   },
   {
    "address": 2148070012,
@@ -51673,22 +52349,42 @@
   {
    "address": 2148070020,
    "type": "MenuCoords22174",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148070028,
+   "type": "u8[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2148070048,
+   "type": "s32[5]",
+   "source": "agent"
+  },
+  {
+   "address": 2148070068,
+   "type": "u8[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2148070088,
+   "type": "u8[20]",
+   "source": "agent"
   },
   {
    "address": 2148070108,
    "type": "SelectPair",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148070112,
-   "type": "char[]",
-   "source": "match"
+   "type": "u8[20]",
+   "source": "agent"
   },
   {
    "address": 2148070132,
-   "type": "Blk36",
-   "source": "match"
+   "type": "s32[9]",
+   "source": "agent"
   },
   {
    "address": 2148070168,
@@ -51697,18 +52393,28 @@
   },
   {
    "address": 2148070176,
-   "type": "SelectPair",
-   "source": "match"
+   "type": "u8[4]",
+   "source": "agent"
+  },
+  {
+   "address": 2148071124,
+   "type": "u32[8]",
+   "source": "agent"
+  },
+  {
+   "address": 2148071156,
+   "type": "void *[9]",
+   "source": "agent"
   },
   {
    "address": 2148071190,
-   "type": "u16",
-   "source": "match"
+   "type": "u16[8]",
+   "source": "agent"
   },
   {
    "address": 2148071206,
-   "type": "u16",
-   "source": "match"
+   "type": "u16[9]",
+   "source": "agent"
   },
   {
    "address": 2148071224,
@@ -51723,7 +52429,7 @@
   {
    "address": 2148079872,
    "type": "TrackEntry[]",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148080064,
@@ -51742,18 +52448,18 @@
   },
   {
    "address": 2148080168,
-   "type": "f32[]",
-   "source": "match"
+   "type": "f32[8]",
+   "source": "agent"
   },
   {
    "address": 2148080200,
-   "type": "f32[]",
-   "source": "match"
+   "type": "f32[3]",
+   "source": "agent"
   },
   {
    "address": 2148080212,
-   "type": "s32",
-   "source": "match"
+   "type": "f32[3]",
+   "source": "agent"
   },
   {
    "address": 2148080224,
@@ -51763,12 +52469,12 @@
   {
    "address": 2148080284,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148080288,
    "type": "const TrackObjects *[4]",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148080304,
@@ -51782,18 +52488,18 @@
   },
   {
    "address": 2148080400,
-   "type": "s32",
-   "source": "match"
+   "type": "f32[8]",
+   "source": "agent"
   },
   {
    "address": 2148080432,
-   "type": "s32",
-   "source": "match"
+   "type": "f32[32]",
+   "source": "agent"
   },
   {
    "address": 2148080560,
-   "type": "u8[]",
-   "source": "match"
+   "type": "f32[18]",
+   "source": "agent"
   },
   {
    "address": 2148080632,
@@ -51801,14 +52507,34 @@
    "source": "match"
   },
   {
+   "address": 2148080744,
+   "type": "SpawnPoint *[4]",
+   "source": "agent"
+  },
+  {
+   "address": 2148080856,
+   "type": "SpawnPoint *[4]",
+   "source": "agent"
+  },
+  {
+   "address": 2148081064,
+   "type": "void *[4]",
+   "source": "agent"
+  },
+  {
+   "address": 2148082424,
+   "type": "SpawnPoint *[2]",
+   "source": "agent"
+  },
+  {
    "address": 2148082432,
-   "type": "u8[]",
-   "source": "match"
+   "type": "u8[208]",
+   "source": "agent"
   },
   {
    "address": 2148082640,
    "type": "Vec4d2F96C",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148082672,
@@ -51817,23 +52543,28 @@
   },
   {
    "address": 2148082800,
-   "type": "f32[]",
-   "source": "match"
+   "type": "f32[40]",
+   "source": "agent"
   },
   {
    "address": 2148082960,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148082968,
    "type": "f32[5][3]",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148083028,
    "type": "f32[5][3]",
-   "source": "match"
+   "source": "agent"
+  },
+  {
+   "address": 2148083088,
+   "type": "f64[6]",
+   "source": "agent"
   },
   {
    "address": 2148083136,
@@ -51857,13 +52588,13 @@
   },
   {
    "address": 2148083264,
-   "type": "f64",
-   "source": "match"
+   "type": "f64[4][4]",
+   "source": "agent"
   },
   {
    "address": 2148083280,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148083328,
@@ -51873,17 +52604,17 @@
   {
    "address": 2148083392,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148083400,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148083424,
    "type": "f64",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148083648,
@@ -51892,13 +52623,13 @@
   },
   {
    "address": 2148084576,
-   "type": "TrackTable[]",
-   "source": "match"
+   "type": "TrackTable[8]",
+   "source": "agent"
   },
   {
    "address": 2148084640,
-   "type": "f32[]",
-   "source": "match"
+   "type": "f32[8]",
+   "source": "agent"
   },
   {
    "address": 2148084672,
@@ -51907,18 +52638,18 @@
   },
   {
    "address": 2148084992,
-   "type": "Vec3[]",
-   "source": "match"
+   "type": "Vec3[5]",
+   "source": "agent"
   },
   {
    "address": 2148085052,
-   "type": "Vec3[]",
-   "source": "match"
+   "type": "Vec3[6]",
+   "source": "agent"
   },
   {
    "address": 2148085124,
-   "type": "Vec3[]",
-   "source": "match"
+   "type": "Vec3[9]",
+   "source": "agent"
   },
   {
    "address": 2148085232,
@@ -51952,33 +52683,38 @@
   },
   {
    "address": 2148086152,
-   "type": "f32[]",
-   "source": "match"
+   "type": "f32[41]",
+   "source": "agent"
   },
   {
    "address": 2148086312,
    "type": "f32",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148086320,
-   "type": "char[]",
-   "source": "match"
+   "type": "u8[16]",
+   "source": "agent"
   },
   {
    "address": 2148086336,
-   "type": "u32[]",
-   "source": "match"
+   "type": "u32[16]",
+   "source": "agent"
   },
   {
    "address": 2148086400,
-   "type": "ScaleRow[]",
-   "source": "match"
+   "type": "f32[16][4]",
+   "source": "agent"
+  },
+  {
+   "address": 2148086656,
+   "type": "f32[6][4][3]",
+   "source": "agent"
   },
   {
    "address": 2148086944,
-   "type": "f32[]",
-   "source": "match"
+   "type": "f32[10]",
+   "source": "agent"
   },
   {
    "address": 2148086984,
@@ -51993,7 +52729,7 @@
   {
    "address": 2148087056,
    "type": "f32[][3]",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148087112,
@@ -52003,57 +52739,57 @@
   {
    "address": 2148087116,
    "type": "f32[][3]",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148087168,
-   "type": "f32[]",
-   "source": "match"
+   "type": "f32[3]",
+   "source": "agent"
   },
   {
    "address": 2148087180,
-   "type": "f32[]",
-   "source": "match"
+   "type": "f32[3]",
+   "source": "agent"
   },
   {
    "address": 2148087192,
-   "type": "f32[]",
-   "source": "match"
+   "type": "f32[3]",
+   "source": "agent"
   },
   {
    "address": 2148087204,
-   "type": "f32[]",
-   "source": "match"
+   "type": "f32[3]",
+   "source": "agent"
   },
   {
    "address": 2148087216,
-   "type": "f32[]",
-   "source": "match"
+   "type": "f32[3]",
+   "source": "agent"
   },
   {
    "address": 2148087228,
-   "type": "s32[]",
-   "source": "match"
+   "type": "s32[4]",
+   "source": "agent"
   },
   {
    "address": 2148087244,
-   "type": "s32[]",
-   "source": "match"
+   "type": "s32[16]",
+   "source": "agent"
   },
   {
    "address": 2148087308,
    "type": "CategoryCounts",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148087320,
    "type": "Vec4d",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148087352,
    "type": "Vec4d",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148087392,
@@ -52071,6 +52807,31 @@
    "source": "match"
   },
   {
+   "address": 2148087712,
+   "type": "u8[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2148087732,
+   "type": "struct EventTimerLabel",
+   "source": "agent"
+  },
+  {
+   "address": 2148087772,
+   "type": "u8[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2148087792,
+   "type": "u8[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2148087812,
+   "type": "u8[28]",
+   "source": "agent"
+  },
+  {
    "address": 2148087888,
    "type": "Table",
    "source": "match"
@@ -52078,12 +52839,17 @@
   {
    "address": 2148090240,
    "type": "MenuTextEntry[]",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148090264,
-   "type": "MenuTextEntry[]",
-   "source": "match"
+   "type": "MenuTextEntry[3]",
+   "source": "agent"
+  },
+  {
+   "address": 2148090288,
+   "type": "MenuTextEntry[3]",
+   "source": "agent"
   },
   {
    "address": 2148091704,
@@ -52097,22 +52863,57 @@
   },
   {
    "address": 2148092304,
-   "type": "f64[]",
-   "source": "match"
+   "type": "f64[4]",
+   "source": "agent"
   },
   {
    "address": 2148092336,
    "type": "s16[2][139]",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148093016,
-   "type": "char[]",
-   "source": "match"
+   "type": "s32[10]",
+   "source": "agent"
+  },
+  {
+   "address": 2148093116,
+   "type": "SubData *[9]",
+   "source": "agent"
   },
   {
    "address": 2148093152,
    "type": "s16[16]",
+   "source": "agent"
+  },
+  {
+   "address": 2148093184,
+   "type": "s32[2]",
+   "source": "agent"
+  },
+  {
+   "address": 2148093192,
+   "type": "s32[3]",
+   "source": "agent"
+  },
+  {
+   "address": 2148093204,
+   "type": "struct EventTimerLabel",
+   "source": "agent"
+  },
+  {
+   "address": 2148093224,
+   "type": "u8[20]",
+   "source": "agent"
+  },
+  {
+   "address": 2148093244,
+   "type": "struct EventTimerLabel",
+   "source": "agent"
+  },
+  {
+   "address": 2148093264,
+   "type": "struct EventTimerLabel",
    "source": "agent"
   },
   {
@@ -52122,18 +52923,33 @@
   },
   {
    "address": 2148093392,
-   "type": "const FloatVector[]",
-   "source": "match"
+   "type": "const FloatVector[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148093464,
+   "type": "s32[6]",
+   "source": "agent"
+  },
+  {
+   "address": 2148093488,
+   "type": "u8[8]",
+   "source": "agent"
+  },
+  {
+   "address": 2148093496,
+   "type": "u8[6][4]",
+   "source": "agent"
   },
   {
    "address": 2148094488,
-   "type": "s32",
-   "source": "match"
+   "type": "u32[50]",
+   "source": "agent"
   },
   {
    "address": 2148094688,
-   "type": "s32",
-   "source": "match"
+   "type": "s32[50]",
+   "source": "agent"
   },
   {
    "address": 2148094888,
@@ -52168,7 +52984,7 @@
   {
    "address": 2148096194,
    "type": "s16",
-   "source": "match"
+   "source": "agent"
   },
   {
    "address": 2148096208,
@@ -52187,18 +53003,18 @@
   },
   {
    "address": 2148096524,
-   "type": "Setting[]",
-   "source": "match"
+   "type": "Setting[6]",
+   "source": "agent"
   },
   {
    "address": 2148096596,
-   "type": "s16[]",
-   "source": "match"
+   "type": "s16[8]",
+   "source": "agent"
   },
   {
    "address": 2148096612,
-   "type": "s16[]",
-   "source": "match"
+   "type": "s16[6]",
+   "source": "agent"
   },
   {
    "address": 2148096624,
@@ -54452,12 +55268,12 @@
   },
   {
    "address": 2148382160,
-   "type": "s32 *",
+   "type": "u8 *",
    "source": "match"
   },
   {
    "address": 2148382164,
-   "type": "PlayerDisplay *",
+   "type": "MenuState *",
    "source": "match"
   },
   {
@@ -55712,8 +56528,8 @@
   },
   {
    "address": 2148934248,
-   "type": "f32[256]",
-   "source": "agent"
+   "type": "f32[]",
+   "source": "match"
   },
   {
    "address": 2148934252,
@@ -55768,7 +56584,7 @@
   {
    "address": 2148935424,
    "type": "f32",
-   "source": "agent"
+   "source": "match"
   },
   {
    "address": 2148935428,
@@ -56666,6 +57482,11 @@
    "source": "match"
   },
   {
+   "address": 2149364784,
+   "type": "u16[11]",
+   "source": "match"
+  },
+  {
    "address": 2149364816,
    "type": "u32",
    "source": "match"
@@ -56963,8 +57784,138 @@
    "polished": true
   },
   {
+   "address": 2148068938,
+   "description": "Read-only ROM u16, value 5 at boot. It is the last-node field (+0x12) of the first record in the gEventTrackNodeSettings table (the 0x14-byte records that start at 0x8008EE38), and the 722 bytes after it are the rest of that table. updateEventTimerCameraFocus also reads it as an upper bound: if the current track node is above it, the record search starts from the first record. The split cut the table here, so its real array form is not yet recovered. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148069700,
+   "description": "Read-only two-entry table of pointers to s16 mode-sequence lists, indexed by eventTimerRouteIndex (0 or 1). Entry 0 points to the list at 0x8008F11C and entry 1 to the list at 0x8008F130, each 10 entries long. func_8001FC68 takes list[owner->sequence] (owner->sequence is s16 at event timer offset 0x134) and compares it with the target's mode (u16 at target+0x16A). When they match, the sequence advances and the paired event code in gEventRouteEventTables fires. Read-only ROM data; never written a",
+   "polished": true
+  },
+  {
+   "address": 2148069732,
+   "description": "Two-entry table of pointers to s8 event-code lists (each 12 bytes), indexed by eventTimerRouteIndex (0 or 1). Entry 0 points to 0x8008F14C and entry 1 to 0x8008F158. Within a list, element i is the event code for step i of the route, paired with eventTimerModeTables. Codes: negative = end of route (sets eventRoundCounter = -1 and switches the update callback to refreshEventTimerCameraView); 0 = advance without copying the target position; positive = copy the target's x/y/z into the camera config",
+   "polished": true
+  },
+  {
+   "address": 2148069740,
+   "description": "Read-only 20-byte ROM record describing the event timer label, passed to loadEventTimerLabel by startEventTimerLabelPhase. Fields as read from the bytes (big-endian): s32 0x10 at +0x00; f32 X = 144.0 at +0x04; f32 Y = 104.0 at +0x08; u16 0 at +0x0C; byte 0x88 at +0x0E; pointer to the label data at +0x10 (0x8008E7BC). The field names beyond the floats and the pointer are inferred, not confirmed. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148069760,
+   "description": "Read-only 20-byte ROM label record for the event timer's target display, passed to loadEventTimerLabel by setupEventTimerTargetSeeded. Layout as read by loadEventTimerLabel: u8 text id at +0x00 (0x10 is offset by gTextLanguage to pick a language string); f32 screen X at +0x04 (280.0 here); f32 screen Y at +0x08 (28.0 here); u16 at +0x0C copied to the timer's +0x80 display field; u8 at +0x0E copied to the timer's +0x82 field (0x01 here); s32 at +0x10 copied to the timer's +0x88 field (0x00800080 ",
+   "polished": true
+  },
+  {
+   "address": 2148069800,
+   "description": "Read-only 20-byte ROM label record for the event timer's gear position panel, passed to loadEventTimerLabel by initEventTimerGearPanel. Same layout as the other timer label records, as read by loadEventTimerLabel: u8 text id at +0x0 (value 0x10 is remapped by adding gTextLanguage, selecting a language-specific string); f32 screen X at +0x4 (277.0 in the boot bytes); f32 screen Y at +0x8 (38.0); u16 at +0xC copied to the timer's +0x80 display field (0x0110 in the boot bytes); u8 at +0xE copied to",
+   "polished": true
+  },
+  {
+   "address": 2148069840,
+   "description": "Table of 10 pointers to ROM text strings (0x800AAA74..0x800AAA98) holding the value labels shown in the event timer settings menu (tickEventTimerSettingsMenu). The displayed label for a row is valueNames[menu[6] + menu[row+1]], so the index is a per-row selection offset plus a base offset. Read-only ROM data, never written at runtime. Note the current candidate types it as a 40-byte s32 array; the real elements are char pointers.",
+   "polished": true
+  },
+  {
+   "address": 2148069880,
+   "description": "Read-only ROM table of five s32 values, each a ROM address (0x800AAA9C, 0x800AAAA0, 0x800AAAA4, 0x800AAAA8, 0x800AAAAC) of a glyph/label resource. Used by tickEventTimerSettingsMenu as the choice labels for the event timer settings menu: entry index = choice number 0..4, passed as the glyph argument to queueGlyphDraw for each choice cell in a row (highlighted with a different style when selected). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148069900,
+   "description": "Four u8 label-row ids (values 0x78, 0x79, 0x7A, 0x7B) for the event timer settings menu. tickEventTimerSettingsMenu indexes it by row (0..3) to pick the label glyph row from gEventTimerLabels for the current gTextLanguage; the fourth entry labels the value line under the last row. Read-only data in the ROM; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148069944,
+   "description": "Read-only 20-byte ROM label record for the event timer's on-screen label, passed to loadEventTimerLabel by setupEventTimerDisplay. loadEventTimerLabel copies it into gEventTimer. Layout: u8 text id at +0x0 (value 0x10; loadEventTimerLabel adds gTextLanguage to it, so it selects a language-specific string); f32 screen X at +0x4 (256.0 in the boot bytes); f32 screen Y at +0x8 (120.0); u16 at +0xC copied to the timer's +0x80 display field (0x2000); u8 at +0xE copied to the timer's +0x82 display fie",
+   "polished": true
+  },
+  {
+   "address": 2148069994,
+   "description": "Read-only table of nine u16 values in ROM, indexed by gRankLookupResult (the rank found by the lookup in setupEventTimerDisplay). setupEventTimerDisplay copies the entry into gEventTimer->option76 to choose an event timer display option. Boot-time values: index 0 = 0x0000, 1 = 0x00B5, 2 = 0x00B6, 3 = 0x00B7, 4 = 0x00B8, 5 to 7 = 0x0000, 8 = 0x00B9. A zero entry means no option is set for that rank. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148070012,
+   "description": "Four u16 screen X coordinates (values 54, 67, 91, 67 in the ROM). Read-only ROM data. setupEventTimerDisplay copies it into xCoords when gEnemyMarkDisabled is false, and pairs each entry with the matching Y entry in the table at 0x8008F284 (eventTimerMarkYCoords) to position four on-screen marks.",
+   "polished": true
+  },
+  {
+   "address": 2148070020,
+   "description": "Read-only ROM table of four s16 screen Y positions (values 63, 44, 52, 19) for the event timer's on-screen display. setupEventTimerDisplay picks one entry by rank index ((gRankLookupResult - 1) & 0xE) >> 1 and copies it to the timer's coord122 (vertical position). Pairs with eventTimerScreenXCoords, which supplies the X position from the same index. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148070028,
+   "description": "20-byte read-only ROM record for the event timer countdown label, same layout as eventTimerLabelTemplate and passed to loadEventTimerLabel from startEventTimerCountdownSetup. Big-endian fields: s32 text id at +0x00 (0x10; gTextLanguage is added to it to pick the language string); f32 x at +0x04 (145.0); f32 y at +0x08 (147.0); u16 flags at +0x0C (0x0801); u8 display state at +0x0E (0x80); s32 at +0x10 (not yet confirmed). The label is placed at a different position from the settings-menu label. ",
+   "polished": true
+  },
+  {
+   "address": 2148070048,
+   "description": "Read-only 20-byte parameter block for the event timer round label, passed by address to loadEventTimerLabel from startEventTimerRoundLabel. Words: [0] = 0x10 (meaning not confirmed); [1] and [2] are f32 values 145.0 and 142.0, likely the label's on-screen X and Y position; [3] = 0x08018000 (meaning not confirmed, possibly an asset address or flag); [4] = 0. Words [1] and [2] are reinterpreted as floats, so treat the array type as a layout approximation. Not written at runtime as far as the data ",
+   "polished": true
+  },
+  {
+   "address": 2148070068,
+   "description": "Read-only 20-byte ROM label record for the event timer's round slide-in label. eventTimerStartRoundSlide passes its address to loadEventTimerLabel. Layout as read from the ROM: u8 text id at +0x0 (value 0x10; loadEventTimerLabel adds gTextLanguage to pick the language-specific string); f32 screen X at +0x4 (145.0); f32 screen Y at +0x8 (143.0); u16 at +0xC (0x0108) copied to the timer's +0x80 display field; u8 at +0xE (0x80) copied to the timer's +0x82 display field; bytes +0xF..+0x13 are zero p",
+   "polished": true
+  },
+  {
+   "address": 2148070088,
+   "description": "20-byte read-only ROM record for the event timer's fade-in label, passed to loadEventTimerLabel from startEventTimerFadeIn. Big-endian fields: s32 text id at +0x00 (0x10; gTextLanguage is added to it); f32 x at +0x04 (144.0); f32 y at +0x08 (139.0); u16 flags at +0x0C (0x0802, differs from the countdown template's 0x0801); u8 display state at +0x0E (0x80); s32 at +0x10 (0, not yet confirmed). Same layout as eventTimerRoundLabelParams (0x8008F2A0), which holds the round label's values. Never writ",
+   "polished": true
+  },
+  {
+   "address": 2148070108,
+   "description": "Read-only 4-byte ROM pair that makes the event timer label blink. Bytes 0 and 1 (boot values 0x81, 0x82) are row indices into gEventTimerLabels, one per blink state. Byte 2 and byte 3 are unused padding (0x00). tickEventTimerLabel copies the pair each frame and picks byte ((frames_left >> 5) & 1), so the label flips between the two rows every 32 frames. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148070112,
+   "description": "20-byte read-only ROM record for the event timer label at the top edge of its layout. eventTimerSetupLayout passes it to loadEventTimerLabel along with a pointer to the event timer target. Same field layout as the other label templates. Big-endian fields: s32 text id at +0x00 (0x10; gTextLanguage is added to it); f32 x at +0x04 (144.0); f32 y at +0x08 (0.0, so it sits at the top edge); u16 flags at +0x0C (0x0100); u8 display state at +0x0E (0x00); s32 at +0x10 (0x00000000 in the first bytes, not",
+   "polished": true
+  },
+  {
+   "address": 2148070132,
+   "description": "Read-only table of nine 32-bit values in ROM, the first four of which are 10000, 20000, 30000, 40000 (0x2710 steps). eventTimerCheckTimeout copies it into a local durationTable when gEventType is 4, then indexes it with a round offset (D_8015FD8C - 9) to get the time limit for the current round. The units are not confirmed (likely game timer ticks or milliseconds). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148070176,
+   "description": "Four-byte read-only ROM pair of label-row ids (bytes 0x84 and 0x83, then two zero padding bytes) for the event timer's blinking label. updateEventLabelBlink uses bytes[(timer >> 5) & 1] as the first index into gEventTimerLabels, so the label alternates between row 0x84 and row 0x83 every 32 frames while the countdown runs. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148071124,
+   "description": "Read-only table of 32-bit words in ROM, indexed by gRankLookupResult (word index = rank). eventTimerSetupCarNavi copies entry gRankLookupResult into gEventTimer+0x120 when eventTimerVariantFlag is not 0x1234. Boot-time words: index 0 = 0x002100A0, index 1 = 0x8008F3A8, index 2 = 0x8008F3E0, index 3 = 0x8008F428. Entries 1 to 3 look like ROM addresses of per-rank data, so this may be a pointer table. The remaining entries (4 to 7) were not read. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148071156,
+   "description": "Read-only table of nine 32-bit ROM pointers (36 bytes, values 0x8008F4E0 through 0x8008F698) into the read-only data area. eventTimerSetupCarNavi indexes it by gRankLookupResult (inferred range 0-8, matching the nine entries) and stores the chosen pointer into gEventTimer+0x120. The pointed-to structures are not decoded yet. The split global D_8008F716 overlaps this table: its first two bytes are the low half of the last pointer, so it is not a separate array at that address. Never written at ru",
+   "polished": true
+  },
+  {
+   "address": 2148071190,
+   "description": "Read-only ROM table of u16 values indexed by gRankLookupResult (rank index times 2 bytes). Used only by eventTimerSetupCarNavi on the normal (non-variant) path: the selected value minus one is stored in the event timer's +0x128 field as the CAR NAVI phase's checkpoint limit (the last checkpoint index). Entries used in practice are index 1..7 (values 0x0E, 0x12, 0x0D, 0x12, 0x0E, 0x13, 0x0F); index 0 holds 0xF698, which looks like bleed from the neighboring table, not a valid rank. The variant pa",
+   "polished": true
+  },
+  {
+   "address": 2148071206,
+   "description": "Read-only table of u16 ids in ROM, indexed by gRankLookupResult (index = rank, element size 2). eventTimerSetupCarNavi stores the entry minus 1 into gEventTimer+0x128 when the car navi setup runs. Boot-time values for indices 0 to 7 are 0x10, 0x10, 0x17, 0x11, 0x17, 0x0E, 0x13, 0x0F. The last (ninth) entry was not read. These values are probably per-rank sprite or text ids, but the exact meaning is not confirmed. Never written at runtime.",
+   "polished": true
+  },
+  {
    "address": 2148071264,
    "description": "Four-entry table of pointers to background image structs used by the event/results screens. Index is (gRankLookupResult - 1) >> 1, so two adjacent rank results share one background. initEventBackground copies the chosen pointer into gEventTimer->image; setupEventDemoBackground stores the same entry at gEventTimer+0x88. Entries are RAM pointers set up at load time; a null entry means no background for that rank. Read-only at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148079872,
+   "description": "Read-only ROM table of track descriptors indexed by gRankLookupResult. Entry 0 is all zeros; rank 1 starts at +0x14. Each 20-byte TrackEntry holds: nodes pointer at +0x00 (TrackNode array for the track's matrices); res pointer at +0x04 (two-word resource list of ROM address and size, passed to dmaRomChunk); bufSize at +0x08 (per-buffer size, multiplied by 8 when track buffers are allocated); dataBase at +0x0C (base offset for track data); count at +0x10 (u16 number of track segments). loadTrackS",
    "polished": true
   },
   {
@@ -56983,8 +57934,163 @@
    "polished": true
   },
   {
+   "address": 2148080168,
+   "description": "Read-only table of eight f32 multipliers, decreasing from 1.015 through 1.0 to 0.968 (values 1.015, 1.012, 1.0, 0.998, 0.99, 0.986, 0.97, 0.968). initTimerPathEntry starts from a unity factor, multiplies it by eventPathFactorTable[temp], and stores the result in entry->factor. What temp represents has not been confirmed, so the index meaning is unknown. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148080200,
+   "description": "Read-only ROM table of three f32 values indexed by gEventDifficulty (byte offset = difficulty * 4): 0.92, 0.97, 1.02. selectEventTrackPath copies the selected entry into eventTrackScaleA when a track is chosen. Scale factor for the event track (its first of two per-difficulty scales; the companion table is at 0x80091A54 and feeds eventTrackScaleB). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148080212,
+   "description": "Read-only table of three f32 scale factors in ROM (boot values 1.25, 1.0, 0.875). selectEventTrackPath reads it at a byte offset (scaleOffset, 4 bytes per entry) and stores the result in eventTrackScaleB. It is the second of two parallel scale tables; the first, D_80091A48, is read with the same offset into eventTrackScaleA. Never written at runtime.",
+   "polished": true
+  },
+  {
    "address": 2148080224,
    "description": "Read-only table of 15 f32 scale factors (starts 1.0, 0.99, 0.945, 0.9, ...) indexed by the event phase or race stage. Path and motion setup multiply a base value by the entry for the current gEventPhase or gRaceStage row, so later phases run at a lower scale. Constant data in ROM; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148080284,
+   "description": "Read-only f32 scale factor in ROM, about 0.8862 (bytes 3F 62 19 65). initTimerPathEntry multiplies its running factor by this value in the non-default branch, and sets the entry's byte at +0x5 to 1 to flag that case. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148080288,
+   "description": "Read-only table of four pointers to per-track object tables (TrackObjects), indexed by trackIndex >> 1, so each entry serves a pair of tracks. Boot-time entries are 0x801DD750, 0x801DD6A0, NULL, and 0x801DD6E0. loadEventTrackSettings copies the selected pointer into eventTrackObjects when a track is chosen. A NULL entry means that track pair has no object table. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148080304,
+   "description": "Read-only TrackScales table of eight f32 values (values[trackIndex]): 0.84, 0.86, 0.9, 0.82, 0.8, 0.8, 0.82, 0.82. loadEventTrackSettings copies values[trackIndex] into gEventTrackScaleBase when a track is selected. The scale base is taken from this table, while the matched source notes that a later pair is used at lap count 24. Read-only data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148080400,
+   "description": "Read-only ROM table of f32 speed multipliers indexed by race rank minus one (gRankLookupResult - 1). Ranks 1 to 4 hold 0.70, 0.83, 0.74 and 0.96; entries 4 to 7 were not inspected. updateEventCarMotion uses it only when gEventLapCount == 0x18 (the final lap of the event): factor = table[rank-1] * car->cnt * eventTrackScaleB, which then picks a value from eventPhaseScaleTable's row via sp38 and scales the car's position. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148080432,
+   "description": "Read-only table of 32 f32 multipliers (128 bytes) that shapes event car motion. Values begin 1.0, 1.04, 1.02, 1.0, 0.97, 0.94, 0.9, 0.88, then go lower (about 0.8 in the middle) and back up toward 1.0 at the end. updateEventCarMotion reads it through a table cast alongside D_80091B10. Exactly which index it uses (likely a per-car counter) is not confirmed. Read-only data, never written at runtime. The recorded type s32 was wrong for the 128-byte size.",
+   "polished": true
+  },
+  {
+   "address": 2148080560,
+   "description": "Table of 6 event-timer collision shapes, 12 bytes (3 floats) each, indexed by shape index (gEventTimerShapeIndex[timer->0x74] * 3 floats). Per entry: [0] = circle radius, [1] = forward extent from the timer's center along its heading (front probe point), [2] = rear extent (back probe point). Read by resolveEventTimerOverlaps to push apart overlapping event timers on the track. Constant data; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148080632,
+   "description": "Read-only ROM table of three u32 base delays, indexed by gEventDifficulty (0 to 2): 160000, 140000, 129000 (the 4th word at +0xC is zero padding). eventTimerPlaceObject uses the selected value as the path object's delay (stored in its +0x14 field) and adds a random 0 to 75000 in steps of 5000 (random & 0xF times 5000). Time unit not confirmed; likely the same timer units used elsewhere in the event code. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148080744,
+   "description": "Four-entry pointer table (16 bytes) to starting-grid rows for the normal grid layout. Each row points to an array of 24-byte SpawnPoint records (f64 x, f64 y, f32 z, 4 bytes pad). func_8002C7B4 picks the row as ((rank-1) & ~1) / 2, so two cars share a row, and copies x/y/z from the chosen SpawnPoint into the car state at gEventTimer. Selected when gEventType is 2, 3 or 8 and eventTimerVariantFlag != 0x1234 (also used for gEventType 1 with subtype 1, 2 or 4). Read-only at runtime; set up in the d",
+   "polished": true
+  },
+  {
+   "address": 2148080856,
+   "description": "Table of 4 pointers to event spawn-point rows (grid start positions), selected by rank pair ((rank-1)&~1)/2 in func_8002C7B4. Used only for event types 2, 3 and 8 when eventTimerVariantFlag == 0x1234 (the alternate layout; the default layout is D_80091C68). Each SpawnPoint is 24 bytes: f64 x, f64 y, f32 z, plus 4 bytes padding. Constant data; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148081064,
+   "description": "Read-only ROM table of four pointers (to 0x80091D18, 0x80091D48, 0x80091CE8, 0x80091D78), each to a spawn-point row array in ROM. func_8002C7B4 uses this table when gEventType is 4, 5, 9 or 10. It picks a row with ((gRankLookupResult - 1) & 0xFFFE) >> 1 (one row per pair of ranks) and then an entry within the row. Each spawn point is 24 bytes: f64 x, f64 y, f32 z, plus padding; the function copies it into the event timer's position fields. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148082424,
+   "description": "Two-entry pointer table (8 bytes) to alternate starting-grid rows, used only for gEventType 1 with gEventSubtype 3. Each pointer leads to an array of 24-byte SpawnPoint records (f64 x, f64 y, f32 z, pad). func_8002C7B4 selects the row with ((rank-1) & ~1) / 2 and offsets the record index by 6 or 7 (from gEventSlotVariant[0] & 1). Set up in data; not written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148082432,
+   "description": "Read-only table of 0/1 event option flags, 208 bytes, consulted by initTimerPathEntry only when gEventLapCount == 24. Index = gEventDifficulty*64 + gRankLookupResult*8 + random (0..7); the byte is copied into the timer path entry's option field. Roughly 64 bytes per difficulty band, 8 bytes per rank, one byte per random roll. Caveat: the first 8 bytes (0x80092300-0x80092307) are two pointer words (0x80091DB8, 0x800921A8), not flags, so either this symbol's start is off by 8 bytes or those pointe",
+   "polished": true
+  },
+  {
+   "address": 2148082640,
+   "description": "Constant homogeneous origin point (x=0, y=0, z=0, w=1) used as a template by angleToForwardOffset. The function copies it, sets z to the forward distance, and multiplies it by a yaw rotation matrix to get the X/Z offset for a heading angle. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148082800,
+   "description": "Table of 40 f32 curve scale factors (160 bytes), one sample every 10 input units; the first entries are 1.0. scaleByCurveTable computes segment = (s32)(value / 10); for segment < 40 it linearly interpolates between entry[segment] and entry[segment+1] (via lerpPeriodic) and multiplies the caller's scale by the result. Inputs at or past 400 use the single float gCurveFactorTail (0x80092510) instead. Constant data; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148082960,
+   "description": "Constant f32 1.0 used as the curve multiplier in scaleByCurveTable once the input value reaches 400 (segment index 40 or more, past the end of the D_80092470 curve table). Read-only; it makes the scale pass through unchanged beyond the curve's end. The 4 bytes after it (0x80092514) are another 1.0f, which may be an unused duplicate.",
+   "polished": true
+  },
+  {
+   "address": 2148082968,
+   "description": "5x3 table of f32 blend factors in the 0.0 to 1.0 range (e.g. 0.5, 0.52, 0.49), indexed [row][column]. blendWeight reads it: side 0 multiplies a weight by the factor, side 1 multiplies by (1 - factor). Constant data in ROM; never written at runtime. The 60 bytes directly after it at 0x80092554 (D_80092554, same f32[5][3] shape) is a second, separate blend table that is not yet named.",
+   "polished": true
+  },
+  {
+   "address": 2148083028,
+   "description": "5x3 table of f32 gains (60 bytes) indexed by [row][column], with values near 0.85 to 0.92. blendWeight returns gBlendGainTable[row][column] * scale for the plain case. For side 0 it additionally multiplies by the matching blend factor from the neighbouring table at 0x80092518 (f32[5][3]); for side 1 it multiplies by that factor's complement; other sides use the gain alone. Constant data; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148083088,
+   "description": "Read-only f64 table of 6 per-class deceleration multipliers, roughly 2.03, 2.26, 2.43, 2.55, 2.72, then 0.0 (unused slot). Indexed by a u16 read from offset 0x4 of the object that the object at arg0 points to (a class/type ID). In func_800305D4 it scales the f64 at arg0+0x188 to get a per-frame decay amount applied while the motion speed is zero and the input is active. Never written at runtime. Values are estimated by hand from the raw doubles, so verify them if exact numbers matter.",
+   "polished": true
+  },
+  {
+   "address": 2148083264,
+   "description": "Scratch 4x4 f64 rotation matrix (128 bytes, row-major, at 0x80092640) that holds the Y-axis rotation built by buildYawMatrix on each call. [0][0] and [2][2] are cos(angle), [0][2] is -sin(angle), [2][0] is sin(angle), [1][1] and [3][3] are 1.0, the rest are 0. Written at runtime each call and copied out to the caller's destination. The neighboring split pieces D_80092650 and D_80092680 are parts of this same matrix; the 12-byte piece at 0x80092644 is also inside it.",
+   "polished": true
+  },
+  {
+   "address": 2148083280,
+   "description": "f64 scratch slot holding -sin(yaw) for the current yaw rotation, written by buildYawMatrix each time it runs. It sits in the same 4x4 rotation scratch area as the cos (0x80092640) and sin (0x80092680) slots. buildYawMatrix copies this block into the caller's destination matrix. Overwritten on every call; the value is only meaningful right after a buildYawMatrix call.",
+   "polished": true
+  },
+  {
+   "address": 2148083392,
+   "description": "Cosine of the most recent angle passed to buildRotationMatrix, stored as f64. Written by buildRotationMatrix on every call (runtime only, not ROM data). Companion of gLastRotSin at 0x800926C8, which holds the sine of the same angle. Its 4-byte piece D_800926C4 is the low half of this same f64 or part of a neighboring value, not a separate global.",
+   "polished": true
+  },
+  {
+   "address": 2148083400,
+   "description": "The sin(angle) element of a 2D rotation written by buildRotationMatrix into the 4x4 f64 scratch matrix at 0x800926C0 (row stride 0x20). Element [0][1] of that matrix: [0][0] and [1][1] (0x800926C0 and 0x800926E8) are cos(angle), [1][0] (0x800926E0) is -sin(angle). The matrix is copied out to the scratch and output buffers after each build. Written at runtime each call; never constant.",
+   "polished": true
+  },
+  {
+   "address": 2148083424,
+   "description": "f64 scratch slot holding -sin(angle) for the rotation matrix built by buildRotationMatrix, the sibling of the yaw matrix scratch at 0x80092650. buildRotationMatrix writes it on every call, alongside sin(angle) at 0x800926C8 and cos(angle) at offset 0x28 into the 0x800926C0 block. The recorded region is 224 bytes, so this name covers only the slot the matched code touches; the rest of the block is unused by these functions. Overwritten on every call; zero in the ROM image.",
+   "polished": true
+  },
+  {
+   "address": 2148084576,
+   "description": "Read-only array of 8 track tables, one per track index (TrackProgress.track). Each 8-byte TrackTable holds a pointer to an array of TrackRecord {u16 marker, u16 threshold, u16 probability} and a u16 count (14 to 24 records per track, from the bytes). updateTrackProgress selects a track with progress->track, then a record with progress->entry: when the record's marker equals the event timer's marker, and position >= threshold, a random roll (0..99) below probability (percent) sets the 0x08000000 ",
+   "polished": true
+  },
+  {
+   "address": 2148084640,
+   "description": "Steering smoothing table of 8 f32 values in ROM: 0.4, 0.5, 0.6, 0.8, 1.0, then zeros (entries 5\u20137 are unused by readPadIntoInput as far as seen). readPadIntoInput picks one entry by steerIndex and moves the smoothed steering angle that fraction of the way toward the new stick target each frame (fraction 1.0 = snap instantly). Constant data, never written at runtime. Index meaning (speed class or similar) is set by the caller and not confirmed yet.",
+   "polished": true
+  },
+  {
+   "address": 2148084992,
+   "description": "Table of five Vec3 world positions (60 bytes; x, y, z as f32 each). updateEventLightGroup copies entry 0 (x, y, z) into the event light group's stored position via storeEventPosition when a request bit is set and eventFlags bit 0x8000 is clear. Entries 1 to 4 are not read by the matched code in this function. Constant data; not written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148085052,
+   "description": "Table of 6 Vec3 positions (f32 x, y, z; 12 bytes each, 72 bytes total) for event light groups in state 1. updateEventLightGroup copies entry [lightGroup->unk2D0] into the group's target position with storeEventPosition, then sets the group's state to 4. Constant data in ROM; never written at runtime. Its neighbor D_80092D84 is a separate Vec3 table (random blink positions, indexed 0..7), and gEventLightPositions holds the per-state positions.",
+   "polished": true
+  },
+  {
+   "address": 2148085124,
+   "description": "Table of nine Vec3 world positions (108 bytes; f32 x, y, z), indexed by an event state number 0 to 8. updateEventLightGroup, when eventFlags bit 0x1000 is set and bit 0x8000 is clear, copies entry [state] into the event light group's stored position via storeEventPosition and clears lightGroup->unk2B8. Constant data; not written at runtime. Sits directly after gEventLightPositions at 0x80092D00.",
    "polished": true
   },
   {
@@ -56993,8 +58099,163 @@
    "polished": true
   },
   {
+   "address": 2148086152,
+   "description": "Response-curve lookup table of 41 f32 values in ROM, starting at 0.0 and rising steeply (about 27.9 at index 1, 43.7 at index 7, about 528 at index 40). Indexed by |input| * 0.1 (so one entry per 0.1 unit of input), with linear interpolation between entries, via lookupSignedCurve. The sign of the input is applied afterward. Constant data, never written at runtime. The last entry (index 40, at 0x80093228) is also the value returned for any larger input. Its input and output units are not confirme",
+   "polished": true
+  },
+  {
+   "address": 2148086312,
+   "description": "Constant f32 (raw 0x440B1B73, about 557) returned by lookupSignedCurve when |input| * 0.1 reaches 41 or more, i.e. the value past the end of the D_80093188 curve table. The sign of the input is applied afterwards, so the result is \u00b1557 at the far end of the curve. Read-only. Units are not known yet (probably the same game units as the curve's output).",
+   "polished": true
+  },
+  {
+   "address": 2148086320,
+   "description": "16-entry byte flag table (values 0 or 1). Entries 6 to 9 are 1 and the rest are 0 in the ROM image. initTimerCarFromTarget looks up the entry at index = the s16 field at offset 0x74 of eventTimerTarget; when it is nonzero, it zeroes the f64 at offset 0x40 of gEventTimer. Constant data; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148086336,
+   "description": "Lookup of 16 u32 status-bit patterns, one per 4-bit wheel-contact mask (wheelMask 0\u201315). Entry n is n * 0x100 (bits 8\u201311 for each wheel), except entries 0, 5, 10 and 15 are 0 (no bits set). setWheelMaskFlagsIfFast ORs the entry into the event timer status word at +0x174 when the car's absolute speed is at least 30. Constant data, never written at runtime. Which wheel each bit stands for is not yet confirmed.",
+   "polished": true
+  },
+  {
+   "address": 2148086400,
+   "description": "Sixteen rows of four f32 per-output scale factors (256 bytes). updateWobbleOutputs picks row [index] (s16, 0 to 15), and when the owner's value magnitude is above 80.0 it writes row.a/b/c/d times a sine wobble to the four dest outputs. The wobble amplitude is capped at 30 and tripled before use. Constant data; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148086656,
+   "description": "Read-only table of 6 flat quadrilateral models, 48 bytes each (4 corners of x,y,z f32 in local model space, game units). Each quad is picked by the object's meshIndex. In updateObjectQuad the corners are rotated by the event timer's yaw around the Y axis, then offset by the event timer's world x,y,z to fill in the object's world-space vertices (mode 1 also sets visible=1; other modes clear it). The data looks like panels with corners near y = 30.8 and x about \u00b152.2. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148086944,
+   "description": "Table of 10 constant f32 start coordinates (values 2.4 stepping down by 0.05 to 1.95). resetPositionState copies one entry into both state->x and state->y as the starting position: mode 0 indexes entries 0-4 via input->tableIndex, mode 1 indexes from entry 5 (tableIndex + 5). Read-only; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148087056,
+   "description": "Per-car-class table of f32 rows, three floats each, in ROM (rows: [1, 180, 180], [1, 200, 200], [1, 220, 220], [1, 240, 240], then a partial row starting [1, 60]). carUpdateSpeedInputs reads column 0 (the speed scale, always 1.0 in the rows shown) for spec class 0 when the race stage is 3 or later. Columns 1 and 2 are not used by that function and their meaning is not confirmed. Constant data, never written at runtime. Its partner for spec class 1 is D_8009354C (+0x3C).",
+   "polished": true
+  },
+  {
+   "address": 2148087116,
+   "description": "Per-car-class table of f32 rows in ROM, three floats each, read by carUpdateSpeedInputs for cars whose spec flag f14 is 1 while the race stage is below 3. Rows: [0.375, 70, 180], [0.389, 80, 200], [0.4, 90, 220], [0.408, 100, 240], then a partial row starting at 0.417. Column 0 is the speed scale used by that function; columns 1 and 2 are not read there and their meaning is unknown. This is the earlier-stage counterpart of gClassSpeedScaleTableA (at 0x80093510, used at race stage 3 or later). Co",
+   "polished": true
+  },
+  {
+   "address": 2148087168,
+   "description": "Wheel grip multipliers for surface type 4, three f32 values in ROM: [0.7, 1.7, 1.3]. getWheelSurfaceValue returns element [index] of this row when a wheel's surface type is 4; carUpdateSpeedInputs passes index 2, so the value used there is 1.3. The other surface-type rows sit right after it, at 0x8009358C (type 2), 0x80093598 (type 1), 0x800935A4 (type 5), and 0x800935B0 (default and type 0, all 1.0). Constant data, never written at runtime. Whether these are grip or drag and the index meaning a",
+   "polished": true
+  },
+  {
+   "address": 2148087180,
+   "description": "Three constant f32 per-wheel values (0.7, 1.8, 1.5) used by getWheelSurfaceValue when surfaceType is 2; index selects the entry. Unknown exact meaning (grip or drag multiplier per surface); read-only, never written at runtime. Sibling tables for other surface types sit at D_80093580, D_80093598, D_800935A4, D_800935B0; the default (unknown type) uses D_800935B0.",
+   "polished": true
+  },
+  {
+   "address": 2148087192,
+   "description": "Read-only f32[3] of wheel surface multipliers for surface type 1, read by getWheelSurfaceValue(surfaceType 1, index 0..2). Values are 0.85, 1.2, 1.05. Sibling of gWheelSurfaceValues_Type2 and gSurfaceGripSurf4; the index is the per-wheel or per-axis slot (the calling code reads it as grip or drag). Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148087204,
+   "description": "Three f32 wheel multipliers for surface type 5, read by getWheelSurfaceValue(surfaceType=5, index 0..2). ROM values are [0.85, 1.2, 1.05]. Same kind of table as gSurfaceGripSurf4 (surface 4), so most likely grip multipliers, though the lookup function is also described as covering drag. Constant data; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148087216,
+   "description": "Three constant f32 per-wheel multipliers, all 1.0. getWheelSurfaceValue returns from this table for surface type 0 and for any unrecognized surface type (the default case), so it is the neutral/no-modifier value. Read-only, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148087228,
+   "description": "Four s32 per-wheel status-bit masks in ROM, one per wheel index 0\u20133. Entry w is (1 << w) | (1 << (20 + w)): entry 0 = 0x00100001, entry 1 = 0x00200002, entry 2 = 0x00400004, entry 3 = 0x00800008. markWheelSurface ORs entry [wheel] into the event timer status word at +0x174 for the wheel's surface case, and also sets bit 0x10000 in the word at +0x170. Constant data, never written at runtime. The exact meaning of the low and high bit pairs is not confirmed. The table at 0x800935CC is a separate gl",
+   "polished": true
+  },
+  {
+   "address": 2148087244,
+   "description": "Sixteen constant s32 bit masks following the repeating pattern 1, 2, 4, 8 (entry = 1 << (wheel & 3)). markWheelSurface ORs entry [wheel] into the flags word at gEventTimer+0x174 when surfaceType is 2, and sets bit 0x10000 at gEventTimer+0x170. Each wheel gets its own surface-contact bit. Read-only, never written at runtime. Parallel table for surface type 4 is D_800935BC.",
+   "polished": true
+  },
+  {
+   "address": 2148087308,
+   "description": "Read-only zeroed template for CategoryCounts (u16 values[5], 10 bytes plus padding). updateSceneGroupCategories copies it to a local on each call and then tallies the four scene group entries into the five buckets: wheel surface 4, 2, 1, 5, and default. The bucket with the highest count (low 3 bits) is then ORed into the event timer's flags, unless all four entries are in the default bucket. Never written at runtime; the copy is the only use.",
+   "polished": true
+  },
+  {
+   "address": 2148087320,
+   "description": "Vec4d (4 x f64, 32 bytes) of all zeros in ROM. Only read by updateChassisTilt, which copies it into a local `a` and then overwrites all four elements from the suspension node positions before any use. It has no effective runtime meaning; it exists so the compiler emits the same local-copy code the original did. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148087352,
+   "description": "Read-only zero-filled Vec4d (f64 v[4], 32 bytes) used as the initial value of the local 'b' in updateChassisTilt. All four components are overwritten before use, so the zeros have no effect; this is a copy-initializer, not state. Never written at runtime. Its sibling gChassisTiltZeroA (at 0x80093618) is the same kind of zero template for local 'a'. The 8 bytes after it are zero too.",
+   "polished": true
+  },
+  {
    "address": 2148087392,
    "description": "Table of ConfigRow records (288 bytes total) for the event timer's per-surface settings. The row is chosen by the surface class: gMotionSurfaceClass[gEventTimer->f74] gives the index into this table. initDemoCarTimerScene and initEventTimerRaceGroup use the chosen row as the scene config. Fixed data, read only; the individual ConfigRow fields are not documented here.",
+   "polished": true
+  },
+  {
+   "address": 2148087712,
+   "description": "20-byte constant initial record for the event-timer fade label, passed by address to setEventTimerLabelFields with label id 0x103 and delay 0 in startEventTimerFadeLabel. Observed ROM layout (fields not yet confirmed by name): offset 0 s32 0x10 (flags/type), offset 4 f32 100.0, offset 8 f32 141.0 (likely screen position), offset 12 s32 0, offset 14 s16 8, offset 16 s32 0. Read-only template; setEventTimerLabelFields may copy or modify it at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148087732,
+   "description": "20-byte timer label entry used by armEventTimerFadeUpdate, passed to loadEventTimerLabel, which copies it into the gEventTimer state. Layout: +0x00 u8 text id (0x10 is remapped by gTextLanguage), +0x04 f32 screen X (132.0), +0x08 f32 screen Y (140.0), +0x0C u16 attribute (0), +0x0E u8 (8), +0x10 s32 (0). Read-only constant data; nothing writes it at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148087772,
+   "description": "20-byte on-screen record for the event timer label, the second of a run of 20-byte label records (its neighbour at 0x800937C8 is eventTimerLabelFadeData). ROM layout, as far as known: word 0 = 0x10, f32 x = 132.0 and f32 y = 104.0 (screen position), word 12 = 0x800 (flags), word 16 = 0. armEventTimerLabelFade passes its address to setEventTimerLabelFields with value 0xE0 and state 1 to arm the fade; the record's fields change at runtime. Exact meaning of each field is inferred from values, not c",
+   "polished": true
+  },
+  {
+   "address": 2148087792,
+   "description": "Read-only 20-byte event timer label entry, the second variant of eventTimerLabelFadeData (same layout, y differs). Fields as read by loadEventTimerLabel: +0x00 u8 text id (0x10 gets remapped by gTextLanguage), +0x04 f32 x = 100.0, +0x08 f32 y = 69.0 (sibling uses 105.0), +0x0C u16 flags (0), +0x0E u8 display state (8), +0x10 s32 value (0). armEventTimerLabelFadeUpdate passes it to setEventTimerLabelFields with label index 2 and delay 0xE4, then installs the fade-update callback. Never written at",
+   "polished": true
+  },
+  {
+   "address": 2148087812,
+   "description": "28-byte constant initial record for the delayed event-timer fade label, passed to setEventTimerLabelFields with label entry 0xE1 and delay 2 in armEventTimerDelayedFadeUpdate. Same leading layout as gEventTimerFadeLabelInit: s32 0x10 at offset 0, f32 132.0 at offset 4, f32 68.0 at offset 8 (likely screen position), s32 0 at 12, s16 8 at 14, then zero padding to 28 bytes. Read-only template; setEventTimerLabelFields may copy or modify it at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148090240,
+   "description": "Per-language text table for the first event-menu label, drawn at screen position (0x38, 0xCC) by updateEventMenuSelection when the menu display flag is > 0. Indexed by gTextLanguage (0..2 in this 24-byte table); each entry is 8 bytes, with a const char* string pointer in its first word and 4 bytes padding. The strings live in ROM text data and are not reproduced here. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148090264,
+   "description": "Per-language table (3 entries, indexed by gTextLanguage) of text pointers for the event menu's second line, drawn at (0x58, 0xD6) while the menu display flag is set. Entry 0 is \"PRESS \"A\" BUTTON TO DELETE\" (English); entry 1 is \"PRESSER A POUR EFFACER\" (French). Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148090288,
+   "description": "Read-only per-language table of 3 MenuTextEntry records, 8 bytes each (a pointer to the text or draw data, plus 4 bytes of zero padding). Indexed by gTextLanguage * 8. eventTimerMenuTick draws the entry as the first event menu label at (0x58, 0xCC), highlighted when hudOptionFlags bit 2 is clear. Entries point to D_800ACAD0, D_800ACAEC and D_800ACB04 in ROM. Never written at runtime. Sibling tables D_80094180 and D_80094198 use the same layout.",
+   "polished": true
+  },
+  {
+   "address": 2148092304,
+   "description": "Four f64 coordinate offsets indexed by a 2-bit wrap field (VertRef xwrap/zwrap) in collision polygon vertex references. Values are {0.0, +32760.0, -32760.0, 0.0}: index 1 adds +32760 and index 2 subtracts 32760 to a vertex's X or Z, so polygons that cross the track's wrap seam are tested in unwrapped space. Constant data, read by probeTrackPoly.",
+   "polished": true
+  },
+  {
+   "address": 2148092336,
+   "description": "Search-order table of signed track-section offsets, 2 rows x 139 entries. updateTrackProbes walks row probe.dir (0 or 1) from the probe's current section, trying nextSec = secIdx + offset (wrapped modulo the section count) until the probe lies inside that section. Row 0 starts 0, +1, +2, ... (runs of positive steps, with interleaved negative runs of later values); row 1 uses the same kind of order, biased the other way. The probe's dir flag is set to 0 after a forward step and 1 after a backward",
+   "polished": true
+  },
+  {
+   "address": 2148093016,
+   "description": "Table of 5 track table entries, each 8 bytes: an s32 flag (value 1 in all five ROM entries) followed by a pointer to a 24-byte record (targets 0x80094BE0, 0x80094BF8, 0x80094C10, 0x80094C28, 0x80094C40). Entries are 1-based: getTrackTableEntry(index) reads gTrackProbeSlotEntry[index] and returns this table's entry (value-1)*8 from the base, or NULL if the stored value is 0. Read-only constant data.",
+   "polished": true
+  },
+  {
+   "address": 2148093116,
+   "description": "Table of nine 4-byte pointers, one per race rank (gRankLookupResult), each pointing at a SubData block (count, unk04 track pointer, and an array of SubItem records). func_8003F110 loads D_80094CBC[gRankLookupResult] into arg0->sub. Entries 0-4 and 7-8 hold ROM pointers; entries 5 and 6 are null. Constant data; never written at runtime. Entry count (9) is inferred from the 36-byte size and the neighbouring table at 0x80094CE0, not confirmed.",
    "polished": true
   },
   {
@@ -57003,8 +58264,88 @@
    "polished": true
   },
   {
+   "address": 2148093184,
+   "description": "Table of timer label indices (stored as 32-bit words, only the low 16 bits are used), indexed by eventTimerRouteIndex. Read by tickEventTimerDelay when the delay countdown ends; the value is written to the event timer's label-index field (+0x76). Both entries in the ROM are 0xD7. Constant data, never written at runtime. The table length is inferred from the 8-byte span before the next global; the index bound was not checked.",
+   "polished": true
+  },
+  {
+   "address": 2148093192,
+   "description": "Three constant s32 event-timer label IDs, 0xD4, 0xD5 and 0xD6 in ROM. startEventTimerEntryLabel picks one by gEventRoundRankIndex (0..2), stores it as an s16 at gEventTimer+0x76, and sets bit 0x80 at gEventTimer+0x118 to show the round/rank entry label. Read-only; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148093204,
+   "description": "20-byte timer label entry, same layout as eventTimerFadeLabelEntry. Passed to loadEventTimerLabel by tickEventTimerDelay when the event timer's delay countdown reaches zero. Fields: +0x00 u8 text id (0x10, remapped by gTextLanguage), +0x04 f32 screen X (144.0), +0x08 f32 screen Y (104.0), +0x0C u16 attribute (0), +0x0E u8 (0x80), +0x10 s32 (0). Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148093224,
+   "description": "20-byte constant initial record for the event timer label that slides in, passed to loadEventTimerLabel by beginEventTimerSlideIn. Same layout as the other event timer label records (gEventTimerFadeLabelInit): s32 0x10 at offset 0, f32 144.0 at offset 4, f32 50.0 at offset 8 (likely slide-in target position), s32 0 at 12, s16 0x80 at 14 (likely flags or size). Read-only template; the game clears the label alpha at gEventTimer+0x84 at the start of the slide.",
+   "polished": true
+  },
+  {
+   "address": 2148093244,
+   "description": "Read-only 20-byte ROM record (struct EventTimerLabel) for the event timer's entry label. showEventTimerEntryLabel passes its address to loadEventTimerLabel. Fields: text id at offset 0 (0x10 is remapped by gTextLanguage), screen X as f32 at offset 4 (144.0), screen Y as f32 at offset 8 (130.0), a flags halfword, a byte at 0x0E (0x80), and an s32 at 0x10. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148093264,
+   "description": "Label record for the event timer's entry label, the one passed to loadEventTimerLabel by startEventTimerEntryLabel. Same 20-byte layout as the other event-timer label records: word 0 = 0x10, f32 x = 144.0 and f32 y = 130.0 (screen position), word 12 = 0x00018000 (flags), and the rest zero. The record is 32 bytes in ROM, but the last 12 bytes are zero and not part of the label. startEventTimerEntryLabel clears its alpha at gEventTimer+0x84 and sets gEventTimer+0x118 bit 0x80 to show the label. Co",
+   "polished": true
+  },
+  {
+   "address": 2148093392,
+   "description": "Six constant FloatVector offsets (x, y, z) used when an event-timer object falls. Each is (0.0, -1.4, z) with z between about -120 and -133, so every offset is a small downward drop in Y with a Z spread. eventTimerStartFall points the child's table at this array and loadSignedTableVector picks one entry using the child's VectorSelector (index plus negate flags). Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148093464,
+   "description": "Six 32-bit words, one per motion surface class, indexed by gMotionSurfaceClass[...] in func_8003FC80, which then stores its address in the event timer state at +0x40. Each word packs small byte codes (for example 0x05, 0x06, 0x07, 0x02, 0x03, 0x00, 0x01, 0x04 in the low bytes), with 0x80 used as a filler or 'none' byte. The meaning of the codes is not confirmed; they may be effect, sound or animation IDs. Constant ROM data; never written at runtime. Its sibling tables are D_80094E30 (u8 per clas",
+   "polished": true
+  },
+  {
+   "address": 2148093488,
+   "description": "Byte lookup table, indexed by a motion surface class value (0-5, from gMotionSurfaceClass). The ROM holds the identity map 0,1,2,3,4,5 (last two bytes are padding). func_8003FC80 stores its address plus the class index into the event timer's state at +0x44, so the class selects a sub-entry. Constant data, never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148093496,
+   "description": "Six 4-byte records, one per motion surface class, indexed the same way as gSurfaceClassPackedA by func_8003FC80, which stores its address in the event timer state at +0x48. Each record is [n, 0x40+n, 0x40+n, n] for class n = 0..5 in the ROM. The bytes look like paired codes (a value and its 0x40-offset twin), but their meaning is not confirmed. Constant ROM data; never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148094488,
+   "description": "Constant table of 50 big-endian 32-bit pointers (200 bytes total) to 20-byte audio records that start at D_80094E50 and are spaced 0x14 apart. Its address is passed to the audio driver as initParams[9] in initAudioSystem, so the driver walks these records at startup to set up audio. Never written at runtime. The table is read-only; the meaning of the records themselves is not yet determined.",
+   "polished": true
+  },
+  {
+   "address": 2148094688,
+   "description": "Constant table of 50 big-endian s32 values (200 bytes), passed to the audio driver as initParams[10] in initAudioSystem with size 0x100 in initParams[11]. Entry 0 is 0 and entries 1 to 49 are 100 (0x64), which looks like a per-slot default level where 100 is full scale. Written only as static initial data and never changed at runtime. The per-slot meaning is inferred from the call site and not yet verified.",
+   "polished": true
+  },
+  {
    "address": 2148094888,
    "description": "The 80-byte (0x50) block that starts the music track range; its end is the next global at D_800953F8 (exactly 0x50 bytes later). Code passes the two addresses to setMusicTrackRange(start, end) when initializing audio, starting event music, and stopping event music, so this block is the music track data the sound driver reads. The bytes are small varying values (0xE1, 0xEC, 0xEB...), like a table of per-voice levels or sequence data. Constant ROM-style data as far as is known; the exact contents ",
+   "polished": true
+  },
+  {
+   "address": 2148096194,
+   "description": "Signed 16-bit slot index, in 4-byte units, into gAssetRamBuf where eventTimerLoadAssetSet places the extra block for asset set 4 (copied from D_00B3B3F0 to D_00B3CFC0). The ROM value is 0, so the block goes at the start of the buffer unless something overwrites it. Whether any code writes it at runtime was not checked (no watch_in_emulator run).",
+   "polished": true
+  },
+  {
+   "address": 2148096524,
+   "description": "Table of 6 Setting records (12 bytes each: three words) indexed by slot mode. startSlotMode picks one with mode (0-5; forced to 0 or 2 by slot when gEventType == 4) and points SlotState.setting at it, then the level ramp reads it. Word 0 of the first records is a float (73.0) and word 1 is a float (0.8125); word 2 is a pointer into the data region. Exact field meanings are inferred from the preview bytes and not yet confirmed, so check the ramp code before relying on the field names.",
+   "polished": true
+  },
+  {
+   "address": 2148096596,
+   "description": "Read-only table of 8 s16 sound effect IDs (values 0x34..0x39, then 0x33, then 0), indexed by sfxGroup. updateSfxSlot passes the entry for the group to requestSfxVoice when a slot has no active handle. Never written at runtime.",
+   "polished": true
+  },
+  {
+   "address": 2148096612,
+   "description": "Constant table of six big-endian s16 values, one per sfx group (indexed by sfxGroup), read by updateSfxSlot. Values are 0, 2, 1, 1, 0, 2. updateSfxSlot treats two groups as conflicting when their values are equal, and then moves the slot to group 6. So each entry is likely a class or priority tag for its group, but the exact meaning is inferred from one comparison. Never written at runtime.",
    "polished": true
   },
   {
@@ -57909,6 +59250,7 @@
   "beginEventTimerPhase": "timer/event",
   "beginEventTimerPickNext": "timer/event",
   "beginEventTimerRanges": "timer/event",
+  "beginEventTimerRecordRequest": "timer/event/record",
   "beginEventTimerReverseSlide": "timer/event",
   "beginEventTimerRound": "timer/event",
   "beginEventTimerRunning": "timer/event",
@@ -57940,6 +59282,7 @@
   "beginEventTypeOne": "timer/event",
   "beginRaceEventCountdown": "timer/event",
   "beginScreenFadeChunk": "display",
+  "beginSplitTimerDisplay": "timer/event",
   "bindEventTimerActor": "timer/event",
   "bindEventTimerTargetTrack": "timer/event/target",
   "blendWeight": "math",
@@ -58004,6 +59347,7 @@
   "copyEventControllerRow": "timer/event",
   "copyEventRecordTimesToSplits": "timer/event/record",
   "copyEventTimerControllerRow": "timer/event/record",
+  "copyEventTimerRowValues": "timer/event",
   "copyEventTimerTargetState": "timer/event/target",
   "cosRadians": "math",
   "cosineRampValue": "math",
@@ -58065,6 +59409,7 @@
   "drawEventTimerTargetLabel": "timer/event/target",
   "drawEventTimerTargetLabels": "timer/event/target",
   "drawEventTimerTargetMenu": "timer/event/target",
+  "drawEventTimerTargetPanel": "timer/event/target",
   "drawEventTimerTargetText": "timer/event/target",
   "drawEventTimerText": "timer/event",
   "drawFinishBanner": "timer",
@@ -58082,6 +59427,7 @@
   "emitGfxSegmentSetup": "timer/display",
   "emitLoadFilterCmds": "audio",
   "emitScreenFade": "vehicle",
+  "emitSpriteRenderState": "display",
   "endEventTimerDelay": "timer/event",
   "endEventTimerOnFadeOut": "timer/event/display",
   "endEventTimerPause": "timer/event",
@@ -58105,6 +59451,7 @@
   "enterEventTimerRow": "timer/event",
   "enterEventTimerRunState": "timer/event",
   "enterEventTimerSelection": "timer/event/menu",
+  "enterEventTimerSettingsMenu": "timer/event/menu",
   "enterEventTimerSetup": "timer/event/setup",
   "enterEventTimerSetupMode": "timer/event/setup",
   "enterEventTimerTargetDim": "timer/event/target",
@@ -58542,6 +59889,7 @@
   "loadEventRecord": "timer/event",
   "loadEventRecordData": "timer/event/record",
   "loadEventRecordTimes": "timer/event",
+  "loadEventRomChunks": "timer/event/setup",
   "loadEventSegment": "timer/event",
   "loadEventSegmentAndReset": "timer/event/setup",
   "loadEventStage": "timer",
@@ -58711,6 +60059,7 @@
   "recordEventPlayerResult": "audio",
   "recordEventRaceTime": "timer/event/record",
   "recordEventSplit": "timer/event",
+  "recordEventSplitTime": "timer/event",
   "recordEventTimerEntry": "timer",
   "recordEventTimerResult": "timer/event",
   "recordEventTimerTrackEntry": "timer/event",
@@ -58746,6 +60095,7 @@
   "requestScreenFade": "timer/display",
   "requestSfxVoice": "audio",
   "resetAudioChannel": "audio",
+  "resetAudioVoiceState": "audio",
   "resetEventCountdownForMenu": "timer/event/menu",
   "resetEventRecordTable": "timer/event/record",
   "resetEventSlideState": "timer/event",
@@ -59387,6 +60737,7 @@
   "updateEventTimerTrackOffset": "timer/event",
   "updateEventTimerTrackPoint": "timer/event",
   "updateEventTimerTransform": "timer/event",
+  "updateEventTimerVisibility": "timer/event/display",
   "updateEventTimerWait": "timer/event",
   "updateEventTimers": "timer",
   "updateEventYesNoMenu": "timer/event",
@@ -66391,7 +67742,7 @@
    "sha256": "b2d7425debf050e5a63e7fc9986f02625e6a773a49a40881f2a04005ecf09639"
   },
   {
-   "name": "func_801B70F0",
+   "name": "copyEventTimerRowValues",
    "rom_offset": 902384,
    "vram": 2149282032,
    "size": 44,

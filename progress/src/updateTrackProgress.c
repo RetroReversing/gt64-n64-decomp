@@ -27,7 +27,7 @@ typedef struct TrackOwner {
 } TrackOwner;
 
 extern TrackOwner *gEventTimer;
-extern TrackTable D_80092B60[];
+extern TrackTable gTrackTables[];
 
 int guRandom(void);
 
@@ -45,7 +45,7 @@ void updateTrackProgress(TrackProgress *progress) {
 
     f64 positionThreshold;
 
-    table = &D_80092B60[progress->track];
+    table = &gTrackTables[progress->track];
     entry = progress->entry;
     record = &table->records[entry];
     recordMarker = record->marker;

@@ -7,9 +7,9 @@ typedef struct {
     f32 z;
 } Vec3;
 
-extern Vec3 D_80092D00[];
-extern Vec3 D_80092D3C[];
-extern Vec3 D_80092D84[];
+extern Vec3 gEventLightPositions[];
+extern Vec3 gEventLightPathPoints[];
+extern Vec3 gEventStatePositions[];
 typedef struct {
     u8 pad0[0x170];
     s32 unk170;
@@ -42,7 +42,7 @@ void storeEventPosition(void *p, f64 a, f64 b, f64 c);
     gEventTimer->unk170 &= ~0x40;
     eventFlags = gEventTimer->unk170;
     if ((eventFlags & 0x1000) && !(eventFlags & 0x8000)) {
-        storeEventPosition((u8 *) &lightGroup->unk218, D_80092D84[state].x, D_80092D84[state].y, D_80092D84[state].z);
+        storeEventPosition((u8 *) &lightGroup->unk218, gEventStatePositions[state].x, gEventStatePositions[state].y, gEventStatePositions[state].z);
         lightGroup->unk2B8 = 0;
         return;
     }
@@ -59,7 +59,7 @@ void storeEventPosition(void *p, f64 a, f64 b, f64 c);
                     lightGroup->unk2BC |= 0x20;
                 }
                 randIndex = (guRandom() % 8) & 0xFF;
-                storeEventPosition((u8 *) &lightGroup->unk218, D_80092D84[randIndex].x, D_80092D84[randIndex].y, D_80092D84[randIndex].z);
+                storeEventPosition((u8 *) &lightGroup->unk218, gEventStatePositions[randIndex].x, gEventStatePositions[randIndex].y, gEventStatePositions[randIndex].z);
                 lightGroup->unk2BA = (s16) (guRandom() % 30 * 4 + 0x3C);
             }
             groupFlags = lightGroup->unk2BC;
@@ -78,7 +78,7 @@ void storeEventPosition(void *p, f64 a, f64 b, f64 c);
     }
     requestBit = eventFlags & 0x4000;
     if (requestBit != 0 && !(eventFlags & 0x8000)) {
-        storeEventPosition((u8 *) &lightGroup->unk218, D_80092D00[0].x, D_80092D00[0].y, D_80092D00[0].z);
+        storeEventPosition((u8 *) &lightGroup->unk218, gEventLightPositions[0].x, gEventLightPositions[0].y, gEventLightPositions[0].z);
         gEventTimer->unk170 |= 0x40;
         lightGroup->unk2B8 = 3;
         return;
@@ -86,19 +86,19 @@ void storeEventPosition(void *p, f64 a, f64 b, f64 c);
     gEventTimer->unk170 = eventFlags & 0xFFFF7FFF;
     switch (state) {
     case 0:
-        storeEventPosition((u8 *) &lightGroup->unk218, D_80092D00[state].x, D_80092D00[state].y, D_80092D00[state].z);
+        storeEventPosition((u8 *) &lightGroup->unk218, gEventLightPositions[state].x, gEventLightPositions[state].y, gEventLightPositions[state].z);
         gEventTimer->unk170 |= 0x40;
         lightGroup->unk2B8 = 1;
         return;
     case 1:
-        storeEventPosition((u8 *) &lightGroup->unk218, D_80092D3C[posIndex].x, D_80092D3C[posIndex].y, D_80092D3C[posIndex].z);
+        storeEventPosition((u8 *) &lightGroup->unk218, gEventLightPathPoints[posIndex].x, gEventLightPathPoints[posIndex].y, gEventLightPathPoints[posIndex].z);
         lightGroup->unk2B8 = 4;
         return;
     case 2:
     case 3:
     case 4:
     case 5:
-        storeEventPosition((u8 *) &lightGroup->unk218, D_80092D00[state].x, D_80092D00[state].y, D_80092D00[state].z);
+        storeEventPosition((u8 *) &lightGroup->unk218, gEventLightPositions[state].x, gEventLightPositions[state].y, gEventLightPositions[state].z);
         lightGroup->unk2B8 = 0;
         return;
     default:

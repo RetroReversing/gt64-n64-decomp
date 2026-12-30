@@ -30,9 +30,9 @@ typedef struct {
     s16 menu[8];
 } EventTimer;
 
-extern s32 D_8008F1D0[];
-extern s32 D_8008F1F8[];
-extern Arr4 D_8008F20C;
+extern s32 eventTimerValueNames[];
+extern s32 eventTimerChoiceGlyphs[];
+extern Arr4 eventTimerRowLabelIds;
 void queueGlyphDraw(s32, s32, s32, u16, s16, u16);
 extern u16 padButtonsPressed[];
 extern u16 gTextLanguage;
@@ -58,9 +58,9 @@ extern void eventTimerFree(void);
     s16 *menu;
     LabelEntry *labelEntry;
 
-    valueNames = *(Arr40 *)D_8008F1D0;
-    choiceNames = *(Arr20 *)D_8008F1F8;
-    rowLabelIds = D_8008F20C;
+    valueNames = *(Arr40 *)eventTimerValueNames;
+    choiceNames = *(Arr20 *)eventTimerChoiceGlyphs;
+    rowLabelIds = eventTimerRowLabelIds;
 
     slot = gEventTimer->unk22 - 1;
     menu = gEventTimer->menu;

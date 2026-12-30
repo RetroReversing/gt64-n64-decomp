@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK loadEventTimerLabel(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8008F2B4;
+extern M2C_UNK eventTimerRoundSlideLabel;
 extern void *gEventTimer;
 extern M2C_UNK stepEventTimerFadeIn;
 extern M2C_UNK startEventTimerFadeIn;
 
 /* Starts a round's slide-in: queues the 0x1A02 timer event, loads the round label, clears the 0x84 offset, sets the 0xD6 position, and moves the timer to its slide step. */ void eventTimerStartRoundSlide(void) {
     eventTimerAdd(&startEventTimerFadeIn, 0x1A02, 1);
-    loadEventTimerLabel(&D_8008F2B4);
+    loadEventTimerLabel(&eventTimerRoundSlideLabel);
     M2C_FIELD(gEventTimer, s8 *, 0x84) = 0;
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0xD6;
     M2C_FIELD(gEventTimer, u8 *, 0x118) = (u8) (M2C_FIELD(gEventTimer, u8 *, 0x118) | 0x80);

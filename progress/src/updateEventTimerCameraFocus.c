@@ -12,7 +12,7 @@ s16 findNearestTrackNode(s16 *, f64, f64);
 f32 sqrtf(f32);
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 extern u8 gEventTrackNodeSettings[];
-extern u16 D_8008EE4A;
+extern u16 gEventTrackNodeMaxIndex;
 extern f64 D_800AAD70;
 extern u8 *gEventTimer;
 extern void *eventTimerTarget;
@@ -46,7 +46,7 @@ extern f64 D_80160940;
         slotTimer = *(void **) ((u8 *) &gEventTimers + ((repControlSlot & 0xF) * 4));
         nodeSetting = gEventTrackNodeSettings;
         nodeIdx = M2C_FIELD(slotTimer, u16 *, 0x16A);
-        if (((s32) nodeIdx < (s32) M2C_FIELD(nodeSetting, u16 *, 0x10)) || ((s32) D_8008EE4A < (s32) nodeIdx)) {
+        if (((s32) nodeIdx < (s32) M2C_FIELD(nodeSetting, u16 *, 0x10)) || ((s32) gEventTrackNodeMaxIndex < (s32) nodeIdx)) {
             do {
                 nodeSetting = (u8 *) nodeSetting + 0x14;
             } while (((s32) nodeIdx < (s32) M2C_FIELD(nodeSetting, u16 *, 0x10)) || ((s32) M2C_FIELD(nodeSetting, u16 *, 0x12) < (s32) nodeIdx));

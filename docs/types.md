@@ -74,7 +74,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_setActorRenderMode_ret` | 7 | 72 bytes | 0 | 3: [setActorRenderMode](../progress/src/setActorRenderMode.c "[[setActorRenderMode]]"), [applyEventTimerMode](../progress/src/applyEventTimerMode.c "[[applyEventTimerMode]]"), [steerTowardReference](../progress/src/steerTowardReference.c "[[steerTowardReference]]") |
 | `S_gPadSnapshot` | 5 | 16 bytes | 0 | 3: [debugSpriteEditTick](../progress/src/debugSpriteEditTick.c "[[debugSpriteEditTick]]"), `func_80001280`, `func_80033484` |
 | `S_gTrackSlots` | 5 | 18 bytes | 0 | 3: [gfxDrawNodeList](../progress/src/gfxDrawNodeList.c "[[gfxDrawNodeList]]"), [acquireTrackSegment](../progress/src/acquireTrackSegment.c "[[acquireTrackSegment]]"), [releaseTrackSegment](../progress/src/releaseTrackSegment.c "[[releaseTrackSegment]]") |
-| `S_func_80025EF0_arg0` | 34 | 168 bytes | 0 | 3: `func_80025EF0`, `func_80026DEC`, `func_800276E4` |
+| `S_func_80025EF0_arg0` | 34 | 168 bytes | 0 | 3: `func_80025EF0`, [func\_80026DEC](../progress/src/func_80026DEC.c "[[func_80026DEC]]"), `func_800276E4` |
 | `S_func_8005BB70_arg0` | 11 | 40 bytes | 0 | 3: `func_8005BB70`, `_loadOutputBuffer`, `alFxPull` |
 | `S_audioInitSystem_arg1` | 7 | 36 bytes | 0 | 3: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]"), `alSynNew`, `alFxNew` |
 | `S_gAudioDmaState_4` | 5 | 20 bytes | 0 | 3: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]"), [audioDmaGetBuffer](../progress/src/audioDmaGetBuffer.c "[[audioDmaGetBuffer]]"), [audioDmaReclaimBuffers](../progress/src/audioDmaReclaimBuffers.c "[[audioDmaReclaimBuffers]]") |
@@ -117,7 +117,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_packEventRecord_arg1` | 28 | 54 bytes | 0 | 1: [packEventRecord](../progress/src/packEventRecord.c "[[packEventRecord]]") |
 | `S_unpackSaveRecord_arg0` | 27 | 54 bytes | 0 | 1: [unpackSaveRecord](../progress/src/unpackSaveRecord.c "[[unpackSaveRecord]]") |
 | `S_buildCameraOutput_arg0` | 25 | 94 bytes | 0 | 1: [buildCameraOutput](../progress/src/buildCameraOutput.c "[[buildCameraOutput]]") |
-| `S_func_800471C8_arg0` | 24 | 245 bytes | 0 | 1: [func\_800471C8](../progress/src/func_800471C8.c "[[func_800471C8]]") |
+| `S_func_800471C8_arg0` | 24 | 245 bytes | 0 | 1: `func_800471C8` |
 | `S_queueAudioFrameTask_arg0` | 21 | 96 bytes | 0 | 1: [queueAudioFrameTask](../progress/src/queueAudioFrameTask.c "[[queueAudioFrameTask]]") |
 | `S_alEnvmixerPull_arg0` | 19 | 68 bytes | 0 | 1: `alEnvmixerPull` |
 | `S_func_800305D4_arg1` | 18 | 120 bytes | 0 | 1: `func_800305D4` |
@@ -275,9 +275,9 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_8006662C` | 2 | 8 bytes | 0 | 1: [dmaBootSegments](../progress/src/dmaBootSegments.c "[[dmaBootSegments]]") |
 | `S_D_80066624` | 2 | 8 bytes | 0 | 1: [dmaLevelSegments](../progress/src/dmaLevelSegments.c "[[dmaLevelSegments]]") |
 | `S_D_8006669C` | 2 | 8 bytes | 0 | 1: [dmaLevelSegments](../progress/src/dmaLevelSegments.c "[[dmaLevelSegments]]") |
-| `S_D_80066554` | 2 | 8 bytes | 0 | 1: [func\_8000239C](../progress/src/func_8000239C.c "[[func_8000239C]]") |
-| `S_D_80066594` | 2 | 8 bytes | 0 | 1: [func\_8000239C](../progress/src/func_8000239C.c "[[func_8000239C]]") |
-| `S_D_80066514` | 2 | 8 bytes | 0 | 1: [func\_8000239C](../progress/src/func_8000239C.c "[[func_8000239C]]") |
+| `S_D_80066554` | 2 | 8 bytes | 0 | 1: `func_8000239C` |
+| `S_D_80066594` | 2 | 8 bytes | 0 | 1: `func_8000239C` |
+| `S_D_80066514` | 2 | 8 bytes | 0 | 1: `func_8000239C` |
 | `S_D_80066810` | 2 | 8 bytes | 0 | 1: [randomizeEventPalette](../progress/src/randomizeEventPalette.c "[[randomizeEventPalette]]") |
 | `S_func_800079C4_arg0` | 2 | 8 bytes | 0 | 1: `func_800079C4` |
 | `S_D_80066924` | 2 | 8 bytes | 0 | 1: [submitGfxTask](../progress/src/submitGfxTask.c "[[submitGfxTask]]") |

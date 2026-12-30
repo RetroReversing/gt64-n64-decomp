@@ -15,7 +15,7 @@ typedef struct MenuState {
     s32 timer;
 } MenuState;
 
-extern SelectPair D_8008F2DC;
+extern SelectPair eventTimerBlinkPair;
 extern DrawEntry gEventTimerLabels[][3];
 extern u16 gTextLanguage;
 extern MenuState *gEventTimer;
@@ -25,7 +25,7 @@ void eventTimerFree(void);
 
 /* Counts the event timer label down one frame and draws it with the blinking image for the current language. When the count runs out, switches the timer to eventTimerFree. */
 void tickEventTimerLabel(void) {
-    SelectPair blink = D_8008F2DC;
+    SelectPair blink = eventTimerBlinkPair;
     s32 framesLeft;
     DrawEntry *label;
 

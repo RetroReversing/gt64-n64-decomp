@@ -16,7 +16,7 @@ extern char D_801A2520[];
 void eventTimerHoldTick(void);
 void resetEventTimerForStage(void);
 s32 dmaRomChunk(void *, void *, s32);
-s32 func_8000239C(s32);
+s32 loadEventRomChunks(s32);
 void resetGfxSegDescs(void);
 s32 loadStageSegments(s32);
 void seedGameRandom(s32);
@@ -31,7 +31,7 @@ void setEventTimerCallback(s32, s32);
     eventTimerSlideStep = 0;
     D_80114538 = 2;
     dmaRomChunk((void *)(s32)D_F0500, D_801A2520, (s32)(D_129700 - D_F0500));
-    func_8000239C(gRankLookupResult - 1);
+    loadEventRomChunks(gRankLookupResult - 1);
     tableIndex = (s32)(gRankLookupResult - 1) & 0xFE;
     if (gEventType != 4 && gEventType != 9) {
         dmaResult = dmaRomChunk((void *)gEventRomRanges[tableIndex], (void *)gEventRomDestTable[tableIndex / 2], gEventRomRanges[tableIndex + 1] - gEventRomRanges[tableIndex]);

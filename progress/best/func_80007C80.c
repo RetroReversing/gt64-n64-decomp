@@ -1,70 +1,64 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct VideoMsg {
+    u8 pad00[4];
+    u8 notify[0x18];
+    s32 flags;
+    void *fb;
+    u8 pad24[4];
+    u8 task[0x34];
+    s32 dataSize;
+} VideoMsg;
 
-void osSpTaskStartGo(s32); /* matched callee */
-void osViSwapBuffer(s32); /* matched callee */
-M2C_UNK waitFramebufferMessages(s32, void *);                 /* extern */
-M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK **, M2C_UNK);    /* extern */
-M2C_UNK osSpTaskLoad(void *);                       /* extern */
-M2C_UNK osViBlack(M2C_UNK);                         /* extern */
-extern M2C_UNK gNodeListHead;
-extern M2C_UNK gSpTaskMesgQueue;
-extern M2C_UNK gDpTaskMesgQueue;
-extern M2C_UNK gFramebufferMesgQueue;
-extern M2C_UNK D_800F1320;
-extern s32 D_800F1310;
-extern s32 D_800F1314;
-extern u8 *gRomLoadLockCount;
-extern s8 gGfxTaskMesgQueue;
+typedef struct SchedState {
+    u8 pad00[0x178];
+    s32 waitFlag;
+    VideoMsg *curTask;
+    VideoMsg *pendingTask;
+    u16 viBlack;
+} SchedState;
+
+extern SchedState gNodeListHead;
+extern u8 gSpTaskMesgQueue[];
+extern u8 gDpTaskMesgQueue[];
+extern u8 gFramebufferMesgQueue[];
+extern u8 gGfxTaskMesgQueue[];
+u64 D_800F1310;
+extern s8 gRomLoadLockCount;
+
+void osSpTaskStartGo(void *);
+void osViSwapBuffer(void *);
+void waitFramebufferMessages(void *, void *);
+s32 osRecvMesg(void *, void *, s32);
+void osSpTaskLoad(void *);
+void osViBlack(u8);
 
 void func_80007C80(void) {
-    void *sp44;
-    s32 temp_v0;
-    s32 var_t2;
+    static VideoMsg *D_800F1320;
+    void *sp44 = NULL;
 
-    sp44 = NULL;
-loop_1:
-    do {
-        osRecvMesg(&D_800F1320, &gRomLoadLockCount, 1);
-        if ((M2C_FIELD(gRomLoadLockCount, s32 *, 0x5C) != 0) || (temp_v0 = M2C_FIELD(gRomLoadLockCount, s32 *, 0x1C), var_t2 = temp_v0 & 0xC0000000, ((temp_v0 & 1) != 0))) {
-            waitFramebufferMessages(M2C_FIELD(gRomLoadLockCount, s32 *, 0x20), gRomLoadLockCount + 4);
-            if (M2C_FIELD(&gNodeListHead, s32 *, 0x178) != 0) {
-                M2C_FIELD(&gNodeListHead, M2C_UNK **, 0x180) = (void *) gRomLoadLockCount;
-                M2C_FIELD(&gNodeListHead, M2C_UNK **, 0x180) = NULL;
-                osRecvMesg(&gFramebufferMesgQueue, &sp44, 1);
+    while (1) {
+        do {
+            osRecvMesg(gGfxTaskMesgQueue, &D_800F1320, 1);
+        if (D_800F1320->dataSize != 0 || (D_800F1320->flags & 1)) {
+            waitFramebufferMessages(D_800F1320->fb, D_800F1320->notify);
+            if (gNodeListHead.waitFlag != 0) {
+                gNodeListHead.pendingTask = D_800F1320;
+                osRecvMesg(gFramebufferMesgQueue, &sp44, 1);
+                gNodeListHead.pendingTask = NULL;
             }
-            M2C_FIELD(&gNodeListHead, M2C_UNK **, 0x17C) = (void *) gRomLoadLockCount;
-            osSpTaskLoad(gRomLoadLockCount + 0x28);
-            osSpTaskStartGo((s32) (gRomLoadLockCount + 0x28));
-            osRecvMesg(&gSpTaskMesgQueue, NULL, 1);
-            M2C_FIELD(&gNodeListHead, M2C_UNK **, 0x17C) = NULL;
-            osRecvMesg(&gDpTaskMesgQueue, NULL, 1);
-            var_t2 = M2C_FIELD(gRomLoadLockCount, s32 *, 0x1C) & 0xC0000000;
+            gNodeListHead.curTask = D_800F1320;
+            osSpTaskLoad(D_800F1320->task);
+            osSpTaskStartGo(D_800F1320->task);
+            osRecvMesg(gSpTaskMesgQueue, NULL, 1);
+            gNodeListHead.curTask = NULL;
+            osRecvMesg(gDpTaskMesgQueue, NULL, 1);
         }
-        if (var_t2 == 0xC0000000) {
-            osViSwapBuffer(M2C_FIELD(gRomLoadLockCount, s32 *, 0x20));
-            gGfxTaskMesgQueue += 1;
-            D_800F1314 = 0;
+        if ((D_800F1320->flags & 0xC0000000) == 0xC0000000) {
+            osViSwapBuffer(D_800F1320->fb);
+            gRomLoadLockCount++;
             D_800F1310 = 0;
         }
-    } while (M2C_FIELD(&gNodeListHead, u16 *, 0x184) == 0);
-    osViBlack(0);
-    M2C_FIELD(&gNodeListHead, u16 *, 0x184) = 0U;
-    goto loop_1;
+        } while (gNodeListHead.viBlack == 0);
+        osViBlack(0);
+        gNodeListHead.viBlack = 0;
+    }
 }

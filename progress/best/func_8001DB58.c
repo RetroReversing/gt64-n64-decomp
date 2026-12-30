@@ -166,9 +166,9 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             lz = arg0->z;
             ly = arg0->y + ext->y_off;
             rad = ext->f0;
-            dx = lx - seg->x * 2;
-            dz = lz - seg->z * 2;
-            angDeg = atan2Degrees(dx, dz) + ext->f4;
+            a2 = lx - seg->x * 2;
+            angDeg = lz - seg->z * 2;
+            angDeg = atan2Degrees(a2, angDeg) + ext->f4;
             diff = (s32)angDeg - ext->unkC;
             if (diff >= 181) {
                 diff -= 360;

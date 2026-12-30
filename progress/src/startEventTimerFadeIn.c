@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK loadEventTimerLabel(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8008F2C8;
+extern M2C_UNK eventTimerFadeInLabelTemplate;
 extern void *gEventTimer;
 extern M2C_UNK stepEventTimerFadeIn;
 
 /* Starts the event timer's fade-in: loads its label, resets the fade counter, sets the flag bit 0x80, and hands the update callback to stepEventTimerFadeIn. */ void startEventTimerFadeIn(void) {
-    loadEventTimerLabel(&D_8008F2C8);
+    loadEventTimerLabel(&eventTimerFadeInLabelTemplate);
     M2C_FIELD(gEventTimer, s8 *, 0x84) = 0;
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0xD3;
     M2C_FIELD(gEventTimer, u8 *, 0x118) = (u8) (M2C_FIELD(gEventTimer, u8 *, 0x118) | 0x80);

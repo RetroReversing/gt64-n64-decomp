@@ -4,7 +4,7 @@ typedef struct {
 } SceneObject;
 
 u8 *dmaRomChunk(s32, u8 *, s32);
-u8 *func_8000239C(s32);
+u8 *loadEventRomChunks(s32);
 u8 *dmaLevelSegments(u8 *, s32);
 s32 loadEventSegment(s32);
 void resetGfxSegDescs(void);
@@ -37,7 +37,7 @@ extern u16 gRankLookupResult, eventTimerRouteIndex;
     loadEventSegment(5);
     dmaRomChunk((s32)D_F0500, D_801A2520, (s32)((u32)D_129700 - (u32)D_F0500));
 
-    eventNextRamAddr = func_8000239C(trackMode - 1);
+    eventNextRamAddr = loadEventRomChunks(trackMode - 1);
     trackMode = (trackMode - 1) & 0xFE;
     eventNextRamAddr = dmaRomChunk((s32)gEventRomRanges[trackMode], gEventRomDestTable[trackMode / 2], gEventRomRanges[trackMode + 1] - gEventRomRanges[trackMode]);
     resetGfxSegDescs();

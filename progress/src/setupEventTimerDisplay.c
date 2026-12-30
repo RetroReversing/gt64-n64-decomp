@@ -17,11 +17,11 @@ typedef struct MenuState22174 {
 extern MenuState22174 *gEventTimer;
 extern u16 gRankLookupResult;
 extern u16 gEnemyMarkDisabled;
-extern u16 D_8008F26A[];
-extern MenuCoords22174 D_8008F27C;
-extern MenuCoords22174 D_8008F284;
+extern u16 eventTimerRankOptionIds[];
+extern MenuCoords22174 eventTimerMarkXCoords;
+extern MenuCoords22174 eventTimerScreenYCoords;
 extern char D_800AAAE4[];
-extern u8 D_8008F238[];
+extern u8 eventTimerLabelTemplate[];
 
 void loadEventTimerLabel(void *);
 s32 sprintf(char *, const char *, ...);
@@ -33,14 +33,14 @@ void updateEventTimerScreenPos(void);
     MenuCoords22174 yCoords;
 
     if (!gEnemyMarkDisabled) {
-        xCoords = D_8008F27C;
-        yCoords = D_8008F284;
+        xCoords = eventTimerMarkXCoords;
+        yCoords = eventTimerScreenYCoords;
 
         sprintf(gEventTimer->text26, D_800AAAE4);
-        loadEventTimerLabel(D_8008F238);
+        loadEventTimerLabel(eventTimerLabelTemplate);
         gEventTimer->coord120 = xCoords.value[((gRankLookupResult - 1) & 0xE) >> 1];
         gEventTimer->coord122 = yCoords.value[((gRankLookupResult - 1) & 0xE) >> 1];
-        gEventTimer->option76 = D_8008F26A[gRankLookupResult];
+        gEventTimer->option76 = eventTimerRankOptionIds[gRankLookupResult];
         gEventTimer->flags118 |= 0x80;
         gEventTimer->action = updateEventTimerScreenPos;
     } else {

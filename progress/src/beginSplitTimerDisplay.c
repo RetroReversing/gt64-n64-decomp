@@ -11,7 +11,8 @@ typedef struct {
 extern u8 *gEventTimer;
 extern void updateSplitTimerDisplay(void);
 
-void func_800230AC(void) {
+/* Resets the split-display state at gEventTimer+0x120 and sets the timer's update callback to updateSplitTimerDisplay. */
+void beginSplitTimerDisplay(void) {
     Ent *e = (Ent *)(gEventTimer + 0x120);
 
     e->unk00 = 0;

@@ -28,8 +28,8 @@ void eventTimerMenuTick(void);
 void armEventTimerRangeWait(void);
 extern MenuState *gEventTimer;
 extern u16 gTextLanguage;
-extern MenuTextEntry D_80094180[];
-extern MenuTextEntry D_80094198[];
+extern MenuTextEntry gEventMenuLabelA_Text[];
+extern MenuTextEntry eventMenuDeletePromptTable[];
 extern u16 gEventTimerPadIndex;
 extern u8 D_800E8885;
 extern u16 padButtonsPressed[];
@@ -43,8 +43,8 @@ extern s32 gControllerPakFileResults[];
     navigateMenuCursor(&selection->index, 15, D_800E8885);
     eventTimerDrawResultList(selection->index);
     if (payload->display > 0) {
-        queueDrawRecord(D_80094180[gTextLanguage].text, 0x38, 0xCC, 0, 0);
-        queueDrawRecord(D_80094198[gTextLanguage].text, 0x58, 0xD6, 0, 0);
+        queueDrawRecord(gEventMenuLabelA_Text[gTextLanguage].text, 0x38, 0xCC, 0, 0);
+        queueDrawRecord(eventMenuDeletePromptTable[gTextLanguage].text, 0x58, 0xD6, 0, 0);
     }
 
     if ((padButtonsPressed[gEventTimerPadIndex] & 0x8000) && (gControllerPakFileResults[selection->index] == 0)) {

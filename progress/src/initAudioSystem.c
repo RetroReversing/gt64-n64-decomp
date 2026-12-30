@@ -28,8 +28,8 @@ typedef struct {
     u8 pad74[8];
 } AudioState;
 
-extern s32 D_80095218;
-extern s32 D_800952E0;
+extern s32 audioInitRecordPtrTable;
+extern s32 gAudioInitLevelTable;
 extern s32 gMusicTrackRangeStart;
 extern s32 D_800953F8;
 extern s32 D_80095530;
@@ -66,8 +66,8 @@ extern s32 func_80041FA4;
     initParams[6] = (s32) &D_92EEA0;
     initParams[7] = (s32) &D_80095530;
     initParams[8] = (s32) &D_80095580;
-    initParams[9] = (s32) &D_80095218;
-    initParams[10] = (s32) &D_800952E0;
+    initParams[9] = (s32) &audioInitRecordPtrTable;
+    initParams[10] = (s32) &gAudioInitLevelTable;
     initParams[11] = 0x100;
     initParams[12] = 0xAC44;
     initParams[13] = 0x1000;

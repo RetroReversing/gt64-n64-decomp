@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK loadEventTimerLabel(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80094D3C;
+extern M2C_UNK eventTimerEntryLabelData;
 extern void *gEventTimer;
 extern M2C_UNK tickEventTimerLabelFade;
 
 /* Shows the entry label: loads its label entry, sets its display value and flag, then switches the timer to the next entry callback. */ void showEventTimerEntryLabel(void) {
-    loadEventTimerLabel(&D_80094D3C);
+    loadEventTimerLabel(&eventTimerEntryLabelData);
     M2C_FIELD(gEventTimer, s8 *, 0x84) = 0;
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0xD3;
     M2C_FIELD(gEventTimer, u8 *, 0x118) = (u8) (M2C_FIELD(gEventTimer, u8 *, 0x118) | 0x80);

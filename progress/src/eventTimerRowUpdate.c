@@ -45,7 +45,7 @@ extern const char D_801CAB0C[];
 extern const char D_801CAB14[];
 
 int sprintf(char *, const char *, ...);
-void func_801B70F0(const u8 *);
+void copyEventTimerRowValues(const u8 *);
 void queueTextEntry(const char *, s32, s32, u16, s16, u16);
 void queueGlyphDraw(s32, s32, s32, u16, s16, u16);
 void eventTimerUpdateSprite(u8);
@@ -68,7 +68,7 @@ void eventTimerRowUpdate(void) {
     eventTimerTarget = gEventTimer->child;
     if (eventTimerTarget->ownerIndex == (s32)gEventTimer->index) {
         eventTimerTarget->display = choice->selector;
-        func_801B70F0(choice->payload);
+        copyEventTimerRowValues(choice->payload);
         alpha = 0xFF;
     } else {
         alpha = 0x60;
