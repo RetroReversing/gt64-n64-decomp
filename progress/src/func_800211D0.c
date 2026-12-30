@@ -51,24 +51,21 @@ extern ControlRow eventTimerRecords[2];
 void tickEventTimerSettingsMenu(void);
 
 void func_800211D0(void) {
-    ControlState *state;
     ControlRecord *record;
     s32 index;
 
-    state = gEventTimer;
-    eventTimerTarget = state->child;
-    record = &state->record;
-    state->index = eventTimerTarget->index;
-    state = gEventTimer;
-    index = state->index - 1;
+    record = &gEventTimer->record;
+    eventTimerTarget = gEventTimer->child;
+    gEventTimer->index = eventTimerTarget->index;
+    index = gEventTimer->index - 1;
     if (index == 0) {
         if (gEventType != 4) {
-            state->y = 96.0;
+            gEventTimer->y = 96.0;
         } else {
-            state->y = 24.0;
+            gEventTimer->y = 24.0;
         }
     } else {
-        state->y = 128.0;
+        gEventTimer->y = 128.0;
     }
     record->first = eventTimerRecords[index].first;
     record->second = eventTimerRecords[index].second;
