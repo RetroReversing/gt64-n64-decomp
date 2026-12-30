@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798654210.746247,
- "revision": 3844,
+ "saved_at": 1798654725.199342,
+ "revision": 3846,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -13380,7 +13380,8 @@
     "-non_shared",
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
-   ]
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -46110,6 +46111,222 @@
    "name": "sViewControlTitle1",
    "address": 2148181996,
    "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "sViewControl2Title",
+   "address": 2148182012,
+   "size": 14,
+   "kind": "string"
+  },
+  {
+   "name": "sRepControlTitle",
+   "address": 2148182028,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "sReplayControlTitle2",
+   "address": 2148182040,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "sReplayControlTitle",
+   "address": 2148182052,
+   "size": 12,
+   "kind": "string"
+  },
+  {
+   "name": "sLapSplitFormat_Lang0",
+   "address": 2148182064,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sLapSplitFormat_Lang1",
+   "address": 2148182076,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sLapSplitFormat_Lang2",
+   "address": 2148182088,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sTotalTimeFormat_Lang0",
+   "address": 2148182100,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sTotalTimeFormat_Lang1",
+   "address": 2148182108,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sRaceTotalFormat_Lang2",
+   "address": 2148182116,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sLapSplitTickerFormat_Lang0",
+   "address": 2148182124,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sLapSplitTickerFormat_Lang1",
+   "address": 2148182136,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sLapSplitTickerFormat_Lang2",
+   "address": 2148182148,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sRaceRowRankFormat_Lang1",
+   "address": 2148182168,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "sRaceRankFormat_Lang2",
+   "address": 2148182176,
+   "size": 7,
+   "kind": "string"
+  },
+  {
+   "name": "sEventRowLabelFormat_Lang0",
+   "address": 2148182184,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sEventTimerRowFormat_Lang1",
+   "address": 2148182196,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sLapRowFormat_Lang2",
+   "address": 2148182208,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sEventRecordRow1Placeholder",
+   "address": 2148182220,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "sEventRecordDashes",
+   "address": 2148182228,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "sEventSplitRowPlaceholder",
+   "address": 2148182232,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "sEventSplitRecordPlaceholder",
+   "address": 2148182236,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "sEventSplitDashes",
+   "address": 2148182240,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "sFuelRemainingFormat",
+   "address": 2148182244,
+   "size": 19,
+   "kind": "string"
+  },
+  {
+   "name": "sFuelHudFormatEssence",
+   "address": 2148182264,
+   "size": 13,
+   "kind": "string"
+  },
+  {
+   "name": "sFuelRemainingFormat_Lang2",
+   "address": 2148182280,
+   "size": 16,
+   "kind": "string"
+  },
+  {
+   "name": "sFinishBannerText",
+   "address": 2148182296,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sFinishBannerFinishMsg",
+   "address": 2148182308,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sFinishCameraBannerText",
+   "address": 2148182320,
+   "size": 9,
+   "kind": "string"
+  },
+  {
+   "name": "sIntFormatPercentD",
+   "address": 2148182332,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "sRankOutOfEightText",
+   "address": 2148182336,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "sLapMarkerGlyph",
+   "address": 2148182340,
+   "size": 2,
+   "kind": "string"
+  },
+  {
+   "name": "sIntFormat2Digit",
+   "address": 2148182344,
+   "size": 4,
+   "kind": "string"
+  },
+  {
+   "name": "sLapTotalFormat",
+   "address": 2148182348,
+   "size": 6,
+   "kind": "string"
+  },
+  {
+   "name": "sRankFormatPercentD",
+   "address": 2148182356,
+   "size": 3,
+   "kind": "string"
+  },
+  {
+   "name": "sRankOutOfTwoText",
+   "address": 2148182360,
+   "size": 3,
    "kind": "string"
   },
   {

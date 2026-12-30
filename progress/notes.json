@@ -1795,15 +1795,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:914e529b687f738dab176d1c320b579a774f6ca6a7da429ab1c069f3e2df8305"
  },
  {
-  "function": "func_8004B630",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3889 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 11646 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797739956.532038,
-  "score_before": 11646,
-  "score_after": 3889,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
- },
- {
   "function": "osMotorInit",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3567 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 7295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9417,15 +9408,6 @@
   "score_before": 5293,
   "score_after": 5293,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:f16e66bb8c4b0ff901db1a02353391b90f8f671cbcb1167c287cade1a1eb6423"
- },
- {
-  "function": "func_8004B630",
-  "text": "Stalled at 6882 (39%) under ido-7.1 -O1 -mips2 (-O2 default scores 11646, frame 0x70, so -O2 is wrong). Tried: the m2c draft verbatim (6892), exact m2c prototypes (6892), and locals reordered to ascending stack order sp24, sp2C, sp30, sp34 (6882). Remaining gaps: target frame is 0x38 with arg0 spilled at 0x38, sp24 at 0x24, sp2C at 0x2c, sp30 at 0x30, sp34 at 0x34, s0 at 0x18, ra at 0x1c. Ours is frame 0x40 and does not keep temp_s0 in $s0 across the loop. The target's dispatch is beq 0xD to the handler, then beq 0xE to __osTimerInterrupt, else loop. Ours is bne 0xD. Next step: read the target instructions at .L8004B7C0 and the loop tail to see why the target keeps the message type in $s0, then try declaring temp_s0 as a wider or later-scoped local.",
-  "by": "claude-haiku-179",
-  "created_at": 1798050126.631496,
-  "score_before": 11646,
-  "score_after": 11646,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
  },
  {
   "function": "updateEventTimerFall",
@@ -22506,15 +22488,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c3c8fe52e9164255b2ed5214505dbd1fc69475db703d46f5a908003935cb1e70"
  },
  {
-  "function": "func_8004B630",
-  "text": "Profile probe: the attempt kept under another profile scores 3839 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 11646 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798288518.684051,
-  "score_before": 11646,
-  "score_after": 3839,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
- },
- {
   "function": "ratioToLevel",
   "text": "Profile probe: this saved C scores 500 under ido-5.3 -g3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (another optimisation level of the other compiler that came closest), 3170 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25705,15 +25678,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:7fea5bd1bf46d6251fdc435b156fd779f06f00284b2d574a6e0b454f38be2e9a"
  },
  {
-  "function": "func_8004B630",
-  "text": "Profile probe: the attempt kept under another profile scores 3839 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 9564 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798305001.517741,
-  "score_before": 9564,
-  "score_after": 3839,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
- },
- {
   "function": "fuelTimerUpdate",
   "text": "Profile probe: this saved C scores 801 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 5895 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28192,15 +28156,6 @@
   "score_before": 4327,
   "score_after": 3347,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6f8566137895da2de5d6f57f5de8fd8ec102ffc87145a282d0fffebec67f5094"
- },
- {
-  "function": "func_8004B630",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3889 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), the saved C scores 9151 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798329092.945666,
-  "score_before": 9151,
-  "score_after": 3889,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
  },
  {
   "function": "updateEventTimerProgress",
@@ -35002,14 +34957,6 @@
   "created_at": 1798382372.565991,
   "score_before": 421,
   "score_after": 421
- },
- {
-  "function": "func_8004B630",
-  "text": "Native-backed VI worker C diagnostic: restores blocking receive from manager +0xC, event halfword 0xD/0xE dispatch, context period +2 and nonblocking queue/message +0x10/+0x14, base counter wrap and 64-bit clock carry. Creator 8004B4A0 establishes private queue and both static event records, initializes contexts before launch via 80056070. Clock pair corroborated by 80052B50 and 800489E0. Active IDO 5.3 -O2 -mips1 incumbent 9151, typed explicit high/low 12644, u64 carrier 13094. Diagnostic IDO 5.3 -O1 -mips2 incumbent 9941, explicit high/low 1739, u64 2096, same other active flags plus -woff 649,838,712. At 1739 the primary residual is frame 0x40 versus 0x38 and clock carry/reset staging. The matched context getter currently declares s32, so check explicit word-to-context conversion before any reviewed save. Installed dispatch rule yielded zero children. No profile or canonical change.",
-  "by": "manual-70f68584c6a54632",
-  "created_at": 1798382457.29337,
-  "score_before": 9151,
-  "score_after": 9151
  },
  {
   "function": "eventTimerSlotTick",
@@ -49213,14 +49160,6 @@
   "score_after": 380
  },
  {
-  "function": "func_8004B630",
-  "text": "gt64-he-1128: HUGE BREAKTHROUGH 9151 -> 400 (-8751 pts, 118/118 real instructions 100.000% BYTE-IDENTICAL, ZERO regalloc/stack/opcode/operand/order/extra diffs \u2014 LITERALLY ONLY the 4 dead-epilogue nops at 0x8004B7D0..0x8004B7DC)! Saved clean C to /tmp/ddoutbox/gt64__func_8004B630__400.c (NOT saved in app because incumbent profile is ido-5.3 -O2 -mips1, whereas true libultra profile is `ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul`). Key exact-match details: (1) extern u64 __osCurrentTime; with `__osCurrentTime = count;` and `__osCurrentTime = __osCurrentTime + count;` (NOT +=, which took &__osCurrentTime and bumped frame -0x38 -> -0x40: 2096 -> 405); (2) declare `DevMgr *dm;` before `u16 *msg;` (fixes all 5 0x2c/0x30 stack offsets: 405 -> 400); (3) switch (*msg) with case 13/14 (for(;;), default: break/continue, return; all tie 400; if/else 1649; case 14 first 720; -g3 ties 400).",
-  "by": "manual-15cae6a6d9b7496b",
-  "created_at": 1798652307.300798,
-  "score_before": 9151,
-  "score_after": 9151
- },
- {
   "function": "func_801A4C80",
   "text": "gt64-he-1134: Clean check at 20 (87/89 byte-identical, only addiu $a1, $zero, 6 vs addiu $a0, $a0, 0x134 swapped across jal moveMenuCursor; no save). Tested 37 variants (arg0 types/struct/ptrs, copy-propagated locals p/n/static/const, moveMenuCursor prototypes, casts, commutes, function-local static gEventTimer) plus 5 flag checks (-Wo,-loopunroll,0, -O3 -mips1, -O1/-O2 -mips2, ido-5.3-tables4), all >= 20: 31 variants and -lu0/-O3/tables4 tie 20; regressions: proto_ret_s32 (105), move_static_6 (300), move_use_gEventTimer (400), arg0_is_s16 (495), move_func_local_static_gEventTimer (1890), -O2 -mips2 (2420), -O1 -mips2 (9407).",
   "by": "manual-ab2a5120c64e414a",
@@ -49539,5 +49478,66 @@
   "score_before": 375,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:e7d7cd8e7dfa155a2019075e0d6ac2f39ee2094db3cd5c7d2e9cd913fee019ac:713ca083684b4e62bc2a3011d2366c639bf99019e540a51e29414cd19c0bf4fb"
+ },
+ {
+  "function": "func_8004B630",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3889 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 11646 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797739956.532038,
+  "score_before": 11646,
+  "score_after": 3889,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+ },
+ {
+  "function": "func_8004B630",
+  "text": "Stalled at 6882 (39%) under ido-7.1 -O1 -mips2 (-O2 default scores 11646, frame 0x70, so -O2 is wrong). Tried: the m2c draft verbatim (6892), exact m2c prototypes (6892), and locals reordered to ascending stack order sp24, sp2C, sp30, sp34 (6882). Remaining gaps: target frame is 0x38 with arg0 spilled at 0x38, sp24 at 0x24, sp2C at 0x2c, sp30 at 0x30, sp34 at 0x34, s0 at 0x18, ra at 0x1c. Ours is frame 0x40 and does not keep temp_s0 in $s0 across the loop. The target's dispatch is beq 0xD to the handler, then beq 0xE to __osTimerInterrupt, else loop. Ours is bne 0xD. Next step: read the target instructions at .L8004B7C0 and the loop tail to see why the target keeps the message type in $s0, then try declaring temp_s0 as a wider or later-scoped local.",
+  "by": "claude-haiku-179",
+  "created_at": 1798050126.631496,
+  "score_before": 11646,
+  "score_after": 11646,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+ },
+ {
+  "function": "func_8004B630",
+  "text": "Profile probe: the attempt kept under another profile scores 3839 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 11646 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798288518.684051,
+  "score_before": 11646,
+  "score_after": 3839,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+ },
+ {
+  "function": "func_8004B630",
+  "text": "Profile probe: the attempt kept under another profile scores 3839 under ido-7.1 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (another optimisation level of its compiler), the saved C scores 9564 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798305001.517741,
+  "score_before": 9564,
+  "score_after": 3839,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+ },
+ {
+  "function": "func_8004B630",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3889 under ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (the target's loads show the other MIPS instruction set), the saved C scores 9151 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798329092.945666,
+  "score_before": 9151,
+  "score_after": 3889,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:007e1c7df27544d9812fd3aed8ec79cf08d3989ebb283384ce19b7277442cdbf"
+ },
+ {
+  "function": "func_8004B630",
+  "text": "Native-backed VI worker C diagnostic: restores blocking receive from manager +0xC, event halfword 0xD/0xE dispatch, context period +2 and nonblocking queue/message +0x10/+0x14, base counter wrap and 64-bit clock carry. Creator 8004B4A0 establishes private queue and both static event records, initializes contexts before launch via 80056070. Clock pair corroborated by 80052B50 and 800489E0. Active IDO 5.3 -O2 -mips1 incumbent 9151, typed explicit high/low 12644, u64 carrier 13094. Diagnostic IDO 5.3 -O1 -mips2 incumbent 9941, explicit high/low 1739, u64 2096, same other active flags plus -woff 649,838,712. At 1739 the primary residual is frame 0x40 versus 0x38 and clock carry/reset staging. The matched context getter currently declares s32, so check explicit word-to-context conversion before any reviewed save. Installed dispatch rule yielded zero children. No profile or canonical change.",
+  "by": "manual-70f68584c6a54632",
+  "created_at": 1798382457.29337,
+  "score_before": 9151,
+  "score_after": 9151
+ },
+ {
+  "function": "func_8004B630",
+  "text": "gt64-he-1128: HUGE BREAKTHROUGH 9151 -> 400 (-8751 pts, 118/118 real instructions 100.000% BYTE-IDENTICAL, ZERO regalloc/stack/opcode/operand/order/extra diffs \u2014 LITERALLY ONLY the 4 dead-epilogue nops at 0x8004B7D0..0x8004B7DC)! Saved clean C to /tmp/ddoutbox/gt64__func_8004B630__400.c (NOT saved in app because incumbent profile is ido-5.3 -O2 -mips1, whereas true libultra profile is `ido-5.3 -O1 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul`). Key exact-match details: (1) extern u64 __osCurrentTime; with `__osCurrentTime = count;` and `__osCurrentTime = __osCurrentTime + count;` (NOT +=, which took &__osCurrentTime and bumped frame -0x38 -> -0x40: 2096 -> 405); (2) declare `DevMgr *dm;` before `u16 *msg;` (fixes all 5 0x2c/0x30 stack offsets: 405 -> 400); (3) switch (*msg) with case 13/14 (for(;;), default: break/continue, return; all tie 400; if/else 1649; case 14 first 720; -g3 ties 400).",
+  "by": "manual-15cae6a6d9b7496b",
+  "created_at": 1798652307.300798,
+  "score_before": 9151,
+  "score_after": 9151
  }
 ]
