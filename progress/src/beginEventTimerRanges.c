@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK resetEventTimerCounters();                            /* extern */
 extern void *gEventTimer;
-extern M2C_UNK func_8000F62C;
+extern M2C_UNK resumeEventTimerTitleSetup;
 
-/* If the timer's step (+0x122) is -3, clears it to 0, adds the two timer ranges 0x1000-0x1FFF and 0x4001-0x4EFF, resets the counters, and switches the update callback to func_8000F62C. */ void beginEventTimerRanges(void) {
+/* If the timer's step (+0x122) is -3, clears it to 0, adds the two timer ranges 0x1000-0x1FFF and 0x4001-0x4EFF, resets the counters, and switches the update callback to resumeEventTimerTitleSetup. */ void beginEventTimerRanges(void) {
     if (M2C_FIELD(gEventTimer, s16 *, 0x122) == -3) {
         M2C_FIELD(gEventTimer, s16 *, 0x122) = 0;
         addEventTimerRange(0x1000, 0x1FFF);
         addEventTimerRange(0x4001, 0x4EFF);
         resetEventTimerCounters();
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8000F62C;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &resumeEventTimerTitleSetup;
     }
 }

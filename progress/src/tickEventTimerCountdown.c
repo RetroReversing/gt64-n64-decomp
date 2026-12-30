@@ -2,7 +2,7 @@
 s32 sfxStart();
 s32 guRandom();
 extern void *gEventTimer;
-extern s32 D_800E8830;
+extern s32 gEventRandomSalt;
 extern s16 eventTimerFlags[];
 extern s32 tickEventTimerSyncFlags;
 extern s32 eventTimerWaitForBeep;
@@ -20,7 +20,7 @@ void tickEventTimerCountdown(void) {
     *(s32 *)((s8 *)gEventTimer + 0x1C) = counter - 1;
     if (*(s32 *)((s8 *)gEventTimer + 0x1C) <= 0) {
         lockFlags = eventTimerFlags[*(u16 *)((s8 *)gEventTimer + 0x22)] & 0x300;
-        *(s32 *)((s8 *)gEventTimer + 0x1C) = (guRandom(counter) + D_800E8830) & 0x27FF;
+        *(s32 *)((s8 *)gEventTimer + 0x1C) = (guRandom(counter) + gEventRandomSalt) & 0x27FF;
         if (*(u16 *)((s8 *)gEventTimer + 0x122) & lockFlags) {
             *(s32 *)((s8 *)gEventTimer + 0x1C) += 0x4E20;
             *(s32 **)((s8 *)gEventTimer) = &tickEventTimerSyncFlags;

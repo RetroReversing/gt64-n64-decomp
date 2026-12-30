@@ -17,8 +17,8 @@ void setupEventTimerDrawState(void);
 void queueEventMenuClose(void);
 void eventTimerEnterRankLabel(void);
 void updateEventLabelFrame(void);
-void func_801BC4E4(void);
-void func_801BC64C(void);
+void beginEventRecordTimeDraw(void);
+void beginEventTimerHud(void);
 void showEventTimerLabelText(void);
 void beginEventFinishScreen(void);
 
@@ -38,8 +38,8 @@ void startEventTimer(void) {
     eventTimerAdd(eventTimerInitLabel, 0x4402, 1);
     eventTimerAdd(setupEventTimerStartState, 0x4403, 1);
     eventTimerAdd(setupEventTimerDrawState, 0x4404, 1);
-    eventTimerAdd(func_801BC4E4, 0x4411, 1);
-    eventTimerAdd(func_801BC64C, 0x4411, 1);
+    eventTimerAdd(beginEventRecordTimeDraw, 0x4411, 1);
+    eventTimerAdd(beginEventTimerHud, 0x4411, 1);
     eventTimerAdd(eventTimerEnterRankLabel, 0x4420, 1);
     eventTimerAdd(updateEventLabelFrame, 0x4420, 1);
     gEventTimer->unk120 = 0;

@@ -28,7 +28,7 @@ typedef struct State {
 s32 guRandom(void);                /* extern */
 extern State *gEventTimer;
 extern Inner *eventTimerTarget;
-extern s32 D_800E8830;
+extern s32 gEventRandomSalt;
 void eventTimerWaitForBeep(void);
 
 /* Counts the event timer down by one step; when it expires, copies the timer's lock flags onto its target, picks a new random delay, and moves to the next phase. */ void tickEventTimerSyncFlags(void) {
@@ -36,7 +36,7 @@ void eventTimerWaitForBeep(void);
     if (gEventTimer->timer <= 0) {
         eventTimerTarget = gEventTimer->inner;
         eventTimerTarget->flags = (u16) (eventTimerTarget->flags | (gEventTimer->flags & 0x300));
-        gEventTimer->timer = (s32) ((guRandom() + D_800E8830) & 0x27FF);
+        gEventTimer->timer = (s32) ((guRandom() + gEventRandomSalt) & 0x27FF);
         gEventTimer->timer = (s32) (gEventTimer->timer + 0x9C40);
         gEventTimer->next = &eventTimerWaitForBeep;
     }

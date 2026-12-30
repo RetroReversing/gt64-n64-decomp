@@ -1,11 +1,11 @@
-extern char D_800AAAC0[];
+extern char gBlankTimeText[];
 extern void formatTimeMs(s32, s32);
 extern s32 sprintf(char *, char *);
 
-void formatRaceTime(s32 arg0, s32 arg1) {
-    if (arg0 == 0) {
-        sprintf((char *)arg1, D_800AAAC0);
+/* Writes a race time into text as minutes'seconds"ms, or the blank placeholder when timeMs is 0. */ void formatRaceTime(s32 timeMs, s32 text) {
+    if (timeMs == 0) {
+        sprintf((char *)text, gBlankTimeText);
         return;
     }
-    formatTimeMs(arg0, arg1);
+    formatTimeMs(timeMs, text);
 }

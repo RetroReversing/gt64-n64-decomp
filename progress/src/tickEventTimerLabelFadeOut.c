@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK insertEventTimerDrawEntry();                            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
-extern s8 D_800EAB18;
+extern s8 gEventTimerHoldPending;
 extern M2C_UNK func_80010D60;
 
 /* Fades the entry label out by 8 alpha per frame; at zero it sets the done flag and hands off to the next step. */ void tickEventTimerLabelFadeOut(void) {
@@ -23,7 +23,7 @@ extern M2C_UNK func_80010D60;
 
     alpha = M2C_FIELD(gEventTimer, u8 *, 0x85) - 8;
     if (alpha < 0) {
-        D_800EAB18 = 1;
+        gEventTimerHoldPending = 1;
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80010D60;
         alpha = 0;
     }

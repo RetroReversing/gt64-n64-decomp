@@ -38,8 +38,8 @@ void updateEventTimerLabelText(void) {
     sub = &eventTimerTarget->sub;
     limit = sub->finalIndex;
     if (limit >= 0) {
-        const u8 *cursor = sub->text;
         u8 *destination = out;
+        const u8 *cursor = sub->text;
 
         do {
             *destination = *cursor++;

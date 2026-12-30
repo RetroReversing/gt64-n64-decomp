@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK updateEventTimerOrbitCamera();                            /* extern */
 extern void *gEventTimer;
-extern M2C_UNK func_80018684;
+extern M2C_UNK checkEventTimerCompleted;
 extern M2C_UNK eventTimerSetupLayout;
 
 /* Counts the timer down by 0x14D each frame; when it runs out, queues eventTimerSetupLayout and moves on to the next state. Updates the orbit camera every frame. */ void countdownToEventTimerLayout(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - 0x14D);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) < 0) {
         eventTimerAdd(&eventTimerSetupLayout, 0x1801, 1);
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80018684;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &checkEventTimerCompleted;
     }
     updateEventTimerOrbitCamera();
 }

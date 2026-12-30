@@ -13,16 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK requestScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern void *gEventTimer;
 extern M2C_UNK eventTimerHoldTick;
-extern M2C_UNK func_80003878;
+extern M2C_UNK stopEventTimerForHold;
 
 /* Fades the screen to black, adds the two event timer ranges, and switches the timer into its hold state. */ void beginEventTimerHold(void) {
     requestScreenFade(0xFF, 0xFF, 0xFF, 0xFF);
     addEventTimerRange(0x1000, 0x1FFF);
     addEventTimerRange(0x4000, 0x4FFF);
-    setEventTimerState(&eventTimerHoldTick, &func_80003878);
+    setEventTimerCallback(&eventTimerHoldTick, &stopEventTimerForHold);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 2;
 }

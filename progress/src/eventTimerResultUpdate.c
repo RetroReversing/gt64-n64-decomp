@@ -11,8 +11,8 @@ void queueTextDraw(void *, s32, s32, s32, s32);
 void requestScreenFade(s32, s32, s32, s32);
 void sfxStart(s32, s32, s32);
 void eventTimerUpdateSprite(s32);
-void func_801AF3B0(void);
-void func_801AF3F4(void);
+void tickEventMenuFadeToHold(void);
+void tickEventMenuFade(void);
 
 /* Per-frame update for the event timer result screen: draws the labels for the current language and state, and on button press plays a sound and switches to the next state. */ void eventTimerResultUpdate(void) {
     drawEventMenu();
@@ -29,10 +29,10 @@ void func_801AF3F4(void);
         sfxStart(4, 1, 0x80);
         if (gEventTimer->unk128 != 0) {
             requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
-            gEventTimer->unk0 = func_801AF3B0;
+            gEventTimer->unk0 = tickEventMenuFadeToHold;
         } else {
             requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
-            gEventTimer->unk0 = func_801AF3F4;
+            gEventTimer->unk0 = tickEventMenuFade;
         }
     } else if (padButtonsPressed & 0x4000) {
         sfxStart(4, 0, 0x80);

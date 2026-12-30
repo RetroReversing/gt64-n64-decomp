@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK **gEventTimer;
 extern s8 eventTimerSlideStep;
-extern M2C_UNK func_80002DB8;
-extern M2C_UNK func_80002E40;
-extern M2C_UNK func_8000311C;
+extern M2C_UNK queueEventTimerSlideMessage;
+extern M2C_UNK checkEventTimerSlideReady;
+extern M2C_UNK setEventTimerStateToInitRound;
 
 /* Picks the next timer state from eventTimerSlideStep: -9 goes to the slide-out handler, 9 to the wait-for-reset handler, 10 to initEventRound. */ void eventTimerSlideDispatch(void) {
     if (eventTimerSlideStep == -9) {
-        *gEventTimer = &func_80002DB8;
+        *gEventTimer = &queueEventTimerSlideMessage;
         return;
     }
     if (eventTimerSlideStep == 9) {
-        *gEventTimer = &func_80002E40;
+        *gEventTimer = &checkEventTimerSlideReady;
         return;
     }
     if (eventTimerSlideStep == 0xA) {
-        *gEventTimer = &func_8000311C;
+        *gEventTimer = &setEventTimerStateToInitRound;
     }
 }

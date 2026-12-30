@@ -50,14 +50,14 @@ void emitGfxSegmentSetup(void);
 
 extern u8 D_800F9FC8[];
 extern Gfx *gGfxDlPtr;
-extern u8 D_8011A595;
+extern u8 gEventTimerActiveBank;
 
 /* Builds the display list for the timer's visible entries: for each enabled entry with a size, it sets the scissor, copies the source rectangle, emits the sprite commands (with the extra setup when flag 0x10 is set) and submits the list as a task. */ void buildTimerDisplayList(Task *gfxTask) {
     Node *listNode;
     Scissor *scissorRect;
     Sub30 *sub;
 
-    gGfxDlPtr = (Gfx *)(D_800F9FC8 + (D_8011A595 << 11));
+    gGfxDlPtr = (Gfx *)(D_800F9FC8 + (gEventTimerActiveBank << 11));
     listNode = gfxTask->head;
     if (listNode != NULL) {
         gfxTask->dlStart = gGfxDlPtr;

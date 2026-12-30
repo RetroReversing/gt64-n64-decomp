@@ -31,7 +31,7 @@ extern s16 gTimerCompletedMask;
 extern TimerPathEntry gTimerPathEntries[];
 
 void func_80026DEC(TimerPathEntry *, s32);
-s32 func_800276E4(TimerPathEntry *);
+s32 steerEventTimerCarToWaypoint(TimerPathEntry *);
 void startEventTimerActor(void *);
 s32 gameRandom(void);
 void initEventTimerActor(u8, f32);
@@ -67,7 +67,7 @@ void advanceTimerTraversal(void) {
     }
 
     func_80026DEC(entry, entry->targetIndex);
-    if (func_800276E4(entry) < 0) {
+    if (steerEventTimerCarToWaypoint(entry) < 0) {
         gEventTimer->stopX = gEventTimer->x;
         gEventTimer->stopY = gEventTimer->y;
         gEventTimer->stopZ = gEventTimer->z;

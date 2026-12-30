@@ -13,10 +13,10 @@ void setupEventTimerLabelPlain(void);
 void eventTimerRefreshText(void);
 void formatEventTimerText(void);
 void eventTimerPrepareHud(void);
-void func_801BBB84(void);
+void waitForEventFadeThenMenuInput(void);
 void eventTimerEnterRankLabel(void);
 void updateEventLabelFrame(void);
-void func_801BC4E4(void);
+void beginEventRecordTimeDraw(void);
 void initEventTimerForSetup(void);
 void setupEventTimerLabelEntry(void);
 void beginEventFinishScreen(void);
@@ -41,11 +41,11 @@ void eventTimerSetupRound(void) {
     if (gEventTimerFlags & 0x400) {
         eventTimerAdd(eventTimerPrepareHud, 0x4403, 1);
     }
-    eventTimerAdd(func_801BC4E4, 0x4411, 1);
+    eventTimerAdd(beginEventRecordTimeDraw, 0x4411, 1);
     eventTimerAdd(eventTimerEnterRankLabel, 0x4420, 1);
     eventTimerAdd(updateEventLabelFrame, 0x4421, 1);
     eventTimerAdd(initEventTimerForSetup, 0x4740, 1);
     expandRgbBlocks(gEventPhaseRgbBuffer, D_801C1580, 1);
     startEventFade(0xFF, 0xFF, 0xFF, 0x10);
-    gEventTimer->unk0 = func_801BBB84;
+    gEventTimer->unk0 = waitForEventFadeThenMenuInput;
 }

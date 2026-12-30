@@ -2,13 +2,13 @@ extern s32 *gEventTimer;
 extern s8 eventTimerSlideStep;
 extern s32 eventTimerCountdown;
 extern s32 eventTimerHoldTick;
-extern s32 func_8000360C;
+extern s32 armEventTimerReset;
 extern s32 beginEventTimerHold;
 
 s32 sumActiveSlotIds(void);
 void resetEventTimerCounters(void);
 void addEventTimerRange(s32, s32);
-void setEventTimerState(s32 *, s32 *);
+void setEventTimerCallback(s32 *, s32 *);
 void stopEventMusic(void);
 void resetTrackSlots(void);
 
@@ -25,7 +25,7 @@ void eventTimerCountdownUpdate(void) {
             resetEventTimerCounters();
             addEventTimerRange(0x1000, 0x1FFF);
             addEventTimerRange(0x4000, 0x4FFF);
-            setEventTimerState(&eventTimerHoldTick, &func_8000360C);
+            setEventTimerCallback(&eventTimerHoldTick, &armEventTimerReset);
             gEventTimer[7] = 4;
         }
     }

@@ -37,7 +37,7 @@ typedef struct DemoCar {
 
 void *eventTimerAdd(Callback, u32, s32);     /* extern */
 void func_8002C7B4(s32);                     /* extern */
-void func_8003E1D4(void);                         /* extern */
+void initDemoCarTimerScene(void);                         /* extern */
 s32 sprintf(char *, const char *, ...);                 /* extern */
 extern const char D_800AAE90[];
 extern f32 D_800AB314;
@@ -46,7 +46,7 @@ extern u16 gEventPlayerRecordId[2];
 extern DemoRoot *gEventTimers;
 extern DemoCar gTimerPathEntries;
 void initEventTimerTarget(void);
-void func_8002C964(void);
+void initEventTimerSelectionUpdate(void);
 void startDemoCarPath(void);
 void initFrontLeftTireTimer(void);
 void initFrontTireEventTimer(void);
@@ -83,9 +83,9 @@ void initTimerCarFromTarget(void);
     gTimerPathEntries.q6C = 1.0f;
     gTimerPathEntries.q70 = 0.0f;
 
-    func_8003E1D4();
+    initDemoCarTimerScene();
     taskBase = ((gEventTimer->tag * 0x10) & 0xFFFU) + 0x1000;
-    eventTimerAdd(func_8002C964, taskBase + 1, 1);
+    eventTimerAdd(initEventTimerSelectionUpdate, taskBase + 1, 1);
     eventTimerAdd(initFrontLeftTireTimer, taskBase + 2, 1);
     eventTimerAdd(initFrontTireEventTimer, taskBase + 3, 1);
     eventTimerAdd(initRearLeftTireTimer, taskBase + 4, 1);

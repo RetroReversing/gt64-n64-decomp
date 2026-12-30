@@ -38,7 +38,7 @@ typedef struct DemoCar {
 
 void *eventTimerAdd(Callback, u32, s32);     /* extern */
 void func_8002C7B4(s32);                     /* extern */
-void func_8003E1D4(void);                         /* extern */
+void initDemoCarTimerScene(void);                         /* extern */
 s32 sprintf(char *, const char *, ...);                 /* extern */
 extern const char D_800AAE84[];
 extern f32 D_800AB2F8;
@@ -49,8 +49,8 @@ extern DemoRoot *gEventTimer;
 extern u16 defaultRivalCarId;
 extern DemoRoot *D_801608E4;
 extern DemoCar gTimerPathEntries[2];
-void func_8001F4BC(void);
-void func_8002C964(void);
+void bindEventTimerTargetTrack(void);
+void initEventTimerSelectionUpdate(void);
 void startDemoCarPath(void);
 void initFrontLeftTireTimer(void);
 void initFrontTireEventTimer(void);
@@ -88,15 +88,15 @@ void initTimerCarFromTarget(void);
     gTimerPathEntries[1].q64 = (f32)(90.0 / ((f64)pathLength - 200.0));
     gTimerPathEntries[1].q70 = 0.0f;
     gTimerPathEntries[1].q6C = 1.0f;
-    func_8003E1D4();
+    initDemoCarTimerScene();
     taskBase = ((gEventTimer->tag * 0x10) & 0xFFFU) + 0x1000;
-    eventTimerAdd(func_8002C964, taskBase + 1, 1);
+    eventTimerAdd(initEventTimerSelectionUpdate, taskBase + 1, 1);
     eventTimerAdd(initFrontLeftTireTimer, taskBase + 2, 1);
     eventTimerAdd(initFrontTireEventTimer, taskBase + 3, 1);
     eventTimerAdd(initRearLeftTireTimer, taskBase + 4, 1);
     eventTimerAdd(eventTimerInitTireMarker, taskBase + 5, 1);
     eventTimerAdd(initTimerCarFromTarget, taskBase + 6, 1);
     eventTimerAdd(initEventTimerShadow, taskBase + 7, 1);
-    eventTimerAdd(func_8001F4BC, taskBase + 0xF, 1);
+    eventTimerAdd(bindEventTimerTargetTrack, taskBase + 0xF, 1);
     gEventTimer->update = startDemoCarPath;
 }

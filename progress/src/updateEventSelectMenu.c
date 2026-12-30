@@ -19,11 +19,11 @@ void openEventYesNoMenu(void);
 void openEventYesNoMenuSlide(void);
 void setupEventTimerEntry(void);
 void initEventTimerEntryWait(void);
-void func_801A6254(void);
+void startEventFadeOutReset(void);
 
 /* Runs the event select menu: moves the selection with the pad, then on confirm
    sets the timer's menu parameters and switches to the handler for the chosen
-   entry (cancel jumps to func_801A6254). */
+   entry (cancel jumps to startEventFadeOutReset). */
 void updateEventSelectMenu(void) {
     s32 sel;
 
@@ -53,6 +53,6 @@ void updateEventSelectMenu(void) {
             break;
         }
     } else if (sel < 0) {
-        gEventTimer->callback = func_801A6254;
+        gEventTimer->callback = startEventFadeOutReset;
     }
 }

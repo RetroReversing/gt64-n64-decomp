@@ -33,10 +33,10 @@ typedef union {
 void guRotateF(f32 (*)[4], f32, f32, f32, f32);
 void guMtxF2L(f32 (*)[4], Mtx *);
 
-void guRotate(Mtx *arg0, f32 a1, f32 a2, f32 a3, f32 a4)
+/* Builds a fixed-point rotation matrix about the axis (x, y, z) by angle, via a float matrix. */ void guRotate(Mtx *dest, f32 angle, f32 x, f32 y, f32 z)
 {
     f32 mtx[4][4];
 
-    guRotateF(mtx, a1, a2, a3, a4);
-    guMtxF2L(mtx, arg0);
+    guRotateF(mtx, angle, x, y, z);
+    guMtxF2L(mtx, dest);
 }

@@ -68,7 +68,7 @@ extern f64 D_800AADF8;
 extern f64 D_800AAE00;
 extern f64 D_800AAE08;
 extern u16 gEventTimerStep;
-extern u16 D_800E886E;
+extern u16 eventTimerVariantFlag;
 extern s16 gTimerCompletedMask;
 
 /* Watches the car's heading against the checkpoint it should reach next. Keeps a
@@ -90,7 +90,7 @@ void trackEventCheckpoint(void) {
     eventTimerTarget = eventTimerTarget->unkC;
     relAngle = D_80162268[targetIdx];
     relAngle = (f64) relAngle - ((f64) eventTimerTarget->unk64 - 90.0);
-    if (D_800E886E == 0x1234) {
+    if (eventTimerVariantFlag == 0x1234) {
         relAngle += 180.0;
     }
     if (relAngle < 0.0f) {

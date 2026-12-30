@@ -31,18 +31,18 @@ extern s32 gAudioNumVoices;
 extern s32 gAudioVoices;
 extern s32 gAudioFrameRate;
 extern s32 gAudioTickCount;
-extern u16 D_8019C6D2;
+extern u16 gAudioPausedForRomLoad;
 extern s32 gAudioSynth;
 extern Rec *gAudioChannels;
 
 extern void alSynSetFXMix(s32 *, s32, s32);
 extern void alSynStopVoice(s32 *, s32);
-extern s32 func_800448F0(Rec *, s32);
+extern s32 resetAudioChannel(Rec *, s32);
 extern s32 audioUpdateVoice(Rec *, s32);
 extern void updateVoiceVolumeAndPan(Rec *, s32, s16);
 extern void audioUpdateVoicePitch(Rec *, s32);
 extern void updateChannelEnvelope(Rec *);
-extern void func_80046B78(Rec *);
+extern void tickAudioChannelWobble(Rec *);
 extern void updateAudioSineLfo(Rec *);
 extern void audioAdvanceRunStream(Rec *);
 extern void audioAdvanceRleStream(Rec *);
@@ -52,7 +52,7 @@ extern void audioAdvanceRleStream(Rec *);
     Rec *channel;
     u32 fxMix;
 
-    if (D_8019C6D2 != 0) {
+    if (gAudioPausedForRomLoad != 0) {
         return 0;
     }
 
@@ -77,7 +77,7 @@ extern void audioAdvanceRleStream(Rec *);
             if (channel->m18 != -1) {
                 channel->m18--;
                 if (channel->m18 == -1) {
-                    channel->m58 = func_800448F0(channel, 0);
+                    channel->m58 = resetAudioChannel(channel, 0);
                     if (channel->mE4 != 0) {
                         channel->mE4 = 0;
                         alSynStopVoice(&gAudioSynth, (voiceIdx * 0x1C) + gAudioVoices);
@@ -87,7 +87,7 @@ extern void audioAdvanceRleStream(Rec *);
             if (channel->mE4 != 0) {
                 updateChannelEnvelope(channel);
                 updateAudioSineLfo(channel);
-                func_80046B78(channel);
+                tickAudioChannelWobble(channel);
                 audioUpdateVoicePitch(channel, voiceIdx);
                 updateVoiceVolumeAndPan(channel, voiceIdx, 0);
                 fxMix = channel->mF4;

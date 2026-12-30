@@ -1,5 +1,5 @@
-void func_800454BC(s32, s32);
-void func_80045D18(s32, s32);
+void setAudioVolumeScales(s32, s32);
+void setMusicTrackRange(s32, s32);
 void osCreateMesgQueue(void *, s32, s32);
 void dmaRomToRam(u8 *, u8 *, u32);
 s32 eventTimerLoadAssetSet(s16);
@@ -30,7 +30,7 @@ typedef struct {
 
 extern s32 D_80095218;
 extern s32 D_800952E0;
-extern s32 D_800953A8;
+extern s32 gMusicTrackRangeStart;
 extern s32 D_800953F8;
 extern s32 D_80095530;
 extern s32 D_80095580;
@@ -43,8 +43,8 @@ extern s32 D_801675D0;
 extern s32 D_801675D8;
 extern s32 D_80196850;
 extern AudioState gSfxVoices;
-extern s16 D_8019A088;
-extern s16 D_8019A08A;
+extern s16 gSfxStopRequested;
+extern s16 eventTimerSfxPending;
 extern s32 D_92B700;
 extern s32 D_92EEA0;
 extern s32 func_80041FA4;
@@ -75,8 +75,8 @@ extern s32 func_80041FA4;
     initParams[15] = 0x1D;
     initParams[16] = 0x800;
     result = audioInit(initParams);
-    D_8019A088 = 0;
-    D_8019A08A = 0;
+    gSfxStopRequested = 0;
+    eventTimerSfxPending = 0;
 
     gSfxVoices.unk2 = 0;
     gSfxVoices.unk4 = 1;
@@ -98,9 +98,9 @@ extern s32 func_80041FA4;
         *(s32 *)((u8 *)&gSfxVoices + 0x70 + i * 0x1C) = 0;
     }
 
-    func_800454BC(2, 0x7FFF);
-    func_800454BC(1, 0x7FFF);
-    func_80045D18((s32) &D_800953A8, (s32) &D_800953F8);
+    setAudioVolumeScales(2, 0x7FFF);
+    setAudioVolumeScales(1, 0x7FFF);
+    setMusicTrackRange((s32) &gMusicTrackRangeStart, (s32) &D_800953F8);
     eventTimerLoadAssetSet(1);
     osCreateThread(&D_801653D0, 0x28, &func_80041FA4, 0, &D_80167580, 0x46);
     osStartThread(&D_801653D0);

@@ -22,7 +22,7 @@ typedef struct {
 
 s32 func_80042CCC(s16, f32);
 extern Setting D_80095A0C[];
-extern u8 D_800E8837;
+extern u8 eventTimerActive;
 extern s16 gEventType;
 extern u8 gSfxVoices[];
 
@@ -30,7 +30,7 @@ extern u8 gSfxVoices[];
 s32 startSlotMode(s16 slot, s16 mode) {
     SlotState *state;
 
-    if (D_800E8837 & 1) {
+    if (eventTimerActive & 1) {
         return -2;
     }
     if (slot >= 2) {

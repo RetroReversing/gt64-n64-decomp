@@ -406,7 +406,7 @@ typedef struct PVoice_s {
     s32                 offset;
 } PVoice;
 void            func_800765F8(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
 extern u32		 osVirtualToPhysical(void *);
 extern s16 D_80090BC0[];
 extern	f64	__pow(f64, f64);
@@ -530,7 +530,7 @@ Acmd *alEnvmixerPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
                   ALSynth *drvr = &alGlobals->drvr;
                   ALFreeParam *param = (ALFreeParam *)e->ctrlList;
                   param->pvoice->offset = 0;
-                  _freePVoice(drvr, (PVoice *)param->pvoice);
+                  freePVoice(drvr, (PVoice *)param->pvoice);
               }
               break;
           default:

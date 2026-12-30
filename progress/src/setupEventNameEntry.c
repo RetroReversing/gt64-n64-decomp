@@ -37,7 +37,7 @@ extern u16 gTextLanguage;
 extern s16 gNameEntryWidth, gNameEntryHeight, gNameEntryOriginX, gNameEntryOriginY;
 extern char D_801CB0B8[], D_801C902C[];
 
-void setupEventTimerLabelPlain(void), showEventTimerSubLabel(void), setupEventTimerLabelUpdate(void), startEventTimerLabel(void), beginEventTimerLabelLoadAlt(void), beginEventTimerLabelUpdate(void), func_801BE6FC(void);
+void setupEventTimerLabelPlain(void), showEventTimerSubLabel(void), setupEventTimerLabelUpdate(void), startEventTimerLabel(void), beginEventTimerLabelLoadAlt(void), beginEventTimerLabelUpdate(void), tickEventTimerFade(void);
 void *eventTimerAdd(void (*)(void), s32, s32);
 void loadEventTimerLabel(void *);
 void startEventFade(s32, s32, s32, s32);
@@ -96,5 +96,5 @@ s32 sprintf(char *, const char *, ...);
     gEventTimer->flags |= 0x80;
     eventTimerAdd(beginEventTimerLabelUpdate, 0x5020, 1);
     startEventFade(0xFF, 0xFF, 0xFF, 0x10);
-    gEventTimer->update = func_801BE6FC;
+    gEventTimer->update = tickEventTimerFade;
 }

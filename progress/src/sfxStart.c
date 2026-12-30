@@ -20,7 +20,7 @@ typedef struct {
 } SfxState;
 
 extern u8 D_800958D1[];
-extern u8 D_800E8837;
+extern u8 eventTimerActive;
 extern SfxState gSfxVoices;
 
 /* Starts sound effect sfxId on voice, reusing a slot that already plays it or taking the lowest-priority free slot; returns a status code (negative on failure, 2 if already playing). */ s16 sfxStart(s16 voice, s16 sfxId, s16 priority) {
@@ -33,7 +33,7 @@ extern SfxState gSfxVoices;
     if (voice >= 7) {
         return -3;
     }
-    if (D_800E8837 & 1) {
+    if (eventTimerActive & 1) {
         return -3;
     }
     if (sfxId == 0x21) {

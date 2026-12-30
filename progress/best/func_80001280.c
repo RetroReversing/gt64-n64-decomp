@@ -13,7 +13,7 @@ typedef struct Node {
 
 extern Node *gEventTimer;
 extern Node gEventTimerListHead;
-extern u16 D_800E87E2;
+extern u16 gEventTimerStateFlags;
 extern u16 gEventTimerRangeCount;
 extern u16 gEventTimerRangeLow[];
 extern u16 gEventTimerRangeHigh[];
@@ -31,16 +31,14 @@ extern void eventTimerFree(void);
 void func_80001280(void) {
     u64 start, end;
     u16 i;
-    u16 shift;
-    u32 tmp;
+    u16 flags;
 
     gEventTimer = &gEventTimerListHead;
     D_800E87F8 = NULL;
 
     while (gEventTimer != END) {
-        tmp = gEventTimer->key & 0xF000;
-        shift = (s32)tmp >> 12;
-        if (!((D_800E87E2 >> shift) & 1)) {
+        flags = gEventTimerStateFlags;
+        if (!((flags >> (u16)((s32)(gEventTimer->key & 0xF000) >> 12)) & 1)) {
             if (*(u16 *)(gPadSnapshot + 0xC) & 0x20) {
                 debugPrintf(D_800AA368, gEventTimer->name, gEventTimer->key, (s32) gEventTimer->fn);
             }

@@ -53,12 +53,12 @@ extern f32 m2c_fbits;
 
 s32 setInterruptState();             /* extern */
 
-void alSynAddPlayer(void *arg0, void *arg1) {
-    s32 temp_a0;
+/* Pushes a player onto the front of the synth's player list with interrupts disabled, then restores the previous interrupt state. */ void alSynAddPlayer(void *playerList, void *player) {
+    s32 savedInterruptState;
 
-    temp_a0 = setInterruptState(1);
-    M2C_FIELD(arg1, s32 *, 0x10) = (s32) M2C_FIELD(arg0, s32 *, 0x20);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = arg1;
-    setInterruptState(temp_a0, arg1);
+    savedInterruptState = setInterruptState(1);
+    M2C_FIELD(player, s32 *, 0x10) = (s32) M2C_FIELD(playerList, s32 *, 0x20);
+    M2C_FIELD(player, M2C_UNK **, 0) = (void *) M2C_FIELD(playerList, M2C_UNK **, 0);
+    M2C_FIELD(playerList, M2C_UNK **, 0) = player;
+    setInterruptState(savedInterruptState, player);
 }

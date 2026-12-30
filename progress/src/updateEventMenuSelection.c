@@ -25,12 +25,12 @@ void navigateMenuCursor(s16 *, u8, u8);
 void eventTimerDrawResultList(s16);
 void queueDrawRecord(const char *, s32, s32, u16, s16);
 void eventTimerMenuTick(void);
-void func_80007400(void);
+void armEventTimerRangeWait(void);
 extern MenuState *gEventTimer;
 extern u16 gTextLanguage;
 extern MenuTextEntry D_80094180[];
 extern MenuTextEntry D_80094198[];
-extern u16 D_800E8884;
+extern u16 gEventTimerPadIndex;
 extern u8 D_800E8885;
 extern u16 padButtonsPressed[];
 extern s32 gControllerPakFileResults[];
@@ -47,10 +47,10 @@ extern s32 gControllerPakFileResults[];
         queueDrawRecord(D_80094198[gTextLanguage].text, 0x58, 0xD6, 0, 0);
     }
 
-    if ((padButtonsPressed[D_800E8884] & 0x8000) && (gControllerPakFileResults[selection->index] == 0)) {
+    if ((padButtonsPressed[gEventTimerPadIndex] & 0x8000) && (gControllerPakFileResults[selection->index] == 0)) {
         gEventTimer->step = eventTimerMenuTick;
     }
-    if (padButtonsPressed[D_800E8884] & 0x5000) {
-        gEventTimer->step = func_80007400;
+    if (padButtonsPressed[gEventTimerPadIndex] & 0x5000) {
+        gEventTimer->step = armEventTimerRangeWait;
     }
 }

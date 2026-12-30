@@ -19,7 +19,7 @@ typedef struct {
 
 extern s8 __osContLastCmd;
 extern OSPifRam __osEepPifRam;
-extern s32 D_801A132C;
+extern s32 gEepromReadPhase;
 
 s32 __osSiRawStartDma(s32, void *);
 void pfsLockMesgQueue(void);
@@ -73,7 +73,7 @@ s32 osEepromReadBlock(s32 mq, u8 address, u8 *buffer) {
     for (i = 0; i < 16; i++) {
         __osEepPifRam.ramarray[i] = 0xFF;
     }
-    D_801A132C = 0;
+    gEepromReadPhase = 0;
     status = __osSiRawStartDma(0, &__osEepPifRam);
     __osContLastCmd = 4;
     osRecvMesg(mq, 0, 1);

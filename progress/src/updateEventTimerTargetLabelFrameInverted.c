@@ -1,18 +1,19 @@
-typedef struct { u8 pad[0x120]; s16 unk120; u8 pad122[0x26]; s16 unk148; } S1;
-typedef struct { u8 pad0[0xC]; S1 *unkC; u8 pad10[0x75]; u8 unk85; } S0;
-extern S0 *gEventTimer;
-extern S1 *eventTimerTarget;
+typedef struct { u8 pad[0x120]; s16 unk120; u8 pad122[0x26]; s16 unk148; } EventTimerTarget;
+typedef struct { u8 pad0[0xC]; EventTimerTarget *target; u8 pad10[0x75]; u8 labelAlpha; } EventTimer;
+extern EventTimer *gEventTimer;
+extern EventTimerTarget *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 
+/* Same as updateEventTimerTargetLabelFrame with the alpha choice reversed: 0x60 when the target flag is set, 0xFF when it is clear. Then advances the sprite and queues it for drawing. */
 void updateEventTimerTargetLabelFrameInverted(void) {
-    S0 *p = gEventTimer;
+    EventTimer *timer = gEventTimer;
 
-    eventTimerTarget = p->unkC;
+    eventTimerTarget = timer->target;
     if (eventTimerTarget->unk120 != 0) {
-        p->unk85 = 0x60;
+        timer->labelAlpha = 0x60;
     } else {
-        p->unk85 = 0xFF;
+        timer->labelAlpha = 0xFF;
     }
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();

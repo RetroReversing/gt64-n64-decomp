@@ -14,7 +14,7 @@ extern f32 D_800AAEA8;
 extern f32 D_800AAEAC;
 extern s16 gEventLapCount;
 extern ByteGroup D_80162670[16];
-extern ByteGroup D_801626B0[8];
+extern ByteGroup gEventPathPlayerMask[8];
 extern s16 D_801626F0;
 extern u8 gEventFlagMask;
 extern f32 D_801626F8;
@@ -28,14 +28,14 @@ extern const TrackObjects *eventTrackObjects;
         s32 i = 0;
         for (;;) {
             D_80162670[i].lane[1] = 0;
-            D_801626B0[i].lane[1] = 0;
+            gEventPathPlayerMask[i].lane[1] = 0;
             D_80162670[i].lane[2] = 0;
-            D_801626B0[i].lane[2] = 0;
+            gEventPathPlayerMask[i].lane[2] = 0;
             D_80162670[i].lane[3] = 0;
-            D_801626B0[i].lane[3] = 0;
+            gEventPathPlayerMask[i].lane[3] = 0;
             i++;
             D_80162670[i - 1].lane[0] = 0;
-            D_801626B0[i - 1].lane[0] = 0;
+            gEventPathPlayerMask[i - 1].lane[0] = 0;
             if (i == 8) {
                 break;
             }

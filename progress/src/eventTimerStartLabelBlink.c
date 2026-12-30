@@ -16,12 +16,12 @@ M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern M2C_UNK blinkEventTimerLabel;
 extern M2C_UNK queueEventTimerLabelDraws;
-extern M2C_UNK func_800111F0;
-extern M2C_UNK func_8001124C;
+extern M2C_UNK setupEventTimerDefaultLabel;
+extern M2C_UNK setupEventTimerTitleLabel;
 
 /* Registers the label blink and two follow-up timer tasks, then moves the timer to queueEventTimerLabelDraws. */ void eventTimerStartLabelBlink(void) {
     eventTimerAdd(&blinkEventTimerLabel, 0x4FF1, 1);
-    eventTimerAdd(&func_800111F0, 0x4FF0, 1);
-    eventTimerAdd(&func_8001124C, 0x4FF1, 1);
+    eventTimerAdd(&setupEventTimerDefaultLabel, 0x4FF0, 1);
+    eventTimerAdd(&setupEventTimerTitleLabel, 0x4FF1, 1);
     *gEventTimer = &queueEventTimerLabelDraws;
 }

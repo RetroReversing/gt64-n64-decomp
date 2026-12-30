@@ -64,7 +64,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK __osLeoResume();                            /* extern */
-extern s32 D_800A81A0;
+extern s32 __osGlobalIntMask;
 extern s32 D_801A1264;
 extern volatile s32 D_A4600010;
 extern volatile s32 D_A5000510;
@@ -90,5 +90,5 @@ extern volatile s32 D_A5000510;
     *(volatile s32 *)0xA5000510 = M2C_FIELD(leoBlock, s32 *, 0x10);
     __osLeoResume();
     (*(volatile s32 *)0xA4600010) = 2;
-    D_800A81A0 |= 0x100401;
+    __osGlobalIntMask |= 0x100401;
 }

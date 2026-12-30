@@ -2,7 +2,7 @@ void initEventTimerDefaults(void);
 s32 eventTimerAdd(void (*)(void), s32, s32);
 void runEventTimerFrame(void);
 void showEventRecordTime(void);
-void func_80021C94(void);
+void formatEventTimerBestSplit(void);
 
 typedef struct {
     s32 unk0;
@@ -65,7 +65,7 @@ void loadEventRecordTimes(void) {
     D_8015FD4A = D_8015FD4C;
     D_8015FD48 = D_8015FD4A;
     eventTimerAdd(showEventRecordTime, 0x1901, 1);
-    eventTimerAdd(func_80021C94, 0x1902, 1);
+    eventTimerAdd(formatEventTimerBestSplit, 0x1902, 1);
     *(s32 *)(gEventTimer + 0x1C) = 0x7530;
     *(s16 *)(gEventTimer + 0x176) = 0;
     initEventTimerDefaults();

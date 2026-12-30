@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 dmaLevelSegments(s32, s32);
-extern s32 D_800E8840;
+extern s32 gEventLoadSetCount;
 extern s16 gEventType;
 extern u16 gEventPlayerRecordId;
 extern u16 gEventSlotIds;
-extern u16 D_800E886E;
-extern s16 D_80162668;
-extern s16 D_8016266A;
+extern u16 eventTimerVariantFlag;
+extern s16 gTrackSegRangeA;
+extern s16 gTrackNeighborCountB;
 
 /* Sets the two bank indices from the build flag, then DMAs the segments for the current stage mode and returns the next free RAM address. */ s32 loadStageSegments(s32 ramAddr) {
     s16 segTotal;
@@ -35,68 +35,68 @@ extern s16 D_8016266A;
     s32 unusedS0;
 
     
-    if (D_800E886E != 0x1234) {
-        D_80162668 = 9;
-        D_8016266A = 0xE;
+    if (eventTimerVariantFlag != 0x1234) {
+        gTrackSegRangeA = 9;
+        gTrackNeighborCountB = 0xE;
     }
  else {
-        D_80162668 = 0xE;
-        D_8016266A = 9;
+        gTrackSegRangeA = 0xE;
+        gTrackNeighborCountB = 9;
     }
     switch (gEventType) {
     case 1:
-        D_800E8840 = 1;
+        gEventLoadSetCount = 1;
         ramAddr = dmaLevelSegments(ramAddr, 8);
         break;
     case 2:
     case 3:
-        D_800E8840 = 1;
+        gEventLoadSetCount = 1;
         gEventSlotIds = (u16) gEventPlayerRecordId;
         ramAddr = dmaLevelSegments(ramAddr, 1);
         break;
     case 8:
-        D_800E8840 = 1;
+        gEventLoadSetCount = 1;
         gEventSlotIds = (u16) gEventPlayerRecordId;
         nextAddr = dmaLevelSegments(ramAddr, 1);
         segTotal = 0x18;
-        D_80162668 = 0x18;
+        gTrackSegRangeA = 0x18;
         ramAddr = nextAddr;
-        D_8016266A = 24;
+        gTrackNeighborCountB = 24;
         break;
     case 4:
-        D_800E8840 = 2;
+        gEventLoadSetCount = 2;
         gEventSlotIds = (u16) gEventPlayerRecordId;
         *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&gEventPlayerRecordId + 2);
         nextAddr2 = dmaLevelSegments(ramAddr, 2);
-        D_80162668 = 8;
+        gTrackSegRangeA = 8;
         ramAddr = nextAddr2;
-        D_8016266A = 0xA;
+        gTrackNeighborCountB = 0xA;
         break;
     case 5:
-        D_800E8840 = 1;
+        gEventLoadSetCount = 1;
         gEventSlotIds = (u16) gEventPlayerRecordId;
         *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&gEventPlayerRecordId + 2);
         ramAddr = dmaLevelSegments(ramAddr, 2);
         break;
     case 9:
-        D_800E8840 = 2;
+        gEventLoadSetCount = 2;
         gEventSlotIds = (u16) gEventPlayerRecordId;
         *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&gEventPlayerRecordId + 2);
         nextAddr3 = dmaLevelSegments(ramAddr, 2);
         segTotal = 0xC;
-        D_80162668 = 0xC;
+        gTrackSegRangeA = 0xC;
         ramAddr = nextAddr3;
-        D_8016266A = segTotal;
+        gTrackNeighborCountB = segTotal;
           break;
     case 10:
-        D_800E8840 = 2;
+        gEventLoadSetCount = 2;
         gEventSlotIds = (u16) gEventPlayerRecordId;
         *(u16 *)((u32)&gEventSlotIds + 2) = (u16) *(u16 *)((u32)&gEventPlayerRecordId + 2);
         nextAddr4 = dmaLevelSegments(ramAddr, 2);
         segTotal = 0xC;
-        D_80162668 = segTotal;
+        gTrackSegRangeA = segTotal;
         ramAddr = nextAddr4;
-        D_8016266A = segTotal;
+        gTrackNeighborCountB = segTotal;
         break;
     }
     return ramAddr;

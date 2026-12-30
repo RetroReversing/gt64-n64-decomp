@@ -1,5 +1,5 @@
 extern void *gEventTimer;
-extern s16 D_800E892C;
+extern s16 eventTimerSlideBusy;
 extern u32 eventTimerMsgQueue;
 extern u16 gEventTimerFlags;
 extern char *gEventRecordBuf;
@@ -13,7 +13,7 @@ s32 sprintf(char *, char *, void *);
 void osSendMesg(void *, void *, s32);
 void resetEventTimerCounters(void);
 void addEventTimerRange(s32, s32);
-void func_800052F8(void);
+void queueEventRoundStartIfSlideIdle(void);
 
 /* Writes the event's result strings into the record buffer, signals the message queue, and moves the timer to its next state. */ void finishEventTimerRecords(void) {
     if (*(s32 *)((u8 *)gEventTimer + 0x1C) != -1) {
@@ -33,10 +33,10 @@ void func_800052F8(void);
         } else if (gEventTimerFlags & 0x800) {
             sprintf(gEventRecordBuf + 0x40, D_800AA3D4, (u8 *)gEventTimer + 0x1C);
         }
-        D_800E892C = 4;
-        osSendMesg(&eventTimerMsgQueue, &D_800E892C, 1);
+        eventTimerSlideBusy = 4;
+        osSendMesg(&eventTimerMsgQueue, &eventTimerSlideBusy, 1);
         resetEventTimerCounters();
         addEventTimerRange(0x4000, 0x5FFF);
-        *(void **)gEventTimer = (void *)func_800052F8;
+        *(void **)gEventTimer = (void *)queueEventRoundStartIfSlideIdle;
     }
 }

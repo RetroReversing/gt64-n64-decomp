@@ -44,7 +44,7 @@ extern Gfx *gGfxDlPtr;
 extern Desc gGfxSegDescs[];
 extern Bank eventTimerBanks[];
 extern u16 D_80114538;
-extern u8 D_8011A595;
+extern u8 gEventTimerActiveBank;
 extern u8 gFogColor[4];
 extern DrawNode D_8011A638;
 extern DrawNode *gDrawListHead;
@@ -52,7 +52,7 @@ extern DrawNode *gDrawListHead;
 /* Builds the display list for the current event timer bank (segments, view state, fog, draw list) and submits it as a graphics task. */ void submitEventTimerBankTask(void) {
     Task *bankTask;
 
-    if (eventTimerBanks[D_8011A595].count != 0) {
+    if (eventTimerBanks[gEventTimerActiveBank].count != 0) {
         bankTask = &gGfxTasks[gGfxTaskIndex];
         gGfxTaskIndex = gGfxTaskIndex + 1;
         gGfxTaskIndex = gGfxTaskIndex % 8;
@@ -77,7 +77,7 @@ extern DrawNode *gDrawListHead;
         gDrawListHead->next = NULL;
         gDrawListHead->flags = 0;
         gDrawListHead++;
-        func_80009698(eventTimerBanks[D_8011A595].data, eventTimerBanks[D_8011A595].count);
+        func_80009698(eventTimerBanks[gEventTimerActiveBank].data, eventTimerBanks[gEventTimerActiveBank].count);
         gDrawListHead = D_8011A638.next;
         while (gDrawListHead != NULL) {
             drawActorPart(gDrawListHead);

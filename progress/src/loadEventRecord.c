@@ -1,6 +1,6 @@
 s32 eventRecordChecksum(s32 *);
-void func_80043B90(void);
-void func_80043BD0(void);
+void waitForRumbleMessage(void);
+void wakeRumbleThread(void);
 typedef struct { u8 byte0, byte1, byte2, zero; u32 word; } SaveRow;
 typedef struct { SaveRow first[6]; SaveRow second[6]; u32 wide[10]; u16 narrow[2]; u32 trailing; } SaveRecord;
 typedef union { u32 word[30]; u8 byte[0x78]; } PackedRecord;
@@ -21,17 +21,17 @@ extern u8 *gEventRecordBuf;
     s32 i;
     u8 *cursor;
 
-    func_80043B90();
+    waitForRumbleMessage();
     probeStatus = osEepromProbe(&eepromQueue);
-    func_80043BD0();
+    wakeRumbleThread();
     if (probeStatus != 2) {
         return 1;
     }
     failed = 0;
     slot *= 16;
-    func_80043B90();
+    waitForRumbleMessage();
     readStatus = osEepromLongRead(&eepromQueue, (u8)slot, (u8 *)eepromPackedBuf, 0x78);
-    func_80043BD0();
+    wakeRumbleThread();
     if (readStatus != 8) {
         unpackSaveRecord((const PackedRecord *)(const void *)eepromPackedBuf, (SaveRecord *)(void *)gEventRecordBuf);
         if (eventRecordChecksum(eepromPackedBuf) != *(s32 *)(gEventRecordBuf + 0x8C)) {

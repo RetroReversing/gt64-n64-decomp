@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_800F5D60;
 
-void resetEventTimerCounters(void) {
+/* Zeroes the two event timer counters (an s32 at +0x70 and an s16 at +0x74) in the timer state block at D_800F5D60. */ void resetEventTimerCounters(void) {
     M2C_FIELD(&D_800F5D60, s32 *, 0x70) = 0;
     M2C_FIELD(&D_800F5D60, s16 *, 0x74) = 0;
 }

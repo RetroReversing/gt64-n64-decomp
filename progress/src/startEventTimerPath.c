@@ -61,7 +61,7 @@ extern f64 D_800AB260;
 extern f32 D_800AB268;
 
 void func_80026DEC(Entry *, s32);
-s32 func_800276E4(Entry *);
+s32 steerEventTimerCarToWaypoint(Entry *);
 void startEventTimerActor(void *);
 void advanceTimerTraversal(void);
 
@@ -86,7 +86,7 @@ void advanceTimerTraversal(void);
     entry->factor = 4.0f;
     entry->threshold = D_800AB268;
     entry->type = 0x10;
-    func_800276E4(entry);
+    steerEventTimerCarToWaypoint(entry);
     startEventTimerActor(entry);
     gEventTimer->flags &= ~3U;
     gEventTimer->next = advanceTimerTraversal;

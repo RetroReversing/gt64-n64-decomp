@@ -1,7 +1,7 @@
-s32 func_80029C84();
+s32 updateEventPathRacer();
 s32 startEventTimerActor();
 s32 getActorSlot();
-s32 func_80032178();
+s32 setEventActorRaceStage();
 extern void *gEventTimer;
 extern char eventTimerRecords[];
 extern char gTimerPathEntries[];
@@ -13,8 +13,8 @@ extern s32 updateEventEntry;
 
     pathEntry = (*(u16 *)((s8 *)gEventTimer + 0x22) * 0xA8) - 0xA8 + gTimerPathEntries;
     pathEntryArg = pathEntry;
-    if (func_80029C84(pathEntry) != 0) {
-        func_80032178(getActorSlot((s16) *(u16 *)((s8 *)gEventTimer + 0x22)), (*(u16 *)((s8 *)gEventTimer + 0x22) * 0x16) - 0x16 + eventTimerRecords);
+    if (updateEventPathRacer(pathEntry) != 0) {
+        setEventActorRaceStage(getActorSlot((s16) *(u16 *)((s8 *)gEventTimer + 0x22)), (*(u16 *)((s8 *)gEventTimer + 0x22) * 0x16) - 0x16 + eventTimerRecords);
         *(s32 **)gEventTimer = &updateEventEntry;
     }
     startEventTimerActor(pathEntryArg);

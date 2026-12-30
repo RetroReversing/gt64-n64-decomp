@@ -35,8 +35,8 @@ void queueTextDraw(const char *, s32, s32, u16, s16);
 s16 sfxStart(s16, s16, s16);
 s16 sfxReleaseVoice(s16);
 s32 setRumbleMode(u16, s16);
-void func_800227E4(void);
-void func_80018B90(void);
+void armEventTimerLabelUpdate(void);
+void showEventFinishBanner(void);
 
 /* Per-frame update for the event result screen: shows the best time for the finished car, or on the next press starts the completion animation and marks the course as done. */ void updateEventResultScreen(void) {
     s32 slot;
@@ -47,7 +47,7 @@ void func_80018B90(void);
     if (slot >= 0) {
         scoreEntry = &gEventTimer->score_table[slot & 0x1F];
         carTimes = *scoreEntry / 10U;
-        eventTimerAdd((s32)func_800227E4, 0x1801, 1);
+        eventTimerAdd((s32)armEventTimerLabelUpdate, 0x1801, 1);
     }
     if (gEventTimer->pending > 0) {
         s32 index;
@@ -63,7 +63,7 @@ void func_80018B90(void);
         setRumbleMode(1, (s16)index);
         eventTimerResetRaceState();
         sfxStart(4, 0xB, 0x80);
-        gEventTimer->callback = func_80018B90;
+        gEventTimer->callback = showEventFinishBanner;
     } else {
         char text[16];
 

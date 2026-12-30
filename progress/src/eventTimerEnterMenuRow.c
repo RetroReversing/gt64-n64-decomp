@@ -8,12 +8,12 @@ void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 void saveEventTimerControllerRow(u16);
-void func_801B2608(void);
+void drawEventTimerMenuSelection(void);
 
-/* Marks the target as active, saves the timer's racer row to the controller row, and switches the timer to func_801B2608. */ void eventTimerEnterMenuRow(void) {
+/* Marks the target as active, saves the timer's racer row to the controller row, and switches the timer to drawEventTimerMenuSelection. */ void eventTimerEnterMenuRow(void) {
     eventTimerTarget = gEventTimer->unkC;
     *(u16 *)((u8 *)eventTimerTarget + 0x120) |= 1;
     saveEventTimerControllerRow(gEventTimer->unk22);
-    func_801B2608();
-    gEventTimer->unk0 = func_801B2608;
+    drawEventTimerMenuSelection();
+    gEventTimer->unk0 = drawEventTimerMenuSelection;
 }

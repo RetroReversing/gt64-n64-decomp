@@ -11,7 +11,7 @@ extern u8 D_8000172C[];
 M2C_UNK insertEventTimerDrawEntry();                            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 
-void updateEventTimerInputState(void) {
+/* When the button bit 0x4000 is pressed, sets the event timer's slide step to -9 and switches its handler to D_8000172C; then advances the sprite and queues it for drawing. */ void updateEventTimerInputState(void) {
     if (padButtonsPressed & 0x4000) {
         eventTimerSlideStep = -9;
         *gEventTimer = &D_8000172C;

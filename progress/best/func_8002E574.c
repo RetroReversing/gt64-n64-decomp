@@ -6,7 +6,7 @@ void updateSteeringState(void *, f64);
 void headingToVector(f64 *, f64 *, f64, f64);
 f64 wrapAngle360(f64);
 f64 angleDeltaDeg(f64, f64);
-f64 sineOffsetForGap(f64, f64);
+f64 sineOffsetForGap(f64, f64, s32);
 f64 steerTurnFrames(f64, f64, f64, f64);
 f64 clampToBound(f64, f64);
 void sfxStart(s32, s32, s32);
@@ -62,60 +62,73 @@ extern f64 D_800AB520;
 extern void *gEventTimer;
 
 void func_8002E574(u8 *arg0) {
+    f64 arg1;
     f64 sp198;
+    f64 val0;
+    f64 val;
+    f64 clamped;
     f64 sp178;
+    f64 yaw2;
     f64 sp168;
+    f64 absSp150;
+    f64 tmp;
     f64 sp150;
     f64 sp140;
+    f64 speedNum;
+    f64 speedDen;
+    f64 speed;
+    f64 absVal;
+    f64 absYaw;
     f64 sp118;
     f64 sp110;
-    f32 spF0[2];
+    f64 absTurn;
+    f64 absSteer;
+    f64 turnScaled;
+    f32 spF0_1;
+    f32 spF0_0;
+    f64 turn;
+    f64 absYaw2;
+    f64 steerVal;
+    f64 maxSp150;
     f64 spC8;
     f64 spC0;
     f64 spB8;
     f64 spB0;
+    f64 s;
+    f32 ratio;
+    f32 f;
     f64 sp98;
     f64 sp90;
+    f64 diff;
     f64 sp80;
     u8 *sp60;
     u8 *sp5C;
     u8 *p4;
-    f64 turn;
-    f64 val;
-    f64 clamped;
-    f64 tmp;
-    f64 absVal;
-    f64 diff;
-    f64 speed;
-    f64 s;
-    f32 ratio;
-    f32 f;
+    f32 deltaYaw;
     f32 c;
 
     p4 = FLD(arg0, u8 *, 0x4);
-    sp178 = FLD(arg0, f64, 0x1D8);
-    sp168 = FLD(arg0, f64, 0x1E8);
     sp198 = (f64)FLD(p4, f32, 0x4);
+    arg1 = (f64)FLD(p4, f32, 0x14);
+    sp178 = FLD(arg0, f64, 0x1D8);
+    val0 = FLD(arg0, f64, 0x1E0);
+    sp168 = FLD(arg0, f64, 0x1E8);
     sp118 = steerTurnFrames(
-        FLD(arg0, f64, 0x30) + FLD(arg0, f64, 0xD8),
-        (f64)FLD(p4, f32, 0x14),
+        FLD(arg0, f64, 0xD8) + FLD(arg0, f64, 0x30),
+        arg1,
         sp198,
-        FLD(arg0, f64, 0x1E0)
+        val0
     );
 
-    spF0[0] = 0.0f;
-    spF0[1] = FLD(arg0, f32, 0x208);
+    spF0_0 = 0.0;
+    spF0_1 = FLD(arg0, f32, 0x208);
 
     f = FLD(FLD(arg0, u8 *, 0x4), f32, 0xC);
     sp60 = arg0 + 0x8;
     sp5C = arg0 + 0xB0;
-    if (f == 0.0f) {
-        ratio = 0.0;
-    } else {
-        ratio = FLD(sp60, f64, 0x18) / (f64)f;
-    }
+    ratio = (0.0f == f) ? 0.0 : (FLD(sp60, f64, 0x18) / (f64)f);
 
-    val = clampToBound(FLD(arg0, f64, 0x198) * (f64)ratio + (f64)FLD(arg0, f32, 0x3CC), D_800AB3C0);
+    val = clampToBound((f64)ratio * FLD(arg0, f64, 0x198) + (f64)FLD(arg0, f32, 0x3CC), D_800AB3C0);
     clamped = val;
     absVal = (val < 0.0) ? -val : val;
     if (sp118 < absVal) {
@@ -133,22 +146,22 @@ void func_8002E574(u8 *arg0) {
 
     tmp = FLD(arg0, f64, 0x158);
     if ((tmp < 0.0 ? -tmp : tmp) <= D_800AB3D8) {
-        absVal = (tmp < 0.0) ? -tmp : tmp;
-        c = 1.0f - cosRadians((f32)((f64)((f32)(absVal * D_800AB3E0) / 180.0f) * D_800AB3E8));
+        absYaw = (tmp < 0.0) ? -tmp : tmp;
+        c = 1.0f - cosRadians((f32)((f64)((f32)(absYaw * D_800AB3E0) / 180.0f) * D_800AB3E8));
         turn *= (f64)(f32)((f64)(f32)((f64)c * D_800AB3F0) + 1.0);
     } else {
         turn *= D_800AB3F8;
     }
 
     if ((turn < 0.0 ? -turn : turn) <= 30.0) {
-        if ((turn < 0.0) && (spF0[1] > 0.0f)) {
-            tmp = (f64)spF0[1] * 30.0;
-            absVal = (tmp < 0.0) ? -tmp : tmp;
-            turn -= turn * (f64)sinRadians((f32)((absVal / D_800AB400) * D_800AB408));
-        } else if ((0.0 < turn) && (spF0[1] < 0.0f)) {
-            tmp = (f64)spF0[1] * 30.0;
-            absVal = (tmp < 0.0) ? -tmp : tmp;
-            turn -= turn * (f64)sinRadians((f32)((absVal / D_800AB410) * D_800AB418));
+        if ((turn < 0.0) && (spF0_1 > 0.0f)) {
+            turnScaled = (f64)spF0_1 * 30.0;
+            absTurn = (turnScaled < 0.0) ? -turnScaled : turnScaled;
+            turn -= turn * (f64)sinRadians((f32)((absTurn / D_800AB400) * D_800AB408));
+        } else if ((0.0 < turn) && (spF0_1 < 0.0f)) {
+            turnScaled = (f64)spF0_1 * 30.0;
+            absTurn = (turnScaled < 0.0) ? -turnScaled : turnScaled;
+            turn -= turn * (f64)sinRadians((f32)((absTurn / D_800AB410) * D_800AB418));
         }
     }
 
@@ -164,100 +177,89 @@ void func_8002E574(u8 *arg0) {
     FLD(arg0, f32, 0x3D0) = (f32)angleDeltaDeg((f64)FLD(arg0, f32, 0x3D0), FLD(arg0, f64, 0x3C0));
 
     f = FLD(FLD(arg0, u8 *, 0x4), f32, 0xC);
-    if (f == 0.0f) {
-        ratio = 0.0;
-    } else {
-        ratio = FLD(sp60, f64, 0x18) / (f64)f;
-    }
+    ratio = (0.0f == f) ? 0.0 : (FLD(sp60, f64, 0x18) / (f64)f);
 
-    val = clampToBound(FLD(arg0, f64, 0x198) * (f64)ratio + (f64)FLD(arg0, f32, 0x3CC), D_800AB428);
-    if ((val < 0.0 ? -val : val) <= 20.0) {
-        if ((val < 0.0) && (spF0[1] > 0.0f)) {
-            tmp = (f64)spF0[1] * 30.0;
-            absVal = (tmp < 0.0) ? -tmp : tmp;
-            val -= val * (f64)sinRadians((f32)((absVal / D_800AB430) * D_800AB438));
-        } else if ((0.0 < val) && (spF0[1] < 0.0f)) {
-            tmp = (f64)spF0[1] * 30.0;
-            absVal = (tmp < 0.0) ? -tmp : tmp;
-            val -= val * (f64)sinRadians((f32)((absVal / D_800AB440) * D_800AB448));
+    steerVal = clampToBound((f64)FLD(arg0, f32, 0x3CC) + FLD(arg0, f64, 0x198) * (f64)ratio, D_800AB428);
+    if ((steerVal < 0.0 ? -steerVal : steerVal) <= 20.0) {
+        if ((steerVal < 0.0) && (spF0_1 > 0.0f)) {
+            tmp = (f64)spF0_1 * 30.0;
+            absSteer = (tmp < 0.0) ? -tmp : tmp;
+            steerVal -= steerVal * (f64)sinRadians((f32)((absSteer / D_800AB430) * D_800AB438));
+        } else if ((0.0 < steerVal) && (spF0_1 < 0.0f)) {
+            tmp = (f64)spF0_1 * 30.0;
+            absSteer = (tmp < 0.0) ? -tmp : tmp;
+            steerVal -= steerVal * (f64)sinRadians((f32)((absSteer / D_800AB440) * D_800AB448));
         }
     }
 
-    updateSteeringState(arg0, val);
+    updateSteeringState(arg0, steerVal);
 
     sp150 = FLD(arg0, f64, 0x2C0);
-    tmp = FLD(sp60, f64, 0x30);
-    val = FLD(sp5C, f64, 0x30);
-    if (tmp == 0.0) {
+    speedDen = FLD(sp60, f64, 0x30);
+    speedNum = FLD(sp5C, f64, 0x30);
+    if (speedDen == 0.0) {
         speed = 0.0;
     } else {
-        speed = val / tmp;
+        speed = speedNum / speedDen;
     }
 
-    if (1.0 < speed) {
-        if ((val < 0.0 ? -val : val) < 20.0) {
+    if (1.0f < speed) {
+        if ((speedNum < 0.0 ? -speedNum : speedNum) < 20.0) {
             FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * D_800AB450);
             f = FLD(arg0, f32, 0x3D4);
             if ((f64)(f < 0.0f ? -f : f) < D_800AB458) {
                 FLD(arg0, f32, 0x3D4) = 0.0f;
             }
-            f = FLD(arg0, f32, 0x3D4);
-            if ((f64)(f < 0.0f ? -f : f) < 1.0) {
+            if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < 1.0f) {
                 FLD(arg0, f32, 0x3CC) = (f32)((f64)FLD(arg0, f32, 0x3CC) * D_800AB460);
             }
         } else {
-            spF0[0] = (f32)((f64)FLD(arg0, f32, 0x3D0) * 0.125);
+            spF0_0 = (f64)FLD(arg0, f32, 0x3D0) * 0.125;
         }
     } else {
         FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * D_800AB468);
-        f = FLD(arg0, f32, 0x3D4);
-        if ((f64)(f < 0.0f ? -f : f) < D_800AB470) {
+        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < D_800AB470) {
             FLD(arg0, f32, 0x3D4) = 0.0f;
         }
-        f = FLD(arg0, f32, 0x3D4);
-        if ((f64)(f < 0.0f ? -f : f) < D_800AB478) {
+        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < D_800AB478) {
             FLD(arg0, f32, 0x3CC) = (f32)((f64)FLD(arg0, f32, 0x3CC) * D_800AB480);
         }
     }
-    sp140 = val;
+    sp140 = speedNum;
 
-    if ((FLD(arg0, f32, 0x3CC) < 0.0f) && (0.0f < spF0[1])) {
+    if ((FLD(arg0, f32, 0x3CC) < 0.0f) && (0.0f < spF0_1)) {
         FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * D_800AB488);
-        f = FLD(arg0, f32, 0x3D4);
-        if ((f64)(f < 0.0 ? -f : f) < D_800AB490) {
+        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < D_800AB490) {
             FLD(arg0, f32, 0x3D4) = 0.0f;
         }
-        f = FLD(arg0, f32, 0x3D4);
-        if ((f64)(f < 0.0f ? -f : f) < 1.0) {
-            FLD(arg0, f32, 0x3CC) = (f32)((f64)FLD(arg0, f32, 0x3CC) + (f64)sinRadians((f32)((((f64)spF0[1] * 80.0) / D_800AB498) * D_800AB4A0)) * D_800AB4A8);
+        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < 1.0f) {
+            FLD(arg0, f32, 0x3CC) = (f32)((f64)sinRadians((f32)((((f64)spF0_1 * 80.0) / D_800AB498) * D_800AB4A0)) * D_800AB4A8 + (f64)FLD(arg0, f32, 0x3CC));
         }
-    } else if ((0.0f < FLD(arg0, f32, 0x3CC)) && (spF0[1] < 0.0f)) {
+    } else if ((0.0f < FLD(arg0, f32, 0x3CC)) && (spF0_1 < 0.0f)) {
         FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * D_800AB4B0);
-        f = FLD(arg0, f32, 0x3D4);
-        if ((f64)(f < 0.0f ? -f : f) < D_800AB4B8) {
+        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < D_800AB4B8) {
             FLD(arg0, f32, 0x3D4) = 0.0f;
         }
-        f = FLD(arg0, f32, 0x3D4);
-        if ((f64)(f < 0.0f ? -f : f) < 1.0) {
-            FLD(arg0, f32, 0x3CC) = (f32)((f64)FLD(arg0, f32, 0x3CC) + (f64)sinRadians((f32)((((f64)spF0[1] * 80.0) / D_800AB4C0) * D_800AB4C8)) * D_800AB4D0);
+        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < 1.0f) {
+            FLD(arg0, f32, 0x3CC) = (f32)((f64)sinRadians((f32)((((f64)spF0_1 * 80.0) / D_800AB4C0) * D_800AB4C8)) * D_800AB4D0 + (f64)FLD(arg0, f32, 0x3CC));
         }
     } else {
-        f = FLD(arg0, f32, 0x3D0);
-        FLD(arg0, f32, 0x3D4) += spF0[0];
-        if (0.0f < f) {
-            if (f < FLD(arg0, f32, 0x3D4)) {
-                FLD(arg0, f32, 0x3D4) = f;
+        deltaYaw = FLD(arg0, f32, 0x3D0);
+        FLD(arg0, f32, 0x3D4) += spF0_0;
+        if (0.0f < deltaYaw) {
+            if (deltaYaw < FLD(arg0, f32, 0x3D4)) {
+                FLD(arg0, f32, 0x3D4) = deltaYaw;
             }
-        } else if (f < 0.0f) {
-            if (FLD(arg0, f32, 0x3D4) < f) {
-                FLD(arg0, f32, 0x3D4) = f;
+        } else if (deltaYaw < 0.0f) {
+            if (FLD(arg0, f32, 0x3D4) < deltaYaw) {
+                FLD(arg0, f32, 0x3D4) = deltaYaw;
             }
         }
     }
 
     f = FLD(arg0, f32, 0x3CC);
     if ((f64)(f < 0.0f ? -f : f) <= D_800AB4D8) {
-        FLD(arg0, f32, 0x3CC) = 0.0f;
+        FLD(arg0, f32, 0x3CC) = 0.0;
     }
     FLD(arg0, f32, 0x3CC) += FLD(arg0, f32, 0x3D4);
     f = FLD(arg0, f32, 0x3CC);
@@ -275,11 +277,12 @@ void func_8002E574(u8 *arg0) {
         FLD(arg0, f64, 0x3C0) = FLD(arg0, f64, 0x3B8);
     }
 
-    tmp = FLD(arg0, f64, 0x158);
-    if ((tmp < 0.0 ? -tmp : tmp) <= 120.0) {
-        absVal = (tmp < 0.0) ? -tmp : tmp;
+    yaw2 = FLD(arg0, f64, 0x158);
+    if ((yaw2 < 0.0 ? -yaw2 : yaw2) <= 120.0) {
+        absYaw2 = (yaw2 < 0.0) ? -yaw2 : yaw2;
+        c = (f32)(1.0 - (f64)cosRadians((f32)((f64)((f32)(absYaw2 * 0.75) / 180.0f) * D_800AB4E8)));
         p4 = FLD(arg0, u8 *, 0x4);
-        c = FLD(p4, f32, 0x20) * (f32)(1.0 - (f64)cosRadians((f32)((f64)((f32)(absVal * 0.75) / 180.0f) * D_800AB4E8)));
+        c = FLD(p4, f32, 0x20) * c;
         spC8 = (f64)(FLD(p4, f32, 0x20) - c);
         spC0 = (f64)(-FLD(p4, f32, 0x24) - c);
     } else {
@@ -301,7 +304,7 @@ void func_8002E574(u8 *arg0) {
 
     if (18.0 < (sp140 < 0.0 ? -sp140 : sp140)) {
         FLD(gEventTimer, s32, 0x170) |= 0x40000000;
-        if ((30.0 <= (sp140 < 0.0 ? -sp140 : sp140)) && !(FLD(gEventTimer, s32, 0x170) & 0x800)) {
+        if ((30.0f <= (sp140 < 0.0 ? -sp140 : sp140)) && !(FLD(gEventTimer, s32, 0x170) & 0x800)) {
             FLD(gEventTimer, s32, 0x174) |= 0xC0;
         }
     }
@@ -312,8 +315,8 @@ void func_8002E574(u8 *arg0) {
         sfxStop((s16)(FLD(gEventTimer, u16, 0x22) - 1), 0x1B);
     }
 
-    sp98 = sineOffsetForGap((f64)FLD(FLD(arg0, u8 *, 0x4), f32, 0xC), FLD(sp60, f64, 0x18));
-    sp90 = sineOffsetForGap((f64)FLD(FLD(arg0, u8 *, 0x4), f32, 0x10), FLD(sp5C, f64, 0x18));
+    sp98 = sineOffsetForGap((f64)FLD(FLD(arg0, u8 *, 0x4), f32, 0xC), FLD(sp60, f64, 0x18), FLD(FLD(arg0, u8 *, 0x0), u16, 0x8));
+    sp90 = sineOffsetForGap((f64)FLD(FLD(arg0, u8 *, 0x4), f32, 0x10), FLD(sp5C, f64, 0x18), FLD(FLD(arg0, u8 *, 0x0), u16, 0xA));
     diff = sp90 - sp98;
     sp80 = ((diff * D_800AB4F0) / (f64)FLD(FLD(arg0, u8 *, 0x4), f32, 0x4)) / D_800AB4F8;
     if (5.0 < sp80) {
@@ -323,13 +326,13 @@ void func_8002E574(u8 *arg0) {
         sp80 = -5.0;
     }
 
-    absVal = (sp150 < 0.0) ? -sp150 : sp150;
-    tmp = FLD(sp60, f64, 0x28) + FLD(sp5C, f64, 0x28);
-    if (tmp < absVal) {
+    absSp150 = (sp150 < 0.0) ? -sp150 : sp150;
+    maxSp150 = FLD(sp60, f64, 0x28) + FLD(sp5C, f64, 0x28);
+    if (maxSp150 < absSp150) {
         if (0.0 < sp150) {
-            sp150 = tmp;
+            sp150 = maxSp150;
         } else if (sp150 < 0.0) {
-            sp150 = -tmp;
+            sp150 = -maxSp150;
         }
     }
 
@@ -345,3 +348,9 @@ void func_8002E574(u8 *arg0) {
     FLD(gEventTimer, f32, 0x148) = (f32)s;
     FLD(gEventTimer, f32, 0x14C) = (f32)((sp90 - diff * 0.5) * D_800AB518 * D_800AB520);
 }
+
+
+
+
+
+

@@ -2,7 +2,7 @@ extern void * gEventTimer;
 extern u16 gEventPlayerRecordId;
 extern u16 gTextLanguage;
 void beginEventFinishScreen(void);
-void func_801ADBF8(void);
+void startEventTimerPlainLabel(void);
 void setupEventTimerTargetSprite(void);
 void func_801B0404(void);
 extern u8 D_801C10DC[];
@@ -20,7 +20,7 @@ M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
     M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) gEventPlayerRecordId;
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 1;
     eventTimerAdd(beginEventFinishScreen, 0x4001, 0);
-    eventTimerAdd(func_801ADBF8, 0x4010, 0);
+    eventTimerAdd(startEventTimerPlainLabel, 0x4010, 0);
     eventTimerAdd(setupEventTimerTargetSprite, 0x4020, 1);
     eventTimerAdd(func_801B0404, 0x4030, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 5;

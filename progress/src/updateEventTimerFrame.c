@@ -13,7 +13,7 @@ extern void *gEventTimer;
 extern void *eventTimerTarget;
 extern u16 D_8015FD72;
 extern u32 gEventRecordTimes[6];
-extern void func_800227E4(void);
+extern void armEventTimerLabelUpdate(void);
 
 /* Per-frame event timer update: records the current lap or split time and refreshes the HUD rows and camera. */ void updateEventTimerFrame(void) {
     s32 slot;
@@ -30,7 +30,7 @@ extern void func_800227E4(void);
             elapsedPtr = M2C_FIELD(gEventTimer, u32 **, 0x148) + (slot & 0x1F);
             eventTimerSetSplit(2, (s32) ((u32) *elapsedPtr / 10U));
             if (D_8015FD72 != 0) {
-                eventTimerAdd(func_800227E4, 0x1801U, 1);
+                eventTimerAdd(armEventTimerLabelUpdate, 0x1801U, 1);
             }
             gEventRecordTimes[2] = (u32) *elapsedPtr / 10U;
             recordEventRaceTime(slot);

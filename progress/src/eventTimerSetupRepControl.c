@@ -32,12 +32,12 @@ typedef struct {
 extern u8 gEventTimerCameraConfig[];
 extern State *gEventTimer;
 extern Inner *eventTimerTarget;
-extern u16 D_800E886E;
+extern u16 eventTimerVariantFlag;
 
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8015FDF8;
+extern M2C_UNK gEventTimerResultText;
 extern M2C_UNK gEventTimerTexts;
 extern M2C_UNK eventTimerSelectMode;
 extern M2C_UNK initEventBackground;
@@ -59,7 +59,7 @@ extern M2C_UNK initEventBackground;
     gEventTimer->channel = -1;
     gEventTimer->unk152 = gEventTimer->channel + 1;
     M2C_FIELD(gEventTimer, s16 *, 0x154) = -1;
-    if (D_800E886E != 0x1234) {
+    if (eventTimerVariantFlag != 0x1234) {
         M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x58) = 0xA;
         M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5A) = 8;
         M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5C) = 2;
@@ -68,7 +68,7 @@ extern M2C_UNK initEventBackground;
         M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5A) = 0xA;
         M2C_FIELD(gEventTimerCameraConfig, s16 *, 0x5C) = 1;
     }
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0x148) = &D_8015FDF8;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0x148) = &gEventTimerResultText;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0x14C) = &gEventTimerTexts;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerSelectMode;
 }

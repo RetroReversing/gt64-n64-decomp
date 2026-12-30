@@ -48,6 +48,6 @@ typedef s32 M2C_UNK32;
 
 s32 memcpy(s32, s32, s32 arg2);                                /* extern */
 
-s32 proutSprintf(s32 arg0, s32 arg1, s32 arg2) {
+/* sprintf output helper: copies n bytes from src to dst and returns the position just past the copied text. */ s32 proutSprintf(s32 arg0, s32 arg1, s32 arg2) {
     return memcpy(arg0, arg1, arg2) + arg2;
 }

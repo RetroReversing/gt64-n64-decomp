@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 extern u16 gEventTimerStep;
 extern void *gEventTimer;
 
-void tickEventTimerCountdownStep(void) {
+/* Subtracts the timer step from the event timer's countdown; when it runs out, switches the timer's callback to the state stored at offset 0x18. */ void tickEventTimerCountdownStep(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x120) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x120) - gEventTimerStep);
     if (M2C_FIELD(gEventTimer, s32 *, 0x120) < 0) {
         M2C_FIELD(gEventTimer, s32 *, 0) = (s32) M2C_FIELD(gEventTimer, s32 *, 0x18);

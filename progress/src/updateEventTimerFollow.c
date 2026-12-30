@@ -25,7 +25,7 @@ extern RenderParent *gEventTimer;
 extern RenderChild *eventTimerTarget;
 void recordEventTimerEntry();
 void eventTimerUpdateSprite(u8);
-f32 func_800363B0(f32, f32);
+f32 advanceEventAngle(f32, f32);
 void updateEventTimerPose(void);
 void writeEventTimerOutputRow(void);
 
@@ -35,7 +35,7 @@ void writeEventTimerOutputRow(void);
     eventTimerTarget = gEventTimer->child;
     transform = &gEventTimer->transform;
     if (!(eventTimerTarget->update_flags & 0x30)) {
-        transform->value = func_800363B0(transform->value, eventTimerTarget->vector_component);
+        transform->value = advanceEventAngle(transform->value, eventTimerTarget->vector_component);
         updateEventTimerPose();
         writeEventTimerOutputRow();
         if (eventTimerTarget->display_flags & 0x40) {

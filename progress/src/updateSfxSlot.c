@@ -20,14 +20,14 @@ extern s16 D_80095A64[];
 extern f64 D_800AD530;
 extern f64 D_800AD538;
 extern s32 D_8019A04C;
-extern s16 D_8019A088;
+extern s16 gSfxStopRequested;
 
 /* Sets the volume of the sound slot for a sound group from its distance. Switches the slot to a new sound and starts it if the group changed. */
 void updateSfxSlot(f32 distance, s16 sfxGroup, s16 otherGroup) {
     s16 volume;
     s32 handle;
 
-    if ((gEventType != 4) && (D_8019A088 == 0)) {
+    if ((gEventType != 4) && (gSfxStopRequested == 0)) {
         if ((u32)sfxGroup >= 7U) {
             sfxGroup = 0;
         }

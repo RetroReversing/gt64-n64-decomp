@@ -19,7 +19,7 @@ struct MotionState;
 void stepMotionValue(struct MotionState *);
 f64 updateMotionForwardSpeed(void *, void *, f64);
 f64 func_800305D4(void *, void *, f64);
-f64 func_80036CA4(f64, f64, s32, s32, f64);
+f64 calcMotionChannelDelta(f64, f64, s32, s32, f64);
 extern f64 D_800AB630;
 
 /* Advances one motion channel by a frame: resets its timer at the limit, computes the motion step from the axis state, runs the physics update, then the output step. */ void updateMotionChannel(u8 *channel) {
@@ -30,7 +30,7 @@ extern f64 D_800AB630;
     if (D_800AB630 <= M2C_FIELD(channel, f64 *, 0x100)) {
         M2C_FIELD(channel, f64 *, 0x180) = 0.0;
     }
-    motion = func_80036CA4(M2C_FIELD(channel, f64 *, 0x180), M2C_FIELD(axis, f64 *, 0x50), (s32) M2C_FIELD(channel, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(channel, M2C_UNK **, 0), u16 *, 0x10), M2C_FIELD(axis, f64 *, 0x60));
+    motion = calcMotionChannelDelta(M2C_FIELD(channel, f64 *, 0x180), M2C_FIELD(axis, f64 *, 0x50), (s32) M2C_FIELD(channel, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(channel, M2C_UNK **, 0), u16 *, 0x10), M2C_FIELD(axis, f64 *, 0x60));
     motion = func_800305D4(channel, axis, motion);
     updateMotionForwardSpeed(channel, channel + 8, motion);
     stepMotionValue((struct MotionState *)channel);

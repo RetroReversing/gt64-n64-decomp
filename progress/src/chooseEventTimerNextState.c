@@ -17,20 +17,20 @@ extern f32 m2c_fbits;
 #endif
 
 extern M2C_UNK **gEventTimer;
-extern s16 D_800E8888;
+extern s16 gEventTimerCommandMsg;
 extern M2C_UNK setEventTimerNextUpdate;
-extern M2C_UNK func_8000311C;
+extern M2C_UNK setEventTimerStateToInitRound;
 
-/* Chooses the event timer's next handler from the state code in D_800E8888: 0 or other negative codes switch to func_8000311C, code -5 switches to setEventTimerNextUpdate, and positive codes leave the handler unchanged. */ /* Chooses the event timer's next handler from the state code in D_800E8888: code -5 switches to setEventTimerNextUpdate, and any other code switches to func_8000311C. */ void chooseEventTimerNextState(void) {
-    if (D_800E8888 == 0) {
-        *gEventTimer = &func_8000311C;
+/* Chooses the event timer's next handler from the state code in gEventTimerCommandMsg: 0 or other negative codes switch to setEventTimerStateToInitRound, code -5 switches to setEventTimerNextUpdate, and positive codes leave the handler unchanged. */ /* Chooses the event timer's next handler from the state code in gEventTimerCommandMsg: code -5 switches to setEventTimerNextUpdate, and any other code switches to setEventTimerStateToInitRound. */ void chooseEventTimerNextState(void) {
+    if (gEventTimerCommandMsg == 0) {
+        *gEventTimer = &setEventTimerStateToInitRound;
         return;
     }
-    if (D_800E8888 < 0) {
-        if (-D_800E8888 == 5) {
+    if (gEventTimerCommandMsg < 0) {
+        if (-gEventTimerCommandMsg == 5) {
             *gEventTimer = &setEventTimerNextUpdate;
             return;
         }
-        *gEventTimer = &func_8000311C;
+        *gEventTimer = &setEventTimerStateToInitRound;
     }
 }

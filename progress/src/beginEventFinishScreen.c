@@ -10,9 +10,9 @@ void D_8000172C(void);
 extern u8 D_8008E7BC[];
 extern u8 D_801C8F1C[];
 void setupEventBackgroundWithRefresh(void);
-void func_801BD45C(void);
+void idleEventFinishState(void);
 
-/* Starts the event finish screen: clears the timer's running totals and flags, sets up the finish background, and hands over to the next finish state at func_801BD45C. */ void beginEventFinishScreen(void) {
+/* Starts the event finish screen: clears the timer's running totals and flags, sets up the finish background, and hands over to the next finish state at idleEventFinishState. */ void beginEventFinishScreen(void) {
     gEventTimer->unk40 = 0.0;
     gEventTimer->unk48 = 0.0;
     gEventTimer->unk50 = 0.0;
@@ -23,5 +23,5 @@ void func_801BD45C(void);
     *(void **)((u8 *)gEventTimer + 0x88) = D_801C8F1C;
     setupEventBackgroundWithRefresh();
     *((u8 *)gEventTimer + 0x82) |= 1;
-    gEventTimer->unk0 = func_801BD45C;
+    gEventTimer->unk0 = idleEventFinishState;
 }

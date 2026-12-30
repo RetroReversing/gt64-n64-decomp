@@ -6,7 +6,7 @@ extern u8 D_801CB461;
 extern u8 D_801CB463;
 extern u8 D_801C9040[][4][11];
 extern u16 gTextLanguage;
-void func_801A2610(void *, u8);
+void stepEventMenuCursor(void *, u8);
 void moveMenuCursor(void *, u8);
 s32 pollEventMenuInput(s32);
 void eventTimerUpdateSprite(s32);
@@ -17,7 +17,7 @@ void tickEventTimerExit(void);
     Sub *entry = (Sub *)((u8 *)gEventTimer + 0x120);
     s32 buttonResult;
 
-    func_801A2610(entry, D_801CB461);
+    stepEventMenuCursor(entry, D_801CB461);
     moveMenuCursor(&entry->unk2, D_801CB463);
     buttonResult = pollEventMenuInput(0);
     if (buttonResult > 0) {

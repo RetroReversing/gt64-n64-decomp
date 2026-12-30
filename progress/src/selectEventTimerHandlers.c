@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
 extern void *gEventTimer;
-extern s16 D_800E87E2;
+extern s16 gEventTimerStateFlags;
 extern s16 gEventType;
 extern u16 gEventTimerFlags;
 extern M2C_UNK eventTimerHoldTick;
@@ -22,22 +22,22 @@ extern M2C_UNK initEventTimerBoot;
 extern M2C_UNK loadEventTimerStage;
 
 /* Picks the event timer's state handlers from the event type and flags (the late-game types and type 3 with flags set use the alternate handler), then sets the timer start value to 16. */ void selectEventTimerHandlers(void) {
-    D_800E87E2 = 0;
+    gEventTimerStateFlags = 0;
     if (gEventType >= 8) {
-        setEventTimerState(&eventTimerHoldTick, &loadEventTimerStage);
+        setEventTimerCallback(&eventTimerHoldTick, &loadEventTimerStage);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x10;
         return;
     }
     if (gEventType == 3) {
         if (gEventTimerFlags != 0) {
-            setEventTimerState(&eventTimerHoldTick, &loadEventTimerStage);
+            setEventTimerCallback(&eventTimerHoldTick, &loadEventTimerStage);
             M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x10;
             return;
         }
-        setEventTimerState(&eventTimerHoldTick, &initEventTimerBoot);
+        setEventTimerCallback(&eventTimerHoldTick, &initEventTimerBoot);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x10;
         return;
     }
-    setEventTimerState(&eventTimerHoldTick, &initEventTimerBoot);
+    setEventTimerCallback(&eventTimerHoldTick, &initEventTimerBoot);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x10;
 }

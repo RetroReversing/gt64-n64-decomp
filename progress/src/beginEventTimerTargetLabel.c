@@ -8,9 +8,9 @@ void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 extern u8 D_801C17C0[];
-void func_801BADE8(void);
+void eventTimerSpriteStepAndDraw(void);
 
-/* Starts the target label for the event timer: loads its label, copies the target's first value into the timer, sets its display fields, and switches the timer's update to func_801BADE8. */ void beginEventTimerTargetLabel(void) {
+/* Starts the target label for the event timer: loads its label, copies the target's first value into the timer, sets its display fields, and switches the timer's update to eventTimerSpriteStepAndDraw. */ void beginEventTimerTargetLabel(void) {
     eventTimerTarget = gEventTimer->unkC;
     loadEventTimerLabel(D_801C17C0);
     gEventTimer->unk48 = eventTimerTarget->unk48;
@@ -18,5 +18,5 @@ void func_801BADE8(void);
     gEventTimer->unk76 = 0x7B;
     gEventTimer->unk118 |= 0x80;
     gEventTimer->unk1C = 0;
-    gEventTimer->unk0 = func_801BADE8;
+    gEventTimer->unk0 = eventTimerSpriteStepAndDraw;
 }

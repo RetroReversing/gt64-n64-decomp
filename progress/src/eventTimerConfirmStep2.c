@@ -4,7 +4,7 @@ extern void loadEventTimerLabel(void *);
 extern void eventTimerBeginSlide(void);
 extern void func_801C07D0(void);
 
-void eventTimerConfirmStep2(void) {
+/* Second step of the confirm flow: loads the confirm label, sets the timer's tick callback to func_801C07D0 (the next step), and starts the slide. */ void eventTimerConfirmStep2(void) {
     loadEventTimerLabel(&D_801C0B80);
     *(void **)((s8 *)gEventTimer + 0x128) = func_801C07D0;
     eventTimerBeginSlide();

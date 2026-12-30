@@ -15,16 +15,16 @@ typedef s32 M2C_UNK32;
 M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK setTrackNodes(M2C_UNK);                     /* extern */
 M2C_UNK resetEventTimerCounters();                            /* extern */
-extern s16 D_800DB244;
+extern s16 gEventPendingFlags;
 extern s8 eventTimerPhase;
 extern M2C_UNK **gEventTimer;
-extern s16 D_800E87E2;
+extern s16 gEventTimerStateFlags;
 extern M2C_UNK enterEventTimerHoldPhase;
 
 /* Clears the event timer run state (phase and counters), sets up the track node and timer range, then hands off to enterEventTimerHoldPhase. */ void resetEventTimerRun(void) {
     eventTimerPhase = 0;
-    D_800DB244 = 0;
-    D_800E87E2 = 0xFFF;
+    gEventPendingFlags = 0;
+    gEventTimerStateFlags = 0xFFF;
     resetEventTimerCounters();
     setTrackNodes(0);
     addEventTimerRange(0x1000, 0x1FFF);

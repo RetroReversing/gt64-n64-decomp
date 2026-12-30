@@ -2,7 +2,7 @@
 s32 pollEventConfirm(s32, s16 *);
 void copyEventControllerRow(u8 *, s32);
 s32 queueDrawRecord(s32, s16, s16, s32, s32);
-void func_801B5748(void);
+void armEventTimerScreenFade(void);
 void updateEventRecordMenu(void);
 
 typedef struct {
@@ -62,7 +62,7 @@ extern RecTable gEventRecordTable;
         rec = &gEventRecordTable.rec[gEventTimer->m14A];
         gEventPlayerRecordId[playerIdx] = rec->h0;
         copyEventControllerRow(rec->data, playerIdx);
-        gEventTimer->fn = func_801B5748;
+        gEventTimer->fn = armEventTimerScreenFade;
     } else if (confirmResult == 0) {
         gEventTimer->fn = updateEventRecordMenu;
     }

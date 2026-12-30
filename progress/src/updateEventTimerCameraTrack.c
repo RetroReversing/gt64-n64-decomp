@@ -9,7 +9,7 @@ typedef struct {
 
 void *buildCameraOutput(void *);
 u16 func_8001DB58(void *, void *);
-s16 func_80020674(NearestTrackPoint *);
+s16 findNearestTrackNodeForPoint(NearestTrackPoint *);
 void updateTrackNeighbors(s32, s32);
 extern f64 D_800AAD20;
 extern f64 D_800AAD28;
@@ -24,7 +24,7 @@ void updateEventTimerCameraTrack(void *racer) {
 
     target = *(s32 **)((s8 *)gEventTimer + 0x120);
     *(s16 *)((s8 *)target + 0x56) = func_8001DB58(racer, target);
-    nearestIdx = func_80020674((NearestTrackPoint *)target);
+    nearestIdx = findNearestTrackNodeForPoint((NearestTrackPoint *)target);
     nearestIndex = nearestIdx;
     updateTrackNeighbors(nearestIdx, *(s16 *)((s8 *)gEventTimer + 0x15C));
     *(s16 *)((s8 *)gEventTimer + 0x15C) = (s16) nearestIndex;

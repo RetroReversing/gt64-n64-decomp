@@ -1,12 +1,31 @@
-typedef struct { u8 pad[0x140]; f64 unk140; } S1;
-typedef struct S0 { void (*unk0)(void); u8 pad4[8]; S1 *unkC; u8 pad10[0x30]; f64 unk40; u8 pad48[0xDC]; f32 unk124; u8 pad128[4]; u16 unk12C; } S0;
-extern S0 *gEventTimer;
-extern S1 *eventTimerTarget;
+typedef struct EventTimerTarget {
+    u8 pad0[0x140];
+    f64 targetY;
+} EventTimerTarget;
+
+typedef struct EventTimer {
+    void (*update)(void);
+    u8 pad4[8];
+    EventTimerTarget *target;
+    u8 pad10[0x30];
+    f64 y;
+    u8 pad48[0xDC];
+    f32 displayY;
+    u8 pad128[4];
+    u16 selection;
+} EventTimer;
+
+extern EventTimer *gEventTimer;
+extern EventTimerTarget *eventTimerTarget;
 void applyEventTimerSelection(void);
 
+/**
+ * Links the event timer to its target, sets its display Y from the target's
+ * offset, clears the selection, and switches the update to applyEventTimerSelection.
+ */
 void startEventTimerSelectionSync(void) {
-    eventTimerTarget = gEventTimer->unkC;
-    gEventTimer->unk124 = eventTimerTarget->unk140 + gEventTimer->unk40;
-    gEventTimer->unk12C = 0xFFFF;
-    gEventTimer->unk0 = applyEventTimerSelection;
+    eventTimerTarget = gEventTimer->target;
+    gEventTimer->displayY = eventTimerTarget->targetY + gEventTimer->y;
+    gEventTimer->selection = 0xFFFF;
+    gEventTimer->update = applyEventTimerSelection;
 }

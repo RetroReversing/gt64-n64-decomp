@@ -5,7 +5,7 @@ extern TimerTarget *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
@@ -14,7 +14,7 @@ void eventTimerSetupPhase(void);
 void addEventTimerRange(s32, s32);
 extern u8 D_801C0E4C[];
 extern f64 D_801CA398;
-extern u16 D_800E886E;
+extern u16 eventTimerVariantFlag;
 extern u16 gRankLookupResult;
 extern u16 D_801C0EAA[];
 extern u16 D_801C0E9A[];
@@ -26,7 +26,7 @@ void initEventTimerDisplay(void) {
     loadEventTimerLabel(D_801C0E4C);
     gEventTimer->unk40 = 144.0;
     gEventTimer->unk48 = D_801CA398;
-    if (D_800E886E == 0x1234) {
+    if (eventTimerVariantFlag == 0x1234) {
         gEventTimer->unk76 = D_801C0EAA[gRankLookupResult];
         gEventTimer->unk118 |= 0x80;
     } else {

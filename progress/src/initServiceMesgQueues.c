@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK *D_800E8810;
-extern s16 D_800E8880;
+extern s16 gEventTimerStage;
 extern M2C_UNK D_800E88D0;
 extern M2C_UNK D_800E88E8;
 extern M2C_UNK D_800E88F0;
@@ -28,5 +28,5 @@ extern M2C_UNK resetEventState;
     osCreateMesgQueue(&D_800E88F0, &D_800E8908, 1);
     osCreateMesgQueue(&D_800E8910, &D_800E8928, 1);
     D_800E8810 = &resetEventState;
-    D_800E8880 = 1;
+    gEventTimerStage = 1;
 }

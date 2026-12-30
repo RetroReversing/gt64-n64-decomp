@@ -3,7 +3,7 @@ extern s16 eventTimerFlags[];
 extern u8 gTimerPathEntries[];
 extern void eventTimerAdd(void *, void *, s32, s32);
 extern void startEventTimerActor(void *);
-extern void func_8002A9B0(void);
+extern void waitPathEntryStart(void);
 extern void stepEventTimerPathEntry(void);
 extern void eventTimerEnterCountdown(void);
 
@@ -15,7 +15,7 @@ extern void eventTimerEnterCountdown(void);
     entryFlags = eventTimerFlags[entryIndex];
     if (entryFlags & 0x7FFF) {
         eventTimerAdd(&eventTimerEnterCountdown, *(s8 **)((s8 *)gEventTimer + 0x10) + 8, 1, entryIndex);
-        *(void **)gEventTimer = &func_8002A9B0;
+        *(void **)gEventTimer = &waitPathEntryStart;
     } else if (entryFlags & 0x8000) {
         *(void **)((s8 *)gEventTimer) = &stepEventTimerPathEntry;
     }

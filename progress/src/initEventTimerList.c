@@ -26,8 +26,8 @@ extern Object *gEventTimerPool[128];
 extern Object **D_800E87D8;
 extern Object **D_800E87DC;
 extern const ObjectLabel D_800AA350[1], D_800AA35C[1];
-extern u16 D_800E87E0, D_800E87E2, gEventTimerRangeCount;
-void func_80001110(void);
+extern u16 D_800E87E0, gEventTimerStateFlags, gEventTimerRangeCount;
+void eventTimerNoopUpdate(void);
 
 /* Sets up the event timer list: fills gEventTimerPool with the 128 timer slots, then links the list head and tail sentinels. */ void initEventTimerList(void)
 {
@@ -43,17 +43,17 @@ void func_80001110(void);
     gEventTimerListHead[0].next = &gEventTimerListHead[1];
     gEventTimerListHead[0].previous = (Object *)0xFFFFU;
     gEventTimerListHead[0].priority = 0;
-    gEventTimerListHead[0].update = func_80001110;
+    gEventTimerListHead[0].update = eventTimerNoopUpdate;
     gEventTimerListHead[0].label = D_800AA350[0];
 
     gEventTimerListHead[1].next = (Object *)0xFFFFU;
     gEventTimerListHead[1].priority = 0xFFFFU;
-    gEventTimerListHead[1].update = func_80001110;
+    gEventTimerListHead[1].update = eventTimerNoopUpdate;
     gEventTimerListHead[1].label = D_800AA35C[0];
 
     D_800E87DC = gEventTimerPool;
     D_800E87D8 = D_800E87DC + 2;
-    D_800E87E2 = 0;
+    gEventTimerStateFlags = 0;
     gEventTimerRangeCount = 0;
     D_800E87E0 = 2;
 }

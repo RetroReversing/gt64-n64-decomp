@@ -1,4 +1,4 @@
-void func_800047AC(void);
+void armEventTimerAdvance(void);
 s32 sumActiveSlotIds(void);
 void finishEventTimerSlide(void);
 void resetEventTimerSystem(void);
@@ -24,8 +24,8 @@ extern s16 gTimerCompletedMask;
             if (completedSlots == 3) {
                 eventTimerPhase = 1;
             }
-            *gEventTimer = func_800047AC;
-            func_800047AC();
+            *gEventTimer = armEventTimerAdvance;
+            armEventTimerAdvance();
         }
     }
 }

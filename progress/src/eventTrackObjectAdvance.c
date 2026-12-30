@@ -1,5 +1,5 @@
 s32 func_80026DEC();
-s32 func_800276E4();
+s32 steerEventTimerCarToWaypoint();
 extern f64 D_800AB1D0;
 extern f64 D_800AB1D8;
 typedef struct {
@@ -34,7 +34,7 @@ extern Rec_D_80162750 *eventTrackObjects;
         obj->unk54 = progress - D_800AB1D8;
     }
     func_80026DEC((void *) obj, obj->unkC);
-    if (func_800276E4((void *) obj) < 0) {
+    if (steerEventTimerCarToWaypoint((void *) obj) < 0) {
         obj->unkA = 0xFFFF;
         obj->unkC = 0;
         obj->unk1 = 0;

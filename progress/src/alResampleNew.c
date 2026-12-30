@@ -34,13 +34,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005BB50(void *, s32, s32, s32); /* matched callee */
+void initAudioObjectBase(void *, s32, s32, s32); /* matched callee */
 s32 alHeapDBAlloc(M2C_UNK, M2C_UNK, s32, M2C_UNK, s32); /* extern */
 extern M2C_UNK alResampleParam;
 extern M2C_UNK alResamplePull;
 
 /* Initializes an audio resampler: sets up its parameter and pull callbacks, allocates its buffer from the audio heap, and resets the resampling state. */ void alResampleNew(void *resample, s32 bufferSize) {
-    func_8005BB50(resample, (s32) &alResamplePull, (s32) &alResampleParam, 1);
+    initAudioObjectBase(resample, (s32) &alResamplePull, (s32) &alResampleParam, 1);
     M2C_FIELD(resample, s32 *, 0x14) = alHeapDBAlloc(0, 0, bufferSize, 1, 0x20);
     M2C_FIELD(resample, s32 *, 0x24) = 1;
     M2C_FIELD(resample, s32 *, 0x30) = 0;

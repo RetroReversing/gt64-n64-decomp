@@ -1,4 +1,3 @@
-/* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,6 +14,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK queueTextDraw(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK updateTimerCamera();                            /* extern */
 
+/* Queues the "FINISH!!" banner text at the finish-line position, then updates the timer camera. */
 void drawFinishBanner(void) {
     queueTextDraw("FINISH!!", 0x60, 0x94, 6, 3);
     updateTimerCamera();

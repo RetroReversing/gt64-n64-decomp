@@ -29,8 +29,8 @@ typedef struct State {
 extern State *gEventTimer;
 extern s16 gTimerCompletedMask;
 extern Entry gTimerPathEntries[];
-extern u8 D_801626B0[];
-extern s32 D_800E8830;
+extern u8 gEventPathPlayerMask[];
+extern s32 gEventRandomSalt;
 
 extern f64 D_800AB228;
 extern f64 D_800AB230;
@@ -42,7 +42,7 @@ extern f32 D_800AB250;
 void startEventTimerActor(Entry *);
 void initEventTimerActor(u8, f32);
 s32 func_80026DEC(Entry *, u16, s32);
-s32 func_800276E4(Entry *);
+s32 steerEventTimerCarToWaypoint(Entry *);
 s32 guRandom(void);
 
 /* Per-tick update for the current event entry: nudges its rate toward a jittered target, advances it, and once it reports done, marks it finished and moves the event on to its next update. */ void updateEventEntry(void) {
@@ -57,7 +57,7 @@ s32 guRandom(void);
     if ((f64)entry->rate < minRate) {
         entry->rate = (f32)((f64)entry->rate + 0.4);
     } else {
-        jitter = (guRandom() + D_800E8830) & 0x13;
+        jitter = (guRandom() + gEventRandomSalt) & 0x13;
         minRate = 34.69230769230769;
         if (jitter & 0x10) {
             jitter = -(jitter & 3);
@@ -71,8 +71,8 @@ s32 guRandom(void);
     }
 
     func_80026DEC(entry, entry->unk0C, bit);
-    if (func_800276E4(entry) < 0) {
-        D_801626B0[entry->unk0A] &= ~bit;
+    if (steerEventTimerCarToWaypoint(entry) < 0) {
+        gEventPathPlayerMask[entry->unk0A] &= ~bit;
         entry->flags &= 0xFFEF;
         gEventTimer->unk120 = gEventTimer->unk40;
         gEventTimer->unk128 = gEventTimer->unk48;
@@ -88,8 +88,8 @@ s32 guRandom(void);
         }
         gEventTimer->update = gEventTimer->nextUpdate;
     } else {
-        D_801626B0[entry->unk0A] &= ~bit;
-        D_801626B0[entry->unk0C] |= bit;
+        gEventPathPlayerMask[entry->unk0A] &= ~bit;
+        gEventPathPlayerMask[entry->unk0C] |= bit;
     }
     startEventTimerActor(entry);
 }

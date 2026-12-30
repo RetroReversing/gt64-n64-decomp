@@ -5,7 +5,7 @@ void beginScreenFadeChunk(s32, s32);
 s32 guRandom(void);
 extern char D_8008E730[];
 extern void *gEventTimer;
-extern s32 D_800E8830;
+extern s32 gEventRandomSalt;
 extern s16 gEventType;
 extern u16 gEventSubtype;
 extern u16 gRankCount;
@@ -21,7 +21,7 @@ extern s32 func_80011658;
 
     if ((gEventType == 1) && (gEventSubtype == 1)) {
         D_800E8877[gRankCount] = 0xFF;
-        rankValue = (s32)(((u32)guRandom() + (u32)D_800E8830) & 7);
+        rankValue = (s32)(((u32)guRandom() + (u32)gEventRandomSalt) & 7);
         rankValue %= 7;
         filledCount = gRankCount;
         do {

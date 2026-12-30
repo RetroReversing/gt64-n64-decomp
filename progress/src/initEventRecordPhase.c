@@ -5,7 +5,7 @@ extern S1 *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
@@ -15,17 +15,17 @@ void addEventTimerRange(s32, s32);
 extern u8 D_80162D88[];
 extern u8 *gEventRecordBuf;
 void beginEventFinishScreen(void);
-void func_801ADBF8(void);
+void startEventTimerPlainLabel(void);
 void setupEventTimerLabelMain(void);
 void eventTimerSetupLabelIndex(void);
-void func_801BD6A0(void);
-void func_801BD808(void);
+void postEventTimerStateMsg(void);
+void beginEventFadeTask(void);
 
 /* Starts the event record phase: registers its four timer callbacks, clears the phase counters, points the record buffer at its table, and sets the phase's update and draw callbacks. */ void initEventRecordPhase(void) {
     s16 *phaseState = &gEventTimer->unk120;
 
     eventTimerAdd(beginEventFinishScreen, 0x4010, 0);
-    eventTimerAdd(func_801ADBF8, 0x4011, 0);
+    eventTimerAdd(startEventTimerPlainLabel, 0x4011, 0);
     eventTimerAdd(setupEventTimerLabelMain, 0x4012, 0);
     eventTimerAdd(eventTimerSetupLabelIndex, 0x4020, 0);
     gEventTimer->unk40 = 0.0;
@@ -35,5 +35,5 @@ void func_801BD808(void);
     phaseState[3] = 0;
     gEventRecordBuf = D_80162D88;
     phaseState[5] = 3;
-    setEventTimerState(func_801BD6A0, func_801BD808);
+    setEventTimerCallback(postEventTimerStateMsg, beginEventFadeTask);
 }

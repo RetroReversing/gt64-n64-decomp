@@ -17,11 +17,11 @@ extern s32 gFadeStep;
 extern s32 gFadeColorR;
 extern s32 gFadeAlpha;
 
-void startEventFade(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
+/* Starts a fade-out with the given color and step when no fade is running or the previous fade has finished. */ void startEventFade(s32 arg0, M2C_UNK arg1, s32 color, s32 step) {
     if ((gFadeMode == 0) || (gFadeMode == -4)) {
-        gFadeColorR = arg2;
+        gFadeColorR = color;
         gFadeAlpha = 0xFF;
-        gFadeStep = arg3;
+        gFadeStep = step;
         gFadeMode = -1;
     }
 }

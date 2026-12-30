@@ -18,7 +18,7 @@ extern s16 gTimerCompletedMask;
 extern u8 gEventFlagMask;
 extern M2C_UNK eventTimerRaceTick;
 
-void waitEventTimerComplete(void) {
+/* Waits for a timer to complete: clears the flag bit and moves to eventTimerRaceTick once done, and updates the orbit camera every frame. */ void waitEventTimerComplete(void) {
     if (gTimerCompletedMask != 0) {
         gEventFlagMask &= 0xFFFE;
         *gEventTimer = &eventTimerRaceTick;

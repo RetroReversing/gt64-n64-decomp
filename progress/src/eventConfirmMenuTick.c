@@ -19,7 +19,7 @@ extern s16 gEventTimerControllerRows;
 extern MenuGraphics gEventTimerDescTable;
 extern MenuState *gEventTimer;
 
-void func_801A2610(s32, u8);
+void stepEventMenuCursor(s32, u8);
 s32 pollEventMenuInput(s32);
 s32 addEventTimerRange(u16, u16);
 void updateEventConfirmMenu(void);
@@ -29,7 +29,7 @@ void tickEventCameraOffsets(void);
 /* Per-frame tick for the event confirm menu: confirm locks in the chosen row and moves on to the next menu, cancel shows the description and returns to the confirm screen. */ void eventConfirmMenuTick(void) {
     s32 input;
 
-    func_801A2610((s32)&D_80162CE4, 1);
+    stepEventMenuCursor((s32)&D_80162CE4, 1);
     input = pollEventMenuInput(0);
     if (input > 0) {
         gEventMenuSel.flags |= 1;

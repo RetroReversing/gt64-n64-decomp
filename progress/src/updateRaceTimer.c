@@ -33,8 +33,8 @@ extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern u16 gRaceFlagEnabled;
 extern s16 gLeaderLap;
-void func_8001C01C(void);
-void func_8001C048(void);
+void latchEventTimerValueAndSelect(void);
+void startRaceLapUpdate(void);
 
 /* Per-frame race timer update: picks the racer slot for the current timer, syncs lap and flag state, and advances the timer's update callback when the race state changes. */
 void updateRaceTimer(void) {
@@ -52,7 +52,7 @@ void updateRaceTimer(void) {
     }
     if (eventTimerTarget->child->trigger != 0) {
         gTimerCompletedMask &= ~gEventTimer->index;
-        gEventTimer->update = func_8001C01C;
+        gEventTimer->update = latchEventTimerValueAndSelect;
     } else if (gEventTimer->progress >= gRaceLapCount) {
         eventTimerTarget->child->completed |= gEventTimer->index;
         gTimerCompletedMask &= ~gEventTimer->index;
@@ -61,7 +61,7 @@ void updateRaceTimer(void) {
 
         sfxReleaseVoice(index);
         setRumbleMode(1, (s16)index);
-        gEventTimer->update = func_8001C048;
+        gEventTimer->update = startRaceLapUpdate;
     }
     updateRacerProgress();
     drawRaceLapHud();

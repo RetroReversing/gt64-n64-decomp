@@ -17,16 +17,16 @@ M2C_UNK setTrackNodes(M2C_UNK);                     /* extern */
 M2C_UNK resetEventTimerCounters();                            /* extern */
 extern s8 eventTimerPhase;
 extern M2C_UNK **gEventTimer;
-extern s16 D_800E87E2;
-extern s16 D_8015FD18;
-extern M2C_UNK func_80004F88;
+extern s16 gEventTimerStateFlags;
+extern s16 gEventTimerPhaseCountdown;
+extern M2C_UNK armEventTimerHoldStage;
 
 /* Starts a new event timer phase: resets the phase and counters, sets the track nodes and the 0x1000-0x1FFF timer range, and hands the timer to its next handler. */ void beginEventTimerPhase(void) {
     eventTimerPhase = 0;
-    D_800E87E2 = 0xFFF;
-    D_8015FD18 = 0x40;
+    gEventTimerStateFlags = 0xFFF;
+    gEventTimerPhaseCountdown = 0x40;
     resetEventTimerCounters();
     setTrackNodes(0);
     addEventTimerRange(0x1000, 0x1FFF);
-    *gEventTimer = &func_80004F88;
+    *gEventTimer = &armEventTimerHoldStage;
 }

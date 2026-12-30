@@ -6,7 +6,7 @@ void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 extern s16 gFadeMode;
-extern s8 D_800E8836;
+extern s8 eventRoundCounter;
 extern s8 eventTimerSlideStep;
 void stopEventMusic(void);
 void addEventTimerRange(s32, s32);
@@ -15,7 +15,7 @@ void D_8000172C(void);
 /* Per-frame update while the event menu fades out: holds the timer's value at 84.0, and once the fade reaches mode -4 it stops event music, resets the slide step, adds the 0x4000-0x4FFF range, and hands the timer over to eventTimerFree. */ void waitEventMenuFadeOut(void) {
     gEventTimer->unk48 = 84.0;
     if (gFadeMode == -4) {
-        D_800E8836 = 0;
+        eventRoundCounter = 0;
         eventTimerSlideStep = -6;
         stopEventMusic();
         addEventTimerRange(0x4000, 0x4FFF);

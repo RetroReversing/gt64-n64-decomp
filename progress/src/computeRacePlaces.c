@@ -2,9 +2,9 @@ typedef struct { void *unk0; u8 pad4[0x11C]; s16 unk120[16]; s16 unk140; } S800D
 extern u16 gRankScores[];
 extern s16 carRanks[];
 extern S800DB5D0 *gEventTimer;
-extern u16 D_800E886E;
+extern u16 eventTimerVariantFlag;
 extern u16 gRankCount;
-void func_801BB314(void);
+void drawEventTimerRankTable(void);
 
 /* Ranks the 8 cars by race time: stores each car's tie-broken place in the timer record and its count of faster cars in carRanks, then sets the result mode from the course and lap flags. */ void computeRacePlaces(void) {
     s32 car;
@@ -30,12 +30,12 @@ void func_801BB314(void);
         gEventTimer->unk120[car] = sortPlace;
         carRanks[car] = fasterCount;
     }
-    if (D_800E886E != 0xE9) {
+    if (eventTimerVariantFlag != 0xE9) {
         gEventTimer->unk140 = 0;
     } else if (gRankCount < 6) {
         gEventTimer->unk140 = 0;
     } else {
         gEventTimer->unk140 = 2;
     }
-    gEventTimer->unk0 = (void *) func_801BB314;
+    gEventTimer->unk0 = (void *) drawEventTimerRankTable;
 }

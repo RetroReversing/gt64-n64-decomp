@@ -17,11 +17,11 @@ extern State *gEventTimer;
 extern Inner *eventTimerTarget;
 extern u16 gPlayerFinishTimes[];
 
-void func_80023BA4(void);
+void countDownEventTimer(void);
 
-void eventTimerLoadFinishTime(void) {
+/* Loads the event timer's countdown from the finish time of the currently selected player, then starts counting down. */ void eventTimerLoadFinishTime(void) {
     eventTimerTarget = gEventTimer->inner;
     gEventTimer->selection = eventTimerTarget->selection;
     gEventTimer->timer = gPlayerFinishTimes[gEventTimer->selection];
-    gEventTimer->next = func_80023BA4;
+    gEventTimer->next = countDownEventTimer;
 }

@@ -11,7 +11,7 @@ extern void setRumbleMode(s32, s32);
 extern u8 gEventTimerCameraConfig[];
 extern u8 *gEventTimer;
 extern s32 eventTimerTarget;
-extern void func_80016114(void);
+extern void beginEventTimerFadeIn(void);
 
 /* Starts a round: resets timer and race state, plays the start sfx and music, then enters the round's first state. */ void eventTimerBeginRound(void) {
     s32 roundIndex;
@@ -30,7 +30,7 @@ extern void func_80016114(void);
     sfxStart(4, 0xB, 0x80);
     eventTimerLoadAssetSet(7);
     eventTimerStartMusic(1);
-    eventTimerAdd(func_80016114, 0x1F01, 1);
+    eventTimerAdd(beginEventTimerFadeIn, 0x1F01, 1);
     refreshEventTimerStatus();
     *(void (**)(void))(gEventTimer) = refreshEventTimerStatus;
 }

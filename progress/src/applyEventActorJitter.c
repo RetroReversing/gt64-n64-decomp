@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002FE10(f64 *, f64 *, s32, s32, s32); /* matched callee */
+void storeMotionSpeed(f64 *, f64 *, s32, s32, s32); /* matched callee */
 void eventTimerSetJitter(u8, f32, f32); /* matched callee */
 M2C_UNK func_80042CCC(s16, f32);                    /* extern */
 extern f64 D_800AB6F8;
@@ -34,7 +34,7 @@ extern f64 D_800AB708;
     maxJitter = (f64) scale * D_800AB6F8 * D_800AB700;
     jitter = 0.0;
     slot = M2C_FIELD(actor, u16 *, 0x2D4);
-    func_8002FE10(&jitter, &maxJitter, (s32) M2C_FIELD(actor, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0), u16 *, 0x10), 0x2710);
+    storeMotionSpeed(&jitter, &maxJitter, (s32) M2C_FIELD(actor, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0), u16 *, 0x10), 0x2710);
     if ((*__base_D_800AB708) <= jitter) {
         jitter = (*__base_D_800AB708);
     }

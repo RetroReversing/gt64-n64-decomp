@@ -22,7 +22,7 @@ s32 sprintf();
 extern char revMeterLabel[];
 extern u8 *gEventTimer;
 extern void *eventTimerTarget;
-extern s32 func_80020808;
+extern s32 updateConPaneEventTimerSprite;
 extern s32 initRevMeterTimer;
 extern s32 initEventTimerGearPanel;
 extern s32 setupSpeedPanelEventTimer;
@@ -43,5 +43,5 @@ __repair_addr = (char *)(M2C_FIELD(eventTimerTarget, s32 **, 0x120));
     M2C_FIELD(gEventTimer, s32 *, 0x88) = (s32) M2C_FIELD(__repair_addr, s32 *, 0x50);
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x85;
     M2C_FIELD(gEventTimer, u8 *, 0x118) |= 0x80;
-    M2C_FIELD(gEventTimer, s32 **, 0) = &func_80020808;
+    M2C_FIELD(gEventTimer, s32 **, 0) = &updateConPaneEventTimerSprite;
 }

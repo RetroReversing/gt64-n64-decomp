@@ -1,7 +1,7 @@
 typedef struct OSMesgQueue OSMesgQueue;
 
-void func_80043B90(void);
-void func_80043BD0(void);
+void waitForRumbleMessage(void);
+void wakeRumbleThread(void);
 s32 eepromWriteBlocks(OSMesgQueue *, u8, u8 *, s32);
 
 extern s32 eepromPackedBuf[32];
@@ -25,18 +25,18 @@ extern OSMesgQueue eepromQueue;
 
     page = 0;
     for (count = 0; count != 12; count++, page &= 0xFF) {
-        func_80043B90();
+        waitForRumbleMessage();
         status = eepromWriteBlocks(&eepromQueue, (u8)page, (u8 *)eepromPackedBuf, 0x78);
-        func_80043BD0();
+        wakeRumbleThread();
         page += 0x10;
         if (status == 8) {
             return 1;
         }
     }
 
-    func_80043B90();
+    waitForRumbleMessage();
     finalStatus = eepromWriteBlocks(&eepromQueue, 0xF0, D_800668C0, 0x10);
-    func_80043BD0();
+    wakeRumbleThread();
     if (finalStatus == 8) {
         return 1;
     }

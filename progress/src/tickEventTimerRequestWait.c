@@ -7,21 +7,21 @@ void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
-extern s16 D_800E87E2;
+extern s16 gEventTimerStateFlags;
 void addEventTimerRange(s32, s32);
 void postEventTimerRequest(void);
-void func_801B3D38(void);
+void beginEventTimerMenuWait(void);
 
-/* Waits on the event timer countdown: at zero it clears the flag, reserves the 0x6001-0x6FFF id range and moves on to postEventTimerRequest; when negative it moves on to func_801B3D38 instead. */ void tickEventTimerRequestWait(void) {
+/* Waits on the event timer countdown: at zero it clears the flag, reserves the 0x6001-0x6FFF id range and moves on to postEventTimerRequest; when negative it moves on to beginEventTimerMenuWait instead. */ void tickEventTimerRequestWait(void) {
     s16 *countdown = &gEventTimer->unk120;
 
     if (*countdown == 0) {
-        D_800E87E2 = 0;
+        gEventTimerStateFlags = 0;
         addEventTimerRange(0x6001, 0x6FFF);
         gEventTimer->unk0 = postEventTimerRequest;
     } else if (*countdown < 0) {
-        D_800E87E2 = 0;
+        gEventTimerStateFlags = 0;
         addEventTimerRange(0x6001, 0x6FFF);
-        gEventTimer->unk0 = func_801B3D38;
+        gEventTimer->unk0 = beginEventTimerMenuWait;
     }
 }

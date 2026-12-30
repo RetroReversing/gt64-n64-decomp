@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK loadEventTimerLabel(M2C_UNK *);                   /* extern */
 extern M2C_UNK eventTimerTextLabel;
 extern void *gEventTimer;
-extern M2C_UNK func_80006BA0;
+extern M2C_UNK updateEventTimerSpriteAndDraw;
 
 /* Loads the timer text label, sets its text id to 0x74, sets the 0x80 display flag and 0x40 at +0x85, then moves the timer to the next state. */ void eventTimerEnterTextLabel(void) {
     loadEventTimerLabel(&eventTimerTextLabel);
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x74;
     M2C_FIELD(gEventTimer, u8 *, 0x118) = (u8) (M2C_FIELD(gEventTimer, u8 *, 0x118) | 0x80);
     M2C_FIELD(gEventTimer, s8 *, 0x85) = 0x40;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80006BA0;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerSpriteAndDraw;
 }

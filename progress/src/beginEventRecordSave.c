@@ -23,7 +23,7 @@ typedef struct {
 extern MenuState *gEventTimer;
 extern MenuRecord gEventRecordTable[];
 extern u8 gEventRecordAvailable[4];
-extern s16 D_800E87E2;
+extern s16 gEventTimerStateFlags;
 void *eventTimerAdd(Callback, u32, s32);
 void setupEventNameEntry(void);
 void finishEventRecord(void);
@@ -39,7 +39,7 @@ void finishEventRecord(void);
         menu->time = *(__unaligned s32 *)&record->ta;
     }
 
-    D_800E87E2 = 64;
+    gEventTimerStateFlags = 64;
     eventTimerAdd(setupEventNameEntry, 0x5000, 1);
     gEventTimer->callback = finishEventRecord;
 }

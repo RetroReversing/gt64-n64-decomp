@@ -16,12 +16,12 @@ M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK updateEventCamera();                            /* extern */
 extern void *gEventTimer;
 extern M2C_UNK startEventTimerFrames;
-extern M2C_UNK func_80023BFC;
+extern M2C_UNK startEventRecordCountdown;
 
 /* Counts down the record timer each frame; when it runs out, queues the follow-up entry and switches the handler to startEventTimerFrames. Always updates the event camera. */ void updateEventRecordCountdown(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - 0x14D);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
-        eventTimerAdd(&func_80023BFC, 0x1801, 1);
+        eventTimerAdd(&startEventRecordCountdown, 0x1801, 1);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &startEventTimerFrames;
     }
     updateEventCamera();

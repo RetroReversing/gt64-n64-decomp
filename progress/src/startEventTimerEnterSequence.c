@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK loadEventSegment(M2C_UNK);                     /* extern */
 extern M2C_UNK **gEventTimer;
-extern s8 D_800E8834;
+extern s8 eventTimerState;
 extern s8 eventTimerSlideStep;
 extern M2C_UNK waitEventTimerSlideDone;
 extern M2C_UNK startEventTimerEnterFade;
 
 /* Starts the event timer enter sequence: loads segment 2, sets the step counter to 9 and the slide step to 0, queues startEventTimerEnterFade, and waits for the slide with waitEventTimerSlideDone. */ void startEventTimerEnterSequence(void) {
     loadEventSegment(2);
-    D_800E8834 = 9;
+    eventTimerState = 9;
     eventTimerSlideStep = 0;
     eventTimerAdd(&startEventTimerEnterFade, 0x10, 0);
     *gEventTimer = &waitEventTimerSlideDone;

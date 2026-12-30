@@ -69,3 +69,35 @@ typedef struct PadInput {
     s8 stickY;    /* 0x03: analog Y, negative is down */
     u16 extra;    /* 0x04 */
 } PadInput;
+
+/* Node in the audio library's doubly linked lists. prev points at the previous node's next slot (or a list head slot). */
+struct ALLink {
+    struct ALLink *next;   /* 0x00 */
+    struct ALLink **prev;  /* 0x04 */
+};
+
+/* Audio object with a growable s32 array: count entries are used, and list points at the storage. */
+struct AudioEntryList {
+    u8 pad00[0x14];
+    s32 count;             /* 0x14 */
+    u8 pad18[0x04];
+    s32 *list;             /* 0x1C */
+};
+
+/* libultra message queue. Threads waiting to send or receive sit on the two queue lists. */
+struct MesgQueue {
+    void *mtqueue;         /* 0x00: threads blocked on send */
+    void *fullqueue;       /* 0x04: threads blocked on receive */
+    s32 validCount;        /* 0x08: messages currently queued */
+    s32 first;             /* 0x0C: index of the oldest message */
+    s32 msgCount;          /* 0x10: capacity of msg */
+    void **msg;            /* 0x14: message buffer */
+};
+
+/* Race target object. 0x0C links to the next target in the chain; 0x122 holds the racer flag bits. */
+struct RaceTarget {
+    u8 pad00[0x0C];
+    struct RaceTarget *next;   /* 0x0C */
+    u8 pad10[0x112];
+    u8 racerFlags;             /* 0x122 */
+};

@@ -35,7 +35,7 @@ f32 exp2Approx(f32);
 void alSynSetPitch(void *, void *, f32);
 extern f64 D_800AD540;
 extern u8 *gAudioVoices;
-extern f32 *D_8019C6A4;
+extern f32 *gMusicTrackEnd;
 extern s32 gAudioSynth;
 
 /* Recomputes the pitch of one audio voice from its channel state (base pitch,
@@ -60,7 +60,7 @@ void audioUpdateVoicePitch(Channel *channel, s32 voiceIndex) {
     channel->m4C = pitch;
     pitch += (channel->m48 + (f32)channel->m11C * (f32)(1 - channel->mE7) + channel->m2C + (f32)channel->m11E);
     channel->mE7 = 0;
-    pitch += D_8019C6A4[channel->mCC];
+    pitch += gMusicTrackEnd[channel->mCC];
     pitch = (f32)((f64)pitch + ((f64)(f32)channel->mF1 * 0.015625 * ((f64)(f32)channel->mF0 - 64.0)));
     pitch += channel->m50;
 

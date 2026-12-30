@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002FE10(f64 *, f64 *, s32, s32, s32); /* matched callee */
+void storeMotionSpeed(f64 *, f64 *, s32, s32, s32); /* matched callee */
 void *getActorSlot(s16, void **);                  /* extern */
 extern f64 D_800ABCD8;
 extern f64 D_800ABCE0;
@@ -61,8 +61,8 @@ extern void *gEventTimer;
     sp28 = entryA;
     sp2C = actor;
     sp24 = entryB;
-    func_8002FE10(entryA + 0x50, entryA + 0x58, (s32) M2C_FIELD(actor, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0), u16 *, 0x10), 0x2710);
-    func_8002FE10(entryB + 0x50, entryB + 0x58, (s32) M2C_FIELD(actor, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0), u16 *, 0x10), 0x2710);
+    storeMotionSpeed(entryA + 0x50, entryA + 0x58, (s32) M2C_FIELD(actor, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0), u16 *, 0x10), 0x2710);
+    storeMotionSpeed(entryB + 0x50, entryB + 0x58, (s32) M2C_FIELD(actor, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0), u16 *, 0x10), 0x2710);
     M2C_FIELD(entryA, f64 *, 0x60) = (f64) M2C_FIELD(entryA, f64 *, 0x58);
     stepB = M2C_FIELD(entryB, f64 *, 0x58);
     M2C_FIELD(entryB, f64 *, 0x68) = 0.0;

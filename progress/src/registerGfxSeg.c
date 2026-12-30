@@ -5,24 +5,24 @@ typedef struct {
 
 extern Entry gGfxSegDescs[16];
 
-s32 registerGfxSeg(s32 arg0, s32 arg1) {
-    s32 var_v1; Entry *var_v0;
+/* Stores key and value in the first free slot of gGfxSegDescs; returns 0 on success, or 16 when all 16 slots are taken. */ s32 registerGfxSeg(s32 segKey, s32 segValue) {
+    s32 slotIndex; Entry *slot;
 
-    var_v1 = 0; var_v0 = gGfxSegDescs;
+    slotIndex = 0; slot = gGfxSegDescs;
 loop_1:
-    var_v1 += 1;
-    if (var_v0->key >= 0) {
+    slotIndex += 1;
+    if (slot->key >= 0) {
         goto skip;
     }
-    var_v0->key = arg0;
-    var_v0->value = arg1;
-    var_v1 = 0;
+    slot->key = segKey;
+    slot->value = segValue;
+    slotIndex = 0;
     goto done;
 skip:
-    var_v0++;
-    if (var_v1 < 16) {
+    slot++;
+    if (slotIndex < 16) {
         goto loop_1;
     }
 done:
-    return var_v1;
+    return slotIndex;
 }

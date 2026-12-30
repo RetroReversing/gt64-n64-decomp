@@ -25,11 +25,11 @@ extern M2C_UNK gPadInputMode;
 extern s16 gTimerCompletedMask;
 extern s16 gLeaderSlot;
 extern s16 gEventLapCount;
-extern s16 D_8015FC3A;
+extern s16 gEventDifficulty;
 extern s16 repControlSlot;
-extern M2C_UNK D_8015FD58;
+extern M2C_UNK gEventTimerSharedTrack;
 extern s16 gRaceStage;
-extern s16 D_8015FD62;
+extern s16 gEventTransitionFlag;
 extern s16 gEventPhase;
 typedef struct {
     s32 unk0;
@@ -38,7 +38,7 @@ typedef struct {
     s32 unkC;
 } D_801608E0_rec;
 extern D_801608E0_rec gEventTimers[2];
-extern M2C_UNK func_8000FBC0;
+extern M2C_UNK resetEventTimerUpdate;
 extern M2C_UNK initEventTimerFixedCamera;
 extern M2C_UNK initDemoCarTimer;
 extern M2C_UNK initDemoCarTimerSlot2;
@@ -47,7 +47,7 @@ extern M2C_UNK updateEventTimers;
 /* Resets the event timer state and registers the per-frame event timer callbacks for a new race. */ void resetEventTimers(void) {
     s32 timerIdx;
     gEventLapCount = -1;
-    D_8015FC3A = 1;
+    gEventDifficulty = 1;
     M2C_FIELD(&gPadInputMode, s16 *, 0) = 0;
     M2C_FIELD(&gPadInputMode, s16 *, 2) = 0;
     for (timerIdx = 0; timerIdx < 2; timerIdx++) {
@@ -58,7 +58,7 @@ extern M2C_UNK updateEventTimers;
     }
     eventTimerSelectTrack(gRankLookupResult - 1);
     gRaceStage = 0;
-    D_8015FD62 = 0;
+    gEventTransitionFlag = 0;
     gEventPhase = 0;
     eventTimerSetPhaseList((s32) (gRankLookupResult - 1) >> 1);
     gLeaderSlot = 0;
@@ -69,8 +69,8 @@ extern M2C_UNK updateEventTimers;
     eventTimerAdd(&updateEventTimers, 0x101F, 1);
     eventTimerAdd(&initEventTimerFixedCamera, 0x1200, 1);
     repControlSlot = 0;
-    M2C_FIELD(&D_8015FD58, M2C_UNK **, 0) = &gEventTimerCameraConfig;
-    M2C_FIELD(&D_8015FD58, M2C_UNK **, 4) = &gEventTimerCameraConfig;
+    M2C_FIELD(&gEventTimerSharedTrack, M2C_UNK **, 0) = &gEventTimerCameraConfig;
+    M2C_FIELD(&gEventTimerSharedTrack, M2C_UNK **, 4) = &gEventTimerCameraConfig;
     M2C_FIELD(&gEventTimerCameraConfig, s16 *, 0x58) = 0xA;
     M2C_FIELD(&gEventTimerCameraConfig, s16 *, 0x5A) = 0xA;
     M2C_FIELD(&gEventTimerCameraConfig, s16 *, 0x5C) = 2;
@@ -82,5 +82,5 @@ extern M2C_UNK updateEventTimers;
     M2C_FIELD(&D_8008EAB8, s16 *, 0x5C) = 6;
     gTimerCompletedMask = 0xFF;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8000FBC0;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &resetEventTimerUpdate;
 }

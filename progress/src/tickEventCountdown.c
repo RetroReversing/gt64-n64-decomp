@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK requestScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern u16 gEventTimerStep;
 extern void *gEventTimer;
-extern M2C_UNK func_80016504;
+extern M2C_UNK finishEventTimerFade;
 
-/* Per-frame countdown: subtracts the timer step from the countdown; when it runs out, starts a white screen fade and hands the timer over to func_80016504. */ void tickEventCountdown(void) {
+/* Per-frame countdown: subtracts the timer step from the countdown; when it runs out, starts a white screen fade and hands the timer over to finishEventTimerFade. */ void tickEventCountdown(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - gEventTimerStep);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
         requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80016504;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &finishEventTimerFade;
     }
 }

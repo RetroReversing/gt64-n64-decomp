@@ -6,18 +6,18 @@ typedef s32 M2C_UNK32;
 extern s16 gFadeMode;
 extern s32 gReplayRemaining;
 extern s16 gEventLapCount;
-extern s8 D_800E8836;
+extern s8 eventRoundCounter;
 extern s32 * gEventTimer;
 void beginEventMenuClose(void);
 void func_801BCAAC(void);
 /* Waits for the fade to finish, then either starts the menu close (when replays remain and the lap count is not 0x18) or hands the timer over to func_801BCAAC. */ void waitEventMenuFadeIn(void) {
     if (gFadeMode == 0) {
         if ((gReplayRemaining > 0) && (gEventLapCount != 0x18)) {
-            D_800E8836 = -3;
+            eventRoundCounter = -3;
             *gEventTimer = &beginEventMenuClose;
             return;
         }
-        D_800E8836 = 0;
+        eventRoundCounter = 0;
         *gEventTimer = &func_801BCAAC;
     }
 }

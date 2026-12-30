@@ -35,13 +35,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80056550();                                /* extern */
+s32 spGetStatus();                                /* extern */
 
 /* Reads the RSP status and returns 1 if the task yielded; when the yield bit is set, it records the yield in the task and clears the pending-yield flag. */ s32 osSpTaskYielded(void *task) {
     s32 status;
     s32 yielded;
 
-    status = func_80056550();
+    status = spGetStatus();
     if (status & 0x100) {
         yielded = 1;
     } else {

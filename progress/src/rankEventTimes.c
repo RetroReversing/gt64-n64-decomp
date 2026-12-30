@@ -1,4 +1,4 @@
-extern s16 D_8015FD18;
+extern s16 gEventTimerPhaseCountdown;
 extern u16 gRankCount;
 extern u8 rankHistory[][8];
 extern u32 carTimes[];
@@ -19,7 +19,7 @@ void initRankingScreen(void);
 
     eventTimerLoadAssetSet(4);
     eventTimerStartMusic(1);
-    if (D_8015FD18 == 0x40) {
+    if (gEventTimerPhaseCountdown == 0x40) {
         simulateRivalTimes();
     }
     lastRound = gRankCount - 1;

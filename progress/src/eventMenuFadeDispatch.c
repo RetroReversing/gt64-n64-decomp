@@ -5,7 +5,7 @@ extern S1 *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
@@ -16,28 +16,28 @@ extern s16 gFadeMode;
 extern s16 D_801CB112;
 extern u16 gEventSubtype;
 void drawEventMenu(void);
-void func_801AF070(void);
-void func_801AE520(void);
-void func_801AE3A8(void);
+void armEventTimerRangeStart(void);
+void startEventTimerShutdown(void);
+void armEventTimerPause(void);
 void eventTimerInit(void);
-void func_801AE4DC(void);
+void startEventTimerSlideOut(void);
 
 /* Draws the event menu each frame; once the fade finishes (gFadeMode == -4), picks the next event timer state from D_801CB112 (0-3). */ void eventMenuFadeDispatch(void) {
     drawEventMenu();
     if (gFadeMode == -4) {
         switch (D_801CB112) {
         case 0:
-            gEventTimer->unk0 = func_801AF070;
+            gEventTimer->unk0 = armEventTimerRangeStart;
             break;
         case 1:
             gEventSubtype = 3;
-            gEventTimer->unk0 = func_801AE520;
+            gEventTimer->unk0 = startEventTimerShutdown;
             break;
         case 2:
-            setEventTimerState(func_801AE3A8, eventTimerInit);
+            setEventTimerCallback(armEventTimerPause, eventTimerInit);
             break;
         case 3:
-            gEventTimer->unk0 = func_801AE4DC;
+            gEventTimer->unk0 = startEventTimerSlideOut;
             break;
         }
     }

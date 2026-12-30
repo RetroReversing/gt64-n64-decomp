@@ -13,31 +13,31 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK setTrackNodes(M2C_UNK);                     /* extern */
 M2C_UNK resetEventTimerCounters();                            /* extern */
 M2C_UNK stopEventMusic();                            /* extern */
 M2C_UNK resetSfxState();                            /* extern */
 M2C_UNK resetEventTimerSlots();                            /* extern */
-extern s16 D_800DB244;
+extern s16 gEventPendingFlags;
 extern void *gEventTimer;
 extern s8 eventTimerSlideStep;
-extern s8 D_800E8837;
+extern s8 eventTimerActive;
 extern M2C_UNK eventTimerHoldTick;
 extern M2C_UNK loadEventTimerStage;
 
 /* Ends a finished slide: clears the slide state and music and SFX, resets the counters, and arms the timer to load its next stage. */
 void finishEventTimerSlide(void) {
     if (eventTimerSlideStep == -5) {
-        D_800E8837 = 0;
+        eventTimerActive = 0;
         stopEventMusic();
         resetEventTimerSlots();
         resetSfxState();
-        D_800DB244 = 0;
+        gEventPendingFlags = 0;
         resetEventTimerCounters();
         setTrackNodes(0);
         addEventTimerRange(0x1000, 0x1FFF);
-        setEventTimerState(&eventTimerHoldTick, &loadEventTimerStage);
+        setEventTimerCallback(&eventTimerHoldTick, &loadEventTimerStage);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
     }
 }

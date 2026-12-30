@@ -19,7 +19,7 @@ extern s32 eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern M2C_UNK updateRaceTimer;
 
-void eventTimerWaitForFinish(void) {
+/* Per-frame state while a race runs: records the event timer target, switches to updateRaceTimer once any timer has completed, and updates racer progress and the lap HUD. */ void eventTimerWaitForFinish(void) {
     eventTimerTarget = M2C_FIELD(gEventTimer, s32 *, 0xC);
     if (gTimerCompletedMask != 0) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateRaceTimer;

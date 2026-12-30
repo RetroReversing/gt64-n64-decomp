@@ -7,10 +7,10 @@ extern u16 gEepromRevOn;
 extern u16 D_80162D78;
 extern void (*eventMenuDoneCallback)(void);
 extern void (*eventConfirmEntryCallback)(void);
-void func_801A2610(void *, u8);
+void stepEventMenuCursor(void *, u8);
 s32 pollEventMenuInput(s32);
 void setupEventMenuChoice(void);
-void func_801A6118(void);
+void beginEventTimerScreenFade(void);
 void startEventTimerEntrySlide(void);
 void eventTimerBeginOptionMenu(void);
 
@@ -26,7 +26,7 @@ void updateEventMenuChoice(void) {
     if (n < gEventMenuSel.unk12) {
         gEventMenuSel.unk12 = 0;
     }
-    func_801A2610(gEventTimerCursor, n);
+    stepEventMenuCursor(gEventTimerCursor, n);
     r = pollEventMenuInput(0);
     if (r != 0) {
         gEventTimer->unk158 = 0x4900;
@@ -35,7 +35,7 @@ void updateEventMenuChoice(void) {
             switch (gEventMenuSel.unk0) {
             case 1:
                 eventMenuDoneCallback = setupEventMenuChoice;
-                gEventTimer->unk0 = func_801A6118;
+                gEventTimer->unk0 = beginEventTimerScreenFade;
                 break;
             case 2:
                 if (gEventMenuSel.unk6 == 0) {

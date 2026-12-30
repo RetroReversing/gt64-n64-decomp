@@ -1,6 +1,6 @@
 s32 eepromWriteSaveImage(void);
-void func_80043B90(void);
-void func_80043BD0(void);
+void waitForRumbleMessage(void);
+void wakeRumbleThread(void);
 typedef struct OSMesgQueue_s OSMesgQueue;
 s32 osEepromProbe(OSMesgQueue *);
 s32 osEepromLongRead(OSMesgQueue *, u8, u8 *, s32);
@@ -22,15 +22,15 @@ s32 checkEepromHeader(void) {
     s32 sp1C;
     u8 *var_v1_2;
 
-    func_80043B90();
+    waitForRumbleMessage();
     var_a0 = osEepromProbe(&eepromQueue);
-    func_80043BD0();
+    wakeRumbleThread();
     if (var_a0 != 2) {
         return 1;
     }
-    func_80043B90();
+    waitForRumbleMessage();
     sp1C = osEepromLongRead(&eepromQueue, 0xF0, gEepromHeader, 0x10);
-    func_80043BD0();
+    wakeRumbleThread();
     if (sp1C == 8) {
         return 1;
     }

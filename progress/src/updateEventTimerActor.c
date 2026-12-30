@@ -23,11 +23,11 @@ struct Obj { void *f0; void *f4; void *f8; void *fC; };
 extern struct Obj *gEventTimer;
 extern s16 gTimerCompletedMask;
 extern u8 gEventFlagMask;
-extern float D_801626F4;
+extern float gEventTimerRaceSpeed;
 extern char gTimerPathEntries[];
 void runActorControlStep(void **arg0, f32 arg1, f32 arg2, s32 arg3);
 void func_80026DEC(void *, u16);                 /* extern */
-void func_800276E4(void *);                      /* extern */
+void steerEventTimerCarToWaypoint(void *);                      /* extern */
 void updateEventTimerControl(void *, void **);             /* extern */
 void *getActorSlot(s16); /* matched callee */
 void applyEventActorJitter(void *, f32);
@@ -43,9 +43,9 @@ extern void *gTrackPath;
 
 actor = getActorSlot(*(short *) ((char *) gEventTimer + 0x22));
     pathEntry = ((u16) M2C_FIELD(gEventTimer, s16 *, 0x22) * 0xA8) - 0xA8 + gTimerPathEntries;
-    M2C_FIELD(pathEntry, f32 *, 0x54) = (f32) D_801626F4;
+    M2C_FIELD(pathEntry, f32 *, 0x54) = (f32) gEventTimerRaceSpeed;
     func_80026DEC(pathEntry, M2C_FIELD(pathEntry, u16 *, 0xC));
-    func_800276E4(pathEntry);
+    steerEventTimerCarToWaypoint(pathEntry);
     updateEventTimerControl(pathEntry, actor);
     timerIndex = (u16) M2C_FIELD(gEventTimer, s16 *, 0x22);
     isCompleted = ((s16) gTimerCompletedMask >> (timerIndex - 1)) & 1;

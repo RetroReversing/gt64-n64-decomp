@@ -3,7 +3,8 @@ void func_801C0784(void);
 void startEventTimerTargetSetup(void);
 void loadEventTimerLabel(void *);
 
-/* Starts the event timer intro: resets its state, loads the intro label, sets the 0x77 count, then queues startEventTimerTargetSetup as the next handler. */ void startEventTimerIntro(void) {
+/* Starts the event timer intro: resets its state, loads the intro label, sets the 0x77 count, then queues startEventTimerTargetSetup as the next handler. */
+void startEventTimerIntro(void) {
     *(s16 *)((u8 *)gEventTimer + 0x120) = 4;
     *(s16 *)((u8 *)gEventTimer + 0x122) = 0;
     loadEventTimerLabel((void *)func_801C0784);

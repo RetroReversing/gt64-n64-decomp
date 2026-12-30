@@ -35,8 +35,8 @@ void eventTimerResetRaceState(void);
 s16 sfxStart(s16, s16, s16);
 s16 sfxReleaseVoice(s16);
 s32 setRumbleMode(u16, s16);
-void func_800227E4(void);
-void func_800188D4(void);
+void armEventTimerLabelUpdate(void);
+void drawEventTimerFinish(void);
 
 /* Checks the event timer's lap progress and car's best time, records a new best if it beats the saved one, and ends the run when the final lap is reached. */ void updateEventTimerProgress(void) {
     s32 row;
@@ -50,9 +50,9 @@ void func_800188D4(void);
         bestTime = *times / 10U;
         if (bestTime < carTimes) {
             carTimes = bestTime;
-            eventTimerAdd(func_800227E4, 0x1801, 1);
+            eventTimerAdd(armEventTimerLabelUpdate, 0x1801, 1);
         } else {
-            eventTimerAdd(func_800227E4, 0x1801, 1);
+            eventTimerAdd(armEventTimerLabelUpdate, 0x1801, 1);
         }
     }
     if ((gRaceLapCount >= 0) && (gEventTimer->progress >= gRaceLapCount)) {
@@ -69,7 +69,7 @@ void func_800188D4(void);
         setRumbleMode(1, (s16)index);
         eventTimerResetRaceState();
         sfxStart(4, 0xB, 0x80);
-        gEventTimer->update = func_800188D4;
+        gEventTimer->update = drawEventTimerFinish;
     } else {
         hudUpdateRaceTimeRow(gEventTimer->progress + 1);
     }

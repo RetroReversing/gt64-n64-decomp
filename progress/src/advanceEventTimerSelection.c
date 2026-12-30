@@ -15,7 +15,7 @@ typedef struct {
     OverlaySelection selection;
 } OverlayState;
 extern OverlayState *gEventTimer;
-extern void func_801BF020(void);
+extern void tickEventTimerSlotWait(void);
 extern void tickEventTimerExpire(void);
 
 /* Moves the timer selection to its next entry; after the sixth step it arms the expire timer, otherwise it installs the next selection callback. */
@@ -28,6 +28,6 @@ void advanceEventTimerSelection(void) {
         gEventTimer->timer = 0x9F60;
         gEventTimer->callback = tickEventTimerExpire;
     } else {
-        gEventTimer->callback = func_801BF020;
+        gEventTimer->callback = tickEventTimerSlotWait;
     }
 }

@@ -44,9 +44,9 @@ extern s16 gRaceLapCount;
 extern u16 D_8015FD72;
 extern s32 gEventRecordTimes[];
 extern u32 D_80160440;
-void func_80016114(void);
+void beginEventTimerFadeIn(void);
 void drawFinishScreen(void);
-void func_800227E4(void);
+void armEventTimerLabelUpdate(void);
 
 typedef struct { unsigned char pad_0[28]; int field_1C; unsigned char pad_20[2]; unsigned short field_22; unsigned char pad_24[264]; float field_12C; int field_130; int field_134; unsigned char pad_138[16]; int field_148; unsigned char pad_14C[4]; short field_150; unsigned char pad_152[18]; float field_164; float field_168; short field_16C; } __repair_record_gEventTimer;
 /* Handles a checkpoint crossing: records the split time, then either advances the lap or, on the final lap, ends the race (sets the finish state and queues the finish screen). Otherwise it ticks the lines and draws the HUD. */ void updateEventTimerCheckpoint(void) {
@@ -66,7 +66,7 @@ gEventRecordTimes[slot] = (s32) ((__repair_record_gEventTimer*)gEventTimer)->fie
         if (slot >= 0) {
             eventTimerSetSplit((slot * 3) + 2, (s32) ((__repair_record_gEventTimer*)gEventTimer)->field_134 / 10);
             if (D_8015FD72 != 0) {
-                eventTimerAdd(func_800227E4, 0x1801, 1);
+                eventTimerAdd(armEventTimerLabelUpdate, 0x1801, 1);
             }
             splitTimes = (u32 *)(((__repair_record_gEventTimer*)gEventTimer)->field_148 + (slot * 4));
             D_80160440 = *splitTimes / 10U;
@@ -90,7 +90,7 @@ gEventRecordTimes[slot] = (s32) ((__repair_record_gEventTimer*)gEventTimer)->fie
         sfxStart(4, 0xB, 0x80);
         eventTimerLoadAssetSet(8);
         eventTimerStartMusic(1);
-        eventTimerAdd(func_80016114, 0x1F01, 1);
+        eventTimerAdd(beginEventTimerFadeIn, 0x1F01, 1);
         M2C_FIELD(gEventTimer, void (**)(void), 0) = drawFinishScreen;
     }
  else {

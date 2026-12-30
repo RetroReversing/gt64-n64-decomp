@@ -16,14 +16,14 @@ M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK eventTimerLoadAssetSet(M2C_UNK);                     /* extern */
 M2C_UNK eventTimerStartMusic(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
-extern M2C_UNK func_8000F4C0;
-extern M2C_UNK func_8000F7C0;
+extern M2C_UNK waitEventTimerLoadStage;
+extern M2C_UNK startEventTimerLabelLoad;
 
 /* Starts the timer's load stage: clears its stage flags, loads asset set 1 and its music, queues the label callback, then waits for the stage to finish. */ void beginEventTimerLoadStage(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 1;
     M2C_FIELD(gEventTimer, s16 *, 0x122) = 0;
     eventTimerLoadAssetSet(1);
     eventTimerStartMusic(1);
-    eventTimerAdd(&func_8000F7C0, 0x4010, 1);
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8000F4C0;
+    eventTimerAdd(&startEventTimerLabelLoad, 0x4010, 1);
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &waitEventTimerLoadStage;
 }

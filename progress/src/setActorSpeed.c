@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setActorSpeed(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x29C) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x2A8) = 0.0f;
+/* Stores the new speed on the actor and clears the field at 0x2A8 that follows it. */ void setActorSpeed(void *actor, f32 speed) {
+    M2C_FIELD(actor, f32 *, 0x29C) = speed;
+    M2C_FIELD(actor, f32 *, 0x2A8) = 0.0f;
 }

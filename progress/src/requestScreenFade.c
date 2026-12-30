@@ -17,11 +17,12 @@ extern s32 gFadeStep;
 extern s32 gFadeColorR;
 extern s32 gFadeAlpha;
 
-void requestScreenFade(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
+/* Starts a screen fade with colour red channel colorR and step count step, if no fade is already running; the first two arguments are not read. */
+void requestScreenFade(s32 unusedArg0, M2C_UNK unusedArg1, s32 colorR, s32 step) {
     if (gFadeMode == 0) {
-        gFadeColorR = arg2;
+        gFadeColorR = colorR;
         gFadeAlpha = 0;
-        gFadeStep = arg3;
+        gFadeStep = step;
         gFadeMode = 1;
     }
 }

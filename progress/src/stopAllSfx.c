@@ -17,15 +17,15 @@ typedef struct {
 } Entry;
 
 extern s32 gSfxVoices;
-extern s16 D_8019A088;
-extern s16 D_8019A08A;
+extern s16 gSfxStopRequested;
+extern s16 eventTimerSfxPending;
 
 /* Stops all sfx voices: silences active handles, marks them released, then clears the rumble state. */ void stopAllSfx(void) {
     u32 index;
     Entry *voice;
     s32 handle;
 
-    D_8019A088 = 1;
+    gSfxStopRequested = 1;
     if (*(s32 *)((u8 *)&gSfxVoices + 0x50) != 0) {
         index = 1;
     } else {
@@ -33,7 +33,7 @@ extern s16 D_8019A08A;
     }
     resetSfxState();
     if (index != 0) {
-        D_8019A08A = 1;
+        eventTimerSfxPending = 1;
     }
     index = 0;
     do {

@@ -5,14 +5,14 @@ extern S1 *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
 void addEventTimerRange(s32, s32);
-void func_801AB8AC(void);
+void enterEventTimerMenu(void);
 void func_801A3D84(void);
 
 /* Sets up the entry slide: resets the slide position and timers, queues the two slide tasks and the entry sprite task, then switches the timer to its tick. */ void eventTimerSetupEntrySlide(void) {
@@ -20,7 +20,7 @@ void func_801A3D84(void);
     gEventTimer->unk40 = 864.0;
     gEventTimer->unk164 = 0;
     gEventTimer->unk148 = 0.0;
-    eventTimerAdd(func_801AB8AC, 0x4501, 1);
+    eventTimerAdd(enterEventTimerMenu, 0x4501, 1);
     eventTimerAdd(beginEventTimerSlideVariant, 0x4080, 1);
     gEventTimer->unk152 = 0x122;
     eventTimerAdd(eventTimerStartEntrySlide, 0x4081, 1);

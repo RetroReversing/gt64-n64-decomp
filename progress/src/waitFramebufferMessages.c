@@ -11,10 +11,10 @@ typedef struct WaitNode {
 typedef struct OSMesgQueue OSMesgQueue;
 typedef void *OSMesg;
 
-extern OSMesgQueue D_800DB2FC;
+extern OSMesgQueue gFramebufferMesgQueue;
 
-void *func_8004BF30(void);
-void *func_8004BF70(void);
+void *osViGetNextFramebuffer(void);
+void *osViGetCurrentFramebuffer(void);
 void pushListNodeLocked(WaitNode *, OSMesgQueue *, s16);
 void removeListNodeLocked(WaitNode *);
 s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
@@ -26,14 +26,14 @@ void waitFramebufferMessages(void *framebuffer, void *notification) {
     OSMesg mesg = 0;
     WaitNode waitNode;
 
-    while (func_8004BF30() == framebuffer || func_8004BF70() == framebuffer) {
-        if (func_8004BF30() == framebuffer) {
-            pushListNodeLocked(&waitNode, &D_800DB2FC, 0);
-            osRecvMesg(&D_800DB2FC, &mesg, 1);
+    while (osViGetNextFramebuffer() == framebuffer || osViGetCurrentFramebuffer() == framebuffer) {
+        if (osViGetNextFramebuffer() == framebuffer) {
+            pushListNodeLocked(&waitNode, &gFramebufferMesgQueue, 0);
+            osRecvMesg(&gFramebufferMesgQueue, &mesg, 1);
             removeListNodeLocked(&waitNode);
         } else {
-            pushListNodeLocked(&waitNode, &D_800DB2FC, 0);
-            osRecvMesg(&D_800DB2FC, &mesg, 1);
+            pushListNodeLocked(&waitNode, &gFramebufferMesgQueue, 0);
+            osRecvMesg(&gFramebufferMesgQueue, &mesg, 1);
             removeListNodeLocked(&waitNode);
         }
         waitCount++;

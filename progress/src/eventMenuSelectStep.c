@@ -5,7 +5,7 @@ extern S1 *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
@@ -16,7 +16,7 @@ extern s16 gEventMenuSel[];
 extern s16 gEventTimerSetupIndex;
 extern u16 gEventPlayerRecordId[];
 extern void (*eventConfirmEntryCallback)(void);
-void func_801A2610(void *, s32);
+void stepEventMenuCursor(void *, s32);
 s32 pollEventMenuInput(s32);
 void initEventTimerSlideEntry(void);
 void eventTimerCountdownTick(void);
@@ -29,7 +29,7 @@ void eventMenuSelectStep(void) {
     s32 input;
 
     do {
-        func_801A2610(&gEventTimerSetupIndex, 0xD);
+        stepEventMenuCursor(&gEventTimerSetupIndex, 0xD);
     } while (gEventMenuSel[7] + 1 == gEventPlayerRecordId[0]);
     input = pollEventMenuInput(0);
     if (input > 0) {

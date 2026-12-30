@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
-extern u16 D_800DB244;
+extern u16 gEventPendingFlags;
 extern void *gNodeListHead;
 extern s32 hudOptionFlags;
 
@@ -34,7 +34,7 @@ typedef struct {
     subscriber = gNodeListHead;
     if (subscriber != NULL) {
         do {
-            if (!(D_800DB244 & hudOptionFlags & (((Rec_func_80007860_var_s0 *) subscriber)->mC) & 1)) {
+            if (!(gEventPendingFlags & hudOptionFlags & (((Rec_func_80007860_var_s0 *) subscriber)->mC) & 1)) {
                 osSendMesg((((Rec_func_80007860_var_s0 *) subscriber)->m8), msg, 0);
             }
             subscriber = (((Rec_func_80007860_var_s0 *) subscriber)->m0);

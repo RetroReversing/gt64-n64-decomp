@@ -37,9 +37,9 @@ extern u8 D_800C3070[];
 s32 osSendMesg(AmQ *, void *, s32);
 u32 osVirtualToPhysical(void *);
 s32 aiSetNextBuffer(void *, u32);
-u32 func_80050D60(void);
+u32 aiReadLength(void);
 AmCmd *alAudioFrame(AmCmd *, s32 *, s16 *, s32);
-AmQ *func_80007AB8(void);
+AmQ *getAudioTaskMsgQueue(void);
 void audioDmaReclaimBuffers(void);
 
 /* Renders one audio frame into the given buffer (sized to the DMA headroom), queues it as a ucode task for the audio thread, and flips the double-buffered command list. */
@@ -54,7 +54,7 @@ u32 queueAudioFrameTask(AmInfo *frameInfo, AmInfo *prevInfo) {
     outPhys = (s16 *) osVirtualToPhysical(frameInfo->data);
     if (prevInfo)
         aiSetNextBuffer(prevInfo->data, prevInfo->frameSamples << 2);
-    samplesLeft = func_80050D60() >> 2;
+    samplesLeft = aiReadLength() >> 2;
     frameInfo->frameSamples = (gAudioSamplesPerFrame - samplesLeft + 0x100) & ~0xF;
     if (frameInfo->frameSamples < D_8019E96C)
         frameInfo->frameSamples = D_8019E96C;
@@ -81,7 +81,7 @@ u32 queueAudioFrameTask(AmInfo *frameInfo, AmInfo *prevInfo) {
     task->t.output_buff_size = 0;
     task->t.yield_data_ptr = 0;
     task->t.yield_data_size = 0;
-    osSendMesg(func_80007AB8(), (void *) task, 1);
+    osSendMesg(getAudioTaskMsgQueue(), (void *) task, 1);
     D_800A8178 ^= 1;
     return 1;
 }

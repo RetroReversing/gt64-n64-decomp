@@ -25,13 +25,18 @@ typedef struct {
 } ObjArg0;
 
 typedef struct {
-    u32 b0 : 1;
-    u32 b1 : 1;
-    u32 b2 : 1;
-    u32 b3_6 : 4;
-    u32 idx : 11;
-    u32 b18_21 : 4;
-    u32 b22_31 : 10;
+    union {
+        struct {
+            u32 b0 : 1;
+            u32 b1 : 1;
+            u32 b2 : 1;
+            u32 b3_6 : 4;
+            u32 idx : 11;
+            u32 b18_21 : 4;
+            u32 b22_31 : 10;
+        };
+        u8 flags0;
+    };
     u32 unk04_pad;
     f32 unk08;
     f32 unk0C;
@@ -49,23 +54,24 @@ typedef struct {
     u8 pad00[8];
 } Entry8;
 
-s32 func_8003E610(s32, void *, void *);
+s32 probeTrackPoly(s32, void *, void *);
 extern Entry8 D_80094C80[];
 extern SubData *D_80094CBC[];
-extern s32 D_80094CE0;
+extern s16 gTrackProbeSlotEntry[16];
 extern u16 gRankLookupResult;
-extern void *D_801653B0;
+extern void *eventRecordTable;
 
 void func_8003F110(ObjArg0 *arg0, Item48 *arg1, s16 arg2, s16 arg3) {
     s32 i;
     s32 j;
     s32 offset;
     Item48 *item;
+    void *p;
 
     arg0->count = arg2;
     arg0->sub = D_80094CBC[gRankLookupResult];
     arg0->items = arg1;
-    D_801653B0 = &D_80094C80[gRankLookupResult - 1];
+    eventRecordTable = &D_80094C80[gRankLookupResult - 1];
     i = 0;
     if (arg2 > 0) {
         offset = 0;
@@ -75,26 +81,25 @@ void func_8003F110(ObjArg0 *arg0, Item48 *arg1, s16 arg2, s16 arg3) {
             item->b2 = 0;
             item->unk30 = item->unk20;
             item->unk40 = item->unk28;
-            j = 0;
-            if (arg0->sub->count > 0) {
-                for (; j < arg0->sub->count; j++) {
-                    if (func_8003E610(arg0->sub->unk04, &arg0->sub->items[j], (u8 *)arg1 + offset) == 0) {
+            p = (void *)(offset + (u32)arg1);
+            for (j = 0; j < arg0->sub->count; j++) {
+                    if (probeTrackPoly(arg0->sub->unk04, &arg0->sub->items[j], p) == 0) {
                         item->b0 = 0;
                         item->idx = j;
                         item->b22_31 = arg0->sub->items[j].f0;
-                        item->b18_21 = arg0->sub->items[j].f1; item->b3_6 = arg3;
+                        item->b18_21 = arg0->sub->items[j].f1;
+                        item->flags0 = ((arg3 << 1) & 0x1E) | (item->flags0 & ~0x1E);
                         item->unk08 = 0.0f;
                         item->unk0C = arg0->sub->items[j].unk0C;
                         item->unk10 = arg0->sub->items[j].unk10;
                         item->unk14 = arg0->sub->items[j].unk14;
-                        *(s16 *)((u8 *)&D_80094CE0 + (((u32)(*(s32 *)arg1 * 8) >> 28) * 2)) = arg0->sub->items[j].f3;
-                        break;
+                        gTrackProbeSlotEntry[arg1->b3_6] = arg0->sub->items[j].f3;
+                        goto next_i;
                     }
                 }
-            }
-            i++;
+        next_i:
             offset += 0x48;
             item++;
-        } while (i != arg2);
+        } while (++i != arg2);
     }
 }

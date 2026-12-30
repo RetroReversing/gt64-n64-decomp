@@ -9,22 +9,22 @@ void D_8000172C(void);
 extern s16 gFadeMode;
 extern s16 D_801CB11A;
 void drawEventMenu(void);
-void func_801B0920(void);
-void func_801B09FC(void);
-void func_801B0A4C(void);
+void armEventTimerCountdownRange(void);
+void beginEventTimerTeardown(void);
+void armEventTimerFree(void);
 
 /* Draws the event menu each frame; when the fade reaches -4, switches to the next menu state selected by D_801CB11A (0, 1 or 2). */ void tickEventMenuFadeOut(void) {
     drawEventMenu();
     if (gFadeMode == -4) {
         switch (D_801CB11A) {
         case 0:
-            gEventTimer->unk0 = func_801B0920;
+            gEventTimer->unk0 = armEventTimerCountdownRange;
             break;
         case 1:
-            gEventTimer->unk0 = func_801B09FC;
+            gEventTimer->unk0 = beginEventTimerTeardown;
             break;
         case 2:
-            gEventTimer->unk0 = func_801B0A4C;
+            gEventTimer->unk0 = armEventTimerFree;
             break;
         }
     }

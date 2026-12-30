@@ -17,7 +17,7 @@ M2C_UNK resetSfxState();                            /* extern */
 M2C_UNK resetEventTimerSlots();                            /* extern */
 extern u8 eventTimerPhase;
 extern M2C_UNK **gEventTimer;
-extern s8 D_800E8837;
+extern s8 eventTimerActive;
 extern M2C_UNK eventTimerWaitForSlots;
 extern M2C_UNK initEventTimerSelectHandlers;
 extern M2C_UNK resetEventTimerRun;
@@ -35,7 +35,7 @@ void eventTimerAdvancePhase(void) {
         return;
     }
     if (phase != 0) {
-        D_800E8837 = 0;
+        eventTimerActive = 0;
         stopEventMusic();
         resetEventTimerSlots();
         resetSfxState();

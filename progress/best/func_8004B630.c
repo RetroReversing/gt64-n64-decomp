@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800561B0(void); /* matched callee */
+s32 getViNextContext(void); /* matched callee */
 M2C_UNK __osTimerInterrupt();                       /* extern */
 u32 func_80052B40();                                /* extern */
 M2C_UNK osViSwapContext();                            /* extern */
@@ -44,7 +44,7 @@ void func_8004B630(void *arg0) {
 
     sp2C = NULL;
     sp24[1] = 0;
-    sp34 = func_800561B0();
+    sp34 = getViNextContext();
 
     temp_t7 = M2C_FIELD(sp34, u16 *, 2);
     D_801A0FE0 = temp_t7;
@@ -62,7 +62,7 @@ loop_3:
         temp_t3 = D_801A0FE0 - 1;
         D_801A0FE0 = temp_t3;
         if (!(temp_t3 & 0xFFFF)) {
-            sp34 = func_800561B0();
+            sp34 = getViNextContext();
 
         sp24[0] = func_80052B40();
 

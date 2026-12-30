@@ -8,7 +8,7 @@ typedef struct {
     u8 data[8];
 } __OSContEepromFormat;
 extern u32 __osEepPifRam[];
-extern s32 D_801A132C;
+extern s32 gEepromReadPhase;
 
 /* Fills the PIF command buffer with an EEPROM read request for the given block address:
    clears the buffer, writes the request header, zeroes the data field, and ends the list with 0xFE. */
@@ -21,7 +21,7 @@ extern s32 D_801A132C;
     for (index = 0; index < 16; index++) {
         __osEepPifRam[index] = 0xFF;
     }
-    D_801A132C = 1;
+    gEepromReadPhase = 1;
     readCmd.txsize = 2;
     readCmd.rxsize = 8;
     readCmd.cmd = 4;

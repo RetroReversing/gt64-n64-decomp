@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(e,t,o) (*(t)((s8 *)(e) + (o)))
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_801A2610(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK stepEventMenuCursor(M2C_UNK, M2C_UNK);            /* extern */
 s32 pollEventMenuInput(M2C_UNK);                         /* extern */
 
 extern short gEventPlayerRecordId;
 /* Runs the event start prompt: a positive menu input starts the event timer and moves to the choice menu, a negative one returns to the previous menu. */ void updateEventStartPrompt(void) {
     s32 menuInput;
 
-    func_801A2610(gEventTimerSetupIndex, 13);
+    stepEventMenuCursor(gEventTimerSetupIndex, 13);
     menuInput = pollEventMenuInput(0);
     if (menuInput > 0) {
 

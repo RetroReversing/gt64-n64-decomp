@@ -1,5 +1,5 @@
 extern u8 *gEventTimer;
-extern u8 *D_8015FD58;
+extern u8 *gEventTimerSharedTrack;
 extern s32 eventTimerTarget;
 extern u16 gLeaderSlot;
 extern void func_8001EB28(void);
@@ -12,7 +12,7 @@ void beginEventTimerTrackTracking(void) {
     u8 *track;
 
     eventTimerTarget = *(s32 *)(gEventTimer + 0xC);
-    track = D_8015FD58;
+    track = gEventTimerSharedTrack;
     *(u8 **)(gEventTimer + 0x120) = track;
 
     updateTargetByKind(track);

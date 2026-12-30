@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(e,t,o) (*(t)((s8 *)(e) + (o)))
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_801A263C(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK stepMenuCursorPad1(M2C_UNK, M2C_UNK);            /* extern */
 s32 pollEventMenuInput(M2C_UNK);                         /* extern */
 
 extern short D_8015FDAE;
@@ -21,7 +21,7 @@ extern char gEventTimerDescTable[];
 /* Polls the event menu for input. A positive result latches the selection and moves the timer to its confirm callback; a negative result opens the description sprite menu. */ void eventMenuHandleInput(void) {
     s32 temp_v0;
 
-    func_801A263C(D_80162CE6, 1);
+    stepMenuCursorPad1(D_80162CE6, 1);
     temp_v0 = pollEventMenuInput(1);
     if (temp_v0 > 0) {
 

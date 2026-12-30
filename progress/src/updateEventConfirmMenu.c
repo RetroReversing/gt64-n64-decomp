@@ -21,7 +21,7 @@ extern s16 eventConfirmSelection;
 extern MenuGraphics D_801C0528;
 extern MenuState *gEventTimer;
 
-void func_801A2610(s32, u8);
+void stepEventMenuCursor(s32, u8);
 s32 pollEventMenuInput(s32);
 MenuTask *eventTimerAdd(void (*)(void), s32, s32);
 void startEventSpritePhase2(void);
@@ -34,7 +34,7 @@ void tickEventCameraOffsets(void);
 void updateEventConfirmMenu(void) {
     s32 result;
 
-    func_801A2610((s32)&eventConfirmSelection, 0xD);
+    stepEventMenuCursor((s32)&eventConfirmSelection, 0xD);
     gEventTimer->selection = eventConfirmSelection + 1;
     result = pollEventMenuInput(0);
     if (result > 0) {

@@ -61,7 +61,7 @@ extern s16 gBestLapSlot;
 extern s16 gBestLapOwner;
 extern u32 gBestLapTime;
 extern s16 gLeaderLap;
-extern void func_800227E4(void);
+extern void armEventTimerLabelUpdate(void);
 extern void lapSignUpdate(void);
 
 /* Per-tick lap handling for the event timer: updates the lap split, best lap and
@@ -95,7 +95,7 @@ s32 eventTimerLapTick(void) {
             } else {
                 eventTimerAdd(lapSignUpdate, 0x1802, 1);
             }
-            eventTimerAdd(func_800227E4, 0x1801, 1);
+            eventTimerAdd(armEventTimerLabelUpdate, 0x1801, 1);
             carTimes[gEventTimer->racerNum - 1] =
                 (u32)(gEventTimer->raceTime / 10) & 0xFFFFFFU;
             carTimes[gEventTimer->racerNum - 1] |=

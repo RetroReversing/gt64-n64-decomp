@@ -21,7 +21,7 @@ M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern M2C_UNK D_8008E830;
 extern u8 *gEventTimer;
 extern void *eventTimerTarget;
-extern M2C_UNK D_8015FDF8;
+extern M2C_UNK gEventTimerResultText;
 extern M2C_UNK gEventTimerTexts;
 extern M2C_UNK eventTimerSelectMode;
 extern M2C_UNK setupConPaneEventTimer;
@@ -49,7 +49,7 @@ extern M2C_UNK initEventBackground;
     M2C_FIELD(gEventTimer, s16 *, 0x150) = -1;
     M2C_FIELD(gEventTimer, s16 *, 0x152) = (s16) (M2C_FIELD(gEventTimer, s16 *, 0x150) + 1);
     M2C_FIELD(gEventTimer, s16 *, 0x154) = -1;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0x148) = &D_8015FDF8;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0x148) = &gEventTimerResultText;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0x14C) = &gEventTimerTexts;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerSelectMode;
 }

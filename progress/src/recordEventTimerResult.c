@@ -4,7 +4,7 @@ typedef struct {
 
 extern u8 *gEventTimer;
 extern u8 *eventTimerTarget;
-extern s16 D_801653C0;
+extern s16 gEventTimerUseChildIndex;
 extern void eventTimerFree(void);
 
 void eventTimerUpdateSprite(s32);
@@ -22,7 +22,7 @@ void recordEventTimerResult(void) {
         targetBlock[0x6D] = targetBlock[0x6D] - 1;
         *(void (**)(void))gEventTimer = eventTimerFree;
     }
-    if (D_801653C0 != 0) {
+    if (gEventTimerUseChildIndex != 0) {
         eventTimerUpdateSprite(0);
         recordEventTimerEntry(((u16)~*(u16 *)(eventTimerTarget + 0x22)) & 3);
         return;

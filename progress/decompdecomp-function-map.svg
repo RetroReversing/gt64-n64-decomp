@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="430" viewBox="0 0 840 430" role="img" aria-labelledby="title desc">
-<title id="title">1,761 / 1,837 functions matched (95.9%)</title>
+<title id="title">1,787 / 1,837 functions matched (97.3%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="430" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">1,761 / 1,837 functions matched (95.9%)</text>
+<text x="20" y="59" font-size="16">1,787 / 1,837 functions matched (97.3%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="766.903" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="778.225" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 1,761</text>
+<text x="36" y="118" font-size="13">Matched: 1,787</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 76</text>
+<text x="236" y="118" font-size="13">Attempt: 50</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -35,7 +35,7 @@
 <g><title>debugTcbViewTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80001110: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerNoopUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerList: {&#x27;matched&#x27;: 1}</title>
@@ -56,13 +56,13 @@
 <g><title>addEventTimerRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>setEventTimerState: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTimerCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerHoldTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80001900: {&#x27;matched&#x27;: 1}</title>
+<g><title>postRomDmaMessage: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>romDmaLoop: {&#x27;matched&#x27;: 1}</title>
@@ -92,7 +92,7 @@
 <g><title>func_8000239C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="260.000" y="160" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8000244C: {&#x27;matched&#x27;: 1}</title>
+<g><title>scanTrackNodeLists: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initServiceMesgQueues: {&#x27;matched&#x27;: 1}</title>
@@ -101,7 +101,7 @@
 <g><title>sumActiveSlotIds: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000261C: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopEventTimerHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetEventState: {&#x27;matched&#x27;: 1}</title>
@@ -116,58 +116,58 @@
 <g><title>waitEventTimerSlideDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002954: {&#x27;matched&#x27;: 1}</title>
+<g><title>postEventTimerSlideMsg: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800029A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerPickNextIfIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800029C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerPickNext: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800029F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>postEventTimerPickNext: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerPickNextState: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002B5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerSlideStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002BA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>switchEventTimerOnSlideStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002BFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerSlideBack: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002C30: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueEventTimerModeCommand: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setEventTimerHandlerForMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002D04: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerSlide: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerSlideDispatch: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002DB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueEventTimerSlideMessage: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002E0C: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerSlideWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002E40: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkEventTimerSlideReady: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002E74: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventSlideWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002EBC: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerSlideWaitTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80002EE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>requestEventTimerNextState: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>chooseEventTimerNextState: {&#x27;matched&#x27;: 1}</title>
@@ -176,46 +176,46 @@
 <g><title>setEventTimerNextUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003054: {&#x27;matched&#x27;: 1}</title>
+<g><title>chooseEventTimerSlideCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800030A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerEnter: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800030F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTimerCallbackAtSlideStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000311C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTimerStateToInitRound: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003134: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerBootNoop: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventRound: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003388: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEventTimerSlideInStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800033D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyPendingEventTimerSelect: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003400: {&#x27;matched&#x27;: 1}</title>
+<g><title>selectEventTimerCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003458: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueEventTimerInitLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800034A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>selectEventTimerHoldState: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800034F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerAwaitSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerAwaitSlotsClear: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000360C: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerReset: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEventTimerHold: {&#x27;matched&#x27;: 1}</title>
@@ -233,28 +233,28 @@
 <g><title>beginEventTimerHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003878: {&#x27;matched&#x27;: 1}</title>
+<g><title>stopEventTimerForHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800038D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>rearmEventTimerHoldCallbacks: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerLoad: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800039CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerSlideWatch: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEventTimerSlide: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003AAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>addEventTimerSlideEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerAssets: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80003B74: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerSlideChange: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>onEventTimerSlideChanged: {&#x27;matched&#x27;: 1}</title>
@@ -272,46 +272,46 @@
 <g><title>randomizeEventPalette: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004068: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerBoot: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerBoot: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004124: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerSlideAfterHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerSlide: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004240: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerSetupStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004294: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventStageOnSlideStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004408: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTimerLoadStageIfIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadEventStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800045E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerForStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004638: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventSlideScan: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004678: {&#x27;matched&#x27;: 1}</title>
+<g><title>runEventSlideScan: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerWaitForSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800047AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerAdvance: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>finishEventTimerSlide: {&#x27;matched&#x27;: 1}</title>
@@ -320,7 +320,7 @@
 <g><title>resetEventTimerSystem: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800048FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerLoadHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerAdvancePhase: {&#x27;matched&#x27;: 1}</title>
@@ -344,28 +344,28 @@
 <g><title>startEventTimerSegmentLoad: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004D14: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventSlideState: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>finishEventSlideStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004DF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>prepareEventTimerForStageLoad: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004E38: {&#x27;matched&#x27;: 1}</title>
+<g><title>holdEventTimerForStageLoad: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004E88: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerRunState: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004EE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80004F88: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerHoldStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadEventTimerStage: {&#x27;matched&#x27;: 1}</title>
@@ -377,7 +377,7 @@
 <g><title>finishEventTimerRecords: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800052F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueEventRoundStartIfSlideIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEventRoundTimer: {&#x27;matched&#x27;: 1}</title>
@@ -389,16 +389,16 @@
 <g><title>selectEventRoundNextState: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800055DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>requestEventTimerRoundReset: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80005634: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerQueueSegmentReloadWhenIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadEventSegmentAndReset: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800056C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventDelayAfterFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>advanceEventTimerAfterSlide: {&#x27;matched&#x27;: 1}</title>
@@ -407,7 +407,7 @@
 <g><title>loadEventTimerTrack: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800058D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueEventTimerBegin: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerSlideOutDone: {&#x27;matched&#x27;: 1}</title>
@@ -416,19 +416,19 @@
 <g><title>loadEventTimerSegment: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800059EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerRangeReset: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80005A34: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerSlideRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80005A84: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerHoldWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>enterEventTimerHoldState: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80005B38: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerResetHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>dispatchAudioCommand: {&#x27;matched&#x27;: 1}</title>
@@ -461,34 +461,34 @@
 <g><title>writeEepromRevMarker: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006818: {&#x27;matched&#x27;: 1}</title>
+<g><title>getControllerPakFreeBlocks: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scanControllerPak: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006934: {&#x27;matched&#x27;: 1}</title>
+<g><title>deleteControllerPakFile: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>controllerPakCheckFile: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006A34: {&#x27;matched&#x27;: 1}</title>
+<g><title>allocateControllerPakFile: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006A88: {&#x27;matched&#x27;: 1}</title>
+<g><title>runControllerPakFileRequest: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>writeControllerPakFile: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>aitable_free: {&#x27;matched&#x27;: 1}</title>
+<g><title>reloadControllerPakHeader: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006B5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRumblePakFromCommand: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006BA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEventTimerSpriteAndDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerEnterTextLabel: {&#x27;matched&#x27;: 1}</title>
@@ -497,10 +497,10 @@
 <g><title>startEventTimerEnterFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006C84: {&#x27;matched&#x27;: 1}</title>
+<g><title>postEventTimerCommand: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80006CE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerWaitState: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerDrawResultList: {&#x27;matched&#x27;: 1}</title>
@@ -515,13 +515,13 @@
 <g><title>updateEventResultDisplay: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800073C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventResultWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80007400: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerRangeWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80007438: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerFreeMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initSystemThreads: {&#x27;matched&#x27;: 1}</title>
@@ -533,7 +533,7 @@
 <g><title>broadcastEventMessage: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800078F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>sendMessageToNodeList: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pushListNodeLocked: {&#x27;matched&#x27;: 1}</title>
@@ -542,13 +542,13 @@
 <g><title>removeListNodeLocked: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80007A3C: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventHoldFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80007A8C: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerHoldDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80007AB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>getAudioTaskMsgQueue: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80007AC4: {&#x27;attempt&#x27;: 1}</title>
@@ -575,7 +575,7 @@
 <g><title>initInputSystem: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800086E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>startGfxThread: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>submitGfxTask: {&#x27;matched&#x27;: 1}</title>
@@ -584,19 +584,19 @@
 <g><title>initGfxTaskDefaults: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80008858: {&#x27;attempt&#x27;: 1}</title>
+<g><title>gfxThreadEntry: {&#x27;attempt&#x27;: 1}</title>
 <rect x="310.000" y="180" width="8.000" height="8" fill="#bf8700"/>
 </g>
 <g><title>resetEventTimerBank: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80008FBC: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetGfxSegDescs: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>registerGfxSeg: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000903C: {&#x27;matched&#x27;: 1}</title>
+<g><title>freeGfxSegByKey: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>emitEventTimerGfxSetup: {&#x27;matched&#x27;: 1}</title>
@@ -644,7 +644,7 @@
 <g><title>buildCameraOutput: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000BB68: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>recordEventTimerEntry: {&#x27;matched&#x27;: 1}</title>
@@ -671,7 +671,7 @@
 <g><title>atan2Degrees: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000C458: {&#x27;matched&#x27;: 1}</title>
+<g><title>absDouble: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>debugDumpTaskList: {&#x27;matched&#x27;: 1}</title>
@@ -713,7 +713,7 @@
 <g><title>drawScreenFadeOverlay: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000D550: {&#x27;matched&#x27;: 1}</title>
+<g><title>startFadeTransition: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginScreenFadeChunk: {&#x27;matched&#x27;: 1}</title>
@@ -755,11 +755,11 @@
 <g><title>dispatchEventTimerWrap: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000ECC4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000ECC4: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EF54: {&#x27;attempt&#x27;: 1}</title>
-<rect x="90.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000EF54: {&#x27;matched&#x27;: 1}</title>
+<rect x="90.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerTrackOffset: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -773,13 +773,13 @@
 <g><title>wrapEventTimerFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F420: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerLeader: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerLoadStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F4C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitEventTimerLoadStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEventTimerResetStep: {&#x27;matched&#x27;: 1}</title>
@@ -794,10 +794,10 @@
 <g><title>beginEventTimerRanges: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F62C: {&#x27;matched&#x27;: 1}</title>
+<g><title>resumeEventTimerTitleSetup: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F664: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerTitleSetup: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerLabelSlide: {&#x27;matched&#x27;: 1}</title>
@@ -806,10 +806,10 @@
 <g><title>eventTimerLabelSlideTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F7C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerLabelLoad: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F804: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerAlphaFadeIn: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickEventTimerAlphaFadeIn: {&#x27;matched&#x27;: 1}</title>
@@ -821,7 +821,7 @@
 <g><title>finishEventTimerCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000F97C: {&#x27;matched&#x27;: 1}</title>
+<g><title>countdownEventTimerSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickEventTimerCountdownStep: {&#x27;matched&#x27;: 1}</title>
@@ -830,16 +830,16 @@
 <g><title>resetEventTimers: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FBC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FBD8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTimerCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FC14: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEventTimerCountdownStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FC64: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerCountdownStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetEventTimerDefaults: {&#x27;matched&#x27;: 1}</title>
@@ -851,13 +851,13 @@
 <g><title>beginEventTimerLongCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FE1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerLongCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FE68: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerCountdownHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FEB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerCountdownStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetEventTimerCountdown: {&#x27;matched&#x27;: 1}</title>
@@ -866,16 +866,16 @@
 <g><title>initEventTimerCameraState: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FFD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerReplay: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001008C: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterReplayIdleState: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800100C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>nopEventTimerCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerTitle: {&#x27;matched&#x27;: 1}</title>
@@ -887,7 +887,7 @@
 <g><title>tickEventTimerLabelDelay: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001028C: {&#x27;matched&#x27;: 1}</title>
+<g><title>refreshEventTimerSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerSetupTitle: {&#x27;matched&#x27;: 1}</title>
@@ -899,13 +899,13 @@
 <g><title>updateEventTimerHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010488: {&#x27;matched&#x27;: 1}</title>
+<g><title>refreshEventTimerHoldSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupOpTitleEventTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010574: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerShowSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>blinkEventTimerLabel: {&#x27;matched&#x27;: 1}</title>
@@ -917,10 +917,10 @@
 <g><title>eventTimerWaitForFadeStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010790: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800107C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventCountdownComplete: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventCountdown: {&#x27;matched&#x27;: 1}</title>
@@ -929,10 +929,10 @@
 <g><title>stepEventTimerFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800109A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopUpdateCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800109B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerNoopDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stepEventTimerFade: {&#x27;matched&#x27;: 1}</title>
@@ -974,10 +974,10 @@
 <g><title>initEventTimerLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010FC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>endEventTimerDelay: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010FF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerDrain: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickEventTimerDrainCountdown: {&#x27;matched&#x27;: 1}</title>
@@ -992,13 +992,13 @@
 <g><title>queueEventTimerLabelDraws: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800111F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerDefaultLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001124C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerTitleLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800112A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerLabelSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerSetupRankEntry: {&#x27;matched&#x27;: 1}</title>
@@ -1010,7 +1010,7 @@
 <g><title>eventTimerCountdownToFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001160C: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerFadeCheckStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80011658: {&#x27;aside&#x27;: 1}</title>
@@ -1037,19 +1037,19 @@
 <g><title>eventTimerTransitionUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800120A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012100: {&#x27;attempt&#x27;: 1}</title>
-<rect x="230.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>setupEventTimerForType: {&#x27;matched&#x27;: 1}</title>
+<rect x="230.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012A40: {&#x27;matched&#x27;: 1}</title>
+<g><title>maybeStartEventTimerFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerTickFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012B24: {&#x27;matched&#x27;: 1}</title>
+<g><title>switchEventTimerAfterFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80012B54: {&#x27;aside&#x27;: 1}</title>
@@ -1061,10 +1061,10 @@
 <g><title>eventTimerClearInputAndFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012D84: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitEventTimerFadeEnd: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012DC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerSlideRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupMachineEventTimer: {&#x27;matched&#x27;: 1}</title>
@@ -1130,7 +1130,7 @@
 <g><title>drawLapTimeRows: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80014E68: {&#x27;matched&#x27;: 1}</title>
+<g><title>copyEventRecordTimesToSplits: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>recordEventRaceTime: {&#x27;matched&#x27;: 1}</title>
@@ -1172,7 +1172,7 @@
 <g><title>updateFinishCamera: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80016114: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerFadeIn: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>fadeEventTimerIn: {&#x27;matched&#x27;: 1}</title>
@@ -1187,7 +1187,7 @@
 <g><title>tickEventCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80016504: {&#x27;matched&#x27;: 1}</title>
+<g><title>finishEventTimerFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerCheckpointHit: {&#x27;attempt&#x27;: 1}</title>
@@ -1202,7 +1202,7 @@
 <g><title>initEventTimerDefaults: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80016C64: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopCallbackStub: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerOrbitCamera: {&#x27;matched&#x27;: 1}</title>
@@ -1244,31 +1244,31 @@
 <g><title>updateRaceFinishFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80018400: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerIdleState: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80018408: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerRound: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerRoundStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800185C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerCountdownSetup: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>countdownToEventTimerLayout: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80018684: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkEventTimerCompleted: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerProgress: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800188D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawEventTimerFinish: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80018904: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerRunning: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerRunning: {&#x27;matched&#x27;: 1}</title>
@@ -1277,13 +1277,13 @@
 <g><title>updateEventResultScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80018B90: {&#x27;matched&#x27;: 1}</title>
+<g><title>showEventFinishBanner: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerCountdownDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80018C38: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerLabelMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerLabelTick: {&#x27;matched&#x27;: 1}</title>
@@ -1298,13 +1298,13 @@
 <g><title>drawEventTimerLapHeader: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80019014: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerWaitUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetEventTimerControllerRow: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001909C: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerProgress: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerProgressStep: {&#x27;matched&#x27;: 1}</title>
@@ -1340,7 +1340,7 @@
 <g><title>updateEventTimerFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80019EB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerNoopCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawEventMenuRows: {&#x27;matched&#x27;: 1}</title>
@@ -1352,25 +1352,25 @@
 <g><title>selectEventTimerCameraMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001A110: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerEndFrameDelay: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerDelay: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001A1E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerView: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerLapCheck: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001A3C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerCompleted: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001A408: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawRaceFinishScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001A438: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerClockState: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickEventTimerClock: {&#x27;matched&#x27;: 1}</title>
@@ -1388,13 +1388,13 @@
 <g><title>selectEventTimerState: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001AEB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerCameraUpdateState: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001AED8: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventCamera: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001AEF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerRacerRumble: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerTarget: {&#x27;matched&#x27;: 1}</title>
@@ -1403,7 +1403,7 @@
 <g><title>hudTickRaceStatus: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001B3D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerRaceCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickEventTimerRaceCountdown: {&#x27;matched&#x27;: 1}</title>
@@ -1415,7 +1415,7 @@
 <g><title>eventTimerRaceTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001B668: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepEventTimerRumble: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerUpdateRaceState: {&#x27;matched&#x27;: 1}</title>
@@ -1439,10 +1439,10 @@
 <g><title>updateRaceTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001C01C: {&#x27;matched&#x27;: 1}</title>
+<g><title>latchEventTimerValueAndSelect: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001C048: {&#x27;matched&#x27;: 1}</title>
+<g><title>startRaceLapUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateRaceLapState: {&#x27;matched&#x27;: 1}</title>
@@ -1451,8 +1451,8 @@
 <g><title>drawEventStatusHud: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001C4A4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="800.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateEventTimerFollowCamera: {&#x27;matched&#x27;: 1}</title>
+<rect x="800.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>enterEventTimerWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -1460,16 +1460,16 @@
 <g><title>updateEventTimerWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001C810: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerCamera: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerUpdateLap: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001CA20: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncEventTimerCameraConfig: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001CA6C: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventLapRumble: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventLapProgress: {&#x27;matched&#x27;: 1}</title>
@@ -1487,13 +1487,13 @@
 <g><title>tickEventTimerLapProgress: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001CFC8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="120.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateEventTimerLapProgress: {&#x27;matched&#x27;: 1}</title>
+<rect x="120.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerTargetRace: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001D4E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadEventTimerTargetState: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001D544: {&#x27;attempt&#x27;: 1}</title>
@@ -1508,7 +1508,7 @@
 <g><title>eventTimerIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001D8B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEventTargetTracking: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTargetLap: {&#x27;matched&#x27;: 1}</title>
@@ -1544,7 +1544,7 @@
 <g><title>func_8001EB28: {&#x27;attempt&#x27;: 1}</title>
 <rect x="300.000" y="220" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8001F4BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>bindEventTimerTargetTrack: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerFixedCamera: {&#x27;matched&#x27;: 1}</title>
@@ -1568,7 +1568,7 @@
 <g><title>startEventTimerLabelPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001FF64: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTimerFadeOutStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>fadeOutEventTimer: {&#x27;matched&#x27;: 1}</title>
@@ -1577,13 +1577,13 @@
 <g><title>setupEventTimerTargetSeeded: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80020078: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepEventTimerAlpha: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800200C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerFadeDelay: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80020104: {&#x27;matched&#x27;: 1}</title>
+<g><title>countDownEventTimerDelay: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>findNearestTrackNode: {&#x27;matched&#x27;: 1}</title>
@@ -1592,7 +1592,7 @@
 <g><title>trackStepToNearest: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80020674: {&#x27;matched&#x27;: 1}</title>
+<g><title>findNearestTrackNodeForPoint: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>findNearestTrackPoint: {&#x27;matched&#x27;: 1}</title>
@@ -1601,7 +1601,7 @@
 <g><title>setupConPaneEventTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80020808: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateConPaneEventTimerSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initRevMeterTimer: {&#x27;matched&#x27;: 1}</title>
@@ -1655,7 +1655,7 @@
 <g><title>drawEventTimerCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80021C94: {&#x27;matched&#x27;: 1}</title>
+<g><title>formatEventTimerBestSplit: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>refreshEventTimerBestSplit: {&#x27;matched&#x27;: 1}</title>
@@ -1670,7 +1670,7 @@
 <g><title>setupEnemyMarkTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80022098: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepAndQueueEventTimerSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerMapMark: {&#x27;matched&#x27;: 1}</title>
@@ -1685,7 +1685,7 @@
 <g><title>stepEventTimerFadeIn: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002243C: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepEventTimerSpriteAndDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEventTimerFadeIn: {&#x27;matched&#x27;: 1}</title>
@@ -1709,14 +1709,14 @@
 <g><title>drawEventTimerLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800227E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerLabelUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerLabelUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800229D4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800229D4: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickEventTimerIntro: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -1736,7 +1736,7 @@
 <g><title>updateSplitTimerDisplay: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80023334: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEventTimerTickState: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickEventTimerLabel: {&#x27;matched&#x27;: 1}</title>
@@ -1766,10 +1766,10 @@
 <g><title>eventTimerLoadFinishTime: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80023BA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>countDownEventTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80023BFC: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventRecordCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerTickLabel: {&#x27;matched&#x27;: 1}</title>
@@ -1787,10 +1787,10 @@
 <g><title>updateNaviSignTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800244E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerLabelHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80024544: {&#x27;matched&#x27;: 1}</title>
+<g><title>refreshEventTimerLabelSprite: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setEventTimerRowRect: {&#x27;matched&#x27;: 1}</title>
@@ -1817,7 +1817,7 @@
 <g><title>updateEventChoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80025240: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerExitOnFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setEventTimerExitPhase: {&#x27;matched&#x27;: 1}</title>
@@ -1856,7 +1856,7 @@
 <g><title>eventTimerSelectTrack: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80025EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>nextEventTrackIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>classifyNearbyCar: {&#x27;matched&#x27;: 1}</title>
@@ -1877,11 +1877,11 @@
 <g><title>updateEventTimerSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800276E4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="620.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>steerEventTimerCarToWaypoint: {&#x27;matched&#x27;: 1}</title>
+<rect x="620.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80027DE0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="630.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80027DE0: {&#x27;matched&#x27;: 1}</title>
+<rect x="630.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerMotion: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -1901,7 +1901,7 @@
 <g><title>setupEventTimerPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80028A2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerPathFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerActor: {&#x27;matched&#x27;: 1}</title>
@@ -1937,8 +1937,8 @@
 <g><title>eventTrackObjectAdvance: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80029C84: {&#x27;attempt&#x27;: 1}</title>
-<rect x="20.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateEventPathRacer: {&#x27;matched&#x27;: 1}</title>
+<rect x="20.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="240" width="8.000" height="8" fill="#238636"/>
@@ -1979,7 +1979,7 @@
 <g><title>eventTimerPathEntryTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002A9B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitPathEntryStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stepEventTimerPathEntry: {&#x27;matched&#x27;: 1}</title>
@@ -2048,10 +2048,10 @@
 <g><title>eventTimerBeepTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002C428: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerRandomGap: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002C454: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerBeginRandomGap: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>fuelTimerStart: {&#x27;matched&#x27;: 1}</title>
@@ -2063,14 +2063,14 @@
 <g><title>func_8002C7B4: {&#x27;attempt&#x27;: 1}</title>
 <rect x="430.000" y="240" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8002C930: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerSelection: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002C964: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEventTimerSelectionUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002C998: {&#x27;attempt&#x27;: 1}</title>
-<rect x="460.000" y="240" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initTimerPathEntry: {&#x27;matched&#x27;: 1}</title>
+<rect x="460.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerInitCar: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="240" width="8.000" height="8" fill="#238636"/>
@@ -2081,25 +2081,25 @@
 <g><title>initRivalPathTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002CEC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerCarSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002CF18: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerPathMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002CF6C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initFourthEventTimerCar: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002CFC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEventTimerPathState: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002D014: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerEnemyCar: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002D068: {&#x27;matched&#x27;: 1}</title>
+<g><title>selectEventTimerPathCar7: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002D0BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerLastRacer: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initDemoCarTimer: {&#x27;matched&#x27;: 1}</title>
@@ -2114,7 +2114,7 @@
 <g><title>startDemoCarPath: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002D7B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueEventTimerPathUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clampPlayerSpeedsAndBoost: {&#x27;matched&#x27;: 1}</title>
@@ -2123,10 +2123,10 @@
 <g><title>updatePlayerBoostMeter: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002DAB0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePlayerBoost: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002DAD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>calcTargetSpeed: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateBoostState: {&#x27;matched&#x27;: 1}</title>
@@ -2141,7 +2141,7 @@
 <g><title>scaleOverDivisor: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002DF68: {&#x27;matched&#x27;: 1}</title>
+<g><title>headingDeltaWithOffset: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>moveEventTimerAlongArc: {&#x27;matched&#x27;: 1}</title>
@@ -2162,7 +2162,7 @@
 <g><title>func_8002E574: {&#x27;attempt&#x27;: 1}</title>
 <rect x="760.000" y="240" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8002F814: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="240" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateScaledOutputs: {&#x27;matched&#x27;: 1}</title>
@@ -2186,7 +2186,7 @@
 <g><title>stepMotionValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002FE10: {&#x27;matched&#x27;: 1}</title>
+<g><title>storeMotionSpeed: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>computeSteeringRatio: {&#x27;matched&#x27;: 1}</title>
@@ -2213,13 +2213,13 @@
 <g><title>sqrtSquaredDifference: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800301C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>multiplyDouble: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>blendWeight: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003028C: {&#x27;matched&#x27;: 1}</title>
+<g><title>mulThenDivideF64: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateBlendedOutput: {&#x27;matched&#x27;: 1}</title>
@@ -2270,7 +2270,7 @@
 <g><title>sqrtDouble: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80031B48: {&#x27;matched&#x27;: 1}</title>
+<g><title>seedGameRandom: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>gameRandom: {&#x27;matched&#x27;: 1}</title>
@@ -2291,13 +2291,13 @@
 <g><title>updateEventActorRemaining: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80032178: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventActorRaceStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setEventActorSpeed: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003230C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTimerBounds: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>applyEventActorJitter: {&#x27;matched&#x27;: 1}</title>
@@ -2321,16 +2321,16 @@
 <g><title>updateEventTimers: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80032E7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setRankSlotFromLookup: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>updateTrackProgress: {&#x27;attempt&#x27;: 1}</title>
-<rect x="510.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateTrackProgress: {&#x27;matched&#x27;: 1}</title>
+<rect x="510.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>readPadIntoInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80033484: {&#x27;matched&#x27;: 1}</title>
+<g><title>storePadButtonsFromSnapshot: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sineOffsetForGap: {&#x27;matched&#x27;: 1}</title>
@@ -2384,7 +2384,7 @@
 <g><title>updateTargetByKind: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80034B68: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerNoopTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>steerHeadingToward: {&#x27;matched&#x27;: 1}</title>
@@ -2432,10 +2432,10 @@
 <g><title>initEventRecordStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800363B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceEventAngle: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800363FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerIdentityF32: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerPose: {&#x27;matched&#x27;: 1}</title>
@@ -2468,13 +2468,13 @@
 <g><title>lookupCurveValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80036CA4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="190.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>calcMotionChannelDelta: {&#x27;matched&#x27;: 1}</title>
+<rect x="190.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>scaleByCosDegrees: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037068: {&#x27;matched&#x27;: 1}</title>
+<g><title>multiplyThreeFloats: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>lookupSignedCurve: {&#x27;matched&#x27;: 1}</title>
@@ -2483,7 +2483,7 @@
 <g><title>sinDegreesScaled: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800371D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>sumFourDoubles: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>calcDampedDeltaRatio: {&#x27;matched&#x27;: 1}</title>
@@ -2498,7 +2498,7 @@
 <g><title>calcDampedDeltaUnitSpeed: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800373E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>scaleByTuningQuarter: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>calcMotionSpeed: {&#x27;matched&#x27;: 1}</title>
@@ -2507,16 +2507,16 @@
 <g><title>calcMotionInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037594: {&#x27;matched&#x27;: 1}</title>
+<g><title>safeDivideScaled: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800375EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>scaleFramesToSeconds: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003760C: {&#x27;matched&#x27;: 1}</title>
+<g><title>calcBlendedMotionValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037664: {&#x27;matched&#x27;: 1}</title>
+<g><title>scaleByNormalizer: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerShadow: {&#x27;matched&#x27;: 1}</title>
@@ -2573,20 +2573,20 @@
 <g><title>findClearCameraHeadingBehind: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80039AA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCarWheelEffects: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>steerTowardReference: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003A5C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>distance2D: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>classifyProximity2D: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>segmentsIntersectXZ: {&#x27;attempt&#x27;: 1}</title>
-<rect x="580.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>segmentsIntersectXZ: {&#x27;matched&#x27;: 1}</title>
+<rect x="580.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>getCrossingEdgeMask: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="260" width="8.000" height="8" fill="#238636"/>
@@ -2603,10 +2603,10 @@
 <g><title>resolveCarCollision: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003B644: {&#x27;matched&#x27;: 1}</title>
+<g><title>resolveCarCollisionDup: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003B928: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopVehicleStub: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003B930: {&#x27;attempt&#x27;: 1}</title>
@@ -2636,13 +2636,13 @@
 <g><title>syncPositionStateToRaceStage: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>updateSceneGroupCategories: {&#x27;attempt&#x27;: 1}</title>
-<rect x="750.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateSceneGroupCategories: {&#x27;matched&#x27;: 1}</title>
+<rect x="750.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateActorVoiceRamp: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003CF70: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateChassisTilt: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearSceneGroupState: {&#x27;matched&#x27;: 1}</title>
@@ -2657,61 +2657,61 @@
 <g><title>resetEventTimerState: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003DCA8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="20.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initEventTimerRaceGroup: {&#x27;matched&#x27;: 1}</title>
+<rect x="20.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E1D4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="30.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initDemoCarTimerScene: {&#x27;matched&#x27;: 1}</title>
+<rect x="30.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E320: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerLabelNoopCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E328: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerPickNext: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E358: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerEnterSequence: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E388: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopArmEventTimerCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setEventTimerLabelFields: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E404: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerFadeLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E444: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerFadeUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E484: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerLabelFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E4C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerLabelFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E504: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerLabelFadeUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E544: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerDelayedFadeUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerFadeUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E610: {&#x27;attempt&#x27;: 1}</title>
-<rect x="160.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>probeTrackPoly: {&#x27;matched&#x27;: 1}</title>
+<rect x="160.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>updateTrackProbes: {&#x27;attempt&#x27;: 1}</title>
-<rect x="170.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updateTrackProbes: {&#x27;matched&#x27;: 1}</title>
+<rect x="170.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003F110: {&#x27;attempt&#x27;: 1}</title>
 <rect x="180.000" y="270" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8003F3C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>getTrackTableEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003F408: {&#x27;matched&#x27;: 1}</title>
+<g><title>getEventRecordNibble: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerDelay: {&#x27;matched&#x27;: 1}</title>
@@ -2732,7 +2732,7 @@
 <g><title>tickEventTimerSlideOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003F764: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerNoopSlideStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerSlideIn: {&#x27;matched&#x27;: 1}</title>
@@ -2813,10 +2813,10 @@
 <g><title>eventTimerUpdatePoint: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800414AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnEventTimerTargetChild: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800414E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnEventTimerSecondaryChild: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerSpawnChild: {&#x27;matched&#x27;: 1}</title>
@@ -2885,10 +2885,10 @@
 <g><title>stopAllSfx: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800431F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>playPendingEventTimerSfx: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043238: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTimerPan: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setSfxVoiceFade: {&#x27;matched&#x27;: 1}</title>
@@ -2918,13 +2918,13 @@
 <g><title>rumbleThread: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043B40: {&#x27;matched&#x27;: 1}</title>
+<g><title>initRumbleMesgQueue: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043B90: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitForRumbleMessage: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80043BD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>wakeRumbleThread: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setRumbleMotor: {&#x27;matched&#x27;: 1}</title>
@@ -2945,7 +2945,7 @@
 <g><title>eventTimerSlotTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044424: {&#x27;matched&#x27;: 1}</title>
+<g><title>getRumblePak: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initControllerPakSlot: {&#x27;matched&#x27;: 1}</title>
@@ -2960,22 +2960,22 @@
 <g><title>setRumbleMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800447CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>stopRumbleSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>sendPendingRumbleRequests: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800448F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetAudioChannel: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80044910: {&#x27;attempt&#x27;: 1}</title>
 <rect x="260.000" y="280" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8004494C: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseByteParam: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004495C: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioCmdClearFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioLoadVoiceEnvelope: {&#x27;matched&#x27;: 1}</title>
@@ -2984,49 +2984,49 @@
 <g><title>audioParseRampCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044B40: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioReadSlotByte: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044B54: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioReadSlotValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044B74: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseVoiceParamsPosCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044BCC: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseVoiceParamsCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044C28: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioCmdResetVoiceState: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044C3C: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseVarLenOffsetCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044C80: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioCmdSetPendingFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044C90: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseByteParamCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044CA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioCmdSetDirtyFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044CB0: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseVoiceScaleCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044CF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseVoiceEnvelopeCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044D54: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioSetSlotFlagPassThrough: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044D64: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioResetVoiceAndReturn: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044D70: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioMarkSlotDirty: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044D80: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioCmdClearPendingFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pushAudioSequenceFrame: {&#x27;matched&#x27;: 1}</title>
@@ -3035,64 +3035,64 @@
 <g><title>popSnapshotSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044E7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseVoiceBytesCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044E9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioClearSlotFlagPassThrough: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044EA8: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioCmdSetVoiceFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044EB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioClearSlotFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044EC4: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioReadByteSlotValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044ED8: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseHalvedParamCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044EF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioSkipTwoBytes: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044F04: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseTableSelectCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044F2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioCmdZeroWord70: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044F38: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioCmdNoop: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioDecodeSampleOffsets: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044FA8: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseByteParamF3: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80044FB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseRandomOffsetCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80045008: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseRandomCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80045058: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseChannelRandomOffsetCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800450A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseVoiceByteCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioAllocChannelFromStream: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004519C: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioParseVoiceFlagByteCmd: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioInit: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800454BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setAudioVolumeScales: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioSeqLoad: {&#x27;matched&#x27;: 1}</title>
@@ -3113,7 +3113,7 @@
 <g><title>setSfxVoiceState: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80045A90: {&#x27;matched&#x27;: 1}</title>
+<g><title>countAudioVoicesByHandle: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setVoiceVolumeByHandle: {&#x27;matched&#x27;: 1}</title>
@@ -3128,13 +3128,13 @@
 <g><title>audioSetVoiceVolumeById: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80045CA0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setForceCenterPan: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setVoiceFlagByOwner: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80045D18: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMusicTrackRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioUpdate: {&#x27;matched&#x27;: 1}</title>
@@ -3155,7 +3155,7 @@
 <g><title>updateChannelEnvelope: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80046B78: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickAudioChannelWobble: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateAudioSineLfo: {&#x27;matched&#x27;: 1}</title>
@@ -3176,13 +3176,13 @@
 <g><title>musRandomRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800471C8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="150.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800471C8: {&#x27;matched&#x27;: 1}</title>
+<rect x="150.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>allocAudioVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047414: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioMemset: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioInitVoice: {&#x27;matched&#x27;: 1}</title>
@@ -3197,7 +3197,7 @@
 <g><title>queueAudioFrameTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047CE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioClearDmaPending: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>audioDmaGetBuffer: {&#x27;matched&#x27;: 1}</title>
@@ -3230,7 +3230,7 @@
 <g><title>osSendMesg: {&#x27;aside&#x27;: 1}</title>
 <rect x="320.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_800489A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>debugPrintfStub: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>debugPrintf: {&#x27;matched&#x27;: 1}</title>
@@ -3242,7 +3242,7 @@
 <g><title>__ull_rshift: {&#x27;aside&#x27;: 1}</title>
 <rect x="360.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80048A9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>ullMod: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__ull_div: {&#x27;matched&#x27;: 1}</title>
@@ -3251,7 +3251,7 @@
 <g><title>func_80048B14: {&#x27;aside&#x27;: 1}</title>
 <rect x="390.000" y="290" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80048B40: {&#x27;matched&#x27;: 1}</title>
+<g><title>ullRem: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__ll_div: {&#x27;aside&#x27;: 1}</title>
@@ -3335,8 +3335,8 @@
 <g><title>pfsLoadPackHeader: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>osMotorStop: {&#x27;attempt&#x27;: 1}</title>
-<rect x="680.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>osMotorStop: {&#x27;matched&#x27;: 1}</title>
+<rect x="680.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osMotorStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="290" width="8.000" height="8" fill="#238636"/>
@@ -3392,10 +3392,10 @@
 <g><title>osViSwapBuffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004BF30: {&#x27;matched&#x27;: 1}</title>
+<g><title>osViGetNextFramebuffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004BF70: {&#x27;matched&#x27;: 1}</title>
+<g><title>osViGetCurrentFramebuffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osContStartReadData: {&#x27;matched&#x27;: 1}</title>
@@ -3422,7 +3422,7 @@
 <g><title>guScaleF: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004C7E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>mtxSetScale: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osVirtualToPhysical: {&#x27;matched&#x27;: 1}</title>
@@ -3449,7 +3449,7 @@
 <g><title>guRotateRPYF: {&#x27;aside&#x27;: 1}</title>
 <rect x="250.000" y="300" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_8004CD4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setRotationMatrixRPY: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>guPerspectiveF: {&#x27;aside&#x27;: 1}</title>
@@ -3485,16 +3485,16 @@
 <g><title>spResetRenderState: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004FA1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setScreenViewport: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004FA40: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTextOrigin: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004FA4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setRenderStateShort: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004FA60: {&#x27;matched&#x27;: 1}</title>
+<g><title>clearEventTextFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004FA80: {&#x27;aside&#x27;: 1}</title>
@@ -3578,28 +3578,28 @@
 <g><title>aiSetNextBuffer: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80050D60: {&#x27;matched&#x27;: 1}</title>
+<g><title>aiReadLength: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80050D70: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioNoopCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>_timeToSamples: {&#x27;aside&#x27;: 1}</title>
 <rect x="710.000" y="300" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>_freePVoice: {&#x27;matched&#x27;: 1}</title>
+<g><title>freePVoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>_collectPVoices: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80050E68: {&#x27;matched&#x27;: 1}</title>
+<g><title>pushAlGlobalsListNode: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__allocParam: {&#x27;aside&#x27;: 1}</title>
 <rect x="750.000" y="300" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80050EB0: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioNoop: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alAudioFrame: {&#x27;aside&#x27;: 1}</title>
@@ -3665,16 +3665,16 @@
 <g><title>initCartRomHandle: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800521E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>__osPiCreateAccessQueue: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80052230: {&#x27;matched&#x27;: 1}</title>
+<g><title>osPiGetAccess: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80052274: {&#x27;matched&#x27;: 1}</title>
+<g><title>osPiReleaseAccess: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800522A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>osGetThreadPriority: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osSetThreadPri: {&#x27;matched&#x27;: 1}</title>
@@ -3704,7 +3704,7 @@
 <g><title>__osInsertTimer: {&#x27;aside&#x27;: 1}</title>
 <rect x="300.000" y="310" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>_Putfld: {&#x27;matched&#x27;: 1}</title>
+<g><title>printfFormatField: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>_Printf: {&#x27;aside&#x27;: 1}</title>
@@ -3722,7 +3722,7 @@
 <g><title>osSetTimer: {&#x27;aside&#x27;: 1}</title>
 <rect x="360.000" y="310" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80054240: {&#x27;matched&#x27;: 1}</title>
+<g><title>initPfsLockQueue: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pfsLockMesgQueue: {&#x27;matched&#x27;: 1}</title>
@@ -3794,16 +3794,16 @@
 <g><title>__osViInit: {&#x27;aside&#x27;: 1}</title>
 <rect x="600.000" y="310" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_800561B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>getViNextContext: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osViSwapContext: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056540: {&#x27;matched&#x27;: 1}</title>
+<g><title>spWriteStatus: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056550: {&#x27;matched&#x27;: 1}</title>
+<g><title>spGetStatus: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80056560: {&#x27;aside&#x27;: 1}</title>
@@ -3815,7 +3815,7 @@
 <g><title>__osSpRawStartDma: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056940: {&#x27;aside&#x27;: 1}</title>
+<g><title>spIsBusy: {&#x27;aside&#x27;: 1}</title>
 <rect x="680.000" y="310" width="8.000" height="8" fill="#b54747"/>
 </g>
 <g><title>guMtxF2L: {&#x27;matched&#x27;: 1}</title>
@@ -3842,7 +3842,7 @@
 <g><title>guMtxCatF: {&#x27;aside&#x27;: 1}</title>
 <rect x="760.000" y="310" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80056F40: {&#x27;matched&#x27;: 1}</title>
+<g><title>orObjFlags: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>osJamMesg: {&#x27;aside&#x27;: 1}</title>
@@ -3863,7 +3863,7 @@
 <g><title>corrupted: {&#x27;aside&#x27;: 1}</title>
 <rect x="30.000" y="320" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_80057C40: {&#x27;matched&#x27;: 1}</title>
+<g><title>alClearWord: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>__osAiDeviceBusy: {&#x27;aside&#x27;: 1}</title>
@@ -3896,7 +3896,7 @@
 <g><title>alSynAllocFX: {&#x27;aside&#x27;: 1}</title>
 <rect x="140.000" y="320" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_800584C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>appendAudioEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alMainBusPull: {&#x27;aside&#x27;: 1}</title>
@@ -3941,7 +3941,7 @@
 <g><title>alEnvmixerPull: {&#x27;aside&#x27;: 1}</title>
 <rect x="290.000" y="320" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_8005A0C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>alAuxBusQueueEvent: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alAuxBusPull: {&#x27;aside&#x27;: 1}</title>
@@ -3992,13 +3992,13 @@
 <g><title>formatFloatFields: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005B5F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>timerNoopCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>_Ldtob: {&#x27;aside&#x27;: 1}</title>
 <rect x="480.000" y="320" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_8005BB50: {&#x27;matched&#x27;: 1}</title>
+<g><title>initAudioObjectBase: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005BB70: {&#x27;aside&#x27;: 1}</title>
@@ -4019,7 +4019,7 @@
 <g><title>alFxParamHdl: {&#x27;aside&#x27;: 1}</title>
 <rect x="550.000" y="320" width="8.000" height="8" fill="#b54747"/>
 </g>
-<g><title>func_8005C464: {&#x27;matched&#x27;: 1}</title>
+<g><title>storeAudioValueIfMode1: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>alFxPull: {&#x27;aside&#x27;: 1}</title>
@@ -4043,10 +4043,10 @@
 <g><title>stepMenuCursorHorizontal: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A2610: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepEventMenuCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A263C: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepMenuCursorPad1: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>navigateMenuCursor: {&#x27;matched&#x27;: 1}</title>
@@ -4055,7 +4055,7 @@
 <g><title>moveMenuCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A278C: {&#x27;matched&#x27;: 1}</title>
+<g><title>navigateMenuCursorPad1: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pollEventMenuInput: {&#x27;matched&#x27;: 1}</title>
@@ -4094,7 +4094,7 @@
 <g><title>updateEventSelectMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A31B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerHoldMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerEntryMenu: {&#x27;matched&#x27;: 1}</title>
@@ -4145,10 +4145,10 @@
 <g><title>func_801A3D90: {&#x27;attempt&#x27;: 1}</title>
 <rect x="170.000" y="330" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_801A3E24: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEventTimerMenuDirection: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A3E74: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerSetupFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEventTimerSetupSlide: {&#x27;matched&#x27;: 1}</title>
@@ -4169,13 +4169,13 @@
 <g><title>updateEventChoiceMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A4360: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerFrameCountdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEventTimerRecordSetup: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A4434: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventStartPromptIfClear: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupEventStartPrompt: {&#x27;matched&#x27;: 1}</title>
@@ -4199,7 +4199,7 @@
 <g><title>initEventSlotDeck: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A4A54: {&#x27;matched&#x27;: 1}</title>
+<g><title>openEventMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>dispatchEventMenuMode: {&#x27;matched&#x27;: 1}</title>
@@ -4229,7 +4229,7 @@
 <g><title>enterEventTimerConfirm: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A540C: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventFadeThenSlideIn: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEventSlideIn: {&#x27;matched&#x27;: 1}</title>
@@ -4238,7 +4238,7 @@
 <g><title>checkEventTimerSlideExit: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A557C: {&#x27;matched&#x27;: 1}</title>
+<g><title>restoreEventTimerCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerEntry: {&#x27;matched&#x27;: 1}</title>
@@ -4274,19 +4274,19 @@
 <g><title>eventMenuCursorTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A6118: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerScreenFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A6160: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerAfterFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEventTimerRun: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A6254: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventFadeOutReset: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A6294: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerOnFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerTargetDim: {&#x27;matched&#x27;: 1}</title>
@@ -4430,10 +4430,10 @@
 <g><title>eventTimerLabelStateEnter: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A7CF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerTargetLabelSync: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A7D44: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerTargetSetup: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>queueEventTimerTargetLabel: {&#x27;matched&#x27;: 1}</title>
@@ -4442,28 +4442,28 @@
 <g><title>setupEventTimerTargetPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A7E50: {&#x27;matched&#x27;: 1}</title>
+<g><title>prepareEventTimerTargetSync: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A7E9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerAltTargetSync: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A7EE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadEventTimerSyncLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A7F34: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerTargetSync: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A7F80: {&#x27;matched&#x27;: 1}</title>
+<g><title>primeEventTimerTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>attachEventTimerToTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A803C: {&#x27;matched&#x27;: 1}</title>
+<g><title>prepareEventTimerTargetLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A8090: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerPrimeLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>queueEventTimerSetupPhase: {&#x27;matched&#x27;: 1}</title>
@@ -4493,19 +4493,19 @@
 <g><title>eventTimerUpdateCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A869C: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerLabelCursor: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A86D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerCursorLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>stepEventTimerCountdownLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A8780: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadEventTimerTargetLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A87D4: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadEventTimerDefaultLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>registerEventSlotTasks: {&#x27;matched&#x27;: 1}</title>
@@ -4538,49 +4538,49 @@
 <g><title>applyEventTimerSelection: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A8DE4: {&#x27;matched&#x27;: 1}</title>
+<g><title>prepareEventTimerSelectionSync: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A8E30: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEventTimerTargetOffset: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerTargetOffset: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A8EF4: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerTargetLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A8F48: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerLabelAndSync: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A8F9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadEventTimerTileTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>selectEventTimerTile: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A9104: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadEventTimerTileLabelLower: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A9154: {&#x27;matched&#x27;: 1}</title>
+<g><title>showEventTimerLabelTile: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A91A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerTileLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A91FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadEventTimerTileLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A9250: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerTileLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A92A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>prepareEventTimerTileSelect: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A92F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>showEventTimerLabelTop: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A934C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerLabelTile: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerSetupState: {&#x27;matched&#x27;: 1}</title>
@@ -4592,11 +4592,11 @@
 <g><title>eventTimerCameraStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A9570: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerAddTargetMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A959C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="350" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawEventTimerTargetMenu: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>queueEventTimerPromptSetup: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="350" width="8.000" height="8" fill="#238636"/>
@@ -4682,25 +4682,25 @@
 <g><title>queueEventTimerSlideEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AACC0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="370.000" y="350" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawEventOptionsMenu: {&#x27;matched&#x27;: 1}</title>
+<rect x="370.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AB378: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerAddSettingsMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AB3A4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="390.000" y="350" width="8.000" height="8" fill="#bf8700"/>
+<g><title>queueEventTimerSettingsMenu: {&#x27;matched&#x27;: 1}</title>
+<rect x="390.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawEventLabels: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AB8AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerPollMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801ABA58: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawEventTimerTargetLabels: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventMenu: {&#x27;matched&#x27;: 1}</title>
@@ -4709,10 +4709,10 @@
 <g><title>drawEventTimerChoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801ABD68: {&#x27;matched&#x27;: 1}</title>
+<g><title>stopEventTimerAudio: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801ABD9C: {&#x27;matched&#x27;: 1}</title>
+<g><title>finishEventTimerAudio: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventMenuScreen: {&#x27;matched&#x27;: 1}</title>
@@ -4754,7 +4754,7 @@
 <g><title>eventTimerCountdownFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801ACFCC: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadEventTimerTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setEventTimerTargetOffset: {&#x27;matched&#x27;: 1}</title>
@@ -4763,10 +4763,10 @@
 <g><title>setupEventTimerLabelPlain: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AD0D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncEventMenuSelection: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AD114: {&#x27;matched&#x27;: 1}</title>
+<g><title>refreshEventTimerTargetFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerLabelSetup: {&#x27;matched&#x27;: 1}</title>
@@ -4808,7 +4808,7 @@
 <g><title>tickEventTimerSpriteDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801ADBF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerPlainLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEventTimerSpriteDraw: {&#x27;matched&#x27;: 1}</title>
@@ -4820,16 +4820,16 @@
 <g><title>initEventTimerDisplay: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801ADDD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTimerFreeCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801ADDE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerFreeOnUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerForType: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801ADF0C: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawEventTimerLabelEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupEventTypeLabelVariant: {&#x27;matched&#x27;: 1}</title>
@@ -4844,7 +4844,7 @@
 <g><title>updateEventTimerSelectionResult: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AE3A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerPause: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerPause: {&#x27;matched&#x27;: 1}</title>
@@ -4853,19 +4853,19 @@
 <g><title>endEventTimerPause: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AE498: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerSlideIn: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AE4DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerSlideOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AE520: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerShutdown: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawEventMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AE654: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawEventMenuUntilFadeIn: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerInit: {&#x27;matched&#x27;: 1}</title>
@@ -4889,13 +4889,13 @@
 <g><title>eventMenuFadeDispatch: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AF070: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerRangeStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AF0B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AF104: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventMenuTransition: {&#x27;matched&#x27;: 1}</title>
@@ -4904,70 +4904,70 @@
 <g><title>eventTimerResultUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AF3B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventMenuFadeToHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AF3F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventMenuFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerHandlers: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AF57C: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventMenuInputState: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickEventMenuInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AF768: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerEnterIntro: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AF7A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerIntro: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AF7F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>finishEventTimerIntroStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerInitHud: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AF96C: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventMenuFadeIn: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pollEventMenuConfirm: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AFB58: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerIntroWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AFB90: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerIntroWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AFBE4: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerIntroWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerTasks: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AFD58: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventMenuOpening: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventMenuTick: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AFF44: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEventTimerRangeSetup: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AFF7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerSetupWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801AFFD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitEventTimerStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupEventTimerTasks: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B0158: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventMenuChoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventMenuChoiceTick: {&#x27;matched&#x27;: 1}</title>
@@ -4976,19 +4976,19 @@
 <g><title>handleEventMenuChoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B0344: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerIntro: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B037C: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueEventTimerIntro: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B03D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEventTimerTasksOnce: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_801B0404: {&#x27;attempt&#x27;: 1}</title>
 <rect x="580.000" y="360" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_801B04A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventCountdownForMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerSetupMenu: {&#x27;matched&#x27;: 1}</title>
@@ -5009,7 +5009,7 @@
 <g><title>tickEventMenuFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B0920: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerCountdownRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>armEventTimerCountdown: {&#x27;matched&#x27;: 1}</title>
@@ -5018,10 +5018,10 @@
 <g><title>waitEventTimerMenuReady: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B09FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerTeardown: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B0A4C: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerFree: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerCamera: {&#x27;matched&#x27;: 1}</title>
@@ -5042,10 +5042,10 @@
 <g><title>beginEventTimerIntro: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B0E70: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerWhiteFadeIfIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B0EA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerWhiteFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>advanceEventTimerAfterFade: {&#x27;matched&#x27;: 1}</title>
@@ -5057,7 +5057,7 @@
 <g><title>waitEventFadeDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B1044: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupEventTimerAfterFadeOut: {&#x27;matched&#x27;: 1}</title>
@@ -5099,10 +5099,10 @@
 <g><title>eventTimerEnterMenuRow: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B2608: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawEventTimerMenuSelection: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B2638: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerLabelRefresh: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerRefreshTarget: {&#x27;matched&#x27;: 1}</title>
@@ -5111,10 +5111,10 @@
 <g><title>beginEventTimerLabelHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B27E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>refreshEventTimerLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B2810: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerTargetLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>syncEventTimerTarget: {&#x27;matched&#x27;: 1}</title>
@@ -5123,7 +5123,7 @@
 <g><title>showEventTimerTargetLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B2974: {&#x27;matched&#x27;: 1}</title>
+<g><title>checkEventTimerTargetReady: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerLabelFrame: {&#x27;matched&#x27;: 1}</title>
@@ -5144,7 +5144,7 @@
 <g><title>startEventTimerChildLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B2DF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>refreshEventTimerSpriteForType4: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>registerEventTimerTasks: {&#x27;matched&#x27;: 1}</title>
@@ -5153,13 +5153,13 @@
 <g><title>beginEventTimerFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B2FEC: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventOptionChoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventOptionChoice: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B309C: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startEventTimerFadeRange: {&#x27;matched&#x27;: 1}</title>
@@ -5168,7 +5168,7 @@
 <g><title>checkRecordChecksum: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B320C: {&#x27;matched&#x27;: 1}</title>
+<g><title>installEventTimerPostCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>postEventTimerRequest: {&#x27;matched&#x27;: 1}</title>
@@ -5186,13 +5186,13 @@
 <g><title>func_801B34B8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="440.000" y="370" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_801B3588: {&#x27;attempt&#x27;: 1}</title>
-<rect x="450.000" y="370" width="8.000" height="8" fill="#bf8700"/>
+<g><title>initEventRecordStorage: {&#x27;matched&#x27;: 1}</title>
+<rect x="450.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupEventTimerHandlers: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B3718: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventMenuUpdateIfFadeIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventMenuState: {&#x27;matched&#x27;: 1}</title>
@@ -5210,25 +5210,25 @@
 <g><title>finishEventRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B3BAC: {&#x27;matched&#x27;: 1}</title>
+<g><title>postEventTimerDelay: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checkEventTimerDelay: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B3C64: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerRequestWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickEventTimerRequestWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B3D38: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerMenuWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerMenuWaitFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B3E34: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerWhiteFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateFadeModeEventRange: {&#x27;matched&#x27;: 1}</title>
@@ -5255,7 +5255,7 @@
 <g><title>eventTimerInitMenuHandlers: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B4354: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventMenuAfterFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventMenuInput: {&#x27;matched&#x27;: 1}</title>
@@ -5267,13 +5267,13 @@
 <g><title>updateEventConfirm: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B46E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B4720: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerFadeOutWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B4778: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerEndFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>endEventTimerOnFadeOut: {&#x27;matched&#x27;: 1}</title>
@@ -5300,8 +5300,8 @@
 <g><title>updateEventRecordAvailability: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B4C70: {&#x27;attempt&#x27;: 1}</title>
-<rect x="30.000" y="380" width="8.000" height="8" fill="#bf8700"/>
+<g><title>resetEventRecordTable: {&#x27;matched&#x27;: 1}</title>
+<rect x="30.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventRoundTimers: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="380" width="8.000" height="8" fill="#238636"/>
@@ -5312,10 +5312,10 @@
 <g><title>updateEventRoundState: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B506C: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerRecordFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B50AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceEventTimerRecordLoad: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventResultMenu: {&#x27;matched&#x27;: 1}</title>
@@ -5324,22 +5324,22 @@
 <g><title>updateEventRecordSave: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B52F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueEventTimerStateChange: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pickEventTimerNextState: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B53A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueEventTimerFadeStart: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerFadeStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B546C: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepEventTimerRecordLoad: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B54B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerLabelMenu: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerLabelMenu: {&#x27;matched&#x27;: 1}</title>
@@ -5351,7 +5351,7 @@
 <g><title>handleEventRecordConfirm: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B5748: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerScreenFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupEventTimerAfterFadeOutAlt: {&#x27;matched&#x27;: 1}</title>
@@ -5360,7 +5360,7 @@
 <g><title>func_801B57EC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="220.000" y="380" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_801B594C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateActiveEventTimerTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerLabel: {&#x27;matched&#x27;: 1}</title>
@@ -5384,13 +5384,13 @@
 <g><title>queueHudRowDraws: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B5F48: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueEventTimerLabel51Draw: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>queueEventMenuLabels: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B60EC: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueStaticDrawRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>queueEventRowDraws: {&#x27;matched&#x27;: 1}</title>
@@ -5402,16 +5402,16 @@
 <g><title>func_801B63A0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="360.000" y="380" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_801B6494: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerHold: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B64BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTimerFirstRacer: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B64E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>selectSecondRacerEventTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B6514: {&#x27;matched&#x27;: 1}</title>
+<g><title>selectEventTimerRacerThree: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerDrawPlayerRow: {&#x27;matched&#x27;: 1}</title>
@@ -5420,16 +5420,16 @@
 <g><title>enterEventTimerRow: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B69F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetEventTimerRacerNum: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B6A1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterFirstRacerEventRow: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B6A48: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerRacerTwo: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B6A74: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerThirdRow: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerRowUpdate: {&#x27;matched&#x27;: 1}</title>
@@ -5453,7 +5453,7 @@
 <g><title>eventTimerDrawFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B7244: {&#x27;matched&#x27;: 1}</title>
+<g><title>enterEventTimerFreeMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawEventTimerText: {&#x27;matched&#x27;: 1}</title>
@@ -5501,7 +5501,7 @@
 <g><title>setupCarRankings: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B8E18: {&#x27;matched&#x27;: 1}</title>
+<g><title>armWaitForEventMenuClose: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>waitForEventMenuClose: {&#x27;matched&#x27;: 1}</title>
@@ -5531,73 +5531,73 @@
 <g><title>waitEventTimerConfirmPress: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B9CD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>onEventFadeDone: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventFadeInTasks: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B9E10: {&#x27;matched&#x27;: 1}</title>
+<g><title>armFadeOutOnConfirm: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>fadeOutOnConfirmButton: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B9E98: {&#x27;matched&#x27;: 1}</title>
+<g><title>fadeDoneStartRaceResults: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B9EE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>startRaceResultsScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B9F34: {&#x27;matched&#x27;: 1}</title>
+<g><title>confirmEventMenuWhenFaded: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>confirmEventMenuClose: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B9FD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BA018: {&#x27;matched&#x27;: 1}</title>
+<g><title>onEventTimerFadeOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setRankingTimerMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BA0AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawEventTimerResults: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupEventCarSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BAB8C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEventTimerTargetLabelStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BABD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventCarSlot1SpriteDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BAC08: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerSpriteDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BAC3C: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventCarSlot3SpriteDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BAC70: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupEventTimerSlot4DrawState: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BACA4: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerSpriteSlot5: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BACD8: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventCarSlotSpriteDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BAD0C: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerSpriteSetup: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerTargetLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BADE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerSpriteStepAndDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawEventTimerSprite: {&#x27;matched&#x27;: 1}</title>
@@ -5615,13 +5615,13 @@
 <g><title>computeRacePlaces: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BB314: {&#x27;attempt&#x27;: 1}</title>
-<rect x="280.000" y="390" width="8.000" height="8" fill="#bf8700"/>
+<g><title>drawEventTimerRankTable: {&#x27;matched&#x27;: 1}</title>
+<rect x="280.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerSetupRound: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BBB84: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitForEventFadeThenMenuInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>handleEventMenuCloseInput: {&#x27;matched&#x27;: 1}</title>
@@ -5642,7 +5642,7 @@
 <g><title>startEventMenuClose: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BBFB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerSlideRange: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>eventTimerEnterRankLabel: {&#x27;matched&#x27;: 1}</title>
@@ -5660,13 +5660,13 @@
 <g><title>setEventTimerValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BC4E4: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventRecordTimeDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawEventHeaderLabels: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BC64C: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerHud: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawEventTimerHud: {&#x27;matched&#x27;: 1}</title>
@@ -5687,16 +5687,16 @@
 <g><title>beginEventMenuClose: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BCB3C: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerSlideOut: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BCB94: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueEventTimerLanguageLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerLabelSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BCC38: {&#x27;matched&#x27;: 1}</title>
+<g><title>redrawEventTimerLabel: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventTimerState: {&#x27;matched&#x27;: 1}</title>
@@ -5732,7 +5732,7 @@
 <g><title>setupEventTimerLabelAtX11E: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BD45C: {&#x27;matched&#x27;: 1}</title>
+<g><title>idleEventFinishState: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventFinishScreen: {&#x27;matched&#x27;: 1}</title>
@@ -5744,7 +5744,7 @@
 <g><title>eventTimerSetupLabelIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BD5F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepEventTimerLabelMainDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupEventTimerLabelMain: {&#x27;matched&#x27;: 1}</title>
@@ -5753,28 +5753,28 @@
 <g><title>eventTimerMainLabelUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BD6A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>postEventTimerStateMsg: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BD6F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerAdvanceState: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEventRecordPhase: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BD808: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventFadeTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BD85C: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitForEventFadeTask: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BD884: {&#x27;matched&#x27;: 1}</title>
+<g><title>waitEventMenuInputForFreeFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BD8BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerFreeFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BD8FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerFree: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>formatTimingRecord: {&#x27;matched&#x27;: 1}</title>
@@ -5783,13 +5783,13 @@
 <g><title>fillEventRecordDisplay: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BDB48: {&#x27;matched&#x27;: 1}</title>
+<g><title>showFirstEventRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BDB7C: {&#x27;matched&#x27;: 1}</title>
+<g><title>showSecondEventRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BDBB0: {&#x27;matched&#x27;: 1}</title>
+<g><title>beginEventTimerLabels: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerLabels: {&#x27;matched&#x27;: 1}</title>
@@ -5798,13 +5798,13 @@
 <g><title>setupTimingRow: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BDE2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>initEventTimerRecordUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BDE60: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventTimerRecordsView: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BDE94: {&#x27;matched&#x27;: 1}</title>
+<g><title>startEventRecordUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerRecords: {&#x27;matched&#x27;: 1}</title>
@@ -5831,7 +5831,7 @@
 <g><title>setupEventNameEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BE6FC: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEventTimerSequence: {&#x27;matched&#x27;: 1}</title>
@@ -5840,10 +5840,10 @@
 <g><title>tickEventTimerExit: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BE9D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>passOverlayTableToChild: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BEA28: {&#x27;matched&#x27;: 1}</title>
+<g><title>eventTimerOverlayIdle: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginEventTimerLabelUpdate: {&#x27;matched&#x27;: 1}</title>
@@ -5852,10 +5852,10 @@
 <g><title>updateEventTimerLabelText: {&#x27;attempt&#x27;: 1}</title>
 <rect x="260.000" y="400" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_801BEC00: {&#x27;matched&#x27;: 1}</title>
+<g><title>armEventTimerLabelDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BEC18: {&#x27;matched&#x27;: 1}</title>
+<g><title>setEventTimerLabelDraw: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawEventTimerLabels: {&#x27;matched&#x27;: 1}</title>
@@ -5873,7 +5873,7 @@
 <g><title>advanceEventTimerSelection: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801BF020: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickEventTimerSlotWait: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickEventTimerExpire: {&#x27;matched&#x27;: 1}</title>

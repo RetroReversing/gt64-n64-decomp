@@ -6,7 +6,7 @@ extern s32 D_800F1384;
 typedef struct { u16 type; u8 status; u8 errnum; } ContStatus;
 typedef struct { s16 value; u8 flag0; u8 flag1; u8 pad[2]; } Output;
 extern ContStatus D_800F1388[];
-extern s16 D_800F1398[];
+extern s16 gPadPortMap[];
 extern s16 gPadHeld[];
 extern s16 gPadRepeatButtons[];
 extern s16 gPadRepeatTimer[];
@@ -37,7 +37,7 @@ void osStartThread(void *);
     gPadCount = 0;
     for (port = 0; port != 4; port++) {
         if ((connectedMask & (1 << port)) && !(D_800F1388[port].errnum & 8)) {
-            D_800F1398[gPadCount] = port;
+            gPadPortMap[gPadCount] = port;
             gPhysicalPad[gPadCount] = (s8 *) &D_800F13A0[port];
             gPadHeld[gPadCount] = 0;
             gPadRepeatButtons[gPadCount] = 0;

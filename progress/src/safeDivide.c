@@ -1,10 +1,10 @@
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
-f64 safeDivide(f64 arg0, f64 arg1) {
-    f64 ret;
-    if (arg1 == 0.0) {
-        ret = 0.0;
+/* Divides numerator by denominator, returning 0 instead of dividing when the denominator is zero. */ f64 safeDivide(f64 numerator, f64 denominator) {
+    f64 quotient;
+    if (denominator == 0.0) {
+        quotient = 0.0;
     } else {
-        ret = arg0 / arg1;
+        quotient = numerator / denominator;
     }
-    return ret;
+    return quotient;
 }

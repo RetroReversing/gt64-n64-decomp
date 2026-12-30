@@ -27,7 +27,7 @@ s32 osSendMesg(void *, void *, s32);
 void func_801B34B8(void);
 void beginEventTimerFade(void);
 void postEventTimerRequest(void);
-void func_801B3588(void);
+void initEventRecordStorage(void);
 void sendEventTimerRequest(void);
 
 void func_801B3290(void) {
@@ -54,7 +54,7 @@ void func_801B3290(void) {
                 gEventTimer->error = 5;
                 gEventTimer->callback = beginEventTimerFade;
             } else {
-                gEventTimer->callback = func_801B3588;
+                gEventTimer->callback = initEventRecordStorage;
             }
             break;
         case -10:

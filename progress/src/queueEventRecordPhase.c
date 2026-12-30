@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
-extern s8 D_800E8834;
+extern s8 eventTimerState;
 extern s8 eventTimerSlideStep;
 extern M2C_UNK D_801BD73C;
 extern M2C_UNK completeEventTimerSlideOut;
 
-void queueEventRecordPhase(void) {
-    D_800E8834 = 7;
+/* Sets the phase to 7 and the slide step to 0, queues a timer add with 0x4000, and moves the callback on to completeEventTimerSlideOut. */ void queueEventRecordPhase(void) {
+    eventTimerState = 7;
     eventTimerSlideStep = 0;
     eventTimerAdd(&D_801BD73C, 0x4000, 1);
     *gEventTimer = &completeEventTimerSlideOut;

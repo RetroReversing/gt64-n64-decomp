@@ -19,7 +19,7 @@ typedef struct {
     u32 cursor;
 } RumbleSlot;
 
-extern u8 D_800F1398[];
+extern u8 gPadPortMap[];
 extern u8 gRumbleStatus[];
 extern struct { u32 bits; u32 pad; } D_80095A74[];
 
@@ -33,7 +33,7 @@ s32 setRumbleMotor(s32, s32);
     if (port >= 4) {
         return;
     }
-    port = *(s16 *)((u32)D_800F1398 + (u32)(s32)port * sizeof(s16));
+    port = *(s16 *)((u32)gPadPortMap + (u32)(s32)port * sizeof(s16));
     slot = (RumbleSlot *)((u32)gRumbleStatus + (u32)(s32)port * sizeof(*slot));
     if ((slot->status.word >> 28) == 0 || slot->status.bytes.pattern == 0) {
         return;

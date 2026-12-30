@@ -2,7 +2,7 @@ void initDebugSprite(void);
 void initRomDmaThread(void);
 void initServiceMesgQueues(void);
 void initSystemThreads(s32, u8);
-void func_800086E0(void);
+void startGfxThread(void);
 void debugDumpTaskList(void);
 void osCreateMesgQueue(void *, s32, s32);
 s32 debugSpriteEditTick(void);
@@ -33,14 +33,14 @@ typedef struct {
 
 extern s32 D_800664F0;
 extern s32 D_800DB240;
-extern s16 D_800DB244;
+extern s16 gEventPendingFlags;
 extern u16 gEventLabelBlink;
 extern u16 D_800DB248;
 extern u16 gEventTimerStep;
 extern u8 D_800DB24C;
 extern u8 eventTimerPhase;
 extern u8 D_800DB24E;
-extern s16 D_800DB3D8;
+extern s16 gEventTimerPan;
 extern s32 D_800DB3E0;
 extern s32 D_800DB3F8;
 extern u8 D_800DB418;
@@ -52,7 +52,7 @@ extern u16 gPadPressed;
 extern u16 D_800F141C;
 extern s32 D_800F57D8;
 extern u8 eventTimerBankIndex;
-extern u8 D_8011A595;
+extern u8 gEventTimerActiveBank;
 
 /* Game main loop: sets up the mainloop thread and message queues, then each frame waits for a retrace message, runs the current game-state handler, and sends the frame reply back. */ void gameMainLoop(s32 arg0) {
     s16 reply;
@@ -66,13 +66,13 @@ extern u8 D_8011A595;
     msg = NULL;
     D_800DB240 = 0;
     initSystemThreads(2, 1U);
-    D_800DB244 = 0;
+    gEventPendingFlags = 0;
     threadInfo.name = *(Name9 *)"Mainloop";
     pushListNodeLocked(&threadInfo, &msgQueue, 1);
     initRomDmaThread();
-    D_800DB3D8 = 0;
+    gEventTimerPan = 0;
     initAudioSystem();
-    func_800086E0();
+    startGfxThread();
     initInputSystem();
     osCreateMesgQueue(&msgQueue, (s32)msgBuf, 8);
     osCreateMesgQueue(&D_800DB3E0, (s32)&D_800DB3F8, 1);
@@ -97,7 +97,7 @@ extern u8 D_8011A595;
                 (*gEventTimer)();
                 if ((eventTimerPhase & 0xC) != 0xC) {
                     updatePadInputMode();
-                    if (!(D_8011A595 & 0x80)) {
+                    if (!(gEventTimerActiveBank & 0x80)) {
                         eventTimerBankIndex ^= 1;
                     }
                     resetEventTimerBank();
@@ -107,10 +107,10 @@ extern u8 D_8011A595;
                         D_800DB418 = 0;
                         initDebugSprite();
                     }
-                    D_8011A595 = eventTimerBankIndex | 0x80;
+                    gEventTimerActiveBank = eventTimerBankIndex | 0x80;
                 } else {
                     tickEventTimerList();
-                    D_8011A595 |= 0x80;
+                    gEventTimerActiveBank |= 0x80;
                 }
             } else {
                 if (gPadPressed & 0x1000) {
@@ -145,7 +145,7 @@ extern u8 D_8011A595;
                     break;
                 case 2:
                     debugSpriteEditTick();
-                    D_8011A595 |= 0x80;
+                    gEventTimerActiveBank |= 0x80;
                     break;
                 }
             }

@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK resetEventTimerCounters();                            /* extern */
 M2C_UNK resetTrackSlots();                            /* extern */
 M2C_UNK stopEventMusic();                            /* extern */
 extern void *gEventTimer;
 extern s8 eventTimerSlideStep;
 extern M2C_UNK eventTimerHoldTick;
-extern M2C_UNK func_80005B38;
+extern M2C_UNK enterEventTimerResetHold;
 
 /* Enters the event timer hold state: stops event music, resets the slide step and timer counters, sets the range to 1-0xFFFE, and installs eventTimerHoldTick as the current state. */ void enterEventTimerHoldState(void) {
     stopEventMusic();
@@ -28,6 +28,6 @@ extern M2C_UNK func_80005B38;
     eventTimerSlideStep = 0;
     resetEventTimerCounters();
     addEventTimerRange(1, 0xFFFE);
-    setEventTimerState(&eventTimerHoldTick, &func_80005B38);
+    setEventTimerCallback(&eventTimerHoldTick, &enterEventTimerResetHold);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 4;
 }

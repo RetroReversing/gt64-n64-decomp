@@ -4,8 +4,8 @@ extern f32 gMotionCharScale[];
 extern f32 gMotionSurfaceDivisor[];
 extern u8 gMotionSurfaceClass[];
 extern void *gEventTimer;
-f64 func_800375EC(f64 arg0, f64 arg1);
-f64 func_80037594(f64, f64, f64);
+f64 scaleFramesToSeconds(f64 arg0, f64 arg1);
+f64 safeDivideScaled(f64, f64, f64);
 extern f64 D_800AB978;
 extern f64 D_800AB980;
 
@@ -21,6 +21,6 @@ extern f64 D_800AB980;
     surfaceDivisor = gMotionSurfaceDivisor[surfaceIndex];
     charScale = gMotionCharScale[arg3];
     stateScale = gMotionStateScale[arg2];
-    ratio = func_80037594(arg0, stateScale, charScale);
-    return func_800375EC(ratio * surfaceDivisor, D_800AB978) * D_800AB980;
+    ratio = safeDivideScaled(arg0, stateScale, charScale);
+    return scaleFramesToSeconds(ratio * surfaceDivisor, D_800AB978) * D_800AB980;
 }

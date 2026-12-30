@@ -10,7 +10,7 @@ void setupEventTimerLabelPlain(void);
 void beginEventTimerLabelLoad(void);
 void setupEventTypeLabel(void);
 void beginEventTimerValueDisplay(void);
-void func_801BCB94(void);
+void queueEventTimerLanguageLabel(void);
 void initEventTimerState(void);
 void beginEventTimerSetup(void);
 void waitEventMenuFadeIn(void);
@@ -24,7 +24,7 @@ void waitEventMenuFadeIn(void);
     eventTimerAdd(setupEventTypeLabel, 0x4803, 1);
     eventTimerAdd(beginEventTimerValueDisplay, 0x4420, 1);
     if (D_80160910 == 3) {
-        eventTimerAdd(func_801BCB94, 0x4010, 1);
+        eventTimerAdd(queueEventTimerLanguageLabel, 0x4010, 1);
     } else if (D_80160910 == 1) {
         eventTimerAdd(initEventTimerState, 0x4010, 1);
     } else if (D_80160910 == 2) {

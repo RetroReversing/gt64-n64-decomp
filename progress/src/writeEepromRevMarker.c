@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80043B90(void); /* matched callee */
-void func_80043BD0(void); /* matched callee */
+void waitForRumbleMessage(void); /* matched callee */
+void wakeRumbleThread(void); /* matched callee */
 s32 eepromWriteBlocks(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 s32 osEepromProbe(M2C_UNK *);                       /* extern */
 extern M2C_UNK sEepromRevMarker;
@@ -28,15 +28,15 @@ extern M2C_UNK eepromQueue;
     s32 probeResult;
     s32 writeResult;
 
-    func_80043B90();
+    waitForRumbleMessage();
     probeResult = osEepromProbe(&eepromQueue);
-    func_80043BD0();
+    wakeRumbleThread();
     if (probeResult != 2) {
         return 2;
     }
-    func_80043B90();
+    waitForRumbleMessage();
     writeResult = eepromWriteBlocks(&eepromQueue, 0xF0, &sEepromRevMarker, 0x10);
-    func_80043BD0();
+    wakeRumbleThread();
     if (writeResult == 8) {
         return 1;
     }

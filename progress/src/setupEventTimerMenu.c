@@ -3,9 +3,9 @@ extern s16 gEventType;
 extern s16 gEventLapCount;
 extern void * gEventTimer;
 extern u8 D_801C1264[];
-void func_801B2638(void);
+void startEventTimerLabelRefresh(void);
 void beginEventTimerLabelHold(void);
-void func_801B2810(void);
+void resetEventTimerTargetLabel(void);
 void updateEventTimerMenu(void);
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
@@ -22,10 +22,10 @@ M2C_UNK setEventTimerController(M2C_UNK);                     /* extern */
  */
 void setupEventTimerMenu(void) {
     loadEventTimerLabel((void *)D_801C1264);
-    eventTimerAdd(func_801B2638, 0x4820, 1);
+    eventTimerAdd(startEventTimerLabelRefresh, 0x4820, 1);
     eventTimerAdd(beginEventTimerLabelHold, 0x4821, 1);
     if ((gPadCount >= 2) && (gEventType == 4)) {
-        eventTimerAdd(func_801B2810, 0x4822, 1);
+        eventTimerAdd(resetEventTimerTargetLabel, 0x4822, 1);
     }
     if (gEventLapCount == 0x18) {
         M2C_FIELD(gEventTimer, s16 *, 0x142) = 0xA;

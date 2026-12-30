@@ -18,9 +18,9 @@ s32 loadEventTimerLabel();
 extern char D_8008F16C[];
 extern s8 eventTimerPhase;
 extern void *gEventTimer;
-extern s32 func_8001FF64;
+extern s32 setEventTimerFadeOutStep;
 
-/* Starts the event timer label phase: sets the phase and a 50000-tick countdown, loads the label, then switches the state to func_8001FF64. */ void startEventTimerLabelPhase(void) {
+/* Starts the event timer label phase: sets the phase and a 50000-tick countdown, loads the label, then switches the state to setEventTimerFadeOutStep. */ void startEventTimerLabelPhase(void) {
     eventTimerPhase = 0xC;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0xC350;
     loadEventTimerLabel(D_8008F16C);
@@ -30,5 +30,5 @@ extern s32 func_8001FF64;
     M2C_FIELD(gEventTimer, u8 *, 0x118) |= 0x80;
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();
-    M2C_FIELD(gEventTimer, s32 **, 0) = &func_8001FF64;
+    M2C_FIELD(gEventTimer, s32 **, 0) = &setEventTimerFadeOutStep;
 }

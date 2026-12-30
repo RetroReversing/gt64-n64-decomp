@@ -11,7 +11,7 @@ typedef struct { s16 a[4]; } T;
 extern T D_801C05B0;
 extern s16 gEventType;
 extern s16 gEventLapCount;
-extern s16 D_8015FC3A;
+extern s16 gEventDifficulty;
 extern u16 D_8015FD80[];
 extern s8 eventTimerSlideStep;
 void resetEventTimerCounters(void);
@@ -22,7 +22,7 @@ void addEventTimerRange(s32, s32);
 
     gEventType = 1;
     gEventLapCount = lapTable.a[D_8015FD80[1]];
-    D_8015FC3A = D_8015FD80[0];
+    gEventDifficulty = D_8015FD80[0];
     eventTimerSlideStep = 2;
     resetEventTimerCounters();
     addEventTimerRange(0x4000, 0x4FFF);

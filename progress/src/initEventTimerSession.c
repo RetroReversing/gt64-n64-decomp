@@ -20,7 +20,7 @@ extern u16 D_800E8870, D_80162D78, D_80162CE8;
 extern u16 gEventMenuSel[16];
 extern s16 eventConfirmSelection[2], D_80162CE4[2];
 extern s16 D_8015FD70[5], D_8015FD80[4], eventOptionPos[4], D_8015FD90[2];
-extern s16 D_800DB3D8;
+extern s16 gEventTimerPan;
 extern u8 *gEventTimerValueNext;
 extern u8 gEventTimerValueTable[];
 
@@ -70,7 +70,7 @@ extern u8 gEventTimerValueTable[];
     D_8015FD70[2] = 0;
     D_8015FD70[3] = 0;
     D_8015FD70[4] = 0;
-    D_800DB3D8 = 0;
+    gEventTimerPan = 0;
     gEventTimer->visible = 0xFF;
     gEventTimer->step = 0;
     gEventTimerValueNext = gEventTimerValueTable;

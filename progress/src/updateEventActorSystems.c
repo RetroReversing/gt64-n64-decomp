@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK clampPlayerSpeedsAndBoost(s32);                         /* extern */
-M2C_UNK func_8002DAB0(s32);                         /* extern */
+M2C_UNK updatePlayerBoost(s32);                         /* extern */
 M2C_UNK func_8002E574(s32);                         /* extern */
 M2C_UNK updateScaledOutputs();                            /* extern */
 M2C_UNK updateMotionModeChange(s32);                         /* extern */
@@ -27,6 +27,6 @@ extern void *gEventTimer;
     }
     updateVehicleSteering(playerIdx);
     clampPlayerSpeedsAndBoost(playerIdx);
-    func_8002DAB0(playerIdx);
+    updatePlayerBoost(playerIdx);
     func_8002E574(playerIdx);
 }

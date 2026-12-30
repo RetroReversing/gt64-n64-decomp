@@ -1,8 +1,8 @@
 extern s16 D_800A93A4;
 extern s32 screenWidth;
 extern s32 screenHeight;
-extern s32 D_801A1168;
-extern s32 D_801A116C;
+extern s32 screenOriginX;
+extern s32 screenOriginY;
 
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #define gDPPipeSync(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xE7000000; _g->words.w1 = 0; }
@@ -13,8 +13,8 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 
     gfx = (Gfx *)(*gfxCursor);
     D_800A93A4 = 0;
-    D_801A1168 = 0;
-    D_801A116C = 0;
+    screenOriginX = 0;
+    screenOriginY = 0;
     screenWidth = 0x140;
     screenHeight = 0xF0;
     gDPPipeSync(gfx++);

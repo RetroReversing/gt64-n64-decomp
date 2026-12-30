@@ -5,7 +5,7 @@ extern S1 *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
@@ -14,7 +14,7 @@ void eventTimerSetupPhase(void);
 void addEventTimerRange(s32, s32);
 extern u8 D_801C13FC[];
 void loadEventTimerLabel(void *);
-void func_801B2974(void);
+void checkEventTimerTargetReady(void);
 
 /* Shows the event timer label, sets its display timer from the target's value, and switches the state callback. */ void showEventTimerTargetLabel(void) {
     s32 displayTimer;
@@ -25,5 +25,5 @@ void func_801B2974(void);
     displayTimer = *(s16 *)((u8 *)eventTimerTarget + 0x140) + 0x15E;
     gEventTimer->unk76 = displayTimer;
     gEventTimer->unk118 |= 0x80;
-    gEventTimer->unk0 = func_801B2974;
+    gEventTimer->unk0 = checkEventTimerTargetReady;
 }

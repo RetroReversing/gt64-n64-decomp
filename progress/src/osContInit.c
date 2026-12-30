@@ -632,7 +632,7 @@ extern u8 __osPfsInodeCacheBank;
 void func_80077840(void);
 void func_80077884(void);
 int __osSiDeviceBusy(void);
-void func_80054240(void);
+void initPfsLockQueue(void);
 OSPifRam __osContPifRam;
 u8 __osContLastCmd;
 u8 __osMaxControllers;
@@ -664,7 +664,7 @@ s32 D_800A9390 = 0 ;
     osRecvMesg(mq, &dummy, 1 );
     osContGetInitData(bitpattern, data);
     __osContLastCmd = 0 ;
-    func_80054240();
+    initPfsLockQueue();
     osCreateMesgQueue(&eepromMesgQueue, &eepromTimerMsg, 1);
     return ret;
 }

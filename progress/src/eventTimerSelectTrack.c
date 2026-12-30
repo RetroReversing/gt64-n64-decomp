@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK loadEventTrackSettings();                            /* extern */
-extern M2C_UNK D_80091AF0;
+extern M2C_UNK eventTrackPathTable;
 extern f32 D_80162700;
 extern f32 eventTrackScaleA;
 extern s32 gTrackPath;
 
-void eventTimerSelectTrack(s32 arg0) {
-    gTrackPath = *(&D_80091AF0 + arg0);
+/* Selects a track: looks up its path, loads the track settings, and resets both track scale floats to 1.0. */ void eventTimerSelectTrack(s32 trackIndex) {
+    gTrackPath = *(&eventTrackPathTable + trackIndex);
     loadEventTrackSettings();
     eventTrackScaleA = 1.0f;
     D_80162700 = 1.0f;

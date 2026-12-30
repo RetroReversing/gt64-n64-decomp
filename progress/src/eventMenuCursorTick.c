@@ -10,11 +10,11 @@ extern s16 eventMenuCursor;
 extern s32 eventMenuDoneCallback;
 extern s16 D_8015FD90[];
 extern void initEventTimerMenuEntries(void);
-extern void func_801A6118(void);
+extern void beginEventTimerScreenFade(void);
 extern void startEventTimerExitSlide(void);
 
 s32 pollEventMenuInput(s32);
-void func_801A2610(s32, u8);
+void stepEventMenuCursor(s32, u8);
 void moveMenuCursor(s32, s32);
 
 /* Per-frame tick for the event menu: moves the cursor, plays item feedback, and on A/B either confirms, backs out, or moves the cursor to the confirm item. */ void eventMenuCursorTick(void) {
@@ -26,13 +26,13 @@ void moveMenuCursor(s32, s32);
     moveMenuCursor((s32)&eventMenuCursor, 3);
     cursor = eventMenuCursor;
     if (cursor != 3) {
-        func_801A2610((s32)(D_8015FD90 + cursor), ((u8 *)&itemFlags)[cursor * 4 + 3]);
+        stepEventMenuCursor((s32)(D_8015FD90 + cursor), ((u8 *)&itemFlags)[cursor * 4 + 3]);
     }
     input = pollEventMenuInput(0);
     if (input > 0) {
         if (eventMenuCursor == 3) {
             eventMenuDoneCallback = (s32)initEventTimerMenuEntries;
-            *(s32 *)gEventTimer = (s32)func_801A6118;
+            *(s32 *)gEventTimer = (s32)beginEventTimerScreenFade;
             return;
         }
         eventMenuCursor = 3;

@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 
 void resetEventTimerCounters(void); /* matched callee */
 M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
 extern void *gEventTimer;
 extern s8 eventTimerSlideStep;
-extern s8 D_800E8836;
+extern s8 eventRoundCounter;
 extern M2C_UNK eventTimerHoldTick;
-extern M2C_UNK func_80004DF0;
-extern M2C_UNK func_80004E88;
+extern M2C_UNK prepareEventTimerForStageLoad;
+extern M2C_UNK enterEventTimerRunState;
 
-/* When the slide step reaches -3, resets the event counters and timer range, then moves the timer to the next state, or straight to the end state when D_800E8836 is -1. */ void finishEventSlideStep(void) {
+/* When the slide step reaches -3, resets the event counters and timer range, then moves the timer to the next state, or straight to the end state when eventRoundCounter is -1. */ void finishEventSlideStep(void) {
     if (eventTimerSlideStep == -3) {
         eventTimerSlideStep = 0;
         resetEventTimerCounters();
         addEventTimerRange(0x4000, 0x4FFF);
-        if (D_800E8836 == -1) {
-            M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80004DF0;
+        if (eventRoundCounter == -1) {
+            M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &prepareEventTimerForStageLoad;
             return;
         }
-        setEventTimerState(&eventTimerHoldTick, &func_80004E88);
+        setEventTimerCallback(&eventTimerHoldTick, &enterEventTimerRunState);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 4;
     }
 }

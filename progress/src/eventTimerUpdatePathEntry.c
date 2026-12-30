@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 
 s32 func_80026DEC(void *, u16);
-s32 func_800276E4();
+s32 steerEventTimerCarToWaypoint();
 s32 updateEventTimerControl();
 s32 getActorSlot();
 extern f64 D_800AB200;
 extern f64 D_800AB208;
 extern void *gEventTimer;
-extern u8 D_801626B0[];
+extern u8 gEventPathPlayerMask[];
 extern char gTimerPathEntries[];
 extern s32 initEventTimerPathEntry;
 
@@ -38,12 +38,12 @@ extern s32 initEventTimerPathEntry;
         M2C_FIELD(entry, f32 *, 0x54) = (f32) ((f64) M2C_FIELD(entry, f32 *, 0x54) + D_800AB208);
     }
     func_80026DEC(entry, M2C_FIELD(entry, u16 *, 0xC));
-    if (func_800276E4(entry) < 0) {
-        D_801626B0[M2C_FIELD(entry, u16 *, 0xA)] &= ~playerBit;
+    if (steerEventTimerCarToWaypoint(entry) < 0) {
+        gEventPathPlayerMask[M2C_FIELD(entry, u16 *, 0xA)] &= ~playerBit;
         M2C_FIELD(gEventTimer, s32 **, 0) = &initEventTimerPathEntry;
     } else {
-        D_801626B0[M2C_FIELD(entry, u16 *, 0xA)] &= ~playerBit;
-        D_801626B0[M2C_FIELD(entry, u16 *, 0xC)] |= playerBit;
+        gEventPathPlayerMask[M2C_FIELD(entry, u16 *, 0xA)] &= ~playerBit;
+        gEventPathPlayerMask[M2C_FIELD(entry, u16 *, 0xC)] |= playerBit;
     }
     updateEventTimerControl(entry, getActorSlot(M2C_FIELD(gEventTimer, s16 *, 0x22)));
 }

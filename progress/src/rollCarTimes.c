@@ -7,11 +7,11 @@ extern s32 D_801C1670[];
 extern u16 gRankLookupResult;
 extern s32 carTimes[];
 extern u16 gEventSlotIds[];
-extern s16 D_8015FC3A;
+extern s16 gEventDifficulty;
 extern u16 gEventPhase;
 extern f32 D_800919D4[];
 extern f32 D_80091A48[];
-extern s32 D_800E8830;
+extern s32 gEventRandomSalt;
 u32 guRandom(void);
 
 /* Rolls a new carTimes entry for each car 1-7 from one of two random tables, scaled by the car's factor and the current mode; sets -1 when the factor is zero. */
@@ -27,14 +27,14 @@ void rollCarTimes(void) {
     for (i = 1; i < 8; i++) {
         base = D_801C1670[gRankLookupResult];
 
-        roll = guRandom() + D_800E8830;
+        roll = guRandom() + gEventRandomSalt;
         if (gEventPhase != 7) {
             factor = tableA.v[roll & 0xF];
         }
 else {
             factor = tableB.v[roll & 0xF];
         }
-        factor *= D_80091A48[D_8015FC3A];
+        factor *= D_80091A48[gEventDifficulty];
         if (factor != 0.0f) {
             factor *= D_800919D4[gEventSlotIds[i]];
             if (gEventPhase == 7) {

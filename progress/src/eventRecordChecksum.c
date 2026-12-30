@@ -1,19 +1,19 @@
-s32 eventRecordChecksum(s32 *arg0) {
-    s32 sum;
-    s32 i;
+/* Sums the 33 32-bit words of an event record (the first word plus the rest in groups of four) into a checksum. */ s32 eventRecordChecksum(s32 *record) {
+    s32 checksum;
+    s32 wordCount;
 
-    sum = *arg0;
-    arg0 = (s32 *)((u8 *)arg0 + 4);
-    i = 1;
+    checksum = *record;
+    record = (s32 *)((u8 *)record + 4);
+    wordCount = 1;
 loop:
-    sum += arg0[0];
-    sum += arg0[1];
-    sum += arg0[2];
-    sum += arg0[3];
-    arg0 += 4;
-    i += 4;
-    if (i != 0x1D) {
+    checksum += record[0];
+    checksum += record[1];
+    checksum += record[2];
+    checksum += record[3];
+    record += 4;
+    wordCount += 4;
+    if (wordCount != 0x1D) {
         goto loop;
     }
-    return sum;
+    return checksum;
 }

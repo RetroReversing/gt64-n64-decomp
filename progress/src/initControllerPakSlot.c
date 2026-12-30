@@ -21,7 +21,7 @@ typedef struct {
     u8 unk0;
     u8 pad1[0x17];
 } Rec_D_8019A2E0;
-extern s16 D_800F1398[];
+extern s16 gPadPortMap[];
 extern s32 rumblePakResult[];
 extern Rec_D_8019A2E0 gRumbleStatus[];
 extern OSPfs gRumblePaks[4];
@@ -31,7 +31,7 @@ extern OSMesgQueue *rumblePfsQueue;
     s32 result;
     s32 attempt;
 
-    slot = D_800F1398[slot];
+    slot = gPadPortMap[slot];
     if (slot >= 4) {
         return 0;
     }

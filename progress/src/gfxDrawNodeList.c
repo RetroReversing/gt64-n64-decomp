@@ -37,7 +37,7 @@ typedef struct Node {
 } Node;
 
 extern u32 osVirtualToPhysical(void *vaddr);
-extern void func_8004CD4C(Mtx *mtx, f32 x, f32 y, f32 z);
+extern void setRotationMatrixRPY(Mtx *mtx, f32 x, f32 y, f32 z);
 extern void guMtxCatL(Mtx *m, Mtx *n, Mtx *res);
 extern void guTranslate(Mtx *m, s32 x, s32 y, s32 z);
 
@@ -79,7 +79,7 @@ extern SegEntry gTrackSlots[];
                 nodeMtxPtr++;
             } else {
                 guTranslate(D_8012AF48, entry->x, entry->y, entry->z);
-                func_8004CD4C(&rotMtx, entry->rx, entry->ry, entry->rz);
+                setRotationMatrixRPY(&rotMtx, entry->rx, entry->ry, entry->rz);
                 guMtxCatL(D_8012AF48, &nodeMtx, D_8012AF48);
                 guMtxCatL(&rotMtx, D_8012AF48, D_8012AF48);
                 guMtxCatL(D_8012AF48, &D_80114540, D_8012AF48);

@@ -16,16 +16,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK *func_8003F3C4(s16);                        /* extern */
+M2C_UNK *getTrackTableEntry(s16);                        /* extern */
 extern void *eventTimerTarget;
 extern M2C_UNK gEventPhaseBlock;
 
-M2C_UNK *findTargetTrackEntry(void) {
-    M2C_UNK *temp_v0;
+/* Looks up the track entry for the event timer's target id; falls back to gEventPhaseBlock when there is none. */ M2C_UNK *findTargetTrackEntry(void) {
+    M2C_UNK *trackEntry;
 
-    temp_v0 = func_8003F3C4(M2C_FIELD(eventTimerTarget, s16 *, 0x22));
-    if (temp_v0 == NULL) {
+    trackEntry = getTrackTableEntry(M2C_FIELD(eventTimerTarget, s16 *, 0x22));
+    if (trackEntry == NULL) {
         return &gEventPhaseBlock;
     }
-    return temp_v0;
+    return trackEntry;
 }

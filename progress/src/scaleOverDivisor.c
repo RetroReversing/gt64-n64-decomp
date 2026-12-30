@@ -1,10 +1,10 @@
-f64 scaleOverDivisor(f64 arg0, f64 arg1) {
-    f64 r;
+/* Returns value scaled by 8 / divisor, or 0 when divisor is zero. */ f64 scaleOverDivisor(f64 value, f64 divisor) {
+    f64 quotient;
 
-    if (arg1 == 0.0) {
-        r = 0.0;
+    if (divisor == 0.0) {
+        quotient = 0.0;
     } else {
-        r = 8.0 / arg1;
+        quotient = 8.0 / divisor;
     }
-    return r * arg0;
+    return quotient * value;
 }

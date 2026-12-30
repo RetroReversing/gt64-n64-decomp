@@ -24,7 +24,7 @@ extern MenuState *gEventTimer;
 void navigateMenuCursor(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
 void updateEventMenuSelect(void);
-void func_801B4778(void);
+void beginEventTimerEndFade(void);
 
 /* Polls the event menu for input, updates the highlighted entry, and moves the menu to its select or confirm handler. */ void updateEventMenuInput(void) {
     SubState *sub = &gEventTimer->sub;
@@ -43,11 +43,11 @@ void func_801B4778(void);
             gEventTimer->next = updateEventMenuSelect;
         }
         if (gEventTimer->m148 == 0xA) {
-            gEventTimer->next = func_801B4778;
+            gEventTimer->next = beginEventTimerEndFade;
         }
     } else if (res < 0) {
         if (gEventTimer->m148 == 0xA) {
-            gEventTimer->next = func_801B4778;
+            gEventTimer->next = beginEventTimerEndFade;
         } else {
             gEventTimer->m146 = 1;
             gEventTimer->m148 = 0xA;

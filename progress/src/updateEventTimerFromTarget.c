@@ -31,7 +31,7 @@ extern void eventTimerUpdateSprite(u8);
 extern void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
 extern SceneState *gEventTimer;
 extern SceneState *eventTimerTarget;
-extern s16 D_801653C0;
+extern s16 gEventTimerUseChildIndex;
 extern void eventTimerFree(void);
 
 /* Per-frame update: places the event timer at its child's point, copies the child's payload, and records the entry, ending the timer when its end flag is set. */ void updateEventTimerFromTarget(void) {
@@ -48,7 +48,7 @@ extern void eventTimerFree(void);
         childPayload->count--;
         gEventTimer->update = eventTimerFree;
     }
-    if (D_801653C0 != 0) {
+    if (gEventTimerUseChildIndex != 0) {
         eventTimerUpdateSprite(0);
         recordEventTimerEntry(~eventTimerTarget->index & 3);
     } else {

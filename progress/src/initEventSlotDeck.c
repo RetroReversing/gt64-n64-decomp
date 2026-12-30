@@ -10,7 +10,7 @@ void eventTimerAdd(void (*)(void), s32, s32);
 void registerEventSlotTasks(void);
 void startEventTimerEntryWait(void);
 void beginEventTimerSlideVariant(void);
-void func_801A4A54(void);
+void openEventMenu(void);
 
 /* Resets the event slot pool, deals seven random pool entries into gEventSlotIds, and registers the event timer's menu callback. */ void initEventSlotDeck(void) {
     s32 slotIdx;
@@ -41,6 +41,6 @@ void func_801A4A54(void);
     gEventTimer->unk136 = 0;
     gEventTimer->unk160 = 0;
     D_80162CB6 = 2;
-    gEventTimer->unk0 = func_801A4A54;
+    gEventTimer->unk0 = openEventMenu;
     startEventTimerEntryWait();
 }

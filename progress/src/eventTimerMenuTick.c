@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern u16 gTextLanguage;
 extern u8 *gEventTimer;
-extern u16 D_800E8884;
+extern u16 gEventTimerPadIndex;
 extern s32 gControllerPakFileInfo;
 extern s32 hudOptionFlags;
 extern char eventTimerMsgQueue[];
@@ -46,7 +46,7 @@ void updateEventResultDisplay(void);
     }
     queueDrawRecord(*(M2C_UNK *)((s8 *)&D_800941B0 + (gTextLanguage * 8)), 0x58, 0xCC, 0, highlightFlag);
     queueDrawRecord(*(M2C_UNK *)((s8 *)&D_800941C8 + (gTextLanguage * 8)), 0x58, 0xD6, 0, 0);
-    buttons = padButtonsPressed[D_800E8884];
+    buttons = padButtonsPressed[gEventTimerPadIndex];
     if (buttons & 0x8000) {
         *(void (**)(void))gEventTimer = updateEventMenuSelection;
         return;

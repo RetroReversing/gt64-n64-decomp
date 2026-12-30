@@ -13,22 +13,22 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
 s32 sumActiveSlotIds();                                /* extern */
 M2C_UNK resetEventTimerCounters();                            /* extern */
 M2C_UNK resetTrackSlots();                            /* extern */
 M2C_UNK stopEventMusic();                            /* extern */
 extern void *gEventTimer;
 extern s8 eventTimerSlideStep;
-extern u8 D_800EAB18;
+extern u8 gEventTimerHoldPending;
 extern M2C_UNK eventTimerHoldTick;
-extern M2C_UNK func_8000360C;
+extern M2C_UNK armEventTimerReset;
 extern M2C_UNK startEventTimerHold;
 extern M2C_UNK beginEventTimerHold;
 
 /* Per-frame check for the event timer: while any slot is still active it moves to a countdown stage; once slots are clear and the slide step is idle (-1), it stops event music, resets the slide step, sets up the timer ranges and starts the hold countdown. */ void eventTimerAwaitSlotsClear(void) {
     if (sumActiveSlotIds() != 0) {
-        if (D_800EAB18 != 0) {
+        if (gEventTimerHoldPending != 0) {
             M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &beginEventTimerHold;
         } else {
             M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &startEventTimerHold;
@@ -40,7 +40,7 @@ extern M2C_UNK beginEventTimerHold;
         resetEventTimerCounters();
         addEventTimerRange(0x1000, 0x1FFF);
         addEventTimerRange(0x4000, 0x4FFF);
-        setEventTimerState(&eventTimerHoldTick, &func_8000360C);
+        setEventTimerCallback(&eventTimerHoldTick, &armEventTimerReset);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 4;
     }
 }

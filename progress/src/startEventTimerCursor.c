@@ -4,7 +4,7 @@ extern S0 *gEventTimer;
 extern S1 *eventTimerTarget;
 void eventTimerUpdateCursor(void);
 
-void startEventTimerCursor(void) {
+/* Starts the event timer cursor: takes the target from the timer, places the cursor at the target's position plus the timer's offset, sets its angle-or-limit field to 0xFFFF, and installs eventTimerUpdateCursor as the per-frame callback. */ void startEventTimerCursor(void) {
     eventTimerTarget = gEventTimer->unkC;
     gEventTimer->unk124 = eventTimerTarget->unk140 + gEventTimer->unk40;
     gEventTimer->unk12C = 0xFFFF;

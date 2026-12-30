@@ -38,16 +38,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80054240();                            /* extern */
+M2C_UNK initPfsLockQueue();                            /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern s32 D_800A9C80;
 extern M2C_UNK D_801A12D8;
 
-void pfsLockMesgQueue(void) {
-    M2C_UNK sp1C;
+/* Locks the PFS message queue: creates the queue on first use, then waits for a message to take the lock. */ void pfsLockMesgQueue(void) {
+    M2C_UNK msg;
 
     if (D_800A9C80 == 0) {
-        func_80054240();
+        initPfsLockQueue();
     }
-    osRecvMesg(&D_801A12D8, &sp1C, 1);
+    osRecvMesg(&D_801A12D8, &msg, 1);
 }

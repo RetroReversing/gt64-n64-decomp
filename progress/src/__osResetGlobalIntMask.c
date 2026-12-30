@@ -22,10 +22,10 @@
 /* identical to __osResetGlobalIntMask in W.G. 3DHOCKEY98 (matched), with its names changed by decompdecomp */
 /* identical to __osResetGlobalIntMask in WWF: Attitude (matched), with its names changed by decompdecomp */
 extern s32 __osDisableInt(void);
-extern s32 D_800A81A0;
+extern s32 __osGlobalIntMask;
 extern void __osRestoreInt(s32);
-void __osResetGlobalIntMask(s32 mask) {
+/* Clears the given interrupt bits in the global interrupt mask (keeping bits 0x401 set) while interrupts are disabled, then restores the previous interrupt state. */ void __osResetGlobalIntMask(s32 mask) {
     register s32 sr = __osDisableInt();
-    D_800A81A0 &= ~(mask & ~0x401);
+    __osGlobalIntMask &= ~(mask & ~0x401);
     __osRestoreInt(sr);
 }

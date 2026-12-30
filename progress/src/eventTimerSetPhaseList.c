@@ -1,11 +1,11 @@
 typedef struct RenderSettings RenderSettings;
 
-extern RenderSettings **D_8008EDF0[];
+extern RenderSettings **gEventPhaseLists[];
 extern RenderSettings **gEventPhaseList;
 extern u16 gEventPhase;
 void applyEventPhaseDisplay(RenderSettings *);
 
-void eventTimerSetPhaseList(s32 arg0) {
-    gEventPhaseList = D_8008EDF0[arg0];
+/* Selects the phase list at listIndex and applies the display for the current event phase. */ void eventTimerSetPhaseList(s32 listIndex) {
+    gEventPhaseList = gEventPhaseLists[listIndex];
     applyEventPhaseDisplay(gEventPhaseList[gEventPhase]);
 }

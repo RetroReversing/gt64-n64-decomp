@@ -19,9 +19,9 @@ extern MenuTask2D68 *gEventTimer;
 extern MenuTask2D68 *eventTimerTarget;
 extern u8 D_801C143C[];
 void loadEventTimerLabel(void *);
-void func_801B2DF0(void);
+void refreshEventTimerSpriteForType4(void);
 
-/* Makes the timer's child the target, shows the label for the child's current input value, sets the timer's flag bit 0x80, and switches the timer's update callback to func_801B2DF0. */ void startEventTimerChildLabel(void) {
+/* Makes the timer's child the target, shows the label for the child's current input value, sets the timer's flag bit 0x80, and switches the timer's update callback to refreshEventTimerSpriteForType4. */ void startEventTimerChildLabel(void) {
     MenuInput2D68 *input;
 
     eventTimerTarget = gEventTimer->child;
@@ -29,5 +29,5 @@ void func_801B2DF0(void);
     loadEventTimerLabel(D_801C143C);
     gEventTimer->label = input->input + 0x15D;
     gEventTimer->flags |= 0x80;
-    gEventTimer->callback = func_801B2DF0;
+    gEventTimer->callback = refreshEventTimerSpriteForType4;
 }

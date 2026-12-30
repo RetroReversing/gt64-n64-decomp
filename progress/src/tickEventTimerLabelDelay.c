@@ -17,7 +17,7 @@ M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 extern u16 gEventTimerStep;
 extern void *gEventTimer;
 extern void *eventTimerTarget;
-extern M2C_UNK func_8001028C;
+extern M2C_UNK refreshEventTimerSprite;
 
 /* Counts the label delay down by gEventTimerStep; when it runs out, moves the timer to its next state, then updates the sprite and queues the draw entry. */ void tickEventTimerLabelDelay(void) {
     void *temp_t0;
@@ -26,7 +26,7 @@ extern M2C_UNK func_8001028C;
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) < 0) {
         eventTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
         M2C_FIELD(eventTimerTarget, s16 *, 0x122) = -3;
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001028C;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &refreshEventTimerSprite;
     }
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();

@@ -18,14 +18,14 @@ M2C_UNK updateRacePosition(s32, u16);                    /* extern */
 extern void *gEventTimer;
 extern void *eventTimerTarget;
 extern s16 gTimerCompletedMask;
-extern M2C_UNK func_8001CFC8;
+extern M2C_UNK updateEventTimerLapProgress;
 
 /* Per-tick lap progress for the event timer: updates the lap counter, marks a completed lap and sets the finish state, and updates race position. */ void tickEventTimerLapProgress(void) {
     eventTimerTarget = M2C_FIELD(gEventTimer, void **, 0xC);
     updateLapCounter(0);
     if (M2C_FIELD(gEventTimer, s16 *, 0x150) >= 0) {
         gTimerCompletedMask |= 1 << (M2C_FIELD(gEventTimer, u16 *, 0x22) + 0x1F);
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001CFC8;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventTimerLapProgress;
     }
     if (gTimerCompletedMask & 0xFFF) {
         M2C_FIELD(gEventTimer, s32 *, 0x134) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x134) + 0x14D);

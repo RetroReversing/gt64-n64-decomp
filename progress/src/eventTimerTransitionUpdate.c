@@ -18,7 +18,7 @@ extern TransitionOwner11ECC *gEventTimer;
 extern RenderSettings **gEventPhaseList;
 extern s16 gLeaderLap;
 extern s16 gRaceStage;
-extern s16 D_8015FD62;
+extern s16 gEventTransitionFlag;
 extern u16 gEventPhase;
 extern u16 gEventTimerStep;
 void eventTimerFree(void);
@@ -52,13 +52,13 @@ void applyEventPhaseDisplay(void *);
         }
     }
 
-    D_8015FD62 = 0;
+    gEventTransitionFlag = 0;
     if (transition->direction > 0) {
         if (gEventPhase >= 6) {
             transition->timer = (s32)((u32)transition->timer - gEventTimerStep);
             if (transition->timer < 0) {
                 transition->timer = 0x186A0;
-                D_8015FD62 = 1;
+                gEventTransitionFlag = 1;
                 gRaceStage += transition->direction;
                 if (gRaceStage == 7) {
                     transition->direction = 0;
@@ -70,7 +70,7 @@ void applyEventPhaseDisplay(void *);
             transition->timer = (s32)((u32)transition->timer - gEventTimerStep);
             if (transition->timer < 0) {
                 transition->timer = 0x186A0;
-                D_8015FD62 = 1;
+                gEventTransitionFlag = 1;
                 gRaceStage += transition->direction;
                 if (gRaceStage == 0) {
                     transition->direction = 0;

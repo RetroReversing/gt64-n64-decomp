@@ -1,7 +1,7 @@
 struct SaveQueue;
 
-void func_80043B90(void);
-void func_80043BD0(void);
+void waitForRumbleMessage(void);
+void wakeRumbleThread(void);
 s32 osEepromProbe(struct SaveQueue *);
 s32 eepromWriteBlocks(struct SaveQueue *, u8, u8 *, s32);
 extern struct SaveQueue eepromQueue;
@@ -14,9 +14,9 @@ extern s32 eepromPackedBuf[8][4];
     s32 writeStatus;
     s32 (*row)[4];
 
-    func_80043B90();
+    waitForRumbleMessage();
     probeResult = osEepromProbe(&eepromQueue);
-    func_80043BD0();
+    wakeRumbleThread();
     if (probeResult != 2) {
         return 1;
     }
@@ -37,17 +37,17 @@ clear_row: {
 
     result = 0;
     saveSlot <<= 5;
-    func_80043B90();
+    waitForRumbleMessage();
     writeStatus = eepromWriteBlocks(&eepromQueue, (u8)saveSlot, (u8 *)&eepromPackedBuf, 0x78);
-    func_80043BD0();
+    wakeRumbleThread();
     if (writeStatus == 8) {
         result = 1;
     }
 
     saveSlot += 16;
-    func_80043B90();
+    waitForRumbleMessage();
     saveSlot = (u32)eepromWriteBlocks(&eepromQueue, (u8)saveSlot, (u8 *)&eepromPackedBuf, 0x78);
-    func_80043BD0();
+    wakeRumbleThread();
     if (saveSlot == 8U) {
         result |= 2;
     }

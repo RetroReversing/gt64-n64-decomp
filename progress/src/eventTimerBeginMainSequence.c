@@ -5,7 +5,7 @@ extern S1 *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
@@ -35,5 +35,5 @@ void eventTimerWaitForFade(void);
     gEventTimerValueNext = gEventTimerValueTable;
     startEventFade(0xFF, 0xFF, 0xFF, 0x10);
     eventTimerInitSlideState();
-    setEventTimerState(eventTimerWaitForFade, 0);
+    setEventTimerCallback(eventTimerWaitForFade, 0);
 }

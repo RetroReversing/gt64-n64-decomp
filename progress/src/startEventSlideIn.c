@@ -6,7 +6,7 @@ typedef s32 M2C_UNK32;
 extern s16 gFadeMode;
 extern void * gEventTimer;
 extern s16 D_80162D7A;
-extern s16 D_80162D7C;
+extern s16 gEventTimerIntroStep;
 void beginEventTypeOne(void);
 void checkEventTimerSlideExit(void);
 
@@ -21,7 +21,7 @@ M2C_UNK addEventTimerRange(u16, u16);                    /* extern */
         timer = gEventTimer;
         addEventTimerRange(M2C_FIELD(timer, u16 *, 0x158), M2C_FIELD(timer, u16 *, 0x15A));
         D_80162D7A = 2;
-        D_80162D7C = 0;
+        gEventTimerIntroStep = 0;
         eventTimerAdd(&beginEventTypeOne, 0x6000, 1);
         M2C_FIELD(gEventTimer, s32 *, 0) = &checkEventTimerSlideExit;
     }

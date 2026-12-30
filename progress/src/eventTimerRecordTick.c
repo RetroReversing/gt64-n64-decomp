@@ -20,7 +20,7 @@ typedef struct RenderState {
 
 extern RenderState *gEventTimer;
 extern RenderChild *eventTimerTarget;
-extern s16 D_801653C0;
+extern s16 gEventTimerUseChildIndex;
 void eventTimerFree(void);
 void eventTimerUpdateSprite(u8);
 void recordEventTimerEntry(u16);
@@ -34,7 +34,7 @@ void recordEventTimerEntry(u16);
         tail->count--;
         gEventTimer->update = eventTimerFree;
     }
-    if (D_801653C0 != 0) {
+    if (gEventTimerUseChildIndex != 0) {
         eventTimerUpdateSprite(0);
         slotBits = (u16)((~(u32)eventTimerTarget->index) & 3U);
         recordEventTimerEntry(slotBits);

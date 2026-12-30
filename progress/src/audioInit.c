@@ -68,8 +68,8 @@ typedef struct {
 
 void alHeapInit(ALHeap *, u8 *, s32);
 void alSynAddPlayer(void *, ALPlayer *);
-void func_800454BC(s32, s32);
-void func_80047414(u8 *, u8, u32);
+void setAudioVolumeScales(s32, s32);
+void audioMemset(u8 *, u8, u32);
 void *alHeapDBAlloc(u8 *, s32, ALHeap *, s32, s32);
 s32 alSynAllocVoice(void *, VoiceEntry *, ALVoiceConfig *);
 s32 relocateSampleBank(s32, s32);
@@ -82,8 +82,8 @@ extern ALPlayer gAudioPlayer;
 extern ALHeap gAudioHeap;
 extern s32 gAudioNumVoices;
 extern VoiceEntry *gAudioVoices;
-extern s32 D_8019C6A0;
-extern s32 D_8019C6A4;
+extern s32 gMusicTrackStart;
+extern s32 gMusicTrackEnd;
 extern s32 D_8019C6A8;
 extern s32 gAudioKeyRanks;
 extern s32 gAudioFrameRate;
@@ -91,7 +91,7 @@ extern s32 D_8019C6BC;
 extern s32 musRandomSeed;
 extern s32 gAudioTickCount;
 extern s16 gForceCenterPan;
-extern s16 D_8019C6D2;
+extern s16 gAudioPausedForRomLoad;
 extern u8 gAudioSynth[];
 extern ChanEntry *gAudioChannels;
 
@@ -103,23 +103,23 @@ s32 audioInit(AudioInitConfig *cfg) {
     s32 i;
 
     gAudioNumVoices = cfg->numVoices;
-    D_8019C6A0 = cfg->m1C;
-    D_8019C6A4 = cfg->m20;
+    gMusicTrackStart = cfg->m1C;
+    gMusicTrackEnd = cfg->m20;
     D_8019C6A8 = cfg->m24;
     gAudioKeyRanks = cfg->m28;
     gForceCenterPan = 0;
-    D_8019C6D2 = 0;
+    gAudioPausedForRomLoad = 0;
     if (osTvType == 0) {
         gAudioFrameRate = 0x32;
     } else {
         gAudioFrameRate = 0x3C;
     }
-    func_80047414(cfg->heapBuf, 0, cfg->heapSize);
+    audioMemset(cfg->heapBuf, 0, cfg->heapSize);
     alHeapInit(&gAudioHeap, cfg->heapBuf, cfg->heapSize);
     gAudioVoices = alHeapDBAlloc(0, 0, &gAudioHeap, 1, gAudioNumVoices * sizeof(VoiceEntry));
     gAudioChannels = alHeapDBAlloc(0, 0, &gAudioHeap, 1, gAudioNumVoices * sizeof(ChanEntry));
-    func_80047414((u8 *)gAudioVoices, 0, gAudioNumVoices * sizeof(VoiceEntry));
-    func_80047414((u8 *)gAudioChannels, 0, gAudioNumVoices * sizeof(ChanEntry));
+    audioMemset((u8 *)gAudioVoices, 0, gAudioNumVoices * sizeof(VoiceEntry));
+    audioMemset((u8 *)gAudioChannels, 0, gAudioNumVoices * sizeof(ChanEntry));
 
     synCfg.maxVVoices = gAudioNumVoices;
     synCfg.maxPVoices = gAudioNumVoices;
@@ -135,7 +135,7 @@ s32 audioInit(AudioInitConfig *cfg) {
 
     audioInitSystem(cfg->m04, &synCfg, cfg->outputRate, &outCfg, cfg->m3C, cfg->m40, gAudioFrameRate);
     relocateSampleBank(cfg->m14, cfg->m18);
-    func_800454BC(3, 0x7FFF);
+    setAudioVolumeScales(3, 0x7FFF);
 
     gAudioTickCount = 0;
     D_8019C6BC = 1;

@@ -80,9 +80,9 @@ typedef struct {
     u32 val : 11;
     u32 lo : 14;
 } Rec_bf_7;
-extern void *D_801652E8[];
-extern f64 D_801652F8[];
-extern f64 D_80165348[];
+extern void *gCarWheelPtrs[];
+extern f64 gWheelRefX[];
+extern f64 gWheelRelZ[];
 extern f64 D_80165320[];
 
 typedef struct {
@@ -143,29 +143,29 @@ typedef struct {
         if ((void *) markerTable->unk3D8[i] == NULL) {
             break;
         }
-        D_801652E8[i] = (void *) markerTable->unk3D8[i];
+        gCarWheelPtrs[i] = (void *) markerTable->unk3D8[i];
         switch (i) {
         case 0:
-            guMtxXFML((Mtx *) ((s8 *) gEventTimer + 0x88), ((Rec_temp_v0_4 *) D_801652E8[i])->unk4 + 10.0f, ((Rec_temp_v0_4 *) D_801652E8[i])->unk8, ((Rec_temp_v0_4 *) D_801652E8[i])->unkC, &outX, &outY, &outZ);
+            guMtxXFML((Mtx *) ((s8 *) gEventTimer + 0x88), ((Rec_temp_v0_4 *) gCarWheelPtrs[i])->unk4 + 10.0f, ((Rec_temp_v0_4 *) gCarWheelPtrs[i])->unk8, ((Rec_temp_v0_4 *) gCarWheelPtrs[i])->unkC, &outX, &outY, &outZ);
             break;
         case 1:
-            guMtxXFML((Mtx *) ((s8 *) gEventTimer + 0x88), ((Rec_temp_v0_3 *) D_801652E8[i])->unk4 - 10.0f, ((Rec_temp_v0_3 *) D_801652E8[i])->unk8, ((Rec_temp_v0_3 *) D_801652E8[i])->unkC, &outX, &outY, &outZ);
+            guMtxXFML((Mtx *) ((s8 *) gEventTimer + 0x88), ((Rec_temp_v0_3 *) gCarWheelPtrs[i])->unk4 - 10.0f, ((Rec_temp_v0_3 *) gCarWheelPtrs[i])->unk8, ((Rec_temp_v0_3 *) gCarWheelPtrs[i])->unkC, &outX, &outY, &outZ);
             break;
         case 2:
-            guMtxXFML((Mtx *) ((s8 *) gEventTimer + 0x88), ((Rec_temp_v0_2 *) D_801652E8[i])->unk4 - 12.0f, ((Rec_temp_v0_2 *) D_801652E8[i])->unk8, ((Rec_temp_v0_2 *) D_801652E8[i])->unkC, &outX, &outY, &outZ);
+            guMtxXFML((Mtx *) ((s8 *) gEventTimer + 0x88), ((Rec_temp_v0_2 *) gCarWheelPtrs[i])->unk4 - 12.0f, ((Rec_temp_v0_2 *) gCarWheelPtrs[i])->unk8, ((Rec_temp_v0_2 *) gCarWheelPtrs[i])->unkC, &outX, &outY, &outZ);
             break;
         case 3:
-            guMtxXFML((Mtx *) ((s8 *) gEventTimer + 0x88), ((Rec_temp_v0 *) D_801652E8[i])->unk4 + 12.0f, ((Rec_temp_v0 *) D_801652E8[i])->unk8, ((Rec_temp_v0 *) D_801652E8[i])->unkC, &outX, &outY, &outZ);
+            guMtxXFML((Mtx *) ((s8 *) gEventTimer + 0x88), ((Rec_temp_v0 *) gCarWheelPtrs[i])->unk4 + 12.0f, ((Rec_temp_v0 *) gCarWheelPtrs[i])->unk8, ((Rec_temp_v0 *) gCarWheelPtrs[i])->unkC, &outX, &outY, &outZ);
             break;
         }
-        D_801652F8[i] = ((Rec_func_80038508_D_800DB5D0 *) gEventTimer)->m40 + (f64) outX;
+        gWheelRefX[i] = ((Rec_func_80038508_D_800DB5D0 *) gEventTimer)->m40 + (f64) outX;
         D_80165320[i] = ((Rec_func_80038508_D_800DB5D0 *) gEventTimer)->m48 + (f64) outY;
-        D_80165348[i] = ((Rec_func_80038508_D_800DB5D0 *) gEventTimer)->m50 + (f64) outZ;
-        ((Rec_temp_v0_5 *) D_801652E8[i])->unk20 &= 0x9FFFFFFF;
-        ((Rec_temp_v0_6 *) D_801652E8[i])->unk20 |= flagBits;
-        ((Rec_bf_7 *) D_801652E8[i])->val = markerVal;
-        ((Rec_item1 *) D_801652E8[i])->unk40 = (f64) D_801652F8[i];
-        ((Rec_item1 *) D_801652E8[i])->unk48 = (f64) D_80165348[i];
-        updateTrackProbes((u8 *) D_801652E8[i] + 0x68);
+        gWheelRelZ[i] = ((Rec_func_80038508_D_800DB5D0 *) gEventTimer)->m50 + (f64) outZ;
+        ((Rec_temp_v0_5 *) gCarWheelPtrs[i])->unk20 &= 0x9FFFFFFF;
+        ((Rec_temp_v0_6 *) gCarWheelPtrs[i])->unk20 |= flagBits;
+        ((Rec_bf_7 *) gCarWheelPtrs[i])->val = markerVal;
+        ((Rec_item1 *) gCarWheelPtrs[i])->unk40 = (f64) gWheelRefX[i];
+        ((Rec_item1 *) gCarWheelPtrs[i])->unk48 = (f64) gWheelRelZ[i];
+        updateTrackProbes((u8 *) gCarWheelPtrs[i] + 0x68);
     }
 }

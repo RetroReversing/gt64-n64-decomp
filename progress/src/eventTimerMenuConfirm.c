@@ -10,7 +10,7 @@ void tickEventMenuFadeOut(void);
 M2C_UNK requestScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawEventMenu();                            /* extern */
 
-void eventTimerMenuConfirm(void) {
+/* Draws the event menu; when A is pressed, starts a white fade-out and hands the timer over to tickEventMenuFadeOut. */ void eventTimerMenuConfirm(void) {
     drawEventMenu();
     if (padButtonsPressed & 0x8000) {
         requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);

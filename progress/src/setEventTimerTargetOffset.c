@@ -6,7 +6,7 @@ void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 
-void setEventTimerTargetOffset(void) {
+/* Points eventTimerTarget at the timer's target, sets the timer's offset from that target, then redraws the sprite and draw entry. */ void setEventTimerTargetOffset(void) {
     eventTimerTarget = gEventTimer->unkC;
     gEventTimer->unk40 = gEventTimer->unk124 - eventTimerTarget->unk40;
     eventTimerUpdateSprite(1);

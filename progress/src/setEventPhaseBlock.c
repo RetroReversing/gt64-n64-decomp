@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gEventPhaseBlock;
 
-void setEventPhaseBlock(s32 arg0, s32 arg1) {
-    M2C_FIELD(&gEventPhaseBlock, s32 *, 0) = arg1;
-    M2C_FIELD(&gEventPhaseBlock, s32 *, 4) = arg0;
+/* Stores the two words of the event phase block: first at offset 0 and second at offset 4. */ void setEventPhaseBlock(s32 second, s32 first) {
+    M2C_FIELD(&gEventPhaseBlock, s32 *, 0) = first;
+    M2C_FIELD(&gEventPhaseBlock, s32 *, 4) = second;
 }

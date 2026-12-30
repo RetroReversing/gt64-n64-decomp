@@ -9,12 +9,12 @@ void setupEventTimerLabelAlt(void);
 void setupEventTimerLabelPlain(void);
 void setupEventTypeLabel(void);
 void setupEventTimerMenu(void);
-void func_801B0E70(void);
+void beginEventTimerWhiteFadeIfIdle(void);
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-/* Starts the event timer intro: clears the timer's position, copies the player's record id, registers the four intro handlers, fades in, and hands over to the next state at func_801B0E70. */ void beginEventTimerIntro(void) {
+/* Starts the event timer intro: clears the timer's position, copies the player's record id, registers the four intro handlers, fades in, and hands over to the next state at beginEventTimerWhiteFadeIfIdle. */ void beginEventTimerIntro(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 0;
     M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) gEventPlayerRecordId;
     eventTimerAdd(&setupEventTimerLabelAlt, 0x4802, 0);
@@ -23,5 +23,5 @@ M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
     eventTimerAdd(&setupEventTimerMenu, 0x4810, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 0xFF;
     startEventFade(0xFF, 0xFF, 0xFF, 0x10);
-    M2C_FIELD(gEventTimer, s32 *, 0) = &func_801B0E70;
+    M2C_FIELD(gEventTimer, s32 *, 0) = &beginEventTimerWhiteFadeIfIdle;
 }

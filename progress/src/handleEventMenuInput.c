@@ -16,7 +16,7 @@ void *eventTimerAdd(void (*)(void), u32, s32);
 void setupEventMenuInput(void);
 void eventTimerStartEntrySlide(void);
 void beginEventStartPrompt(void);
-void func_801A540C(void);
+void startEventFadeThenSlideIn(void);
 void beginEventTimerEntryMenu(void);
 
 /* Moves the event menu cursor and handles one poll: a confirm starts the chosen entry and sets the next state, a cancel returns to the previous menu. */ void handleEventMenuInput(void) {
@@ -34,7 +34,7 @@ void beginEventTimerEntryMenu(void);
             gEventTimer->duration = 0x13A;
             gEventTimer->next = beginEventStartPrompt;
         } else {
-            gEventTimer->next = func_801A540C;
+            gEventTimer->next = startEventFadeThenSlideIn;
         }
         return;
     }

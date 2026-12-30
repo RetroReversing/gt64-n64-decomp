@@ -2,7 +2,7 @@ typedef struct Node { struct Node *next; struct Node *prev; s32 val; s16 half; }
 extern s32 pushListNodeLocked(void *, void *, s32);
 extern s32 removeListNodeLocked(void *);
 extern s32 sendPendingRumbleRequests(void);
-extern s32 func_80045A90(s32);
+extern s32 countAudioVoicesByHandle(s32);
 extern s32 osRecvMesg(void *, s16 **, s32);
 extern u8 gSfxVoices[];
 extern u8 D_80167580[];
@@ -32,7 +32,7 @@ void func_80041FA4(void) {
                 if ((t != 0) && (t < 0xFF)) {
                     *(s16 *)(q + 0x30) = t - 1;
                 }
-                if (func_80045A90(*(s32 *)(p + 0x40)) == 0) {
+                if (countAudioVoicesByHandle(*(s32 *)(p + 0x40)) == 0) {
                     *(u16 *)(p + 0x12) &= 0xF801;
                     *(u8 *)(p + 0x10) &= 0xFF80;
                 }

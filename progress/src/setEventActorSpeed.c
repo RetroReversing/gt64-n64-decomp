@@ -16,20 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8002FE10(f64 *, f64 *, s32, s32, s32); /* matched callee */
+void storeMotionSpeed(f64 *, f64 *, s32, s32, s32); /* matched callee */
 void updateMotionRange(void *); /* matched callee */
 extern f64 D_800AB6E8;
 extern f64 D_800AB6F0;
 extern void *gEventTimer;
 
-/* Sets an event actor's speed from a scale factor, clamps it via func_8002FE10, and marks its mode bits. */ void setEventActorSpeed(void *actor, f32 scale) {
+/* Sets an event actor's speed from a scale factor, clamps it via storeMotionSpeed, and marks its mode bits. */ void setEventActorSpeed(void *actor, f32 scale) {
     f64 maxSpeed;
     f64 curSpeed;
     s16 mode;
 
     maxSpeed = (f64) scale * D_800AB6E8 * D_800AB6F0;
     curSpeed = 0.0;
-    func_8002FE10(&curSpeed, &maxSpeed, (s32) M2C_FIELD(actor, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0), u16 *, 0x10), 0x2710);
+    storeMotionSpeed(&curSpeed, &maxSpeed, (s32) M2C_FIELD(actor, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0), u16 *, 0x10), 0x2710);
     M2C_FIELD(actor, f64 *, 0x108) = maxSpeed;
     M2C_FIELD(actor, f64 *, 0x110) = maxSpeed;
     M2C_FIELD(actor, f64 *, 0x100) = curSpeed;

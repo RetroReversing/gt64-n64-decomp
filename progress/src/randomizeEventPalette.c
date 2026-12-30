@@ -11,15 +11,15 @@ extern S64 D_80066854;
 extern void **gEventTimer;
 extern s16 gEventType;
 extern u16 gEventSubtype;
-extern s32 D_800E8830;
+extern s32 gEventRandomSalt;
 extern u8 D_8015FD68[4];
 extern u16 D_8015FD82;
 extern u16 D_8015FD8A;
 extern u16 D_8015FD94;
-extern void func_80004068(void);
+extern void armEventTimerBoot(void);
 s32 guRandom(void);
 
-/* Picks a random colour set for the event palette from the tables in the data section, copies it into D_8015FD68, and points the event update at func_80004068. */
+/* Picks a random colour set for the event palette from the tables in the data section, copies it into D_8015FD68, and points the event update at armEventTimerBoot. */
 void randomizeEventPalette(void) {
     S12 table12;
     S32 table32;
@@ -36,7 +36,7 @@ void randomizeEventPalette(void) {
 
     if (gEventType == 1) {
         if (gEventSubtype == 0) {
-            off = (u32)guRandom() + (u32)D_800E8830;
+            off = (u32)guRandom() + (u32)gEventRandomSalt;
             if (D_8015FD82 == 3) {
                 off = (s32)table64.b[off & 0x3F]; off *= 4;
                 src = (u8 *)&table44 + off;
@@ -64,7 +64,7 @@ else {
             mode = D_8015FD94;
         }
         if (mode == 2) {
-            off = table64.b[((u32)guRandom() + (u32)D_800E8830) & 0x3F]; off *= 4;
+            off = table64.b[((u32)guRandom() + (u32)gEventRandomSalt) & 0x3F]; off *= 4;
         } else if (mode == 0) {
             off = 0;
         } else {
@@ -76,5 +76,5 @@ else {
         D_8015FD68[2] = src[2];
         D_8015FD68[3] = src[3];
     }
-    *gEventTimer = func_80004068;
+    *gEventTimer = armEventTimerBoot;
 }

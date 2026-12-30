@@ -3,11 +3,11 @@ extern s8 eventTimerPhase;
 extern u8 *gEventTimer;
 extern u16 padButtonsPressed[];
 void requestScreenFade(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_800431F4(void);
+void playPendingEventTimerSfx(void);
 s16 sfxStart(s16, s16, s16);
 void resetSfxState(void);
 void eventTimerFree(void);
-void func_80025240(void);
+void eventTimerExitOnFadeOut(void);
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
@@ -64,14 +64,14 @@ void func_80025240(void);
         break;
     }
     if (*padInput & 0x9000) {
-        func_800431F4();
+        playPendingEventTimerSfx();
         if (M2C_FIELD(gEventTimer, s16 *, 0x130) == 0) {
             eventTimerPhase = (u8) eventTimerPhase | 0x10;
             M2C_FIELD(gEventTimer, void (**)(void), 0) = eventTimerFree;
         } else {
             resetSfxState();
             requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
-            M2C_FIELD(gEventTimer, void (**)(void), 0) = func_80025240;
+            M2C_FIELD(gEventTimer, void (**)(void), 0) = eventTimerExitOnFadeOut;
         }
     }
 }

@@ -12,20 +12,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
+M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 extern M2C_UNK gEventTimerCameraConfig;
 extern void *gEventTimer;
 extern s16 repControlSlot;
-extern M2C_UNK D_8015FD58;
+extern M2C_UNK gEventTimerSharedTrack;
 extern M2C_UNK tickEventTimerCountdownStep;
-extern M2C_UNK func_8000FFD4;
+extern M2C_UNK setupEventTimerCountdown;
 
 /* Puts gEventTimer into its camera state, clears repControlSlot, and starts the state machine with the camera config as its context. */ void initEventTimerCameraState(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x120) = 0x9C40;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 4;
     repControlSlot = 0;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) | 0x5000);
-    M2C_FIELD(&D_8015FD58, M2C_UNK **, 0) = &gEventTimerCameraConfig;
-    M2C_FIELD(&D_8015FD58, M2C_UNK **, 4) = &gEventTimerCameraConfig;
-    setEventTimerState(&tickEventTimerCountdownStep, &func_8000FFD4, &D_8015FD58, &gEventTimerCameraConfig);
+    M2C_FIELD(&gEventTimerSharedTrack, M2C_UNK **, 0) = &gEventTimerCameraConfig;
+    M2C_FIELD(&gEventTimerSharedTrack, M2C_UNK **, 4) = &gEventTimerCameraConfig;
+    setEventTimerCallback(&tickEventTimerCountdownStep, &setupEventTimerCountdown, &gEventTimerSharedTrack, &gEventTimerCameraConfig);
 }

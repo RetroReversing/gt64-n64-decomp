@@ -20,12 +20,12 @@ extern CarState *gEventTimer;
 extern s16 gEventType;
 extern u16 gEventSubtype;
 extern u16 gRankLookupResult;
-extern u16 D_800E886E;
+extern u16 eventTimerVariantFlag;
 extern SpawnPoint *D_80091C68[];
 extern SpawnPoint *D_80091CD8[];
 extern SpawnPoint *D_80091DA8[];
 extern SpawnPoint *D_800922F8[];
-extern s16 D_8015FC78[];
+extern s16 gEventSlotVariant[];
 
 void func_8002C7B4(s32 arg0) {
     SpawnPoint **sp4;
@@ -39,7 +39,7 @@ void func_8002C7B4(s32 arg0) {
     case 2:
     case 3:
     case 8:
-        if (D_800E886E != 0x1234) {
+        if (eventTimerVariantFlag != 0x1234) {
             tbl = D_80091C68;
         } else {
             tbl = D_80091CD8;
@@ -63,8 +63,8 @@ void func_8002C7B4(s32 arg0) {
             break;
         case 3:
             tbl = D_800922F8;
-            t = (D_8015FC78[0] & 1) + 6;
-            idx = (D_8015FC78[idx] - D_8015FC78[0]); idx += t;
+            t = (gEventSlotVariant[0] & 1) + 6;
+            idx = (gEventSlotVariant[idx] - gEventSlotVariant[0]); idx += t;
             sp4 = tbl;
             break;
         }

@@ -8,16 +8,16 @@ void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
 void addEventTimerRange(s32, s32);
-void func_801B53A0(void);
-void func_801B54B4(void);
+void queueEventTimerFadeStart(void);
+void beginEventTimerLabelMenu(void);
 
-/* Checks the timer step field (+0x120): if it is 0, switches the update callback to func_801B53A0; if negative, adds the timer range 0x6001-0x6FFF and switches to func_801B54B4. */ void pickEventTimerNextState(void) {
+/* Checks the timer step field (+0x120): if it is 0, switches the update callback to queueEventTimerFadeStart; if negative, adds the timer range 0x6001-0x6FFF and switches to beginEventTimerLabelMenu. */ void pickEventTimerNextState(void) {
     s16 *stepField = &gEventTimer->unk120;
 
     if (*stepField == 0) {
-        gEventTimer->unk0 = func_801B53A0;
+        gEventTimer->unk0 = queueEventTimerFadeStart;
     } else if (*stepField < 0) {
         addEventTimerRange(0x6001, 0x6FFF);
-        gEventTimer->unk0 = func_801B54B4;
+        gEventTimer->unk0 = beginEventTimerLabelMenu;
     }
 }

@@ -1,9 +1,15 @@
-typedef struct { void (*unk0)(void); u8 pad4[0x18]; s32 unk1C; } S;
-extern S *gEventTimer;
+typedef struct EventTimerObject {
+    void (*step)(void);
+    u8 pad04[0x18];
+    s32 countdown;
+} EventTimerObject;
+
+extern EventTimerObject *gEventTimer;
 void enterEventTimerSetup(void);
 
+/* Counts the event timer's countdown down by one each tick; when it runs below zero, switches the timer to its setup step. */
 void eventTimerCountdownTick(void) {
-    if (gEventTimer->unk1C-- < 0) {
-        gEventTimer->unk0 = enterEventTimerSetup;
+    if (gEventTimer->countdown-- < 0) {
+        gEventTimer->step = enterEventTimerSetup;
     }
 }

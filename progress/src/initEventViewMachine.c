@@ -1,8 +1,8 @@
 typedef struct { char b[20]; s16 h; } Blk;
 void sprintf(char *, const char *);
 s32 eventTimerAdd(void *, s32, s32);
-void func_8002C998(s32);
-void func_8003DCA8(void);
+void initTimerPathEntry(s32);
+void initEventTimerRaceGroup(void);
 void setupEventViewControl(void);
 void updateEventActor(void);
 extern u8 *gEventTimer;
@@ -18,7 +18,7 @@ extern char D_800AA734[];
     eventTimerAdd(&setupEventViewControl, (*(s32 *)(gEventTimer + 0x10) & 0xF) + 0x10E0, 1);
     *(Blk *)D_8015FDDE = *(Blk *)D_8015FDAE;
     D_801608E4 = gEventTimer;
-    func_8003DCA8();
-    func_8002C998(1);
+    initEventTimerRaceGroup();
+    initTimerPathEntry(1);
     *(void **)gEventTimer = (void *)updateEventActor;
 }

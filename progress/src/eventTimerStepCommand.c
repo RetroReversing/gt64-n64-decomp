@@ -5,7 +5,7 @@ extern S1 *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
@@ -13,7 +13,7 @@ void eventTimerStartEntrySlide(void);
 void eventTimerSetupPhase(void);
 void addEventTimerRange(s32, s32);
 void beginEventTimerFade(void);
-void func_801B506C(void);
+void startEventTimerRecordFade(void);
 void requestEventTimerRecordLoad(void);
 
 /* Reads the event timer's pending step command (unk120): 0 starts the next step, negative values pick a special step, and -2 switches to the update callback. */ void eventTimerStepCommand(void) {
@@ -22,19 +22,19 @@ void requestEventTimerRecordLoad(void);
     if (*stepPtr == 0) {
         *(s16 *)((u8 *)gEventTimer + 0x14C) = 6;
         *(s16 *)((u8 *)gEventTimer + 0x14C) = 8;
-        setEventTimerState(beginEventTimerFade, func_801B506C);
+        setEventTimerCallback(beginEventTimerFade, startEventTimerRecordFade);
     } else if (*stepPtr < 0) {
         switch (*stepPtr) {
         case -1:
             *(s16 *)((u8 *)gEventTimer + 0x14C) = 3;
-            setEventTimerState(beginEventTimerFade, func_801B506C);
+            setEventTimerCallback(beginEventTimerFade, startEventTimerRecordFade);
             break;
         case -2:
             gEventTimer->unk0 = requestEventTimerRecordLoad;
             break;
         default:
             *(s16 *)((u8 *)gEventTimer + 0x14C) = 7;
-            setEventTimerState(beginEventTimerFade, func_801B506C);
+            setEventTimerCallback(beginEventTimerFade, startEventTimerRecordFade);
             break;
         }
     }

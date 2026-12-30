@@ -1,16 +1,16 @@
 extern void * gEventTimer;
 extern u16 gEventPlayerRecordId;
 extern u16 gTextLanguage;
-void func_801ADBF8(void);
+void startEventTimerPlainLabel(void);
 void initEventTimerDisplay(void);
-void func_801ADDD0(void);
-void func_801ADDE8(void);
+void setEventTimerFreeCallback(void);
+void armEventTimerFreeOnUpdate(void);
 void setupEventTypeLabel(void);
 void setupEventTypeLabelVariant(void);
 void setupEventTimerTargetSprite(void);
 void initEventTimerFromTarget(void);
 extern u8 D_801C1028[];
-void func_801AF96C(void);
+void tickEventMenuFadeIn(void);
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
@@ -23,10 +23,10 @@ M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 /* Sets up the event timer's HUD: sets the starting value, registers its eight draw callbacks, picks the label table for the current language, and installs the first update step. */ void eventTimerInitHud(void) {
     M2C_FIELD(gEventTimer, u16 *, 0x74) = (u16) gEventPlayerRecordId;
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 1;
-    eventTimerAdd(func_801ADBF8, 0x4010, 0);
+    eventTimerAdd(startEventTimerPlainLabel, 0x4010, 0);
     eventTimerAdd(initEventTimerDisplay, 0x4013, 1);
-    eventTimerAdd(func_801ADDD0, 0x4014, 1);
-    eventTimerAdd(func_801ADDE8, 0x4015, 1);
+    eventTimerAdd(setEventTimerFreeCallback, 0x4014, 1);
+    eventTimerAdd(armEventTimerFreeOnUpdate, 0x4015, 1);
     eventTimerAdd(setupEventTypeLabel, 0x4016, 1);
     eventTimerAdd(setupEventTypeLabelVariant, 0x4018, 1);
     eventTimerAdd(setupEventTimerTargetSprite, 0x4020, 1);
@@ -35,5 +35,5 @@ M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
     M2C_FIELD(gEventTimer, s16 *, 0x122) = 4;
     M2C_FIELD(gEventTimer, s32 *, 0x124) = (s32) ((gTextLanguage * 0x14) + D_801C1028);
     startEventFade(0xFF, 0xFF, 0xFF, 0x10);
-    M2C_FIELD(gEventTimer, s32 *, 0) = func_801AF96C;
+    M2C_FIELD(gEventTimer, s32 *, 0) = tickEventMenuFadeIn;
 }

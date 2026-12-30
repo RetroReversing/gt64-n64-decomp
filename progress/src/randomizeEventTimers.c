@@ -5,11 +5,11 @@ extern u16 gRankLookupResult;
 extern f64 D_801CB088;
 extern s32 rivalLapTimes[];
 extern u16 rivalCarIds[];
-extern s16 D_8015FC3A;
+extern s16 gEventDifficulty;
 extern u16 gEventPhase;
 extern f32 D_800919D8[];
 extern f32 D_80091A48[];
-extern s32 D_800E8830;
+extern s32 gEventRandomSalt;
 u32 guRandom(void);
 
 /* Fills the seven event timer slots with random values, each scaled from a base
@@ -24,9 +24,9 @@ void randomizeEventTimers(void) {
     s32 roll;
 
     for (i = 0; i < 7; i++) {
-        roll = guRandom() + D_800E8830;
+        roll = guRandom() + gEventRandomSalt;
         factor = D_800919D8[rivalCarIds[i] - 1];
-        factor *= D_80091A48[D_8015FC3A];
+        factor *= D_80091A48[gEventDifficulty];
         if (gEventPhase != 7) {
             factor *= factors.v[roll & 0xF];
         } else {

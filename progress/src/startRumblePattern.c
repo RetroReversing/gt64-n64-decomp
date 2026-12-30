@@ -24,7 +24,7 @@ typedef struct {
 } RumblePattern;
 
 extern s16 gEventType;
-extern s16 D_800F1398[];
+extern s16 gPadPortMap[];
 extern s16 D_80095A90;
 extern RumblePattern D_80095A70[];
 extern RumbleSlot gRumbleStatus[];
@@ -35,7 +35,7 @@ s32 setRumbleMotor(s32, s32);
     RumblePattern *pattern;
     u32 bits;
 
-    slot = D_800F1398[slot];
+    slot = gPadPortMap[slot];
     if (D_80095A90 < patternIndex) {
         return 1;
     }

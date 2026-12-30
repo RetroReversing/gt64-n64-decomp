@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK drawEventStatusHud();                            /* extern */
-M2C_UNK func_8001C4A4();                            /* extern */
+M2C_UNK updateEventTimerFollowCamera();                            /* extern */
 extern void *gEventTimer;
 extern s32 eventTimerTarget;
-extern M2C_UNK func_8001C810;
+extern M2C_UNK tickEventTimerCamera;
 extern M2C_UNK eventTimerLoadFinishTime;
 
 void updateEventTimerWait(void) {
@@ -26,8 +26,8 @@ void updateEventTimerWait(void) {
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
         eventTimerAdd(&eventTimerLoadFinishTime, 0x1801, 1);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0;
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001C810;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &tickEventTimerCamera;
     }
-    func_8001C4A4();
+    updateEventTimerFollowCamera();
     drawEventStatusHud();
 }

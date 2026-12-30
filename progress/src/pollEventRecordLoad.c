@@ -24,12 +24,12 @@ extern SaveState *gEventTimer;
 extern u8 D_801CB320[];
 extern u8 eventTimerMsgQueue[];
 s32 osSendMesg(void *, void *, s32);
-void setEventTimerState(s32, s32);
+void setEventTimerCallback(s32, s32);
 void updateEventRecordAvailability(void);
 void beginEventTimerFade(void);
-void func_801B506C(void);
+void startEventTimerRecordFade(void);
 void requestEventTimerRecordLoad(void);
-void func_801B4C70(void);
+void resetEventRecordTable(void);
 void startEventTimerStepRequest(void);
 
 /* Starts the event record load when idle, then advances the timer's callback on each completion code, showing an error for bad loads. */ void pollEventRecordLoad(void) {
@@ -46,7 +46,7 @@ void startEventTimerStepRequest(void);
         switch (message->command) {
         case -1:
             gEventTimer->error = 3;
-            setEventTimerState((s32)beginEventTimerFade, (s32)func_801B506C);
+            setEventTimerCallback((s32)beginEventTimerFade, (s32)startEventTimerRecordFade);
             break;
         case -2:
             gEventTimer->callback = requestEventTimerRecordLoad;
@@ -54,9 +54,9 @@ void startEventTimerStepRequest(void);
         case -5:
             if (message->capacity < 0x300 || message->count >= 0x10) {
                 gEventTimer->error = 5;
-                setEventTimerState((s32)beginEventTimerFade, (s32)func_801B506C);
+                setEventTimerCallback((s32)beginEventTimerFade, (s32)startEventTimerRecordFade);
             } else {
-                gEventTimer->callback = func_801B4C70;
+                gEventTimer->callback = resetEventRecordTable;
             }
             break;
         case -10:
@@ -64,7 +64,7 @@ void startEventTimerStepRequest(void);
             break;
         default:
             gEventTimer->error = 7;
-            setEventTimerState((s32)beginEventTimerFade, (s32)func_801B506C);
+            setEventTimerCallback((s32)beginEventTimerFade, (s32)startEventTimerRecordFade);
             break;
         }
     }

@@ -1,7 +1,7 @@
-f32 func_800363FC(f32);
+f32 eventTimerIdentityF32(f32);
 void recordEventTimerEntry();
 void eventTimerUpdateSprite(u8);
-f32 func_800363B0(f32, f32);
+f32 advanceEventAngle(f32, f32);
 void updateEventTimerPose(void);
 void writeEventTimerOutputRow(void);
 extern u8 *gEventTimer;
@@ -13,8 +13,8 @@ extern void *eventTimerTarget;
     eventTimerTarget = *(void **)((u8 *)gEventTimer + 0xC);
     pose = gEventTimer + 0x120;
     if (!(*(u8 *)((u8 *)eventTimerTarget + 0x119) & 0x30)) {
-        *(f32 *)((u8 *)pose + 0x18) = func_800363FC(*(f32 *)((u8 *)eventTimerTarget + 0x150));
-        *(f32 *)((u8 *)pose + 0x14) = func_800363B0(*(f32 *)((u8 *)pose + 0x14), *(f32 *)((u8 *)eventTimerTarget + 0x154));
+        *(f32 *)((u8 *)pose + 0x18) = eventTimerIdentityF32(*(f32 *)((u8 *)eventTimerTarget + 0x150));
+        *(f32 *)((u8 *)pose + 0x14) = advanceEventAngle(*(f32 *)((u8 *)pose + 0x14), *(f32 *)((u8 *)eventTimerTarget + 0x154));
         updateEventTimerPose();
         writeEventTimerOutputRow();
         if (*(s32 *)((u8 *)eventTimerTarget + 0x170) & 0x40) {

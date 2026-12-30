@@ -11,9 +11,9 @@ void eventTimerSetupLabel(void);
 void startEventTimerChildLabel(void);
 void queueHudRowDraws(void);
 void beginEventTimerTarget(void);
-void func_801B5F48(void);
+void queueEventTimerLabel51Draw(void);
 void queueEventMenuLabels(void);
-void func_801B60EC(void);
+void queueStaticDrawRecord(void);
 void eventTimerQueueMenuItems(void);
 void queueEventRowDraws(void);
 
@@ -28,14 +28,14 @@ void queueEventRowDraws(void);
         break;
     case 4:
         eventTimerAdd((s32)beginEventTimerTarget, 0x6010, 1);
-        eventTimerAdd((s32)func_801B5F48, 0x6011, 0);
+        eventTimerAdd((s32)queueEventTimerLabel51Draw, 0x6011, 0);
         break;
     case 5:
         eventTimerAdd((s32)queueEventMenuLabels, 0x6010, 0);
         break;
     case 6:
         eventTimerAdd((s32)beginEventTimerTarget, 0x6010, 1);
-        eventTimerAdd((s32)func_801B60EC, 0x6011, 0);
+        eventTimerAdd((s32)queueStaticDrawRecord, 0x6011, 0);
         break;
     case 7:
         eventTimerAdd((s32)eventTimerQueueMenuItems, 0x6010, 0);

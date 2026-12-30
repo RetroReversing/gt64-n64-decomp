@@ -30,15 +30,15 @@ void drawEventMenuRows(s16);
 s16 sfxStart(s16, s16, s16);
 s16 sfxReleaseVoice(s16);
 s32 setRumbleMode(u16, s16);
-void func_800227E4(void);
-void func_8001A408(void);
+void armEventTimerLabelUpdate(void);
+void drawRaceFinishScreen(void);
 
 /* Per-frame event timer update: when the player reaches the lap target, marks the event finished, sets the finish timer and switches to the finish step; then draws progress clamped to zero. */ void updateEventTimerLapCheck(void) {
     s32 progress;
 
     eventTimerTarget = gEventTimer->child;
     if (updateLapCounter(0) >= 0) {
-        eventTimerAdd(func_800227E4, 0x1801, 1);
+        eventTimerAdd(armEventTimerLabelUpdate, 0x1801, 1);
     }
     if (gRaceLapCount >= 0) {
         if (gEventTimer->progress >= gRaceLapCount) {
@@ -55,7 +55,7 @@ void func_8001A408(void);
             setRumbleMode(1, (s16)index);
             eventTimerResetRaceState();
             sfxStart(4, 0xB, 0x80);
-            gEventTimer->update = func_8001A408;
+            gEventTimer->update = drawRaceFinishScreen;
         }
     }
     progress = gEventTimer->progress;

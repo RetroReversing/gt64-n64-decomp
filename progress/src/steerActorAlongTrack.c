@@ -48,7 +48,7 @@ typedef struct {
     f64 p2Z;
 } Actor;
 
-s32 func_80025EF0(Actor *);
+s32 nextEventTrackIndex(Actor *);
 f32 sinRadians(f32);
 f32 cosRadians(f32);
 f32 atan2Degrees(f64, f64);
@@ -140,7 +140,7 @@ void steerActorAlongTrack(Actor *actor, TargetPos *target) {
             actor->p1X = (f64)(sinRadians(sp5C) * sp38) + goalX;
             actor->p1Z = (f64)(cosRadians(sp5C) * sp38) + goalZ;
         } else {
-            idx = func_80025EF0(actor);
+            idx = nextEventTrackIndex(actor);
             wdx = ((Waypoint *)waypoints)[idx].x - actor->tgtX;
             wdz = ((Waypoint *)waypoints)[idx].z - actor->tgtZ;
             atan2Degrees(wdx, wdz);

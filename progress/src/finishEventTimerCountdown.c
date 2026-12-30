@@ -16,12 +16,13 @@ s32 insertEventTimerDrawEntry();
 s32 eventTimerUpdateSprite();
 extern void *gEventTimer;
 extern u16 gLeaderSlot;
-extern s32 func_8000F97C;
+extern s32 countdownEventTimerSprite;
 
+/* Ends the countdown: if a leader slot is set, switches the timer to the countdownEventTimerSprite state; then updates the timer sprite and queues its draw entry. */
 void finishEventTimerCountdown(void) {
     if (gLeaderSlot != 0) {
         M2C_FIELD(gEventTimer, u8 *, 0x82) = 0x80;
-        M2C_FIELD(gEventTimer, s32 **, 0) = &func_8000F97C;
+        M2C_FIELD(gEventTimer, s32 **, 0) = &countdownEventTimerSprite;
     }
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();

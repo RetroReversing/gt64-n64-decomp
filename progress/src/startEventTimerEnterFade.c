@@ -16,10 +16,10 @@ M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK startScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern M2C_UNK eventTimerEnterTextLabel;
-extern M2C_UNK func_80006C84;
+extern M2C_UNK postEventTimerCommand;
 
-void startEventTimerEnterFade(void) {
+/* Starts a full-intensity screen fade, queues the event enter text label, and points the timer's callback at postEventTimerCommand. */ void startEventTimerEnterFade(void) {
     startScreenFade(0xFF, 0xFF, 0xFF, 0xFF);
     eventTimerAdd(&eventTimerEnterTextLabel, 0x11, 0);
-    *gEventTimer = &func_80006C84;
+    *gEventTimer = &postEventTimerCommand;
 }

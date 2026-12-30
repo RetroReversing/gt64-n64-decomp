@@ -9,7 +9,7 @@ void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
-void func_801AB378(void);
+void eventTimerAddSettingsMenu(void);
 void eventMenuCursorTick(void);
 
 /* Sets up the event timer's menu entries: queues the two slide entries and the
@@ -22,7 +22,7 @@ void initEventTimerMenuEntries(void) {
     gEventTimer->unk152 = 0x123;
     eventTimerAdd(eventTimerStartEntrySlide, 0x4080, 1);
     gEventTimer->unk156 = 0x150;
-    func_801AB378();
+    eventTimerAddSettingsMenu();
     startX = gEventTimerStartX;
     gEventTimer->unk164 = 0;
     gEventTimer->unk140 = startX;

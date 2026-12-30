@@ -16,7 +16,7 @@ extern u8 *gFreeTrackBuffers[];
 extern u32 gTrackBufferNext;
 extern Resource259FC *gTrackResources;
 extern u32 gTrackDataBase;
-void func_80001900(void *);
+void postRomDmaMessage(void *);
 
 /* Gives a track segment slot a buffer from the ring and starts loading its data, or bumps its age if it is already loaded. */ void acquireTrackSegment(s32 index) {
     u8 *destination;
@@ -29,7 +29,7 @@ void func_80001900(void *);
             gTrackSlots[index].destination = destination;
             gTrackSlots[index].source = gTrackResources[index].source;
             gTrackSlots[index].offset = gTrackResources[index].source - gTrackDataBase;
-            func_80001900(&gTrackSlots[index]);
+            postRomDmaMessage(&gTrackSlots[index]);
             gTrackSlots[index].age++;
         }
     } else {

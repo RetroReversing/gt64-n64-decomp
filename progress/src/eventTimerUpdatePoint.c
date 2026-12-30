@@ -23,7 +23,7 @@ typedef struct SceneState {
 
 extern SceneState *gEventTimer;
 extern SceneState *eventTimerTarget;
-extern s16 D_801653C0;
+extern s16 gEventTimerUseChildIndex;
 
 void eventTimerFree(void);
 void recordEventTimerEntry(u16);
@@ -45,7 +45,7 @@ void transformEventTimerPoint(SceneState *, SceneState *, f32, f32, f32);
         gEventTimer->step = eventTimerFree;
     }
 
-    if (D_801653C0 != 0) {
+    if (gEventTimerUseChildIndex != 0) {
         u16 mask;
 
         eventTimerUpdateSprite(0);

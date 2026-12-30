@@ -1,14 +1,12 @@
-#define FIELD(ptr, type, off) (*(type *)((u8 *)(ptr) + (off)))
-
 extern void *gEventTimer;
 extern void *eventTimerTarget;
 extern void idleEventTimerState(void);
-
+/* Counts down the target-countdown timer; when it runs out, flags the racer on the target chain and switches the timer to idle. */
 void tickEventTimerTargetCountdown(void) {
-    FIELD(gEventTimer, s32, 0x1C) -= 1;
-    if (FIELD(gEventTimer, s32, 0x1C) < 0) {
-        eventTimerTarget = FIELD(FIELD(gEventTimer, void *, 0xC), void *, 0xC);
-        FIELD(eventTimerTarget, u8, 0x122) |= FIELD(gEventTimer, u16, 0x22);
-        *(void (**)(void))gEventTimer = idleEventTimerState;
+    ((struct RaceEventTimer *)gEventTimer)->tickCount -= 1;
+    if (((struct RaceEventTimer *)gEventTimer)->tickCount < 0) {
+        eventTimerTarget = ((struct RaceTarget *)((struct RaceEventTimer *)gEventTimer)->target)->next;
+        ((struct RaceTarget *)eventTimerTarget)->racerFlags |= ((struct RaceEventTimer *)gEventTimer)->racerNum;
+        ((struct RaceEventTimer *)gEventTimer)->update = idleEventTimerState;
     }
 }

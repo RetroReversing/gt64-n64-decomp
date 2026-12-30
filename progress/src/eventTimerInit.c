@@ -11,18 +11,18 @@ extern B D_801C0F50[];
 extern A D_801C0F80[];
 extern B D_801C0FBC[];
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventFade(s32, s32, s32, s32);
-void func_801ADBF8(void);
+void startEventTimerPlainLabel(void);
 void startEventTimerSpriteDraw(void);
 void startEventTimerRankLabel(void);
 void initEventTimerDisplay(void);
-void func_801ADDD0(void);
-void func_801ADDE8(void);
+void setEventTimerFreeCallback(void);
+void armEventTimerFreeOnUpdate(void);
 void initEventTimerForType(void);
 void setupEventTypeLabel(void);
 void setupEventTimerTargetSprite(void);
-void func_801AE654(void);
+void drawEventMenuUntilFadeIn(void);
 void eventMenuCursorStep(void);
 void eventMenuInputUpdate(void);
 void updateEventActionMenu(void);
@@ -32,12 +32,12 @@ void initEventTimerFromTarget(void);
 /* Sets up the event timer: registers its callbacks, picks the text and the next state from the language and the flags, and shows the timer. */ void eventTimerInit(void) {
     gEventTimer->unk74 = gEventPlayerRecordId;
     gEventTimer->unk22 = 1;
-    eventTimerAdd(func_801ADBF8, 0x4010, 0);
+    eventTimerAdd(startEventTimerPlainLabel, 0x4010, 0);
     eventTimerAdd(startEventTimerSpriteDraw, 0x4011, 1);
     eventTimerAdd(startEventTimerRankLabel, 0x4012, 1);
     eventTimerAdd(initEventTimerDisplay, 0x4013, 1);
-    eventTimerAdd(func_801ADDD0, 0x4014, 1);
-    eventTimerAdd(func_801ADDE8, 0x4015, 1);
+    eventTimerAdd(setEventTimerFreeCallback, 0x4014, 1);
+    eventTimerAdd(armEventTimerFreeOnUpdate, 0x4015, 1);
     eventTimerAdd(setupEventTypeLabel, 0x4016, 1);
     eventTimerAdd(initEventTimerForType, 0x4017, 1);
     eventTimerAdd(setupEventTimerTargetSprite, 0x4020, 1);
@@ -45,19 +45,19 @@ void initEventTimerFromTarget(void);
     if (gEventSubtype < 3 && gEventCountdown > 0) {
         gEventTimer->unk122 = 4;
         gEventTimer->unk124 = &D_801C0F14[gTextLanguage];
-        setEventTimerState(func_801AE654, eventMenuCursorStep);
+        setEventTimerCallback(drawEventMenuUntilFadeIn, eventMenuCursorStep);
     } else if (gEventSubtype < 3) {
         gEventTimer->unk122 = 3;
         gEventTimer->unk124 = &D_801C0F50[gTextLanguage];
-        setEventTimerState(func_801AE654, eventMenuInputUpdate);
+        setEventTimerCallback(drawEventMenuUntilFadeIn, eventMenuInputUpdate);
     } else if (gEventCountdown > 0) {
         gEventTimer->unk122 = 4;
         gEventTimer->unk124 = &D_801C0F80[gTextLanguage];
-        setEventTimerState(func_801AE654, updateEventActionMenu);
+        setEventTimerCallback(drawEventMenuUntilFadeIn, updateEventActionMenu);
     } else {
         gEventTimer->unk122 = 3;
         gEventTimer->unk124 = &D_801C0FBC[gTextLanguage];
-        setEventTimerState(func_801AE654, updateEventPromptMenu);
+        setEventTimerCallback(drawEventMenuUntilFadeIn, updateEventPromptMenu);
     }
     gEventTimer->unk120 = 1;
     startEventFade(0xFF, 0xFF, 0xFF, 0x10);

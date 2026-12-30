@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8000D550(M2C_UNK);                     /* extern */
+M2C_UNK startFadeTransition(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
 extern s16 *D_8015FC08;
 extern s16 gFadeMode;
-extern M2C_UNK func_80012B24;
+extern M2C_UNK switchEventTimerAfterFadeOut;
 
 /* Counts down the event timer; when it expires, starts the screen fade (a black fade for the gFadeMode -4 case, otherwise the plain fade) and moves the timer to its next state. */ void eventTimerTickFadeOut(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - 1);
@@ -30,9 +30,9 @@ extern M2C_UNK func_80012B24;
             startEventFade(0xFF, 0xFF, 0xFF, 0x10);
             D_8015FC08 = &gFadeMode;
         } else {
-            func_8000D550(0x10);
+            startFadeTransition(0x10);
             D_8015FC08 = &gFadeMode;
         }
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80012B24;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &switchEventTimerAfterFadeOut;
     }
 }

@@ -12,19 +12,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
 extern M2C_UNK D_8008EA58;
 extern void *gEventTimer;
 extern s16 repControlSlot;
-extern M2C_UNK *D_8015FD58;
+extern M2C_UNK *gEventTimerSharedTrack;
 extern M2C_UNK tickEventTimerCountdownStep;
-extern M2C_UNK func_8000FE1C;
+extern M2C_UNK armEventTimerLongCountdown;
 
-/* Starts the long countdown: loads 100000 into the countdown at 0x120, sets the timer's display flags, points D_8015FD58 at the shared table, then installs the countdown step with func_8000FE1C as its follow-up state. */ void beginEventTimerLongCountdown(void) {
+/* Starts the long countdown: loads 100000 into the countdown at 0x120, sets the timer's display flags, points gEventTimerSharedTrack at the shared table, then installs the countdown step with armEventTimerLongCountdown as its follow-up state. */ void beginEventTimerLongCountdown(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x120) = 0x186A0;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 2;
     repControlSlot = 0x80;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) | 0x8000);
-    D_8015FD58 = &D_8008EA58;
-    setEventTimerState(&tickEventTimerCountdownStep, &func_8000FE1C);
+    gEventTimerSharedTrack = &D_8008EA58;
+    setEventTimerCallback(&tickEventTimerCountdownStep, &armEventTimerLongCountdown);
 }

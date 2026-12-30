@@ -5,7 +5,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern u16 padButtonsPressed;
 extern s32 * gEventTimer;
-void func_801B9CD4(void);
+void onEventFadeDone(void);
 
 M2C_UNK requestScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK sfxStart(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
@@ -14,6 +14,6 @@ M2C_UNK sfxStart(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
     if (padButtonsPressed & 0xC000) {
         sfxStart(4, 1, 0x80);
         requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
-        *gEventTimer = &func_801B9CD4;
+        *gEventTimer = &onEventFadeDone;
     }
 }

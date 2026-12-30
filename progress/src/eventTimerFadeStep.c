@@ -7,8 +7,8 @@ void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void requestScreenFade(s32, s32, s32, s32);
 void addEventTimerRange(s32, s32);
-void func_801B546C(void);
-void func_801B54B4(void);
+void stepEventTimerRecordLoad(void);
+void beginEventTimerLabelMenu(void);
 
 /* Fade step of the event timer, keyed on its state word at 0x120: at zero it starts a white fade and waits for it, and when negative it adds the 0x6001..0x6FFF range and moves to the next step. */ void eventTimerFadeStep(void) {
     s16 *statePtr = &gEventTimer->unk120;
@@ -16,9 +16,9 @@ void func_801B54B4(void);
 
     if (state == 0) {
         requestScreenFade(0xFF, 0xFF, 0xFF, 0x20);
-        gEventTimer->unk0 = func_801B546C;
+        gEventTimer->unk0 = stepEventTimerRecordLoad;
     } else if (state < 0) {
         addEventTimerRange(0x6001, 0x6FFF);
-        gEventTimer->unk0 = func_801B54B4;
+        gEventTimer->unk0 = beginEventTimerLabelMenu;
     }
 }

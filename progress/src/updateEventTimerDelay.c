@@ -18,7 +18,7 @@ M2C_UNK eventTimerUpdateView();                            /* extern */
 M2C_UNK selectEventTimerCameraMode();                            /* extern */
 extern void *gEventTimer;
 extern s32 eventTimerTarget;
-extern M2C_UNK func_8001A1E0;
+extern M2C_UNK tickEventTimerView;
 extern M2C_UNK eventTimerLoadFinishTime;
 
 /* Per-frame delay: latches the target, counts the delay down, queues a 0x1801 event when it expires and moves on, then redraws the menu rows and view. */ void updateEventTimerDelay(void) {
@@ -27,7 +27,7 @@ extern M2C_UNK eventTimerLoadFinishTime;
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
         eventTimerAdd(&eventTimerLoadFinishTime, 0x1801, 1);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0;
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001A1E0;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &tickEventTimerView;
     }
     selectEventTimerCameraMode();
     drawEventMenuRows(-1);

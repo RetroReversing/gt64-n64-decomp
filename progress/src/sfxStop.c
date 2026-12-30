@@ -1,7 +1,7 @@
 s32 setSfxVoiceState(s32, s32);
 extern u8 D_800958D3[];
 extern u8 gSfxVoices[];
-extern s16 D_8019A08A;
+extern s16 eventTimerSfxPending;
 
 typedef struct {
     u8 pad0[0x10];
@@ -40,7 +40,7 @@ typedef struct {
         }
     }
     if (arg1 == 0x18) {
-        D_8019A08A = 0;
+        eventTimerSfxPending = 0;
     }
     *(s32 *)(gSfxVoices + voice * 4 + 0x10) = 0;
     *(s16 *)(gSfxVoices + voice * 2 + 0x30) = 0;

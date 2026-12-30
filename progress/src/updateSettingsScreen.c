@@ -16,7 +16,7 @@ extern ScreenPair D_801C0CB0;
 extern u8 eventTimerMsgQueue[];
 extern u8 D_801C9C7C[];
 extern u8 D_801C9C90[];
-void func_801A2610(void *, u8);
+void stepEventMenuCursor(void *, u8);
 s32 pollEventMenuInput(s32);
 void osSendMesg(void *, void *, s32);
 void queueDrawRecord(void *, s32, s32, s32, s32);
@@ -29,7 +29,7 @@ void updateSettingsScreen(void) {
     s32 r;
     s32 y;
 
-    func_801A2610(&gEventTimer->menuFlag, 1);
+    stepEventMenuCursor(&gEventTimer->menuFlag, 1);
     r = pollEventMenuInput(0);
     if (r > 0 && gEventTimer->menuFlag != 0) {
         gEventTimer->msgCmd = 6;

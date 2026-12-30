@@ -1,6 +1,6 @@
 s32 setSfxVoiceState(s32, s32);
 extern u8 gSfxVoices[];
-extern s16 D_8019A08A;
+extern s16 eventTimerSfxPending;
 
 /* Clears the state of all 8 SFX voices and returns how many were reset. */ s16 resetSfxState(void) {
     u16 voice;
@@ -20,6 +20,6 @@ extern s16 D_8019A08A;
         }
         count++;
     }
-    D_8019A08A = 0;
+    eventTimerSfxPending = 0;
     return (s16)count;
 }

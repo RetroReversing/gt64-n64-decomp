@@ -24,18 +24,18 @@ typedef struct EventTimer {
 } EventTimer;
 
 void updateTargetByKind(void *);
-s32 func_80020674(void *);
+s32 findNearestTrackNodeForPoint(void *);
 void retainTrackSegmentGroup(s32);
 void buildEventLapLabels(void);
 void enterEventTimerRaceState(void);
-void func_800185C4(void);
-void func_80018904(void);
-void func_80018C38(void);
+void beginEventTimerCountdownSetup(void);
+void beginEventTimerRunning(void);
+void startEventTimerLabelMode(void);
 void loadEventRecordTimes(void);
 void beginEventRecordCountdown(void);
-void func_8001A110(void);
-void func_8001A438(void);
-void func_8001B3D8(void);
+void startEventTimerEndFrameDelay(void);
+void resetEventTimerClockState(void);
+void startEventTimerRaceCountdown(void);
 void beginRaceEventCountdown(void);
 void enterEventTimerWait(void);
 
@@ -59,7 +59,7 @@ extern s16 gTimerCompletedMask;
     eventTimerTarget = gEventTimer->child;
     gEventTimer->m74 = eventTimerTarget->m74;
     updateTargetByKind(gEventTimer->m120);
-    track = func_80020674(gEventTimer->m120);
+    track = findNearestTrackNodeForPoint(gEventTimer->m120);
     retainTrackSegmentGroup(track);
     gEventTimer->m15C = track;
     eventTimerTarget = eventTimerTarget->child;
@@ -78,7 +78,7 @@ extern s16 gTimerCompletedMask;
             switch (gEventVariant) {
             case 0:
                 gRaceLapCount = 3;
-                gEventTimer->update = func_800185C4;
+                gEventTimer->update = beginEventTimerCountdownSetup;
                 break;
             case 1:
                 gRaceLapCount = 1;
@@ -87,12 +87,12 @@ extern s16 gTimerCompletedMask;
                 gEventTimer->m154 = -2;
                 gTimerCompletedMask = 1;
                 gEventFlagMask = 0xFE;
-                gEventTimer->update = func_80018904;
+                gEventTimer->update = beginEventTimerRunning;
                 break;
             case 2:
                 gRaceLapCount = -1;
                 gTimerCompletedMask = 1;
-                gEventTimer->update = func_80018C38;
+                gEventTimer->update = startEventTimerLabelMode;
                 break;
             }
             break;
@@ -101,7 +101,7 @@ extern s16 gTimerCompletedMask;
             gRaceLapCount = gEventLapCount;
             gTimerCompletedMask = 1;
             gEventFlagMask = 0xFE;
-            gEventTimer->update = func_80018C38;
+            gEventTimer->update = startEventTimerLabelMode;
             break;
         }
         break;
@@ -114,7 +114,7 @@ extern s16 gTimerCompletedMask;
         gPadInputMode[slot] = -3;
         gRaceLapCount = 3;
         gEventFlagMask = 0xFE;
-        gEventTimer->update = func_8001A110;
+        gEventTimer->update = startEventTimerEndFrameDelay;
         break;
     case 3:
         gRaceLapCount = -1;
@@ -124,12 +124,12 @@ extern s16 gTimerCompletedMask;
     case 4:
         gPadInputMode[slot] = -2;
         gRaceLapCount = gEventLapCount;
-        gEventTimer->update = func_8001A438;
+        gEventTimer->update = resetEventTimerClockState;
         break;
     case 5:
         gPadInputMode[slot] = -2;
         gRaceLapCount = gEventLapCount;
-        gEventTimer->update = func_8001B3D8;
+        gEventTimer->update = startEventTimerRaceCountdown;
         break;
     case 9:
         gPadInputMode[slot] = -3;

@@ -81,7 +81,7 @@ extern RumbleStatus gRumbleStatus[];
 extern u8 gRumbleSlotCount[];
 extern u8 rumbleQueueMsgs[];
 extern u8 gRumbleReqBuf[];
-extern s32 D_8019C588;
+extern s32 gRumbleReady;
 extern s32 rumblePfsQueue;
 s32 setRumbleMotor(s32 arg0, s32 arg1);
 void osCreateMesgQueue(void *arg0, s32 arg1, s32 arg2);
@@ -100,7 +100,7 @@ typedef struct { u16 type; u8 status; u8 err; } CS;
     u8 i;
 
     rumblePfsQueue = arg0;
-    D_8019C588 = 0;
+    gRumbleReady = 0;
     osCreateMesgQueue(&gRumbleMsgQueue, (s32) rumbleQueueMsgs, 6);
     osCreateThread(&rumbleThreadObj, 0x22, &rumbleThread, 0, gRumbleReqBuf, arg3);
     osStartThread(&rumbleThreadObj);

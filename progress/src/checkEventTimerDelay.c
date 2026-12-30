@@ -7,20 +7,20 @@ void loadEventTimerLabel(void *);
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void D_8000172C(void);
-extern s16 D_800E87E2;
+extern s16 gEventTimerStateFlags;
 void addEventTimerRange(s32, s32);
-void func_801B3C64(void);
-void func_801B3D38(void);
+void startEventTimerRequestWait(void);
+void beginEventTimerMenuWait(void);
 
 /* Picks the timer's next callback from its delay value: zero moves to the wait state, negative clears a range and moves to the second state. */
 void checkEventTimerDelay(void) {
     s16 *delayField = &gEventTimer->unk120;
 
     if (*delayField == 0) {
-        gEventTimer->unk0 = func_801B3C64;
+        gEventTimer->unk0 = startEventTimerRequestWait;
     } else if (*delayField < 0) {
-        D_800E87E2 = 0;
+        gEventTimerStateFlags = 0;
         addEventTimerRange(0x6001, 0x6FFF);
-        gEventTimer->unk0 = func_801B3D38;
+        gEventTimer->unk0 = beginEventTimerMenuWait;
     }
 }

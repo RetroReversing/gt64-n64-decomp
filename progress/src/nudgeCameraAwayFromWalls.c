@@ -21,14 +21,14 @@ extern s32 **gEventTimer;
 f64 angleDeltaDeg(f64 arg0, f64 arg1);
 void headingToVector(f64 *, f64 *, f64, f64); /* extern */
 void updateTrackProbes(void *);                      /* extern */
-extern void *D_801652E0;
-extern void *D_801652E4;
-extern u8 *D_801652E8[4];
-extern f64 D_801652F8[4];
-extern f64 D_80165348[4];
+extern void *gCarPosBlock;
+extern void *gCameraOrbitState;
+extern u8 *gCarWheelPtrs[4];
+extern f64 gWheelRefX[4];
+extern f64 gWheelRelZ[4];
 extern f64 D_80165380;
-extern f64 D_80165388;
-extern void *D_80165390;
+extern f64 gCameraBaseRadius;
+extern void *gCurrentCar;
 
 /* Nudges the camera sideways away from track walls: probes outward along the heading until both side probes are clear, then moves the camera by that step and turns it toward the heading. */ void nudgeCameraAwayFromWalls(f64 arg0, f64 arg1) {
     f64 decay;
@@ -46,28 +46,28 @@ extern void *D_80165390;
 
         dist += arg1;
         hitMask = 0;
-        M2C_FIELD(D_801652E4, f64 *, 0x60) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x60) * decay);
+        M2C_FIELD(gCameraOrbitState, f64 *, 0x60) = (f64) (M2C_FIELD(gCameraOrbitState, f64 *, 0x60) * decay);
         headingToVector(&offX, &offZ, D_80165380 + dist, arg0);
-        M2C_FIELD(D_801652E8[3], f64 *, 0x40) = (f64) (D_801652F8[3] - (M2C_FIELD(gEventTimer, f64 *, 0x40) - (M2C_FIELD(D_801652E4, f64 *, 0x78) + offX)));
-        M2C_FIELD(D_801652E8[3], f64 *, 0x48) = (f64) (D_80165348[3] - (M2C_FIELD(gEventTimer, f64 *, 0x50) - (M2C_FIELD(D_801652E4, f64 *, 0x88) + offZ)));
-        updateTrackProbes((s8 *)D_801652E8[3] + 0x68);
-        M2C_FIELD(D_801652E8[2], f64 *, 0x40) = (f64) (D_801652F8[2] - (M2C_FIELD(gEventTimer, f64 *, 0x40) - (M2C_FIELD(D_801652E4, f64 *, 0x78) + offX)));
-        M2C_FIELD(D_801652E8[2], f64 *, 0x48) = (f64) (D_80165348[2] - (M2C_FIELD(gEventTimer, f64 *, 0x50) - (M2C_FIELD(D_801652E4, f64 *, 0x88) + offZ)));
-        updateTrackProbes((s8 *)D_801652E8[2] + 0x68);
-        if (M2C_FIELD(D_801652E8[3], f32 *, 0x24) < 0.0f) {
+        M2C_FIELD(gCarWheelPtrs[3], f64 *, 0x40) = (f64) (gWheelRefX[3] - (M2C_FIELD(gEventTimer, f64 *, 0x40) - (M2C_FIELD(gCameraOrbitState, f64 *, 0x78) + offX)));
+        M2C_FIELD(gCarWheelPtrs[3], f64 *, 0x48) = (f64) (gWheelRelZ[3] - (M2C_FIELD(gEventTimer, f64 *, 0x50) - (M2C_FIELD(gCameraOrbitState, f64 *, 0x88) + offZ)));
+        updateTrackProbes((s8 *)gCarWheelPtrs[3] + 0x68);
+        M2C_FIELD(gCarWheelPtrs[2], f64 *, 0x40) = (f64) (gWheelRefX[2] - (M2C_FIELD(gEventTimer, f64 *, 0x40) - (M2C_FIELD(gCameraOrbitState, f64 *, 0x78) + offX)));
+        M2C_FIELD(gCarWheelPtrs[2], f64 *, 0x48) = (f64) (gWheelRelZ[2] - (M2C_FIELD(gEventTimer, f64 *, 0x50) - (M2C_FIELD(gCameraOrbitState, f64 *, 0x88) + offZ)));
+        updateTrackProbes((s8 *)gCarWheelPtrs[2] + 0x68);
+        if (M2C_FIELD(gCarWheelPtrs[3], f32 *, 0x24) < 0.0f) {
             hitMask = 1;
         }
-        if (M2C_FIELD(D_801652E8[2], f32 *, 0x24) < 0.0f) {
+        if (M2C_FIELD(gCarWheelPtrs[2], f32 *, 0x24) < 0.0f) {
             hitMask |= 2;
         }
         if (hitMask == 3) {
             break;
         }
     }
-    headingToVector(&aheadX, &aheadZ, D_80165388 + dist, arg0);
-    M2C_FIELD(D_801652E0, f64 *, 0x78) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x78) + aheadX);
-    M2C_FIELD(D_801652E0, f64 *, 0x88) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x88) + aheadZ);
-    M2C_FIELD(D_801652E4, f64 *, 0x78) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x78) + offX);
-    M2C_FIELD(D_801652E4, f64 *, 0x88) = (f64) (M2C_FIELD(D_801652E4, f64 *, 0x88) + offZ);
-    M2C_FIELD(D_80165390, f32 *, 0x3A8) = (f32) (angleDeltaDeg(M2C_FIELD(D_80165390, f64 *, 0x3C0), arg0) * 0.25);
+    headingToVector(&aheadX, &aheadZ, gCameraBaseRadius + dist, arg0);
+    M2C_FIELD(gCarPosBlock, f64 *, 0x78) = (f64) (M2C_FIELD(gCameraOrbitState, f64 *, 0x78) + aheadX);
+    M2C_FIELD(gCarPosBlock, f64 *, 0x88) = (f64) (M2C_FIELD(gCameraOrbitState, f64 *, 0x88) + aheadZ);
+    M2C_FIELD(gCameraOrbitState, f64 *, 0x78) = (f64) (M2C_FIELD(gCameraOrbitState, f64 *, 0x78) + offX);
+    M2C_FIELD(gCameraOrbitState, f64 *, 0x88) = (f64) (M2C_FIELD(gCameraOrbitState, f64 *, 0x88) + offZ);
+    M2C_FIELD(gCurrentCar, f32 *, 0x3A8) = (f32) (angleDeltaDeg(M2C_FIELD(gCurrentCar, f64 *, 0x3C0), arg0) * 0.25);
 }

@@ -17,7 +17,7 @@ extern u8 D_800DB28C[];
 extern u8 D_800DB2A4[];
 extern u8 D_800DB2C4[];
 extern u8 D_800DB2DC[];
-extern u8 D_800DB2FC[];
+extern u8 gFramebufferMesgQueue[];
 extern u8 D_800DB314[];
 extern u8 D_800DB334[];
 extern u8 D_800DB34C[];
@@ -43,7 +43,7 @@ extern void func_80007C80(void);
     osCreateMesgQueue(D_800DB2C4, (s32) D_800DB2DC, 8);
     osCreateMesgQueue(D_800DB334, (s32) D_800DB34C, 8);
     osCreateMesgQueue(D_800DB36C, (s32) D_800DB384, 0x10);
-    osCreateMesgQueue(D_800DB2FC, (s32) D_800DB314, 8);
+    osCreateMesgQueue(gFramebufferMesgQueue, (s32) D_800DB314, 8);
     startDevMgrThread(0xFE);
     osViSetYScale(1.0f);
     switch (osTvType) {

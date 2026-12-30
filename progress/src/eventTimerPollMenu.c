@@ -5,7 +5,7 @@ extern u8 *eventTimerTarget;
 extern u8 gEventMenuSel[];
 extern u16 D_80162CE8;
 extern u16 D_801C0A10[];
-extern u8 func_801ABA58[];
+extern u8 drawEventTimerTargetLabels[];
 extern u8 updateEventMenu[];
 void drawEventLabels(s32 a, s32 b);
 s32 pollEventMenuInput(s32 a);
@@ -25,7 +25,7 @@ void insertEventTimerDrawEntry(void);
             cursor = D_80162CE8;
             if (cursor == *(s16 *)(gEventMenuSel + 8)) {
                 *(s16 *)(eventTimerTarget + 0x162) = -1;
-                *(u32 *)gEventTimer = (u32)func_801ABA58;
+                *(u32 *)gEventTimer = (u32)drawEventTimerTargetLabels;
             } else if (menuInput > 0) {
                 *(s16 *)(gEventTimer + 0x120) = 0;
                 *(s16 *)(eventTimerTarget + 0x162) = 1;

@@ -7,7 +7,7 @@ void loadEventTimerLabel(void *arg0);
 void eventTimerBeginSlide(void);
 void func_801C07B4(void);
 
-void eventTimerConfirmStep1(void) {
+/* First confirm step: queues the place-mode timer, loads the confirm label, sets the callback to func_801C07B4, and starts the slide. */ void eventTimerConfirmStep1(void) {
     eventTimerAdd(enterEventTimerPlaceMode, 0x4B30, 1);
     loadEventTimerLabel(D_801C0B6C);
     *(void **)((s8 *)gEventTimer + 0x128) = func_801C07B4;

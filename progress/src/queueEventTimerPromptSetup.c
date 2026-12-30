@@ -11,6 +11,7 @@ void func_801C04E0(void);
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK expandRgbBlocks(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
+/* Queues the two prompt init steps on the event timer, then expands the phase RGB buffer with its callback. */
 void queueEventTimerPromptSetup(void) {
     eventTimerAdd(&eventTimerInitPrompt, 0x4B10, 1);
     eventTimerAdd(&beginEventSpriteMenuInit, 0x4B20, 1);

@@ -1,21 +1,21 @@
 /* fitted from the matched look-alike tickEventTimerLabelFadeIn (78% similar) by autopilot */
 /* adapted from similar verified C in tickEventTimerFadeIn (matched), with its names changed by decompdecomp */
 extern void *gEventTimer;
-extern void func_8002243C(void);
+extern void stepEventTimerSpriteAndDraw(void);
 void insertEventTimerDrawEntry(void);
 void eventTimerUpdateSprite(int);
 
-void stepEventTimerFadeIn(void) {
-    s32 var_v0;
+/* Steps the event timer's alpha up by 16 each frame; once it reaches 0xFF, clamps it there and switches the per-frame callback to stepEventTimerSpriteAndDraw. Then redraws the sprite. */ void stepEventTimerFadeIn(void) {
+    s32 alpha;
 
-    var_v0 = *((u8 *)gEventTimer + 0x84);
-    var_v0 += 16;
-    if (var_v0 >= 0xFF) {
+    alpha = *((u8 *)gEventTimer + 0x84);
+    alpha += 16;
+    if (alpha >= 0xFF) {
 
-        *((void (**)(void))gEventTimer) = func_8002243C;
-        var_v0 = 0xFF;
+        *((void (**)(void))gEventTimer) = stepEventTimerSpriteAndDraw;
+        alpha = 0xFF;
     }
-    *((u8 *)gEventTimer + 0x84) = (u8)var_v0;
+    *((u8 *)gEventTimer + 0x84) = (u8)alpha;
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();
 }

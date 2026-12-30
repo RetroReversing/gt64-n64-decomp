@@ -3,12 +3,12 @@ extern s32 rivalLapTimes[];
 extern u16 rivalCarIds[];
 extern f32 D_800919D4[];
 extern f32 D_80091A48[];
-extern s16 D_8015FC3A;
+extern s16 gEventDifficulty;
 extern u32 D_801C175C[];
 extern u16 gRankLookupResult;
 extern s16 gRaceLapCount;
 extern s16 gEventLapCount;
-extern s32 D_800E8830;
+extern s32 gEventRandomSalt;
 extern u8 D_8015FD68[];
 extern u16 gEventPhase;
 extern u32 gBestLapTime;
@@ -29,7 +29,7 @@ s32 guRandom(void);
     for (rival = 0; rival < 7; rival++) {
         carId = rivalCarIds[rival];
         carPace = D_800919D4[carId];
-        carPace *= D_80091A48[D_8015FC3A];
+        carPace *= D_80091A48[gEventDifficulty];
         trackBaseTime = D_801C175C[gRankLookupResult];
         lapIndex = rivalLapTimes[rival] & 0xFF000000;
         if (lapIndex != 0) {
@@ -40,7 +40,7 @@ s32 guRandom(void);
         if (lapIndex < gEventLapCount) {
         do {
             f32 rate_l = carPace;
-            roll = (s32)((u32)guRandom() + (u32)D_800E8830);
+            roll = (s32)((u32)guRandom() + (u32)gEventRandomSalt);
             if (!(roll & 4)) {
                 pace = rate_l + (f32) (roll & 3) / 100.0;
             } else {

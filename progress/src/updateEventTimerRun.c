@@ -12,9 +12,9 @@ extern s32 hudDrawRaceStatus(void);
 extern s16 sfxReleaseVoice(s16);
 extern s32 setRumbleMode(s32, s16);
 extern void startEventTimerDisplay(void);
-extern void func_80018400(void);
+extern void eventTimerIdleState(void);
 extern void selectEventTimerState(void);
-extern void func_8001AEF8(void);
+extern void startEventTimerRacerRumble(void);
 
 /* Per-frame event timer update: refreshes the target, clears completed slots, and switches state when the run ends, is paused, or starts a countdown. */ void updateEventTimerRun(void) {
     s32 index;
@@ -30,13 +30,13 @@ extern void func_8001AEF8(void);
         gTimerCompletedMask &= ~*(u16 *)(gEventTimer + 0x22);
     } else if (D_8015FD16[*(u16 *)(gEventTimer + 0x22)] < 0) {
         if (eventTimerAdd(startEventTimerDisplay, 0xFFF0U, 1) != 0) {
-            *(StateUpdate *)gEventTimer = func_80018400;
+            *(StateUpdate *)gEventTimer = eventTimerIdleState;
         }
     } else if (eventTimerCheckpointHit() != 0) {
         index = *(u16 *)(gEventTimer + 0x22) - 1;
         sfxReleaseVoice(index);
         setRumbleMode(1, (s16)index);
-        *(StateUpdate *)gEventTimer = func_8001AEF8;
+        *(StateUpdate *)gEventTimer = startEventTimerRacerRumble;
     }
     if (gRaceLapCount == 0x18) {
         drawFuelRemainingHud((s32)(*(f32 *)(gEventTimer + 0x12C) + 16.0f + 80.0f));

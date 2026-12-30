@@ -1,15 +1,15 @@
 void clearSfxVoiceHold(s16);
 
-void resetEventTimerSlots(void) {
-    s32 var_s0;
-    s32 var_s1;
+/* Clears the hold state on both event timer SFX voices (slots 0 and 1). */ void resetEventTimerSlots(void) {
+    s32 nextSlot;
+    s32 slot;
 
-    var_s0 = 0;
-    var_s1 = 0;
+    nextSlot = 0;
+    slot = 0;
     do {
-        clearSfxVoiceHold((s16)var_s1);
-        var_s0 = var_s0 + 1;
-        var_s1 = var_s0 & 0xFFFF;
-        var_s0 = var_s1;
-    } while (var_s1 < 2);
+        clearSfxVoiceHold((s16)slot);
+        nextSlot = nextSlot + 1;
+        slot = nextSlot & 0xFFFF;
+        nextSlot = slot;
+    } while (slot < 2);
 }

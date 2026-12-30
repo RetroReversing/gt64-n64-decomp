@@ -43,11 +43,11 @@ s32 __osDisableInt();                               /* extern */
 M2C_UNK __osRestoreInt(s32);                        /* extern */
 extern void *viCurrContext;
 
-void osViSwapBuffer(s32 arg0) {
-    s32 sp1C;
+/* Points the current VI context at a new framebuffer and flags it for swap, with interrupts disabled. */ void osViSwapBuffer(s32 framebuffer) {
+    s32 savedInt;
 
-    sp1C = __osDisableInt();
-    M2C_FIELD(viCurrContext, s32 *, 4) = arg0;
+    savedInt = __osDisableInt();
+    M2C_FIELD(viCurrContext, s32 *, 4) = framebuffer;
     M2C_FIELD(viCurrContext, u16 *, 0) = (u16) (M2C_FIELD(viCurrContext, u16 *, 0) | 0x10);
-    __osRestoreInt(sp1C);
+    __osRestoreInt(savedInt);
 }

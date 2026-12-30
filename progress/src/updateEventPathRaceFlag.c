@@ -1,5 +1,5 @@
 s32 updateEventTimerControl();
-s32 func_80029C84();
+s32 updateEventPathRacer();
 s32 getActorSlot();
 extern void *gEventTimer;
 extern s16 gRaceStage;
@@ -11,7 +11,7 @@ extern s32 eventTimerUpdatePathEntry;
     s32 raceFlag;
 
     entry = (*(u16 *)((u8 *)gEventTimer + 0x22) * 0xA8) - 0xA8 + gTimerPathEntries;
-    if (func_80029C84(entry) != 0) {
+    if (updateEventPathRacer(entry) != 0) {
         raceFlag = *(u8 *)((u8 *)entry + 5);
         if ((raceFlag == 0) && (gRaceStage >= 2)) {
             *(u8 *)((u8 *)entry + 5) = 1U;

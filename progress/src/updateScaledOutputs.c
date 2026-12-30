@@ -1,4 +1,4 @@
-f64 func_800301C4(f64, f64);
+f64 multiplyDouble(f64, f64);
 s32 updateBlendedOutput(void *);
 s32 updateSmoothedOutput(void *);
 s32 updateMotionChannel(void *);
@@ -22,7 +22,7 @@ extern void *gEventTimer;
     if (*(s32 *)((u8 *)gEventTimer + 0x170) & 0x200) {
         *(f64 *)((u8 *)obj + 0x1E8) = (f64) (*(f64 *)((u8 *)obj + 0x1E8) * D_800AB538);
     }
-    *(f64 *)((u8 *)obj + 0x1F0) = func_800301C4((f64) *(f32 *)((u8 *)*(void **)((u8 *)obj + 4) + 0x1C), scaledSq);
+    *(f64 *)((u8 *)obj + 0x1F0) = multiplyDouble((f64) *(f32 *)((u8 *)*(void **)((u8 *)obj + 4) + 0x1C), scaledSq);
     updateBlendedOutput(obj);
     updateSmoothedOutput(obj);
     computeScaledOutputWeights(obj);

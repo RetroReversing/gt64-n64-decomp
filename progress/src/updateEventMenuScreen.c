@@ -38,7 +38,7 @@ extern u16 D_801C0CAC;
 
 extern MenuNode *gEventTimer;
 extern MenuNode *eventTimerTarget;
-extern u16 D_800DB3D8;
+extern u16 gEventTimerPan;
 extern Config2CA0 gEventMenuSel;
 extern u16 gTextLanguage;
 extern MenuIconEntry D_80093850[][3];
@@ -46,11 +46,11 @@ extern u16 D_8015FD70[];
 extern u16 D_801CB102;
 
 void moveMenuCursor(s16 *, u8);
-void func_801A2610(u16 *, u8);
+void stepEventMenuCursor(u16 *, u8);
 s32 pollEventMenuInput(s32);
 void *eventTimerAdd(void (*)(void), u32, s32);
 void queueGlyphDraw(s32, s32, s32, u16, s16, u16);
-void func_801ABD68(void);
+void stopEventTimerAudio(void);
 void updateSettingsScreen(void);
 
 /* Per-frame update for the event menu screen: moves the cursor, draws the option icons and labels, syncs the flag shown for the selected option, and handles confirm (opens settings) or cancel. */
@@ -73,10 +73,10 @@ void updateEventMenuScreen(void) {
     sp80[0] = D_801C0CAC;
     eventTimerTarget = gEventTimer->child;
     selected = gEventMenuSel.sel;
-    if (!(D_800DB3D8 & 0x80)) {
+    if (!(gEventTimerPan & 0x80)) {
         moveMenuCursor(&gEventMenuSel.sel, 4);
         if (optionSfx.data[selected]) {
-            func_801A2610(&D_8015FD70[optionFlagIdx.data[selected]], optionSfx.data[selected]);
+            stepEventMenuCursor(&D_8015FD70[optionFlagIdx.data[selected]], optionSfx.data[selected]);
         }
     }
 
@@ -156,10 +156,10 @@ void updateEventMenuScreen(void) {
         break;
     }
 
-    savedFlags = D_800DB3D8;
+    savedFlags = gEventTimerPan;
     if ((*flagPtr != (savedFlags & 0x7F)) && !(savedFlags & 0x80)) {
-        D_800DB3D8 = *flagPtr | 0x80;
-        eventTimerAdd(func_801ABD68, 0x4FFF, 1);
+        gEventTimerPan = *flagPtr | 0x80;
+        eventTimerAdd(stopEventTimerAudio, 0x4FFF, 1);
     }
 
     input = pollEventMenuInput(0);

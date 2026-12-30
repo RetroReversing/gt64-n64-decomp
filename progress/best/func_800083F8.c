@@ -1,6 +1,6 @@
 /* its saved C fitted to the target by autopilot */
-void func_80043B90(void);
-void func_80043BD0(void);
+void waitForRumbleMessage(void);
+void wakeRumbleThread(void);
 s32 osContStartReadData(void *);
 void osCreateMesgQueue(void *, s32, s32);
 s16 dispatchAudioCommand(s16 *);
@@ -22,11 +22,11 @@ void func_800083F8(void) {
     while (1) {
         s16 temp;
         sp34 = NULL;
-        func_80043B90();
+        waitForRumbleMessage();
         osContStartReadData(eepromQueue);
         osRecvMesg(eepromQueue, NULL, 1);
         osContGetReadData(D_800F13A0);
-        func_80043BD0();
+        wakeRumbleThread();
         if (osRecvMesg(eventTimerMsgQueue, &sp34, 0) == -1) {
             continue;
         }

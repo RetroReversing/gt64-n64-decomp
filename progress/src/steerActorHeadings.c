@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 f32 steerHeadingToward(f32, f32);                        /* extern */
 extern void *gEventTimer;
 
-void steerActorHeadings(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x298) = steerHeadingToward(M2C_FIELD(arg0, f32 *, 0x298), arg1);
-    M2C_FIELD(arg0, f32 *, 0x2A0) = steerHeadingToward(M2C_FIELD(arg0, f32 *, 0x2A0), M2C_FIELD(gEventTimer, f32 *, 0x5C));
+/* Turns two of the actor's heading values toward their targets: one toward targetHeading, the other toward the event timer's value at 0x5C. */ void steerActorHeadings(void *actor, f32 targetHeading) {
+    M2C_FIELD(actor, f32 *, 0x298) = steerHeadingToward(M2C_FIELD(actor, f32 *, 0x298), targetHeading);
+    M2C_FIELD(actor, f32 *, 0x2A0) = steerHeadingToward(M2C_FIELD(actor, f32 *, 0x2A0), M2C_FIELD(gEventTimer, f32 *, 0x5C));
 }

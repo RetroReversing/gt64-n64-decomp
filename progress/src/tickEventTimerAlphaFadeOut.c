@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 M2C_UNK insertEventTimerDrawEntry();                            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
-extern s8 D_800EAB18;
+extern s8 gEventTimerHoldPending;
 extern M2C_UNK eventTimerFree;
 
-/* Fades the event timer out by 8 per frame; at zero alpha, sets D_800EAB18 and switches the timer to eventTimerFree. */ void tickEventTimerAlphaFadeOut(void) {
+/* Fades the event timer out by 8 per frame; at zero alpha, sets gEventTimerHoldPending and switches the timer to eventTimerFree. */ void tickEventTimerAlphaFadeOut(void) {
     s32 alpha;
 
     alpha = M2C_FIELD(gEventTimer, u8 *, 0x85) - 8;
     if (alpha <= 0) {
-        D_800EAB18 = 1;
+        gEventTimerHoldPending = 1;
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerFree;
         alpha = 0;
     }

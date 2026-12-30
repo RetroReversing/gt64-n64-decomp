@@ -33,13 +33,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8005BB50(void *, s32, s32, s32); /* matched callee */
+void initAudioObjectBase(void *, s32, s32, s32); /* matched callee */
 s32 alHeapDBAlloc(M2C_UNK, M2C_UNK, s32, M2C_UNK, s32); /* extern */
 extern M2C_UNK alEnvmixerParam;
 extern M2C_UNK alEnvmixerPull;
 
 /* Initialises an audio envmixer: sets up its parameter and pull tables and allocates its work buffer from the heap. */ void alEnvmixerNew(void *envmixer, s32 heap) {
-    func_8005BB50(envmixer, (s32) &alEnvmixerPull, (s32) &alEnvmixerParam, 4);
+    initAudioObjectBase(envmixer, (s32) &alEnvmixerPull, (s32) &alEnvmixerParam, 4);
     M2C_FIELD(envmixer, s32 *, 0x14) = alHeapDBAlloc(0, 0, heap, 1, 0x50);
     M2C_FIELD(envmixer, s32 *, 0x38) = 1;
     M2C_FIELD(envmixer, s32 *, 0x48) = 0;

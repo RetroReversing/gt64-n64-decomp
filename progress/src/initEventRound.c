@@ -16,22 +16,22 @@ u8 *dmaRomChunk(s32, u8 *, s32);
 u8 *func_8000239C(s32);
 u8 *dmaLevelSegments(u8 *, s32);
 s32 loadEventSegment(s32);
-void func_80008FBC(void);
-void setEventTimerState(s32, s32);
+void resetGfxSegDescs(void);
+void setEventTimerCallback(s32, s32);
 void eventTimerHoldTick(void);
-void func_80003388(void);
+void initEventTimerSlideInStart(void);
 int guRandom(void);
 
 extern u8 D_F0500[], D_129700[], D_801A2520[];
-extern RomRange D_800665B4[];
-extern u8 *D_800665D4[];
+extern RomRange gEventRomRanges[];
+extern u8 *gEventRomDestTable[];
 extern SceneObject *gEventTimer;
-extern u32 D_800E8830;
+extern u32 gEventRandomSalt;
 extern u8 *eventNextRamAddr;
-extern s32 D_800E8840;
-extern s8 D_800E8834, eventTimerSlideStep, D_800E8837, eventRegionCode;
+extern s32 gEventLoadSetCount;
+extern s8 eventTimerState, eventTimerSlideStep, eventTimerActive, eventRegionCode;
 extern u16 gEventType;
-extern s16 D_80114538, D_800DB244, D_80162668, D_8016266A;
+extern s16 D_80114538, gEventPendingFlags, gTrackSegRangeA, gTrackNeighborCountB;
 extern s16 gRankLookupResult;
 extern u16 gEventPlayerRecordId[2], gEventSlotIds[8];
 extern SetupRecord gEventTimerControllerRows[2];
@@ -44,23 +44,23 @@ void initEventRound(void)
     s32 firstSlot, secondSlot;
     s32 i;
 
-    D_800E8834 = 1;
+    eventTimerState = 1;
     eventTimerSlideStep = 0;
     gEventType = 4;
     gRankLookupResult = 1;
     dmaRomChunk((s32)D_F0500, D_801A2520, (s32)((u32)D_129700 - (u32)D_F0500));
     loadEventSegment(2);
     eventNextRamAddr = func_8000239C(0);
-    eventNextRamAddr = dmaRomChunk(D_800665B4[0].begin, D_800665D4[0], (s32)((u32)D_800665B4[0].end - (u32)D_800665B4[0].begin));
+    eventNextRamAddr = dmaRomChunk(gEventRomRanges[0].begin, gEventRomDestTable[0], (s32)((u32)gEventRomRanges[0].end - (u32)gEventRomRanges[0].begin));
 
-    firstSlot = (s32)(guRandom() + D_800E8830);
+    firstSlot = (s32)(guRandom() + gEventRandomSalt);
     firstSlot &= 15;
     firstSlot %= 14;
     firstSlot += 1;
     gEventPlayerRecordId[0] = firstSlot;
     gEventSlotIds[0] = firstSlot;
     do {
-        secondSlot = (s32)(guRandom() + D_800E8830);
+        secondSlot = (s32)(guRandom() + gEventRandomSalt);
         secondSlot &= 15;
         secondSlot %= 14;
         secondSlot += 1;
@@ -80,15 +80,15 @@ void initEventRound(void)
         gEventTimerControllerRows[i].fields[9] = 0;
     }
 
-    func_80008FBC();
+    resetGfxSegDescs();
     eventRegionCode = 0;
     eventNextRamAddr = dmaLevelSegments(eventNextRamAddr, 2);
-    D_800E8840 = 1;
-    D_80162668 = 0x12;
-    D_8016266A = 0x12;
+    gEventLoadSetCount = 1;
+    gTrackSegRangeA = 0x12;
+    gTrackNeighborCountB = 0x12;
     D_80114538 = 0;
-    D_800DB244 = 1;
-    D_800E8837 = 1;
-    setEventTimerState((s32)eventTimerHoldTick, (s32)func_80003388);
+    gEventPendingFlags = 1;
+    eventTimerActive = 1;
+    setEventTimerCallback((s32)eventTimerHoldTick, (s32)initEventTimerSlideInStart);
     gEventTimer->timer = 0x10;
 }

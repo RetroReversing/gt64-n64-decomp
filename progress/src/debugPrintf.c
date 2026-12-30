@@ -15,5 +15,5 @@
 /* identical to func_80076C3C in BIOFREAKS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80070C2C in Big Mountain 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80070C10 (matched), with its names changed by decompdecomp */
-void debugPrintf(s32 arg0, ...) {
+/* Debug print stub. It does nothing in this build; callers' format arguments are ignored. */ void debugPrintf(s32 arg0, ...) {
 }

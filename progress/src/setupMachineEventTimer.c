@@ -1,6 +1,6 @@
 void eventTimerAdd(void *, s32, s32);
-void func_8002C998(s32);
-void func_8003DCA8(void);
+void initTimerPathEntry(s32);
+void initEventTimerRaceGroup(void);
 int sprintf(char *, const char *);
 typedef struct { u8 b[0x14]; u16 h; } Blk16;
 extern u8 *gEventTimer;
@@ -20,7 +20,7 @@ extern u8 updateEventActor[];
     eventTimerAdd(initEventTimerMapMark, 0x1401, 1);
     *(Blk16 *)eventTimerRecords = *(Blk16 *)gEventTimerControllerRows;
     gEventTimers = gEventTimer;
-    func_8003DCA8();
-    func_8002C998(0);
+    initEventTimerRaceGroup();
+    initTimerPathEntry(0);
     *(void **)gEventTimer = updateEventActor;
 }

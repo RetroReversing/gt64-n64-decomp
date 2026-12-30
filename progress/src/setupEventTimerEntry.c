@@ -3,11 +3,11 @@ typedef struct EventTimer { void (*unk0)(void); u8 pad4[8]; TimerTarget *unkC; s
 extern EventTimer *gEventTimer;
 extern TimerTarget *eventTimerTarget;
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
 void beginEventTimerSlideVariant(void);
 void eventTimerStartEntrySlide(void);
-void func_801AB8AC(void);
+void enterEventTimerMenu(void);
 void func_801A3D84(void);
 
 /* Queues the event timer's entry callbacks (slide-in, label and poll menu), sets the slide and wait values, then starts the entry wait. */
@@ -21,7 +21,7 @@ void setupEventTimerEntry(void) {
     gEventTimer->unk140 += 288.0;
     gEventTimer->unk164 = 0x120;
     gEventTimer->unk148 = 16.0;
-    eventTimerAdd(func_801AB8AC, 0x4501, 1);
+    eventTimerAdd(enterEventTimerMenu, 0x4501, 1);
     *(s16 *)((u8 *)gEventTimer + 0x162) = 0;
     gEventTimer->unk160 = 0;
     gEventTimer->unk0 = func_801A3D84;

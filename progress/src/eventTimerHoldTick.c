@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern void *gEventTimer;
 
-void eventTimerHoldTick(void) {
+/* Counts down the hold timer at 0x1C; when it runs out, switches the timer's update callback to the one stored at 0x18. */ void eventTimerHoldTick(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - 1);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) < 0) {
         M2C_FIELD(gEventTimer, s32 *, 0) = (s32) M2C_FIELD(gEventTimer, s32 *, 0x18);

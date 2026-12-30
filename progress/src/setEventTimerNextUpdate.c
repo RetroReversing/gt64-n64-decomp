@@ -19,23 +19,23 @@ extern f32 m2c_fbits;
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern s8 eventTimerSlideStep;
-extern M2C_UNK D_800E8888;
+extern M2C_UNK gEventTimerCommandMsg;
 extern M2C_UNK D_801BFAC8;
 extern M2C_UNK D_801BFB2C;
-extern M2C_UNK func_80003054;
-extern M2C_UNK func_8000311C;
+extern M2C_UNK chooseEventTimerSlideCallback;
+extern M2C_UNK setEventTimerStateToInitRound;
 
-/* Ends the event timer slide and picks the next update: adds the matching timer entry when the slide's values pass their limits, otherwise moves to the idle update func_8000311C. */ void setEventTimerNextUpdate(void) {
+/* Ends the event timer slide and picks the next update: adds the matching timer entry when the slide's values pass their limits, otherwise moves to the idle update setEventTimerStateToInitRound. */ void setEventTimerNextUpdate(void) {
     eventTimerSlideStep = 0;
-    if (M2C_FIELD(&D_800E8888, s32 *, 0xC) >= 0x10) {
+    if (M2C_FIELD(&gEventTimerCommandMsg, s32 *, 0xC) >= 0x10) {
         eventTimerAdd(&D_801BFB2C, 0x10, 0);
-        *gEventTimer = &func_80003054;
+        *gEventTimer = &chooseEventTimerSlideCallback;
         return;
     }
-    if (M2C_FIELD(&D_800E8888, s32 *, 4) < 0x300) {
+    if (M2C_FIELD(&gEventTimerCommandMsg, s32 *, 4) < 0x300) {
         eventTimerAdd(&D_801BFAC8, 0x10, 0);
-        *gEventTimer = &func_80003054;
+        *gEventTimer = &chooseEventTimerSlideCallback;
         return;
     }
-    *gEventTimer = &func_8000311C;
+    *gEventTimer = &setEventTimerStateToInitRound;
 }

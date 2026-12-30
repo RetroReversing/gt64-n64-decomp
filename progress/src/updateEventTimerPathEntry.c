@@ -1,6 +1,6 @@
 void func_80026DEC(void **, s32);
 void updateEventTimerSlot(void *);
-s32 func_800276E4(void *);
+s32 steerEventTimerCarToWaypoint(void *);
 void func_80027DE0(void *);
 void updateEventTimerControl(void *, void **);
 void *getActorSlot(s16);
@@ -21,7 +21,7 @@ void beginEventTimerPath(void);
     func_80027DE0(pathEntry);
     func_80026DEC((void **)pathEntry, *(u16 *)((u8 *)pathEntry + 0xC));
     updateEventTimerSlot(pathEntry);
-    if (func_800276E4(pathEntry) > 0) {
+    if (steerEventTimerCarToWaypoint(pathEntry) > 0) {
         if (*(u16 *)((u8 *)gTrackPath + 0x18) == *(u16 *)((u8 *)pathEntry + 0xC)) {
             flags = *(u8 *)pathEntry;
             clearedFlags = flags & 0xFFDF;

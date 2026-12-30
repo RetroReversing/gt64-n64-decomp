@@ -47,9 +47,9 @@ extern RaceOwner2B1B4 *gEventTimer;
 extern TrackConfig2B1B4 *gTrackPath;
 extern RaceEntry2B1B4 gTimerPathEntries[];
 extern u16 D_8008EC0E[];
-extern f32 D_800919C0[];
-extern f32 D_80091A10[];
-extern f32 D_80091A60[];
+extern f32 gTrackBaseDistances[];
+extern f32 gEventPathBase60Table[];
+extern f32 eventPhaseScaleTable[];
 extern u16 gEventPhase;
 void eventTimerStartPathActor(void);
 
@@ -73,12 +73,12 @@ void setupEventTimerPathEntry(void) {
     entry->state18 = 0;
     entry->progress70 = 0.0f;
     tableIndex = D_8008EC0E[gEventTimer->tableKey];
-    entry->base58 = D_800919C0[tableIndex];
-    entry->base60 = D_80091A10[tableIndex];
+    entry->base58 = gTrackBaseDistances[tableIndex];
+    entry->base60 = gEventPathBase60Table[tableIndex];
     unity = (f32)1.0;
     entry->first48 = unity;
     entry->first4C = unity;
-    scale = D_80091A60[gEventPhase];
+    scale = eventPhaseScaleTable[gEventPhase];
     entry->value5C = entry->base60 * scale;
     entry->factor50 = unity * scale;
     denom = (f64)entry->base58 - 200.0;

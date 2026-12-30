@@ -21,7 +21,7 @@ void moveMenuCursor(s32, u8); /* matched callee */
 extern char D_80162CA8[];
 extern u8 D_80162CE9;
 extern s32 beginEventTimerEntryMenu;
-extern s32 func_801A3E24;
+extern s32 updateEventTimerMenuDirection;
 
 void func_801A3D90(s32 arg0, s32 arg1, void *arg2) {
     s32 unset_v1;
@@ -35,7 +35,7 @@ void func_801A3D90(s32 arg0, s32 arg1, void *arg2) {
     }
     if (temp_v0 > 0) {
         M2C_FIELD(arg2, s16 *, 0x162) = 0;
-        *M2C_FIELD(arg1, s32 ***, 0) = &func_801A3E24;
+        *M2C_FIELD(arg1, s32 ***, 0) = &updateEventTimerMenuDirection;
         return;
     }
     if (temp_v0 < 0) {

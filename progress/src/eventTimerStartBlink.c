@@ -16,7 +16,7 @@ M2C_UNK sfxStart(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern void *gEventTimer;
 extern M2C_UNK updateEventLabelBlink;
 
-void eventTimerStartBlink(void) {
+/* Plays the blink sound effect, sets the timer's blink counter to 127 frames, and switches the callback to updateEventLabelBlink. */ void eventTimerStartBlink(void) {
     sfxStart(4, 0x24, 0x80);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x7F;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &updateEventLabelBlink;

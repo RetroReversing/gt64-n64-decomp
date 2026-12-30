@@ -7,8 +7,8 @@ extern void *eventTimerTarget;
 void drawEventTimerTargetLabel(void);
 void queueEventTimerLabelDraw(void);
 void drawEventTimerLabel(void);
-void func_8001AEB8(void);
-void func_8001AED8(void);
+void eventTimerCameraUpdateState(void);
+void tickEventCamera(void);
 void *eventTimerAdd(void (*)(void), u32, s32);
 void eventTimerResetRaceState(void);
 s16 sfxStart(s16, s16, s16);
@@ -33,8 +33,8 @@ s32 setRumbleMode(u16, s16);
         setRumbleMode(1, slot);
         eventTimerResetRaceState();
         sfxStart(4, 0xB, 0x80);
-        func_8001AEB8();
-        M2C_FIELD(gEventTimer, void (**)(void), 0) = func_8001AEB8;
+        eventTimerCameraUpdateState();
+        M2C_FIELD(gEventTimer, void (**)(void), 0) = eventTimerCameraUpdateState;
         return;
     }
     if (M2C_FIELD(gEventTimer, u16 *, 0x22) & M2C_FIELD(M2C_FIELD(eventTimerTarget, s32 **, 0xC), u8 *, 0x123)) {
@@ -49,12 +49,12 @@ s32 setRumbleMode(u16, s16);
         setRumbleMode(1, slot);
         eventTimerResetRaceState();
         sfxStart(4, 0xB, 0x80);
-        func_8001AEB8();
-        M2C_FIELD(gEventTimer, void (**)(void), 0) = func_8001AEB8;
+        eventTimerCameraUpdateState();
+        M2C_FIELD(gEventTimer, void (**)(void), 0) = eventTimerCameraUpdateState;
         return;
     }
     eventTimerAdd(queueEventTimerLabelDraw, 0x1801, 1);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x78;
-    func_8001AED8();
-    M2C_FIELD(gEventTimer, void (**)(void), 0) = func_8001AED8;
+    tickEventCamera();
+    M2C_FIELD(gEventTimer, void (**)(void), 0) = tickEventCamera;
 }

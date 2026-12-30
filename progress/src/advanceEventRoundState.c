@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 addEventTimerRange(u16, u16); /* matched callee */
-void setEventTimerState(s32, s32);
+void setEventTimerCallback(s32, s32);
 void setTrackNodes(s32); /* matched callee */
 void resetEventTimerCounters(void); /* matched callee */
 extern void *gEventTimer;
 extern s8 eventTimerSlideStep;
-extern s8 D_800E8836;
+extern s8 eventRoundCounter;
 extern s16 gEventType;
 extern u16 gEventSubtype;
 extern u16 gRankCount;
@@ -30,21 +30,21 @@ void selectEventRoundNextState(void);
 
 /* When the event state is -6, moves to the next round or stage: counts ranked finishes in race events, or remaps the event type and loads the next stage. */ void advanceEventRoundState(void) {
     if (eventTimerSlideStep == -6) {
-        if (D_800E8836 != -3) {
+        if (eventRoundCounter != -3) {
             if (gEventType == 1) {
                 if (gEventSubtype == 3) {
                     gEventSubtype = 0;
                     gRankCount++;
                     if (gRankCount >= 7) {
-                        setEventTimerState((s32)eventTimerHoldTick, (s32)selectEventRoundNextState);
+                        setEventTimerCallback((s32)eventTimerHoldTick, (s32)selectEventRoundNextState);
                         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
                     }
                 } else {
-                    setEventTimerState((s32)eventTimerHoldTick, (s32)selectEventTimerUpdate);
+                    setEventTimerCallback((s32)eventTimerHoldTick, (s32)selectEventTimerUpdate);
                     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
                 }
             } else {
-                setEventTimerState((s32)eventTimerHoldTick, (s32)selectEventTimerUpdate);
+                setEventTimerCallback((s32)eventTimerHoldTick, (s32)selectEventTimerUpdate);
                 M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
             }
             resetEventTimerCounters();
@@ -61,7 +61,7 @@ void selectEventRoundNextState(void);
         }
         resetEventTimerCounters();
         addEventTimerRange(0x4000, 0x4FFF);
-        setEventTimerState((s32)eventTimerHoldTick, (s32)loadEventStage);
+        setEventTimerCallback((s32)eventTimerHoldTick, (s32)loadEventStage);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
     }
 }

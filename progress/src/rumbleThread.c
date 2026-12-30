@@ -1,5 +1,5 @@
-void func_80043B90();
-void func_80043BD0();
+void waitForRumbleMessage();
+void wakeRumbleThread();
 s32 osMotorInit();
 s32 osMotorStart();
 s32 osMotorStop();
@@ -17,7 +17,7 @@ void rumbleThread(void) {
     msg = NULL;
     while (1) {
         osRecvMesg(gRumbleMsgQueue, &msg, 1);
-        func_80043B90();
+        waitForRumbleMessage();
         msgType = *(s16 *)msg;
         channel = *(s32 *)((u8 *)msg + 4);
         if (msgType != 0) {
@@ -35,6 +35,6 @@ void rumbleThread(void) {
                 *(gRumbleStatus + (channel * 0x18)) &= 0xFF0F;
             }
         }
-        func_80043BD0();
+        wakeRumbleThread();
     }
 }

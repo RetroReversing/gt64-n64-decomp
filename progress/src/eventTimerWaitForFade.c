@@ -6,11 +6,11 @@ typedef s32 M2C_UNK32;
 extern s16 gFadeMode;
 extern void * gEventTimer;
 
-void eventTimerWaitForFade(void) {
-    void *temp_v0;
+/* When the fade mode is idle (0), copies the timer's fade-target word at 0x18 into its first word. */ void eventTimerWaitForFade(void) {
+    void *eventTimer;
 
     if (gFadeMode == 0) {
-        temp_v0 = gEventTimer;
-        M2C_FIELD(temp_v0, s32 *, 0) = (s32) M2C_FIELD(temp_v0, s32 *, 0x18);
+        eventTimer = gEventTimer;
+        M2C_FIELD(eventTimer, s32 *, 0) = (s32) M2C_FIELD(eventTimer, s32 *, 0x18);
     }
 }

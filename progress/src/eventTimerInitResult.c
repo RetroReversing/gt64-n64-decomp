@@ -24,14 +24,14 @@ extern ResultState *gEventTimer;
 extern ResultChild *eventTimerTarget;
 extern s16 gEventType;
 extern u16 gEventSubtype;
-extern u8 D_8015FDF8[][128];
+extern u8 gEventTimerResultText[][128];
 extern char D_8015FE78[];
 extern char D_80160650[];
 
 void buildEventLapLabels(void);
 void tickEventTimerLapProgress(void);
-void func_8001D4E8(void);
-void func_8001D8B0(void);
+void loadEventTimerTargetState(void);
+void initEventTargetTracking(void);
 
 /* Resets the event result state from the child entry, then picks the result text and next state by event type. */ void eventTimerInitResult(void) {
     s32 index;
@@ -46,7 +46,7 @@ void func_8001D8B0(void);
     switch (gEventType) {
     case 1:
         index = eventTimerTarget->index - 1;
-        gEventTimer->result = (s8 *) &D_8015FDF8[index];
+        gEventTimer->result = (s8 *) &gEventTimerResultText[index];
         if (gEventSubtype == 3) {
             gEventTimer->next = tickEventTimerLapProgress;
         }
@@ -55,10 +55,10 @@ void func_8001D8B0(void);
         gEventTimer->result = D_8015FE78;
         gEventTimer->labels = D_80160650;
         buildEventLapLabels();
-        gEventTimer->next = func_8001D4E8;
+        gEventTimer->next = loadEventTimerTargetState;
         break;
     case 10:
-        gEventTimer->next = func_8001D8B0;
+        gEventTimer->next = initEventTargetTracking;
         break;
     }
 }

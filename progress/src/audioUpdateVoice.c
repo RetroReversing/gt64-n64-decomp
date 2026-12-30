@@ -7,10 +7,10 @@ typedef struct {
 extern u8 *(*D_800A8040[])();
 extern u8 D_800A80E4[];
 extern AudioVoice0x1C *gAudioVoices;
-extern u8 *D_8019C6A0;
+extern u8 *gMusicTrackStart;
 extern s32 *sampleTable;
 extern s32 sampleCount;
-extern u16 D_8019C6D2;
+extern u16 gAudioPausedForRomLoad;
 extern u8 gAudioSynth[];
 
 void alSynSetFXMix(void *, void *, u8);
@@ -31,7 +31,7 @@ void updateAudioRampRecord(void *);
     u8 var_a2;
     u8 *p;
 
-    if (D_8019C6D2 != 0) {
+    if (gAudioPausedForRomLoad != 0) {
         return;
     }
 
@@ -111,7 +111,7 @@ void updateAudioRampRecord(void *);
                 FLD(arg0, u8, 0xE3) = 0xFF;
                 alSynStartVoice(gAudioSynth, &gAudioVoices[arg1], sampleTable[var_s0_2]);
             }
-            FLD(arg0, u8, 0x100) = (FLD(arg0, u8, 0xFF) + D_8019C6A0[var_s0_2]) - 5;
+            FLD(arg0, u8, 0x100) = (FLD(arg0, u8, 0xFF) + gMusicTrackStart[var_s0_2]) - 5;
             if (FLD(arg0, u8, 0xE8) == 0) {
                 FLD(arg0, u8, 0xF9) = 0;
                 FLD(arg0, u8, 0xFA) = FLD(arg0, u8, 0xF6);

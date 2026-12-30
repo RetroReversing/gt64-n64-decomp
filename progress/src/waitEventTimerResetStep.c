@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 extern void *gEventTimer;
 extern M2C_UNK enterEventTimerTitleState;
 
-void waitEventTimerResetStep(void) {
+/* When the reset step counter at offset 0x122 of the event timer reads -2, moves the timer callback on to enterEventTimerTitleState. */ void waitEventTimerResetStep(void) {
     if (M2C_FIELD(gEventTimer, s16 *, 0x122) == -2) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &enterEventTimerTitleState;
     }

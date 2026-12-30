@@ -17,11 +17,11 @@ extern s32 gFadeStep;
 extern s32 gFadeColorR;
 extern s32 gFadeAlpha;
 
-void startScreenFade(s32 arg0, M2C_UNK arg1, s32 arg2, s32 arg3) {
+/* Starts a screen fade toward fadeColorR with fadeStep per frame, but only when no fade is already running (gFadeMode == 0). */ void startScreenFade(s32 arg0, M2C_UNK arg1, s32 fadeColorR, s32 fadeStep) {
     if (gFadeMode == 0) {
-        gFadeColorR = arg2;
+        gFadeColorR = fadeColorR;
         gFadeAlpha = 0;
-        gFadeStep = arg3;
+        gFadeStep = fadeStep;
         gFadeMode = 2;
     }
 }

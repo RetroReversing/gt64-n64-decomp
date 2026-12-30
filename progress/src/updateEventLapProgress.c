@@ -31,9 +31,9 @@ extern s16 gLeaderLap;
 s16 updateLapCounter(s32);
 void updateRacePosition(s32, s32);
 void drawEventStatusHud(void);
-void func_8001C4A4(void);
+void updateEventTimerFollowCamera(void);
 void eventTimerUpdateLap(void);
-void func_8001CA20(void);
+void syncEventTimerCameraConfig(void);
 void setupEventTimerPathEntry(void);
 
 /* Per-frame event timer update: records the leader's lap, ranks the car, and switches the timer's update callback when the car finishes its last lap or its trigger fires. Then draws the status HUD. */ void updateEventLapProgress(void) {
@@ -48,11 +48,11 @@ void setupEventTimerPathEntry(void);
         eventTimerTarget->child->completed |= gEventTimer->index;
         gTimerCompletedMask |= 0x4000;
         eventTimerTarget->secondaryUpdate = setupEventTimerPathEntry;
-        gEventTimer->update = func_8001CA20;
+        gEventTimer->update = syncEventTimerCameraConfig;
     } else if (eventTimerTarget->child->trigger != 0) {
         gTimerCompletedMask |= 0x4000;
         eventTimerTarget->secondaryUpdate = setupEventTimerPathEntry;
-        gEventTimer->update = func_8001CA20;
+        gEventTimer->update = syncEventTimerCameraConfig;
     }
     {
         s32 bit = gTimerCompletedMask >> (gEventTimer->index - 1);
@@ -61,6 +61,6 @@ void setupEventTimerPathEntry(void);
             gEventTimer->update = eventTimerUpdateLap;
         }
     }
-    func_8001C4A4();
+    updateEventTimerFollowCamera();
     drawEventStatusHud();
 }

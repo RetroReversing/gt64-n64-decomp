@@ -4,9 +4,9 @@ extern s32 gSplitHistory;
 extern s32 func_800229D4;
 s32 eventTimerAdd(s32 *, s32, s32);
 
-void eventTimerSetSplit(s32 arg0, s32 arg1) {
-    (&gSplitHistory)[arg0] = arg1;
-    *(s16 *)((u8 *)gEventTimer + 0x156) = arg0;
+/* Stores a split value in the split history, makes splitIndex the current split, and queues the split callback when D_8015FD72 is clear. */ void eventTimerSetSplit(s32 splitIndex, s32 splitValue) {
+    (&gSplitHistory)[splitIndex] = splitValue;
+    *(s16 *)((u8 *)gEventTimer + 0x156) = splitIndex;
     if (D_8015FD72 == 0) {
         eventTimerAdd(&func_800229D4, 0x1801, 1);
     }

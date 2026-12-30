@@ -5,7 +5,7 @@ extern S1 *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
@@ -40,6 +40,6 @@ void advanceEventMenuAfterFade(void);
         }
     } else if (menuInput != 0 && eventMenuCursors[1] == 3) {
         *(s16 *)((u8 *)gEventTimer + 0x128) = 1;
-        setEventTimerState(updateEventMenuTransition, 0);
+        setEventTimerCallback(updateEventMenuTransition, 0);
     }
 }

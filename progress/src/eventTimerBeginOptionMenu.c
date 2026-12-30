@@ -8,7 +8,7 @@ void beginEventTimerSlideVariant(void);
 void eventMenuCursorTick(void);
 
 void startEventTimerEntryWait(void); /* matched callee */
-void func_801AB378(void); /* matched callee */
+void eventTimerAddSettingsMenu(void); /* matched callee */
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 
 /* Starts the event timer's option menu: queues the slide-in phase, sets the menu layout values, and installs the cursor tick as the update callback before waiting for entry. */
@@ -18,7 +18,7 @@ void eventTimerBeginOptionMenu(void) {
     eventTimerAdd(&beginEventTimerSlideVariant, 0x4080, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x152) = 0x123;
     M2C_FIELD(gEventTimer, s8 *, 0x151) = 1;
-    func_801AB378();
+    eventTimerAddSettingsMenu();
     M2C_FIELD(gEventTimer, s32 *, 0x164) = 0x120;
     timer = gEventTimer;
     M2C_FIELD(timer, f64 *, 0x140) = (f64) (M2C_FIELD(timer, f64 *, 0x140) + 288.0);

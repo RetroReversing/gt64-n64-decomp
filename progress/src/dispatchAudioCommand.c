@@ -10,15 +10,15 @@ M2C_UNK loadEventRecord(u16);
 M2C_UNK eepromSaveEventRecord(u16);
 M2C_UNK eepromSaveSlot(u16);
 M2C_UNK writeEepromRevMarker();
-s16 func_80006818();
+s16 getControllerPakFreeBlocks();
 s16 scanControllerPak();
-s16 func_80006934();
+s16 deleteControllerPakFile();
 s16 controllerPakCheckFile();
-s16 func_80006A34();
-s16 func_80006A88();
+s16 allocateControllerPakFile();
+s16 runControllerPakFileRequest();
 s16 writeControllerPakFile();
-s16 aitable_free();
-s16 func_80006B5C();
+s16 reloadControllerPakHeader();
+s16 initRumblePakFromCommand();
 extern u16 D_800E886C;
 
 /* Dispatches an audio command by its code: runs the matching handler and returns its status
@@ -47,31 +47,31 @@ s16 dispatchAudioCommand(s16 *arg0) {
         eepromWriteSaveImage();
         break;
     case 10:
-        var_v1 = func_80006818();
+        var_v1 = getControllerPakFreeBlocks();
         break;
     case 11:
         var_v1 = scanControllerPak();
         break;
     case 12:
-        var_v1 = func_80006934();
+        var_v1 = deleteControllerPakFile();
         break;
     case 13:
         var_v1 = controllerPakCheckFile();
         break;
     case 14:
-        var_v1 = func_80006A34();
+        var_v1 = allocateControllerPakFile();
         break;
     case 15:
-        var_v1 = func_80006A88();
+        var_v1 = runControllerPakFileRequest();
         break;
     case 16:
         var_v1 = writeControllerPakFile();
         break;
     case 17:
-        var_v1 = aitable_free();
+        var_v1 = reloadControllerPakHeader();
         break;
     case 18:
-        var_v1 = func_80006B5C();
+        var_v1 = initRumblePakFromCommand();
         break;
     }
     return (s16) var_v1;

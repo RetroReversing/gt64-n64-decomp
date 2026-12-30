@@ -33,7 +33,7 @@ void buildEventTimerMatrix(void);
 void setActorRenderMode(void *, u32);
 void updateTrackProgress(void *);
 void placeTrackMarkers(s32, s32);
-void func_80039AA4(void *);
+void updateCarWheelEffects(void *);
 void steerTowardReference(void *);
 void updateObjectQuad(void *, u8);
 extern f64 D_800AB730;
@@ -87,7 +87,7 @@ void applyEventTimerMode(MotionObject *actor, s32 mode) {
             trackIndex = (u32) (actor->descriptor->packed << 7) >> 0x15;
             buildEventTimerMatrix();
             placeTrackMarkers(0, trackIndex);
-            func_80039AA4(actor);
+            updateCarWheelEffects(actor);
         } else {
             setActorRenderMode(actor, 0x60000000);
             trackIndex = (u32) (actor->descriptor->packed << 7) >> 0x15;

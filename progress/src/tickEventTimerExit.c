@@ -6,7 +6,7 @@ typedef s32 M2C_UNK32;
 extern void * gEventTimer;
 extern u16 gEventTimerStep;
 extern u16 padButtonsPressed;
-void func_801BE9D8(void);
+void passOverlayTableToChild(void);
 
 M2C_UNK requestScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
@@ -17,6 +17,6 @@ M2C_UNK requestScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
     M2C_FIELD(temp_v0, s32 *, 0x1C) = (s32) (M2C_FIELD(temp_v0, s32 *, 0x1C) - gEventTimerStep);
     if ((M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) || (padButtonsPressed & 0x8000)) {
         requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
-        M2C_FIELD(gEventTimer, s32 *, 0) = &func_801BE9D8;
+        M2C_FIELD(gEventTimer, s32 *, 0) = &passOverlayTableToChild;
     }
 }

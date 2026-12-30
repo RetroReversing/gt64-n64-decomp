@@ -5,7 +5,7 @@ extern S1 *eventTimerTarget;
 void eventTimerUpdateSprite(s32);
 void insertEventTimerDrawEntry(void);
 void eventTimerAdd(void (*)(void), s32, s32);
-void setEventTimerState(void (*)(void), void (*)(void));
+void setEventTimerCallback(void (*)(void), void (*)(void));
 void startEventTimerEntryWait(void);
 void beginEventTimerSlide(void);
 void beginEventTimerSlideVariant(void);
@@ -15,9 +15,9 @@ void addEventTimerRange(s32, s32);
 extern s16 gEventMenuSel[];
 extern u16 gEventSlotIds;
 void registerEventSlotTasks(void);
-void func_801A4A54(void);
+void openEventMenu(void);
 
-/* Sets up the event menu entry: adds the slide-in timer, sets the start positions and menu selection slots, switches the callback to func_801A4A54 and starts the entry wait. */ void setupEventMenuEntry(void) {
+/* Sets up the event menu entry: adds the slide-in timer, sets the start positions and menu selection slots, switches the callback to openEventMenu and starts the entry wait. */ void setupEventMenuEntry(void) {
     eventTimerAdd(beginEventTimerSlideVariant, 0x4080, 1);
     gEventTimer->unk152 = 0x115;
     gEventTimer->unk151 = 0xFF;
@@ -29,6 +29,6 @@ void func_801A4A54(void);
     *(s16 *)((u8 *)gEventTimer + 0x136) = 0;
     gEventTimer->unk160 = 0;
     gEventMenuSel[0xB] = 2;
-    gEventTimer->unk0 = func_801A4A54;
+    gEventTimer->unk0 = openEventMenu;
     startEventTimerEntryWait();
 }

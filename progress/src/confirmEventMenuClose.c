@@ -6,7 +6,7 @@ typedef s32 M2C_UNK32;
 extern u16 padButtonsPressed;
 extern void * gEventTimer;
 void onEventMenuCloseTimer(void);
-void func_801B9FD0(void);
+void armEventTimerFadeOut(void);
 
 M2C_UNK eventTimerAdd(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK requestScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -16,6 +16,6 @@ M2C_UNK requestScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x10;
         eventTimerAdd(&onEventMenuCloseTimer, 0x4FFF, 1);
         requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
-        M2C_FIELD(gEventTimer, s32 *, 0) = &func_801B9FD0;
+        M2C_FIELD(gEventTimer, s32 *, 0) = &armEventTimerFadeOut;
     }
 }

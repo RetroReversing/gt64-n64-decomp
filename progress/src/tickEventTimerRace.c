@@ -23,7 +23,7 @@ extern s32 eventTimerTarget;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern u8 gEventFlagMask;
-extern float D_801626F4;
+extern float gEventTimerRaceSpeed;
 M2C_UNK eventTimerAdd(s32 *, M2C_UNK, M2C_UNK);
 void queueTextDraw(const char *, s32, s32, u16, s16);
 M2C_UNK updateLapCounter(M2C_UNK);
@@ -32,7 +32,7 @@ void updateRacePosition(s32, s32);
 M2C_UNK tickEventCameraOrbit();
 s32 guRandom();
 extern u16 D_8008EE34;
-extern s32 D_800E8830;
+extern s32 gEventRandomSalt;
 extern u32 carTimes[];
 void updateEventRaceState(void);
 
@@ -67,14 +67,14 @@ void tickEventTimerRace(void) {
     if (gEventTimer->tickCount % 8) {
         return;
     }
-    randomStep = (guRandom() + D_800E8830) & 0x13;
+    randomStep = (guRandom() + gEventRandomSalt) & 0x13;
     if (randomStep & 0x10) {
         randomStep = -(randomStep & 3);
     }
-    D_801626F4 = (f32) ((f64) D_801626F4 + ((f64) (f32) randomStep / 10.0));
-    if ((f64) D_801626F4 >= 42.0) {
-        D_801626F4 = 42.0f;
-    } else if ((f64) D_801626F4 <= 38.0) {
-        D_801626F4 = 38.0f;
+    gEventTimerRaceSpeed = (f32) ((f64) gEventTimerRaceSpeed + ((f64) (f32) randomStep / 10.0));
+    if ((f64) gEventTimerRaceSpeed >= 42.0) {
+        gEventTimerRaceSpeed = 42.0f;
+    } else if ((f64) gEventTimerRaceSpeed <= 38.0) {
+        gEventTimerRaceSpeed = 38.0f;
     }
 }

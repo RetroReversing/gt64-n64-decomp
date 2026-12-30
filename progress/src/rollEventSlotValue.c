@@ -1,5 +1,5 @@
 u32 guRandom(void);
-extern s32 D_800E8830;
+extern s32 gEventRandomSalt;
 extern s16 gEventType;
 extern s16 gRaceLapCount;
 extern u8 gEventSlotValues[];
@@ -9,7 +9,7 @@ extern u8 gEventSlotValues[];
 
     if ((gEventType < 8) && (gEventType != 1)) {
         do {
-            value = (guRandom() + (u32)D_800E8830) & 0xF;
+            value = (guRandom() + (u32)gEventRandomSalt) & 0xF;
 
         } while (!(value & 7));
         if (gRaceLapCount != 0x18) {
@@ -17,7 +17,7 @@ extern u8 gEventSlotValues[];
         }
     } else if (gEventType == 1) {
         do {
-            value = (guRandom() + (u32)D_800E8830) & 0xF;
+            value = (guRandom() + (u32)gEventRandomSalt) & 0xF;
         } while (!(value & 7));
     } else {
         value = *(gEventSlotValues + slot);

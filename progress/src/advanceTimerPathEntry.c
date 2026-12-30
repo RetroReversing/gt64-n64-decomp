@@ -14,7 +14,7 @@ extern u8 D_80162670[];
 extern u8 *eventTrackObjects;
 extern u8 *gTrackPath;
 
-s32 func_800276E4(void *);
+s32 steerEventTimerCarToWaypoint(void *);
 /* Advances one racer's path entry: updates speed and steering, moves it, and returns 1 when it completes its path, otherwise 0. */ s32 advanceTimerPathEntry(void *entry) {
     s32 advanced;
     s32 playerIdx;
@@ -22,7 +22,7 @@ s32 func_800276E4(void *);
     playerIdx = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
     func_80027DE0(entry);
     func_80026DEC(entry, M2C_FIELD(entry, u16 *, 0xC));
-    advanced = func_800276E4(entry);
+    advanced = steerEventTimerCarToWaypoint(entry);
     if (advanced > 0) {
         if (M2C_FIELD(entry, u16 *, 0xC) == (M2C_FIELD(eventTrackObjects, u8 **, 0xC)[playerIdx] + 1)) {
             D_80162670[M2C_FIELD(entry, u16 *, 0xA)] &= ~(1u << playerIdx);

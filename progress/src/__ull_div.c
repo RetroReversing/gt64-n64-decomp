@@ -1,5 +1,5 @@
 /* adapted from similar verified C in __ull_div in AEROGAUGE (matched), with its names changed by decompdecomp */
-u64 __ull_div(u64 a, u64 b) { return a / b; }    
+/* Unsigned 64-bit division helper used by the compiler's long long arithmetic. */ u64 __ull_div(u64 a, u64 b) { return a / b; }    
 u64 k___ll_lshift(u64 a, u64 b) { return a << b; }   
 u64 k___ll_rem(u64 a, u64 b) { return a % b; }    
 s64 k___ll_div(s64 a, s64 b) { return a / b; }    

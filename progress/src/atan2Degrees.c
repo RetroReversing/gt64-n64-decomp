@@ -9,7 +9,7 @@ extern f64 D_800AA660;
 extern f64 D_800AA668;
 extern f64 D_800AA670;
 
-f64 func_8000C458(f64);
+f64 absDouble(f64);
 
 /* Angle in degrees of the vector (horizontal, vertical), 0 along +x, counter-clockwise.
  * Uses a table of ratio thresholds for the first quadrant and mirrors it into the others. */
@@ -33,8 +33,8 @@ f32 atan2Degrees(f64 vertical, f64 horizontal) {
     }
 
     tableIndex = 0;
-    absVertical = func_8000C458(vertical);
-    absHorizontal = func_8000C458(horizontal);
+    absVertical = absDouble(vertical);
+    absHorizontal = absDouble(horizontal);
     while ((f64)gAtan2Table[tableIndex].angle < D_800AA658) {
         if ((f32)(absVertical / absHorizontal) <= gAtan2Table[tableIndex].ratio) {
             break;

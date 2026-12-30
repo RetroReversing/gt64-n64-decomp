@@ -18,8 +18,8 @@ M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 extern u16 gEventTimerStep;
 extern void *gEventTimer;
 extern void *eventTimerTarget;
-extern s8 D_800E8837;
-extern M2C_UNK func_80010488;
+extern s8 eventTimerActive;
+extern M2C_UNK refreshEventTimerHoldSprite;
 extern M2C_UNK setupOpTitleEventTimer;
 
 /* Counts down the hold tick by gEventTimerStep. On expiry it sets the target's 0x122 field to -4, adds the op-title timer entry, and switches to the next state. Then it updates the sprite and draw entry. */ void updateEventTimerHold(void) {
@@ -27,8 +27,8 @@ extern M2C_UNK setupOpTitleEventTimer;
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) < 0) {
         M2C_FIELD(eventTimerTarget, s16 *, 0x122) = -4;
         eventTimerAdd(&setupOpTitleEventTimer, 0x4FF2, 1);
-        D_800E8837 = 0;
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80010488;
+        eventTimerActive = 0;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &refreshEventTimerHoldSprite;
     }
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();

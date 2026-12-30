@@ -19,8 +19,8 @@ typedef struct RaceLimits29F8C {
 extern RaceState29F8C *gEventTimer;
 extern u8 gTimerPathEntries[];
 extern RaceLimits29F8C D_80091BF8;
-extern s32 D_800E8830;
-extern s16 D_8015FC3A;
+extern s32 gEventRandomSalt;
+extern s16 gEventDifficulty;
 
 u32 guRandom(void);
 s32 eventTrackObjectAdvance(RaceObject29F8C *);
@@ -37,8 +37,8 @@ void updateEventPathApproach(void);
 
         difficultyTimes = D_80091BF8;
         pathObject->value54 = 0.0f;
-        pathObject->value14 = (s32)((f64)difficultyTimes.value[D_8015FC3A]
-            + (f64)(s32)((guRandom() + (u32)D_800E8830) & 0xF) * 5000.0);
+        pathObject->value14 = (s32)((f64)difficultyTimes.value[gEventDifficulty]
+            + (f64)(s32)((guRandom() + (u32)gEventRandomSalt) & 0xF) * 5000.0);
         gEventTimer->update = updateEventPathApproach;
     }
     updateEventTimerControl(pathObject, getActorSlot((s16)gEventTimer->objectId));

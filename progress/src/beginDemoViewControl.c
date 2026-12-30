@@ -20,14 +20,14 @@ M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern s16 gEventTimerCameraConfig;
 extern u8 *gEventTimer;
-extern s32 D_8015FD58;
+extern s32 gEventTimerSharedTrack;
 extern M2C_UNK beginEventTimerTrackTracking;
 extern M2C_UNK setupEventDemoBackground;
 
 /* Starts demo view control: sets the timer's label to "DEMO VIEW CONTROL", selects the fixed camera mode, clears the timer's state, queues the demo background setup, and hands over to beginEventTimerTrackTracking. */ void beginDemoViewControl(void) {
     sprintf(gEventTimer + 0x26, "DEMO VIEW CONTROL");
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 0;
-    M2C_FIELD(gEventTimer, s32 *, 0x120) = (s32) D_8015FD58;
+    M2C_FIELD(gEventTimer, s32 *, 0x120) = (s32) gEventTimerSharedTrack;
     gEventTimerCameraConfig = 3;
     eventTimerAdd(&setupEventDemoBackground, 0x4810, 1);
     M2C_FIELD(gEventTimer, f32 *, 0x128) = 0.0f;

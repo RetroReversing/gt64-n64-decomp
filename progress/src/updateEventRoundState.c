@@ -33,10 +33,10 @@ extern ConfigEntry D_801CB430;
 void navigateMenuCursor(s16 *, u8, u8);
 s32 pollEventMenuInput(s32);
 s32 drawEventOptionPrompt(void);
-void func_801B506C(void);
+void startEventTimerRecordFade(void);
 void updateEventResultMenu(void);
 void updateEventRecordMenu(void);
-void func_801B5748(void);
+void armEventTimerScreenFade(void);
 
 /* Per-frame state step for the event round: loads the selected slot's data,
  * updates the round mode and moves the state machine to the next step. */
@@ -65,17 +65,17 @@ void updateEventRoundState(void) {
             gEventTimer->next = updateEventRecordMenu;
         }
         if (gEventTimer->m148 == 0xA) {
-            gEventTimer->next = func_801B5748;
+            gEventTimer->next = armEventTimerScreenFade;
         }
     } else if (result < 0) {
         if (gEventTimer->m148 == 0xA) {
-            gEventTimer->next = func_801B5748;
+            gEventTimer->next = armEventTimerScreenFade;
         } else {
             gEventTimer->m146 = 2;
             gEventTimer->m148 = 0xA;
         }
     } else if (drawEventOptionPrompt() != 0) {
         sub->u.idx ^= 1;
-        gEventTimer->next = func_801B506C;
+        gEventTimer->next = startEventTimerRecordFade;
     }
 }

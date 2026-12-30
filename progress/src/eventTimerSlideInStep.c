@@ -17,15 +17,15 @@ M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
 extern M2C_UNK tickEventTimerLabelCountdown;
 
-void eventTimerSlideInStep(void) {
-    s32 var_v1;
+/* Advances the event timer's slide-in offset by 8 per frame, capping at 0xFF and then installing tickEventTimerLabelCountdown as the update callback; redraws the sprite each step. */ void eventTimerSlideInStep(void) {
+    s32 slideOffset;
 
-    var_v1 = M2C_FIELD(gEventTimer, u8 *, 0x85) + 8;
-    if (var_v1 >= 0xFF) {
+    slideOffset = M2C_FIELD(gEventTimer, u8 *, 0x85) + 8;
+    if (slideOffset >= 0xFF) {
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &tickEventTimerLabelCountdown;
-        var_v1 = 0xFF;
+        slideOffset = 0xFF;
     }
-    M2C_FIELD(gEventTimer, u8 *, 0x85) = (u8) var_v1;
+    M2C_FIELD(gEventTimer, u8 *, 0x85) = (u8) slideOffset;
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();
 }

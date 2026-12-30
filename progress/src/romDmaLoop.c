@@ -10,7 +10,7 @@ M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);
 extern M2C_UNK romDmaMesgQueue;
 extern s8 gRomLoadLockCount;
 
-void func_80001900(s32 arg0) {
+void postRomDmaMessage(s32 arg0) {
     osSendMesg(&romDmaMesgQueue, arg0, 1);
 }
 

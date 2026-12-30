@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 extern void *gEventTimer;
 
-void eventTimerResetRaceState(void) {
-    void *temp_v0;
+/* Resets the race state block (pointed to from gEventTimer+0x120): sets its state field to 3 and zeroes its float timer at 0x38. */ void eventTimerResetRaceState(void) {
+    void *raceState;
 
-    temp_v0 = M2C_FIELD(gEventTimer, void **, 0x120);
-    M2C_FIELD(temp_v0, s16 *, 0) = 3;
-    M2C_FIELD(temp_v0, f32 *, 0x38) = 0.0f;
+    raceState = M2C_FIELD(gEventTimer, void **, 0x120);
+    M2C_FIELD(raceState, s16 *, 0) = 3;
+    M2C_FIELD(raceState, f32 *, 0x38) = 0.0f;
 }

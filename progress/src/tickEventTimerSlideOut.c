@@ -6,7 +6,7 @@ void stopEventMusic(void);
 void resetSfxState(void);
 void setSfxVoiceFade(s32);
 void setSfxVoiceVolume(s32, s32);
-extern void func_8003F764(void);
+extern void eventTimerNoopSlideStep(void);
 
 /* Counts the slide-out down one frame at a time; on the last frame it stops the event music, resets SFX, and switches to the next callback. Then it updates the sprite and draw entry. */ void tickEventTimerSlideOut(void) {
     s32 remaining;
@@ -17,7 +17,7 @@ extern void func_8003F764(void);
         stopEventMusic();
         resetSfxState();
         eventTimerSlideStep = -8;
-        *(void **)gEventTimer = func_8003F764;
+        *(void **)gEventTimer = eventTimerNoopSlideStep;
     } else {
         setSfxVoiceFade((remaining & 0xFF) & 0xFF);
         setSfxVoiceVolume(0x14, (remaining & 0xFF));

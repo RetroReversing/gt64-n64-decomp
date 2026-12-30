@@ -15,11 +15,11 @@ void initEndDemoCar(void);
 void updateEventTimers(void);
 
 extern SceneObject *gEventTimer;
-extern s8 D_800E8837;
+extern s8 eventTimerActive;
 extern u16 gRankLookupResult;
 extern s16 gPadInputMode[4];
-extern s16 gTimerCompletedMask, gLeaderSlot, gEventLapCount, D_8015FC3A;
-extern s16 gRaceStage, D_8015FD62, gEventPhase;
+extern s16 gTimerCompletedMask, gLeaderSlot, gEventLapCount, gEventDifficulty;
+extern s16 gRaceStage, gEventTransitionFlag, gEventPhase;
 extern Vehicle *gEventTimers[8];
 
 /* Resets the event timer state, loads the track and assets, starts music and a fade, then hands control to eventTimerWaitForFadeStart. */ void eventTimerBeginEvent(void)
@@ -27,7 +27,7 @@ extern Vehicle *gEventTimers[8];
     s32 slot;
 
     gEventLapCount = -1;
-    D_8015FC3A = 1;
+    gEventDifficulty = 1;
     gPadInputMode[0] = 0;
     gPadInputMode[1] = 0;
     for (slot = 0; slot < 8; slot++) {
@@ -35,7 +35,7 @@ extern Vehicle *gEventTimers[8];
     }
     eventTimerSelectTrack(gRankLookupResult - 1);
     gRaceStage = 0;
-    D_8015FD62 = 0;
+    gEventTransitionFlag = 0;
     gEventPhase = 0;
     eventTimerSetPhaseList((gRankLookupResult - 1) >> 1);
     gLeaderSlot = 0;
@@ -43,7 +43,7 @@ extern Vehicle *gEventTimers[8];
     gTimerCompletedMask = 0;
     eventTimerAdd(initEndDemoCar, 0x1010, 1);
     eventTimerAdd(updateEventTimers, 0x101F, 1);
-    D_800E8837 = 1;
+    eventTimerActive = 1;
     eventTimerLoadAssetSet(6);
     eventTimerStartMusic(1);
     startScreenFade(0xFF, 0xFF, 0xFF, 0xFF);

@@ -20,13 +20,13 @@ M2C_UNK insertEventTimerDrawEntry();                            /* extern */
 M2C_UNK beginScreenFadeChunk(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 extern void *gEventTimer;
-extern M2C_UNK func_8001160C;
+extern M2C_UNK eventTimerFadeCheckStep;
 
 /* Counts the timer's 0x1C frame counter down by one each frame, redraws its sprite, and when the count goes negative starts a screen fade chunk and moves the timer to its next step. */ void eventTimerCountdownToFade(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - 1);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) < 0) {
         beginScreenFadeChunk(4, -1);
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_8001160C;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerFadeCheckStep;
     }
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();

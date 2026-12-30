@@ -62,14 +62,9 @@ s16 trackStepToNearest(s16 *, f64, f64);
 void updateTrackNeighbors(s32, s16);
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
 
-extern f64 D_800AAD48;
-extern f64 D_800AAD50;
-extern f64 D_800AAD58;
-extern f32 D_800AAD60;
-extern f64 D_800AAD68;
 extern OwnerObj *gEventTimer;
 extern ChildObj *eventTimerTarget;
-extern CamState *D_8015FD58;
+extern CamState *gEventTimerSharedTrack;
 extern ChildObj *D_801608E4;
 
 void func_8001EB28(void) {
@@ -85,7 +80,7 @@ void func_8001EB28(void) {
     s32 sp50;
 
     eventTimerTarget = gEventTimer->child->child;
-    cam = D_8015FD58;
+    cam = gEventTimerSharedTrack;
     gEventTimer->cam = cam;
     sp50 = 0;
     gEventTimer->flags82 &= ~1;
@@ -151,7 +146,7 @@ void func_8001EB28(void) {
     case 4:
         eventTimerTarget = gEventTimer->child;
         sp58 = D_801608E4;
-        guRotate(&spA8, (f32)(sp58->yaw + D_800AAD48), 0.0f, 1.0f, 0.0f);
+        guRotate(&spA8, (f32)(sp58->yaw + 180.0), 0.0f, 1.0f, 0.0f);
         guMtxXFML(&spA8, 72.0f, 40.0f, 196.0f, &sp64, &sp60, &sp5C);
         gEventTimer->x = sp58->x + sp64;
         gEventTimer->y = sp58->y + sp60;
@@ -163,12 +158,12 @@ void func_8001EB28(void) {
         break;
     case 5:
         eventTimerTarget = gEventTimer->child;
-        gEventTimer->x = D_800AAD50;
+        gEventTimer->x = 23600.0;
         gEventTimer->y = 48.0;
-        gEventTimer->z = D_800AAD58;
+        gEventTimer->z = 9400.0;
         sp64 = 22400.0f;
         sp60 = 320.0f;
-        sp5C = D_800AAD60;
+        sp5C = 8300.0f;
         break;
     case 0xFF:
         eventTimerTarget = gEventTimer->child;
@@ -191,6 +186,6 @@ void func_8001EB28(void) {
         cam->field56 = eventTimerTarget->field16A;
         ret = buildCameraOutput(cam);
         gEventTimer->flags82 |= 1;
-        gEventTimer->yaw = (f32)(ret->fieldF0 + D_800AAD68);
+        gEventTimer->yaw = (f32)(ret->fieldF0 + 90.0);
     }
 }

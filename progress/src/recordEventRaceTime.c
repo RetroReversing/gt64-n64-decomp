@@ -6,7 +6,7 @@ extern u16 gEventTimerFlags;
 extern u32 gEventRecordTimes[];
 extern u32 *gEventRecordBuf;
 extern char D_800AA8CC[], D_800AA8D0[], D_800AA8D4[];
-void func_80014E68(void);
+void copyEventRecordTimesToSplits(void);
 void *eventTimerAdd(s32, u32, s32);
 s32 sprintf(char *, const char *, ...);
 
@@ -22,7 +22,7 @@ u32 recordEventRaceTime(s32 slot) {
         gEventRecordTimes[3] = gEventRecordTimes[0];
         gEventRecordTimes[4] = gEventRecordTimes[1];
         if (gEventType[0] == 3) {
-            eventTimerAdd((s32)func_80014E68, 0xFFFE, 0);
+            eventTimerAdd((s32)copyEventRecordTimesToSplits, 0xFFFE, 0);
         }
         gEventRecordSplit2 = gEventRecordSplit1;
         gEventRecordSplit1 = eventRaceTime;

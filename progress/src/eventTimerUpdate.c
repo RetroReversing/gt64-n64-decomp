@@ -17,11 +17,11 @@ s32 setRumbleMode(s32, s16);
 extern void *gEventTimer;
 extern void *eventTimerTarget;
 extern s16 gRaceLapCount;
-extern s16 D_8015FD18;
+extern s16 gEventTimerPhaseCountdown;
 extern void startEventTimerDisplay(void);
 extern void eventTimerFinishPlayer(void);
-extern void func_80019014(void);
-extern void func_8001909C(void);
+extern void eventTimerWaitUpdate(void);
+extern void startEventTimerProgress(void);
 extern void initEventPathEntry(void);
 
 /* Per-frame event timer update: handles countdown completion, the start-of-event check and checkpoint crossings, then draws the lap time rows. */ void eventTimerUpdate(void) {
@@ -31,15 +31,15 @@ extern void initEventPathEntry(void);
         M2C_FIELD(eventTimerTarget, StateUpdate *, 0x14) = initEventPathEntry;
         M2C_FIELD(eventTimerTarget, u16 *, 0x20) |= 0x8000;
         M2C_FIELD(gEventTimer, StateUpdate *, 0) = eventTimerFinishPlayer;
-    } else if (D_8015FD18 < 0) {
+    } else if (gEventTimerPhaseCountdown < 0) {
         if (eventTimerAdd(&startEventTimerDisplay, 0xFFF0, 1) != 0) {
-            M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_80019014;
+            M2C_FIELD(gEventTimer, StateUpdate *, 0) = eventTimerWaitUpdate;
         }
     } else if (eventTimerCheckpointHit() != 0) {
         splitIndex = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
         sfxReleaseVoice(splitIndex);
         setRumbleMode(1, (s16)splitIndex);
-        M2C_FIELD(gEventTimer, StateUpdate *, 0) = func_8001909C;
+        M2C_FIELD(gEventTimer, StateUpdate *, 0) = startEventTimerProgress;
     }
     if (gRaceLapCount == 0x18) {
         drawFuelRemainingHud(0xC8);

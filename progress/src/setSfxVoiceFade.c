@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK setVoiceVolumeByHandle(s32, s32, s32);               /* extern */
 extern M2C_UNK gSfxVoices;
 
-void setSfxVoiceFade(s32 arg0) {
-int *__repair_home0 = &arg0;
+/* Sets the SFX voice's volume to the low byte of the argument, if the voice's active flag is negative; the half-level goes to the first channel. */ void setSfxVoiceFade(s32 volume) {
+int *__repair_home0 = &volume;
 
-    s32 temp_a2;
+    s32 level;
 
-    temp_a2 = (*__repair_home0) & 0xFF;
+    level = (*__repair_home0) & 0xFF;
     if (M2C_FIELD(&gSfxVoices, s16 *, 0xA) < 0) {
-        setVoiceVolumeByHandle(M2C_FIELD(&gSfxVoices, s32 *, 0xC), temp_a2 / 2, temp_a2);
+        setVoiceVolumeByHandle(M2C_FIELD(&gSfxVoices, s32 *, 0xC), level / 2, level);
     }
 }

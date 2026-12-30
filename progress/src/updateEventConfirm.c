@@ -41,14 +41,14 @@ extern RankPoints gRankPoints;
 extern u16 gEventPlayerRecordId;
 extern u16 gRankCount;
 extern u16 gEventSubtype;
-extern u16 D_800E886E;
+extern u16 eventTimerVariantFlag;
 extern u8 rankHistory[8][8];
 extern u16 gRankScores[8];
 
 void queueDrawRecord(s32, s32, s32, u16, s16);
 s32 pollEventConfirm(s32, s16 *);
 void loadEventRecordData(void *, s32);
-void func_801B46E0(void);
+void beginEventTimerFadeOut(void);
 void updateEventMenuSelect(void);
 
 /* Event confirm state: draws the event title and the yes/no prompt. On yes it loads the chosen
@@ -71,7 +71,7 @@ void updateEventConfirm(void) {
         gEventPlayerRecordId = rec->unk0;
         gRankCount = rec->rankCount;
         gEventSubtype = rec->unk4;
-        D_800E886E = rec->unk6;
+        eventTimerVariantFlag = rec->unk6;
         loadEventRecordData(rec->payload, 0);
         points = gRankPoints;
         for (i = 0; i < 8; i++) {
@@ -81,7 +81,7 @@ void updateEventConfirm(void) {
                 gRankScores[i] += points.v[k];
             }
         }
-        gEventTimer->step = func_801B46E0;
+        gEventTimer->step = beginEventTimerFadeOut;
     } else if (result == 0) {
         gEventTimer->step = updateEventMenuSelect;
     }

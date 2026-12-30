@@ -5,7 +5,7 @@ s32 classifyProximity2D(f64, f64, f64, f64);
 s32 getCrossingEdgeMask(void *, void *);
 void applyVehicleContactImpulse(void *, void *, f32);
 void resolveCarCollision(void *, void *, f32);
-void func_8003B644(void *, void *, f32);
+void resolveCarCollisionDup(void *, void *, f32);
 void sfxStart(s32, s32, s32);
 void updateSfxSlot(f32, s16, s16);
 void startRumblePattern(s32, s16);
@@ -15,15 +15,14 @@ extern s16 gEventType;
 extern u8 *gEventTimers[];
 
 void func_8003B930(u8 *arg0) {
-    s32 sp74[1];
-    s32 upd1;
     f64 dx, dz, dist, best;
     f32 angle, diff;
-    s16 i;
     u8 *other;
     u8 *otherData;
+    s32 sp74[1];
+    s32 upd1;
+    s16 i;
     s32 flags;
-    s32 c1, c2;
 
     best = -1.0;
     sp74[0] = 0;
@@ -70,7 +69,7 @@ void func_8003B930(u8 *arg0) {
                         if ((diff > 60.0f) & (diff < 180.0f)) {
                             resolveCarCollision(arg0, otherData, angle);
                         } else if ((diff < -60.0f) & (diff > -180.0f)) {
-                                func_8003B644(arg0, otherData, angle);
+                                resolveCarCollisionDup(arg0, otherData, angle);
                             }
                     }
                 } else {

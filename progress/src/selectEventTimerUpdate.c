@@ -10,7 +10,7 @@ extern s16 gEventType;
 extern u16 gRankLookupResult;
 extern u16 gRankCount;
 extern void randomizeEventPalette(void);
-extern void func_80004068(void);
+extern void armEventTimerBoot(void);
 
 /* Chooses the event timer's per-frame update for the current event type. Type 1 also looks up the entry for the current rank in gRankLookupTable. */ void selectEventTimerUpdate(void) {
     Blk rankTable;
@@ -25,5 +25,5 @@ extern void func_80004068(void);
         *gEventTimer = (void *)randomizeEventPalette;
         return;
     }
-    *gEventTimer = (void *)func_80004068;
+    *gEventTimer = (void *)armEventTimerBoot;
 }

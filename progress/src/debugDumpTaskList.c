@@ -11,14 +11,14 @@ extern s32 D_800AA5B4;
 extern s32 D_800AA5D0;
 extern s32 D_800AA5DC;
 extern s32 D_800F5E48;
-extern u8 D_8011A595;
+extern u8 gEventTimerActiveBank;
 
 /* Debug helper: clears the console and prints every task in the current task list (name, address, priority, position, and state). */ void debugDumpTaskList(void) {
     u8 *task;
     void *node;
 
     debugPrintf(&D_800AA4F4, (void *)0x1B, 0x5B, 0x48, 0x1B, 0x5B, 0x4A);
-    node = *((s32 *)((s8 *)&D_800F5E48 + (D_8011A595 * 0x78)));
+    node = *((s32 *)((s8 *)&D_800F5E48 + (gEventTimerActiveBank * 0x78)));
     if (node != NULL) {
         do {
             task = *(u8 **)((s8 *)node + 4);

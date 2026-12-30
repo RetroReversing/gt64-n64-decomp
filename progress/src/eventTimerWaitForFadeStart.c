@@ -16,12 +16,12 @@ M2C_UNK startEventFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK **gEventTimer;
 extern s16 gFadeMode;
 extern u16 gLeaderSlot;
-extern M2C_UNK func_80010790;
+extern M2C_UNK armEventCountdown;
 
-void eventTimerWaitForFadeStart(void) {
+/* Once a leader slot is set, resets the fade mode to 0, starts a full-alpha fade, and waits in armEventCountdown for it to start. */ void eventTimerWaitForFadeStart(void) {
     if (gLeaderSlot != 0) {
         gFadeMode = 0;
         startEventFade(0xFF, 0xFF, 0xFF, 0x10);
-        *gEventTimer = &func_80010790;
+        *gEventTimer = &armEventCountdown;
     }
 }

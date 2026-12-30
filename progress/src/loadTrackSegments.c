@@ -36,8 +36,8 @@ typedef struct {
 typedef s32 Mtx[4][4];
 
 void setTrackNodes(TrackNode *);
-void func_8004C7E4(Mtx *, f32, f32, f32);
-void func_8004CD4C(Mtx *, f32, f32, f32);
+void mtxSetScale(Mtx *, f32, f32, f32);
+void setRotationMatrixRPY(Mtx *, f32, f32, f32);
 s32 dmaRomChunk(s32, s32, s32);
 s32 registerGfxSeg(s32, s32);
 void buildTrackHeadings(void);
@@ -47,7 +47,7 @@ void osWritebackDCacheAll(void);
 
 extern TrackEntry D_80091900[];
 extern s32 eventNextRamAddr;
-extern s32 D_800E8840;
+extern s32 gEventLoadSetCount;
 extern u16 gRankLookupResult;
 extern s32 D_8011A62C;
 extern s16 D_8011A630;
@@ -60,8 +60,8 @@ extern s32 gTrackDataBase;
 extern u16 D_80161F60;
 extern TrackNode *D_80161F64;
 extern s16 D_80161F68[];
-extern u16 D_80162668;
-extern u16 D_8016266A;
+extern u16 gTrackSegRangeA;
+extern u16 gTrackNeighborCountB;
 
 /* Loads the selected track's resources and builds its buffers, node matrices and headings. */ s32 loadTrackSegments(void) {
     s32 bufSize;
@@ -86,8 +86,8 @@ extern u16 D_8016266A;
     registerGfxSeg(0xA, eventNextRamAddr);
     eventNextRamAddr = dmaRomChunk(gTrackResources[0], eventNextRamAddr, gTrackResources[1]);
 
-    pre = D_80162668;
-    total = D_800E8840 * (pre + D_8016266A + 1);
+    pre = gTrackSegRangeA;
+    total = gEventLoadSetCount * (pre + gTrackNeighborCountB + 1);
     for (i = 0; (u32)i < total; i++) {
         gFreeTrackBuffers[i] = eventNextRamAddr;
         eventNextRamAddr += bufSize * 8;
@@ -110,7 +110,7 @@ extern u16 D_8016266A;
     for (i = 1; i <= D_80161F60; i++) {
         *p++ = i;
     }
-    for (i = 1; i <= D_8016266A; i++) {
+    for (i = 1; i <= gTrackNeighborCountB; i++) {
         *p++ = i;
     }
 
@@ -137,7 +137,7 @@ extern u16 D_8016266A;
         totalMtx = 0;
         D_8011A62C = eventNextRamAddr;
         mtx = (Mtx *)eventNextRamAddr;
-        func_8004C7E4(&scaleMtx, 1.0f, 1.0f, 1.0f);
+        mtxSetScale(&scaleMtx, 1.0f, 1.0f, 1.0f);
         if (node->subs != 0) {
             do {
                 node->mtxBase = totalMtx;
@@ -145,7 +145,7 @@ extern u16 D_8016266A;
                 if (sub->flag != 0) {
                     do {
                         guTranslate(mtx, sub->tx, sub->ty, sub->tz);
-                        func_8004CD4C(&rotMtx, sub->rx, sub->ry, sub->rz);
+                        setRotationMatrixRPY(&rotMtx, sub->rx, sub->ry, sub->rz);
                         guMtxCatL(&rotMtx, mtx, mtx);
                         guMtxCatL(&scaleMtx, mtx, mtx);
                         sub++;

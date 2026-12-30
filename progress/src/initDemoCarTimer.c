@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, s32, M2C_UNK);     /* extern */
 M2C_UNK func_8002C7B4(M2C_UNK);                     /* extern */
-M2C_UNK func_8003E1D4();                            /* extern */
+M2C_UNK initDemoCarTimerScene();                            /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern f32 D_800AB2E0;
 extern f32 D_800AB2E4;
@@ -32,8 +32,8 @@ extern u16 gEventPlayerRecordId;
 extern void *gEventTimers;
 extern M2C_UNK gTimerPathEntries;
 extern M2C_UNK beginDemoViewControl;
-extern M2C_UNK func_8001F4BC;
-extern M2C_UNK func_8002C964;
+extern M2C_UNK bindEventTimerTargetTrack;
+extern M2C_UNK initEventTimerSelectionUpdate;
 extern M2C_UNK startDemoCarPath;
 extern M2C_UNK initFrontLeftTireTimer;
 extern M2C_UNK initFrontTireEventTimer;
@@ -68,16 +68,16 @@ M2C_FIELD(&gTimerPathEntries, s32 *, 0x18) = 0;
     M2C_FIELD(&gTimerPathEntries, f32 *, 0x64) = (f32) (D_800AB2F0 / ((f64) M2C_FIELD(&gTimerPathEntries, f32 *, 0x58) - 200.0));
 *(float *) ((char *) &gTimerPathEntries + 0x70) = 0.0f;
 M2C_FIELD(&gTimerPathEntries, f32 *, 0x6C) = 1.0f;
-    func_8003E1D4();
+    initDemoCarTimerScene();
     baseId = ((M2C_FIELD(gEventTimer, u32 *, 0x10) * 0x10U) & 0xFFF) + 0x1000;
-    eventTimerAdd(&func_8002C964, baseId + 1, 1);
+    eventTimerAdd(&initEventTimerSelectionUpdate, baseId + 1, 1);
     eventTimerAdd(&initFrontLeftTireTimer, baseId + 2, 1);
     eventTimerAdd(&initFrontTireEventTimer, baseId + 3, 1);
     eventTimerAdd(&initRearLeftTireTimer, baseId + 4, 1);
     eventTimerAdd(&eventTimerInitTireMarker, baseId + 5, 1);
     eventTimerAdd(&initTimerCarFromTarget, baseId + 6, 1);
     eventTimerAdd(&initEventTimerShadow, baseId + 7, 1);
-    eventTimerAdd(&func_8001F4BC, baseId + 0xF, 1);
+    eventTimerAdd(&bindEventTimerTargetTrack, baseId + 0xF, 1);
     eventTimerAdd(&beginDemoViewControl, 0x1801, 1);
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &startDemoCarPath;
 }

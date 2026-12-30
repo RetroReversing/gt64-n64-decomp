@@ -41,7 +41,7 @@ extern SceneState *gEventTimer;
 extern SceneState *eventTimerTarget;
 extern const s16 *D_8008F144[];
 extern const s8 *D_8008F164[];
-extern s8 D_800E8836;
+extern s8 eventRoundCounter;
 extern u16 D_800E8872;
 extern f64 D_800AAD78;
 extern f64 D_800AAD80;
@@ -81,7 +81,7 @@ void func_8001FC68(void) {
             eventTimerAdd(startEventTimerLabelPhase, 0xF000, 1);
             eventTimerAdd(setupEventTimerTargetSeeded, 0xF001, 1);
         } else {
-            D_800E8836 = -1;
+            eventRoundCounter = -1;
             gEventTimer->update = refreshEventTimerCameraView;
         }
         view = buildCameraOutput(config);

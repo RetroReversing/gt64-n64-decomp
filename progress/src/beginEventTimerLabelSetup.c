@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK loadEventTimerLabel(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_801C0CF4;
 extern void *gEventTimer;
-extern M2C_UNK func_801AD114;
+extern M2C_UNK refreshEventTimerTargetFlag;
 
-/* Starts event timer label setup: loads the label, sets its position field and flag bit, then switches the timer to func_801AD114. */ void beginEventTimerLabelSetup(void) {
+/* Starts event timer label setup: loads the label, sets its position field and flag bit, then switches the timer to refreshEventTimerTargetFlag. */ void beginEventTimerLabelSetup(void) {
     loadEventTimerLabel(&D_801C0CF4);
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x76;
     M2C_FIELD(gEventTimer, u8 *, 0x118) = (u8) (M2C_FIELD(gEventTimer, u8 *, 0x118) | 0x80);
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_801AD114;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &refreshEventTimerTargetFlag;
 }

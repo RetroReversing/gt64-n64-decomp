@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 s32 guRandom();                                /* extern */
 extern void *gEventTimer;
-extern s32 D_800E8830;
+extern s32 gEventRandomSalt;
 extern M2C_UNK eventTimerBeepCountdown;
 
 /* Counts the wait before the next beep down by 0x14D per call. When it runs out, it picks a random 0..7 frame gap and switches the timer to eventTimerBeepCountdown. */ void eventTimerWaitForBeep(void) {
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) - 0x14D);
     if (M2C_FIELD(gEventTimer, s32 *, 0x1C) <= 0) {
-        M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) ((guRandom() + D_800E8830) & 7);
+        M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) ((guRandom() + gEventRandomSalt) & 7);
         M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerBeepCountdown;
     }
 }

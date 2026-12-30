@@ -55,7 +55,6 @@ extern CarState *gEventTimer;
 
 u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
     TrackSeg *seg;
-    TrackExtra *ext;
     f64 lx;
     f64 ly;
     f64 lz;
@@ -100,7 +99,8 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
         ly = arg0->y + sp130;
         lz = arg0->z;
     } else {
-        ext = &gTrackPath->extras[-1 - seg->flags];
+        s32 flags = seg->flags;
+        TrackExtra *ext = &gTrackPath->extras[-1 - flags];
         switch (ext->type) {
         case 1:
             arg1->px = seg->x * 2;
@@ -111,18 +111,21 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             ly = (f64)ext->y_off;
             break;
         case 2: {
-            f64 x1 = seg->x * 2;
-            f64 z1 = seg->z * 2;
-            f64 x2 = ext->f0 * 2;
-            f64 z2 = ext->f4 * 2;
-            f32 sdx = x2 - x1;
-            f32 sdz = z2 - z1;
-            f32 cdx = arg0->x - x1;
-            f32 cdz = arg0->z - z1;
-            f32 t = (cdx * sdx + cdz * sdz) / (sdx * sdx + sdz * sdz);
-            f64 px = sdx * t + x1;
-            f64 pz = sdz * t + z1;
-            f32 w = ext->unkC;
+            f32 sdx, sdz, cdx, cdz, t;
+            f64 x1, z1, x2, z2, px, pz;
+            f32 w;
+            x1 = seg->x * 2;
+            z1 = seg->z * 2;
+            x2 = ext->f0 * 2;
+            z2 = ext->f4 * 2;
+            sdx = x2 - x1;
+            sdz = z2 - z1;
+            cdx = arg0->x - x1;
+            cdz = arg0->z - z1;
+            t = (cdx * sdx + cdz * sdz) / (sdx * sdx + sdz * sdz);
+            px = sdx * t + x1;
+            pz = sdz * t + z1;
+            w = ext->unkC;
             if (w != 0.0f) {
                 f32 a = (atan2Degrees(sdx, sdz) / 180.0f) * 3.141592653589793;
                 px += (s32)(sinRadians(a) * w);
@@ -146,24 +149,26 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
             }
             lx = arg0->x;
             lz = arg0->z;
-            ly = ext->y_off + arg0->y;
+            ly = arg0->y + ext->y_off;
             gEventTimer->x = arg1->px;
             gEventTimer->z = arg1->pz;
             gEventTimer->y = arg1->py;
             break;
         }
         case 3: {
+            f32 a2;
+            s16 diff;
             f32 rad;
             f32 angDeg;
-            f32 angRad;
-            s16 diff;
             s16 span;
             s16 end;
             lx = arg0->x;
             lz = arg0->z;
-            ly = ext->y_off + arg0->y;
+            ly = arg0->y + ext->y_off;
             rad = ext->f0;
-            angDeg = atan2Degrees((f32)(arg0->x - seg->x * 2), (f32)(arg0->z - seg->z * 2)) + ext->f4;
+            dx = lx - seg->x * 2;
+            dz = lz - seg->z * 2;
+            angDeg = atan2Degrees(dx, dz) + ext->f4;
             diff = (s32)angDeg - ext->unkC;
             if (diff >= 181) {
                 diff -= 360;
@@ -178,22 +183,23 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
                 end -= 360;
             }
             if (diff == 0 || diff == end || (diff > 0 && diff <= span) || (diff < 0 && diff >= span)) {
-                angRad = (angDeg / 180.0f) * 3.141592653589793;
+                angDeg = (angDeg / 180.0f) * 3.141592653589793;
             } else {
-                f32 a1 = ((f32)ext->unkC / 180.0f) * 3.141592653589793;
-                f32 dx1 = (sinRadians(a1) * rad + seg->x * 2) - lx;
-                f32 dz1 = (cosRadians(a1) * rad + seg->z * 2) - lz;
-                f32 a2 = ((f32)end / 180.0f) * 3.141592653589793;
-                f32 dx2 = (sinRadians(a2) * rad + seg->x * 2) - lx;
-                f32 dz2 = (cosRadians(a2) * rad + seg->z * 2) - lz;
+                f32 dx1, dz1, dx2, dz2;
+                angDeg = ((f32)ext->unkC / 180.0f) * 3.141592653589793;
+                dx1 = (sinRadians(angDeg) * rad + seg->x * 2) - lx;
+                dz1 = (cosRadians(angDeg) * rad + seg->z * 2) - lz;
+                a2 = ((f32)end / 180.0f) * 3.141592653589793;
+                dx2 = (sinRadians(a2) * rad + seg->x * 2) - lx;
+                dz2 = (cosRadians(a2) * rad + seg->z * 2) - lz;
                 if (dx1 * dx1 + dz1 * dz1 <= dx2 * dx2 + dz2 * dz2) {
-                    angRad = ((f32)ext->unkC / 180.0f) * 3.141592653589793;
+                    angDeg = ((f32)ext->unkC / 180.0f) * 3.141592653589793;
                 } else {
-                    angRad = a2;
+                    angDeg = a2;
                 }
             }
-            arg1->px = sinRadians(angRad) * rad + seg->x * 2;
-            arg1->pz = cosRadians(angRad) * rad + seg->z * 2;
+            arg1->px = sinRadians(angDeg) * rad + seg->x * 2;
+            arg1->pz = cosRadians(angDeg) * rad + seg->z * 2;
             arg1->py = seg->y + arg0->y;
             break;
         }
@@ -204,4 +210,5 @@ u16 func_8001DB58(CarState *arg0, TargetOut *arg1) {
     arg1->lz = lz;
     return seg->unkE;
 }
+
 

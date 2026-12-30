@@ -23,7 +23,7 @@ void __osTimerServicesInit(void);
 s32 __osDisableInt(void);
 void __osRestoreInt(s32);
 void __osViInit(void);
-s32 func_800522A0(void *);
+s32 osGetThreadPriority(void *);
 void osCreateMesgQueue(void *, void *, s32);
 void osCreateThread(void *, s32, void *, void *, void *, s32);
 void osSetEventMesg(s32, void *, void *);
@@ -58,7 +58,7 @@ extern void func_8004B630(void);
         osSetEventMesg(7, &D_801A0F80, &D_801A0FB0);
         osSetEventMesg(3, &D_801A0F80, &D_801A0FC8);
         prevPri = -1;
-        currentPri = func_800522A0(0);
+        currentPri = osGetThreadPriority(0);
         if (currentPri < pri) {
             prevPri = currentPri;
             osSetThreadPri(0, pri);

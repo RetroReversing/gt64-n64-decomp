@@ -6,8 +6,8 @@ extern u16 gTextLanguage;
 extern char gEventTimerLabels[];
 extern u8 *gEventTimer;
 extern char eventTimerMsgQueue[];
-extern s32 func_80006C84;
-extern s32 func_800073C0;
+extern s32 postEventTimerCommand;
+extern s32 tickEventResultWait;
 
 /* Per-frame event result display: when the result state is idle it posts the message to eventTimerMsgQueue and advances the callback, when it is negative it hands off to the next callback, then draws the result list and the language label. */ void updateEventResultDisplay(void) {
     u8 *resultState;
@@ -19,10 +19,10 @@ extern s32 func_800073C0;
     if (state == 0) {
         *(s16 *)resultState = 0xB;
         osSendMesg(eventTimerMsgQueue, resultState, 1);
-        *(s32 **)gEventTimer = &func_800073C0;
+        *(s32 **)gEventTimer = &tickEventResultWait;
     }
  else if (state < 0) {
-        *(s32 **)gEventTimer = &func_80006C84;
+        *(s32 **)gEventTimer = &postEventTimerCommand;
     }
     eventTimerDrawResultList((s16) (-1 - *(s16 *)(resultState + 0x26)), resultState);
     labelEntry = (u8 *)gEventTimerLabels + (gTextLanguage * 8);

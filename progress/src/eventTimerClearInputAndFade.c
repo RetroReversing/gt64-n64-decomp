@@ -19,7 +19,7 @@ extern M2C_UNK gPadInput;
 extern M2C_UNK gPadPressEdge;
 extern M2C_UNK gPadRepeated;
 extern s8 hudDisplayFlags;
-extern M2C_UNK func_80012D84;
+extern M2C_UNK waitEventTimerFadeEnd;
 
 /* Clears the pad input, press-edge and repeat state and the HUD flags; if the timer's low flag bits are set, starts the slide-step fade and moves the timer to its next state. */ void eventTimerClearInputAndFade(void) {
     hudDisplayFlags = 0;
@@ -36,6 +36,6 @@ extern M2C_UNK func_80012D84;
     if (M2C_FIELD(gEventTimer, u8 *, 0x122) & 3) {
         eventTimerSlideStep = -5;
         requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
-        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &func_80012D84;
+        M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &waitEventTimerFadeEnd;
     }
 }

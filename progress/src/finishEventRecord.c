@@ -5,11 +5,11 @@ typedef struct { u8 pad0[0x14]; s32 unk14; s32 unk18; void *unk1C; } Sub801B3A2C
 typedef struct { void *unk0; u8 pad4[0x18]; s32 unk1C; u8 pad20[0x100]; Sub801B3A2C sub; u8 pad140[0xA]; s16 unk14A; } S800DB5D0;
 extern S800DB5D0 *gEventTimer;
 extern Rec801B3A2C gEventRecordTable[];
-extern u16 gEventPlayerRecordId, gRankCount, gEventSubtype, D_800E886E, D_800E8882, D_801CB420;
+extern u16 gEventPlayerRecordId, gRankCount, gEventSubtype, eventTimerVariantFlag, D_800E8882, D_801CB420;
 s32 func_801B6CFC(void *, s32);
 void addEventTimerRange(s32, s32);
-void func_801B3BAC(void);
-void func_801B3C64(void);
+void postEventTimerDelay(void);
+void startEventTimerRequestWait(void);
 
 /* Stores the finished event's times, rank and flags into the next record slot, adds a checksum, and switches the timer to its results phase. */ void finishEventRecord(void) {
     Rec801B3A2C *rec;
@@ -21,7 +21,7 @@ void func_801B3C64(void);
         rec->h0 = gEventPlayerRecordId;
         rec->h2 = gRankCount;
         rec->h4 = gEventSubtype | 0x80;
-        rec->h6 = D_800E886E;
+        rec->h6 = eventTimerVariantFlag;
         *(__unaligned s32 *) &rec->ta = gEventTimer->unk1C;
         rec->sum = func_801B6CFC(rec->data, 0);
         rec->sum += rec->h0;
@@ -35,12 +35,12 @@ void func_801B3C64(void);
             sub->unk1C = gEventRecordTable;
             sub->unk14 = 0;
             sub->unk18 = 0x300;
-            gEventTimer->unk0 = (void *) func_801B3BAC;
+            gEventTimer->unk0 = (void *) postEventTimerDelay;
         } else {
             sub->unk1C = gEventRecordTable;
             sub->unk14 = 0;
             sub->unk18 = 0x200;
-            gEventTimer->unk0 = (void *) func_801B3C64;
+            gEventTimer->unk0 = (void *) startEventTimerRequestWait;
         }
     }
     D_800E8882 = 0xFFFF;

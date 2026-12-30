@@ -1,0 +1,12 @@
+#define M2C_FIELD(e,t,o) (*(t)((s8 *)(e) + (o)))
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+extern s32 gEventCountdown;
+extern s32 * gEventTimer;
+void eventTimerSetupMenu(void);
+/* Takes 600000 off the event countdown, then makes the event timer run the setup menu. */ void resetEventCountdownForMenu(void) {
+    gEventCountdown += 0xFFF6D840;
+    *gEventTimer = &eventTimerSetupMenu;
+}

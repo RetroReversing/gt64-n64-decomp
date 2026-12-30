@@ -21,7 +21,7 @@ extern struct RaceEventTimer *gEventTimer;
 extern char gTimerPathEntries[];
 extern void *D_80162750;
 void func_80026DEC(void *, u16);
-void func_800276E4(void *);
+void steerEventTimerCarToWaypoint(void *);
 void updateEventTimerControl(void *, s32);
 s32 getActorSlot(s16);
 void eventTimerPathTick(void);
@@ -38,7 +38,7 @@ void beginEventTimerPath(void) {
     entry->waypoints = ((EventTrackPath *)D_80162750)->waypoints;
     entry->waypointCount = ((EventTrackPath *)D_80162750)->waypointCount;
     func_80026DEC(entry, entry->waypointIdx);
-    func_800276E4(entry);
+    steerEventTimerCarToWaypoint(entry);
     updateEventTimerControl(entry, getActorSlot((s16) gEventTimer->racerNum));
     if (entry->holdLeft < 0) {
         entry->holdTicks = 0;

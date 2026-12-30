@@ -12,10 +12,10 @@ extern s16 eventOptionPos[];
 extern s32 eventMenuDoneCallback;
 extern u8 *gEventTimer;
 extern void initEventTimerSlides(void);
-extern void func_801A6118(void);
+extern void beginEventTimerScreenFade(void);
 extern void startEventTimerExitSlide(void);
 s32 pollEventMenuInput(s32 arg0);
-void func_801A2610(void *arg0, u8 arg1);
+void stepEventMenuCursor(void *arg0, u8 arg1);
 void moveMenuCursor(void *arg0, s32 arg1);
 
 /* Per-frame update for the event option menu: moves the cursor, reads input, and on confirm or cancel switches to the done or back state. */ void eventOptionMenuUpdate(void) {
@@ -27,13 +27,13 @@ void moveMenuCursor(void *arg0, s32 arg1);
     moveMenuCursor(&eventOptionCursor, 4);
     cursorIndex = eventOptionCursor;
     if (cursorIndex != 4) {
-        func_801A2610(&eventOptionPos[cursorIndex], ((u8 *)&buf[0])[0x23 - 0x20 + cursorIndex * 4]);
+        stepEventMenuCursor(&eventOptionPos[cursorIndex], ((u8 *)&buf[0])[0x23 - 0x20 + cursorIndex * 4]);
     }
     inputResult = pollEventMenuInput(0);
     if (inputResult > 0) {
         if (eventOptionCursor == 4) {
             eventMenuDoneCallback = (s32)initEventTimerSlides;
-            *(s32 *)gEventTimer = (s32)func_801A6118;
+            *(s32 *)gEventTimer = (s32)beginEventTimerScreenFade;
             return;
         }
         eventOptionCursor = 4;

@@ -35,7 +35,7 @@ extern s16 gEventType;
 extern u16 gEventSubtype;
 extern u16 gPadInputMode[4];
 extern s32 gEventCountdown;
-extern s16 D_8015FD18[2];
+extern s16 gEventTimerPhaseCountdown[2];
 extern s16 D_80160910;
 
 void queueTextDraw(const char *, s32, s32, s16, s16);
@@ -64,7 +64,7 @@ void tickEventCountdown(void);
         y = 0x50;
     }
 
-    otherIndex = -1 - D_8015FD18[playerIndex];
+    otherIndex = -1 - gEventTimerPhaseCountdown[playerIndex];
     queueTextDraw(gEventTimerLabels[active_codes.bytes[playerIndex]][gTextLanguage].text,
                   gEventTimerLabels[active_codes.bytes[playerIndex]][gTextLanguage].x, y, 6, 3);
     queueTextDraw(gEventTimerLabels[other_codes.bytes[otherIndex]][gTextLanguage].text,

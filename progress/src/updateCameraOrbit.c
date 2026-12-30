@@ -53,13 +53,13 @@ typedef struct {
     f64 unk3C0;
 } Rec_D_80165390;
 extern Rec_D_800DB5D0 *gEventTimer;
-extern Rec_D_801652E0 *D_801652E0;
-extern Rec_D_801652E4 *D_801652E4;
-extern Rec_D_80165390 *D_80165390;
-extern Scene *D_801652E8[];
-extern f64 D_801652F8[];
-extern f64 D_80165348[];
-extern f64 D_80165378, D_80165388;
+extern Rec_D_801652E0 *gCarPosBlock;
+extern Rec_D_801652E4 *gCameraOrbitState;
+extern Rec_D_80165390 *gCurrentCar;
+extern Scene *gCarWheelPtrs[];
+extern f64 gWheelRefX[];
+extern f64 gWheelRelZ[];
+extern f64 D_80165378, gCameraBaseRadius;
 extern f64 D_800AB9E8, D_800AB9F0;
 f64 wrapAngle360(f64);
 f64 angleDeltaDeg(f64, f64);
@@ -84,29 +84,29 @@ typedef struct CameraDisplacements {
     for (step = 0; step < 5; step++) {
         orbitDist += orbitStep;
         blockedMask = 0;
-        D_801652E4->unk60 *= 0.8;
+        gCameraOrbitState->unk60 *= 0.8;
         headingToVector(&orbitOffsets.loopX, &orbitOffsets.loopZ, D_80165378 + orbitDist, angle);
-        ((Rec_item1 *) D_801652E8[0])->unk40 = D_801652F8[0] - (gEventTimer->unk40 - (D_801652E0->unk78 + orbitOffsets.loopX));
-        ((Rec_item1 *) D_801652E8[0])->unk48 = D_80165348[0] - (gEventTimer->unk50 - (D_801652E0->unk88 + orbitOffsets.loopZ));
-        updateTrackProbes((u8 *) ((u8 *) (Rec_item1 *) D_801652E8[0] + 0x68));
-        ((Rec_item2 *) D_801652E8[1])->unk40 = D_801652F8[1] - (gEventTimer->unk40 - (D_801652E0->unk78 + orbitOffsets.loopX));
-        ((Rec_item2 *) D_801652E8[1])->unk48 = D_80165348[1] - (gEventTimer->unk50 - (D_801652E0->unk88 + orbitOffsets.loopZ));
-        updateTrackProbes((u8 *) ((u8 *) (Rec_item2 *) D_801652E8[1] + 0x68));
-        if (((Rec_item1 *) D_801652E8[0])->unk24 < 0.0f) {
+        ((Rec_item1 *) gCarWheelPtrs[0])->unk40 = gWheelRefX[0] - (gEventTimer->unk40 - (gCarPosBlock->unk78 + orbitOffsets.loopX));
+        ((Rec_item1 *) gCarWheelPtrs[0])->unk48 = gWheelRelZ[0] - (gEventTimer->unk50 - (gCarPosBlock->unk88 + orbitOffsets.loopZ));
+        updateTrackProbes((u8 *) ((u8 *) (Rec_item1 *) gCarWheelPtrs[0] + 0x68));
+        ((Rec_item2 *) gCarWheelPtrs[1])->unk40 = gWheelRefX[1] - (gEventTimer->unk40 - (gCarPosBlock->unk78 + orbitOffsets.loopX));
+        ((Rec_item2 *) gCarWheelPtrs[1])->unk48 = gWheelRelZ[1] - (gEventTimer->unk50 - (gCarPosBlock->unk88 + orbitOffsets.loopZ));
+        updateTrackProbes((u8 *) ((u8 *) (Rec_item2 *) gCarWheelPtrs[1] + 0x68));
+        if (((Rec_item1 *) gCarWheelPtrs[0])->unk24 < 0.0f) {
             blockedMask = 1;
         }
-        if (((Rec_item2 *) D_801652E8[1])->unk24 < 0.0f) {
+        if (((Rec_item2 *) gCarWheelPtrs[1])->unk24 < 0.0f) {
             blockedMask |= 2;
         }
         if (blockedMask == 3) {
             break;
         }
     }
-    headingToVector(&orbitOffsets.finalX, &orbitOffsets.finalZ, D_80165388 + orbitDist, angle);
-    D_801652E4->unk78 = D_801652E0->unk78 + orbitOffsets.finalX;
-    D_801652E4->unk88 = D_801652E0->unk88 + orbitOffsets.finalZ;
-    D_801652E0->unk78 += orbitOffsets.loopX;
-    D_801652E0->unk88 += orbitOffsets.loopZ;
+    headingToVector(&orbitOffsets.finalX, &orbitOffsets.finalZ, gCameraBaseRadius + orbitDist, angle);
+    gCameraOrbitState->unk78 = gCarPosBlock->unk78 + orbitOffsets.finalX;
+    gCameraOrbitState->unk88 = gCarPosBlock->unk88 + orbitOffsets.finalZ;
+    gCarPosBlock->unk78 += orbitOffsets.loopX;
+    gCarPosBlock->unk88 += orbitOffsets.loopZ;
     angle = wrapAngle360(angle + 180.0);
-    D_80165390->unk3A8 = (f32) (angleDeltaDeg(D_80165390->unk3C0, angle) * 0.25);
+    gCurrentCar->unk3A8 = (f32) (angleDeltaDeg(gCurrentCar->unk3C0, angle) * 0.25);
 }

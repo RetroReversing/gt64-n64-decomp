@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK resetEventTimerCounters();                            /* extern */
 extern void *gEventTimer;
 extern s8 eventTimerSlideStep;
@@ -25,7 +25,7 @@ extern M2C_UNK initEventTimerAssets;
         eventTimerSlideStep = 0;
         resetEventTimerCounters();
         addEventTimerRange(0x4000, 0x4FFF);
-        setEventTimerState(&eventTimerHoldTick, &initEventTimerAssets);
+        setEventTimerCallback(&eventTimerHoldTick, &initEventTimerAssets);
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 8;
     }
 }

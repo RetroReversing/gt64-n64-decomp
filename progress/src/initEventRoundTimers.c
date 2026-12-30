@@ -12,10 +12,10 @@ void eventTimerSetupLabel(void);
 void beginEventTimerLabel(void);
 void initEventTimerTargetPanel(void);
 void beginEventTimerTarget(void);
-void func_801B69F4(void);
-void func_801B6A1C(void);
-void func_801B6A48(void);
-void func_801B6A74(void);
+void resetEventTimerRacerNum(void);
+void enterFirstRacerEventRow(void);
+void enterEventTimerRacerTwo(void);
+void enterEventTimerThirdRow(void);
 void startRoundAfterFade(void);
 
 typedef struct EventRoundTimer {
@@ -40,10 +40,10 @@ void initEventRoundTimers(void) {
     eventTimerAdd(beginEventTimerLabel, 0x6004, 1);
     eventTimerAdd(initEventTimerTargetPanel, 0x6005, 1);
     eventTimerAdd(beginEventTimerTarget, 0x6006, 1);
-    eventTimerAdd(func_801B69F4, 0x6011, 1);
-    eventTimerAdd(func_801B6A1C, 0x6012, 1);
-    eventTimerAdd(func_801B6A48, 0x6013, 1);
-    eventTimerAdd(func_801B6A74, 0x6014, 1);
+    eventTimerAdd(resetEventTimerRacerNum, 0x6011, 1);
+    eventTimerAdd(enterFirstRacerEventRow, 0x6012, 1);
+    eventTimerAdd(enterEventTimerRacerTwo, 0x6013, 1);
+    eventTimerAdd(enterEventTimerThirdRow, 0x6014, 1);
     EVENT_TIMER->roundState = 0;
     EVENT_TIMER->checkpointIndex = 0;
     EVENT_TIMER->lastCheckpoint = -1;

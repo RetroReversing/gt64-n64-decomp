@@ -10,6 +10,7 @@ extern State *gEventTimer;
 s32 sumActiveSlotIds(void);
 void tickEventTimerFadeOut(void);
 
+/* Waits while any event timer slot is still active; once they are clear, sets a 50-frame delay and moves on to the fade-out step. */
 void waitEventTimerSlotsClear(void) {
     s16 *details = gEventTimer->details;
 

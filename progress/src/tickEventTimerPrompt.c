@@ -11,7 +11,7 @@ extern u8 D_8000172C[];
 M2C_UNK insertEventTimerDrawEntry();                            /* extern */
 M2C_UNK eventTimerUpdateSprite(M2C_UNK);                     /* extern */
 
-void tickEventTimerPrompt(void) {
+/* Per-frame prompt tick: if A (0x4000) is pressed, sets eventTimerSlideStep to -9 and switches to eventTimerFree; then updates the sprite and draw entry. */ void tickEventTimerPrompt(void) {
     if (padButtonsPressed & 0x4000) {
         eventTimerSlideStep = -9;
         *gEventTimer = &D_8000172C;

@@ -7,7 +7,7 @@ void integrateActorMotion(void *);
 void func_8003B930(u8 *);
 typedef struct SceneGroup SceneGroup;
 void updateSceneGroupCategories(SceneGroup *, u16);
-void func_8003CF70(void *);
+void updateChassisTilt(void *);
 f32 sinRadians(f32);
 extern void *gEventTimer;
 typedef struct {
@@ -53,7 +53,7 @@ extern D_801608E0_rec gEventTimers[2];
                 buildEventTimerMatrix();
                 flagsAfterMove = *(s32 *)((char *)gEventTimer + 0x170);
                 if (flagsAfterMove & 0x20000000) {
-                    func_8003CF70(actorSlot);
+                    updateChassisTilt(actorSlot);
                     if (*(s32 *)((char *)gEventTimer + 0x170) & 4) {
                         updateSceneGroupCategories((SceneGroup *)actorSlot, 1);
                     }

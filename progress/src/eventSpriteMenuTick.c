@@ -21,7 +21,7 @@ extern s16 eventSpriteMenuCursor;
 extern MenuGraphics D_801C0528;
 extern MenuState *gEventTimer;
 
-void func_801A263C(s32, u8);
+void stepMenuCursorPad1(s32, u8);
 s32 pollEventMenuInput(s32);
 MenuTask *eventTimerAdd(void (*)(void), s32, s32);
 void startEventSpritePhase2(void);
@@ -32,7 +32,7 @@ void eventTimerCameraTick(void);
 /* Per-frame sprite-phase event menu: runs the cursor, and on A starts the sprite phase, on B clears the option flag. */ void eventSpriteMenuTick(void) {
     s32 input;
 
-    func_801A263C((s32)&eventSpriteMenuCursor, 0xD);
+    stepMenuCursorPad1((s32)&eventSpriteMenuCursor, 0xD);
     gEventTimer->selection = eventSpriteMenuCursor + 1;
     input = pollEventMenuInput(1);
     if (input > 0) {

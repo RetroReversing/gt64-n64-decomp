@@ -33,7 +33,7 @@ extern u16 D_801C09F8[];
 extern s16 D_800E886C;
 
 void drawEventLabels(s32, s32);
-void func_801A2610(s32, u8);
+void stepEventMenuCursor(s32, u8);
 void queueTextEntry(s8 *, s32, s32, s16, s16, u16);
 s32 pollEventMenuInput(s32);
 void eventTimerUpdateSprite(u8);
@@ -53,7 +53,7 @@ void updateEventMenu(void) {
     x = eventTimerTarget->x + 0x30;
     drawEventLabels(x, 0x40);
     x += 0x80;
-    func_801A2610((s32)&gEventTimer->selection, 1);
+    stepEventMenuCursor((s32)&gEventTimer->selection, 1);
     queueTextEntry(eventTimerNoLabels[gTextLanguage].text, x, 0x60, 3, 5,
         gEventTimer->selection == 0 ? 0xFF : 0x40);
     queueTextEntry(eventTimerYesLabels[gTextLanguage].text, x + 0x40, 0x60, 3, 5,

@@ -11,7 +11,7 @@ typedef struct { s32 w[6]; } T;
 extern T D_801C8F58;
 extern u8 D_801C8F30[];
 extern u16 D_800E886C;
-void func_801BD5F4(void);
+void stepEventTimerLabelMainDraw(void);
 
 /* Sets up the event timer's label and draw index: loads its label, picks the index entry from the words table by the current index, and marks the timer to redraw with flag 0x80 before moving on to the next state. */ void eventTimerSetupLabelIndex(void) {
     T words = D_801C8F58;
@@ -19,5 +19,5 @@ void func_801BD5F4(void);
     loadEventTimerLabel(D_801C8F30);
     gEventTimer->unk76 = ((u16 *)&words)[D_800E886C];
     gEventTimer->unk118 |= 0x80;
-    gEventTimer->unk0 = func_801BD5F4;
+    gEventTimer->unk0 = stepEventTimerLabelMainDraw;
 }

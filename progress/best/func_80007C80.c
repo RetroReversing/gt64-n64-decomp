@@ -26,7 +26,7 @@ M2C_UNK osViBlack(M2C_UNK);                         /* extern */
 extern M2C_UNK gNodeListHead;
 extern M2C_UNK D_800DB28C;
 extern M2C_UNK D_800DB2C4;
-extern M2C_UNK D_800DB2FC;
+extern M2C_UNK gFramebufferMesgQueue;
 extern M2C_UNK D_800F1320;
 extern s32 D_800F1310;
 extern s32 D_800F1314;
@@ -47,7 +47,7 @@ loop_1:
             if (M2C_FIELD(&gNodeListHead, s32 *, 0x178) != 0) {
                 M2C_FIELD(&gNodeListHead, M2C_UNK **, 0x180) = (void *) gRomLoadLockCount;
                 M2C_FIELD(&gNodeListHead, M2C_UNK **, 0x180) = NULL;
-                osRecvMesg(&D_800DB2FC, &sp44, 1);
+                osRecvMesg(&gFramebufferMesgQueue, &sp44, 1);
             }
             M2C_FIELD(&gNodeListHead, M2C_UNK **, 0x17C) = (void *) gRomLoadLockCount;
             osSpTaskLoad(gRomLoadLockCount + 0x28);

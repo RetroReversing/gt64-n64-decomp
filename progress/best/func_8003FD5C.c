@@ -50,7 +50,7 @@ struct SceneObject {
 
 extern SceneObject *gEventTimer;
 extern SceneObject *eventTimerTarget;
-extern s16 D_801653C0;
+extern s16 gEventTimerUseChildIndex;
 extern f64 D_800AD4D0;
 extern f64 D_800AD4D8;
 
@@ -64,8 +64,8 @@ void startEventTimerSpawn(void);
 void claimEventTimerSpawnSlot(void);
 void eventTimerSpawnPoint(void);
 void startEventTimerSlot(void);
-void func_800414AC(void);
-void func_800414E8(void);
+void spawnEventTimerTargetChild(void);
+void spawnEventTimerSecondaryChild(void);
 
 void func_8003FD5C(void) {
     u32 flags;
@@ -85,9 +85,9 @@ void func_8003FD5C(void) {
         return;
     }
     if (flags & 0x40000000U) {
-        D_801653C0 = 1;
+        gEventTimerUseChildIndex = 1;
     } else {
-        D_801653C0 = 0;
+        gEventTimerUseChildIndex = 0;
     }
 
     guRotate(&yRotation, eventTimerTarget->angleY, 0.0f, 1.0f, 0.0f);
@@ -179,7 +179,7 @@ void func_8003FD5C(void) {
 
         for (slot = 0; count > 0; slot++, count--) {
             if (scene->active69 + slot < 6) {
-                eventTimerAdd((s32)(u32)func_800414AC, 0x1806, 1);
+                eventTimerAdd((s32)(u32)spawnEventTimerTargetChild, 0x1806, 1);
             }
         }
     } else {
@@ -197,7 +197,7 @@ void func_8003FD5C(void) {
 
         for (slot = 0; count > 0; slot++, count--) {
             if (scene->active69 + slot < 6) {
-                eventTimerAdd((s32)(u32)func_800414E8, 0x1807, 1);
+                eventTimerAdd((s32)(u32)spawnEventTimerSecondaryChild, 0x1807, 1);
             }
         }
     }

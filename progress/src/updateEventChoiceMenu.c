@@ -2,12 +2,12 @@ extern s16 gEventTimerControllerRows;
 extern s8 gEventMenuSel[];
 extern s8 D_80162CB0[];
 extern void *gEventTimer;
-void setEventTimerState(s32, s32);
-void func_801A2610(s32, u8);
+void setEventTimerCallback(s32, s32);
+void stepEventMenuCursor(s32, u8);
 s32 pollEventMenuInput(s32);
 s32 addEventTimerRange(u16, u16);
 
-void func_801A4360(void);
+void tickEventTimerFrameCountdown(void);
 void initEventSlotDeck(void);
 void beginEventTimerEntry(void);
 void setupEventStartPrompt(void);
@@ -17,7 +17,7 @@ extern void (*eventConfirmEntryCallback)(void);
 /* Event choice menu state: on confirm stores the choice and moves to the next event state; on cancel returns to the previous prompt. */ void updateEventChoiceMenu(void) {
     s32 menuResult;
 
-    func_801A2610((s32)D_80162CB0, 1);
+    stepEventMenuCursor((s32)D_80162CB0, 1);
     menuResult = pollEventMenuInput(0);
     if (menuResult > 0) {
         *(s16 *)((s8 *)gEventTimer + 0x158) = 0x4800;
@@ -27,15 +27,15 @@ extern void (*eventConfirmEntryCallback)(void);
         *(s32 *)((s8 *)gEventTimer + 0x1C) = 0x3C;
         gEventTimerControllerRows = *(s16 *)(gEventMenuSel + 0x10);
         if (*(s16 *)gEventMenuSel == 0) {
-            setEventTimerState((s32)func_801A4360, (s32)initEventSlotDeck);
+            setEventTimerCallback((s32)tickEventTimerFrameCountdown, (s32)initEventSlotDeck);
             return;
         }
         if (*(s16 *)gEventMenuSel == 2 && *(s16 *)(gEventMenuSel + 6) == 1) {
-            setEventTimerState((s32)func_801A4360, (s32)beginEventTimerEntry);
+            setEventTimerCallback((s32)tickEventTimerFrameCountdown, (s32)beginEventTimerEntry);
             return;
         }
         eventConfirmEntryCallback = setupEventStartPrompt;
-        setEventTimerState((s32)func_801A4360, (s32)enterEventTimerSetup);
+        setEventTimerCallback((s32)tickEventTimerFrameCountdown, (s32)enterEventTimerSetup);
         return;
     }
     if (menuResult < 0) {

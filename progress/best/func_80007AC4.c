@@ -13,7 +13,7 @@ typedef struct {
 
 extern Sched gNodeListHead;
 extern u8 D_800DB28C[];
-extern u8 D_800DB2FC[];
+extern u8 gFramebufferMesgQueue[];
 extern u8 D_800DB334[];
 
 void osSpTaskStartGo(s32);
@@ -50,7 +50,7 @@ void func_80007AC4(void) {
         osRecvMesg(D_800DB28C, &msg, 1);
         gNodeListHead.curGfx = NULL;
         if (gNodeListHead.flag180 != 0) {
-            osSendMesg(D_800DB2FC, &msg, 1);
+            osSendMesg(gFramebufferMesgQueue, &msg, 1);
         }
         if (yielded == 1) {
             osSpTaskLoad((s32)(other + 0x28));

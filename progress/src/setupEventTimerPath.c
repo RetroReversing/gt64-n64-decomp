@@ -33,10 +33,10 @@ typedef struct {
 
 extern MotionOwner *gEventTimer;
 extern s16 gTimerCompletedMask;
-extern s16 D_8015FC78[];
+extern s16 gEventSlotVariant[];
 extern TrackConfig *eventTrackObjects;
 extern MotionEntry gTimerPathEntries[];
-extern f32 D_801626F4;
+extern f32 gEventTimerRaceSpeed;
 
 void func_80026DEC(MotionEntry *, u16);
 void initEventTimerActor(u8, f32);
@@ -48,8 +48,8 @@ void updateEventTimerActor(void);
     if ((gTimerCompletedMask & 0x8000) == 0) {
     
         pathEntry = &gTimerPathEntries[gEventTimer->player - 1];
-        pathIdx = (D_8015FC78[0] & 1) + 6;
-        pathIdx = (D_8015FC78[gEventTimer->player - 1] - D_8015FC78[0]) + pathIdx;
+        pathIdx = (gEventSlotVariant[0] & 1) + 6;
+        pathIdx = (gEventSlotVariant[gEventTimer->player - 1] - gEventSlotVariant[0]) + pathIdx;
 
         if ((pathIdx & 1) == 0) {
             pathEntry->data = eventTrackObjects->evenData;
@@ -63,7 +63,7 @@ void updateEventTimerActor(void);
         pathEntry->x = gEventTimer->x;
         pathEntry->z = gEventTimer->z;
         pathEntry->flags |= 0x40;
-        pathEntry->rate = D_801626F4;
+        pathEntry->rate = gEventTimerRaceSpeed;
         func_80026DEC(pathEntry, pathEntry->to);
 
         if (gEventTimer->player == 1) {

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 extern M2C_UNK alLoadParam;
 extern M2C_UNK alAdpcmPull;
 void alLoadNew(void *load, s32 (*initFn)(void *), s32 heap) {
-    func_8005BB50(load, (s32) &alAdpcmPull, (s32) &alLoadParam, 0);
+    initAudioObjectBase(load, (s32) &alAdpcmPull, (s32) &alLoadParam, 0);
     M2C_FIELD(load, s32 *, 0x14) = alHeapDBAlloc(0, 0, heap, 1, 0x20);
     M2C_FIELD(load, s32 *, 0x18) = alHeapDBAlloc(0, 0, heap, 1, 0x20);
     M2C_FIELD(load, s32 *, 0x30) = initFn((s32)load + (s32)0x34);

@@ -21,3 +21,9 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct EventTimer {
+    void (*update)(void);
+    u8 pad04[0x3C];
+    f64 x;
+} EventTimer;

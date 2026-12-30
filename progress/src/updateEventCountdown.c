@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK requestScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK resetSfxState();                            /* extern */
 extern void *gEventTimer;
-extern s8 D_800E8836;
+extern s8 eventRoundCounter;
 extern u16 padButtonsPressed;
 extern M2C_UNK stepEventTimerFadeOut;
 
@@ -40,7 +40,7 @@ extern M2C_UNK stepEventTimerFadeOut;
             M2C_FIELD(gEventTimer, s32 *, 0x120) = 0;
         }
     }
-    if ((D_800E8836 == -1) || (M2C_FIELD(gEventTimer, s32 *, 0x120) < 0)) {
+    if ((eventRoundCounter == -1) || (M2C_FIELD(gEventTimer, s32 *, 0x120) < 0)) {
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0xFF;
         requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
         resetSfxState();

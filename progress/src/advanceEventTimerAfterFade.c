@@ -4,16 +4,16 @@ typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern s16 gFadeMode;
-extern s16 D_80162D7C;
+extern s16 gEventTimerIntroStep;
 extern s16 D_80162D7A;
 extern s32 * gEventTimer;
 extern u8 D_8000172C[];
 
 M2C_UNK addEventTimerRange(M2C_UNK, M2C_UNK);            /* extern */
 
-/* Once the fade has reached its end state (-4), mirrors the fade offset into D_80162D7C, adds the 0x4800-0x4FFF range, and switches the timer to the next state. */ void advanceEventTimerAfterFade(void) {
+/* Once the fade has reached its end state (-4), mirrors the fade offset into gEventTimerIntroStep, adds the 0x4800-0x4FFF range, and switches the timer to the next state. */ void advanceEventTimerAfterFade(void) {
     if (gFadeMode == -4) {
-        D_80162D7C = -D_80162D7A;
+        gEventTimerIntroStep = -D_80162D7A;
         addEventTimerRange(0x4800, 0x4FFF);
         *gEventTimer = &D_8000172C;
     }

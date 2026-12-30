@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern void *gEventTimer;
-extern s8 D_800EAB18;
+extern s8 gEventTimerHoldPending;
 extern M2C_UNK eventTimerLabelSlideTick;
 extern M2C_UNK blinkEventTimerLabel;
 
-/* Sets flag D_800EAB18, sets the timer's tick count (+0x1C) to 300000, adds the blinking label timer entry, and switches the update callback to eventTimerLabelSlideTick. */ void beginEventTimerLabelSlide(void) {
-    D_800EAB18 = 1;
+/* Sets flag gEventTimerHoldPending, sets the timer's tick count (+0x1C) to 300000, adds the blinking label timer entry, and switches the update callback to eventTimerLabelSlideTick. */ void beginEventTimerLabelSlide(void) {
+    gEventTimerHoldPending = 1;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x493E0;
     eventTimerAdd(&blinkEventTimerLabel, 0x4FF1, 1);
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &eventTimerLabelSlideTick;

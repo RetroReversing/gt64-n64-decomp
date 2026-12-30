@@ -3,6 +3,10 @@ typedef struct Waypoint {
     f64 z;
 } Waypoint;
 
+typedef struct WaypointList {
+    Waypoint pts[1];
+} WaypointList;
+
 typedef struct MotionEntry {
     u8 flags;            /* 0x00 */
     u8 subFlags;         /* 0x01 */
@@ -10,7 +14,7 @@ typedef struct MotionEntry {
     u8 pad03[7];         /* 0x03 */
     s16 prevIdx;         /* 0x0A */
     u8 pad0C[4];         /* 0x0C */
-    Waypoint *waypoints; /* 0x10 */
+    WaypointList *waypoints; /* 0x10 */
     u8 pad14[8];         /* 0x14 */
     f32 unk1C;           /* 0x1C */
     f32 unk20;           /* 0x20 */
@@ -45,7 +49,7 @@ typedef struct GameState {
     s32 flags;           /* 0x170 */
 } GameState;
 
-s32 func_80025EF0(MotionEntry *);
+s32 nextEventTrackIndex(MotionEntry *);
 f32 atan2Degrees(f64, f64);
 f32 sqrtf(f32);
 
@@ -54,27 +58,26 @@ extern f32 D_80162268[];
 extern f32 D_80162700;
 
 void func_80026DEC(MotionEntry *arg0, s32 arg1) {
-    Waypoint *waypoints;
+    f32 heading;
+    f32 spd;
+    WaypointList *waypoints;
     Waypoint *cur;
     f64 dx;
     f64 dz;
     f64 dist;
     f32 diff;
-    f32 heading;
     f32 ang;
-    f32 ang2;
-    f32 spd;
     f32 lim;
     f32 rem;
 
     if (arg0->state == 0x30) {
-        diff = D_80162268[gEventTimer->idx] - gEventTimer->heading;
-        if (diff < 0.0f) {
-            diff += 360.0;
-        } else if (diff > 180.0) {
-            diff -= 360.0;
+        heading = D_80162268[gEventTimer->idx] - gEventTimer->heading;
+        if (heading < 0.0f) {
+            heading += 360.0;
+        } else if (heading > 180.0) {
+            heading -= 360.0;
         }
-        if ((diff < 45.0) && (diff > -45.0)) {
+        if ((heading < 45.0) && (heading > -45.0)) {
             arg0->state = 1;
             arg0->flags &= ~4;
         } else if (arg0->flags & 4) {
@@ -82,20 +85,20 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
             arg0->flags &= ~4;
         }
     } else if (arg0->state != 0x40) {
-        diff = D_80162268[gEventTimer->idx] - gEventTimer->heading;
-        if (diff < -180.0) {
-            diff += 360.0;
-        } else if (diff > 180.0) {
-            diff -= 360.0;
+        heading = D_80162268[gEventTimer->idx] - gEventTimer->heading;
+        if (heading < -180.0) {
+            heading += 360.0;
+        } else if (heading > 180.0) {
+            heading -= 360.0;
         }
-        if ((diff > 90.0) || (diff < -90.0)) {
+        if ((heading > 90.0) || (heading < -90.0)) {
             arg0->flags &= ~4;
             arg0->state = 0x30;
-            arg0->angleDiff = diff;
+            arg0->angleDiff = heading;
             arg0->unk74 = 2.0f;
             arg0->unk70 = 9.065934f;
             arg0->unk68 = 4.84f;
-            arg0->distSq = diff * diff;
+            arg0->distSq = heading * heading;
             arg0->subFlags = 0;
         }
     }
@@ -103,16 +106,16 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
     if (arg0->state != 0x30) {
         waypoints = arg0->waypoints;
         if (!(arg0->subFlags & 0xC1)) {
-            cur = &waypoints[arg1];
+            cur = &waypoints->pts[arg1];
             arg0->targetX = cur->x;
             arg0->targetZ = cur->z;
         }
         dx = arg0->targetX - gEventTimer->posX;
         dz = arg0->targetZ - gEventTimer->posZ;
         arg0->distSq = (dx * dx) + (dz * dz);
-        heading = gEventTimer->heading;
+        diff = gEventTimer->heading;
         ang = atan2Degrees(dx, dz);
-        diff = ang - heading;
+        diff = ang - diff;
         if (diff > 180.0) {
             diff -= 360.0;
         }
@@ -121,38 +124,38 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
         }
         arg0->angleDiff = diff;
         arg0->unk1C = ang;
-        spd = arg0->speed * (36.4 / 11.0);
+        spd = arg0->speed * (1.0 / (11.0 / 36.4));
         if (spd < 60.0) {
             arg0->unk74 = 0.0f;
         } else {
-            arg0->unk74 = (360.0 / (spd * spd * 0.045 * 2.0f * 3.141592653589793)) * 1.4;
+            arg0->unk74 = (360.0f / (spd * spd * 0.045 * 2.0f * 3.141592653589793)) * 1.4;
         }
 
         if (arg0->state == 1) {
-            cur = &waypoints[arg1];
+            cur = &waypoints->pts[arg1];
             if (arg0->prevIdx >= 0) {
-                dx = cur->x - waypoints[arg0->prevIdx].x;
-                dz = cur->z - waypoints[arg0->prevIdx].z;
+                dx = cur->x - waypoints->pts[arg0->prevIdx].x;
+                dz = cur->z - waypoints->pts[arg0->prevIdx].z;
             } else {
                 dx = cur->x - arg0->targetX;
                 dz = cur->z - arg0->targetZ;
             }
             arg0->unk24 = atan2Degrees(dx, dz);
             if (!(arg0->flags & 2)) {
-                cur = &waypoints[func_80025EF0(arg0)];
+                cur = &waypoints->pts[nextEventTrackIndex(arg0)];
             } else {
                 cur = cur + 1;
             }
             dx = cur->x - arg0->targetX;
             dz = cur->z - arg0->targetZ;
-            ang2 = atan2Degrees(dx, dz);
-            arg0->unk20 = ang2;
+            heading = atan2Degrees(dx, dz);
+            arg0->unk20 = heading;
             arg0->state = 0;
-            if (ang2 == ang) {
+            diff = heading - ang;
+            if (heading == ang) {
                 return;
             }
             {
-                diff = ang2 - ang;
                 if (diff >= 180.0) {
                     diff -= 360.0;
                 }
@@ -165,7 +168,8 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
                 dist = (dx * dx) + (dz * dz);
                 arg0->unk78 = dist * 0.0f;
                 dist = sqrtf(dist);
-                lim = sqrtf(1145.9 / (f32)(diff / dist)) * 0.28 * arg0->unk50 * D_80162700;
+                diff = diff / dist;
+                lim = sqrtf(1145.9 / diff) * 0.28 * arg0->unk50 * D_80162700;
                 if (arg0->maxVal < lim) {
                     lim = arg0->maxVal;
                 }
@@ -174,7 +178,7 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
                 if (rem > 0.0f) {
                     arg0->state = 0x10;
                     arg0->unk68 = (rem / arg0->unk6C) * arg0->speed;
-                    if (arg0->unk68 > 0.0484) {
+                    if (arg0->unk68 > 0.048400000000000006) {
                         gEventTimer->flags |= 0x10;
                     } else {
                         gEventTimer->flags &= ~0x10;

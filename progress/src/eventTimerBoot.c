@@ -2,10 +2,10 @@ void eventTimerAdd(void (*)(void), s32, s32);
 u8 *dmaRomChunk(u32, u8 *, s32);
 void loadEventSegment(s32);
 void debugPrintf(u8 *, u16);
-void func_80003134(void);
-void func_8003E358(void);
-void func_80002954(void);
-void func_8000311C(void);
+void eventTimerBootNoop(void);
+void armEventTimerEnterSequence(void);
+void postEventTimerSlideMsg(void);
+void setEventTimerStateToInitRound(void);
 void startEventTimerLabelDisplay(void);
 
 extern u8 D_C7920[];
@@ -15,8 +15,8 @@ extern s32 gPadCount;
 extern void (**gEventTimer)(void);
 extern u8 D_800AA3B4[];
 extern u16 gEepromRevOn;
-extern u16 D_800E8880;
-extern s16 D_800E8884;
+extern u16 gEventTimerStage;
+extern s16 gEventTimerPadIndex;
 extern u8 eventTimerRequestData[];
 extern u16 gPadSnapshot[];
 extern u8 D_80066500[];
@@ -32,7 +32,7 @@ void eventTimerBoot(void) {
     loadEventSegment(4);
     if (gPadCount <= 0) {
         eventTimerAdd(startEventTimerLabelDisplay, 0x10, 0);
-        *gEventTimer = func_80003134;
+        *gEventTimer = eventTimerBootNoop;
     } else {
         *(s16 *)(eventTimerRequestData + 8) = 0x3637;
         *(u32 *)(eventTimerRequestData + 4) = 0x4E474345;
@@ -42,19 +42,19 @@ void eventTimerBoot(void) {
         for (i = 0; i < 16; i++) {
             eventTimerRequestData[0xE + i] = D_80066500[i];
         }
-        if (D_800E8880 != 0) {
+        if (gEventTimerStage != 0) {
             if (gPadSnapshot[0] & 0x1000) {
-                D_800E8884 = 0;
-                *gEventTimer = func_8003E358;
+                gEventTimerPadIndex = 0;
+                *gEventTimer = armEventTimerEnterSequence;
             } else if (gPadSnapshot[3] & 0x1000) {
-                D_800E8884 = 1;
-                *gEventTimer = func_8003E358;
+                gEventTimerPadIndex = 1;
+                *gEventTimer = armEventTimerEnterSequence;
             } else {
-                *gEventTimer = func_80002954;
+                *gEventTimer = postEventTimerSlideMsg;
             }
-            D_800E8880 = 0;
+            gEventTimerStage = 0;
         } else {
-            *gEventTimer = func_8000311C;
+            *gEventTimer = setEventTimerStateToInitRound;
         }
     }
     debugPrintf(D_800AA3B4, gEepromRevOn);

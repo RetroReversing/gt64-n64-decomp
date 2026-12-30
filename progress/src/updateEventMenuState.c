@@ -27,7 +27,7 @@ extern ObjState *gEventTimer;
 void navigateMenuCursor(s16 *a0, u8 n, u8 c);
 s32 pollEventMenuInput(s32 arg0);
 void updateEventThreeItemMenu(void);
-void func_801B3E34(void);
+void beginEventTimerWhiteFade(void);
 
 /* Steps the event timer menu: updates the cursor frame from the selected flag, polls input, and switches to the next menu state. */ void updateEventMenuState(void) {
     SubState *sub = &gEventTimer->sub;
@@ -46,11 +46,11 @@ void func_801B3E34(void);
             gEventTimer->fn = updateEventThreeItemMenu;
         }
         if (gEventTimer->m148 == 0xA) {
-            gEventTimer->fn = func_801B3E34;
+            gEventTimer->fn = beginEventTimerWhiteFade;
         }
     } else if (inputResult < 0) {
         if (gEventTimer->m148 == 0xA) {
-            gEventTimer->fn = func_801B3E34;
+            gEventTimer->fn = beginEventTimerWhiteFade;
         } else {
             gEventTimer->m146 = 1;
             gEventTimer->m148 = 0xA;

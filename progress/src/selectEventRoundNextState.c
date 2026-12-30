@@ -13,22 +13,22 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK **gEventTimer;
-extern s8 D_800E8834;
+extern s8 eventTimerState;
 extern u16 gEepromRevOn;
 extern s16 D_800E8874;
 extern s16 gFadeMode;
 extern s16 carRanks;
-extern M2C_UNK func_800055DC;
+extern M2C_UNK requestEventTimerRoundReset;
 extern M2C_UNK loadEventSegmentAndReset;
 extern M2C_UNK loadEventTimerSegment;
 
 /* Picks the next event round state: if fewer than three cars are ranked, stores the current ranking and goes to the save or plain round state depending on the EEPROM revision flag; otherwise goes to the final results state. */ void selectEventRoundNextState(void) {
-    D_800E8834 = 8;
+    eventTimerState = 8;
     gFadeMode = 0;
     if (carRanks < 3) {
         D_800E8874 = carRanks;
         if (gEepromRevOn != 0x1234) {
-            *gEventTimer = &func_800055DC;
+            *gEventTimer = &requestEventTimerRoundReset;
             return;
         }
         *gEventTimer = &loadEventSegmentAndReset;

@@ -36,7 +36,7 @@ extern f32 D_800AD518;
 extern f64 D_800AD520;
 extern f64 D_800AD528;
 extern u8 gSfxVoices[];
-extern s16 D_8019A088;
+extern s16 gSfxStopRequested;
 
 s32 audioAllocChannel(s32, s32, s32, s32, s32, f32, u8);
 s32 setSfxVoiceState(s32, s32);
@@ -80,7 +80,7 @@ s32 func_80042CCC(s16 slot, f32 value) {
 
     entry = &state->setting->entries[i];
     scaled -= (f64)step;
-    state->b5 = (u8)(u32)(state->setting->unk00 + state->setting->unk04 * fstep);
+    state->b5 = (u8)(u32)(state->setting->unk04 * fstep + state->setting->unk00);
     state->freq = (f32)((f64)entry->baseFreq
                         + (f64)entry->slope * (f64)(s16)(step - state->setting->entries[i].key)
                         + (f64)entry->slope * scaled);
@@ -89,7 +89,7 @@ s32 func_80042CCC(s16 slot, f32 value) {
         state->b3 = note;
         state->b1 = 1;
     }
-    if (D_8019A088 == 0) {
+    if (gSfxStopRequested == 0) {
         if (state->b1) {
             state->b1 = 0;
             if (state->count != 0) {

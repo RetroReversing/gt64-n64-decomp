@@ -8,8 +8,8 @@ typedef struct {
 
 s32 setVoiceVolumeByHandle(s32, s32);
 s32 setSfxVoiceState(s32, s32);
-void func_80045D18(s32, s32);
-extern u8 D_800953A8[];
+void setMusicTrackRange(s32, s32);
+extern u8 gMusicTrackRangeStart[];
 extern u8 D_800953F8[];
 extern ResetState gSfxVoices;
 
@@ -24,6 +24,6 @@ extern ResetState gSfxVoices;
     }
     gSfxVoices.b2 = 0;
     gSfxVoices.b0 = 0;
-    func_80045D18((s32)D_800953A8, (s32)D_800953F8);
+    setMusicTrackRange((s32)gMusicTrackRangeStart, (s32)D_800953F8);
     return 0;
 }

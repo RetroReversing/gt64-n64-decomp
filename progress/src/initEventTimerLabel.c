@@ -17,7 +17,7 @@ s32 loadEventTimerLabel();
 extern char D_8008E704[];
 extern void *gEventTimer;
 extern s32 showEventTimerLabel;
-extern s32 func_80010FC0;
+extern s32 endEventTimerDelay;
 
 /* Sets up the event timer's label and display flags, queues its first update callback, and moves the timer to the next state. */ void initEventTimerLabel(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 0;
@@ -26,5 +26,5 @@ extern s32 func_80010FC0;
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x70;
     M2C_FIELD(gEventTimer, u8 *, 0x118) |= 0x80;
     eventTimerAdd(&showEventTimerLabel, 0x4010, 1);
-    M2C_FIELD(gEventTimer, s32 **, 0) = &func_80010FC0;
+    M2C_FIELD(gEventTimer, s32 **, 0) = &endEventTimerDelay;
 }

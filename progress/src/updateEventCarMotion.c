@@ -1,7 +1,7 @@
 s32 rollEventSlotValue(s32);
 s32 guRandom(void);
 extern f32 D_800919D4[];
-extern f32 D_80091A60[];
+extern f32 eventPhaseScaleTable[];
 extern s32 D_80091B10;
 extern s32 D_80091B30;
 extern f64 D_800AB190;
@@ -9,7 +9,7 @@ extern f64 D_800AB198;
 extern f64 D_800AB1A0;
 extern f64 D_800AB1A8;
 extern void *eventTimerTarget;
-extern s32 D_800E8830;
+extern s32 gEventRandomSalt;
 extern u16 gRankLookupResult;
 extern s16 gEventLapCount;
 extern s16 gRaceStage;
@@ -84,7 +84,7 @@ typedef struct {
             if ((f64) factor <= D_800AB1A8 || slot == 0x14) {
                 lookupIndex = 1;
                 car->flags |= 0x20;
-            } else if (((u32)guRandom() + (u32)D_800E8830) & 2U) {
+            } else if (((u32)guRandom() + (u32)gEventRandomSalt) & 2U) {
                 lookupIndex = 1;
                 car->flags |= 0x20;
             }
@@ -99,7 +99,7 @@ typedef struct {
     car->f4C = D_800919D4[*(s16 *) ((u8 *) eventTimerTarget + 0x74)] * scale * eventTrackScaleA;
     tableIndex = car->kind;
     tableIndex = (tableIndex << 3) + gRaceStage;
-    scale = D_80091A60[tableIndex];
+    scale = eventPhaseScaleTable[tableIndex];
     car->f50 = car->f4C * scale;
     car->f5C = car->f60 * scale;
 }

@@ -21,10 +21,10 @@ typedef struct {
 
 extern OverlayState *gEventTimer;
 void selectEventTimerTarget(void);
-void func_801BF020(void);
+void tickEventTimerSlotWait(void);
 void *eventTimerAdd(Callback, u32, s32);
 
-/* Enters target selection: resets the selection state, points it at the first entry, queues selectEventTimerTarget, and switches the handler to func_801BF020. */ void enterEventTimerSelection(void) {
+/* Enters target selection: resets the selection state, points it at the first entry, queues selectEventTimerTarget, and switches the handler to tickEventTimerSlotWait. */ void enterEventTimerSelection(void) {
     OverlaySelection *selection = &gEventTimer->selection;
     s32 index = (selection->state = 0);
 
@@ -33,5 +33,5 @@ void *eventTimerAdd(Callback, u32, s32);
     selection->counter = 0;
     selection->selected = &selection->table[(u16)index];
     eventTimerAdd(selectEventTimerTarget, 0x4100, 1);
-    gEventTimer->callback = func_801BF020;
+    gEventTimer->callback = tickEventTimerSlotWait;
 }

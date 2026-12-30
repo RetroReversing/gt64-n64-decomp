@@ -12,20 +12,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setEventTimerState(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK resetEventTimerCounters();                            /* extern */
 M2C_UNK resetTrackSlots();                            /* extern */
 M2C_UNK stopEventMusic();                            /* extern */
 extern void *gEventTimer;
-extern s8 D_800E8837;
+extern s8 eventTimerActive;
 extern M2C_UNK eventTimerHoldTick;
 extern M2C_UNK resetEventTimerForCountdown;
 
-void resetEventTimerAfterHold(void) {
-    D_800E8837 = 0;
+/* Clears the hold flag, stops event music, resets the track slots and timer counters, then sets the timer to its countdown state with a count of 2. */ void resetEventTimerAfterHold(void) {
+    eventTimerActive = 0;
     stopEventMusic();
     resetTrackSlots();
     resetEventTimerCounters();
-    setEventTimerState(&eventTimerHoldTick, &resetEventTimerForCountdown);
+    setEventTimerCallback(&eventTimerHoldTick, &resetEventTimerForCountdown);
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 2;
 }

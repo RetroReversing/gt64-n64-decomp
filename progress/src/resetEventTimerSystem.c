@@ -18,25 +18,25 @@ M2C_UNK resetEventTimerCounters();                            /* extern */
 M2C_UNK stopEventMusic();                            /* extern */
 M2C_UNK resetSfxState();                            /* extern */
 M2C_UNK resetEventTimerSlots();                            /* extern */
-extern s16 D_800DB244;
+extern s16 gEventPendingFlags;
 extern s8 eventTimerPhase;
 extern M2C_UNK **gEventTimer;
-extern s16 D_800E87E2;
-extern s8 D_800E8837;
-extern s16 D_8015FD18;
-extern M2C_UNK func_800048FC;
+extern s16 gEventTimerStateFlags;
+extern s8 eventTimerActive;
+extern s16 gEventTimerPhaseCountdown;
+extern M2C_UNK startEventTimerLoadHold;
 
 /* Resets the event timer system to its idle state: clears the phase and slot counters, stops event music and SFX, resets the timer slots and counters, adds the event timer range, and moves to the next step. */ void resetEventTimerSystem(void) {
     eventTimerPhase = 0;
-    D_800E87E2 = 0xFFF;
-    D_800E8837 = 0;
+    gEventTimerStateFlags = 0xFFF;
+    eventTimerActive = 0;
     stopEventMusic();
     resetEventTimerSlots();
     resetSfxState();
-    D_800DB244 = 0;
-    D_8015FD18 = 0x40;
+    gEventPendingFlags = 0;
+    gEventTimerPhaseCountdown = 0x40;
     resetEventTimerCounters();
     setTrackNodes(0);
     addEventTimerRange(0x1000, 0x1FFF);
-    *gEventTimer = &func_800048FC;
+    *gEventTimer = &startEventTimerLoadHold;
 }

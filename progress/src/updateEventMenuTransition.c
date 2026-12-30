@@ -5,7 +5,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 extern u16 D_800E8882;
 extern s32 * gEventTimer;
-void func_801AF3F4(void);
+void tickEventMenuFade(void);
 void eventTimerResultUpdate(void);
 
 M2C_UNK requestScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -15,7 +15,7 @@ M2C_UNK drawEventMenu();                            /* extern */
     drawEventMenu();
     if (D_800E8882 != 0) {
         requestScreenFade(0xFF, 0xFF, 0xFF, 0x10);
-        *gEventTimer = &func_801AF3F4;
+        *gEventTimer = &tickEventMenuFade;
         return;
     }
     *gEventTimer = &eventTimerResultUpdate;

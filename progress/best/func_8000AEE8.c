@@ -107,19 +107,18 @@ void func_8000AEE8(Task *arg0) {
     s16 colsLeft;
     s16 rowsLeft;
     u8 flags;
-    u8 blend;
+    s32 blend;
     s32 flip;
     s32 scaleInv;
     f32 scale;
     f32 ftmp;
 
-    if (arg0->head != NULL) {
-        node = arg0->head;
+    node = arg0->head;
+    if (node != NULL) {
         gGfxDlPtr = arg0->dlStart;
         emitGfxSegmentSetup();
         PKT(0xBA000C02, 0x2000);
-        PKT(0xBA001402, 0);
-        PKT(0xE7000000, 0);
+        { Gfx *_g = gGfxDlPtr++; _g->words.w0 = 0xBA001402; _g->words.w1 = 0; _g = gGfxDlPtr++; _g->words.w0 = 0xE7000000; _g->words.w1 = 0; }
         do {
             flip = 0;
             info = node->info;
@@ -141,16 +140,16 @@ void func_8000AEE8(Task *arg0) {
                 PKT(0xB900031D, 0x5041C8);
                 PKT(0xFC119623, 0xFF2FFFFF);
                 if (flags & 8) {
-                    PKT(0xFA000000, (info->colorR << 24) | (info->colorR << 16) | (info->colorR << 8) | info->colorA);
+                    PKT(0xFA000000, (((u32)(info->colorR) & 0xFF) << 24) | (((u32)(info->colorR) & 0xFF) << 16) | (((u32)(info->colorR) & 0xFF) << 8) | ((u32)(info->colorA) & 0xFF));
                 } else {
-                    PKT(0xFA000000, info->colorA | ~0xFF);
+                    PKT(0xFA000000, 0xFFFFFF00 | ((u32)(info->colorA) & 0xFF));
                 }
                 blend = 0xA;
             } else {
                 PKT(0xB900031D, 0x0F0A4000);
                 PKT(0xFC119623, 0xFF2FFFFF);
                 if (flags & 8) {
-                    PKT(0xFA000000, (info->colorR << 24) | (info->colorR << 16) | (info->colorR << 8) | 0xFF);
+                    PKT(0xFA000000, (((u32)(info->colorR) & 0xFF) << 24) | (((u32)(info->colorR) & 0xFF) << 16) | (((u32)(info->colorR) & 0xFF) << 8) | 0xFF);
                 } else {
                     PKT(0xFA000000, -1);
                 }
@@ -189,7 +188,7 @@ void func_8000AEE8(Task *arg0) {
                     } else {
                         ftmp = tile->h;
                         ftmp *= scale;
-                        stepY = (s32)ftmp * 4;
+                        stepY = (s16)ftmp * 4;
                     }
                     if (flags & 0x10) {
                         curY -= stepY;
@@ -201,7 +200,7 @@ void func_8000AEE8(Task *arg0) {
                             } else {
                                 ftmp = tile->w;
                                 ftmp *= scale;
-                                stepX = (s32)ftmp * 4;
+                                stepX = (s16)ftmp * 4;
                             }
                             if (flags & 0x20) {
                                 curX -= stepX;
@@ -260,3 +259,5 @@ void func_8000AEE8(Task *arg0) {
         submitGfxTask(arg0, (s32)arg0->dlStart, 0, 6, 1);
     }
 }
+
+

@@ -7,6 +7,8 @@ typedef struct {
     s16 nearest;
 } NearestTrackPoint;
 s16 trackStepToNearest(s16 *, f64, f64);
-s16 findNearestTrackPoint(NearestTrackPoint *arg0) {
-    return trackStepToNearest(&arg0->nearest, arg0->x, arg0->y);
+
+/* Finds the track point nearest to the given position, using the cached index stored in the point. */
+s16 findNearestTrackPoint(NearestTrackPoint *point) {
+    return trackStepToNearest(&point->nearest, point->x, point->y);
 }

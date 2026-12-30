@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80043B90(void); /* matched callee */
-void func_80043BD0(void); /* matched callee */
+void waitForRumbleMessage(void); /* matched callee */
+void wakeRumbleThread(void); /* matched callee */
 s32 eventRecordChecksum(void *);                          /* extern */
 M2C_UNK packEventRecord(void *, M2C_UNK *);           /* extern */
 s32 eepromWriteBlocks(M2C_UNK *, u8, M2C_UNK *, M2C_UNK); /* extern */
@@ -31,9 +31,9 @@ extern void *gEventRecordBuf;
     s32 probeResult;
     s32 writeResult;
 
-    func_80043B90();
+    waitForRumbleMessage();
     probeResult = osEepromProbe(&eepromQueue);
-    func_80043BD0();
+    wakeRumbleThread();
     if (probeResult != 2) {
         return 1;
     }
@@ -41,9 +41,9 @@ extern void *gEventRecordBuf;
     slot *= 0x10;
     M2C_FIELD(gEventRecordBuf, s32 *, 0x8C) = eventRecordChecksum(gEventRecordBuf);
     packEventRecord(gEventRecordBuf, &eepromPackedBuf);
-    func_80043B90();
+    waitForRumbleMessage();
     writeResult = eepromWriteBlocks(&eepromQueue, (u8) slot, &eepromPackedBuf, 0x78);
-    func_80043BD0();
+    wakeRumbleThread();
     if (writeResult == 8) {
         saved = 1;
     }

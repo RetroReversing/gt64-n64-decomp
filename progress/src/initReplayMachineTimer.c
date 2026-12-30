@@ -3,8 +3,8 @@
 typedef struct { char b[20]; s16 h; } Blk;
 void sprintf(char *, const char *);
 s32 eventTimerAdd(void *, s32, s32);
-void func_8002C998(s32);
-void func_8003DCA8(void);
+void initTimerPathEntry(s32);
+void initEventTimerRaceGroup(void);
 void initReplayControl(void);
 void updateEventActor(void);
 extern u8 *gEventTimer;
@@ -22,7 +22,7 @@ void initReplayMachineTimer(void)
     eventTimerAdd(&initReplayControl, (*(s32 *)(gEventTimer + 0x10) & 0xF) + 0x10E0, 1);
     *(Blk *)eventTimerRecords = *(Blk *)gEventTimerControllerRows;
     gEventTimers = gEventTimer;
-    func_8003DCA8();
-    func_8002C998(0);
+    initEventTimerRaceGroup();
+    initTimerPathEntry(0);
     *(void **)gEventTimer = (void *)updateEventActor;
 }

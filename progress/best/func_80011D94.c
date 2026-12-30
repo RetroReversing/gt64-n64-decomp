@@ -14,7 +14,7 @@ extern char D_8008EE08[];
 extern char D_8008EE10[];
 extern char D_8008EE18[];
 extern void eventTimerTransitionUpdate(void);
-extern void func_800120A4(void);
+extern void tickEventTimerCallback(void);
 
 void func_80011D94(void) {
     Ent *e = (Ent *)(gEventTimer + 0x120);
@@ -26,7 +26,7 @@ void func_80011D94(void) {
     e->flag = 0xFFFF;
     e->idx = n + 1;
     p = D_8015FD68 + n;
-    *(void (**)(void))gEventTimer = func_800120A4;
+    *(void (**)(void))gEventTimer = tickEventTimerCallback;
     t = p[0];
     switch (t) {
     case 0:
