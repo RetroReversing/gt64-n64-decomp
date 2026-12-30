@@ -28,24 +28,26 @@ extern void eventTimerFree(void);
 
 #define END ((Node *)0xFFFF)
 
-void func_80001280(void) {
-    u64 start, end;
-    u16 i;
-    u16 flags;
+/* Runs every event timer node's callback, timing it. Then applies the deferred fn swaps (flag 0x8000) and frees nodes whose key falls in a pending range. */
+void runEventTimerNodes(void) {
+    u64 startTime, endTime;
+    u16 rangeIndex;
+    u16 stateFlags;
 
     gEventTimer = &gEventTimerListHead;
     D_800E87F8 = NULL;
 
     while (gEventTimer != END) {
-        flags = gEventTimerStateFlags;
-        if (!((flags >> (u16)((s32)(gEventTimer->key & 0xF000) >> 12)) & 1)) {
+        u32 key = gEventTimer->key;
+        stateFlags = gEventTimerStateFlags;
+        if (!((stateFlags >> (u16)((s32)(key & 0xF000) >> 12)) & 1)) {
             if (*(u16 *)(gPadSnapshot + 0xC) & 0x20) {
                 debugPrintf(D_800AA368, gEventTimer->name, gEventTimer->key, (s32) gEventTimer->fn);
             }
-            start = osGetTime();
+            startTime = osGetTime();
             gEventTimer->fn();
-            end = osGetTime();
-            gEventTimer->time = __ull_div(__ll_mul(end - start, 0x40), 0xBB8);
+            endTime = osGetTime();
+            gEventTimer->time = __ull_div(__ll_mul(endTime - startTime, 0x40), 0xBB8);
             if (*(u16 *)(gPadSnapshot + 0xC) & 0x20) {
                 if (D_800E87F8 != NULL) {
                     debugPrintf(D_800AA374, (s32) *D_800E87F8);
@@ -67,8 +69,8 @@ void func_80001280(void) {
     if (gEventTimerRangeCount != 0) {
         gEventTimer = &gEventTimerListHead;
         while (END != (gEventTimer = gEventTimer->next)) {
-            for (i = 0; i < gEventTimerRangeCount; i++) {
-                if (gEventTimer->key >= gEventTimerRangeLow[i] && gEventTimer->key <= gEventTimerRangeHigh[i]) {
+            for (rangeIndex = 0; rangeIndex < gEventTimerRangeCount; rangeIndex++) {
+                if (gEventTimer->key >= gEventTimerRangeLow[rangeIndex] && gEventTimer->key <= gEventTimerRangeHigh[rangeIndex]) {
                     eventTimerFree();
                     break;
                 }

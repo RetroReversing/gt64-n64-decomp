@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 eventTimerAdd();
 s32 loadEventTimerLabel();
-extern char D_8008E704[];
+extern char gEventTimerLabelInfo[];
 extern void *gEventTimer;
 extern s32 showEventTimerLabel;
 extern s32 endEventTimerDelay;
 
 /* Sets up the event timer's label and display flags, queues its first update callback, and moves the timer to the next state. */ void initEventTimerLabel(void) {
     M2C_FIELD(gEventTimer, s16 *, 0x120) = 0;
-    loadEventTimerLabel(D_8008E704);
+    loadEventTimerLabel(gEventTimerLabelInfo);
     M2C_FIELD(gEventTimer, u8 *, 0x85) = 0xFF;
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x70;
     M2C_FIELD(gEventTimer, u8 *, 0x118) |= 0x80;

@@ -28,8 +28,8 @@ extern M2C_UNK gEventTimerCameraConfig;
 extern u16 gEventTimerRefDistance;
 extern M2C_UNK D_8008E8F0;
 typedef struct { f64 x; f64 y; f64 z; } Vec3d;
-Vec3d D_8008E910 = { 0.0, 0.0, 0.0 };
-extern s16 D_8008E944;
+Vec3d gEventTimerCameraPos = { 0.0, 0.0, 0.0 };
+extern s16 gEventTimerFreeCamNearestPoint;
 extern s16 D_8008E946;
 extern void *gEventTimer;
 extern void *eventTimerTarget;
@@ -41,7 +41,7 @@ extern void *D_801608E4;
     s16 followTimer;
     s32 nearestPoint;
     s32 nearestNode;
-    Vec3d *camPos = &D_8008E910;
+    Vec3d *camPos = &gEventTimerCameraPos;
 
     if (padButtonsPressed & 0xD) {
         M2C_FIELD(gEventTimer, s8 *, 0x174) = 0;
@@ -87,5 +87,5 @@ extern void *D_801608E4;
     nearestPoint = nearestNode;
     updateTrackNeighbors(nearestNode, M2C_FIELD(gEventTimer, s16 *, 0x15E));
     M2C_FIELD(gEventTimer, s16 *, 0x15E) = (s16) nearestPoint;
-    D_8008E944 = (s16) nearestPoint;
+    gEventTimerFreeCamNearestPoint = (s16) nearestPoint;
 }

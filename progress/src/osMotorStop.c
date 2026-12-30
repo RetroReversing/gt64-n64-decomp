@@ -24,6 +24,7 @@ extern s8 __osContLastCmd;
 extern char __osPfsPifRam[];
 extern char gRumbleStopCmdBlocks[];
 
+/* Stops the rumble motor on a controller channel: sends the stop command block through the PIF, then reads back the response byte for that channel. Returns 0 on success, 4 if the response has a bad CRC. */
 s32 osMotorStop(OSPfs *pfs) {
     s32 i;
     s32 result;

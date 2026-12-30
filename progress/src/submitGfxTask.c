@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 osSendMesg();
 s32 osWritebackDCacheAll();
-extern char D_80066924[];
+extern char gGfxUcodeTable[];
 extern char gGfxTaskMesgQueue[];
 extern u8 gDrawFrameBufferIndex;
 extern char D_803B5000[];
@@ -28,7 +28,7 @@ void submitGfxTask(void *task, s32 x, s32 y, s32 bufferIndex, s32 flags) {
     (*(s32 *)((s8 *)task + 0x58)) = x;
     (*(s32 *)((s8 *)task + 0x5C)) = y;
     (*(s32 *)((s8 *)task + 0x2C)) = 6;
-    temp_v0 = (bufferIndex * 8) + D_80066924;
+    temp_v0 = (bufferIndex * 8) + gGfxUcodeTable;
     (*(s32 *)((s8 *)task + 0x38)) = (s32) (*(s32 *)((s8 *)temp_v0 + 0));
     (*(s32 *)((s8 *)task + 0x3C)) = 0x1000;
     (*(s32 *)((s8 *)task + 0x40)) = (s32) (*(s32 *)((s8 *)temp_v0 + 4));

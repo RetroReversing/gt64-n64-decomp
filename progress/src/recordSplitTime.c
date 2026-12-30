@@ -5,27 +5,28 @@ typedef union PackedTime {
 extern s32 *gEventTimer;
 extern PackedTime gSplitHistory[];
 
-void recordSplitTime(s32 arg0) {
-    PackedTime *p;
-    s32 v;
-    s32 *d;
-    s8 c;
-    s32 diff;
+/* Stores the current race time, in tenths of a second, into split slot splitIndex. The first value is stored as is; later ones are stored as a difference from the earlier value, with a count byte updated alongside. */
+void recordSplitTime(s32 splitIndex) {
+    PackedTime *splitEntry;
+    s32 packedWord;
+    s32 *timer;
+    s8 countByte;
+    s32 delta;
 
-    p = &gSplitHistory[arg0];
-    v = p[0].word;
-    if (v == 0) {
-        d = gEventTimer;
-        p[0].word = (u32)(d[77] / 10) & 0xFFFFFFU;
-        p[0].word = p[0].word | 0xF8000000;
-        p[72].word = d[77] / 10;
+    splitEntry = &gSplitHistory[splitIndex];
+    packedWord = splitEntry[0].word;
+    if (packedWord == 0) {
+        timer = gEventTimer;
+        splitEntry[0].word = (u32)(timer[77] / 10) & 0xFFFFFFU;
+        splitEntry[0].word = splitEntry[0].word | 0xF8000000;
+        splitEntry[72].word = timer[77] / 10;
         return;
     }
-    d = gEventTimer;
-    c = p[0].signed_bytes[0];
-    diff = (d[77] / 10) - (v & 0xFFFFFF);
-    p[0].word = diff & 0xFFFFFF;
-    p[0].signed_bytes[0] = -c;
-    p[72].word = d[77] / 10;
-    p[72].signed_bytes[0] = c + 1;
+    timer = gEventTimer;
+    countByte = splitEntry[0].signed_bytes[0];
+    delta = (timer[77] / 10) - (packedWord & 0xFFFFFF);
+    splitEntry[0].word = delta & 0xFFFFFF;
+    splitEntry[0].signed_bytes[0] = -countByte;
+    splitEntry[72].word = timer[77] / 10;
+    splitEntry[72].signed_bytes[0] = countByte + 1;
 }

@@ -7,7 +7,7 @@ typedef struct {
     u8 data[0x18];
 } Row18;
 
-extern u8 D_8008E608[];
+extern u8 gFadeOverlayDisplayList[];
 extern u8 D_8008E620[];
 extern Gfx *gfxCursor;
 extern Row18 gGridGeomA[];
@@ -42,7 +42,7 @@ extern s32 gFadeAlpha;
 
     PKT(0xED040040, 0x004C0380);
     PKT(0xBA000E02, 0x00008000);
-    PKT(0xC1000017, D_8008E608);
+    PKT(0xC1000017, gFadeOverlayDisplayList);
     if (gFadeAlpha < 0xFF) {
         PKT(0xB900031D, 0x005041C8);
         PKT(0xFC119623, 0xFF2FFFFF);

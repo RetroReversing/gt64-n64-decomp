@@ -31,64 +31,65 @@ extern TrackTable D_80092B60[];
 
 int guRandom(void);
 
+/* Moves a track's progress entry forward or back to follow the event timer's marker, and sets the pending bit when the current record's threshold is reached and a random roll succeeds. */
 void updateTrackProgress(TrackProgress *progress) {
     TrackRecord *record;
     u16 probability;
-    s16 marker_change;
+    s16 markerDelta;
     TrackTable *table;
-    u16 current_marker;
+    u16 currentMarker;
     u16 entry;
-    s32 record_marker;
+    s32 recordMarker;
     u16 threshold;
-    u16 entry_count;
+    u16 entryCount;
 
-    f64 position_threshold;
+    f64 positionThreshold;
 
     table = &D_80092B60[progress->track];
     entry = progress->entry;
     record = &table->records[entry];
-    record_marker = record->marker;
-    current_marker = gEventTimer->marker;
+    recordMarker = record->marker;
+    currentMarker = gEventTimer->marker;
     threshold = record->threshold;
     probability = record->probability;
-    entry_count = table->count;
-    if (record_marker == current_marker) {
-        position_threshold = (f64) threshold;
+    entryCount = table->count;
+    if (recordMarker == currentMarker) {
+        positionThreshold = (f64) threshold;
 
-        if (position_threshold <= progress->position) {
+        if (positionThreshold <= progress->position) {
             if (((s32)probability >= guRandom() % 100) && !(gEventTimer->flags & 0x20000U)) {
                 gEventTimer->pending |= 0x08000000U;
             }
         }
     } else {
-        marker_change = (s16)current_marker - gEventTimer->previous;
-        if (marker_change != 0) {
-            u16 advance = entry + 1;
-            if (marker_change < -0x63) {
-                progress->entry = advance;
-                if ((advance & 0xFFFF) >= (s32) entry_count) {
+        markerDelta = (s16)currentMarker - gEventTimer->previous;
+        if (markerDelta != 0) {
+            u16 nextEntry = entry + 1;
+            if (markerDelta < -0x63) {
+                progress->entry = nextEntry;
+                if ((nextEntry & 0xFFFF) >= (s32) entryCount) {
                     goto wrap_forward;
                 }
-            } else if (marker_change < 0) {
-                u16 retreat_near = entry - 1;
-                if ((s32) current_marker < (s32) record_marker) {
-                    progress->entry = retreat_near;
-                    if ((retreat_near & 0xFFFF) == 0xFFFF) {
-                        progress->entry = (u16) (entry_count - 1);
+            } else if (markerDelta < 0) {
+                u16 prevEntryNear = entry - 1;
+                if ((s32) currentMarker < (s32) recordMarker) {
+                    progress->entry = prevEntryNear;
+                    if ((prevEntryNear & 0xFFFF) == 0xFFFF) {
+                        progress->entry = (u16) (entryCount - 1);
                     }
                 }
             } else {
-                u16 retreat_far = entry - 1;
-                if (marker_change >= 0x64) {
-                    progress->entry = retreat_far;
-                    if ((retreat_far & 0xFFFF) == 0xFFFF) {
-                        progress->entry = (u16) (entry_count - 1);
+                u16 prevEntryFar = entry - 1;
+                if (markerDelta >= 0x64) {
+                    progress->entry = prevEntryFar;
+                    if ((prevEntryFar & 0xFFFF) == 0xFFFF) {
+                        progress->entry = (u16) (entryCount - 1);
                     }
-                } else if (marker_change > 0) {
-                    u16 advance_near = entry + 1;
-                    if ((s32) record_marker < (s32) current_marker) {
-                        progress->entry = advance_near;
-                        if ((advance_near & 0xFFFF) >= (s32) entry_count) {
+                } else if (markerDelta > 0) {
+                    u16 nextEntryNear = entry + 1;
+                    if ((s32) recordMarker < (s32) currentMarker) {
+                        progress->entry = nextEntryNear;
+                        if ((nextEntryNear & 0xFFFF) >= (s32) entryCount) {
 wrap_forward:
                             progress->entry = 0U;
                         }

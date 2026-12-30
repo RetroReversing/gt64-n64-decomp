@@ -11,7 +11,7 @@ f32 atan2Degrees(f64, f64);
 s16 findNearestTrackNode(s16 *, f64, f64);
 f32 sqrtf(f32);
 void guMtxXFML(Mtx *, f32, f32, f32, f32 *, f32 *, f32 *);
-extern u8 D_8008EE38[];
+extern u8 gEventTrackNodeSettings[];
 extern u16 D_8008EE4A;
 extern f64 D_800AAD70;
 extern u8 *gEventTimer;
@@ -44,7 +44,7 @@ extern f64 D_80160940;
     M2C_FIELD(gEventTimer, void **, 0x120) = cameraState;
     if ((repControlSlot & 0x7F) != 0x7F) {
         slotTimer = *(void **) ((u8 *) &gEventTimers + ((repControlSlot & 0xF) * 4));
-        nodeSetting = D_8008EE38;
+        nodeSetting = gEventTrackNodeSettings;
         nodeIdx = M2C_FIELD(slotTimer, u16 *, 0x16A);
         if (((s32) nodeIdx < (s32) M2C_FIELD(nodeSetting, u16 *, 0x10)) || ((s32) D_8008EE4A < (s32) nodeIdx)) {
             do {

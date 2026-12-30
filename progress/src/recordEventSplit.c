@@ -1,7 +1,7 @@
 void eventTimerAdd(void *, s32, s32, s32);
 extern s32 *gEventTimer;
 extern u8 gSplitHistory[];
-extern s32 func_800229D4;
+extern s32 showEventSplitDelta;
 
 /* Stores the current time as split splitIndex. The first pass through a checkpoint fills its reference slot; later passes update the current slot and queue the split display. */
 void recordEventSplit(s32 splitIndex) {
@@ -18,5 +18,5 @@ void recordEventSplit(s32 splitIndex) {
     timer = gEventTimer;
     splitSlot[0] = timer[0x134 / 4] / 10;
     ((s16 *)timer)[0x156 / 2] = splitIndex;
-    eventTimerAdd(&func_800229D4, 0x1801, 1, splitIndex);
+    eventTimerAdd(&showEventSplitDelta, 0x1801, 1, splitIndex);
 }

@@ -7,7 +7,7 @@ void debugDumpTaskList(void);
 void osCreateMesgQueue(void *, s32, s32);
 s32 debugSpriteEditTick(void);
 s32 debugTcbViewTick(void);
-s32 func_80001280(void);
+s32 runEventTimerNodes(void);
 s32 tickEventTimerList(void);
 s32 pushListNodeLocked(void *, void *, s32);
 s32 updatePadInput(void);
@@ -101,7 +101,7 @@ extern u8 gEventTimerActiveBank;
                         eventTimerBankIndex ^= 1;
                     }
                     resetEventTimerBank();
-                    func_80001280();
+                    runEventTimerNodes();
                     if (gPadPressed & 0x1000) {
                         D_800DB24C = 4;
                         gDebugViewMode = 0;

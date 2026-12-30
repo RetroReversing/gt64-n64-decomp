@@ -232,7 +232,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_801B3290_arg0` | 4 | 320 bytes | 0 | 1: `func_801B3290` |
 | `S_func_801B3F60_arg0` | 4 | 320 bytes | 0 | 1: `func_801B3F60` |
 | `S_func_801B6CFC_arg0` | 4 | 4 bytes | 0 | 1: `func_801B6CFC` |
-| `S_loadEventRecordData_arg0` | 4 | 4 bytes | 0 | 1: `loadEventRecordData` |
+| `S_loadEventRecordData_arg0` | 4 | 4 bytes | 0 | 1: [loadEventRecordData](../progress/src/loadEventRecordData.c "[[loadEventRecordData]]") |
 | `S_D_800667D0` | 3 | 12 bytes | 0 | 1: `func_80003D18` |
 | `S_gAtan2Table` | 3 | 12 bytes | 0 | 1: [atan2Degrees](../progress/src/atan2Degrees.c "[[atan2Degrees]]") |
 | `S_type895` | 3 | 108 bytes | 0 | 1: [eventTimerUpdateSprite](../progress/src/eventTimerUpdateSprite.c "[[eventTimerUpdateSprite]]") |
@@ -275,9 +275,9 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_8006662C` | 2 | 8 bytes | 0 | 1: [dmaBootSegments](../progress/src/dmaBootSegments.c "[[dmaBootSegments]]") |
 | `S_D_80066624` | 2 | 8 bytes | 0 | 1: [dmaLevelSegments](../progress/src/dmaLevelSegments.c "[[dmaLevelSegments]]") |
 | `S_D_8006669C` | 2 | 8 bytes | 0 | 1: [dmaLevelSegments](../progress/src/dmaLevelSegments.c "[[dmaLevelSegments]]") |
-| `S_D_80066554` | 2 | 8 bytes | 0 | 1: `func_8000239C` |
-| `S_D_80066594` | 2 | 8 bytes | 0 | 1: `func_8000239C` |
-| `S_D_80066514` | 2 | 8 bytes | 0 | 1: `func_8000239C` |
+| `S_D_80066554` | 2 | 8 bytes | 0 | 1: [func\_8000239C](../progress/src/func_8000239C.c "[[func_8000239C]]") |
+| `S_D_80066594` | 2 | 8 bytes | 0 | 1: [func\_8000239C](../progress/src/func_8000239C.c "[[func_8000239C]]") |
+| `S_D_80066514` | 2 | 8 bytes | 0 | 1: [func\_8000239C](../progress/src/func_8000239C.c "[[func_8000239C]]") |
 | `S_D_80066810` | 2 | 8 bytes | 0 | 1: [randomizeEventPalette](../progress/src/randomizeEventPalette.c "[[randomizeEventPalette]]") |
 | `S_func_800079C4_arg0` | 2 | 8 bytes | 0 | 1: `func_800079C4` |
 | `S_D_80066924` | 2 | 8 bytes | 0 | 1: [submitGfxTask](../progress/src/submitGfxTask.c "[[submitGfxTask]]") |

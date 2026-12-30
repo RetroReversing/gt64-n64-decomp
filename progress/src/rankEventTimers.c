@@ -12,7 +12,7 @@ typedef struct ModeOrdering {
     u8 flags[8];
 } ModeOrdering;
 
-extern const ModeOrdering D_8008EE20;
+extern const ModeOrdering gEventRankOrderFlags;
 extern RaceDisplayState *gEventTimer;
 extern RaceDisplayState *gEventTimers[8];
 extern s16 gEventType;
@@ -39,7 +39,7 @@ void rankEventTimers(void) {
             ModeOrdering order;
             RaceDisplayState *left = gEventTimers[0];
             RaceDisplayState *right = gEventTimers[1];
-            order = D_8008EE20;
+            order = gEventRankOrderFlags;
 
             if (order.flags[gRankLookupResult - 1] == 0) {
                 if (right->coordinate < left->coordinate) {

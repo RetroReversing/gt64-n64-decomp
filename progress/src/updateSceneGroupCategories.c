@@ -23,46 +23,47 @@ extern SceneState *gEventTimer;
 
 f32 applyWheelSlipJitter(s32, f32);
 
-void updateSceneGroupCategories(SceneGroup *group, u16 enabled) {
-    s32 i = 0;
-    CategoryCounts counts = D_8009360C;
-    u16 best;
+/* Tallies the four entries of a scene group by their category bits, applies wheel slip jitter to each, then sets the most common category in the event timer's flags when at least one entry is categorized. */
+/* Tallies the four entries of a scene group by category bits, applies wheel slip jitter to each, then ORs the top category's count (low 3 bits) into the event timer's flags unless every entry is in the default category. */ void updateSceneGroupCategories(SceneGroup *group, u16 enabled) {
+    s32 entryIndex = 0;
+    CategoryCounts categoryCounts = D_8009360C;
+    u16 bestCategory;
     Entry *entry;
 
     if (enabled == 1) {
         do {
-            switch ((group->entries[i]->flags << 18) >> 28) {
+            switch ((group->entries[entryIndex]->flags << 18) >> 28) {
             case 4:
-                counts.values[0]++;
+                categoryCounts.values[0]++;
                 break;
             case 2:
-                counts.values[1]++;
+                categoryCounts.values[1]++;
                 break;
             case 1:
-                counts.values[2]++;
+                categoryCounts.values[2]++;
                 break;
             case 5:
-                counts.values[3]++;
+                categoryCounts.values[3]++;
                 break;
             default:
-                counts.values[4]++;
+                categoryCounts.values[4]++;
                 break;
             }
 
-            entry = group->entries[i];
-            group->entries[i]->adjustment = applyWheelSlipJitter((u16)((entry->flags << 18) >> 28), entry->adjustment);
-            i = (u16)(i + 1);
-        } while (i < 4);
+            entry = group->entries[entryIndex];
+            group->entries[entryIndex]->adjustment = applyWheelSlipJitter((u16)((entry->flags << 18) >> 28), entry->adjustment);
+            entryIndex = (u16)(entryIndex + 1);
+        } while (entryIndex < 4);
 
-        if (counts.values[4] != 4) {
-            best = 0;
-            for (i = 1; i < 4; i = (u16)(i + 1)) {
-                if (counts.values[best] < counts.values[i]) {
-                    best = i;
+        if (categoryCounts.values[4] != 4) {
+            bestCategory = 0;
+            for (entryIndex = 1; entryIndex < 4; entryIndex = (u16)(entryIndex + 1)) {
+                if (categoryCounts.values[bestCategory] < categoryCounts.values[entryIndex]) {
+                    bestCategory = entryIndex;
                 }
             }
 
-            gEventTimer->flags |= counts.values[best] & 7;
+            gEventTimer->flags |= categoryCounts.values[bestCategory] & 7;
         }
     }
 }

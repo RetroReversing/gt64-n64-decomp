@@ -59,6 +59,7 @@ extern f32 gEventTrackScaleBase;
 
 void func_80026DEC(MotionEntry *arg0, s32 arg1) {
     f32 heading;
+    s32 wpsz = sizeof(Waypoint);
     f32 spd;
     WaypointList *waypoints;
     Waypoint *cur;
@@ -106,7 +107,7 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
     if (arg0->state != 0x30) {
         waypoints = arg0->waypoints;
         if (!(arg0->subFlags & 0xC1)) {
-            cur = &waypoints->pts[arg1];
+            cur = (Waypoint *)((u8 *)waypoints->pts + arg1 * wpsz);
             arg0->targetX = cur->x;
             arg0->targetZ = cur->z;
         }
@@ -132,7 +133,7 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
         }
 
         if (arg0->state == 1) {
-            cur = &waypoints->pts[arg1];
+            cur = (Waypoint *)((u8 *)waypoints->pts + arg1 * wpsz);
             if (arg0->prevIdx >= 0) {
                 dx = cur->x - waypoints->pts[arg0->prevIdx].x;
                 dz = cur->z - waypoints->pts[arg0->prevIdx].z;

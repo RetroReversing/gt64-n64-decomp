@@ -26,8 +26,8 @@ typedef struct DrawOwner {
 
 extern DrawOwner *gEventTimer;
 extern DrawPlayer *eventTimerTarget;
-extern const TextCodes D_8008EE2C;
-extern const TextCodes D_8008EE30;
+extern const TextCodes gEventLabelActiveCodes;
+extern const TextCodes gEventLabelOtherCodes;
 extern u16 gTextLanguage;
 extern const LocalizedText gEventTimerLabels[][3];
 extern u8 eventTimerPhase;
@@ -42,8 +42,8 @@ void queueTextDraw(const char *, s32, s32, s16, s16);
 void tickEventCountdown(void);
 
 /* Starts the event timer display: targets the event player, queues the two event labels plus the countdown label, then arms tickEventCountdown with 40000 ticks. */ void startEventTimerDisplay(void) {
-    TextCodes active_codes = D_8008EE2C;
-    TextCodes other_codes = D_8008EE30;
+    TextCodes active_codes = gEventLabelActiveCodes;
+    TextCodes other_codes = gEventLabelOtherCodes;
     s32 otherIndex;
     s32 playerIndex;
     s32 y;

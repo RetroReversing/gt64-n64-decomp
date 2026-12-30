@@ -1,5 +1,5 @@
 extern void *gEventTimer;
-void func_8000ECC4(void);
+void updateEventTimerBackground(void);
 void updateEventTimerTrackOffset(void);
 void wrapEventTimerPos(void);
 
@@ -8,7 +8,7 @@ void wrapEventTimerPos(void);
 
     flags = *((u8 *)gEventTimer + 0x82);
     if (!(flags & 0x80)) {
-        func_8000ECC4();
+        updateEventTimerBackground();
         return;
     }
     if (!(flags & 0x10)) {

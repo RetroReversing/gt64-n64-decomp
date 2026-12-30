@@ -27,7 +27,7 @@ typedef struct {
 extern u8 gEventTimerActiveBank;
 extern u16 eventTextQueueCount[];
 extern TextEntry eventTextQueue[][256];
-extern TextSprite D_8008E180[];
+extern TextSprite gEventTextSprites[];
 extern TextSprite *gEventTextCurrentSprite;
 extern RenderCommand *gfxCursor;
 extern s16 gFadeMode;
@@ -80,7 +80,7 @@ void submitGfxTask(void *, s32, s32, s32, s32);
             TextEntry *entry;
 
             entry = eventTextQueue[bank];
-            sprite = gEventTextCurrentSprite = &D_8008E180[bank];
+            sprite = gEventTextCurrentSprite = &gEventTextSprites[bank];
             sprite->cursor = sprite->displayList;
             spResetRenderState(&gfxCursor);
             clearEventTextFlags(gEventTextCurrentSprite, 1);

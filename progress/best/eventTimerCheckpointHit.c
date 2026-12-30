@@ -35,7 +35,7 @@ extern s16 eventTimerFlags[2];
 
 s16 sfxReleaseVoice(s16);
 void *eventTimerAdd(ReplayCallback, u32, s32);
-void func_800211D0(void);
+void enterEventTimerSettingsMenu(void);
 void eventTimerStartPath(void);
 void startEventTimerPath(void);
 
@@ -59,7 +59,7 @@ s32 eventTimerCheckpointHit(void) {
             sfxReleaseVoice((s16)(gEventTimer->index - 1));
             if (gRaceLapCount == 0x18) {
                 eventTimerFlags[gEventTimer->index - 1] = 0;
-                eventTimerAdd(func_800211D0, 0x1400, 1);
+                eventTimerAdd(enterEventTimerSettingsMenu, 0x1400, 1);
                 object = eventTimerTarget;
                 object->previous = object->update;
                 eventTimerTarget->start = eventTimerStartPath;

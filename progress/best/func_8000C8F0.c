@@ -28,7 +28,7 @@ typedef struct {
     Glyph *glyphs;
 } TextSprite;
 
-extern const Font D_8008DFF0[];
+extern const Font gFontTable[];
 extern TextSprite *gEventTextCurrentSprite;
 unsigned int strlen(const char *);
 
@@ -41,7 +41,7 @@ void func_8000C8F0(const char *text, s32 fontIndex, s16 textureIndex) {
     const Font *font;
 
     do { if (remaining > 0) {
-        const Font *font = &D_8008DFF0[fontIndex];
+        const Font *font = &gFontTable[fontIndex];
         const Glyph *glyphs = font->glyphs;
         const u8 *cursor = (const u8 *)text;
         Glyph *out = initial;
@@ -67,7 +67,7 @@ void func_8000C8F0(const char *text, s32 fontIndex, s16 textureIndex) {
     }
 
     gEventTextCurrentSprite->width = width;
-    font = &D_8008DFF0[fontIndex];
+    font = &gFontTable[fontIndex];
     gEventTextCurrentSprite->height = font->lineHeight;
     gEventTextCurrentSprite->parameter2C = font->parameter0E;
     gEventTextCurrentSprite->parameter2E = font->parameter10; } while (0);

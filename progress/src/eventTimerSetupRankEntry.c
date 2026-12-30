@@ -3,7 +3,7 @@
 void loadEventTimerLabel(void *);
 void beginScreenFadeChunk(s32, s32);
 s32 guRandom(void);
-extern char D_8008E730[];
+extern char gEventTimerRankLabelLayout[];
 extern void *gEventTimer;
 extern s32 gEventRandomSalt;
 extern s16 gEventType;
@@ -36,7 +36,7 @@ extern s32 func_80011658;
         } while (j < 0);
         D_800E8877[filledCount] = rankValue;
         beginScreenFadeChunk(0x10, rankValue);
-        loadEventTimerLabel(D_8008E730);
+        loadEventTimerLabel(gEventTimerRankLabelLayout);
         F(gEventTimer, s16 *, 0x76) = 0;
         F(gEventTimer, u8 *, 0x118) |= 0x80;
         F(gEventTimer, void (**)(void), 0) = beginEventRoundLabel;
@@ -45,7 +45,7 @@ extern s32 func_80011658;
     if ((gEventType == 1) && (gEventSubtype == 3)) {
         rankValue = D_800E8877[gRankCount] + 8;
         beginScreenFadeChunk(0x10, rankValue);
-        loadEventTimerLabel(D_8008E730);
+        loadEventTimerLabel(gEventTimerRankLabelLayout);
         F(gEventTimer, s16 *, 0x76) = 0;
         F(gEventTimer, u8 *, 0x118) |= 0x80;
         F(gEventTimer, void (**)(void), 0) = beginEventRoundLabel;

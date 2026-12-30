@@ -31,7 +31,7 @@ extern void *gEventTimer;
 extern M2C_UNK gSplitHistory;
 extern M2C_UNK gTimerPathEntries;
 void armEventTimer(void);
-extern M2C_UNK func_800229D4;
+extern M2C_UNK showEventSplitDelta;
 
 void func_8001D544(void) {
     s32 temp_v0;
@@ -54,7 +54,7 @@ void func_8001D544(void) {
             M2C_FIELD(((temp_v0 * 4) + (s8 *)&gSplitHistory), s32 *, 0) = temp_t1_2;
             M2C_FIELD(((temp_v0 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
             M2C_FIELD(gEventTimer, s16 *, 0x156) = temp_v0;
-            eventTimerAdd(&func_800229D4, 0x1801, 1);
+            eventTimerAdd(&showEventSplitDelta, 0x1801, 1);
         }
     }
  else {
@@ -72,7 +72,7 @@ void func_8001D544(void) {
                 M2C_FIELD(((temp_v0 * 4) + (s8 *)&gSplitHistory), s32 *, 0) = temp_t1_2;
                 M2C_FIELD(((temp_v0 * 4) + (s8 *)&gSplitHistory), s32 *, 0x120) = (s32) ((s32) M2C_FIELD(gEventTimer, s32 *, 0x134) / 10);
                 M2C_FIELD(gEventTimer, s16 *, 0x156) = temp_v0;
-                eventTimerAdd(&func_800229D4, 0x1801, 1);
+                eventTimerAdd(&showEventSplitDelta, 0x1801, 1);
             }
         }
     }

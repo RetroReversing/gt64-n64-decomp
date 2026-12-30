@@ -9,10 +9,10 @@ typedef struct Ent {
 
 extern u8 *gEventTimer;
 extern u8 gEventPaletteSet[];
-extern char D_8008EE00[];
-extern char D_8008EE08[];
-extern char D_8008EE10[];
-extern char D_8008EE18[];
+extern char gEventTransitionSeqA[];
+extern char gEventTransitionSeqB[];
+extern char gEventTransitionSeqC[];
+extern char gEventTransitionSeqD[];
 extern void eventTimerTransitionUpdate(void);
 extern void tickEventTimerCallback(void);
 
@@ -31,19 +31,19 @@ void func_80011D94(void) {
     switch (t) {
     case 0:
         if (p[1] == 4) {
-            e->ptr = D_8008EE00;
+            e->ptr = gEventTransitionSeqA;
             *(void (**)(void))gEventTimer = eventTimerTransitionUpdate;
         }
         break;
     case 4:
         if (p[1] == 0) {
-            e->ptr = D_8008EE08;
+            e->ptr = gEventTransitionSeqB;
             *(void (**)(void))gEventTimer = eventTimerTransitionUpdate;
         }
         if (p[1] == 7) {
             e->val = 0x186A0;
             e->dir = 1;
-            e->ptr = D_8008EE10;
+            e->ptr = gEventTransitionSeqC;
             *(void (**)(void))gEventTimer = eventTimerTransitionUpdate;
         }
         break;
@@ -51,7 +51,7 @@ void func_80011D94(void) {
         if (p[1] == 4) {
             e->val = 0x186A0;
             e->dir = -1;
-            e->ptr = D_8008EE18;
+            e->ptr = gEventTransitionSeqD;
             *(void (**)(void))gEventTimer = eventTimerTransitionUpdate;
         }
         break;

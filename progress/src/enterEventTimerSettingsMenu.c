@@ -50,7 +50,7 @@ extern ControlRow eventTimerRecords[2];
 
 void tickEventTimerSettingsMenu(void);
 
-void func_800211D0(void) {
+void enterEventTimerSettingsMenu(void) {
     ControlRecord *record;
     s32 index;
 

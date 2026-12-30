@@ -30,7 +30,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 extern Gfx *gGfxDlPtr;
 
 extern char D_00067828[];
-extern int D_8006697C;
+extern int gEventTimerGfxPending;
 /* Emits the event timer's display list setup: a segment base and a shared list, plus a one-time list when the pending flag is set, then the timer's own list. */ void emitEventTimerGfxSetup(void) {
     int *__base_D_8006697C;
     u8 *temp_v1;
@@ -40,7 +40,7 @@ extern int D_8006697C;
     gRawWords(gGfxDlPtr++, 0xBC000006, 0);
     gRawWords(gGfxDlPtr++, 0x06000000, &D_67938);
 
-__base_D_8006697C = &D_8006697C;
+__base_D_8006697C = &gEventTimerGfxPending;
     if ((*__base_D_8006697C) != 0) {
  Gfx *_g = gGfxDlPtr++;
 _g->words.w1 = (unsigned int) (&D_00067828);

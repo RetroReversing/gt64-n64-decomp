@@ -23,7 +23,7 @@ typedef struct SpriteState {
 } SpriteState;
 
 extern SpriteState *gEventTimer;
-extern AnimationFrame **D_8008E650[];
+extern AnimationFrame **gEventTimerFrameTable[];
 
 void updateEventTimerMatrix(void);
 void eventTimerSetTrackEntry(AnimationFrame *, u8);
@@ -36,7 +36,7 @@ void eventTimerUpdateSprite(u8 animate) {
     sprite = gEventTimer;
     flags = sprite->flags;
     if (flags & 0x80) {
-        sprite->frames = D_8008E650[sprite->group][sprite->sequence];
+        sprite->frames = gEventTimerFrameTable[sprite->group][sprite->sequence];
         gEventTimer->frame_index = 0;
         sprite = gEventTimer;
         sprite->flags &= 0xFF3F;

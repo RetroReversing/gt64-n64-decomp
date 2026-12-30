@@ -7,7 +7,7 @@ typedef s32 M2C_UNK;
 #endif
 
 void func_80026DEC(void **, s32);
-void func_80027DE0(void *);
+void updateCarPathProgress(void *);
 extern f32 D_800AB1C8;
 extern void *gEventTimer;
 extern u8 gEventPathPlayerBits[];
@@ -20,7 +20,7 @@ s32 steerEventTimerCarToWaypoint(void *);
     s32 playerIdx;
 
     playerIdx = M2C_FIELD(gEventTimer, u16 *, 0x22) - 1;
-    func_80027DE0(entry);
+    updateCarPathProgress(entry);
     func_80026DEC(entry, M2C_FIELD(entry, u16 *, 0xC));
     advanced = steerEventTimerCarToWaypoint(entry);
     if (advanced > 0) {

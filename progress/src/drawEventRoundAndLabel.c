@@ -17,8 +17,8 @@ typedef struct LabelOwner {
     char label[128];
 } LabelOwner;
 
-extern const LongLabelMap D_8008E744;
-extern const ShortLabelMap D_8008E74C;
+extern const LongLabelMap sEventLongLabelMap;
+extern const ShortLabelMap gEventShortLabelMap;
 extern const LocalizedText gEventTimerLabels[][3];
 extern LabelOwner *gEventTimer;
 extern u16 gEventSubtype;
@@ -40,7 +40,7 @@ void drawEventRoundAndLabel(void) {
     ShortLabelMap shortMap;
 
     if (gEventSubtype == 3) {
-        longMap = D_8008E744;
+        longMap = sEventLongLabelMap;
 
         switch (gTextLanguage) {
         case 0:
@@ -63,7 +63,7 @@ void drawEventRoundAndLabel(void) {
             19, 0
         );
     } else {
-        shortMap = D_8008E74C;
+        shortMap = gEventShortLabelMap;
         rowIndex = gEventVariant;
 
         queueTextDraw(gEventTimerLabels[35][gTextLanguage].text, gEventTimerLabels[35][gTextLanguage].x, gEventTimerLabels[35][gTextLanguage].y, 19, 0);

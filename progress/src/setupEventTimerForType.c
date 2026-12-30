@@ -58,8 +58,8 @@ u32 loadTrackSegments();                                /* extern */
 M2C_UNK eventTimerLoadAssetSet(M2C_UNK);                     /* extern */
 M2C_UNK sprintf(u8 *, M2C_UNK *);                   /* extern */
 extern M2C_UNK D_8008E8F0;
-extern M2C_UNK D_8008EBB4;
-extern M2C_UNK D_8008EBEC;
+extern M2C_UNK gEventLaneTargetPairTable;
+extern M2C_UNK gEventLaneTargetPairAltTable;
 extern f64 D_800AAB90;
 typedef struct { s16 a; u8 pad[6]; f64 d; } Entry16;
 typedef struct { s32 a, b, c, d; } Quad;
@@ -144,9 +144,9 @@ extern M2C_UNK updateEventTimers;
     gEventTransitionFlag = 0;
     eventTimerSetPhaseList((gRankLookupResult - 1) >> 1);
     if (eventTimerVariantFlag != 0x1234) {
-        gEventLaneTargetPair = *(M2C_UNK *)((s8 *)&D_8008EBB4 + (gRankLookupResult * 4));
+        gEventLaneTargetPair = *(M2C_UNK *)((s8 *)&gEventLaneTargetPairTable + (gRankLookupResult * 4));
     } else {
-        gEventLaneTargetPair = *(M2C_UNK *)((s8 *)&D_8008EBEC + (gRankLookupResult * 4));
+        gEventLaneTargetPair = *(M2C_UNK *)((s8 *)&gEventLaneTargetPairAltTable + (gRankLookupResult * 4));
     }
     {
         for (slot = 0; slot < 8; slot++) {

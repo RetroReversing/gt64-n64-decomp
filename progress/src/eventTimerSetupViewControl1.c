@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
-extern M2C_UNK D_8008E830;
+extern M2C_UNK gEventTimerViewControlState;
 extern u8 *gEventTimer;
 extern void *eventTimerTarget;
 extern M2C_UNK gEventTimerResultText;
@@ -36,15 +36,15 @@ extern M2C_UNK initEventBackground;
     eventTimerAdd(&initEventBackground, 0x1810, 1);
     M2C_FIELD(gEventTimer, s16 *, 0x22) = 1;
     M2C_FIELD(gEventTimer, f32 *, 0x64) = 0.0f;
-    M2C_FIELD(&D_8008E830, s16 *, 0) = 1;
-    M2C_FIELD(gEventTimer, M2C_UNK **, 0x120) = &D_8008E830;
+    M2C_FIELD(&gEventTimerViewControlState, s16 *, 0) = 1;
+    M2C_FIELD(gEventTimer, M2C_UNK **, 0x120) = &gEventTimerViewControlState;
     M2C_FIELD(gEventTimer, f32 *, 0x128) = 104.0f;
     M2C_FIELD(gEventTimer, f32 *, 0x12C) = 0.0f;
     M2C_FIELD(gEventTimer, f32 *, 0x124) = 0.5f;
     M2C_FIELD(gEventTimer, s16 *, 0x80) = 0x1000;
-    M2C_FIELD(&D_8008E830, s16 *, 0x58) = 5;
-    M2C_FIELD(&D_8008E830, s16 *, 0x5A) = 4;
-    M2C_FIELD(&D_8008E830, s16 *, 0x5C) = 2;
+    M2C_FIELD(&gEventTimerViewControlState, s16 *, 0x58) = 5;
+    M2C_FIELD(&gEventTimerViewControlState, s16 *, 0x5A) = 4;
+    M2C_FIELD(&gEventTimerViewControlState, s16 *, 0x5C) = 2;
     M2C_FIELD(gEventTimer, u16 *, 0x158) = (u16) M2C_FIELD(eventTimerTarget, u16 *, 0x16A);
     M2C_FIELD(gEventTimer, s16 *, 0x150) = -1;
     M2C_FIELD(gEventTimer, s16 *, 0x152) = (s16) (M2C_FIELD(gEventTimer, s16 *, 0x150) + 1);

@@ -19,7 +19,7 @@ void drawEventMenuItems(s32, s32, s32, s32, s32, u16);
 void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
 
-void func_801B57EC(void) {
+void drawEventTimerTargetPanel(void) {
     ShortLabel left;
     ShortLabel right;
     u16 *selection;
