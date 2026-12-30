@@ -28,4 +28,4 @@ The compiler and flags each function is built with today. Matched functions are 
 | IDO 5.3 | `-O1 -mips2 -G 0 -non_shared -Xcpluscomm` | 1: [\_\_osPackEepReadData](../src/main/__osPackEepReadData.c "[[__osPackEepReadData]]") | 1 |
 | IDO 7.1 | `-G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -O1 -mips2 -32 -DNON_MATCHING` | 1: [setRspPcIfHalted](../src/main/setRspPcIfHalted.c "[[setRspPcIfHalted]]") | 1 |
 | IDO 5.3 | `-G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -O1 -mips2 -32 -DNON_MATCHING` | 1: [\_\_osLeoResume](../src/main/__osLeoResume.c "[[__osLeoResume]]") | 1 |
-| IDO 5.3 | `-O2 -mips1 -G 0 -non_shared -Xcpluscomm -woff 649,838,712` | 1: [func\_801A8714](../src/code_801A8714/func_801A8714.c "[[func_801A8714]]") | 1 |
+| IDO 5.3 | `-O2 -mips1 -G 0 -non_shared -Xcpluscomm -woff 649,838,712` | 1: `func_801A8714` | 1 |

@@ -26,8 +26,8 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_gAudioSynth` | 19 | 76 bytes | 0 | 18: [alSynAddPlayer](../src/main/alSynAddPlayer.c "[[alSynAddPlayer]]"), `_allocatePVoice`, `alSynAllocVoice`, `alSynStopVoice`, `alSynSetFXMix`, … |
 | `S_gSfxVoices` | 29 | 122 bytes | 2 | 17: [initAudioSystem](../progress/src/initAudioSystem.c "[[initAudioSystem]]"), `func_80041FA4`, [eventTimerStartMusic](../progress/src/eventTimerStartMusic.c "[[eventTimerStartMusic]]"), [sfxStart](../progress/src/sfxStart.c "[[sfxStart]]"), `func_80042780`, … |
 | `S_func_8002CDDC_ret` | 15 | 56 bytes | 0 | 15: [updateRacePosition](../progress/src/updateRacePosition.c "[[updateRacePosition]]"), `eventTimerCheckpointHit`, `func_8001CFC8`, `func_8001DB58`, [buildTrackHeadings](../progress/src/buildTrackHeadings.c "[[buildTrackHeadings]]"), … |
-| `S_D_800F5FC8` | 22 | 88 bytes | 0 | 15: `func_80008858`, `func_8000907C`, [gfxSetupSceneState](../progress/src/gfxSetupSceneState.c "[[gfxSetupSceneState]]"), [func\_80009174](../src/main/func_80009174.c "[[func_80009174]]"), [clearRenderBuffers](../progress/src/clearRenderBuffers.c "[[clearRenderBuffers]]"), … |
-| `S_eventTimerPhase` | 2 | 2 bytes | 0 | 12: [gameMainLoop](../progress/src/gameMainLoop.c "[[gameMainLoop]]"), `func_80004874`, [func\_80004A2C](../src/main/func_80004A2C.c "[[func_80004A2C]]"), [func\_80004B6C](../src/main/func_80004B6C.c "[[func_80004B6C]]"), `func_80004CA0`, … |
+| `S_D_800F5FC8` | 22 | 88 bytes | 0 | 15: `func_80008858`, `func_8000907C`, [gfxSetupSceneState](../progress/src/gfxSetupSceneState.c "[[gfxSetupSceneState]]"), `func_80009174`, [clearRenderBuffers](../progress/src/clearRenderBuffers.c "[[clearRenderBuffers]]"), … |
+| `S_eventTimerPhase` | 2 | 2 bytes | 0 | 12: [gameMainLoop](../progress/src/gameMainLoop.c "[[gameMainLoop]]"), `func_80004874`, `func_80004A2C`, `func_80004B6C`, `func_80004CA0`, … |
 | `S_gEventTimers` | 2 | 8 bytes | 0 | 11: [rankEventTimers](../progress/src/rankEventTimers.c "[[rankEventTimers]]"), [setupMachineEventTimer](../progress/src/setupMachineEventTimer.c "[[setupMachineEventTimer]]"), [eventTimerInitView](../progress/src/eventTimerInitView.c "[[eventTimerInitView]]"), [initReplayMachine1](../progress/src/initReplayMachine1.c "[[initReplayMachine1]]"), `func_8001F5C8`, … |
 | `S_D_800A9C90` | 12 | 52 bytes | 0 | 11: `func_8004B630`, `osViSetYScale`, `osViSetMode`, `osViBlack`, `osViSetEvent`, … |
 | `S___osDequeueThread_arg1` | 60 | 432 bytes | 0 | 10: `osStartThread`, `osRecvMesg`, `osSendMesg`, `func_80051520`, `__osDequeueThread`, … |
@@ -39,7 +39,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_gRumbleStatus` | 8 | 24 bytes | 1 | 8: [rumbleThread](../progress/src/rumbleThread.c "[[rumbleThread]]"), [setRumbleMotor](../progress/src/setRumbleMotor.c "[[setRumbleMotor]]"), [initRumbleSystem](../progress/src/initRumbleSystem.c "[[initRumbleSystem]]"), [updateRumbleSlot](../progress/src/updateRumbleSlot.c "[[updateRumbleSlot]]"), [bindEventTimerActor](../progress/src/bindEventTimerActor.c "[[bindEventTimerActor]]"), … |
 | `S_D_800DB250` | 7 | 390 bytes | 0 | 8: [initSystemThreads](../progress/src/initSystemThreads.c "[[initSystemThreads]]"), `func_800076A4`, `func_80007860`, [func\_800078F0](../src/main/func_800078F0.c "[[func_800078F0]]"), `func_80007944`, … |
 | `S_alSynAllocVoice_arg1` | 6 | 28 bytes | 0 | 7: `alSynAllocVoice`, `alSynStopVoice`, `alSynSetFXMix`, `alSynStartVoice`, `alSynSetVol`, … |
-| `S_D_8015FD18` | 2 | 4 bytes | 0 | 7: `func_80004874`, [func\_80004F24](../src/main/func_80004F24.c "[[func_80004F24]]"), `func_80012100`, [startEventTimerDisplay](../progress/src/startEventTimerDisplay.c "[[startEventTimerDisplay]]"), [updateEventRaceState](../progress/src/updateEventRaceState.c "[[updateEventRaceState]]"), … |
+| `S_D_8015FD18` | 2 | 4 bytes | 0 | 7: `func_80004874`, `func_80004F24`, `func_80012100`, [startEventTimerDisplay](../progress/src/startEventTimerDisplay.c "[[startEventTimerDisplay]]"), [updateEventRaceState](../progress/src/updateEventRaceState.c "[[updateEventRaceState]]"), … |
 | `S_D_8008E180` | 26 | 68 bytes | 0 | 6: `func_8000C8F0`, `spDraw`, [func\_8004FA40](../src/main/func_8004FA40.c "[[func_8004FA40]]"), [func\_8004FA60](../src/main/func_8004FA60.c "[[func_8004FA60]]"), `func_8004FA80`, … |
 | `S_gEventPlayerRecordId` | 2 | 4 bytes | 0 | 6: [loadStageSegments](../progress/src/loadStageSegments.c "[[loadStageSegments]]"), [initEventRound](../progress/src/initEventRound.c "[[initEventRound]]"), `func_8002CDDC`, [initDemoCarTimer](../progress/src/initDemoCarTimer.c "[[initDemoCarTimer]]"), [initEndDemoCar](../progress/src/initEndDemoCar.c "[[initEndDemoCar]]"), … |
 | `S_D_00067828` | 44 | 258 bytes | 2 | 5: `func_80009698`, [buildCourseDrawNodes](../progress/src/buildCourseDrawNodes.c "[[buildCourseDrawNodes]]"), [gfxEmitViewState](../progress/src/gfxEmitViewState.c "[[gfxEmitViewState]]"), `func_8000AEE8`, [buildCameraOutput](../progress/src/buildCameraOutput.c "[[buildCameraOutput]]") |
@@ -124,7 +124,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_alEnvmixerNew_arg0` | 18 | 76 bytes | 0 | 1: [alEnvmixerNew](../src/main/alEnvmixerNew.c "[[alEnvmixerNew]]") |
 | `S_audioInit_arg0` | 17 | 68 bytes | 0 | 1: [audioInit](../progress/src/audioInit.c "[[audioInit]]") |
 | `S_guLookAtF_arg0` | 16 | 64 bytes | 0 | 1: `guLookAtF` |
-| `S_func_80044D8C_arg0` | 15 | 280 bytes | 0 | 1: [func\_80044D8C](../src/main/func_80044D8C.c "[[func_80044D8C]]") |
+| `S_func_80044D8C_arg0` | 15 | 280 bytes | 0 | 1: `func_80044D8C` |
 | `S_func_80044DF8_arg0` | 15 | 280 bytes | 0 | 1: `func_80044DF8` |
 | `S_updateTargetByKind_arg0` | 13 | 60 bytes | 0 | 1: [updateObjectSegment](../progress/src/updateObjectSegment.c "[[updateObjectSegment]]") |
 | `S_updateObjectBox_arg0` | 13 | 60 bytes | 0 | 1: [updateObjectBox](../progress/src/updateObjectBox.c "[[updateObjectBox]]") |
@@ -161,7 +161,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8001DB58_arg0` | 7 | 364 bytes | 0 | 1: `func_8001DB58` |
 | `S_slewProfiles` | 7 | 28 bytes | 0 | 1: [slewTowardTarget](../progress/src/slewTowardTarget.c "[[slewTowardTarget]]") |
 | `S_audioLoadVoiceEnvelope_arg1` | 7 | 7 bytes | 0 | 1: [audioLoadVoiceEnvelope](../progress/src/audioLoadVoiceEnvelope.c "[[audioLoadVoiceEnvelope]]") |
-| `S_func_80044F44_arg0` | 7 | 204 bytes | 0 | 1: [func\_80044F44](../progress/src/func_80044F44.c "[[func_80044F44]]") |
+| `S_func_80044F44_arg0` | 7 | 204 bytes | 0 | 1: `func_80044F44` |
 | `S_osPiStartDma_arg0` | 7 | 24 bytes | 0 | 1: `osPiStartDma` |
 | `S_alFxNew_arg0` | 7 | 44 bytes | 0 | 1: `alFxNew` |
 | `S__Ldtob_arg0` | 7 | 40 bytes | 0 | 1: `_Ldtob` |
@@ -175,7 +175,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type3191` | 6 | 752 bytes | 0 | 1: [updateEventTimerFollower](../progress/src/updateEventTimerFollower.c "[[updateEventTimerFollower]]") |
 | `S_transformEventTimerPoint_arg1` | 6 | 88 bytes | 0 | 1: [transformEventTimerPoint](../progress/src/transformEventTimerPoint.c "[[transformEventTimerPoint]]") |
 | `S_transformEventTimerPoint_arg0` | 6 | 88 bytes | 0 | 1: [transformEventTimerPoint](../progress/src/transformEventTimerPoint.c "[[transformEventTimerPoint]]") |
-| `S_func_80044F44_arg1` | 6 | 6 bytes | 0 | 1: [func\_80044F44](../progress/src/func_80044F44.c "[[func_80044F44]]") |
+| `S_func_80044F44_arg1` | 6 | 6 bytes | 0 | 1: `func_80044F44` |
 | `S_osCreateMesgQueue_arg0` | 6 | 24 bytes | 0 | 1: [osCreateMesgQueue](../src/main/osCreateMesgQueue.c "[[osCreateMesgQueue]]") |
 | `S_D_801A1370` | 6 | 288 bytes | 0 | 1: `func_80051520` |
 | `S___osRepairPackId_arg1` | 6 | 28 bytes | 0 | 1: `__osRepairPackId` |
@@ -186,7 +186,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S__filterBuffer_arg3` | 6 | 24 bytes | 0 | 1: `_filterBuffer` |
 | `S_D_800667DC` | 5 | 18 bytes | 0 | 1: [randomizeEventPalette](../progress/src/randomizeEventPalette.c "[[randomizeEventPalette]]") |
 | `S_eventRecordChecksum_arg0` | 5 | 20 bytes | 0 | 1: [eventRecordChecksum](../progress/src/eventRecordChecksum.c "[[eventRecordChecksum]]") |
-| `S_func_80006AD0_arg0` | 5 | 32 bytes | 0 | 1: [func\_80006AD0](../src/main/func_80006AD0.c "[[func_80006AD0]]") |
+| `S_func_80006AD0_arg0` | 5 | 32 bytes | 0 | 1: `func_80006AD0` |
 | `S_D_8008F1F8` | 5 | 20 bytes | 0 | 1: `func_80021308` |
 | `S_D_80091900` | 5 | 18 bytes | 0 | 1: `func_80025530` |
 | `S_osRecvMesg_arg0` | 5 | 24 bytes | 0 | 1: `osRecvMesg` |
@@ -246,7 +246,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_8009360C` | 3 | 10 bytes | 0 | 1: `updateSceneGroupCategories` |
 | `S_func_8003F110_arg0` | 3 | 12 bytes | 0 | 1: `func_8003F110` |
 | `S_func_8002C930_ret` | 3 | 12 bytes | 0 | 1: `func_8003F110` |
-| `S_D_8019A250` | 3 | 36 bytes | 0 | 1: [func\_8004464C](../src/main/func_8004464C.c "[[func_8004464C]]") |
+| `S_D_8019A250` | 3 | 36 bytes | 0 | 1: `func_8004464C` |
 | `S_func_80044B74_arg1` | 3 | 3 bytes | 0 | 1: [func\_80044B74](../src/main/func_80044B74.c "[[func_80044B74]]") |
 | `S_func_80044B74_arg0` | 3 | 266 bytes | 0 | 1: [func\_80044B74](../src/main/func_80044B74.c "[[func_80044B74]]") |
 | `S_func_80044BCC_arg1` | 3 | 3 bytes | 0 | 1: [func\_80044BCC](../src/main/func_80044BCC.c "[[func_80044BCC]]") |
