@@ -74,7 +74,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_setActorRenderMode_ret` | 7 | 72 bytes | 0 | 3: [setActorRenderMode](../progress/src/setActorRenderMode.c "[[setActorRenderMode]]"), [applyEventTimerMode](../progress/src/applyEventTimerMode.c "[[applyEventTimerMode]]"), [steerTowardReference](../progress/src/steerTowardReference.c "[[steerTowardReference]]") |
 | `S_gPadSnapshot` | 5 | 16 bytes | 0 | 3: [debugSpriteEditTick](../progress/src/debugSpriteEditTick.c "[[debugSpriteEditTick]]"), `func_80001280`, `func_80033484` |
 | `S_gTrackSlots` | 5 | 18 bytes | 0 | 3: [gfxDrawNodeList](../progress/src/gfxDrawNodeList.c "[[gfxDrawNodeList]]"), [acquireTrackSegment](../progress/src/acquireTrackSegment.c "[[acquireTrackSegment]]"), [releaseTrackSegment](../progress/src/releaseTrackSegment.c "[[releaseTrackSegment]]") |
-| `S_func_80025EF0_arg0` | 34 | 168 bytes | 0 | 3: `func_80025EF0`, [func\_80026DEC](../progress/src/func_80026DEC.c "[[func_80026DEC]]"), `func_800276E4` |
+| `S_func_80025EF0_arg0` | 34 | 168 bytes | 0 | 3: `func_80025EF0`, `func_80026DEC`, `func_800276E4` |
 | `S_func_8005BB70_arg0` | 11 | 40 bytes | 0 | 3: `func_8005BB70`, `_loadOutputBuffer`, `alFxPull` |
 | `S_audioInitSystem_arg1` | 7 | 36 bytes | 0 | 3: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]"), `alSynNew`, `alFxNew` |
 | `S_gAudioDmaState_4` | 5 | 20 bytes | 0 | 3: [audioInitSystem](../progress/src/audioInitSystem.c "[[audioInitSystem]]"), [audioDmaGetBuffer](../progress/src/audioDmaGetBuffer.c "[[audioDmaGetBuffer]]"), [audioDmaReclaimBuffers](../progress/src/audioDmaReclaimBuffers.c "[[audioDmaReclaimBuffers]]") |

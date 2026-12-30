@@ -454,7 +454,7 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801B6AA0` | `0x000DBEA0` | `0x801B6AA0` | 604 bytes | `runtime_overlap_000C7350` | 1: [eventTimerRowUpdate](../progress/src/eventTimerRowUpdate.c "[[eventTimerRowUpdate]]") | 1 |
 | `code_801B6CFC` | `0x000DC0FC` | `0x801B6CFC` | 840 bytes | `runtime_overlap_000C7350` | 2: `func_801B6CFC`, [loadEventRecordData](../progress/src/loadEventRecordData.c "[[loadEventRecordData]]") | 0 |
 | `code_801B7044` | `0x000DC444` | `0x801B7044` | 172 bytes | `runtime_overlap_000C7350` | 2: `func_801B7044`, [copyEventControllerRow](../progress/src/copyEventControllerRow.c "[[copyEventControllerRow]]") | 2 |
-| `code_801B70F0` | `0x000DC4F0` | `0x801B70F0` | 44 bytes | `runtime_overlap_000C7350` | 1: [func\_801B70F0](../progress/src/func_801B70F0.c "[[func_801B70F0]]") | 0 |
+| `code_801B70F0` | `0x000DC4F0` | `0x801B70F0` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801B70F0` | 0 |
 | `code_801B7120` | `0x000DC520` | `0x801B7120` | 40 bytes | `runtime_overlap_000C7350` | 1: [eventTimerDrawFrame](../progress/src/eventTimerDrawFrame.c "[[eventTimerDrawFrame]]") | 1 |
 | `code_801B7244` | `0x000DC644` | `0x801B7244` | 68 bytes | `runtime_overlap_000C7350` | 1: `func_801B7244` | 1 |
 | `code_801B7288` | `0x000DC688` | `0x801B7288` | 1,232 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerText](../progress/src/drawEventTimerText.c "[[drawEventTimerText]]") | 1 |
