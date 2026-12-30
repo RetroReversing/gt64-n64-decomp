@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798640362.148358,
- "revision": 3812,
+ "saved_at": 1798650886.532268,
+ "revision": 3816,
  "title": "GT64",
  "platform": "n64",
  "game": {
@@ -13368,6 +13368,21 @@
    "timeout": 20,
    "function": "segmentsIntersectXZ",
    "vram": 2147722968
+  },
+  "901868:2149281516": {
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips1",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "function": "loadEventRecordData",
+   "vram": 2149281516
   }
  },
  "instructions": "",
@@ -13945,7 +13960,8 @@
   "local_source_395136993184": "common_local_source_395136993184.h",
   "local_source_395136993186": "common_local_source_395136993186.h",
   "local_source_395136993187": "common_local_source_395136993187.h",
-  "main": "common_main.h"
+  "main": "common_main.h",
+  "code_801B6CFC": "common_code_801B6CFC.h"
  },
  "functions": {
   "main": {
@@ -22630,8 +22646,8 @@
   },
   "loadEventRecordData": {
    "vram": 2149281516,
-   "best_score": 45,
-   "best_by": "manual-e37a2b09b1334484"
+   "matched_by": "manual-eff296fa6d864c5b",
+   "readable": false
   },
   "copyEventTimerControllerRow": {
    "vram": 2149281860,
@@ -43811,6 +43827,48 @@
    "kind": "func"
   },
   {
+   "name": "gRspUcodeData",
+   "address": 2147863200,
+   "size": 352,
+   "kind": "data"
+  },
+  {
+   "name": "gMainLoopFrameCount",
+   "address": 2147902704,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerRequestTag",
+   "address": 2147902720,
+   "size": 16,
+   "kind": "data"
+  },
+  {
+   "name": "gEventRequestIdBytes",
+   "address": 2147902736,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gEventRomRangeTable",
+   "address": 2147902740,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "gEventRomRangeTableB",
+   "address": 2147902804,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "gEventRomRangeTableC",
+   "address": 2147902868,
+   "size": 32,
+   "kind": "data"
+  },
+  {
    "name": "gEventRomRanges",
    "address": 2147902900,
    "size": 32,
@@ -43823,9 +43881,75 @@
    "kind": "data"
   },
   {
+   "name": "gEventSegBundleKind",
+   "address": 2147902980,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gBootSegmentRomRanges",
+   "address": 2147903020,
+   "size": 112,
+   "kind": "data"
+  },
+  {
+   "name": "dmaSegmentRomRanges",
+   "address": 2147903132,
+   "size": 120,
+   "kind": "data"
+  },
+  {
+   "name": "gEventSegmentRomTable",
+   "address": 2147903252,
+   "size": 112,
+   "kind": "data"
+  },
+  {
+   "name": "gEventSegLoadAddrs",
+   "address": 2147903364,
+   "size": 28,
+   "kind": "data"
+  },
+  {
    "name": "gRankLookupTable",
    "address": 2147903440,
    "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gEventPalettePairTable",
+   "address": 2147903452,
+   "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gEventPalPickIdx32",
+   "address": 2147903472,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "gEventPalettePresets",
+   "address": 2147903504,
+   "size": 68,
+   "kind": "data"
+  },
+  {
+   "name": "gEventPaletteWeightedIdx",
+   "address": 2147903572,
+   "size": 64,
+   "kind": "data"
+  },
+  {
+   "name": "gEventRecordIdByRank",
+   "address": 2147903636,
+   "size": 44,
+   "kind": "data"
+  },
+  {
+   "name": "gEepromHeaderString",
+   "address": 2147903680,
+   "size": 20,
    "kind": "data"
   },
   {
@@ -43835,8 +43959,26 @@
    "kind": "data"
   },
   {
+   "name": "gEepromHeaderStringRevOn",
+   "address": 2147903708,
+   "size": 20,
+   "kind": "data"
+  },
+  {
    "name": "eventTimerTextLabel",
    "address": 2147903728,
+   "size": 32,
+   "kind": "data"
+  },
+  {
+   "name": "sCurGfxTask",
+   "address": 2147903760,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gLightBankIndex",
+   "address": 2147903836,
    "size": 32,
    "kind": "data"
   },
@@ -43877,9 +44019,33 @@
    "kind": "data"
   },
   {
+   "name": "gEventTimerRefDistance",
+   "address": 2148067366,
+   "size": 2,
+   "kind": "data"
+  },
+  {
+   "name": "eventTimerDefaultMode",
+   "address": 2148067372,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerDefaults",
+   "address": 2148068024,
+   "size": 96,
+   "kind": "data"
+  },
+  {
    "name": "gEventTimerParams",
    "address": 2148068160,
    "size": 96,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerShapeIndex",
+   "address": 2148068368,
+   "size": 40,
    "kind": "data"
   },
   {
@@ -43943,9 +44109,21 @@
    "kind": "data"
   },
   {
+   "name": "eventBackgroundImageTable",
+   "address": 2148071264,
+   "size": 16,
+   "kind": "data"
+  },
+  {
    "name": "gTrackBaseDistances",
    "address": 2148080064,
    "size": 20,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTypeHorizontalScale",
+   "address": 2148080084,
+   "size": 60,
    "kind": "data"
   },
   {
@@ -44033,6 +44211,12 @@
    "kind": "data"
   },
   {
+   "name": "gMotionSpeedRanges",
+   "address": 2148086104,
+   "size": 48,
+   "kind": "data"
+  },
+  {
    "name": "steerScaleTable",
    "address": 2148086984,
    "size": 64,
@@ -44042,6 +44226,12 @@
    "name": "carScaleTable",
    "address": 2148087048,
    "size": 8,
+   "kind": "data"
+  },
+  {
+   "name": "gEventTimerConfigRows",
+   "address": 2148087392,
+   "size": 288,
    "kind": "data"
   },
   {
@@ -44177,6 +44367,12 @@
    "kind": "data"
   },
   {
+   "name": "osPiCmdQueuePtr",
+   "address": 2148172216,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gPiHandleList",
    "address": 2148172236,
    "size": 4,
@@ -44192,6 +44388,12 @@
    "name": "viVStartOffset",
    "address": 2148172300,
    "size": 164,
+   "kind": "data"
+  },
+  {
+   "name": "gSpriteRenderFlags",
+   "address": 2148176804,
+   "size": 12,
    "kind": "data"
   },
   {
@@ -44237,6 +44439,12 @@
    "kind": "data"
   },
   {
+   "name": "pfsLockInitFlag",
+   "address": 2148179072,
+   "size": 16,
+   "kind": "data"
+  },
+  {
    "name": "viNextContext",
    "address": 2148179184,
    "size": 4,
@@ -44246,6 +44454,12 @@
    "name": "viCurrContext",
    "address": 2148179188,
    "size": 12,
+   "kind": "data"
+  },
+  {
+   "name": "gEnvmixerFxMixGainTable",
+   "address": 2148179600,
+   "size": 254,
    "kind": "data"
   },
   {
@@ -44459,6 +44673,12 @@
    "kind": "data"
   },
   {
+   "name": "trigNanResult",
+   "address": 2148194464,
+   "size": 16,
+   "kind": "data"
+  },
+  {
    "name": "bootThread",
    "address": 2148298016,
    "size": 432,
@@ -44468,6 +44688,12 @@
    "name": "bootThreadStack",
    "address": 2148315696,
    "size": 8192,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventFrameCounter",
+   "address": 2148381248,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -44501,14 +44727,50 @@
    "kind": "bss"
   },
   {
+   "name": "gSystemMesgQueue",
+   "address": 2148381268,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
+   "name": "gSpTaskMesgQueue",
+   "address": 2148381324,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
+   "name": "gDpTaskMesgQueue",
+   "address": 2148381380,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
    "name": "gFramebufferMesgQueue",
    "address": 2148381436,
    "size": 24,
    "kind": "bss"
   },
   {
+   "name": "gAudioTaskMsgQueue",
+   "address": 2148381492,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
+   "name": "gGfxTaskMesgQueue",
+   "address": 2148381548,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
    "name": "gEventTimerPan",
    "address": 2148381656,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gDebugViewMode",
+   "address": 2148381720,
    "size": 8,
    "kind": "bss"
   },
@@ -44543,6 +44805,24 @@
    "kind": "bss"
   },
   {
+   "name": "gEventTimerPoolCursor",
+   "address": 2148435928,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventTimerFreeTop",
+   "address": 2148435932,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventTimerCount",
+   "address": 2148435936,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "gEventTimerStateFlags",
    "address": 2148435938,
    "size": 2,
@@ -44564,6 +44844,12 @@
    "name": "gEventTimerRangeHigh",
    "address": 2148435952,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventTimerIdleObject",
+   "address": 2148435984,
+   "size": 32,
    "kind": "bss"
   },
   {
@@ -44593,6 +44879,12 @@
   {
    "name": "eventTimerActive",
    "address": 2148436023,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "eventTimerSlotMask",
+   "address": 2148436024,
    "size": 1,
    "kind": "bss"
   },
@@ -44675,6 +44967,12 @@
    "kind": "bss"
   },
   {
+   "name": "gEventRecordId",
+   "address": 2148436076,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "eventTimerVariantFlag",
    "address": 2148436078,
    "size": 2,
@@ -44684,6 +44982,18 @@
    "name": "gEepromRevOn",
    "address": 2148436080,
    "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "eventTimerRouteIndex",
+   "address": 2148436082,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventRoundRankIndex",
+   "address": 2148436084,
+   "size": 3,
    "kind": "bss"
   },
   {
@@ -44789,6 +45099,12 @@
    "kind": "bss"
   },
   {
+   "name": "gEventTimerStepAccum",
+   "address": 2148471580,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "eventTimerMsgQueue",
    "address": 2148471600,
    "size": 24,
@@ -44810,6 +45126,12 @@
    "name": "gPadPortMap",
    "address": 2148471704,
    "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gRawPadData",
+   "address": 2148471712,
+   "size": 24,
    "kind": "bss"
   },
   {
@@ -44879,6 +45201,12 @@
    "kind": "bss"
   },
   {
+   "name": "gDebugPadButtons",
+   "address": 2148471836,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gPadInput",
    "address": 2148471840,
    "size": 24,
@@ -44921,9 +45249,21 @@
    "kind": "bss"
   },
   {
+   "name": "gFrameReplyMesgQueue",
+   "address": 2148489176,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
    "name": "gGfxTasks",
    "address": 2148489264,
    "size": 960,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventTextGfxTasks",
+   "address": 2148490344,
+   "size": 240,
    "kind": "bss"
   },
   {
@@ -44957,6 +45297,18 @@
    "kind": "bss"
   },
   {
+   "name": "gSegmentRamAddrs",
+   "address": 2148597840,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gLevelSegmentDmaAddrs",
+   "address": 2148597904,
+   "size": 64,
+   "kind": "bss"
+  },
+  {
    "name": "cameraPool",
    "address": 2148597968,
    "size": 1848,
@@ -44969,6 +45321,12 @@
    "kind": "bss"
   },
   {
+   "name": "gEventTimerSavedCameraCursors",
+   "address": 2148600088,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
    "name": "cameraPoolCursors",
    "address": 2148600096,
    "size": 8,
@@ -44978,6 +45336,12 @@
    "name": "eventTimerBanks",
    "address": 2148600104,
    "size": 15376,
+   "kind": "bss"
+  },
+  {
+   "name": "gDrawNodeRootMtx",
+   "address": 2148615488,
+   "size": 64,
    "kind": "bss"
   },
   {
@@ -44999,6 +45363,18 @@
    "kind": "bss"
   },
   {
+   "name": "gSpriteCmdRing",
+   "address": 2148615568,
+   "size": 24528,
+   "kind": "bss"
+  },
+  {
+   "name": "gSpriteCmdWritePtr",
+   "address": 2148640144,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "eventTimerBankIndex",
    "address": 2148640148,
    "size": 1,
@@ -45007,6 +45383,12 @@
   {
    "name": "gEventTimerActiveBank",
    "address": 2148640149,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "gDrawFrameBufferIndex",
+   "address": 2148640150,
    "size": 1,
    "kind": "bss"
   },
@@ -45047,6 +45429,24 @@
    "kind": "bss"
   },
   {
+   "name": "gPrebakedMtxBase",
+   "address": 2148640300,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gPrebakedMtxMode",
+   "address": 2148640304,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gDrawListHeadNode",
+   "address": 2148640312,
+   "size": 16,
+   "kind": "bss"
+  },
+  {
    "name": "gDrawList",
    "address": 2148640328,
    "size": 5104,
@@ -45059,9 +45459,27 @@
    "kind": "bss"
   },
   {
+   "name": "gActorMtxScratch",
+   "address": 2148657728,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gMtxWriteCursor",
+   "address": 2148708168,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
    "name": "gDrawEntryPool",
    "address": 2148708176,
    "size": 8192,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventTextCurrentSprite",
+   "address": 2148791840,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -45110,6 +45528,12 @@
    "name": "gGridGeomB",
    "address": 2148923584,
    "size": 24,
+   "kind": "bss"
+  },
+  {
+   "name": "gFadeCounterPtr",
+   "address": 2148924424,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -45323,6 +45747,24 @@
    "kind": "bss"
   },
   {
+   "name": "gRecentRunSlot0",
+   "address": 2148924744,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "eventRecordSlotSecond",
+   "address": 2148924746,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventRecentRecordOldest",
+   "address": 2148924748,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "eventTimerFlags",
    "address": 2148924752,
    "size": 4,
@@ -45337,6 +45779,12 @@
   {
    "name": "gEventTimerSharedTrack",
    "address": 2148924760,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventCameraState",
+   "address": 2148924764,
    "size": 4,
    "kind": "bss"
   },
@@ -45359,9 +45807,21 @@
    "kind": "bss"
   },
   {
+   "name": "gEventPaletteSet",
+   "address": 2148924776,
+   "size": 3,
+   "kind": "bss"
+  },
+  {
    "name": "gEventPhaseList",
    "address": 2148924780,
    "size": 6,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventSplitLabelEnabled",
+   "address": 2148924786,
+   "size": 2,
    "kind": "bss"
   },
   {
@@ -45395,15 +45855,33 @@
    "kind": "bss"
   },
   {
+   "name": "gEventMachineSettings",
+   "address": 2148924846,
+   "size": 22,
+   "kind": "bss"
+  },
+  {
    "name": "eventTimerRecords",
    "address": 2148924872,
    "size": 18,
    "kind": "bss"
   },
   {
+   "name": "gEventTimerSettings",
+   "address": 2148924894,
+   "size": 26,
+   "kind": "bss"
+  },
+  {
    "name": "gEventTimerResultText",
    "address": 2148924920,
    "size": 128,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventTimerLapResultBuf",
+   "address": 2148925048,
+   "size": 896,
    "kind": "bss"
   },
   {
@@ -45425,8 +45903,20 @@
    "kind": "bss"
   },
   {
+   "name": "gLastCheckpointSplit",
+   "address": 2148926528,
+   "size": 12,
+   "kind": "bss"
+  },
+  {
    "name": "gEventTimerTexts",
    "address": 2148926544,
+   "size": 512,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventLapLabels",
+   "address": 2148927056,
    "size": 512,
    "kind": "bss"
   },
@@ -45437,9 +45927,27 @@
    "kind": "bss"
   },
   {
+   "name": "eventTimerSavedHudFlags",
+   "address": 2148927569,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
    "name": "repControlState",
    "address": 2148927570,
    "size": 6,
+   "kind": "bss"
+  },
+  {
+   "name": "gRacerProgress",
+   "address": 2148927576,
+   "size": 128,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventRacerCount",
+   "address": 2148927704,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -45485,6 +45993,12 @@
    "kind": "bss"
   },
   {
+   "name": "gEventTimerRanking",
+   "address": 2148927760,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "gLapModeForward",
    "address": 2148927762,
    "size": 2,
@@ -45494,6 +46008,24 @@
    "name": "gLapModeReverse",
    "address": 2148927764,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventLaneTargetPair",
+   "address": 2148927768,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventTimerSlotTags",
+   "address": 2148927776,
+   "size": 16,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventCameraFocusX",
+   "address": 2148927792,
+   "size": 8,
    "kind": "bss"
   },
   {
@@ -45533,6 +46065,18 @@
    "kind": "bss"
   },
   {
+   "name": "gTrackSegmentSlots",
+   "address": 2148933480,
+   "size": 768,
+   "kind": "bss"
+  },
+  {
+   "name": "gTrackHeadingTable",
+   "address": 2148934248,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gTrackHeadingDeg",
    "address": 2148934252,
    "size": 1020,
@@ -45551,9 +46095,21 @@
    "kind": "bss"
   },
   {
+   "name": "gEventPathPlayerBits",
+   "address": 2148935280,
+   "size": 64,
+   "kind": "bss"
+  },
+  {
    "name": "gEventPathPlayerMask",
    "address": 2148935344,
    "size": 32,
+   "kind": "bss"
+  },
+  {
+   "name": "eventTimerActorActive",
+   "address": 2148935408,
+   "size": 2,
    "kind": "bss"
   },
   {
@@ -45565,6 +46121,24 @@
   {
    "name": "gEventTimerRaceSpeed",
    "address": 2148935412,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventCarMotionThreshold",
+   "address": 2148935416,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventCarMotionLimit",
+   "address": 2148935420,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventTrackScaleBase",
+   "address": 2148935424,
    "size": 4,
    "kind": "bss"
   },
@@ -45749,6 +46323,24 @@
    "kind": "bss"
   },
   {
+   "name": "gWheelHeadingDeg",
+   "address": 2148946800,
+   "size": 8,
+   "kind": "bss"
+  },
+  {
+   "name": "gCarOffsetRadius",
+   "address": 2148946808,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gCarProbeRadius",
+   "address": 2148946816,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gCameraBaseRadius",
    "address": 2148946824,
    "size": 8,
@@ -45776,6 +46368,12 @@
    "name": "gEventTimerUseChildIndex",
    "address": 2148946880,
    "size": 16,
+   "kind": "bss"
+  },
+  {
+   "name": "gAudioMesgQueue",
+   "address": 2148955520,
+   "size": 24,
    "kind": "bss"
   },
   {
@@ -45811,6 +46409,36 @@
   {
    "name": "eventTimerSfxPending",
    "address": 2149163146,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventRoundBestScore",
+   "address": 2149163148,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventArmedPlayerMask",
+   "address": 2149163149,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventPlayerResultMask",
+   "address": 2149163150,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventResultMeterTarget",
+   "address": 2149163152,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gEventResultMeter",
+   "address": 2149163154,
    "size": 2,
    "kind": "bss"
   },
@@ -45941,6 +46569,12 @@
    "kind": "bss"
   },
   {
+   "name": "gAudioSampleBankPtr",
+   "address": 2149172904,
+   "size": 4,
+   "kind": "bss"
+  },
+  {
    "name": "gAudioKeyRanks",
    "address": 2149172908,
    "size": 4,
@@ -45968,6 +46602,12 @@
    "name": "gVolumeScaleB",
    "address": 2149172922,
    "size": 2,
+   "kind": "bss"
+  },
+  {
+   "name": "gNextAudioId",
+   "address": 2149172924,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -46013,6 +46653,18 @@
    "kind": "bss"
   },
   {
+   "name": "gAudioPollMesgQueue",
+   "address": 2149173408,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
+   "name": "gAudioDmaMesgQueue",
+   "address": 2149173464,
+   "size": 24,
+   "kind": "bss"
+  },
+  {
    "name": "gAudioSynth",
    "address": 2149173520,
    "size": 8272,
@@ -46022,6 +46674,12 @@
    "name": "gAudioDmaState",
    "address": 2149181792,
    "size": 12,
+   "kind": "bss"
+  },
+  {
+   "name": "gAudioMinFrameSamples",
+   "address": 2149181804,
+   "size": 4,
    "kind": "bss"
   },
   {
@@ -46070,6 +46728,24 @@
    "name": "gAudioChannels",
    "address": 2149181868,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gRumbleStopCmdBlocks",
+   "address": 2149186448,
+   "size": 256,
+   "kind": "bss"
+  },
+  {
+   "name": "gMotorStartCmdBuf",
+   "address": 2149186704,
+   "size": 256,
+   "kind": "bss"
+  },
+  {
+   "name": "__osEventStateTable",
+   "address": 2149191664,
+   "size": 128,
    "kind": "bss"
   },
   {
@@ -46145,6 +46821,12 @@
    "kind": "bss"
   },
   {
+   "name": "gCartRomHandlePtr",
+   "address": 2149192292,
+   "size": 12,
+   "kind": "bss"
+  },
+  {
    "name": "__osPiAccessBuf",
    "address": 2149192304,
    "size": 8,
@@ -46166,6 +46848,12 @@
    "name": "__osBaseCounter",
    "address": 2149192376,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "gPfsLockQueue",
+   "address": 2149192408,
+   "size": 24,
    "kind": "bss"
   },
   {

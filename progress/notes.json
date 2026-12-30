@@ -42556,15 +42556,6 @@
   "score_after": 120
  },
  {
-  "function": "loadEventRecordData",
-  "text": "HUGE drop 12935 -> 845 (-12,090 pts, 93.4% match, pure clean M2C-free C)! Only 1 extra insn (lui $v0, %hi(D_8015FD84+4) vs addiu $a1, $a3, 8 in loop 2) + regalloc/5 operand/2 reorder.",
-  "by": "manual-0345a2083bb947fc",
-  "created_at": 1798571293.975538,
-  "score_before": 12935,
-  "score_after": 845,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
- },
- {
   "function": "func_801B3290",
   "text": "77/77 target instructions match v2_void_twin.c identically (1945 -> 600, adapted from matched twin func_801B4928). Only diff is 3 leading instructions emitted by IDO (lui $a3, %hi(gEventTimer); addiu $a3, $a3, %lo(gEventTimer); lw $a0, ($a3)) \u2014 segment code_801B3290 starts at 0x801B3290, 12 bytes after 0x801B3284 (or predecessor leaves gEventTimer in $a0/$a3). Do NOT add bogus parameters to eliminate those 3 insns.",
   "by": "manual-d7f7392d3ff94332",
@@ -44665,15 +44656,6 @@
   "score_after": 3359
  },
  {
-  "function": "loadEventRecordData",
-  "text": "Clean zero-scaffolding drop 380 -> 60 (74/86 insns byte-identical, 0 opcode/operand/stack/reordered/missing/extra diffs \u2014 ALL of Loops 3, 4, 5, 6, 7 plus entry move $a2,$a1 and Loop 2 lui $t6,0x8016 are 100% exact). Decisive wins: (1) Loop 1 for (p = gEventSlotIds; p < gEventSlotIds + 8; p++) with per-loop u8 v1 = *src++ (puts end in $a1 and moves move $a2,$a1 to row 0); (2) Loop 2 explicit goto backedge with u8 v2 = *src++ (puts lui $t6,0x8016 in $t6, snapping all downstream $t7..$t5 temps in Loops 3-7 into exact match); (3) Loop 3 same-line i = 0; j = 0; p = (u8 *)rankHistory; (fixes $v0/$v1/$a1 and addiu $a1,-0x338 scheduling); (4) Loop 5 per-loop u8 v5 = *src++ (100% exact). Only 12 regalloc rows remain: Loop 1 $v0/$v1 swap (p vs v1, 6 rows) and Loop 2 p=$v0/end=$v1/v2=$a1 vs target p=$a3/end=$a1/v2=$v0 (6 rows).",
-  "by": "manual-1729f30ecb90475b",
-  "created_at": 1798589283.902707,
-  "score_before": 380,
-  "score_after": 60,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
- },
- {
   "function": "func_8000AEE8",
   "text": "gt64-he-603: Dropped 16303 -> 4657 (-11,646 pts, 92.7% match, 642 vs 640 insns; rev 710ce5f95b64e6698f64, attempt 395137002258).\nKey fixes landed:\n- Clean M2C-free rewrite using PKT(a, b) macro (matching sibling buildTimerDisplayList).\n- Restored gGfxDlPtr = arg0->dlStart; before func_80009174(); and real 5-arg submitGfxTask(arg0, (s32)arg0->dlStart, 0, 6, 1);.\n- Restored flip |= 0x10; (with flip &= 0xFF;), curY = -curY; (not *= -1), and missing else for baseX.\n- Fixed swapped D_8011A590 cursor vs D_80114590..D_8011A560 pool bounds (SpriteCmd stride 0x30).\n- scaleInv = (u32)((1.0f / scale) * 1024.0f) & 0xFFFF; (s32 scaleInv; u16 regresses to 10500) emits the exact float-to-u32 helper.\n- s0 = 0 >> (4 - spr->fmt); and tileH = 0 >> (4 - spr->fmt); emit the exact srav $zero.\n- D_8011A590->x/y moved inside both branches of if (flags & 0x40), blend = 0xA after if (flags & 8), u8 flags, s32 flip, s16 rowsLeft/colsLeft, while (--rowsLeft > 0), inline info->scissor & info->colorR.\n- Removed f64 scaled, u8 r, and flipX local.\nRemaining: only 5 opcode, 9 missing, 8 extra, 12 stack (-0xf0 vs -0xe8) and 283 regalloc. Main causes: move $s1, $a0 (vs sw $a0, 0xe8($sp)), lui $at, 0x4480 (1024.0f) hoisted, and 1-insn branch diffs on if (flags & 0x80) / if (flags & 8). Zero diffs inside the entire 158-insn sprite-tile field loop!",
   "by": "manual-c753bd83dc404ef5",
@@ -44923,15 +44905,6 @@
   "created_at": 1798592331.500544,
   "score_before": 1040,
   "score_after": 1040
- },
- {
-  "function": "loadEventRecordData",
-  "text": "Saved clean 60 -> 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/missing/extra diffs, ZERO scaffolding). Decisive edits: (1) Loop 1 i = 0; loop1: { u8 v1 = *src++; gEventSlotIds[i] = v1; } i++; if (i < 8) goto loop1; makes ALL of Loop 1 100% byte-identical ($v0=v1, $v1=p1, $a1=end1); (2) Loop 2 s32 n = 4; for (i = 0; i < n; i++) { u8 v2 = *src++; D_8015FD80[i] = v2; } fixes v2 -> $v0 exact. Only 9 pure regalloc rows remain \u2014 a 3-way ($a1,$a2,$a3) rotation between Loop 2 p2 ($a1 vs target $a3), Loop 2 end2 ($a2 vs target $a1), and idx ($a3 vs target $a2). uopt diagnosis (leaf function, first-appearance order): end1 is constant gEventSlotIds+8 so it colors last (#18), n=4 takes $v1 (#5), v2 takes $v0 (#6), p2 takes $a1 (#7), cg1(n)=end2 takes $a2 (#8), pushing idx (#12) to $a3. Need end2 ($a1) and idx ($a2) to color before p2 ($a3) without changing Loop 1s lui/addiu -0x7798.",
-  "by": "manual-e37a2b09b1334484",
-  "created_at": 1798592348.932176,
-  "score_before": 60,
-  "score_after": 45,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
  },
  {
   "function": "drawEventTimerRankTable",
@@ -47106,14 +47079,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:cb6f2d8e3c5ec05056bae2eff67f775327e592f54fe8652bb496161e840f2c67"
  },
  {
-  "function": "loadEventRecordData",
-  "text": "gt64-he-879: Clean check at 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2; no save). Swept 22 variants: e8_n_s16/e12_while_n/e13_dowhile_n/e14_u16_tables/g1_shared_n_func/g4_idx_u32/g5_i_before_n4/g8_n_const_4 (all 45 tie); e7_no_v2 (145); g7_local_k_idx (210); g3_idx_u16 (340); g6_shared_n_8_4_11 (410); e9_n_u16 (505); g2_idx_s16 (640); e1_no_n/e5_goto_n (675); e4_end_before_p (690); e6_goto_p (790); e10_p2_func_scope (845); e2_ptr_for/e3_ptr_end/e11_end_idx_arr (980).",
-  "by": "manual-4a9ebbeaf9574d36",
-  "created_at": 1798603093.860541,
-  "score_before": 45,
-  "score_after": 45
- },
- {
   "function": "resetEventRecordTable",
   "text": "gt64-he-882 clean check at 10 (only first two identical-immediate lui destinations swapped: target lui $v1; lui $v0; addiu $v0; addiu $v1 vs ours lui $v0; lui $v1). Ruled out 12 additional variants: end_not_const, enabled_after_ptrs, end_as_addr_of_4, flag_as_addr_of_0, for_end_gt_flag, sep_inc, flag_init_decl, flag_ptr_first_decl (all 10); for_flag_end_first (30); enabled_u8/enabled_s16 (175); for_flag_ne_end (1680). Confirmed IDO 5.3 scheduler tie (same as twin func_801B3588).",
   "by": "manual-5a0fbcd4343a4355",
@@ -47598,14 +47563,6 @@
   "score_after": 130
  },
  {
-  "function": "loadEventRecordData",
-  "text": "gt64-he-936: Clean check at 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2; no save). Swept 19 fresh variants: h03_row11_struct, h04_idx_u32_param, h07_v2_func_scope, h08_v2_u32, h09_v2_s32, h10_src_idx_l2, h13_unsized_fd80, h14_l2_comma_init, h16_n_func_scope_4_11, h19_decl_j_i (all 45 tie); h01_row_before_l2, h02_row_top, h17_k_idx_top (210); h06_idx_u16_param (340); h05_idx_s16_param (640); h11_l2_goto_with_n, h15_l2_i_first_ptr, h18_l2_dowhile_4 (675); h12_l2_s16p_n4 (990).",
-  "by": "manual-36ce29145efb48c3",
-  "created_at": 1798606164.548887,
-  "score_before": 45,
-  "score_after": 45
- },
- {
   "function": "steerEventTimerCarToWaypoint",
   "text": "MATCHED 0 (447/447 byte-identical, rev 0876c7ab2e0fdf23b1a3, case_id 395136992669)! Decisive clean C fix: dx = pt->x; dz = pt->z; dx -= gEventTimer->x; dz -= gEventTimer->z; ang = atan2Degrees(dx, dz); (put pt->z in $f14/$f15 instead of $f2/$f3).",
   "by": "manual-332ceeb73f424ed4",
@@ -47629,14 +47586,6 @@
   "created_at": 1798606306.948489,
   "score_before": 30,
   "score_after": 30
- },
- {
-  "function": "loadEventRecordData",
-  "text": "gt64-he-940: Tested -Wo,-loopunroll,0 (both -O2 and -O3) with best.c and pure indexed for loops (no save). All strongly regress vs baseline 45: best_o2_lu0/o3_lu0=1905, best_no_n_o2_lu0/o3_lu0=2745, pure_for_o2_lu0/o3_lu0=4955, pure_for_ptr_o2_lu0=4965.",
-  "by": "manual-4295853d4ecd4d0e",
-  "created_at": 1798606354.111363,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "func_801B6CFC",
@@ -48068,14 +48017,6 @@
   "score_after": 45
  },
  {
-  "function": "loadEventRecordData",
-  "text": "gt64-he-1000: Clean check on loadEventRecordData (45, 77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2: TARGET end2=$a1/idx=$a2/p2=$a3 vs YOURS $a2/$a3/$a1). Ruled out 17 fresh variants beyond he-936/he-940/he-879: l2_n_gt_i, l2_preinc, l2_pluseq1, l2_src_cast_u8, l2_fd80_struct, l2_fd80_u16, l2_fd80_2d, l3_rank_addr00, l4_row_ptr_blk, l2_v2_blk_cast_s16 (all 45 tie); l4_ne0 (105); l3_ne0 (140); l2_n_and_v2_decl_order (145); l1_ne0/l2_ne0 (155); l2_i_blk_s32 (350); l2_n_u32 (785).",
-  "by": "manual-64c6d014625f4db6",
-  "created_at": 1798609053.513417,
-  "score_before": 45,
-  "score_after": 45
- },
- {
   "function": "func_8001DB58",
   "text": "gt64-neon-138: Clean check at 275 (732/787 byte-identical, 99.6% match, exact -0x158 frame, 0 stack/opcode/operand/order/extra/missing diffs, 55 pure regalloc rows). Diagnosed exact ugen $t-ring duality via passes.py: best.c (s32 flags = seg->flags -> $v1) matches while/if and case 3 nearly 100% exact but leaves -1-flags in $t5 (shifting case 1/2 by +2); k2_idx_local (s32 idx = -1 - seg->flags -> $v1, 290) matches subu $v1 + sll $t6 + ALL of case 1 and case 2 100% exact, but shifts while/if by -1 ($t5 vs $t6) and case 3 by -2. Ruled out 20 variants: inline_flags (489), k2_idx_local/u32_idx (290), ptr_add/neg_plus1 (489), ext_top (488), flags_top (8454), ext+=idx (440), ext+=flags (285), ~flags (710), -flags-1/while_flip/for_seg/info_local (275 tie), s16_flags (1140), segIdx_local (685/700).",
   "by": "manual-f8a6361640e14d68",
@@ -48343,14 +48284,6 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:1f8b3e9bdb07923acc33f2c6f39669a0e6d6c7985d58d5602d2b13e53c011d07:23af312fc818d571ae76fe3405e51b6efad2aeca8fa57b09386dc4f6b4ed7f7c"
- },
- {
-  "function": "loadEventRecordData",
-  "text": "gt64-he-1045: Full 18-point compiler flag matrix on loadEventRecordData (stays at 45, 77/86 byte-identical). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000), ido-5.3-tables4 -O2/-O3 -mips1, and ido-7.1 -O2/-O3 -mips1 all tie 45; -O2/-O3 -mips2 = 625; -O2 -mips1 -g3 = 1755; -O2 -mips1 -Wo,-loopunroll,0 = 1905; -O2 -mips2 -g3 = 2360; without -non_shared = 5205; -O1 -mips2 = 16875; -O1 -mips1 = 18535.",
-  "by": "manual-e0ea4bf4562c4ad2",
-  "created_at": 1798632746.389993,
-  "score_before": 45,
-  "score_after": 45
  },
  {
   "function": "func_801B57EC",
@@ -48741,5 +48674,72 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:848728b19a4cad3cc14db2e0a4657bd51aa9dfc97dc1e408bdc407c4b3248ace"
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "HUGE drop 12935 -> 845 (-12,090 pts, 93.4% match, pure clean M2C-free C)! Only 1 extra insn (lui $v0, %hi(D_8015FD84+4) vs addiu $a1, $a3, 8 in loop 2) + regalloc/5 operand/2 reorder.",
+  "by": "manual-0345a2083bb947fc",
+  "created_at": 1798571293.975538,
+  "score_before": 12935,
+  "score_after": 845,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "Clean zero-scaffolding drop 380 -> 60 (74/86 insns byte-identical, 0 opcode/operand/stack/reordered/missing/extra diffs \u2014 ALL of Loops 3, 4, 5, 6, 7 plus entry move $a2,$a1 and Loop 2 lui $t6,0x8016 are 100% exact). Decisive wins: (1) Loop 1 for (p = gEventSlotIds; p < gEventSlotIds + 8; p++) with per-loop u8 v1 = *src++ (puts end in $a1 and moves move $a2,$a1 to row 0); (2) Loop 2 explicit goto backedge with u8 v2 = *src++ (puts lui $t6,0x8016 in $t6, snapping all downstream $t7..$t5 temps in Loops 3-7 into exact match); (3) Loop 3 same-line i = 0; j = 0; p = (u8 *)rankHistory; (fixes $v0/$v1/$a1 and addiu $a1,-0x338 scheduling); (4) Loop 5 per-loop u8 v5 = *src++ (100% exact). Only 12 regalloc rows remain: Loop 1 $v0/$v1 swap (p vs v1, 6 rows) and Loop 2 p=$v0/end=$v1/v2=$a1 vs target p=$a3/end=$a1/v2=$v0 (6 rows).",
+  "by": "manual-1729f30ecb90475b",
+  "created_at": 1798589283.902707,
+  "score_before": 380,
+  "score_after": 60,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "Saved clean 60 -> 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/missing/extra diffs, ZERO scaffolding). Decisive edits: (1) Loop 1 i = 0; loop1: { u8 v1 = *src++; gEventSlotIds[i] = v1; } i++; if (i < 8) goto loop1; makes ALL of Loop 1 100% byte-identical ($v0=v1, $v1=p1, $a1=end1); (2) Loop 2 s32 n = 4; for (i = 0; i < n; i++) { u8 v2 = *src++; D_8015FD80[i] = v2; } fixes v2 -> $v0 exact. Only 9 pure regalloc rows remain \u2014 a 3-way ($a1,$a2,$a3) rotation between Loop 2 p2 ($a1 vs target $a3), Loop 2 end2 ($a2 vs target $a1), and idx ($a3 vs target $a2). uopt diagnosis (leaf function, first-appearance order): end1 is constant gEventSlotIds+8 so it colors last (#18), n=4 takes $v1 (#5), v2 takes $v0 (#6), p2 takes $a1 (#7), cg1(n)=end2 takes $a2 (#8), pushing idx (#12) to $a3. Need end2 ($a1) and idx ($a2) to color before p2 ($a3) without changing Loop 1s lui/addiu -0x7798.",
+  "by": "manual-e37a2b09b1334484",
+  "created_at": 1798592348.932176,
+  "score_before": 60,
+  "score_after": 45,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:76f05ed0582e40dad26b615c2fa040815d25caa19e8bbc4f2f7709206ee48779"
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "gt64-he-879: Clean check at 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2; no save). Swept 22 variants: e8_n_s16/e12_while_n/e13_dowhile_n/e14_u16_tables/g1_shared_n_func/g4_idx_u32/g5_i_before_n4/g8_n_const_4 (all 45 tie); e7_no_v2 (145); g7_local_k_idx (210); g3_idx_u16 (340); g6_shared_n_8_4_11 (410); e9_n_u16 (505); g2_idx_s16 (640); e1_no_n/e5_goto_n (675); e4_end_before_p (690); e6_goto_p (790); e10_p2_func_scope (845); e2_ptr_for/e3_ptr_end/e11_end_idx_arr (980).",
+  "by": "manual-4a9ebbeaf9574d36",
+  "created_at": 1798603093.860541,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "gt64-he-936: Clean check at 45 (77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2; no save). Swept 19 fresh variants: h03_row11_struct, h04_idx_u32_param, h07_v2_func_scope, h08_v2_u32, h09_v2_s32, h10_src_idx_l2, h13_unsized_fd80, h14_l2_comma_init, h16_n_func_scope_4_11, h19_decl_j_i (all 45 tie); h01_row_before_l2, h02_row_top, h17_k_idx_top (210); h06_idx_u16_param (340); h05_idx_s16_param (640); h11_l2_goto_with_n, h15_l2_i_first_ptr, h18_l2_dowhile_4 (675); h12_l2_s16p_n4 (990).",
+  "by": "manual-36ce29145efb48c3",
+  "created_at": 1798606164.548887,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "gt64-he-940: Tested -Wo,-loopunroll,0 (both -O2 and -O3) with best.c and pure indexed for loops (no save). All strongly regress vs baseline 45: best_o2_lu0/o3_lu0=1905, best_no_n_o2_lu0/o3_lu0=2745, pure_for_o2_lu0/o3_lu0=4955, pure_for_ptr_o2_lu0=4965.",
+  "by": "manual-4295853d4ecd4d0e",
+  "created_at": 1798606354.111363,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "gt64-he-1000: Clean check on loadEventRecordData (45, 77/86 byte-identical, 0 opcode/operand/stack/reordered/extra/missing diffs, 9 pure regalloc rows from 3-way $a1/$a2/$a3 rotation in Loop 2: TARGET end2=$a1/idx=$a2/p2=$a3 vs YOURS $a2/$a3/$a1). Ruled out 17 fresh variants beyond he-936/he-940/he-879: l2_n_gt_i, l2_preinc, l2_pluseq1, l2_src_cast_u8, l2_fd80_struct, l2_fd80_u16, l2_fd80_2d, l3_rank_addr00, l4_row_ptr_blk, l2_v2_blk_cast_s16 (all 45 tie); l4_ne0 (105); l3_ne0 (140); l2_n_and_v2_decl_order (145); l1_ne0/l2_ne0 (155); l2_i_blk_s32 (350); l2_n_u32 (785).",
+  "by": "manual-64c6d014625f4db6",
+  "created_at": 1798609053.513417,
+  "score_before": 45,
+  "score_after": 45
+ },
+ {
+  "function": "loadEventRecordData",
+  "text": "gt64-he-1045: Full 18-point compiler flag matrix on loadEventRecordData (stays at 45, 77/86 byte-identical). ido-5.3 -O2/-O3 -mips1 (base, -Wo,-Olimit,2000), ido-5.3-tables4 -O2/-O3 -mips1, and ido-7.1 -O2/-O3 -mips1 all tie 45; -O2/-O3 -mips2 = 625; -O2 -mips1 -g3 = 1755; -O2 -mips1 -Wo,-loopunroll,0 = 1905; -O2 -mips2 -g3 = 2360; without -non_shared = 5205; -O1 -mips2 = 16875; -O1 -mips1 = 18535.",
+  "by": "manual-e0ea4bf4562c4ad2",
+  "created_at": 1798632746.389993,
+  "score_before": 45,
+  "score_after": 45
  }
 ]

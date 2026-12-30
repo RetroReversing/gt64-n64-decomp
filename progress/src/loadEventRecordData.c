@@ -19,9 +19,10 @@ loop1:
     if (i < 8) goto loop1;
     {
         s32 n = 4;
+        s16 *dst = D_8015FD80;
         for (i = 0; i < n; i++) {
             u8 v2 = *src++;
-            D_8015FD80[i] = v2;
+            dst[i] = v2;
         }
     }
     {
