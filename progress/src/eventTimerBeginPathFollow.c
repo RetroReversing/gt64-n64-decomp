@@ -32,7 +32,7 @@ extern Rec_D_800DB5D0 *gEventTimer;
 extern Rec_D_80162754 *gTrackPath;
 extern Entry gTimerPathEntries[];
 void *getActorSlot(s16);
-void func_80026DEC(Entry *, s32);
+void steerEventTrackActor(Entry *, s32);
 void applyEventTimerMode(void *, s32);
 void tickEventTimerPathFollow(void);
 
@@ -46,7 +46,7 @@ void tickEventTimerPathFollow(void);
     pathEntry->phase = 0;
     pathEntry->active = 0;
     pathEntry->type = 1;
-    func_80026DEC((Entry *) (u8 *) pathEntry, 0);
+    steerEventTrackActor((Entry *) (u8 *) pathEntry, 0);
     applyEventTimerMode(actorSlot, 0x20000004);
     gEventTimer->unk0 = tickEventTimerPathFollow;
 }

@@ -24,8 +24,8 @@ typedef struct {
 } SpriteOwner;
 
 extern SpriteOwner *gEventTimer;
-extern f32 D_800AA690;
-extern f32 D_800AA694;
+extern f32 kF32AngleScaleCos;
+extern f32 sAngleToU16ScaleSin;
 s16 coss(u16);
 s16 sins(u16);
 
@@ -37,8 +37,8 @@ s16 sins(u16);
     gEventTimer->matrix.x = (s16)((s16)gEventTimer->x + 16) << 2;
     gEventTimer->matrix.y = (s16)(224 - (s16)(gEventTimer->y + gEventTimer->height)) << 2;
     if (gEventTimer->flags & 0x40) {
-        cosValue = (s32)coss((u16)(u32)(((gEventTimer->angle * D_800AA690) / 2) / 180.0f)) * 2;
-        sinValue = (s32)sins((u16)(u32)(((gEventTimer->angle * D_800AA694) / 2) / 180.0f)) * 2;
+        cosValue = (s32)coss((u16)(u32)(((gEventTimer->angle * kF32AngleScaleCos) / 2) / 180.0f)) * 2;
+        sinValue = (s32)sins((u16)(u32)(((gEventTimer->angle * sAngleToU16ScaleSin) / 2) / 180.0f)) * 2;
     } else {
         cosValue = 0x10000;
         sinValue = 0;

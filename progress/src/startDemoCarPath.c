@@ -39,7 +39,7 @@ extern Owner *gEventTimer;
 extern EntryConfig *gTrackPath;
 extern Entry gTimerPathEntries[];
 
-void func_80026DEC(Entry *, s32);
+void steerEventTrackActor(Entry *, s32);
 void *getActorSlot(s16);
 void applyEventTimerMode(void *, s32);
 void applyEventRecordStage(void *);
@@ -60,7 +60,7 @@ void queueEventTimerPathUpdate(void);
     entry->direction = 1;
     entry->type = 1;
 
-    func_80026DEC(entry, 0);
+    steerEventTrackActor(entry, 0);
     group = getActorSlot((s16)gEventTimer->index);
     gEventTimer->flags &= 0xFFCF;
     gEventTimer->flags |= 0x80;

@@ -1,22 +1,22 @@
 void debugPrintf(char *, ...);
 
-extern char D_800AA180[];
-extern char D_800AA190[];
-extern char D_800AA1B4[];
-extern char D_800AA1CC[];
-extern char D_800AA1E4[];
-extern char D_800AA1FC[];
+extern char sDebugTcbClearScreenFmt[];
+extern char gDebugTcbViewHeader[];
+extern char sDebugFmtTcbName[];
+extern char gDebugFmtTcbAddress[];
+extern char sDebugFmtTcbPriority[];
+extern char gDebugFmtTcbPlayerId[];
 extern char D_800AA214[];
-extern char D_800AA22C[];
-extern char D_800AA244[];
-extern char D_800AA25C[];
-extern char D_800AA274[];
-extern char D_800AA28C[];
-extern char D_800AA2A4[];
-extern char D_800AA2C4[];
-extern char D_800AA2E8[];
-extern char D_800AA300[];
-extern char D_800AA324[];
+extern char gDebugFmtTcbType[];
+extern char gDebugFmtTcbAction[];
+extern char gDebugFmtPosX[];
+extern char gDebugFmtPosY[];
+extern char sDebugFmtPositionZ[];
+extern char gDebugFmtPitchYawRoll[];
+extern char sDebugBannerObjData[];
+extern char sDebugTcbPriorityFmt[];
+extern char gDebugFmtTcbFlagsPalPrim[];
+extern char sDebugTcbJobTimeFmt[];
 
 typedef struct Node {
     u8 pad00[4];
@@ -72,23 +72,23 @@ void debugTcbViewTick(void) {
         }
     }
     if (gDebugViewMode == 2) {
-        debugPrintf(D_800AA180, 0x1B, 0x5B, 0x48, 0x1B, 0x5B, 0x4A);
-        debugPrintf(D_800AA190);
-        debugPrintf(D_800AA1B4, viewNode->m26);
-        debugPrintf(D_800AA1CC, viewNode);
-        debugPrintf(D_800AA1E4, viewNode->m10);
-        debugPrintf(D_800AA1FC, viewNode->m22);
+        debugPrintf(sDebugTcbClearScreenFmt, 0x1B, 0x5B, 0x48, 0x1B, 0x5B, 0x4A);
+        debugPrintf(gDebugTcbViewHeader);
+        debugPrintf(sDebugFmtTcbName, viewNode->m26);
+        debugPrintf(gDebugFmtTcbAddress, viewNode);
+        debugPrintf(sDebugFmtTcbPriority, viewNode->m10);
+        debugPrintf(gDebugFmtTcbPlayerId, viewNode->m22);
         debugPrintf(D_800AA214, viewNode->m0C);
-        debugPrintf(D_800AA22C, viewNode->m74);
-        debugPrintf(D_800AA244, viewNode->m76);
-        debugPrintf(D_800AA25C, viewNode->m40);
-        debugPrintf(D_800AA274, viewNode->m48);
-        debugPrintf(D_800AA28C, viewNode->m50);
-        debugPrintf(D_800AA2A4, (s32)viewNode->m5C, (s32)viewNode->m64, (s32)viewNode->m60);
-        debugPrintf(D_800AA2C4);
-        debugPrintf(D_800AA2E8, viewNode->m80);
-        debugPrintf(D_800AA300, viewNode->m82, viewNode->m83, viewNode->m84, viewNode->m85);
-        debugPrintf(D_800AA324, viewNode->m38);
+        debugPrintf(gDebugFmtTcbType, viewNode->m74);
+        debugPrintf(gDebugFmtTcbAction, viewNode->m76);
+        debugPrintf(gDebugFmtPosX, viewNode->m40);
+        debugPrintf(gDebugFmtPosY, viewNode->m48);
+        debugPrintf(sDebugFmtPositionZ, viewNode->m50);
+        debugPrintf(gDebugFmtPitchYawRoll, (s32)viewNode->m5C, (s32)viewNode->m64, (s32)viewNode->m60);
+        debugPrintf(sDebugBannerObjData);
+        debugPrintf(sDebugTcbPriorityFmt, viewNode->m80);
+        debugPrintf(gDebugFmtTcbFlagsPalPrim, viewNode->m82, viewNode->m83, viewNode->m84, viewNode->m85);
+        debugPrintf(sDebugTcbJobTimeFmt, viewNode->m38);
         gDebugViewMode = 1;
     }
 }

@@ -60,7 +60,7 @@ extern f64 D_800AB258;
 extern f64 D_800AB260;
 extern f32 D_800AB268;
 
-void func_80026DEC(Entry *, s32);
+void steerEventTrackActor(Entry *, s32);
 s32 steerEventTimerCarToWaypoint(Entry *);
 void startEventTimerActor(void *);
 void advanceTimerTraversal(void);
@@ -77,7 +77,7 @@ void advanceTimerTraversal(void);
     gEventTimer->x = gTrackPath->x;
     gEventTimer->y = gTrackPath->y;
     entry->type = 0x40;
-    func_80026DEC(entry, entry->to);
+    steerEventTrackActor(entry, entry->to);
 
     gEventTimer->position = entry->position;
     entry->velocity = 0.0f;

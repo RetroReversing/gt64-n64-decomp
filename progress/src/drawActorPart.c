@@ -40,7 +40,7 @@ u32 osVirtualToPhysical(void *vaddr);
 void guMtxCatL(Mtx *, Mtx *, Mtx *);
 void guTranslate(Mtx *, f32, f32, f32);
 extern u32 gLightBankIndex[];
-extern f32 D_800AA620;
+extern f32 sRollAxisZ;
 extern void *gSegmentRamAddrs[];
 extern void *gLevelSegmentDmaAddrs[];
 extern Mtx *gActorMtxScratch;
@@ -90,7 +90,7 @@ extern Mtx *gActorMtxScratch;
     }
     guTranslate(gActorMtxScratch, actor->x, actor->y, actor->z);
     if (!(part->flags & 0x20)) {
-        guRotate(&rotMtx, part->rz, 0.0f, 0.0f, D_800AA620);
+        guRotate(&rotMtx, part->rz, 0.0f, 0.0f, sRollAxisZ);
         guRotate(&tmpMtx, part->rx, 1.0f, 0.0f, 0.0f);
         guMtxCatL(&rotMtx, &tmpMtx, &rotMtx);
         guRotate(&tmpMtx, part->ry, 0.0f, 1.0f, 0.0f);

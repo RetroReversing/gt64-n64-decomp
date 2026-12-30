@@ -20,7 +20,7 @@ typedef struct EventTrackPath {
 extern struct RaceEventTimer *gEventTimer;
 extern char gTimerPathEntries[];
 extern void *D_80162750;
-void func_80026DEC(void *, u16);
+void steerEventTrackActor(void *, u16);
 void steerEventTimerCarToWaypoint(void *);
 void updateEventTimerControl(void *, s32);
 s32 getActorSlot(s16);
@@ -37,7 +37,7 @@ void beginEventTimerPath(void) {
     entry->subFlags = 0;
     entry->waypoints = ((EventTrackPath *)D_80162750)->waypoints;
     entry->waypointCount = ((EventTrackPath *)D_80162750)->waypointCount;
-    func_80026DEC(entry, entry->waypointIdx);
+    steerEventTrackActor(entry, entry->waypointIdx);
     steerEventTimerCarToWaypoint(entry);
     updateEventTimerControl(entry, getActorSlot((s16) gEventTimer->racerNum));
     if (entry->holdLeft < 0) {

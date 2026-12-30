@@ -11,14 +11,14 @@ extern u8 *gEventTimer;
 extern char gEventTimerControllerRows[];
 extern char eventTimerRecords[];
 extern void *gEventTimers;
-extern char D_800AA750[];
+extern char sReplayMachineTimerLabel[];
 
 /* Sets up a replay machine timer: names the slot from the replay table, schedules the
  * replay control, then hands the timer to updateEventActor. */
 void initReplayMachineTimer(void)
 {
     *(s16 *)(gEventTimer + 0x22) = 1;
-    sprintf(gEventTimer + 0x26, D_800AA750);
+    sprintf(gEventTimer + 0x26, sReplayMachineTimerLabel);
     eventTimerAdd(&initReplayControl, (*(s32 *)(gEventTimer + 0x10) & 0xF) + 0x10E0, 1);
     *(Blk *)eventTimerRecords = *(Blk *)gEventTimerControllerRows;
     gEventTimers = gEventTimer;

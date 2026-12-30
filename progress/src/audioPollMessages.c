@@ -24,7 +24,7 @@ M2C_UNK pushListNodeLocked(void **, M2C_UNK *, M2C_UNK); /* extern */
 s32 queueAudioFrameTask(s32, s32);                        /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK **, M2C_UNK);    /* extern */
 extern u32 gAudioFrameCount;
-extern s32 D_800A8180;
+extern s32 gAudioLastDmaMsgPtr;
 extern s8 gRomLoadLockCount;
 extern s32 gAudioNumVoices;
 extern s32 gAudioVoices;
@@ -67,10 +67,10 @@ extern void *gAudioChannels;
                                 channel += 0x120;
                             } while (voiceIdx < gAudioNumVoices);
                         }
-                    } else if ((gAudioPausedForRomLoad == 0) && (queueAudioFrameTask(D_8019C6E0[gAudioFrameCount % 3U], D_800A8180) != 0)) {
+                    } else if ((gAudioPausedForRomLoad == 0) && (queueAudioFrameTask(D_8019C6E0[gAudioFrameCount % 3U], gAudioLastDmaMsgPtr) != 0)) {
                         osRecvMesg(&gAudioDmaMesgQueue, &msg, 1);
                         audioClearDmaPending(M2C_FIELD(msg, s32 *, 4));
-                        D_800A8180 = M2C_FIELD(msg, s32 *, 4);
+                        gAudioLastDmaMsgPtr = M2C_FIELD(msg, s32 *, 4);
                     }
                 }
             } else {

@@ -48,7 +48,7 @@ typedef struct TrackConfig28CD8 {
     u16 length;
 } TrackConfig28CD8;
 
-s32 func_80026DEC(void *, s32);
+s32 steerEventTrackActor(void *, s32);
 void eventTimerStartPathActor(void);
 extern RaceOwner28CD8 *gEventTimer;
 extern TrackConfig28CD8 *gTrackPath;
@@ -91,7 +91,7 @@ extern u16 gEventPhase;
     pathEntry->value64 = 90.0 / (f64)adjustedBase;
     pathEntry->speed54 = (f32)(((f64)gEventTimer->f15C * 0.385) * D_800AB188);
     pathEntry->kind = 1;
-    func_80026DEC(pathEntry, 0);
+    steerEventTrackActor(pathEntry, 0);
     if (pathEntry->kind == 0) {
         gEventTimer->f64 = pathEntry->val1C;
     }

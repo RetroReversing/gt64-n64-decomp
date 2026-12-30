@@ -26,7 +26,7 @@ extern u8 gEventFlagMask;
 extern float gEventTimerRaceSpeed;
 extern char gTimerPathEntries[];
 void runActorControlStep(void **arg0, f32 arg1, f32 arg2, s32 arg3);
-void func_80026DEC(void *, u16);                 /* extern */
+void steerEventTrackActor(void *, u16);                 /* extern */
 void steerEventTimerCarToWaypoint(void *);                      /* extern */
 void updateEventTimerControl(void *, void **);             /* extern */
 void *getActorSlot(s16); /* matched callee */
@@ -44,7 +44,7 @@ extern void *gTrackPath;
 actor = getActorSlot(*(short *) ((char *) gEventTimer + 0x22));
     pathEntry = ((u16) M2C_FIELD(gEventTimer, s16 *, 0x22) * 0xA8) - 0xA8 + gTimerPathEntries;
     M2C_FIELD(pathEntry, f32 *, 0x54) = (f32) gEventTimerRaceSpeed;
-    func_80026DEC(pathEntry, M2C_FIELD(pathEntry, u16 *, 0xC));
+    steerEventTrackActor(pathEntry, M2C_FIELD(pathEntry, u16 *, 0xC));
     steerEventTimerCarToWaypoint(pathEntry);
     updateEventTimerControl(pathEntry, actor);
     timerIndex = (u16) M2C_FIELD(gEventTimer, s16 *, 0x22);

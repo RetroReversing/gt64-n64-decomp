@@ -13,7 +13,7 @@ extern u8 D_801A2520[];
 extern u8 D_F0500[];
 extern s32 gPadCount;
 extern void (**gEventTimer)(void);
-extern u8 D_800AA3B4[];
+extern u8 sDebugFmtRevSw[];
 extern u16 gEepromRevOn;
 extern u16 gEventTimerStage;
 extern s16 gEventTimerPadIndex;
@@ -57,6 +57,6 @@ void eventTimerBoot(void) {
             *gEventTimer = setEventTimerStateToInitRound;
         }
     }
-    debugPrintf(D_800AA3B4, gEepromRevOn);
+    debugPrintf(sDebugFmtRevSw, gEepromRevOn);
 }
 

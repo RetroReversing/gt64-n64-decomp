@@ -1,4 +1,4 @@
-s32 func_80026DEC();
+s32 steerEventTrackActor();
 s32 updateEventTimerControl();
 s32 getActorSlot();
 extern void *gEventTimer;
@@ -17,7 +17,7 @@ extern s32 updateEventTimerPathEntry;
     *(u16 *)(entry + 0xA) = 0xFFFF;
     *(s8 *)(entry + 1) = 0;
     *(s8 *)(entry + 2) = 1;
-    func_80026DEC(entry, *(u16 *)(entry + 0xC));
+    steerEventTrackActor(entry, *(u16 *)(entry + 0xC));
     updateEventTimerControl(entry, getActorSlot(*(s16 *)((char *)gEventTimer + 0x22)));
     *(s32 **)gEventTimer = &updateEventTimerPathEntry;
 }

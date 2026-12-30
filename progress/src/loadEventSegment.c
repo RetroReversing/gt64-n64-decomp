@@ -4,8 +4,8 @@ extern s32 gEventSegmentRomTable[];
 extern s32 gEventSegLoadAddrs[];
 extern s32 D_800667A0[];
 extern u16 gTextLanguage;
-extern s32 D_800AA3A0[];
-extern s32 D_800AA3B0[];
+extern s32 gDebugFmtReadObjAddr[];
+extern s32 gDebugFmtHexAddr[];
 
 typedef struct { s32 w[28]; } Blk28;
 typedef struct { s32 w[7]; } Blk7;
@@ -27,9 +27,9 @@ typedef struct { s32 w[12]; } Blk12;
       s32 sp48;
           sp4C = *(Blk12 *)D_800667A0;
           sp48 = gTextLanguage * 4;
-          debugPrintf(D_800AA3A0, nextAddr);
+          debugPrintf(gDebugFmtReadObjAddr, nextAddr);
           nextAddr = loadRomSegment(0, 0, sp4C.w[sp48], sp4C.w[sp48 + 1] - sp4C.w[sp48], sp4C.w[sp48 + 2], sp4C.w[sp48 + 3] - sp4C.w[sp48 + 2], 0, 0, nextAddr);
-          debugPrintf(D_800AA3B0, nextAddr);
+          debugPrintf(gDebugFmtHexAddr, nextAddr);
       }
     return nextAddr;
 }

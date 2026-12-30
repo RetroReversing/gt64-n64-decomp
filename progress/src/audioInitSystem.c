@@ -41,7 +41,7 @@ void *alHeapDBAlloc(void *, s32, void *, s32, s32);
 s32 osCreateThread(void *, s32, void (*)(s32), s32, void *, s32);
 void osStartThread(void *);
 
-extern s32 D_800A817C;
+extern s32 audioThreadCreated;
 extern AudioBufs gAudioBufs;
 extern u8 D_8019C6F0[];
 extern u8 gAudioPollMesgQueue[];
@@ -114,9 +114,9 @@ void audioInitSystem(s32 mode, AudioSynConfig *synConfig, s32 threadPri, AudioIn
     osCreateMesgQueue(gAudioPollMesgQueue, (s32)D_8019C8B8, 8);
     osCreateMesgQueue(gAudioDmaQueue, (s32)gAudioDmaMesgPtrs, (numDmaBufs << 1));
 
-    if (D_800A817C == 0) {
+    if (audioThreadCreated == 0) {
         osCreateThread(D_8019C6F0, 3, audioPollMessages, 0, &gAudioDmaState, threadPri);
     }
     osStartThread(D_8019C6F0);
-    D_800A817C = 1;
+    audioThreadCreated = 1;
 }

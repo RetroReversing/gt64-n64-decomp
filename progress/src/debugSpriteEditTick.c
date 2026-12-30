@@ -1,12 +1,12 @@
 void eventTimerUpdateSprite(u8);
 void debugPrintf(void *, ...);
 
-extern u8 D_800AA0FC[];
-extern u8 D_800AA10C[];
-extern u8 D_800AA130[];
-extern u8 D_800AA144[];
-extern u8 D_800AA158[];
-extern u8 D_800AA16C[];
+extern u8 sDebugClearScreenFmt[];
+extern u8 gDebugActionCheckBanner[];
+extern u8 sDebugFmtPositionX[];
+extern u8 gDebugFmtPositionY[];
+extern u8 sDebugFmtRevolution[];
+extern u8 sDebugFmtSpriteNumber[];
 
 typedef struct {
     u8 pad0[0xC];
@@ -38,8 +38,8 @@ extern u16 gPadPressed;
 extern u16 gDebugPadButtons;
 
 /* Debug sprite editor tick: moves (x/z), rotates, scales the sprite and toggles its alpha mode from pad input, then prints the values and draws. */ void debugSpriteEditTick(void) {
-    debugPrintf(&D_800AA0FC, 0x1BU, 0x5B, 0x48, 0x1B, 0x5B, 0x4A);
-    debugPrintf(&D_800AA10C);
+    debugPrintf(&sDebugClearScreenFmt, 0x1BU, 0x5B, 0x48, 0x1B, 0x5B, 0x4A);
+    debugPrintf(&gDebugActionCheckBanner);
     gEventTimer = &debugSpriteObj;
     if (gPadSnapshot.buttons & 0x800) {
         gEventTimer->z += 1.0;
@@ -94,9 +94,9 @@ extern u16 gDebugPadButtons;
         gEventTimer->sprite = gEventTimer->sprite;
         gEventTimer->flags |= 0x80;
     }
-    debugPrintf(&D_800AA130, gEventTimer->x);
-    debugPrintf(&D_800AA144, gEventTimer->z);
-    debugPrintf(&D_800AA158, (f64)gEventTimer->angle);
-    debugPrintf(&D_800AA16C, gEventTimer->sprite);
+    debugPrintf(&sDebugFmtPositionX, gEventTimer->x);
+    debugPrintf(&gDebugFmtPositionY, gEventTimer->z);
+    debugPrintf(&sDebugFmtRevolution, (f64)gEventTimer->angle);
+    debugPrintf(&sDebugFmtSpriteNumber, gEventTimer->sprite);
     eventTimerUpdateSprite(1);
 }

@@ -57,7 +57,10 @@ extern GameState *gEventTimer;
 extern f32 gTrackHeadingTable[];
 extern f32 gEventTrackScaleBase;
 
-void func_80026DEC(MotionEntry *arg0, s32 arg1) {
+/* Steers a path-following actor toward its next waypoint: turns it toward
+ * the track heading, updates target, bearing and turn amount, and decides
+ * when to start decelerating into the following corner. */
+void steerEventTrackActor(MotionEntry *actor, s32 wpIdx) {
     f32 heading;
     f32 spd;
     WaypointList *waypoints;
@@ -71,7 +74,7 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
     f32 rem;
     f32 decel;
 
-    if (arg0->state == 0x30) {
+    if (actor->state == 0x30) {
         heading = gTrackHeadingTable[gEventTimer->idx] - gEventTimer->heading;
         if (heading < 0.0f) {
             heading += 360.0;
@@ -79,13 +82,13 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
             heading -= 360.0;
         }
         if ((heading < 45.0) && (heading > -45.0)) {
-            arg0->state = 1;
-            arg0->flags &= ~4;
-        } else if (arg0->flags & 4) {
-            arg0->angleDiff = -arg0->angleDiff;
-            arg0->flags &= ~4;
+            actor->state = 1;
+            actor->flags &= ~4;
+        } else if (actor->flags & 4) {
+            actor->angleDiff = -actor->angleDiff;
+            actor->flags &= ~4;
         }
-    } else if (arg0->state != 0x40) {
+    } else if (actor->state != 0x40) {
         heading = gTrackHeadingTable[gEventTimer->idx] - gEventTimer->heading;
         if (heading < -180.0) {
             heading += 360.0;
@@ -93,27 +96,27 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
             heading -= 360.0;
         }
         if ((heading > 90.0) || (heading < -90.0)) {
-            arg0->flags &= ~4;
-            arg0->state = 0x30;
-            arg0->angleDiff = heading;
-            arg0->unk74 = 2.0f;
-            arg0->unk70 = 9.065934f;
-            arg0->unk68 = 4.84f;
-            arg0->distSq = heading * heading;
-            arg0->subFlags = 0;
+            actor->flags &= ~4;
+            actor->state = 0x30;
+            actor->angleDiff = heading;
+            actor->unk74 = 2.0f;
+            actor->unk70 = 9.065934f;
+            actor->unk68 = 4.84f;
+            actor->distSq = heading * heading;
+            actor->subFlags = 0;
         }
     }
 
-    if (arg0->state != 0x30) {
-        waypoints = arg0->waypoints;
-        if (!(arg0->subFlags & 0xC1)) {
-            cur = &waypoints->pts[arg1];
-            arg0->targetX = cur->x;
-            arg0->targetZ = cur->z;
+    if (actor->state != 0x30) {
+        waypoints = actor->waypoints;
+        if (!(actor->subFlags & 0xC1)) {
+            cur = &waypoints->pts[wpIdx];
+            actor->targetX = cur->x;
+            actor->targetZ = cur->z;
         }
-        dx = arg0->targetX - gEventTimer->posX;
-        dz = arg0->targetZ - gEventTimer->posZ;
-        arg0->distSq = (dx * dx) + (dz * dz);
+        dx = actor->targetX - gEventTimer->posX;
+        dz = actor->targetZ - gEventTimer->posZ;
+        actor->distSq = (dx * dx) + (dz * dz);
         diff = gEventTimer->heading;
         ang = atan2Degrees(dx, dz);
         diff = ang - diff;
@@ -123,35 +126,35 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
         if (diff < -180.0) {
             diff += 360.0;
         }
-        arg0->angleDiff = diff;
-        arg0->unk1C = ang;
-        spd = arg0->speed * (1.0 / (11.0 / 36.4));
+        actor->angleDiff = diff;
+        actor->unk1C = ang;
+        spd = actor->speed * (1.0 / (11.0 / 36.4));
         if (spd < 60.0) {
-            arg0->unk74 = 0.0f;
+            actor->unk74 = 0.0f;
         } else {
-            arg0->unk74 = (360.0f / (spd * spd * 0.045 * 2.0f * 3.141592653589793)) * 1.4;
+            actor->unk74 = (360.0f / (spd * spd * 0.045 * 2.0f * 3.141592653589793)) * 1.4;
         }
 
-        if (arg0->state == 1) {
-            cur = &waypoints->pts[arg1];
-            if (arg0->prevIdx >= 0) {
-                dx = cur->x - waypoints->pts[arg0->prevIdx].x;
-                dz = cur->z - waypoints->pts[arg0->prevIdx].z;
+        if (actor->state == 1) {
+            cur = &waypoints->pts[wpIdx];
+            if (actor->prevIdx >= 0) {
+                dx = cur->x - waypoints->pts[actor->prevIdx].x;
+                dz = cur->z - waypoints->pts[actor->prevIdx].z;
             } else {
-                dx = cur->x - arg0->targetX;
-                dz = cur->z - arg0->targetZ;
+                dx = cur->x - actor->targetX;
+                dz = cur->z - actor->targetZ;
             }
-            arg0->unk24 = atan2Degrees(dx, dz);
-            if (!(arg0->flags & 2)) {
-                arg1 = nextEventTrackIndex(arg0);
+            actor->unk24 = atan2Degrees(dx, dz);
+            if (!(actor->flags & 2)) {
+                wpIdx = nextEventTrackIndex(actor);
             } else {
-                arg1++;
+                wpIdx++;
             }
-            dx = waypoints->pts[arg1].x - arg0->targetX;
-            dz = waypoints->pts[arg1].z - arg0->targetZ;
+            dx = waypoints->pts[wpIdx].x - actor->targetX;
+            dz = waypoints->pts[wpIdx].z - actor->targetZ;
             heading = atan2Degrees(dx, dz);
-            arg0->unk20 = heading;
-            arg0->state = 0;
+            actor->unk20 = heading;
+            actor->state = 0;
             diff = heading - ang;
             if (heading == ang) {
                 return;
@@ -167,19 +170,19 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
                     diff = -diff;
                 }
                 dist = (dx * dx) + (dz * dz);
-                arg0->unk78 = dist * 0.0f;
+                actor->unk78 = dist * 0.0f;
                 dist = sqrtf(dist);
                 diff = diff / dist;
-                lim = sqrtf(1145.9 / diff) * 0.28 * arg0->unk50 * gEventTrackScaleBase;
-                if (arg0->maxVal < lim) {
-                    lim = arg0->maxVal;
+                lim = sqrtf(1145.9 / diff) * 0.28 * actor->unk50 * gEventTrackScaleBase;
+                if (actor->maxVal < lim) {
+                    lim = actor->maxVal;
                 }
-                rem = arg0->speed - lim;
-                arg0->unk70 = lim;
+                rem = actor->speed - lim;
+                actor->unk70 = lim;
                 if (rem > 0.0f) {
-                    arg0->state = 0x10;
-                    decel = (rem / arg0->unk6C) * arg0->speed;
-                    arg0->unk68 = decel;
+                    actor->state = 0x10;
+                    decel = (rem / actor->unk6C) * actor->speed;
+                    actor->unk68 = decel;
                     if (decel > 0.048400000000000006) {
                         gEventTimer->flags |= 0x10;
                     } else {
@@ -188,7 +191,7 @@ void func_80026DEC(MotionEntry *arg0, s32 arg1) {
                 } else {
                     gEventTimer->flags &= ~0x10;
                 }
-                arg0->unk6C = dist;
+                actor->unk6C = dist;
             }
         }
     }

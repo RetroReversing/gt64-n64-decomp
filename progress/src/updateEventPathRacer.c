@@ -27,7 +27,7 @@ typedef struct {
     u16 waypointCount;
 } EventTrackObj;
 
-void func_80026DEC(EventPathEntry *, s32);
+void steerEventTrackActor(EventPathEntry *, s32);
 s32 steerEventTimerCarToWaypoint(EventPathEntry *);
 extern f64 D_800AB1E0;
 extern f64 D_800AB1E8;
@@ -44,7 +44,7 @@ extern EventTrackObj *eventTrackObjects;
     if (entry->speed < D_800AB1E0) {
         entry->speed = (f32)(entry->speed + D_800AB1E8);
     }
-    func_80026DEC(entry, entry->waypointIdx);
+    steerEventTrackActor(entry, entry->waypointIdx);
     res = steerEventTimerCarToWaypoint(entry);
     if (res < 0) {
         s32 bit = 1 << playerIdx;
@@ -55,7 +55,7 @@ extern EventTrackObj *eventTrackObjects;
         entry->unk01 = 0;
         entry->waypoints = eventTrackObjects->waypoints;
         entry->waypointCount = eventTrackObjects->waypointCount;
-        func_80026DEC(entry, entry->waypointIdx);
+        steerEventTrackActor(entry, entry->waypointIdx);
         gEventTimer->unk64 = entry->unk1C;
         return 1;
     }

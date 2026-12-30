@@ -1,3 +1,4 @@
+typedef struct CameraSlot { u8 pad[0x108]; } CameraSlot;
 typedef struct {
     u8 b[8];
 } Str8;
@@ -44,11 +45,11 @@ void osWritebackDCacheAll(void);
 s32 sprintf(char *, const char *, ...);
 
 extern char D_800AA4A0[];
-extern char D_800AA4A8[];
-extern char D_800AA4B4[];
-extern char D_800AA4C8[];
-extern char D_800AA4D4[];
-extern char D_800AA4E4[];
+extern char sGfxInitTaskName[];
+extern char sFmtGraphicsTaskNum[];
+extern char sLabelBgSprite[];
+extern char sFmtFixSpriteTaskName[];
+extern char sFmtObjTaskName[];
 
 extern u8 D_800F57CE[];
 extern u8 gFrameReplyMesgQueue[];
@@ -65,12 +66,12 @@ extern u8 D_800FAFC8[];
 extern u8 D_800FBFC8[];
 
 extern u8 *gGfxDlPtr;
-extern u8 cameraPool[];
-extern u8 *cameraPoolEnd;
-extern u32 gViewState;
-extern u32 D_80110910;
-extern u32 gEventTimerSavedCameraCursors[];
-extern u32 cameraPoolCursors[];
+extern CameraSlot cameraPool[];
+extern CameraSlot cameraPoolEnd[];
+extern CameraSlot *gViewState;
+extern CameraSlot *D_80110910;
+extern CameraSlot *gEventTimerSavedCameraCursors[];
+extern CameraSlot *cameraPoolCursors[];
 extern s16 eventTimerBanks[];
 extern u8 gDrawNodeRootMtx[];
 extern u8 gSpriteCmdRing[];
@@ -96,12 +97,13 @@ void gfxThreadEntry(void) {
     s16 *sp60;
     u32 *g_1;
     u32 *g_2;
+    s32 dlSize;
 
     sp60 = NULL;
     osCreateMesgQueue(&gFrameReplyMesgQueue, (s32)&D_800F57F0, 0x10);
     *(Str8 *)D_800F57CE = *(Str8 *)D_800AA4A0;
     osViSetSpecialFeatures(0x42);
-    *(Str9 *)gGfxTasks[8].name = *(Str9 *)D_800AA4A8;
+    *(Str9 *)gGfxTasks[8].name = *(Str9 *)sGfxInitTaskName;
     gGfxTasks[8].index = 8;
     gGfxTasks[8].status = -1;
     gGfxTasks[8].type = 0;
@@ -110,13 +112,13 @@ void gfxThreadEntry(void) {
     initGfxTaskDefaults(&gGfxTasks[8]);
 
     for (gGfxTaskIndex = 0; gGfxTaskIndex < 8; gGfxTaskIndex++) {
-        sprintf(gGfxTasks[gGfxTaskIndex].name, D_800AA4B4, gGfxTaskIndex);
+        sprintf(gGfxTasks[gGfxTaskIndex].name, sFmtGraphicsTaskNum, gGfxTaskIndex);
         gGfxTasks[gGfxTaskIndex].status = -1;
         gGfxTasks[gGfxTaskIndex].index = gGfxTaskIndex;
         initGfxTaskDefaults(&gGfxTasks[gGfxTaskIndex]);
     }
 
-    *(Str10 *)D_800F5D60.name = *(Str10 *)D_800AA4C8;
+    *(Str10 *)D_800F5D60.name = *(Str10 *)sLabelBgSprite;
     D_800F5D60.index = 0;
     D_800F5D60.status = -1;
     D_800F5D60.type = 6;
@@ -126,14 +128,14 @@ void gfxThreadEntry(void) {
     initGfxTaskDefaults(&D_800F5D60);
 
     for (gGfxTaskIndex = 0; gGfxTaskIndex < 2; gGfxTaskIndex++) {
-        sprintf(gEventTextGfxTasks[gGfxTaskIndex].name, D_800AA4D4, gGfxTaskIndex);
+        sprintf(gEventTextGfxTasks[gGfxTaskIndex].name, sFmtFixSpriteTaskName, gGfxTaskIndex);
         gEventTextGfxTasks[gGfxTaskIndex].index = -1;
         gEventTextGfxTasks[gGfxTaskIndex].status = -1;
         gEventTextGfxTasks[gGfxTaskIndex].buf = &D_800FAFC8[gGfxTaskIndex * 0x800];
         gEventTextGfxTasks[gGfxTaskIndex].bufSize = 0x800;
         initGfxTaskDefaults(&gEventTextGfxTasks[gGfxTaskIndex]);
 
-        sprintf(gDrawFrames[gGfxTaskIndex].name, D_800AA4E4, gGfxTaskIndex);
+        sprintf(gDrawFrames[gGfxTaskIndex].name, sFmtObjTaskName, gGfxTaskIndex);
         gDrawFrames[gGfxTaskIndex].index = 0;
         gDrawFrames[gGfxTaskIndex].unk70 = 0;
         gDrawFrames[gGfxTaskIndex].unk74 = 0;
@@ -152,10 +154,10 @@ void gfxThreadEntry(void) {
     gPrebakedMtxMode = 0;
     eventTimerBanks[0] = 0;
     *(s16 *)((u8 *)eventTimerBanks + 0x1E08) = 0;
-    cameraPoolCursors[0] = (u32)cameraPool;
-    cameraPoolCursors[1] = (u32)cameraPool;
-    gEventTimerSavedCameraCursors[0] = (u32)cameraPool;
-    gEventTimerSavedCameraCursors[1] = (u32)cameraPool;
+    cameraPoolCursors[0] = cameraPool;
+    cameraPoolCursors[1] = cameraPool;
+    gEventTimerSavedCameraCursors[0] = cameraPool;
+    gEventTimerSavedCameraCursors[1] = cameraPool;
     gScreenMode = 0;
     gFogColor[0] = 0;
     gFogColor[1] = 0;
@@ -185,7 +187,8 @@ void gfxThreadEntry(void) {
                 g_2[1] = 0;
                 g_2[0] = 0xB8000000;
                 p800F5C58 = gGfxTasks[8].buf;
-                submitGfxTask(&gGfxTasks[8], (s32)p800F5C58, ((s32)(gGfxDlPtr - p800F5C58) >> 3) * 8, 1, 0);
+                dlSize = ((s32)(gGfxDlPtr - p800F5C58) >> 3) * 8;
+                submitGfxTask(&gGfxTasks[8], (s32)p800F5C58, dlSize, 1, 0);
                 buildTimerDisplayList(&D_800F5D60);
                 gGfxDlPtr = &D_800FBFC8[D_8011A597 * 0xA000];
                 gMtxWriteCursor = &D_8011EA48[D_8011A597 * 0x6280];
@@ -196,9 +199,9 @@ void gfxThreadEntry(void) {
                     gViewState = D_80110910;
                     buildGfxTask();
                     submitEventTimerBankTask();
-                    D_80110910 += 0x108;
-                    if ((u32)&cameraPoolEnd < D_80110910) {
-                        D_80110910 = (u32)cameraPool;
+                    D_80110910++;
+                    if (D_80110910 >= cameraPoolEnd) {
+                        D_80110910 = cameraPool;
                     }
                 }
                 func_8000AEE8(&gDrawFrames[gEventTimerActiveBank]);

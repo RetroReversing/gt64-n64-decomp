@@ -1,4 +1,4 @@
-s32 func_80026DEC();
+s32 steerEventTrackActor();
 s32 steerEventTimerCarToWaypoint();
 extern f64 D_800AB1D0;
 extern f64 D_800AB1D8;
@@ -33,7 +33,7 @@ extern Rec_D_80162750 *eventTrackObjects;
     if (D_800AB1D0 < progress) {
         obj->unk54 = progress - D_800AB1D8;
     }
-    func_80026DEC((void *) obj, obj->unkC);
+    steerEventTrackActor((void *) obj, obj->unkC);
     if (steerEventTimerCarToWaypoint((void *) obj) < 0) {
         obj->unkA = 0xFFFF;
         obj->unkC = 0;

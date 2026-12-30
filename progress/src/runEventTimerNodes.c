@@ -19,7 +19,7 @@ extern u16 gEventTimerRangeLow[];
 extern u16 gEventTimerRangeHigh[];
 extern s16 *D_800E87F8;
 extern u8 gPadSnapshot[];
-extern char D_800AA368[], D_800AA374[], D_800AA384[];
+extern char sDebugEventTimerDumpFmt[], gDebugFmtCheckValue[], gDebugFmtTimerEnd[];
 extern void debugPrintf();
 extern u64 osGetTime();
 extern u64 __ll_mul(u64, u64);
@@ -42,7 +42,7 @@ void runEventTimerNodes(void) {
         stateFlags = gEventTimerStateFlags;
         if (!((stateFlags >> (u16)((s32)(key & 0xF000) >> 12)) & 1)) {
             if (*(u16 *)(gPadSnapshot + 0xC) & 0x20) {
-                debugPrintf(D_800AA368, gEventTimer->name, gEventTimer->key, (s32) gEventTimer->fn);
+                debugPrintf(sDebugEventTimerDumpFmt, gEventTimer->name, gEventTimer->key, (s32) gEventTimer->fn);
             }
             startTime = osGetTime();
             gEventTimer->fn();
@@ -50,9 +50,9 @@ void runEventTimerNodes(void) {
             gEventTimer->time = __ull_div(__ll_mul(endTime - startTime, 0x40), 0xBB8);
             if (*(u16 *)(gPadSnapshot + 0xC) & 0x20) {
                 if (D_800E87F8 != NULL) {
-                    debugPrintf(D_800AA374, (s32) *D_800E87F8);
+                    debugPrintf(gDebugFmtCheckValue, (s32) *D_800E87F8);
                 }
-                debugPrintf(D_800AA384, gEventTimer->name);
+                debugPrintf(gDebugFmtTimerEnd, gEventTimer->name);
             }
         }
         gEventTimer = gEventTimer->next;

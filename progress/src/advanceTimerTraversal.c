@@ -30,7 +30,7 @@ extern EventTimer *gEventTimer;
 extern s16 gTimerCompletedMask;
 extern TimerPathEntry gTimerPathEntries[];
 
-void func_80026DEC(TimerPathEntry *, s32);
+void steerEventTrackActor(TimerPathEntry *, s32);
 s32 steerEventTimerCarToWaypoint(TimerPathEntry *);
 void startEventTimerActor(void *);
 s32 gameRandom(void);
@@ -66,7 +66,7 @@ void advanceTimerTraversal(void) {
         }
     }
 
-    func_80026DEC(entry, entry->targetIndex);
+    steerEventTrackActor(entry, entry->targetIndex);
     if (steerEventTimerCarToWaypoint(entry) < 0) {
         gEventTimer->stopX = gEventTimer->x;
         gEventTimer->stopY = gEventTimer->y;

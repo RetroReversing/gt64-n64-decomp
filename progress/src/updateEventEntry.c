@@ -41,7 +41,7 @@ extern f32 D_800AB250;
 
 void startEventTimerActor(Entry *);
 void initEventTimerActor(u8, f32);
-s32 func_80026DEC(Entry *, u16, s32);
+s32 steerEventTrackActor(Entry *, u16, s32);
 s32 steerEventTimerCarToWaypoint(Entry *);
 s32 guRandom(void);
 
@@ -70,7 +70,7 @@ s32 guRandom(void);
         }
     }
 
-    func_80026DEC(entry, entry->unk0C, bit);
+    steerEventTrackActor(entry, entry->unk0C, bit);
     if (steerEventTimerCarToWaypoint(entry) < 0) {
         gEventPathPlayerMask[entry->unk0A] &= ~bit;
         entry->flags &= 0xFFEF;

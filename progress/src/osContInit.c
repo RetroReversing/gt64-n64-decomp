@@ -639,17 +639,17 @@ u8 __osMaxControllers;
 OSTimer __osEepromTimer;
 OSMesgQueue eepromMesgQueue   ;
 OSMesg eepromTimerMsg;
-s32 D_800A9390 = 0 ;
+s32 gContInitDone = 0 ;
 /* Initialises the controller subsystem once: waits for the timing delay, sends the controller init command through the PIF, reads the controller status and clears the last command. */ s32 osContInit(OSMesgQueue* mq, u8* bitpattern, OSContStatus* data) {
     OSMesg dummy;
     s32 ret = 0;
     OSTime t;
     OSTimer mytimer;
     OSMesgQueue timerMesgQueue;
-    if (D_800A9390) {
+    if (gContInitDone) {
         return 0;
     }
-    D_800A9390 = 1 ;
+    gContInitDone = 1 ;
     t = osGetTime();
     if (t < (((u64)(500000) * osClockRate) / 1000000LL) ) {
         osCreateMesgQueue(&timerMesgQueue, &dummy, 1);

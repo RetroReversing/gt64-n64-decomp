@@ -1,4 +1,4 @@
-void func_80026DEC(void **, s32);
+void steerEventTrackActor(void **, s32);
 void updateEventTimerSlot(void *);
 s32 steerEventTimerCarToWaypoint(void *);
 void updateCarPathProgress(void *);
@@ -19,7 +19,7 @@ void beginEventTimerPath(void);
     slot = getActorSlot(*(s16 *)((u8 *)gEventTimer + 0x22));
     pathEntry = ((u16) *(s16 *)((u8 *)gEventTimer + 0x22) * 0xA8) - 0xA8 + gTimerPathEntries;
     updateCarPathProgress(pathEntry);
-    func_80026DEC((void **)pathEntry, *(u16 *)((u8 *)pathEntry + 0xC));
+    steerEventTrackActor((void **)pathEntry, *(u16 *)((u8 *)pathEntry + 0xC));
     updateEventTimerSlot(pathEntry);
     if (steerEventTimerCarToWaypoint(pathEntry) > 0) {
         if (*(u16 *)((u8 *)gTrackPath + 0x18) == *(u16 *)((u8 *)pathEntry + 0xC)) {

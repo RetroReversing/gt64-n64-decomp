@@ -30,16 +30,18 @@ u16 func_801B6CFC(u8 *arg0, s32 arg1) {
         *dst = v;
     }
     n_4 = 4;
+    q = D_8015FD80;
     for (i = 0; i < n_4; i++, dst++) {
-        v = D_8015FD80[i];
+        v = q[i];
         sum += v;
         *dst = v;
     }
     for (i = 0; i < 8; i++) {
         row = rankHistory[i];
         for (j = 0; ; ) {
-            *dst++ = *row;
-            sum += *row++;
+            u8 *r = row++;
+            *dst++ = *r;
+            sum += *r;
             if (++j < 8) continue;
             break;
         }

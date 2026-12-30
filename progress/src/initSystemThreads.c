@@ -8,8 +8,8 @@ s32 osViSetEvent(void *, s32, u8);
 s32 osViSetMode(void *);
 s32 osViSetYScale(f32);
 extern s32 osTvType;
-extern u8 D_800A82B0[];
-extern u8 D_800A8B70[];
+extern u8 osViModeTable[];
+extern u8 viModeMpal[];
 extern u8 gNodeListHead[];
 extern u8 gSystemMesgQueue[];
 extern u8 D_800DB26C[];
@@ -28,7 +28,7 @@ extern u8 D_800EEE00[];
 extern u8 D_800F0E00[];
 extern u8 D_800F0FB0[];
 extern u8 D_800F1160[];
-extern void func_800076A4(void);
+extern void systemEventThreadEntry(void);
 extern void func_80007AC4(void);
 extern void func_80007C80(void);
 
@@ -48,10 +48,10 @@ extern void func_80007C80(void);
     osViSetYScale(1.0f);
     switch (osTvType) {
     case 1:
-        osViSetMode(D_800A82B0);
+        osViSetMode(osViModeTable);
         break;
     case 2:
-        osViSetMode(D_800A8B70);
+        osViSetMode(viModeMpal);
         break;
     }
     osViBlack(1);
@@ -59,7 +59,7 @@ extern void func_80007C80(void);
     osSetEventMesg(0xE, gSystemMesgQueue, 0x60);
     osSetEventMesg(4, gSpTaskMesgQueue, 0x62);
     osSetEventMesg(9, gDpTaskMesgQueue, 0x61);
-    osCreateThread(D_800F0E00, 0x10, func_800076A4, 0, D_800ECE00, 0x78);
+    osCreateThread(D_800F0E00, 0x10, systemEventThreadEntry, 0, D_800ECE00, 0x78);
     osStartThread(D_800F0E00);
     osCreateThread(D_800F0FB0, 0xF, func_80007AC4, 0, D_800EEE00, 0x76);
     osStartThread(D_800F0FB0);

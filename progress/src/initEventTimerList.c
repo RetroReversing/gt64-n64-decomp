@@ -25,7 +25,7 @@ extern Object gEventTimerListHead[128];
 extern Object *gEventTimerPool[128];
 extern Object **gEventTimerPoolCursor;
 extern Object **gEventTimerFreeTop;
-extern const ObjectLabel D_800AA350[1], D_800AA35C[1];
+extern const ObjectLabel sEventTimerHeadLabel[1], sEventTimerTailLabel[1];
 extern u16 gEventTimerCount, gEventTimerStateFlags, gEventTimerRangeCount;
 void eventTimerNoopUpdate(void);
 
@@ -44,12 +44,12 @@ void eventTimerNoopUpdate(void);
     gEventTimerListHead[0].previous = (Object *)0xFFFFU;
     gEventTimerListHead[0].priority = 0;
     gEventTimerListHead[0].update = eventTimerNoopUpdate;
-    gEventTimerListHead[0].label = D_800AA350[0];
+    gEventTimerListHead[0].label = sEventTimerHeadLabel[0];
 
     gEventTimerListHead[1].next = (Object *)0xFFFFU;
     gEventTimerListHead[1].priority = 0xFFFFU;
     gEventTimerListHead[1].update = eventTimerNoopUpdate;
-    gEventTimerListHead[1].label = D_800AA35C[0];
+    gEventTimerListHead[1].label = sEventTimerTailLabel[0];
 
     gEventTimerFreeTop = gEventTimerPool;
     gEventTimerPoolCursor = gEventTimerFreeTop + 2;

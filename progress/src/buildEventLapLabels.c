@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 int sprintf(char *, const char *, ...);
 extern u16 gTextLanguage;
-extern M2C_UNK D_800AA770;
-extern M2C_UNK D_800AA784;
-extern M2C_UNK D_800AA798;
-extern M2C_UNK D_800AA7AC;
-extern M2C_UNK D_800AA7BC;
-extern M2C_UNK D_800AA7CC;
+extern M2C_UNK sLapLabelFormat_Lang0;
+extern M2C_UNK sFmtLapLabelNoTime;
+extern M2C_UNK sLapLabelFormatLang2;
+extern M2C_UNK sLapSummaryLabel_Lang0;
+extern M2C_UNK sLapLabelBlankPlaceholder;
+extern M2C_UNK sLapSummaryLabel_Lang2;
 extern void *gEventTimer;
 extern s16 gRaceLapCount;
 
@@ -33,13 +33,13 @@ extern s16 gRaceLapCount;
     for (lap = 0; lap < gRaceLapCount; lap++) {
         switch (gTextLanguage) {
         case 0:
-            sprintf(labelPtr, (const char *)&D_800AA770, lap + 1);
+            sprintf(labelPtr, (const char *)&sLapLabelFormat_Lang0, lap + 1);
             break;
         case 1:
-            sprintf(labelPtr, (const char *)&D_800AA784, lap + 1);
+            sprintf(labelPtr, (const char *)&sFmtLapLabelNoTime, lap + 1);
             break;
         case 2:
-            sprintf(labelPtr, (const char *)&D_800AA798, lap + 1);
+            sprintf(labelPtr, (const char *)&sLapLabelFormatLang2, lap + 1);
             break;
         }
         labelPtr += 0x10;
@@ -47,13 +47,13 @@ extern s16 gRaceLapCount;
     if (gRaceLapCount > 0) {
         switch (gTextLanguage) {
         case 0:
-            sprintf(labelPtr, (const char *)&D_800AA7AC);
+            sprintf(labelPtr, (const char *)&sLapSummaryLabel_Lang0);
             return;
         case 1:
-            sprintf(labelPtr, (const char *)&D_800AA7BC);
+            sprintf(labelPtr, (const char *)&sLapLabelBlankPlaceholder);
             return;
         case 2:
-            sprintf(labelPtr, (const char *)&D_800AA7CC);
+            sprintf(labelPtr, (const char *)&sLapSummaryLabel_Lang2);
             break;
         }
     }

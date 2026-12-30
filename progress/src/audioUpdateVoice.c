@@ -4,7 +4,7 @@ typedef struct {
     u8 pad[0x1C];
 } AudioVoice0x1C;
 
-extern u8 *(*D_800A8040[])();
+extern u8 *(*audioVoiceCmdHandlers[])();
 extern u8 D_800A80E4[];
 extern AudioVoice0x1C *gAudioVoices;
 extern u8 *gMusicTrackStart;
@@ -39,7 +39,7 @@ void updateAudioRampRecord(void *);
     if (var_s0 != NULL) {
         var_a2 = *var_s0;
         while (var_a2 >= 0x80) {
-            var_s0 = D_800A8040[var_a2 & 0x7F](arg0, var_s0 + 1, var_a2);
+            var_s0 = audioVoiceCmdHandlers[var_a2 & 0x7F](arg0, var_s0 + 1, var_a2);
             if (var_s0 == NULL) break;
             var_a2 = *var_s0;
         }

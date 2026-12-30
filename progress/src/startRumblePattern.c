@@ -25,8 +25,8 @@ typedef struct {
 
 extern s16 gEventType;
 extern s16 gPadPortMap[];
-extern s16 D_80095A90;
-extern RumblePattern D_80095A70[];
+extern s16 gRumblePatternMaxIndex;
+extern RumblePattern rumblePatternTable[];
 extern RumbleSlot gRumbleStatus[];
 
 s32 setRumbleMotor(s32, s32);
@@ -36,7 +36,7 @@ s32 setRumbleMotor(s32, s32);
     u32 bits;
 
     slot = gPadPortMap[slot];
-    if (D_80095A90 < patternIndex) {
+    if (gRumblePatternMaxIndex < patternIndex) {
         return 1;
     }
     if ((gRumbleStatus[slot].status.word >> 28) == 0) {
@@ -48,7 +48,7 @@ s32 setRumbleMotor(s32, s32);
     if (gEventType == 8 || gEventType == 9 || gEventType == 10) {
         return 3;
     }
-    pattern = &D_80095A70[patternIndex];
+    pattern = &rumblePatternTable[patternIndex];
     bits = pattern->bits;
     gRumbleStatus[slot].timing = pattern->timing;
     gRumbleStatus[slot].remaining = gRumbleStatus[slot].timing.halves.duration;

@@ -1,9 +1,9 @@
 /* its saved C fitted to the target by autopilot */
 f32 atan2Degrees(f64, f64);
 
-extern f64 D_800AA608;
-extern f64 D_800AA610;
-extern f64 D_800AA618;
+extern f64 sDrawDistSqLimitA;
+extern f64 sDrawDistSqLimitSide;
+extern f64 sDrawDistSqLimitC;
 
 typedef struct {
     u16 m0;
@@ -85,9 +85,9 @@ void func_80009698(Obj *arg0, u16 arg1) {
             if (pitch > 360.0) {
                 pitch -= 360.0;
             }
-            if (((pitch <= 180.0f) && ((distSq = dySq + distXZ) <= D_800AA608)) ||
-                ((yaw >= 45.0f) && (yaw <= 135.0f) && (pitch <= 180.0f) && ((distSq = dySq + distXZ) <= D_800AA610)) ||
-                ((pitch > 180.0f) && ((distSq = dySq + distXZ) <= D_800AA618))) {
+            if (((pitch <= 180.0f) && ((distSq = dySq + distXZ) <= sDrawDistSqLimitA)) ||
+                ((yaw >= 45.0f) && (yaw <= 135.0f) && (pitch <= 180.0f) && ((distSq = dySq + distXZ) <= sDrawDistSqLimitSide)) ||
+                ((pitch > 180.0f) && ((distSq = dySq + distXZ) <= sDrawDistSqLimitC))) {
                 gDrawListHead->m8 = distSq;
                 gDrawListHead->m0 = arg0->m2;
                 gDrawListHead->m2 = arg0->m4;

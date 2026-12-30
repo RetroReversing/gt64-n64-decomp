@@ -4,10 +4,10 @@ typedef struct AngleSample {
 } AngleSample;
 
 extern const AngleSample gAtan2Table[];
-extern f64 D_800AA658;
-extern f64 D_800AA660;
-extern f64 D_800AA668;
-extern f64 D_800AA670;
+extern f64 sAtan2MaxAngleDeg;
+extern f64 sAtan2HalfTurnDeg;
+extern f64 kF64Angle180Atan2;
+extern f64 sFullTurnDegreesAtan2;
 
 f64 absDouble(f64);
 
@@ -35,7 +35,7 @@ f32 atan2Degrees(f64 vertical, f64 horizontal) {
     tableIndex = 0;
     absVertical = absDouble(vertical);
     absHorizontal = absDouble(horizontal);
-    while ((f64)gAtan2Table[tableIndex].angle < D_800AA658) {
+    while ((f64)gAtan2Table[tableIndex].angle < sAtan2MaxAngleDeg) {
         if ((f32)(absVertical / absHorizontal) <= gAtan2Table[tableIndex].ratio) {
             break;
         }
@@ -44,13 +44,13 @@ f32 atan2Degrees(f64 vertical, f64 horizontal) {
     angle = gAtan2Table[tableIndex].angle;
 
     if (horizontal < 0.0 && vertical > 0.0) {
-        angle = (f32)(D_800AA660 - (f64)angle);
+        angle = (f32)(sAtan2HalfTurnDeg - (f64)angle);
     }
     if (horizontal < 0.0 && vertical < 0.0) {
-        angle = (f32)((f64)angle + D_800AA668);
+        angle = (f32)((f64)angle + kF64Angle180Atan2);
     }
     if (horizontal > 0.0 && vertical < 0.0) {
-        angle = (f32)(D_800AA670 - (f64)angle);
+        angle = (f32)(sFullTurnDegreesAtan2 - (f64)angle);
     }
     return angle;
 }

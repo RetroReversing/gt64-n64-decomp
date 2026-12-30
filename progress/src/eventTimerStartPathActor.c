@@ -1,4 +1,4 @@
-s32 func_80026DEC(void *, u16);
+s32 steerEventTrackActor(void *, u16);
 s32 steerEventTimerCarToWaypoint(void *);
 s32 updateCarPathProgress(void *);
 s32 updateEventTimerMotion(void *);
@@ -18,7 +18,7 @@ extern u8 gTimerPathEntries[];
 
     pathEntry = (*(u16 *)((u8 *)gEventTimer + 0x22) * 0xA8) - 0xA8 + gTimerPathEntries;
     updateCarPathProgress(pathEntry);
-    func_80026DEC(pathEntry, *(u16 *)((u8 *)pathEntry + 0xC));
+    steerEventTrackActor(pathEntry, *(u16 *)((u8 *)pathEntry + 0xC));
     steerEventTimerCarToWaypoint(pathEntry);
     actor = getActorSlot((s16) *(u16 *)((u8 *)gEventTimer + 0x22));
     *(u8 *)((u8 *)gEventTimer + 0x119) = (u8) (*(u8 *)((u8 *)gEventTimer + 0x119) | 0x40);

@@ -23,7 +23,7 @@ extern u16 gEventPhase;
 extern s32 *gEventPhaseList;
 extern u16 gPadPressed;
 extern void *gEventTimer;
-extern char D_800AA6F0[];
+extern char sFmtWeatherPhase[];
 
 typedef struct EventPhaseTimer {
     u8 pad0[0x1C];
@@ -54,7 +54,7 @@ void updateEventPhaseSelector(void) {
     if (frames > 0) {
         switch (gTextLanguage) {
         case 0:
-            sprintf(label, D_800AA6F0, gEventPhase, &gEventPhase);
+            sprintf(label, sFmtWeatherPhase, gEventPhase, &gEventPhase);
             queueTextDraw(label, 0x30, 0xD0, 0, 0);
             frames = LABEL_FRAMES;
             break;

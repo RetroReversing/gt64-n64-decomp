@@ -38,7 +38,7 @@ extern TrackConfig *eventTrackObjects;
 extern MotionEntry gTimerPathEntries[];
 extern f32 gEventTimerRaceSpeed;
 
-void func_80026DEC(MotionEntry *, u16);
+void steerEventTrackActor(MotionEntry *, u16);
 void initEventTimerActor(u8, f32);
 void updateEventTimerActor(void);
 
@@ -64,7 +64,7 @@ void updateEventTimerActor(void);
         pathEntry->z = gEventTimer->z;
         pathEntry->flags |= 0x40;
         pathEntry->rate = gEventTimerRaceSpeed;
-        func_80026DEC(pathEntry, pathEntry->to);
+        steerEventTrackActor(pathEntry, pathEntry->to);
 
         if (gEventTimer->player == 1) {
             initEventTimerActor(3, pathEntry->rate);

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 /* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul, tried by autopilot */
 
-s32 func_80026DEC(void *, u16);
+s32 steerEventTrackActor(void *, u16);
 s32 steerEventTimerCarToWaypoint();
 s32 updateEventTimerControl();
 s32 getActorSlot();
@@ -37,7 +37,7 @@ extern s32 initEventTimerPathEntry;
     if ((f64) M2C_FIELD(entry, f32 *, 0x54) < D_800AB200) {
         M2C_FIELD(entry, f32 *, 0x54) = (f32) ((f64) M2C_FIELD(entry, f32 *, 0x54) + D_800AB208);
     }
-    func_80026DEC(entry, M2C_FIELD(entry, u16 *, 0xC));
+    steerEventTrackActor(entry, M2C_FIELD(entry, u16 *, 0xC));
     if (steerEventTimerCarToWaypoint(entry) < 0) {
         gEventPathPlayerMask[M2C_FIELD(entry, u16 *, 0xA)] &= ~playerBit;
         M2C_FIELD(gEventTimer, s32 **, 0) = &initEventTimerPathEntry;
