@@ -126333,6 +126333,92 @@
    "vram": 2149281516,
    "unit": "code_801B6CFC",
    "mode": "rom"
+  },
+  "recordSplitTime": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d"
+   },
+   "symbols_sha256": "6b874e82d82cfd2880e08537ba4def271b4b7d2bbc4e9f5617b91e728a8c4c39",
+   "recorded_at": 1798640906.184381,
+   "attempt_id": 395137004942,
+   "source_sha256": "03140c023aedcb7e94ca62af1a08322b5cd1cffd6957098228613797a1b09f8e",
+   "header_sha256": "6a3231f39b91b80375fa2152f4cfbe8aaf2c407f2a6e6fd196988654acdef651",
+   "context_version": 578,
+   "compiler": {
+    "toolchain": "ido-5.3",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-5.3",
+    "registry_sha256": "996164bdd1368b3a7b1943ddcda5e465878114f2b4ab87b9f75c7ce5ca753c0e",
+    "install_sha256": "19b691268844ec8dfa0e02521c7e01b1897a55378aae02e78993d1d730dd2f83",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-5.3",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "b941246af78748f4e081f496dac0a9e2056d3d8d",
+     "game_code": "NGCE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-5.3/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "6a3231f39b91b80375fa2152f4cfbe8aaf2c407f2a6e6fd196988654acdef651"
+   },
+   "target_sha256": "52f30a9e9d05a88386ce7f6747d8be151b40e55a6418e1e9df6f405ceda7b459",
+   "relocations_sha256": "10d2bea5a01f0aa0213088c204e01dccf466bb8c2b89cce2da0fcbbc2016e75c",
+   "vram": 2147578508,
+   "unit": "main",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -128124,7 +128210,8 @@
   "5c9858e17c79e0c32327a0fa34df2b7ce25d73bf90fb63df4ea0203175d9a2fa": "typedef struct BCC60Owner {\n    void (*callback)(void);\n    u8 pad04[0x0C];\n    u32 priority;\n    u8 pad14[0x0E];\n    u16 slot;\n    u8 pad24[0x1C];\n    f64 x;\n    f64 y;\n    f64 z;\n    u8 pad58[0x1C];\n    u16 kind;\n    u8 pad76[0x92];\n    void *resource;\n} BCC60Owner;\nextern BCC60Owner *gEventTimer;\nextern u16 D_800E8852;\nextern u8 D_801C1950[];\nvoid *eventTimerAdd(s32, u32, s32);\nvoid initEventTimerLabelSlot(void);\nvoid eventTimerSetupPhase(void);\nvoid eventTimerInitLabels(void);\n\n/* Starts event timer setup: clears the timer's position, sets its slot and kind, points it at the resource table, and queues the label-slot and phase setup callbacks. */ void beginEventTimerSetup(void) {\n    gEventTimer->slot = 2;\n    gEventTimer->kind = D_800E8852;\n    gEventTimer->x = 0.0;\n    gEventTimer->y = 0.0;\n    gEventTimer->z = 0.0;\n    gEventTimer->resource = D_801C1950;\n    eventTimerAdd((s32)initEventTimerLabelSlot, 0x4100, 1);\n    eventTimerAdd((s32)eventTimerSetupPhase, gEventTimer->priority + 1U, 1);\n    gEventTimer->callback = eventTimerInitLabels;\n}\n",
   "ba31242f9211dd3a3fb510ee757163f9b3d58b68a2a97f3fe27c76a3686c793b": "extern void (**gEventTimer)(void);\nextern s16 gEventType;\nvoid sendEventTimerDataRequest(void);\n\n/* Selects event type 1 and makes the event timer's update callback sendEventTimerDataRequest. */\ns32 beginEventTypeOne(void) {\n    gEventType = 1;\n    *gEventTimer = sendEventTimerDataRequest;\n}",
   "54a30b1a44ee8e32313d598c832456b83effb0d52f7a68e46edc727c74898d05": "typedef struct { f64 x, y, z; } Point3;\n\ns32 segmentsIntersectXZ(Point3 *a, Point3 *b, Point3 *c, Point3 *d) {\n    f64 ax = a->x;\n    f64 az = a->z;\n    f64 cx = c->x;\n    f64 bx = b->x;\n    f64 cz = c->z;\n    f64 bz = b->z;\n    f64 dx_ = d->x;\n    f64 dz_ = d->z;\n    f64 p = (bx - ax) * (dz_ - cz);\n    f64 q = (bz - az) * (dx_ - cx);\n    f64 divisor;\n    f64 first, second;\n\n    divisor = p - q;\n    if (p == q) return 0;\n    first = ((az - cz) * (dx_ - cx) - (ax - cx) * (dz_ - cz)) / divisor;\n    second = ((az - cz) * (bx - ax) - (ax - cx) * (bz - az)) / divisor;\n    if ((first >= 0.0) & (first <= 1.0) & (second >= 0.0) & (second <= 1.0)) return 1;\n    return 0;\n}\n",
-  "77f76c07ff3bb9d449916c6e13eaea5a6eff31ec55872dd90c6bfe9d3faf68ec": "extern s16 gEventSlotIds[8];\nextern s16 D_8015FD80[4];\nextern u8 rankHistory[8][8];\nextern s16 gEventTimerControllerRows[][11];\nextern s16 gEventSlotVariant[8];\nextern u8 D_8015FD68[4];\nextern u8 gEventCountdown[4];\n\nvoid loadEventRecordData(u8 *src, s32 idx) {\n    s32 i, j;\n\n    i = 0;\nloop1:\n    {\n        u8 v1 = *src++;\n        gEventSlotIds[i] = v1;\n    }\n    i++;\n    if (i < 8) goto loop1;\n    {\n        s32 n = 4;\n        s16 *dst = D_8015FD80;\n        for (i = 0; i < n; i++) {\n            u8 v2 = *src++;\n            dst[i] = v2;\n        }\n    }\n    {\n        u8 *p;\n        i = 0; j = 0; p = (u8 *)rankHistory;\n        do {\nloop_inner:\n            *p++ = *src++;\n            j++;\n            if (j < 8) goto loop_inner;\n            i++;\n            j = 0;\n        } while (i < 8);\n    }\n    {\n        s32 n = 11;\n        for (i = 0; i < n; i++) {\n            gEventTimerControllerRows[idx][i] = *src++;\n        }\n    }\n    for (i = 0; i < 8; i++) {\n        u8 v5 = *src++;\n        gEventSlotVariant[i] = v5;\n    }\n    for (i = 0; i < 4; i++) {\n        D_8015FD68[i] = *src++;\n    }\n    {\n        u8 *p = gEventCountdown;\n        i = 0;\n        do {\n            *p++ = *src++;\n            i++;\n        } while (i < 4);\n    }\n}\n"
+  "77f76c07ff3bb9d449916c6e13eaea5a6eff31ec55872dd90c6bfe9d3faf68ec": "extern s16 gEventSlotIds[8];\nextern s16 D_8015FD80[4];\nextern u8 rankHistory[8][8];\nextern s16 gEventTimerControllerRows[][11];\nextern s16 gEventSlotVariant[8];\nextern u8 D_8015FD68[4];\nextern u8 gEventCountdown[4];\n\nvoid loadEventRecordData(u8 *src, s32 idx) {\n    s32 i, j;\n\n    i = 0;\nloop1:\n    {\n        u8 v1 = *src++;\n        gEventSlotIds[i] = v1;\n    }\n    i++;\n    if (i < 8) goto loop1;\n    {\n        s32 n = 4;\n        s16 *dst = D_8015FD80;\n        for (i = 0; i < n; i++) {\n            u8 v2 = *src++;\n            dst[i] = v2;\n        }\n    }\n    {\n        u8 *p;\n        i = 0; j = 0; p = (u8 *)rankHistory;\n        do {\nloop_inner:\n            *p++ = *src++;\n            j++;\n            if (j < 8) goto loop_inner;\n            i++;\n            j = 0;\n        } while (i < 8);\n    }\n    {\n        s32 n = 11;\n        for (i = 0; i < n; i++) {\n            gEventTimerControllerRows[idx][i] = *src++;\n        }\n    }\n    for (i = 0; i < 8; i++) {\n        u8 v5 = *src++;\n        gEventSlotVariant[i] = v5;\n    }\n    for (i = 0; i < 4; i++) {\n        D_8015FD68[i] = *src++;\n    }\n    {\n        u8 *p = gEventCountdown;\n        i = 0;\n        do {\n            *p++ = *src++;\n            i++;\n        } while (i < 4);\n    }\n}\n",
+  "03140c023aedcb7e94ca62af1a08322b5cd1cffd6957098228613797a1b09f8e": "typedef union PackedTime {\n    s32 word;\n    s8 signed_bytes[4];\n} PackedTime;\nextern s32 *gEventTimer;\nextern PackedTime gSplitHistory[];\n\nvoid recordSplitTime(s32 arg0) {\n    PackedTime *p;\n    s32 v;\n    s32 *d;\n    s8 c;\n    s32 diff;\n\n    p = &gSplitHistory[arg0];\n    v = p[0].word;\n    if (v == 0) {\n        d = gEventTimer;\n        p[0].word = (u32)(d[77] / 10) & 0xFFFFFFU;\n        p[0].word = p[0].word | 0xF8000000;\n        p[72].word = d[77] / 10;\n        return;\n    }\n    d = gEventTimer;\n    c = p[0].signed_bytes[0];\n    diff = (d[77] / 10) - (v & 0xFFFFFF);\n    p[0].word = diff & 0xFFFFFF;\n    p[0].signed_bytes[0] = -c;\n    p[72].word = d[77] / 10;\n    p[72].signed_bytes[0] = c + 1;\n}\n"
  },
  "headers": {
   "2453734595c8bb66341cc2a7c6275e766d3ccf4f57c212a503564420f60f5485": "/* context.h for GT64: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n\n/* Race event timer object (gEventTimer). Offsets are from the race and timer code. */\nstruct RaceEventTimer {\n    void (*update)(void);  /* 0x00: per-frame state callback */\n    u8 pad04[0x08];\n    void *target;          /* 0x0C: race target object */\n    u8 pad10[0x0C];\n    s32 tickCount;         /* 0x1C */\n    u8 pad20[0x02];\n    u16 racerNum;          /* 0x22: 1-based racer index */\n    u8 pad24[0x60];\n    u8 alpha;              /* 0x84: fade alpha, steps up by 2 to 0xFF */\n    u8 fadeOutAlpha;       /* 0x85: fade-out alpha, steps down by 8 */\n    u8 pad86[0xAE];\n    s32 raceTime;          /* 0x134 */\n    u8 pad138[0x18];\n    s16 linesState;        /* 0x150 */\n    u8 pad152[0x12];\n    f32 angleLimitDeg;     /* 0x164: 180.0f, a full half-turn in degrees */\n    f32 speedScale;        /* 0x168: loaded from D_800AAC80 */\n    s16 frameLimit;        /* 0x16C: 0x3FD */\n    s16 timeoutTicks;      /* 0x16E: 20000 */\n    s16 enabled;           /* 0x170: set to 1 by initEventTimerDefaults */\n};\n\n/* One entry of the event label table, indexed [label][language]. */\nstruct EventLabel {\n    const char *text;\n    s16 x;\n    s16 y;\n};\n\n/* One voice slot in gAudioChannels (stride 0x120). */\nstruct AudioChannel {\n    u8 pad00[0x14];\n    s32 key;               /* 0x14: matched against the caller's key */\n    u8 pad18[0x9A];\n    s16 volume;            /* 0xB2: set by setAudioChannelsWithKey */\n    u8 padB4[0x6C];\n};\n\n/* One controller sample: buttons (N64 bit layout), analog stick X/Y, and a trailing word. */\ntypedef struct PadInput {\n    u16 buttons;  /* 0x00: button mask; stick-to-D-pad bits are added to a copy */\n    s8 stickX;    /* 0x02: analog X, negative is left */\n    s8 stickY;    /* 0x03: analog Y, negative is down */\n    u16 extra;    /* 0x04 */\n} PadInput;\n",

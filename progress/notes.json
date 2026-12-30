@@ -4927,15 +4927,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:c3891ac5410ee498290cff8bf71300e20dc63d9d6e248620e9b911c55a53c0d0"
  },
  {
-  "function": "recordSplitTime",
-  "text": "Profile probe: this saved C scores 4875 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 5845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797950073.558092,
-  "score_before": 5845,
-  "score_after": 4875,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
- },
- {
   "function": "updateEventTimerMotion",
   "text": "Profile probe: this saved C scores 2000 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (10 of its 12 nearest matched neighbours were built with it), 3485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10085,15 +10076,6 @@
   "created_at": 1798051687.275318,
   "score_before": 3485,
   "score_after": 3485
- },
- {
-  "function": "recordSplitTime",
-  "text": "early return with local d per path; worse: d hoisted (5070), if/else (6220), double d in zero path (5265)\nbest 4485; divisor in a2 not a3; mask built before branch",
-  "by": "claude-haiku-179",
-  "created_at": 1798051709.809242,
-  "score_before": 5845,
-  "score_after": 4485,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
  },
  {
   "function": "initEventTimerList",
@@ -17850,15 +17832,6 @@
   "score_before": 10190,
   "score_after": 3461,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:8fdf4726337eb4c915ac918cc9da3437cd72d75378cd3ed591d8d37d1e9fba59"
- },
- {
-  "function": "recordSplitTime",
-  "text": "Profile probe: this saved C scores 860 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798127486.685486,
-  "score_before": 4485,
-  "score_after": 860,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
  },
  {
   "function": "eventTimerSetJitter",
@@ -28747,15 +28720,6 @@
   "score_after": 0
  },
  {
-  "function": "recordSplitTime",
-  "text": "Saved 860 -> 705 by stored_temp_reread: immediately read p[0] after storing masked division instead of a local; no intervening side effects. Remaining differences largely div-by-10 denominator register a3 target vs a2 candidate, scheduling and one missing instruction. proof hit 400 cap with 343 children unjudged.",
-  "by": "manual-bbdfc21d4f4844a8",
-  "created_at": 1798334152.111975,
-  "score_before": 860,
-  "score_after": 705,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
- },
- {
   "function": "sfxVoiceStateById",
   "text": "Retained 140 alternate reproduced under IDO 7.1 -O2 -mips1. Bounded repair pass (220 judged) produced score 130 with byte_pointer_sum_staged: `entry = (void *)(i * 4 + (s32)D_80199FF0)` instead of `entry = D_80199FF0 + i * 4`. Diagnostic only: the signed pointer-to-integer arithmetic is not established C-equivalent and must not be submitted as faithful progress. The 140 source and profile are retained in the prior compiler experiment; compiler pass dump tooling supports GCC-family only, not IDO. 107 step-two children remained unjudged.",
   "by": "manual-d9d8624ef10e4606",
@@ -29094,15 +29058,6 @@
   "created_at": 1798337267.068856,
   "score_before": 868,
   "score_after": 868
- },
- {
-  "function": "recordSplitTime",
-  "text": "Verified score 20 from 705 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. All 88 instructions present. Four register rows remain in the nonzero arm. The low word is t8 in target and t7 in candidate, quotient is t7 and a2, and delta is a2 and t8. Compare the and, mflo, subu, and and rows.\n\nThe improvement keeps the signed divides and word and byte stores. Convert the zero-arm signed quotient to unsigned before applying the unsigned 24-bit mask. For the nonzero arm, put the mask before the signed-byte load and the quotient in C after the byte load. Controls scored 550 before the unsigned zero-arm cast, 35 with the cast and previous order, and 20 with the cast and revised order. The union alone scored 705 and using a word byte temporary or changing block scopes did not close the residual allocation. A separate delta and writing to the masked local both tied at 20. Reusing the test input or quotient scored 70 and an inline division 195. No other optimization level improved the baseline. No inline assembly or register bindings.",
-  "by": "manual-ccd7b4587b2544fa",
-  "created_at": 1798337404.424087,
-  "score_before": 705,
-  "score_after": 20,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
  },
  {
   "function": "rampEventTimerStep",
@@ -32067,14 +32022,6 @@
   "score_after": 11462
  },
  {
-  "function": "recordSplitTime",
-  "text": "Changing the masked 24-bit low local from s32 to u32, with equivalent masked modular subtraction and same store order, scores 985 under IDO 5.3 O2 mips1 vs saved 20. No save.",
-  "by": "manual-26b7e143e320483a",
-  "created_at": 1798356404.442592,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "updateRaceLapState",
   "text": "Saved 25 uses signed right shift by u16 index+31 without masking, undefined for most inputs. Defined target-equivalent selected low bit uses `(u32)sign_extended_flags >> ((index+31U)&31U)`; sibling 8001AF4C verified this across full s16/u16 domains. Diagnostic /tmp/gt64-8001C09C-defined.c scores 735 under IDO 5.3 -O2 -mips1, so not saved. Target native srav masks low five bits. Existing saved flags shift needs this correction for portable C.",
   "by": "manual-dcb45de3ba234e8a",
@@ -32937,14 +32884,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:6f1f5bf17887e8b62092c72ca727b3645dc9d47b08ceb74d102efa4aaa7b3f4c"
- },
- {
-  "function": "recordSplitTime",
-  "text": "R106 active IDO 5.3 -O2 -mips1 fresh 20. Native initializer 80012100 clears parallel words at D_801601F8 and +0x120 until first cursor reaches D_80160318, proving adjacent 72-word primary/comparison banks. Declare extern PackedTime D_801601F8[2][72], use p=&D_801601F8[0][arg0], and replace p[72] with D_801601F8[1][arg0]; score remains 20, eliminates cross-subarray pointer arithmetic. Named two-bank struct equally 20, signed long divisor literal 20, separate comparison pointer 750, separate linked D_80160318[72] address 1430. Both divides and all word/byte stores retained. Sole named caller 800173EC only passes nonnegative result=progress*3+slot after mode checks, and D_8015FC34 is initialized from D_8015FC38 on this route; complete runtime upper bound remains unproved. No promotion, no profile change.",
-  "by": "manual-6790529265434029",
-  "created_at": 1798371873.302346,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "eepromWriteSaveImage",
@@ -35355,14 +35294,6 @@
   "score_after": 10892
  },
  {
-  "function": "recordSplitTime",
-  "text": "R152 bounded diagnostic, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 20 freshly repeated. Native 80012100 zeroes two complete 72-word banks, so the aggregate D_801601F8[2][72] is the actual storage and ties 20. Explicit unsigned modulo tag stores tie 20 too. Target reads tag as signed byte and stores the physical first byte (high-order byte on big endian), with negated tag or increment, signed division by 10 and low-24 elapsed subtraction; the signed tick quotient minus low24 is representable throughout. Early elapsed capture scores 50, with explicit tag arithmetic 1125. Remaining four rows in nonzero arm are and/mflo/subu/and register allocation. Sole caller 800173EC passes 3*current plus 0/1 or 3*oldCurrent plus 2, gated by nonnegative index. Its finish test bypasses the call when FC34 >= 0 and current >= FC34. With limit 0..24, first route reaches at most 70. Second route 80014524 writes current from next and increments next; eight constructor/reset entry points initialize current=-1 and next=current+1. If no halfword wrap/aliased mutation and the same nonnegative limit applies, post-call finish gate yields old <=22, so index <=68. Negative FC34, upper limit and indirect mutation closure are still open, so there is no unconditional consumer bound. No source or compiler profile saved.",
-  "by": "manual-db646596732047a3",
-  "created_at": 1798384268.470535,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_800471C8",
   "text": "R174 generic engine record initialization, active IDO 5.3 -O2 -mips1 baseline 700. Restoring the native +0xBA then +0xB8 quotient stores as u16 lvalues (both consumers use lhu) scores 660; adding word quotient with explicit narrowing at writes scores 1040; initial byte projection plus both u16 stores scores 1120. Diagnostic /tmp/gt64-800471C8-r174.23v1pG/unsigned_stores.c. 660 still schedules +0xE4 read before +0x58 zero and sinks both restored quotient stores together after +0x18 default, unlike native. Startup 800451AC writes divisor 50 or 60 before calls and allocates count*0x120 records. Full indirect caller/lifecycle and physical store order remain uncleared. No source/profile save. No music data accessed.",
   "by": "manual-ef4ea567b8854b62",
@@ -35955,22 +35886,6 @@
   "created_at": 1798386895.919099,
   "score_before": 2,
   "score_after": 2
- },
- {
-  "function": "recordSplitTime",
-  "text": "R190 active IDO 5.3 -O2 -mips1 reverified canonical and two-bank [2][72] reference at 20. Four token-identical physical layouts on bank-typed source (join low mask with tag load, join tag with signed divide, join divide with word store, or split final mask from subtraction) all emit instructions identical to both references. Native two divisions, four ordered word/byte stores on nonzero path and low-mask effects preserved. Caller upper bound remains open. No source or profile save.",
-  "by": "manual-2fbc9595d23d49f1",
-  "created_at": 1798386935.579829,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-2fbc9595d23d49f1",
-  "created_at": 1798386935.669425,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "eventTimerSpawnMarker",
@@ -37445,14 +37360,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:5b4b00b73d93a6210e6cb4805b799a66c407ed608a85ab179491a71d0620c5c2"
  },
  {
-  "function": "recordSplitTime",
-  "text": "R204 active IDO 5.3 -O2 -mips1 canonical and true [2][72] table reference score 20, same four GPR rows. Explicit unsigned final delta after signed quotient-low, then mask low 24 bits, scores 985. Signed subtraction range is safe for every signed tick and 24-bit low word. New mapped bound evidence: 13DC4 linked mode table places 17A04\u219217D5C/1845C\u2192173EC only in mode 1/submode 3, where FC34 copies FC38. 801A61B8 supplies 3/6/12/24 from audited option 0..3. Two mapped FC38=-1 writes trace to mode 4 (0313C\u2192034F8\u21920FA24) and mode 3 (05774\u2192058D4\u219210614), whose routes are distinct. 69-body direct-call closure of eight 17A04 callback handlers found only 14524 writing owner progress +0x150/+0x152. Constructors start at \u22121/0; successful 14524 returns old and assigns current=next before incrementing next. 173EC finish guard bypasses the table consumer at current >= FC34 and returns 1 so 17D5C/1845C leave the active handler. On mapped no-alias routes this bounds first index to <=70 and second to <=68 before nonnegative guard. Indirect writers/lifecycle alias closure remains limited. No canonical or profile change.",
-  "by": "manual-7f1270caeb2a4e55",
-  "created_at": 1798393953.208573,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "initRumbleSystem",
   "text": "R229 generic controller/motor initialization: IDO5.3 -O2 -mips1 canonical 778, native queue/buffer order and u8 input with typed SDK queue/thread prototypes scores diagnostic 155. Full diff has four register zero/address reorderings only, no memory/call order changes; frame 0x70 vs 0x68. Native D_8019A378 queue has 0x18 bytes and D_8019A390 has six words; matched caller supplies SI queue, mask and four status records. SDK thread callback is void(void*), sole mapped publisher passes NULL, but existing matched worker 80043990 is void(void); a read-only unused-argument signature probe scored 230 under worker IDO7.1 profile, not exact. Therefore caller remains private at /tmp/dd-terra3-43cb4.q5slYh/caller.c, full diff there; no device operation, matched-source or profile change.",
   "by": "manual-eca040c902864a6b",
@@ -38772,14 +38679,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:fc7da2abe3e61a48589f432a939ab4c70817af9c3da61449c9f62e5604e5a0a7"
- },
- {
-  "function": "recordSplitTime",
-  "text": "R279 active IDO 5.3 -O2 -mips1 typed two-bank reference and one actual s32 low24 mask local shared over both nonzero-arm ANDs each score 20, complete raw diff reports identical. Both already retain mask in native t0, with four unrelated input-low/quotient/delta allocation rows. Signed quotient-minus-low range provably representable, both divides and all ordered word/tag stores unchanged. Native 12100 initializes both 72-entry banks. Direct FC34 writes in mapped main all belong to 13DC4 and known normal caller path supports indices <=70/68; indirect mutation/lifecycle closure not established. No save or compiler profile change. Evidence /tmp/gt64-8001728C-r279.yfzCAs.",
-  "by": "manual-acf6ba79328a44f8",
-  "created_at": 1798523610.611756,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "drawEventMenuRows",
@@ -43878,15 +43777,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:3bbf6e8943fb15e109641deabcb116f55a5649685feef843c97a6c6117f22ddf"
  },
  {
-  "function": "recordSplitTime",
-  "text": "Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-64d8555197f84035",
-  "created_at": 1798573168.593893,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
- },
- {
   "function": "loadTrackSegments",
   "text": "Five real bugs in saved 6061 best.c (ido-5.3 -O2 -mips1): (1) missing extern s32 *D_80161F58 = temp_v0->f04, dmaRomChunk uses D_80161F58[0] and [1]; (2) missing extern u16 D_80162668 (best.c duplicated D_8016266A); (3) D_80161D50 loop var_v1 stride is 4 (not 0x10) and stores temp_v0_2 (not 0); (4) D_80160950 loop var_v0 stride is 0x14 bytes (not 0x50); (5) D_80161F68 loop uses s32 var_s0_2 = (D_80161F60 - D_80162668) + 1 and increments both var_s0_2 += 1 and var_v0_2 += 2. Also change s16 var_s0_3/var_s2_2 to s32 and replace pad[20] with Mtx sp98/sp58 (fixed2.c reached 6352 faithfully vs broken 6061 baseline; did not overwrite saved best).",
   "by": "manual-7acf26d8e0aa4125",
@@ -45509,14 +45399,6 @@
   "score_before": 917,
   "score_after": 701,
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:2b5c9a74cd61716fc89a316086dfb90d15cc1a22df4444933bc9ab5a9673eda3:2896277d6678ad56a1b3553baff07cc3a9644b6bc83505655e5df6a85900930c"
- },
- {
-  "function": "recordSplitTime",
-  "text": "gt64-he-700: Held at 20 (4 pure regalloc rows: and $t8/$t7, mflo $t7/$a2, subu $a2/$t8, and $t9,$a2/$t8,$t0). Ruled out 22 variants: swap_c_low/inline_low/if_else/decl_low_quot_c/local_diff/neg_low_plus_quot/s32_mask_cast/arrow_not_idx0 (all 20), quot_before/between_low_c (35), local_d77 (85), inline_quotient/inline_both (195), swap_sb_p72 (350), c2_temp (355), u32 low/quot/sub (985), quot_in_if (1675), reuse_quot_in_p72 (2055).",
-  "by": "manual-4f039debe63f4512",
-  "created_at": 1798594922.106944,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "updateEventTimerVisibility",
@@ -47156,14 +47038,6 @@
   "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:a75f66998c802a33a33487593fd2e43a5339ef99d01b895b8f8f1c7e1f7df69f:493ac3b50eda18a06f3549184c8e04682d8c792cf8d269a8e303f4f3392196cf"
  },
  {
-  "function": "recordSplitTime",
-  "text": "gt64-he-886 clean check at 20 (4 pure regalloc rows: 3-cycle $t8/$t7/$a2 vs $t7/$a2/$t8 on low, quotient, quotient-low). Ruled out 17 additional variants beyond gt64-he-700: reg_p/v/d/c/low/quot, c_s32, decl_quot_low, decl_all_rev (all 20); reuse_v_for_low/quot_minus_eq_low/quot_masked_sub (70); c_char (500); mask_u_both (535); mask_u_final/mask_u_low (985); p_plus_72 (1150). Confirmed IDO 5.3 regalloc tie.",
-  "by": "manual-53037ea83f234ccc",
-  "created_at": 1798603453.831163,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_801A4C80",
   "text": "gt64-he-887: Clean check on func_801A4C80 (20, 87/89 byte-identical). Only diff is the two moveMenuCursor arg setups swapped across the jal delay slot (target: addiu $a1,$zero,6; jal moveMenuCursor; addiu $a0,$a0,0x134; yours: addiu $a0,$a0,0x134; jal moveMenuCursor; addiu $a1,$zero,6). Ruled out 23 variants (all 20 tie unless noted): arg0_u8p, arg0_voidp, arg0_s16p, arg0_u32, arg0_struct, mmc_s32, mmc_u16, mmc_s16, mmc_s8, mmc_voidp, mmc_s16p, O3_base, mmc_s16p_s32, arg0_struct_mmc_s16p, arg0_struct_mmc_s16p_s32, n_6_var, ptr_var, no_proto, arg0_copy, inline_arg0_6_cast; int_ret_proto (105), O2_mips2 (2420), O1_base (13342).",
   "by": "manual-6c7e4620aa5d4b2d",
@@ -47783,14 +47657,6 @@
   "score_after": 45
  },
  {
-  "function": "recordSplitTime",
-  "text": "gt64-he-965: Clean check at 20 (4 pure regalloc rows: 3-cycle $t8/$t7/$a2 vs $t7/$a2/$t8 on low/quotient/quotient-low; no save). Swept 14 fresh variants: r01_lu0 (-Wo,-loopunroll,0), r02_arg0_u32, r05_timer_struct, r09_mask_local, r10_2d_with_mask, r11_c_before_d, r13_low_before_d, r14_union_s32_byte (all 20 tie); r07_quot_subeq_low 70, r08_inline_quot_low_expr 195, r12_low_from_p 235, r04_arg0_u16 670, r03_arg0_s16 775, r06_no_d_local 1280.",
-  "by": "manual-26985a2d33464b16",
-  "created_at": 1798607572.292293,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_8002E574",
   "text": "gt64-neon-129: Clean passes.py diagnosis at 3357 (no better score found, nothing saved). Identified the exact 12B sitting above sp60(0x58)/sp5C(0x54): cfe allocates local -328 at 0x60..0x67 (8B f64 ternary temp, 24 uses, after 4B pad at 0x68 below c@0x6c) and local -332 at 0x5c (4B f32 ternary temp, 30 uses), pushing uopt spills sp60/sp5C to 0x58/0x54. Also tested all 8 joint combinations of the 5 remaining non-regalloc fixes (spF0_0=0.0f, dropping f=FLD at L209/L266, 0x3CC=0.0f, spC8=0.0f, f==0.0f): all flip $f20/$f21=0.0 vs $f18=0.0f (7232..24137) because spC8=0.0 is needed to keep double 0.0 in $f20/$f21. Also ruled out sp60/sp5C at bottom of decls (3357), absSp150 if/else (3357), 0.5*diff (3367), maxSp150 commute (3357), and 80.0f (3877).",
   "by": "manual-05037ddd4f1d439f",
@@ -48241,14 +48107,6 @@
   "text": "gt64-he-1036: Ran 20-point compiler flag matrix on saved best 20 (no profile beat 20; no save). Ties at 20: ido-5.3, ido-5.3-tables4, and ido-7.1 all at -O2/-O3 -mips1 (+ -Wo,-Olimit,2000, -Wo,-loopunroll,0). Worse: -g3 120 (ido-5.3 and ido-7.1), -mips2 2420 (all 3 toolchains), -G 8 3010, without -non_shared 4844.",
   "by": "manual-7175fa8434a04a19",
   "created_at": 1798632318.651718,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "recordSplitTime",
-  "text": "gt64-he-1035: Full 18-point compiler flag matrix on best.c (no save, none beat 20): ido-5.3 O2/O3 mips1 (and -g3, -Wo,-loopunroll,0, -Wo,-Olimit,2000), ido-5.3-tables4 (O2/-g3), and ido-7.1 (O2/-g3)=20; -G 8=1345; -shared=1740; -mips2 (O2/O3, +/- -g3)=1835.",
-  "by": "manual-9a5c3ebe95fb49ad",
-  "created_at": 1798632318.739117,
   "score_before": 20,
   "score_after": 20
  },
@@ -48741,5 +48599,147 @@
   "created_at": 1798632746.389993,
   "score_before": 45,
   "score_after": 45
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "Profile probe: this saved C scores 4875 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (215 functions of this project were built with it), 5845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797950073.558092,
+  "score_before": 5845,
+  "score_after": 4875,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "early return with local d per path; worse: d hoisted (5070), if/else (6220), double d in zero path (5265)\nbest 4485; divisor in a2 not a3; mask built before branch",
+  "by": "claude-haiku-179",
+  "created_at": 1798051709.809242,
+  "score_before": 5845,
+  "score_after": 4485,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "Profile probe: this saved C scores 860 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the target's loads show the other MIPS instruction set), 4485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798127486.685486,
+  "score_before": 4485,
+  "score_after": 860,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "Saved 860 -> 705 by stored_temp_reread: immediately read p[0] after storing masked division instead of a local; no intervening side effects. Remaining differences largely div-by-10 denominator register a3 target vs a2 candidate, scheduling and one missing instruction. proof hit 400 cap with 343 children unjudged.",
+  "by": "manual-bbdfc21d4f4844a8",
+  "created_at": 1798334152.111975,
+  "score_before": 860,
+  "score_after": 705,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "Verified score 20 from 705 under IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. All 88 instructions present. Four register rows remain in the nonzero arm. The low word is t8 in target and t7 in candidate, quotient is t7 and a2, and delta is a2 and t8. Compare the and, mflo, subu, and and rows.\n\nThe improvement keeps the signed divides and word and byte stores. Convert the zero-arm signed quotient to unsigned before applying the unsigned 24-bit mask. For the nonzero arm, put the mask before the signed-byte load and the quotient in C after the byte load. Controls scored 550 before the unsigned zero-arm cast, 35 with the cast and previous order, and 20 with the cast and revised order. The union alone scored 705 and using a word byte temporary or changing block scopes did not close the residual allocation. A separate delta and writing to the masked local both tied at 20. Reusing the test input or quotient scored 70 and an inline division 195. No other optimization level improved the baseline. No inline assembly or register bindings.",
+  "by": "manual-ccd7b4587b2544fa",
+  "created_at": 1798337404.424087,
+  "score_before": 705,
+  "score_after": 20,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "Changing the masked 24-bit low local from s32 to u32, with equivalent masked modular subtraction and same store order, scores 985 under IDO 5.3 O2 mips1 vs saved 20. No save.",
+  "by": "manual-26b7e143e320483a",
+  "created_at": 1798356404.442592,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "R106 active IDO 5.3 -O2 -mips1 fresh 20. Native initializer 80012100 clears parallel words at D_801601F8 and +0x120 until first cursor reaches D_80160318, proving adjacent 72-word primary/comparison banks. Declare extern PackedTime D_801601F8[2][72], use p=&D_801601F8[0][arg0], and replace p[72] with D_801601F8[1][arg0]; score remains 20, eliminates cross-subarray pointer arithmetic. Named two-bank struct equally 20, signed long divisor literal 20, separate comparison pointer 750, separate linked D_80160318[72] address 1430. Both divides and all word/byte stores retained. Sole named caller 800173EC only passes nonnegative result=progress*3+slot after mode checks, and D_8015FC34 is initialized from D_8015FC38 on this route; complete runtime upper bound remains unproved. No promotion, no profile change.",
+  "by": "manual-6790529265434029",
+  "created_at": 1798371873.302346,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "R152 bounded diagnostic, active IDO 5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul. Canonical 20 freshly repeated. Native 80012100 zeroes two complete 72-word banks, so the aggregate D_801601F8[2][72] is the actual storage and ties 20. Explicit unsigned modulo tag stores tie 20 too. Target reads tag as signed byte and stores the physical first byte (high-order byte on big endian), with negated tag or increment, signed division by 10 and low-24 elapsed subtraction; the signed tick quotient minus low24 is representable throughout. Early elapsed capture scores 50, with explicit tag arithmetic 1125. Remaining four rows in nonzero arm are and/mflo/subu/and register allocation. Sole caller 800173EC passes 3*current plus 0/1 or 3*oldCurrent plus 2, gated by nonnegative index. Its finish test bypasses the call when FC34 >= 0 and current >= FC34. With limit 0..24, first route reaches at most 70. Second route 80014524 writes current from next and increments next; eight constructor/reset entry points initialize current=-1 and next=current+1. If no halfword wrap/aliased mutation and the same nonnegative limit applies, post-call finish gate yields old <=22, so index <=68. Negative FC34, upper limit and indirect mutation closure are still open, so there is no unconditional consumer bound. No source or compiler profile saved.",
+  "by": "manual-db646596732047a3",
+  "created_at": 1798384268.470535,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "R190 active IDO 5.3 -O2 -mips1 reverified canonical and two-bank [2][72] reference at 20. Four token-identical physical layouts on bank-typed source (join low mask with tag load, join tag with signed divide, join divide with word store, or split final mask from subtraction) all emit instructions identical to both references. Native two divisions, four ordered word/byte stores on nonzero path and low-mask effects preserved. Caller upper bound remains open. No source or profile save.",
+  "by": "manual-2fbc9595d23d49f1",
+  "created_at": 1798386935.579829,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-2fbc9595d23d49f1",
+  "created_at": 1798386935.669425,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "R204 active IDO 5.3 -O2 -mips1 canonical and true [2][72] table reference score 20, same four GPR rows. Explicit unsigned final delta after signed quotient-low, then mask low 24 bits, scores 985. Signed subtraction range is safe for every signed tick and 24-bit low word. New mapped bound evidence: 13DC4 linked mode table places 17A04\u219217D5C/1845C\u2192173EC only in mode 1/submode 3, where FC34 copies FC38. 801A61B8 supplies 3/6/12/24 from audited option 0..3. Two mapped FC38=-1 writes trace to mode 4 (0313C\u2192034F8\u21920FA24) and mode 3 (05774\u2192058D4\u219210614), whose routes are distinct. 69-body direct-call closure of eight 17A04 callback handlers found only 14524 writing owner progress +0x150/+0x152. Constructors start at \u22121/0; successful 14524 returns old and assigns current=next before incrementing next. 173EC finish guard bypasses the table consumer at current >= FC34 and returns 1 so 17D5C/1845C leave the active handler. On mapped no-alias routes this bounds first index to <=70 and second to <=68 before nonnegative guard. Indirect writers/lifecycle alias closure remains limited. No canonical or profile change.",
+  "by": "manual-7f1270caeb2a4e55",
+  "created_at": 1798393953.208573,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "R279 active IDO 5.3 -O2 -mips1 typed two-bank reference and one actual s32 low24 mask local shared over both nonzero-arm ANDs each score 20, complete raw diff reports identical. Both already retain mask in native t0, with four unrelated input-low/quotient/delta allocation rows. Signed quotient-minus-low range provably representable, both divides and all ordered word/tag stores unchanged. Native 12100 initializes both 72-entry banks. Direct FC34 writes in mapped main all belong to 13DC4 and known normal caller path supports indices <=70/68; indirect mutation/lifecycle closure not established. No save or compiler profile change. Evidence /tmp/gt64-8001728C-r279.yfzCAs.",
+  "by": "manual-acf6ba79328a44f8",
+  "created_at": 1798523610.611756,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-64d8555197f84035",
+  "created_at": 1798573168.593893,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "8c3ce8aad0b50337c5532c1e9391305de35d8f0eff8e7b35fb8c7c33dd8d7cde:aec00444469c1d7d248fa3d3fdee75ce4cca7097202bc6b5f02178e9a045dba1:35dfac58a6c7906a30c9614f291c30a059fa4a68748bb878b9e9b7a59968aeee"
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "gt64-he-700: Held at 20 (4 pure regalloc rows: and $t8/$t7, mflo $t7/$a2, subu $a2/$t8, and $t9,$a2/$t8,$t0). Ruled out 22 variants: swap_c_low/inline_low/if_else/decl_low_quot_c/local_diff/neg_low_plus_quot/s32_mask_cast/arrow_not_idx0 (all 20), quot_before/between_low_c (35), local_d77 (85), inline_quotient/inline_both (195), swap_sb_p72 (350), c2_temp (355), u32 low/quot/sub (985), quot_in_if (1675), reuse_quot_in_p72 (2055).",
+  "by": "manual-4f039debe63f4512",
+  "created_at": 1798594922.106944,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "gt64-he-886 clean check at 20 (4 pure regalloc rows: 3-cycle $t8/$t7/$a2 vs $t7/$a2/$t8 on low, quotient, quotient-low). Ruled out 17 additional variants beyond gt64-he-700: reg_p/v/d/c/low/quot, c_s32, decl_quot_low, decl_all_rev (all 20); reuse_v_for_low/quot_minus_eq_low/quot_masked_sub (70); c_char (500); mask_u_both (535); mask_u_final/mask_u_low (985); p_plus_72 (1150). Confirmed IDO 5.3 regalloc tie.",
+  "by": "manual-53037ea83f234ccc",
+  "created_at": 1798603453.831163,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "gt64-he-965: Clean check at 20 (4 pure regalloc rows: 3-cycle $t8/$t7/$a2 vs $t7/$a2/$t8 on low/quotient/quotient-low; no save). Swept 14 fresh variants: r01_lu0 (-Wo,-loopunroll,0), r02_arg0_u32, r05_timer_struct, r09_mask_local, r10_2d_with_mask, r11_c_before_d, r13_low_before_d, r14_union_s32_byte (all 20 tie); r07_quot_subeq_low 70, r08_inline_quot_low_expr 195, r12_low_from_p 235, r04_arg0_u16 670, r03_arg0_s16 775, r06_no_d_local 1280.",
+  "by": "manual-26985a2d33464b16",
+  "created_at": 1798607572.292293,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "recordSplitTime",
+  "text": "gt64-he-1035: Full 18-point compiler flag matrix on best.c (no save, none beat 20): ido-5.3 O2/O3 mips1 (and -g3, -Wo,-loopunroll,0, -Wo,-Olimit,2000), ido-5.3-tables4 (O2/-g3), and ido-7.1 (O2/-g3)=20; -G 8=1345; -shared=1740; -mips2 (O2/O3, +/- -g3)=1835.",
+  "by": "manual-9a5c3ebe95fb49ad",
+  "created_at": 1798632318.739117,
+  "score_before": 20,
+  "score_after": 20
  }
 ]

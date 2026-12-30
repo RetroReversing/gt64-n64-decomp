@@ -10,8 +10,7 @@ void recordSplitTime(s32 arg0) {
     s32 v;
     s32 *d;
     s8 c;
-    s32 low;
-    s32 quotient;
+    s32 diff;
 
     p = &gSplitHistory[arg0];
     v = p[0].word;
@@ -23,10 +22,9 @@ void recordSplitTime(s32 arg0) {
         return;
     }
     d = gEventTimer;
-    low = v & 0xFFFFFF;
     c = p[0].signed_bytes[0];
-    quotient = d[77] / 10;
-    p[0].word = (quotient - low) & 0xFFFFFF;
+    diff = (d[77] / 10) - (v & 0xFFFFFF);
+    p[0].word = diff & 0xFFFFFF;
     p[0].signed_bytes[0] = -c;
     p[72].word = d[77] / 10;
     p[72].signed_bytes[0] = c + 1;
