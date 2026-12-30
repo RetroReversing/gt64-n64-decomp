@@ -69,7 +69,7 @@ None recognised.
 | `0x80049F70` | `osPfsAllocateFile` | `osPfsAllocateFile` | libultra | Creates a Controller Pak note of the given company code, game code, name and size. | Its name |
 | `0x8004A3F4` | `__osPfsDeclearPage` | `__osPfsDeclearPage` | libultra | Marks a Controller Pak file's pages free. | Its name |
 | `0x8004A658` | [\_\_osClearPage](../src/main/__osClearPage.c "[[__osClearPage]]") | `__osClearPage` | libultra | Fills Controller Pak pages with a value, used when formatting or freeing them. | Its name |
-| `0x8004AE80` | `osMotorStop` | `osMotorStop` | libultra | Turns the Rumble Pak motor off. | Its name |
+| `0x8004AE80` | [osMotorStop](../progress/src/osMotorStop.c "[[osMotorStop]]") | `osMotorStop` | libultra | Turns the Rumble Pak motor off. | Its name |
 | `0x8004B154` | `_MakeMotorData` | `_MakeMotorData` | libultra | Builds the controller-pak write block that turns a Rumble Pak motor on or off. | Its name |
 | `0x8004B800` | `osViSetYScale` | `osViSetYScale` | libultra | Sets the vertical scale factor of the displayed image. | Its name |
 | `0x8004B8C0` | `osViSetMode` | `osViSetMode` | libultra | Sets the VI mode (resolution, colour depth, interlacing) applied at the next retrace. | Its name |

@@ -117,7 +117,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_packEventRecord_arg1` | 28 | 54 bytes | 0 | 1: [packEventRecord](../progress/src/packEventRecord.c "[[packEventRecord]]") |
 | `S_unpackSaveRecord_arg0` | 27 | 54 bytes | 0 | 1: [unpackSaveRecord](../progress/src/unpackSaveRecord.c "[[unpackSaveRecord]]") |
 | `S_buildCameraOutput_arg0` | 25 | 94 bytes | 0 | 1: [buildCameraOutput](../progress/src/buildCameraOutput.c "[[buildCameraOutput]]") |
-| `S_func_800471C8_arg0` | 24 | 245 bytes | 0 | 1: `func_800471C8` |
+| `S_func_800471C8_arg0` | 24 | 245 bytes | 0 | 1: [func\_800471C8](../progress/src/func_800471C8.c "[[func_800471C8]]") |
 | `S_queueAudioFrameTask_arg0` | 21 | 96 bytes | 0 | 1: [queueAudioFrameTask](../progress/src/queueAudioFrameTask.c "[[queueAudioFrameTask]]") |
 | `S_alEnvmixerPull_arg0` | 19 | 68 bytes | 0 | 1: `alEnvmixerPull` |
 | `S_func_800305D4_arg1` | 18 | 120 bytes | 0 | 1: `func_800305D4` |
@@ -243,7 +243,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80092D3C` | 3 | 12 bytes | 0 | 1: [updateEventLightGroup](../progress/src/updateEventLightGroup.c "[[updateEventLightGroup]]") |
 | `S_type2793` | 3 | 696 bytes | 0 | 1: [updateEventTimerShadow](../progress/src/updateEventTimerShadow.c "[[updateEventTimerShadow]]") |
 | `S_D_80093380` | 3 | 12 bytes | 0 | 1: `updateObjectQuad` |
-| `S_D_8009360C` | 3 | 10 bytes | 0 | 1: `updateSceneGroupCategories` |
+| `S_D_8009360C` | 3 | 10 bytes | 0 | 1: [updateSceneGroupCategories](../progress/src/updateSceneGroupCategories.c "[[updateSceneGroupCategories]]") |
 | `S_func_8003F110_arg0` | 3 | 12 bytes | 0 | 1: `func_8003F110` |
 | `S_func_8002C930_ret` | 3 | 12 bytes | 0 | 1: `func_8003F110` |
 | `S_D_8019A250` | 3 | 36 bytes | 0 | 1: `func_8004464C` |
