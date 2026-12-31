@@ -29,7 +29,7 @@ typedef struct CourseView {
 
 extern CourseView *gViewState;
 extern DrawNode gDrawListHeadNode[128];
-extern DrawNode *gDrawListHead;
+extern DrawNode *gDrawNodeWritePtr;
 extern s16 gTrackLastNodeIndex;
 extern f32 gTrackHeadingTable[];
 
@@ -43,9 +43,9 @@ void addCourseDrawNode(void *);
     f32 headingDelta;
     f64 deltaWide;
 
-    gDrawListHead = gDrawListHeadNode;
-    gDrawListHead->tag = 0;
-    gDrawListHead->next = 0;
+    gDrawNodeWritePtr = gDrawListHeadNode;
+    gDrawNodeWritePtr->tag = 0;
+    gDrawNodeWritePtr->next = 0;
 
     headingDelta = gTrackHeadingTable[gViewState->headingIndex] - gViewState->heading;
     if (headingDelta < 0.0f) {

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_800AAC80;
+extern f32 kEventTimerDefaultSpeedScale;
 extern void *gEventTimer;
 extern u8 gEventFlagMask;
 
@@ -23,7 +23,7 @@ extern u8 gEventFlagMask;
     M2C_FIELD(gEventTimer, s16 *, 0x16E) = 0x4E20;
     M2C_FIELD(gEventTimer, f32 *, 0x164) = 180.0f;
     M2C_FIELD(gEventTimer, s16 *, 0x16C) = 0x3FD;
-    M2C_FIELD(gEventTimer, f32 *, 0x168) = (f32) D_800AAC80;
+    M2C_FIELD(gEventTimer, f32 *, 0x168) = (f32) kEventTimerDefaultSpeedScale;
     gEventFlagMask |= 1;
 }
 

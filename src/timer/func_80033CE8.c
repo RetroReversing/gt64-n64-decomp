@@ -23,34 +23,34 @@ typedef struct MotionState {
 f64 calcMotionSpeed(f64, s32, s32);
 f64 calcMotionInput(f64, s16, u16);
 
-extern f64 D_800AB7D8;
-extern f64 D_800AB7E0;
-extern f64 D_800AB7E8;
-extern f64 D_800AB7F0;
-extern f64 D_800AB7F8;
-extern f64 D_800AB800;
-extern f64 D_800AB808;
+extern f64 kMotionStepUpper;
+extern f64 kMotionBandLowCopyF64;
+extern f64 kMotionStepMidF64;
+extern f64 kMotionStepAboveUpperF64;
+extern f64 kMotionStepBelowBandSM;
+extern f64 kMotionMinValueF64;
+extern f64 kMotionStepOutsideBand;
 
 /* Steps a motion state machine: waits for the input to settle near zero, then ramps the motion value and eases it back toward the input over several frames. */ void func_80033CE8(MotionState *motion) {
     f64 rawValue;
     f64 magnitude;
 
     if (motion->mode == 1) {
-        f64 upper = D_800AB7D8;
+        f64 upper = kMotionStepUpper;
         motion->mode = 2;
-        if ((D_800AB7E0 <= motion->unk160) & (motion->unk160 <= upper)) {
+        if ((kMotionBandLowCopyF64 <= motion->unk160) & (motion->unk160 <= upper)) {
             if (motion->unk100 <= motion->unk160) {
-                motion->unk160 -= D_800AB7E8;
+                motion->unk160 -= kMotionStepMidF64;
                 motion->input = calcMotionInput(motion->unk160, motion->mode, motion->source->index);
                 motion->unk100 = calcMotionSpeed(motion->input, motion->mode, motion->source->index);
                 motion->unk108 = motion->input;
             }
         } else if (upper < motion->unk160) {
-            motion->unk160 -= D_800AB7F0;
+            motion->unk160 -= kMotionStepAboveUpperF64;
             motion->input = calcMotionInput(motion->unk160, motion->mode, motion->source->index);
             motion->unk100 = calcMotionSpeed(motion->input, motion->mode, motion->source->index);
         } else {
-            motion->unk160 -= D_800AB7F8;
+            motion->unk160 -= kMotionStepBelowBandSM;
             if (motion->unk160 < 0.0) {
                 motion->unk160 = 0.0;
             }
@@ -77,8 +77,8 @@ extern f64 D_800AB808;
             magnitude = cur - motion->unk108;
         }
         if (magnitude > 60.0) {
-            f64 minValue = D_800AB800;
-            motion->unk160 -= D_800AB808;
+            f64 minValue = kMotionMinValueF64;
+            motion->unk160 -= kMotionStepOutsideBand;
             if (motion->unk160 < minValue) {
                 motion->unk160 = minValue;
             }

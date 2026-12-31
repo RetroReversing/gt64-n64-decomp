@@ -2,7 +2,7 @@
 #line 1 "func.c"
 f32 sinRadians(f32);
 f32 cosRadians(f32);
-extern f64 D_800AB550;
+extern f64 kPiHeadingF64;
 
 /* Turns a heading in degrees and a length into an X/Z offset: X is sin(heading) times length, Z is cos(heading) times length. */ void func_8002FAB4(f64 *outX, f64 *outZ, f64 length, f64 headingDeg) {
     f32 radians;

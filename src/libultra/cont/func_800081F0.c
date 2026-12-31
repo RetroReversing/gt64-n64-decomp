@@ -19,9 +19,9 @@ typedef struct {
     u8 stick_y;
 } ReplayPacket;
 
-extern ReplayPacket *gReplayCursor;
-extern s32 gReplayRemaining;
-extern s16 gPadInputMode[];
+extern ReplayPacket *gReplayRecordCursor;
+extern s32 gReplayPacketsRemaining;
+extern s16 gPadInputModes[];
 extern ControllerRecord gPadInput[];
 extern ControllerRecord *gPhysicalPad[];
 
@@ -31,32 +31,32 @@ void func_800081F0(void) {
     ReplayPacket *replay;
 
     for (port = 0; port < 2; port++) {
-        if ((gPadInputMode[port] == -1) || (gPadInputMode[port] == -2)) {
+        if ((gPadInputModes[port] == -1) || (gPadInputModes[port] == -2)) {
             gPadInput[port] = *gPhysicalPad[port];
             updatePadButtonEdges(port);
-            if ((gPadInputMode[port] == -2) && (gReplayRemaining > 0)) {
-                gReplayCursor->buttons = gPadInput[port].frame.buttons & 0xFFF0;
-                gReplayCursor->stick_x = gPadInput[port].frame.stick_x;
-                gReplayCursor->stick_y = gPadInput[port].frame.stick_y;
-                gReplayCursor++;
-                gReplayRemaining--;
+            if ((gPadInputModes[port] == -2) && (gReplayPacketsRemaining > 0)) {
+                gReplayRecordCursor->buttons = gPadInput[port].frame.buttons & 0xFFF0;
+                gReplayRecordCursor->stick_x = gPadInput[port].frame.stick_x;
+                gReplayRecordCursor->stick_y = gPadInput[port].frame.stick_y;
+                gReplayRecordCursor++;
+                gReplayPacketsRemaining--;
             }
-        } else if (gPadInputMode[port] == -3) {
-            if (gReplayRemaining > 0) {
-                replay = gReplayCursor;
+        } else if (gPadInputModes[port] == -3) {
+            if (gReplayPacketsRemaining > 0) {
+                replay = gReplayRecordCursor;
                 gPadInput[port].frame.buttons = replay->buttons;
                 gPadInput[port].frame.stick_x = replay->stick_x;
                 gPadInput[port].frame.stick_y = replay->stick_y;
                 gPadInput[port].frame.buttons |= (gPhysicalPad[port]->frame.buttons & 0xF);
-                gReplayCursor = replay + 1;
-                gReplayRemaining--;
+                gReplayRecordCursor = replay + 1;
+                gReplayPacketsRemaining--;
             } else {
                 gPadInput[port].frame.buttons = 0;
                 gPadInput[port].frame.stick_x = 0;
                 gPadInput[port].frame.stick_y = 0;
             }
             updatePadButtonEdges(port);
-        } else if (gPadInputMode[port] == 0) {
+        } else if (gPadInputModes[port] == 0) {
             gPadInput[port].frame.buttons = 0;
             gPadInput[port].frame.stick_x = 0;
             gPadInput[port].frame.stick_y = 0;

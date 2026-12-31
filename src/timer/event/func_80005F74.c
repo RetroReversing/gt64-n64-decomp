@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 s32 eventRecordChecksum(s32 *);
 void waitForRumbleMessage(void);
@@ -11,7 +11,7 @@ typedef struct OSMesgQueue_s OSMesgQueue;
 s32 osEepromLongRead(OSMesgQueue *, u8, u8 *, int);
 s32 osEepromProbe(OSMesgQueue *);
 extern s32 eepromPackedBuf[32];
-extern OSMesgQueue eepromQueue;
+extern OSMesgQueue gEepromMesgQueue;
 extern u8 *gEventRecordBuf;
 
 /* Reads event record slot from EEPROM into gEventRecordBuf; returns 1 and zeroes the buffer if the EEPROM or checksum is bad. */ s32 func_80005F74(s32 slot) {
@@ -24,7 +24,7 @@ extern u8 *gEventRecordBuf;
     u8 *cursor;
 
     waitForRumbleMessage();
-    probeStatus = osEepromProbe(&eepromQueue);
+    probeStatus = osEepromProbe(&gEepromMesgQueue);
     wakeRumbleThread();
     if (probeStatus != 2) {
         return 1;
@@ -32,7 +32,7 @@ extern u8 *gEventRecordBuf;
     failed = 0;
     slot *= 16;
     waitForRumbleMessage();
-    readStatus = osEepromLongRead(&eepromQueue, (u8)slot, (u8 *)eepromPackedBuf, 0x78);
+    readStatus = osEepromLongRead(&gEepromMesgQueue, (u8)slot, (u8 *)eepromPackedBuf, 0x78);
     wakeRumbleThread();
     if (readStatus != 8) {
         unpackSaveRecord((const PackedRecord *)(const void *)eepromPackedBuf, (SaveRecord *)(void *)gEventRecordBuf);

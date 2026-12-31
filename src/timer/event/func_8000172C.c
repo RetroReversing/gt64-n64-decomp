@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -23,8 +23,8 @@ extern void *gEventTimerPool;
 extern M2C_UNK D_800E87D4;
 extern void **gEventTimerFreeTop;
 extern u16 gEventTimerCount;
-extern void *D_800E87FC;
-extern void *D_800E8800;
+extern void *gEventTimerLastPrev;
+extern void *gEventTimerFreeNextSaved;
 
 /* Unlinks the current event timer from the active list and returns its slot to the free pool. */ void func_8000172C(void) {
     void *prevTimer;
@@ -36,8 +36,8 @@ extern void *D_800E8800;
     M2C_FIELD(nextTimer, M2C_UNK **, 4) = prevTimer;
     *gEventTimerFreeTop = gEventTimer;
     gEventTimerFreeTop += 1;
-    D_800E8800 = nextTimer;
-    D_800E87FC = prevTimer;
+    gEventTimerFreeNextSaved = nextTimer;
+    gEventTimerLastPrev = prevTimer;
     if ((u32) &D_800E87D4 < (u32) gEventTimerFreeTop) {
         gEventTimerFreeTop = &gEventTimerPool;
     }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 /* Sums the 33 32-bit words of an event record (the first word plus the rest in groups of four) into a checksum. */ s32 func_80005F30(s32 *record) {
     s32 checksum;

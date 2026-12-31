@@ -3,7 +3,7 @@
 typedef struct { void *glyph; s16 x; s16 unk06; } EventLabel;
 extern EventLabel gEventTimerLabels[];
 extern u16 gTextLanguage;
-extern u16 gEventTimerFlags;
+extern u16 gEventRecordFlags;
 void queueDrawRecord(void *, s32, s32, s32, s32);
 
 /* Draws the event timer's caption labels stacked from the top of the timer panel.
@@ -11,23 +11,23 @@ void queueDrawRecord(void *, s32, s32, s32, s32);
 void func_801BEC30(void) {
     s32 labelY = 0x34;
 
-    if (gEventTimerFlags & 4) {
+    if (gEventRecordFlags & 4) {
         queueDrawRecord(gEventTimerLabels[gTextLanguage + 0xA2].glyph, gEventTimerLabels[gTextLanguage + 0xA2].x, labelY, 8, 3);
         labelY = 0x3C;
     }
-    if (gEventTimerFlags & 0x100) {
+    if (gEventRecordFlags & 0x100) {
         queueDrawRecord(gEventTimerLabels[gTextLanguage + 0xA5].glyph, gEventTimerLabels[gTextLanguage + 0xA5].x, labelY, 8, 3);
         labelY += 8;
     }
-    if (gEventTimerFlags & 0x400) {
+    if (gEventRecordFlags & 0x400) {
         queueDrawRecord(gEventTimerLabels[gTextLanguage + 0xA8].glyph, gEventTimerLabels[gTextLanguage + 0xA8].x, labelY, 8, 3);
         labelY += 8;
     }
-    if (gEventTimerFlags & 8) {
+    if (gEventRecordFlags & 8) {
         queueDrawRecord(gEventTimerLabels[gTextLanguage + 0xAB].glyph, gEventTimerLabels[gTextLanguage + 0xAB].x, labelY, 8, 3);
-    } else if (gEventTimerFlags & 0x200) {
+    } else if (gEventRecordFlags & 0x200) {
         queueDrawRecord(gEventTimerLabels[gTextLanguage + 0xAE].glyph, gEventTimerLabels[gTextLanguage + 0xAE].x, labelY, 8, 3);
-    } else if (gEventTimerFlags & 0x800) {
+    } else if (gEventRecordFlags & 0x800) {
         queueDrawRecord(gEventTimerLabels[gTextLanguage + 0xB1].glyph, gEventTimerLabels[gTextLanguage + 0xB1].x, labelY, 8, 3);
     }
 }

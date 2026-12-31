@@ -13,8 +13,8 @@ void *buildCameraOutput(void *);
 u16 func_8001DB58(void *, void *);
 s16 findNearestTrackNodeForPoint(NearestTrackPoint *);
 void updateTrackNeighbors(s32, s32);
-extern f64 D_800AAD20;
-extern f64 D_800AAD28;
+extern f64 kCameraTrackHeightOffset;
+extern f64 kEventCameraNinetyDouble;
 extern void *gEventTimer;
 
 /* Updates the event timer's camera track: finds the racer's track position, snaps to the nearest track point, and sets the camera heading and elevation from the built camera output. */
@@ -32,7 +32,7 @@ void func_8001E7A4(void *racer) {
     *(s16 *)((s8 *)gEventTimer + 0x15C) = (s16) nearestIndex;
     *(s16 *)((s8 *)target + 0x54) = (s16) nearestIndex;
     camera = buildCameraOutput(target);
-    *(f32 *)((s8 *)gEventTimer + 0x64) = (f32) ((f64) *(f32 *)((s8 *)camera + 0xF0) + D_800AAD20);
-    *(f32 *)((s8 *)gEventTimer + 0x5C) = (f32) (D_800AAD28 - (f64) *(f32 *)((s8 *)camera + 0xF4));
+    *(f32 *)((s8 *)gEventTimer + 0x64) = (f32) ((f64) *(f32 *)((s8 *)camera + 0xF0) + kCameraTrackHeightOffset);
+    *(f32 *)((s8 *)gEventTimer + 0x5C) = (f32) (kEventCameraNinetyDouble - (f64) *(f32 *)((s8 *)camera + 0xF4));
 }
 

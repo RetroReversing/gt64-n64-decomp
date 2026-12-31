@@ -507,7 +507,7 @@ extern int		__osAtomicDec(unsigned int *p);
 extern u32             __osRdbSend(u8 *buf, u32 size, u32 type);
 extern OSDevMgr __osPiDevMgr;
 extern OSPiHandle *__osCurrentHandle[];
-extern OSPiHandle D_801A1170;
+extern OSPiHandle gCartRomPiHandle;
 extern OSPiHandle LeoDiskHandle;
 extern OSMesgQueue __osPiAccessQueue;
 extern u32 __osPiAccessQueueEnabled;
@@ -523,26 +523,26 @@ s32 osEPiRawWriteIo (OSPiHandle *, u32 , u32);
 s32 osEPiRawReadIo (OSPiHandle *, u32 , u32 *);
 s32 osEPiRawStartDma (OSPiHandle *, s32 , u32 , void *, u32 );
 OSMesgQueue *osPiGetCmdQueue(void);
-OSPiHandle D_801A1170   ;
+OSPiHandle gCartRomPiHandle   ;
 /* Initializes the cartridge ROM PI handle once: reads the ROM timing word into the handle, then links the handle into the PI handle list with interrupts masked. Later calls return the same handle. */ OSPiHandle* osCartRomInit(void) {
     u32 timingWord = 0;
     u32 savedIntMask;
-    if (D_801A1170.baseAddress == ((u32)(0x10000000)|0xA0000000) )
-        return &D_801A1170;
-    D_801A1170.type = 0 ;
-    D_801A1170.baseAddress = ((u32)(0x10000000)|0xA0000000) ;
+    if (gCartRomPiHandle.baseAddress == ((u32)(0x10000000)|0xA0000000) )
+        return &gCartRomPiHandle;
+    gCartRomPiHandle.type = 0 ;
+    gCartRomPiHandle.baseAddress = ((u32)(0x10000000)|0xA0000000) ;
     osPiRawReadIo(0 , &timingWord);
-    D_801A1170.latency = timingWord & 0xff;
-    D_801A1170.pulse = (timingWord >> 8) & 0xff;
-    D_801A1170.pageSize = (timingWord >> 0x10) & 0xf;
-    D_801A1170.relDuration = (timingWord >> 0x14) & 0xf;
-    D_801A1170.domain = 0 ;
+    gCartRomPiHandle.latency = timingWord & 0xff;
+    gCartRomPiHandle.pulse = (timingWord >> 8) & 0xff;
+    gCartRomPiHandle.pageSize = (timingWord >> 0x10) & 0xf;
+    gCartRomPiHandle.relDuration = (timingWord >> 0x14) & 0xf;
+    gCartRomPiHandle.domain = 0 ;
     
-    zeroMemory(&D_801A1170.transferInfo, sizeof(__OSTranxInfo));
+    zeroMemory(&gCartRomPiHandle.transferInfo, sizeof(__OSTranxInfo));
     savedIntMask = __osDisableInt();
-    D_801A1170.next = gPiHandleList;
-    gPiHandleList = &D_801A1170;
+    gCartRomPiHandle.next = gPiHandleList;
+    gPiHandleList = &gCartRomPiHandle;
     __osRestoreInt(savedIntMask);
-    return &D_801A1170;
+    return &gCartRomPiHandle;
 }
 

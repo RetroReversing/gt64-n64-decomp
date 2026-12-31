@@ -23,8 +23,8 @@ s32 steerEventTrackActor(void *, u16);
 s32 steerEventTimerCarToWaypoint();
 s32 updateEventTimerControl();
 s32 getActorSlot();
-extern f64 D_800AB200;
-extern f64 D_800AB208;
+extern f64 kEventPathProgressFloorF64;
+extern f64 kEventPathSpeed54StepF64;
 extern void *gEventTimer;
 extern u8 gEventPathPlayerMask[];
 extern char gTimerPathEntries[];
@@ -36,8 +36,8 @@ extern s32 initEventTimerPathEntry;
 
     entry = M2C_FIELD(gEventTimer, u16 *, 0x22) * 0xA8 - 0xA8 + gTimerPathEntries;
     playerBit = 1U << (M2C_FIELD(gEventTimer, u16 *, 0x22) - 1);
-    if ((f64) M2C_FIELD(entry, f32 *, 0x54) < D_800AB200) {
-        M2C_FIELD(entry, f32 *, 0x54) = (f32) ((f64) M2C_FIELD(entry, f32 *, 0x54) + D_800AB208);
+    if ((f64) M2C_FIELD(entry, f32 *, 0x54) < kEventPathProgressFloorF64) {
+        M2C_FIELD(entry, f32 *, 0x54) = (f32) ((f64) M2C_FIELD(entry, f32 *, 0x54) + kEventPathSpeed54StepF64);
     }
     steerEventTrackActor(entry, M2C_FIELD(entry, u16 *, 0xC));
     if (steerEventTimerCarToWaypoint(entry) < 0) {

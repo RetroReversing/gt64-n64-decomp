@@ -23,7 +23,7 @@ extern void *gEventTimer;
 extern void *eventTimerTarget;
 extern s16 eventTimerBaseX;
 extern s16 eventTimerBaseY;
-extern f32 eventTimerBaseZ;
+extern f32 eventTimerBaseAngle;
 
 /* Places the event timer sprite: offsets the base X/Y by the target's position (scaled
  * down by 500), refreshes the sprite, and writes the result into the sprite object. */
@@ -35,7 +35,7 @@ void func_80021E80(void) {
     eventTimerTarget = M2C_FIELD(gEventTimer, M2C_UNK **, 0xC);
     offsetX = eventTimerBaseX - (s16) (s32) (M2C_FIELD(eventTimerTarget, f64 *, 0x40) / 500.0);
     offsetY = eventTimerBaseY - (s16) (s32) (M2C_FIELD(eventTimerTarget, f64 *, 0x50) / 500.0);
-    M2C_FIELD(gEventTimer, f32 *, 0x60) = (f32) eventTimerBaseZ;
+    M2C_FIELD(gEventTimer, f32 *, 0x60) = (f32) eventTimerBaseAngle;
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();
     eventTimerUpdateSprite(1);

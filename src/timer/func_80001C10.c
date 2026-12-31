@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 extern u32 dmaRomChunk(s32, s32, s32);
 extern s32 registerGfxSeg(s32, s32);

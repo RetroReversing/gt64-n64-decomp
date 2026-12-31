@@ -20,9 +20,9 @@ typedef struct FuelState {
 extern FuelState *gEventTimer;
 extern FuelChild *eventTimerTarget;
 extern u16 gTextLanguage;
-extern const char D_800AAE38[];
-extern const char D_800AAE48[];
-extern const char D_800AAE54[];
+extern const char sFuelGasLevelFormat[];
+extern const char sLevelLabelFormat[];
+extern const char sFuelLevelFormat[];
 
 s32 sfxStop(s16, s16);
 void eventTimerFree(void);
@@ -51,15 +51,15 @@ int sprintf(char *, const char *, ...);
     level = state->level - timer / 5000;
     switch (gTextLanguage) {
     case 0:
-        sprintf(buffer, D_800AAE38, level);
+        sprintf(buffer, sFuelGasLevelFormat, level);
         queueTextDraw(buffer, 100, (s32)(eventTimerTarget->labelY + 48.0), 0, 3);
         break;
     case 1:
-        sprintf(buffer, D_800AAE48, level);
+        sprintf(buffer, sLevelLabelFormat, level);
         queueTextDraw(buffer, 100, (s32)(eventTimerTarget->labelY + 48.0), 0, 3);
         break;
     case 2:
-        sprintf(buffer, D_800AAE54, level);
+        sprintf(buffer, sFuelLevelFormat, level);
         queueTextDraw(buffer, 100, (s32)(eventTimerTarget->labelY + 48.0), 0, 3);
         break;
     }

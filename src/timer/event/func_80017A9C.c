@@ -33,7 +33,7 @@ void tickEventTimerLines(s16);
 void updateRacePosition(s32, s32);
 M2C_UNK tickEventCameraOrbit();
 s32 guRandom();
-extern u16 D_8008EE34;
+extern u16 gEventRaceBlinkLabelRows;
 extern s32 gEventRandomSalt;
 extern u32 carTimes[];
 void updateEventRaceState(void);
@@ -45,7 +45,7 @@ void func_80017A9C(void) {
     s32 randomStep;
     struct EventLabel *label;
 
-    *(u16 *)labelIds = D_8008EE34;
+    *(u16 *)labelIds = gEventRaceBlinkLabelRows;
     eventTimerTarget = (s32) gEventTimer->target;
     updateLapCounter(0);
     if (gEventTimer->linesState < 0) {

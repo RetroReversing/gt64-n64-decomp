@@ -20,8 +20,8 @@ extern f32 m2c_fbits;
 
 void * findTargetTrackEntry(void); /* matched callee */
 void *buildCameraOutput(s32);                           /* extern */
-extern f64 D_800AAD88;
-extern f64 D_800AAD90;
+extern f64 kCamHeadingOffsetRefresh90;
+extern f64 kEventCameraFullTurnDegrees;
 extern void *gEventTimer;
 extern void *eventTimerTarget;
 
@@ -29,7 +29,7 @@ extern void *eventTimerTarget;
     void *cameraOut;
 
     cameraOut = buildCameraOutput(M2C_FIELD(gEventTimer, s32 *, 0x120));
-    M2C_FIELD(gEventTimer, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(cameraOut, f32 *, 0xF0) + D_800AAD88);
-    M2C_FIELD(gEventTimer, f32 *, 0x5C) = (f32) (D_800AAD90 - (f64) M2C_FIELD(cameraOut, f32 *, 0xF4));
+    M2C_FIELD(gEventTimer, f32 *, 0x64) = (f32) ((f64) M2C_FIELD(cameraOut, f32 *, 0xF0) + kCamHeadingOffsetRefresh90);
+    M2C_FIELD(gEventTimer, f32 *, 0x5C) = (f32) (kEventCameraFullTurnDegrees - (f64) M2C_FIELD(cameraOut, f32 *, 0xF4));
     M2C_FIELD(eventTimerTarget, M2C_UNK **, 0x108) = findTargetTrackEntry();
 }

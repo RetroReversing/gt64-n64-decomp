@@ -7,7 +7,7 @@ void insertEventTimerDrawEntry(void);
 extern void eventTimerUpdateSprite(u8);
 extern void *gEventTimer;
 extern s16 gEventType;
-extern u16 D_8015FD8C;
+extern u16 eventRoundSelector;
 void eventTimerUpdateCountdown(void);
 
 typedef struct {
@@ -41,7 +41,7 @@ extern Blk36 eventTimerRoundDurations;
         (((Rec_func_80023584_D_800DB5D0 *) gEventTimer)->m6C) = 0.0f;
         if (gEventType == 4) {
             durationTable = eventTimerRoundDurations;
-            roundOffset = D_8015FD8C - 9;
+            roundOffset = eventRoundSelector - 9;
             if (roundOffset != 0) {
                 if ((((Rec_func_80023584_D_800DB5D0 *) gEventTimer)->m22) == 1) {
                     if (roundOffset > 0) {

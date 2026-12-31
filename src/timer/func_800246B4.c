@@ -3,7 +3,7 @@
 extern u8 *gEventTimer;
 extern u8 *eventTimerTarget;
 extern u16 gEventPhase;
-extern u16 repControlState;
+extern u16 repControlDisplayState;
 f64 eventTimerHeightOffset(s32);
 void updateEventTimerSyncFlags(void);
 void setEventTimerRowRect(s32);
@@ -13,7 +13,7 @@ void setEventTimerRowRect(s32);
     f32 scale;
 
     eventTimerTarget = *(u8 **)(gEventTimer + 0xC);
-    if (!(*(u16 *)(gEventTimer + 0x22) & repControlState)) {
+    if (!(*(u16 *)(gEventTimer + 0x22) & repControlDisplayState)) {
         gEventTimer[0x82] |= 1;
         *(f32 *)(gEventTimer + 0x64) = *(f32 *)(eventTimerTarget + 0x64);
         *(f64 *)(gEventTimer + 0x40) = (f64)((144.0f - (144.0f * (1.0f / (scale = *(f32 *)(gEventTimer + 0x58))))) - ((*(f32 *)(gEventTimer + 0x64) / 90.0f) * 288.0f));

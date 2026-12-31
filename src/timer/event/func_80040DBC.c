@@ -76,7 +76,7 @@ struct SceneObject {
 
 extern SceneObject *gEventTimer;
 extern SceneObject *eventTimerTarget;
-extern const Offset D_80092DF0[6][2];
+extern const Offset eventTimerSpawnOffsets[6][2];
 
 void eventTimerFree(void);
 void recordEventTimerResult(void);
@@ -114,15 +114,15 @@ void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
     eventTimerTarget = gEventTimer->header.links.child->header.links.child;
     selector = parentPayload->child.selectors[slot];
 
-    x = D_80092DF0[selector.index][slot >> 1].x;
+    x = eventTimerSpawnOffsets[selector.index][slot >> 1].x;
     if (selector.flipX) {
         x = 0.0f - x;
     }
-    y = (f32)((f64)D_80092DF0[selector.index][slot >> 1].y - 16.0);
+    y = (f32)((f64)eventTimerSpawnOffsets[selector.index][slot >> 1].y - 16.0);
     if (selector.flipY) {
         y = 0.0f - y;
     }
-    z = D_80092DF0[selector.index][slot >> 1].z;
+    z = eventTimerSpawnOffsets[selector.index][slot >> 1].z;
     if (selector.flipZ) {
         z = 0.0f - z;
     }

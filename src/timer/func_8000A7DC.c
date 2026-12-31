@@ -24,12 +24,12 @@ typedef struct {
     Scissor *scissor;       /* 0x0D0 */
 } ViewState;
 
-extern Gfx *gGfxDlPtr;
+extern Gfx *gGfxDlWritePtr;
 extern ViewState *gViewState;
 extern char gEventPhaseRgbBuffer[];
-extern char D_8011A5A8[];
+extern char gViewLightBlock[];
 
-#define GFX_PKT(a, b) { Gfx *_g = gGfxDlPtr++; _g->words.w0 = (a); _g->words.w1 = (b); }
+#define GFX_PKT(a, b) { Gfx *_g = gGfxDlWritePtr++; _g->words.w0 = (a); _g->words.w1 = (b); }
 
 /* Emits the display list commands that set up the current view: draw flags,
  * matrices, scissor rectangle and the two texture/data blocks. */
@@ -42,7 +42,7 @@ void func_8000A7DC(void) {
     GFX_PKT(0xED000000 | (((s32)((f32)gViewState->scissor->ulx * 4.0f) & 0xFFF) << 0xC) | ((s32)((f32)gViewState->scissor->uly * 4.0f) & 0xFFF),
         ((gViewState->scissor->mode & 3) << 0x18) | (((s32)((f32)gViewState->scissor->lrx * 4.0f) & 0xFFF) << 0xC) | ((s32)((f32)gViewState->scissor->lry * 4.0f) & 0xFFF));
     GFX_PKT(0xBC000002, 0x80000040);
-    GFX_PKT(0x03860010, (u32)&D_8011A5A8);
+    GFX_PKT(0x03860010, (u32)&gViewLightBlock);
     GFX_PKT(0x03880010, (u32)&gEventPhaseRgbBuffer);
     GFX_PKT(0xE7000000, 0);
 }

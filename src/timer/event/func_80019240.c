@@ -38,7 +38,7 @@ extern s32 gSplitBestTime, gSplitSecondTime, gSplitThirdTime;
 extern s16 gRecentRunSlot0, eventRecordSlotSecond, gEventRecentRecordOldest;
 extern Rec gSplitHistory[];
 extern u8 gEventRecordTimes[];
-extern s32 D_8016044C;
+extern s32 loadedEventRaceTime;
 extern Preset *gEventRecordBuf;
 
 /* Copies the saved event record into the split and race-time globals, resets the
@@ -59,7 +59,7 @@ void func_80019240(void) {
     gSplitThirdTime = buf->m44 & 0xFFFFFF;
     *(s32 *)(gEventRecordTimes + 0xC) = buf->m60; }
     *(s32 *)(gEventRecordTimes + 0x10) = gEventRecordBuf->m64;
-    D_8016044C = gEventRecordBuf->m04 & 0xFFFFFF;
+    loadedEventRaceTime = gEventRecordBuf->m04 & 0xFFFFFF;
     eventRaceTime = gEventRecordBuf->m04 & 0xFFFFFF;
     gEventRecordSplit1 = gEventRecordBuf->m0C & 0xFFFFFF;
     gEventRecordSplit2 = gEventRecordBuf->m14 & 0xFFFFFF;

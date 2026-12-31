@@ -34,7 +34,7 @@ extern s16 gAudioPausedForRomLoad;
 extern s32 D_8019C6E0[];
 extern M2C_UNK gAudioPollMesgQueue;
 extern M2C_UNK gAudioDmaMesgQueue;
-extern M2C_UNK gAudioSynth;
+extern M2C_UNK gAudioSynthState;
 extern void *gAudioChannels;
 
 /* Drains audio thread messages: stops all voices on stop requests and forwards the rest to the sound driver. */ void func_800478CC(s32 arg0) {
@@ -63,7 +63,7 @@ extern void *gAudioChannels;
                         if (gAudioNumVoices > 0) {
                             do {
                                 if (M2C_FIELD(channel, s32 *, 0x58) != 0) {
-                                    alSynStopVoice(&gAudioSynth, (voiceIdx * 0x1C) + gAudioVoices);
+                                    alSynStopVoice(&gAudioSynthState, (voiceIdx * 0x1C) + gAudioVoices);
                                 }
                                 voiceIdx++;
                                 channel += 0x120;
@@ -82,7 +82,7 @@ extern void *gAudioChannels;
                 if (gAudioNumVoices > 0) {
                     do {
                         if (M2C_FIELD(channel2, s32 *, 0x58) != 0) {
-                            alSynStopVoice(&gAudioSynth, (voiceIdx2 * 0x1C) + gAudioVoices);
+                            alSynStopVoice(&gAudioSynthState, (voiceIdx2 * 0x1C) + gAudioVoices);
                         }
                         voiceIdx2++;
                         channel2 += 0x120;
@@ -94,6 +94,6 @@ extern void *gAudioChannels;
         }
     }
 if (done == 0) goto __repair_rows;
-    alClose(&gAudioSynth);
+    alClose(&gAudioSynthState);
 }
 

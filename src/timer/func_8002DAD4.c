@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 #endif
 
 f64 scaleByTuningQuarter(f64, f64); /* matched callee */
-extern f64 D_800AB340;
+extern f64 kTargetSpeedTuningBaseF64;
 
 /* Returns the player's target speed: the field at 0x188 times a tuning-scaled value from 0x1AC. */
 f64 func_8002DAD4(void *player) {
-    f64 scaledTuning = scaleByTuningQuarter(D_800AB340, (f64) M2C_FIELD(player, f32 *, 0x1AC));
+    f64 scaledTuning = scaleByTuningQuarter(kTargetSpeedTuningBaseF64, (f64) M2C_FIELD(player, f32 *, 0x1AC));
     f64 product;
     product = M2C_FIELD(player, f64 *, 0x188) * scaledTuning;
     return product;

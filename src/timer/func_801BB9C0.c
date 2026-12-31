@@ -3,7 +3,7 @@
 typedef struct { void (*unk0)(void); u8 pad4[0x1E]; u16 unk22; u8 pad24[0x1C]; f64 unk40; f64 unk48; u8 pad50[0x24]; u16 unk74; u8 pad76[0xAA]; s16 unk120; } EventTimer;
 extern EventTimer *gEventTimer;
 extern u16 gEventPlayerRecordId;
-extern u16 gEventTimerFlags;
+extern u16 gEventRecordFlags;
 extern u8 gEventPhaseRgbBuffer[];
 extern u8 D_801C1580[];
 void eventTimerLoadAssetSet(s32);
@@ -34,13 +34,13 @@ void func_801BB9C0(void) {
     gEventTimer->unk22 = 1;
     gEventTimer->unk40 = 32.0;
     gEventTimer->unk48 = 84.0;
-    if (gEventTimerFlags & 4) {
+    if (gEventRecordFlags & 4) {
         eventTimerAdd(eventTimerRefreshText, 0x4401, 1);
     }
-    if (gEventTimerFlags & 0x100) {
+    if (gEventRecordFlags & 0x100) {
         eventTimerAdd(formatEventTimerText, 0x4402, 1);
     }
-    if (gEventTimerFlags & 0x400) {
+    if (gEventRecordFlags & 0x400) {
         eventTimerAdd(eventTimerPrepareHud, 0x4403, 1);
     }
     eventTimerAdd(beginEventRecordTimeDraw, 0x4411, 1);

@@ -20,21 +20,21 @@ extern f32 m2c_fbits;
 
 extern void *gEventTimer;
 extern u16 repControlSlot;
-extern u8 hudDisplayFlags;
-extern s16 repControlState;
+extern u8 gHudDisplayFlags;
+extern s16 repControlDisplayState;
 extern M2C_UNK gEventTimers;
 
 /* Per-frame update for the REP CONTROL timer: while the HUD shows it, copies the main timer's two position values into the REP CONTROL slot and sets the state to shown; otherwise sets it to hidden. */
 void func_8001E92C(void) {
     void *repTimer;
 
-    if (hudDisplayFlags & 3) {
+    if (gHudDisplayFlags & 3) {
         repTimer = *(&gEventTimers + repControlSlot);
         M2C_FIELD(repTimer, f32 *, 0x10C) = (f32) M2C_FIELD(gEventTimer, f32 *, 0x64);
         M2C_FIELD(repTimer, f32 *, 0x110) = (f32) M2C_FIELD(gEventTimer, f32 *, 0x5C);
-        repControlState = 3;
+        repControlDisplayState = 3;
         return;
     }
-    repControlState = 4;
+    repControlDisplayState = 4;
 }
 

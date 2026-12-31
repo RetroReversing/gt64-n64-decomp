@@ -3,11 +3,11 @@
 f32 cosRadians(f32);
 s32 sfxStart();
 s32 sfxStop();
-extern f64 D_800AB348;
-extern f64 D_800AB350;
-extern f64 D_800AB358;
-extern f64 D_800AB360;
-extern f64 D_800AB368;
+extern f64 kHalfTurnDegreesF64;
+extern f64 kBoostCurvePiF64;
+extern f64 kBoostCosineAmplitudeF64;
+extern f64 kBoostSpeedFactorSixthF64;
+extern f64 kBoostZeroThresholdF64;
 extern void *gEventTimer;
 
 /* Per-frame boost update: when boosting, charges the boost level and plays the engine sound while speed is high; otherwise decays the boost level and stops the sound. Toggles the boost flag in the event timer. */ void func_8002DB18(void *arg0, s16 arg1) {
@@ -17,7 +17,7 @@ extern void *gEventTimer;
     sfxId = *(u16 *)((s8 *)arg0 + 0x2D4);
     if (arg1 != 0) {
         savedSfxId = sfxId;
-        *(f64 *)((s8 *)arg0 + 0x188) += ((f64) cosRadians((f32) ((*(f64 *)((s8 *)arg0 + 0x188) / D_800AB348) * D_800AB350)) * D_800AB358);
+        *(f64 *)((s8 *)arg0 + 0x188) += ((f64) cosRadians((f32) ((*(f64 *)((s8 *)arg0 + 0x188) / kHalfTurnDegreesF64) * kBoostCurvePiF64)) * kBoostCosineAmplitudeF64);
         if (*(f64 *)((s8 *)arg0 + 0x188) >= 1.0) {
             *(f64 *)((s8 *)arg0 + 0x188) = 1.0;
         }
@@ -29,8 +29,8 @@ extern void *gEventTimer;
         *(s32 *)((s8 *)gEventTimer + 0x170) |= 0x10;
         return;
     }
-    *(f64 *)((s8 *)arg0 + 0x188) = (f64) (*(f64 *)((s8 *)arg0 + 0x188) * D_800AB360);
-    if (*(f64 *)((s8 *)arg0 + 0x188) < D_800AB368) {
+    *(f64 *)((s8 *)arg0 + 0x188) = (f64) (*(f64 *)((s8 *)arg0 + 0x188) * kBoostSpeedFactorSixthF64);
+    if (*(f64 *)((s8 *)arg0 + 0x188) < kBoostZeroThresholdF64) {
         *(f64 *)((s8 *)arg0 + 0x188) = 0.0;
     }
     sfxStop((s16) sfxId, 0x21);

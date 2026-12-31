@@ -2,17 +2,17 @@
 #line 1 "func.c"
 typedef union { struct { u32 hi, lo; } word; f64 d; } du;
 typedef union { u32 i; f32 f; } fu;
-extern du D_800AD680[];
-extern du D_800AD6A8;
-extern du D_800AD6B0;
-extern du D_800AD6B8;
-extern fu D_800AD6C0;
+extern du sSinSeriesCoeffs[];
+extern du kReciprocalPiF64;
+extern du kPiHiF64;
+extern du kSinRadiansPiLoF64;
+extern fu sZeroF32;
 extern f32 trigNanResult;
-#define P D_800AD680
-#define rpi D_800AD6A8
-#define pihi D_800AD6B0
-#define pilo D_800AD6B8
-#define zero D_800AD6C0
+#define P sSinSeriesCoeffs
+#define rpi kReciprocalPiF64
+#define pihi kPiHiF64
+#define pilo kSinRadiansPiLoF64
+#define zero sZeroF32
 #define SQ(x) ((x) * (x))
 #define ROUND(d) (s32)(((d) >= 0.0) ? ((d) + 0.5) : ((d) - 0.5))
 /* Sine of an angle in radians: reduces large arguments by multiples of pi, then evaluates a polynomial. Tiny values return themselves, NaN returns NaN. */

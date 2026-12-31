@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,7 +18,7 @@ M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
 extern void *gEventTimer;
 extern s16 gEventTimerStateFlags;
 extern s16 gEventType;
-extern u16 gEventTimerFlags;
+extern u16 gEventRecordFlags;
 extern M2C_UNK eventTimerHoldTick;
 extern M2C_UNK initEventTimerBoot;
 extern M2C_UNK loadEventTimerStage;
@@ -31,7 +31,7 @@ extern M2C_UNK loadEventTimerStage;
         return;
     }
     if (gEventType == 3) {
-        if (gEventTimerFlags != 0) {
+        if (gEventRecordFlags != 0) {
             setEventTimerCallback(&eventTimerHoldTick, &loadEventTimerStage);
             M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x10;
             return;

@@ -29,7 +29,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *gGfxDlPtr;
+extern Gfx *gGfxDlWritePtr;
 
 extern char D_00067828[];
 extern int gEventTimerGfxPending;
@@ -39,17 +39,17 @@ extern int gEventTimerGfxPending;
     u8 *temp_v1_2;
     u8 *temp_v1_3;
 
-    gRawWords(gGfxDlPtr++, 0xBC000006, 0);
-    gRawWords(gGfxDlPtr++, 0x06000000, &D_67938);
+    gRawWords(gGfxDlWritePtr++, 0xBC000006, 0);
+    gRawWords(gGfxDlWritePtr++, 0x06000000, &D_67938);
 
 __base_D_8006697C = &gEventTimerGfxPending;
     if ((*__base_D_8006697C) != 0) {
- Gfx *_g = gGfxDlPtr++;
+ Gfx *_g = gGfxDlWritePtr++;
 _g->words.w1 = (unsigned int) (&D_00067828);
  _g->words.w0 = 0x6000000;
 (*__base_D_8006697C) = 0;
 
  }
-    gRawWords(gGfxDlPtr++, 0x06000000, &D_67910);
+    gRawWords(gGfxDlWritePtr++, 0x06000000, &D_67910);
 }
 

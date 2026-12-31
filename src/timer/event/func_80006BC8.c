@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK loadEventTimerLabel(M2C_UNK *);                   /* extern */
-extern M2C_UNK eventTimerTextLabel;
+extern M2C_UNK gEventTimerLabelTemplate;
 extern void *gEventTimer;
 extern M2C_UNK updateEventTimerSpriteAndDraw;
 
 /* Loads the timer text label, sets its text id to 0x74, sets the 0x80 display flag and 0x40 at +0x85, then moves the timer to the next state. */ void func_80006BC8(void) {
-    loadEventTimerLabel(&eventTimerTextLabel);
+    loadEventTimerLabel(&gEventTimerLabelTemplate);
     M2C_FIELD(gEventTimer, s16 *, 0x76) = 0x74;
     M2C_FIELD(gEventTimer, u8 *, 0x118) = (u8) (M2C_FIELD(gEventTimer, u8 *, 0x118) | 0x80);
     M2C_FIELD(gEventTimer, s8 *, 0x85) = 0x40;

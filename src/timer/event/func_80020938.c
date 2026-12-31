@@ -2,8 +2,8 @@
 #line 1 "func.c"
 void insertEventTimerDrawEntry(void);
 void eventTimerUpdateSprite(u8);
-extern f64 D_800AAD98;
-extern f64 D_800AADA0;
+extern f64 eventTimerDisplayScaleNum;
+extern f64 kEventAngleDivisor10000;
 
 typedef struct {
     u8 pad0[0xC];
@@ -44,7 +44,7 @@ void func_80020938(void) {
         }
         gEventTimer->angle += gEventTimer->angleStep;
     }
-    gEventTimer->displayAngle = (f32) (((f64) gEventTimer->angle * D_800AAD98) / D_800AADA0);
+    gEventTimer->displayAngle = (f32) (((f64) gEventTimer->angle * eventTimerDisplayScaleNum) / kEventAngleDivisor10000);
     eventTimerUpdateSprite(1);
     insertEventTimerDrawEntry();
 }

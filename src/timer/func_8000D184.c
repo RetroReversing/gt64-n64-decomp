@@ -10,8 +10,8 @@ typedef struct {
 } Row18;
 
 extern u8 gFadeOverlayDisplayList[];
-extern u8 D_8008E620[];
-extern Gfx *gfxCursor;
+extern u8 gFadeQuadDisplayList[];
+extern Gfx *gGfxCursor;
 extern Row18 gGridGeomA[];
 extern s16 gFadeMode;
 extern s32 gFadeStep;
@@ -20,7 +20,7 @@ extern s32 gFadeColorG;
 extern s32 gFadeColorB;
 extern s32 gFadeAlpha;
 
-#define PKT(a, b) { Gfx *g = gfxCursor++; g->w0 = (u32)(a); g->w1 = (u32)(b); }
+#define PKT(a, b) { Gfx *g = gGfxCursor++; g->w0 = (u32)(a); g->w1 = (u32)(b); }
 
 /* Steps the screen fade alpha according to gFadeMode, then appends the display list commands that draw the fade overlay and the 35 rows of the fade quad buffer. */ void func_8000D184(void) {
     s32 i;
@@ -59,7 +59,7 @@ extern s32 gFadeAlpha;
     PKT(0xBA000C02, 0);
     PKT(0xBA001402, 0);
     PKT(0xB1000000, blendMode);
-    PKT(0xC1000017, D_8008E620);
+    PKT(0xC1000017, gFadeQuadDisplayList);
 
     for (i = 0; i < 35; i++) {
         PKT(0x03000000, &gGridGeomA[i]);

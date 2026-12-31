@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_7c01c817098e0f44779c.h"
 #line 1 "func.c"
-extern f64 D_800ABB30;
-extern f64 D_800ABB38;
+extern f64 kProximityNearThreshold;
+extern f64 kProximityRangeB;
 
 /* Returns 0 if the point (x, y) is within the near threshold of (refX, refY) on both axes, 1 if within the mid threshold, otherwise 2. */ s32 func_8003A610(f64 x, f64 y, f64 refX, f64 refY) {
     f64 dy;
@@ -18,9 +18,9 @@ extern f64 D_800ABB38;
     } else {
         dy = y - refY;
     }
-    if ((dx < D_800ABB30) && (dy < D_800ABB30)) {
+    if ((dx < kProximityNearThreshold) && (dy < kProximityNearThreshold)) {
         result = 0;
-    } else if ((dx < D_800ABB38) && (dy < D_800ABB38)) {
+    } else if ((dx < kProximityRangeB) && (dy < kProximityRangeB)) {
         result = 1;
     } else {
         result = 2;

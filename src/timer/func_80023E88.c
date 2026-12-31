@@ -64,11 +64,11 @@ extern f32 gTrackHeadingTable[];
 extern Rec_D_80093850 gEventTimerLabels[];
 extern Rec_D_800DB5D0 *gEventTimer;
 extern Rec_D_800DB5D4 *eventTimerTarget;
-extern f64 D_800AADE8;
-extern f64 D_800AADF0;
-extern f64 D_800AADF8;
-extern f64 D_800AAE00;
-extern f64 D_800AAE08;
+extern f64 kEventTimerHeadingOffset90;
+extern f64 kTrackCheckpointHalfTurnDouble;
+extern f64 kTrackHeadingFullTurn;
+extern f64 kEventTimerFullTurnDouble360;
+extern f64 kTrackCheckpointNearZoneLimit;
 extern u16 gEventTimerStep;
 extern u16 eventTimerVariantFlag;
 extern s16 gTimerCompletedMask;
@@ -102,7 +102,7 @@ void func_80023E88(void) {
         relAngle -= 360.0;
     }
     entries = (Entry *) gEventTimer->unk120;
-    if (relAngle >= 0.0 && relAngle <= D_800AAE08) {
+    if (relAngle >= 0.0 && relAngle <= kTrackCheckpointNearZoneLimit) {
         if (targetIdx != gEventTimer->unk12A) {
             cursor = gEventTimer->unk124;
             for (attempt = 0; attempt != 2; attempt++) {

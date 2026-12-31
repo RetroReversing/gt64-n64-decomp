@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #endif
 
 s32 guRandom(void);                    /* extern */
-extern f64 D_800AB710;
-extern f64 D_800AB718;
+extern f64 kEventJitterRangeSentinel_f64;
+extern f64 kJitterRangeSentinelF64;
 extern void *gEventTimer;
 
 /* Stores the event timer's shake mode and the absolute x and y shake ranges. Unless the flag 0x400000 is set, the x offset is jittered at two special range values. */
@@ -37,9 +37,9 @@ void func_8003243C(u8 mode, f32 rangeX, f32 rangeY) {
         M2C_FIELD(gEventTimer, f32 *, 0x15C) = rangeY;
     }
     if (!(M2C_FIELD(gEventTimer, s32 *, 0x170) & 0x400000)) {
-        if (D_800AB710 == (f64)rangeX) {
+        if (kEventJitterRangeSentinel_f64 == (f64)rangeX) {
             M2C_FIELD(gEventTimer, f32 *, 0x160) += (f32) ((guRandom() % 100) - 0x32);
-        } else if (D_800AB718 == (f64)rangeX) {
+        } else if (kJitterRangeSentinelF64 == (f64)rangeX) {
             M2C_FIELD(gEventTimer, f32 *, 0x160) -= (f32) (guRandom() % 200);
         }
     }

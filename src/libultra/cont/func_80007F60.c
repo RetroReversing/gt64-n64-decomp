@@ -7,7 +7,7 @@ extern u16 gPadRepeatButtons[];
 extern s16 gPadRepeatTimer[];
 extern s32 gPadCount;
 extern s16 padButtonsPressed[];
-extern u16 menuPadPressed[];
+extern u16 gMenuPadPressed[];
 
 /* Per-frame pad update. For each connected pad: copies the sample into gPadSnapshot with
  * stick-to-D-pad bits added, finds newly pressed buttons, and runs menu auto-repeat (first
@@ -39,14 +39,14 @@ void func_80007F60(void) {
         buttons = buttons | input->buttons;
         padButtonsPressed[i] = ~gPadHeld[i] & buttons;
         gPadHeld[i] = buttons;
-        menuPadPressed[i] = 0;
+        gMenuPadPressed[i] = 0;
         if (buttons) {
             if (buttons != gPadRepeatButtons[i]) {
-                menuPadPressed[i] = (gPadRepeatButtons[i] & buttons) ^ buttons;
+                gMenuPadPressed[i] = (gPadRepeatButtons[i] & buttons) ^ buttons;
                 gPadRepeatButtons[i] = buttons;
                 gPadRepeatTimer[i] = 0x20;
             } else if (gPadRepeatTimer[i]-- < 0) {
-                menuPadPressed[i] = gPadRepeatButtons[i];
+                gMenuPadPressed[i] = gPadRepeatButtons[i];
                 gPadRepeatTimer[i] = 8;
             }
         } else {
@@ -57,7 +57,7 @@ void func_80007F60(void) {
 
     for (i = 2; i < 4; i++) {
         gPadSnapshot[i].buttons = 0;
-        menuPadPressed[i] = 0;
+        gMenuPadPressed[i] = 0;
         padButtonsPressed[i] = 0;
     }
 }

@@ -52,11 +52,11 @@ typedef struct CameraOutput {
     s16 half5C;
 } CameraOutput;
 
-extern CameraOutput *cameraPoolCursors[];
+extern CameraOutput *gCameraPoolCursors[];
 extern CameraOutput cameraPool[];
-extern CameraOutput cameraPoolEnd;
+extern CameraOutput gCameraPoolEnd;
 extern u8 eventTimerBankIndex;
-extern f64 headingOffsetDeg;
+extern f64 gHeadingOffsetDeg;
 extern f64 elevationOffsetDeg;
 
 void guPerspective(Mtx *, u16 *, f32, f32, f32, f32, f32);
@@ -72,9 +72,9 @@ CameraOutput *func_8000B8F0(CameraConfig *config) {
     f64 dx;
     f64 dz;
 
-    camera = cameraPoolCursors[eventTimerBankIndex]++;
-    if ((u32)cameraPoolCursors[eventTimerBankIndex] > (u32)&cameraPoolEnd) {
-        cameraPoolCursors[eventTimerBankIndex] = cameraPool;
+    camera = gCameraPoolCursors[eventTimerBankIndex]++;
+    if ((u32)gCameraPoolCursors[eventTimerBankIndex] > (u32)&gCameraPoolEnd) {
+        gCameraPoolCursors[eventTimerBankIndex] = cameraPool;
     }
 
     guPerspective(&camera->perspective, &camera->normalize, config->field_of_view,
@@ -99,7 +99,7 @@ CameraOutput *func_8000B8F0(CameraConfig *config) {
 
     dx = config->target_x - config->eye_x;
     dz = config->target_z - config->eye_z;
-    camera->heading = (f32)((f64)atan2Degrees(dx, dz) - headingOffsetDeg);
+    camera->heading = (f32)((f64)atan2Degrees(dx, dz) - gHeadingOffsetDeg);
     camera->elevation = (f32)((f64)atan2Degrees((f64)(f32)(dx * dx + dz * dz), (config->target_y - config->eye_y) * (config->target_y - config->eye_y)) - elevationOffsetDeg);
     return camera;
 }

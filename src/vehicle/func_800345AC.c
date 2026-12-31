@@ -23,11 +23,11 @@ extern f32 m2c_fbits;
 f32 sinRadians(f32); /* matched callee */
 f64 steerTurnFrames(f64, f64, f64, f64);         /* extern */
 f64 clampToBound(f64, f64);                /* extern */
-extern f64 D_800AB820;
-extern f64 D_800AB828;
-extern f64 D_800AB830;
-extern f64 D_800AB838;
-extern f64 D_800AB840;
+extern f64 kDegreesPerHalfTurnF64;
+extern f64 kDampingPiF64;
+extern f64 kSteerDampingZeroSnap;
+extern f64 kSteerNearFullDeflectF64;
+extern f64 kSteerDampingThreshold;
 
 /* Updates the steering value each frame: with no input it decays toward centre; with input it ramps toward the input and clamps to the limit. */ void func_800345AC(void *steer) {
     f32 input;
@@ -55,7 +55,7 @@ extern f64 D_800AB840;
  else {
             var_fa1 = temp_fa0;
         }
-        decay = sinRadians((f32) ((var_fa1 / D_800AB820) * D_800AB828));
+        decay = sinRadians((f32) ((var_fa1 / kDegreesPerHalfTurnF64) * kDampingPiF64));
         M2C_FIELD(steer, f64 *, 0x198) = M2C_FIELD(steer, f64 *, 0x198) * (f64) decay;
         temp_fa0 = M2C_FIELD(steer, f64 *, 0x198);
         if (temp_fa0 < 0.0) {
@@ -64,7 +64,7 @@ extern f64 D_800AB840;
  else {
             var_fa1 = temp_fa0;
         }
-        if (var_fa1 < D_800AB830) {
+        if (var_fa1 < kSteerDampingZeroSnap) {
             M2C_FIELD(steer, f64 *, 0x198) = 0.0f;
 
         }
@@ -87,7 +87,7 @@ extern f64 D_800AB840;
  else {
                 var_fv1 = input;
             }
-            if ((f64) var_fv1 < D_800AB838) {
+            if ((f64) var_fv1 < kSteerNearFullDeflectF64) {
                 M2C_FIELD(steer, f64 *, 0x198) = (f64) input * temp_fv0;
 
             }
@@ -117,7 +117,7 @@ extern f64 D_800AB840;
  else {
                 var_fv1 = input;
             }
-            if ((f64) var_fv1 < D_800AB840) {
+            if ((f64) var_fv1 < kSteerDampingThreshold) {
                 M2C_FIELD(steer, f64 *, 0x198) = (f64) input * temp_fv0;
 
             }

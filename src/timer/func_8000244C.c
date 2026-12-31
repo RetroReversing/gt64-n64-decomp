@@ -1,13 +1,13 @@
 #include "decompdecomp_sync_7c01c817098e0f44779c.h"
 #line 1 "func.c"
-extern s32 **gTrackNodes;
+extern s32 **gTrackNodeTable;
 
-/* Walks each track node list in gTrackNodes, stepping through its entries until the zero terminator is reached. */ void func_8000244C(void) {
+/* Walks each track node list in gTrackNodeTable, stepping through its entries until the zero terminator is reached. */ void func_8000244C(void) {
     s32 **var_v0;
     s32 *var_a0;
     s32 *var_v1;
 
-    var_v0 = gTrackNodes;
+    var_v0 = gTrackNodeTable;
     var_v1 = *var_v0;
     if (var_v1 != NULL) {
         do {

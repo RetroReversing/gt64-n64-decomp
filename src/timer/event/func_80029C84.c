@@ -31,9 +31,9 @@ typedef struct {
 
 void steerEventTrackActor(EventPathEntry *, s32);
 s32 steerEventTimerCarToWaypoint(EventPathEntry *);
-extern f64 D_800AB1E0;
-extern f64 D_800AB1E8;
-extern f32 D_800AB1F0;
+extern f64 kEventPathSpeedThresholdF64;
+extern f64 kEventPathSpeedAccelF64;
+extern f32 kPathRacerStartSpeedF32;
 extern EventTimer *gEventTimer;
 extern u8 gEventPathPlayerMask[];
 extern EventTrackObj *eventTrackObjects;
@@ -43,8 +43,8 @@ extern EventTrackObj *eventTrackObjects;
     s32 playerIdx;
 
     playerIdx = gEventTimer->racerNum - 1;
-    if (entry->speed < D_800AB1E0) {
-        entry->speed = (f32)(entry->speed + D_800AB1E8);
+    if (entry->speed < kEventPathSpeedThresholdF64) {
+        entry->speed = (f32)(entry->speed + kEventPathSpeedAccelF64);
     }
     steerEventTrackActor(entry, entry->waypointIdx);
     res = steerEventTimerCarToWaypoint(entry);
@@ -53,7 +53,7 @@ extern EventTrackObj *eventTrackObjects;
         gEventPathPlayerMask[entry->prevIdx] &= ~bit;
         entry->prevIdx = 0xFFFF;
         entry->waypointIdx = eventTrackObjects->startNodes[playerIdx];
-        entry->speed = D_800AB1F0;
+        entry->speed = kPathRacerStartSpeedF32;
         entry->unk01 = 0;
         entry->waypoints = eventTrackObjects->waypoints;
         entry->waypointCount = eventTrackObjects->waypointCount;

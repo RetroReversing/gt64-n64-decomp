@@ -7,13 +7,13 @@ typedef struct {
 } AudioVoice0x1C;
 
 extern u8 *(*audioVoiceCmdHandlers[])();
-extern u8 D_800A80E4[];
+extern u8 gAudioVolumeCurve[];
 extern AudioVoice0x1C *gAudioVoices;
 extern u8 *gMusicTrackStart;
 extern s32 *sampleTable;
 extern s32 sampleCount;
 extern u16 gAudioPausedForRomLoad;
-extern u8 gAudioSynth[];
+extern u8 gAudioSynthState[];
 
 void alSynSetFXMix(void *, void *, u8);
 void alSynStartVoice(void *, void *, s32);
@@ -54,10 +54,10 @@ void updateAudioRampRecord(void *);
         FLD(arg0, u8 *, 0x58) = var_s0 + 1;
         if (FLD(arg0, u8, 0xED) != 0) {
             p = FLD(arg0, u8 *, 0x58);
-            FLD(arg0, u8, 0x10C) = D_800A80E4[*p];
+            FLD(arg0, u8, 0x10C) = gAudioVolumeCurve[*p];
             FLD(arg0, u8 *, 0x58) = p + 1;
         } else {
-            FLD(arg0, u8, 0x10C) = D_800A80E4[FLD(arg0, u8, 0xEE)];
+            FLD(arg0, u8, 0x10C) = gAudioVolumeCurve[FLD(arg0, u8, 0xEE)];
         }
 
         prevPitchParam = FLD(arg0, u16, 0xC0);
@@ -106,12 +106,12 @@ void updateAudioRampRecord(void *);
             }
             if (FLD(arg0, u8, 0xE5) == 0) {
                 if (FLD(arg0, u8, 0xE4) != 0) {
-                    alSynStopVoice(gAudioSynth, &gAudioVoices[arg1]);
+                    alSynStopVoice(gAudioSynthState, &gAudioVoices[arg1]);
                 }
                 FLD(arg0, u8, 0xE4) = 1;
                 FLD(arg0, u16, 0xB6) = 0xFFFF;
                 FLD(arg0, u8, 0xE3) = 0xFF;
-                alSynStartVoice(gAudioSynth, &gAudioVoices[arg1], sampleTable[var_s0_2]);
+                alSynStartVoice(gAudioSynthState, &gAudioVoices[arg1], sampleTable[var_s0_2]);
             }
             FLD(arg0, u8, 0x100) = (FLD(arg0, u8, 0xFF) + gMusicTrackStart[var_s0_2]) - 5;
             if (FLD(arg0, u8, 0xE8) == 0) {
@@ -127,7 +127,7 @@ void updateAudioRampRecord(void *);
             } else {
                 FLD(arg0, u8, 0xE2) = FLD(arg0, u8, 0xF3);
             }
-            alSynSetFXMix(gAudioSynth, &gAudioVoices[arg1], FLD(arg0, u8, 0xE2));
+            alSynSetFXMix(gAudioSynthState, &gAudioVoices[arg1], FLD(arg0, u8, 0xE2));
             return;
         }
         if (FLD(arg0, u8, 0xF9) < 4) {
@@ -141,7 +141,7 @@ void updateAudioRampRecord(void *);
         }
     } else if (FLD(arg0, u8, 0xE4) != 0) {
         FLD(arg0, u8, 0xE4) = 0;
-        alSynStopVoice(gAudioSynth, &gAudioVoices[arg1]);
+        alSynStopVoice(gAudioSynthState, &gAudioVoices[arg1]);
     }
 }
 

@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 extern void *gEventTimer;
-extern f32 D_800AB728;
+extern f32 kEventJitterCapF32;
 void buildEventTimerMatrix(void);
 void eventTimerSetJitter(u8 mode, f32 rangeX, f32 rangeY);
 
@@ -75,7 +75,7 @@ void func_80032598(ActorState *actor) {
     actor->distance += absTurn;
     maxSpeed = 11000.0;
     if (maxSpeed <= speed) {
-        jitterCap = D_800AB728;
+        jitterCap = kEventJitterCapF32;
         jitterX = jitterCap;
     } else {
         jitterX = (f32)speed;

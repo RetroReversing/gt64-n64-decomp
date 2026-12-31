@@ -18,24 +18,24 @@ typedef struct MotionState {
     s16 growing;
 } MotionState;
 
-extern f64 D_800AB590;
-extern f64 D_800AB598;
-extern f64 D_800AB5A0;
-extern f64 D_800AB5A8;
-extern f64 D_800AB5B0;
+extern f64 kMotionScaleSmallF64;
+extern f64 kMotionGrowthScaleF64;
+extern f64 kMotionValueMaxF64;
+extern f64 kMotionDivisor3_6F64;
+extern f64 kMotionOutputDivisorF64;
 
 /* Advances a motion state one frame: in mode 1 the value grows (while growing) or drops by 160, clamped to the limit; otherwise it resets. The output is the scaled factor times the input. */ void func_8002FC80(MotionState *state) {
     f32 delta;
     f64 motionInput;
     if (state->mode == 1) {
         if (state->growing != 0) {
-            delta = (f32)((D_800AB590 * state->value) * D_800AB598);
+            delta = (f32)((kMotionScaleSmallF64 * state->value) * kMotionGrowthScaleF64);
             state->value += delta;
         } else {
             state->value -= 160.0;
         }
-        if (D_800AB5A0 <= state->value) {
-            state->value = D_800AB5A0;
+        if (kMotionValueMaxF64 <= state->value) {
+            state->value = kMotionValueMaxF64;
         } else if (state->value < 0.0) {
             state->value = 0.0;
         }
@@ -46,7 +46,7 @@ extern f64 D_800AB5B0;
         state->value = state->initialValue;
     }
         motionInput = state->input;
-    state->output = (f64)*state->factor * (((motionInput * 4.0) / D_800AB5A8) / D_800AB5B0);
+    state->output = (f64)*state->factor * (((motionInput * 4.0) / kMotionDivisor3_6F64) / kMotionOutputDivisorF64);
 }
 
 

@@ -5,7 +5,7 @@ extern u8 *gEventTimer, *gCarPosBlock, *gCameraOrbitState, *gCurrentCar;
 extern u8 *gCarWheelPtrs[];
 extern f64 gWheelRefX[], gWheelRelZ[], gCarProbeRadius, gCameraBaseRadius;
 extern s16 gWheelHeadingDeg[];
-extern f64 D_800ABA08, D_800ABA10, D_800ABA18, D_800ABA20, D_800ABA28;
+extern f64 kCameraClearHeadingAngleDeg, kHeadingSearchHalfTurnDeg, kPiConst, kCameraOrbitDampScale, kCameraHeadingCorrectionGain;
 f32 cosRadians(f32);
 f32 atan2Degrees(f64, f64);
 void headingToVector(f64 *, f64 *, f64, f64);
@@ -25,7 +25,7 @@ void updateTrackProbes(void *);
     if (var_fa0 >= 20.0) var_fa0 = 20.0;
     var_s3 = 0;
     var_fa0 = var_fa0 * 4.5;
-    temp_fs4 = (f32)((var_fa0 / D_800ABA10) * D_800ABA18);
+    temp_fs4 = (f32)((var_fa0 / kHeadingSearchHalfTurnDeg) * kPiConst);
     do {
         f32 wave;
         u8 *scaleOwner;
@@ -54,7 +54,7 @@ void updateTrackProbes(void *);
     headingToVector(&spC8, &spC0, gCameraBaseRadius, arg0);
     F(gCarPosBlock, f64, 0x78) = F(gCameraOrbitState, f64, 0x78) + spC8;
     F(gCarPosBlock, f64, 0x88) = F(gCameraOrbitState, f64, 0x88) + spC0;
-    F(gCurrentCar, f32, 0x3A8) = (f32)(angleDeltaDeg(F(gCurrentCar, f64, 0x3C0), arg0) * D_800ABA28);
+    F(gCurrentCar, f32, 0x3A8) = (f32)(angleDeltaDeg(F(gCurrentCar, f64, 0x3C0), arg0) * kCameraHeadingCorrectionGain);
     return (f32)var_fa0;
 }
 

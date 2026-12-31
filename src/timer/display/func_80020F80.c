@@ -5,7 +5,7 @@
 s32 loadEventTimerLabel(s32 *);
 s32 sprintf(void *, char *);
 extern s32 gSpeedPanelLabelInfo;
-extern f64 D_800AADB0;
+extern f64 eventTimerSpeedCnt2PanelY;
 typedef struct {
     s32 *unk0;
     u8 pad4[8];

@@ -27,8 +27,8 @@ typedef struct ScaleRow {
 extern f32 gStartPosCoordTable[];
 extern ScaleRow carScaleTable[];
 extern ScaleRow D_80093548[];
-extern f64 D_800ABCA8;
-extern f64 D_800ABCB0;
+extern f64 kPositionScaleBase;
+extern f64 kPositionResetScale;
 
 /* Resets a position state to the start point and scale for the given mode (0 or 1), and copies those values into the pending next-frame fields. */ void func_8003CABC(PositionState *state, u16 mode) {
     PositionInput *input;
@@ -38,13 +38,13 @@ extern f64 D_800ABCB0;
         input = state->input;
         state->x = gStartPosCoordTable[input->tableIndex];
         state->y = gStartPosCoordTable[input->tableIndex];
-        state->scale = carScaleTable[input->tableIndex].scale * D_800ABCA8;
+        state->scale = carScaleTable[input->tableIndex].scale * kPositionScaleBase;
     } else if (mode == 1) {
         state->input->mode = 1;
         input = state->input;
         state->x = gStartPosCoordTable[input->tableIndex + 5];
         state->y = gStartPosCoordTable[input->tableIndex + 5];
-        state->scale = D_80093548[input->tableIndex].scale * D_800ABCB0;
+        state->scale = D_80093548[input->tableIndex].scale * kPositionResetScale;
     }
 
     state->nextX = state->x;

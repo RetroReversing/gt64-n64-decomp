@@ -85,7 +85,7 @@ typedef struct {
 extern void *gCarWheelPtrs[];
 extern f64 gWheelRefX[];
 extern f64 gWheelRelZ[];
-extern f64 D_80165320[];
+extern f64 gWheelRefY[];
 
 typedef struct {
   char pad_0[0x22];
@@ -161,7 +161,7 @@ typedef struct {
             break;
         }
         gWheelRefX[i] = ((Rec_func_80038508_D_800DB5D0 *) gEventTimer)->m40 + (f64) outX;
-        D_80165320[i] = ((Rec_func_80038508_D_800DB5D0 *) gEventTimer)->m48 + (f64) outY;
+        gWheelRefY[i] = ((Rec_func_80038508_D_800DB5D0 *) gEventTimer)->m48 + (f64) outY;
         gWheelRelZ[i] = ((Rec_func_80038508_D_800DB5D0 *) gEventTimer)->m50 + (f64) outZ;
         ((Rec_temp_v0_5 *) gCarWheelPtrs[i])->unk20 &= 0x9FFFFFFF;
         ((Rec_temp_v0_6 *) gCarWheelPtrs[i])->unk20 |= flagBits;

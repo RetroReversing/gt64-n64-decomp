@@ -19,11 +19,11 @@ M2C_UNK eventTimerSetPhaseList(s32);                         /* extern */
 M2C_UNK loadTrackSegments();                            /* extern */
 M2C_UNK eventTimerSelectTrack(s32);                         /* extern */
 extern M2C_UNK gEventTimerCameraConfig;
-extern M2C_UNK D_8008EA58;
+extern M2C_UNK gEventTimerTrackBlock;
 extern M2C_UNK gEventTimerDefaults;
 extern void *gEventTimer;
 extern u16 gRankLookupResult;
-extern M2C_UNK gPadInputMode;
+extern M2C_UNK gPadInputModes;
 extern s16 gTimerCompletedMask;
 extern s16 gLeaderSlot;
 extern s16 gEventLapCount;
@@ -50,8 +50,8 @@ extern M2C_UNK updateEventTimers;
     s32 timerIdx;
     gEventLapCount = -1;
     gEventDifficulty = 1;
-    M2C_FIELD(&gPadInputMode, s16 *, 0) = 0;
-    M2C_FIELD(&gPadInputMode, s16 *, 2) = 0;
+    M2C_FIELD(&gPadInputModes, s16 *, 0) = 0;
+    M2C_FIELD(&gPadInputModes, s16 *, 2) = 0;
     for (timerIdx = 0; timerIdx < 2; timerIdx++) {
         gEventTimers[timerIdx].unk4 = 0;
         gEventTimers[timerIdx].unk8 = 0;
@@ -76,9 +76,9 @@ extern M2C_UNK updateEventTimers;
     M2C_FIELD(&gEventTimerCameraConfig, s16 *, 0x58) = 0xA;
     M2C_FIELD(&gEventTimerCameraConfig, s16 *, 0x5A) = 0xA;
     M2C_FIELD(&gEventTimerCameraConfig, s16 *, 0x5C) = 2;
-    M2C_FIELD(&D_8008EA58, s16 *, 0x58) = 8;
-    M2C_FIELD(&D_8008EA58, s16 *, 0x5A) = 8;
-    M2C_FIELD(&D_8008EA58, s16 *, 0x5C) = 2;
+    M2C_FIELD(&gEventTimerTrackBlock, s16 *, 0x58) = 8;
+    M2C_FIELD(&gEventTimerTrackBlock, s16 *, 0x5A) = 8;
+    M2C_FIELD(&gEventTimerTrackBlock, s16 *, 0x5C) = 2;
     M2C_FIELD(&gEventTimerDefaults, s16 *, 0x58) = 8;
     M2C_FIELD(&gEventTimerDefaults, s16 *, 0x5A) = 8;
     M2C_FIELD(&gEventTimerDefaults, s16 *, 0x5C) = 6;

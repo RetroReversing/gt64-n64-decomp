@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 /* identical to func_80007780 in DeadlyArts (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800043E8 in BOMBERMAN64U2 (local match library) (matched), with its names changed by decompdecomp */
@@ -17,9 +17,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, s32, M2C_UNK);        /* extern */
-extern M2C_UNK romDmaMesgQueue;
+extern M2C_UNK gRomDmaMesgQueue;
 
 /* Sends message to the ROM DMA queue, non-blocking flag set to 1. */ void func_80001900(s32 message) {
-    osSendMesg(&romDmaMesgQueue, message, 1);
+    osSendMesg(&gRomDmaMesgQueue, message, 1);
 }
 

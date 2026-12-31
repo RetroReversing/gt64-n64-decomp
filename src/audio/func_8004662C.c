@@ -35,10 +35,10 @@ typedef struct {
 
 f32 exp2Approx(f32);
 void alSynSetPitch(void *, void *, f32);
-extern f64 D_800AD540;
+extern f64 kPitchSemitonesToOctaves;
 extern u8 *gAudioVoices;
 extern f32 *gMusicTrackEnd;
-extern s32 gAudioSynth;
+extern s32 gAudioSynthState;
 
 /* Recomputes the pitch of one audio voice from its channel state (base pitch,
  * envelope/portamento, detune and modulation terms) and sends it to the synth
@@ -68,7 +68,7 @@ void func_8004662C(Channel *channel, s32 voiceIndex) {
 
     if (pitch != channel->m24) {
         channel->m24 = pitch;
-        pitch = exp2Approx((f32)((f64)pitch * D_800AD540));
+        pitch = exp2Approx((f32)((f64)pitch * kPitchSemitonesToOctaves));
         if (pitch < 0.0f) {
             pitch = 0.0f;
         }
@@ -76,6 +76,6 @@ void func_8004662C(Channel *channel, s32 voiceIndex) {
             pitch = 2.0f;
             channel->m10C = 0;
         }
-        alSynSetPitch(&gAudioSynth, gAudioVoices + voiceIndex * 0x1C, pitch);
+        alSynSetPitch(&gAudioSynthState, gAudioVoices + voiceIndex * 0x1C, pitch);
     }
 }

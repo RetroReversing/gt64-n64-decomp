@@ -12,21 +12,21 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #define gDPSetOtherMode(pkt, mode0, mode1) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xEF, 24, 8) | (mode0); _g->words.w1 = (mode1); }
 #define gDPSetDepthImage(pkt, i) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xFE, 24, 8); _g->words.w1 = (unsigned int)(i); }
 #define gDPSetColorImage(pkt, f, s, w, i) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(0xFF, 24, 8) | _SHIFTL(f, 21, 3) | _SHIFTL(s, 19, 2) | _SHIFTL((w)-1, 0, 12); _g->words.w1 = (unsigned int)(i); }
-extern Gfx *gGfxDlPtr;
+extern Gfx *gGfxDlWritePtr;
 extern u8 gDrawFrameBufferIndex;
 extern char D_803B5000[];
 
 /* Appends display-list commands that clear the depth buffer and the current color buffer page (the frame buffer for the next frame) to the given fill color. */ void func_800091D8(void) {
-    gDPPipeSync(gGfxDlPtr++);
-    { Gfx *_g = gGfxDlPtr++; _g->words.w0 = 0xBA001402; _g->words.w1 = 0x00300000; }
-    gDPSetDepthImage(gGfxDlPtr++, &D_38F800);
-    gDPSetColorImage(gGfxDlPtr++, 0, 2, 320, &D_38F800);
-    gDPSetFillColor(gGfxDlPtr++, 0xFFFCFFFC);
-    gDPFillRectangle(gGfxDlPtr++, 0, 0, 319, 239);
-    gDPPipeSync(gGfxDlPtr++);
-    gDPSetColorImage(gGfxDlPtr++, 0, 2, 320, osVirtualToPhysical((void *)((u32)D_803B5000 + (u32)gDrawFrameBufferIndex * 0x25800U)));
-    gDPSetFillColor(gGfxDlPtr++, 0x10001);
-    gDPFillRectangle(gGfxDlPtr++, 0, 0, 319, 239);
-    gDPPipeSync(gGfxDlPtr++);
+    gDPPipeSync(gGfxDlWritePtr++);
+    { Gfx *_g = gGfxDlWritePtr++; _g->words.w0 = 0xBA001402; _g->words.w1 = 0x00300000; }
+    gDPSetDepthImage(gGfxDlWritePtr++, &D_38F800);
+    gDPSetColorImage(gGfxDlWritePtr++, 0, 2, 320, &D_38F800);
+    gDPSetFillColor(gGfxDlWritePtr++, 0xFFFCFFFC);
+    gDPFillRectangle(gGfxDlWritePtr++, 0, 0, 319, 239);
+    gDPPipeSync(gGfxDlWritePtr++);
+    gDPSetColorImage(gGfxDlWritePtr++, 0, 2, 320, osVirtualToPhysical((void *)((u32)D_803B5000 + (u32)gDrawFrameBufferIndex * 0x25800U)));
+    gDPSetFillColor(gGfxDlWritePtr++, 0x10001);
+    gDPFillRectangle(gGfxDlWritePtr++, 0, 0, 319, 239);
+    gDPPipeSync(gGfxDlWritePtr++);
 }
 

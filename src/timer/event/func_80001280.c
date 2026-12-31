@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 typedef struct Node {
     void (*fn)(void);      /* 0x00 */
@@ -19,7 +19,7 @@ extern u16 gEventTimerStateFlags;
 extern u16 gEventTimerRangeCount;
 extern u16 gEventTimerRangeLow[];
 extern u16 gEventTimerRangeHigh[];
-extern s16 *D_800E87F8;
+extern s16 *gEventTimerDebugCheckPtr;
 extern u8 gPadSnapshot[];
 extern char sDebugEventTimerDumpFmt[], gDebugFmtCheckValue[], gDebugFmtTimerEnd[];
 extern void debugPrintf();
@@ -37,7 +37,7 @@ void func_80001280(void) {
     u16 stateFlags;
 
     gEventTimer = &gEventTimerListHead;
-    D_800E87F8 = NULL;
+    gEventTimerDebugCheckPtr = NULL;
 
     while (gEventTimer != END) {
         u32 key = gEventTimer->key;
@@ -51,8 +51,8 @@ void func_80001280(void) {
             endTime = osGetTime();
             gEventTimer->time = __ull_div(__ll_mul(endTime - startTime, 0x40), 0xBB8);
             if (*(u16 *)(gPadSnapshot + 0xC) & 0x20) {
-                if (D_800E87F8 != NULL) {
-                    debugPrintf(gDebugFmtCheckValue, (s32) *D_800E87F8);
+                if (gEventTimerDebugCheckPtr != NULL) {
+                    debugPrintf(gDebugFmtCheckValue, (s32) *gEventTimerDebugCheckPtr);
                 }
                 debugPrintf(gDebugFmtTimerEnd, gEventTimer->name);
             }

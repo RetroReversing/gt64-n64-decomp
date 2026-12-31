@@ -32,7 +32,7 @@ extern u16 gPadRepeatButtons[];
 extern s16 gPadRepeatTimer[];
 extern s32 gPadCount;
 extern s16 padButtonsPressed[];
-extern u16 menuPadPressed[];
+extern u16 gMenuPadPressed[];
 
 extern u16 gPadPrevButtons[];
 extern u16 gPadRepeatBase[];
@@ -41,9 +41,9 @@ extern OSContPad gPadInput[];
 extern u16 gPadPressEdge[];
 extern u16 gPadRepeated[];
 
-extern ReplayPacket *gReplayCursor;
-extern s32 gReplayRemaining;
-extern s16 gPadInputMode[];
+extern ReplayPacket *gReplayRecordCursor;
+extern s32 gReplayPacketsRemaining;
+extern s16 gPadInputModes[];
 
 void updatePadInput(void) {
     s32 i;
@@ -72,14 +72,14 @@ void updatePadInput(void) {
         buttons = buttons | input->buttons;
         padButtonsPressed[i] = ~gPadHeld[i] & buttons;
         gPadHeld[i] = buttons;
-        menuPadPressed[i] = 0;
+        gMenuPadPressed[i] = 0;
         if (buttons) {
             if (buttons != gPadRepeatButtons[i]) {
-                menuPadPressed[i] = (gPadRepeatButtons[i] & buttons) ^ buttons;
+                gMenuPadPressed[i] = (gPadRepeatButtons[i] & buttons) ^ buttons;
                 gPadRepeatButtons[i] = buttons;
                 gPadRepeatTimer[i] = 0x20;
             } else if (gPadRepeatTimer[i]-- < 0) {
-                menuPadPressed[i] = gPadRepeatButtons[i];
+                gMenuPadPressed[i] = gPadRepeatButtons[i];
                 gPadRepeatTimer[i] = 8;
             }
         } else {
@@ -90,7 +90,7 @@ void updatePadInput(void) {
 
     for (i = 2; i < 4; i++) {
         gPadSnapshot[i].buttons = 0;
-        menuPadPressed[i] = 0;
+        gMenuPadPressed[i] = 0;
         padButtonsPressed[i] = 0;
     }
 }
@@ -120,32 +120,32 @@ void updatePadInputMode(void) {
 
 
     for (port = 0; port < 2; port++) {
-        if ((gPadInputMode[port] == -1) || (gPadInputMode[port] == -2)) {
+        if ((gPadInputModes[port] == -1) || (gPadInputModes[port] == -2)) {
             ((ControllerRecord *)gPadInput)[port] = *((ControllerRecord **)gPhysicalPad)[port];
             updatePadButtonEdges(port);
-            if ((gPadInputMode[port] == -2) && (gReplayRemaining > 0)) {
-                gReplayCursor->buttons = ((ControllerRecord *)gPadInput)[port].frame.buttons & 0xFFF0;
-                gReplayCursor->stick_x = ((ControllerRecord *)gPadInput)[port].frame.stick_x;
-                gReplayCursor->stick_y = ((ControllerRecord *)gPadInput)[port].frame.stick_y;
-                gReplayCursor++;
-                gReplayRemaining--;
+            if ((gPadInputModes[port] == -2) && (gReplayPacketsRemaining > 0)) {
+                gReplayRecordCursor->buttons = ((ControllerRecord *)gPadInput)[port].frame.buttons & 0xFFF0;
+                gReplayRecordCursor->stick_x = ((ControllerRecord *)gPadInput)[port].frame.stick_x;
+                gReplayRecordCursor->stick_y = ((ControllerRecord *)gPadInput)[port].frame.stick_y;
+                gReplayRecordCursor++;
+                gReplayPacketsRemaining--;
             }
-        } else if (gPadInputMode[port] == -3) {
-            if (gReplayRemaining > 0) {
-                replay = gReplayCursor;
+        } else if (gPadInputModes[port] == -3) {
+            if (gReplayPacketsRemaining > 0) {
+                replay = gReplayRecordCursor;
                 ((ControllerRecord *)gPadInput)[port].frame.buttons = replay->buttons;
                 ((ControllerRecord *)gPadInput)[port].frame.stick_x = replay->stick_x;
                 ((ControllerRecord *)gPadInput)[port].frame.stick_y = replay->stick_y;
                 ((ControllerRecord *)gPadInput)[port].frame.buttons |= (((ControllerRecord **)gPhysicalPad)[port]->frame.buttons & 0xF);
-                gReplayCursor = replay + 1;
-                gReplayRemaining--;
+                gReplayRecordCursor = replay + 1;
+                gReplayPacketsRemaining--;
             } else {
                 ((ControllerRecord *)gPadInput)[port].frame.buttons = 0;
                 ((ControllerRecord *)gPadInput)[port].frame.stick_x = 0;
                 ((ControllerRecord *)gPadInput)[port].frame.stick_y = 0;
             }
             updatePadButtonEdges(port);
-        } else if (gPadInputMode[port] == 0) {
+        } else if (gPadInputModes[port] == 0) {
             ((ControllerRecord *)gPadInput)[port].frame.buttons = 0;
             ((ControllerRecord *)gPadInput)[port].frame.stick_x = 0;
             ((ControllerRecord *)gPadInput)[port].frame.stick_y = 0;
@@ -163,7 +163,7 @@ s32 pushListNodeLocked(void *, void *, s32);
 s32 osContGetReadData(void *);
 s32 osRecvMesg(void *, s16 **, s32);
 extern u8 eventTimerMsgQueue[];
-extern u8 eepromQueue[];
+extern u8 gEepromMesgQueue[];
 extern u8 gRawPadData[];
 
 void func_800083F8(void) {
@@ -178,8 +178,8 @@ void func_800083F8(void) {
         s16 temp;
         sp34 = NULL;
         waitForRumbleMessage();
-        osContStartReadData(eepromQueue);
-        osRecvMesg(eepromQueue, NULL, 1);
+        osContStartReadData(gEepromMesgQueue);
+        osRecvMesg(gEepromMesgQueue, NULL, 1);
         osContGetReadData(gRawPadData);
         wakeRumbleThread();
         if (osRecvMesg(eventTimerMsgQueue, &sp34, 0) == -1) {

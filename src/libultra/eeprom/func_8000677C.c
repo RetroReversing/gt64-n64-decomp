@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,20 +24,20 @@ s32 eepromWriteBlocks(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 s32 osEepromProbe(M2C_UNK *);                       /* extern */
 extern M2C_UNK sEepromRevMarker;
 extern s16 gEepromRevOn;
-extern M2C_UNK eepromQueue;
+extern M2C_UNK gEepromMesgQueue;
 
 /* Probes the EEPROM and writes the revision marker block to it; returns 2 if no EEPROM, 1 if the write fails, otherwise 0 and sets gEepromRevOn. */ s32 func_8000677C(void) {
     s32 probeResult;
     s32 writeResult;
 
     waitForRumbleMessage();
-    probeResult = osEepromProbe(&eepromQueue);
+    probeResult = osEepromProbe(&gEepromMesgQueue);
     wakeRumbleThread();
     if (probeResult != 2) {
         return 2;
     }
     waitForRumbleMessage();
-    writeResult = eepromWriteBlocks(&eepromQueue, 0xF0, &sEepromRevMarker, 0x10);
+    writeResult = eepromWriteBlocks(&gEepromMesgQueue, 0xF0, &sEepromRevMarker, 0x10);
     wakeRumbleThread();
     if (writeResult == 8) {
         return 1;

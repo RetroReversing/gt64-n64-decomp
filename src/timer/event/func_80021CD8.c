@@ -23,17 +23,17 @@ s32 formatRaceTime();
 extern u16 gTextLanguage;
 extern char gEventTimerLabels[];
 extern u8 *gEventTimer;
-extern u16 gEventTimerFlags;
+extern u16 gEventRecordFlags;
 extern s32 gSplitBestTime;
 extern s32 updateEventTimerCountdown;
 
 /* Refreshes the best-split display when flagged, then draws the localized best-split labels and the split time readout. */ void func_80021CD8(void) {
     void *labelEntry;
 
-    if (gEventTimerFlags & 0x80) {
-        gEventTimerFlags &= 0xFF7F;
+    if (gEventRecordFlags & 0x80) {
+        gEventRecordFlags &= 0xFF7F;
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x7530;
-        formatRaceTime(gSplitBestTime, gEventTimer + 0x120, &gEventTimerFlags);
+        formatRaceTime(gSplitBestTime, gEventTimer + 0x120, &gEventRecordFlags);
         M2C_FIELD(gEventTimer, s32 **, 0) = &updateEventTimerCountdown;
     }
     labelEntry = (gTextLanguage * 8) + gEventTimerLabels;

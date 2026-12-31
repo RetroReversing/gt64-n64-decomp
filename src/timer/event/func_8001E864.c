@@ -23,7 +23,7 @@ M2C_UNK sprintf(void *, M2C_UNK *);                 /* extern */
 extern M2C_UNK D_8008E8F0;
 extern u8 *gEventTimer;
 extern s16 repControlSlot;
-extern s16 repControlState;
+extern s16 repControlDisplayState;
 extern M2C_UNK repControlTick;
 extern M2C_UNK initEventBackground;
 
@@ -37,7 +37,7 @@ extern M2C_UNK initEventBackground;
     M2C_FIELD(gEventTimer, s16 *, 0x80) = 0x3000;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0x120) = &D_8008E8F0;
     repControlSlot = 0;
-    repControlState = 4;
+    repControlDisplayState = 4;
     M2C_FIELD(gEventTimer, M2C_UNK **, 0) = &repControlTick;
 }
 

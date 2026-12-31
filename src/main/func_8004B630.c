@@ -53,15 +53,15 @@ s32 osSendMesg(void *, void *, s32);
 
 OSDevMgr gDevMgr = {0};
 extern s32 viVStartOffset;
-extern u8 D_8019FDD0[];
-extern u8 D_8019FF80[];
-u8 D_801A0F80[0x18];
-u8 D_801A0F98[0x18];
-OSIoMesgHdr D_801A0FB0;
-OSIoMesgHdr D_801A0FC8;
-extern u16 D_801A0FE0;
+extern u8 gDevMgrThread[];
+extern u8 gDevMgrThreadStack[];
+u8 gDevMgrCmdQueue[0x18];
+u8 gDevMgrMesgBuf[0x18];
+OSIoMesgHdr gViRetraceEventMesg;
+OSIoMesgHdr gTimerEventMesg;
+extern u16 gViRetraceCountdown;
 extern u64 __osCurrentTime;
-extern u32 D_801A12BC;
+extern u32 gViRetraceFrameCount;
 extern u32 __osBaseCounter;
 void func_8004B630(void *);
 
@@ -73,15 +73,15 @@ void startDevMgrThread(s32 pri) {
     if (gDevMgr.active == 0) {
         __osTimerServicesInit();
         viVStartOffset = 0;
-        osCreateMesgQueue(&D_801A0F80, &D_801A0F98, 5);
-        D_801A0FB0.type = 13;
-        D_801A0FB0.priority = 0;
-        D_801A0FB0.retQueue = 0;
-        D_801A0FC8.type = 14;
-        D_801A0FC8.priority = 0;
-        D_801A0FC8.retQueue = 0;
-        osSetEventMesg(7, &D_801A0F80, &D_801A0FB0);
-        osSetEventMesg(3, &D_801A0F80, &D_801A0FC8);
+        osCreateMesgQueue(&gDevMgrCmdQueue, &gDevMgrMesgBuf, 5);
+        gViRetraceEventMesg.type = 13;
+        gViRetraceEventMesg.priority = 0;
+        gViRetraceEventMesg.retQueue = 0;
+        gTimerEventMesg.type = 14;
+        gTimerEventMesg.priority = 0;
+        gTimerEventMesg.retQueue = 0;
+        osSetEventMesg(7, &gDevMgrCmdQueue, &gViRetraceEventMesg);
+        osSetEventMesg(3, &gDevMgrCmdQueue, &gTimerEventMesg);
         prevPri = -1;
         currentPri = osGetThreadPriority(0);
         if (currentPri < pri) {
@@ -90,15 +90,15 @@ void startDevMgrThread(s32 pri) {
         }
         savedInterrupts = __osDisableInt();
         gDevMgr.active = 1;
-        gDevMgr.thread = &D_8019FDD0;
-        gDevMgr.cmdQueue = &D_801A0F80;
-        gDevMgr.evtQueue = &D_801A0F80;
+        gDevMgr.thread = &gDevMgrThread;
+        gDevMgr.cmdQueue = &gDevMgrCmdQueue;
+        gDevMgr.evtQueue = &gDevMgrCmdQueue;
         gDevMgr.acpieQueue = 0;
         gDevMgr.dma = 0;
         gDevMgr.edma = 0;
-        osCreateThread(&D_8019FDD0, 0, &func_8004B630, &gDevMgr, D_8019FF80 + 0x1000, pri);
+        osCreateThread(&gDevMgrThread, 0, &func_8004B630, &gDevMgr, gDevMgrThreadStack + 0x1000, pri);
         __osViInit();
-        osStartThread(&D_8019FDD0);
+        osStartThread(&gDevMgrThread);
         __osRestoreInt(savedInterrupts);
         if (prevPri != -1) {
             osSetThreadPri(0, prevPri);
@@ -116,9 +116,9 @@ void func_8004B630(void *arg) {
     msg = NULL;
     first = 0;
     vc = getViNextContext();
-    D_801A0FE0 = vc->retraceCount;
-    if (D_801A0FE0 == 0) {
-        D_801A0FE0 = 1;
+    gViRetraceCountdown = vc->retraceCount;
+    if (gViRetraceCountdown == 0) {
+        gViRetraceCountdown = 1;
     }
     dm = (DevMgr *)arg;
     while (1) {
@@ -126,15 +126,15 @@ void func_8004B630(void *arg) {
         switch (*msg) {
         case 13:
             osViSwapContext();
-            D_801A0FE0--;
-            if (D_801A0FE0 == 0) {
+            gViRetraceCountdown--;
+            if (gViRetraceCountdown == 0) {
                 vc = getViNextContext();
                 if (vc->msgq != NULL) {
                     osSendMesg(vc->msgq, vc->msg, 0);
                 }
-                D_801A0FE0 = vc->retraceCount;
+                gViRetraceCountdown = vc->retraceCount;
             }
-            D_801A12BC++;
+            gViRetraceFrameCount++;
             if (first) {
                 count = func_80052B40();
                 __osCurrentTime = count;

@@ -5,23 +5,23 @@ f32 atan2Degrees(f64, f64);
 void *getActorSlot(s16);
 f32 sqrtf(f32);
 
-extern f64 D_800AAF30;
-extern f64 D_800AAF38;
-extern f64 D_800AAF40;
-extern f64 D_800AAF48;
-extern f64 D_800AAF50;
-extern f64 D_800AAF58;
-extern f64 D_800AAF60;
-extern f64 D_800AAF68;
-extern f64 D_800AAF70;
-extern f64 D_800AAF78;
-extern f64 D_800AAF80;
-extern f64 D_800AAF88;
-extern f64 D_800AAF90;
-extern f64 D_800AAF98;
-extern f64 D_800AAFA0;
-extern f64 D_800AAFA8;
-extern f64 D_800AAFB0;
+extern f64 kNearbyActorSqDistOffsetF64;
+extern f64 kHalfTurnDegreesWrapHigh;
+extern f64 kHeadingFullTurnDegreesF64;
+extern f64 kNegHalfTurnDegreesWrapLow;
+extern f64 kHeadingFullTurnDegreesWrapUpF64;
+extern f64 kHalfTurnDegreesAngDiffHigh;
+extern f64 kAngleDiffFullTurnF64;
+extern f64 kNegHalfTurnDegreesDiffLowF64;
+extern f64 kAngleDiffFullTurnUpF64;
+extern f64 kHeadingConeHalfAngleF64;
+extern f64 kHeadingConeNegHalfAngleF64;
+extern f64 kPiRadiansCopyF64;
+extern f64 kNearbyActorPerpSqLimitF64;
+extern f64 kNearbyActorPerpSqLimitPosSideF64;
+extern f64 kNearbyActorPerpSqLimitNegF64;
+extern f64 kNearbyActorPerpSqLimit2500F64;
+extern f64 kNearbyActorPerpSqLimitZeroHeadingF64;
 
 typedef struct {
     u8 pad00[0x22];
@@ -75,48 +75,48 @@ extern Actor *gEventTimer;
     dz = (f32)(actor->z - gEventTimer->z);
     distSq = (dx * dx) + (dz * dz);
     reach = reach * reach;
-    if (((f32)((f64)distSq - D_800AAF30) / reach) > 9.0) {
+    if (((f32)((f64)distSq - kNearbyActorSqDistOffsetF64) / reach) > 9.0) {
         return 0.0f;
     }
 
     sinVal = query->heading;
     timerHeading = gEventTimer->heading;
     relHeading = sinVal - timerHeading;
-    if (relHeading > D_800AAF38) {
-        relHeading -= D_800AAF40;
-    } else if (relHeading < D_800AAF48) {
-        relHeading += D_800AAF50;
+    if (relHeading > kHalfTurnDegreesWrapHigh) {
+        relHeading -= kHeadingFullTurnDegreesF64;
+    } else if (relHeading < kNegHalfTurnDegreesWrapLow) {
+        relHeading += kHeadingFullTurnDegreesWrapUpF64;
     }
 
     result = 0.0f;
     angDiff = atan2Degrees(dx, dz) - timerHeading;
     angDiffD = angDiff;
-    if (angDiffD > D_800AAF58) {
-        angDiff = angDiffD - D_800AAF60;
-    } else if (angDiffD < D_800AAF68) {
-        angDiff = angDiffD + D_800AAF70;
+    if (angDiffD > kHalfTurnDegreesAngDiffHigh) {
+        angDiff = angDiffD - kAngleDiffFullTurnF64;
+    } else if (angDiffD < kNegHalfTurnDegreesDiffLowF64) {
+        angDiff = angDiffD + kAngleDiffFullTurnUpF64;
     }
 
-    if (angDiff > D_800AAF78 || angDiff < D_800AAF80) {
+    if (angDiff > kHeadingConeHalfAngleF64 || angDiff < kHeadingConeNegHalfAngleF64) {
         return 0.0f;
     }
 
-    sinVal = sinRadians((f32)((f64)(angDiff / 180.0f) * D_800AAF88));
+    sinVal = sinRadians((f32)((f64)(angDiff / 180.0f) * kPiRadiansCopyF64));
     sinValD = (f64)sinVal;
     perpDistSq = sinValD * sinValD * (f64)distSq;
     if (relHeading > 0.0f) {
-        if (perpDistSq < D_800AAF90) {
+        if (perpDistSq < kNearbyActorPerpSqLimitF64) {
             result = slotValue;
-        } else if (angDiff > 0.0f && perpDistSq < D_800AAF98) {
+        } else if (angDiff > 0.0f && perpDistSq < kNearbyActorPerpSqLimitPosSideF64) {
             result = slotValue;
         }
     } else if (relHeading < 0.0f) {
-        if (perpDistSq < D_800AAFA0) {
+        if (perpDistSq < kNearbyActorPerpSqLimitNegF64) {
             result = slotValue;
-        } else if (angDiff < 0.0f && perpDistSq < D_800AAFA8) {
+        } else if (angDiff < 0.0f && perpDistSq < kNearbyActorPerpSqLimit2500F64) {
             result = slotValue;
         }
-    } else if (perpDistSq < D_800AAFB0) {
+    } else if (perpDistSq < kNearbyActorPerpSqLimitZeroHeadingF64) {
         result = slotValue;
     }
 

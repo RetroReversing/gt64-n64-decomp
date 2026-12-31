@@ -35,7 +35,7 @@ extern const LocalizedText gEventTimerLabels[][3];
 extern u8 eventTimerPhase;
 extern s16 gEventType;
 extern u16 gEventSubtype;
-extern u16 gPadInputMode[4];
+extern u16 gPadInputModes[4];
 extern s32 gEventCountdown;
 extern s16 gEventTimerPhaseCountdown[2];
 extern s16 gEventTimerRanking;
@@ -53,8 +53,8 @@ void tickEventCountdown(void);
     eventTimerTarget = gEventTimer->player;
     eventTimerPhase = 0xC;
     gEventTimerRanking = eventTimerTarget->index ^ 3;
-    gPadInputMode[0] = 0;
-    gPadInputMode[1] = 0;
+    gPadInputModes[0] = 0;
+    gPadInputModes[1] = 0;
     playerIndex = eventTimerTarget->index - 1;
     if (gEventType == 4) {
         if (playerIndex == 0) {

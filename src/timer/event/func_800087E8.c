@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 extern char gRspUcodeData[];
-extern char D_800CF230[];
+extern char gGfxTaskOutputBuf[];
 extern char D_800D3230[];
-extern char D_800D3240[];
-extern char D_8012D0A0[];
+extern char gGfxTaskDataBuffer[];
+extern char gGfxTaskScratchBuf[];
 extern s32 func_8005C9D0;
 
 /* Fills in the default fields of a graphics task: its status, type, callback, buffer and size. */ void func_800087E8(void *task) {
@@ -30,11 +30,11 @@ extern s32 func_8005C9D0;
     M2C_FIELD(task, s32 *, 0x2C) = 6;
     M2C_FIELD(task, s32 **, 0x30) = &func_8005C9D0;
     M2C_FIELD(task, s32 *, 0x34) = (s32) (gRspUcodeData - (s32) &func_8005C9D0);
-    M2C_FIELD(task, s32 **, 0x48) = D_800D3240;
+    M2C_FIELD(task, s32 **, 0x48) = gGfxTaskDataBuffer;
     M2C_FIELD(task, s32 *, 0x4C) = 0x10000;
-    M2C_FIELD(task, s32 **, 0x50) = D_800CF230;
+    M2C_FIELD(task, s32 **, 0x50) = gGfxTaskOutputBuf;
     M2C_FIELD(task, s32 **, 0x54) = D_800D3230;
-    M2C_FIELD(task, s32 **, 0x60) = D_8012D0A0;
+    M2C_FIELD(task, s32 **, 0x60) = gGfxTaskScratchBuf;
     M2C_FIELD(task, s32 *, 0x64) = 0xC00;
 }
 

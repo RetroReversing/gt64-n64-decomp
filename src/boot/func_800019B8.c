@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,15 +17,15 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK romDmaThread;
-extern M2C_UNK romDmaMesgQueue;
-extern M2C_UNK romDmaMesgBuffer;
+extern M2C_UNK gRomDmaThread;
+extern M2C_UNK gRomDmaMesgQueue;
+extern M2C_UNK gRomDmaMesgBuffer;
 extern M2C_UNK romDmaLoop;
 
 /* Boot-time setup: creates the message queue for ROM DMA requests, creates the romDmaLoop thread, and starts it. */
 void func_800019B8(void) {
-    osCreateMesgQueue(&romDmaMesgQueue, &romDmaMesgBuffer, 8);
-    osCreateThread(&romDmaThread, 7, &romDmaLoop, 0, &romDmaMesgQueue, 0x6D);
-    osStartThread(&romDmaThread);
+    osCreateMesgQueue(&gRomDmaMesgQueue, &gRomDmaMesgBuffer, 8);
+    osCreateThread(&gRomDmaThread, 7, &romDmaLoop, 0, &gRomDmaMesgQueue, 0x6D);
+    osStartThread(&gRomDmaThread);
 }
 

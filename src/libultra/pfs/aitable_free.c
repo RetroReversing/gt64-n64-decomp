@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 /* identical to func_800299C8 in I S S 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80056E2C in RAMPAGE (matched), with its names changed by decompdecomp */

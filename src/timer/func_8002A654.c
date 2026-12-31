@@ -58,9 +58,9 @@ extern Owner *gEventTimer;
 extern TrackConfig *eventTrackObjects;
 extern InitialConfig *gTrackPath;
 extern Entry gTimerPathEntries[];
-extern f64 D_800AB210;
-extern f64 D_800AB218;
-extern f32 D_800AB220;
+extern f64 kEventTimerPathRateScaleF64;
+extern f64 kEventPathRateScaleF64;
+extern f32 kEventPathStartThresholdF32;
 
 void steerEventTrackActor(Entry *, s32);
 s32 steerEventTimerCarToWaypoint(Entry *);
@@ -86,9 +86,9 @@ void func_8002A654(void) {
     gEventTimer->position = entry->position;
     entry->velocity = 0.0f;
     entry->progress = 0.0f;
-    entry->rate = (f32)((f64)gEventTimer->rate * D_800AB210 * D_800AB218);
+    entry->rate = (f32)((f64)gEventTimer->rate * kEventTimerPathRateScaleF64 * kEventPathRateScaleF64);
     entry->factor = 4.0f;
-    entry->threshold = D_800AB220;
+    entry->threshold = kEventPathStartThresholdF32;
     entry->type = 0x10;
     steerEventTimerCarToWaypoint(entry);
     startEventTimerActor(entry);

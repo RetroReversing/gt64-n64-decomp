@@ -19,8 +19,8 @@ extern RaceDisplayState *gEventTimer;
 extern RaceDisplayState *gEventTimers[8];
 extern s16 gEventType;
 extern u16 gRankLookupResult;
-extern u16 gPadInputMode[4];
-extern u8 hudDisplayFlags;
+extern u16 gPadInputModes[4];
+extern u8 gHudDisplayFlags;
 extern u8 eventTimerSavedHudFlags;
 extern s16 gEventTimerRanking;
 void eventTimerClearInputAndFade(void);
@@ -32,7 +32,7 @@ void func_80012B78(void) {
     u8 active;
 
     if (gEventType == 9) {
-        hudDisplayFlags = eventTimerSavedHudFlags;
+        gHudDisplayFlags = eventTimerSavedHudFlags;
     }
     timer = gEventTimer;
     active = timer->active;
@@ -65,8 +65,8 @@ void func_80012B78(void) {
         }
         timer = gEventTimer;
         gEventTimerRanking = timer->ranking;
-        gPadInputMode[0] = 0;
-        gPadInputMode[1] = 0;
+        gPadInputModes[0] = 0;
+        gPadInputModes[1] = 0;
         timer->step = eventTimerClearInputAndFade;
     }
 }

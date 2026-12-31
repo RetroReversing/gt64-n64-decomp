@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
 extern u16 gEventPendingFlags;
-extern void *gNodeListHead;
+extern void *gEventSubscriberListHead;
 extern s32 hudOptionFlags;
 
 typedef struct {
@@ -33,7 +33,7 @@ typedef struct {
 /* Walks the subscriber list and posts the message to each queue whose mask is not blocked by the option flags. */ void func_80007860(s32 msg) {
     void *subscriber;
 
-    subscriber = gNodeListHead;
+    subscriber = gEventSubscriberListHead;
     if (subscriber != NULL) {
         do {
             if (!(gEventPendingFlags & hudOptionFlags & (((Rec_func_80007860_var_s0 *) subscriber)->mC) & 1)) {

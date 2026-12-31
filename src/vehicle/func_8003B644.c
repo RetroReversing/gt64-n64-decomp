@@ -12,12 +12,12 @@ struct SceneState {
     f64 headingDeg;
 };
 
-extern f64 D_800ABBF0;
-extern f64 D_800ABBF8;
-extern f64 D_800ABC00;
-extern f64 D_800ABC08;
-extern f64 D_800ABC10;
-extern f64 D_800ABC18;
+extern f64 kCollisionHalfTurnDeg;
+extern f64 kCollisionQuarterTurnDeg;
+extern f64 kCollisionAngleFloorDeg;
+extern f64 kCollisionPi;
+extern f64 kCollisionLeanScaleFront;
+extern f64 kCollisionLeanScaleNeg;
 
 f32 sinRadians(f32);
 f64 wrapAngle360(f64);
@@ -39,18 +39,18 @@ void func_8003B644(SceneState *carA, SceneState *carB, f32 contactAngleDeg) {
     speedA = (f32) carA->speed;
     speedB = (f32) carB->speed;
     if (speedB >= 0.0f) {
-        headingB = (f32) wrapAngle360(carB->headingDeg + D_800ABBF0);
+        headingB = (f32) wrapAngle360(carB->headingDeg + kCollisionHalfTurnDeg);
     } else {
         headingB = (f32) carB->headingDeg;
     }
     relAngleDeg = (f32) (2.0 * (f64) (f32) angleDeltaDeg((f64) contactAngleDeg, (f64) headingB));
-    if (D_800ABBF8 <= (f64) relAngleDeg) {
+    if (kCollisionQuarterTurnDeg <= (f64) relAngleDeg) {
         relAngleDeg = 90.0f;
     }
-    if ((f64) relAngleDeg <= D_800ABC00) {
+    if ((f64) relAngleDeg <= kCollisionAngleFloorDeg) {
         relAngleDeg = -90.0f;
     }
-    relAngleRad = (f32) ((f64) (relAngleDeg / 180.0f) * D_800ABC08);
+    relAngleRad = (f32) ((f64) (relAngleDeg / 180.0f) * kCollisionPi);
     if (sinRadians(relAngleRad) < 0.0f) {
         sinAbs = -sinRadians(relAngleRad);
     } else {
@@ -78,9 +78,9 @@ void func_8003B644(SceneState *carA, SceneState *carB, f32 contactAngleDeg) {
     impulseD = (f64) speedA;
     applyHeadingImpulse(carB, (f32) (impulseD * 0.5), contactAngleDeg);
     if (relAngleDeg >= 0.0f) {
-        leanSign = D_800ABC10;
+        leanSign = kCollisionLeanScaleFront;
     } else {
-        leanSign = D_800ABC18;
+        leanSign = kCollisionLeanScaleNeg;
     }
     carA->lean = (f32) (leanSign * impulseD);
 }

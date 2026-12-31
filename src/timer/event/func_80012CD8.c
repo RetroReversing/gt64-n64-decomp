@@ -20,11 +20,11 @@ extern s8 eventTimerSlideStep;
 extern M2C_UNK gPadInput;
 extern M2C_UNK gPadPressEdge;
 extern M2C_UNK gPadRepeated;
-extern s8 hudDisplayFlags;
+extern s8 gHudDisplayFlags;
 extern M2C_UNK waitEventTimerFadeEnd;
 
 /* Clears the pad input, press-edge and repeat state and the HUD flags; if the timer's low flag bits are set, starts the slide-step fade and moves the timer to its next state. */ void func_80012CD8(void) {
-    hudDisplayFlags = 0;
+    gHudDisplayFlags = 0;
     M2C_FIELD(&gPadInput, s16 *, 0) = 0x4000;
     M2C_FIELD(&gPadInput, s8 *, 2) = 0;
     M2C_FIELD(&gPadInput, s8 *, 3) = 0;

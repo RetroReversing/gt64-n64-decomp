@@ -38,8 +38,8 @@ void placeTrackMarkers(s32, s32);
 void updateCarWheelEffects(void *);
 void steerTowardReference(void *);
 void updateObjectQuad(void *, u8);
-extern f64 D_800AB730;
-extern f64 D_800AB738;
+extern f64 kSpeedKmhScaleF64;
+extern f64 gEventTimerSpeedScale;
 extern MotionScene *gEventTimer;
 
 /* Switches an actor and the event timer between track modes: bit 0x20000000 starts
@@ -51,7 +51,7 @@ void func_80032874(MotionObject *actor, s32 mode) {
         mode = (u32)mode | 0x20000000U;
     }
     if (mode & 0x20000000) {
-        actor->position = actor->speed * D_800AB730 * D_800AB738;
+        actor->position = actor->speed * kSpeedKmhScaleF64 * gEventTimerSpeedScale;
         actor->angleX = (f64) gEventTimer->angle;
         mode |= 2;
         gEventTimer->savedX = gEventTimer->x;

@@ -4,10 +4,10 @@ extern void *gEventTimer;
 extern s16 gEventType[];
 extern u32 eventRaceTime, gEventRecordSplit1, gEventRecordSplit2;
 extern s16 gRecentRunSlot0, eventRecordSlotSecond, gEventRecentRecordOldest;
-extern u16 gEventTimerFlags;
+extern u16 gEventRecordFlags;
 extern u32 gEventRecordTimes[];
 extern u32 *gEventRecordBuf;
-extern char sEventRecordRow1Placeholder[], D_800AA8D0[], sEventRecordDashes[];
+extern char sEventRecordRow1Placeholder[], sEventRecordDashesText[], sEventRecordDashes[];
 void copyEventRecordTimesToSplits(void);
 void *eventTimerAdd(s32, u32, s32);
 s32 sprintf(char *, const char *, ...);
@@ -41,11 +41,11 @@ u32 func_80014EA8(s32 slot) {
         gEventRecordBuf[2] = gEventRecordBuf[0];
         gEventRecordBuf[1] = timerHigh | raceTime;
         sprintf((char *)gEventRecordBuf, sEventRecordRow1Placeholder);
-        flags = (gEventTimerFlags << 2) & 0xF00;
-        if (gEventTimerFlags & 4) {
+        flags = (gEventRecordFlags << 2) & 0xF00;
+        if (gEventRecordFlags & 4) {
             flags |= 0x100;
         }
-        gEventTimerFlags = (flags | 0x44) & 0xFFFF;
+        gEventRecordFlags = (flags | 0x44) & 0xFFFF;
     } else if (raceTime < gEventRecordSplit1 || gEventRecordSplit1 == 0) {
         gEventRecordSplit2 = gEventRecordSplit1;
         gEventRecordSplit1 = raceTime;
@@ -54,15 +54,15 @@ u32 func_80014EA8(s32 slot) {
         gEventRecordBuf[5] = gEventRecordBuf[3];
         gEventRecordBuf[4] = gEventRecordBuf[2];
         gEventRecordBuf[3] = timerHigh | raceTime;
-        sprintf((char *)(gEventRecordBuf + 2), D_800AA8D0);
-        flags2 = (gEventTimerFlags << 2) & 0xF00;
-        gEventTimerFlags = (gEventTimerFlags & 0xFF) | flags2 | 0x100;
+        sprintf((char *)(gEventRecordBuf + 2), sEventRecordDashesText);
+        flags2 = (gEventRecordFlags << 2) & 0xF00;
+        gEventRecordFlags = (gEventRecordFlags & 0xFF) | flags2 | 0x100;
     } else if (raceTime < gEventRecordSplit2 || gEventRecordSplit2 == 0) {
         gEventRecentRecordOldest = slot;
         gEventRecordSplit2 = raceTime;
         gEventRecordBuf[5] = timerHigh | raceTime;
         sprintf((char *)(gEventRecordBuf + 4), sEventRecordDashes);
-        gEventTimerFlags |= 0x400;
+        gEventRecordFlags |= 0x400;
     }
     return raceTime;
 }

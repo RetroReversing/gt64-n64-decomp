@@ -41,8 +41,8 @@ void *eventTimerAdd(Callback, u32, s32);     /* extern */
 void func_8002C7B4(s32);                     /* extern */
 void initDemoCarTimerScene(void);                         /* extern */
 s32 sprintf(char *, const char *, ...);                 /* extern */
-extern const char D_800AAE90[];
-extern f32 D_800AB314;
+extern const char sEndDemoCarLabel[];
+extern f32 kEndDemoCarPathLengthF32;
 extern DemoRoot *gEventTimer;
 extern u16 gEventPlayerRecordId[2];
 extern DemoRoot *gEventTimers;
@@ -61,7 +61,7 @@ void initTimerCarFromTarget(void);
     u32 taskBase;
     f32 startScale;
 
-    sprintf(gEventTimer->label, D_800AAE90);
+    sprintf(gEventTimer->label, sEndDemoCarLabel);
     gEventTimer->number = 1;
     gEventTimers = gEventTimer;
     gEventTimer->configuration = gEventPlayerRecordId[0];
@@ -75,7 +75,7 @@ void initTimerCarFromTarget(void);
     gTimerPathEntries.q4C = 1.0f;
     gTimerPathEntries.q50 = 1.0f;
     gTimerPathEntries.q54 = 0.0f;
-    gTimerPathEntries.q58 = (f32) D_800AB314;
+    gTimerPathEntries.q58 = (f32) kEndDemoCarPathLengthF32;
 
     gTimerPathEntries.q60 = startScale;
     gTimerPathEntries.q5C = startScale;

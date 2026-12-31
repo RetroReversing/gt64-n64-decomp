@@ -4,9 +4,9 @@ extern f32 *gMotionStateScale;
 extern f32 gMotionCharScale[];
 extern f32 gMotionSurfaceDivisor[];
 extern u8 gMotionSurfaceClass[];
-extern f64 D_800AB960;
-extern f64 D_800AB968;
-extern f64 D_800AB970;
+extern f64 kMotionSpeedScale1000;
+extern f64 kMotionSpeedFactorB;
+extern f64 kSecondsPerFrame;
 extern void *gEventTimer;
 
 /* Converts a motion input into a signed speed, scaled by the character, state and surface class. */ f64 func_8003741C(f64 input, s32 state, s32 charId) {
@@ -25,6 +25,6 @@ extern void *gEventTimer;
     if (stateScale < 0.0) {
         stateScale = -stateScale;
     }
-    return (input * D_800AB960 * D_800AB968 * D_800AB970 * stateScale * charScale) / surfaceDivisor;
+    return (input * kMotionSpeedScale1000 * kMotionSpeedFactorB * kSecondsPerFrame * stateScale * charScale) / surfaceDivisor;
 }
 

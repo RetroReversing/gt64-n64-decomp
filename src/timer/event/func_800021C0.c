@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_8e4785846a53e0cd984c.h"
+#include "decompdecomp_sync_32f7f080e46f15a0bff4.h"
 #line 1 "func.c"
 extern s32 loadRomSegment(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void debugPrintf(void *, s32);
 extern s32 gEventSegmentRomTable[];
 extern s32 gEventSegLoadAddrs[];
-extern s32 D_800667A0[];
+extern s32 gEventLangSegmentTable[];
 extern u16 gTextLanguage;
 extern s32 gDebugFmtReadObjAddr[];
 extern s32 gDebugFmtHexAddr[];
@@ -27,7 +27,7 @@ typedef struct { s32 w[12]; } Blk12;
     if (&sp84.w[0] == &sp84.w[segmentIdx]) {
       Blk12 sp4C;
       s32 sp48;
-          sp4C = *(Blk12 *)D_800667A0;
+          sp4C = *(Blk12 *)gEventLangSegmentTable;
           sp48 = gTextLanguage * 4;
           debugPrintf(gDebugFmtReadObjAddr, nextAddr);
           nextAddr = loadRomSegment(0, 0, sp4C.w[sp48], sp4C.w[sp48 + 1] - sp4C.w[sp48], sp4C.w[sp48 + 2], sp4C.w[sp48 + 3] - sp4C.w[sp48 + 2], 0, 0, nextAddr);
