@@ -1,4 +1,4 @@
-extern s32 *gTrackNodes;
+extern s32 *gTrackNodeTable;
 extern s16 gTrackLastNodeIndex;
 
 /* Scans the track node list (40-byte nodes, zero-terminated) for the node closest to (x, y); stores its index in *outNearest, records the last index in gTrackLastNodeIndex, and returns the nearest index (-1 if there are no nodes). */ s16 findNearestTrackNode(s16 *outNearest, f64 x, f64 y) {
@@ -10,7 +10,7 @@ extern s16 gTrackLastNodeIndex;
     f64 dy;
     f64 dist;
 
-    node = gTrackNodes;
+    node = gTrackNodeTable;
     nearest = -1;
     if (node != NULL) {
         bestDist = 4294967296.0;

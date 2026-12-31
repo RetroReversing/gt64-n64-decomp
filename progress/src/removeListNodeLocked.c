@@ -1,7 +1,7 @@
 s32 setInterruptState(s32 arg0, void *arg1);
-extern void *gNodeListHead;
+extern void *gEventSubscriberListHead;
 
-/* Unlinks a node from the gNodeListHead list with interrupts disabled. */
+/* Unlinks a node from the gEventSubscriberListHead list with interrupts disabled. */
 void removeListNodeLocked(void **node) {
     s32 oldState;
     void **nextNode;
@@ -14,7 +14,7 @@ void removeListNodeLocked(void **node) {
     if (node[1] != NULL) {
         ((void **)node[1])[0] = node[0];
     } else {
-        gNodeListHead = node[0];
+        gEventSubscriberListHead = node[0];
     }
     setInterruptState(oldState, node);
 }

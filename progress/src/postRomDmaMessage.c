@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, s32, M2C_UNK);        /* extern */
-extern M2C_UNK romDmaMesgQueue;
+extern M2C_UNK gRomDmaMesgQueue;
 
 /* Sends message to the ROM DMA queue, non-blocking flag set to 1. */ void postRomDmaMessage(s32 message) {
-    osSendMesg(&romDmaMesgQueue, message, 1);
+    osSendMesg(&gRomDmaMesgQueue, message, 1);
 }

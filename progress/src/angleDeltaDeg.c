@@ -1,7 +1,7 @@
-extern f64 D_800AB568;
-extern f64 D_800AB570;
-extern f64 D_800AB578;
-extern f64 D_800AB580;
+extern f64 kAngleWrapFullTurnF64;
+extern f64 kHalfTurnThresholdDegF64;
+extern f64 kFullTurnDegreesDeltaF64;
+extern f64 kAngleDeltaHalfTurnF64;
 
 /* Returns the shortest signed difference toAngle - fromAngle in degrees, wrapped into the range -180 to 180. */ f64 angleDeltaDeg(f64 fromAngle, f64 toAngle) {
     f64 wrapped;
@@ -9,16 +9,16 @@ extern f64 D_800AB580;
 
     delta = 0.0;
     if (toAngle < fromAngle) {
-        wrapped = (toAngle + D_800AB568) - fromAngle;
+        wrapped = (toAngle + kAngleWrapFullTurnF64) - fromAngle;
         delta = wrapped;
-        if (D_800AB570 <= wrapped) {
-            delta = wrapped - D_800AB568;
+        if (kHalfTurnThresholdDegF64 <= wrapped) {
+            delta = wrapped - kAngleWrapFullTurnF64;
         }
     } else if (fromAngle < toAngle) {
-        wrapped = (fromAngle + D_800AB578) - toAngle;
+        wrapped = (fromAngle + kFullTurnDegreesDeltaF64) - toAngle;
         delta = wrapped;
-        if (D_800AB580 <= wrapped) {
-            delta = wrapped - D_800AB578;
+        if (kAngleDeltaHalfTurnF64 <= wrapped) {
+            delta = wrapped - kFullTurnDegreesDeltaF64;
         }
         delta = -delta;
     }

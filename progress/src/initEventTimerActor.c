@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 
 void storeMotionSpeed(f64 *, f64 *, s32, s32, s32); /* matched callee */
 void *getActorSlot(s16, void **);                  /* extern */
-extern f64 D_800ABCD8;
-extern f64 D_800ABCE0;
+extern f64 kSpeedToKmhFactor;
+extern f64 kEventTimerStepScale;
 extern void *gEventTimer;
 
 /* Initialises an event timer's actor entry from the timer's current position and sets its mode and speed-driven step. */ void initEventTimerActor(u8 mode, f32 speed) {
@@ -55,7 +55,7 @@ extern void *gEventTimer;
  else {
         M2C_FIELD(gEventTimer, s32 *, 0x170) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x170) | 0x04000000);
     }
-    step = (f64) (f32) ((f64) speed * D_800ABCD8 * D_800ABCE0);
+    step = (f64) (f32) ((f64) speed * kSpeedToKmhFactor * kEventTimerStepScale);
     M2C_FIELD(entryB, f64 *, 0x58) = step;
     M2C_FIELD(entryA, f64 *, 0x58) = step;
     sp28 = entryA;

@@ -17,7 +17,7 @@ void updateEventTimers(void);
 extern SceneObject *gEventTimer;
 extern s8 eventTimerActive;
 extern u16 gRankLookupResult;
-extern s16 gPadInputMode[4];
+extern s16 gPadInputModes[4];
 extern s16 gTimerCompletedMask, gLeaderSlot, gEventLapCount, gEventDifficulty;
 extern s16 gRaceStage, gEventTransitionFlag, gEventPhase;
 extern Vehicle *gEventTimers[8];
@@ -28,8 +28,8 @@ extern Vehicle *gEventTimers[8];
 
     gEventLapCount = -1;
     gEventDifficulty = 1;
-    gPadInputMode[0] = 0;
-    gPadInputMode[1] = 0;
+    gPadInputModes[0] = 0;
+    gPadInputModes[1] = 0;
     for (slot = 0; slot < 8; slot++) {
         gEventTimers[slot] = 0;
     }

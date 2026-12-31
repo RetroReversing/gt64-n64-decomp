@@ -31,10 +31,10 @@ typedef struct {
     u8 pad1A[2];
 } State;
 
-extern f64 D_800AD510;
-extern f32 D_800AD518;
-extern f64 D_800AD520;
-extern f64 D_800AD528;
+extern f64 kSfxValueClampMax;
+extern f32 kSfxValueClampMaxF32;
+extern f64 kSfxPitchStepScale;
+extern f64 kSfxValueSpan;
 extern u8 gSfxVoices[];
 extern s16 gSfxStopRequested;
 
@@ -62,12 +62,12 @@ s32 func_80042CCC(s16 slot, f32 value) {
         value = 200.0f;
         dval = value;
     }
-    if (D_800AD510 < dval) {
-        value = D_800AD518;
+    if (kSfxValueClampMax < dval) {
+        value = kSfxValueClampMaxF32;
         dval = value;
     }
     state->current = value;
-    scaled = ((dval - 200.0) * D_800AD520) / D_800AD528;
+    scaled = ((dval - 200.0) * kSfxPitchStepScale) / kSfxValueSpan;
     step = (s16)scaled;
     state->step = step;
     fstep = (f32)step;

@@ -8,7 +8,7 @@ typedef struct {
 } Ctl;
 
 extern Ctl gSfxVoices;
-extern s16 musicSeqOffsets[];
+extern s16 gMusicSeqOffsets[];
 extern u8 gAssetRamBuf[];
 extern u8 gMusicTrackRangeStart[];
 extern u8 D_800953F8[];
@@ -31,7 +31,7 @@ s32 eventTimerStartMusic(s16 musicId) {
     if (musicId != 1) {
         return -1;
     }
-    seqPtr = audioSeqLoad(gAssetRamBuf + musicSeqOffsets[gSfxVoices.index] * 4);
+    seqPtr = audioSeqLoad(gAssetRamBuf + gMusicSeqOffsets[gSfxVoices.index] * 4);
     gSfxVoices.ptr = seqPtr;
     if (seqPtr != 0) {
         gSfxVoices.id = (s16)(u16)musicId;

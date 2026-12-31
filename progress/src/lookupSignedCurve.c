@@ -1,13 +1,13 @@
 f64 lerpPeriodic(f64, f64, f64, f64);
 extern f32 gSignedCurveTable[];
 extern f32 gCurveTailValue;
-extern f64 D_800AB920;
+extern f64 kCurveIndexScale;
 
 /* Looks up an odd-symmetric curve value: linearly interpolates a 41-entry table at |input| / 10 and returns a constant past the end of the table. */ f64 lookupSignedCurve(f64 input) {
     f64 lo;
     f64 hi;
     f64 *home = &input;
-    s32 tableStep = (s32)(*home * D_800AB920);
+    s32 tableStep = (s32)(*home * kCurveIndexScale);
     s32 tableIndex = tableStep;
     s32 sign = tableStep < 0 ? -1 : 1;
     f64 result;

@@ -41,7 +41,7 @@ void enterEventTimerWait(void);
 
 extern EventTimer *gEventTimer;
 extern EventTarget *eventTimerTarget;
-extern s16 gPadInputMode[];
+extern s16 gPadInputModes[];
 extern s16 gEventType;
 extern u16 gEventSubtype;
 extern u16 gEventVariant;
@@ -66,7 +66,7 @@ extern s16 gTimerCompletedMask;
     gLeaderSlot = 0xFFFF;
     gLeaderLap = 0;
     slot = gEventTimer->m22 - 1;
-    gPadInputMode[slot] = -1;
+    gPadInputModes[slot] = -1;
     switch (gEventType) {
     case 1:
         switch (gEventSubtype) {
@@ -106,12 +106,12 @@ extern s16 gTimerCompletedMask;
         }
         break;
     case 2:
-        gPadInputMode[slot] = -2;
+        gPadInputModes[slot] = -2;
         gRaceLapCount = 3;
         gEventTimer->update = loadEventRecordTimes;
         break;
     case 8:
-        gPadInputMode[slot] = -3;
+        gPadInputModes[slot] = -3;
         gRaceLapCount = 3;
         gEventFlagMask = 0xFE;
         gEventTimer->update = startEventTimerEndFrameDelay;
@@ -122,23 +122,23 @@ extern s16 gTimerCompletedMask;
         gEventTimer->update = beginEventRecordCountdown;
         break;
     case 4:
-        gPadInputMode[slot] = -2;
+        gPadInputModes[slot] = -2;
         gRaceLapCount = gEventLapCount;
         gEventTimer->update = resetEventTimerClockState;
         break;
     case 5:
-        gPadInputMode[slot] = -2;
+        gPadInputModes[slot] = -2;
         gRaceLapCount = gEventLapCount;
         gEventTimer->update = startEventTimerRaceCountdown;
         break;
     case 9:
-        gPadInputMode[slot] = -3;
+        gPadInputModes[slot] = -3;
         gRaceLapCount = gEventLapCount;
         gEventFlagMask = 0xFE;
         gEventTimer->update = beginRaceEventCountdown;
         break;
     case 10:
-        gPadInputMode[slot] = -3;
+        gPadInputModes[slot] = -3;
         gRaceLapCount = gEventLapCount;
         retainTrackSegmentGroup(track);
         gEventFlagMask = 0xFE;

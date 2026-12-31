@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
-extern void *gNodeListHead;
+extern void *gEventSubscriberListHead;
 
-/* Sends msg to the message queue stored in every node of gNodeListHead. */ void sendMessageToNodeList(s32 msg) {
+/* Sends msg to the message queue stored in every node of gEventSubscriberListHead. */ void sendMessageToNodeList(s32 msg) {
     void *node;
 
-    node = gNodeListHead;
+    node = gEventSubscriberListHead;
     if (node != NULL) {
         do {
             osSendMesg(M2C_FIELD(node, s32 *, 8), msg, 0);

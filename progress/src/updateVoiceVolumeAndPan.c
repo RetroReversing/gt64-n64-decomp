@@ -3,7 +3,7 @@ extern s32 gAudioFrameRate;
 extern u16 gVolumeScaleA;
 extern u16 gVolumeScaleB;
 extern u16 gForceCenterPan;
-extern u8 gAudioSynth[];
+extern u8 gAudioSynthState[];
 
 typedef struct {
     char pad0[0x18];
@@ -52,7 +52,7 @@ void updateVoiceVolumeAndPan(AudioVoice *voice, s32 voiceIndex, s16 volumeOnly) 
     }
     if (volume != voice->mB6) {
         voice->mB6 = (u16)volume;
-        alSynSetVol(gAudioSynth, (voiceIndex * 0x1C) + gAudioVoices, (s16)volume, 0xF4240 / gAudioFrameRate);
+        alSynSetVol(gAudioSynthState, (voiceIndex * 0x1C) + gAudioVoices, (s16)volume, 0xF4240 / gAudioFrameRate);
     }
     if (volumeOnly == 0) {
         pan = ((voice->mF2 * voice->mB2) >> 7) & 0x7F;
@@ -60,10 +60,10 @@ void updateVoiceVolumeAndPan(AudioVoice *voice, s32 voiceIndex, s16 volumeOnly) 
             voice->mE3 = pan;
             voiceOffset = voiceIndex * 0x1C;
             if (gForceCenterPan != 0) {
-                alSynSetPan(gAudioSynth, voiceOffset + gAudioVoices, 0x40);
+                alSynSetPan(gAudioSynthState, voiceOffset + gAudioVoices, 0x40);
                 return;
             }
-            alSynSetPan(gAudioSynth, voiceOffset + gAudioVoices, pan & 0xFF);
+            alSynSetPan(gAudioSynthState, voiceOffset + gAudioVoices, pan & 0xFF);
         }
     }
 }

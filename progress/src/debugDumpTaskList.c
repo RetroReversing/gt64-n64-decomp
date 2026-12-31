@@ -10,7 +10,7 @@ extern s32 sFmtRotPYR;
 extern s32 sFmtObjFlag;
 extern s32 sStrLinkEnd;
 extern s32 sStrNoLinkObject;
-extern s32 D_800F5E48;
+extern s32 gEventTimerBankTaskHead;
 extern u8 gEventTimerActiveBank;
 
 /* Debug helper: clears the console and prints every task in the current task list (name, address, priority, position, and state). */ void debugDumpTaskList(void) {
@@ -18,7 +18,7 @@ extern u8 gEventTimerActiveBank;
     void *node;
 
     debugPrintf(&sFmtAnsiClearScreen, (void *)0x1B, 0x5B, 0x48, 0x1B, 0x5B, 0x4A);
-    node = *((s32 *)((s8 *)&D_800F5E48 + (gEventTimerActiveBank * 0x78)));
+    node = *((s32 *)((s8 *)&gEventTimerBankTaskHead + (gEventTimerActiveBank * 0x78)));
     if (node != NULL) {
         do {
             task = *(u8 **)((s8 *)node + 4);

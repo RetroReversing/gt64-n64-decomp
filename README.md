@@ -16,9 +16,9 @@ compiler turns back into exactly the original bytes. Made with [decompdecomp](ht
 <!-- decompdecomp:details:end -->
 
 <!-- decompdecomp:progress:start -->
-- **Completion:** 1,811 / 1,837 functions (98.6%) match byte for byte.
-- **Left:** 26 functions, 26 with an attempt saved.
-- **Set aside:** 155 that aren't counted, such as hand-written assembly and SDK code.
+- **Completion:** 1,817 / 1,840 functions (98.8%) match byte for byte.
+- **Left:** 23 functions, 23 with an attempt saved.
+- **Set aside:** 152 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 
 <!-- decompdecomp:visuals:start -->
@@ -38,10 +38,10 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 1,809 in C, 183 not in C (open or set aside) |
+| The game's code in C | ⬜ in progress | 1,817 in C, 175 not in C (open or set aside) |
 | Compiles for a PC | ⬜ not checked |  |
 | Links for a PC | ⬜ not checked |  |
-| Assets extracted | ⬜ in progress | 196 resources mapped |
+| Assets extracted | ⬜ in progress | 193 resources mapped |
 
 **Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
 <!-- decompdecomp:port:end -->

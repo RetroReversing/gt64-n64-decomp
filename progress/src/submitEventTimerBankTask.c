@@ -29,7 +29,7 @@ typedef struct {
     u8 data[0x1E00];
 } Bank;
 
-#define PKT(a, b) { Gfx *g = gGfxDlPtr++; g->w0 = (u32)(a); g->w1 = (u32)(b); }
+#define PKT(a, b) { Gfx *g = gGfxDlWritePtr++; g->w0 = (u32)(a); g->w1 = (u32)(b); }
 
 void gfxSetupSceneState(void);
 u32 osVirtualToPhysical(void *);
@@ -40,14 +40,14 @@ void gfxEmitViewState(void);
 
 extern Task gGfxTasks[];
 extern u16 gGfxTaskIndex;
-extern Gfx *gGfxDlPtr;
+extern Gfx *gGfxDlWritePtr;
 extern Desc gGfxSegDescs[];
 extern Bank eventTimerBanks[];
 extern u16 D_80114538;
 extern u8 gEventTimerActiveBank;
 extern u8 gFogColor[4];
 extern DrawNode gDrawListHeadNode;
-extern DrawNode *gDrawListHead;
+extern DrawNode *gDrawNodeWritePtr;
 
 /* Builds the display list for the current event timer bank (segments, view state, fog, draw list) and submits it as a graphics task. */ void submitEventTimerBankTask(void) {
     Task *bankTask;
@@ -56,7 +56,7 @@ extern DrawNode *gDrawListHead;
         bankTask = &gGfxTasks[gGfxTaskIndex];
         gGfxTaskIndex = gGfxTaskIndex + 1;
         gGfxTaskIndex = gGfxTaskIndex % 8;
-        bankTask->dl = gGfxDlPtr;
+        bankTask->dl = gGfxDlWritePtr;
         gfxSetupSceneState();
         {
             s32 segIndex = 0;
@@ -72,24 +72,24 @@ extern DrawNode *gDrawListHead;
         PKT(0xBC000008, 0xE94616BA);
         PKT(0xF8000000, ((gFogColor[0] & 0xFF) << 24) | ((gFogColor[1] & 0xFF) << 16) | ((gFogColor[2] & 0xFF) << 8) | (gFogColor[3] & 0xFF));
         PKT(0xE7000000, 0);
-        gDrawListHead = &gDrawListHeadNode;
-        gDrawListHead->z = 0.0;
-        gDrawListHead->next = NULL;
-        gDrawListHead->flags = 0;
-        gDrawListHead++;
+        gDrawNodeWritePtr = &gDrawListHeadNode;
+        gDrawNodeWritePtr->z = 0.0;
+        gDrawNodeWritePtr->next = NULL;
+        gDrawNodeWritePtr->flags = 0;
+        gDrawNodeWritePtr++;
         func_80009698(eventTimerBanks[gEventTimerActiveBank].data, eventTimerBanks[gEventTimerActiveBank].count);
-        gDrawListHead = gDrawListHeadNode.next;
-        while (gDrawListHead != NULL) {
-            drawActorPart(gDrawListHead);
-            gDrawListHead = gDrawListHead->next;
+        gDrawNodeWritePtr = gDrawListHeadNode.next;
+        while (gDrawNodeWritePtr != NULL) {
+            drawActorPart(gDrawNodeWritePtr);
+            gDrawNodeWritePtr = gDrawNodeWritePtr->next;
         }
         PKT(0xE9000000, 0);
         PKT(0xB8000000, 0);
         {
-            u32 dlAligned = (u32)gGfxDlPtr;
+            u32 dlAligned = (u32)gGfxDlWritePtr;
             dlAligned = (dlAligned + 0xF) & ~0xF;
-            gGfxDlPtr = (Gfx *)dlAligned;
-            bankTask->dl_len = (gGfxDlPtr - bankTask->dl) * 8;
+            gGfxDlWritePtr = (Gfx *)dlAligned;
+            bankTask->dl_len = (gGfxDlWritePtr - bankTask->dl) * 8;
         }
         submitGfxTask(bankTask, (s32)bankTask->dl, bankTask->dl_len, D_80114538, 0);
     }

@@ -61,7 +61,7 @@ typedef struct PlacementGroup {
 extern PlacementState *gEventTimer;
 extern PlacementState *eventTimerTarget;
 extern u8 gMotionSurfaceClass[];
-extern Position D_80092DF0[][2];
+extern Position eventTimerSpawnOffsets[][2];
 
 void *getActorSlot(s16);
 void updateEventTimerPose(void);
@@ -83,7 +83,7 @@ void eventTimerSpawnMarker(u8 flags, u8 variant) {
     group = getActorSlot((s16)eventTimerTarget->index);
     idx = gMotionSurfaceClass[eventTimerTarget->shade];
     side = flags & 1;
-    offset = &D_80092DF0[idx][side];
+    offset = &eventTimerSpawnOffsets[idx][side];
     placement->position.x = offset->x;
     placement->position.y = offset->y;
     placement->position.z = offset->z;

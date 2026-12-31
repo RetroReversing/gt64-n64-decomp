@@ -32,9 +32,9 @@ typedef struct {
     s32 *light;
 } Part;
 
-#define PKT(a, b) do { Gfx *_g = gGfxDlPtr++; _g->words.w0 = (a); _g->words.w1 = (b); } while (0)
+#define PKT(a, b) do { Gfx *_g = gGfxDlWritePtr++; _g->words.w0 = (a); _g->words.w1 = (b); } while (0)
 
-extern Gfx *gGfxDlPtr;
+extern Gfx *gGfxDlWritePtr;
 void guRotate(Mtx *arg0, f32 a1, f32 a2, f32 a3, f32 a4);
 u32 osVirtualToPhysical(void *vaddr);
 void guMtxCatL(Mtx *, Mtx *, Mtx *);
@@ -62,10 +62,10 @@ extern Mtx *gActorMtxScratch;
 
     part = (Part *)actor->part;
     if (part->idx > 0 && part->idx < 0xF) {
-        texGfx = gGfxDlPtr++;
+        texGfx = gGfxDlWritePtr++;
         texGfx->words.w0 = 0xBC001406;
         texGfx->words.w1 = osVirtualToPhysical(gSegmentRamAddrs[part->idx]);
-        texGfx2 = gGfxDlPtr++;
+        texGfx2 = gGfxDlWritePtr++;
         texGfx2->words.w0 = 0xBC002406;
         texGfx2->words.w1 = osVirtualToPhysical(gLevelSegmentDmaAddrs[part->idx]);
     }
@@ -78,7 +78,7 @@ extern Mtx *gActorMtxScratch;
         lightTotal = lightCount;
 
         do {
-            Gfx *_g = gGfxDlPtr++;
+            Gfx *_g = gGfxDlWritePtr++;
             _g->words.w1 = lightAddr;
             _g->words.w0 = (((u32)(lightReg & 0xFF)) << 0x10) | 0x03000000 | 0x10;
             lightCount--;
@@ -99,10 +99,10 @@ extern Mtx *gActorMtxScratch;
     } else {
         guMtxCatL((Mtx *)&part->rx, gActorMtxScratch, gActorMtxScratch);
     }
-    matGfx = gGfxDlPtr++;
+    matGfx = gGfxDlWritePtr++;
     matGfx->words.w0 = 0x01020040;
     matGfx->words.w1 = (u32)gActorMtxScratch + 0x80000000U;
-    dlGfx = gGfxDlPtr++;
+    dlGfx = gGfxDlWritePtr++;
     dlGfx->words.w0 = 0x06000000;
     dlGfx->words.w1 = part->dl;
     gActorMtxScratch += 1;

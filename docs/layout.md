@@ -9,206 +9,205 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | Segment | In the file | In memory | Size | Overlay slot | Functions | Matched |
 | --- | --- | --- | --- | --- | --- | --- |
 | `entry` | `0x00001000` | `0x80000400` | 80 bytes |  | 0 | 0 |
-| `main` | `0x00001050` | `0x80000450` | 813,264 bytes |  | 1,341: [main](../src/boot/main.c "[[main]]"), `func_800004A8`, [gameMainLoop](../progress/src/gameMainLoop.c "[[gameMainLoop]]"), `func_80000930`, [debugSpriteEditTick](../progress/src/debugSpriteEditTick.c "[[debugSpriteEditTick]]"), … | 1,121 |
+| `main` | `0x00001050` | `0x80000450` | 813,264 bytes |  | 1,341: [main](../src/boot/main.c "[[main]]"), [bootThreadEntry](../progress/src/bootThreadEntry.c "[[bootThreadEntry]]"), [gameMainLoop](../progress/src/gameMainLoop.c "[[gameMainLoop]]"), [initDebugSprite](../progress/src/initDebugSprite.c "[[initDebugSprite]]"), [debugSpriteEditTick](../progress/src/debugSpriteEditTick.c "[[debugSpriteEditTick]]"), … | 1,173 |
 | `code_801A2520` | `0x000C7920` | `0x801A2520` | 240 bytes | `runtime_overlap_000C7350` | 1: [stepMenuCursorHorizontal](../progress/src/stepMenuCursorHorizontal.c "[[stepMenuCursorHorizontal]]") | 1 |
-| `code_801A2610` | `0x000C7A10` | `0x801A2610` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801A2610` | 1 |
-| `code_801A263C` | `0x000C7A3C` | `0x801A263C` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801A263C` | 1 |
+| `code_801A2610` | `0x000C7A10` | `0x801A2610` | 44 bytes | `runtime_overlap_000C7350` | 1: [stepEventMenuCursor](../progress/src/stepEventMenuCursor.c "[[stepEventMenuCursor]]") | 1 |
+| `code_801A263C` | `0x000C7A3C` | `0x801A263C` | 44 bytes | `runtime_overlap_000C7350` | 1: [stepMenuCursorPad1](../progress/src/stepMenuCursorPad1.c "[[stepMenuCursorPad1]]") | 1 |
 | `code_801A2668` | `0x000C7A68` | `0x801A2668` | 248 bytes | `runtime_overlap_000C7350` | 1: [navigateMenuCursor](../progress/src/navigateMenuCursor.c "[[navigateMenuCursor]]") | 1 |
 | `code_801A2760` | `0x000C7B60` | `0x801A2760` | 44 bytes | `runtime_overlap_000C7350` | 1: [moveMenuCursor](../progress/src/moveMenuCursor.c "[[moveMenuCursor]]") | 1 |
-| `code_801A278C` | `0x000C7B8C` | `0x801A278C` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801A278C` | 1 |
+| `code_801A278C` | `0x000C7B8C` | `0x801A278C` | 44 bytes | `runtime_overlap_000C7350` | 1: [navigateMenuCursorPad1](../progress/src/navigateMenuCursorPad1.c "[[navigateMenuCursorPad1]]") | 1 |
 | `code_801A27B8` | `0x000C7BB8` | `0x801A27B8` | 108 bytes | `runtime_overlap_000C7350` | 1: [pollEventMenuInput](../progress/src/pollEventMenuInput.c "[[pollEventMenuInput]]") | 1 |
 | `code_801A2824` | `0x000C7C24` | `0x801A2824` | 40 bytes | `runtime_overlap_000C7350` | 1: [onEventMenuCloseTimer](../progress/src/onEventMenuCloseTimer.c "[[onEventMenuCloseTimer]]") | 1 |
-| `code_801A284C` | `0x000C7C4C` | `0x801A284C` | 148 bytes | `runtime_overlap_000C7350` | 1: `func_801A284C` | 1 |
+| `code_801A284C` | `0x000C7C4C` | `0x801A284C` | 148 bytes | `runtime_overlap_000C7350` | 1: [fadeEventTimerTargetStep](../progress/src/fadeEventTimerTargetStep.c "[[fadeEventTimerTargetStep]]") | 1 |
 | `code_801A28E0` | `0x000C7CE0` | `0x801A28E0` | 624 bytes | `runtime_overlap_000C7350` | 1: [tickEventTransition](../progress/src/tickEventTransition.c "[[tickEventTransition]]") | 1 |
 | `code_801A2B50` | `0x000C7F50` | `0x801A2B50` | 56 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerEntryWait](../progress/src/startEventTimerEntryWait.c "[[startEventTimerEntryWait]]") | 1 |
 | `code_801A2B88` | `0x000C7F88` | `0x801A2B88` | 456 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerSession](../progress/src/initEventTimerSession.c "[[initEventTimerSession]]") | 1 |
 | `code_801A2D50` | `0x000C8150` | `0x801A2D50` | 208 bytes | `runtime_overlap_000C7350` | 1: [eventTimerBeginMainSequence](../progress/src/eventTimerBeginMainSequence.c "[[eventTimerBeginMainSequence]]") | 1 |
 | `code_801A2E20` | `0x000C8220` | `0x801A2E20` | 220 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerSequence](../progress/src/startEventTimerSequence.c "[[startEventTimerSequence]]") | 1 |
 | `code_801A2EFC` | `0x000C82FC` | `0x801A2EFC` | 48 bytes | `runtime_overlap_000C7350` | 1: [eventTimerWaitForFade](../progress/src/eventTimerWaitForFade.c "[[eventTimerWaitForFade]]") | 1 |
-| `code_801A2F2C` | `0x000C832C` | `0x801A2F2C` | 184 bytes | `runtime_overlap_000C7350` | 1: `func_801A2F2C` | 1 |
+| `code_801A2F2C` | `0x000C832C` | `0x801A2F2C` | 184 bytes | `runtime_overlap_000C7350` | 1: [eventTimerBeginSelectMenu](../progress/src/eventTimerBeginSelectMenu.c "[[eventTimerBeginSelectMenu]]") | 1 |
 | `code_801A2FE4` | `0x000C83E4` | `0x801A2FE4` | 456 bytes | `runtime_overlap_000C7350` | 2: [eventTimerInitSlideState](../progress/src/eventTimerInitSlideState.c "[[eventTimerInitSlideState]]"), [updateEventSelectMenu](../progress/src/updateEventSelectMenu.c "[[updateEventSelectMenu]]") | 2 |
-| `code_801A31B4` | `0x000C85B4` | `0x801A31B4` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801A31B4` | 1 |
-| `code_801A31FC` | `0x000C85FC` | `0x801A31FC` | 168 bytes | `runtime_overlap_000C7350` | 1: `func_801A31FC` | 1 |
-| `code_801A32A4` | `0x000C86A4` | `0x801A32A4` | 176 bytes | `runtime_overlap_000C7350` | 1: `func_801A32A4` | 1 |
-| `code_801A3354` | `0x000C8754` | `0x801A3354` | 148 bytes | `runtime_overlap_000C7350` | 1: `func_801A3354` | 1 |
+| `code_801A31B4` | `0x000C85B4` | `0x801A31B4` | 72 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerHoldMenu](../progress/src/beginEventTimerHoldMenu.c "[[beginEventTimerHoldMenu]]") | 1 |
+| `code_801A31FC` | `0x000C85FC` | `0x801A31FC` | 168 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerEntryMenu](../progress/src/beginEventTimerEntryMenu.c "[[beginEventTimerEntryMenu]]") | 1 |
+| `code_801A32A4` | `0x000C86A4` | `0x801A32A4` | 176 bytes | `runtime_overlap_000C7350` | 1: [eventTimerBeginInputMenu](../progress/src/eventTimerBeginInputMenu.c "[[eventTimerBeginInputMenu]]") | 1 |
+| `code_801A3354` | `0x000C8754` | `0x801A3354` | 148 bytes | `runtime_overlap_000C7350` | 1: [initEventSlideMenu](../progress/src/initEventSlideMenu.c "[[initEventSlideMenu]]") | 1 |
 | `code_801A33E8` | `0x000C87E8` | `0x801A33E8` | 256 bytes | `runtime_overlap_000C7350` | 1: [handleEventMenuInput](../progress/src/handleEventMenuInput.c "[[handleEventMenuInput]]") | 1 |
-| `code_801A34E8` | `0x000C88E8` | `0x801A34E8` | 180 bytes | `runtime_overlap_000C7350` | 1: `func_801A34E8` | 1 |
-| `code_801A359C` | `0x000C899C` | `0x801A359C` | 176 bytes | `runtime_overlap_000C7350` | 1: `func_801A359C` | 1 |
-| `code_801A364C` | `0x000C8A4C` | `0x801A364C` | 148 bytes | `runtime_overlap_000C7350` | 1: `func_801A364C` | 1 |
+| `code_801A34E8` | `0x000C88E8` | `0x801A34E8` | 180 bytes | `runtime_overlap_000C7350` | 1: [setupEventMenuInput](../progress/src/setupEventMenuInput.c "[[setupEventMenuInput]]") | 1 |
+| `code_801A359C` | `0x000C899C` | `0x801A359C` | 176 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerMenuConfirm](../progress/src/enterEventTimerMenuConfirm.c "[[enterEventTimerMenuConfirm]]") | 1 |
+| `code_801A364C` | `0x000C8A4C` | `0x801A364C` | 148 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerConfirmMenu](../progress/src/enterEventTimerConfirmMenu.c "[[enterEventTimerConfirmMenu]]") | 1 |
 | `code_801A36E0` | `0x000C8AE0` | `0x801A36E0` | 224 bytes | `runtime_overlap_000C7350` | 1: [updateEventMenuConfirm](../progress/src/updateEventMenuConfirm.c "[[updateEventMenuConfirm]]") | 1 |
-| `code_801A37C0` | `0x000C8BC0` | `0x801A37C0` | 180 bytes | `runtime_overlap_000C7350` | 1: `func_801A37C0` | 1 |
-| `code_801A3874` | `0x000C8C74` | `0x801A3874` | 176 bytes | `runtime_overlap_000C7350` | 1: `func_801A3874` | 1 |
-| `code_801A3924` | `0x000C8D24` | `0x801A3924` | 148 bytes | `runtime_overlap_000C7350` | 1: `func_801A3924` | 1 |
+| `code_801A37C0` | `0x000C8BC0` | `0x801A37C0` | 180 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerReverseSlide](../progress/src/beginEventTimerReverseSlide.c "[[beginEventTimerReverseSlide]]") | 1 |
+| `code_801A3874` | `0x000C8C74` | `0x801A3874` | 176 bytes | `runtime_overlap_000C7350` | 1: [openEventYesNoMenu](../progress/src/openEventYesNoMenu.c "[[openEventYesNoMenu]]") | 1 |
+| `code_801A3924` | `0x000C8D24` | `0x801A3924` | 148 bytes | `runtime_overlap_000C7350` | 1: [openEventYesNoMenuSlide](../progress/src/openEventYesNoMenuSlide.c "[[openEventYesNoMenuSlide]]") | 1 |
 | `code_801A39B8` | `0x000C8DB8` | `0x801A39B8` | 308 bytes | `runtime_overlap_000C7350` | 1: [updateEventYesNoMenu](../progress/src/updateEventYesNoMenu.c "[[updateEventYesNoMenu]]") | 1 |
 | `code_801A3AEC` | `0x000C8EEC` | `0x801A3AEC` | 180 bytes | `runtime_overlap_000C7350` | 1: [setupEventYesNoPrompt](../progress/src/setupEventYesNoPrompt.c "[[setupEventYesNoPrompt]]") | 1 |
 | `code_801A3BA0` | `0x000C8FA0` | `0x801A3BA0` | 264 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerEntry](../progress/src/setupEventTimerEntry.c "[[setupEventTimerEntry]]") | 1 |
 | `code_801A3CA8` | `0x000C90A8` | `0x801A3CA8` | 220 bytes | `runtime_overlap_000C7350` | 1: [eventTimerSetupEntrySlide](../progress/src/eventTimerSetupEntrySlide.c "[[eventTimerSetupEntrySlide]]") | 1 |
-| `code_801A3D90` | `0x000C9190` | `0x801A3D90` | 228 bytes | `runtime_overlap_000C7350` | 2: `func_801A3D90`, `func_801A3E24` | 1 |
-| `code_801A3E74` | `0x000C9274` | `0x801A3E74` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A3E74` | 1 |
-| `code_801A3EC0` | `0x000C92C0` | `0x801A3EC0` | 104 bytes | `runtime_overlap_000C7350` | 1: `func_801A3EC0` | 1 |
+| `code_801A3D90` | `0x000C9190` | `0x801A3D90` | 228 bytes | `runtime_overlap_000C7350` | 2: `func_801A3D90`, [updateEventTimerMenuDirection](../progress/src/updateEventTimerMenuDirection.c "[[updateEventTimerMenuDirection]]") | 1 |
+| `code_801A3E74` | `0x000C9274` | `0x801A3E74` | 76 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerSetupFade](../progress/src/startEventTimerSetupFade.c "[[startEventTimerSetupFade]]") | 1 |
+| `code_801A3EC0` | `0x000C92C0` | `0x801A3EC0` | 104 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerSetupSlide](../progress/src/startEventTimerSetupSlide.c "[[startEventTimerSetupSlide]]") | 1 |
 | `code_801A3F28` | `0x000C9328` | `0x801A3F28` | 212 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerEntryWait](../progress/src/initEventTimerEntryWait.c "[[initEventTimerEntryWait]]") | 1 |
-| `code_801A3FFC` | `0x000C93FC` | `0x801A3FFC` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801A3FFC` | 1 |
+| `code_801A3FFC` | `0x000C93FC` | `0x801A3FFC` | 116 bytes | `runtime_overlap_000C7350` | 1: [queueEventTimerEntryMenu](../progress/src/queueEventTimerEntryMenu.c "[[queueEventTimerEntryMenu]]") | 1 |
 | `code_801A4070` | `0x000C9470` | `0x801A4070` | 196 bytes | `runtime_overlap_000C7350` | 1: [beginEventStartPrompt](../progress/src/beginEventStartPrompt.c "[[beginEventStartPrompt]]") | 1 |
 | `code_801A4134` | `0x000C9534` | `0x801A4134` | 228 bytes | `runtime_overlap_000C7350` | 1: [updateEventStartPrompt](../progress/src/updateEventStartPrompt.c "[[updateEventStartPrompt]]") | 1 |
 | `code_801A4218` | `0x000C9618` | `0x801A4218` | 328 bytes | `runtime_overlap_000C7350` | 1: [updateEventChoiceMenu](../progress/src/updateEventChoiceMenu.c "[[updateEventChoiceMenu]]") | 1 |
-| `code_801A4360` | `0x000C9760` | `0x801A4360` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A4360` | 1 |
-| `code_801A43AC` | `0x000C97AC` | `0x801A43AC` | 136 bytes | `runtime_overlap_000C7350` | 1: `func_801A43AC` | 1 |
-| `code_801A4434` | `0x000C9834` | `0x801A4434` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801A4434` | 1 |
+| `code_801A4360` | `0x000C9760` | `0x801A4360` | 76 bytes | `runtime_overlap_000C7350` | 1: [tickEventTimerFrameCountdown](../progress/src/tickEventTimerFrameCountdown.c "[[tickEventTimerFrameCountdown]]") | 1 |
+| `code_801A43AC` | `0x000C97AC` | `0x801A43AC` | 136 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerRecordSetup](../progress/src/startEventTimerRecordSetup.c "[[startEventTimerRecordSetup]]") | 1 |
+| `code_801A4434` | `0x000C9834` | `0x801A4434` | 40 bytes | `runtime_overlap_000C7350` | 1: [armEventStartPromptIfClear](../progress/src/armEventStartPromptIfClear.c "[[armEventStartPromptIfClear]]") | 1 |
 | `code_801A445C` | `0x000C985C` | `0x801A445C` | 196 bytes | `runtime_overlap_000C7350` | 1: [setupEventStartPrompt](../progress/src/setupEventStartPrompt.c "[[setupEventStartPrompt]]") | 1 |
-| `code_801A4520` | `0x000C9920` | `0x801A4520` | 168 bytes | `runtime_overlap_000C7350` | 1: `func_801A4520` | 1 |
-| `code_801A45C8` | `0x000C99C8` | `0x801A45C8` | 184 bytes | `runtime_overlap_000C7350` | 1: `func_801A45C8` | 1 |
+| `code_801A4520` | `0x000C9920` | `0x801A4520` | 168 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerSetup](../progress/src/enterEventTimerSetup.c "[[enterEventTimerSetup]]") | 1 |
+| `code_801A45C8` | `0x000C99C8` | `0x801A45C8` | 184 bytes | `runtime_overlap_000C7350` | 1: [setupEventMenuChoice](../progress/src/setupEventMenuChoice.c "[[setupEventMenuChoice]]") | 1 |
 | `code_801A4680` | `0x000C9A80` | `0x801A4680` | 316 bytes | `runtime_overlap_000C7350` | 1: [updateEventMenuChoice](../progress/src/updateEventMenuChoice.c "[[updateEventMenuChoice]]") | 1 |
-| `code_801A47BC` | `0x000C9BBC` | `0x801A47BC` | 168 bytes | `runtime_overlap_000C7350` | 1: `func_801A47BC` | 1 |
+| `code_801A47BC` | `0x000C9BBC` | `0x801A47BC` | 168 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerExitSlide](../progress/src/startEventTimerExitSlide.c "[[startEventTimerExitSlide]]") | 1 |
 | `code_801A4864` | `0x000C9C64` | `0x801A4864` | 132 bytes | `runtime_overlap_000C7350` | 1: [drawEventSlot](../progress/src/drawEventSlot.c "[[drawEventSlot]]") | 1 |
 | `code_801A48E8` | `0x000C9CE8` | `0x801A48E8` | 364 bytes | `runtime_overlap_000C7350` | 1: [initEventSlotDeck](../progress/src/initEventSlotDeck.c "[[initEventSlotDeck]]") | 1 |
-| `code_801A4A54` | `0x000C9E54` | `0x801A4A54` | 68 bytes | `runtime_overlap_000C7350` | 1: `func_801A4A54` | 1 |
-| `code_801A4A98` | `0x000C9E98` | `0x801A4A98` | 476 bytes | `runtime_overlap_000C7350` | 1: [dispatchEventMenuMode](../progress/src/dispatchEventMenuMode.c "[[dispatchEventMenuMode]]") | 1 |
-| `code_801A4C80` | `0x000CA080` | `0x801A4C80` | 356 bytes | `runtime_overlap_000C7350` | 1: `func_801A4C80` | 0 |
+| `code_801A4A54` | `0x000C9E54` | `0x801A4A54` | 68 bytes | `runtime_overlap_000C7350` | 1: [openEventMenu](../progress/src/openEventMenu.c "[[openEventMenu]]") | 1 |
+| `code_801A4A98` | `0x000C9E98` | `0x801A4A98` | 844 bytes | `runtime_overlap_000C7350` | 2: [dispatchEventMenuMode](../progress/src/dispatchEventMenuMode.c "[[dispatchEventMenuMode]]"), [func\_801A4C80](../progress/src/func_801A4C80.c "[[func_801A4C80]]") | 2 |
 | `code_801A4ED0` | `0x000CA2D0` | `0x801A4ED0` | 224 bytes | `runtime_overlap_000C7350` | 1: [setupEventMenuEntry](../progress/src/setupEventMenuEntry.c "[[setupEventMenuEntry]]") | 1 |
-| `code_801A4FB0` | `0x000CA3B0` | `0x801A4FB0` | 180 bytes | `runtime_overlap_000C7350` | 1: `func_801A4FB0` | 1 |
+| `code_801A4FB0` | `0x000CA3B0` | `0x801A4FB0` | 180 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerSlideMenu](../progress/src/initEventTimerSlideMenu.c "[[initEventTimerSlideMenu]]") | 1 |
 | `code_801A5064` | `0x000CA464` | `0x801A5064` | 272 bytes | `runtime_overlap_000C7350` | 1: [eventMenuTick](../progress/src/eventMenuTick.c "[[eventMenuTick]]") | 1 |
-| `code_801A5174` | `0x000CA574` | `0x801A5174` | 184 bytes | `runtime_overlap_000C7350` | 1: `func_801A5174` | 1 |
-| `code_801A522C` | `0x000CA62C` | `0x801A522C` | 188 bytes | `runtime_overlap_000C7350` | 1: `func_801A522C` | 1 |
+| `code_801A5174` | `0x000CA574` | `0x801A5174` | 184 bytes | `runtime_overlap_000C7350` | 1: [beginEventConfirmSequence](../progress/src/beginEventConfirmSequence.c "[[beginEventConfirmSequence]]") | 1 |
+| `code_801A522C` | `0x000CA62C` | `0x801A522C` | 188 bytes | `runtime_overlap_000C7350` | 1: [checkEventConfirmState](../progress/src/checkEventConfirmState.c "[[checkEventConfirmState]]") | 1 |
 | `code_801A52E8` | `0x000CA6E8` | `0x801A52E8` | 108 bytes | `runtime_overlap_000C7350` | 1: [tickEventConfirmCountdown](../progress/src/tickEventConfirmCountdown.c "[[tickEventConfirmCountdown]]") | 1 |
-| `code_801A5354` | `0x000CA754` | `0x801A5354` | 184 bytes | `runtime_overlap_000C7350` | 1: `func_801A5354` | 1 |
-| `code_801A540C` | `0x000CA80C` | `0x801A540C` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801A540C` | 1 |
-| `code_801A544C` | `0x000CA84C` | `0x801A544C` | 140 bytes | `runtime_overlap_000C7350` | 1: `func_801A544C` | 1 |
-| `code_801A54D8` | `0x000CA8D8` | `0x801A54D8` | 164 bytes | `runtime_overlap_000C7350` | 1: `func_801A54D8` | 1 |
-| `code_801A557C` | `0x000CA97C` | `0x801A557C` | 48 bytes | `runtime_overlap_000C7350` | 1: `func_801A557C` | 1 |
-| `code_801A55AC` | `0x000CA9AC` | `0x801A55AC` | 168 bytes | `runtime_overlap_000C7350` | 1: `func_801A55AC` | 1 |
+| `code_801A5354` | `0x000CA754` | `0x801A5354` | 184 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerConfirm](../progress/src/enterEventTimerConfirm.c "[[enterEventTimerConfirm]]") | 1 |
+| `code_801A540C` | `0x000CA80C` | `0x801A540C` | 64 bytes | `runtime_overlap_000C7350` | 1: [startEventFadeThenSlideIn](../progress/src/startEventFadeThenSlideIn.c "[[startEventFadeThenSlideIn]]") | 1 |
+| `code_801A544C` | `0x000CA84C` | `0x801A544C` | 140 bytes | `runtime_overlap_000C7350` | 1: [startEventSlideIn](../progress/src/startEventSlideIn.c "[[startEventSlideIn]]") | 1 |
+| `code_801A54D8` | `0x000CA8D8` | `0x801A54D8` | 164 bytes | `runtime_overlap_000C7350` | 1: [checkEventTimerSlideExit](../progress/src/checkEventTimerSlideExit.c "[[checkEventTimerSlideExit]]") | 1 |
+| `code_801A557C` | `0x000CA97C` | `0x801A557C` | 48 bytes | `runtime_overlap_000C7350` | 1: [restoreEventTimerCallback](../progress/src/restoreEventTimerCallback.c "[[restoreEventTimerCallback]]") | 1 |
+| `code_801A55AC` | `0x000CA9AC` | `0x801A55AC` | 168 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerEntry](../progress/src/beginEventTimerEntry.c "[[beginEventTimerEntry]]") | 1 |
 | `code_801A5654` | `0x000CAA54` | `0x801A5654` | 40 bytes | `runtime_overlap_000C7350` | 1: [eventTimerEntryWaitTick](../progress/src/eventTimerEntryWaitTick.c "[[eventTimerEntryWaitTick]]") | 1 |
 | `code_801A567C` | `0x000CAA7C` | `0x801A567C` | 256 bytes | `runtime_overlap_000C7350` | 1: [eventMenuSelectStep](../progress/src/eventMenuSelectStep.c "[[eventMenuSelectStep]]") | 1 |
 | `code_801A577C` | `0x000CAB7C` | `0x801A577C` | 56 bytes | `runtime_overlap_000C7350` | 1: [eventTimerCountdownTick](../progress/src/eventTimerCountdownTick.c "[[eventTimerCountdownTick]]") | 1 |
 | `code_801A57B4` | `0x000CABB4` | `0x801A57B4` | 208 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerSlideEntry](../progress/src/initEventTimerSlideEntry.c "[[initEventTimerSlideEntry]]") | 1 |
-| `code_801A5884` | `0x000CAC84` | `0x801A5884` | 180 bytes | `runtime_overlap_000C7350` | 1: `func_801A5884` | 1 |
+| `code_801A5884` | `0x000CAC84` | `0x801A5884` | 180 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerEntrySlide](../progress/src/startEventTimerEntrySlide.c "[[startEventTimerEntrySlide]]") | 1 |
 | `code_801A5938` | `0x000CAD38` | `0x801A5938` | 200 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerSlides](../progress/src/initEventTimerSlides.c "[[initEventTimerSlides]]") | 1 |
 | `code_801A5A00` | `0x000CAE00` | `0x801A5A00` | 272 bytes | `runtime_overlap_000C7350` | 1: [eventOptionMenuUpdate](../progress/src/eventOptionMenuUpdate.c "[[eventOptionMenuUpdate]]") | 1 |
-| `code_801A5B10` | `0x000CAF10` | `0x801A5B10` | 180 bytes | `runtime_overlap_000C7350` | 1: `func_801A5B10` | 1 |
+| `code_801A5B10` | `0x000CAF10` | `0x801A5B10` | 180 bytes | `runtime_overlap_000C7350` | 1: [eventTimerBeginOptionMenu](../progress/src/eventTimerBeginOptionMenu.c "[[eventTimerBeginOptionMenu]]") | 1 |
 | `code_801A5BC4` | `0x000CAFC4` | `0x801A5BC4` | 208 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerMenuEntries](../progress/src/initEventTimerMenuEntries.c "[[initEventTimerMenuEntries]]") | 1 |
 | `code_801A5C94` | `0x000CB094` | `0x801A5C94` | 264 bytes | `runtime_overlap_000C7350` | 1: [eventMenuCursorTick](../progress/src/eventMenuCursorTick.c "[[eventMenuCursorTick]]") | 1 |
-| `code_801A6118` | `0x000CB518` | `0x801A6118` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801A6118` | 1 |
-| `code_801A6160` | `0x000CB560` | `0x801A6160` | 88 bytes | `runtime_overlap_000C7350` | 1: `func_801A6160` | 1 |
-| `code_801A61B8` | `0x000CB5B8` | `0x801A61B8` | 156 bytes | `runtime_overlap_000C7350` | 1: `func_801A61B8` | 1 |
-| `code_801A6254` | `0x000CB654` | `0x801A6254` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801A6254` | 1 |
-| `code_801A6294` | `0x000CB694` | `0x801A6294` | 88 bytes | `runtime_overlap_000C7350` | 1: `func_801A6294` | 1 |
-| `code_801A62EC` | `0x000CB6EC` | `0x801A62EC` | 104 bytes | `runtime_overlap_000C7350` | 1: `func_801A62EC` | 1 |
-| `code_801A6354` | `0x000CB754` | `0x801A6354` | 152 bytes | `runtime_overlap_000C7350` | 1: `func_801A6354` | 1 |
-| `code_801A63EC` | `0x000CB7EC` | `0x801A63EC` | 104 bytes | `runtime_overlap_000C7350` | 1: `func_801A63EC` | 1 |
-| `code_801A6454` | `0x000CB854` | `0x801A6454` | 152 bytes | `runtime_overlap_000C7350` | 1: `func_801A6454` | 1 |
+| `code_801A6118` | `0x000CB518` | `0x801A6118` | 72 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerScreenFade](../progress/src/beginEventTimerScreenFade.c "[[beginEventTimerScreenFade]]") | 1 |
+| `code_801A6160` | `0x000CB560` | `0x801A6160` | 88 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerAfterFade](../progress/src/startEventTimerAfterFade.c "[[startEventTimerAfterFade]]") | 1 |
+| `code_801A61B8` | `0x000CB5B8` | `0x801A61B8` | 156 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerRun](../progress/src/startEventTimerRun.c "[[startEventTimerRun]]") | 1 |
+| `code_801A6254` | `0x000CB654` | `0x801A6254` | 64 bytes | `runtime_overlap_000C7350` | 1: [startEventFadeOutReset](../progress/src/startEventFadeOutReset.c "[[startEventFadeOutReset]]") | 1 |
+| `code_801A6294` | `0x000CB694` | `0x801A6294` | 88 bytes | `runtime_overlap_000C7350` | 1: [resetEventTimerOnFadeOut](../progress/src/resetEventTimerOnFadeOut.c "[[resetEventTimerOnFadeOut]]") | 1 |
+| `code_801A62EC` | `0x000CB6EC` | `0x801A62EC` | 104 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerTargetDim](../progress/src/beginEventTimerTargetDim.c "[[beginEventTimerTargetDim]]") | 1 |
+| `code_801A6354` | `0x000CB754` | `0x801A6354` | 152 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerTargetDim](../progress/src/updateEventTimerTargetDim.c "[[updateEventTimerTargetDim]]") | 1 |
+| `code_801A63EC` | `0x000CB7EC` | `0x801A63EC` | 104 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerTargetSetup](../progress/src/startEventTimerTargetSetup.c "[[startEventTimerTargetSetup]]") | 1 |
+| `code_801A6454` | `0x000CB854` | `0x801A6454` | 152 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerTargetSelection](../progress/src/updateEventTimerTargetSelection.c "[[updateEventTimerTargetSelection]]") | 1 |
 | `code_801A64EC` | `0x000CB8EC` | `0x801A64EC` | 212 bytes | `runtime_overlap_000C7350` | 1: [armEventTimerTarget](../progress/src/armEventTimerTarget.c "[[armEventTimerTarget]]") | 1 |
 | `code_801A65C0` | `0x000CB9C0` | `0x801A65C0` | 148 bytes | `runtime_overlap_000C7350` | 1: [tickEventTimerTarget](../progress/src/tickEventTimerTarget.c "[[tickEventTimerTarget]]") | 1 |
-| `code_801A6654` | `0x000CBA54` | `0x801A6654` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801A6654` | 1 |
+| `code_801A6654` | `0x000CBA54` | `0x801A6654` | 92 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerSlideOut](../progress/src/updateEventTimerSlideOut.c "[[updateEventTimerSlideOut]]") | 1 |
 | `code_801A66B0` | `0x000CBAB0` | `0x801A66B0` | 224 bytes | `runtime_overlap_000C7350` | 1: [addEventTimerEntryList](../progress/src/addEventTimerEntryList.c "[[addEventTimerEntryList]]") | 1 |
-| `code_801A6790` | `0x000CBB90` | `0x801A6790` | 164 bytes | `runtime_overlap_000C7350` | 1: `func_801A6790` | 1 |
-| `code_801A6834` | `0x000CBC34` | `0x801A6834` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801A6834` | 1 |
-| `code_801A68A8` | `0x000CBCA8` | `0x801A68A8` | 120 bytes | `runtime_overlap_000C7350` | 1: `func_801A68A8` | 1 |
-| `code_801A6920` | `0x000CBD20` | `0x801A6920` | 120 bytes | `runtime_overlap_000C7350` | 1: `func_801A6920` | 1 |
-| `code_801A6998` | `0x000CBD98` | `0x801A6998` | 120 bytes | `runtime_overlap_000C7350` | 1: `func_801A6998` | 1 |
-| `code_801A6A10` | `0x000CBE10` | `0x801A6A10` | 120 bytes | `runtime_overlap_000C7350` | 1: `func_801A6A10` | 1 |
-| `code_801A6A88` | `0x000CBE88` | `0x801A6A88` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801A6A88` | 1 |
-| `code_801A6AFC` | `0x000CBEFC` | `0x801A6AFC` | 132 bytes | `runtime_overlap_000C7350` | 1: `func_801A6AFC` | 1 |
-| `code_801A6B80` | `0x000CBF80` | `0x801A6B80` | 132 bytes | `runtime_overlap_000C7350` | 1: `func_801A6B80` | 1 |
-| `code_801A6C04` | `0x000CC004` | `0x801A6C04` | 132 bytes | `runtime_overlap_000C7350` | 1: `func_801A6C04` | 1 |
-| `code_801A6C88` | `0x000CC088` | `0x801A6C88` | 132 bytes | `runtime_overlap_000C7350` | 1: `func_801A6C88` | 1 |
-| `code_801A6D0C` | `0x000CC10C` | `0x801A6D0C` | 124 bytes | `runtime_overlap_000C7350` | 1: `func_801A6D0C` | 1 |
-| `code_801A6D88` | `0x000CC188` | `0x801A6D88` | 132 bytes | `runtime_overlap_000C7350` | 1: `func_801A6D88` | 1 |
-| `code_801A6E0C` | `0x000CC20C` | `0x801A6E0C` | 152 bytes | `runtime_overlap_000C7350` | 1: `func_801A6E0C` | 1 |
-| `code_801A6EA4` | `0x000CC2A4` | `0x801A6EA4` | 148 bytes | `runtime_overlap_000C7350` | 1: `func_801A6EA4` | 1 |
-| `code_801A6F38` | `0x000CC338` | `0x801A6F38` | 148 bytes | `runtime_overlap_000C7350` | 1: `func_801A6F38` | 1 |
-| `code_801A6FCC` | `0x000CC3CC` | `0x801A6FCC` | 148 bytes | `runtime_overlap_000C7350` | 1: `func_801A6FCC` | 1 |
-| `code_801A7060` | `0x000CC460` | `0x801A7060` | 148 bytes | `runtime_overlap_000C7350` | 1: `func_801A7060` | 1 |
-| `code_801A70F4` | `0x000CC4F4` | `0x801A70F4` | 124 bytes | `runtime_overlap_000C7350` | 1: `func_801A70F4` | 1 |
-| `code_801A7170` | `0x000CC570` | `0x801A7170` | 132 bytes | `runtime_overlap_000C7350` | 1: `func_801A7170` | 1 |
-| `code_801A7200` | `0x000CC600` | `0x801A7200` | 140 bytes | `runtime_overlap_000C7350` | 1: `func_801A7200` | 1 |
-| `code_801A7298` | `0x000CC698` | `0x801A7298` | 136 bytes | `runtime_overlap_000C7350` | 1: `func_801A7298` | 1 |
-| `code_801A732C` | `0x000CC72C` | `0x801A732C` | 140 bytes | `runtime_overlap_000C7350` | 1: `func_801A732C` | 1 |
-| `code_801A73C4` | `0x000CC7C4` | `0x801A73C4` | 136 bytes | `runtime_overlap_000C7350` | 1: `func_801A73C4` | 1 |
-| `code_801A7458` | `0x000CC858` | `0x801A7458` | 140 bytes | `runtime_overlap_000C7350` | 1: `func_801A7458` | 1 |
-| `code_801A74E4` | `0x000CC8E4` | `0x801A74E4` | 124 bytes | `runtime_overlap_000C7350` | 1: `func_801A74E4` | 1 |
-| `code_801A7560` | `0x000CC960` | `0x801A7560` | 132 bytes | `runtime_overlap_000C7350` | 1: `func_801A7560` | 1 |
-| `code_801A75F0` | `0x000CC9F0` | `0x801A75F0` | 140 bytes | `runtime_overlap_000C7350` | 1: `func_801A75F0` | 1 |
-| `code_801A7688` | `0x000CCA88` | `0x801A7688` | 136 bytes | `runtime_overlap_000C7350` | 1: `func_801A7688` | 1 |
-| `code_801A771C` | `0x000CCB1C` | `0x801A771C` | 140 bytes | `runtime_overlap_000C7350` | 1: `func_801A771C` | 1 |
-| `code_801A77B4` | `0x000CCBB4` | `0x801A77B4` | 136 bytes | `runtime_overlap_000C7350` | 1: `func_801A77B4` | 1 |
-| `code_801A7848` | `0x000CCC48` | `0x801A7848` | 140 bytes | `runtime_overlap_000C7350` | 1: `func_801A7848` | 1 |
+| `code_801A6790` | `0x000CBB90` | `0x801A6790` | 164 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerTargetSlots](../progress/src/initEventTimerTargetSlots.c "[[initEventTimerTargetSlots]]") | 1 |
+| `code_801A6834` | `0x000CBC34` | `0x801A6834` | 116 bytes | `runtime_overlap_000C7350` | 1: [prepareEventTimerTargetDim](../progress/src/prepareEventTimerTargetDim.c "[[prepareEventTimerTargetDim]]") | 1 |
+| `code_801A68A8` | `0x000CBCA8` | `0x801A68A8` | 120 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerTargetDimMode](../progress/src/enterEventTimerTargetDimMode.c "[[enterEventTimerTargetDimMode]]") | 1 |
+| `code_801A6920` | `0x000CBD20` | `0x801A6920` | 120 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerTargetDim](../progress/src/enterEventTimerTargetDim.c "[[enterEventTimerTargetDim]]") | 1 |
+| `code_801A6998` | `0x000CBD98` | `0x801A6998` | 120 bytes | `runtime_overlap_000C7350` | 1: [eventTimerSetupTargetDim](../progress/src/eventTimerSetupTargetDim.c "[[eventTimerSetupTargetDim]]") | 1 |
+| `code_801A6A10` | `0x000CBE10` | `0x801A6A10` | 120 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerTargetDimLabel](../progress/src/startEventTimerTargetDimLabel.c "[[startEventTimerTargetDimLabel]]") | 1 |
+| `code_801A6A88` | `0x000CBE88` | `0x801A6A88` | 116 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerSetupMode](../progress/src/enterEventTimerSetupMode.c "[[enterEventTimerSetupMode]]") | 1 |
+| `code_801A6AFC` | `0x000CBEFC` | `0x801A6AFC` | 132 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerTargetMode](../progress/src/enterEventTimerTargetMode.c "[[enterEventTimerTargetMode]]") | 1 |
+| `code_801A6B80` | `0x000CBF80` | `0x801A6B80` | 132 bytes | `runtime_overlap_000C7350` | 1: [prepareEventTimerTargetSetup](../progress/src/prepareEventTimerTargetSetup.c "[[prepareEventTimerTargetSetup]]") | 1 |
+| `code_801A6C04` | `0x000CC004` | `0x801A6C04` | 132 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerTargetSetup](../progress/src/enterEventTimerTargetSetup.c "[[enterEventTimerTargetSetup]]") | 1 |
+| `code_801A6C88` | `0x000CC088` | `0x801A6C88` | 132 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerIntro](../progress/src/startEventTimerIntro.c "[[startEventTimerIntro]]") | 1 |
+| `code_801A6D0C` | `0x000CC10C` | `0x801A6D0C` | 124 bytes | `runtime_overlap_000C7350` | 1: [registerEventTimerLabelStates](../progress/src/registerEventTimerLabelStates.c "[[registerEventTimerLabelStates]]") | 1 |
+| `code_801A6D88` | `0x000CC188` | `0x801A6D88` | 132 bytes | `runtime_overlap_000C7350` | 1: [registerEventTimerArmSlots](../progress/src/registerEventTimerArmSlots.c "[[registerEventTimerArmSlots]]") | 1 |
+| `code_801A6E0C` | `0x000CC20C` | `0x801A6E0C` | 152 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerNameState](../progress/src/initEventTimerNameState.c "[[initEventTimerNameState]]") | 1 |
+| `code_801A6EA4` | `0x000CC2A4` | `0x801A6EA4` | 148 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerLabelState](../progress/src/setupEventTimerLabelState.c "[[setupEventTimerLabelState]]") | 1 |
+| `code_801A6F38` | `0x000CC338` | `0x801A6F38` | 148 bytes | `runtime_overlap_000C7350` | 1: [showEventTimerLabelState](../progress/src/showEventTimerLabelState.c "[[showEventTimerLabelState]]") | 1 |
+| `code_801A6FCC` | `0x000CC3CC` | `0x801A6FCC` | 148 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerLabelHold](../progress/src/startEventTimerLabelHold.c "[[startEventTimerLabelHold]]") | 1 |
+| `code_801A7060` | `0x000CC460` | `0x801A7060` | 148 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerLabelState](../progress/src/startEventTimerLabelState.c "[[startEventTimerLabelState]]") | 1 |
+| `code_801A70F4` | `0x000CC4F4` | `0x801A70F4` | 124 bytes | `runtime_overlap_000C7350` | 1: [addEventTimerMenuTimers](../progress/src/addEventTimerMenuTimers.c "[[addEventTimerMenuTimers]]") | 1 |
+| `code_801A7170` | `0x000CC570` | `0x801A7170` | 132 bytes | `runtime_overlap_000C7350` | 1: [addEventTimerTargetTimers](../progress/src/addEventTimerTargetTimers.c "[[addEventTimerTargetTimers]]") | 1 |
+| `code_801A7200` | `0x000CC600` | `0x801A7200` | 140 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerTargetText](../progress/src/initEventTimerTargetText.c "[[initEventTimerTargetText]]") | 1 |
+| `code_801A7298` | `0x000CC698` | `0x801A7298` | 136 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerLabelSecond](../progress/src/startEventTimerLabelSecond.c "[[startEventTimerLabelSecond]]") | 1 |
+| `code_801A732C` | `0x000CC72C` | `0x801A732C` | 140 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerTargetLabel](../progress/src/setupEventTimerTargetLabel.c "[[setupEventTimerTargetLabel]]") | 1 |
+| `code_801A73C4` | `0x000CC7C4` | `0x801A73C4` | 136 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerLabelIdle](../progress/src/startEventTimerLabelIdle.c "[[startEventTimerLabelIdle]]") | 1 |
+| `code_801A7458` | `0x000CC858` | `0x801A7458` | 140 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerLabelWait](../progress/src/startEventTimerLabelWait.c "[[startEventTimerLabelWait]]") | 1 |
+| `code_801A74E4` | `0x000CC8E4` | `0x801A74E4` | 124 bytes | `runtime_overlap_000C7350` | 1: [addEventYesNoMenuTimers](../progress/src/addEventYesNoMenuTimers.c "[[addEventYesNoMenuTimers]]") | 1 |
+| `code_801A7560` | `0x000CC960` | `0x801A7560` | 132 bytes | `runtime_overlap_000C7350` | 1: [addEventTimerTargets](../progress/src/addEventTimerTargets.c "[[addEventTimerTargets]]") | 1 |
+| `code_801A75F0` | `0x000CC9F0` | `0x801A75F0` | 140 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerTargetLabelAlt](../progress/src/initEventTimerTargetLabelAlt.c "[[initEventTimerTargetLabelAlt]]") | 1 |
+| `code_801A7688` | `0x000CCA88` | `0x801A7688` | 136 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerTargetLabelAlt](../progress/src/setupEventTimerTargetLabelAlt.c "[[setupEventTimerTargetLabelAlt]]") | 1 |
+| `code_801A771C` | `0x000CCB1C` | `0x801A771C` | 140 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerLabelDim](../progress/src/startEventTimerLabelDim.c "[[startEventTimerLabelDim]]") | 1 |
+| `code_801A77B4` | `0x000CCBB4` | `0x801A77B4` | 136 bytes | `runtime_overlap_000C7350` | 1: [initFormattedEventTimerLabel](../progress/src/initFormattedEventTimerLabel.c "[[initFormattedEventTimerLabel]]") | 1 |
+| `code_801A7848` | `0x000CCC48` | `0x801A7848` | 140 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerLabelDim](../progress/src/beginEventTimerLabelDim.c "[[beginEventTimerLabelDim]]") | 1 |
 | `code_801A78D4` | `0x000CCCD4` | `0x801A78D4` | 288 bytes | `runtime_overlap_000C7350` | 1: [eventTimerRegisterHandlers](../progress/src/eventTimerRegisterHandlers.c "[[eventTimerRegisterHandlers]]") | 1 |
-| `code_801A79F4` | `0x000CCDF4` | `0x801A79F4` | 104 bytes | `runtime_overlap_000C7350` | 1: `func_801A79F4` | 1 |
-| `code_801A7A5C` | `0x000CCE5C` | `0x801A7A5C` | 140 bytes | `runtime_overlap_000C7350` | 1: `func_801A7A5C` | 1 |
-| `code_801A7AE8` | `0x000CCEE8` | `0x801A7AE8` | 152 bytes | `runtime_overlap_000C7350` | 1: `func_801A7AE8` | 1 |
-| `code_801A7B80` | `0x000CCF80` | `0x801A7B80` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801A7B80` | 1 |
-| `code_801A7BDC` | `0x000CCFDC` | `0x801A7BDC` | 188 bytes | `runtime_overlap_000C7350` | 1: `func_801A7BDC` | 1 |
-| `code_801A7C98` | `0x000CD098` | `0x801A7C98` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801A7C98` | 1 |
-| `code_801A7CF8` | `0x000CD0F8` | `0x801A7CF8` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A7CF8` | 1 |
-| `code_801A7D44` | `0x000CD144` | `0x801A7D44` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A7D44` | 1 |
-| `code_801A7D90` | `0x000CD190` | `0x801A7D90` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801A7D90` | 1 |
-| `code_801A7DF0` | `0x000CD1F0` | `0x801A7DF0` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801A7DF0` | 1 |
-| `code_801A7E50` | `0x000CD250` | `0x801A7E50` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A7E50` | 1 |
-| `code_801A7E9C` | `0x000CD29C` | `0x801A7E9C` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A7E9C` | 1 |
-| `code_801A7EE8` | `0x000CD2E8` | `0x801A7EE8` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A7EE8` | 1 |
-| `code_801A7F34` | `0x000CD334` | `0x801A7F34` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A7F34` | 1 |
-| `code_801A7F80` | `0x000CD380` | `0x801A7F80` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A7F80` | 1 |
-| `code_801A7FCC` | `0x000CD3CC` | `0x801A7FCC` | 112 bytes | `runtime_overlap_000C7350` | 1: `func_801A7FCC` | 1 |
-| `code_801A803C` | `0x000CD43C` | `0x801A803C` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A803C` | 1 |
-| `code_801A8090` | `0x000CD490` | `0x801A8090` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A8090` | 1 |
+| `code_801A79F4` | `0x000CCDF4` | `0x801A79F4` | 104 bytes | `runtime_overlap_000C7350` | 1: [syncEventTimerTargetDisplay](../progress/src/syncEventTimerTargetDisplay.c "[[syncEventTimerTargetDisplay]]") | 1 |
+| `code_801A7A5C` | `0x000CCE5C` | `0x801A7A5C` | 140 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerLabelState](../progress/src/initEventTimerLabelState.c "[[initEventTimerLabelState]]") | 1 |
+| `code_801A7AE8` | `0x000CCEE8` | `0x801A7AE8` | 152 bytes | `runtime_overlap_000C7350` | 1: [eventTimerInitTargetLabel](../progress/src/eventTimerInitTargetLabel.c "[[eventTimerInitTargetLabel]]") | 1 |
+| `code_801A7B80` | `0x000CCF80` | `0x801A7B80` | 92 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerTargetSync](../progress/src/startEventTimerTargetSync.c "[[startEventTimerTargetSync]]") | 1 |
+| `code_801A7BDC` | `0x000CCFDC` | `0x801A7BDC` | 188 bytes | `runtime_overlap_000C7350` | 1: [eventTimerSyncSelection](../progress/src/eventTimerSyncSelection.c "[[eventTimerSyncSelection]]") | 1 |
+| `code_801A7C98` | `0x000CD098` | `0x801A7C98` | 96 bytes | `runtime_overlap_000C7350` | 1: [eventTimerLabelStateEnter](../progress/src/eventTimerLabelStateEnter.c "[[eventTimerLabelStateEnter]]") | 1 |
+| `code_801A7CF8` | `0x000CD0F8` | `0x801A7CF8` | 76 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerTargetLabelSync](../progress/src/startEventTimerTargetLabelSync.c "[[startEventTimerTargetLabelSync]]") | 1 |
+| `code_801A7D44` | `0x000CD144` | `0x801A7D44` | 76 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerTargetSetup](../progress/src/beginEventTimerTargetSetup.c "[[beginEventTimerTargetSetup]]") | 1 |
+| `code_801A7D90` | `0x000CD190` | `0x801A7D90` | 96 bytes | `runtime_overlap_000C7350` | 1: [queueEventTimerTargetLabel](../progress/src/queueEventTimerTargetLabel.c "[[queueEventTimerTargetLabel]]") | 1 |
+| `code_801A7DF0` | `0x000CD1F0` | `0x801A7DF0` | 96 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerTargetPhase](../progress/src/setupEventTimerTargetPhase.c "[[setupEventTimerTargetPhase]]") | 1 |
+| `code_801A7E50` | `0x000CD250` | `0x801A7E50` | 76 bytes | `runtime_overlap_000C7350` | 1: [prepareEventTimerTargetSync](../progress/src/prepareEventTimerTargetSync.c "[[prepareEventTimerTargetSync]]") | 1 |
+| `code_801A7E9C` | `0x000CD29C` | `0x801A7E9C` | 76 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerAltTargetSync](../progress/src/startEventTimerAltTargetSync.c "[[startEventTimerAltTargetSync]]") | 1 |
+| `code_801A7EE8` | `0x000CD2E8` | `0x801A7EE8` | 76 bytes | `runtime_overlap_000C7350` | 1: [loadEventTimerSyncLabel](../progress/src/loadEventTimerSyncLabel.c "[[loadEventTimerSyncLabel]]") | 1 |
+| `code_801A7F34` | `0x000CD334` | `0x801A7F34` | 76 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerTargetSync](../progress/src/setupEventTimerTargetSync.c "[[setupEventTimerTargetSync]]") | 1 |
+| `code_801A7F80` | `0x000CD380` | `0x801A7F80` | 76 bytes | `runtime_overlap_000C7350` | 1: [primeEventTimerTarget](../progress/src/primeEventTimerTarget.c "[[primeEventTimerTarget]]") | 1 |
+| `code_801A7FCC` | `0x000CD3CC` | `0x801A7FCC` | 112 bytes | `runtime_overlap_000C7350` | 1: [attachEventTimerToTarget](../progress/src/attachEventTimerToTarget.c "[[attachEventTimerToTarget]]") | 1 |
+| `code_801A803C` | `0x000CD43C` | `0x801A803C` | 84 bytes | `runtime_overlap_000C7350` | 1: [prepareEventTimerTargetLabel](../progress/src/prepareEventTimerTargetLabel.c "[[prepareEventTimerTargetLabel]]") | 1 |
+| `code_801A8090` | `0x000CD490` | `0x801A8090` | 84 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerPrimeLabel](../progress/src/setupEventTimerPrimeLabel.c "[[setupEventTimerPrimeLabel]]") | 1 |
 | `code_801A80E4` | `0x000CD4E4` | `0x801A80E4` | 188 bytes | `runtime_overlap_000C7350` | 1: [queueEventTimerSetupPhase](../progress/src/queueEventTimerSetupPhase.c "[[queueEventTimerSetupPhase]]") | 1 |
 | `code_801A81A0` | `0x000CD5A0` | `0x801A81A0` | 200 bytes | `runtime_overlap_000C7350` | 1: [eventTimerInitCamera](../progress/src/eventTimerInitCamera.c "[[eventTimerInitCamera]]") | 1 |
 | `code_801A8268` | `0x000CD668` | `0x801A8268` | 156 bytes | `runtime_overlap_000C7350` | 1: [eventTimerUpdateCamera](../progress/src/eventTimerUpdateCamera.c "[[eventTimerUpdateCamera]]") | 1 |
-| `code_801A8304` | `0x000CD704` | `0x801A8304` | 164 bytes | `runtime_overlap_000C7350` | 1: `func_801A8304` | 1 |
-| `code_801A83A8` | `0x000CD7A8` | `0x801A83A8` | 164 bytes | `runtime_overlap_000C7350` | 1: `func_801A83A8` | 1 |
-| `code_801A844C` | `0x000CD84C` | `0x801A844C` | 180 bytes | `runtime_overlap_000C7350` | 1: `func_801A844C` | 1 |
-| `code_801A8500` | `0x000CD900` | `0x801A8500` | 132 bytes | `runtime_overlap_000C7350` | 1: `func_801A8500` | 1 |
-| `code_801A8584` | `0x000CD984` | `0x801A8584` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801A8584` | 1 |
-| `code_801A85E0` | `0x000CD9E0` | `0x801A85E0` | 188 bytes | `runtime_overlap_000C7350` | 1: `func_801A85E0` | 1 |
-| `code_801A869C` | `0x000CDA9C` | `0x801A869C` | 60 bytes | `runtime_overlap_000C7350` | 1: `func_801A869C` | 1 |
-| `code_801A86D8` | `0x000CDAD8` | `0x801A86D8` | 60 bytes | `runtime_overlap_000C7350` | 1: `func_801A86D8` | 1 |
-| `code_801A8714` | `0x000CDB14` | `0x801A8714` | 108 bytes | `runtime_overlap_000C7350` | 1: `func_801A8714` | 1 |
-| `code_801A8780` | `0x000CDB80` | `0x801A8780` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A8780` | 1 |
-| `code_801A87D4` | `0x000CDBD4` | `0x801A87D4` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A87D4` | 1 |
+| `code_801A8304` | `0x000CD704` | `0x801A8304` | 164 bytes | `runtime_overlap_000C7350` | 1: [eventTimerBeginHighlight](../progress/src/eventTimerBeginHighlight.c "[[eventTimerBeginHighlight]]") | 1 |
+| `code_801A83A8` | `0x000CD7A8` | `0x801A83A8` | 164 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerHighlight](../progress/src/beginEventTimerHighlight.c "[[beginEventTimerHighlight]]") | 1 |
+| `code_801A844C` | `0x000CD84C` | `0x801A844C` | 180 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerHighlight](../progress/src/updateEventTimerHighlight.c "[[updateEventTimerHighlight]]") | 1 |
+| `code_801A8500` | `0x000CD900` | `0x801A8500` | 132 bytes | `runtime_overlap_000C7350` | 1: [registerEventTimerCallbacks](../progress/src/registerEventTimerCallbacks.c "[[registerEventTimerCallbacks]]") | 1 |
+| `code_801A8584` | `0x000CD984` | `0x801A8584` | 92 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerCursor](../progress/src/startEventTimerCursor.c "[[startEventTimerCursor]]") | 1 |
+| `code_801A85E0` | `0x000CD9E0` | `0x801A85E0` | 188 bytes | `runtime_overlap_000C7350` | 1: [eventTimerUpdateCursor](../progress/src/eventTimerUpdateCursor.c "[[eventTimerUpdateCursor]]") | 1 |
+| `code_801A869C` | `0x000CDA9C` | `0x801A869C` | 60 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerLabelCursor](../progress/src/startEventTimerLabelCursor.c "[[startEventTimerLabelCursor]]") | 1 |
+| `code_801A86D8` | `0x000CDAD8` | `0x801A86D8` | 60 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerCursorLabel](../progress/src/setupEventTimerCursorLabel.c "[[setupEventTimerCursorLabel]]") | 1 |
+| `code_801A8714` | `0x000CDB14` | `0x801A8714` | 108 bytes | `runtime_overlap_000C7350` | 1: [stepEventTimerCountdownLabel](../progress/src/stepEventTimerCountdownLabel.c "[[stepEventTimerCountdownLabel]]") | 1 |
+| `code_801A8780` | `0x000CDB80` | `0x801A8780` | 84 bytes | `runtime_overlap_000C7350` | 1: [loadEventTimerTargetLabel](../progress/src/loadEventTimerTargetLabel.c "[[loadEventTimerTargetLabel]]") | 1 |
+| `code_801A87D4` | `0x000CDBD4` | `0x801A87D4` | 84 bytes | `runtime_overlap_000C7350` | 1: [loadEventTimerDefaultLabel](../progress/src/loadEventTimerDefaultLabel.c "[[loadEventTimerDefaultLabel]]") | 1 |
 | `code_801A8828` | `0x000CDC28` | `0x801A8828` | 304 bytes | `runtime_overlap_000C7350` | 1: [registerEventSlotTasks](../progress/src/registerEventSlotTasks.c "[[registerEventSlotTasks]]") | 1 |
-| `code_801A8958` | `0x000CDD58` | `0x801A8958` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801A8958` | 1 |
-| `code_801A89B4` | `0x000CDDB4` | `0x801A89B4` | 136 bytes | `runtime_overlap_000C7350` | 1: `func_801A89B4` | 1 |
-| `code_801A8A3C` | `0x000CDE3C` | `0x801A8A3C` | 128 bytes | `runtime_overlap_000C7350` | 1: `func_801A8A3C` | 1 |
-| `code_801A8ABC` | `0x000CDEBC` | `0x801A8ABC` | 128 bytes | `runtime_overlap_000C7350` | 1: `func_801A8ABC` | 1 |
-| `code_801A8B3C` | `0x000CDF3C` | `0x801A8B3C` | 128 bytes | `runtime_overlap_000C7350` | 1: `func_801A8B3C` | 1 |
-| `code_801A8BBC` | `0x000CDFBC` | `0x801A8BBC` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801A8BBC` | 1 |
-| `code_801A8C30` | `0x000CE030` | `0x801A8C30` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801A8C30` | 1 |
-| `code_801A8CA4` | `0x000CE0A4` | `0x801A8CA4` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801A8CA4` | 1 |
+| `code_801A8958` | `0x000CDD58` | `0x801A8958` | 92 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerTargetSync](../progress/src/beginEventTimerTargetSync.c "[[beginEventTimerTargetSync]]") | 1 |
+| `code_801A89B4` | `0x000CDDB4` | `0x801A89B4` | 136 bytes | `runtime_overlap_000C7350` | 1: [syncEventTimerTargetOffset](../progress/src/syncEventTimerTargetOffset.c "[[syncEventTimerTargetOffset]]") | 1 |
+| `code_801A8A3C` | `0x000CDE3C` | `0x801A8A3C` | 128 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerTargetOffset](../progress/src/enterEventTimerTargetOffset.c "[[enterEventTimerTargetOffset]]") | 1 |
+| `code_801A8ABC` | `0x000CDEBC` | `0x801A8ABC` | 128 bytes | `runtime_overlap_000C7350` | 1: [eventTimerEnterTargetSync](../progress/src/eventTimerEnterTargetSync.c "[[eventTimerEnterTargetSync]]") | 1 |
+| `code_801A8B3C` | `0x000CDF3C` | `0x801A8B3C` | 128 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerLabelWait](../progress/src/setupEventTimerLabelWait.c "[[setupEventTimerLabelWait]]") | 1 |
+| `code_801A8BBC` | `0x000CDFBC` | `0x801A8BBC` | 116 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerSyncLabel](../progress/src/setupEventTimerSyncLabel.c "[[setupEventTimerSyncLabel]]") | 1 |
+| `code_801A8C30` | `0x000CE030` | `0x801A8C30` | 116 bytes | `runtime_overlap_000C7350` | 1: [copyEventTimerTargetState](../progress/src/copyEventTimerTargetState.c "[[copyEventTimerTargetState]]") | 1 |
+| `code_801A8CA4` | `0x000CE0A4` | `0x801A8CA4` | 92 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerSelectionSync](../progress/src/startEventTimerSelectionSync.c "[[startEventTimerSelectionSync]]") | 1 |
 | `code_801A8D00` | `0x000CE100` | `0x801A8D00` | 212 bytes | `runtime_overlap_000C7350` | 1: [applyEventTimerSelection](../progress/src/applyEventTimerSelection.c "[[applyEventTimerSelection]]") | 1 |
-| `code_801A8DE4` | `0x000CE1E4` | `0x801A8DE4` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A8DE4` | 1 |
-| `code_801A8E30` | `0x000CE230` | `0x801A8E30` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A8E30` | 1 |
-| `code_801A8E7C` | `0x000CE27C` | `0x801A8E7C` | 120 bytes | `runtime_overlap_000C7350` | 1: `func_801A8E7C` | 1 |
-| `code_801A8EF4` | `0x000CE2F4` | `0x801A8EF4` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A8EF4` | 1 |
-| `code_801A8F48` | `0x000CE348` | `0x801A8F48` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A8F48` | 1 |
-| `code_801A8F9C` | `0x000CE39C` | `0x801A8F9C` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801A8F9C` | 1 |
+| `code_801A8DE4` | `0x000CE1E4` | `0x801A8DE4` | 76 bytes | `runtime_overlap_000C7350` | 1: [prepareEventTimerSelectionSync](../progress/src/prepareEventTimerSelectionSync.c "[[prepareEventTimerSelectionSync]]") | 1 |
+| `code_801A8E30` | `0x000CE230` | `0x801A8E30` | 76 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerTargetOffset](../progress/src/initEventTimerTargetOffset.c "[[initEventTimerTargetOffset]]") | 1 |
+| `code_801A8E7C` | `0x000CE27C` | `0x801A8E7C` | 120 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerTargetOffset](../progress/src/updateEventTimerTargetOffset.c "[[updateEventTimerTargetOffset]]") | 1 |
+| `code_801A8EF4` | `0x000CE2F4` | `0x801A8EF4` | 84 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerTargetLabel](../progress/src/enterEventTimerTargetLabel.c "[[enterEventTimerTargetLabel]]") | 1 |
+| `code_801A8F48` | `0x000CE348` | `0x801A8F48` | 84 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerLabelAndSync](../progress/src/setupEventTimerLabelAndSync.c "[[setupEventTimerLabelAndSync]]") | 1 |
+| `code_801A8F9C` | `0x000CE39C` | `0x801A8F9C` | 76 bytes | `runtime_overlap_000C7350` | 1: [loadEventTimerTileTarget](../progress/src/loadEventTimerTileTarget.c "[[loadEventTimerTileTarget]]") | 1 |
 | `code_801A8FE8` | `0x000CE3E8` | `0x801A8FE8` | 284 bytes | `runtime_overlap_000C7350` | 1: [selectEventTimerTile](../progress/src/selectEventTimerTile.c "[[selectEventTimerTile]]") | 1 |
-| `code_801A9104` | `0x000CE504` | `0x801A9104` | 80 bytes | `runtime_overlap_000C7350` | 1: `func_801A9104` | 1 |
-| `code_801A9154` | `0x000CE554` | `0x801A9154` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A9154` | 1 |
-| `code_801A91A8` | `0x000CE5A8` | `0x801A91A8` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A91A8` | 1 |
-| `code_801A91FC` | `0x000CE5FC` | `0x801A91FC` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A91FC` | 1 |
-| `code_801A9250` | `0x000CE650` | `0x801A9250` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A9250` | 1 |
-| `code_801A92A4` | `0x000CE6A4` | `0x801A92A4` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A92A4` | 1 |
-| `code_801A92F8` | `0x000CE6F8` | `0x801A92F8` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A92F8` | 1 |
-| `code_801A934C` | `0x000CE74C` | `0x801A934C` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801A934C` | 1 |
-| `code_801A93A0` | `0x000CE7A0` | `0x801A93A0` | 188 bytes | `runtime_overlap_000C7350` | 1: `func_801A93A0` | 1 |
-| `code_801A945C` | `0x000CE85C` | `0x801A945C` | 136 bytes | `runtime_overlap_000C7350` | 1: `func_801A945C` | 1 |
-| `code_801A94E4` | `0x000CE8E4` | `0x801A94E4` | 140 bytes | `runtime_overlap_000C7350` | 1: `func_801A94E4` | 1 |
-| `code_801A9570` | `0x000CE970` | `0x801A9570` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801A9570` | 1 |
-| `code_801A959C` | `0x000CE99C` | `0x801A959C` | 1,168 bytes | `runtime_overlap_000C7350` | 1: `func_801A959C` | 0 |
-| `code_801A9A2C` | `0x000CEE2C` | `0x801A9A2C` | 88 bytes | `runtime_overlap_000C7350` | 1: `func_801A9A2C` | 1 |
-| `code_801A9A84` | `0x000CEE84` | `0x801A9A84` | 168 bytes | `runtime_overlap_000C7350` | 1: `func_801A9A84` | 1 |
+| `code_801A9104` | `0x000CE504` | `0x801A9104` | 80 bytes | `runtime_overlap_000C7350` | 1: [loadEventTimerTileLabelLower](../progress/src/loadEventTimerTileLabelLower.c "[[loadEventTimerTileLabelLower]]") | 1 |
+| `code_801A9154` | `0x000CE554` | `0x801A9154` | 84 bytes | `runtime_overlap_000C7350` | 1: [showEventTimerLabelTile](../progress/src/showEventTimerLabelTile.c "[[showEventTimerLabelTile]]") | 1 |
+| `code_801A91A8` | `0x000CE5A8` | `0x801A91A8` | 84 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerTileLabel](../progress/src/enterEventTimerTileLabel.c "[[enterEventTimerTileLabel]]") | 1 |
+| `code_801A91FC` | `0x000CE5FC` | `0x801A91FC` | 84 bytes | `runtime_overlap_000C7350` | 1: [loadEventTimerTileLabel](../progress/src/loadEventTimerTileLabel.c "[[loadEventTimerTileLabel]]") | 1 |
+| `code_801A9250` | `0x000CE650` | `0x801A9250` | 84 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerTileLabel](../progress/src/setupEventTimerTileLabel.c "[[setupEventTimerTileLabel]]") | 1 |
+| `code_801A92A4` | `0x000CE6A4` | `0x801A92A4` | 84 bytes | `runtime_overlap_000C7350` | 1: [prepareEventTimerTileSelect](../progress/src/prepareEventTimerTileSelect.c "[[prepareEventTimerTileSelect]]") | 1 |
+| `code_801A92F8` | `0x000CE6F8` | `0x801A92F8` | 84 bytes | `runtime_overlap_000C7350` | 1: [showEventTimerLabelTop](../progress/src/showEventTimerLabelTop.c "[[showEventTimerLabelTop]]") | 1 |
+| `code_801A934C` | `0x000CE74C` | `0x801A934C` | 84 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerLabelTile](../progress/src/setupEventTimerLabelTile.c "[[setupEventTimerLabelTile]]") | 1 |
+| `code_801A93A0` | `0x000CE7A0` | `0x801A93A0` | 188 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerSetupState](../progress/src/initEventTimerSetupState.c "[[initEventTimerSetupState]]") | 1 |
+| `code_801A945C` | `0x000CE85C` | `0x801A945C` | 136 bytes | `runtime_overlap_000C7350` | 1: [eventTimerLoadCameraConfig](../progress/src/eventTimerLoadCameraConfig.c "[[eventTimerLoadCameraConfig]]") | 1 |
+| `code_801A94E4` | `0x000CE8E4` | `0x801A94E4` | 140 bytes | `runtime_overlap_000C7350` | 1: [eventTimerCameraStep](../progress/src/eventTimerCameraStep.c "[[eventTimerCameraStep]]") | 1 |
+| `code_801A9570` | `0x000CE970` | `0x801A9570` | 44 bytes | `runtime_overlap_000C7350` | 1: [eventTimerAddTargetMenu](../progress/src/eventTimerAddTargetMenu.c "[[eventTimerAddTargetMenu]]") | 1 |
+| `code_801A959C` | `0x000CE99C` | `0x801A959C` | 1,168 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerTargetMenu](../progress/src/drawEventTimerTargetMenu.c "[[drawEventTimerTargetMenu]]") | 1 |
+| `code_801A9A2C` | `0x000CEE2C` | `0x801A9A2C` | 88 bytes | `runtime_overlap_000C7350` | 1: [queueEventTimerPromptSetup](../progress/src/queueEventTimerPromptSetup.c "[[queueEventTimerPromptSetup]]") | 1 |
+| `code_801A9A84` | `0x000CEE84` | `0x801A9A84` | 168 bytes | `runtime_overlap_000C7350` | 1: [tickEventCameraOffsets](../progress/src/tickEventCameraOffsets.c "[[tickEventCameraOffsets]]") | 1 |
 | `code_801A9B2C` | `0x000CEF2C` | `0x801A9B2C` | 196 bytes | `runtime_overlap_000C7350` | 1: [eventTimerInitPrompt](../progress/src/eventTimerInitPrompt.c "[[eventTimerInitPrompt]]") | 1 |
 | `code_801A9BF0` | `0x000CEFF0` | `0x801A9BF0` | 208 bytes | `runtime_overlap_000C7350` | 1: [eventTimerBeginConfirmMenu](../progress/src/eventTimerBeginConfirmMenu.c "[[eventTimerBeginConfirmMenu]]") | 1 |
 | `code_801A9CC0` | `0x000CF0C0` | `0x801A9CC0` | 248 bytes | `runtime_overlap_000C7350` | 1: [updateEventConfirmMenu](../progress/src/updateEventConfirmMenu.c "[[updateEventConfirmMenu]]") | 1 |
 | `code_801A9DB8` | `0x000CF1B8` | `0x801A9DB8` | 192 bytes | `runtime_overlap_000C7350` | 1: [eventConfirmMenuTick](../progress/src/eventConfirmMenuTick.c "[[eventConfirmMenuTick]]") | 1 |
-| `code_801A9E78` | `0x000CF278` | `0x801A9E78` | 120 bytes | `runtime_overlap_000C7350` | 1: `func_801A9E78` | 1 |
-| `code_801A9EF0` | `0x000CF2F0` | `0x801A9EF0` | 180 bytes | `runtime_overlap_000C7350` | 1: `func_801A9EF0` | 1 |
+| `code_801A9E78` | `0x000CF278` | `0x801A9E78` | 120 bytes | `runtime_overlap_000C7350` | 1: [eventMenuCancelTick](../progress/src/eventMenuCancelTick.c "[[eventMenuCancelTick]]") | 1 |
+| `code_801A9EF0` | `0x000CF2F0` | `0x801A9EF0` | 180 bytes | `runtime_overlap_000C7350` | 1: [eventTimerCameraTick](../progress/src/eventTimerCameraTick.c "[[eventTimerCameraTick]]") | 1 |
 | `code_801A9FA4` | `0x000CF3A4` | `0x801A9FA4` | 192 bytes | `runtime_overlap_000C7350` | 1: [beginEventSpriteMenuInit](../progress/src/beginEventSpriteMenuInit.c "[[beginEventSpriteMenuInit]]") | 1 |
 | `code_801AA064` | `0x000CF464` | `0x801AA064` | 208 bytes | `runtime_overlap_000C7350` | 1: [initEventSpriteMenu](../progress/src/initEventSpriteMenu.c "[[initEventSpriteMenu]]") | 1 |
 | `code_801AA134` | `0x000CF534` | `0x801AA134` | 248 bytes | `runtime_overlap_000C7350` | 1: [eventSpriteMenuTick](../progress/src/eventSpriteMenuTick.c "[[eventSpriteMenuTick]]") | 1 |
 | `code_801AA22C` | `0x000CF62C` | `0x801AA22C` | 192 bytes | `runtime_overlap_000C7350` | 1: [eventMenuHandleInput](../progress/src/eventMenuHandleInput.c "[[eventMenuHandleInput]]") | 1 |
-| `code_801AA2EC` | `0x000CF6EC` | `0x801AA2EC` | 120 bytes | `runtime_overlap_000C7350` | 1: `func_801AA2EC` | 1 |
-| `code_801AA364` | `0x000CF764` | `0x801AA364` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801AA364` | 1 |
-| `code_801AA3D8` | `0x000CF7D8` | `0x801AA3D8` | 160 bytes | `runtime_overlap_000C7350` | 1: `func_801AA3D8` | 1 |
+| `code_801AA2EC` | `0x000CF6EC` | `0x801AA2EC` | 120 bytes | `runtime_overlap_000C7350` | 1: [cancelEventMenuConfirm](../progress/src/cancelEventMenuConfirm.c "[[cancelEventMenuConfirm]]") | 1 |
+| `code_801AA364` | `0x000CF764` | `0x801AA364` | 116 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerPlaceMode](../progress/src/enterEventTimerPlaceMode.c "[[enterEventTimerPlaceMode]]") | 1 |
+| `code_801AA3D8` | `0x000CF7D8` | `0x801AA3D8` | 160 bytes | `runtime_overlap_000C7350` | 1: [placeEventTimerOnTarget](../progress/src/placeEventTimerOnTarget.c "[[placeEventTimerOnTarget]]") | 1 |
 | `code_801AA478` | `0x000CF878` | `0x801AA478` | 228 bytes | `runtime_overlap_000C7350` | 1: [eventTimerBeginSlide](../progress/src/eventTimerBeginSlide.c "[[eventTimerBeginSlide]]") | 1 |
 | `code_801AA55C` | `0x000CF95C` | `0x801AA55C` | 204 bytes | `runtime_overlap_000C7350` | 1: [eventTimerSlideTick](../progress/src/eventTimerSlideTick.c "[[eventTimerSlideTick]]") | 1 |
 | `code_801AA628` | `0x000CFA28` | `0x801AA628` | 228 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerTargetSync](../progress/src/initEventTimerTargetSync.c "[[initEventTimerTargetSync]]") | 1 |
@@ -220,38 +219,38 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801AA8A4` | `0x000CFCA4` | `0x801AA8A4` | 112 bytes | `runtime_overlap_000C7350` | 1: [eventTimerConfirmStep5](../progress/src/eventTimerConfirmStep5.c "[[eventTimerConfirmStep5]]") | 1 |
 | `code_801AA924` | `0x000CFD24` | `0x801AA924` | 336 bytes | `runtime_overlap_000C7350` | 1: [startEventSpritePhase2](../progress/src/startEventSpritePhase2.c "[[startEventSpritePhase2]]") | 1 |
 | `code_801AAA74` | `0x000CFE74` | `0x801AAA74` | 336 bytes | `runtime_overlap_000C7350` | 1: [startEventSpritePhase](../progress/src/startEventSpritePhase.c "[[startEventSpritePhase]]") | 1 |
-| `code_801AABC4` | `0x000CFFC4` | `0x801AABC4` | 208 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerVisibility](../progress/src/updateEventTimerVisibility.c "[[updateEventTimerVisibility]]") | 0 |
-| `code_801AAC94` | `0x000D0094` | `0x801AAC94` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801AAC94` | 1 |
-| `code_801AACC0` | `0x000D00C0` | `0x801AACC0` | 1,720 bytes | `runtime_overlap_000C7350` | 1: `func_801AACC0` | 0 |
-| `code_801AB378` | `0x000D0778` | `0x801AB378` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801AB378` | 1 |
-| `code_801AB3A4` | `0x000D07A4` | `0x801AB3A4` | 892 bytes | `runtime_overlap_000C7350` | 1: `func_801AB3A4` | 0 |
+| `code_801AABC4` | `0x000CFFC4` | `0x801AABC4` | 208 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerVisibility](../progress/src/updateEventTimerVisibility.c "[[updateEventTimerVisibility]]") | 1 |
+| `code_801AAC94` | `0x000D0094` | `0x801AAC94` | 44 bytes | `runtime_overlap_000C7350` | 1: [queueEventTimerSlideEntry](../progress/src/queueEventTimerSlideEntry.c "[[queueEventTimerSlideEntry]]") | 1 |
+| `code_801AACC0` | `0x000D00C0` | `0x801AACC0` | 1,720 bytes | `runtime_overlap_000C7350` | 1: [drawEventOptionsMenu](../progress/src/drawEventOptionsMenu.c "[[drawEventOptionsMenu]]") | 1 |
+| `code_801AB378` | `0x000D0778` | `0x801AB378` | 44 bytes | `runtime_overlap_000C7350` | 1: [eventTimerAddSettingsMenu](../progress/src/eventTimerAddSettingsMenu.c "[[eventTimerAddSettingsMenu]]") | 1 |
+| `code_801AB3A4` | `0x000D07A4` | `0x801AB3A4` | 892 bytes | `runtime_overlap_000C7350` | 1: [queueEventTimerSettingsMenu](../progress/src/queueEventTimerSettingsMenu.c "[[queueEventTimerSettingsMenu]]") | 1 |
 | `code_801AB720` | `0x000D0B20` | `0x801AB720` | 396 bytes | `runtime_overlap_000C7350` | 1: [drawEventLabels](../progress/src/drawEventLabels.c "[[drawEventLabels]]") | 1 |
-| `code_801AB8AC` | `0x000D0CAC` | `0x801AB8AC` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801AB8AC` | 1 |
+| `code_801AB8AC` | `0x000D0CAC` | `0x801AB8AC` | 84 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerMenu](../progress/src/enterEventTimerMenu.c "[[enterEventTimerMenu]]") | 1 |
 | `code_801AB900` | `0x000D0D00` | `0x801AB900` | 344 bytes | `runtime_overlap_000C7350` | 1: [eventTimerPollMenu](../progress/src/eventTimerPollMenu.c "[[eventTimerPollMenu]]") | 1 |
-| `code_801ABA58` | `0x000D0E58` | `0x801ABA58` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801ABA58` | 1 |
+| `code_801ABA58` | `0x000D0E58` | `0x801ABA58` | 64 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerTargetLabels](../progress/src/drawEventTimerTargetLabels.c "[[drawEventTimerTargetLabels]]") | 1 |
 | `code_801ABA98` | `0x000D0E98` | `0x801ABA98` | 468 bytes | `runtime_overlap_000C7350` | 1: [updateEventMenu](../progress/src/updateEventMenu.c "[[updateEventMenu]]") | 1 |
 | `code_801ABC6C` | `0x000D106C` | `0x801ABC6C` | 252 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerChoice](../progress/src/drawEventTimerChoice.c "[[drawEventTimerChoice]]") | 1 |
-| `code_801ABD68` | `0x000D1168` | `0x801ABD68` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801ABD68` | 1 |
-| `code_801ABD9C` | `0x000D119C` | `0x801ABD9C` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801ABD9C` | 1 |
-| `code_801ABDF0` | `0x000D11F0` | `0x801ABDF0` | 1,472 bytes | `runtime_overlap_000C7350` | 1: `func_801ABDF0` | 0 |
+| `code_801ABD68` | `0x000D1168` | `0x801ABD68` | 52 bytes | `runtime_overlap_000C7350` | 1: [stopEventTimerAudio](../progress/src/stopEventTimerAudio.c "[[stopEventTimerAudio]]") | 1 |
+| `code_801ABD9C` | `0x000D119C` | `0x801ABD9C` | 84 bytes | `runtime_overlap_000C7350` | 1: [finishEventTimerAudio](../progress/src/finishEventTimerAudio.c "[[finishEventTimerAudio]]") | 1 |
+| `code_801ABDF0` | `0x000D11F0` | `0x801ABDF0` | 1,472 bytes | `runtime_overlap_000C7350` | 1: [updateEventMenuScreen](../progress/src/updateEventMenuScreen.c "[[updateEventMenuScreen]]") | 1 |
 | `code_801AC3B0` | `0x000D17B0` | `0x801AC3B0` | 796 bytes | `runtime_overlap_000C7350` | 1: [updateSettingsScreen](../progress/src/updateSettingsScreen.c "[[updateSettingsScreen]]") | 1 |
-| `code_801AC6CC` | `0x000D1ACC` | `0x801AC6CC` | 152 bytes | `runtime_overlap_000C7350` | 1: `func_801AC6CC` | 1 |
-| `code_801AC764` | `0x000D1B64` | `0x801AC764` | 108 bytes | `runtime_overlap_000C7350` | 1: `func_801AC764` | 1 |
+| `code_801AC6CC` | `0x000D1ACC` | `0x801AC6CC` | 152 bytes | `runtime_overlap_000C7350` | 1: [updateEventIntroScreen](../progress/src/updateEventIntroScreen.c "[[updateEventIntroScreen]]") | 1 |
+| `code_801AC764` | `0x000D1B64` | `0x801AC764` | 108 bytes | `runtime_overlap_000C7350` | 1: [refreshEventTimerTarget](../progress/src/refreshEventTimerTarget.c "[[refreshEventTimerTarget]]") | 1 |
 | `code_801AC7D8` | `0x000D1BD8` | `0x801AC7D8` | 308 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerSlide](../progress/src/beginEventTimerSlide.c "[[beginEventTimerSlide]]") | 1 |
 | `code_801AC90C` | `0x000D1D0C` | `0x801AC90C` | 304 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerSlideVariant](../progress/src/beginEventTimerSlideVariant.c "[[beginEventTimerSlideVariant]]") | 1 |
 | `code_801ACA3C` | `0x000D1E3C` | `0x801ACA3C` | 208 bytes | `runtime_overlap_000C7350` | 1: [runEventTimerCountdown](../progress/src/runEventTimerCountdown.c "[[runEventTimerCountdown]]") | 1 |
-| `code_801ACB0C` | `0x000D1F0C` | `0x801ACB0C` | 180 bytes | `runtime_overlap_000C7350` | 1: `func_801ACB0C` | 1 |
-| `code_801ACBC0` | `0x000D1FC0` | `0x801ACBC0` | 176 bytes | `runtime_overlap_000C7350` | 1: `func_801ACBC0` | 1 |
+| `code_801ACB0C` | `0x000D1F0C` | `0x801ACB0C` | 180 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerSlideByDirection](../progress/src/startEventTimerSlideByDirection.c "[[startEventTimerSlideByDirection]]") | 1 |
+| `code_801ACBC0` | `0x000D1FC0` | `0x801ACBC0` | 176 bytes | `runtime_overlap_000C7350` | 1: [tickEventTimerDrawStep](../progress/src/tickEventTimerDrawStep.c "[[tickEventTimerDrawStep]]") | 1 |
 | `code_801ACC70` | `0x000D2070` | `0x801ACC70` | 304 bytes | `runtime_overlap_000C7350` | 1: [eventTimerStartEntrySlide](../progress/src/eventTimerStartEntrySlide.c "[[eventTimerStartEntrySlide]]") | 1 |
 | `code_801ACDA0` | `0x000D21A0` | `0x801ACDA0` | 208 bytes | `runtime_overlap_000C7350` | 1: [stepEventTimerCountdown](../progress/src/stepEventTimerCountdown.c "[[stepEventTimerCountdown]]") | 1 |
-| `code_801ACE70` | `0x000D2270` | `0x801ACE70` | 172 bytes | `runtime_overlap_000C7350` | 1: `func_801ACE70` | 1 |
-| `code_801ACF1C` | `0x000D231C` | `0x801ACF1C` | 176 bytes | `runtime_overlap_000C7350` | 1: `func_801ACF1C` | 1 |
-| `code_801ACFCC` | `0x000D23CC` | `0x801ACFCC` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801ACFCC` | 1 |
-| `code_801AD018` | `0x000D2418` | `0x801AD018` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801AD018` | 1 |
-| `code_801AD07C` | `0x000D247C` | `0x801AD07C` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801AD07C` | 1 |
-| `code_801AD0D8` | `0x000D24D8` | `0x801AD0D8` | 60 bytes | `runtime_overlap_000C7350` | 1: `func_801AD0D8` | 1 |
-| `code_801AD114` | `0x000D2514` | `0x801AD114` | 80 bytes | `runtime_overlap_000C7350` | 1: `func_801AD114` | 1 |
-| `code_801AD164` | `0x000D2564` | `0x801AD164` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801AD164` | 1 |
+| `code_801ACE70` | `0x000D2270` | `0x801ACE70` | 172 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerCountdownSlide](../progress/src/startEventTimerCountdownSlide.c "[[startEventTimerCountdownSlide]]") | 1 |
+| `code_801ACF1C` | `0x000D231C` | `0x801ACF1C` | 176 bytes | `runtime_overlap_000C7350` | 1: [eventTimerCountdownFrame](../progress/src/eventTimerCountdownFrame.c "[[eventTimerCountdownFrame]]") | 1 |
+| `code_801ACFCC` | `0x000D23CC` | `0x801ACFCC` | 76 bytes | `runtime_overlap_000C7350` | 1: [loadEventTimerTarget](../progress/src/loadEventTimerTarget.c "[[loadEventTimerTarget]]") | 1 |
+| `code_801AD018` | `0x000D2418` | `0x801AD018` | 92 bytes | `runtime_overlap_000C7350` | 1: [setEventTimerTargetOffset](../progress/src/setEventTimerTargetOffset.c "[[setEventTimerTargetOffset]]") | 1 |
+| `code_801AD07C` | `0x000D247C` | `0x801AD07C` | 92 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerLabelPlain](../progress/src/setupEventTimerLabelPlain.c "[[setupEventTimerLabelPlain]]") | 1 |
+| `code_801AD0D8` | `0x000D24D8` | `0x801AD0D8` | 60 bytes | `runtime_overlap_000C7350` | 1: [syncEventMenuSelection](../progress/src/syncEventMenuSelection.c "[[syncEventMenuSelection]]") | 1 |
+| `code_801AD114` | `0x000D2514` | `0x801AD114` | 80 bytes | `runtime_overlap_000C7350` | 1: [refreshEventTimerTargetFlag](../progress/src/refreshEventTimerTargetFlag.c "[[refreshEventTimerTargetFlag]]") | 1 |
+| `code_801AD164` | `0x000D2564` | `0x801AD164` | 92 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerLabelSetup](../progress/src/beginEventTimerLabelSetup.c "[[beginEventTimerLabelSetup]]") | 1 |
 | `code_801AD1C0` | `0x000D25C0` | `0x801AD1C0` | 440 bytes | `runtime_overlap_000C7350` | 1: [eventTimerSetupPhase](../progress/src/eventTimerSetupPhase.c "[[eventTimerSetupPhase]]") | 1 |
 | `code_801AD378` | `0x000D2778` | `0x801AD378` | 212 bytes | `runtime_overlap_000C7350` | 1: [syncEventTimerFromTarget](../progress/src/syncEventTimerFromTarget.c "[[syncEventTimerFromTarget]]") | 1 |
 | `code_801AD44C` | `0x000D284C` | `0x801AD44C` | 260 bytes | `runtime_overlap_000C7350` | 1: [resetEventTimerToTrackPoint](../progress/src/resetEventTimerToTrackPoint.c "[[resetEventTimerToTrackPoint]]") | 1 |
@@ -263,25 +262,25 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801AD964` | `0x000D2D64` | `0x801AD964` | 204 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerTrackPoint](../progress/src/beginEventTimerTrackPoint.c "[[beginEventTimerTrackPoint]]") | 1 |
 | `code_801ADA30` | `0x000D2E30` | `0x801ADA30` | 220 bytes | `runtime_overlap_000C7350` | 1: [recordEventTimerTrackEntry](../progress/src/recordEventTimerTrackEntry.c "[[recordEventTimerTrackEntry]]") | 1 |
 | `code_801ADB0C` | `0x000D2F0C` | `0x801ADB0C` | 196 bytes | `runtime_overlap_000C7350` | 1: [resetEventTimerForTrackRecord](../progress/src/resetEventTimerForTrackRecord.c "[[resetEventTimerForTrackRecord]]") | 1 |
-| `code_801ADBD0` | `0x000D2FD0` | `0x801ADBD0` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801ADBD0` | 1 |
-| `code_801ADBF8` | `0x000D2FF8` | `0x801ADBF8` | 32 bytes | `runtime_overlap_000C7350` | 1: `func_801ADBF8` | 1 |
-| `code_801ADC18` | `0x000D3018` | `0x801ADC18` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801ADC18` | 1 |
-| `code_801ADC74` | `0x000D3074` | `0x801ADC74` | 100 bytes | `runtime_overlap_000C7350` | 1: `func_801ADC74` | 1 |
+| `code_801ADBD0` | `0x000D2FD0` | `0x801ADBD0` | 40 bytes | `runtime_overlap_000C7350` | 1: [tickEventTimerSpriteDraw](../progress/src/tickEventTimerSpriteDraw.c "[[tickEventTimerSpriteDraw]]") | 1 |
+| `code_801ADBF8` | `0x000D2FF8` | `0x801ADBF8` | 32 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerPlainLabel](../progress/src/startEventTimerPlainLabel.c "[[startEventTimerPlainLabel]]") | 1 |
+| `code_801ADC18` | `0x000D3018` | `0x801ADC18` | 92 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerSpriteDraw](../progress/src/startEventTimerSpriteDraw.c "[[startEventTimerSpriteDraw]]") | 1 |
+| `code_801ADC74` | `0x000D3074` | `0x801ADC74` | 100 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerRankLabel](../progress/src/startEventTimerRankLabel.c "[[startEventTimerRankLabel]]") | 1 |
 | `code_801ADCD8` | `0x000D30D8` | `0x801ADCD8` | 248 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerDisplay](../progress/src/initEventTimerDisplay.c "[[initEventTimerDisplay]]") | 1 |
-| `code_801ADDD0` | `0x000D31D0` | `0x801ADDD0` | 24 bytes | `runtime_overlap_000C7350` | 1: `func_801ADDD0` | 1 |
-| `code_801ADDE8` | `0x000D31E8` | `0x801ADDE8` | 24 bytes | `runtime_overlap_000C7350` | 1: `func_801ADDE8` | 1 |
+| `code_801ADDD0` | `0x000D31D0` | `0x801ADDD0` | 24 bytes | `runtime_overlap_000C7350` | 1: [setEventTimerFreeCallback](../progress/src/setEventTimerFreeCallback.c "[[setEventTimerFreeCallback]]") | 1 |
+| `code_801ADDE8` | `0x000D31E8` | `0x801ADDE8` | 24 bytes | `runtime_overlap_000C7350` | 1: [armEventTimerFreeOnUpdate](../progress/src/armEventTimerFreeOnUpdate.c "[[armEventTimerFreeOnUpdate]]") | 1 |
 | `code_801ADE00` | `0x000D3200` | `0x801ADE00` | 268 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerForType](../progress/src/initEventTimerForType.c "[[initEventTimerForType]]") | 1 |
-| `code_801ADF0C` | `0x000D330C` | `0x801ADF0C` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801ADF0C` | 1 |
-| `code_801ADF68` | `0x000D3368` | `0x801ADF68` | 172 bytes | `runtime_overlap_000C7350` | 1: `func_801ADF68` | 1 |
+| `code_801ADF0C` | `0x000D330C` | `0x801ADF0C` | 92 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerLabelEntry](../progress/src/drawEventTimerLabelEntry.c "[[drawEventTimerLabelEntry]]") | 1 |
+| `code_801ADF68` | `0x000D3368` | `0x801ADF68` | 172 bytes | `runtime_overlap_000C7350` | 1: [setupEventTypeLabelVariant](../progress/src/setupEventTypeLabelVariant.c "[[setupEventTypeLabelVariant]]") | 1 |
 | `code_801AE014` | `0x000D3414` | `0x801AE014` | 220 bytes | `runtime_overlap_000C7350` | 1: [setupEventTypeLabel](../progress/src/setupEventTypeLabel.c "[[setupEventTypeLabel]]") | 1 |
-| `code_801AE0F0` | `0x000D34F0` | `0x801AE0F0` | 124 bytes | `runtime_overlap_000C7350` | 1: `func_801AE0F0` | 1 |
-| `code_801AE16C` | `0x000D356C` | `0x801AE16C` | 180 bytes | `runtime_overlap_000C7350` | 1: `func_801AE16C` | 1 |
-| `code_801AE3A8` | `0x000D37A8` | `0x801AE3A8` | 240 bytes | `runtime_overlap_000C7350` | 3: `func_801AE3A8`, `func_801AE3E0`, `func_801AE460` | 3 |
-| `code_801AE498` | `0x000D3898` | `0x801AE498` | 68 bytes | `runtime_overlap_000C7350` | 1: `func_801AE498` | 1 |
-| `code_801AE4DC` | `0x000D38DC` | `0x801AE4DC` | 68 bytes | `runtime_overlap_000C7350` | 1: `func_801AE4DC` | 1 |
-| `code_801AE520` | `0x000D3920` | `0x801AE520` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801AE520` | 1 |
+| `code_801AE0F0` | `0x000D34F0` | `0x801AE0F0` | 124 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerTargetSprite](../progress/src/setupEventTimerTargetSprite.c "[[setupEventTimerTargetSprite]]") | 1 |
+| `code_801AE16C` | `0x000D356C` | `0x801AE16C` | 180 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerSelectionResult](../progress/src/updateEventTimerSelectionResult.c "[[updateEventTimerSelectionResult]]") | 1 |
+| `code_801AE3A8` | `0x000D37A8` | `0x801AE3A8` | 240 bytes | `runtime_overlap_000C7350` | 3: [armEventTimerPause](../progress/src/armEventTimerPause.c "[[armEventTimerPause]]"), [beginEventTimerPause](../progress/src/beginEventTimerPause.c "[[beginEventTimerPause]]"), [endEventTimerPause](../progress/src/endEventTimerPause.c "[[endEventTimerPause]]") | 3 |
+| `code_801AE498` | `0x000D3898` | `0x801AE498` | 68 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerSlideIn](../progress/src/startEventTimerSlideIn.c "[[startEventTimerSlideIn]]") | 1 |
+| `code_801AE4DC` | `0x000D38DC` | `0x801AE4DC` | 68 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerSlideOut](../progress/src/startEventTimerSlideOut.c "[[startEventTimerSlideOut]]") | 1 |
+| `code_801AE520` | `0x000D3920` | `0x801AE520` | 72 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerShutdown](../progress/src/startEventTimerShutdown.c "[[startEventTimerShutdown]]") | 1 |
 | `code_801AE568` | `0x000D3968` | `0x801AE568` | 236 bytes | `runtime_overlap_000C7350` | 1: [drawEventMenu](../progress/src/drawEventMenu.c "[[drawEventMenu]]") | 1 |
-| `code_801AE654` | `0x000D3A54` | `0x801AE654` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801AE654` | 1 |
+| `code_801AE654` | `0x000D3A54` | `0x801AE654` | 72 bytes | `runtime_overlap_000C7350` | 1: [drawEventMenuUntilFadeIn](../progress/src/drawEventMenuUntilFadeIn.c "[[drawEventMenuUntilFadeIn]]") | 1 |
 | `code_801AE69C` | `0x000D3A9C` | `0x801AE69C` | 644 bytes | `runtime_overlap_000C7350` | 1: [eventTimerInit](../progress/src/eventTimerInit.c "[[eventTimerInit]]") | 1 |
 | `code_801AE920` | `0x000D3D20` | `0x801AE920` | 252 bytes | `runtime_overlap_000C7350` | 1: [eventMenuCursorStep](../progress/src/eventMenuCursorStep.c "[[eventMenuCursorStep]]") | 1 |
 | `code_801AEB0C` | `0x000D3F0C` | `0x801AEB0C` | 244 bytes | `runtime_overlap_000C7350` | 1: [eventMenuInputUpdate](../progress/src/eventMenuInputUpdate.c "[[eventMenuInputUpdate]]") | 1 |
@@ -289,181 +288,179 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801AECC8` | `0x000D40C8` | `0x801AECC8` | 252 bytes | `runtime_overlap_000C7350` | 1: [updateEventActionMenu](../progress/src/updateEventActionMenu.c "[[updateEventActionMenu]]") | 1 |
 | `code_801AEEB4` | `0x000D42B4` | `0x801AEEB4` | 244 bytes | `runtime_overlap_000C7350` | 1: [updateEventPromptMenu](../progress/src/updateEventPromptMenu.c "[[updateEventPromptMenu]]") | 1 |
 | `code_801AEFA8` | `0x000D43A8` | `0x801AEFA8` | 200 bytes | `runtime_overlap_000C7350` | 1: [eventMenuFadeDispatch](../progress/src/eventMenuFadeDispatch.c "[[eventMenuFadeDispatch]]") | 1 |
-| `code_801AF070` | `0x000D4470` | `0x801AF070` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801AF070` | 1 |
-| `code_801AF0B0` | `0x000D44B0` | `0x801AF0B0` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801AF0B0` | 1 |
-| `code_801AF104` | `0x000D4504` | `0x801AF104` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801AF104` | 1 |
-| `code_801AF138` | `0x000D4538` | `0x801AF138` | 108 bytes | `runtime_overlap_000C7350` | 1: `func_801AF138` | 1 |
+| `code_801AF070` | `0x000D4470` | `0x801AF070` | 64 bytes | `runtime_overlap_000C7350` | 1: [armEventTimerRangeStart](../progress/src/armEventTimerRangeStart.c "[[armEventTimerRangeStart]]") | 1 |
+| `code_801AF0B0` | `0x000D44B0` | `0x801AF0B0` | 84 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerWait](../progress/src/startEventTimerWait.c "[[startEventTimerWait]]") | 1 |
+| `code_801AF104` | `0x000D4504` | `0x801AF104` | 52 bytes | `runtime_overlap_000C7350` | 1: [tickEventTimerWait](../progress/src/tickEventTimerWait.c "[[tickEventTimerWait]]") | 1 |
+| `code_801AF138` | `0x000D4538` | `0x801AF138` | 108 bytes | `runtime_overlap_000C7350` | 1: [updateEventMenuTransition](../progress/src/updateEventMenuTransition.c "[[updateEventMenuTransition]]") | 1 |
 | `code_801AF1A4` | `0x000D45A4` | `0x801AF1A4` | 524 bytes | `runtime_overlap_000C7350` | 1: [eventTimerResultUpdate](../progress/src/eventTimerResultUpdate.c "[[eventTimerResultUpdate]]") | 1 |
-| `code_801AF3B0` | `0x000D47B0` | `0x801AF3B0` | 68 bytes | `runtime_overlap_000C7350` | 1: `func_801AF3B0` | 1 |
-| `code_801AF3F4` | `0x000D47F4` | `0x801AF3F4` | 68 bytes | `runtime_overlap_000C7350` | 1: `func_801AF3F4` | 1 |
+| `code_801AF3B0` | `0x000D47B0` | `0x801AF3B0` | 68 bytes | `runtime_overlap_000C7350` | 1: [tickEventMenuFadeToHold](../progress/src/tickEventMenuFadeToHold.c "[[tickEventMenuFadeToHold]]") | 1 |
+| `code_801AF3F4` | `0x000D47F4` | `0x801AF3F4` | 68 bytes | `runtime_overlap_000C7350` | 1: [tickEventMenuFade](../progress/src/tickEventMenuFade.c "[[tickEventMenuFade]]") | 1 |
 | `code_801AF438` | `0x000D4838` | `0x801AF438` | 324 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerHandlers](../progress/src/initEventTimerHandlers.c "[[initEventTimerHandlers]]") | 1 |
-| `code_801AF57C` | `0x000D497C` | `0x801AF57C` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801AF57C` | 1 |
+| `code_801AF57C` | `0x000D497C` | `0x801AF57C` | 64 bytes | `runtime_overlap_000C7350` | 1: [enterEventMenuInputState](../progress/src/enterEventMenuInputState.c "[[enterEventMenuInputState]]") | 1 |
 | `code_801AF5BC` | `0x000D49BC` | `0x801AF5BC` | 200 bytes | `runtime_overlap_000C7350` | 1: [tickEventMenuInput](../progress/src/tickEventMenuInput.c "[[tickEventMenuInput]]") | 1 |
-| `code_801AF768` | `0x000D4B68` | `0x801AF768` | 56 bytes | `runtime_overlap_000C7350` | 1: `func_801AF768` | 1 |
-| `code_801AF7A0` | `0x000D4BA0` | `0x801AF7A0` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801AF7A0` | 1 |
-| `code_801AF7F4` | `0x000D4BF4` | `0x801AF7F4` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801AF7F4` | 1 |
+| `code_801AF768` | `0x000D4B68` | `0x801AF768` | 56 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerEnterIntro](../progress/src/setupEventTimerEnterIntro.c "[[setupEventTimerEnterIntro]]") | 1 |
+| `code_801AF7A0` | `0x000D4BA0` | `0x801AF7A0` | 84 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerIntro](../progress/src/enterEventTimerIntro.c "[[enterEventTimerIntro]]") | 1 |
+| `code_801AF7F4` | `0x000D4BF4` | `0x801AF7F4` | 52 bytes | `runtime_overlap_000C7350` | 1: [finishEventTimerIntroStep](../progress/src/finishEventTimerIntroStep.c "[[finishEventTimerIntroStep]]") | 1 |
 | `code_801AF828` | `0x000D4C28` | `0x801AF828` | 324 bytes | `runtime_overlap_000C7350` | 1: [eventTimerInitHud](../progress/src/eventTimerInitHud.c "[[eventTimerInitHud]]") | 1 |
-| `code_801AF96C` | `0x000D4D6C` | `0x801AF96C` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801AF96C` | 1 |
+| `code_801AF96C` | `0x000D4D6C` | `0x801AF96C` | 64 bytes | `runtime_overlap_000C7350` | 1: [tickEventMenuFadeIn](../progress/src/tickEventMenuFadeIn.c "[[tickEventMenuFadeIn]]") | 1 |
 | `code_801AF9AC` | `0x000D4DAC` | `0x801AF9AC` | 200 bytes | `runtime_overlap_000C7350` | 1: [pollEventMenuConfirm](../progress/src/pollEventMenuConfirm.c "[[pollEventMenuConfirm]]") | 1 |
-| `code_801AFB58` | `0x000D4F58` | `0x801AFB58` | 56 bytes | `runtime_overlap_000C7350` | 1: `func_801AFB58` | 1 |
-| `code_801AFB90` | `0x000D4F90` | `0x801AFB90` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801AFB90` | 1 |
-| `code_801AFBE4` | `0x000D4FE4` | `0x801AFBE4` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801AFBE4` | 1 |
+| `code_801AFB58` | `0x000D4F58` | `0x801AFB58` | 56 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerIntroWait](../progress/src/beginEventTimerIntroWait.c "[[beginEventTimerIntroWait]]") | 1 |
+| `code_801AFB90` | `0x000D4F90` | `0x801AFB90` | 84 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerIntroWait](../progress/src/enterEventTimerIntroWait.c "[[enterEventTimerIntroWait]]") | 1 |
+| `code_801AFBE4` | `0x000D4FE4` | `0x801AFBE4` | 52 bytes | `runtime_overlap_000C7350` | 1: [tickEventTimerIntroWait](../progress/src/tickEventTimerIntroWait.c "[[tickEventTimerIntroWait]]") | 1 |
 | `code_801AFC18` | `0x000D5018` | `0x801AFC18` | 320 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerTasks](../progress/src/initEventTimerTasks.c "[[initEventTimerTasks]]") | 1 |
-| `code_801AFD58` | `0x000D5158` | `0x801AFD58` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801AFD58` | 1 |
+| `code_801AFD58` | `0x000D5158` | `0x801AFD58` | 64 bytes | `runtime_overlap_000C7350` | 1: [tickEventMenuOpening](../progress/src/tickEventMenuOpening.c "[[tickEventMenuOpening]]") | 1 |
 | `code_801AFD98` | `0x000D5198` | `0x801AFD98` | 200 bytes | `runtime_overlap_000C7350` | 1: [updateEventMenuTick](../progress/src/updateEventMenuTick.c "[[updateEventMenuTick]]") | 1 |
-| `code_801AFF44` | `0x000D5344` | `0x801AFF44` | 56 bytes | `runtime_overlap_000C7350` | 1: `func_801AFF44` | 1 |
-| `code_801AFF7C` | `0x000D537C` | `0x801AFF7C` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801AFF7C` | 1 |
-| `code_801AFFD0` | `0x000D53D0` | `0x801AFFD0` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801AFFD0` | 1 |
+| `code_801AFF44` | `0x000D5344` | `0x801AFF44` | 56 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerRangeSetup](../progress/src/initEventTimerRangeSetup.c "[[initEventTimerRangeSetup]]") | 1 |
+| `code_801AFF7C` | `0x000D537C` | `0x801AFF7C` | 84 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerSetupWait](../progress/src/beginEventTimerSetupWait.c "[[beginEventTimerSetupWait]]") | 1 |
+| `code_801AFFD0` | `0x000D53D0` | `0x801AFFD0` | 52 bytes | `runtime_overlap_000C7350` | 1: [waitEventTimerStart](../progress/src/waitEventTimerStart.c "[[waitEventTimerStart]]") | 1 |
 | `code_801B0004` | `0x000D5404` | `0x801B0004` | 340 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerTasks](../progress/src/setupEventTimerTasks.c "[[setupEventTimerTasks]]") | 1 |
-| `code_801B0158` | `0x000D5558` | `0x801B0158` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801B0158` | 1 |
+| `code_801B0158` | `0x000D5558` | `0x801B0158` | 64 bytes | `runtime_overlap_000C7350` | 1: [beginEventMenuChoice](../progress/src/beginEventMenuChoice.c "[[beginEventMenuChoice]]") | 1 |
 | `code_801B0198` | `0x000D5598` | `0x801B0198` | 428 bytes | `runtime_overlap_000C7350` | 2: [eventMenuChoiceTick](../progress/src/eventMenuChoiceTick.c "[[eventMenuChoiceTick]]"), [handleEventMenuChoice](../progress/src/handleEventMenuChoice.c "[[handleEventMenuChoice]]") | 2 |
-| `code_801B0344` | `0x000D5744` | `0x801B0344` | 56 bytes | `runtime_overlap_000C7350` | 1: `func_801B0344` | 1 |
-| `code_801B037C` | `0x000D577C` | `0x801B037C` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801B037C` | 1 |
-| `code_801B03D0` | `0x000D57D0` | `0x801B03D0` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801B03D0` | 1 |
+| `code_801B0344` | `0x000D5744` | `0x801B0344` | 56 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerIntro](../progress/src/setupEventTimerIntro.c "[[setupEventTimerIntro]]") | 1 |
+| `code_801B037C` | `0x000D577C` | `0x801B037C` | 84 bytes | `runtime_overlap_000C7350` | 1: [queueEventTimerIntro](../progress/src/queueEventTimerIntro.c "[[queueEventTimerIntro]]") | 1 |
+| `code_801B03D0` | `0x000D57D0` | `0x801B03D0` | 52 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerTasksOnce](../progress/src/initEventTimerTasksOnce.c "[[initEventTimerTasksOnce]]") | 1 |
 | `code_801B0404` | `0x000D5804` | `0x801B0404` | 160 bytes | `runtime_overlap_000C7350` | 1: `func_801B0404` | 0 |
-| `code_801B04A4` | `0x000D58A4` | `0x801B04A4` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801B04A4` | 1 |
+| `code_801B04A4` | `0x000D58A4` | `0x801B04A4` | 52 bytes | `runtime_overlap_000C7350` | 1: [resetEventCountdownForMenu](../progress/src/resetEventCountdownForMenu.c "[[resetEventCountdownForMenu]]") | 1 |
 | `code_801B04D8` | `0x000D58D8` | `0x801B04D8` | 244 bytes | `runtime_overlap_000C7350` | 1: [eventTimerSetupMenu](../progress/src/eventTimerSetupMenu.c "[[eventTimerSetupMenu]]") | 1 |
-| `code_801B05CC` | `0x000D59CC` | `0x801B05CC` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801B05CC` | 1 |
-| `code_801B0640` | `0x000D5A40` | `0x801B0640` | 100 bytes | `runtime_overlap_000C7350` | 1: `func_801B0640` | 1 |
+| `code_801B05CC` | `0x000D59CC` | `0x801B05CC` | 116 bytes | `runtime_overlap_000C7350` | 1: [eventTimerMenuCountdown](../progress/src/eventTimerMenuCountdown.c "[[eventTimerMenuCountdown]]") | 1 |
+| `code_801B0640` | `0x000D5A40` | `0x801B0640` | 100 bytes | `runtime_overlap_000C7350` | 1: [eventTimerMenuNavigate](../progress/src/eventTimerMenuNavigate.c "[[eventTimerMenuNavigate]]") | 1 |
 | `code_801B06A4` | `0x000D5AA4` | `0x801B06A4` | 396 bytes | `runtime_overlap_000C7350` | 1: [eventTimerUpdateMenu](../progress/src/eventTimerUpdateMenu.c "[[eventTimerUpdateMenu]]") | 1 |
-| `code_801B0830` | `0x000D5C30` | `0x801B0830` | 88 bytes | `runtime_overlap_000C7350` | 1: `func_801B0830` | 1 |
-| `code_801B0888` | `0x000D5C88` | `0x801B0888` | 152 bytes | `runtime_overlap_000C7350` | 1: `func_801B0888` | 1 |
-| `code_801B0920` | `0x000D5D20` | `0x801B0920` | 56 bytes | `runtime_overlap_000C7350` | 1: `func_801B0920` | 1 |
-| `code_801B0958` | `0x000D5D58` | `0x801B0958` | 112 bytes | `runtime_overlap_000C7350` | 1: `func_801B0958` | 1 |
-| `code_801B09C8` | `0x000D5DC8` | `0x801B09C8` | 212 bytes | `runtime_overlap_000C7350` | 3: `func_801B09C8`, `func_801B09FC`, `func_801B0A4C` | 3 |
+| `code_801B0830` | `0x000D5C30` | `0x801B0830` | 88 bytes | `runtime_overlap_000C7350` | 1: [eventTimerMenuConfirm](../progress/src/eventTimerMenuConfirm.c "[[eventTimerMenuConfirm]]") | 1 |
+| `code_801B0888` | `0x000D5C88` | `0x801B0888` | 152 bytes | `runtime_overlap_000C7350` | 1: [tickEventMenuFadeOut](../progress/src/tickEventMenuFadeOut.c "[[tickEventMenuFadeOut]]") | 1 |
+| `code_801B0920` | `0x000D5D20` | `0x801B0920` | 56 bytes | `runtime_overlap_000C7350` | 1: [armEventTimerCountdownRange](../progress/src/armEventTimerCountdownRange.c "[[armEventTimerCountdownRange]]") | 1 |
+| `code_801B0958` | `0x000D5D58` | `0x801B0958` | 112 bytes | `runtime_overlap_000C7350` | 1: [armEventTimerCountdown](../progress/src/armEventTimerCountdown.c "[[armEventTimerCountdown]]") | 1 |
+| `code_801B09C8` | `0x000D5DC8` | `0x801B09C8` | 212 bytes | `runtime_overlap_000C7350` | 3: [waitEventTimerMenuReady](../progress/src/waitEventTimerMenuReady.c "[[waitEventTimerMenuReady]]"), [beginEventTimerTeardown](../progress/src/beginEventTimerTeardown.c "[[beginEventTimerTeardown]]"), [armEventTimerFree](../progress/src/armEventTimerFree.c "[[armEventTimerFree]]") | 3 |
 | `code_801B0A9C` | `0x000D5E9C` | `0x801B0A9C` | 168 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerCamera](../progress/src/updateEventTimerCamera.c "[[updateEventTimerCamera]]") | 1 |
 | `code_801B0B44` | `0x000D5F44` | `0x801B0B44` | 208 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerFromTarget](../progress/src/initEventTimerFromTarget.c "[[initEventTimerFromTarget]]") | 1 |
-| `code_801B0C20` | `0x000D6020` | `0x801B0C20` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801B0C20` | 1 |
-| `code_801B0C48` | `0x000D6048` | `0x801B0C48` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801B0C48` | 1 |
+| `code_801B0C20` | `0x000D6020` | `0x801B0C20` | 40 bytes | `runtime_overlap_000C7350` | 1: [eventTimerLabelUpdateAlt](../progress/src/eventTimerLabelUpdateAlt.c "[[eventTimerLabelUpdateAlt]]") | 1 |
+| `code_801B0C48` | `0x000D6048` | `0x801B0C48` | 92 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerLabelAlt](../progress/src/setupEventTimerLabelAlt.c "[[setupEventTimerLabelAlt]]") | 1 |
 | `code_801B0CA4` | `0x000D60A4` | `0x801B0CA4` | 268 bytes | `runtime_overlap_000C7350` | 1: [drawEventMenuItems](../progress/src/drawEventMenuItems.c "[[drawEventMenuItems]]") | 1 |
 | `code_801B0DB0` | `0x000D61B0` | `0x801B0DB0` | 192 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerIntro](../progress/src/beginEventTimerIntro.c "[[beginEventTimerIntro]]") | 1 |
-| `code_801B0E70` | `0x000D6270` | `0x801B0E70` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801B0E70` | 1 |
-| `code_801B0EA4` | `0x000D62A4` | `0x801B0EA4` | 88 bytes | `runtime_overlap_000C7350` | 1: `func_801B0EA4` | 1 |
-| `code_801B0EFC` | `0x000D62FC` | `0x801B0EFC` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801B0EFC` | 1 |
-| `code_801B0F70` | `0x000D6370` | `0x801B0F70` | 160 bytes | `runtime_overlap_000C7350` | 1: `func_801B0F70` | 1 |
-| `code_801B1010` | `0x000D6410` | `0x801B1010` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801B1010` | 1 |
-| `code_801B1044` | `0x000D6444` | `0x801B1044` | 88 bytes | `runtime_overlap_000C7350` | 1: `func_801B1044` | 1 |
-| `code_801B109C` | `0x000D649C` | `0x801B109C` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801B109C` | 1 |
+| `code_801B0E70` | `0x000D6270` | `0x801B0E70` | 52 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerWhiteFadeIfIdle](../progress/src/beginEventTimerWhiteFadeIfIdle.c "[[beginEventTimerWhiteFadeIfIdle]]") | 1 |
+| `code_801B0EA4` | `0x000D62A4` | `0x801B0EA4` | 88 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerWhiteFade](../progress/src/startEventTimerWhiteFade.c "[[startEventTimerWhiteFade]]") | 1 |
+| `code_801B0EFC` | `0x000D62FC` | `0x801B0EFC` | 92 bytes | `runtime_overlap_000C7350` | 1: [advanceEventTimerAfterFade](../progress/src/advanceEventTimerAfterFade.c "[[advanceEventTimerAfterFade]]") | 1 |
+| `code_801B0F70` | `0x000D6370` | `0x801B0F70` | 160 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerSetupSlots](../progress/src/initEventTimerSetupSlots.c "[[initEventTimerSetupSlots]]") | 1 |
+| `code_801B1010` | `0x000D6410` | `0x801B1010` | 52 bytes | `runtime_overlap_000C7350` | 1: [waitEventFadeDone](../progress/src/waitEventFadeDone.c "[[waitEventFadeDone]]") | 1 |
+| `code_801B1044` | `0x000D6444` | `0x801B1044` | 88 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerFadeOut](../progress/src/startEventTimerFadeOut.c "[[startEventTimerFadeOut]]") | 1 |
+| `code_801B109C` | `0x000D649C` | `0x801B109C` | 92 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerAfterFadeOut](../progress/src/setupEventTimerAfterFadeOut.c "[[setupEventTimerAfterFadeOut]]") | 1 |
 | `code_801B1110` | `0x000D6510` | `0x801B1110` | 872 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerStandings](../progress/src/drawEventTimerStandings.c "[[drawEventTimerStandings]]") | 1 |
 | `code_801B1478` | `0x000D6878` | `0x801B1478` | 480 bytes | `runtime_overlap_000C7350` | 1: [updateEventStandings](../progress/src/updateEventStandings.c "[[updateEventStandings]]") | 1 |
-| `code_801B1658` | `0x000D6A58` | `0x801B1658` | 176 bytes | `runtime_overlap_000C7350` | 1: `func_801B1658` | 1 |
+| `code_801B1658` | `0x000D6A58` | `0x801B1658` | 176 bytes | `runtime_overlap_000C7350` | 1: [eventStandingsTick](../progress/src/eventStandingsTick.c "[[eventStandingsTick]]") | 1 |
 | `code_801B1708` | `0x000D6B08` | `0x801B1708` | 312 bytes | `runtime_overlap_000C7350` | 1: [loadEventTimerControllerRow](../progress/src/loadEventTimerControllerRow.c "[[loadEventTimerControllerRow]]") | 1 |
-| `code_801B1850` | `0x000D6C50` | `0x801B1850` | 164 bytes | `runtime_overlap_000C7350` | 1: `func_801B1850` | 1 |
+| `code_801B1850` | `0x000D6C50` | `0x801B1850` | 164 bytes | `runtime_overlap_000C7350` | 1: [saveEventTimerControllerRow](../progress/src/saveEventTimerControllerRow.c "[[saveEventTimerControllerRow]]") | 1 |
 | `code_801B18F4` | `0x000D6CF4` | `0x801B18F4` | 232 bytes | `runtime_overlap_000C7350` | 1: [setEventTimerController](../progress/src/setEventTimerController.c "[[setEventTimerController]]") | 1 |
 | `code_801B19DC` | `0x000D6DDC` | `0x801B19DC` | 212 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerMenu](../progress/src/setupEventTimerMenu.c "[[setupEventTimerMenu]]") | 1 |
 | `code_801B1AB0` | `0x000D6EB0` | `0x801B1AB0` | 856 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerMenu](../progress/src/drawEventTimerMenu.c "[[drawEventTimerMenu]]") | 1 |
 | `code_801B1E08` | `0x000D7208` | `0x801B1E08` | 756 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerMenu](../progress/src/updateEventTimerMenu.c "[[updateEventTimerMenu]]") | 1 |
 | `code_801B20FC` | `0x000D74FC` | `0x801B20FC` | 884 bytes | `runtime_overlap_000C7350` | 1: [updateOptionRow](../progress/src/updateOptionRow.c "[[updateOptionRow]]") | 1 |
 | `code_801B2470` | `0x000D7870` | `0x801B2470` | 292 bytes | `runtime_overlap_000C7350` | 1: [applyEventTimerMenuTemplate](../progress/src/applyEventTimerMenuTemplate.c "[[applyEventTimerMenuTemplate]]") | 1 |
-| `code_801B2594` | `0x000D7994` | `0x801B2594` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801B2594` | 1 |
-| `code_801B2608` | `0x000D7A08` | `0x801B2608` | 48 bytes | `runtime_overlap_000C7350` | 1: `func_801B2608` | 1 |
-| `code_801B2638` | `0x000D7A38` | `0x801B2638` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801B2638` | 1 |
+| `code_801B2594` | `0x000D7994` | `0x801B2594` | 116 bytes | `runtime_overlap_000C7350` | 1: [eventTimerEnterMenuRow](../progress/src/eventTimerEnterMenuRow.c "[[eventTimerEnterMenuRow]]") | 1 |
+| `code_801B2608` | `0x000D7A08` | `0x801B2608` | 48 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerMenuSelection](../progress/src/drawEventTimerMenuSelection.c "[[drawEventTimerMenuSelection]]") | 1 |
+| `code_801B2638` | `0x000D7A38` | `0x801B2638` | 72 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerLabelRefresh](../progress/src/startEventTimerLabelRefresh.c "[[startEventTimerLabelRefresh]]") | 1 |
 | `code_801B2680` | `0x000D7A80` | `0x801B2680` | 256 bytes | `runtime_overlap_000C7350` | 1: [eventTimerRefreshTarget](../progress/src/eventTimerRefreshTarget.c "[[eventTimerRefreshTarget]]") | 1 |
-| `code_801B2780` | `0x000D7B80` | `0x801B2780` | 104 bytes | `runtime_overlap_000C7350` | 1: `func_801B2780` | 1 |
-| `code_801B27E8` | `0x000D7BE8` | `0x801B27E8` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801B27E8` | 1 |
-| `code_801B2810` | `0x000D7C10` | `0x801B2810` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801B2810` | 1 |
-| `code_801B2858` | `0x000D7C58` | `0x801B2858` | 140 bytes | `runtime_overlap_000C7350` | 1: `func_801B2858` | 1 |
-| `code_801B28E4` | `0x000D7CE4` | `0x801B28E4` | 144 bytes | `runtime_overlap_000C7350` | 1: `func_801B28E4` | 1 |
-| `code_801B2974` | `0x000D7D74` | `0x801B2974` | 88 bytes | `runtime_overlap_000C7350` | 1: `func_801B2974` | 1 |
-| `code_801B29D0` | `0x000D7DD0` | `0x801B29D0` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801B29D0` | 1 |
-| `code_801B29F8` | `0x000D7DF8` | `0x801B29F8` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801B29F8` | 1 |
+| `code_801B2780` | `0x000D7B80` | `0x801B2780` | 104 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerLabelHold](../progress/src/beginEventTimerLabelHold.c "[[beginEventTimerLabelHold]]") | 1 |
+| `code_801B27E8` | `0x000D7BE8` | `0x801B27E8` | 40 bytes | `runtime_overlap_000C7350` | 1: [refreshEventTimerLabel](../progress/src/refreshEventTimerLabel.c "[[refreshEventTimerLabel]]") | 1 |
+| `code_801B2810` | `0x000D7C10` | `0x801B2810` | 72 bytes | `runtime_overlap_000C7350` | 1: [resetEventTimerTargetLabel](../progress/src/resetEventTimerTargetLabel.c "[[resetEventTimerTargetLabel]]") | 1 |
+| `code_801B2858` | `0x000D7C58` | `0x801B2858` | 140 bytes | `runtime_overlap_000C7350` | 1: [syncEventTimerTarget](../progress/src/syncEventTimerTarget.c "[[syncEventTimerTarget]]") | 1 |
+| `code_801B28E4` | `0x000D7CE4` | `0x801B28E4` | 144 bytes | `runtime_overlap_000C7350` | 1: [showEventTimerTargetLabel](../progress/src/showEventTimerTargetLabel.c "[[showEventTimerTargetLabel]]") | 1 |
+| `code_801B2974` | `0x000D7D74` | `0x801B2974` | 88 bytes | `runtime_overlap_000C7350` | 1: [checkEventTimerTargetReady](../progress/src/checkEventTimerTargetReady.c "[[checkEventTimerTargetReady]]") | 1 |
+| `code_801B29D0` | `0x000D7DD0` | `0x801B29D0` | 40 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerLabelFrame](../progress/src/updateEventTimerLabelFrame.c "[[updateEventTimerLabelFrame]]") | 1 |
+| `code_801B29F8` | `0x000D7DF8` | `0x801B29F8` | 92 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerLabelFrame](../progress/src/startEventTimerLabelFrame.c "[[startEventTimerLabelFrame]]") | 1 |
 | `code_801B2A54` | `0x000D7E54` | `0x801B2A54` | 220 bytes | `runtime_overlap_000C7350` | 1: [eventTimerSetupLabel](../progress/src/eventTimerSetupLabel.c "[[eventTimerSetupLabel]]") | 1 |
 | `code_801B2B30` | `0x000D7F30` | `0x801B2B30` | 348 bytes | `runtime_overlap_000C7350` | 1: [pollEventConfirm](../progress/src/pollEventConfirm.c "[[pollEventConfirm]]") | 1 |
-| `code_801B2C8C` | `0x000D808C` | `0x801B2C8C` | 356 bytes | `runtime_overlap_000C7350` | 2: [drawEventOptionPrompt](../progress/src/drawEventOptionPrompt.c "[[drawEventOptionPrompt]]"), `func_801B2D68` | 2 |
-| `code_801B2DF0` | `0x000D81F0` | `0x801B2DF0` | 420 bytes | `runtime_overlap_000C7350` | 2: `func_801B2DF0`, [registerEventTimerTasks](../progress/src/registerEventTimerTasks.c "[[registerEventTimerTasks]]") | 2 |
-| `code_801B2F94` | `0x000D8394` | `0x801B2F94` | 88 bytes | `runtime_overlap_000C7350` | 1: `func_801B2F94` | 1 |
-| `code_801B2FEC` | `0x000D83EC` | `0x801B2FEC` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801B2FEC` | 1 |
-| `code_801B3014` | `0x000D8414` | `0x801B3014` | 136 bytes | `runtime_overlap_000C7350` | 1: `func_801B3014` | 1 |
-| `code_801B309C` | `0x000D849C` | `0x801B309C` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801B309C` | 1 |
-| `code_801B30DC` | `0x000D84DC` | `0x801B30DC` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801B30DC` | 1 |
-| `code_801B3138` | `0x000D8538` | `0x801B3138` | 236 bytes | `runtime_overlap_000C7350` | 2: [checkRecordChecksum](../progress/src/checkRecordChecksum.c "[[checkRecordChecksum]]"), `func_801B320C` | 2 |
-| `code_801B3224` | `0x000D8624` | `0x801B3224` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801B3224` | 1 |
-| `code_801B3290` | `0x000D8690` | `0x801B3290` | 308 bytes | `runtime_overlap_000C7350` | 1: `func_801B3290` | 0 |
-| `code_801B33C4` | `0x000D87C4` | `0x801B33C4` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801B33C4` | 1 |
-| `code_801B3424` | `0x000D8824` | `0x801B3424` | 148 bytes | `runtime_overlap_000C7350` | 1: `func_801B3424` | 1 |
+| `code_801B2C8C` | `0x000D808C` | `0x801B2C8C` | 356 bytes | `runtime_overlap_000C7350` | 2: [drawEventOptionPrompt](../progress/src/drawEventOptionPrompt.c "[[drawEventOptionPrompt]]"), [startEventTimerChildLabel](../progress/src/startEventTimerChildLabel.c "[[startEventTimerChildLabel]]") | 2 |
+| `code_801B2DF0` | `0x000D81F0` | `0x801B2DF0` | 420 bytes | `runtime_overlap_000C7350` | 2: [refreshEventTimerSpriteForType4](../progress/src/refreshEventTimerSpriteForType4.c "[[refreshEventTimerSpriteForType4]]"), [registerEventTimerTasks](../progress/src/registerEventTimerTasks.c "[[registerEventTimerTasks]]") | 2 |
+| `code_801B2F94` | `0x000D8394` | `0x801B2F94` | 88 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerFade](../progress/src/beginEventTimerFade.c "[[beginEventTimerFade]]") | 1 |
+| `code_801B2FEC` | `0x000D83EC` | `0x801B2FEC` | 40 bytes | `runtime_overlap_000C7350` | 1: [armEventOptionChoice](../progress/src/armEventOptionChoice.c "[[armEventOptionChoice]]") | 1 |
+| `code_801B3014` | `0x000D8414` | `0x801B3014` | 136 bytes | `runtime_overlap_000C7350` | 1: [updateEventOptionChoice](../progress/src/updateEventOptionChoice.c "[[updateEventOptionChoice]]") | 1 |
+| `code_801B309C` | `0x000D849C` | `0x801B309C` | 64 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerFadeOut](../progress/src/enterEventTimerFadeOut.c "[[enterEventTimerFadeOut]]") | 1 |
+| `code_801B30DC` | `0x000D84DC` | `0x801B30DC` | 92 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerFadeRange](../progress/src/startEventTimerFadeRange.c "[[startEventTimerFadeRange]]") | 1 |
+| `code_801B3138` | `0x000D8538` | `0x801B3138` | 236 bytes | `runtime_overlap_000C7350` | 2: [checkRecordChecksum](../progress/src/checkRecordChecksum.c "[[checkRecordChecksum]]"), [installEventTimerPostCallback](../progress/src/installEventTimerPostCallback.c "[[installEventTimerPostCallback]]") | 2 |
+| `code_801B3224` | `0x000D8624` | `0x801B3224` | 416 bytes | `runtime_overlap_000C7350` | 2: [postEventTimerRequest](../progress/src/postEventTimerRequest.c "[[postEventTimerRequest]]"), [func\_801B3290](../progress/src/func_801B3290.c "[[func_801B3290]]") | 2 |
+| `code_801B33C4` | `0x000D87C4` | `0x801B33C4` | 96 bytes | `runtime_overlap_000C7350` | 1: [sendEventTimerRequest](../progress/src/sendEventTimerRequest.c "[[sendEventTimerRequest]]") | 1 |
+| `code_801B3424` | `0x000D8824` | `0x801B3424` | 148 bytes | `runtime_overlap_000C7350` | 1: [handleEventTimerReply](../progress/src/handleEventTimerReply.c "[[handleEventTimerReply]]") | 1 |
 | `code_801B34B8` | `0x000D88B8` | `0x801B34B8` | 208 bytes | `runtime_overlap_000C7350` | 1: `func_801B34B8` | 0 |
-| `code_801B3588` | `0x000D8988` | `0x801B3588` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801B3588` | 0 |
+| `code_801B3588` | `0x000D8988` | `0x801B3588` | 116 bytes | `runtime_overlap_000C7350` | 1: [initEventRecordStorage](../progress/src/initEventRecordStorage.c "[[initEventRecordStorage]]") | 1 |
 | `code_801B35FC` | `0x000D89FC` | `0x801B35FC` | 284 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerHandlers](../progress/src/setupEventTimerHandlers.c "[[setupEventTimerHandlers]]") | 1 |
-| `code_801B3718` | `0x000D8B18` | `0x801B3718` | 632 bytes | `runtime_overlap_000C7350` | 4: `func_801B3718`, [updateEventMenuState](../progress/src/updateEventMenuState.c "[[updateEventMenuState]]"), `func_801B3850`, `func_801B38E8` | 4 |
-| `code_801B3990` | `0x000D8D90` | `0x801B3990` | 156 bytes | `runtime_overlap_000C7350` | 1: `func_801B3990` | 1 |
+| `code_801B3718` | `0x000D8B18` | `0x801B3718` | 632 bytes | `runtime_overlap_000C7350` | 4: [setEventMenuUpdateIfFadeIdle](../progress/src/setEventMenuUpdateIfFadeIdle.c "[[setEventMenuUpdateIfFadeIdle]]"), [updateEventMenuState](../progress/src/updateEventMenuState.c "[[updateEventMenuState]]"), [updateEventThreeItemMenu](../progress/src/updateEventThreeItemMenu.c "[[updateEventThreeItemMenu]]"), [updateEventRecordConfirm](../progress/src/updateEventRecordConfirm.c "[[updateEventRecordConfirm]]") | 4 |
+| `code_801B3990` | `0x000D8D90` | `0x801B3990` | 156 bytes | `runtime_overlap_000C7350` | 1: [beginEventRecordSave](../progress/src/beginEventRecordSave.c "[[beginEventRecordSave]]") | 1 |
 | `code_801B3A2C` | `0x000D8E2C` | `0x801B3A2C` | 384 bytes | `runtime_overlap_000C7350` | 1: [finishEventRecord](../progress/src/finishEventRecord.c "[[finishEventRecord]]") | 1 |
-| `code_801B3BAC` | `0x000D8FAC` | `0x801B3BAC` | 80 bytes | `runtime_overlap_000C7350` | 1: `func_801B3BAC` | 1 |
-| `code_801B3BFC` | `0x000D8FFC` | `0x801B3BFC` | 104 bytes | `runtime_overlap_000C7350` | 1: `func_801B3BFC` | 1 |
-| `code_801B3C64` | `0x000D9064` | `0x801B3C64` | 80 bytes | `runtime_overlap_000C7350` | 1: `func_801B3C64` | 1 |
-| `code_801B3CB4` | `0x000D90B4` | `0x801B3CB4` | 132 bytes | `runtime_overlap_000C7350` | 1: `func_801B3CB4` | 1 |
-| `code_801B3D38` | `0x000D9138` | `0x801B3D38` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801B3D38` | 1 |
-| `code_801B3D84` | `0x000D9184` | `0x801B3D84` | 176 bytes | `runtime_overlap_000C7350` | 1: `func_801B3D84` | 1 |
-| `code_801B3E34` | `0x000D9234` | `0x801B3E34` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801B3E34` | 1 |
-| `code_801B3E74` | `0x000D9274` | `0x801B3E74` | 128 bytes | `runtime_overlap_000C7350` | 2: `func_801B3E74`, `func_801B3ED0` | 2 |
-| `code_801B3EF4` | `0x000D92F4` | `0x801B3EF4` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801B3EF4` | 1 |
+| `code_801B3BAC` | `0x000D8FAC` | `0x801B3BAC` | 80 bytes | `runtime_overlap_000C7350` | 1: [postEventTimerDelay](../progress/src/postEventTimerDelay.c "[[postEventTimerDelay]]") | 1 |
+| `code_801B3BFC` | `0x000D8FFC` | `0x801B3BFC` | 104 bytes | `runtime_overlap_000C7350` | 1: [checkEventTimerDelay](../progress/src/checkEventTimerDelay.c "[[checkEventTimerDelay]]") | 1 |
+| `code_801B3C64` | `0x000D9064` | `0x801B3C64` | 80 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerRequestWait](../progress/src/startEventTimerRequestWait.c "[[startEventTimerRequestWait]]") | 1 |
+| `code_801B3CB4` | `0x000D90B4` | `0x801B3CB4` | 132 bytes | `runtime_overlap_000C7350` | 1: [tickEventTimerRequestWait](../progress/src/tickEventTimerRequestWait.c "[[tickEventTimerRequestWait]]") | 1 |
+| `code_801B3D38` | `0x000D9138` | `0x801B3D38` | 76 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerMenuWait](../progress/src/beginEventTimerMenuWait.c "[[beginEventTimerMenuWait]]") | 1 |
+| `code_801B3D84` | `0x000D9184` | `0x801B3D84` | 176 bytes | `runtime_overlap_000C7350` | 1: [eventTimerMenuWaitFrame](../progress/src/eventTimerMenuWaitFrame.c "[[eventTimerMenuWaitFrame]]") | 1 |
+| `code_801B3E34` | `0x000D9234` | `0x801B3E34` | 64 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerWhiteFade](../progress/src/beginEventTimerWhiteFade.c "[[beginEventTimerWhiteFade]]") | 1 |
+| `code_801B3E74` | `0x000D9274` | `0x801B3E74` | 128 bytes | `runtime_overlap_000C7350` | 2: [updateFadeModeEventRange](../progress/src/updateFadeModeEventRange.c "[[updateFadeModeEventRange]]"), [beginEventTypeOne](../progress/src/beginEventTypeOne.c "[[beginEventTypeOne]]") | 2 |
+| `code_801B3EF4` | `0x000D92F4` | `0x801B3EF4` | 96 bytes | `runtime_overlap_000C7350` | 1: [sendEventTimerDataRequest](../progress/src/sendEventTimerDataRequest.c "[[sendEventTimerDataRequest]]") | 1 |
 | `code_801B3F60` | `0x000D9360` | `0x801B3F60` | 260 bytes | `runtime_overlap_000C7350` | 1: `func_801B3F60` | 0 |
-| `code_801B4064` | `0x000D9464` | `0x801B4064` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801B4064` | 1 |
-| `code_801B40C4` | `0x000D94C4` | `0x801B40C4` | 160 bytes | `runtime_overlap_000C7350` | 1: `func_801B40C4` | 1 |
+| `code_801B4064` | `0x000D9464` | `0x801B4064` | 96 bytes | `runtime_overlap_000C7350` | 1: [requestEventTimerSelect](../progress/src/requestEventTimerSelect.c "[[requestEventTimerSelect]]") | 1 |
+| `code_801B40C4` | `0x000D94C4` | `0x801B40C4` | 160 bytes | `runtime_overlap_000C7350` | 1: [selectEventTimerStateHandler](../progress/src/selectEventTimerStateHandler.c "[[selectEventTimerStateHandler]]") | 1 |
 | `code_801B4164` | `0x000D9564` | `0x801B4164` | 208 bytes | `runtime_overlap_000C7350` | 1: `func_801B4164` | 0 |
 | `code_801B4234` | `0x000D9634` | `0x801B4234` | 288 bytes | `runtime_overlap_000C7350` | 1: [eventTimerInitMenuHandlers](../progress/src/eventTimerInitMenuHandlers.c "[[eventTimerInitMenuHandlers]]") | 1 |
-| `code_801B4354` | `0x000D9754` | `0x801B4354` | 908 bytes | `runtime_overlap_000C7350` | 4: `func_801B4354`, [updateEventMenuInput](../progress/src/updateEventMenuInput.c "[[updateEventMenuInput]]"), [updateEventMenuSelect](../progress/src/updateEventMenuSelect.c "[[updateEventMenuSelect]]"), [updateEventConfirm](../progress/src/updateEventConfirm.c "[[updateEventConfirm]]") | 4 |
-| `code_801B46E0` | `0x000D9AE0` | `0x801B46E0` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801B46E0` | 1 |
-| `code_801B4720` | `0x000D9B20` | `0x801B4720` | 88 bytes | `runtime_overlap_000C7350` | 1: `func_801B4720` | 1 |
-| `code_801B4778` | `0x000D9B78` | `0x801B4778` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801B4778` | 1 |
-| `code_801B47B8` | `0x000D9BB8` | `0x801B47B8` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801B47B8` | 1 |
-| `code_801B4814` | `0x000D9C14` | `0x801B4814` | 196 bytes | `runtime_overlap_000C7350` | 2: `func_801B4814`, `func_801B48A4` | 1 |
-| `code_801B48D8` | `0x000D9CD8` | `0x801B48D8` | 80 bytes | `runtime_overlap_000C7350` | 1: `func_801B48D8` | 1 |
+| `code_801B4354` | `0x000D9754` | `0x801B4354` | 908 bytes | `runtime_overlap_000C7350` | 4: [startEventMenuAfterFade](../progress/src/startEventMenuAfterFade.c "[[startEventMenuAfterFade]]"), [updateEventMenuInput](../progress/src/updateEventMenuInput.c "[[updateEventMenuInput]]"), [updateEventMenuSelect](../progress/src/updateEventMenuSelect.c "[[updateEventMenuSelect]]"), [updateEventConfirm](../progress/src/updateEventConfirm.c "[[updateEventConfirm]]") | 4 |
+| `code_801B46E0` | `0x000D9AE0` | `0x801B46E0` | 64 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerFadeOut](../progress/src/beginEventTimerFadeOut.c "[[beginEventTimerFadeOut]]") | 1 |
+| `code_801B4720` | `0x000D9B20` | `0x801B4720` | 88 bytes | `runtime_overlap_000C7350` | 1: [tickEventTimerFadeOutWait](../progress/src/tickEventTimerFadeOutWait.c "[[tickEventTimerFadeOutWait]]") | 1 |
+| `code_801B4778` | `0x000D9B78` | `0x801B4778` | 64 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerEndFade](../progress/src/beginEventTimerEndFade.c "[[beginEventTimerEndFade]]") | 1 |
+| `code_801B47B8` | `0x000D9BB8` | `0x801B47B8` | 92 bytes | `runtime_overlap_000C7350` | 1: [endEventTimerOnFadeOut](../progress/src/endEventTimerOnFadeOut.c "[[endEventTimerOnFadeOut]]") | 1 |
+| `code_801B4814` | `0x000D9C14` | `0x801B4814` | 196 bytes | `runtime_overlap_000C7350` | 2: [validateEventRecord](../progress/src/validateEventRecord.c "[[validateEventRecord]]"), [beginEventTimerRecordRequest](../progress/src/beginEventTimerRecordRequest.c "[[beginEventTimerRecordRequest]]") | 2 |
+| `code_801B48D8` | `0x000D9CD8` | `0x801B48D8` | 80 bytes | `runtime_overlap_000C7350` | 1: [requestEventTimerRecordLoad](../progress/src/requestEventTimerRecordLoad.c "[[requestEventTimerRecordLoad]]") | 1 |
 | `code_801B4928` | `0x000D9D28` | `0x801B4928` | 328 bytes | `runtime_overlap_000C7350` | 1: [pollEventRecordLoad](../progress/src/pollEventRecordLoad.c "[[pollEventRecordLoad]]") | 1 |
-| `code_801B4A70` | `0x000D9E70` | `0x801B4A70` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801B4A70` | 1 |
+| `code_801B4A70` | `0x000D9E70` | `0x801B4A70` | 92 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerStepRequest](../progress/src/startEventTimerStepRequest.c "[[startEventTimerStepRequest]]") | 1 |
 | `code_801B4ACC` | `0x000D9ECC` | `0x801B4ACC` | 196 bytes | `runtime_overlap_000C7350` | 1: [eventTimerStepCommand](../progress/src/eventTimerStepCommand.c "[[eventTimerStepCommand]]") | 1 |
 | `code_801B4B90` | `0x000D9F90` | `0x801B4B90` | 224 bytes | `runtime_overlap_000C7350` | 1: [updateEventRecordAvailability](../progress/src/updateEventRecordAvailability.c "[[updateEventRecordAvailability]]") | 1 |
-| `code_801B4C70` | `0x000DA070` | `0x801B4C70` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801B4C70` | 0 |
+| `code_801B4C70` | `0x000DA070` | `0x801B4C70` | 116 bytes | `runtime_overlap_000C7350` | 1: [resetEventRecordTable](../progress/src/resetEventRecordTable.c "[[resetEventRecordTable]]") | 1 |
 | `code_801B4CE4` | `0x000DA0E4` | `0x801B4CE4` | 316 bytes | `runtime_overlap_000C7350` | 1: [initEventRoundTimers](../progress/src/initEventRoundTimers.c "[[initEventRoundTimers]]") | 1 |
 | `code_801B4E20` | `0x000DA220` | `0x801B4E20` | 588 bytes | `runtime_overlap_000C7350` | 2: [startRoundAfterFade](../progress/src/startRoundAfterFade.c "[[startRoundAfterFade]]"), [updateEventRoundState](../progress/src/updateEventRoundState.c "[[updateEventRoundState]]") | 2 |
-| `code_801B506C` | `0x000DA46C` | `0x801B506C` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801B506C` | 1 |
-| `code_801B50AC` | `0x000DA4AC` | `0x801B50AC` | 224 bytes | `runtime_overlap_000C7350` | 2: `func_801B50AC`, `func_801B50F4` | 2 |
+| `code_801B506C` | `0x000DA46C` | `0x801B506C` | 64 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerRecordFade](../progress/src/startEventTimerRecordFade.c "[[startEventTimerRecordFade]]") | 1 |
+| `code_801B50AC` | `0x000DA4AC` | `0x801B50AC` | 224 bytes | `runtime_overlap_000C7350` | 2: [advanceEventTimerRecordLoad](../progress/src/advanceEventTimerRecordLoad.c "[[advanceEventTimerRecordLoad]]"), [updateEventResultMenu](../progress/src/updateEventResultMenu.c "[[updateEventResultMenu]]") | 2 |
 | `code_801B518C` | `0x000DA58C` | `0x801B518C` | 356 bytes | `runtime_overlap_000C7350` | 1: [updateEventRecordSave](../progress/src/updateEventRecordSave.c "[[updateEventRecordSave]]") | 1 |
-| `code_801B52F0` | `0x000DA6F0` | `0x801B52F0` | 80 bytes | `runtime_overlap_000C7350` | 1: `func_801B52F0` | 1 |
-| `code_801B5340` | `0x000DA740` | `0x801B5340` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801B5340` | 1 |
-| `code_801B53A0` | `0x000DA7A0` | `0x801B53A0` | 80 bytes | `runtime_overlap_000C7350` | 1: `func_801B53A0` | 1 |
-| `code_801B53F0` | `0x000DA7F0` | `0x801B53F0` | 124 bytes | `runtime_overlap_000C7350` | 1: `func_801B53F0` | 1 |
-| `code_801B546C` | `0x000DA86C` | `0x801B546C` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801B546C` | 1 |
-| `code_801B54B4` | `0x000DA8B4` | `0x801B54B4` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801B54B4` | 1 |
-| `code_801B5500` | `0x000DA900` | `0x801B5500` | 584 bytes | `runtime_overlap_000C7350` | 3: `func_801B5500`, [updateEventRecordMenu](../progress/src/updateEventRecordMenu.c "[[updateEventRecordMenu]]"), [handleEventRecordConfirm](../progress/src/handleEventRecordConfirm.c "[[handleEventRecordConfirm]]") | 3 |
-| `code_801B5748` | `0x000DAB48` | `0x801B5748` | 64 bytes | `runtime_overlap_000C7350` | 1: `func_801B5748` | 1 |
-| `code_801B5788` | `0x000DAB88` | `0x801B5788` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801B5788` | 1 |
-| `code_801B57EC` | `0x000DABEC` | `0x801B57EC` | 344 bytes | `runtime_overlap_000C7350` | 1: `func_801B57EC` | 0 |
-| `code_801B594C` | `0x000DAD4C` | `0x801B594C` | 80 bytes | `runtime_overlap_000C7350` | 1: `func_801B594C` | 1 |
+| `code_801B52F0` | `0x000DA6F0` | `0x801B52F0` | 80 bytes | `runtime_overlap_000C7350` | 1: [queueEventTimerStateChange](../progress/src/queueEventTimerStateChange.c "[[queueEventTimerStateChange]]") | 1 |
+| `code_801B5340` | `0x000DA740` | `0x801B5340` | 96 bytes | `runtime_overlap_000C7350` | 1: [pickEventTimerNextState](../progress/src/pickEventTimerNextState.c "[[pickEventTimerNextState]]") | 1 |
+| `code_801B53A0` | `0x000DA7A0` | `0x801B53A0` | 80 bytes | `runtime_overlap_000C7350` | 1: [queueEventTimerFadeStart](../progress/src/queueEventTimerFadeStart.c "[[queueEventTimerFadeStart]]") | 1 |
+| `code_801B53F0` | `0x000DA7F0` | `0x801B53F0` | 124 bytes | `runtime_overlap_000C7350` | 1: [eventTimerFadeStep](../progress/src/eventTimerFadeStep.c "[[eventTimerFadeStep]]") | 1 |
+| `code_801B546C` | `0x000DA86C` | `0x801B546C` | 72 bytes | `runtime_overlap_000C7350` | 1: [stepEventTimerRecordLoad](../progress/src/stepEventTimerRecordLoad.c "[[stepEventTimerRecordLoad]]") | 1 |
+| `code_801B54B4` | `0x000DA8B4` | `0x801B54B4` | 76 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerLabelMenu](../progress/src/beginEventTimerLabelMenu.c "[[beginEventTimerLabelMenu]]") | 1 |
+| `code_801B5500` | `0x000DA900` | `0x801B5500` | 584 bytes | `runtime_overlap_000C7350` | 3: [updateEventTimerLabelMenu](../progress/src/updateEventTimerLabelMenu.c "[[updateEventTimerLabelMenu]]"), [updateEventRecordMenu](../progress/src/updateEventRecordMenu.c "[[updateEventRecordMenu]]"), [handleEventRecordConfirm](../progress/src/handleEventRecordConfirm.c "[[handleEventRecordConfirm]]") | 3 |
+| `code_801B5748` | `0x000DAB48` | `0x801B5748` | 64 bytes | `runtime_overlap_000C7350` | 1: [armEventTimerScreenFade](../progress/src/armEventTimerScreenFade.c "[[armEventTimerScreenFade]]") | 1 |
+| `code_801B5788` | `0x000DAB88` | `0x801B5788` | 92 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerAfterFadeOutAlt](../progress/src/setupEventTimerAfterFadeOutAlt.c "[[setupEventTimerAfterFadeOutAlt]]") | 1 |
+| `code_801B57EC` | `0x000DABEC` | `0x801B57EC` | 344 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerTargetPanel](../progress/src/drawEventTimerTargetPanel.c "[[drawEventTimerTargetPanel]]") | 1 |
+| `code_801B594C` | `0x000DAD4C` | `0x801B594C` | 80 bytes | `runtime_overlap_000C7350` | 1: [updateActiveEventTimerTarget](../progress/src/updateActiveEventTimerTarget.c "[[updateActiveEventTimerTarget]]") | 1 |
 | `code_801B5A6C` | `0x000DAE6C` | `0x801B5A6C` | 212 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerLabel](../progress/src/beginEventTimerLabel.c "[[beginEventTimerLabel]]") | 1 |
-| `code_801B5B40` | `0x000DAF40` | `0x801B5B40` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801B5B40` | 1 |
+| `code_801B5B40` | `0x000DAF40` | `0x801B5B40` | 96 bytes | `runtime_overlap_000C7350` | 1: [setEventTimerTargetAlpha](../progress/src/setEventTimerTargetAlpha.c "[[setEventTimerTargetAlpha]]") | 1 |
 | `code_801B5BA0` | `0x000DAFA0` | `0x801B5BA0` | 212 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerTargetPanel](../progress/src/initEventTimerTargetPanel.c "[[initEventTimerTargetPanel]]") | 1 |
 | `code_801B5C74` | `0x000DB074` | `0x801B5C74` | 96 bytes | `runtime_overlap_000C7350` | 1: [eventTimerPanelUpdate](../progress/src/eventTimerPanelUpdate.c "[[eventTimerPanelUpdate]]") | 1 |
 | `code_801B5CD4` | `0x000DB0D4` | `0x801B5CD4` | 220 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerTarget](../progress/src/beginEventTimerTarget.c "[[beginEventTimerTarget]]") | 1 |
-| `code_801B5DB0` | `0x000DB1B0` | `0x801B5DB0` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801B5DB0` | 1 |
-| `code_801B5E10` | `0x000DB210` | `0x801B5E10` | 388 bytes | `runtime_overlap_000C7350` | 2: [queueHudRowDraws](../progress/src/queueHudRowDraws.c "[[queueHudRowDraws]]"), `func_801B5F48` | 2 |
+| `code_801B5DB0` | `0x000DB1B0` | `0x801B5DB0` | 96 bytes | `runtime_overlap_000C7350` | 1: [updateEventTimerTargetDisplay](../progress/src/updateEventTimerTargetDisplay.c "[[updateEventTimerTargetDisplay]]") | 1 |
+| `code_801B5E10` | `0x000DB210` | `0x801B5E10` | 388 bytes | `runtime_overlap_000C7350` | 2: [queueHudRowDraws](../progress/src/queueHudRowDraws.c "[[queueHudRowDraws]]"), [queueEventTimerLabel51Draw](../progress/src/queueEventTimerLabel51Draw.c "[[queueEventTimerLabel51Draw]]") | 2 |
 | `code_801B5F94` | `0x000DB394` | `0x801B5F94` | 344 bytes | `runtime_overlap_000C7350` | 1: [queueEventMenuLabels](../progress/src/queueEventMenuLabels.c "[[queueEventMenuLabels]]") | 1 |
-| `code_801B60EC` | `0x000DB4EC` | `0x801B60EC` | 56 bytes | `runtime_overlap_000C7350` | 1: `func_801B60EC` | 1 |
+| `code_801B60EC` | `0x000DB4EC` | `0x801B60EC` | 56 bytes | `runtime_overlap_000C7350` | 1: [queueStaticDrawRecord](../progress/src/queueStaticDrawRecord.c "[[queueStaticDrawRecord]]") | 1 |
 | `code_801B6124` | `0x000DB524` | `0x801B6124` | 312 bytes | `runtime_overlap_000C7350` | 1: [queueEventRowDraws](../progress/src/queueEventRowDraws.c "[[queueEventRowDraws]]") | 1 |
-| `code_801B625C` | `0x000DB65C` | `0x801B625C` | 312 bytes | `runtime_overlap_000C7350` | 1: [eventTimerQueueMenuItems](../progress/src/eventTimerQueueMenuItems.c "[[eventTimerQueueMenuItems]]") | 1 |
-| `code_801B63A0` | `0x000DB7A0` | `0x801B63A0` | 244 bytes | `runtime_overlap_000C7350` | 1: `func_801B63A0` | 0 |
-| `code_801B6494` | `0x000DB894` | `0x801B6494` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801B6494` | 1 |
-| `code_801B64BC` | `0x000DB8BC` | `0x801B64BC` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801B64BC` | 1 |
-| `code_801B64E8` | `0x000DB8E8` | `0x801B64E8` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801B64E8` | 1 |
-| `code_801B6514` | `0x000DB914` | `0x801B6514` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801B6514` | 1 |
+| `code_801B625C` | `0x000DB65C` | `0x801B625C` | 568 bytes | `runtime_overlap_000C7350` | 2: [eventTimerQueueMenuItems](../progress/src/eventTimerQueueMenuItems.c "[[eventTimerQueueMenuItems]]"), [func\_801B63A0](../progress/src/func_801B63A0.c "[[func_801B63A0]]") | 2 |
+| `code_801B6494` | `0x000DB894` | `0x801B6494` | 40 bytes | `runtime_overlap_000C7350` | 1: [resetEventTimerHold](../progress/src/resetEventTimerHold.c "[[resetEventTimerHold]]") | 1 |
+| `code_801B64BC` | `0x000DB8BC` | `0x801B64BC` | 44 bytes | `runtime_overlap_000C7350` | 1: [setEventTimerFirstRacer](../progress/src/setEventTimerFirstRacer.c "[[setEventTimerFirstRacer]]") | 1 |
+| `code_801B64E8` | `0x000DB8E8` | `0x801B64E8` | 44 bytes | `runtime_overlap_000C7350` | 1: [selectSecondRacerEventTimer](../progress/src/selectSecondRacerEventTimer.c "[[selectSecondRacerEventTimer]]") | 1 |
+| `code_801B6514` | `0x000DB914` | `0x801B6514` | 44 bytes | `runtime_overlap_000C7350` | 1: [selectEventTimerRacerThree](../progress/src/selectEventTimerRacerThree.c "[[selectEventTimerRacerThree]]") | 1 |
 | `code_801B6540` | `0x000DB940` | `0x801B6540` | 996 bytes | `runtime_overlap_000C7350` | 1: [eventTimerDrawPlayerRow](../progress/src/eventTimerDrawPlayerRow.c "[[eventTimerDrawPlayerRow]]") | 1 |
 | `code_801B6924` | `0x000DBD24` | `0x801B6924` | 208 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerRow](../progress/src/enterEventTimerRow.c "[[enterEventTimerRow]]") | 1 |
-| `code_801B69F4` | `0x000DBDF4` | `0x801B69F4` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801B69F4` | 1 |
-| `code_801B6A1C` | `0x000DBE1C` | `0x801B6A1C` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801B6A1C` | 1 |
-| `code_801B6A48` | `0x000DBE48` | `0x801B6A48` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801B6A48` | 1 |
-| `code_801B6A74` | `0x000DBE74` | `0x801B6A74` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801B6A74` | 1 |
+| `code_801B69F4` | `0x000DBDF4` | `0x801B69F4` | 40 bytes | `runtime_overlap_000C7350` | 1: [resetEventTimerRacerNum](../progress/src/resetEventTimerRacerNum.c "[[resetEventTimerRacerNum]]") | 1 |
+| `code_801B6A1C` | `0x000DBE1C` | `0x801B6A1C` | 44 bytes | `runtime_overlap_000C7350` | 1: [enterFirstRacerEventRow](../progress/src/enterFirstRacerEventRow.c "[[enterFirstRacerEventRow]]") | 1 |
+| `code_801B6A48` | `0x000DBE48` | `0x801B6A48` | 44 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerRacerTwo](../progress/src/enterEventTimerRacerTwo.c "[[enterEventTimerRacerTwo]]") | 1 |
+| `code_801B6A74` | `0x000DBE74` | `0x801B6A74` | 44 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerThirdRow](../progress/src/enterEventTimerThirdRow.c "[[enterEventTimerThirdRow]]") | 1 |
 | `code_801B6AA0` | `0x000DBEA0` | `0x801B6AA0` | 604 bytes | `runtime_overlap_000C7350` | 1: [eventTimerRowUpdate](../progress/src/eventTimerRowUpdate.c "[[eventTimerRowUpdate]]") | 1 |
-| `code_801B6CFC` | `0x000DC0FC` | `0x801B6CFC` | 840 bytes | `runtime_overlap_000C7350` | 2: `func_801B6CFC`, [loadEventRecordData](../progress/src/loadEventRecordData.c "[[loadEventRecordData]]") | 0 |
-| `code_801B7044` | `0x000DC444` | `0x801B7044` | 172 bytes | `runtime_overlap_000C7350` | 2: `func_801B7044`, [copyEventControllerRow](../progress/src/copyEventControllerRow.c "[[copyEventControllerRow]]") | 2 |
-| `code_801B70F0` | `0x000DC4F0` | `0x801B70F0` | 44 bytes | `runtime_overlap_000C7350` | 1: `func_801B70F0` | 0 |
+| `code_801B6CFC` | `0x000DC0FC` | `0x801B6CFC` | 840 bytes | `runtime_overlap_000C7350` | 2: `func_801B6CFC`, [loadEventRecordData](../progress/src/loadEventRecordData.c "[[loadEventRecordData]]") | 1 |
+| `code_801B7044` | `0x000DC444` | `0x801B7044` | 172 bytes | `runtime_overlap_000C7350` | 2: [copyEventTimerControllerRow](../progress/src/copyEventTimerControllerRow.c "[[copyEventTimerControllerRow]]"), [copyEventControllerRow](../progress/src/copyEventControllerRow.c "[[copyEventControllerRow]]") | 2 |
+| `code_801B70F0` | `0x000DC4F0` | `0x801B70F0` | 44 bytes | `runtime_overlap_000C7350` | 1: [copyEventTimerRowValues](../progress/src/copyEventTimerRowValues.c "[[copyEventTimerRowValues]]") | 1 |
 | `code_801B7120` | `0x000DC520` | `0x801B7120` | 40 bytes | `runtime_overlap_000C7350` | 1: [eventTimerDrawFrame](../progress/src/eventTimerDrawFrame.c "[[eventTimerDrawFrame]]") | 1 |
-| `code_801B7244` | `0x000DC644` | `0x801B7244` | 68 bytes | `runtime_overlap_000C7350` | 1: `func_801B7244` | 1 |
+| `code_801B7244` | `0x000DC644` | `0x801B7244` | 68 bytes | `runtime_overlap_000C7350` | 1: [enterEventTimerFreeMode](../progress/src/enterEventTimerFreeMode.c "[[enterEventTimerFreeMode]]") | 1 |
 | `code_801B7288` | `0x000DC688` | `0x801B7288` | 1,232 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerText](../progress/src/drawEventTimerText.c "[[drawEventTimerText]]") | 1 |
 | `code_801B7758` | `0x000DCB58` | `0x801B7758` | 216 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerLapLabel](../progress/src/initEventTimerLapLabel.c "[[initEventTimerLapLabel]]") | 1 |
 | `code_801B7830` | `0x000DCC30` | `0x801B7830` | 232 bytes | `runtime_overlap_000C7350` | 1: [eventTimerInitLabel](../progress/src/eventTimerInitLabel.c "[[eventTimerInitLabel]]") | 1 |
 | `code_801B7918` | `0x000DCD18` | `0x801B7918` | 232 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerStartState](../progress/src/setupEventTimerStartState.c "[[setupEventTimerStartState]]") | 1 |
-| `code_801B7A00` | `0x000DCE00` | `0x801B7A00` | 136 bytes | `runtime_overlap_000C7350` | 1: `func_801B7A00` | 1 |
+| `code_801B7A00` | `0x000DCE00` | `0x801B7A00` | 136 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerDrawState](../progress/src/setupEventTimerDrawState.c "[[setupEventTimerDrawState]]") | 1 |
 | `code_801B7A88` | `0x000DCE88` | `0x801B7A88` | 860 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimer](../progress/src/drawEventTimer.c "[[drawEventTimer]]") | 1 |
-| `code_801B7DE4` | `0x000DD1E4` | `0x801B7DE4` | 144 bytes | `runtime_overlap_000C7350` | 1: `func_801B7DE4` | 1 |
+| `code_801B7DE4` | `0x000DD1E4` | `0x801B7DE4` | 144 bytes | `runtime_overlap_000C7350` | 1: [startEventTimerMenu](../progress/src/startEventTimerMenu.c "[[startEventTimerMenu]]") | 1 |
 | `code_801B7E74` | `0x000DD274` | `0x801B7E74` | 1,212 bytes | `runtime_overlap_000C7350` | 1: [eventTimerMenuUpdate](../progress/src/eventTimerMenuUpdate.c "[[eventTimerMenuUpdate]]") | 1 |
 | `code_801B8330` | `0x000DD730` | `0x801B8330` | 280 bytes | `runtime_overlap_000C7350` | 1: [eventTimerRefreshText](../progress/src/eventTimerRefreshText.c "[[eventTimerRefreshText]]") | 1 |
 | `code_801B8448` | `0x000DD848` | `0x801B8448` | 280 bytes | `runtime_overlap_000C7350` | 1: [formatEventTimerText](../progress/src/formatEventTimerText.c "[[formatEventTimerText]]") | 1 |
@@ -472,41 +469,44 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801B87E4` | `0x000DDBE4` | `0x801B87E4` | 548 bytes | `runtime_overlap_000C7350` | 1: [randomizeEventTimers](../progress/src/randomizeEventTimers.c "[[randomizeEventTimers]]") | 1 |
 | `code_801B8A08` | `0x000DDE08` | `0x801B8A08` | 640 bytes | `runtime_overlap_000C7350` | 1: [rollCarTimes](../progress/src/rollCarTimes.c "[[rollCarTimes]]") | 1 |
 | `code_801B8C88` | `0x000DE088` | `0x801B8C88` | 400 bytes | `runtime_overlap_000C7350` | 1: [setupCarRankings](../progress/src/setupCarRankings.c "[[setupCarRankings]]") | 1 |
-| `code_801B8E18` | `0x000DE218` | `0x801B8E18` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801B8E18` | 1 |
-| `code_801B8E40` | `0x000DE240` | `0x801B8E40` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801B8E40` | 1 |
-| `code_801B8EB4` | `0x000DE2B4` | `0x801B8EB4` | 92 bytes | `runtime_overlap_000C7350` | 1: `func_801B8EB4` | 1 |
-| `code_801B8F10` | `0x000DE310` | `0x801B8F10` | 100 bytes | `runtime_overlap_000C7350` | 1: `func_801B8F10` | 1 |
+| `code_801B8E18` | `0x000DE218` | `0x801B8E18` | 40 bytes | `runtime_overlap_000C7350` | 1: [armWaitForEventMenuClose](../progress/src/armWaitForEventMenuClose.c "[[armWaitForEventMenuClose]]") | 1 |
+| `code_801B8E40` | `0x000DE240` | `0x801B8E40` | 116 bytes | `runtime_overlap_000C7350` | 1: [waitForEventMenuClose](../progress/src/waitForEventMenuClose.c "[[waitForEventMenuClose]]") | 1 |
+| `code_801B8EB4` | `0x000DE2B4` | `0x801B8EB4` | 92 bytes | `runtime_overlap_000C7350` | 1: [finishEventFadeToFree](../progress/src/finishEventFadeToFree.c "[[finishEventFadeToFree]]") | 1 |
+| `code_801B8F10` | `0x000DE310` | `0x801B8F10` | 100 bytes | `runtime_overlap_000C7350` | 1: [prepareEventStandings](../progress/src/prepareEventStandings.c "[[prepareEventStandings]]") | 1 |
 | `code_801B8F74` | `0x000DE374` | `0x801B8F74` | 1,544 bytes | `runtime_overlap_000C7350` | 1: [drawEventStandings](../progress/src/drawEventStandings.c "[[drawEventStandings]]") | 1 |
 | `code_801B957C` | `0x000DE97C` | `0x801B957C` | 904 bytes | `runtime_overlap_000C7350` | 1: [simulateRivalTimes](../progress/src/simulateRivalTimes.c "[[simulateRivalTimes]]") | 1 |
 | `code_801B9904` | `0x000DED04` | `0x801B9904` | 696 bytes | `runtime_overlap_000C7350` | 1: [rankEventTimes](../progress/src/rankEventTimes.c "[[rankEventTimes]]") | 1 |
 | `code_801B9BBC` | `0x000DEFBC` | `0x801B9BBC` | 144 bytes | `runtime_overlap_000C7350` | 1: [initRankingScreen](../progress/src/initRankingScreen.c "[[initRankingScreen]]") | 1 |
-| `code_801B9C4C` | `0x000DF04C` | `0x801B9C4C` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801B9C4C` | 1 |
-| `code_801B9C74` | `0x000DF074` | `0x801B9C74` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801B9C74` | 1 |
-| `code_801B9CD4` | `0x000DF0D4` | `0x801B9CD4` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801B9CD4` | 1 |
+| `code_801B9C4C` | `0x000DF04C` | `0x801B9C4C` | 40 bytes | `runtime_overlap_000C7350` | 1: [waitRankingFadeDone](../progress/src/waitRankingFadeDone.c "[[waitRankingFadeDone]]") | 1 |
+| `code_801B9C74` | `0x000DF074` | `0x801B9C74` | 96 bytes | `runtime_overlap_000C7350` | 1: [waitEventTimerConfirmPress](../progress/src/waitEventTimerConfirmPress.c "[[waitEventTimerConfirmPress]]") | 1 |
+| `code_801B9CD4` | `0x000DF0D4` | `0x801B9CD4` | 72 bytes | `runtime_overlap_000C7350` | 1: [onEventFadeDone](../progress/src/onEventFadeDone.c "[[onEventFadeDone]]") | 1 |
 | `code_801B9D1C` | `0x000DF11C` | `0x801B9D1C` | 244 bytes | `runtime_overlap_000C7350` | 1: [initEventFadeInTasks](../progress/src/initEventFadeInTasks.c "[[initEventFadeInTasks]]") | 1 |
-| `code_801B9E10` | `0x000DF210` | `0x801B9E10` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801B9E10` | 1 |
-| `code_801B9E38` | `0x000DF238` | `0x801B9E38` | 96 bytes | `runtime_overlap_000C7350` | 1: `func_801B9E38` | 1 |
-| `code_801B9E98` | `0x000DF298` | `0x801B9E98` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801B9E98` | 1 |
-| `code_801B9EE0` | `0x000DF2E0` | `0x801B9EE0` | 84 bytes | `runtime_overlap_000C7350` | 1: `func_801B9EE0` | 1 |
-| `code_801B9F34` | `0x000DF334` | `0x801B9F34` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801B9F34` | 1 |
-| `code_801B9F5C` | `0x000DF35C` | `0x801B9F5C` | 116 bytes | `runtime_overlap_000C7350` | 1: `func_801B9F5C` | 1 |
-| `code_801B9FD0` | `0x000DF3D0` | `0x801B9FD0` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801B9FD0` | 1 |
-| `code_801BA018` | `0x000DF418` | `0x801BA018` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801BA018` | 1 |
-| `code_801BA060` | `0x000DF460` | `0x801BA060` | 76 bytes | `runtime_overlap_000C7350` | 1: `func_801BA060` | 1 |
-| `code_801BA0AC` | `0x000DF4AC` | `0x801BA0AC` | 2,384 bytes | `runtime_overlap_000C7350` | 1: `func_801BA0AC` | 0 |
+| `code_801B9E10` | `0x000DF210` | `0x801B9E10` | 40 bytes | `runtime_overlap_000C7350` | 1: [armFadeOutOnConfirm](../progress/src/armFadeOutOnConfirm.c "[[armFadeOutOnConfirm]]") | 1 |
+| `code_801B9E38` | `0x000DF238` | `0x801B9E38` | 96 bytes | `runtime_overlap_000C7350` | 1: [fadeOutOnConfirmButton](../progress/src/fadeOutOnConfirmButton.c "[[fadeOutOnConfirmButton]]") | 1 |
+| `code_801B9E98` | `0x000DF298` | `0x801B9E98` | 72 bytes | `runtime_overlap_000C7350` | 1: [fadeDoneStartRaceResults](../progress/src/fadeDoneStartRaceResults.c "[[fadeDoneStartRaceResults]]") | 1 |
+| `code_801B9EE0` | `0x000DF2E0` | `0x801B9EE0` | 84 bytes | `runtime_overlap_000C7350` | 1: [startRaceResultsScreen](../progress/src/startRaceResultsScreen.c "[[startRaceResultsScreen]]") | 1 |
+| `code_801B9F34` | `0x000DF334` | `0x801B9F34` | 40 bytes | `runtime_overlap_000C7350` | 1: [confirmEventMenuWhenFaded](../progress/src/confirmEventMenuWhenFaded.c "[[confirmEventMenuWhenFaded]]") | 1 |
+| `code_801B9F5C` | `0x000DF35C` | `0x801B9F5C` | 116 bytes | `runtime_overlap_000C7350` | 1: [confirmEventMenuClose](../progress/src/confirmEventMenuClose.c "[[confirmEventMenuClose]]") | 1 |
+| `code_801B9FD0` | `0x000DF3D0` | `0x801B9FD0` | 72 bytes | `runtime_overlap_000C7350` | 1: [armEventTimerFadeOut](../progress/src/armEventTimerFadeOut.c "[[armEventTimerFadeOut]]") | 1 |
+| `code_801BA018` | `0x000DF418` | `0x801BA018` | 72 bytes | `runtime_overlap_000C7350` | 1: [onEventTimerFadeOut](../progress/src/onEventTimerFadeOut.c "[[onEventTimerFadeOut]]") | 1 |
+| `code_801BA060` | `0x000DF460` | `0x801BA060` | 76 bytes | `runtime_overlap_000C7350` | 1: [setRankingTimerMode](../progress/src/setRankingTimerMode.c "[[setRankingTimerMode]]") | 1 |
+| `code_801BA0AC` | `0x000DF4AC` | `0x801BA0AC` | 2,384 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerResults](../progress/src/drawEventTimerResults.c "[[drawEventTimerResults]]") | 1 |
 | `code_801BA9FC` | `0x000DFDFC` | `0x801BA9FC` | 400 bytes | `runtime_overlap_000C7350` | 1: [setupEventCarSlot](../progress/src/setupEventCarSlot.c "[[setupEventCarSlot]]") | 1 |
-| `code_801BAB8C` | `0x000DFF8C` | `0x801BAB8C` | 72 bytes | `runtime_overlap_000C7350` | 1: `func_801BAB8C` | 1 |
-| `code_801BABD4` | `0x000DFFD4` | `0x801BABD4` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801BABD4` | 1 |
-| `code_801BAC08` | `0x000E0008` | `0x801BAC08` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801BAC08` | 1 |
-| `code_801BAC3C` | `0x000E003C` | `0x801BAC3C` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801BAC3C` | 1 |
-| `code_801BAC70` | `0x000E0070` | `0x801BAC70` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801BAC70` | 1 |
-| `code_801BACA4` | `0x000E00A4` | `0x801BACA4` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801BACA4` | 1 |
-| `code_801BACD8` | `0x000E00D8` | `0x801BACD8` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801BACD8` | 1 |
-| `code_801BAD0C` | `0x000E010C` | `0x801BAD0C` | 52 bytes | `runtime_overlap_000C7350` | 1: `func_801BAD0C` | 1 |
-| `code_801BAD40` | `0x000E0140` | `0x801BAD40` | 168 bytes | `runtime_overlap_000C7350` | 1: `func_801BAD40` | 1 |
-| `code_801BADE8` | `0x000E01E8` | `0x801BADE8` | 40 bytes | `runtime_overlap_000C7350` | 1: `func_801BADE8` | 1 |
+| `code_801BAB8C` | `0x000DFF8C` | `0x801BAB8C` | 72 bytes | `runtime_overlap_000C7350` | 1: [initEventTimerTargetLabelStep](../progress/src/initEventTimerTargetLabelStep.c "[[initEventTimerTargetLabelStep]]") | 1 |
+| `code_801BABD4` | `0x000DFFD4` | `0x801BABD4` | 52 bytes | `runtime_overlap_000C7350` | 1: [startEventCarSlot1SpriteDraw](../progress/src/startEventCarSlot1SpriteDraw.c "[[startEventCarSlot1SpriteDraw]]") | 1 |
+| `code_801BAC08` | `0x000E0008` | `0x801BAC08` | 52 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerSpriteDraw](../progress/src/beginEventTimerSpriteDraw.c "[[beginEventTimerSpriteDraw]]") | 1 |
+| `code_801BAC3C` | `0x000E003C` | `0x801BAC3C` | 52 bytes | `runtime_overlap_000C7350` | 1: [startEventCarSlot3SpriteDraw](../progress/src/startEventCarSlot3SpriteDraw.c "[[startEventCarSlot3SpriteDraw]]") | 1 |
+| `code_801BAC70` | `0x000E0070` | `0x801BAC70` | 52 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerSlot4DrawState](../progress/src/setupEventTimerSlot4DrawState.c "[[setupEventTimerSlot4DrawState]]") | 1 |
+| `code_801BACA4` | `0x000E00A4` | `0x801BACA4` | 52 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerSpriteSlot5](../progress/src/beginEventTimerSpriteSlot5.c "[[beginEventTimerSpriteSlot5]]") | 1 |
+| `code_801BACD8` | `0x000E00D8` | `0x801BACD8` | 52 bytes | `runtime_overlap_000C7350` | 1: [startEventCarSlotSpriteDraw](../progress/src/startEventCarSlotSpriteDraw.c "[[startEventCarSlotSpriteDraw]]") | 1 |
+| `code_801BAD0C` | `0x000E010C` | `0x801BAD0C` | 52 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerSpriteSetup](../progress/src/beginEventTimerSpriteSetup.c "[[beginEventTimerSpriteSetup]]") | 1 |
+| `code_801BAD40` | `0x000E0140` | `0x801BAD40` | 168 bytes | `runtime_overlap_000C7350` | 1: [beginEventTimerTargetLabel](../progress/src/beginEventTimerTargetLabel.c "[[beginEventTimerTargetLabel]]") | 1 |
+| `code_801BADE8` | `0x000E01E8` | `0x801BADE8` | 40 bytes | `runtime_overlap_000C7350` | 1: [eventTimerSpriteStepAndDraw](../progress/src/eventTimerSpriteStepAndDraw.c "[[eventTimerSpriteStepAndDraw]]") | 1 |
 | `code_801BAE10` | `0x000E0210` | `0x801BAE10` | 244 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerSprite](../progress/src/drawEventTimerSprite.c "[[drawEventTimerSprite]]") | 1 |
-| `code_801BAF04` | `0x000E0304` | `0x801BAF04` | 172 bytes | `runtime_overlap_000C7350` | 1: `func_801BAF04` | 1 |
+| `code_801BAF04` | `0x000E0304` | `0x801BAF04` | 172 bytes | `runtime_overlap_000C7350` | 1: [eventTimerEnterDrawState](../progress/src/eventTimerEnterDrawState.c "[[eventTimerEnterDrawState]]") | 1 |
 | `code_801BAFB0` | `0x000E03B0` | `0x801BAFB0` | 192 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerTarget](../progress/src/setupEventTimerTarget.c "[[setupEventTimerTarget]]") | 1 |
+| `code_801BB070` | `0x000E0470` | `0x801BB070` | 192 bytes | `runtime_overlap_000C7350` | 1: [setupEventTimerTargetDisplay](../progress/src/setupEventTimerTargetDisplay.c "[[setupEventTimerTargetDisplay]]") | 1 |
+| `code_801BB130` | `0x000E0530` | `0x801BB130` | 484 bytes | `runtime_overlap_000C7350` | 1: [computeRacePlaces](../progress/src/computeRacePlaces.c "[[computeRacePlaces]]") | 1 |
+| `code_801BB314` | `0x000E0714` | `0x801BB314` | 1,148 bytes | `runtime_overlap_000C7350` | 1: [drawEventTimerRankTable](../progress/src/drawEventTimerRankTable.c "[[drawEventTimerRankTable]]") | 1 |
 
-118 more are in decompdecomp.
+115 more are in decompdecomp.

@@ -47,11 +47,11 @@
 /* identical to func_80099790 in Stunt Racer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802772D0 in Fighter's Destiny (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BFDE0 in VIRTUALCHESS (local match library) (matched), with its names changed by decompdecomp */
-extern f64 D_800AD6D0[];
-extern f64 D_800AD6F8;
-extern f64 D_800AD700;
-extern f64 D_800AD708;
-extern f32 D_800AD710;
+extern f64 kCosRadiansPolyCoeffs[];
+extern f64 kReciprocalPiAltF64;
+extern f64 kCosRadiansPiHiF64;
+extern f64 kCosRadiansPiLoF64;
+extern f32 kCosRadiansOutOfRangeResult;
 extern f32 trigNanResult;
 /* Returns the cosine of an angle in radians: reduces the angle to a quarter-period, evaluates a polynomial, and returns NaN-safe results for out-of-range inputs. */ f32 cosRadians(f32 angle)
 {
@@ -81,7 +81,7 @@ extern f32 trigNanResult;
 
     ;
     ;
-    scaledAngle = (absAngleD * D_800AD6F8) + 0.5;
+    scaledAngle = (absAngleD * kReciprocalPiAltF64) + 0.5;
     if (scaledAngle >= 0.0)
     {
  if (absAngle * 0) { }
@@ -92,10 +92,10 @@ extern f32 trigNanResult;
       quadrant = (s32) (scaledAngle - 0.5);
     }
     halfStep = ((f64) quadrant) - 0.5;
-    reduced = absAngleD - (halfStep * D_800AD700);
-    reduced = reduced - (halfStep * D_800AD708);
+    reduced = absAngleD - (halfStep * kCosRadiansPiHiF64);
+    reduced = reduced - (halfStep * kCosRadiansPiLoF64);
     reducedSq = reduced * reduced;
-    poly = (((((D_800AD6D0[4] * reducedSq) + D_800AD6D0[3]) * reducedSq) + D_800AD6D0[2]) * reducedSq) + D_800AD6D0[1];
+    poly = (((((kCosRadiansPolyCoeffs[4] * reducedSq) + kCosRadiansPolyCoeffs[3]) * reducedSq) + kCosRadiansPolyCoeffs[2]) * reducedSq) + kCosRadiansPolyCoeffs[1];
     if (!(quadrant & 1))
     {
       return (f32) (((reduced * reducedSq) * poly) + reduced);
@@ -106,5 +106,5 @@ extern f32 trigNanResult;
   {
     return trigNanResult;
   }
-  return D_800AD710;
+  return kCosRadiansOutOfRangeResult;
 }

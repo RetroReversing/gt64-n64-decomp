@@ -33,11 +33,11 @@ typedef struct {
 
 extern Rec_D_80093158 gMotionSpeedRanges[];
 extern Rec_D_800DB5D0 *gEventTimer;
-extern f64 D_800AB7B0;
-extern f64 D_800AB7B8;
-extern f64 D_800AB7C0;
-extern f64 D_800AB7C8;
-extern f64 D_800AB7D0;
+extern f64 kMotionOffsetUpper;
+extern f64 kMotionBandLowF64;
+extern f64 kMotionOffsetStepMid;
+extern f64 kMotionStepAboveF64;
+extern f64 kMotionStepBelowBand;
 
 f64 calcMotionSpeed(f64 arg0, s16 arg2, u16 arg3);
 s32 stepMotionMode(Obj *);
@@ -52,20 +52,20 @@ void updateMotionState(Obj *motion) {
     speed = motion->unk100;
     absVel = motion->unk108 < 0.0 ? -motion->unk108 : motion->unk108;
     if (motion->unk178 == 1) {
-        f64 upper = D_800AB7B0;
+        f64 upper = kMotionOffsetUpper;
         motion->unk178 = 2;
         gEventTimer->m170 |= 0x02000000;
-        if ((D_800AB7B8 <= motion->unk160) & (motion->unk160 <= upper)) {
-            motion->unk160 -= D_800AB7C0;
+        if ((kMotionBandLowF64 <= motion->unk160) & (motion->unk160 <= upper)) {
+            motion->unk160 -= kMotionOffsetStepMid;
             motion->unk110 = calcMotionInput(motion->unk160, motion->unk178, motion->vt->unk10);
             motion->unk100 = calcMotionSpeed(motion->unk110, motion->unk178, motion->vt->unk10);
             motion->unk108 = motion->unk110;
         } else if (upper < motion->unk160) {
-            motion->unk160 -= D_800AB7C8;
+            motion->unk160 -= kMotionStepAboveF64;
             motion->unk110 = calcMotionInput(motion->unk160, motion->unk178, motion->vt->unk10);
             motion->unk100 = calcMotionSpeed(motion->unk110, motion->unk178, motion->vt->unk10);
         } else {
-            motion->unk160 -= D_800AB7D0;
+            motion->unk160 -= kMotionStepBelowBand;
             if (motion->unk160 < 0.0) {
                 motion->unk160 = 0.0;
             }

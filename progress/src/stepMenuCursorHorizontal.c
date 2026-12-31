@@ -1,4 +1,4 @@
-extern u16 menuPadPressed[];
+extern u16 gMenuPadPressed[];
 void sfxStart(s32, s32, s32);
 
 /* Steps a menu cursor left or right on the pad, wrapping at the ends, and plays the menu sound when it moves. */ void stepMenuCursorHorizontal(s16 *cursor, u8 itemCount, u8 padIndex) {
@@ -18,8 +18,8 @@ void sfxStart(s32, s32, s32);
         wrapHit = 1;
     }
     moved = 0;
-    if ((menuPadPressed[padIndex] & 0x200) || (menuPadPressed[padIndex] & 0x100)) {
-        if (menuPadPressed[padIndex] & 0x100) {
+    if ((gMenuPadPressed[padIndex] & 0x200) || (gMenuPadPressed[padIndex] & 0x100)) {
+        if (gMenuPadPressed[padIndex] & 0x100) {
             moved = 1;
             (*cursor)++;
             if (max < *cursor) {

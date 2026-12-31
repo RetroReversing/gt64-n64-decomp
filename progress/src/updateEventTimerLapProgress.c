@@ -11,7 +11,7 @@ extern s32 gEventRandomSalt;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
 extern s16 gRaceFinishLatch;
-extern s32 D_8015FC44[];
+extern s32 carPackedTimeBase[];
 extern s32 carTimes[];
 extern s16 D_8015FC66[];
 extern s16 gBestLapSlot;
@@ -62,7 +62,7 @@ void updateEventTimerTargetRace(void);
                 finishing = 1;
             }
             updateEventCarMotion(slot, SLOT(FLD(GS, u16, 0x22)));
-            D_8015FC44[FLD(GS, u16, 0x22)] = (FLD(GS, s32, 0x134) / 10) & 0xFFFFFF;
+            carPackedTimeBase[FLD(GS, u16, 0x22)] = (FLD(GS, s32, 0x134) / 10) & 0xFFFFFF;
             PA1[-1] |= (gRaceLapCount - FLD(GS, s16, 0x150)) << 24;
             slot = slot * 3 + 2;
         }

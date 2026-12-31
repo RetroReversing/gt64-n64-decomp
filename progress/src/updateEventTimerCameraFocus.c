@@ -20,8 +20,8 @@ extern u16 repControlSlot;
 extern void *gEventCameraState;
 extern void *gEventTimers;
 extern f64 gEventCameraFocusX;
-extern f64 D_80160938;
-extern f64 D_80160940;
+extern f64 gEventCameraFocusY;
+extern f64 gEventCameraFocusZ;
 
 /* Each frame, points the event timer and its camera at the current track node: it reads the node's offset for the active slot, moves the timer's position to match, then refreshes the camera state and its flags. */ void updateEventTimerCameraFocus(void) {
     void *slotTimer;
@@ -73,8 +73,8 @@ extern f64 D_80160940;
             M2C_FIELD(gEventTimer, f64 *, 0x48) = (f64) M2C_FIELD(nodeSetting, f32 *, 8);
         }
         gEventCameraFocusX = M2C_FIELD(slotTimer, f64 *, 0x40);
-        D_80160938 = M2C_FIELD(slotTimer, f64 *, 0x48) + 64.0;
-        D_80160940 = M2C_FIELD(slotTimer, f64 *, 0x50);
+        gEventCameraFocusY = M2C_FIELD(slotTimer, f64 *, 0x48) + 64.0;
+        gEventCameraFocusZ = M2C_FIELD(slotTimer, f64 *, 0x50);
         M2C_FIELD(cameraState, u16 *, 0x56) = (u16) M2C_FIELD(nodeSetting, u16 *, 0xE);
     }
     nodeIdx = findNearestTrackNode((s16 *) (gEventTimer + 0x134), M2C_FIELD(gEventTimer, f64 *, 0x40), M2C_FIELD(gEventTimer, f64 *, 0x50));
@@ -96,8 +96,8 @@ extern f64 D_80160940;
     M2C_FIELD(gEventTimer, u8 *, 0x82) &= 0xFFFE;
     if (repControlSlot & 0x80) {
         M2C_FIELD(cameraState, f64 *, 0x20) = gEventCameraFocusX;
-        M2C_FIELD(cameraState, f64 *, 0x28) = D_80160938;
-        M2C_FIELD(cameraState, f64 *, 0x30) = D_80160940;
+        M2C_FIELD(cameraState, f64 *, 0x28) = gEventCameraFocusY;
+        M2C_FIELD(cameraState, f64 *, 0x30) = gEventCameraFocusZ;
         M2C_FIELD(cameraState, f64 *, 8) = M2C_FIELD(gEventTimer, f64 *, 0x40);
         M2C_FIELD(cameraState, f64 *, 0x10) = M2C_FIELD(gEventTimer, f64 *, 0x48);
         M2C_FIELD(cameraState, f64 *, 0x18) = M2C_FIELD(gEventTimer, f64 *, 0x50);

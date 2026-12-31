@@ -9,7 +9,7 @@ extern u8 gEepromHeaderStringRevOn[20];
 extern s16 gEepromRevOn;
 extern u8 gEepromHeader[16];
 extern s16 gEepromInitMismatch;
-extern OSMesgQueue eepromQueue;
+extern OSMesgQueue gEepromMesgQueue;
 
 /**
  * EEPROM header check
@@ -23,13 +23,13 @@ s32 checkEepromHeader(void) {
     u8 *var_v1_2;
 
     waitForRumbleMessage();
-    var_a0 = osEepromProbe(&eepromQueue);
+    var_a0 = osEepromProbe(&gEepromMesgQueue);
     wakeRumbleThread();
     if (var_a0 != 2) {
         return 1;
     }
     waitForRumbleMessage();
-    sp1C = osEepromLongRead(&eepromQueue, 0xF0, gEepromHeader, 0x10);
+    sp1C = osEepromLongRead(&gEepromMesgQueue, 0xF0, gEepromHeader, 0x10);
     wakeRumbleThread();
     if (sp1C == 8) {
         return 1;

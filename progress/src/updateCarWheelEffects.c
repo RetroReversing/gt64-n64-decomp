@@ -56,26 +56,26 @@ f32 findClearCameraHeading(f64, f64, s32, s32);
 f32 findClearCameraHeadingBehind(f64, f64, s32, s32);
 void startRumblePattern(s32, s16);
 
-extern f64 D_800ABA68;
-extern f64 D_800ABAB0;
-extern f64 D_800ABAB8;
-extern f64 D_800ABAC0;
-extern f64 D_800ABAC8;
-extern f64 D_800ABAD0;
-extern f64 D_800ABAD8;
-extern f64 D_800ABAE0;
-extern f64 D_800ABAE8;
-extern f64 D_800ABAF0;
-extern f64 D_800ABAF8;
-extern f64 D_800ABB00;
-extern f64 D_800ABB08;
+extern f64 kFullTurnDeg;
+extern f64 kCarSpeedOrbitScale;
+extern f64 kWallNudgeSpeedScale;
+extern f64 kCameraSearchStepDeg;
+extern f64 kCameraHeadingStepDeg;
+extern f64 kCameraSearchStepDegAlt;
+extern f64 kCameraBehindStepDeg;
+extern f64 kCameraBehindStepPosDeg;
+extern f64 kCameraSearchStepPosDeg;
+extern f64 kCameraForwardStepPosDeg2;
+extern f64 kCameraClearHeadingStepDeg;
+extern f64 kCameraBehindStepNegDeg;
+extern f64 kCameraClearHeadingStepNegDeg;
 extern Owner *gEventTimer;
 extern Car *gCarPosBlock;
 extern u8 *gCameraOrbitState;
 extern Wheel *gCarWheelPtrs[4];
-extern f64 D_80165318;
-extern f64 D_80165340;
-extern f64 D_80165368;
+extern f64 gEventTimerPosX;
+extern f64 gEventTimerPrevF48;
+extern f64 gEventTimerPosZ;
 extern s16 gWheelHeadingDeg[4];
 extern f64 gCarOffsetRadius;
 extern f64 gCarProbeRadius;
@@ -103,9 +103,9 @@ extern Car *gCurrentCar;
     gCarProbeRadius = gCurrentCar->hdr->f24;
     gCameraBaseRadius = gCurrentCar->hdr->f28;
     airWheelMask = 0;
-    D_80165318 = gEventTimer->f40;
-    D_80165340 = gEventTimer->f48;
-    D_80165368 = gEventTimer->f50;
+    gEventTimerPosX = gEventTimer->f40;
+    gEventTimerPrevF48 = gEventTimer->f48;
+    gEventTimerPosZ = gEventTimer->f50;
 
     for (i = 0; i < 4; i++) {
         wheelAngle = gCarWheelPtrs[i]->f24;
@@ -122,55 +122,55 @@ extern Car *gCurrentCar;
         startRumblePattern(1, car->f2D4);
         switch (airWheelMask) {
         case 3:
-            t = (f64)carSpeedF * D_800ABAB0;
+            t = (f64)carSpeedF * kCarSpeedOrbitScale;
             updateCameraOrbit(sp44, t < 0.0f ? -t : t);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             sp3C = 90.0f;
             break;
         case 12:
-            t = (f64)carSpeedF * D_800ABAB8;
+            t = (f64)carSpeedF * kWallNudgeSpeedScale;
             nudgeCameraAwayFromWalls(sp44, t < 0.0f ? -t : t);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             sp3C = 90.0f;
             break;
         case 11:
-            sp3C = findClearCameraHeading(sp44, D_800ABAC0, 0, 1);
+            sp3C = findClearCameraHeading(sp44, kCameraSearchStepDeg, 0, 1);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 1:
-            sp3C = findClearCameraHeading(sp44, D_800ABAC8, 0, 1);
+            sp3C = findClearCameraHeading(sp44, kCameraHeadingStepDeg, 0, 1);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 9:
-            sp3C = findClearCameraHeading(sp44, D_800ABAD0, 0, 1);
+            sp3C = findClearCameraHeading(sp44, kCameraSearchStepDegAlt, 0, 1);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 13:
-            sp3C = findClearCameraHeadingBehind(sp44, D_800ABAD8, 3, 2);
+            sp3C = findClearCameraHeadingBehind(sp44, kCameraBehindStepDeg, 3, 2);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 8:
-            sp3C = findClearCameraHeadingBehind(sp44, D_800ABAE0, 3, 2);
+            sp3C = findClearCameraHeadingBehind(sp44, kCameraBehindStepPosDeg, 3, 2);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 7:
-            sp3C = findClearCameraHeading(sp44, D_800ABAE8, 1, 0);
+            sp3C = findClearCameraHeading(sp44, kCameraSearchStepPosDeg, 1, 0);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 2:
-            sp3C = findClearCameraHeading(sp44, D_800ABAF0, 1, 0);
+            sp3C = findClearCameraHeading(sp44, kCameraForwardStepPosDeg2, 1, 0);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 6:
-            sp3C = findClearCameraHeading(sp44, D_800ABAF8, 1, 0);
+            sp3C = findClearCameraHeading(sp44, kCameraClearHeadingStepDeg, 1, 0);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 14:
-            sp3C = findClearCameraHeadingBehind(sp44, D_800ABB00, 2, 3);
+            sp3C = findClearCameraHeadingBehind(sp44, kCameraBehindStepNegDeg, 2, 3);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 4:
-            sp3C = findClearCameraHeadingBehind(sp44, D_800ABB08, 2, 3);
+            sp3C = findClearCameraHeadingBehind(sp44, kCameraClearHeadingStepNegDeg, 2, 3);
             setEventTimerPointByHeading(gCarPosBlock->f78, gCarPosBlock->f88, gCurrentCar->f3B8, -gCarOffsetRadius);
             break;
         case 5:
@@ -181,8 +181,8 @@ extern Car *gCurrentCar;
         }
         updateWobbleOutputs(car, airWheelMask, sp3C);
         setWheelMaskFlagsIfFast(car, airWheelMask);
-        gEventTimer->f120 += gEventTimer->f40 - D_80165318;
-        gEventTimer->f130 += gEventTimer->f50 - D_80165368;
+        gEventTimer->f120 += gEventTimer->f40 - gEventTimerPosX;
+        gEventTimer->f130 += gEventTimer->f50 - gEventTimerPosZ;
     }
     car->f398 = (u16)(u32)updateRumbleState(prevY - car->f110, car->f398);
 }

@@ -43,19 +43,19 @@ void osStartThread(void *);
 
 extern s32 audioThreadCreated;
 extern AudioBufs gAudioBufs;
-extern u8 D_8019C6F0[];
+extern u8 gAudioPollThread[];
 extern u8 gAudioPollMesgQueue[];
-extern u8 D_8019C8B8[];
+extern u8 gAudioPollMesgBuf[];
 extern u8 gAudioDmaMesgQueue[];
-extern u8 D_8019C8F0[];
-extern s32 gAudioSynth;
+extern u8 gAudioDmaMesgBuf[];
+extern s32 gAudioSynthState;
 extern u8 gAudioDmaState;
 extern s32 gAudioMinFrameSamples;
 extern u32 gAudioSamplesPerFrame;
-extern s32 D_8019E974;
+extern s32 gAudioMaxFrameSamples;
 extern s32 gAudioCmdListSize;
 extern u8 gAudioDmaQueue[];
-extern s32 D_8019E998;
+extern s32 gAudioInitMode;
 extern DmaBuf *gAudioDmaBufs;
 extern void *gAudioDmaIoMesgs;
 extern void *gAudioDmaMesgPtrs;
@@ -69,7 +69,7 @@ void audioInitSystem(s32 mode, AudioSynConfig *synConfig, s32 threadPri, AudioIn
     u32 i;
     f32 samplesPerFrame;
 
-    D_8019E998 = mode;
+    gAudioInitMode = mode;
     gAudioDmaBufSize = dmaBufSize;
     gAudioDmaState = 0;
     synConfig->dmaCallBack = initAudioDmaList;
@@ -87,9 +87,9 @@ void audioInitSystem(s32 mode, AudioSynConfig *synConfig, s32 threadPri, AudioIn
         gAudioSamplesPerFrame = (gAudioSamplesPerFrame & ~0xF) + 0x10;
     }
     gAudioMinFrameSamples = gAudioSamplesPerFrame - 0x10;
-    D_8019E974 = gAudioSamplesPerFrame + 0x100;
+    gAudioMaxFrameSamples = gAudioSamplesPerFrame + 0x100;
 
-    alInit((s32)&gAudioSynth, synConfig);
+    alInit((s32)&gAudioSynthState, synConfig);
 
     gAudioDmaBufs->prev = 0;
     gAudioDmaBufs->next = 0;
@@ -107,16 +107,16 @@ void audioInitSystem(s32 mode, AudioSynConfig *synConfig, s32 threadPri, AudioIn
         gAudioBufs.tasks[i] = alHeapDBAlloc(0, 0, synConfig->heap, 1, 0x90);
         gAudioBufs.tasks[i]->type = 2;
         gAudioBufs.tasks[i]->self = gAudioBufs.tasks[i];
-        gAudioBufs.tasks[i]->data = alHeapDBAlloc(0, 0, synConfig->heap, 1, D_8019E974 * 4U);
+        gAudioBufs.tasks[i]->data = alHeapDBAlloc(0, 0, synConfig->heap, 1, gAudioMaxFrameSamples * 4U);
     }
 
-    osCreateMesgQueue(gAudioDmaMesgQueue, (s32)D_8019C8F0, 8);
-    osCreateMesgQueue(gAudioPollMesgQueue, (s32)D_8019C8B8, 8);
+    osCreateMesgQueue(gAudioDmaMesgQueue, (s32)gAudioDmaMesgBuf, 8);
+    osCreateMesgQueue(gAudioPollMesgQueue, (s32)gAudioPollMesgBuf, 8);
     osCreateMesgQueue(gAudioDmaQueue, (s32)gAudioDmaMesgPtrs, (numDmaBufs << 1));
 
     if (audioThreadCreated == 0) {
-        osCreateThread(D_8019C6F0, 3, audioPollMessages, 0, &gAudioDmaState, threadPri);
+        osCreateThread(gAudioPollThread, 3, audioPollMessages, 0, &gAudioDmaState, threadPri);
     }
-    osStartThread(D_8019C6F0);
+    osStartThread(gAudioPollThread);
     audioThreadCreated = 1;
 }

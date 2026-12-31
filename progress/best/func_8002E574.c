@@ -24,41 +24,41 @@ extern f64 kYawBoostStrengthF64;
 extern f64 kSteerYawLargeGainF64;
 extern f64 kCounterSteerSineDivisorF64;
 extern f64 D_800AB408;
-extern f64 D_800AB410;
-extern f64 D_800AB418;
-extern f64 D_800AB420;
-extern f64 D_800AB428;
-extern f64 D_800AB430;
-extern f64 D_800AB438;
-extern f64 D_800AB440;
-extern f64 D_800AB448;
-extern f64 D_800AB450;
-extern f64 D_800AB458;
-extern f64 D_800AB460;
-extern f64 D_800AB468;
-extern f64 D_800AB470;
-extern f64 D_800AB478;
-extern f64 D_800AB480;
-extern f64 D_800AB488;
-extern f64 D_800AB490;
-extern f64 D_800AB498;
-extern f64 D_800AB4A0;
-extern f64 D_800AB4A8;
-extern f64 D_800AB4B0;
-extern f64 D_800AB4B8;
-extern f64 D_800AB4C0;
-extern f64 D_800AB4C8;
-extern f64 D_800AB4D0;
-extern f64 D_800AB4D8;
-extern f64 D_800AB4E0;
-extern f64 D_800AB4E8;
-extern f64 D_800AB4F0;
-extern f64 D_800AB4F8;
-extern f64 D_800AB500;
-extern f64 D_800AB508;
-extern f64 D_800AB510;
-extern f64 D_800AB518;
-extern f64 D_800AB520;
+extern f64 kCounterSteerSineDivisorAltF64;
+extern f64 kSineScalePiF64;
+extern f64 kArcSegmentStepScaleF32;
+extern f64 kSteerValueClampF64;
+extern f64 kSteerValCounterDivisorF64;
+extern f64 kPiRadiansF64;
+extern f64 kSteerCorrectSineDivisorF64;
+extern f64 kPiRadiansSteerF64;
+extern f64 kSteerRateDecayF64;
+extern f64 kSteerRateDeadzoneF64;
+extern f64 kSteerOffsetDecayF64;
+extern f64 kSteerRateDecayIdleF64;
+extern f64 kSteerRateDeadzoneLowSpeedF64;
+extern f64 kSteerRateOffsetDecayThresholdF64;
+extern f64 kSteerOffsetDecayIdleF64;
+extern f64 kSteerRateDecayCounterF64;
+extern f64 kSteerRateDeadzoneCounterF64;
+extern f64 kSteerOffsetSineDivisorF64;
+extern f64 kPiF64Steer;
+extern f64 kCounterSteerOffsetAmpF64;
+extern f64 kSteerRateDecayCounterAltF64;
+extern f64 kSteerRateDeadzoneCounterAltF64;
+extern f64 kSteerOffsetSineDivisorAltF64;
+extern f64 kPiRadiansCounterAltF64;
+extern f64 kCounterSteerOffsetAmpAltF64;
+extern f64 kSteerOffsetDeadzoneF64;
+extern f64 kStillResetThresholdF64;
+extern f64 kPiF64YawCurve;
+extern f64 kSineGapDiffScaleF64;
+extern f64 kDegToRadiansF64;
+extern f64 kLateralSineInputScaleF64;
+extern f64 kLateralSineDivisorF64;
+extern f64 kPiLateralSineF64;
+extern f64 kSteerEventScaleF64;
+extern f64 kSteerLimitF32;
 extern void *gEventTimer;
 
 void func_8002E574(u8 *arg0) {
@@ -161,7 +161,7 @@ void func_8002E574(u8 *arg0) {
         } else if ((0.0 < turn) && (spF0_1 < 0.0f)) {
             turnScaled = (f64)spF0_1 * 30.0;
             absTurn = (turnScaled < 0.0) ? -turnScaled : turnScaled;
-            turn -= turn * (f64)sinRadians((f32)((absTurn / D_800AB410) * D_800AB418));
+            turn -= turn * (f64)sinRadians((f32)((absTurn / kCounterSteerSineDivisorAltF64) * kSineScalePiF64));
         }
     }
 
@@ -172,23 +172,23 @@ void func_8002E574(u8 *arg0) {
         (f64 *)(arg0 + 0x3C0),
         turn,
         sp168,
-        sp198 * D_800AB420
+        sp198 * kArcSegmentStepScaleF32
     );
     FLD(arg0, f32, 0x3D0) = (f32)angleDeltaDeg((f64)FLD(arg0, f32, 0x3D0), FLD(arg0, f64, 0x3C0));
 
     f = FLD(FLD(arg0, u8 *, 0x4), f32, 0xC);
     ratio = (0.0f == f) ? 0.0 : (FLD(sp60, f64, 0x18) / (f64)f);
 
-    steerVal = clampToBound((f64)FLD(arg0, f32, 0x3CC) + FLD(arg0, f64, 0x198) * (f64)ratio, D_800AB428);
+    steerVal = clampToBound((f64)FLD(arg0, f32, 0x3CC) + FLD(arg0, f64, 0x198) * (f64)ratio, kSteerValueClampF64);
     if ((steerVal < 0.0 ? -steerVal : steerVal) <= 20.0) {
         if ((steerVal < 0.0) && (spF0_1 > 0.0f)) {
             tmp = (f64)spF0_1 * 30.0;
             absSteer = (tmp < 0.0) ? -tmp : tmp;
-            steerVal -= steerVal * (f64)sinRadians((f32)((absSteer / D_800AB430) * D_800AB438));
+            steerVal -= steerVal * (f64)sinRadians((f32)((absSteer / kSteerValCounterDivisorF64) * kPiRadiansF64));
         } else if ((0.0 < steerVal) && (spF0_1 < 0.0f)) {
             tmp = (f64)spF0_1 * 30.0;
             absSteer = (tmp < 0.0) ? -tmp : tmp;
-            steerVal -= steerVal * (f64)sinRadians((f32)((absSteer / D_800AB440) * D_800AB448));
+            steerVal -= steerVal * (f64)sinRadians((f32)((absSteer / kSteerCorrectSineDivisorF64) * kPiRadiansSteerF64));
         }
     }
 
@@ -205,43 +205,43 @@ void func_8002E574(u8 *arg0) {
 
     if (1.0f < speed) {
         if ((speedNum < 0.0 ? -speedNum : speedNum) < 20.0) {
-            FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * D_800AB450);
+            FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * kSteerRateDecayF64);
             f = FLD(arg0, f32, 0x3D4);
-            if ((f64)(f < 0.0f ? -f : f) < D_800AB458) {
+            if ((f64)(f < 0.0f ? -f : f) < kSteerRateDeadzoneF64) {
                 FLD(arg0, f32, 0x3D4) = 0.0f;
             }
             if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < 1.0f) {
-                FLD(arg0, f32, 0x3CC) = (f32)((f64)FLD(arg0, f32, 0x3CC) * D_800AB460);
+                FLD(arg0, f32, 0x3CC) = (f32)((f64)FLD(arg0, f32, 0x3CC) * kSteerOffsetDecayF64);
             }
         } else {
             spF0_0 = (f64)FLD(arg0, f32, 0x3D0) * 0.125;
         }
     } else {
-        FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * D_800AB468);
-        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < D_800AB470) {
+        FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * kSteerRateDecayIdleF64);
+        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < kSteerRateDeadzoneLowSpeedF64) {
             FLD(arg0, f32, 0x3D4) = 0.0f;
         }
-        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < D_800AB478) {
-            FLD(arg0, f32, 0x3CC) = (f32)((f64)FLD(arg0, f32, 0x3CC) * D_800AB480);
+        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < kSteerRateOffsetDecayThresholdF64) {
+            FLD(arg0, f32, 0x3CC) = (f32)((f64)FLD(arg0, f32, 0x3CC) * kSteerOffsetDecayIdleF64);
         }
     }
     sp140 = speedNum;
 
     if ((FLD(arg0, f32, 0x3CC) < 0.0f) && (0.0f < spF0_1)) {
-        FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * D_800AB488);
-        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < D_800AB490) {
+        FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * kSteerRateDecayCounterF64);
+        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < kSteerRateDeadzoneCounterF64) {
             FLD(arg0, f32, 0x3D4) = 0.0f;
         }
         if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < 1.0f) {
-            FLD(arg0, f32, 0x3CC) = (f32)((f64)sinRadians((f32)((((f64)spF0_1 * 80.0) / D_800AB498) * D_800AB4A0)) * D_800AB4A8 + (f64)FLD(arg0, f32, 0x3CC));
+            FLD(arg0, f32, 0x3CC) = (f32)((f64)sinRadians((f32)((((f64)spF0_1 * 80.0) / kSteerOffsetSineDivisorF64) * kPiF64Steer)) * kCounterSteerOffsetAmpF64 + (f64)FLD(arg0, f32, 0x3CC));
         }
     } else if ((0.0f < FLD(arg0, f32, 0x3CC)) && (spF0_1 < 0.0f)) {
-        FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * D_800AB4B0);
-        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < D_800AB4B8) {
+        FLD(arg0, f32, 0x3D4) = (f32)((f64)FLD(arg0, f32, 0x3D4) * kSteerRateDecayCounterAltF64);
+        if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < kSteerRateDeadzoneCounterAltF64) {
             FLD(arg0, f32, 0x3D4) = 0.0f;
         }
         if ((f64)(FLD(arg0, f32, 0x3D4) < 0.0f ? -FLD(arg0, f32, 0x3D4) : FLD(arg0, f32, 0x3D4)) < 1.0f) {
-            FLD(arg0, f32, 0x3CC) = (f32)((f64)sinRadians((f32)((((f64)spF0_1 * 80.0) / D_800AB4C0) * D_800AB4C8)) * D_800AB4D0 + (f64)FLD(arg0, f32, 0x3CC));
+            FLD(arg0, f32, 0x3CC) = (f32)((f64)sinRadians((f32)((((f64)spF0_1 * 80.0) / kSteerOffsetSineDivisorAltF64) * kPiRadiansCounterAltF64)) * kCounterSteerOffsetAmpAltF64 + (f64)FLD(arg0, f32, 0x3CC));
         }
     } else {
         deltaYaw = FLD(arg0, f32, 0x3D0);
@@ -258,7 +258,7 @@ void func_8002E574(u8 *arg0) {
     }
 
     f = FLD(arg0, f32, 0x3CC);
-    if ((f64)(f < 0.0f ? -f : f) <= D_800AB4D8) {
+    if ((f64)(f < 0.0f ? -f : f) <= kSteerOffsetDeadzoneF64) {
         FLD(arg0, f32, 0x3CC) = 0.0;
     }
     FLD(arg0, f32, 0x3CC) += FLD(arg0, f32, 0x3D4);
@@ -271,7 +271,7 @@ void func_8002E574(u8 *arg0) {
         }
     }
 
-    if ((sp178 < 0.0 ? -sp178 : sp178) < D_800AB4E0) {
+    if ((sp178 < 0.0 ? -sp178 : sp178) < kStillResetThresholdF64) {
         FLD(arg0, f32, 0x3C8) = 0.0f;
         FLD(arg0, f32, 0x3CC) = 0.0f;
         FLD(arg0, f64, 0x3C0) = FLD(arg0, f64, 0x3B8);
@@ -280,7 +280,7 @@ void func_8002E574(u8 *arg0) {
     yaw2 = FLD(arg0, f64, 0x158);
     if ((yaw2 < 0.0 ? -yaw2 : yaw2) <= 120.0) {
         absYaw2 = (yaw2 < 0.0) ? -yaw2 : yaw2;
-        c = (f32)(1.0 - (f64)cosRadians((f32)((f64)((f32)(absYaw2 * 0.75) / 180.0f) * D_800AB4E8)));
+        c = (f32)(1.0 - (f64)cosRadians((f32)((f64)((f32)(absYaw2 * 0.75) / 180.0f) * kPiF64YawCurve)));
         p4 = FLD(arg0, u8 *, 0x4);
         c = FLD(p4, f32, 0x20) * c;
         spC8 = (f64)(FLD(p4, f32, 0x20) - c);
@@ -318,7 +318,7 @@ void func_8002E574(u8 *arg0) {
     sp98 = sineOffsetForGap((f64)FLD(FLD(arg0, u8 *, 0x4), f32, 0xC), FLD(sp60, f64, 0x18), FLD(FLD(arg0, u8 *, 0x0), u16, 0x8));
     sp90 = sineOffsetForGap((f64)FLD(FLD(arg0, u8 *, 0x4), f32, 0x10), FLD(sp5C, f64, 0x18), FLD(FLD(arg0, u8 *, 0x0), u16, 0xA));
     diff = sp90 - sp98;
-    sp80 = ((diff * D_800AB4F0) / (f64)FLD(FLD(arg0, u8 *, 0x4), f32, 0x4)) / D_800AB4F8;
+    sp80 = ((diff * kSineGapDiffScaleF64) / (f64)FLD(FLD(arg0, u8 *, 0x4), f32, 0x4)) / kDegToRadiansF64;
     if (5.0 < sp80) {
         sp80 = 5.0;
     }
@@ -336,7 +336,7 @@ void func_8002E574(u8 *arg0) {
         }
     }
 
-    s = (f64)sinRadians((f32)((((f64)(f32)sp150 * D_800AB500) / D_800AB508) * D_800AB510)) * 2.5;
+    s = (f64)sinRadians((f32)((((f64)(f32)sp150 * kLateralSineInputScaleF64) / kLateralSineDivisorF64) * kPiLateralSineF64)) * 2.5;
     if (3.0 < s) {
         s = 3.0;
     }
@@ -346,7 +346,7 @@ void func_8002E574(u8 *arg0) {
 
     FLD(gEventTimer, f32, 0x140) = (f32)sp80;
     FLD(gEventTimer, f32, 0x148) = (f32)s;
-    FLD(gEventTimer, f32, 0x14C) = (f32)((sp90 - diff * 0.5) * D_800AB518 * D_800AB520);
+    FLD(gEventTimer, f32, 0x14C) = (f32)((sp90 - diff * 0.5) * kSteerEventScaleF64 * kSteerLimitF32);
 }
 
 

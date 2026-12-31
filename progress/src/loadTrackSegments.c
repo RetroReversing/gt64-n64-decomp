@@ -57,8 +57,8 @@ extern s32 gTrackBufferNext;
 extern u32 gFreeTrackBufferIndex;
 extern s32 *gTrackResources;
 extern s32 gTrackDataBase;
-extern u16 D_80161F60;
-extern TrackNode *D_80161F64;
+extern u16 loadedTrackSegmentCount;
+extern TrackNode *gLoadedTrackNodes;
 extern s16 gTrackSegmentSlots[];
 extern u16 gTrackSegRangeA;
 extern u16 gTrackNeighborCountB;
@@ -79,10 +79,10 @@ extern u16 gTrackNeighborCountB;
     Mtx *mtx;
 
     gTrackResources = trackEntryTable[gRankLookupResult].res;
-    D_80161F60 = trackEntryTable[gRankLookupResult].count;
+    loadedTrackSegmentCount = trackEntryTable[gRankLookupResult].count;
     bufSize = trackEntryTable[gRankLookupResult].bufSize;
     gTrackDataBase = trackEntryTable[gRankLookupResult].dataBase;
-    D_80161F64 = trackEntryTable[gRankLookupResult].nodes;
+    gLoadedTrackNodes = trackEntryTable[gRankLookupResult].nodes;
     registerGfxSeg(0xA, eventNextRamAddr);
     eventNextRamAddr = dmaRomChunk(gTrackResources[0], eventNextRamAddr, gTrackResources[1]);
 
@@ -104,20 +104,20 @@ extern u16 gTrackNeighborCountB;
     }
 
     p = gTrackSegmentSlots;
-    for (i = (D_80161F60 - pre) + 1; i <= D_80161F60; i++) {
+    for (i = (loadedTrackSegmentCount - pre) + 1; i <= loadedTrackSegmentCount; i++) {
         *p++ = i;
     }
-    for (i = 1; i <= D_80161F60; i++) {
+    for (i = 1; i <= loadedTrackSegmentCount; i++) {
         *p++ = i;
     }
     for (i = 1; i <= gTrackNeighborCountB; i++) {
         *p++ = i;
     }
 
-    setTrackNodes(D_80161F64);
+    setTrackNodes(gLoadedTrackNodes);
     i = 1;
     totalMtx = 0;
-    node = D_80161F64;
+    node = gLoadedTrackNodes;
     if (node->subs != 0) {
         do {
             sub1 = node->subs;
@@ -133,7 +133,7 @@ extern u16 gTrackNeighborCountB;
     }
 
     if ((u32)(0x38F800 - ((u32)eventNextRamAddr & 0xFFFFFF)) >= (u32)(totalMtx << 6)) {
-        node = D_80161F64;
+        node = gLoadedTrackNodes;
         totalMtx = 0;
         gPrebakedMtxBase = eventNextRamAddr;
         mtx = (Mtx *)eventNextRamAddr;

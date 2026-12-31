@@ -6,8 +6,8 @@ extern u8 gMotionSurfaceClass[];
 extern void *gEventTimer;
 f64 scaleFramesToSeconds(f64 arg0, f64 arg1);
 f64 safeDivideScaled(f64, f64, f64);
-extern f64 D_800AB978;
-extern f64 D_800AB980;
+extern f64 kMotionSpeedScale;
+extern f64 kMsToSecondsFactor;
 
 /* Scales a motion input speed by the current surface's divisor, the motion state's scale and the character's scale, then maps the result through the shared curve helper. */ f64 calcMotionInput(f64 arg0, s32 arg2, s32 arg3) {
     int pad[8];
@@ -22,5 +22,5 @@ extern f64 D_800AB980;
     charScale = gMotionCharScale[arg3];
     stateScale = gMotionStateScale[arg2];
     ratio = safeDivideScaled(arg0, stateScale, charScale);
-    return scaleFramesToSeconds(ratio * surfaceDivisor, D_800AB978) * D_800AB980;
+    return scaleFramesToSeconds(ratio * surfaceDivisor, kMotionSpeedScale) * kMsToSecondsFactor;
 }

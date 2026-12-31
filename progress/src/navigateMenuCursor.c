@@ -1,4 +1,4 @@
-extern u16 menuPadPressed[];
+extern u16 gMenuPadPressed[];
 void sfxStart(s32, s32, s32);
 
 /* Moves a menu cursor up or down on D-pad press (0x800 up, 0x400 down), wrapping at the ends when there are at least two items, and plays a tick sfx when it moves. */ void navigateMenuCursor(s16 *cursor, u8 itemCount, u8 padIndex) {
@@ -22,8 +22,8 @@ void sfxStart(s32, s32, s32);
         canWrap = 1;
     }
     moved = 0;
-    if ((menuPadPressed[padIndex] & 0x800) || (menuPadPressed[padIndex] & 0x400)) {
-        if (menuPadPressed[padIndex] & 0x400) {
+    if ((gMenuPadPressed[padIndex] & 0x800) || (gMenuPadPressed[padIndex] & 0x400)) {
+        if (gMenuPadPressed[padIndex] & 0x400) {
             moved = 1;
             (*cursor)++;
             if (lastIndex < *cursor) {

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
-extern M2C_UNK D_8008EA58;
+extern M2C_UNK gEventTimerTrackBlock;
 extern void *gEventTimer;
 extern s16 repControlSlot;
 extern M2C_UNK *gEventTimerSharedTrack;
@@ -25,6 +25,6 @@ extern M2C_UNK armEventTimerLongCountdown;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = 2;
     repControlSlot = 0x80;
     M2C_FIELD(gEventTimer, s32 *, 0x1C) = (s32) (M2C_FIELD(gEventTimer, s32 *, 0x1C) | 0x8000);
-    gEventTimerSharedTrack = &D_8008EA58;
+    gEventTimerSharedTrack = &gEventTimerTrackBlock;
     setEventTimerCallback(&tickEventTimerCountdownStep, &armEventTimerLongCountdown);
 }

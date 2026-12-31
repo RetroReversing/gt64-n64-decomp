@@ -17,8 +17,8 @@ s32 setSfxVoiceState(s32 arg0, s32 arg1);
 s32 setVoiceVolumeByHandle(s32 arg0, s32 arg1);
 extern s16 sfxGroupSoundIds[];
 extern s16 sfxGroupClassTable[];
-extern f64 D_800AD530;
-extern f64 D_800AD538;
+extern f64 kSfxMaxAudibleDistance;
+extern f64 gSfxDistanceToVolumeScale;
 extern s32 D_8019A04C;
 extern s16 gSfxStopRequested;
 
@@ -31,8 +31,8 @@ void updateSfxSlot(f32 distance, s16 sfxGroup, s16 otherGroup) {
         if ((u32)sfxGroup >= 7U) {
             sfxGroup = 0;
         }
-        if (((f64)distance > 0.0) && ((f64)distance < D_800AD530)) {
-            volume = 105 - (s16)((f64)distance * D_800AD538);
+        if (((f64)distance > 0.0) && ((f64)distance < kSfxMaxAudibleDistance)) {
+            volume = 105 - (s16)((f64)distance * gSfxDistanceToVolumeScale);
         } else {
             volume = 0;
         }

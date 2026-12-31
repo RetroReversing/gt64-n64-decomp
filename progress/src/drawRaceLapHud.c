@@ -11,7 +11,7 @@ extern void *gEventTimer;
 extern s32 hudOptionFlags;
 extern s16 gTimerCompletedMask;
 extern s16 gRaceLapCount;
-extern u8 hudDisplayFlags;
+extern u8 gHudDisplayFlags;
 extern s16 gLeaderLap;
 
 extern char sLapTotalFormatHud[];
@@ -24,8 +24,8 @@ void drawRaceLapHud(void) {
     s32 baseY;
     char lapText[8];
 
-    if (!(hudDisplayFlags & ((__repair_record_D_800DB5D0*)gEventTimer)->field_22)) {
-        if (hudDisplayFlags & 0x7F) {
+    if (!(gHudDisplayFlags & ((__repair_record_D_800DB5D0*)gEventTimer)->field_22)) {
+        if (gHudDisplayFlags & 0x7F) {
             labelY = 0x10;
             do { labelX = 0xBC; } while (0);
             baseY = 0x78;

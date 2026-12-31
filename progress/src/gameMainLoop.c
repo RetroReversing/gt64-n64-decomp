@@ -35,14 +35,14 @@ extern s32 gMainLoopFrameCount;
 extern s32 gEventFrameCounter;
 extern s16 gEventPendingFlags;
 extern u16 gEventLabelBlink;
-extern u16 D_800DB248;
+extern u16 gEventLabelBlinkDown;
 extern u16 gEventTimerStep;
-extern u8 D_800DB24C;
+extern u8 gMainLoopViewMode;
 extern u8 eventTimerPhase;
 extern u8 D_800DB24E;
 extern s16 gEventTimerPan;
-extern s32 D_800DB3E0;
-extern s32 D_800DB3F8;
+extern s32 gMainLoopSingleMesgQueue;
+extern s32 gMainLoopSingleMesgBuf;
 extern u8 gDebugViewMode;
 extern s32 (**gEventTimer)(void);
 extern s32 (*gEventTimerIdleObject)(void);
@@ -75,9 +75,9 @@ extern u8 gEventTimerActiveBank;
     startGfxThread();
     initInputSystem();
     osCreateMesgQueue(&msgQueue, (s32)msgBuf, 8);
-    osCreateMesgQueue(&D_800DB3E0, (s32)&D_800DB3F8, 1);
+    osCreateMesgQueue(&gMainLoopSingleMesgQueue, (s32)&gMainLoopSingleMesgBuf, 1);
     initServiceMesgQueues();
-    D_800DB24C = 0xF0;
+    gMainLoopViewMode = 0xF0;
     eventTimerPhase = 0;
     D_800DB24E = 1;
     eventTimerBankIndex = 0;
@@ -86,12 +86,12 @@ extern u8 gEventTimerActiveBank;
         do {
             osRecvMesg(&msgQueue, &msg, 1);
             gEventLabelBlink += 1;
-            D_800DB248 -= 1;
+            gEventLabelBlinkDown -= 1;
             gEventFrameCounter += 1;
             updatePadInput();
             gEventTimerStep = gEventTimerStepAccum;
             gEventTimerStepAccum = 0;
-            if ((D_800DB24C == 0xF0) || ((D_800DB24C != 0xF0) && (gDebugPadButtons & 0x2000))) {
+            if ((gMainLoopViewMode == 0xF0) || ((gMainLoopViewMode != 0xF0) && (gDebugPadButtons & 0x2000))) {
                 gDebugViewMode = 2;
                 gEventTimer = &gEventTimerIdleObject;
                 (*gEventTimer)();
@@ -103,7 +103,7 @@ extern u8 gEventTimerActiveBank;
                     resetEventTimerBank();
                     runEventTimerNodes();
                     if (gPadPressed & 0x1000) {
-                        D_800DB24C = 4;
+                        gMainLoopViewMode = 4;
                         gDebugViewMode = 0;
                         initDebugSprite();
                     }
@@ -114,31 +114,31 @@ extern u8 gEventTimerActiveBank;
                 }
             } else {
                 if (gPadPressed & 0x1000) {
-                    D_800DB24C = 0xF0;
+                    gMainLoopViewMode = 0xF0;
                         }
                 if (gPadPressed & 0x8000) {
-                    switch (D_800DB24C) {
+                    switch (gMainLoopViewMode) {
                     case 1:
-                        D_800DB24C = 2;
+                        gMainLoopViewMode = 2;
                                     break;
                     case 2:
-                        D_800DB24C = 3;
+                        gMainLoopViewMode = 3;
                         debugDumpTaskList();
                                     break;
                     case 3:
-                        D_800DB24C = 1;
+                        gMainLoopViewMode = 1;
                                     break;
                     case 4:
-                        D_800DB24C = 1;
+                        gMainLoopViewMode = 1;
                                     break;
                     }
                 }
-                switch (D_800DB24C) {
+                switch (gMainLoopViewMode) {
                 case 3:
                 case 4:
                     break;
                 default:
-                    D_800DB24C = 0xF0;
+                    gMainLoopViewMode = 0xF0;
                     break;
                 case 1:
                     debugTcbViewTick();

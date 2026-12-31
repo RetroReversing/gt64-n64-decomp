@@ -85,12 +85,12 @@ typedef struct {
     s8 flip;
 } SpriteCmd;
 
-#define PKT(a, b) { Gfx *_g = gGfxDlPtr++; _g->words.w0 = (a); _g->words.w1 = (b); }
+#define PKT(a, b) { Gfx *_g = gGfxDlWritePtr++; _g->words.w0 = (a); _g->words.w1 = (b); }
 
 void emitGfxSegmentSetup(void);
 void submitGfxTask(void *, s32, s32, s32, s32);
 
-extern Gfx *gGfxDlPtr;
+extern Gfx *gGfxDlWritePtr;
 extern SpriteCmd *gSpriteCmdWritePtr;
 extern SpriteCmd gSpriteCmdRing[512];
 
@@ -115,10 +115,10 @@ void func_8000AEE8(Task *arg0) {
 
     node = arg0->head;
     if (node != NULL) {
-        gGfxDlPtr = arg0->dlStart;
+        gGfxDlWritePtr = arg0->dlStart;
         emitGfxSegmentSetup();
         PKT(0xBA000C02, 0x2000);
-        { Gfx *_g = gGfxDlPtr++; _g->words.w0 = 0xBA001402; _g->words.w1 = 0; _g = gGfxDlPtr++; _g->words.w0 = 0xE7000000; _g->words.w1 = 0; }
+        { Gfx *_g = gGfxDlWritePtr++; _g->words.w0 = 0xBA001402; _g->words.w1 = 0; _g = gGfxDlWritePtr++; _g->words.w0 = 0xE7000000; _g->words.w1 = 0; }
         do {
             flip = 0;
             info = node->info;
@@ -255,7 +255,7 @@ void func_8000AEE8(Task *arg0) {
         } while (node != NULL);
         PKT(0xE9000000, 0);
         PKT(0xB8000000, 0);
-        arg0->dlSize = (gGfxDlPtr - arg0->dlStart) * sizeof(Gfx);
+        arg0->dlSize = (gGfxDlWritePtr - arg0->dlStart) * sizeof(Gfx);
         submitGfxTask(arg0, (s32)arg0->dlStart, 0, 6, 1);
     }
 }

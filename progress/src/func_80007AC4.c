@@ -56,31 +56,31 @@ s32 osWritebackDCacheAll(void);
 extern s32 osTvType;
 extern u8 osViModeTable[];
 extern u8 viModeMpal[];
-extern void *gNodeListHead;
+extern void *gEventSubscriberListHead;
 extern u8 gSystemMesgQueue[];
-extern u8 D_800DB26C[];
+extern u8 gSystemMesgBuf[];
 extern u8 gSpTaskMesgQueue[];
-extern u8 D_800DB2A4[];
+extern u8 gSpTaskMesgBuf[];
 extern u8 gDpTaskMesgQueue[];
-extern u8 D_800DB2DC[];
+extern u8 gDpTaskMesgBuf[];
 extern u8 gFramebufferMesgQueue[];
-extern u8 D_800DB314[];
+extern u8 gFramebufferMesgBuf[];
 extern u8 gAudioTaskMsgQueue[];
-extern u8 D_800DB34C[];
+extern u8 gAudioTaskMesgBuf[];
 extern u8 gGfxTaskMesgQueue[];
-extern u8 D_800DB384[];
-extern u8 D_800ECE00[];
-extern u8 D_800EEE00[];
-extern u8 D_800F0E00[];
-extern u8 D_800F0FB0[];
-extern u8 D_800F1160[];
+extern u8 gGfxTaskMesgBuf[];
+extern u8 gSystemEventThreadStack[];
+extern u8 gGfxSchedThreadStack[];
+extern u8 gSystemEventThread[];
+extern u8 gGfxSchedThread[];
+extern u8 gGfxDispatchThread[];
 extern void func_80007C80(void);
 extern s8 eventTimerPhase;
-extern s16 D_800DB3C4;
+extern s16 gEventRetraceMsgId;
 extern s16 D_800DB3C6;
 extern void (*gEventTimerIdleObject)(void);
 extern u32 gEventRandomSalt;
-extern u64 D_800F1310;
+extern u64 gSystemEventStartTimeUs;
 extern u32 hudOptionFlags;
 extern u16 gEventTimerStepAccum;
 extern void noopEventTimerHook(void);
@@ -96,17 +96,17 @@ void eventTimerHoldDone(void);
 void func_80007AC4(void);
 
 void initSystemThreads(s32 arg0, u8 viRetraceMode) {
-    *(s32 *)((u8 *)&gNodeListHead + 0) = 0;
-    *(s16 *)((u8 *)&gNodeListHead + 0x184) = 1;
-    *(s32 *)((u8 *)&gNodeListHead + 0x178) = 0;
-    *(s32 *)((u8 *)&gNodeListHead + 0x17C) = 0;
-    *(s32 *)((u8 *)&gNodeListHead + 0x180) = 0;
-    osCreateMesgQueue(gSystemMesgQueue, (s32) D_800DB26C, 8);
-    osCreateMesgQueue(gSpTaskMesgQueue, (s32) D_800DB2A4, 8);
-    osCreateMesgQueue(gDpTaskMesgQueue, (s32) D_800DB2DC, 8);
-    osCreateMesgQueue(gAudioTaskMsgQueue, (s32) D_800DB34C, 8);
-    osCreateMesgQueue(gGfxTaskMesgQueue, (s32) D_800DB384, 0x10);
-    osCreateMesgQueue(gFramebufferMesgQueue, (s32) D_800DB314, 8);
+    *(s32 *)((u8 *)&gEventSubscriberListHead + 0) = 0;
+    *(s16 *)((u8 *)&gEventSubscriberListHead + 0x184) = 1;
+    *(s32 *)((u8 *)&gEventSubscriberListHead + 0x178) = 0;
+    *(s32 *)((u8 *)&gEventSubscriberListHead + 0x17C) = 0;
+    *(s32 *)((u8 *)&gEventSubscriberListHead + 0x180) = 0;
+    osCreateMesgQueue(gSystemMesgQueue, (s32) gSystemMesgBuf, 8);
+    osCreateMesgQueue(gSpTaskMesgQueue, (s32) gSpTaskMesgBuf, 8);
+    osCreateMesgQueue(gDpTaskMesgQueue, (s32) gDpTaskMesgBuf, 8);
+    osCreateMesgQueue(gAudioTaskMsgQueue, (s32) gAudioTaskMesgBuf, 8);
+    osCreateMesgQueue(gGfxTaskMesgQueue, (s32) gGfxTaskMesgBuf, 0x10);
+    osCreateMesgQueue(gFramebufferMesgQueue, (s32) gFramebufferMesgBuf, 8);
     startDevMgrThread(0xFE);
     osViSetYScale(1.0f);
     switch (osTvType) {
@@ -122,21 +122,21 @@ void initSystemThreads(s32 arg0, u8 viRetraceMode) {
     osSetEventMesg(0xE, gSystemMesgQueue, 0x60);
     osSetEventMesg(4, gSpTaskMesgQueue, 0x62);
     osSetEventMesg(9, gDpTaskMesgQueue, 0x61);
-    osCreateThread(D_800F0E00, 0x10, systemEventThreadEntry, 0, D_800ECE00, 0x78);
-    osStartThread(D_800F0E00);
-    osCreateThread(D_800F0FB0, 0xF, func_80007AC4, 0, D_800EEE00, 0x76);
-    osStartThread(D_800F0FB0);
-    osCreateThread(D_800F1160, 0xE, func_80007C80, 0, D_800F0E00, 0x74);
-    osStartThread(D_800F1160);
+    osCreateThread(gSystemEventThread, 0x10, systemEventThreadEntry, 0, gSystemEventThreadStack, 0x78);
+    osStartThread(gSystemEventThread);
+    osCreateThread(gGfxSchedThread, 0xF, func_80007AC4, 0, gGfxSchedThreadStack, 0x76);
+    osStartThread(gGfxSchedThread);
+    osCreateThread(gGfxDispatchThread, 0xE, func_80007C80, 0, gSystemEventThread, 0x74);
+    osStartThread(gGfxDispatchThread);
 }
 
 void systemEventThreadEntry(void) {
     s32 sp5C;
 
     sp5C = 0;
-    *(s16 *)((u8 *)&gNodeListHead + 0x174) = 0x63;
-    *(s16 *)((u8 *)&gNodeListHead + 0x176) = 0x60;
-    D_800F1310 = 0;
+    *(s16 *)((u8 *)&gEventSubscriberListHead + 0x174) = 0x63;
+    *(s16 *)((u8 *)&gEventSubscriberListHead + 0x176) = 0x60;
+    gSystemEventStartTimeUs = 0;
     while (1) {
         osRecvMesg(gSystemMesgQueue, &sp5C, 1);
         hudOptionFlags++;
@@ -144,7 +144,7 @@ void systemEventThreadEntry(void) {
         gEventTimerStepAccum += 0xA6;
         if (sp5C != 0x60) {
             if (sp5C == 0x63) {
-                broadcastEventMessage((s32)&D_800DB3C4);
+                broadcastEventMessage((s32)&gEventRetraceMsgId);
             }
         } else {
             stopEventMusic();
@@ -156,8 +156,8 @@ void systemEventThreadEntry(void) {
             eventTimerAdd(startEventHoldFade, 1, 0);
             sendMessageToNodeList((s32)&D_800DB3C6);
         }
-        if (D_800F1310 == 0) {
-            D_800F1310 = (osGetTime() * 64) / 3000;
+        if (gSystemEventStartTimeUs == 0) {
+            gSystemEventStartTimeUs = (osGetTime() * 64) / 3000;
         }
     }
 }
@@ -165,7 +165,7 @@ void systemEventThreadEntry(void) {
 void broadcastEventMessage(s32 msg) {
     void *subscriber;
 
-    subscriber = gNodeListHead;
+    subscriber = gEventSubscriberListHead;
     if (subscriber != NULL) {
         do {
             if (!(gEventPendingFlags & hudOptionFlags & (((Rec_func_80007860_var_s0 *) subscriber)->mC) & 1)) {
@@ -179,7 +179,7 @@ void broadcastEventMessage(s32 msg) {
 void sendMessageToNodeList(s32 msg) {
     void *node;
 
-    node = gNodeListHead;
+    node = gEventSubscriberListHead;
     if (node != NULL) {
         do {
             osSendMesg((void *)(*(s32 *)((s8 *)node + 8)), (void *)msg, 0);
@@ -193,11 +193,11 @@ void pushListNodeLocked(Node *node, s32 value, s16 halfValue) {
     s32 oldIntState;
 
     oldIntState = setInterruptState(1);
-    node->next = (Node *)gNodeListHead;
+    node->next = (Node *)gEventSubscriberListHead;
     node->prev = NULL;
     node->val = value;
     node->half = halfValue;
-    gNodeListHead = node;
+    gEventSubscriberListHead = node;
     head = node->next;
     if (head != NULL) {
         head->prev = node;
@@ -217,7 +217,7 @@ void removeListNodeLocked(void **node) {
     if (node[1] != NULL) {
         ((void **)node[1])[0] = node[0];
     } else {
-        gNodeListHead = node[0];
+        gEventSubscriberListHead = node[0];
     }
     setInterruptState(oldState);
 }
@@ -247,7 +247,7 @@ void func_80007AC4(void) {
         yielded = 0;
         osRecvMesg(gAudioTaskMsgQueue, &sCurGfxTask, 1);
         osWritebackDCacheAll();
-        other = ((Sched *)&gNodeListHead)->curOther;
+        other = ((Sched *)&gEventSubscriberListHead)->curOther;
         if (other != NULL) {
             osSpTaskYield();
             osRecvMesg(gSpTaskMesgQueue, &msg, 1);
@@ -257,12 +257,12 @@ void func_80007AC4(void) {
                 yielded = 2;
             }
         }
-        ((Sched *)&gNodeListHead)->curGfx = sCurGfxTask;
+        ((Sched *)&gEventSubscriberListHead)->curGfx = sCurGfxTask;
         osSpTaskLoad((s32)sCurGfxTask + 0x10);
         osSpTaskStartGo((s32)sCurGfxTask + 0x10);
         osRecvMesg(gSpTaskMesgQueue, &msg, 1);
-        ((Sched *)&gNodeListHead)->curGfx = NULL;
-        if (((Sched *)&gNodeListHead)->flag180 != 0) {
+        ((Sched *)&gEventSubscriberListHead)->curGfx = NULL;
+        if (((Sched *)&gEventSubscriberListHead)->flag180 != 0) {
             osSendMesg(gFramebufferMesgQueue, &msg, 1);
         }
         if (yielded == 1) {

@@ -1,6 +1,6 @@
 #define FLD(p, t, o) (*(t *)((char *)(p) + (o)))
 
-extern f32 D_800AD5B0;
+extern f32 kAudioVoiceDefaultF24;
 extern s32 gAudioFrameRate;
 
 /* Clears one audio voice's state block (0x120 bytes of tables and counters) and writes its default envelope, pan and rate values; the saved flags byte at 0xE4 is kept. */
@@ -25,7 +25,7 @@ loop:
     }
     FLD(voice, u16, 0xB6) = 0xFFFF;
     FLD(voice, u8, 0xE3) = 0xFF;
-    FLD(voice, f32, 0x24) = D_800AD5B0;
+    FLD(voice, f32, 0x24) = kAudioVoiceDefaultF24;
     FLD(voice, u16, 0xB8) = FLD(voice, u16, 0xBA) = 0x6000 / gAudioFrameRate;
     FLD(voice, s16, 0xBC) = 1;
     FLD(voice, u8, 0xED) = 0;

@@ -2,7 +2,7 @@
 void formatRaceTime(s32, s32);
 s32 sprintf(char *, const char *, ...);
 extern const char splitNoChangeText[];
-extern const char splitSignedFmt[];
+extern const char gSplitSignedFmt[];
 extern const char splitPlusFmt[];
 extern const char splitMinusFmt[];
 typedef struct PlayerDisplay PlayerDisplay;
@@ -62,7 +62,7 @@ void showEventSplitDelta(void) {
         }
     }
     if (gEventType != 4) {
-        sprintf(gEventTimer->first, splitSignedFmt, sign, gEventTimer->text);
+        sprintf(gEventTimer->first, gSplitSignedFmt, sign, gEventTimer->text);
         gEventTimer->update = tickEventTimerIntro;
     } else {
         sprintf(gEventTimer->first, splitPlusFmt, gEventTimer->text);

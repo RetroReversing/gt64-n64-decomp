@@ -6,19 +6,19 @@ typedef struct Node {
 } Node;
 
 s32 setInterruptState(s32);
-extern Node *gNodeListHead;
+extern Node *gEventSubscriberListHead;
 
-/* Prepends a node to gNodeListHead with interrupts disabled, then restores the previous interrupt state. */
+/* Prepends a node to gEventSubscriberListHead with interrupts disabled, then restores the previous interrupt state. */
 void pushListNodeLocked(Node *node, s32 value, s16 halfValue) {
     Node *head;
     s32 oldIntState;
 
     oldIntState = setInterruptState(1);
-    node->next = gNodeListHead;
+    node->next = gEventSubscriberListHead;
     node->prev = NULL;
     node->val = value;
     node->half = halfValue;
-    gNodeListHead = node;
+    gEventSubscriberListHead = node;
     head = node->next;
     if (head != NULL) {
         head->prev = node;

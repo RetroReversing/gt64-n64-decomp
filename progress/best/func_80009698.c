@@ -41,7 +41,7 @@ typedef struct Node {
 
 extern View *gViewState;
 extern Node gDrawListHeadNode;
-extern Node *gDrawListHead;
+extern Node *gDrawNodeWritePtr;
 
 void func_80009698(Obj *arg0, u16 arg1) {
     int pad[2];
@@ -88,16 +88,16 @@ void func_80009698(Obj *arg0, u16 arg1) {
             if (((pitch <= 180.0f) && ((distSq = dySq + distXZ) <= sDrawDistSqLimitA)) ||
                 ((yaw >= 45.0f) && (yaw <= 135.0f) && (pitch <= 180.0f) && ((distSq = dySq + distXZ) <= sDrawDistSqLimitSide)) ||
                 ((pitch > 180.0f) && ((distSq = dySq + distXZ) <= sDrawDistSqLimitC))) {
-                gDrawListHead->m8 = distSq;
-                gDrawListHead->m0 = arg0->m2;
-                gDrawListHead->m2 = arg0->m4;
-                gDrawListHead->m14 = arg0;
-                gDrawListHead->m18 = dx;
-                gDrawListHead->m1C = dy;
-                gDrawListHead->m20 = dz;
+                gDrawNodeWritePtr->m8 = distSq;
+                gDrawNodeWritePtr->m0 = arg0->m2;
+                gDrawNodeWritePtr->m2 = arg0->m4;
+                gDrawNodeWritePtr->m14 = arg0;
+                gDrawNodeWritePtr->m18 = dx;
+                gDrawNodeWritePtr->m1C = dy;
+                gDrawNodeWritePtr->m20 = dz;
                 prev = &gDrawListHeadNode;
                 cur = gDrawListHeadNode.m10;
-                nodeFlags = gDrawListHead->m2;
+                nodeFlags = gDrawNodeWritePtr->m2;
                 if ((nodeFlags & 0x10) == 0) {
                     while (cur != NULL) {
                         if (distSq < cur->m8) {
@@ -117,9 +117,9 @@ void func_80009698(Obj *arg0, u16 arg1) {
                         cur = cur->m10;
                     }
                 }
-                prev->m10 = gDrawListHead;
-                gDrawListHead->m10 = cur;
-                gDrawListHead++;
+                prev->m10 = gDrawNodeWritePtr;
+                gDrawNodeWritePtr->m10 = cur;
+                gDrawNodeWritePtr++;
             }
         }
         arg1--;

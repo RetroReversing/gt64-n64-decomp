@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setEventTimerLabelFields(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK eventTimerLabelFadeData;
+extern M2C_UNK gEventTimerLabelFadeData;
 extern M2C_UNK **gEventTimer;
 extern M2C_UNK eventTimerFadeUpdate;
 
-/* Sets event label 0xE3 with a delay of 1 from eventTimerLabelFadeData, then switches the event timer to eventTimerFadeUpdate. */
+/* Sets event label 0xE3 with a delay of 1 from gEventTimerLabelFadeData, then switches the event timer to eventTimerFadeUpdate. */
 void beginEventTimerLabelFade(void) {
-    setEventTimerLabelFields(&eventTimerLabelFadeData, 0xE3, 1);
+    setEventTimerLabelFields(&gEventTimerLabelFadeData, 0xE3, 1);
     *gEventTimer = &eventTimerFadeUpdate;
 }

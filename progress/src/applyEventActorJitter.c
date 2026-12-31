@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 void storeMotionSpeed(f64 *, f64 *, s32, s32, s32); /* matched callee */
 void eventTimerSetJitter(u8, f32, f32); /* matched callee */
 M2C_UNK func_80042CCC(s16, f32);                    /* extern */
-extern f64 D_800AB6F8;
-extern f64 D_800AB700;
-extern f64 D_800AB708;
+extern f64 kJitterFactorA_f64;
+extern f64 kJitterFactorB_f64;
+extern f64 kEventJitterLimitF64;
 
 /* Computes a jitter amount from the actor's scale, clamps it to the limit, and applies it to the actor's jitter and sprite slot. */ void applyEventActorJitter(void *actor, f32 scale) {
     f64 maxJitter;
@@ -29,9 +29,9 @@ extern f64 D_800AB708;
     u16 slot;
     f64 *__base_D_800AB708;
 
-    __base_D_800AB708 = &D_800AB708;
+    __base_D_800AB708 = &kEventJitterLimitF64;
 
-    maxJitter = (f64) scale * D_800AB6F8 * D_800AB700;
+    maxJitter = (f64) scale * kJitterFactorA_f64 * kJitterFactorB_f64;
     jitter = 0.0;
     slot = M2C_FIELD(actor, u16 *, 0x2D4);
     storeMotionSpeed(&jitter, &maxJitter, (s32) M2C_FIELD(actor, s16 *, 0x178), (s32) M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0), u16 *, 0x10), 0x2710);

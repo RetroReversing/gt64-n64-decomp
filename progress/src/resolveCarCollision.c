@@ -14,8 +14,8 @@ extern f64 kHalfTurnDeg;
 extern f64 kRightAngleDeg;
 extern f64 kNegRightAngleDeg;
 extern f64 kDegToRad;
-extern f64 kLeanPos;
-extern f64 kLeanNeg;
+extern f64 kLeanSignNonNegAngle;
+extern f64 kLeanFactorNegAngle;
 
 f32 sinRadians(f32);
 f64 wrapAngle360(f64);
@@ -76,9 +76,9 @@ void resolveCarCollision(SceneState *carA, SceneState *carB, f32 contactAngleDeg
     impulseD = (f64) speedA;
     applyHeadingImpulse(carB, (f32) (impulseD * 0.5), contactAngleDeg);
     if (relAngleDeg >= 0.0f) {
-        leanSign = kLeanPos;
+        leanSign = kLeanSignNonNegAngle;
     } else {
-        leanSign = kLeanNeg;
+        leanSign = kLeanFactorNegAngle;
     }
     carA->lean = (f32) (leanSign * impulseD);
 }

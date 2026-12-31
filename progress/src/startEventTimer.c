@@ -1,7 +1,7 @@
 typedef struct { void (*unk0)(void); u8 pad4[0x1E]; u16 unk22; u8 pad24[0x1C]; f64 unk40; f64 unk48; u8 pad50[0x24]; u16 unk74; u8 pad76[0xAA]; s16 unk120; } S0;
 extern S0 *gEventTimer;
 extern u16 gEventPlayerRecordId;
-extern u16 gEventTimerFlags;
+extern u16 gEventRecordFlags;
 extern u8 gEventPhaseRgbBuffer[];
 extern u8 D_801C1580[];
 void eventTimerLoadAssetSet(s32);

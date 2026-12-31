@@ -63,8 +63,8 @@ struct SceneObject {
 
 extern SceneObject *gEventTimer;
 extern SceneObject *eventTimerTarget;
-extern const Offset D_80092DF0[6][2];
-extern f64 D_800AD4E8, D_800AD4F0, D_800AD4F8;
+extern const Offset eventTimerSpawnOffsets[6][2];
+extern f64 kEventChildYOffset, kEventChildXJitterScale, kEventChildRandomZScale;
 
 void eventTimerFree(void);
 void eventTimerFallStep(void);
@@ -113,23 +113,23 @@ void initEventTimerSpawn(void *, s16, f64, f64, f64, Block64 *);
     parentPayload->child.perSlot[slot]++;
     parentPayload->child.total++;
 
-    x = D_80092DF0[selector.index][slot >> 1].x;
+    x = eventTimerSpawnOffsets[selector.index][slot >> 1].x;
     if (selector.flipX) {
         x = 0.0f - x;
     }
-    y = (f32)((f64)D_80092DF0[selector.index][slot >> 1].y - D_800AD4E8);
+    y = (f32)((f64)eventTimerSpawnOffsets[selector.index][slot >> 1].y - kEventChildYOffset);
     if (selector.flipY) {
         y = 0.0f - y;
     }
-    z = (f32)((f64)D_80092DF0[selector.index][slot >> 1].z - 2.0);
+    z = (f32)((f64)eventTimerSpawnOffsets[selector.index][slot >> 1].z - 2.0);
     if (selector.flipZ) {
         z = 0.0f - z;
     }
 
     remainder = guRandom() % 1800;
-    x = (f32)((f64)x + ((f64)(f32)remainder * D_800AD4F0 - 9.0));
+    x = (f32)((f64)x + ((f64)(f32)remainder * kEventChildXJitterScale - 9.0));
     remainder = guRandom() % 1000;
-    z = (f32)((f64)z + ((f64)(f32)remainder * D_800AD4F8 - 5.0));
+    z = (f32)((f64)z + ((f64)(f32)remainder * kEventChildRandomZScale - 5.0));
     eventTimerTarget = gEventTimer->header.links.child->header.links.child;
 
     ownerPayload->owner.x = eventTimerTarget->header.state.x;

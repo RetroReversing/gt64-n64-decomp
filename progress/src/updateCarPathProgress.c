@@ -33,7 +33,7 @@ extern f32 eventPhaseScaleTable[];
 extern f64 kPathSegmentDecayF64;
 extern f64 kPiRadiansConvF64;
 extern f64 kCarSpeedBleedStepF64;
-extern f64 D_800AB148;
+extern f64 kCarDriftPerTickF64;
 extern f64 kCarCounterCapF64;
 extern f64 kCarCounterStepF64;
 extern f64 kCarSpeedDecayMulF64;

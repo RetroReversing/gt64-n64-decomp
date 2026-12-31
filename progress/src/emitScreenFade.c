@@ -8,14 +8,14 @@ typedef struct {
 } Row18;
 
 extern u8 gScreenFadeDisplayList[];
-extern Gfx *gfxCursor;
+extern Gfx *gGfxCursor;
 extern Row18 gGridRenders[];
 extern Row18 gGridGeomB[];
 extern s16 fadeState;
 extern s32 fadeStep;
 extern s32 fadeAlpha;
 
-#define PKT(a, b) { Gfx *g = gfxCursor++; g->w0 = (u32)(a); g->w1 = (u32)(b); }
+#define PKT(a, b) { Gfx *g = gGfxCursor++; g->w0 = (u32)(a); g->w1 = (u32)(b); }
 
 /* Steps the screen fade (fadeState -1 fades out, 0 is idle, anything else
  * fades in) and emits the fade overlay: a blended tint plus 35 tile pairs. */

@@ -21,9 +21,9 @@ typedef struct MotionOwner {
 } MotionOwner;
 
 extern MotionOwner *gEventTimer;
-extern f64 D_800ABB10;
-extern f64 D_800ABB18;
-extern f64 D_800ABB20;
+extern f64 kSteerFullTurnDeg;
+extern f64 kSteerReferenceOffsetDeg;
+extern f64 kSteerResponseGain;
 
 f64 wrapAngle360(f64);
 f64 angleDeltaDeg(f64, f64);
@@ -48,7 +48,7 @@ void steerTowardReference(MotionActor *actor) {
     if (reference->angle >= 0.0f) {
         actor->rotationX = 0.0f;
         actor->rotationY = 0.0f;
-        angle = wrapAngle360(D_800ABB10 - (f64)reference->angle);
+        angle = wrapAngle360(kSteerFullTurnDeg - (f64)reference->angle);
         if (magnitude < 20.0) {
             magnitude = 20.0;
         }
@@ -57,8 +57,8 @@ void steerTowardReference(MotionActor *actor) {
         }
         applyHeadingImpulse(actor, (f32)magnitude, (f32)angle);
         gEventTimer->flags |= 8;
-        response = (f32)(angleDeltaDeg((f64)(f32)wrapAngle360(angle + D_800ABB18),
-                                     (f64)gEventTimer->angle) * D_800ABB20);
+        response = (f32)(angleDeltaDeg((f64)(f32)wrapAngle360(angle + kSteerReferenceOffsetDeg),
+                                     (f64)gEventTimer->angle) * kSteerResponseGain);
         adjustment = response;
         if ((response < 0.0f ? -response : response) > 10) {
             if (response >= 0.0f) {

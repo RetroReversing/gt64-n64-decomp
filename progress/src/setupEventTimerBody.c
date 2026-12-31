@@ -55,7 +55,7 @@ typedef struct RenderGroup {
 extern RenderState *gEventTimer;
 extern RenderState *eventTimerTarget;
 extern u8 eventRegionCode;
-extern const char D_800AB9C0[];
+extern const char eventTimerLabelBody[];
 
 void *getActorSlot(s16);
 void updateEventTimerTransform(void);
@@ -73,7 +73,7 @@ s32 sprintf(char *, const char *, ...);
     body->q8 = 0.0f;
     body->qC = 0.0f;
     updateEventTimerTransform();
-    sprintf(gEventTimer->label, D_800AB9C0);
+    sprintf(gEventTimer->label, eventTimerLabelBody);
     gEventTimer->flags = 0x20;
     gEventTimer->flags |= 0x40;
     gEventTimer->zero_state = 0;

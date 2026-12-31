@@ -3,7 +3,7 @@ extern u8 *gEventTimer, *gCarPosBlock, *gCameraOrbitState, *gCurrentCar;
 extern u8 *gCarWheelPtrs[];
 extern f64 gWheelRefX[], gWheelRelZ[], gCarOffsetRadius, gCameraBaseRadius;
 extern s16 gWheelHeadingDeg[];
-extern f64 D_800ABA38, D_800ABA40, D_800ABA48, D_800ABA50, D_800ABA58, D_800ABA60;
+extern f64 kCameraBehindOffsetDeg, kCameraBehindDegPerHalfTurn, kCameraScanPiConst, kCameraScanBlendFactor, kCameraHalfTurnDeg, kHalfTurnDegConst;
 f32 cosRadians(f32);
 f32 atan2Degrees(f64, f64);
 void headingToVector(f64 *, f64 *, f64, f64);
@@ -27,8 +27,8 @@ f32 findClearCameraHeadingBehind(f64 startHeading, f64 headingStep, s32 ownIdx, 
     clearance = 90.0 - (angleDeltaDeg(ownHeading, targetHeading) < 0.0 ? -angleDeltaDeg(ownHeading, targetHeading) : angleDeltaDeg(ownHeading, targetHeading));
     if (clearance >= 20.0) clearance = 20.0;
     clearance = clearance * 4.5;
-    startHeading = wrapAngle360(startHeading + D_800ABA38);
-    scanAngle = (f32)((clearance / D_800ABA40) * D_800ABA48);
+    startHeading = wrapAngle360(startHeading + kCameraBehindOffsetDeg);
+    scanAngle = (f32)((clearance / kCameraBehindDegPerHalfTurn) * kCameraScanPiConst);
     for (i = 0; i < 5; i++) {
         F(gCameraOrbitState, f64, 0x60) *= (9.0 + (f64)cosRadians(scanAngle)) * 0.1;
         startHeading += headingStep;

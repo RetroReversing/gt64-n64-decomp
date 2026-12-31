@@ -47,9 +47,9 @@ extern u16 gRankLookupResult;
 extern u16 eventTimerVariantFlag;
 extern s16 carRanks[8];
 extern s16 gEventTimerPhaseCountdown;
-extern u16 gEventTimerFlags;
-extern u8 hudDisplayFlags;
-extern s16 repControlState;
+extern u16 gEventRecordFlags;
+extern u8 gHudDisplayFlags;
+extern s16 repControlDisplayState;
 void selectEventTrackPath(s32 arg0);
 s32 eventTimerStartMusic(s16 arg0);
 M2C_UNK eventTimerAdd(); /* extern */
@@ -64,10 +64,10 @@ extern f64 kRacerProgressSentinel;
 typedef struct { s16 a; u8 pad[6]; f64 d; } Entry16;
 typedef struct { s32 a, b, c, d; } Quad;
 extern u8 eventTimerSlotMask;
-extern M2C_UNK *gReplayCursor;
-extern s32 gReplayRemaining;
+extern M2C_UNK *gReplayRecordCursor;
+extern s32 gReplayPacketsRemaining;
 extern u16 gEventSubtype;
-extern M2C_UNK gPadInputMode;
+extern M2C_UNK gPadInputModes;
 extern s16 gTimerCompletedMask;
 extern s16 gLeaderSlot;
 extern s16 gRaceFinishLatch;
@@ -126,8 +126,8 @@ extern M2C_UNK updateEventTimers;
     gEventTimer->pad2[0xFE] = 0;
     gEventTimer->pad2[0xFF] = 0;
     M2C_FIELD(gEventTimer, s16 *, 0x124) = 0;
-    M2C_FIELD(&gPadInputMode, s16 *, 0) = 0;
-    M2C_FIELD(&gPadInputMode, s16 *, 2) = 0;
+    M2C_FIELD(&gPadInputModes, s16 *, 0) = 0;
+    M2C_FIELD(&gPadInputModes, s16 *, 2) = 0;
     gRaceFinishLatch = 0;
     gRaceEndLatch = 0;
     gBestLapSlot = 0;
@@ -136,7 +136,7 @@ extern M2C_UNK updateEventTimers;
         gRecentRunSlot0 = -1;
         eventRecordSlotSecond = gRecentRunSlot0;
         gEventRecentRecordOldest = eventRecordSlotSecond;
-        gEventTimerFlags = 0;
+        gEventRecordFlags = 0;
     }
 
 
@@ -169,7 +169,7 @@ extern M2C_UNK updateEventTimers;
     selectEventTrackPath(gRankLookupResult - 1);
     gLeaderSlot = 0;
     segmentsEnd = loadTrackSegments();
-    repControlState = 0;
+    repControlDisplayState = 0;
     {
         {
             for (slot = 0; slot < 18; slot++) {
@@ -229,11 +229,11 @@ extern M2C_UNK updateEventTimers;
         gEventRacerCount = 2;
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         if ((u32) &D_8035F800 >= segmentsEnd) {
-            gReplayCursor = &D_8035F800;
-            gReplayRemaining = 0xC000;
+            gReplayRecordCursor = &D_8035F800;
+            gReplayPacketsRemaining = 0xC000;
         }
  else {
-            gReplayRemaining = 0;
+            gReplayPacketsRemaining = 0;
         }
         break;
     case 5:
@@ -245,11 +245,11 @@ extern M2C_UNK updateEventTimers;
         gEventRacerCount = 2;
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         if ((u32) &D_8035F800 >= segmentsEnd) {
-            gReplayCursor = &D_8035F800;
-            gReplayRemaining = 0xC000;
+            gReplayRecordCursor = &D_8035F800;
+            gReplayPacketsRemaining = 0xC000;
         }
  else {
-            gReplayRemaining = 0;
+            gReplayPacketsRemaining = 0;
         }
         break;
     case 2:
@@ -258,8 +258,8 @@ extern M2C_UNK updateEventTimers;
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         eventTimerSlotMask = 1;
         gEventTimer->pad2[0xFC] |= 1;
-        gReplayCursor = &D_8035F800;
-        gReplayRemaining = 0xC000;
+        gReplayRecordCursor = &D_8035F800;
+        gReplayPacketsRemaining = 0xC000;
         break;
     case 3:
         eventTimerAdd(&updateEventTimerPhase, 0x1001, 0);
@@ -276,8 +276,8 @@ extern M2C_UNK updateEventTimers;
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         eventTimerSlotMask = 1;
         gEventTimer->pad2[0xFC] |= 1;
-        gReplayCursor = &D_8035F800;
-        gReplayRemaining = 0xC000;
+        gReplayRecordCursor = &D_8035F800;
+        gReplayPacketsRemaining = 0xC000;
         break;
     case 9:
         eventTimerActive = 1;
@@ -290,9 +290,9 @@ extern M2C_UNK updateEventTimers;
         gEventTimer->pad2[0xFC] |= 3;
         gEventRacerCount = 2;
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
-        gReplayCursor = &D_8035F800;
-        gReplayRemaining = 0xC000;
-        hudDisplayFlags = 0x80;
+        gReplayRecordCursor = &D_8035F800;
+        gReplayPacketsRemaining = 0xC000;
+        gHudDisplayFlags = 0x80;
         eventTimerSavedHudFlags = 0;
         M2C_FIELD(&D_8008E8F0, s16 *, 0x58) = 8;
         M2C_FIELD(&D_8008E8F0, s16 *, 0x5A) = 8;
@@ -309,8 +309,8 @@ extern M2C_UNK updateEventTimers;
         eventTimerSlotMask = 1;
         gEventTimer->pad2[0xFC] |= 1;
         gEventRacerCount = 2;
-        gReplayCursor = &D_8035F800;
-        gReplayRemaining = 0xC000;
+        gReplayRecordCursor = &D_8035F800;
+        gReplayPacketsRemaining = 0xC000;
         eventTimerAdd(&updateEventTimers, 0x101F, 1);
         M2C_FIELD(&D_8008E8F0, s16 *, 0x58) = 8;
         M2C_FIELD(&D_8008E8F0, s16 *, 0x5A) = 8;

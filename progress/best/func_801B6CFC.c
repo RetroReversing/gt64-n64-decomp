@@ -18,27 +18,25 @@ u16 func_801B6CFC(u8 *arg0, s32 arg1) {
     u8 *p;
     u16 *q;
     u8 *dst;
-    
 
-    dst = arg0;
     sum = 0;
-    for (i = 0; i < 8; i++, dst++) {
+    for (i = 0; i < 8; i++, arg0++) {
         v = gEventSlotIds[i];
         sum += v;
-        *dst = v;
+        *arg0 = v;
     }
     n_4 = 4;
     q = D_8015FD80;
-    for (i = 0; i < n_4; i++, dst++) {
+    for (i = 0; i < n_4; i++, arg0++) {
         v = q[i];
         sum += v;
-        *dst = v;
+        *arg0 = v;
     }
     for (i = 0; i < 8; i++) {
         j = 0;
         row = rankHistory[i];
         for (; ; ) {
-            *dst++ = *row;
+            *arg0++ = *row;
             row++;
             sum += row[-1];
             if (++j < 8) continue;
@@ -48,9 +46,10 @@ u16 func_801B6CFC(u8 *arg0, s32 arg1) {
     n_11 = 11;
     for (i = 0; i < n_11; i++) {
         v = gEventTimerControllerRows[arg1][i];
-        *dst++ = v;
+        *arg0++ = v;
         sum += v;
     }
+    dst = arg0;
     for (q = gEventSlotVariant; q < &gEventSlotVariant[8]; q++, dst++) {
         v = *q;
         sum += v;
@@ -67,4 +66,3 @@ u16 func_801B6CFC(u8 *arg0, s32 arg1) {
     }
     return sum;
 }
-

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK eventTimerAdd(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern void *gEventTimer;
 extern s16 gEventType;
-extern u16 gEventTimerFlags;
+extern u16 gEventRecordFlags;
 extern M2C_UNK D_801BD464;
 extern M2C_UNK D_801BE484;
 extern M2C_UNK D_801BEC00;
@@ -24,7 +24,7 @@ extern M2C_UNK startEventRoundTimer;
 
 /* For race and lap events, starts the finish sequence and its three timer entries when flags are set; otherwise it skips straight to the next state. */ void checkEventTimerFinish(void) {
     if ((gEventType == 2) || (gEventType == 3)) {
-        if (gEventTimerFlags != 0) {
+        if (gEventRecordFlags != 0) {
             M2C_FIELD(gEventTimer, s32 *, 0x1C) = -1;
             eventTimerAdd(&D_801BE484, 0x4000, 1);
             eventTimerAdd(&D_801BD464, 0x4001, 0);

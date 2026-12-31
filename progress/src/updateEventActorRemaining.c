@@ -13,8 +13,8 @@ typedef struct {
 } GlobalState;
 
 extern GlobalState *gEventTimer;
-extern f64 D_800AB6D8;
-extern f64 D_800AB6E0;
+extern f64 kEventDrainScaleA_f64;
+extern f64 kEventDrainScaleB_f64;
 
 s8 ratioToLevel(f32, f32);
 
@@ -27,7 +27,7 @@ s8 ratioToLevel(f32, f32);
     } else {
         speed = motion;
     }
-    state->remaining -= speed * D_800AB6D8 * D_800AB6E0;
+    state->remaining -= speed * kEventDrainScaleA_f64 * kEventDrainScaleB_f64;
     if (state->remaining <= 0.0f) {
         u32 flags;
         GlobalState *timer;

@@ -2,7 +2,7 @@
 f32 sinRadians(f32); /* matched callee */
 extern f64 kTiltCorrectionLimitDegF64;
 extern f64 kTiltCorrectionPiF64;
-extern f64 D_800AB380;
+extern f64 kTiltCorrectionPositiveGainF64;
 extern f64 kTiltCorrectionNegativeGainF64;
 
 /* Pulls value toward zero by 2.05625 * sin(|tiltAngleDeg|), with the angle clamped to 90 degrees. */ f64 applyTiltCorrection(f64 tiltAngleDeg, f64 value, f64 arg2) {
@@ -27,7 +27,7 @@ extern f64 kTiltCorrectionNegativeGainF64;
     sinTilt = sinRadians((f32) ((f64) ((f32) correction / 180.0f) * kTiltCorrectionPiF64));
     if (value != 0.0) {
         if (value > 0.0) {
-            correction = -((f64) sinTilt * D_800AB380);
+            correction = -((f64) sinTilt * kTiltCorrectionPositiveGainF64);
         } else {
             correction = (f64) sinTilt * kTiltCorrectionNegativeGainF64;
         }

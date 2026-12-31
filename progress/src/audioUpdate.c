@@ -32,7 +32,7 @@ extern s32 gAudioVoices;
 extern s32 gAudioFrameRate;
 extern s32 gAudioTickCount;
 extern u16 gAudioPausedForRomLoad;
-extern s32 gAudioSynth;
+extern s32 gAudioSynthState;
 extern Rec *gAudioChannels;
 
 extern void alSynSetFXMix(s32 *, s32, s32);
@@ -80,7 +80,7 @@ extern void audioAdvanceRleStream(Rec *);
                     channel->m58 = resetAudioChannel(channel, 0);
                     if (channel->mE4 != 0) {
                         channel->mE4 = 0;
-                        alSynStopVoice(&gAudioSynth, (voiceIdx * 0x1C) + gAudioVoices);
+                        alSynStopVoice(&gAudioSynthState, (voiceIdx * 0x1C) + gAudioVoices);
                     }
                 }
             }
@@ -93,7 +93,7 @@ extern void audioAdvanceRleStream(Rec *);
                 fxMix = channel->mF4;
                 if (fxMix != 0 && fxMix != channel->mE2) {
                     channel->mE2 = fxMix;
-                    alSynSetFXMix(&gAudioSynth, (voiceIdx * 0x1C) + gAudioVoices, (u8)fxMix);
+                    alSynSetFXMix(&gAudioSynthState, (voiceIdx * 0x1C) + gAudioVoices, (u8)fxMix);
                 }
             }
             channel->mC6 = (u32)(channel->m0 - channel->m10) >> 8;

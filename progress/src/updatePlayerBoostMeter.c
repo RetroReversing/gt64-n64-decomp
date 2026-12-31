@@ -2,8 +2,8 @@
 /* its saved C fitted to the target by autopilot */
 extern u8 *gEventTimer;
 extern f64 boostMeterRiseRate;
-extern f64 boostMeterFallRate;
-extern f64 boostSpeedThreshold;
+extern f64 gBoostMeterFallRate;
+extern f64 gBoostSpeedThreshold;
 extern s16 D_8015FD16[];
 
 extern s16 sfxStart(s16, s16, s16);
@@ -44,11 +44,11 @@ extern s16 sfxStart(s16, s16, s16);
  else {
 
 
-        *(f64 *)((u8 *)player + 0x180) -= boostMeterFallRate;
+        *(f64 *)((u8 *)player + 0x180) -= gBoostMeterFallRate;
         if (*(f64 *)((u8 *)player + 0x180) < 0.0f) {
             *(f64 *)((u8 *)player + 0x180) = 0.0f;
         }
-        if (boostSpeedThreshold <= *(f64 *)((u8 *)player + 0x160)) {
+        if (gBoostSpeedThreshold <= *(f64 *)((u8 *)player + 0x160)) {
             *(s16 *)((u8 *)player + 0x3B4) = 0x3C;
         }
     }

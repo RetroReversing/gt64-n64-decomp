@@ -8,7 +8,7 @@ extern MotionDisplay *gEventTimer;
 extern MotionDisplay *eventTimerTarget;
 extern s16 eventTimerBaseX;
 extern s16 eventTimerBaseY;
-extern f32 eventTimerBaseZ;
+extern f32 eventTimerBaseAngle;
 void eventTimerUpdateSprite(u8);
 void insertEventTimerDrawEntry(void);
 
@@ -20,7 +20,7 @@ void insertEventTimerDrawEntry(void);
     gEventTimer->angle = (f32)((f64)eventTimerTarget->baseAngle + 180.0);
     x = gEventTimer->originX + (s16)(s32)(eventTimerTarget->x / 500.0);
     y = gEventTimer->originY + (s16)(s32)(eventTimerTarget->z / 500.0);
-    eventTimerBaseZ = gEventTimer->angle;
+    eventTimerBaseAngle = gEventTimer->angle;
     eventTimerBaseX = x - gEventTimer->originX;
     eventTimerBaseY = y - gEventTimer->originY;
     eventTimerUpdateSprite(1);

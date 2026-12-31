@@ -59,8 +59,8 @@ struct SceneObject {
 
 extern SceneObject *gEventTimer;
 extern SceneObject *eventTimerTarget;
-extern const Offset D_80092DF0[6][2];
-extern f64 D_800AD4E0;
+extern const Offset eventTimerSpawnOffsets[6][2];
+extern f64 gEventTimerLiftHigh;
 
 void eventTimerFree(void);
 void eventTimerUpdatePoint(void);
@@ -105,20 +105,20 @@ void startEventTimerSlot(void) {
     ownerPayload = &gEventTimer->payload;
     ownerPayload->owner.selected = slot;
     selector = *(const struct Selector *)&childPayload->child.selectors[slot];
-    x = D_80092DF0[selector.index][slot >> 1].x;
+    x = eventTimerSpawnOffsets[selector.index][slot >> 1].x;
     if (selector.flipX) {
         x = 0.0f - x;
     }
-    y = D_80092DF0[selector.index][slot >> 1].y - 16.0;
+    y = eventTimerSpawnOffsets[selector.index][slot >> 1].y - 16.0;
     if (selector.flipY) {
         y = 0.0f - y;
     }
-    z = D_80092DF0[selector.index][slot >> 1].z;
+    z = eventTimerSpawnOffsets[selector.index][slot >> 1].z;
     if (selector.flipZ) {
         z = 0.0f - z;
     }
     if (slot >= 2) {
-        lift = D_800AD4E0;
+        lift = gEventTimerLiftHigh;
     } else {
         lift = 20.0;
     }

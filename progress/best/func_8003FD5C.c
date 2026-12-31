@@ -51,8 +51,8 @@ struct SceneObject {
 extern SceneObject *gEventTimer;
 extern SceneObject *eventTimerTarget;
 extern s16 gEventTimerUseChildIndex;
-extern f64 D_800AD4D0;
-extern f64 D_800AD4D8;
+extern f64 kEventTimerSpawnHeightA;
+extern f64 kEventTimerHeightThresholdLow;
 
 void guRotate(Mtx *, f32, f32, f32, f32);
 void guMtxCatL(Mtx *, Mtx *, Mtx *);
@@ -116,7 +116,7 @@ void func_8003FD5C(void) {
     if (flags & 0xF00U) {
         f64 threshold;
         scene->pending66 = scene->requested67 = (flags >> 8) & 0xF;
-        threshold = D_800AD4D0;
+        threshold = kEventTimerSpawnHeightA;
         count = 0;
         for (slot = 0; slot < 4; slot++) {
                 if (scene->pending66 & (1U << slot)) {
@@ -126,7 +126,7 @@ void func_8003FD5C(void) {
                         scene->requested67 &= ~(1U << slot);
                     } else {
                         eventTimerAdd((s32)(u32)claimEventTimerSpawnSlot, 0x1804, 1);
-                        threshold = D_800AD4D8;
+                        threshold = kEventTimerHeightThresholdLow;
                     }
                 }
             }

@@ -23,7 +23,7 @@ void resetEventTextBank(s32 arg0);
 extern M2C_UNK gEventTextGfxTasks;
 extern M2C_UNK gDrawFrames;
 extern M2C_UNK gEventTimerSavedCameraCursors;
-extern M2C_UNK cameraPoolCursors;
+extern M2C_UNK gCameraPoolCursors;
 extern M2C_UNK eventTimerBanks;
 
 /* Resets the current event timer bank: clears its text and timer state and copies the camera cursor into the bank's slot. */ void resetEventTimerBank(void) {
@@ -37,8 +37,8 @@ extern M2C_UNK eventTimerBanks;
     *(short *) ((char *) (bankOffset + (char *) (&gDrawFrames)) + 0x74) = 0;
     *(int *) ((char *) (bankOffset + (char *) (&gDrawFrames)) + 0x70) = 0;
     cursorOffset = bankIndex * 4;
-    cursorSlot = (char *) (&cameraPoolCursors) + cursorOffset;
-    *(int *)cursorSlot = *(int *)((char *)&cameraPoolCursors + ((gEventTimerActiveBank & -129) * 4));
+    cursorSlot = (char *) (&gCameraPoolCursors) + cursorOffset;
+    *(int *)cursorSlot = *(int *)((char *)&gCameraPoolCursors + ((gEventTimerActiveBank & -129) * 4));
     *(int *)(cursorOffset + (char *)&gEventTimerSavedCameraCursors) = *(int *)cursorSlot;
     resetEventTextBank((s32)(bankOffset + (char *)&gEventTextGfxTasks));
 

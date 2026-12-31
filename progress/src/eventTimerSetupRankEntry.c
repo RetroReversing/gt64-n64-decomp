@@ -10,7 +10,7 @@ extern s16 gEventType;
 extern u16 gEventSubtype;
 extern u16 gRankCount;
 extern u8 D_800E8877[];
-extern u8 D_800E8878[];
+extern u8 gEventRankSlots[];
 void beginEventRoundLabel(void);
 extern s32 func_80011658;
 
@@ -26,7 +26,7 @@ extern s32 func_80011658;
         filledCount = gRankCount;
         do {
             for (j = 0; j < filledCount; j++) {
-                if (rankValue == D_800E8878[j]) {
+                if (rankValue == gEventRankSlots[j]) {
                     rankValue++;
                     rankValue %= 7;
                     j = -1;

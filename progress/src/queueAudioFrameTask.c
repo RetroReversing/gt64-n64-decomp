@@ -33,7 +33,7 @@ extern u32 audioAcmdBufIndex;
 extern u8 func_8005C9D0[];
 extern u8 gRspUcodeData[];
 extern s32 func_8005CAA0(void);
-extern u8 D_800C3070[];
+extern u8 gAudioUcodeData[];
 s32 osSendMesg(AmQ *, void *, s32);
 u32 osVirtualToPhysical(void *);
 s32 aiSetNextBuffer(void *, u32);
@@ -73,7 +73,7 @@ u32 queueAudioFrameTask(AmInfo *frameInfo, AmInfo *prevInfo) {
     task->t.ucode_boot_size = ((s32) gRspUcodeData - (s32) func_8005C9D0);
     task->t.flags = 0;
     task->t.ucode = (u64 *) func_8005CAA0;
-    task->t.ucode_data = (u64 *) D_800C3070;
+    task->t.ucode_data = (u64 *) gAudioUcodeData;
     task->t.ucode_data_size = 0x800;
     task->t.dram_stack = 0;
     task->t.dram_stack_size = 0;

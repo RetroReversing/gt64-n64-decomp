@@ -22,10 +22,10 @@ f32 sinRadians(f32);
 f64 clampToBound(f64, f64);
 
 extern f32 gSteerSmoothRate[];
-extern f64 D_800AB750;
-extern f64 D_800AB758;
-extern f64 D_800AB760;
-extern f64 D_800AB768;
+extern f64 kSteerClampPosF64;
+extern f64 gSteerLimitNeg;
+extern f64 gSteerAngleScale;
+extern f64 kSteerPiF64;
 extern u8 *gEventTimer;
 extern s16 gEventType;
 extern u8 gPadInput[];
@@ -70,12 +70,12 @@ extern u8 gEventFlagMask;
     }
 
     mag = ABS(steer);
-    if (D_800AB750 < (f64)mag) {
-        steer = (steer >= 0.0f) ? D_800AB750 : D_800AB758;
+    if (kSteerClampPosF64 < (f64)mag) {
+        steer = (steer >= 0.0f) ? kSteerClampPosF64 : gSteerLimitNeg;
     }
 
-    steer = (f32)((f64)steer * D_800AB760);
-    steer = sinRadians((f32)((f64)(steer / 180.0f) * D_800AB768));
+    steer = (f32)((f64)steer * gSteerAngleScale);
+    steer = sinRadians((f32)((f64)(steer / 180.0f) * kSteerPiF64));
     if (steer >= 0.0f) { mag = ABS(steer); steer = -mag; } else { mag = ABS(steer); steer = mag; }
 
     input->steerDiff = steer - input->steer;

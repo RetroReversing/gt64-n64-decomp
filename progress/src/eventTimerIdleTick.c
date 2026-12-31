@@ -22,17 +22,17 @@ s32 sfxStart();
 extern u16 gTextLanguage;
 extern char gEventTimerLabels[];
 extern u8 *gEventTimer;
-extern u16 gEventTimerFlags;
+extern u16 gEventRecordFlags;
 extern s32 eventRaceTime;
 extern s32 drawEventTimerCountdown;
 
 /* Idle state after a countdown ends: when a restart flag is set, reloads the timer to 30000 ticks, formats the race time, plays a sound and resumes the countdown. Draws the timer label and the timer text every frame. */ /* Idle state after a countdown ends: when a restart flag is set, reloads the timer to 30000 ticks, formats the race time, plays a sound and resumes the countdown. Draws the timer label and the timer text every frame. */ void eventTimerIdleTick(void) {
     void *labelEntry;
 
-    if (gEventTimerFlags & 0x40) {
-        gEventTimerFlags &= 0xFFBF;
+    if (gEventRecordFlags & 0x40) {
+        gEventRecordFlags &= 0xFFBF;
         M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x7530;
-        formatRaceTime(eventRaceTime, gEventTimer + 0x120, &gEventTimerFlags);
+        formatRaceTime(eventRaceTime, gEventTimer + 0x120, &gEventRecordFlags);
         sfxStart(4, 0x23, 0x80);
         M2C_FIELD(gEventTimer, s32 **, 0) = &drawEventTimerCountdown;
     }

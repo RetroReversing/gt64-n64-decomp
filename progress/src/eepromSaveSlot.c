@@ -4,7 +4,7 @@ void waitForRumbleMessage(void);
 void wakeRumbleThread(void);
 s32 osEepromProbe(struct SaveQueue *);
 s32 eepromWriteBlocks(struct SaveQueue *, u8, u8 *, s32);
-extern struct SaveQueue eepromQueue;
+extern struct SaveQueue gEepromMesgQueue;
 extern s32 eepromPackedBuf[8][4];
 
 /* Checks the EEPROM, clears the packed save buffer, and writes it to the given save slot's two EEPROM blocks; returns bit flags for failed writes. */ s32 eepromSaveSlot(register u32 saveSlot) {
@@ -15,7 +15,7 @@ extern s32 eepromPackedBuf[8][4];
     s32 (*row)[4];
 
     waitForRumbleMessage();
-    probeResult = osEepromProbe(&eepromQueue);
+    probeResult = osEepromProbe(&gEepromMesgQueue);
     wakeRumbleThread();
     if (probeResult != 2) {
         return 1;
@@ -38,7 +38,7 @@ clear_row: {
     result = 0;
     saveSlot <<= 5;
     waitForRumbleMessage();
-    writeStatus = eepromWriteBlocks(&eepromQueue, (u8)saveSlot, (u8 *)&eepromPackedBuf, 0x78);
+    writeStatus = eepromWriteBlocks(&gEepromMesgQueue, (u8)saveSlot, (u8 *)&eepromPackedBuf, 0x78);
     wakeRumbleThread();
     if (writeStatus == 8) {
         result = 1;
@@ -46,7 +46,7 @@ clear_row: {
 
     saveSlot += 16;
     waitForRumbleMessage();
-    saveSlot = (u32)eepromWriteBlocks(&eepromQueue, (u8)saveSlot, (u8 *)&eepromPackedBuf, 0x78);
+    saveSlot = (u32)eepromWriteBlocks(&gEepromMesgQueue, (u8)saveSlot, (u8 *)&eepromPackedBuf, 0x78);
     wakeRumbleThread();
     if (saveSlot == 8U) {
         result |= 2;

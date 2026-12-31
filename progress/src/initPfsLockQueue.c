@@ -39,11 +39,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern s32 pfsLockInitFlag;
-extern M2C_UNK D_801A12D0;
+extern M2C_UNK gPfsLockQueueMsgBuf;
 extern M2C_UNK gPfsLockQueue;
 
 /* Sets the PFS lock flag, creates a one-message queue for it, and posts the first message so the lock starts free. */ void initPfsLockQueue(void) {
     pfsLockInitFlag = 1;
-    osCreateMesgQueue(&gPfsLockQueue, &D_801A12D0, 1);
+    osCreateMesgQueue(&gPfsLockQueue, &gPfsLockQueueMsgBuf, 1);
     osSendMesg(&gPfsLockQueue, 0, 0);
 }

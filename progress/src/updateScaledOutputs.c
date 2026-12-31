@@ -3,9 +3,9 @@ s32 updateBlendedOutput(void *);
 s32 updateSmoothedOutput(void *);
 s32 updateMotionChannel(void *);
 s32 computeScaledOutputWeights(void *);
-extern f64 D_800AB528;
-extern f64 D_800AB530;
-extern f64 D_800AB538;
+extern f64 kKmhToMpsScale;
+extern f64 kScaledOutputGainF64;
+extern f64 kEventFlag200ScaleF64;
 extern void *gEventTimer;
 
 /* Derives scaled copies of the value at +0x108 (and its square) into the object, then runs the output update passes. */ void updateScaledOutputs(void *obj) {
@@ -14,13 +14,13 @@ extern void *gEventTimer;
     f64 input;
 
     input = *(f64 *)((u8 *)obj + 0x108);
-    scaled = input * D_800AB528;
+    scaled = input * kKmhToMpsScale;
     scaledSq = scaled * scaled;
     *(f64 *)((u8 *)obj + 0x1D8) = scaled;
     *(f64 *)((u8 *)obj + 0x1E0) = scaledSq;
-    *(f64 *)((u8 *)obj + 0x1E8) = (f64) (scaled * D_800AB530);
+    *(f64 *)((u8 *)obj + 0x1E8) = (f64) (scaled * kScaledOutputGainF64);
     if (*(s32 *)((u8 *)gEventTimer + 0x170) & 0x200) {
-        *(f64 *)((u8 *)obj + 0x1E8) = (f64) (*(f64 *)((u8 *)obj + 0x1E8) * D_800AB538);
+        *(f64 *)((u8 *)obj + 0x1E8) = (f64) (*(f64 *)((u8 *)obj + 0x1E8) * kEventFlag200ScaleF64);
     }
     *(f64 *)((u8 *)obj + 0x1F0) = multiplyDouble((f64) *(f32 *)((u8 *)*(void **)((u8 *)obj + 4) + 0x1C), scaledSq);
     updateBlendedOutput(obj);

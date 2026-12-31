@@ -16,7 +16,7 @@ M2C_UNK setEventTimerCallback(M2C_UNK *, M2C_UNK *);        /* extern */
 extern void *gEventTimer;
 extern s16 gEventTimerStateFlags;
 extern s16 gEventType;
-extern u16 gEventTimerFlags;
+extern u16 gEventRecordFlags;
 extern M2C_UNK eventTimerHoldTick;
 extern M2C_UNK initEventTimerBoot;
 extern M2C_UNK loadEventTimerStage;
@@ -29,7 +29,7 @@ extern M2C_UNK loadEventTimerStage;
         return;
     }
     if (gEventType == 3) {
-        if (gEventTimerFlags != 0) {
+        if (gEventRecordFlags != 0) {
             setEventTimerCallback(&eventTimerHoldTick, &loadEventTimerStage);
             M2C_FIELD(gEventTimer, s32 *, 0x1C) = 0x10;
             return;

@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK *gEventTimerIdleObject;
 extern s16 gEventTimerStage;
-extern M2C_UNK D_800E88D0;
-extern M2C_UNK D_800E88E8;
-extern M2C_UNK D_800E88F0;
-extern M2C_UNK D_800E8908;
-extern M2C_UNK D_800E8910;
-extern M2C_UNK D_800E8928;
+extern M2C_UNK gEventServiceMesgQueueA;
+extern M2C_UNK gServiceMesgBuf0;
+extern M2C_UNK gEventServiceMesgQueueB;
+extern M2C_UNK gServiceMesgBuf2;
+extern M2C_UNK gEventServiceMesgQueueC;
+extern M2C_UNK gEventServiceMesgBufC;
 extern M2C_UNK resetEventState;
 
 /* Creates three one-slot message queues with their buffers, points the reset-handler slot at resetEventState, and sets the ready flag. */ void initServiceMesgQueues(void) {
-    osCreateMesgQueue(&D_800E88D0, &D_800E88E8, 1);
-    osCreateMesgQueue(&D_800E88F0, &D_800E8908, 1);
-    osCreateMesgQueue(&D_800E8910, &D_800E8928, 1);
+    osCreateMesgQueue(&gEventServiceMesgQueueA, &gServiceMesgBuf0, 1);
+    osCreateMesgQueue(&gEventServiceMesgQueueB, &gServiceMesgBuf2, 1);
+    osCreateMesgQueue(&gEventServiceMesgQueueC, &gEventServiceMesgBufC, 1);
     gEventTimerIdleObject = &resetEventState;
     gEventTimerStage = 1;
 }

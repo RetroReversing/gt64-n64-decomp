@@ -60,7 +60,7 @@ extern Scene *gCarWheelPtrs[];
 extern f64 gWheelRefX[];
 extern f64 gWheelRelZ[];
 extern f64 gCarOffsetRadius, gCameraBaseRadius;
-extern f64 D_800AB9E8, D_800AB9F0;
+extern f64 cameraOrbitYawOffsetDeg, kCameraOrbitScale;
 f64 wrapAngle360(f64);
 f64 angleDeltaDeg(f64, f64);
 void headingToVector(f64 *, f64 *, f64, f64);
@@ -80,7 +80,7 @@ typedef struct CameraDisplacements {
     s16 step;
 
     orbitDist = 0.0;
-    angle = wrapAngle360(baseAngle + D_800AB9E8);
+    angle = wrapAngle360(baseAngle + cameraOrbitYawOffsetDeg);
     for (step = 0; step < 5; step++) {
         orbitDist += orbitStep;
         blockedMask = 0;

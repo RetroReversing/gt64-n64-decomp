@@ -50,11 +50,11 @@ void carUpdateSpeedInputs(Car *);
 void sfxStart(s16, s32, s32);
 void sfxStop(s16, s32);
 
-extern f32 steerScaleTable[][8];
+extern f32 gSteerScaleTable[][8];
 extern ScaleRow carScaleTable[];
-extern f64 D_800ABC90;
-extern f64 D_800ABC98;
-extern f32 D_800ABCA0;
+extern f64 kCarSpeedScaleBase;
+extern f64 kSideForceScale;
+extern f32 kDefaultTractionScale;
 extern PlayerCar *gEventTimer;
 extern s16 gRaceStage;
 
@@ -109,11 +109,11 @@ void carUpdateWheelForces(Car *car) {
     }
     if (gEventTimer->flags & 0x100) {
         carUpdateSpeedInputs(car);
-        denom = (f64)carScaleTable[car->input->scaleIndex].scale * D_800ABC90;
+        denom = (f64)carScaleTable[car->input->scaleIndex].scale * kCarSpeedScaleBase;
         speedScale = car->speedA / denom;
         forceScale = car->speedB / denom;
     }
-    steerScale = steerScaleTable[car->input->steerIndex][gRaceStage];
+    steerScale = gSteerScaleTable[car->input->steerIndex][gRaceStage];
     frontSurface = getWheelSurfaceValue(NIBBLE(car->wheelFL), 0);
     frontSurface += getWheelSurfaceValue(NIBBLE(car->wheelFR), 0);
     frontSurface *= 0.5;
@@ -121,8 +121,8 @@ void carUpdateWheelForces(Car *car) {
     rearSurface += getWheelSurfaceValue(NIBBLE(car->wheelRR), 0);
     rearSurface *= 0.5;
     car->surfaceForce = car->accelA * steerScale * frontSurface * speedScale;
-    car->sideForce = car->forceB * steerScale * rearSurface * forceScale * D_800ABC98;
-    car->tractionScale = D_800ABCA0;
+    car->sideForce = car->forceB * steerScale * rearSurface * forceScale * kSideForceScale;
+    car->tractionScale = kDefaultTractionScale;
     car->tractionScale *= getWheelSurfaceValue(NIBBLE(car->wheelFL), 1);
     car->tractionScale *= getWheelSurfaceValue(NIBBLE(car->wheelFR), 1);
     car->tractionScale *= getWheelSurfaceValue(NIBBLE(car->wheelRL), 1);

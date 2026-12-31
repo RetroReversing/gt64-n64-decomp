@@ -6,7 +6,7 @@ extern char sDebugFmtTcbName[];
 extern char gDebugFmtTcbAddress[];
 extern char sDebugFmtTcbPriority[];
 extern char gDebugFmtTcbPlayerId[];
-extern char D_800AA214[];
+extern char gDebugFmtTcbMotherTask[];
 extern char gDebugFmtTcbType[];
 extern char gDebugFmtTcbAction[];
 extern char gDebugFmtPosX[];
@@ -78,7 +78,7 @@ void debugTcbViewTick(void) {
         debugPrintf(gDebugFmtTcbAddress, viewNode);
         debugPrintf(sDebugFmtTcbPriority, viewNode->m10);
         debugPrintf(gDebugFmtTcbPlayerId, viewNode->m22);
-        debugPrintf(D_800AA214, viewNode->m0C);
+        debugPrintf(gDebugFmtTcbMotherTask, viewNode->m0C);
         debugPrintf(gDebugFmtTcbType, viewNode->m74);
         debugPrintf(gDebugFmtTcbAction, viewNode->m76);
         debugPrintf(gDebugFmtPosX, viewNode->m40);

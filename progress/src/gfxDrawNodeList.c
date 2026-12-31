@@ -41,7 +41,7 @@ extern void setRotationMatrixRPY(Mtx *mtx, f32 x, f32 y, f32 z);
 extern void guMtxCatL(Mtx *m, Mtx *n, Mtx *res);
 extern void guTranslate(Mtx *m, s32 x, s32 y, s32 z);
 
-extern Gfx *gGfxDlPtr;
+extern Gfx *gGfxDlWritePtr;
 extern Mtx gDrawNodeRootMtx;
 extern Mtx *gPrebakedMtxBase;
 extern u16 gPrebakedMtxMode;
@@ -63,7 +63,7 @@ extern SegEntry gTrackSlots[];
         if (prevSeg != node->seg) {
             void *vaddr = (void *)(gTrackSlots[node->seg].base - gTrackSlots[node->seg].offset);
             prevSeg = node->seg;
-            gfx = gGfxDlPtr++;
+            gfx = gGfxDlWritePtr++;
             gfx->w0 = 0xBC002C06;
             gfx->w1 = osVirtualToPhysical(vaddr);
         }
@@ -84,10 +84,10 @@ extern SegEntry gTrackSlots[];
                 guMtxCatL(&rotMtx, gMtxWriteCursor, gMtxWriteCursor);
                 guMtxCatL(gMtxWriteCursor, &gDrawNodeRootMtx, gMtxWriteCursor);
             }
-            gfx = gGfxDlPtr++;
+            gfx = gGfxDlWritePtr++;
             gfx->w0 = 0x01020040;
             gfx->w1 = (u32)gMtxWriteCursor + 0x80000000;
-            gfx = gGfxDlPtr++;
+            gfx = gGfxDlWritePtr++;
             gfx->w0 = 0x06000000;
             gfx->w1 = entry->dl;
             entry++;

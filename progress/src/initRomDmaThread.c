@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK romDmaThread;
-extern M2C_UNK romDmaMesgQueue;
-extern M2C_UNK romDmaMesgBuffer;
+extern M2C_UNK gRomDmaThread;
+extern M2C_UNK gRomDmaMesgQueue;
+extern M2C_UNK gRomDmaMesgBuffer;
 extern M2C_UNK romDmaLoop;
 
 /* Boot-time setup: creates the message queue for ROM DMA requests, creates the romDmaLoop thread, and starts it. */
 void initRomDmaThread(void) {
-    osCreateMesgQueue(&romDmaMesgQueue, &romDmaMesgBuffer, 8);
-    osCreateThread(&romDmaThread, 7, &romDmaLoop, 0, &romDmaMesgQueue, 0x6D);
-    osStartThread(&romDmaThread);
+    osCreateMesgQueue(&gRomDmaMesgQueue, &gRomDmaMesgBuffer, 8);
+    osCreateThread(&gRomDmaThread, 7, &romDmaLoop, 0, &gRomDmaMesgQueue, 0x6D);
+    osStartThread(&gRomDmaThread);
 }

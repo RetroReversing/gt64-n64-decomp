@@ -22,9 +22,9 @@ typedef struct {
     u16 used;
 } Queue;
 
-extern Queue D_800F5D60;
+extern Queue gEventTimerQueue;
 extern Entry *D_800F5DD0;
-extern Entry D_8012CF50[];
+extern Entry gEventTimerEntryPool[];
 extern State *gEventTimer;
 
 /* Takes the next pooled entry, points it at the timer's data, and links it into the list ordered by priority. */ void insertEventTimerEntry(void) {
@@ -32,8 +32,8 @@ extern State *gEventTimer;
     Entry *cursor;
     Entry **insertLink;
 
-    newEntry = &D_8012CF50[D_800F5D60.used];
-    D_800F5D60.used++;
+    newEntry = &gEventTimerEntryPool[gEventTimerQueue.used];
+    gEventTimerQueue.used++;
     newEntry->priority = gEventTimer->priority;
     newEntry->field82 = &gEventTimer->raw[0];
     insertLink = &D_800F5DD0;
@@ -42,7 +42,7 @@ extern State *gEventTimer;
     newEntry->field90 = &gEventTimer->raw[0xE];
     newEntry->fieldA8 = &gEventTimer->raw[0x26];
 
-    cursor = D_800F5D60.head;
+    cursor = gEventTimerQueue.head;
     if (cursor != 0) {
         s32 priority = newEntry->priority;
         do {

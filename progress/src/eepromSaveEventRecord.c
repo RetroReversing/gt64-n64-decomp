@@ -23,7 +23,7 @@ M2C_UNK packEventRecord(void *, M2C_UNK *);           /* extern */
 s32 eepromWriteBlocks(M2C_UNK *, u8, M2C_UNK *, M2C_UNK); /* extern */
 s32 osEepromProbe(M2C_UNK *);                       /* extern */
 extern M2C_UNK eepromPackedBuf;
-extern M2C_UNK eepromQueue;
+extern M2C_UNK gEepromMesgQueue;
 extern void *gEventRecordBuf;
 
 /* Saves the event record to the EEPROM at the given slot: returns 1 when no EEPROM is present, otherwise whether the write succeeded. */ s32 eepromSaveEventRecord(s32 slot) {
@@ -32,7 +32,7 @@ extern void *gEventRecordBuf;
     s32 writeResult;
 
     waitForRumbleMessage();
-    probeResult = osEepromProbe(&eepromQueue);
+    probeResult = osEepromProbe(&gEepromMesgQueue);
     wakeRumbleThread();
     if (probeResult != 2) {
         return 1;
@@ -42,7 +42,7 @@ extern void *gEventRecordBuf;
     M2C_FIELD(gEventRecordBuf, s32 *, 0x8C) = eventRecordChecksum(gEventRecordBuf);
     packEventRecord(gEventRecordBuf, &eepromPackedBuf);
     waitForRumbleMessage();
-    writeResult = eepromWriteBlocks(&eepromQueue, (u8) slot, &eepromPackedBuf, 0x78);
+    writeResult = eepromWriteBlocks(&gEepromMesgQueue, (u8) slot, &eepromPackedBuf, 0x78);
     wakeRumbleThread();
     if (writeResult == 8) {
         saved = 1;

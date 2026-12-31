@@ -1,5 +1,5 @@
 extern void *gEventTimer;
-extern f32 D_800AB728;
+extern f32 kEventJitterCapF32;
 void buildEventTimerMatrix(void);
 void eventTimerSetJitter(u8 mode, f32 rangeX, f32 rangeY);
 
@@ -73,7 +73,7 @@ void syncEventTimerFromActor(ActorState *actor) {
     actor->distance += absTurn;
     maxSpeed = 11000.0;
     if (maxSpeed <= speed) {
-        jitterCap = D_800AB728;
+        jitterCap = kEventJitterCapF32;
         jitterX = jitterCap;
     } else {
         jitterX = (f32)speed;

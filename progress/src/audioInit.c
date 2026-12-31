@@ -92,7 +92,7 @@ extern s32 musRandomSeed;
 extern s32 gAudioTickCount;
 extern s16 gForceCenterPan;
 extern s16 gAudioPausedForRomLoad;
-extern u8 gAudioSynth[];
+extern u8 gAudioSynthState[];
 extern ChanEntry *gAudioChannels;
 
 /* Sets up the audio system: heap, voice and channel tables, synth, and the update player. */
@@ -143,7 +143,7 @@ s32 audioInit(AudioInitConfig *cfg) {
     gAudioPlayer.next = 0;
     gAudioPlayer.handler = audioUpdate;
     gAudioPlayer.self = &gAudioPlayer;
-    alSynAddPlayer(gAudioSynth, &gAudioPlayer);
+    alSynAddPlayer(gAudioSynthState, &gAudioPlayer);
 
     for (i = 0; i < gAudioNumVoices; i++) {
         gAudioChannels[i].flag = 0;
@@ -151,7 +151,7 @@ s32 audioInit(AudioInitConfig *cfg) {
         voiceCfg.unityPitch = 0;
         voiceCfg.priority = cfg->outputRate;
         voiceCfg.fxBus = 0;
-        alSynAllocVoice(gAudioSynth, &gAudioVoices[i], &voiceCfg);
+        alSynAllocVoice(gAudioSynthState, &gAudioVoices[i], &voiceCfg);
     }
 
     return gAudioHeap.cur - gAudioHeap.base;

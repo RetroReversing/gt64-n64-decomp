@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK osSendMesg(s32, s32, M2C_UNK);              /* extern */
 extern u16 gEventPendingFlags;
-extern void *gNodeListHead;
+extern void *gEventSubscriberListHead;
 extern s32 hudOptionFlags;
 
 typedef struct {
@@ -31,7 +31,7 @@ typedef struct {
 /* Walks the subscriber list and posts the message to each queue whose mask is not blocked by the option flags. */ void broadcastEventMessage(s32 msg) {
     void *subscriber;
 
-    subscriber = gNodeListHead;
+    subscriber = gEventSubscriberListHead;
     if (subscriber != NULL) {
         do {
             if (!(gEventPendingFlags & hudOptionFlags & (((Rec_func_80007860_var_s0 *) subscriber)->mC) & 1)) {

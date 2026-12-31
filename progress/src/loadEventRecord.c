@@ -9,7 +9,7 @@ typedef struct OSMesgQueue_s OSMesgQueue;
 s32 osEepromLongRead(OSMesgQueue *, u8, u8 *, int);
 s32 osEepromProbe(OSMesgQueue *);
 extern s32 eepromPackedBuf[32];
-extern OSMesgQueue eepromQueue;
+extern OSMesgQueue gEepromMesgQueue;
 extern u8 *gEventRecordBuf;
 
 /* Reads event record slot from EEPROM into gEventRecordBuf; returns 1 and zeroes the buffer if the EEPROM or checksum is bad. */ s32 loadEventRecord(s32 slot) {
@@ -22,7 +22,7 @@ extern u8 *gEventRecordBuf;
     u8 *cursor;
 
     waitForRumbleMessage();
-    probeStatus = osEepromProbe(&eepromQueue);
+    probeStatus = osEepromProbe(&gEepromMesgQueue);
     wakeRumbleThread();
     if (probeStatus != 2) {
         return 1;
@@ -30,7 +30,7 @@ extern u8 *gEventRecordBuf;
     failed = 0;
     slot *= 16;
     waitForRumbleMessage();
-    readStatus = osEepromLongRead(&eepromQueue, (u8)slot, (u8 *)eepromPackedBuf, 0x78);
+    readStatus = osEepromLongRead(&gEepromMesgQueue, (u8)slot, (u8 *)eepromPackedBuf, 0x78);
     wakeRumbleThread();
     if (readStatus != 8) {
         unpackSaveRecord((const PackedRecord *)(const void *)eepromPackedBuf, (SaveRecord *)(void *)gEventRecordBuf);

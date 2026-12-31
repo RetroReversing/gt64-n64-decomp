@@ -13,9 +13,9 @@ extern s16 gEventType;
 extern u16 gEventSubtype;
 extern s32 gEventRandomSalt;
 extern u8 gEventPaletteSet[4];
-extern u16 D_8015FD82;
-extern u16 D_8015FD8A;
-extern u16 D_8015FD94;
+extern u16 gEventPaletteModeType1;
+extern u16 gEventType4PaletteMode;
+extern u16 gEventType5PaletteMode;
 extern void armEventTimerBoot(void);
 s32 guRandom(void);
 
@@ -37,7 +37,7 @@ void randomizeEventPalette(void) {
     if (gEventType == 1) {
         if (gEventSubtype == 0) {
             off = (u32)guRandom() + (u32)gEventRandomSalt;
-            if (D_8015FD82 == 3) {
+            if (gEventPaletteModeType1 == 3) {
                 off = (s32)table64.b[off & 0x3F]; off *= 4;
                 src = (u8 *)&table44 + off;
 
@@ -58,10 +58,10 @@ else {
     }
 else if (gEventType == 4 || gEventType == 5) {
         if (gEventType == 4) {
-            mode = D_8015FD8A;
+            mode = gEventType4PaletteMode;
         }
 else {
-            mode = D_8015FD94;
+            mode = gEventType5PaletteMode;
         }
         if (mode == 2) {
             off = table64.b[((u32)guRandom() + (u32)gEventRandomSalt) & 0x3F]; off *= 4;

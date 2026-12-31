@@ -15,7 +15,7 @@ typedef struct {
     u8 pad70[8];
 } Task;
 
-#define PKT(a, b) { Gfx *g = gGfxDlPtr++; g->w0 = (u32)(a); g->w1 = (u32)(b); }
+#define PKT(a, b) { Gfx *g = gGfxDlWritePtr++; g->w0 = (u32)(a); g->w1 = (u32)(b); }
 
 void gfxSetupSceneState(void);
 u32 osVirtualToPhysical(void *);
@@ -26,27 +26,27 @@ void gfxEmitViewState(void);
 
 extern Task gGfxTasks[];
 extern u16 gGfxTaskIndex;
-extern Gfx *gGfxDlPtr;
+extern Gfx *gGfxDlWritePtr;
 extern Desc gGfxSegDescs[];
-extern s32 gTrackNodes;
+extern s32 gTrackNodeTable;
 extern s32 gDrawTrackNodes;
 extern u16 gScreenMode;
 extern u8 gFogColor[4];
 extern s32 gFogRange;
-extern s32 gDrawList;
-extern s32 gDrawListHead;
+extern s32 gDrawNodeBuffer;
+extern s32 gDrawNodeWritePtr;
 
 /* Builds this frame's display list into the next gGfxTasks slot and submits it. */
 void buildGfxTask(void) {
     Task *task;
     Desc *desc;
 
-    gDrawTrackNodes = gTrackNodes;
+    gDrawTrackNodes = gTrackNodeTable;
     if (gDrawTrackNodes != 0) {
         task = &gGfxTasks[gGfxTaskIndex];
         gGfxTaskIndex = (gGfxTaskIndex + 1);
         gGfxTaskIndex = gGfxTaskIndex % 8;
-        task->dl = gGfxDlPtr;
+        task->dl = gGfxDlWritePtr;
         gfxSetupSceneState();
         {
             s32 segIdx = 0;
@@ -82,15 +82,15 @@ void buildGfxTask(void) {
             PKT(0xE7000000, 0);
         }
         buildCourseDrawNodes(gDrawTrackNodes);
-        gDrawListHead = gDrawList;
-        gfxDrawNodeList(gDrawListHead);
+        gDrawNodeWritePtr = gDrawNodeBuffer;
+        gfxDrawNodeList(gDrawNodeWritePtr);
         PKT(0xE9000000, 0);
         PKT(0xB8000000, 0);
         {
-            u32 alignedPtr = (u32)gGfxDlPtr;
+            u32 alignedPtr = (u32)gGfxDlWritePtr;
             alignedPtr = (alignedPtr + 0xF) & ~0xF;
-            gGfxDlPtr = (Gfx *)alignedPtr;
-            task->dl_len = (gGfxDlPtr - task->dl) * 8;
+            gGfxDlWritePtr = (Gfx *)alignedPtr;
+            task->dl_len = (gGfxDlWritePtr - task->dl) * 8;
         }
         submitGfxTask(task, (s32)task->dl, task->dl_len, 0, 0);
     }

@@ -22,20 +22,20 @@ s32 eepromWriteBlocks(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 s32 osEepromProbe(M2C_UNK *);                       /* extern */
 extern M2C_UNK sEepromRevMarker;
 extern s16 gEepromRevOn;
-extern M2C_UNK eepromQueue;
+extern M2C_UNK gEepromMesgQueue;
 
 /* Probes the EEPROM and writes the revision marker block to it; returns 2 if no EEPROM, 1 if the write fails, otherwise 0 and sets gEepromRevOn. */ s32 writeEepromRevMarker(void) {
     s32 probeResult;
     s32 writeResult;
 
     waitForRumbleMessage();
-    probeResult = osEepromProbe(&eepromQueue);
+    probeResult = osEepromProbe(&gEepromMesgQueue);
     wakeRumbleThread();
     if (probeResult != 2) {
         return 2;
     }
     waitForRumbleMessage();
-    writeResult = eepromWriteBlocks(&eepromQueue, 0xF0, &sEepromRevMarker, 0x10);
+    writeResult = eepromWriteBlocks(&gEepromMesgQueue, 0xF0, &sEepromRevMarker, 0x10);
     wakeRumbleThread();
     if (writeResult == 8) {
         return 1;

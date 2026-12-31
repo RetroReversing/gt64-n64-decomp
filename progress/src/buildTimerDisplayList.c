@@ -43,13 +43,13 @@ typedef struct {
     Node *head;
 } Task;
 
-#define PKT(a, b) { Gfx *_g = gGfxDlPtr++; _g->words.w0 = (a); _g->words.w1 = (b); }
+#define PKT(a, b) { Gfx *_g = gGfxDlWritePtr++; _g->words.w0 = (a); _g->words.w1 = (b); }
 
 void submitGfxTask(Task *, s32, s32, s32, s32);
 void emitGfxSegmentSetup(void);
 
-extern u8 D_800F9FC8[];
-extern Gfx *gGfxDlPtr;
+extern u8 gEventTimerDlBuf[];
+extern Gfx *gGfxDlWritePtr;
 extern u8 gEventTimerActiveBank;
 
 /* Builds the display list for the timer's visible entries: for each enabled entry with a size, it sets the scissor, copies the source rectangle, emits the sprite commands (with the extra setup when flag 0x10 is set) and submits the list as a task. */ void buildTimerDisplayList(Task *gfxTask) {
@@ -57,10 +57,10 @@ extern u8 gEventTimerActiveBank;
     Scissor *scissorRect;
     Sub30 *sub;
 
-    gGfxDlPtr = (Gfx *)(D_800F9FC8 + (gEventTimerActiveBank << 11));
+    gGfxDlWritePtr = (Gfx *)(gEventTimerDlBuf + (gEventTimerActiveBank << 11));
     listNode = gfxTask->head;
     if (listNode != NULL) {
-        gfxTask->dlStart = gGfxDlPtr;
+        gfxTask->dlStart = gGfxDlWritePtr;
         emitGfxSegmentSetup();
         do {
             if (*listNode->flags & 1) {
@@ -91,7 +91,7 @@ extern u8 gEventTimerActiveBank;
         } while (listNode != NULL);
         PKT(0xE9000000, 0);
         PKT(0xB8000000, 0);
-        gfxTask->dlSize = (gGfxDlPtr - gfxTask->dlStart) * sizeof(Gfx);
+        gfxTask->dlSize = (gGfxDlWritePtr - gfxTask->dlStart) * sizeof(Gfx);
         submitGfxTask(gfxTask, (s32)gfxTask->dlStart, 0, 6, 1);
     }
 }
